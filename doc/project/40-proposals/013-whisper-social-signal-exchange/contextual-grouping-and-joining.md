@@ -1,0 +1,148 @@
+# Contextual Grouping and Deliberate Joining
+
+Owners: P013-DFR-001, P013-ADC-002, P013-DFR-004, P013-ADC-006.
+P015 owns certificate, profile and private issuance admission. P091 owns
+configuration composition and retained resolutions. P035 owns relay
+admission, source evidence and publication provenance. S026 owns case
+continuity keys. S023 owns private delivery and retry.
+
+## A. Vocabulary and author approval
+
+Whisper distributes a factory `whisper-decorrelation-vocabulary.v1`. P091
+composes identified terms and versioned rules, including an empty base and
+explicit retirement. Existing term ids retain their P046 topic keys.
+Local ids are namespaced. A missing factory term produces typed diagnostics.
+Readers and authors use the same admitted snapshot. The vocabulary, its
+version and its digest stay local.
+
+The Whisper owner commits one local pin for each (profile digest, epoch).
+The pin binds the exact retained P091 resolution id and digest, with activation
+time. A restored or concurrent participant must observe that same pin.
+Factory updates take effect at epoch activation. Missing pinned input means
+unavailable. Keep the pin and its dependency through 13 epochs and any later
+consumer replay deadline or authorized hold. This is a configuration
+retention horizon.
+
+The private `whisper-correlation-descriptor.v1` contains the rule id and
+version and ordered, typed, normalized fields. Its key is `gk1:` followed by
+unpadded base64url of SHA-256 of JCS over
+`["orbiplex.whisper.grouping.v1", rule-id, rule-version, normalized-fields]`.
+The renderer consumes the descriptor and leaves its preimage unchanged.
+A frozen rule version binds the normalization definition. Golden vectors at vocabulary admission exercise the definition. An anchored
+version-to-definition binding also refuses changed definitions accompanied
+by mutually consistent replacement vectors. A local rule carries an author warning.
+The approved private original binds the exact descriptor, rule identity
+and normalization digest. The holder verifies the binding and derives
+the key independently. Public material carries the allowed context fields.
+
+A qualifies on two independent nodes with equivalent and distinct inputs,
+a real author preview, holder verification, mismatched descriptors, a
+configuration update and restart across an epoch boundary. It can finish
+before the ordinary authoring switch in B.
+
+## B. Public relation and private proposal
+
+A signed `whisper-signal.v4` may contain `signal/related-to`, a sorted list
+of one to eight unique pairs of public record id and kind `whisper-signal`.
+The list is absent when empty. The host derives topic class, similarity
+key and context from admitted targets, refusing caller overrides. All
+targets must resolve to one context of the same profile instance. A new
+signed signal uses the author's own certification. It uses ordinary
+authorship scope, intent and exact replay.
+
+The host, holder and relay compose the same pure relation decision with
+local evidence. Retained admission proves the target belongs to an exact
+profile and context. The retained record and access class establish its
+kind and public visibility. Both proofs must bind the same record.
+Confirmation of the target is per relay; outgoing publication is eligible
+only on routes with confirmed material. A relay checks its own material
+when accepting the relation. Matrix delivery and receiver admission remain
+separate observations.
+
+An unavailable target yields `relation-target-unresolved` with
+`evidence-change`. Retry can submit the exact signed bytes after the
+evidence arrives. This refusal creates no permanent admission tombstone.
+An external refusal for a nonpublic target has the same shape. Diagnostics
+exclude its identifier, and an unknown id is never a location to fetch.
+A verified public target from another profile or context is ineligible.
+A target across the epoch boundary is ineligible even if its public
+record remains visible. Prior admission remains replayable using its
+retained decision after the target becomes unavailable.
+
+A proposal requires two independent permissions. The current target
+condition permits confirmed joins. The candidate's signed private
+original grants `join-proposals` to the named holder. The candidate has a
+case continuity key and binds the query to the exact case and source.
+A held correlation role supplies no additional permission by itself.
+For a candidate without that route, return `no-authorized-route`.
+Ordinary manual authoring can proceed independently of proposals.
+
+A named correlator prepares a content-free proposal with the rendered
+target criterion and public target. The author pulls it through a local
+operator action using relayed PEX v1 or direct PEX v2. The request binds
+exchange, purpose, validity and reply key under a dedicated S026 purpose.
+The signed response binds the query digest and sealed exchange to the
+authorized holder. Share the read framing, sealing, bounded replay and
+query accounting with the author-basis read. Each owner controls its
+own admission, signing domain and budget. The query consumes no case
+revision. Local statuses are `proposals`, `none`, `consent-absent`,
+`no-authorized-route` and `expired`, with the shared retry vocabulary.
+The operator explicitly chooses fetch, preview and approval. Passive
+views and startup issue zero queries.
+
+The proposal, replay bytes and access decision expire at the earliest
+applicable deadline, bounded by the case and proposal. Use retention-core
+for deadlines and reserve space for a finite expiry fact when admitting
+a proposal. Current grants and policy are checked at a new effect.
+Withdrawal and expiry fence delayed results. Already committed ordinary
+authorship results retain their exact replay semantics.
+
+The source evaluator counts verified sources from one context and epoch.
+Relation edges, replays and derived records add no weight. Counting across
+profile instances is assigned to P015-012. The historical later-epoch
+N+1 witness uses a profile without a publication window. Instanced
+profiles v3 through v5 have one eligible epoch for the original context.
+
+## Profile and carrier migration
+
+Ordinary writes switch to signal v4 under profile v5 after the
+consumer regression. P015 introduces exact-use v2, profile and
+certificate v5, request and decision v4, and v4 sealed request, sealed
+decision and shared sealed envelope contracts. Old signed contracts
+retain their schema and historical readers. Profile and certificate
+admit the same exact tuple. The certificate carries only the exact
+authorized uses for selecting a signal schema. Exact-use v2 validates
+the shape of a signal schema name. Selecting a version belongs to the
+adopted profile and the version table. An envelope authenticates its
+declared inner schema and checks the pair against the exchange table.
+
+The closed private original moves to v2 for the descriptor binding,
+join policy and per-holder grants. Registration and retained private
+consent decode the versioned nested original. The release proof package
+moves to v2 for the profile v5 branch. Preserve the manifest v1 if it
+validates the new exact auxiliary use and binds the new original through
+its existing hiding commitment. Trace each changed root through schema
+references, closed constants and runtime gates before switching writes.
+The checked-copy and generated documentation targets follow the same
+schema change.
+
+## Acceptance ownership
+
+| Task | Owner and production operation | Required witness |
+| --- | --- | --- |
+| DFR-001 | Whisper epoch pin over a P091 resolution | Restart, concurrent activation, unavailable snapshot, local terms, and factory update at the next epoch |
+| ADC-002 | Whisper descriptor derivation and author/holder review | Equal canonical keys, different breadth, substituted descriptor refusal, language-independent digest, and local vocabulary privacy |
+| DFR-004 | Author host and retaining relay | Manual path plus exact replay on SQLite and Synapse, late/missing/expired target, cross-epoch refusal, private target refusal, and one source contribution |
+| ADC-006 | Correlator, case key owner and PEX | Both private routes, live grant withdrawal, read and preview without effects, explicit signature, and restart |
+| Profile switch | P015 issuance and named downstream consumers | P015-003 Gate B, P015-011, P015-005-ADC, P035-019, LLR-009/012, ADC-001/004 and the four ADC-005 backend/custody cells |
+
+Prove the order-dependent author approval and withdrawal laws before
+implementing the join transition. Rust parity exercises the production
+transition with the same histories. Runtime supplies effect, durability
+and independent-recipient witnesses. Keep short developmental runs in
+scratch. Freeze the formal producer and qualifier before a fresh campaign.
+File A controls under configuration-contracts with Whisper ownership and
+a P091 reference. File B controls under private-case-continuity after its
+measured live-ref, staged and retention preflight. Proofs and test reports
+identify their revisions and profile. Historical latency results retain
+their existing scope. P013-ADC-005-01 owns the tail diagnosis.

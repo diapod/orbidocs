@@ -277,3 +277,9 @@ The last two examples should still be separated carefully:
   productization contracts: the post-M4 slice defines the data contracts and
   acceptance seams, while final operator/user workflows and real relay execution
   remain separate runtime/product layers.
+
+## Contextual grouping and related authoring
+
+The [P013 grouping and joining contract](../40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md)
+owns the pending author preview, holder verification and signed relation.
+The existing runtime qualification retains its recorded profile scope.

@@ -3112,6 +3112,9 @@ write API. See P076-038 and
 
 ## P013 decorrelation vocabulary consumer
 
+The [epoch pin contract](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#a-vocabulary-and-author-approval)
+defines application of retained resolutions at the Whisper boundary.
+
 Planned (2026-10-27). [P013-DFR-001](013-whisper-social-signal-exchange.md#dormant-fact-resonance-2026-10-27)
 admits a node-scoped descriptor for `whisper-decorrelation-vocabulary.v1`. The
 Node distribution ships a versioned JSON vocabulary as its factory source;

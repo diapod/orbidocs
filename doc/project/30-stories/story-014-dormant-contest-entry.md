@@ -316,7 +316,7 @@ coordination threshold; Rant's embargo on his content is a separate condition.
 | S014-A18 | With C and D separate, both explicitly admitted holders receive only their role-authorized material. An unnamed node refuses even when hop budget remains. | P013-PEX-001, P013-ADC-003 |
 | S014-A19 | Both pre-commit withdrawal/expiry paths work in pre-authorized mode; declined prompts remain suppressed after restart. No durable case status claims satisfied. | P013-ADC-005/008, P013-LLR-008 |
 | S014-A20 | Narrowing keeps the original condition id/slots. Widening creates a new anchor/case/consent; it neither withdraws the old case nor leaks an automatic link. | P013-ADC-001, P013-LLR-006 |
-| S014-A21 | Agnes sees only the notice and authors a relation to its public id and typed kind. Wrong notice publication tuples refuse; no hidden signal id appears in the finding, relation or wire trace. | P013-DFR-004, P013-ADC-007, P015-005, P078-012 |
+| S014-A21 | Agnes sees only the notice and authors a relation to its public id and typed kind. Wrong notice publication tuples refuse; no hidden signal id appears in the finding, relation or wire trace. | P013-DFR-004-NOTICE, P013-ADC-007, P015-005, P078-012 |
 
 ### Variant Evidence Ownership
 
@@ -329,7 +329,8 @@ retained artifact/qualifier. Missing evidence remains pending.
 |---|---|---|
 | S014-A1–A3, A11 (pull and local match) | P013-DFR-001/002; P078-010/011/012; P035-016/017 | Bounded pull trace and canary scan; no fact-specific wire query |
 | S014-A4–A7 (decision and My rumors) | P036-008; P013-DFR-003; P066-DFR-003; P057-015/016 | Retained local decisions/read views; no autonomous publication |
-| S014-A8, A21 (notice-related signal) | P013-DFR-004; P013-ADC-007; P015-005; P015 Gate B | Notice-only authoring, exact certificate tuple and distinct-source result |
+| S014-A8 (public signal) | P013-DFR-004; P015 Gate B | Deliberate public-target authoring and distinct-source result |
+| S014-A21 (notice-related signal) | P013-DFR-004-NOTICE; P013-ADC-007; P015-005 | Notice-only authoring and exact certificate tuple |
 | S014-A9/A10, A16 (coordination and rooms) | P013-DFR-006; P070; P013-ADC-005 | No release at proposal time; room consent/history and slot tests |
 | S014-A12, A18 (custody) | P013-PEX-001; P013-ADC-003 | Two-node private exchange, separate holder roles and all-surface canary scan |
 | S014-A13/A14/A19 (ordering and execution) | P013-ADC-004/005/008; P013-LLR-008; P057-017 | Both race orders, author absent/present, lost reply, crash-before-AD and declined-prompt replay |

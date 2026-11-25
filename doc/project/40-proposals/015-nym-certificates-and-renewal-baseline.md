@@ -1298,3 +1298,12 @@ change to either completion gate or production readiness. Historical case-contin
 audits and capsules that name P015-009 for authoring-journal retention retain their
 exact bytes; that historical use resolves to P015-011. References from participant
 UI and P013-PA-001 continue to mean the distinct P015-009 contract.
+
+## Context identity across publication windows
+
+| Task | Outcome | Status | Acceptance |
+| --- | --- | --- | --- |
+| P015-012 | Context identity across publication windows | todo | Prove a locally admitted context surviving independent per-epoch publication grants, while preserving existing signed contexts. Qualify later-epoch relations for P013-DFR-004 and the reachable counting window for P013-ADC-004. |
+
+[Contextual grouping and joining](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#profile-and-carrier-migration)
+defines the v5 authoring cut with publication confined to one window.

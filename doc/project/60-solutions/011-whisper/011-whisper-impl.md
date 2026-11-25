@@ -1023,3 +1023,9 @@ author-class reception, mixed authorship holds, clock/load/fault, all-producer
 window/cutoff, P082/gossip privacy and full two-backend gates remain open. Parent
 statuses and production adoption are unchanged.
 Current measured evidence: `node:docs/evidence/sensorium-web/SENSORIUM-WEB-V3-ORIGIN-MONITORING-20261107.md`.
+
+## Contextual grouping and related authoring
+
+The [P013 grouping and joining contract](../../40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md)
+owns the pending author preview, holder verification and signed relation.
+The existing runtime qualification retains its recorded profile scope.
