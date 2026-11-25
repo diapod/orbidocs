@@ -58,6 +58,9 @@ NODE_SCHEMA_FILENAMES = {
 }
 
 SCHEMA_WHITELIST = (
+    "whisper-decorrelation-vocabulary.v1.schema.json",
+    "whisper-correlation-descriptor.v1.schema.json",
+    "whisper-vocabulary-epoch-pin.local.v1.schema.json",
     'whisper-authoring-output-policy.local.v1.schema.json',
     'nym-authorship-readback.local.v4.schema.json',
     'nym-authorship-readback-response.local.v2.schema.json',
