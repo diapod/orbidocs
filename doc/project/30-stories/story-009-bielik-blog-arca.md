@@ -423,10 +423,10 @@ For the persistent one-laptop profile, the operator helper in the node
 repository creates:
 
 ```text
-$HOME/.orbiplex/bielik-blog-A
-$HOME/.orbiplex/bielik-blog-B
-$HOME/.orbiplex/bielik-blog-C
-$HOME/.orbiplex/bielik-blog-data
+$HOME/.orbiplex-acceptance/bielik-blog-A
+$HOME/.orbiplex-acceptance/bielik-blog-B
+$HOME/.orbiplex-acceptance/bielik-blog-C
+$HOME/.orbiplex-acceptance/bielik-blog-data
 ```
 
 `bielik-blog-data` owns the shared Git clone, rendered staging profiles, local

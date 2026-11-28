@@ -404,10 +404,10 @@ Dla trwałego profilu jednolaptopowego helper operatorski w repozytorium `node`
 tworzy:
 
 ```text
-$HOME/.orbiplex/bielik-blog-A
-$HOME/.orbiplex/bielik-blog-B
-$HOME/.orbiplex/bielik-blog-C
-$HOME/.orbiplex/bielik-blog-data
+$HOME/.orbiplex-acceptance/bielik-blog-A
+$HOME/.orbiplex-acceptance/bielik-blog-B
+$HOME/.orbiplex-acceptance/bielik-blog-C
+$HOME/.orbiplex-acceptance/bielik-blog-data
 ```
 
 `bielik-blog-data` jest właścicielem współdzielonego klona Git, wyrenderowanych
