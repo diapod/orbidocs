@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-case-command:v3",
+  "title": "whisper-case-command.v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "family",
+    "case/anchor",
+    "exchange",
+    "response/public-key",
+    "control",
+    "evidence",
+    "adc/consent"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-case-command.v3"
+    },
+    "family": {
+      "const": "case-registration"
+    },
+    "case/anchor": {
+      "$ref": "whisper-case-command.v2.schema.json#/properties/case~1anchor"
+    },
+    "exchange": {
+      "$ref": "whisper-case-command.v2.schema.json#/properties/exchange"
+    },
+    "response/public-key": {
+      "$ref": "whisper-case-command.v2.schema.json#/properties/response~1public-key"
+    },
+    "control": {
+      "$ref": "whisper-case-command.v2.schema.json#/properties/control"
+    },
+    "evidence": {
+      "$ref": "whisper-case-command.v2.schema.json#/properties/evidence"
+    },
+    "adc/consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original",
+        "manifests"
+      ],
+      "properties": {
+        "original": {
+          "$ref": "whisper-embargo-original.v2.schema.json"
+        },
+        "manifests": {
+          "$ref": "whisper-case-command.v2.schema.json#/properties/adc~1consent/properties/manifests"
+        }
+      }
+    }
+  },
+  "x-dia-maximum-canonical-bytes": 4194304,
+  "x-dia-decoded-maximum-bytes": 1724416,
+  "x-dia-role-limits": {
+    "anchor-record": {
+      "count": 1,
+      "bytes": 65536
+    },
+    "anchor-manifest": {
+      "count": 1,
+      "bytes": 32768
+    },
+    "anchor-receipt": {
+      "count": 1,
+      "bytes": 4096
+    },
+    "anchor-certificate": {
+      "count": 1,
+      "bytes": 16384
+    },
+    "profile": {
+      "count": 1,
+      "bytes": 16384
+    },
+    "anchor-status": {
+      "count": 3,
+      "bytes": 524288
+    },
+    "anchor-closure": {
+      "count": 2,
+      "bytes": 4096
+    },
+    "successor-certificate": {
+      "count": 1,
+      "bytes": 16384
+    },
+    "successor-acceptance-status": {
+      "count": 1,
+      "bytes": 524288
+    },
+    "anchor-source": {
+      "count": 8,
+      "bytes": 65536
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "case-status-request"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "case-registration"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "items": {
+              "properties": {
+                "role": {
+                  "enum": [
+                    "anchor-record",
+                    "anchor-manifest",
+                    "anchor-receipt",
+                    "anchor-certificate",
+                    "profile",
+                    "anchor-status",
+                    "anchor-closure",
+                    "anchor-source"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "case-request"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "items": {
+              "properties": {
+                "role": {
+                  "enum": [
+                    "profile",
+                    "successor-certificate",
+                    "successor-acceptance-status"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "case-registration"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "role"
+              ],
+              "properties": {
+                "role": {
+                  "const": "anchor-source"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "adc/consent"
+        ]
+      },
+      "then": {
+        "properties": {
+          "family": {
+            "const": "case-registration"
+          }
+        }
+      }
+    }
+  ],
+  "x-dia-source-evidence-maximum-bytes": 262144,
+  "description": "Private case registration with a grouped original. Uses the existing occurrence-counted source evidence limits.",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ]
+}

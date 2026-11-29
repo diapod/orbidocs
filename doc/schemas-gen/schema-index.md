@@ -918,6 +918,7 @@ This page is generated from canonical JSON Schema files under `/doc/schemas`.
 | [`whisper-case-closure.v1.schema.json`](../schemas/whisper-case-closure.v1.schema.json) | [`whisper-case-closure.v1.md`](schemas/whisper-case-closure.v1.md) |  |
 | [`whisper-case-command.v1.schema.json`](../schemas/whisper-case-command.v1.schema.json) | [`whisper-case-command.v1.md`](schemas/whisper-case-command.v1.md) |  |
 | [`whisper-case-command.v2.schema.json`](../schemas/whisper-case-command.v2.schema.json) | [`whisper-case-command.v2.md`](schemas/whisper-case-command.v2.md) |  |
+| [`whisper-case-command.v3.schema.json`](../schemas/whisper-case-command.v3.schema.json) | [`whisper-case-command.v3.md`](schemas/whisper-case-command.v3.md) | [`doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md`](../project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md) |
 | [`whisper-case-continuation-decision.local.v1.schema.json`](../schemas/whisper-case-continuation-decision.local.v1.schema.json) | [`whisper-case-continuation-decision.local.v1.md`](schemas/whisper-case-continuation-decision.local.v1.md) |  |
 | [`whisper-case-reception.v1.schema.json`](../schemas/whisper-case-reception.v1.schema.json) | [`whisper-case-reception.v1.md`](schemas/whisper-case-reception.v1.md) |  |
 | [`whisper-case-registration.v1.schema.json`](../schemas/whisper-case-registration.v1.schema.json) | [`whisper-case-registration.v1.md`](schemas/whisper-case-registration.v1.md) |  |

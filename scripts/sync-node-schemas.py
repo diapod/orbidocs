@@ -68,6 +68,7 @@ SCHEMA_WHITELIST = (
     "memarium-admission-custody-request.local.v2.schema.json",
     "memarium-admission-custody-export.v2.schema.json",
 
+    "whisper-case-command.v3.schema.json",
     "whisper-case-command.v2.schema.json",
     "whisper-case-succession-presentation.v2.schema.json",
 

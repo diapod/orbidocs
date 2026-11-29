@@ -141,7 +141,15 @@ rule digest. A holder under its own epoch pin resolves the term's topic
 key and uses the term id as the canonical class to derive the context
 with the similarity key. The class maps one-to-one to the routing key.
 The holder checks the original's profile, epoch and context against
-its selected facts. The hiding commitment covers these fields and
+its selected facts. Registration carrying this original uses the closed
+[`whisper-case-command.v3`](../../../schemas/whisper-case-command.v3.schema.json)
+family. It binds the exact private consent digest in the signed control
+and uses the occurrence-counted source evidence limits. The authority
+replays its own verified vocabulary for the admitted profile and epoch
+before admitting a new registration. Exact committed responses retain
+their existing replay semantics.
+
+The hiding commitment covers these fields and
 the private `join/policy` and `holder/grants`. A grant names the holder's
 admitted signing key and its explicit roles. Holder keys and role sets
 are unique and canonical. Custody authority and either grant role are
