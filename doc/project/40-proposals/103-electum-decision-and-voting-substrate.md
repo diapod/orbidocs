@@ -1,6 +1,7 @@
 # Proposal 103: Electum Decision and Voting Substrate
 
-Status: **Proposed (Draft)**. Date: **2026-11-28**.
+Status: **Proposed (Draft)**. Date: **2026-11-28**. Revised: **2026-11-29**
+(threshold shorthand, decision bundles, location independence).
 
 Based on:
 
@@ -34,7 +35,8 @@ Based on:
   [P054](054-user-maintained-federated-seed-directory.md),
   [P076 §6](076-federation-identity-and-network-selector.md#6-sovereign-operator-identity-and-official-service-endorsement),
   [P016](016-supervised-prepaid-gateway-and-escrow-mvp.md),
-  [P037](037-generic-signing-service.md)
+  [P037](037-generic-signing-service.md),
+  [P107](107-guardian-powers.md)
 - [S020](../60-solutions/020-scheduler/020-scheduler.md),
   [S028](../60-solutions/028-temporal-storage-convention/028-temporal-storage-convention.md),
   [S039](../60-solutions/039-notifications/039-notifications.md)
@@ -69,8 +71,14 @@ yields only an advisory poll result, served under a separate capability that
 federation-endorsed instances refuse. Stage 1 delivers `open-live` and
 `sealed-until-close` secrecy on the P026 commitment primitive. Stage 2 adds a
 secret-ballot proxy with declared trustees and recounters. Anonymous
-credentials need a separate proposal. Everything here is planned; nothing is
-implemented.
+credentials need a separate proposal.
+
+Results are location-independent. A self-sufficient decision bundle carries
+everything a consumer needs to verify a decision against the keys authorized
+at its closure, so a consumer accepts it from any channel, and deleting the
+record from an official place cannot deny the result. A shared threshold
+shorthand lets consumers such as Guardian powers (P107) declare voting rules
+as data. Everything here is planned; nothing is implemented.
 
 ## Context and Problem Statement
 
@@ -587,6 +595,55 @@ the strongest-path matrix, so a verifier can check each step.
     count toward participation.
   - Adoption thresholds and method results use weights.
 
+#### 8.1 Threshold shorthand {#threshold-shorthand}
+
+Consumers that declare voting rules as data, such as Guardian powers (P107)
+or charters, use one shorthand. It compiles into the existing `method` and
+`quorum` fields; the general expressions stay available beneath it. `N` is the
+number of eligible units in the snapshot, and `Q` the resolved participation
+quorum.
+
+| `voting/type` | Adopts when | Compiles to | `min-yes` |
+|---|---|---|---|
+| `null`, `0`, `false` | never: no power | refused | — |
+| `1`, `"single"` | at least one `yes` | `adopt-if: "yes>=1"` | 1 |
+| integer `k` | at least `k` `yes` | `adopt-if: "yes>=k"` | `k` |
+| `"simple-majority"` | `yes > no`, abstentions and absentees excluded | `adopt-if: "yes>no"` | 1 |
+| `"absolute-majority"` (alias `"majority"`) | `yes` above half of valid ballots, abstentions included | `adopt-if: "2*yes>yes+no+abstain"` | `floor(Q/2)+1` |
+| `"electorate-majority"` | `yes` above half of all eligible, absent ones included | `adopt-if: "2*yes>N"` | `floor(N/2)+1` |
+| fraction `"r"` or `"p%"` | at least `ceil(r*N)` `yes` | `adopt-if: "yes>=ceil(r*N)"` | `ceil(r*N)` |
+| `true`, `"unanimous"` | every eligible votes `yes` | `adopt-if: "yes>=N"` | `N` |
+| `"plurality"` | the option with most votes, multi-option only | `plurality.v1` with a declared tie-break | none; refused where a consumer needs `min-yes` |
+
+Rules:
+
+1. **Quorum.** `voting/quorum` is a count or a fraction of `N` and resolves to
+   `Q`, the participation quorum in represented units. It is required for
+   `simple-majority` and `absolute-majority`. Abstentions count toward it
+   (`abstain-counts: true`).
+2. **Fractions are strings.** `"1/2"` and `"50%"` are both admitted;
+   percentages must be exact rationals. No decimal form such as `"0.5"`
+   exists. Canonical JSON would collapse `1.0` to `1`, so a numeric spelling
+   could silently change meaning.
+3. **A fraction is not a majority.** `"1/2"` of four eligible needs two `yes`
+   and adopts even against two `no`; `"electorate-majority"` needs three.
+4. **Ties.** The majority forms fail on a tie. A count or fraction is a plain
+   floor of `yes` votes and ignores `no` votes (rule 3). `plurality` requires
+   a declared tie-break (§8).
+5. **`min-yes`** is the smallest number of `yes` ballots that can adopt the
+   rule in the worst case. Consumers compare rules through it: class minima,
+   ratchets and summaries shown to members. For `simple-majority`, the worst
+   case is `Q-1` abstentions and one `yes`.
+6. **Equivalence vectors.** Each shorthand value ships golden vectors that
+   prove its compiled form adopts and rejects the same ballot sets.
+7. **Unreachable rules are refused:** a count above `N`, a fraction above 1,
+   or a quorum above `N`. Consumers re-check when `N` changes, for example
+   when a circle shrinks.
+8. **Lazy consensus.** A consumer may add the alternative condition
+   `yes>=1 && no==0`, evaluated at the deadline. It counts no silence as a
+   vote; it adopts what at least one member proposed and nobody opposed. Its
+   `min-yes` is 1.
+
 ### 9. Gates {#gates}
 
 | Gate | Default without action | Effect |
@@ -645,8 +702,9 @@ Consumer verification:
 1. Verify schema and signatures.
 2. For an effect, check that the profile id and version are accepted for it,
    and that `decision/binding = binding`.
-3. Fetch the specification, snapshot, closures, counted ballots (or
-   commitments and reveals), tally and gate outcomes.
+3. Take the specification, snapshot, closures, counted ballots (or
+   commitments and reveals), tally and gate outcomes from the decision bundle
+   (§10.1), or fetch them by digest from any holder.
 4. Verify the snapshot authority and the evidence sources against the
    consumer's own trust anchors.
 5. Recompute, in order:
@@ -665,6 +723,72 @@ Consumer verification:
 Electum emits no commands. A poll may be cited in `decision/basis-refs` of a
 new binding specification opened by an authorized initiator. A poll never turns
 into a decision.
+
+#### 10.1 Decision bundles and location independence {#bundles}
+
+**Principle.** A decision's validity depends on its verifiable record, not on
+the place that announced it. Removing the record from any place does not
+annul it; every verified copy is an announcement. A consumer therefore accepts
+a verified bundle from any channel, and the channel adds no authority.
+
+**`electum-decision-bundle.v1`** packages a decision for verification without
+any particular server. Every member is referenced by digest. Three forms
+exist:
+
+| Form | Carries | Verification | Use |
+|---|---|---|---|
+| `full` | Certificate, specification, snapshot, closures, every counted ballot (or commitments and reveals), tally, gate outcomes, witness receipts | Complete recomputation | Small electorates, Guardian circles |
+| `certified` | Certificate, specification, snapshot, closure and tally digests, a Merkle root of counted ballots, `k` of `n` certifier signatures over the tally, witness receipts | Certifier threshold now; recomputation when the artifacts are fetched by digest | Large electorates and `proxy-secret` |
+| `interim` | Specification, snapshot, admitted ballots so far, witness receipt | States only "at least these ballots were admitted by this time"; no outcome | Provisional effects declared by a consumer profile (P107 §6) |
+
+Rules:
+
+1. **Certified is a rebuttable presumption.** A consumer applies a certified
+   bundle only where the profile admits it and records
+   `verification: certified`. A later recomputation that disagrees voids the
+   effect and is itself publishable evidence.
+2. **Interim bundles** exist only in `open-live` with `revote: forbidden`.
+   They never state an outcome; the consumer profile decides what, if
+   anything, a count of admitted ballots allows.
+3. **Keys as of closure.** Signer authority is judged against the trust
+   anchors active at the decision's closure, or at the interim receipt time.
+   A key revocation takes effect from its own witnessed time. It reaches back
+   to an earlier `compromised-since` only as the consumer profile allows, for
+   example after confirmation by the key's governing body, so a thief cannot
+   void past decisions by backdating. Reaching back voids a decision only
+   where its outcome depends on ballots of the revoked key; the decision is
+   recounted without them.
+4. **Witnessed time.** Times stated by signers are not evidence. Every bundle
+   carries at least one witness receipt (`closure/witnesses`, §6). A profile
+   may require independent witnesses for high stakes.
+5. **Disclosure deadline.** A consumer profile may declare a deadline after
+   closure. A bundle is void unless it carries a disclosure receipt inside
+   that deadline: an inclusion proof in a witnessed append-only log that the
+   profile names, or receipts from witnesses outside the deciding body and
+   the instance. Closure witnesses chosen by the initiator do not count. A
+   valid certificate held back and revealed later therefore changes nothing.
+   Effects always run from the bundle's own witnessed times, never from
+   receipt.
+6. **Exclusive targets.** A specification for an act on a mutable target
+   carries `decision/target`: the target reference, `base` (the digest of the
+   state it changes) and `subject` (the digest of the act decided). Of two
+   valid decisions on the same base, the one with the earlier witnessed
+   closure wins; equal times fall to the lower specification digest, which,
+   unlike a bundle's digest, does not change when receipts are added. Every
+   consumer reaches the same result whatever the arrival order.
+7. **Early certainty.** In `open-live` with `revote: forbidden`, no weights
+   and no delegation, a profile may close a decision as soon as the remaining
+   eligible units can no longer change the outcome. The closure is witnessed
+   like any other.
+8. **Acceptance** is idempotent per decision, identified by its
+   specification digest, and recorded as a fact with its provenance (channel
+   and receipt time). Further receipts for an accepted decision are merged as
+   evidence.
+
+**Limit.** Location independence defeats deletion, not withholding: a
+consumer cut off from every channel cannot learn of a decision. Consumers
+that act on a schedule, such as an updater, query for decisions at the moment
+of need.
 
 ### 11. Profiles derived from normative acts {#profiles}
 
@@ -749,6 +873,9 @@ shared infrastructure.
 - **Procedural reputation and attestation.** Electum consumes their signed
   outputs as evidence and never computes reputation or IAL.
 - **FIP.** See §11: no key material; private instances only.
+- **P107.** Guardian powers compile to Electum specifications through the
+  threshold shorthand (§8.1); Guardian decisions travel as `full` or `interim`
+  bundles (§10.1); community gates on interventions are Electum gates.
 
 ### 14. Scenario: member vote with a founding council's veto {#scenario}
 
@@ -795,7 +922,8 @@ adopts the veto, the outcome is `vetoed` and the consumer applies nothing.
 
 1. A verdict is authoritative only through recomputation from artifacts. A
    mismatch between the presented and recomputed result invalidates the
-   certificate.
+   certificate. A `certified` bundle is a rebuttable presumption, admitted
+   only where a profile allows it (§10.1).
 2. `binding` implies a decision-bound, pinned, finite snapshot signed by its
    electorate authority.
 3. An open electorate implies `advisory`, no gates, no weights, no delegation,
@@ -832,6 +960,14 @@ adopts the veto, the outcome is `vetoed` and the consumer applies nothing.
     decisions; it never widens an electorate.
 18. Binding profiles evaluate only `signed-fact` eligibility criteria.
 19. `dia-*` ballots are always attributable.
+20. A decision's validity never depends on the channel or place that
+    delivered it; a verified bundle is accepted from any channel.
+21. Signer authority is judged as of closure; a key revocation reaches back
+    only as far as its consumer profile confirms, and only where the outcome
+    depends on the revoked ballots.
+22. Effects run from a bundle's witnessed times, never from receipt; a bundle
+    without a disclosure receipt inside its profile's deadline is void.
+23. Validity of decisions on one target base never depends on arrival order.
 
 ## Trade-offs
 
@@ -849,6 +985,10 @@ in "Context and Problem Statement" and the design review of 2026-11-27/28.
 | D5 | Delegation inside the electorate, non-transitive, with a prior proxy passport | no delegation; transitive chains; non-transitive | bounded concentration and clear accountability; no delegation chains |
 | D6 | Reputation gates admitted in general member votes, not only in domain profiles | domain profiles only; general votes too | questions reserved for qualified members become possible; a visible voting class (Art. VII.4 "not class status"), mitigated by rationale, published exclusion ratio, earned-score gates and circuit-break voiding |
 | D7 | Normative weight and eligibility limits accepted rather than reopened | configurable IAL multiplier and Creator-Credit eligibility; normative limits | no IAL multiplier beyond the fixed bonus (at most 1%); no eligibility or weight from economic balances |
+| D8 | Threshold shorthand compiled into `method` and `quorum`; fractions only as strings, `"1/2"` and `"50%"`, never `"0.5"` (2026-11-29) | replace the general fields; numeric fractions | one vocabulary for consumers and charters; equivalence vectors to maintain |
+| D9 | Location-independent results through self-sufficient bundles in `full` and `certified` forms (2026-11-29) | fetch from the instance; full form only | deletion cannot deny a result; large electorates keep a recomputation path |
+| D10 | Exclusive targets by compare-and-swap with deterministic tie-break on the specification digest; disclosure receipts from a log or outside witnesses; revocation reach-back only as confirmed and only for dependent outcomes (2026-11-29) | first received wins; no deadline; revocation voids everything | consumers converge; ambush certificates and backdating fail |
+| D11 | `interim` bundles and early certainty, proposed for P107 brakes (2026-11-29) | wait for every closure | brakes act within minutes; restricted to attributable, revote-free decisions |
 
 Notes on D3:
 
@@ -905,6 +1045,11 @@ Notes on D3:
 | Reputation gate hardens into a class | Members excluded from their community's decisions | Mandatory rationale; published exclusion ratio; earned score only; health review; circuit-break voiding |
 | Weight function gamed or opaque | Hidden oligarchy | Frozen concave table with cap; exact arithmetic; attributable weighted ballots with COI declaration |
 | Circuit break during a vote | Leverage without legitimacy | Breaker state at opening and closure; equal weights or `void` |
+| Official publication point deleted | Result denied | Self-sufficient bundles; any channel; fact log with provenance |
+| Certificate held back and revealed later | Retroactive effect | Disclosure deadline with witness receipt; effects from the bundle's times |
+| Bundles arrive in different orders | Consumers diverge | Compare-and-swap on the target base; closing time; bundle digest |
+| Stolen key used after revocation, backdated | Forged decision | Witnessed times; revocation with `compromised-since` |
+| Certifiers collude in a `certified` bundle | False tally applied | Profile must admit the form; recomputation by anyone voids the effect |
 | Host-asserted criteria used for binding votes | Unverifiable electorate | Binding profiles accept only `signed-fact` criteria |
 
 ## Open Questions
@@ -968,3 +1113,6 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P103-013 | Eligibility criterion adapters | todo | P103-003; signed attestation and procedural-reputation evidence | `membership`, `ial-min`, `role` first; then `reputation-min`, `contribution-fact`, `activity-status`, `tenure-min`; `signed-fact` vs `host-asserted` enforcement; economic sources refused; `electorate/base-count`, reputation-gate rationale, exclusion ratio and circuit-break voiding |
 | P103-014 | Weight functions | deferred | P103-013 | `ial-fixed-bonus` from federation policy only; `reputation-domain` concave rational tables with cap; attributable secrecy only; COI declaration for reputation leverage; breaker equalization; refusal in `dia-*` profiles |
 | P103-015 | Non-transitive delegation | deferred | P103-006; P103-013 | Proxy passport and grant admission until `delegation-closes-at`, witnessed delegation closure, cap reversion in reverse admission order, override by any admitted direct ballot or commitment, base-weight-only transfer, reversion and S039 notices; refusal in `dia-*`, panel and council profiles |
+| P103-016 | Threshold shorthand | todo | P103-003 | §8.1 compiler from `voting/type` and `voting/quorum` to `method` and `quorum`; `min-yes`; refusal of `null`, `0`, `false` and decimal fractions; equivalence golden vectors |
+| P103-017 | Decision bundles and location-independent verification | todo | P103-004 | `electum-decision-bundle.v1` in `full` and `certified` forms; verification as of closure; witnessed times; disclosure deadline; `decision/target` compare-and-swap with deterministic tie-break; `compromised-since` handling; idempotent acceptance with provenance |
+| P103-018 | Interim bundles and early certainty | todo | P103-017 | `interim` form for `open-live` with `revote: forbidden`; early closure when the outcome cannot change; witnessed; vectors for P107 brakes and lifts |

@@ -461,6 +461,15 @@ versions. Extend existing ceremony tooling and read projection rather than addin
 a brand service, second store or alternate unsigned root loader. Do not silently
 ignore unknown fields or rewrite historical packs to make them pass.
 
+**Revision of 2026-11-29 ([P105](105-swarm-genesis-founding-ceremony.md) D9).**
+No production federation exists, so the version change above lands as an
+in-place revision of `federation-root.v1` that freezes with the first
+production pack. It carries the P105, P106 and P107 fields, hyphen-case names
+and composite signature suites (P104 §7). Earlier development packs stay in
+history unchanged and are no longer admitted; the bundled fixture is replaced
+under a new pinned digest. After the freeze, any change needs a new version
+with the compatibility path described above.
+
 ### 4. Distribution Defaults (`orbiplex-main`)
 
 **Current state, verified in code.** Today all four surfaces default to empty

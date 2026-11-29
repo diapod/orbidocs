@@ -1,6 +1,7 @@
 # Proposal 106: Federation Software Sovereignty
 
-Status: **Proposed (Draft)**. Date: **2026-11-28**.
+Status: **Proposed (Draft)**. Date: **2026-11-28**. Revised: **2026-11-29**
+(open questions resolved; Guardian release actions from P107).
 
 Based on:
 
@@ -24,7 +25,8 @@ Based on:
   [P104](104-post-quantum-cryptographic-migration.md),
   [P105](105-swarm-genesis-founding-ceremony.md),
   [P025](025-seed-directory-as-capability-catalog.md),
-  [P079](079-cross-federation-alliance.md)
+  [P079](079-cross-federation-alliance.md),
+  [P107](107-guardian-powers.md)
 - Node `TRADEMARKS.md`, `LICENSING.md` (AGPL-3.0-only by default) and
   `docs/release/README.md` (upstream release readiness).
 - [The Update Framework specification](https://theupdateframework.github.io/specification/latest/)
@@ -53,9 +55,12 @@ forks; the federation's distribution is the easy path, not a requirement.
 
 Updates use The Update Framework's threshold roles. An update activates only
 after three checks pass: independent rebuilders reproduce it, it appears in a
-witnessed transparency log, and a time lock expires. The federation root pack
-carries only authority, as three new custody purposes. It carries no
-locations, so an ordinary release never touches the root.
+witnessed transparency log, and a time lock expires. Rollout runs by cohorts
+that each node computes locally, and only a signed act halts it. Guardians
+may brake a release (P107), and the updater checks for such brakes just
+before installing. The federation root pack carries only authority, as
+custody purposes. It carries no locations, so an ordinary release never
+touches the root.
 
 Apart from the brand permission, which Node `TRADEMARKS.md` version 1.1
 records, everything here is planned; nothing is implemented.
@@ -168,26 +173,37 @@ The federation runs a repository in the GNU/Linux distribution sense:
   logo files under the brand-asset license. It lapses for any build that
   breaks a condition.
 - **Scope.** Node daemon, Node UI, Node Desktop and bundled middleware.
-  Inquirium model packages keep their own release path (Open Question 5).
+  Inquirium model packages use the same repository under a separate `models`
+  role (§4, D17).
+- **Sharing (D16).** Allied federations (P079) may share a transparency log,
+  rebuilders and mirrors, enabled as an `alliance-policy.v1` scope with
+  matching halves. Each keeps its own TUF root, bound to its own
+  `software-release` rule, and its own `targets`. A diversity constraint may
+  require at least one rebuilder outside the shared pool.
 
 Repository locations (mirrors) are mutable. They live in TUF metadata and in
 the P105 document index, never in the root pack.
 
-### 3. Authority: three custody purposes {#authority}
+### 3. Authority: custody purposes {#authority}
 
-The next root version adds three custody purposes, following the P076 §6
-rule that a new class of org act gets its own purpose through a schema
-revision:
+The revised root v1 (P105 D9) adds three custody purposes, and a fourth when
+`rebuilders-custody?` is set, following the P076 §6 rule that a new class of
+org act gets its own purpose through a schema revision:
 
 | Purpose | Signs | Typical rule | Holders |
 | :--- | :--- | :--- | :--- |
 | `software-release` | The repository's TUF root metadata | Threshold, at least a strict majority | Release maintainers |
 | `conformance-policy` | `federation-conformance-policy.v1` | Threshold, at least a strict majority | As the federation's charter decides |
-| `conformance-emergency` | Emergency policies with a sunset (§5.3) | Lower threshold | As the charter decides |
+| `conformance-emergency` | Emergency policies with a sunset (§5.3) | Lower threshold; schema minimum one key, recommended two | As the charter decides: the Guardians or another roster |
+| `rebuilders` (only with `rebuilders-custody?`) | The TUF `rebuilders` role | Threshold | Independent rebuilders (§4) |
 
 - **Who holds the keys.** Release maintainers are not Key Guardians. Their
   mandate differs (proposed constitutional `const:def.16`). Guardians assign
   the release custody rule as a custody act, but they do not sign releases.
+- **Guardian release actions.** A federation may grant its Guardians
+  `release/freeze`, `release/veto` and a two-stage `release/revoke` (P107
+  §3). These stop or roll back what maintainers offer; they never make a
+  release installable.
 - **Root changes.** Rotating release keys changes the root pack, under the P105
   continuity rule. An ordinary release never does.
 - **Binding the two chains.** A client refuses a TUF root whose root-role keys
@@ -205,6 +221,13 @@ The repository follows The Update Framework's model rather than inventing one:
 | `rebuilders` (delegated) | Independent rebuilders | `k` of `n` | Per attestation |
 | `snapshot`, `timestamp` | Repository operator, online keys | 1 | Short (freeze protection) |
 
+**Signature suites (D19).** The `root` role uses `mldsa87+slhdsa-sha2-256s@v1`,
+the minimum for the `software-release` rule (P104). `targets`, `rebuilders`,
+`snapshot`, `timestamp` and log checkpoints use `mldsa87+ed448@v1`, because
+they sign often and every update check fetches them. **Speculation.** Common
+TUF clients do not yet support these suites; the updater may need its own
+verifier for them.
+
 **An artifact may be installed only when all of these hold:**
 
 1. TUF verification passes: signatures, thresholds, expiry and rollback
@@ -218,6 +241,43 @@ The repository follows The Update Framework's model rather than inventing one:
 4. The release's `not_before` time has passed. The default delay is 72 hours
    on `stable` and 24 hours on `security`. Shortening it requires the
    `conformance-emergency` threshold in addition to `targets`.
+5. No active Guardian intervention freezes, vetoes or revokes the artifact or
+   its channel. The updater queries interventions from the channels available
+   to it immediately before installing (D20, P107 §13). An offline bundle
+   carries the decision bundles known at its export, and the updater shows
+   their age before installing.
+
+**Rebuilders (D14).** The root flag `rebuilders-custody?` selects how
+rebuilders are appointed:
+
+- `false` (default): release maintainers delegate the `rebuilders` role from
+  `targets`;
+- `true`: the `rebuilders` custody purpose names them, and a client refuses a
+  `rebuilders` role whose keys and threshold differ from that rule, as it
+  does for the TUF root. Guardians assign the rule as a custody act, so
+  rotating rebuilders changes the root pack.
+
+In both modes each rebuilder publishes a signed `rebuilder-declaration.v1`:
+operator, jurisdiction, hosting, origin of the toolchain and ties to release
+maintainers. The role sets diversity constraints, for example at least two
+hostings and two toolchain origins among the `k` attestations. Declarations
+cannot be verified technically, but they are signed and public, so a false
+one is grounds for removal.
+
+**Model packages (D17).** Inquirium model packages use the same repository
+and TUF root under a delegated `models` role with their own install
+conditions:
+
+- instead of a rebuild from source, a provenance attestation names the
+  publisher's weights digest and licence;
+- rebuilders reproduce the conversion (quantization, packaging) from the
+  source weights digest;
+- log inclusion and the time lock apply as for software;
+- a separate channel serves them, without automatic installation by default.
+
+`release/freeze` and `release/revoke` cover models too. **Assumption.**
+Conversions reproduce bit for bit in each admitted format (GGUF, MLX); each
+format needs evidence before admission.
 
 **Upstream artifacts (D12).** Upstream publishes its own TUF repository:
 reproducible, threshold-signed releases with its own transparency log. A
@@ -234,6 +294,24 @@ then the full TUF repository (P106-009).
 
 - Versions are monotonic. The member may pin a version, roll back to the
   previous one, or switch channels.
+- **Staged rollout (D13).** Automatic updates roll out by cohort without
+  telemetry:
+  - each node draws a random cohort value locally and never sends it;
+  - signed `targets` metadata carries the schedule, for example "cohorts up
+    to 10% from T, up to 50% from T+24h, all from T+72h", and each node
+    decides locally whether it is due;
+  - after installing, a local health check runs, and a failed check rolls the
+    node back by itself;
+  - an operator may send an error report consciously, per incident; reports
+    inform maintainers and Guardians but never halt anything automatically;
+  - a halt or rollback is always a signed act: maintainers withdraw the
+    target, or Guardians use `release/freeze` or `release/revoke`;
+  - `security` uses a compressed schedule, since its time lock already
+    delays.
+
+  **Inference.** Every node fetches the same metadata, so only the moment of
+  an artifact fetch hints at an early cohort. An automatic halt on reports
+  would let anyone who forges reports stop a security fix.
 - Fetching sends no identifiers: content-addressed requests over any mirror.
   Offline bundles can be imported by hand (Art. III.2).
 - The updater installs only repository artifacts. No federation message can
@@ -328,12 +406,36 @@ enforcement; floors handle the behaviour that matters.
 | `high` | 7 days | Surfaces where the weakness harms others |
 | `critical` | None, emergency procedure only | Surfaces where the weakness harms others |
 
-**Emergency.** A `critical` floor is signed under `conformance-emergency`. It
-may only add restrictions, and it carries an `expires_at` no later than 14
-days after issue. It lapses unless the regular `conformance-policy` threshold
-ratifies it, typically after a P103 vote with a `ratify` gate where the
-charter requires one. Restrictive emergency acts are therefore always
-time-bound.
+**Grace (D18).** The values above are schema minima; a federation may
+lengthen them, never shorten them. A floor also never takes effect before the
+release that fixes the weakness has passed its time lock and the whole
+rollout schedule on the affected channel:
+`effective_at >= announced_at + max(minimum grace, time lock + rollout)`.
+Otherwise members with automatic updates would fall below the floor through
+no fault of their own. Members who update by hand may lose surfaces after the
+grace period; the restriction is reversible, limited to surfaces where the
+weakness harms others, and lifts on update.
+
+**Emergency (D15).** A `critical` floor is a provisional act under the
+primitive shared with Guardian brakes (P107 §6):
+
+- it may only add restrictions;
+- it is signed under `conformance-emergency`;
+- its lifetime is set by the charter, 14 days if the charter names none, and
+  never exceeds the root's `provisional/max-lifetime`, which the federation
+  configures (default 14 days);
+- its lifetime is at least the duration of the ratification procedure, so it
+  cannot lapse before ratification can close;
+- it lapses unless the regular `conformance-policy` threshold ratifies it,
+  typically after a P103 vote with a `ratify` gate where the charter requires
+  one;
+- after it lapses, its signers wait out a cooldown before re-issuing it on
+  the same target; after a lift by the regular threshold, the cooldown binds
+  every holder.
+
+Restrictive emergency acts are therefore always time-bound. A Guardian
+`protocol/suspend` (P107 §3) produces the same kind of floor under the same
+limits.
 
 **Never restricted:**
 
@@ -377,14 +479,15 @@ hardware vendors.
 
 | Component | Relationship |
 | :--- | :--- |
-| P076 / S041 | Root schema revision for the `software-release`, `conformance-policy` and `conformance-emergency` purposes; endorsed services enforce |
+| P076 / S041 | Revision of root v1 for the `software-release`, `conformance-policy`, `conformance-emergency` and optional `rebuilders` purposes and `rebuilders-custody?`; endorsed services enforce |
 | P105 | Purpose changes follow the continuity rule; the document index lists repository mirrors and advisories; cold profiles update offline |
 | P051 | Surfaces, sluices and adjudication; restoration on conformance |
 | P085 | Compatibility is negotiated, not imposed on local operation |
 | P103 | Ratifies emergency floors and adopts ordinary policy changes where a vote is required |
-| P104 | `alg-allowed` floors carry its deprecation deadlines; release metadata may adopt composite signatures |
+| P104 | `alg-allowed` floors carry its deprecation deadlines; suites per TUF role (D19) |
 | P102 | Product names of modified federation builds |
-| P079 | Allied federations may share a repository or rebuilders (Open Question 4) |
+| P079 | Allied federations share infrastructure, never authority: a transparency log, rebuilders and mirrors as an alliance scope (D16) |
+| P107 | Guardian `release/*` actions; `protocol/suspend` floors; the provisional primitive; interventions queried before installation |
 | Upstream release readiness | Upstream designates official releases; the federation adopts them into channels |
 
 ### 8. Scenario: a weakness in an older contract version {#scenario}
@@ -419,9 +522,11 @@ floor effective immediately. That floor lapses after 14 days unless ratified.
    operation, export or exit.
 5. Every restriction cites a policy version and rule id and has an appeal
    path; restoring conformance restores surfaces without reapplication.
-6. Restrictive emergency floors expire within 14 days unless ratified.
+6. Restrictive emergency floors are provisional acts: they expire within the
+   root's `provisional/max-lifetime` (default 14 days) unless ratified.
 7. No artifact installs without TUF verification, `k` rebuilder attestations,
-   witnessed log inclusion and an expired time lock.
+   witnessed log inclusion, an expired time lock and a check for active
+   Guardian interventions.
 8. A TUF root is accepted only when it matches the active root pack's
    `software-release` rule.
 9. Update fetching carries no member identifiers, and offline import is always
@@ -437,6 +542,10 @@ floor effective immediately. That floor lapses after 14 days unless ratified.
 14. Clients never declare their build to peers.
 15. An upstream signature alone never installs anything; every artifact,
     adopted or built, passes the federation's own TUF root.
+16. A rollout halts or rolls back only by a signed act, never automatically
+    on reports.
+17. A floor takes effect only after the fixing release has completed its time
+    lock and rollout schedule on the channel.
 
 ## Trade-offs
 
@@ -444,7 +553,8 @@ floor effective immediately. That floor lapses after 14 days unless ratified.
 
 Status: accepted for this draft. Date: 2026-11-28. Context: the problem
 statement above. D1–D4 and D10–D12 were decided by the project owner; D5–D9
-are proposed by this draft for review.
+are proposed by this draft for review. D13–D20 were decided by the project
+owner on 2026-11-29 and resolve the former open questions.
 
 | ID | Decision | Options considered | Consequences |
 |---|---|---|---|
@@ -460,6 +570,14 @@ are proposed by this draft for review.
 | D10 | Standing brand permission for federation builds, conditioned on attribution on welcome screens and in documentation | distinct name and icon per federation; case-by-case permission | no rebranding burden or fragmentation; provenance stays visible; conditions enforced by the trademark policy, not the protocol |
 | D11 | No client build declarations to peers | coarse declaration within the federation | no fingerprinting; advisories act only locally |
 | D12 | Upstream publishes its own TUF repository; federations adopt unmodified upstream artifacts by digest under their own TUF root | every federation rebuilds everything; federations trust upstream signatures directly | small federations need no build farm; shared rebuilders and an extra log witness; the project carries threshold keys, a log and rebuilders; upstream stays a source, not an authority |
+| D13 | Staged rollout by locally computed cohorts, local health checks and rollback, conscious reports; halts only by signed acts | no cohorts; automatic halt on aggregated reports | no telemetry; forged reports cannot stop a security fix; detection relies on people |
+| D14 | Rebuilders appointed by maintainers or by a custody purpose, chosen by the root flag `rebuilders-custody?`; signed declarations and diversity constraints in both modes | maintainers only; open set | separation of duties where a federation wants it; rotation then changes the root |
+| D15 | Emergency floors use the provisional primitive of P107, with root-configurable caps and defaults; lifetime covers ratification | separate rules; shorter sunset and majority threshold | one primitive for brakes and floors; no gap between expiry and ratification |
+| D16 | Allied federations share infrastructure, never authority | no sharing; shared TUF root | cheaper logs and rebuilders; correlated failure bounded by per-federation `k` and diversity |
+| D17 | Model packages under a delegated `models` role with provenance and conversion attestations | same rules as software; separate release path | one trust chain with log and Guardian brakes; training stays outside reproducibility |
+| D18 | Grace values are schema minima; a floor waits for the fixing release's time lock and rollout | fixed values; shorter values | members with automatic updates never fall below a floor through no fault of their own |
+| D19 | Strong suite for the TUF `root` role, user suite for the online roles and log | strong everywhere; Ed25519 for log witnesses | small online signatures; post-quantum coverage of every role |
+| D20 | The updater queries Guardian interventions from every channel before installing | rely on repository metadata | a captured repository cannot withhold a brake |
 
 ### Further trade-offs
 
@@ -483,9 +601,13 @@ are proposed by this draft for review.
 | :--- | :--- | :--- |
 | Release keys stolen | Malicious update signed | Threshold `targets`; rebuilder quorum; witnessed log; time lock; TUF root bound to the root pack |
 | Upstream compromised | Malicious code at the source | Upstream threshold signatures and log; federation adoption gate under its own TUF root; review of the patch series; reproducibility against named commits |
-| Rebuilders collude | False reproduction claims | `k` of `n` independent rebuilders with declared independence; anyone can rebuild and contest |
+| Rebuilders collude | False reproduction claims | `k` of `n` independent rebuilders with signed declarations and diversity constraints; custody appointment where set; anyone can rebuild and contest |
 | Repository withholds updates | Members stay on vulnerable versions | TUF timestamp expiry surfaces staleness; mirrors; offline bundles |
-| Bad update bricks nodes | Mass outage | `testing` before `stable`; staged rollout (Open Question 1); one-step rollback |
+| Bad update bricks nodes | Mass outage | `testing` before `stable`; staged rollout with local health checks and rollback (D13); one-step rollback |
+| Forged error reports | Security fix stalled | Reports never halt anything; halts are signed acts (D13) |
+| Captured repository withholds a Guardian brake | Malicious release installs | Interventions travel outside the repository; pre-installation query (D20) |
+| Shared rebuilder compromised | Several federations attest a bad artifact | Per-federation `k`; diversity constraint with a non-shared rebuilder (D16) |
+| Model conversion not reproducible | Model package cannot be attested | Package refused until the format has reproducibility evidence (D17) |
 | Floor raised to exclude dissenters | Governance capture by policy | Closed observation kinds; charter procedure and P103; sunsets on emergencies; trace and appeal |
 | Floor too aggressive | Members cut off without real risk | Severity-based grace; surfaces limited to harm to others; automatic restoration |
 | Forks disadvantaged | De facto mandated binary | Membership tests only floors; distribution not privileged |
@@ -496,18 +618,17 @@ are proposed by this draft for review.
 
 ## Open Questions
 
-1. **Staged rollout.** Should automatic updates roll out by cohort, with
-   automatic halt on error reports? Error reports must not become
-   telemetry (Art. III.7).
-2. **Rebuilders.** How are rebuilders chosen, and how is their independence
-   declared and checked?
-3. **Emergency limits.** Is 14 days the right sunset, and which threshold
-   suits `conformance-emergency`?
-4. **Shared repositories.** May allied federations (P079) share a repository,
-   rebuilders or a transparency log?
-5. **Model packages.** Should Inquirium model packages join the federation
-   repository or keep their own release path?
-6. **Grace values.** Are 30 and 7 days the right minimum grace periods?
+Resolved on 2026-11-29 (former numbering): 1 by D13, 2 by D14, 3 by D15, 4 by
+D16, 5 by D17, 6 by D18.
+
+1. **Rollout defaults.** Which cohort schedules suit `stable` and `security`,
+   and how long should a local health check observe a new version?
+2. **Conversion reproducibility.** Which model formats reproduce bit for bit
+   from the source weights, and with which toolchains?
+3. **TUF clients.** Can an existing TUF client verify the composite suites,
+   or does the updater need its own verifier?
+4. **Contesting declarations.** What procedure removes a rebuilder whose
+   declaration proves false, and who decides it?
 
 ## Next Actions
 
@@ -515,8 +636,8 @@ are proposed by this draft for review.
    and the surface mapping, with golden vectors.
 2. Freeze the repository contract: TUF role layout, rebuild attestation,
    transparency log inclusion, time lock, and the binding to the root pack.
-3. Contribute the three custody purposes to the next root version, together
-   with P105's fields.
+3. Contribute the custody purposes and `rebuilders-custody?` to the revised
+   root v1, together with the P105 and P107 fields.
 4. Build the updater with offline import and identifier-free fetching; build
    enforcement in peers and official services.
 5. Write the federation release-maintainer HOWTO, covering patch series,
@@ -532,12 +653,16 @@ completion.
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
 | P106-001 | Freeze `federation-conformance-policy.v1` | todo | P051 surfaces | Schema, signing domain, closed observation kinds, severity grace table, emergency sunset and ratification, never-restricted surfaces, refusal codes citing policy version and rule id; golden vectors |
-| P106-002 | Custody purposes in the next root version | todo | P076-BRAND-001; P105-005 | `software-release`, `conformance-policy` and `conformance-emergency` in the bumped schema; loader validation; continuity under P105 |
+| P106-002 | Custody purposes in the revised v1 | todo | P076-BRAND-001; P105-005 | `software-release`, `conformance-policy`, `conformance-emergency`, optional `rebuilders` and the flag `rebuilders-custody?`; loader validation; continuity under P105 |
 | P106-003 | Repository contract | todo | P106-002 | TUF role layout and expiries; `federation-rebuild-attestation.v1`; transparency log inclusion and witness cosignatures; `not_before` time lock; TUF root bound to the root pack rule; channel and version scheme |
-| P106-004 | Updater | todo | P106-003 | Verification of all four install conditions; pinning, rollback, channel switch; identifier-free mirror fetching; offline bundle import; opt-out at installation and later; manual mode for cold profiles |
+| P106-004 | Updater | todo | P106-003; P107-005 | Verification of all five install conditions, including the pre-installation intervention query; pinning, rollback, channel switch; identifier-free mirror fetching; offline bundle import; opt-out at installation and later; manual mode for cold profiles |
 | P106-005 | Conformance evaluation in peers | todo | P106-001 | Per-surface evaluation of the active policy; official services enforce; restriction notices with rule, deadline and appeal path; automatic restoration |
 | P106-006 | Release-maintainer tooling and HOWTO | todo | P106-003 | Patch series publication, reproducible build environment, source publication per artifact, attribution checks under the standing brand permission |
-| P106-007 | Rebuilder role | deferred | P106-003; Open Question 2 | Rebuilder enrolment, independence declaration, attestation tooling, public contest path |
-| P106-008 | Staged rollout | deferred | P106-004; Open Question 1 | Cohorts and halting without telemetry |
+| P106-007 | Rebuilder role | todo | P106-003; D14 | Appointment by maintainers or by custody per `rebuilders-custody?`; `rebuilder-declaration.v1`; diversity constraints; attestation tooling; public contest path |
+| P106-008 | Staged rollout | todo | P106-004; D13 | Local cohort value, schedule in `targets`, local health check and rollback, conscious error reports, halts only by signed acts |
 | P106-009 | Upstream TUF repository | todo | P106-003; D12 | Stage 1: upstream reproducible, threshold-signed releases with a transparency log; stage 2: full TUF repository; federation adoption by digest without rebuilding unmodified releases; owner: Orbiplex project |
+| P106-011 | Emergency floors as provisional acts | todo | P106-001; P107-003 | Shared primitive with P107: root-configurable caps, lifetime covering ratification, cooldowns, target-wide cooldown after a lift |
+| P106-012 | Model packages role | todo | P106-003 | Delegated `models` role; provenance and conversion attestations; per-format reproducibility evidence; separate channel without automatic installation |
+| P106-013 | Shared infrastructure scope | todo | P106-003; P079 | `alliance-policy.v1` scope for a shared log, rebuilders and mirrors; per-federation TUF roots and `k`; diversity constraint |
+| P106-014 | Suites per TUF role | todo | P104-012 | Strong suite for `root`, user suite for online roles and log checkpoints; verifier choice per Open Question 3 |
 | P106-010 | Record the standing brand permission | done | — | Node `TRADEMARKS.md` version 1.1 (2026-11-28) records the federation-build permission with its two attribution conditions, the logo files and the lapse rule; package-notice pin and desktop projection updated; owner: rights holder |

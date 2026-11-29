@@ -21,12 +21,12 @@ Generated coverage snapshot for the current `doc/` structure.
 | `10-challenges` (Challenges) | `10` | `2` |
 | `20-memos` (Memos) | `46` | `11` |
 | `30-stories` (Stories) | `19` | `1` |
-| `40-proposals` (Proposals) | `129` | `107` |
+| `40-proposals` (Proposals) | `130` | `108` |
 | `50-requirements` (Requirements) | `17` | `15` |
 | `60-solutions` (Solutions) | `68` | `48` |
 
-- Total project markdown files: `299`
-- Proposals referencing source material: `107` / `129`
+- Total project markdown files: `300`
+- Proposals referencing source material: `108` / `130`
 - Requirements referencing source material: `15` / `17`
 
 ## Schema Workflow
