@@ -1,0 +1,97 @@
+{
+  "schema": "genesis-ascii-jcs.v1",
+  "purpose": "P105 signing-byte fixtures for synthetic enrollment and pack projections",
+  "cases": [
+    {
+      "name": "enrollment-excludes-only-top-proof",
+      "family": "guardian-enrollment",
+      "raw": "{\"signatures\":[{\"placeholder\":true}],\"extensions\":{\"demo\":{\"signatures\":[\"nested\"],\"proof\":\"kept\"}},\"display-name\":\"DEL=\\u007f\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991,\"zero\":-0,\"number-like\":\"a 1E2 \\\"3.4\\\"\",\"proof\":{\"placeholder\":true}}",
+      "expected-hex": "7b22646973706c61792d6e616d65223a2244454c3d7f222c22657874656e73696f6e73223a7b2264656d6f223a7b2270726f6f66223a226b657074222c227369676e617475726573223a5b226e6573746564225d7d7d2c226d6178696d756d223a393030373139393235343734303939312c226d696e696d756d223a2d393030373139393235343734303939312c226e756d6265722d6c696b65223a226120314532205c22332e345c22222c227369676e617475726573223a5b7b22706c616365686f6c646572223a747275657d5d2c227a65726f223a307d"
+    },
+    {
+      "name": "root-excludes-only-top-signatures",
+      "family": "root-authorization",
+      "raw": "{\"signatures\":[{\"placeholder\":true}],\"extensions\":{\"demo\":{\"signatures\":[\"nested\"],\"proof\":\"kept\"}},\"display-name\":\"DEL=\\u007f\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991,\"zero\":-0,\"number-like\":\"a 1E2 \\\"3.4\\\"\",\"proof\":{\"placeholder\":true}}",
+      "expected-hex": "7b22646973706c61792d6e616d65223a2244454c3d7f222c22657874656e73696f6e73223a7b2264656d6f223a7b2270726f6f66223a226b657074222c227369676e617475726573223a5b226e6573746564225d7d7d2c226d6178696d756d223a393030373139393235343734303939312c226d696e696d756d223a2d393030373139393235343734303939312c226e756d6265722d6c696b65223a226120314532205c22332e345c22222c2270726f6f66223a7b22706c616365686f6c646572223a747275657d2c227a65726f223a307d"
+    },
+    {
+      "name": "c1-uses-the-same-message-as-root",
+      "family": "guardian-custody-consent",
+      "raw": "{\"signatures\":[{\"placeholder\":true}],\"extensions\":{\"demo\":{\"signatures\":[\"nested\"],\"proof\":\"kept\"}},\"display-name\":\"DEL=\\u007f\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991,\"zero\":-0,\"number-like\":\"a 1E2 \\\"3.4\\\"\",\"proof\":{\"placeholder\":true}}",
+      "expected-hex": "7b22646973706c61792d6e616d65223a2244454c3d7f222c22657874656e73696f6e73223a7b2264656d6f223a7b2270726f6f66223a226b657074222c227369676e617475726573223a5b226e6573746564225d7d7d2c226d6178696d756d223a393030373139393235343734303939312c226d696e696d756d223a2d393030373139393235343734303939312c226e756d6265722d6c696b65223a226120314532205c22332e345c22222c2270726f6f66223a7b22706c616365686f6c646572223a747275657d2c227a65726f223a307d"
+    },
+    {
+      "name": "duplicate-decoded-member",
+      "family": "guardian-enrollment",
+      "raw": "{\"proof\":0,\"\\u0070roof\":1}",
+      "error": "duplicate-key"
+    },
+    {
+      "name": "nested-duplicate",
+      "family": "root-authorization",
+      "raw": "{\"extensions\":{\"k\":1,\"k\":2}}",
+      "error": "duplicate-key"
+    },
+    {
+      "name": "float-with-integral-value",
+      "family": "guardian-enrollment",
+      "raw": "{\"n\":1.0}",
+      "error": "float"
+    },
+    {
+      "name": "negative-zero-exponent",
+      "family": "root-authorization",
+      "raw": "{\"n\":-0e0}",
+      "error": "float"
+    },
+    {
+      "name": "exponent-with-integral-value",
+      "family": "guardian-enrollment",
+      "raw": "{\"n\":3E0}",
+      "error": "float"
+    },
+    {
+      "name": "float-in-excluded-field",
+      "family": "guardian-enrollment",
+      "raw": "{\"proof\":{\"n\":0.5}}",
+      "error": "float"
+    },
+    {
+      "name": "integer-one-above-limit",
+      "family": "root-authorization",
+      "raw": "{\"n\":9007199254740992}",
+      "error": "range"
+    },
+    {
+      "name": "integer-one-below-limit",
+      "family": "guardian-custody-consent",
+      "raw": "{\"n\":-9007199254740992}",
+      "error": "range"
+    },
+    {
+      "name": "out-of-u64-range",
+      "family": "root-authorization",
+      "raw": "{\"n\":18446744073709551616}",
+      "error": "range"
+    },
+    {
+      "name": "non-ascii-key",
+      "family": "guardian-enrollment",
+      "raw": "{\"\\u00e9\":1}",
+      "error": "non-ascii"
+    },
+    {
+      "name": "non-ascii-display-name",
+      "family": "guardian-enrollment",
+      "raw": "{\"display-name\":\"Zo\\u00eb\"}",
+      "error": "non-ascii"
+    },
+    {
+      "name": "top-level-list",
+      "family": "root-authorization",
+      "raw": "[1,2]",
+      "error": "object"
+    }
+  ],
+  "license": "AGPL-3.0-only"
+}
