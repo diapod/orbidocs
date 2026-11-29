@@ -116,10 +116,22 @@ the shape of a signal schema name. Selecting a version belongs to the
 adopted profile and the version table. An envelope authenticates its
 declared inner schema and checks the pair against the exchange table.
 
-The closed private original moves to v2 for the descriptor binding,
-join policy and per-holder grants. Registration and retained private
-consent decode the versioned nested original. The release proof package
-moves to v2 for the profile v5 branch. Preserve the manifest v1 if it
+The closed private original moves to
+[`whisper-embargo-original.v2`](../../../schemas/whisper-embargo-original.v2.schema.json).
+Its `grouping` binds the vocabulary term, canonical descriptor and exact
+rule digest. A holder under its own epoch pin resolves the term's topic
+key and uses the term id as the canonical class to derive the context
+with the similarity key. The class maps one-to-one to the routing key.
+The holder checks the original's profile, epoch and context against
+its selected facts. The hiding commitment covers these fields and
+the private `join/policy` and `holder/grants`. A grant names the holder's
+admitted signing key and its explicit roles. Holder keys and role sets
+are unique and canonical. Custody authority and either grant role are
+independent. Audience manifest v1 carries only the hiding commitment and
+its existing fields. Registration and retained private consent decode
+the versioned nested original under the selected profile and pin. The
+release proof package moves to v2 for the profile v5 branch. Preserve
+the manifest v1 if it
 validates the new exact auxiliary use and binds the new original through
 its existing hiding commitment. Trace each changed root through schema
 references, closed constants and runtime gates before switching writes.

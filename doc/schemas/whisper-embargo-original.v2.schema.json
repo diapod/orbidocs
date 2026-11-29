@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-embargo-original:v2",
+  "title": "whisper-embargo-original.v2",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-maximum-canonical-bytes": 16384,
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Private original consent binding a grouping descriptor, immutable rule definition, and per-holder authorization.",
+  "required": [
+    "schema",
+    "profile/digest",
+    "certificate/digest",
+    "context/digest",
+    "epoch",
+    "nym/id",
+    "case/continuity-key-digest",
+    "case/status-authority",
+    "case/not-after",
+    "original/nonce",
+    "payload/commitment",
+    "condition",
+    "audiences",
+    "executors",
+    "custody",
+    "grouping",
+    "join/policy",
+    "holder/grants"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-embargo-original.v2"
+    },
+    "profile/digest": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/profile~1digest"
+    },
+    "certificate/digest": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/certificate~1digest"
+    },
+    "context/digest": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/context~1digest"
+    },
+    "epoch": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/epoch"
+    },
+    "nym/id": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/nym~1id"
+    },
+    "case/continuity-key-digest": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/case~1continuity-key-digest"
+    },
+    "case/status-authority": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/case~1status-authority"
+    },
+    "case/not-after": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/case~1not-after"
+    },
+    "original/nonce": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/original~1nonce"
+    },
+    "payload/commitment": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/payload~1commitment"
+    },
+    "condition": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/condition"
+    },
+    "audiences": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/audiences"
+    },
+    "executors": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/executors"
+    },
+    "custody": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/custody"
+    },
+    "grouping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic/term",
+        "descriptor",
+        "rule/digest"
+      ],
+      "properties": {
+        "topic/term": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "descriptor": {
+          "$ref": "whisper-correlation-descriptor.v1.schema.json"
+        },
+        "rule/digest": {
+          "$ref": "whisper-embargo-original.v1.schema.json#/properties/profile~1digest"
+        }
+      }
+    },
+    "join/policy": {
+      "enum": [
+        "keyed-only",
+        "keyed-and-confirmed-joins"
+      ]
+    },
+    "holder/grants": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "holder/key",
+          "roles"
+        ],
+        "properties": {
+          "holder/key": {
+            "$ref": "whisper-embargo-original.v1.schema.json#/properties/custody/properties/holder~1keys/items"
+          },
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "correlation",
+                "join-proposals"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ]
+}

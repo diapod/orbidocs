@@ -202,6 +202,7 @@ SCHEMA_WHITELIST = (
     "whisper-embargo-manifest.v1.schema.json",
     "room-release-audience.v1.schema.json",
     "whisper-embargo-original.v1.schema.json",
+    "whisper-embargo-original.v2.schema.json",
     "whisper-embargo-audience-manifest.v1.schema.json",
     "whisper-embargo-custody-transfer.v1.schema.json",
     "whisper-release-execution.v1.schema.json",
