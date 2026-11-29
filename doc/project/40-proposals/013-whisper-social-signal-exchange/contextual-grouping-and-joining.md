@@ -230,13 +230,33 @@ are unique and canonical. Custody authority and either grant role are
 independent. Audience manifest v1 carries only the hiding commitment and
 its existing fields. Registration and retained private consent decode
 the versioned nested original under the selected profile and pin. The
-release proof package moves to v2 for the profile v5 branch. Preserve
-the manifest v1 if it
-validates the new exact auxiliary use and binds the new original through
-its existing hiding commitment. Trace each changed root through schema
-references, closed constants and runtime gates before switching writes.
-The checked-copy and generated documentation targets follow the same
-schema change.
+manifest v1 can carry the new exact auxiliary use and binds the new
+original through its existing hiding commitment.
+
+### Release and custody carriers
+
+The v5 branch requires a closed release chain. The signed versions below
+are selected before preparation, including before the custody offer. A
+retained operation continues with the families and exact bytes it
+originally committed.
+
+| Boundary | New v5 branch | Version selection |
+| --- | --- | --- |
+| Proof | `whisper-release-proof-package.v2` | Bind profile v5, manifest v1, and a native witnessed detached receipt v2. |
+| Publication intent and content | `whisper-release-intent.v2`, `whisper-embargo-release.v2` | The intent names the exact content family. The content carries that intent and proof v2. Signing, readback and Agora admission check the same pairing. |
+| Transfer to a held custodian | `whisper-embargo-custody-transfer.v2` | Match proof v2 and the recipient's exact transfer family in the signed direct key offer. The held custodian uses the same proof verifier. |
+| Authority control | `whisper-case-adc-request.v2` when a command carries release intent v2 | Request and authority verification bind the same intent and the original approved audience. Authority settlement verifies the exact release and receipt. |
+| Local readback | A versioned workflow result for the changed control family | Expose the exact prepared control and typed refusal through a closed contract. |
+| Digest-only material | Manifest and audience manifest v1, execution and commit-statement v1 | Existing values bind digests or the hiding commitment. Exercise substitution and cross-version negatives before reusing each contract. |
+
+At the transport boundary, inventory the direct offer predicates, case
+command and returned control allowlists, AD protected families, and the
+Matrix and SQLite classifiers before enabling the new writers. A valid
+historical v1 package, offer or control still reaches its historical
+reader. Pairing a v5 proof with a v1 intent or an offer for a different
+transfer family is a structural or binding refusal. Synchronize canonical
+schemas, checked copies and generated documents after closing the
+inventory. Run one regression against the assembled migration.
 
 ## Acceptance ownership
 
