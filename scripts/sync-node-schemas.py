@@ -2518,6 +2518,8 @@ def mirror_pairs(node_root: Path) -> Iterator[tuple[Path, Path]]:
         (GOLDEN_WHITELIST, GOLDEN_DIR, contracts / "golden", None),
     ):
         yield from file_pairs(files, source, target, names)
+    did_method = ROOT / "doc/project/40-proposals/108-did-obx-method"
+    yield did_method / "vectors-v1.json", contracts / "golden/did-obx-v1-vectors.json"
     shared = SCHEMAS_DIR / "_shared"
     for source in sorted(shared.rglob("*.json")):
         yield source, contracts / "schemas/_shared" / source.relative_to(shared)
