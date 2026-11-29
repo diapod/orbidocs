@@ -52,6 +52,7 @@ Companion files in `108-did-obx-method/`:
 | [`vectors-v1.gen.py`](108-did-obx-method/vectors-v1.gen.py) | The generator that produced them |
 | [`did-obx-v1.jsonld`](108-did-obx-method/did-obx-v1.jsonld) | JSON-LD context (section 6.4) |
 | [`registry-entry.json`](108-did-obx-method/registry-entry.json) | Draft W3C DID Extensions entry (section 11) |
+| [`jsonld-check.mjs`](108-did-obx-method/jsonld-check.mjs) and [`jsonld-check.rb`](108-did-obx-method/jsonld-check.rb) | JSON-LD processor checks (section 6.4, P108-001) |
 
 ## Executive Summary
 
@@ -592,6 +593,41 @@ file as published, UTF-8 with a final newline, is
 - Implementations MUST use the embedded copy and MUST NOT fetch the context
   at run time.
 
+**Processor evidence (P108-001, 2026-11-29).** Two independent JSON-LD 1.1
+processors handled the V1 and V2 documents offline: jsonld.js 9.0.0 (in safe
+mode) and the Ruby `json-ld` gem 3.3.2. A document loader served only the
+two contexts. Both processors produced the same results:
+
+- **Expansion.** No term was dropped. The method type and `keyDescriptor`
+  expand to the IRIs above, `controller` and the four relationships expand
+  to the `https://w3id.org/security#` IRIs, and `keyDescriptor` is a JSON
+  literal equal to the descriptor.
+- **RDF.** Both processors produce the same eight N-Quads statements. The
+  descriptor becomes an `rdf:JSON` literal whose lexical form is the JCS
+  form of the descriptor.
+- **Protected terms.** Our identical redefinitions of `id`, `type` and
+  `controller` raise no error. Redefining `OrbiplexKeyDescriptor` or
+  `controller` in a later context, or `keyDescriptor` in a protected context
+  embedded in the method, raises `protected term redefinition`.
+- **Shadowing.** `keyDescriptor` is defined only in the type-scoped context,
+  as `publicKeyJwk` is in the DID context. A later top-level or unprotected
+  embedded definition is therefore legal but never reaches the method node,
+  where the protected definition applies.
+- **Compaction.** Compaction round-trips to the same expanded form. It
+  renders `verificationMethod` as a single object rather than a
+  one-element array, because the DID v1.1 context gives that term no `@set`
+  container. Nothing else differs. Consumers that compare documents use the
+  form of section 6.1, never a compacted one.
+
+**Fact (2026-11-29).** `https://www.w3.org/ns/did/v1.1` served no context:
+w3.org answered "300 Multiple Choices" and offered
+`/ns/did-vocab/v1.1rc1.jsonld`. That file and `context/v1.1rc1` in `w3c/did`
+are byte-identical (SHA-256
+`ea216ecc1cb02cd39b693dba2250141e270ba0bf95890be107dd9a9e8e43de85`), and
+the checks used it for the DID v1.1 URL. Implementations bundle the DID
+context as well as this one. The scripts `jsonld-check.mjs` and
+`jsonld-check.rb` reproduce the checks.
+
 #### 6.5 Example
 
 Vector V1 (section 10), with the public key abbreviated:
@@ -973,18 +1009,19 @@ Draft entry for `methods/obx.json` in
 
 1. Freeze the descriptor schema under P104-016. Then mark these vectors and
    the specification v1.0.
-2. Validate the JSON-LD context with two independent JSON-LD 1.1 processors
-   (P108-001).
-3. Decide Open Question 1 and publish the context and error anchors
+2. Decide Open Question 1 and publish the context and error anchors
    (P108-002).
-4. Reproduce the SLH-DSA, ML-KEM and S1 values in Rust and Python
+3. Reproduce the SLH-DSA, ML-KEM and S1 values in Rust and Python
    (P104-012, P104-017).
-5. Pin the snapshot commit and open the registry pull request (P104-021).
+4. Pin the snapshot commit and open the registry pull request (P104-021).
+5. Before the pull request, check whether `https://www.w3.org/ns/did/v1.1`
+   serves a final context. If its bytes differ from `v1.1rc1`, rerun the
+   P108-001 scripts.
 
 ## Implementation Tracker
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 | --- | --- | --- | --- | --- |
-| P108-001 | JSON-LD context validation | todo | — | Expand and compact the V1 and V2 documents with two independent JSON-LD 1.1 processors, using the embedded context and no network access. `keyDescriptor` expands to a JSON literal equal to the descriptor. Protected terms raise no error with the DID v1.1 context. Identity owner |
+| P108-001 | JSON-LD context validation | done (2026-11-29) | — | Expand and compact the V1 and V2 documents with two independent JSON-LD 1.1 processors, using the embedded context and no network access. `keyDescriptor` expands to a JSON literal equal to the descriptor. Protected terms raise no error with the DID v1.1 context. **Evidence:** jsonld.js 9.0.0 (35/35 checks) and Ruby `json-ld` 3.3.2 (40/40), with identical N-Quads, run against DID context `v1.1rc1`; findings and scripts in section 6.4. Rerun if the final DID v1.1 context differs. Identity owner |
 | P108-002 | Namespace and context publication | todo | Open Question 1 | Serve `did-obx-v1.jsonld` at the chosen URL as `application/ld+json`. The served bytes match the SHA-256 in section 6.4, and each error type of section 5.6 has a stable anchor. Documentation owner |
 | P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors with the descriptor contract. Reproduce the public bytes, descriptor CIDs and `NOT_A_SIGNING_KEY` results for V3 (1,216 bytes) and V4 (1,665 bytes in ML-KEM-first order). P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. It supplies the V4 encoding to P104-014 for native P-384 KEM qualification. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |
