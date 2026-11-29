@@ -136,7 +136,12 @@ and
 Each document is limited to 4096 canonical bytes and has its own signature
 domain. A response binds up to eight distinct public targets in record ID
 order. A proposal in a given reply stops authorizing a new preview by the
-earlier of its own deadline and the request deadline. Share the read framing, sealing, bounded replay and
+earlier of its own deadline and the request deadline.
+The two proposal families use
+[`whisper-private-exchange-header.v3`](../../../schemas/whisper-private-exchange-header.v3.schema.json).
+The request authenticates its scoped response key in this header. The
+reply carries no second key. The framing version binds the purpose
+independently of relayed or direct delivery authorization. Share the read framing, sealing, bounded replay and
 query accounting with the author-basis read. Each owner controls its
 own admission, signing domain and budget. The query consumes no case
 revision. Local statuses are `proposals`, `none`, `consent-absent`,

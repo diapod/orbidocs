@@ -167,6 +167,7 @@ SCHEMA_WHITELIST = (
     "whisper-case-status.v1.schema.json",
     "whisper-case-succession-presentation.v1.schema.json",
     "whisper-private-exchange-header.v2.schema.json",
+    "whisper-private-exchange-header.v3.schema.json",
     "whisper-pex-key-offer.v1.schema.json",
     "whisper-pex-key-offer.v2.schema.json",
     "whisper-pex-key-offer.v3.schema.json",
