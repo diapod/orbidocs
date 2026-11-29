@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-grouping-preview-result.local:v1",
+  "title": "whisper-grouping-preview-result.local.v1",
+  "description": "Private operator preview derived from the admitted epoch vocabulary. Does not grant authoring authority.",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "profile/digest",
+    "context/digest",
+    "epoch",
+    "topic/class",
+    "topic/key",
+    "signal/similarity-key",
+    "grouping",
+    "display",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-grouping-preview-result.local.v1"
+    },
+    "profile/digest": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/profile~1digest"
+    },
+    "context/digest": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/profile~1digest"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "topic/class": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "topic/key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "signal/similarity-key": {
+      "type": "string",
+      "pattern": "^gk1:[A-Za-z0-9_-]{43}$"
+    },
+    "grouping": {
+      "$ref": "whisper-embargo-original.v2.schema.json#/properties/grouping"
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "pl"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "pl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "local-term",
+          "local-rule",
+          "unrated-term"
+        ]
+      }
+    }
+  }
+}

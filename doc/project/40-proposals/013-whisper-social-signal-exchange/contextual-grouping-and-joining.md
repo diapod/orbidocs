@@ -26,6 +26,12 @@ unavailable. Keep the pin and its dependency through 13 epochs and any later
 consumer replay deadline or authorized hold. This is a configuration
 retention horizon.
 
+The operator route `POST /v1/identity/nym-issuance/grouping-preview`
+selects an already adopted profile and derives a criterion from its
+current epoch pin. Both language renderings and typed local advice are
+private to the session. This route supplies the context needed for
+certification and authoring review. It grants no consent or signing use.
+
 The private `whisper-correlation-descriptor.v1` contains the rule id and
 version and ordered, typed, normalized fields. Its key is `gk1:` followed by
 unpadded base64url of SHA-256 of JCS over

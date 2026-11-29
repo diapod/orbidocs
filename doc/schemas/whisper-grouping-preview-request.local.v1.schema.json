@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-grouping-preview-request.local:v1",
+  "title": "whisper-grouping-preview-request.local.v1",
+  "description": "Operator selection of a private grouping criterion. No signature, consent or transport operation.",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "profile/digest",
+    "topic/term",
+    "rule/id",
+    "rule/version",
+    "fields"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-grouping-preview-request.local.v1"
+    },
+    "profile/digest": {
+      "$ref": "whisper-embargo-original.v1.schema.json#/properties/profile~1digest"
+    },
+    "topic/term": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z][a-z0-9.-]*$"
+    },
+    "rule/id": {
+      "$ref": "whisper-correlation-descriptor.v1.schema.json#/properties/rule/properties/id"
+    },
+    "rule/version": {
+      "$ref": "whisper-correlation-descriptor.v1.schema.json#/properties/rule/properties/version"
+    },
+    "fields": {
+      "$ref": "whisper-correlation-descriptor.v1.schema.json#/properties/fields"
+    }
+  }
+}
