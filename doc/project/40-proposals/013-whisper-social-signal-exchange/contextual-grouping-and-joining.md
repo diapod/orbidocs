@@ -129,7 +129,14 @@ target criterion and public target. The author pulls it through a local
 operator action using relayed PEX v1 or direct PEX v2. The request binds
 exchange, purpose, validity and reply key under a dedicated S026 purpose.
 The signed response binds the query digest and sealed exchange to the
-authorized holder. Share the read framing, sealing, bounded replay and
+authorized holder. The exact documents are
+[`whisper-join-proposals-request.v1`](../../../schemas/whisper-join-proposals-request.v1.schema.json)
+and
+[`whisper-join-proposals-reply.v1`](../../../schemas/whisper-join-proposals-reply.v1.schema.json).
+Each document is limited to 4096 canonical bytes and has its own signature
+domain. A response binds up to eight distinct public targets in record ID
+order. A proposal in a given reply stops authorizing a new preview by the
+earlier of its own deadline and the request deadline. Share the read framing, sealing, bounded replay and
 query accounting with the author-basis read. Each owner controls its
 own admission, signing domain and budget. The query consumes no case
 revision. Local statuses are `proposals`, `none`, `consent-absent`,

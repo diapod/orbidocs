@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-join-proposals-request:v1",
+  "title": "whisper-join-proposals-request.v1",
+  "description": "An author continuity key authenticates a deliberate read by the named holder through one exact PEX exchange and response key.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "x-dia-maximum-canonical-bytes": 4096,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "case/anchor",
+    "holder/key",
+    "request/id",
+    "exchange",
+    "issued/at",
+    "not-after",
+    "response/key-digest",
+    "signature"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-join-proposals-request.v1"
+    },
+    "case/anchor": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "holder/key": {
+      "type": "string",
+      "pattern": "^z[1-9A-HJ-NP-Za-km-z]{32,80}$",
+      "maxLength": 81
+    },
+    "request/id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "maxLength": 36
+    },
+    "exchange": {
+      "type": "string",
+      "pattern": "^exchange:[A-Za-z0-9_-]{43}$",
+      "maxLength": 52
+    },
+    "issued/at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 32
+    },
+    "not-after": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 32
+    },
+    "response/key-digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$"
+    }
+  }
+}

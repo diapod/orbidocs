@@ -235,6 +235,8 @@ SCHEMA_WHITELIST = (
     "whisper-embargo-attestation.v1.schema.json",
     "whisper-adc-proposal-request.v1.schema.json",
     "whisper-adc-author-basis-request.v1.schema.json",
+    "whisper-join-proposals-request.v1.schema.json",
+    "whisper-join-proposals-reply.v1.schema.json",
     "whisper-adc-author-basis-reply.v1.schema.json",
     "whisper-adc-author-basis-operation.local.v1.schema.json",
     "whisper-adc-author-basis-result.local.v1.schema.json",
