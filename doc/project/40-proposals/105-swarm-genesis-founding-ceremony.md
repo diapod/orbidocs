@@ -441,7 +441,7 @@ nothing, and a ceremony spread over several days resumes where it stopped.
 | G1 Profile | Federation id, derived slug, data-dir path, org id (after P076-040), invitation digest to confirm | Slug rules, marker match or absent directory |
 | G2 Identity | Passphrase, recovery phrase shown once | Passphrase confirmation, three randomly chosen phrase words re-entered |
 | G3 Enrollment | Enrollment file to send to the coordinator, own key fingerprint for a second channel | Proof verifies |
-| G4 Review | Federation parameters in a fixed-height panel with its own scroll; raw canonical JSON on demand; payload digest | Federation id, ceremony id and invitation digest match; own key in roster; manifest roster equals draft roster; org id recomputes; genesis form (§7) |
+| G4 Review | Federation parameters and federation-specific component fields in a fixed-height scrollable panel, raw canonical JSON on demand, and the payload digest | Federation id, ceremony id and invitation digest match; own key in roster; manifest roster equals draft roster; org id recomputes; genesis form (§7) |
 | G5 Sign | Unlock the key and approve root authorization. If the same Guardian takes new non-root assignments, show a second approval listing all those orgs and purposes. Export the file for each approved act. | Guardian types the first sixteen characters (96 bits) of the payload digest received through a second channel (D18). Both operations bind that draft. |
 | G6 Collect | Checklists for root authorizations and C1 consents, with signer fingerprints and a ⊖ control to remove a mistaken entry | At genesis require every root roster key's authorization and one consent per key newly appointed to any non-root purpose. Enable **Continue** when both checklists pass [§7](#custody-consent). |
 | G7 Compare | Pack digest, large and grouped, with the payload digest below | Guardian confirms that every Guardian read the same pack digest |
@@ -461,10 +461,20 @@ the key identifier after restoration if the backend supports recovery.
 - attestation roots;
 - bootstrap peers and Seed Directory entries;
 - the document anchors: the root charter and, where present, the constitution;
+- the declared namespace and every fully qualified key with its complete JSON
+  value under [P076-043](076-federation-identity-and-network-selector.md#federation-component-extensions),
+  or "No federation-specific fields" when the block is absent;
 - the Guardian powers (P107): each power in plain words with its `min-yes`,
   class, community gate, provisional lifetime and cooldown, followed by the
   ratchet flag, rotation and selection settings and assurance fields. Each
   setting has an explanation on demand.
+
+The host derives the extension view and payload digest from the same admitted,
+frozen draft. In G4, render values as literal JSON text within the panel so a
+Guardian can inspect strings, objects and arrays offline, including fields for
+components absent from that host. Reuse the raw canonical JSON view for the
+whole draft. If the draft changes between G4 and G5, the host requires review
+of the replacement and a fresh digest confirmation before signing it.
 
 Long rosters and peer lists scroll inside the panel; the page does not grow.
 
@@ -1139,6 +1149,17 @@ normal admission and restore verification. Semantic refusals occur before
 installation or advancing the accepted version/digest. An aborted collection
 can keep its detached files for inspection.
 
+#### P105-008 acceptance for extension review {#extension-review-acceptance}
+
+Use the P076-043 fixtures in the ordinary offline G4 to G5 flow:
+
+| Draft or action | Required observation |
+| :--- | :--- |
+| Pack without `extensions` | G4 reports the absence and G5 can sign the reviewed draft. |
+| Pack for `orbiplex-main` with namespace `emergat` | With no consuming component installed, G4 shows `emergat/custom-key` with the JSON string `"local-calendar"`. Include a second key with nested values and markup inside a string. Every key and typed value is readable as inert text in the structured panel and matches the raw draft. The displayed payload digest matches the ceremony CLI's digest. |
+| Change only an extension value after review | G5 refuses to sign the replacement under the old confirmation. G4 shows the changed value and payload digest. After fresh confirmation, the signature verifies only on the replacement. |
+| Foreign prefix or malformed key | Shared root admission refuses the draft before G5 can produce a signature. |
+
 #### P105-014 acceptance for pack size {#pack-size-acceptance}
 
 Use the P105-005 evidence shapes and the [P104-019 byte budget](104-post-quantum-cryptographic-migration.md#root-pack-byte-budget). In a
@@ -1167,10 +1188,10 @@ applicable circle limits and measured headroom.
 | P105-002 | Profile slug and workspace contract | todo | — | Slug derivation with vectors (whitespace, refused characters, length, reserved names, non-injective cases); marker-based resume; refusal of nested and foreign directories; workspace layout |
 | P105-003 | Canonical assembled-pack bytes in the tool | todo | — | `assemble` writes identical bytes from permuted detached inputs under the §6 order (P104 R2). Include a pair of valid CIDs whose ASCII and binary orders differ, and one CID in both classes. `verify` reports the payload and pack digests. Compare exact unsigned bytes, signed-pack bytes and both digests in the Python CLI and Rust loader on one shared fixture. Cover reordered members, escaped ASCII and U+007F in an admitted string. Exercise duplicate names, non-ASCII keys or values, floats and out-of-range integers at raw input in both readers. Preserve historical packs and the digest-pinned fixture. |
 | P105-004 | Continuity rule in tooling | todo | P105-003; P105-005 | Sign and export C1 for the displayed assignments. Run the [C1 and quorum fixtures](#custody-consent-acceptance) through strict assembly and verification in genesis and predecessor modes. Enforce C4 in `root-draft-from-roster` for org roots. Exercise planned rotation, emergency removal and unreachable thresholds. |
-| P105-005 | Common root fields, C1 consent, `document-index` and `agora-authority` in revised v1 | todo | P076-BRAND-001; P104-020 (signed fixture) | Deliver `genesis-ceremony-id`, typed `documents`, `previous-pack-digest`, slug-form `federation-id`, the [org rule collection](#custody-purpose-revision) and the [two evidence shapes and fixtures](#custody-consent-acceptance) under D9/D20. Encode the §3 D9 integer bounds in the revised schema and its mirror. On standalone pack parsing in the CLI and the loader, accept pack version `9007199254740991` and refuse `9007199254740992`. Hand the vectors to P105-004 and P105-006. Exercise the index fixtures, a root-only org, root plus Agora and root plus Agora plus the Messaging pair. Exercise both [Agora modes](#agora-custody-rule). Refuse a duplicate or unknown purpose, an unpaired Messaging rule, an empty namespace scope, a nonpositive TTL or an unreachable threshold. Changing only a namespace or TTL invalidates the original pack signatures. Supply the signed fixtures to P105-010, P106-002, P107-001, P104-024 and P076-042. |
+| P105-005 | Common root fields, C1 consent, `document-index` and `agora-authority` in revised v1 | todo | P076-BRAND-001; P104-020 (signed fixture) | Deliver `genesis-ceremony-id`, typed `documents`, `previous-pack-digest`, slug-form `federation-id`, the [org rule collection](#custody-purpose-revision) and the [two evidence shapes and fixtures](#custody-consent-acceptance) under D9/D20. Encode the §3 D9 integer bounds in the revised schema and its mirror. On standalone pack parsing in the CLI and the loader, accept pack version `9007199254740991` and refuse `9007199254740992`. Hand the vectors to P105-004 and P105-006. Reuse the P076-043 packs with and without extensions for [Guardian review](#extension-review-acceptance). Exercise the index fixtures, a root-only org, root plus Agora and root plus Agora plus the Messaging pair. Exercise both [Agora modes](#agora-custody-rule). Refuse a duplicate or unknown purpose, an unpaired Messaging rule, an empty namespace scope, a nonpositive TTL or an unreachable threshold. Changing only a namespace or TTL invalidates the original pack signatures. Supply the signed fixtures to P105-010, P106-002, P107-001, P104-024 and P076-042. |
 | P105-006 | Loader continuity enforcement | todo | P105-005 | Retain the authenticated predecessor, verify the link and run the [C1/C2/C3 fixtures](#custody-consent-acceptance) through startup and restore under their existing pin and version checks. Refuse a link-less pack on a bound data-dir. Exercise D12 signature and operator proofs, and `decision-bundle` with P107-009. On fresh installation check the chain to pinned genesis, or report D11 unverified continuity and re-evaluate the assignment difference when the chain arrives. |
 | P105-007 | `federation-genesis-core` and genesis host | todo | P105-001; P105-002; P105-003 | Pure core with shared vectors; offline host with identity, signing, workspace and installation owners only; root admission shared with the loader; no network, launcher service or operator-binding publication |
-| P105-008 | Genesis wizard UI | todo | P105-007; P105-014 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering and explanation of the P107 powers summary |
+| P105-008 | Genesis wizard UI | todo | P105-007; P105-014 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering and explanation of the P107 powers summary. Run the [G4/G5 extension review cases](#extension-review-acceptance) with the P105-005 fixtures. |
 | P105-009 | Backup verification | todo | P105-007; P105-014 | Profile digest manifest; verification from each medium; software recovery-phrase checks and guidance on printed copies and passphrase separation; hardware recovery capability reported for a supported backend; self-revocation signed at G9 and verified from each medium (P107 D30) |
 | P105-010 | Document bundles and document index | todo | P105-005 | Deliver `federation-document-bundle.v1` and `federation-document-index.v1`. Accept an index meeting the effective `document-index` quorum and suite. Refuse an absent or suspended rule, one eligible signer repeated to meet quorum, a root-only signer set, a retired index roster and a locator changed after signing. Check monotonic versions, every anchored role against the effective root and fetched bytes against their digest. Exercise a charter-only root and two communities sharing one root. Verify that even a valid index or a changed anchor leaves each community's adoption to its own act. |
 | P105-011 | Index and org-act transport | todo | P105-010; P025 | P025 entry type for signed org acts (index, P107 bundles); homepage and mirror fallback; delivery through AD, INAC and contact attachments; verification independent of the channel (D13) |
