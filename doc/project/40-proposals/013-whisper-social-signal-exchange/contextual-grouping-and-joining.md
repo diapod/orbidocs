@@ -12,7 +12,10 @@ Whisper distributes a factory `whisper-decorrelation-vocabulary.v1`. P091
 composes identified terms and versioned rules, including an empty base and
 explicit retirement. Existing term ids retain their P046 topic keys.
 Local ids are namespaced. A missing factory term produces typed diagnostics.
-Readers and authors use the same admitted snapshot. The vocabulary, its
+Readers and authors use the same admitted snapshot. P091 admits complete
+source files before retaining the vocabulary declarations. The pin
+retains only those declarations and their order. Changing unrelated
+settings cannot change the pinned resolution. The vocabulary, its
 version and its digest stay local.
 
 The Whisper owner commits one local pin for each (profile digest, epoch).
