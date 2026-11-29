@@ -220,15 +220,19 @@ layout so the CLI can work on the same directory:
 │   ├── enrollment.json                       ← this Guardian's record
 │   ├── unsigned.federation-root.json
 │   ├── manifest.json
-│   ├── signatures/<key-id>.sig.json          ← own and received
+│   ├── signatures/<key-cid>.sig.json         ← own and received
 │   ├── out/federation-root.v1.json           ← canonical assembled pack
 │   └── transcript.jsonl                      ← append-only local events
 └── federation-root.v1.json                   ← installed pack
 ```
 
 `genesis-ceremony-id` names a directory, so the invitation must use the form
-`^[a-z0-9][a-z0-9-]{0,63}$`. Workspace files are facts: they are added, never
-rewritten. Aborting a draft appends a transcript event and deletes nothing.
+`^[a-z0-9][a-z0-9-]{0,63}$`. Signature files are named by the CID part of the
+signer's `key_id` (the `u…` text after `orbiplex:key:`), because colons are
+not portable in file names. **Inference.** On a case-insensitive file system
+such names stay unique in practice: ignoring case still leaves over 400 bits
+of the digest. Workspace files are facts: they are added, never rewritten.
+Aborting a draft appends a transcript event and deletes nothing.
 
 **Cold profile.** A Guardian profile:
 
@@ -293,14 +297,9 @@ wizard after the Guardian's identity exists:
   "federation-id": "meadow-commons",
   "genesis-ceremony-id": "meadow-commons-genesis-001",
   "invitation-digest": "sha256:...",
-  "key/id": "<key-id>",
-  "key/descriptor": {
-    "schema": "orbiplex-key-descriptor.v1",
-    "suite": "mldsa87+slhdsa-sha2-256s@v1",
-    "verification-profile": "composite-all-required@v1",
-    "public-keys": [{"alg": "ml-dsa-87", "key": "..."},
-                    {"alg": "slh-dsa-sha2-256s", "key": "..."}]
-  },
+  "key/id": "orbiplex:key:uAVUTQ...",
+  "key/descriptor": {"suite": "mldsa87+slhdsa-sha2-256s@v1",
+                     "public-key": "..."},
   "key/backend": {"kind": "software"},
   "participant-id": "participant:...",
   "display-name": "Alice",
@@ -310,9 +309,12 @@ wizard after the Guardian's identity exists:
 }
 ```
 
-`key/descriptor` is the Guardian key's immutable descriptor and `key/id` its
-digest (P104 §7.6); descriptor names here are illustrative until P104-016
-freezes them. The wizard recomputes the digest on receipt. `proof` signs
+`key/descriptor` carries the Guardian key's immutable descriptor as a JSON
+value, and `key/id` is the CID of its canonical block (P104 §7.6). The
+public key is the suite's single raw encoding, 2,656 bytes for the Guardian
+suite. The wizard parses the
+descriptor strictly, rebuilds the canonical block, checks that its CID equals
+`key/id`, and renders the suite and keys for review. `proof` signs
 `"federation-guardian-enrollment.v1\0" || canonical-json(record without
 proof)` with both components of the Guardian key. The proof shows possession
 and catches a mistyped or substituted key before the draft is frozen. It adds

@@ -269,8 +269,8 @@ only.
 #### 7.2 Composite records
 
 - A record carries `suite`, `key/id` and one value per component, for example
-  `{"suite": "mldsa87+ed448@v1", "key/id": "<key-id>", "mldsa87": "...",
-  "ed448": "..."}`.
+  `{"suite": "mldsa87+ed448@v1", "key/id": "orbiplex:key:uAVUTQ…",
+  "mldsa87": "...", "ed448": "..."}`.
 - Every component signs the same payload in its pure variant: ML-DSA and
   SLH-DSA per FIPS 204 and FIPS 205, not their pre-hash variants, and Ed448
   per RFC 8032. All three accept a context string of up to 255 bytes, which
@@ -279,8 +279,9 @@ only.
 - Verification requires every component. A record missing one is refused;
   there is no fallback to a single algorithm.
 - `key/id` is the digest of the key's immutable descriptor (§7.6), which
-  covers the suite id, every component public key and the verification
-  profile, so components of different keys cannot mix. Records are ordered
+  covers the suite id and the suite's public key; the suite's registry entry
+  fixes the component order and verification rules, so components of
+  different keys cannot mix. Records are ordered
   by the bytes of `key/id`.
 
 **Custody suites.** Each custody rule in the root declares `custody/suite`.
@@ -298,11 +299,11 @@ refuses a signature below its rule's minimum.
 - **Fact.** `aws-lc-rs` builds ML-DSA keys from seeds
   (`PqdsaKeyPair::from_seed`). SLH-DSA and Ed448 need further implementations;
   the choice is Open Question 8.
-- `node-id` is the `key_id` of the node's `mldsa87+ed448@v1` descriptor, in
-  an identifier format distinct from `did:key` (§7.6). Every consumer of
-  `did:key:z6Mk...` node identifiers (P014, P034, Seed Directory, AD, INAC,
+- `node-id` is `node:did:opx:u…` over the CID of the node's
+  `mldsa87+ed448@v1` descriptor (§7.6). Every consumer of
+  `node:did:key:z6Mk...` identifiers (P014, P034, Seed Directory, AD, INAC,
   fixtures) moves to it in one cut-over; historical artifacts keep their
-  `did:key` meaning. The textual encoding is Open Question 7.
+  `did:key` meaning.
 
 #### 7.4 Key-agreement policy
 
@@ -420,74 +421,319 @@ inherits that size. `did:key` carries the raw public key, so such an
 identifier would run to several kilobytes. SLH-DSA-SHA2-256s is different: its
 public key has 64 bytes, and its size lies in the signatures. Identifiers
 therefore become digests of an immutable key descriptor, and the descriptor
-travels separately. This is a design sketch, not yet a format specification.
+travels separately. The `key_id` format below is decided; descriptor field
+names stay illustrative until P104-016 freezes them.
 
 ```text
-digest = SHA-512(canonical_encode(["orbiplex/key-descriptor/v1",
-                                   key_descriptor]))
-key_id = encode(format_version, hash_algorithm, digest)
+block     = UTF8(JCS(["orbiplex/key-descriptor/v1", descriptor]))
+digest    = SHA2-512(block)
+cid_bytes = 0x01 || 0x55 || 0x13 || 0x40 || digest
+key_id    = "orbiplex:key:u" || BASE64URL_NO_PADDING(cid_bytes)
 ```
 
-**Descriptor contents:**
+`JCS` is the named profile `orbiplex-canonical-json-jcs-v1`, and `||`
+concatenates bytes or text, as the line requires. Example:
+`orbiplex:key:uAVUTQ…`, 105 ASCII characters in full.
 
-- the schema version;
-- the exact algorithm or composite suite id;
-- every public key of the suite, with an unambiguous encoding and component
-  order;
-- the verification profile id, which fixes, for example, that every component
-  of a composite signature is required.
+| Element | Value | Meaning |
+| --- | --- | --- |
+| Application prefix | `orbiplex:key:` | Key-descriptor identifier in the Orbiplex format |
+| Multibase prefix | `u` | Base64url without padding |
+| CID version | `0x01` | CIDv1 |
+| Content codec | `0x55` | `raw`: the exact bytes; this profile fixes them as canonical JCS |
+| Hash function | `0x13` | SHA2-512 |
+| Digest length | `0x40` | 64 bytes |
+| Digest | 64 bytes | SHA-512 of the block's exact bytes |
 
-For `mldsa87+ed448@v1` the digest binds both keys and their interpretation.
-Hashing only the classical part would leave the post-quantum part outside the
-binding.
+**Fact.** The [CID specification](https://specs.ipfs.tech/cid/) defines the
+CIDv1 layout. The
+[multicodec table](https://raw.githubusercontent.com/multiformats/multicodec/master/table.csv)
+assigns `0x55` to `raw`, with status permanent, and `0x13` to `sha2-512`; it
+lists `json-jcs` (`0xb601`) as a draft. CID fields are minimal unsigned
+varints; every value in this profile fits in one byte. The binary CID has 68
+bytes, its base64url form 91 characters, 92 with `u`, and 105 with
+`orbiplex:key:`. `orbiplex:key:` is a proposed application namespace, not a
+registered URI scheme.
+
+**Descriptor contents.** The domain tag `"orbiplex/key-descriptor/v1"`
+carries the schema version; the descriptor itself has two fields:
+
+```json
+{"suite": "mldsa87+ed448@v1",
+ "public-key": "<base64url without padding of 2,649 bytes>"}
+```
+
+- `suite` is one exact id from the closed suite registry below, never an
+  alias.
+- `public-key` holds the suite's single public-key encoding. The registry
+  entry fixes the components, their order, the key length, the validation
+  and the signature algorithm, including that every component of a composite
+  must verify. No field selects `raw`, `spki` or `pem`, and no component
+  repeats its algorithm, length or position.
+
+For `mldsa87+ed448@v1` the digest binds both component keys and their
+interpretation. Hashing only the classical part would leave the post-quantum
+part outside the binding.
+
+**Component encodings.** *Raw* means the encoding a standard defines, never
+whatever a library exports under that name:
+
+| Algorithm | Public-key encoding | Bytes | base64url characters |
+| --- | --- | ---: | ---: |
+| ML-DSA-87 | `pkEncode(ρ, t1)`, FIPS 204 Algorithm 22 | 2,592 | 3,456 |
+| SLH-DSA-SHA2-256s | `PK.seed ‖ PK.root`, 32 bytes each (FIPS 205; RFC 9909) | 64 | 86 |
+| SLH-DSA-SHAKE-256s | `PK.seed ‖ PK.root`, 32 bytes each (FIPS 205; RFC 9909) | 64 | 86 |
+| Ed25519 | Encoded public point, RFC 8032 §5.1.2 | 32 | 43 |
+| Ed448 | Encoded public point, RFC 8032 §5.2.2 | 57 | 76 |
+
+**Suite registry.** Each entry is closed and fixes the suite id, standard and
+parameter set, key encoding, exact key length, component order, validation
+rules and signature algorithm with its encoding:
+
+| Suite | Public key | Bytes | Signature |
+| --- | --- | ---: | --- |
+| `mldsa87+ed448@v1` | `pk_ML-DSA-87 ‖ pk_Ed448`, encoded as in RFC 10073 §4 and §4.1 | 2,649 | The Orbiplex mechanism of §7.2 |
+| `mldsa87+slhdsa-sha2-256s@v1` | `pk_ML-DSA-87 ‖ PK.seed ‖ PK.root` | 2,656 | The Orbiplex mechanism of §7.2 |
+
+- **Scope of the RFC reference (decided 2026-11-29).** `mldsa87+ed448@v1`
+  names the Orbiplex signing and verification mechanism of §7.2. Its
+  definition refers to [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073.html)
+  only for the public-key encoding: the concatenation of §4.1 over the
+  component encodings of §4. Documents say "public-key encoding as in
+  RFC 10073 §4.1", never "RFC 10073 suite", which would claim a much wider
+  conformance. RFC 10073 defines its own message preparation, prehash, labels
+  and contexts for `id-MLDSA87-Ed448-SHAKE256`; this suite does not use them.
+- **The suite selects the mechanism.** A verifier applies the rules of the
+  suite named in the descriptor. A matching key layout is never a reason to
+  try the RFC 10073 mechanism, nor a fallback after a failed verification.
+- **Documentation, not migration.** The reference describes the byte layout
+  this registry already fixed; it changes no hashed representation. Any later
+  change to a suite's hashed representation needs an explicit migration of
+  the descriptor format, even if the signature mechanism stays the same.
+- **Fact.** OpenPGP orders the same pair the other way, Ed448 first
+  ([RFC 9980](https://www.rfc-editor.org/rfc/rfc9980.html)). A suite id
+  must therefore name one exact contract, not a list of algorithms.
+- RFC 10073 defines no composite with SLH-DSA, so the strong suite stays an
+  Orbiplex definition. Its components use FIPS 204 and FIPS 205 encodings in
+  a fixed order with known lengths, so the block needs no markers or length
+  fields.
+- **An algorithm is never inferred from length.** SLH-DSA-SHA2-256s and
+  SLH-DSA-SHAKE-256s have keys of the same size and layout. The pure or
+  prehash variant is likewise fixed by the suite, never chosen by whichever
+  check happens to pass.
+
+**Validation order:**
+
+1. The suite is supported.
+2. Strict base64url decoding, with the canonical form confirmed.
+3. The exact byte length.
+4. Decoding of each component under its algorithm's rules.
+5. Any further constraints of the profile.
+6. Signature verification uses that same validated representation.
+
+For Ed25519 and Ed448, length does not confirm a valid point: the decoder
+follows RFC 8032, refusing non-canonical coordinates and encodings from which
+no point can be recovered; for Ed448, the low seven bits of the last byte of
+the public-key encoding must be zero. Checks for the neutral point, small
+order or subgroup membership are explicit requirements of the profile
+(P104-016), not accidents of the library. For ML-DSA, FIPS 204 states that
+`pkDecode` yields coefficients in range; there is no on-curve analogue. No
+valid encoding proves possession of the private key.
+
+**SPKI is an import format.** **Inference.** For the composite above, SPKI
+with its OID and no parameters takes 2,670 bytes, only 21 more than raw. The
+argument for raw is the simpler interpretation path without ASN.1 parsing in
+this contract. An import adapter checks the SPKI algorithm identifier and
+parameters against an explicit table that maps each OID to the one suite it
+denotes, extracts the standard raw bytes and builds the canonical descriptor.
+An imported SPKI and directly supplied raw bytes then yield the same
+descriptor and `key_id` only when both denote the same suite. An OID keeps
+its meaning: `id-MLDSA87-Ed448-SHAKE256` denotes the RFC 10073 algorithm, so
+a key imported with it is never labelled `mldsa87+ed448@v1`. Stripping the
+wrapper does not license a new label; without a matching suite, the import is
+refused.
 
 **Rules:**
 
 1. **Immutable.** The descriptor holds no endpoint, name, role or membership,
    for example in a Guardian circle. Those live in separate signed documents,
    so a change of network address never changes `key_id`.
-2. **Canonical encoding is protocol.** It fixes the exact bytes independently
-   of any implementation: either the existing canonical JSON profile (JCS,
-   RFC 8785, as in `node:canonical-json`) or a restricted deterministic CBOR
-   profile (Open Question 9). Saying only "hash the JSON" or "use CBOR" does
-   not suffice.
-3. **SHA-512 in full** for this high-assurance profile. Sixty-four bytes cost
+2. **One canonical JCS block, under a named profile.** The block is the
+   UTF-8 form of the whole pair `["orbiplex/key-descriptor/v1", descriptor]`
+   canonicalized by `orbiplex-canonical-json-jcs-v1`, implemented as
+   `node:canonical-json::CanonicalJsonProfile::JcsV1` ([P069](069-corpus.md)).
+   The profile is named exactly, because Agora also uses
+   `jcs-nfc-sha256-base64url` ([P035](035-agora-topic-addressed-record-relay.md)).
+   The domain tag and version lie inside the hashed data. After checking the
+   CID, the verifier checks the block's domain tag, schema, canonical form
+   and keys: a valid CID confirms the content, and the profile fixes its
+   interpretation.
+3. **Two delivery contracts.** Each message states which one it uses:
+   - **bytes by CID:** the Seed Directory or a cache returns the exact
+     canonical bytes; the receiver checks their hash, then the profile;
+   - **a JSON value:** an artifact or API message embeds the descriptor; the
+     receiver parses it strictly, validates it, rebuilds the canonical block
+     and computes the CID. Verification and later use of the key rely on that
+     same validated interpretation.
+4. **Closed descriptor schema.** These constraints belong to the schema; the
+   shared canonicalizer keeps its existing contract:
+   - field names and algorithm ids are ASCII, exactly as the schema defines
+     them;
+   - `public-key` is base64url without `=`, over the suite's key bytes, with
+     checks of the alphabet, the decoded length, the binary key format and
+     identical re-encoding; the field carries no multibase prefix, since the
+     schema fixes its encoding;
+   - one binary key format per suite: the standard raw encodings listed
+     above, never SPKI;
+   - only strings, objects, arrays and small integers; no floating-point
+     numbers, which avoids JCS's IEEE-754 number model;
+   - unknown fields are refused, and duplicate names are refused while
+     parsing, before an object becomes a map that would hide them (I-JSON,
+     RFC 7493);
+   - no defaults are added, no algorithm names normalized and no keys
+     repaired;
+   - display names, endpoints and current permissions live in separate
+     documents.
+
+   For `mldsa87+ed448@v1`, the keys alone take 2,649 bytes, or 3,532
+   base64url characters: 883 more before any structure. The digest length
+   does not change, and for a descriptor fetched once and then cached the
+   cost is acceptable.
+5. **SHA-512 in full** for this high-assurance profile. Sixty-four bytes cost
    little, and the margin covers collision resistance too. **Inference.**
    SHA-256 stays a useful fingerprint: finding a key for a fixed digest and
    finding any collision are different requirements, which NIST treats
    separately.
-4. **Self-describing, not self-authorizing.** `key_id` uses a multihash-style
-   encoding with the hash function and digest length. The application profile
-   lists the admitted functions; naming a function in an identifier is not
-   permission to use it.
-5. **`did:key` is not reused.** Its specification encodes the key type and the
+6. **CIDv1 with `raw` rather than an own envelope.** A bare
+   `version || multihash` would be one byte shorter. CIDv1 adds the content
+   codec and reuses existing parsers and tools. `raw` is permanent in the
+   multicodec table; `json-jcs` is a draft and would lengthen the identifier
+   to 108 characters. Profile v1 admits exactly one codec, because the codec
+   is part of the CID and changes its value. A CID implies no IPFS
+   publication; descriptors travel by Seed Directory, direct exchange, cache
+   and artifacts, as the protocol decides.
+7. **One canonical text form: `u`.** Identifiers are mostly sent, copied and
+   stored by programs, so base64url wins. Comparisons and database indexes
+   must therefore be case-sensitive. `b` (base32lower, 123 characters with the
+   prefix) would be chosen before the freeze only if identifiers had to
+   survive case-insensitive environments; `z` (base58btc, 106 characters)
+   offers no gain here. An interface may accept another multibase form on
+   import and converts it to `u` before storing or signing anything. The
+   protocol never admits several equal text forms, so signed documents,
+   caches and comparisons need no aliases.
+8. **Parser rules:**
+   - the exact prefix and an ASCII alphabet;
+   - canonical `u`, with no `=`, whitespace or characters outside the
+     alphabet;
+   - minimal varints;
+   - the exact digest length and no trailing bytes;
+   - explicit refusal of an unsupported version, codec or hash function;
+   - the text must equal the canonical re-encoding of the decoded bytes,
+     which rules out non-zero unused bits in the last base64 character
+     ([RFC 4648 §3.5](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.5)).
+9. **Admitted profile:** CIDv1, `raw`, `sha2-512`, a 64-byte digest and a
+   known descriptor schema, nothing else. That multihash can name other
+   functions does not admit them.
+10. **CBOR stays where a family needs it.** The
+    [networking signing vectors memo](../20-memos/networking-signing-conformance-vectors.md)
+    concerns deterministic CBOR signing inputs for handshakes and node
+    advertisements, while Corpus uses JCS: each family picks its format by
+    its contract. A family that uses CBOR names its exact profile, because
+    RFC 8949 leaves several deterministic variants. A later transport may
+    carry descriptor data in another wrapper, but it must rebuild the same
+    JCS block; hashing other material would be a new profile with new
+    identifiers.
+11. **`did:key` is not reused.** Its specification encodes the key type and the
    public-key bytes, so the DID document follows from the DID alone. A digest
-   inside `did:key` would change that contract. New identifiers use a
-   separate `key_id` format, or a DID method that defines digest-based
-   identifiers explicitly.
-6. **Existing identifiers keep their meaning,** including in historical
-   artifacts, as P059 key decision 1 already requires for
-   `mnemonic -> participant:did:key`. The step from an old `did:key` to the
-   descriptor digest of the same key is a deterministic check. A step to new
-   post-quantum keys needs an authorized migration or continuity proof.
-7. **Key agreement is separate.** ML-KEM and other key-agreement keys are
-   authorized in separate signed records and rotate without changing the
-   identity anchor, as DID Core separates verification relationships.
-8. **Nym privacy.** A key digest is still a stable, correlatable identifier.
-   Nyms and routing identities keep separate descriptors and distribution
-   scopes; no public catalogue may become a map from a participant to its
-   pseudonyms.
-9. **Self-contained artifacts carry full verification material:** root packs
-   (each authorized custody key's descriptor), decision bundles, accession and
-   enrollment records, and portable, archival or high-stakes artifacts. Their
-   later verification must not depend on a catalogue being available. This
-   follows the
-   [P032 shared verification contract](032-key-delegation-passports.md#shared-verification-operations):
-   bounded exact evidence, no silent lookup, and carried material never
-   supplies its own expected authority.
+   inside `did:key` would change that contract.
+12. **Existing identifiers keep their meaning,** including in historical
+    artifacts, as P059 key decision 1 already requires for
+    `mnemonic -> participant:did:key`. The step from an old `did:key` to the
+    descriptor digest of the same key is a deterministic check. A step to new
+    post-quantum keys needs an authorized migration or continuity proof.
+13. **Key agreement is separate.** ML-KEM and other key-agreement keys are
+    authorized in separate signed records and rotate without changing the
+    identity anchor, as DID Core separates verification relationships.
+14. **Nym privacy.** A key digest is still a stable, correlatable identifier.
+    Nyms and routing identities keep separate descriptors and distribution
+    scopes; no public catalogue may become a map from a participant to its
+    pseudonyms.
+15. **Self-contained artifacts carry full verification material:** root packs
+    (each authorized custody key's descriptor), decision bundles, accession
+    and enrollment records, and portable, archival or high-stakes artifacts.
+    Their later verification must not depend on a catalogue being available.
+    This follows the
+    [P032 shared verification contract](032-key-delegation-passports.md#shared-verification-operations):
+    bounded exact evidence, no silent lookup, and carried material never
+    supplies its own expected authority.
+
+**Versioning.** Three things change independently:
+
+| What | Where | Changes when |
+| --- | --- | --- |
+| Container format | CID version, now `0x01` | The CID format itself changes |
+| Descriptor schema | `"orbiplex/key-descriptor/v1"` inside the hashed block | The contract for interpreting a descriptor changes |
+| Cryptographic suite | A field inside the descriptor | Another algorithm or composite is used |
+
+Key rotation bumps no version: a new descriptor gives a new digest and a new
+`key_id` under CID version 1. A move between two suites that the schema
+already admits needs no schema change either.
+
+**Narrow DID method.** Orbiplex protocols and libraries keep DID as their
+interface, so a narrow, static DID method is defined over the same CID:
+`did:opx:uAVUTQ…`, whose suffix is the same canonical CID text. The two
+forms map one to one. **Inference.** Role-prefixed identifiers keep their
+grammar: `node:did:opx:u…` and `participant:did:opx:u…`, as
+`node:did:key:` and `participant:did:key:` do today.
+
+| Operation | Behaviour |
+| --- | --- |
+| Create | Build the descriptor locally and compute the identifier |
+| Resolve | Obtain the block from context, cache, peer or catalogue; check the CID and schema; derive the DID document deterministically |
+| Update | Unsupported; a new key yields a new DID |
+| Deactivate | Unsupported in this static method; permission status lives in separate signed documents |
+| Proof of control | A signature or authentication protocol with the key from the descriptor |
+
+- **Fact.** [DID Core](https://www.w3.org/TR/did/) requires a method
+  specification to define its syntax, operations, resolution, and security
+  and privacy considerations; `did:<name>:<hash>` alone is no method.
+- The DID document follows deterministically from the hashed data and the
+  method's rules. No catalogue may add authentication keys or permissions to
+  it; mutable endpoints and delegations live elsewhere under their own
+  authorization.
+- A composite keeps its AND semantics. Listing ML-DSA and Ed448 as two
+  separate verification methods would not oblige anyone to check both
+  signatures. The key and signature representation profile must require the
+  whole composite; a DID resolver alone gives no cryptographic
+  interoperability.
+- **Name: `did:opx`** (decided 2026-11-29; registration to be attempted
+  later). **Fact.** `did:orb` is a registered method maintained by TrustBloc,
+  so the name in the
+  [identity layering memo](../20-memos/node-identity-layering-and-upgrade-path.md)
+  is unavailable; `opx` was absent from the W3C DID method registry (Group
+  Note of 2026-11-17) when checked on 2026-11-29.
+
+**Existing methods considered.** As reported in the design discussion of
+2026-11-29; each needs checking against its specification before citing:
+
+| Method | What fits | Limit |
+| --- | --- | --- |
+| `did:peer:4` | Short hash form and long form with the document, close to first-contact exchange | Fixes SHA-256 and base58btc; static, designed for peer relationships |
+| `did:vh` | Location-independent identifier, verifiable history, rotation | The current Editors' Draft has no post-quantum profile; `did:vh:1.0` requires SHA-256 and `eddsa-jcs-2022` |
+| `did:webvh` | Published history and update specification | The domain is part of the identifier; v1.0 also requires SHA-256 and `eddsa-jcs-2022` |
+| `did:scid` | General model of self-certifying identifiers, location separate from identifier | Working Draft; the registry of concrete formats is still open |
+
+`did:peer:4` is a good construction pattern, but swapping its SHA-256 for
+SHA-512 would break conformance with that method. For a later persistent
+identity with rotation, contributing a post-quantum profile to `did:vh` or
+the `did:scid` family comes first. Their mandatory log cryptography is still
+classical, and post-quantum keys inside a document do not secure the
+mechanism that authorizes its updates.
 
 **Layers.** The current split between an atomic, self-verifiable key anchor
-and a later identity-continuity layer stays:
+and a later identity-continuity layer, described in the
+[identity layering memo](../20-memos/node-identity-layering-and-upgrade-path.md),
+stays:
 
 | Element | Identifies | On key rotation |
 | --- | --- | --- |
@@ -584,6 +830,32 @@ cache, must be able to obtain the descriptor again.
   supplied descriptor; descriptors must travel by first contact, Seed
   Directory, cache or inside self-contained artifacts; freshness of mutable
   statements needs its own policy.
+- **Key identifier format (`2026-11-29`).** Options: an own
+  `version || multihash` envelope; CIDv1 with `raw`, `json-jcs` or
+  `dag-cbor`; multibase `u`, `b` or `z`; JCS or deterministic CBOR for the
+  block; an existing DID method (`did:peer:4`, `did:vh`, `did:webvh`,
+  `did:scid`) or a narrow own method. Decision (project owner): a JCS block
+  under `orbiplex-canonical-json-jcs-v1`, CIDv1 with `raw` and `sha2-512`,
+  one canonical text form in multibase `u` behind `orbiplex:key:`, and a
+  narrow static DID method `did:opx` over the same CID. DAG-CBOR was first
+  chosen and then withdrawn the same day. Consequences: 105-character
+  identifiers; the existing canonicalizer and its vectors; descriptors about
+  a third larger than binary ones; case-sensitive comparison everywhere; a
+  method specification to write.
+- **Key encodings (`2026-11-29`).** Options: standard raw encodings or SPKI
+  in the descriptor; one field or per-component fields. Decision (project
+  owner): standard raw encodings, exactly one per suite, in a single
+  `public-key` field, with a closed suite registry; SPKI only as an import
+  format. Consequences: no ASN.1 in the identity contract; the suite id
+  alone fixes the interpretation of the key bytes.
+- **Scope of RFC 10073 (`2026-11-29`).** Options: adopt
+  `id-MLDSA87-Ed448-SHAKE256` in full; keep the Orbiplex mechanism and refer
+  to the RFC for the key encoding only. Decision (project owner): the latter.
+  `mldsa87+ed448@v1` keeps its mechanism; its key encoding follows RFC 10073
+  §4.1; verifiers select the mechanism by suite; SPKI with the RFC's OID is
+  never relabelled. Consequences: one signature construction for both
+  suites today; a full migration later needs fresh keys and new
+  `key_id`s (Open Question 12).
 - **TLS profiles (`2026-11-29`).** Decision (project owner): no 0-RTT on any
   surface; post-quantum requirements enforced at acceptance and pinned per
   peer identity; `private-cat5` as the high-margin private profile;
@@ -646,15 +918,35 @@ formats.
    the suites of §7.
 6. **Participant identifiers — resolved on `2026-11-29`.** Participant and
    node identifiers are digests of immutable key descriptors (§7.6).
-7. **Identifier encoding.** Which textual form carries `key_id` (multibase
-   alphabet, prefix, version byte), and should a DID method that defines
-   digest-based identifiers be adopted or specified?
+7. **Identifier encoding — resolved on `2026-11-29`.** A CIDv1 profile
+   (`raw`, `sha2-512`) in multibase `u` behind `orbiplex:key:`, plus a narrow
+   static DID method over the same CID (§7.6).
 8. **SLH-DSA, Ed448 and P-384 implementations.** Which libraries, pinned and
-   reviewed like RustCrypto `ml-kem`, serve the new components?
-9. **Descriptor encoding.** The existing JCS profile, or a restricted
-   deterministic CBOR profile? **Inference.** JCS already has an
-   implementation and golden vectors in `node:canonical-json`, provided the
-   profile fixes the binary-to-text encoding of keys.
+   reviewed like RustCrypto `ml-kem`, serve the new components in Rust and in
+   the Python ceremony tool?
+9. **Descriptor encoding — resolved on `2026-11-29`.** JCS under
+   `orbiplex-canonical-json-jcs-v1`, addressed by the CID codec `raw`. A
+   DAG-CBOR variant considered the same day was withdrawn before any freeze.
+10. **DID method name — resolved on `2026-11-29`.** `did:opx`; registration
+    in the W3C registry is to be attempted later (P104-017).
+11. **Binary key format — resolved on `2026-11-29`.** Standard raw encodings,
+    exactly one per suite, in one `public-key` field; SPKI only as an import
+    format (§7.6).
+12. **Migration to the full RFC 10073 mechanism.** `mldsa87+ed448@v1` stays
+    the Orbiplex mechanism (decided 2026-11-29). Whether to move to the full
+    RFC 10073 algorithm later needs an assessment of:
+    - the differences between §7.2 and the RFC's message preparation,
+      prehash, labels, contexts, signing and verification;
+    - a new suite id or a new version of the suite;
+    - key generation and continuity with existing identities: RFC 10073
+      requires fresh component keys and forbids their reuse in other
+      contexts or combinations, so a migration issues new keys and never
+      relabels key material already used by the current mechanism;
+    - historical interpretation of existing signatures, which keep their
+      suite.
+
+    The suite is part of the hashed descriptor, so a new suite yields a new
+    `key_id` even with identical key bytes.
 
 ## Next Actions
 
@@ -695,7 +987,8 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P104-009 | ~~Composite signature profile~~ | superseded | P104-001 | Replaced on 2026-11-29 by P104-012: no external gate; suites as in §7 instead of ML-DSA-65 + Ed25519 with an SLH-DSA co-signature |
 | P104-010 | Contact PSI exposure bound | todo | — | Transcript retention bounded and documented; exposure recorded in S025; PQ PSI remains a research item. S025 owner |
 | P104-012 | Composite signature suites | todo | P104-001 | `mldsa87+slhdsa-sha2-256s@v1` and `mldsa87+ed448@v1`; composite record format, context-string binding, `key/id`, mandatory verification of all components; custody-suite minima; seed derivation of every component; libraries chosen (OQ8); known-answer, negative and cross-implementation vectors shared with the Python ceremony tool. Signer and identity owners |
-| P104-016 | Key descriptor contract | todo | P104-012 | Descriptor schema with suite id, component keys, component order and verification profile; canonical encoding per OQ9; SHA-512 multihash-style `key_id` with the textual form per OQ7; admitted hash functions in the application profile; golden vectors; deterministic check from an old `did:key` to the descriptor digest of the same key. Identity owner |
+| P104-016 | Key descriptor contract | todo | P104-012 | Closed descriptor schema (`suite`, `public-key`) and closed suite registry with standard raw encodings, key lengths, component order, validation rules and signature algorithms; explicit identity, small-order and subgroup rules for Ed448 points; SPKI import adapter with an explicit OID-to-suite table, refusing keys whose OID denotes another algorithm (such as RFC 10073 `id-MLDSA87-Ed448-SHAKE256` for `mldsa87+ed448@v1`); block as JCS under `orbiplex-canonical-json-jcs-v1` with the domain tag inside; CIDv1 (`raw`, `sha2-512`, 64-byte digest) in canonical multibase `u` behind `orbiplex:key:`; both delivery contracts; full-path vectors descriptor → JCS bytes → SHA-512 → CID → `key_id` text, added to the existing canonical JSON vectors; negative vectors for duplicate fields, non-canonical base64url in keys and identifiers, wrong key length, unsupported suite, padding, whitespace, non-minimal varints, trailing bytes, non-zero pad bits and foreign codecs or hashes; vectors shared with the Python ceremony tool; deterministic check from an old `did:key` to the descriptor digest of the same key. Identity owner |
+| P104-017 | Narrow static DID method `did:opx` | todo | P104-016 | Method specification over the same CID: syntax, Create, Resolve, unsupported Update and Deactivate, deterministic DID document, composite AND semantics in the representation profile, security and privacy considerations; registration in the W3C DID method registry attempted. Identity owner |
 | P104-013 | Identifier cut-over | todo | P104-016 | `node-id` and new participant identifiers as descriptor digests; descriptors carried in root packs, decision bundles, accession and enrollment; separate descriptors and distribution scopes for nyms and routing identities; P025 entries for immutable descriptors kept apart from signed mutable status; every consumer, fixture and schema updated in one change before the first production release; historical `did:key` meaning preserved. P014, P034, P025 and identity owners |
 | P104-014 | Key-agreement policy levels | todo | P104-002; P104-003 | `kem/policy` levels `default`, `prefer-cat5`, `require-cat5`; SecP384r1MLKEM1024 in TLS; native `p384-mlkem1024@v1`; controlled-node declaration; post-handshake check for per-peer requirements; refusal `kem-policy-unsatisfied`; negotiated group in traces. `network` and Node crypto owners |
 | P104-015 | TLS profiles | todo | P104-002 | TLS 1.3 only between nodes; 0-RTT neither sent nor accepted anywhere; `TLS_AES_256_GCM_SHA384` first, `TLS_CHACHA20_POLY1305_SHA256` second on public and carrier profiles, AES-128-GCM refused where Orbiplex controls the choice and offered last outbound to external servers; WebPKI ECDSA on public endpoints; post-quantum requirements enforced at acceptance, recorded in the trace and pinned per peer identity; `private-classical-auth` and `private-cat5` with dedicated TLS keys and a deployment-local trust path; `private-cat5` refuses to start until ML-DSA-87 support is verified. `network` owner |
