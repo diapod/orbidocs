@@ -58,7 +58,8 @@ schedule above the KEM. TLS uses the groups standardized by RFC 10024.
 The project owner accepted [review decisions R1–R7](#review-decisions-r1-r7)
 on 2026-11-29. R1 fixes the layer boundary. The owner selected X-Wing
 for native `x25519-mlkem768@v1` and CFRG `MLKEM1024-P384` for native
-`p384-mlkem1024@v1`. The freeze criteria cover each suite separately.
+`p384-mlkem1024@v1`. The owner accepted BoringSSL as the independent
+peer for Node's RustCrypto X-Wing and Noble for its RustCrypto P-384 KEM.
 [768 evidence](#xwing-freeze) and [1024 evidence](#mlkem1024-p384).
 
 **Review corrections (2026-11-29).** The sender-ephemeral mailbox flow does
@@ -294,17 +295,36 @@ exact encoded X25519 public values, including the sender's ephemeral
 
 ##### Evidence required for suite freeze {#xwing-freeze}
 
-1. **P104-003, byte interoperability.** Pin revision 11, its Appendix C
-   vectors and the versions of two independent full-suite implementations,
-   including Node's RustCrypto-based path. Reproduce every `pk` from its
-   packed seed and every `ct` and `ss` from the 64-byte test encapsulation
-   seed (32 bytes of ML-KEM coins, then 32 bytes of X25519 ephemeral input). Decapsulate
-   each implementation's output with the other. Reload the packed seed
-   and repeat decapsulation. Keep deterministic encapsulation in the test
-   harness. [Published vectors](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html#appendix-C)
-2. **P104-003, refusal and envelope vectors.** Exercise each row above,
-   including low-order `pk_X` and `ct_X` in both implementations' Orbiplex
-   adapters. Show that ML-KEM implicit rejection and a bad AEAD tag have
+**Accepted pair and diagnostic (2026-11-29).** The Rust 1.88.0 probe used
+RustCrypto `x-wing 0.1.1`, `ml-kem 0.3.4` and `x25519-dalek 3.0.0`.
+The crate documents draft-06. P104 uses draft-11 as its conformance target.
+The independent peer was BoringSSL at `a003590712db258f80de823b660ee788589c98cf`,
+using its standalone X-Wing API. Both reproduced the full `pk`, `ct` and
+`ss` for all three draft-11 Appendix C vectors and decapsulated additional
+ciphertexts produced by the other peer. Each returned a different secret
+after a bit flip in the ML-KEM ciphertext with a valid X25519 share.
+BoringSSL refused X25519 inputs `u = 0` and `u = 1` on both paths.
+RustCrypto's `DecapsulationKeyRejectNonContrib` refused both on decapsulation.
+Its stock encapsulator passed the all-zero DH result to the combiner and
+returned a secret for both inputs. These probes ran outside Node.
+[RustCrypto source](https://github.com/RustCrypto/KEMs/blob/086c295975026cc9fcecc508f38cdcb9a08d4906/x-wing/src/lib.rs)
+and [BoringSSL source](https://github.com/google/boringssl/blob/a003590712db258f80de823b660ee788589c98cf/crypto/xwing/xwing.cc).
+
+1. **P104-003, byte interoperability.** Run the pinned Appendix C vectors
+   through Node's L0 entry points on Rust 1.88 and through BoringSSL.
+   Reproduce every `pk` from its packed seed and every `ct` and `ss` from
+   the 64-byte test encapsulation seed (32 bytes of ML-KEM coins, then 32
+   bytes of X25519 ephemeral input). Exchange fresh ciphertexts and
+   decapsulate them at the other peer. Reload the packed seed and repeat
+   decapsulation. Keep caller-supplied coins in the test harness.
+   [Published vectors](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html#appendix-C)
+2. **P104-003, refusal and envelope vectors.** Exercise each outcome above.
+   Set the recipient's `pk_X` and the received `ct_X` in turn to encodings
+   of `u = 0` and `u = 1`. Both peers must refuse each case. Verify in the
+   Node code that encapsulation and decapsulation check the actual `ss_X`
+   in constant time before calling the combiner. Each failure returns
+   `kem-malformed` without producing a hybrid secret. With a valid X25519
+   share, show that ML-KEM implicit rejection and a bad AEAD tag have
    the same observable envelope outcome. An independent §3.2 reader must
    derive the same AEAD key and open a synthetic envelope. Changing the
    suite, family domain or expected recipient CID must prevent opening.
@@ -319,10 +339,10 @@ results above are recorded. P104-005 and P104-006 exercise the live
 family paths. Any later change to the frozen construction requires a new
 suite id.
 
-The 2026-11-29 Go 1.27.0 diagnostic reproduced the recipient public key,
-the ephemeral X25519 public key and the decapsulated shared secret for all
-three Appendix C vectors. Full deterministic encapsulation, independent
-two-way verification and role recovery remain open.
+The earlier Go 1.27.0 diagnostic reproduced the recipient public key,
+the ephemeral X25519 public key and the decapsulated secret for all three
+vectors. Acceptance through Node's strict L0 adapter, the §3.2 envelope
+reader and the P104-008 recovery path remains open.
 
 #### 3.2 Envelope key schedule
 
@@ -412,10 +432,24 @@ full ciphertext and shared secret are carried together in the
 [CFRG B.3](https://www.ietf.org/archive/id/draft-irtf-cfrg-concrete-hybrid-kems-04.html#appendix-B.3)
 and [deterministic encapsulation](https://www.ietf.org/archive/id/draft-irtf-cfrg-hybrid-kems-12.html#appendix-A).
 
+**Accepted pair and diagnostic (2026-11-29).** On Rust 1.88.0 a standalone
+L0 prototype used RustCrypto `ml-kem 0.3.4`, `p384 0.14.0`, `sha3 0.12.0`
+and `shake 0.1.0`. Its independent peer was `@noble/post-quantum` version
+`0.7.1`, using `ml_kem1024_p384` from its `hybrid.js` module.
+Both matched the complete `pk`, `ct` and `ss` for all ten CFRG B.3
+vectors and P108 V4. Each decapsulated
+a fresh ciphertext produced by the other peer. For the 48-byte scalar
+input to deterministic encapsulation, both accepted `n−1` and refused
+`0` and `n`. Noble also accepted a valid ECDH result with `x = 0` on
+both paths and included all 48 zero octets in the combiner.
+[RustCrypto ML-KEM](https://docs.rs/ml-kem/0.3.4/ml_kem/),
+[RustCrypto P-384](https://docs.rs/p384/0.14.0/p384/)
+and [Noble source](https://github.com/paulmillr/noble-post-quantum/blob/0.7.1/src/hybrid.ts).
+
 | Evidence | Owner and acceptance |
 | --- | --- |
 | Descriptor format | P104-016 pins V4's PQ-first public key, JCS block and CID with independent readers. Resolve the descriptor as an agreement key. DID resolution of the same CID yields `NOT_A_SIGNING_KEY`. Swapping the components changes the block and CID. Refuse a mismatch against a supplied expected `key/id`. Pass the fixture to the signed binding verifier. Never retry with the TLS order. This fixes the public format for downstream work. |
-| Primitive interoperability | P104-014 reproduces all B.3 vectors and V4 in two independent full-suite implementations, including Node's Rust path. Match complete `pk`, `ct` and `ss` byte for byte and decapsulate each side's ciphertext at the other. Test fixed scalar inputs `0`, `n−1` and `n`, malformed points and ML-KEM keys, and implicit rejection at the AEAD boundary. Deterministic coins belong in the test harness. |
+| Primitive interoperability | P104-014 repeats all ten B.3 vectors and V4 through Node's Rust 1.88 L0 entry points and Noble. Match complete `pk`, `ct` and `ss` byte for byte and exchange fresh ciphertexts in both directions. At the 48-byte scalar boundary used by seed expansion and deterministic encapsulation, accept `n−1` and return an error for `0` and `n` on exhaustion. Test malformed SEC1 points and ML-KEM keys. With a valid finite point yielding `x = 0`, both KEM paths must combine the full 48-byte coordinate. Verify implicit rejection at the AEAD boundary. Deterministic coins belong in the test harness. |
 | Signer, recovery and envelope | P104-014 checks the signed agreement binding against the expected CID, suite and purpose. Exercise P-384 through the purpose-bound signer, including locked, revoked and wrong-purpose refusals. Restore a retained seed through the normal backup reader, match the descriptor CID and open a pre-backup fixture. An independent §3.2 reader derives the same AEAD key and rejects a changed suite, domain or expected recipient CID. |
 
 Freeze the **native suite** after P104-016's descriptor evidence and
@@ -424,10 +458,10 @@ P104-016 can close before P104-014. Carrier negotiation under §7.4 and
 the P104-007 session transcript have separate acceptance paths. A change
 to frozen bytes or mechanism requires a new suite id.
 
-The 2026-11-29 diagnostic reproduced public keys, deterministic
-ciphertexts and shared secrets for all ten B.3 vectors and for V4 with
-a component harness using Go 1.27.0 and OpenSSL 3.6.4. Independent
-full-suite and Node signer evidence remains open.
+The earlier Go 1.27.0 and OpenSSL 3.6.4 component harness also reproduced
+the B.3 and V4 public keys, deterministic ciphertexts and shared secrets.
+The Node adapter, descriptor, signer, envelope and backup acceptance cases
+above remain open.
 
 ### 4. Algorithm agility contract
 
@@ -1001,8 +1035,8 @@ X25519MLKEM768, and a TLS surface that requires `require-cat5` is unavailable
 rather than degraded: it refuses to start, as `private-cat5` does (§7.5
 rule 7). **Speculation.** A custom `SupportedKxGroup` over the `aws-lc-rs`
 P-384 and ML-KEM-1024 primitives could close the gap before upstream support;
-P104-014 decides. Native `p384-mlkem1024@v1` needs ML-KEM-1024 from the
-RustCrypto backend and a P-384 implementation.
+P104-014 decides. The [native P-384 contract](#mlkem1024-p384) specifies
+the RustCrypto implementation and its independent Noble test peer.
 
 #### 7.5 TLS profiles
 
@@ -1703,13 +1737,15 @@ one record authorizes the whole key-agreement set:
 - **Native 768 KEM (`2026-11-29`, after R1).** The project owner selected
   X-Wing draft-11 for `x25519-mlkem768@v1`. Section 3.1 records the HKDF
   alternative, the outside-TLS rationale and the wire and private-key
-  contracts. P104-003 and P104-008 own the [evidence for suite freeze](#xwing-freeze).
+  contracts. The owner accepted RustCrypto and BoringSSL as the P104-003
+  interoperability pair. P104-003 and P104-008 own the [evidence for suite freeze](#xwing-freeze).
 - **Native 1024 KEM (`2026-11-29`, after R1).** The project owner selected
   CFRG `MLKEM1024-P384` for `p384-mlkem1024@v1`. The earlier HKDF
   candidate was never frozen. The native descriptor uses PQ-first order,
   which changes its CID for the same component keys. P104-016 owns the
-  public format. P104-014 owns native qualification and checks TLS policy
-  separately. [Selection and freeze criteria](#mlkem1024-p384).
+  public format. The owner accepted RustCrypto and Noble as the P104-014
+  interoperability pair. P104-014 owns native qualification and checks
+  TLS policy separately. [Selection and freeze criteria](#mlkem1024-p384).
 
 #### Review decisions R1–R7 {#review-decisions-r1-r7}
 
@@ -1973,11 +2009,13 @@ separation, or deferral with an owner and a return condition in the tracker
 - **KEM.** In `crypto/src/lib.rs`, `X25519Keypair::diffie_hellman` supplies
   raw agreement. `derive_x25519_shared_hkdf_sha256_v1` already expands that
   one secret and rejects empty salt or info. Preserve its existing callers
-  and vectors. Put the X-Wing seed expansion and combiner in L0 and
-  zeroize secret intermediates. Reuse the small-order validation in
-  `validate_x25519_public_key` and enforce §3.1's all-zero result check on
-  both encapsulation and decapsulation. For §3.3, reuse the ML-KEM
-  backend and the signer's purpose-bound key handle. Keep SEC1 decoding,
+  and vectors. Keep X-Wing seed expansion and combination in L0 and
+  zeroize secret intermediates. Reuse `validate_x25519_public_key` for
+  public-input validation. Use `DecapsulationKeyRejectNonContrib` for
+  decapsulation. Encapsulation needs a fallible path that checks the
+  actual ephemeral DH result in constant time and returns `kem-malformed`
+  on an all-zero result before calling the combiner (§3.1). For §3.3,
+  reuse the ML-KEM backend and the signer's purpose-bound key handle. Keep SEC1 decoding,
   scalar sampling and the literal suite label with the P-384 profile.
   The TLS provider owns its RFC 10024 layout. The §3.2 empty-salt
   expansion and authenticated header belong to the envelope profile.
@@ -2117,7 +2155,7 @@ Closing an implementation row requires its stated evidence.
 | --- | --- | --- | --- | --- |
 | P104-001 | Inventory deployed crypto uses and their migration owners | todo | — | For each wire family identify producer, reader, algorithm field or implicit choice, preimage/KDF, key source, custody, retention and wave. For every NFC use trace direct selections, helper callers and non-Rust equivalents. Classify each operation per §4. Link each live signed or wire use to an owned migration and wave, with dated permission for any continuing legacy writes. Record the retained verification path for historical uses, the persistence/rebuild cost for local-only digests, and the admission rule for validation-only comparisons. Compare canonical schemas and mirrored families with Rust/Python dispatch and actual writer defaults. Include plain vs wrapped Ed25519, Agora commitments, P013 key offers, sealed nym exchanges and the TLS endpoints of §7.5. A new or unmapped supported suite fails the inventory comparison; an allowed but unwritten profile is labelled as such. Record a migration row or explicit owner, exposure and revisit condition for each uncovered family. Identify vector sources and check regulatory dates against IR 8547. Node crypto and family owners |
 | P104-002 | Hybrid TLS by construction | todo | — | In each executable that constructs TLS clients or listeners, establish the intended provider before first use and surface an incompatible process default. Replace the ignored installation result in `network`. Audit normal Cargo feature edges, including reqwest `rustls-tls` and the explicit rustls `ring` feature in `bounded-http-fetch-host`. Verify that no shipped executable enables `ring` as its rustls provider. In separate fresh processes, exercise HTTPS-first and peer-first, both WSS endpoints and the Room and HTTPS routes in the implementation map. Observe the negotiated group on the actual connection; refuse a classical-only Orbiplex route, and record a permitted classical external fallback. Composition roots and TLS termination owners |
-| P104-003 | Implement and qualify X-Wing for `x25519-mlkem768@v1` | todo | P104-001 | Implement the accepted draft-11 profile in `crypto`. Pin and review RustCrypto `ml-kem`, cross-check the component with `aws-lc-rs` and retain FIPS 203, RFC 7748 and legacy X25519/KDF vectors. From a 32-byte packed seed reproduce the public key and decapsulate again after reload. With two independent full-suite implementations reproduce Appendix C keygen, deterministic encapsulation and two-way decapsulation byte for byte. Verify constant-time all-zero refusal on both X25519 paths, the other `kem-malformed` cases, ML-KEM implicit rejection and the §3.2 cross-reader AEAD vector. Publish the [primitive evidence](#xwing-freeze) for P104-008. Node crypto owner |
+| P104-003 | Implement and qualify X-Wing for `x25519-mlkem768@v1` | todo | P104-001 | RustCrypto `x-wing 0.1.1` / `ml-kem 0.3.4` ↔ BoringSSL `a0035907` passed 3/3 draft-11 Appendix C vectors and two-way decapsulation outside Node. Stock RustCrypto encapsulation accepted `u = 0, 1`. Qualify the Node adapter on Rust 1.88 with the [pinned pair and refusal cases](#xwing-freeze). Require a constant-time check of the actual X25519 result on both paths. An all-zero result returns `kem-malformed` before the combiner. Reproduce the full bytes, exchange fresh ciphertexts and repeat decapsulation after reloading the 32-byte seed. Verify malformed inputs, ML-KEM implicit rejection and the §3.2 cross-reader AEAD vector. Review the ML-KEM pin, cross-check the component with `aws-lc-rs` and retain FIPS 203, RFC 7748 and legacy X25519/KDF vectors. Publish the primitive evidence for P104-008. Node crypto owner |
 | P104-012 | Composite signature mechanism | todo | P104-001 | Implement §7.2 as a byte-oriented operation in `crypto` with a supplied 68-byte signing CID. Use the caller's family preimage and a fixed expected CID in the primitive vectors. Wire local key selection and descriptor verification through P104-020 and the signer backend once P104-016 supplies the descriptor; keep legacy raw and `apply_domain_wrap` algorithms verifiable. Qualify the component backends (OQ8) with seed/public vectors, Rust–Python cross-verification and refusal of a changed CID, domain, component or signature length. Keep reserved-domain refusals on the generic signer. Crypto and P037 owners |
 | P104-016 | Key descriptor contract | todo | P104-003; P104-012 | Freeze the two-field descriptor schema, closed registry and both delivery profiles of §7.6. For [MLKEM1024-P384](#mlkem1024-p384), reproduce P108 V4 (key seed `00..1f`, coins `00..4f`): 1,568-byte ML-KEM key then 97-byte SEC1 point, canonical block and agreement CID. Check the expected-CID mismatch for a component swap and the DID refusal `NOT_A_SIGNING_KEY`. Supply V4's agreement CID to P104-004 and P104-014 for signed binding checks. Use one native layout. Freeze these public bytes independently of P104-014's signer and interoperability results. Reuse `json-utils` strict parsing and `canonical-json` JcsV1. Validate use, component encoding, order and lengths, Ed448 subgroup rules and the FIPS 203 encapsulation key check before use. Verify descriptor → JCS → SHA-512 → CIDv1 (`raw`, `sha2-512`) → canonical `orbiplex:key:` text with Rust/Python vectors. Reject duplicate fields, invalid points, noncanonical base64url/varints and foreign codecs/hashes per §7.6. Test the explicit SPKI import mapping, including refusal to relabel RFC 10073 keys. Retain the historical Ed25519 reader and reject a descriptor alias for the same key (R4). Identity and crypto owners |
 | P104-017 | `did:obx` method specification and resolver | todo | P104-016; P108-003 | [P108](108-did-obx-method.md) holds the specification (drafted 2026-11-29). Implement its parser and deterministic DID document generation. Reproduce every P108 vector in Rust and Python, including the SLH-DSA and ML-KEM public keys and signature S1 that only OpenSSL has produced so far. Test a supplied descriptor, a wrong CID, a key-agreement descriptor (`NOT_A_SIGNING_KEY`) and each refusal vector; a signing verification method requires all components. The public parser accepts a canonical CID without fetching or claiming live authority. Freeze syntax for P104-013; registration is P104-021. Identity owner |
@@ -2131,7 +2169,7 @@ Closing an implementation row requires its stated evidence.
 | P104-007 | Peer session v2 | todo | P104-003; P104-004 | P014 freezes the versioned signed hello/ack, binding selection, suite selection, KEM direction and key confirmation. Update `protocol`, Schema Gate, `network` and the signer adapter together. Under §4, bind the transcript and both contributions (3DH and ML-KEM) in `crypto`; vector both directions through hello, ack, session id and tx/rx keys. Exercise signed offers, observed direct-carrier groups and modified transcripts through the normal peer entries. Round-trip an encrypted session frame in both directions, cover a probe-only path and preserve v1 within its dated window. P104-013 owns the first composite-signed peer-message after identity cut-over. `network/tests/network_boundary.rs` and ordinary daemon/peer-runtime paths are acceptance entry points. P014, protocol, crypto and peer-runtime owners |
 | P104-008 | PQ participant, nym and routing role keys | todo | P104-004; P104-012 | Pin §7.3 sources, salt, full versioned labels and output lengths. Reproduce P059's 32-byte packed participant X-Wing seed in Rust and an independent implementation. Restore the phrase and each applicable backed-up role through its ordinary reader. After restart verify the original public key, descriptor CID and successful opening of a pre-backup fixture. Refuse a wrong seed or missing material and an all-zero X25519 result on the restored signer path. Record the [role recovery evidence](#xwing-freeze) alongside P104-003's interoperability results before suite freeze. Preserve legacy derivation vectors, the 12-word participant import, 24-word Guardian derivation from 256 bits shared with P105-014 (R5), and refusal of 12 words for a Guardian. Exercise nym/routing vault export and import, and node identity through profile archive restore. P059, vault and profile recovery owners |
 | P104-013 | Identifier cut-over | todo | P104-007; P104-008; P104-016; P104-017; P104-020 | Cut the live consumers over together. Extend `participant-id-core`, scoped identity constructors, stored identities and versioned readers. Trace today’s `network::sign_signal_marker_envelope_v1`, peer-message and advertisement sign/verify pairs. Exercise their composite profiles over a real v2 peer session through the first authorized application message at the remote consumer. Keep v1 fixtures on their own wire profiles. Check carried descriptors in root packs and in contract fixtures for decision bundles, accession and enrollment. The receiving owners demonstrate their live readers at P104-011. Exercise mixed-suite `node-succession.v2` under R4 through the P014 prepare, operator import and accept paths, including persisted v1 decisions, expiry, cutoff and separate endpoint evidence/pins. Exercise P025 retrieval of immutable descriptors and the R7 family defaults for missing, conflicting, older and revoked status, including replay after restart. Keep P059 nym and routing identifiers in separate distribution scopes. P014, P034, P025 and identity owners |
-| P104-014 | Key-agreement policy levels | todo | P104-002; P104-004; P104-007 | The host resolves controlled-node declarations and federation floors for the authenticated subject and surface. Supply the agreed minimum to transport/session selection. Test `default`, `prefer-cat5` and `require-cat5` with both suite bindings present, missing category-5 support, a concurrent raised floor and a reconnect. A category-5-only TLS listener refuses startup while its group is unavailable; a 768 result under the required minimum yields `kem-policy-unsatisfied`. Freeze native `p384-mlkem1024@v1` after P104-016 fixes its PQ-first descriptor and the [§3.3 acceptance cases](#mlkem1024-p384) pass. Require two independent full-suite implementations, including Node, to reproduce B.3 and P108 V4 (key seed `00..1f`, coins `00..4f`): ML-KEM first in `pk`, `ct` and the CG combiner, exact bytes and two-way decapsulation. Exercise scalar and point validation, ML-KEM implicit rejection, the expected signed binding and signer refusals, packed-seed restore and opening a pre-backup envelope through §3.2. Qualify the live TLS group separately in RFC 10024 P-384-first order. Host policy, network, signer and crypto owners |
+| P104-014 | Key-agreement policy levels and native P-384 qualification | todo | P104-002; P104-004; P104-007 | The host resolves controlled-node declarations and federation floors for the authenticated subject and surface. Supply the agreed minimum to transport/session selection. Test `default`, `prefer-cat5` and `require-cat5` with both suite bindings present, missing category-5 support, a concurrent raised floor and a reconnect. A category-5-only TLS listener refuses startup while its group is unavailable. A 768 result under the required minimum yields `kem-policy-unsatisfied`. The RustCrypto prototype (`ml-kem 0.3.4`, `p384 0.14.0`) ↔ `@noble/post-quantum 0.7.1` passed 10/10 CFRG B.3 vectors, P108 V4 and two-way decapsulation. Repeat through Node on Rust 1.88 with the [§3.3 pins and acceptance cases](#mlkem1024-p384). Match complete PQ-first `pk`, `ct` and the CG `ss` for B.3 and V4 (seed `00..1f`, coins `00..4f`), then exchange fresh ciphertexts. Verify scalar and point handling, ML-KEM implicit rejection, the expected signed binding and signer refusals, packed-seed restore and opening a pre-backup envelope through §3.2. Native freeze requires this evidence and P104-016's PQ-first descriptor. Qualify the live TLS group separately in RFC 10024 P-384-first order. Host policy, network, signer and crypto owners |
 | P104-015 | TLS profiles | todo | P104-002; P104-013; P104-014 | Apply §7.5 at each actual terminator: TLS 1.3 on peer links, zero early data, profile-specific group, certificate authentication and AEAD, including the external-only fallback. On both peer paths verify the durable profile pin at admission and retain independent endpoint-certificate checks. Exercise restart, a stronger concurrent pin and a resumed connection with insufficient evidence. For private mTLS, provision separate client and server credentials, require both identities and test wrong or missing client credentials. `private-cat5` stays unavailable until the required group, ML-DSA-87 handshake and trust path work end to end. Check real negotiated properties and no protected traffic on refusal, with the peer-admission model traces. Network, termination and host persistence owners |
 | P104-009 | ~~Composite signature profile~~ | superseded | P104-001 | Replaced on 2026-11-29 by P104-012: no external gate; suites as in §7 instead of ML-DSA-65 + Ed25519 with an SLH-DSA co-signature |
 | P104-010 | Contact PSI exposure bound | todo | — | Document what a recorder obtains from PSI evaluate and subsequent token lookup. Exercise both HTTP routes against the sidecar, verify live elements and tokens are absent from retained bodies, logs and exports on success and refusal, and specify limits for any retained metadata that Orbiplex controls. Link the P058-028 / S025 result for paired audit rows, expiry, restart and restore when available. Keep that acceptance open until exercised. P058-027 owns candidate completeness. PQ PSI remains research. S025 owner |
