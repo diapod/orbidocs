@@ -467,6 +467,38 @@ history unchanged and are no longer admitted; the bundled fixture is replaced
 under a new pinned digest. After the freeze, any change needs a new version
 with the compatibility path described above.
 
+#### Federation-specific component configuration (planned) {#federation-component-extensions}
+
+In the revised root, a federation may publish configuration for its own
+components in one optional `extensions` block. For example, Emergat can
+include this fragment in the pack selected by `orbiplex-main`:
+
+```json
+{
+  "extensions": {
+    "namespace": "emergat",
+    "values": {
+      "emergat/custom-key": "local-calendar"
+    }
+  }
+}
+```
+
+The federation chooses its namespace slug explicitly. Each key in `values`
+has exactly the form `<namespace>/<local-name>`. Each part matches
+`[a-z0-9]+(?:-[a-z0-9]+)*` in full. The loader checks the
+prefix against the signed `namespace`. A display-name or domain change leaves
+these keys usable. Two federations may choose the same slug: a component reads
+its exact key only from the verified active federation and pack revision.
+
+Reuse the ceremony and loader's canonical JSON, size limits, signatures and
+restart-only activation. They preserve every extension value, including
+values for components absent from the node. A component validates the value
+against its own contract before use. Unknown top-level fields still fail
+admission. A custom key cannot override a standard field, grant a capability
+or cause a component to be loaded. Pack authors include only data suitable
+for distribution to every holder of the pack.
+
 ### 4. Distribution Defaults (`orbiplex-main`)
 
 **Current state, verified in code.** Today all four surfaces default to empty
@@ -1156,6 +1188,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-040 | Derive keyless (NUMS) identifiers for federation-root orgs | todo | Ceremony tooling gains `org-id-derive`, implementing RFC 9380 `edwards25519_XMD:SHA-512_ELL2_RO_` with the DST and message encoding from §6 "Keyless identifiers for federation-root orgs", using only the Python standard library like the rest of the tool. It passes the RFC 9380 test vectors for that suite plus project vectors for the message encoding. The ceremony manifest records `genesis_ceremony_id`. `--production-orbiplex-main` recomputes the org identifier from manifest inputs and rejects a mismatch. `root-draft-from-roster`, `assemble --strict` and `verify` reject any custody rule that lists the key embedded in its own `org/id`, in every profile. `smoke-test.sh` and `test_production_profile.py` stop reusing one key as both org identifier and custodian; where a case such as 4-of-4 depends on that key, add a custodian key rather than lowering the threshold. The HOWTO and the `DIA-ROOT-001` activation use the derived identifier. |
 | P076-041 | Reject stranger and self-listed org signers in the federation-root loader | done | Implemented 2026-11-28 in the daemon loader (`daemon/src/config.rs`). `validate_federation_root_signers` runs after every attestation root validates and rejects a cryptographically valid signature whose key is neither a participant root's own key nor authorized by the `federation-root` rule of an org root in the same pack, matching ceremony `--strict`; a key authorized only for `capability-issuance` or `capability-revocation` counts as a stranger on the root. `validate_federation_root_custody_policies` rejects any custody rule, for any purpose, that lists the key embedded in its own `org/id`, in bare-key or participant-id form. The raw-digest-pinned bundled-fixture bypass is unchanged; the fixture's only signer is its participant root. Unit tests cover a stranger beside a met org threshold, an unrelated signature beside a participant self-signature, a root signature by an issuance-only custodian, the embedded key in a `federation-root` rule, as a participant id, and in a revocation rule, plus an accepted pack mixing a participant self-signature with org custodians. Runtime endorsement and alliance-half verification already reject unauthorized signers through the shared `accepted_signer_keys` (`UnauthorizedSigner`), so they had no stranger gap. The upgrade note lives in the Federation Bootstrap and Trust HOWTO §4. Agora `org-custody-policy.v1` alignment is P076-042; ceremony tooling checks stay with P076-040. |
 | P076-042 | Resolve Agora org authority from root custody rules | todo | Consume the signed root fixtures from P105-005, the coexistence fixture from P106-002, and the [P104-024](104-post-quantum-cryptographic-migration.md#agora-custody-decision) decision schema and vectors. Project the referenced org rule into one effective policy for `agora-service` and `agora.record.admit`. On both paths admit an in-scope `any-authorized` record with valid delegation and a P104-023 record with a tool-assembled v2 threshold decision. Refuse root-backed authority when the rule is absent, the topic is outside scope or the configured delegation TTL is exceeded. Accept a valid delegation exactly at the TTL limit in each mode. Match the ceremony's v2 SHA-512 target before and after all three relay stamps. Refuse a v1 SHA-256 target in a v2 decision, a substituted rule or target and the key embedded in the org's own `org/id` (P076-041). Exercise startup rejection of conflicting local custody, including a local grant absent from the root. Ship ceremony digest, sign, assemble and verify commands and verify archived v1 under its historical authority. Decide whether the local registry continues for orgs outside the active root under the embedded-key rule or is retired with a migration note. [§6](#agora-root-custody-decision) |
+| P076-043 | Admit [federation-specific component configuration](#federation-component-extensions) in the revised root | todo | Coordinate with P105-005 before the root format freezes. Verify signed packs with and without `extensions` through the ceremony and loader. With the example component installed, read its exact value after activation. Without it, verify and preserve the same pack and digest. Refuse a foreign prefix, a malformed key, an unknown top-level field and a value changed after signing. Switching to another federation with the same slug must never return the previous pack's value. |
 
 ## Implementation Recommendations
 
