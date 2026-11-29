@@ -300,6 +300,12 @@ A descriptor is a JSON object with exactly two members:
 
 The domain tag `"orbiplex/key-descriptor/v1"` versions the schema.
 
+The [structural ingress schema](../../schemas/key-descriptor.v1.schema.json)
+admits a non-empty printable ASCII suite token without spaces and a
+non-empty string in the unpadded base64url alphabet. Registry membership,
+suite use and canonical decoding are checked after a CID match. This
+allows resolution to report a matching future suite as unsupported.
+
 #### 4.2 Canonical block
 
 The block is the UTF-8 form of the two-element array
@@ -367,7 +373,10 @@ lengths make unambiguous.
 "Raw" means the encoding the standard defines, never whatever a library
 exports under that name. SPKI is an import format only: an import adapter
 maps an exact algorithm identifier to the one suite it denotes and builds the
-canonical descriptor. An identifier that denotes another algorithm, such as
+canonical descriptor. The X-Wing mapping uses OID `1.3.6.1.4.1.62253.25722`,
+absent parameters and the raw public key in an octet-aligned BIT STRING
+([X-Wing draft-11 §5.8](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html#section-5.8)).
+An identifier that denotes another algorithm, such as
 `id-MLDSA87-Ed448-SHAKE256`, is never relabelled.
 
 #### 4.5 Validation
@@ -422,8 +431,9 @@ which one it uses:
 Key validation (section 4.5) follows the CID match in both cases.
 
 Resolvers MUST enforce the version 1 input limit of 4,096 bytes before
-hashing or parsing a candidate. For canonical-block delivery, also refuse
-a block larger than the largest encoding supported by the resolver.
+hashing or parsing a candidate. After a CID match, refuse a canonical block
+larger than the largest encoding supported by the resolver in either
+delivery profile.
 The largest of the four v1.0 canonical blocks occupies 3,628 bytes
 (`mldsa87+slhdsa-sha2-256s@v1`).
 

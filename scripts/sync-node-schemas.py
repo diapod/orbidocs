@@ -216,6 +216,7 @@ SCHEMA_WHITELIST = (
     "whisper-release-intent.v1.schema.json",
     "whisper-source-certificate.v2.schema.json",
     "whisper-source-profile.v2.schema.json",
+    "key-descriptor.v1.schema.json",
     "witness-key-delegation.v1.schema.json",
     "witness-signing-request.local.v1.schema.json",
     "witness-signing-request.local.v2.schema.json",
