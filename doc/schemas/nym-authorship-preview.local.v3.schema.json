@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-preview.local:v3",
+  "title": "nym-authorship-preview.local.v3",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile/digest": {
+      "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/profile~1digest"
+    },
+    "operation/id": {
+      "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/operation~1id"
+    },
+    "certification/id": {
+      "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/certification~1id"
+    },
+    "local-passphrase": {
+      "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/local-passphrase"
+    },
+    "content": {
+      "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/content"
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status-authority": {
+          "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/case/properties/status-authority"
+        },
+        "not-after": {
+          "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/case/properties/not-after"
+        },
+        "authority/policy": {
+          "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/case/properties/authority~1policy"
+        },
+        "disclosure": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Explicit private release input. The source owner supplies commitments, independent random openings, case binding and signatures; never included in ordinary source readback.",
+          "if": {
+            "properties": {
+              "custody": {
+                "properties": {
+                  "mode": {
+                    "const": "held-under-obligation"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "custody/offers"
+            ],
+            "properties": {
+              "custody/offers": {
+                "minProperties": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "custody/offers": {
+                "maxProperties": 0
+              }
+            }
+          },
+          "required": [
+            "condition",
+            "audiences",
+            "executors",
+            "custody",
+            "payload/bytes",
+            "grouped"
+          ],
+          "properties": {
+            "condition": {
+              "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/case/properties/disclosure/properties/condition"
+            },
+            "audiences": {
+              "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/case/properties/disclosure/properties/audiences"
+            },
+            "executors": {
+              "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/case/properties/disclosure/properties/executors"
+            },
+            "custody": {
+              "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/case/properties/disclosure/properties/custody"
+            },
+            "custody/offers": {
+              "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/case/properties/disclosure/properties/custody~1offers"
+            },
+            "source/detached": {
+              "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/case/properties/disclosure/properties/source~1detached"
+            },
+            "payload/bytes": {
+              "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/case/properties/disclosure/properties/payload~1bytes"
+            },
+            "grouped": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "criterion",
+                "join/policy",
+                "holder/grants"
+              ],
+              "properties": {
+                "criterion": {
+                  "$ref": "whisper-embargo-original.v2.schema.json#/properties/grouping"
+                },
+                "join/policy": {
+                  "$ref": "whisper-embargo-original.v2.schema.json#/properties/join~1policy"
+                },
+                "holder/grants": {
+                  "$ref": "whisper-embargo-original.v2.schema.json#/properties/holder~1grants"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "status-authority",
+        "not-after",
+        "authority/policy",
+        "disclosure"
+      ]
+    }
+  },
+  "required": [
+    "profile/digest",
+    "operation/id",
+    "certification/id",
+    "content",
+    "case"
+  ],
+  "description": "Local explicit authorship preview with private grouping consent under the existing certification and vocabulary pin."
+}

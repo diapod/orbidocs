@@ -32,6 +32,15 @@ current epoch pin. Both language renderings and typed local advice are
 private to the session. This route supplies the context needed for
 certification and authoring review. It grants no consent or signing use.
 
+The grouped source preview uses
+[`nym-authorship-preview.local.v3`](../../../schemas/nym-authorship-preview.local.v3.schema.json)
+on the operator route `POST /v1/identity/nym-issuance/authoring-preview-grouped`.
+The host checks the independently issued certificate and replays the
+existing pin, then freezes the private criterion with the ordinary
+authorship intent. Sign and readback verify the exact pin in that
+sealed checkpoint. The source's sealed workflow keeps the pin's identity
+private, and binding a case extends the pin through its retained horizon.
+
 The private `whisper-correlation-descriptor.v1` contains the rule id and
 version and ordered, typed, normalized fields. Its key is `gk1:` followed by
 unpadded base64url of SHA-256 of JCS over
