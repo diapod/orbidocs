@@ -15,7 +15,9 @@ use and key-agreement binding (§§4.3 and 5.2), R4 for continuity from a
 historical `did:key` (§5.3), and R7 for application status (§8.8). R1 puts
 application context in the envelope. On the same date the owner selected
 X-Wing (draft-11) for `x25519-mlkem768@v1`. P104-003 owns full KEM interoperability and
-P104-008 owns role recovery and P104-027 owns retained ML-KEM component evidence before the corresponding envelope-suite freeze. [P104 §3.1](104-post-quantum-cryptographic-migration.md#31-kem-contract)
+P104-008 owns role recovery and P104-027 owns retained ML-KEM component
+evidence before the corresponding envelope-suite freeze.
+[P104 §3.1](104-post-quantum-cryptographic-migration.md#31-kem-contract)
 The owner also selected CFRG `MLKEM1024-P384` for native
 `p384-mlkem1024@v1`. P104-016 freezes the agreement descriptor encoding
 in §4.3 using V4’s published public key. P104-025 regenerates the same
@@ -521,7 +523,17 @@ with the underlying resolution error, as specified in
 [DID Resolution §5.1.2](https://www.w3.org/TR/2026/CRD-did-resolution-1.0-20261128/#resolve-the-did).
 After successful resolution the bare DID dereferences to its document. The literal URL
 `did:obx:<cid>#key` dereferences to the verification method of section 6.1.
-Any other syntactically valid fragment yields `NOT_FOUND`.
+For any other syntactically valid fragment, this method selects
+`DEREFERENCING_ERROR_FAILED` with the local reason `NOT_FOUND`. At this
+point the DID document has already been found.
+
+The Orbiplex CLI represents dereferencing errors as JSON objects with an
+`error` member. An invalid URL uses `https://www.w3.org/ns/did#INVALID_DID_URL`.
+A resolution failure uses `DEREFERENCING_ERROR_RESOLUTION_ERROR` and includes
+the resolution problem object in `cause`. An unknown fragment uses
+`DEREFERENCING_ERROR_FAILED` and includes `"reason": "NOT_FOUND"`.
+This JSON binding belongs to the CLI. The error identifiers follow
+[DID Resolution §§5.1 and 5.6](https://www.w3.org/TR/2026/CRD-did-resolution-1.0-20261128/#dereferencing-errors).
 
 #### 5.6 Errors
 
@@ -536,8 +548,8 @@ to the generic DID Resolution type.
 | `https://docs.orbiplex.ai/ns/did-obx#INVALID_KEY_DESCRIPTOR` | `https://www.w3.org/ns/did#INVALID_DID` | The matching block is not canonical, breaks the schema or holds an invalid key |
 | `https://docs.orbiplex.ai/ns/did-obx#UNSUPPORTED_SUITE` | `https://www.w3.org/ns/did#FEATURE_NOT_SUPPORTED` | The suite is unknown to this resolver |
 
-All other failures use the generic types directly: `INVALID_DID`,
-`INVALID_DID_URL`, `NOT_FOUND`, `REPRESENTATION_NOT_SUPPORTED` and
+Other resolution failures use the generic types `INVALID_DID`,
+`NOT_FOUND`, `REPRESENTATION_NOT_SUPPORTED` and
 `FEATURE_NOT_SUPPORTED`.
 
 ### 6. DID document
@@ -1010,7 +1022,7 @@ complete [versioned context](108-did-obx-method/did-obx-v1.jsonld) from §6.4.
 | D8. Signature mechanism restated in section 7 | Accepted by the project owner, 2026-11-29 | Normative reference to P104 only | External readers get a complete text. Vector S1 guards against drift |
 | D9. Four descriptor suites in v1.0 | Accepted by the project owner, 2026-11-29 | Freeze six entries including the two provisional session suites, or delay the whole registry until P014 reviews the session schedule | Session additions follow P104-007/026 in v1.x. Existing blocks and CIDs are independent of those additions |
 | D10. Register extension terms separately (OQ2) | Selected, 2026-11-29 | Keep the extension terms solely in the method-local vocabulary | Prepare the definitions and full versioned JSON-LD context for `OrbiplexKeyDescriptor` and `keyDescriptor`. The documentation owner retains the namespace and the identity owner tracks the two term entries separately from `obx` |
-| D11. Use dated DID Resolution v1 results (OQ4) | Selected, 2026-11-29 | Use the v0.3 model cited by DID Core v1.1, or follow the unversioned editor’s draft | Sections 5.4–5.6 pin the v1 result model and error types from the dated draft. DID Core supplies the document model |
+| D11. Use dated DID Resolution v1 results (OQ4) | Selected, 2026-11-29 | Use the v0.3 model cited by DID Core v1.1, or follow the unversioned editor’s draft | Sections 5.4–5.6 pin the v1 result model and error types from the dated draft. DID Core supplies the document model. Recheck §5 at P104-021 and reopen D11 if W3C changes or removes the dereferencing feature marked at risk |
 | D12. Registry IP posture (OQ5) | Accepted by the project owner, 2026-11-29 | Make an additional project-wide royalty-free patent commitment | The authorized registrant personally confirms the required statement in P104-021. A separate patent commitment requires a rights-holder decision. Revisit before the first external implementation and by P104-021 at the latest |
 
 The [DID Extensions registration policy](https://www.w3.org/TR/2026/NOTE-did-extensions-20261110/#the-registration-process)
