@@ -195,7 +195,7 @@ Primary uses:
 - node-self revocation or self-assertion where the protocol profile requires
   the node rather than the participant to sign.
 
-Properties:
+Properties of the existing v1 profile:
 
 - canonical subject id: `node:did:key:...`,
 - typical algorithm: Ed25519 for signatures,
@@ -204,9 +204,13 @@ Properties:
 - controlled by the local daemon installation,
 - not a human consent key.
 
-[P104](104-post-quantum-cryptographic-migration.md) keeps this key Ed25519 and
-binds post-quantum ML-KEM keys, and later ML-DSA keys, to it through a signed
-`pq-key-binding.v1` record; the canonical subject id does not change.
+At the P104 cut-over, the descriptor of the composite `mldsa87+ed448@v1`
+signing key determines the node's `node:did:obx:u…` subject id. The shared
+registry fixes each suite's use. The identity key signs a
+`key-agreement-binding.v1` to authorize a complete agreement key set for one
+purpose (P104-004). Existing Ed25519 `did:key` ids retain their historical
+meaning. P104-013 owns node succession to the new identity under
+[P104 R3 and R4](104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
 
 What it must not be used for:
 

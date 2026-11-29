@@ -1008,6 +1008,13 @@ covered by Story 000 `rotation-smoke`. Seed Directory publication/replay of
 succession proofs and automatic endpoint-evidence migration are deliberately
 not part of this slice.
 
+For the Ed25519-to-composite transition, P104-013 owns the planned
+`node-succession.v2`. Both identities sign the same succession payload.
+The verifier checks the expected predecessor and the successor's descriptor
+CID before the operator accepts succession under NT-018. The predecessor
+signs before its write cutoff or under a dated migration permission.
+Historical v1 proofs keep their own verifier. See [P104 R4 and R6](104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
+
 Decisions after the local NT-018 slice:
 
 1. `/v1/operator/node-succession/{succession_id}/accept` derives

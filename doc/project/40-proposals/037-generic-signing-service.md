@@ -426,10 +426,13 @@ undo its effect or grant permission to repeat it. Node's code-coupled boundary i
 `node:daemon/docs/MIDDLEWARE-INSTANCES.md`. This extension does not change any
 artifact signature framing or independently qualify its consumers.
 
-[P104](104-post-quantum-cryptographic-migration.md) adds ML-KEM-768 keys under
-the signer and a `decapsulate` operation that mirrors `derive_shared_secret`
-and its `DomainTag` policy, so callers of the hybrid KEM never hold the private
-key (P104-004). Signature algorithms stay Ed25519 until P104-009 opens.
+[P104](104-post-quantum-cryptographic-migration.md) proposes signer-held
+key-agreement sets and a policy-checked `decapsulate` operation (P104-004).
+The subject signs the purpose-scoped binding of the complete set. The crypto
+backend owns private-key operations, and the calling artifact family owns
+the signed payload and authorization context. P104-012 and P104-020 define
+the composite signing primitive and record profile. Historical Ed25519
+artifacts use their original verification profile.
 
 ### `signer-service` crate
 

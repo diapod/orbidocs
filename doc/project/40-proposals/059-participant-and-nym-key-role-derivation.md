@@ -251,10 +251,15 @@ The core invariant is:
 - multiple role-specific derivation contexts,
 - no informal “private key A becomes private key B” chaining.
 
-[P104](104-post-quantum-cryptographic-migration.md) adds ML-KEM-768 role keys
-derived from the same root under new purposes, beside the existing `…/dh`
-purposes (P104-008). Recovery from the mnemonic then reproduces them; no new
-mnemonic is needed and v1 purposes keep their meaning.
+[P104 §7.3](104-post-quantum-cryptographic-migration.md#73-keys-and-identifiers)
+proposes new signing and static key-agreement component purposes for
+participants. P104-008 derives them from the 64-byte BIP39 role root before
+the historical SLIP-0010 signing branch and preserves the v1 derivations.
+The participant phrase restores the new participant keys and the historical
+participant identifier. The corresponding nym and routing components derive
+from their respective per-item seeds (§4); restoring them also requires the
+encrypted vault backup. The `participant/dh` binding of P104 §7.7
+authorizes a complete key-agreement set for that purpose.
 
 ### 3. Participant roles
 

@@ -124,7 +124,8 @@ of three planes:
 - the federation repository contract;
 - the conformance policy artifact and its evaluation;
 - the update security model;
-- the two custody purposes;
+- the software-release and conformance custody purposes and the optional
+  appointment of rebuilders through root custody;
 - the membership consequences of non-conformance.
 
 **What it does not own:**
@@ -186,16 +187,26 @@ the P105 document index, never in the root pack.
 
 ### 3. Authority: custody purposes {#authority}
 
-The revised root v1 (P105 D9) adds three custody purposes, and a fourth when
-`rebuilders-custody?` is set, following the P076 §6 rule that a new class of
-org act gets its own purpose through a schema revision:
+P106 contributes three software and conformance purposes to the revised
+root v1 (P105 D9), and a fourth when `rebuilders-custody?` is set.
+The same root schema also admits the optional `agora-authority` rule
+specified in [P105-005](105-swarm-genesis-founding-ceremony.md#agora-custody-rule).
+Each purpose has its own authorized keys, mode and suite. A key shared by
+two rosters acts only under the rule for the operation being verified.
 
-| Purpose | Signs | Typical rule | Holders |
+| Purpose | Holders and typical rule | Operation and implementation owner | Acceptance against the active root |
 | :--- | :--- | :--- | :--- |
-| `software-release` | The repository's TUF root metadata | Threshold, at least a strict majority | Release maintainers |
-| `conformance-policy` | `federation-conformance-policy.v1` | Threshold, at least a strict majority | As the federation's charter decides |
-| `conformance-emergency` | Emergency policies with a sunset (§5.3) | Lower threshold; schema minimum one key, recommended two | As the charter decides: the Guardians or another roster |
-| `rebuilders` (only with `rebuilders-custody?`) | The TUF `rebuilders` role | Threshold | Independent rebuilders (§4) |
+| `software-release` | Release maintainers, at least a strict majority | TUF root metadata (P106-003), checked by the updater (P106-004) with the role verifier (P106-014) | Accept a valid TUF root matching the signed release roster and threshold. Change only the roster or only the threshold in otherwise valid metadata and refuse each. Refuse a root signature below the §4 suite floor. |
+| `conformance-policy` | Charter-designated roster, at least a strict majority | Regular policy issuance and emergency ratification (P106-001, P106-005, P106-011) | Accept a regularly authorized policy. Refuse one signature short of quorum and a regular policy signed solely by a distinct emergency roster. Ratification also requires the charter's vote when applicable (§5.3). |
+| `conformance-emergency` | Charter-designated Guardians or other roster, minimum one key, two recommended | Provisional critical floors (P106-011) and consent to shorten a release time lock (P106-004) | Accept a restrictive, time-bounded floor signed by the emergency quorum. Let it lapse without regular ratification, even if that quorum endorses it again. Accept a shorter delay only with both the emergency threshold and valid `targets` authorization. Exercise each missing authorization. |
+| `rebuilders` (only with `rebuilders-custody?`) | Independent rebuilders, threshold | Appointment of the delegated TUF role (P106-007) and verification of rebuild attestations (P106-004) | With the flag absent or false, accept a valid `targets` delegation. With it true, require the delegated keys and threshold to match the root rule exactly. Refuse either mismatch, and in both modes refuse fewer than `k` eligible attestations or a set that fails the role's diversity constraints. |
+
+P106-002 owns the four rule shapes and their signed fixtures within the shared
+P105-005 root revision. The ceremony verifier and loader agree on the effective
+rules. For each majority example use a two-of-three roster. Refuse an
+unreachable threshold even when the pack itself has all required signatures.
+The consumers above exercise those rules with independently signed operations.
+The remaining TUF roles, including `models`, follow §4.
 
 - **Who holds the keys.** Release maintainers are not Key Guardians. Their
   mandate differs (proposed constitutional `const:def.16`). Guardians assign
@@ -206,8 +217,9 @@ org act gets its own purpose through a schema revision:
   release installable.
 - **Root changes.** Rotating release keys changes the root pack, under the P105
   continuity rule. An ordinary release never does.
-- **Binding the two chains.** A client refuses a TUF root whose root-role keys
-  and threshold differ from the active root pack's `software-release` rule.
+- **Binding the two chains.** A client refuses a TUF root if either its
+  root-role keys or its threshold differs from the active root pack's
+  `software-release` rule.
   A captured repository therefore cannot introduce its own trust anchor.
 
 ### 4. Update security {#updates}
@@ -227,6 +239,16 @@ the minimum for the `software-release` rule (P104). `targets`, `rebuilders`,
 they sign often and every update check fetches them. **Speculation.** Common
 TUF clients do not yet support these suites; the updater may need its own
 verifier for them.
+
+P106-014 owns the TUF encoding for each composite scheme. Its verifier
+derives the Orbiplex descriptor CID from the expected TUF role key and binds
+it into the P104 §7.2 signature context. A TUF key identifier is the digest
+of the canonical TUF key object. The adapter verifies that identifier and
+maps the key to its descriptor before comparing it with the custody rule.
+The preimage is the canonical TUF `signed` object. Define how both component
+signatures occupy one TUF `sig` and count the verified key once toward the
+role threshold. Publish one signed metadata fixture and a refusal for a
+different key or a missing component. [TUF specification §§4.2.1–4.2.2](https://theupdateframework.github.io/specification/latest/#object-format)
 
 **An artifact may be installed only when all of these hold:**
 
@@ -365,9 +387,15 @@ performs updates. Conformance (§5) works the same on every platform.
 }
 ```
 
-- **Signing.** Signatures cover `"federation-conformance-policy.v1\0" ||
-  canonical-json(policy without signatures)` and must satisfy the
-  `conformance-policy` rule of the active root.
+- **Signing.** Both components sign the `orbiplex-canonical-json-jcs-v1`
+  bytes of the policy without `signatures`. Supply the domain
+  `federation-conformance-policy.v1` once in the P104 §7.2 context.
+  P106-001 defines how the signed data identify the operation and, for
+  ratification, the provisional floor being ratified. The verifier selects
+  the matching root rule from that operation. Issuing a regular policy or
+  ratifying a provisional floor requires `conformance-policy`. Issuing a
+  provisional critical floor requires `conformance-emergency` and the
+  restrictions and sunset in §5.3.
 - **Ordering.** `policy_version` is monotonic.
 - **Effect of each floor.** It restricts only the surfaces it names, and only
   from `effective_at` onward.
@@ -636,8 +664,9 @@ D16, 5 by D17, 6 by D18.
    and the surface mapping, with golden vectors.
 2. Freeze the repository contract: TUF role layout, rebuild attestation,
    transparency log inclusion, time lock, and the binding to the root pack.
-3. Contribute the custody purposes and `rebuilders-custody?` to the revised
-   root v1, together with the P105 and P107 fields.
+3. Contribute the software and conformance purposes and `rebuilders-custody?`
+   to the joint P105/P107 root revision. Verify their coexistence with the
+   optional Agora rule from P105-005.
 4. Build the updater with offline import and identifier-free fetching; build
    enforcement in peers and official services.
 5. Write the federation release-maintainer HOWTO, covering patch series,
@@ -652,17 +681,17 @@ completion.
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
-| P106-001 | Freeze `federation-conformance-policy.v1` | todo | P051 surfaces | Schema, signing domain, closed observation kinds, severity grace table, emergency sunset and ratification, never-restricted surfaces, refusal codes citing policy version and rule id; golden vectors |
-| P106-002 | Custody purposes in the revised v1 | todo | P076-BRAND-001; P105-005 | `software-release`, `conformance-policy`, `conformance-emergency`, optional `rebuilders` and the flag `rebuilders-custody?`; loader validation; continuity under P105 |
+| P106-001 | Freeze `federation-conformance-policy.v1` | todo | P051 surfaces | Schema, signed operation and domain (§5.1), closed observation kinds, severity grace table, emergency sunset and ratification, never-restricted surfaces, refusal codes citing policy version and rule id. Pin the signed bytes and verify that a provisional issuance cannot be presented as regular ratification, including when the rosters overlap. |
+| P106-002 | Software and conformance purposes in the shared root revision | todo | P076-BRAND-001; P105-005 | Extend the P105-005 fixtures with `software-release`, `conformance-policy`, `conformance-emergency`, optional `rebuilders` and `rebuilders-custody?` under P105 continuity. Verify signed packs with and without `agora-authority`, including a pack with the Messaging pair and flag-enabled rebuilders, through the canonical and mirrored schemas, ceremony verifier and loader. Assert the exact roster, mode, threshold and suite for each declared purpose and preserve Agora's signed namespaces and TTL. Refuse both flag/rule mismatches (true without a rule, false or absent with one). Supply purpose-specific fixtures to the [§3 consumer tasks](#authority) for quorum and cross-purpose refusals, and the mixed-purpose fixture to P104-024 and P076-042. |
 | P106-003 | Repository contract | todo | P106-002 | TUF role layout and expiries; `federation-rebuild-attestation.v1`; transparency log inclusion and witness cosignatures; `not_before` time lock; TUF root bound to the root pack rule; channel and version scheme |
-| P106-004 | Updater | todo | P106-003; P107-005 | Verification of all five install conditions, including the pre-installation intervention query; pinning, rollback, channel switch; identifier-free mirror fetching; offline bundle import; opt-out at installation and later; manual mode for cold profiles |
-| P106-005 | Conformance evaluation in peers | todo | P106-001 | Per-surface evaluation of the active policy; official services enforce; restriction notices with rule, deadline and appeal path; automatic restoration |
+| P106-004 | Updater | todo | P106-003; P106-014 | Exercise all five §4 install conditions with the role verifier and a controlled intervention query immediately before installation. An active freeze blocks an otherwise valid target. P107-005 connects this check to the intervention pipeline and owns its end-to-end acceptance. Cover pinning, rollback, channel switching, identifier-free mirror fetching, offline bundle import, opt-out at installation and later, and manual mode for cold profiles. |
+| P106-005 | Conformance evaluation in peers | todo | P106-001; P106-002 | Verify regular policy authority with the [§3 fixtures](#authority) before per-surface evaluation. Official services enforce the active policy, issue restriction notices with the rule, deadline and appeal path, and restore access on conformance. |
 | P106-006 | Release-maintainer tooling and HOWTO | todo | P106-003 | Patch series publication, reproducible build environment, source publication per artifact, attribution checks under the standing brand permission |
 | P106-007 | Rebuilder role | todo | P106-003; D14 | Appointment by maintainers or by custody per `rebuilders-custody?`; `rebuilder-declaration.v1`; diversity constraints; attestation tooling; public contest path |
 | P106-008 | Staged rollout | todo | P106-004; D13 | Local cohort value, schedule in `targets`, local health check and rollback, conscious error reports, halts only by signed acts |
 | P106-009 | Upstream TUF repository | todo | P106-003; D12 | Stage 1: upstream reproducible, threshold-signed releases with a transparency log; stage 2: full TUF repository; federation adoption by digest without rebuilding unmodified releases; owner: Orbiplex project |
-| P106-011 | Emergency floors as provisional acts | todo | P106-001; P107-003 | Shared primitive with P107: root-configurable caps, lifetime covering ratification, cooldowns, target-wide cooldown after a lift |
+| P106-011 | Emergency floors as provisional acts | todo | P106-001; P106-002; P107-003 | Verify emergency issuance and regular ratification with the [§3 fixtures](#authority). Exercise the shared P107 provisional-act rules for root-configurable caps, lifetime covering ratification, cooldowns and target-wide cooldown after a lift. |
 | P106-012 | Model packages role | todo | P106-003 | Delegated `models` role; provenance and conversion attestations; per-format reproducibility evidence; separate channel without automatic installation |
 | P106-013 | Shared infrastructure scope | todo | P106-003; P079 | `alliance-policy.v1` scope for a shared log, rebuilders and mirrors; per-federation TUF roots and `k`; diversity constraint |
-| P106-014 | Suites per TUF role | todo | P104-012 | Strong suite for `root`, user suite for online roles and log checkpoints; verifier choice per Open Question 3 |
+| P106-014 | Suites per TUF role | todo | P104-012; P104-020 | Strong suite for `root`, user suite for online roles and log checkpoints. Freeze the TUF key and signature encodings, canonical signed bytes and per-role signing domain. Exercise the role verifier on the §4 fixtures, including a suite below its floor. Record the verifier choice (Open Question 3) |
 | P106-010 | Record the standing brand permission | done | — | Node `TRADEMARKS.md` version 1.1 (2026-11-28) records the federation-build permission with its two attribution conditions, the logo files and the lapse rule; package-notice pin and desktop projection updated; owner: rights holder |

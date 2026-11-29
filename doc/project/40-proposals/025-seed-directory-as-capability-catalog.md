@@ -1060,6 +1060,12 @@ P072-GUIDE-003 owns the no-network-fallback proof, with no new federation task h
 
 ## Implementation Tracker
 
+P104-004 owns the choice of publication channel for key-agreement bindings
+and revocations. If it selects Seed Directory, the directory distributes
+the signed evidence. Each consuming artifact family defines its freshness
+rule and decides whether the evidence authorizes a new action under
+[P104 R7](104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
+
 | ID | Task | Status | Notes |
 |---|---|---|---|
 | P025-001 | ~~Resolve issuer sovereignty against the active federation root~~ | superseded | Written before the scope/official split. It grounded *passport issuer* sovereignty as the official-status check in §2/§4/§6; after the model change the passport is scope-only and never confers official status, so resolving its issuer against `sovereign_subject_refs[]` is no longer the official-status mechanism. The intent (federation-grounded verification in §2 registration, §4 consumption, §6 startup) is carried entirely by **P025-002** (endorsement as the sole official-status proof, incl. two-phase attach) on top of **P076-016/P076-017**. |

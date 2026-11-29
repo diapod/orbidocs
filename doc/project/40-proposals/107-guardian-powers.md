@@ -120,7 +120,9 @@ signature is a hidden sovereign. The powers must therefore be:
 - `guardian-intervention.v1` and effective-root evaluation;
 - the acceptance pipeline for decision bundles that carry Guardian decisions;
 - `federation-accession.v1`;
-- the `electorate` custody purpose and staged community rotation;
+- the `electorate` custody purpose for member decisions about the circle (§10),
+  staged community rotation and the `service-identity` purpose for technical
+  credentials (§12);
 - Guardian assurance fields.
 
 **It does not own:**
@@ -188,7 +190,8 @@ Four kinds of power key exist:
 2. **Root fields with a namespace:** `root.<namespace>/<name>`. A key
    addresses the root when its namespace is `root` or starts with `root.`, as
    with hierarchical namespaces in Clojure. Custody rules are addressed by
-   purpose: `root.custody/software-release`.
+   purpose: `root.custody/software-release`. This power governs changes to
+   the rule. The rule itself identifies who may sign release artifacts.
 3. **Document roles** without a prefix: `constitution`, `root-charter`.
 4. **Actions:**
 
@@ -500,7 +503,9 @@ refuse such a root without it. It may be fixed at genesis or added by a later
 pack; once present, it is reserved and changes only by a pack, and, once
 rotation is enabled, also by a member decision. **Inference.** Capturing this
 role captures rotation; the seniority cutoff and activation delay below limit
-the damage.
+the damage. P107-008 owns issuance and verification for this federation's
+member decisions. P103-001 owns the snapshot format. The authority for an
+inter-federation electorate remains open in P103, Open Question 1.
 
 **Electorate (target).** A deterministic electorate computed from a public
 log of accession artifacts, with no single signer. It needs an admission rule
@@ -570,8 +575,8 @@ Guardians assign no IAL to other identities:
    method's ceiling, but their office assigns no level. The root's attestation
    roots (`attestation_roots[]` in today's v1, P076) anchor the federation's
    own issuing authority; changing them is a constitutive act under §4.
-   **Assumption.** P076 defines no IAL-attestation purpose yet; recognizing a
-   federation-run provider through an attestation root needs one.
+   P076 defines no custody purpose for IAL issuance. P107-013 records the
+   open question of how a federation-run provider would prove issuing authority.
 2. **Technical identities** use a separate axis. A future
    `federation-service-credential.v1`, issued under the `service-identity`
    custody purpose, names an accountable operator, a service scope, an expiry
@@ -640,14 +645,17 @@ off from every channel cannot learn of a decision.
 
 Every signature made with a Guardian key, on a root pack or anything else,
 uses the composite suite `mldsa87+slhdsa-sha2-256s@v1` defined by P104:
-ML-DSA-87 and SLH-DSA-SHA2-256s over the same payload, both mandatory, with
-the suite and the artifact's signing domain bound in the FIPS 204/205 context
-string. One Guardian ballot therefore carries about 34 KB of signatures.
+ML-DSA-87 and SLH-DSA-SHA2-256s both verify over the family's signed bytes
+under the composite context of [P104 §7.2](104-post-quantum-cryptographic-migration.md#72-composite-records).
+One Guardian ballot therefore carries about 34 KB of raw signatures.
 Custody rules declare their suite as data (`custody/suite`), and the schema
 fixes the minimum: the `federation-root` rule and every rule held by Guardian
 keys require this suite (P104). Each Guardian key is identified by the
 `key_id` of its immutable descriptor, and the root pack carries every
 authorized key's full descriptor, so it verifies without lookup (P104 §7.6).
+The supported roster for a root pack is bounded by the composition that
+P105 and P104-019 qualify through installation and restore. Intervention
+bundles have their own admission size limit (P107-004).
 The circle's mutable facts, such as seats and IAL, live in the root, never in
 a descriptor.
 
@@ -902,8 +910,8 @@ class gets its single-key speed from the provisional stage instead.
 ## Next Actions
 
 1. Contribute the `guardian/*` and `provisional/*` blocks, the `electorate`
-   and `service-identity` purposes and `custody/suite` to the revised root
-   schema, with golden vectors.
+   and `service-identity` purposes and the suite constraints to the shared
+   P105-005 root revision. P107-001 owns their contract and fixtures.
 2. Freeze the threshold shorthand, decision bundles, interim bundles and early
    certainty in P103, then build `guardian-powers-core` with class minima,
    `min-yes` and the ratchet comparator.
@@ -918,17 +926,38 @@ class gets its single-key speed from the provisional stage instead.
 
 All rows are planned. Documentary adoption is not runtime completion.
 
+**P107-001 root acceptance.** Include both purposes in the P105-005 signed
+pack fixtures used by the canonical schema, Node mirror, ceremony verifier
+and loader. Apply the following cases at the layer that owns the constraint.
+
+- A pack with no community gate, rotation or community selection may omit
+  both purposes. Adding a `ratify` or `veto` gate requires an `electorate`
+  rule in that pack. A pack with the rule passes this check. Substituting
+  `service-identity` for it fails. Until P107-009 or P107-010 implements
+  its feature, the loader refuses the corresponding rotation or selection
+  setting even with a valid `electorate` rule.
+- A pack may carry `service-identity` on its own alongside the federation's
+  root rule, or together with `electorate`. In the combined fixture, use
+  different signing rosters and check that the verifier resolves the declared
+  roster, threshold and suite for each purpose. Apply the §14 suite floor
+  wherever Guardian keys hold a rule.
+- The power-map validator refuses `root.custody/electorate` as reserved and
+  accepts `root.custody/service-identity` only under the constitutive
+  constraints in §4. P107-008 and P107-012 exercise the respective signed
+  artifacts once their consumers exist.
+
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
-| P107-001 | Guardian and provisional root fields | todo | P076-BRAND-001; P105-005 | `guardian/*`, `provisional/*`, `electorate` and `service-identity` purposes, `custody/suite` in the revised v1; validation of class minima as `min-yes`, reserved fields, allowlist, ratchet steps, `electorate` requirement, widening notice, IAL method ceilings and `guardian/ial-procedure`; golden vectors |
+| P107-001 | Guardian fields and custody rules in the shared root revision | todo | P076-BRAND-001; P105-005 | Deliver the root acceptance cases above for `electorate`, `service-identity` and `custody/suite`. Validate `guardian/*` and `provisional/*` against golden vectors for class minima as `min-yes`, reserved fields, the allowlist, ratchet steps, widening notice, IAL method ceilings and `guardian/ial-procedure`. |
 | P107-002 | `guardian-powers-core` | todo | P107-001; P103-016 | Pure library: `min-yes`, class checks, ratchet comparison, warm-up overrides, compilation of power specs to Electum specs, accession summary rendering; cross-language vectors |
 | P107-003 | Interventions and effective root | todo | P107-002; P103-017 | `guardian-intervention.v1`; overlay evaluation order; compare-and-swap for steering effects and composition of brakes; expiry, lifts and cooldowns; disclosure receipts from the log or outside witnesses; C5 folding of final interventions only, with gate symmetry and basis citation |
 | P107-004 | Bundle acceptance pipeline | todo | P107-003 | Strict parsing, size limits, prefilter, as-of key verification, disclosure check, idempotent fact log with provenance, one notification per bundle; carriers AD, INAC, contact attachments, updater, Seed Directory, Sensorium Web envelope; opt-in forwarding |
-| P107-005 | Pre-installation intervention query | todo | P107-004; P106-004 | The updater refuses a frozen, vetoed or revoked target; rollback instructions honoured above active floors; tests with late and expired bundles |
+| P107-005 | Pre-installation intervention query | todo | P107-004; P106-004 | Connect the P107-004 intervention pipeline to the P106-004 updater's final check for both fetched and offline-imported releases. Exercise late and expired bundles through installation. Refuse a target under an active freeze, veto or revocation and honour rollback instructions above active floors. |
 | P107-006 | Guardian key revocation | todo | P107-004 | Self-revocation prepared at genesis and kept with the offline backup; revocation by pack; effect from the witnessed time; reach-back only after circle confirmation, voiding only decisions whose outcome depends on the revoked ballots; priority propagation; tests for backdated revocations and forgeries |
 | P107-007 | Accession | todo | P107-002 | `federation-accession.v1`, summary format, withdrawal, re-accession or exit window on widening without the ratchet; Node UI flow |
-| P107-008 | Electorate purpose, stage 1 | todo | P107-001; P103-001 | Snapshot signing under `electorate`; accession-based eligibility; reserved-field enforcement |
-| P107-009 | Community rotation C2′ | deferred | P107-008; P103-017 | Rotation profile with seniority cutoff, activation delay, no brakes against rotation, holdover; continuity proof by decision bundle in the loader |
-| P107-010 | Community and nominated selection | deferred | P107-008 | `"community"` and `"nominated-confirmed"` selection procedures |
+| P107-008 | Electorate purpose, stage 1 | todo | P107-001; P103-001; P107-007 (accession and withdrawal contract) | For a member decision about the circle, derive eligibility from accessions and verify the decision-bound `electorate-snapshot.v1` against the federation's `electorate` rule. Exclude a membership withdrawn before the snapshot cutoff. Accept a snapshot meeting its threshold and suite. Refuse an under-threshold snapshot or one signed solely by keys authorized for a different purpose. |
+| P107-009 | Community rotation C2′ | deferred | P107-008; P103-017 | Rotation profile with seniority cutoff, activation delay, no brakes against rotation, holdover and continuity proof by decision bundle in the loader. Refuse activation without `electorate`. |
+| P107-010 | Community and nominated selection | deferred | P107-008 | Exercise both `"community"` and `"nominated-confirmed"` selection procedures with a valid `electorate` rule and refuse each setting without it. |
 | P107-011 | Normative alignment | todo | review of this proposal | Amendment drafts for `const:def.16`, Test 8, reserve powers, location independence, the *Key Guardian* matrix row; `DIA-ROOT-001` §10 path for the `orbiplex-main` map |
-| P107-012 | Technical identities | deferred | P107-001 | `federation-service-credential.v1` under `service-identity`; exclusion from electorates, quorum and IAL-gated roles |
+| P107-012 | Technical identities | deferred | P107-001 | Verify a scoped `federation-service-credential.v1` carrying the §12 operator, expiry and revocation path under the issuing federation's `service-identity` rule. Refuse issuance without that rule, signatures confined to another purpose, and use after expiry or revocation. Show that even a valid credential confers no vote, quorum unit or IAL-gated role. |
+| P107-013 | Resolve federation-run IAL provider authority (§12) | deferred | P076 §6, D20 and attestation mapping | P107 and P076 document how a verifier establishes the provider's authority and method ceiling. If a new org custody purpose is needed, assign its artifact consumer and open a versioned root-schema task with signed acceptance and refusal vectors before admitting it. Until then the schema grants no IAL-issuing authority through `electorate` or `service-identity`. |

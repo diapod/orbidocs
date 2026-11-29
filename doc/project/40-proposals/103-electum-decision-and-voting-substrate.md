@@ -189,6 +189,14 @@ or a council roster. Electum never computes, edits or extends an electorate.
 Whoever controls an electorate controls the vote; keeping the authority outside
 Electum keeps the service from becoming that centre.
 
+For stage-1 member decisions about a federation's Guardian circle, the
+consumer resolves the snapshot issuer through that federation's signed
+`electorate` custody rule. [P107 §10](107-guardian-powers.md#rotation)
+defines its scope (community gates, rotation and selection). P105-005 and
+P107-001 carry the rule in the revised root. P107-008 applies it to the
+P103-001 snapshot. Other domains select their own authority under §10.
+Inter-federation decisions require a separate designation (Open Question 1).
+
 ```json
 {
   "schema": "electorate-snapshot.v1",
@@ -839,8 +847,11 @@ shared infrastructure.
   Directory (P054). The passport scope lists supported profiles, methods and
   secrecy modes.
 - **Official status.** It comes only from `federation-service-endorsement.v1`
-  (P076 §6) binding `capability_id = electum-decision`. An endorsed node MUST
-  refuse `open-poll` profiles and MUST NOT serve `electum-poll`. Discovery
+  (P076 §6) binding `capability_id = electum-decision`. For an org endorser,
+  P076 verifies its `federation-root` custody rule. A participant endorser
+  signs with its own key. The endorsement grants no snapshot-signing authority.
+  An endorsed node MUST refuse `open-poll` profiles and MUST NOT serve
+  `electum-poll`. Discovery
   shows availability; it never confers legitimacy.
 - **Legitimacy.** It comes from the specification, the snapshot authority and
   recomputable artifacts. The specification names `service/node-id` and its
@@ -1062,7 +1073,11 @@ Notes on D3:
 1. Who is the electorate authority for inter-federation decisions?
    `DIA-FED-001` defines the electorate but does not name the snapshot signer
    (root custodians under `DIA-ROOT-001`, a rotating registrar, or another
-   role).
+   role). P103-002 records the competent authority's designation and its
+   normative basis before any consumer accepts a binding inter-federation
+   result. If the designation creates a new class of org act, its owner must
+   obtain a distinct purpose through the P076 root-schema revision. P107's
+   circle-specific `electorate` rule cannot supply that designation.
 2. Should large electorates use a sorted set digest (P026) or a Merkle tree
    with inclusion proofs?
 3. Should a fallback admission path through witnesses count entries when
@@ -1103,14 +1118,14 @@ All rows are planned. Documentary adoption is not runtime completion.
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
-| P103-001 | Freeze Electum artifact contracts | todo | P026 §shared commitment; P076 §6 | `electorate-snapshot.v1`, `electum-decision-spec.v1`, `electum-ballot.v1`, `electum-ballot-receipt.v1`, `electum-closure.v1` (`delegations`, `ballots`, `commitments`), `electum-tally.v1`, `electum-gate-outcome.v1`, `electum-decision-certificate.v1`, `electum-poll-result.v1`, `electum-proxy-passport.v1`, `electum-vote-delegation.v1`; windows, clock policy, criterion, weight-input and delegation extension points; JCS signing domains, typed refusals, capability ids |
-| P103-002 | Freeze the profile catalogue from normative acts | todo | P103-001 | §11 profiles as versioned data with normative or charter refs; golden vectors per profile; meaningless axis combinations refused, including weights or delegation in `dia-*` and `proxy-secret` in `dia-*` |
+| P103-001 | Freeze Electum artifact contracts | todo | P026 §shared commitment; P076 §6 | `electorate-snapshot.v1`, `electum-decision-spec.v1`, `electum-ballot.v1`, `electum-ballot-receipt.v1`, `electum-closure.v1` (`delegations`, `ballots`, `commitments`), `electum-tally.v1`, `electum-gate-outcome.v1`, `electum-decision-certificate.v1`, `electum-poll-result.v1`, `electum-proxy-passport.v1`, `electum-vote-delegation.v1`; windows, clock policy, criterion, weight-input and delegation extension points; JCS signing domains, typed refusals, capability ids. Snapshot vectors accept the decision-bound snapshot under the domain's expected authority and refuse it under an unrelated authority or for another decision. P107-008 supplies the Guardian-circle vectors. |
+| P103-002 | Freeze the profile catalogue from normative acts | todo | P103-001 | §11 profiles as versioned data with normative or charter refs; golden vectors per profile; meaningless axis combinations refused, including weights or delegation in `dia-*` and `proxy-secret` in `dia-*`. For inter-federation profiles, record the status of Open Question 1. Refuse a binding result while the issuer lacks a normative designation. Once designated, accept its in-scope snapshot and refuse one backed only by a federation's local `electorate` rule. |
 | P103-003 | Pure `decision-core` library | todo | P103-001; P103-002 | Spec and ballot validation, represented-unit quorum and weighted thresholds, gate composition including nested semantics; `yes-no-threshold.v1`, `plurality.v1`, `approval.v1`, `schulze.v1` with exact arithmetic, transcripts and cross-language vectors |
 | P103-004 | Independent verifier | todo | P103-003 | Offline recomputation of eligibility, weights, effective proxy weights and tally from published artifacts; detects omission, equivocation, transcript mismatch, invalid gates; usable by consumers and third parties |
 | P103-005 | `sealed-until-close` on `commitment-core` | todo | P026-009; P103-003 | Electum commitment domain, barrier binding, reveal window, P026 per-commitment outcomes, revote refusal, disclosed selective-abort bias |
 | P103-006 | Electum service (stage 1) | todo | P103-003; P103-005 | Middleware-hosted owner with S028 facts, outbox, S020 wake-ups, P037 signing, S039 notices; receipts, k-of-n witnessed closures, publication, withdrawal and supersession, `contested`, resolution window and `void` handling |
 | P103-007 | Discovery and official status | todo | P103-006 | `capability-passport.v1` announcements in P054; `federation-service-endorsement.v1` verification; endorsed nodes refuse `open-poll` and never serve `electum-poll`; capability registry entries when implemented |
-| P103-008 | First binding consumer | todo | P103-006; P103-004 | `council-approval.v1` for P016 community-pool disbursement, or `dia-fed-ordinary.v1`; consumer-side verification per §10; local acceptance report |
+| P103-008 | First binding consumer | todo | P103-006; P103-004 | `council-approval.v1` for P016 community-pool disbursement, or `dia-fed-ordinary.v1` once Open Question 1 has a normative designation under P103-002. The local acceptance report exercises §10 with the snapshot authority for the chosen profile. |
 | P103-009 | Open polls under `electum-poll` | todo | P103-006 | `open-poll.v1`, admission filters, assurance-class breakdown, rate limits, no gates, weights or delegation, no certificate, escalation only by citation |
 | P103-010 | Stage 2 `proxy-secret` | deferred | P103-006; Open Question 4 | Participation and ballot lists, tracking codes, declared trustees and recounters, revote policy, refusal of weights and delegation, disclosed coercion limits |
 | P103-011 | Reconcile panel votes and P051 `review-vote.v1` | deferred | P103-003; P051-017 | Optional delegation of panel vote binding and majority evaluation to `decision-core` without changing the panel state machine |

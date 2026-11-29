@@ -4,26 +4,20 @@ Status: **Proposed (Draft)**; decisions D1–D8 accepted on 2026-11-29. Date:
 **2026-11-29**. Specification version: **v1.0-draft**. Its normative content
 freezes together with the key descriptor contract (P104-016).
 
-**Dependency on pending P104 corrections (2026-11-29).** Several passages
-restate P104 text that is still under the project owner's review:
-
-- the key-agreement suites in the registry, their use check and the ML-KEM
-  key check (sections 4.3, 4.5 and 5.2, vector V3), and the key-agreement
-  binding of P104 §7.7;
-- the ASCII order of `key/id` (section 7, item 7);
-- the signing CID in the context string (section 7, item 3);
-- succession in place of a deterministic step from `did:key` (section 5.3);
-- the freshness defaults (section 8.8);
-- registration as a separate tracker row, P104-021.
-
-If that review changes any of them, this specification follows it.
+**Dependencies on P104.** On 2026-11-29 the project owner accepted R1–R7
+in the [P104 review decision record](104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
+This method uses R2 for signature context and ordering (§7), R3 for descriptor
+use and key-agreement binding (§§4.3 and 5.2), R4 for continuity from a
+historical `did:key` (§5.3), and R7 for application status (§8.8). R1 puts
+application context in the envelope. P104-003 still owns the choice of KEM
+construction. Vector V3 exercises the descriptor and the resolver's
+signing-key restriction.
 
 Based on:
 
 - [P104 §7.6: Key descriptors and key identifiers](104-post-quantum-cryptographic-migration.md#key-descriptors),
   [§7.2: Composite records](104-post-quantum-cryptographic-migration.md#72-composite-records)
-  and §7.7: Key-agreement binding (pending review; see the dependency note
-  below)
+  and [§7.7: Key-agreement binding](104-post-quantum-cryptographic-migration.md#key-agreement-binding)
 - [Node identity layering memo](../20-memos/node-identity-layering-and-upgrade-path.md)
 - External: [DID Core v1.1](https://www.w3.org/TR/did-1.1/) (Candidate
   Recommendation Snapshot, 2026-03-05),
@@ -441,9 +435,12 @@ Resolution options:
 
 Not supported. A DID document never changes. A new key gives a new
 descriptor and a new DID. Applications that need continuity across keys link
-the two DIDs in their own signed documents. For example, Orbiplex nodes use
-a succession record signed by both keys
-([P014](014-node-transport-and-discovery-mvp.md); P104 §7.6 rule 12).
+the two identities in their own signed documents. A historical Ed25519
+`did:key` keeps its original interpretation. For the transition to a
+composite node key, P104-013 specifies a proposed `node-succession.v2` with
+proofs from the predecessor and successor. Consumers verify the proofs
+and apply the local succession decision. [P014](014-node-transport-and-discovery-mvp.md)
+and [P104 §7.6, rule 12](104-post-quantum-cryptographic-migration.md#key-descriptors).
 
 #### 5.4 Deactivate
 
@@ -629,8 +626,12 @@ The two texts change together, and vector S1 detects drift between them.
 6. **Expected key.** The verifier takes the authorized keys from its
    verification context. `key/id` only selects among them. The record's
    suite MUST equal the descriptor's suite.
-7. **Several signatures** over one message are ordered by the ASCII bytes of
-   their `key/id`; a repeated `key/id` is refused.
+7. **Several signatures.** Within each evidence class, order records by
+   the ASCII bytes of their full `key/id` and refuse a duplicate within
+   that class. In the Orbiplex root pack, bare root authorizations come
+   first, followed by wrapped C1 consents. One signer fulfilling both
+   duties supplies one record in each domain. Only the bare authorization
+   can count toward a root quorum. [P105 §7](105-swarm-genesis-founding-ceremony.md#custody-consent)
 
 **Proof of control** is a signature by the DID's key over a message bound to
 a fresh challenge or to a connection transcript, under the protocol's own
@@ -717,9 +718,12 @@ because their output is verified by hash.
 The method cannot signal compromise: the DID document stays valid forever.
 This is the main residual risk. Consumers MUST NOT treat successful
 resolution as current authorization. They evaluate signed status, rotation
-and succession documents under their own freshness rules. Orbiplex defaults
-refuse new operations when status is missing, conflicting or rolled back
-(P104 §7.6).
+and succession documents under their own freshness rules. Under the P104
+R7 defaults, the consuming family refuses new operations requiring current
+authority when status is missing, conflicting or rolled back. The highest
+accepted version and statement identity, conflicts and known revocations
+survive restart. A known revocation applies from its effective time. Historical authorization is
+evaluated against evidence for the time of the act. [P104 §7.6](104-post-quantum-cryptographic-migration.md#key-descriptors)
 
 #### 8.9 Cryptographic assumptions and residual risks
 
@@ -943,4 +947,4 @@ Draft entry for `methods/obx.json` in
 | --- | --- | --- | --- | --- |
 | P108-001 | JSON-LD context validation | todo | — | Expand and compact the V1 and V2 documents with two independent JSON-LD 1.1 processors, using the embedded context and no network access. `keyDescriptor` expands to a JSON literal equal to the descriptor. Protected terms raise no error with the DID v1.1 context. Identity owner |
 | P108-002 | Namespace and context publication | todo | Open Question 1 | Serve `did-obx-v1.jsonld` at the chosen URL as `application/ld+json`. The served bytes match the SHA-256 in section 6.4, and each error type of section 5.6 has a stable anchor. Documentation owner |
-| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Field names and vectors frozen and regenerated if anything changed. The specification marked v1.0 and its snapshot commit recorded for P104-021. Identity owner |
+| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors with the descriptor contract. Check V3 against the agreed public-key encoding for its suite and the R3 signing-key restriction. Regenerate affected vectors if that encoding changes during P104-003 review. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |

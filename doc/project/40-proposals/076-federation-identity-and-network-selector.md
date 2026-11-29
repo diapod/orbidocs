@@ -278,26 +278,25 @@ federation-root.v1 {
 projection and intentionally cannot carry per-root purpose metadata. Per-root
 `valid_from`/`valid_until` live on each `attestation_roots[]` entry, not the whole
 pack, mirroring `AgoraAuthorityRootConfig` exactly — different roots in one pack
-may rotate on independent schedules. `assurance` and `namespaces[]` are
-deliberately NOT part of `attestation_roots[]`: those are Agora Authority's own
-local, per-relay, per-namespace policy vocabulary (Solution 021); a federation
-root becomes Agora's *default* root for its reserved namespace (see below), and
-Agora assigns its own assurance/namespace values when adopting it, rather than
-this federation-wide pack carrying Agora-specific fields.
+may rotate on independent schedules. Agora configures assurance and namespace
+selection per relay (Solution 021). In the proposed revision the signed scope
+of an org's Agora authority belongs to its optional custody rule (§6).
+Listing an org in `attestation_roots[]`, including its `purposes[]` metadata,
+confers no Agora authority by itself.
 
 This is the concrete, local shape of the "federation pack" already named
 (but not specified) in Proposal 054. This proposal defines its file shape and
 load-time binding; it does not introduce a new kind of trust artifact.
 
-Loading this file resolves, and where present overrides, exactly four existing
+Loading the current format resolves, and where present overrides, four existing
 daemon configuration surfaces: `peer_discovery.seeds[]` (static WSS bootstrap
 peers, Proposal 014), `network.seed_directory[]` and `network.seed_directory_trust[]`
 (Seed Directory query targets and trust tiers, Proposal 054), and
 `identity.sovereign_participant_ids[]` (the root/sovereign issuer list consumed
 by capability-passport-chain verification, Seed Directory admission, and
-Artifact Delivery bindings). Nothing else in daemon configuration is federation
-material; a federation-root file that tries to carry any other field is
-rejected, not silently ignored.
+Artifact Delivery bindings). The current root schema rejects unknown fields.
+P076-042 adds a projection from the revised pack into Agora's effective
+organization policy.
 
 **Runtime surface.** `identity.sovereign_subject_refs[]` is the canonical runtime
 projection for federation attestation roots. It accepts both `participant` and
@@ -348,14 +347,12 @@ this federation's own top-level anchor" — and is meant to be canonical for eve
 node that joins the federation (via distribution defaults or a corporate root
 file), not a per-relay variant.
 
-The relationship is layering, not replacement: a federation's root naturally
-becomes the *default* entry Agora Authority (and Seed Directory's own sovereign-
-issuer policy, per Proposal 054 section 4) recognizes for the federation's own
-reserved namespace, using the same `{id, kind, custody mode}` shape. Agora
-Authority remains free to configure additional, narrower, purpose-scoped
-`authority_roots[]` entries locally — for specific sub-namespaces, moderation
-records, or delegated purposes — layered on top of, never in place of, the
-federation root.
+Seed Directory uses the federation root in its sovereign-issuer policy
+(Proposal 054 §4). For a root-listed org, P076-042 makes the signed
+`agora-authority` rule the basis for Agora's adoption of the org in a
+reserved namespace. Local relay policy may narrow the topics it serves
+within the signed scope. A root without that rule remains a valid root
+and supplies no authority for that org's Agora acts.
 
 Absent file: the node runs as `orbiplex-main` under distribution defaults
 (section 4) — the distributed software package itself populates these four
@@ -653,8 +650,12 @@ as a founder or community representative. Two layers stay separate:
    artifact whose `signatures[]` satisfy the custody rule for that act's
    purpose in the active root. Each Guardian signs the same canonical payload,
    with `signatures` omitted, using the dedicated custodian key listed in the
-   roster at the latest root ceremony. Nobody countersigns another signature,
-   and signature order carries no meaning; assembly sorts by `key_public`.
+   roster at the latest root ceremony. The legacy format sorts independent
+   signatures by `key_public`. In the revised root pack, assembly places bare
+   quorum signatures first, followed by wrapped C1 consents. Each class sorts
+   by the ASCII bytes of the signing `key/id` text. A key acting in both
+   capacities may appear once per class. Only its bare signature can count
+   toward quorum. See [P104 R2](104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
 
 For signature verification, majority and unanimity count authorized keys. A separate
 governance mandate determines who decides; satisfying the signing threshold does not prove a vote.
@@ -666,9 +667,12 @@ least `2-of-3` for `federation-root` custody (`DIA-ROOT-001` §3).
 Today `federation-root` custody covers root packs and official-service
 endorsements (above), while `capability-issuance` and `capability-revocation`
 cover limited Messaging grants (P076-033). No purpose substitutes for another.
-A new class of org act, such as signing an Electum electorate snapshot (P103
-Open Question 1), gets its own purpose through a schema revision rather than
-inheriting `federation-root` custody.
+A new class of org act requires an explicit schema revision. P105-005,
+P106-002 and P107-001 contribute to the same pre-production revision.
+P105-016 checks their combined fixtures. P107 assigns `electorate` to
+community gates on Guardian acts, circle rotation and selection. P103-002
+tracks the separate designation of an inter-federation snapshot issuer.
+See the [purpose inventory and tracker owners](105-swarm-genesis-founding-ceremony.md#custody-purpose-revision).
 
 The signing keys are the dedicated custodian identities (P076-013), never
 ordinary participant keys or nyms. Rotation replaces them in a new root pack
@@ -745,8 +749,12 @@ Current state:
 - Ceremony tooling does not check it yet (P076-040): it can still author and
   assemble such a pack, which the daemon then refuses. Ceremony smoke tests
   reuse one key as both org identifier and custodian.
-- Agora `org-custody-policy.v1` has the same gap: its resolver counts any
-  listed key. P076-042 moves Agora org authority onto root custody rules.
+- Agora selects an `org-custody-policy.v1` artifact by `custody_policy_ref`
+  from its local `agora_service.authority_policy` registry. The active root
+  does not supply this policy. The resolver counts any listed key, including
+  the key embedded in `org/id`. Threshold mode verifies an inline
+  `org-custody-decision.v1`. Ceremony tooling has no decision assembler.
+  P076-042 owns the transition to root custody rules.
 
 A deployment whose root lists the embedded key fails closed at startup. Its
 Guardians must sign a new pack with a higher `pack_version` that drops that
@@ -760,6 +768,40 @@ profile of [P038 §5](038-key-roles-and-key-use-taxonomy.md#5-organization-key)
 covers only this class. Such an org must not hold a federation root. Runtime
 verifiers cannot tell the two classes apart from the identifier alone, so the
 invariant rests on custody rules, not on identifier shape.
+
+#### Agora decisions under root custody (P076-042) {#agora-root-custody-decision}
+
+In the revised root, P105-005 defines the signed, optional
+`agora-authority` rule and its fixtures. P106-002 checks coexistence
+with the software and conformance purposes. For a root-listed org, resolve
+at most one such rule in the org's referenced custody policy. Absence gives
+no authorization for an Agora act on behalf of that org. A conflicting
+local custody policy blocks startup, including a local grant absent from
+the active root. If local rules assign different rosters or TTLs to
+different topic patterns, merging them may broaden a grant. Treat that
+case as a conflict. Other custody purposes confer only their own permissions.
+
+Both Agora admission paths enforce the signed topic namespace and any
+delegation TTL. With a configured TTL, require a valid delegation expiry
+within the limit measured from the record's `authored/at`. Verify the
+required delegation in both modes. Under `any-authorized`, check the
+record signer against the rule. Under `threshold`, verify the assembled
+decision against the rule's minimum number of distinct authorized keys.
+
+[P104-024](104-post-quantum-cryptographic-migration.md#implementation-tracker)
+freezes one `org-custody-decision.v2` contract for the root-rule transition
+and the canonicalization change. Its quorum signs both the identity of the
+governing rule (`org/id`, purpose `agora-authority`) and the digest of the
+specific Agora record being authorized. The verifier resolves that rule in
+the accepted root for the decision. The ceremony and both admission paths
+consume the same `orbiplex-canonical-json-jcs-v1` vectors. The target
+digest covers the author envelope with its embedded decision removed. The
+quorum signs the decision with its `signatures` field omitted.
+
+Keep historical v1 decisions on their original policy and byte contracts.
+Verify the record target and quorum signatures with their deployed NFC
+projections under the applicable historical authority. A v1 replay grants
+no new admission under a v2 root rule.
 
 #### `federation-service-endorsement.v1` (the single endorsement artifact)
 
@@ -899,10 +941,9 @@ one artifact; that is out of scope for v1.
   Authority's own `authority_roots[]` remain a distinct, narrower, per-relay,
   namespace-scoped configuration — explicitly local policy, not a federation-wide
   contract (Solution 021: "MUST NOT be used as a policy input by other relays").
-  This proposal's `attestation_roots[]` is the federation's own canonical anchor,
-  which naturally becomes the default root Agora Authority recognizes for the
-  federation's reserved namespace; it does not replace Agora Authority's ability
-  to configure additional, narrower roots locally.
+  For a root-listed org, the revised pack supplies the explicit custody rule
+  described in [§6](#agora-root-custody-decision). Relays retain their local
+  assurance and routing decisions within that signed scope.
 - **Proposal 070 / Solution 036 (Room).** Grounds the existing
   `federation-local` / `cross-federation/global` exposure tiers in a concrete
   node-level definition without changing them.
@@ -1109,7 +1150,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-026 | Freeze the production `orbiplex-main` ceremony shape | done | Implemented 2026-07-03 in the node ceremony tooling as an explicit `--production-orbiplex-main` profile for manifest, assemble, and verify commands. The profile requires `federation_id = orbiplex-main`, exactly one org-kind threshold attestation root, optional attestation-root `purposes[]` to include `federation-root` when present, a self-contained `federation-root` custody policy, at least a 2-of-3 unique signer-key threshold with duplicate signer refs rejected, top-level `policy_ref` using the `policy:dia-root-001@...` charter-version convention, manifest digest/threshold parity, strict deterministic assembly, threshold satisfaction before writing, and hard failure on unauthorized or invalid signatures. `federation-root.v1` has no dedicated rotation-overlap field yet, so the checker records that as `not-representable-in-federation-root.v1` rather than inventing an unofficial field. Concrete roster/keys remain governance-authored. |
 | P076-040 | Derive keyless (NUMS) identifiers for federation-root orgs | todo | Ceremony tooling gains `org-id-derive`, implementing RFC 9380 `edwards25519_XMD:SHA-512_ELL2_RO_` with the DST and message encoding from §6 "Keyless identifiers for federation-root orgs", using only the Python standard library like the rest of the tool. It passes the RFC 9380 test vectors for that suite plus project vectors for the message encoding. The ceremony manifest records `genesis_ceremony_id`. `--production-orbiplex-main` recomputes the org identifier from manifest inputs and rejects a mismatch. `root-draft-from-roster`, `assemble --strict` and `verify` reject any custody rule that lists the key embedded in its own `org/id`, in every profile. `smoke-test.sh` and `test_production_profile.py` stop reusing one key as both org identifier and custodian; where a case such as 4-of-4 depends on that key, add a custodian key rather than lowering the threshold. The HOWTO and the `DIA-ROOT-001` activation use the derived identifier. |
 | P076-041 | Reject stranger and self-listed org signers in the federation-root loader | done | Implemented 2026-11-28 in the daemon loader (`daemon/src/config.rs`). `validate_federation_root_signers` runs after every attestation root validates and rejects a cryptographically valid signature whose key is neither a participant root's own key nor authorized by the `federation-root` rule of an org root in the same pack, matching ceremony `--strict`; a key authorized only for `capability-issuance` or `capability-revocation` counts as a stranger on the root. `validate_federation_root_custody_policies` rejects any custody rule, for any purpose, that lists the key embedded in its own `org/id`, in bare-key or participant-id form. The raw-digest-pinned bundled-fixture bypass is unchanged; the fixture's only signer is its participant root. Unit tests cover a stranger beside a met org threshold, an unrelated signature beside a participant self-signature, a root signature by an issuance-only custodian, the embedded key in a `federation-root` rule, as a participant id, and in a revocation rule, plus an accepted pack mixing a participant self-signature with org custodians. Runtime endorsement and alliance-half verification already reject unauthorized signers through the shared `accepted_signer_keys` (`UnauthorizedSigner`), so they had no stranger gap. The upgrade note lives in the Federation Bootstrap and Trust HOWTO §4. Agora `org-custody-policy.v1` alignment is P076-042; ceremony tooling checks stay with P076-040. |
-| P076-042 | Resolve Agora org authority from root custody rules | todo | Depends on the custody-purpose schema revision (P105-005, P106-002). Today Agora evaluates org authority roots against its own registry: `org-custody-policy.v1` artifacts in merged `agora_service.authority_policy` config, selected per root by `custody_policy_ref` (`node:agora-authority/src/lib.rs`). Nothing ties that registry to the active root, so an org's Agora custody can drift from its root custody. The resolver also counts any listed key, including the key embedded in the org's own `org/id`. `threshold` mode verifies an inline `org-custody-decision.v1`, but no tooling assembles one, and nothing outside Agora configures the policy. Scope: (1) the revision adds an `agora-authority` purpose carrying the topic-namespace scope and delegation TTL that Agora rules carry today; (2) for an org listed in the active root, the daemon projects that rule into the effective Agora authority policy, so `agora-service` and `agora.record.admit` evaluate one rule, and a local policy for the same org fails closed at startup; (3) `org-custody-decision.v1` names its target as a root custody rule by org id and purpose, so one decision shape can serve later org acts; (4) the Agora resolver refuses the key embedded in `org/id`, as the loader does since P076-041; (5) ceremony tooling gains decision digest, sign, assemble and verify commands beside the endorsement set; (6) the task records whether the local registry stays for orgs outside any root, under the same embedded-key rule, or is retired with an upgrade note. Acceptance: a fixture where Agora config and the root disagree fails closed; a threshold record assembled by the tooling is admitted under the root rule; the embedded key is refused on both paths. |
+| P076-042 | Resolve Agora org authority from root custody rules | todo | Consume the signed root fixtures from P105-005, the coexistence fixture from P106-002, and the [P104-024](104-post-quantum-cryptographic-migration.md#agora-custody-decision) decision schema and vectors. Project the referenced org rule into one effective policy for `agora-service` and `agora.record.admit`. On both paths admit an in-scope `any-authorized` record with valid delegation and a P104-023 record with a tool-assembled v2 threshold decision. Refuse root-backed authority when the rule is absent, the topic is outside scope or the configured delegation TTL is exceeded. Accept a valid delegation exactly at the TTL limit in each mode. Refuse a substituted rule or target and the key embedded in the org's own `org/id` (P076-041). Exercise startup rejection of conflicting local custody, including a local grant absent from the root. Ship ceremony digest, sign, assemble and verify commands and verify archived v1 under its historical authority. Decide whether the local registry continues for orgs outside the active root under the embedded-key rule or is retired with a migration note. [§6](#agora-root-custody-decision) |
 
 ## Implementation Recommendations
 
