@@ -64,6 +64,7 @@ SCHEMA_WHITELIST = (
     "whisper-vocabulary-epoch-pin.local.v1.schema.json",
     'whisper-authoring-output-policy.local.v1.schema.json',
     'nym-authorship-readback.local.v4.schema.json',
+    'nym-authorship-readback.local.v5.schema.json',
     'nym-authorship-readback-response.local.v2.schema.json',
 
     "memarium-admission-custody-request.local.v2.schema.json",
@@ -222,6 +223,7 @@ SCHEMA_WHITELIST = (
     "whisper-grouping-preview-request.local.v1.schema.json",
     "whisper-grouping-preview-result.local.v1.schema.json",
     "nym-authorship-preview.local.v3.schema.json",
+    "nym-authorship-preview.local.v4.schema.json",
     "whisper-embargo-original.v2.schema.json",
     "whisper-embargo-audience-manifest.v1.schema.json",
     "whisper-embargo-custody-transfer.v1.schema.json",
@@ -2434,6 +2436,7 @@ GOLDEN_WHITELIST = (
 SCHEMA_GATE_AGORA_SCHEMA_WHITELIST = (
     'whisper-authoring-output-policy.local.v1.schema.json',
     'nym-authorship-readback.local.v4.schema.json',
+    'nym-authorship-readback.local.v5.schema.json',
     'nym-authorship-readback-response.local.v2.schema.json',
 
 

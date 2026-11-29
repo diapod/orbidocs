@@ -74,6 +74,18 @@ targets must resolve to one context of the same profile instance. A new
 signed signal uses the author's own certification. It uses ordinary
 authorship scope, intent and exact replay.
 
+The operator selects an exact target set in
+[`nym-authorship-preview.local.v4`](../../../schemas/nym-authorship-preview.local.v4.schema.json)
+at `POST /v1/identity/nym-issuance/authoring-preview-v4`.
+When `target/ids` is present, the draft omits the inherited context
+fields. The authenticated local Agora owner resolves currently retained
+public targets. The host binds the result to the author's adopted
+certificate and seals the resulting review in the existing finite buffer.
+The operator's exact preview digest authorizes the ordinary sign command.
+Fresh signing rechecks the targets. A signed result retains its exact
+readback through the buffer lifetime. Available v4 author results use
+[`nym-authorship-readback.local.v5`](../../../schemas/nym-authorship-readback.local.v5.schema.json).
+
 The v5 publication instance pins the exact permitted tuple set. Its ordinary
 signal schema is v4. It uses exact-use v2 and private issuance v4 with a
 separately approved bootstrap template. An unknown signal version can be a
