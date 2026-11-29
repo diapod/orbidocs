@@ -45,7 +45,7 @@
       "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$"
     },
     "key/descriptor": {
-      "type": "object"
+      "$ref": "key-descriptor.v1.schema.json"
     },
     "key/backend": {
       "type": "object",

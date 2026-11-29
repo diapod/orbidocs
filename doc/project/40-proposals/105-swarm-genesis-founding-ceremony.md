@@ -586,7 +586,9 @@ The local `guardian-sign-request.v1` carries `schema`, `operation`,
 base64url of exact `M`). The offline composition supplies the local profile
 reference and selects one of the operation rows. The passphrase reaches
 the helper on a separate local input channel. The helper checks every
-selector and authorizes the operation before it opens and uses the key.
+selector, parses the message with the bounded Genesis ASCII JSON reader and
+reconstructs the selected family's signature preimage. It opens the profile
+only when those canonical bytes equal the supplied message.
 
 | Operation | Required domain |
 | --- | --- |
