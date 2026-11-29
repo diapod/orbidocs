@@ -12,6 +12,10 @@ historical `did:key` (§5.3), and R7 for application status (§8.8). R1 puts
 application context in the envelope. On the same date the owner selected
 X-Wing (draft-11) for `x25519-mlkem768@v1`. P104-003 owns full KEM interoperability and
 P104-008 owns role recovery before suite freeze. [P104 §3.1](104-post-quantum-cryptographic-migration.md#31-kem-contract)
+The owner also selected CFRG `MLKEM1024-P384` for native
+`p384-mlkem1024@v1`. P104-016 freezes the agreement descriptor encoding
+in §4.3. P104-014 uses that encoding to qualify the native KEM.
+[P104, MLKEM1024-P384](104-post-quantum-cryptographic-migration.md#mlkem1024-p384)
 
 Based on:
 
@@ -75,9 +79,9 @@ SHA-512 into a CIDv1.
   found `did:opx` used as an invalid near-miss of the registered `did:op`
   method in that method's own tests. It also found several software marks
   and tokens named OPX.
-- **Evidence.** The vectors cover three descriptors, one proof-of-control
-  signature and 21 refusal cases. Independent implementations cross-checked
-  every component that had one available (section 10).
+- **Evidence.** The vectors cover four descriptors, one proof-of-control
+  signature and 21 identifier and resolution refusal cases. Section 10
+  records the cross-checks and the remaining qualification work.
 - **Registration.** The method goes to W3C DID Extensions after the freeze
   (P104-021). Section 11 holds the draft entry.
 
@@ -245,13 +249,16 @@ authority.
 
 #### 3.5 Equivalent forms
 
-The same CID appears in three forms that map one to one:
+For a signing descriptor, the same CID appears in three forms that map one to one:
 
 | Form | Example | Use |
 | --- | --- | --- |
 | Binary CID | 68 bytes | Signature context (section 7) |
 | Key identifier | `orbiplex:key:uAVUTQ…` (105 characters) | Orbiplex records (`key/id`) |
 | DID | `did:obx:uAVUTQ…` (100 characters) | DID interfaces |
+
+A key-agreement descriptor uses the binary CID and the `orbiplex:key:`
+form. Presenting it as a DID subject gives the §5.2 refusal.
 
 Orbiplex also uses role-prefixed identifiers such as `node:did:obx:u…` and
 `participant:did:obx:u…`. They are application identifiers, not DIDs. The
@@ -308,7 +315,7 @@ In Orbiplex this serialization is the named profile
 | `mldsa87+ed448@v1` | Signing | ML-DSA-87 key, then Ed448 key | 2,649 | 3,532 | Yes |
 | `mldsa87+slhdsa-sha2-256s@v1` | Signing | ML-DSA-87 key, then SLH-DSA-SHA2-256s `PK.seed ‖ PK.root` | 2,656 | 3,542 | Yes |
 | `x25519-mlkem768@v1` | Key agreement | X-Wing (ML-KEM-768 encapsulation key, then X25519 public key) | 1,216 | 1,622 | No |
-| `p384-mlkem1024@v1` | Key agreement | Uncompressed P-384 point, then ML-KEM-1024 encapsulation key | 1,665 | 2,220 | No |
+| `p384-mlkem1024@v1` | Key agreement | MLKEM1024-P384 (ML-KEM-1024 encapsulation key, then uncompressed P-384 point) | 1,665 | 2,220 | No |
 
 Each entry fixes the components, their order and lengths, their validation and
 their permitted use. Section 7 defines the mechanism for signing suites.
@@ -324,6 +331,15 @@ lengths make unambiguous.
   `id-MLDSA87-Ed448-SHAKE256`.
 - **Key-agreement suites** are listed because they share the descriptor and
   identifier format. Section 5.2 refuses them as DID subjects.
+- **Native P-384 order.** `public-key` encodes the 1,568-byte ML-KEM key
+  followed by the 97-byte SEC 1 point. The suite fixes this single parse.
+  The P-384-first order belongs to the TLS group `SecP384r1MLKEM1024`.
+  Reordering the same components changes the descriptor block, its CID
+  and the `key/id` that the subject signs in its key-agreement binding.
+  A verifier MUST NOT retry with swapped components or translate a signed
+  reference to the other CID. [CFRG concrete draft-04 §4.3](https://www.ietf.org/archive/id/draft-irtf-cfrg-concrete-hybrid-kems-04.html#section-4.3),
+  [CG framework draft-12 §5.5](https://www.ietf.org/archive/id/draft-irtf-cfrg-hybrid-kems-12.html#section-5.5)
+  and [RFC 10024 §4](https://www.rfc-editor.org/rfc/rfc10024.html#section-4).
 - **Additions.** A later version may add suites under the same schema tag.
   A resolver that does not know a suite reports it as unsupported
   (section 5.6).
@@ -357,7 +373,10 @@ Validate in this order before any use of the key:
    decoder follows RFC 8032 §5.2.3: it refuses non-canonical coordinates and
    encodings that recover no point, and the low seven bits of the last byte
    MUST be zero. For ML-KEM it applies the encapsulation-key check of
-   FIPS 203 §7.2;
+   FIPS 203 §7.2. For P-384 require the uncompressed SEC 1 encoding
+   `0x04 ‖ x ‖ y`, with each coordinate a 48-byte big-endian field
+   element. Reject the point at infinity, out-of-field coordinates and
+   points off the curve;
 5. signature verification uses that same validated representation.
 
 A valid encoding proves no possession of the private key.
@@ -801,7 +820,7 @@ This section discusses the subsections of RFC 6973 §5 that apply.
 ### 10. Test vectors
 
 `vectors-v1.json` (SHA-256
-`c02e1680df5f4771b7133be1db01986efe89f4204a4451ee42d275a4a931a32a`) holds
+`212e2520fb09a6064d6ce7e7330de8e15773c88d9e0bc04ae4ef13d76745b176`) holds
 the vectors. The script `vectors-v1.gen.py` produced them with OpenSSL 3.6.4.
 All inputs are fixed byte sequences, so every run yields the same file. The
 vectors stay provisional until P104-016 freezes the descriptor schema.
@@ -811,6 +830,7 @@ vectors stay provisional until P104-016 freezes the descriptor schema.
 | V1 | `mldsa87+ed448@v1`: ML-DSA-87 seed `00…1f`, Ed448 secret `20…58` | Resolves |
 | V2 | `mldsa87+slhdsa-sha2-256s@v1`: ML-DSA-87 seed `60…7f`, SLH-DSA seed `80…df` (`SK.seed ‖ SK.prf ‖ PK.seed`) | Resolves |
 | V3 | Synthetic `x25519-mlkem768@v1` descriptor from ML-KEM-768 `d ‖ z` = `00…3f` and X25519 secret `40…5f` | `INVALID_DID` / `NOT_A_SIGNING_KEY` |
+| V4 | Native `p384-mlkem1024@v1` descriptor from seed `00…1f` and KEM vector with encapsulation randomness `00…4f` | `INVALID_DID` / `NOT_A_SIGNING_KEY` for the valid agreement descriptor |
 | S1 | V1 signature over a fixed message, domain `did-obx-test-vector.v1`, 124-byte context | Valid; refused if one CID byte changes |
 | 13 identifier refusals | Other multibase forms, padding, non-zero unused bits, truncation, trailing byte, foreign codec, hash or version, non-minimal varint, uppercase method, case-folded identifier, whitespace | `INVALID_DID` |
 | 8 resolution refusals | Wrong candidate, duplicate member, unknown field, missing candidate | `NOT_FOUND` |
@@ -821,6 +841,13 @@ V3 constructs its two public components separately to pin the descriptor
 bytes, CID and resolver refusal. X-Wing key generation starts from one
 32-byte secret. P104-003 tests that derivation and the complete encapsulation
 and decapsulation against the full-suite vectors. [X-Wing draft-11, Appendix C](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html#appendix-C)
+
+V4 gives P104-016 the exact native public-key bytes and CID to reproduce.
+Its `p384-key-agreement-descriptor.kem-vector` uses consecutive octets
+of encapsulation randomness, with `00…1f` for ML-KEM and
+`20…4f` for the ephemeral P-384 scalar. P104-014 checks the complete
+ciphertext and shared secret against this vector and the CFRG suite vectors
+before freezing the KEM. [CFRG Appendix B.3](https://www.ietf.org/archive/id/draft-irtf-cfrg-concrete-hybrid-kems-04.html#appendix-B.3)
 
 Selected values:
 
@@ -833,6 +860,7 @@ Selected values:
 | V2 block SHA-256 | `8e8c21473691a53358574e6ae38e69a4c6fa497013ac3839382d351ceed66af8` |
 | V2 DID document, SHA-256 of JCS | `f947d89bd6d2cfbf1c95a165054f0d9857fdef413e8b6541ac08349de623c288` |
 | V3 CID text | `uAVUTQEv76nqqomPLD8cXKOzGKVNkfV8YZGZO2w-PT9uUwdNBcdlk3NjvwNWkVVAUMEX75klSuwFCy-Imj2dAH5mo_-o` |
+| V4 CID text | `uAVUTQPT6myDJmonondzfHkWjvguuNJMYrFSmd3d9THcWJr4ZcVZj9vuQUsgD6T0e19SJ_b9JEXzpdRPR-0wq4FeuZdE` |
 
 **Cross-checks (2026-11-29).**
 
@@ -842,9 +870,10 @@ Selected values:
 | X25519 public key (V3) | `aws-lc-rs` 1.18.1 | Equal |
 | Ed448 public key (V1) | A separate implementation of RFC 8032 §5.2.5 in Python | Equal |
 | Blocks, digests, CIDs and DIDs (V1–V3) | Rust (`sha2`, `base64`) and Python | Equal |
+| Native public key, ciphertext, shared secret and descriptor CID (V4) | A second diagnostic used Python `ecdsa` for P-384 and shared the generator's OpenSSL ML-KEM backend | Equal. Two independent full KEM implementations remain a P104-014 criterion. |
 | Identifier refusals | A reference parser and the ABNF of section 3.2 | All refused; positives accepted |
 | S1 signature | OpenSSL only | Valid; a changed CID byte fails both components |
-| SLH-DSA and ML-KEM public keys | OpenSSL only | Not yet cross-checked |
+| SLH-DSA (V2) and ML-KEM-768 (V3) public keys | OpenSSL only | Not yet cross-checked |
 
 The remaining single-implementation values are reproduced in Rust and Python
 under P104-012 and P104-017.
@@ -913,7 +942,7 @@ Draft entry for `methods/obx.json` in
 | The namespace domain lapses | Dangling IRIs in documents and error types | IRIs serve as identifiers; embedded context; Open Question 1 |
 | A descriptor is withheld | `NOT_FOUND` | Self-contained artifacts carry descriptors; several sources |
 | A compromised key cannot be deactivated | A valid document for a compromised key | Application status and freshness rules; succession (section 8.8) |
-| A key-agreement descriptor is used as a subject | Confusion of key purposes | `NOT_A_SIGNING_KEY`; vector V3 |
+| A key-agreement descriptor is used as a subject | Confusion of key purposes | `NOT_A_SIGNING_KEY` in V3 and V4 |
 | Sections 7 and P104 §7.2 drift apart | Two incompatible contracts | Change both together; vector S1 in both test suites |
 | The registry rejects the name or the entry | Registration delayed | Name screen recorded; the method works unregistered |
 
@@ -958,4 +987,4 @@ Draft entry for `methods/obx.json` in
 | --- | --- | --- | --- | --- |
 | P108-001 | JSON-LD context validation | todo | — | Expand and compact the V1 and V2 documents with two independent JSON-LD 1.1 processors, using the embedded context and no network access. `keyDescriptor` expands to a JSON literal equal to the descriptor. Protected terms raise no error with the DID v1.1 context. Identity owner |
 | P108-002 | Namespace and context publication | todo | Open Question 1 | Serve `did-obx-v1.jsonld` at the chosen URL as `application/ld+json`. The served bytes match the SHA-256 in section 6.4, and each error type of section 5.6 has a stable anchor. Documentation owner |
-| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors with the descriptor contract. Reproduce V3’s 1,216 public-key bytes, CID and `NOT_A_SIGNING_KEY` result. P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |
+| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors with the descriptor contract. Reproduce the public bytes, descriptor CIDs and `NOT_A_SIGNING_KEY` results for V3 (1,216 bytes) and V4 (1,665 bytes in ML-KEM-first order). P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. It supplies the V4 encoding to P104-014 for native P-384 KEM qualification. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |

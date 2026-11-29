@@ -4,8 +4,9 @@
 Inputs are fixed byte sequences, so every run produces the same keys,
 descriptors, CIDs, DIDs and DID documents. Component public keys come from
 OpenSSL (>= 3.5: ML-DSA, SLH-DSA, ML-KEM from seeds; Ed448 and X25519 from
-PKCS#8 built here). Canonical blocks, digests, CIDs and DID documents are
-computed with the Python standard library only.
+PKCS#8 built here). V4 uses OpenSSL for deterministic ML-KEM-1024 and
+P-384 ECDH. Python computes the hybrid combiner, canonical blocks, digests,
+CIDs and DID documents with its standard library.
 
 Usage: python3 -I vectors-v1.gen.py OPENSSL_BIN OUT_JSON
 """
@@ -19,7 +20,8 @@ from pathlib import Path
 
 OPENSSL = sys.argv[1]
 OUT = Path(sys.argv[2])
-WORK = Path(tempfile.mkdtemp(prefix="obx-vectors-"))
+work_dir = tempfile.TemporaryDirectory(prefix="obx-vectors-")
+WORK = Path(work_dir.name)
 
 DOMAIN_TAG = "orbiplex/key-descriptor/v1"
 NS = "https://docs.orbiplex.ai/ns/did-obx#"
@@ -32,12 +34,16 @@ SPKI = {
     "ML-DSA-87": bytes.fromhex("30820a32300b0609608648016503040313" "03820a2100"),
     "SLH-DSA-SHA2-256s": bytes.fromhex("3050300b0609608648016503040318" "034100"),
     "ML-KEM-768": bytes.fromhex("308204b2300b0609608648016503040402" "038204a100"),
+    "ML-KEM-1024": bytes.fromhex("30820632300b0609608648016503040403" "0382062100"),
+    "P-384": bytes.fromhex("3076301006072a8648ce3d020106052b81040022" "036200"),
     "ED448": bytes.fromhex("3043300506032b6571" "033a00"),
     "X25519": bytes.fromhex("302a300506032b656e" "032100"),
 }
 PKCS8 = {
     "ED448": bytes.fromhex("3047020100300506032b6571043b0439"),
     "X25519": bytes.fromhex("302e020100300506032b656e04220420"),
+    "P-384": bytes.fromhex("304e020100301006072a8648ce3d020106052b81040022"
+                            "043730350201010430"),
 }
 
 
@@ -197,6 +203,39 @@ v3 = positive("v3-x25519-mlkem768-key-agreement", "x25519-mlkem768@v1", [
      "public-key-hex": x25519_pk.hex(), "public-key-bytes": x25519_pk},
 ], "key-agreement")
 
+# --- V4: native MLKEM1024-P384 (concrete-hybrid-kems-04, CG) ------------
+packed_seed = seq(0, 32)
+encap_randomness = seq(0, 80)
+expanded = hashlib.shake_256(packed_seed).digest(112)
+ek_pq, dk_pq = pub_from_seed("ML-KEM-1024", expanded[:64])
+ek_t, dk_t = pub_from_pkcs8("P-384", expanded[64:])
+ct_t, _ = pub_from_pkcs8("P-384", encap_randomness[32:])
+# Both 48-byte scalars in this public fixture are in [1, n-1].
+ss_file = WORK / "v4-mlkem-secret.bin"
+ct_pq = run("pkeyutl", "-encap", "-inkey", str(dk_pq),
+            "-pkeyopt", f"hexikme:{encap_randomness[:32].hex()}", "-secret", str(ss_file))
+ss_pq = ss_file.read_bytes()
+ephemeral_pub = WORK / "v4-ephemeral.der"
+ephemeral_pub.write_bytes(SPKI["P-384"] + ct_t)
+ss_t = run("pkeyutl", "-derive", "-keyform", "DER", "-inkey", str(dk_t),
+           "-peerform", "DER", "-peerkey", str(ephemeral_pub))
+assert len(ek_pq) == len(ct_pq) == 1568 and len(ek_t) == len(ct_t) == 97
+assert len(ss_pq) == 32 and len(ss_t) == 48
+ss = hashlib.sha3_256(ss_pq + ss_t + ct_t + ek_t + b"MLKEM1024-P384").digest()
+v4 = positive("v4-mlkem1024-p384-key-agreement", "p384-mlkem1024@v1", [
+    {"algorithm": "ML-KEM-1024", "public-key-sha256": hashlib.sha256(ek_pq).hexdigest(),
+     "public-key-bytes": ek_pq},
+    {"algorithm": "P-384", "public-key-hex": ek_t.hex(), "public-key-bytes": ek_t},
+], "key-agreement")
+v4["kem-vector"] = {
+    "seed-hex": packed_seed.hex(),
+    "encapsulation-randomness-hex": encap_randomness.hex(),
+    "public-key-sha256": hashlib.sha256(ek_pq + ek_t).hexdigest(),
+    "ciphertext-hex": (ct_pq + ct_t).hex(),
+    "ciphertext-sha256": hashlib.sha256(ct_pq + ct_t).hexdigest(),
+    "shared-secret-hex": ss.hex(),
+}
+
 # --- Proof-of-control signature vector over V1 ---------------------------
 cid_1 = bytes.fromhex(v1["cid-bytes"])
 domain = "did-obx-test-vector.v1"
@@ -333,6 +372,7 @@ out = {
                   "openssl": run("version").decode().strip()},
     "positive": [v1, v2],
     "key-agreement-descriptor": v3,
+    "p384-key-agreement-descriptor": v4,
     "signature": signature,
     "negative-identifiers": negative_identifiers,
     "negative-resolution": negative_resolution,
