@@ -12,6 +12,9 @@
     },
     {
       "$ref": "nym-issuance-readback.local.v3.schema.json"
+    },
+    {
+      "$ref": "nym-issuance-readback.local.v4.schema.json"
     }
   ]
 }
