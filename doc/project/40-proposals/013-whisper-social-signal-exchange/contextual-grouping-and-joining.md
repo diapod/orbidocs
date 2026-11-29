@@ -147,6 +147,13 @@ The direct adapter uses
 [`whisper-pex-key-offer.v4`](../../../schemas/whisper-pex-key-offer.v4.schema.json)
 for the `join-holder` role. The peer offer, holder signing key in the
 candidate grant and case continuity signature have independent checks.
+The holder prepares that offer through the operator route
+`POST /v2/identity/whisper-case-workflow/join-recipient-offer`. The
+optional co-hosted holder adopts its own reply key, bounded private
+store, and named case/record targets. The case owner supplies current
+consent. Agora resolves each exact public record, source and epoch.
+The same finite inventory fence covers the committed reply and its
+return handoff to AD.
 The offer and sealed request intersect the transport and signed request
 deadlines. Share the read framing, sealing, bounded replay and
 query accounting with the author-basis read. Each owner controls its
