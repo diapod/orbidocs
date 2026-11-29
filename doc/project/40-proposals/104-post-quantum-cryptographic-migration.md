@@ -470,7 +470,7 @@ and [Noble source](https://github.com/paulmillr/noble-post-quantum/blob/0.7.1/sr
 | Evidence | Owner and acceptance |
 | --- | --- |
 | Descriptor format | P104-016 pins V4's PQ-first public key, JCS block and CID with independent readers. Resolve the descriptor as an agreement key. DID resolution of the same CID yields `NOT_A_SIGNING_KEY`. Swapping the components changes the block and CID. Refuse a mismatch against a supplied expected `key/id`. Pass the fixture to the signed binding verifier. Never retry with the TLS order. This fixes the public format for downstream work. |
-| Primitive interoperability | P104-014 repeats all ten B.3 vectors and V4 through Node's Rust 1.88 L0 entry points and Noble. Match complete `pk`, `ct` and `ss` byte for byte and exchange fresh ciphertexts in both directions. At the 48-byte scalar boundary used by seed expansion and deterministic encapsulation, accept `n−1` and return an error for `0` and `n` on exhaustion. Test malformed SEC1 points and ML-KEM keys. With a valid finite point yielding `x = 0`, both KEM paths must combine the full 48-byte coordinate. Verify implicit rejection at the AEAD boundary. Deterministic coins belong in the test harness. |
+| Primitive interoperability | P104-014 repeats all ten B.3 vectors and V4 through Node's Rust 1.88 L0 entry points and Noble. Match complete `pk`, `ct` and `ss` byte for byte and exchange fresh ciphertexts in both directions. Run the [P-384 adapter regressions](#p384-adapter-regressions) through the same KEM paths. Test malformed ML-KEM keys and verify implicit rejection at the AEAD boundary. Deterministic coins belong in the test harness. |
 | Signer, recovery and envelope | P104-014 checks the signed agreement binding against the expected CID, suite and purpose. Exercise P-384 through the purpose-bound signer, including locked, revoked and wrong-purpose refusals. Restore a retained seed through the normal backup reader, match the descriptor CID and open a pre-backup fixture. An independent §3.2 reader derives the same AEAD key and rejects a changed suite, domain or expected recipient CID. |
 
 Freeze the **native suite** after P104-016's descriptor evidence and
@@ -483,6 +483,54 @@ The earlier Go 1.27.0 and OpenSSL 3.6.4 component harness also reproduced
 the B.3 and V4 public keys, deterministic ciphertexts and shared secrets.
 The Node adapter, descriptor, signer, envelope and backup acceptance cases
 above remain open.
+
+##### P-384 adapter regressions {#p384-adapter-regressions}
+
+**Standalone trial (2026-11-29).** With the RustCrypto and Noble versions
+above, both implementations produced identical 1,665-byte ciphertexts
+for the two encapsulations below. All four 32-byte KEM secrets matched
+an independent SHA3-256 calculation. Each of the four Rust operations made
+one peer ECDH call and one CG combiner call. A separate Rust probe counted one
+scalar decode, one point decode, one peer ECDH and one combiner call for
+each combination of scalar `1` or `n−1` and point `Q₀` or `−Q₀`.
+All six malformed scalar inputs and all sixteen malformed SEC1 inputs
+returned before either ECDH or the combiner.
+
+**Positive cases.** For each `x` in `{0, 2}`, construct the P-384 point
+`Qₓ = (x, y)` with `y = (x³ − 3x + b)^((p+1)/4) mod p`, where `p` is
+the field prime and `b` the curve coefficient. Generate the recipient key
+from seed `00..1f`. Use the 32 descending octets `ff..e0` as ML-KEM coins.
+
+- For encapsulation, keep the recipient's ML-KEM key, use `Qₓ` as
+  `pk_P384` and set the ephemeral scalar to 1. The sender emits `ct_P384 = G`.
+- For decapsulation, restore the original recipient from the seed. Keep the
+  valid ML-KEM ciphertext and set `ct_P384 = d⁻¹Qₓ`, where `d` is the
+  restored P-384 scalar and the inverse is modulo the group order `n`.
+  The resulting shared point is `Qₓ` on each path. The paths bind different
+  public keys and ciphertexts in the CG combiner.
+
+| ECDH x-coordinate, encoded in 48 bytes | Expected encapsulation `ss` (hex) | Expected decapsulation `ss` (hex) |
+| --- | --- | --- |
+| 48 zero octets | `0f13e2050045f92e67d0a5e9ed107019b31921a7fa7cd1d84c3b2eac90ddcbaa` | `36633b151dc153f12f8ee911536e798323a5e15818c1936a1d2fff042416bf71` |
+| 47 zero octets followed by `02` | `111e09485b800a68247d138dc3f5d87d343c10406c1be81c5d07736bf48f041b` | `659251dbe6ca226706729c87fc8eddf512e08f790ead3ce3f8fdf870eb76ba80` |
+
+**Node acceptance.** On each path, compare the complete secret with its
+column above and with Noble. Check one scalar decode per fresh candidate
+and one point decode per admitted SEC1 input. In tests, count calls to
+the private adapter's peer ECDH and CG combiner. Require one of each for every positive
+case. Count fixed-base public-key derivation separately. Exercise the
+following refusals with the other component valid and assert zero peer
+ECDH and zero combiner calls for each refusal.
+
+- At the scalar decoder shared by seed expansion and deterministic
+  encapsulation, accept `1` and `n−1`. Reject 47 or 49 bytes, zero, `n`,
+  `n+1` and 48 octets of `ff`. The `n+1` case detects an accidental
+  reduction to 1. Supply candidates directly at the decoder in tests.
+- Substitute each malformed SEC1 value in turn for the recipient point
+  and for the ciphertext point. Cover length, prefix, valid compressed
+  encoding, infinity, off-curve coordinates including `(0,0)`, and each
+  coordinate equal to `p`. In particular, `(p, y₀)` must yield
+  `kem-malformed` even though reduction modulo `p` would give the valid `Q₀`.
 
 ### 4. Algorithm agility contract
 
@@ -1767,7 +1815,9 @@ one record authorizes the whole key-agreement set:
   candidate was never frozen. The native descriptor uses PQ-first order,
   which changes its CID for the same component keys. P104-016 owns the
   public format. The owner accepted RustCrypto and Noble as the P104-014
-  interoperability pair. P104-014 owns native qualification and checks
+  interoperability pair and a private P-384 adapter in Node's L0 crypto layer.
+  It decodes the scalar and the peer's SEC1 point once at their byte boundaries.
+  P104-014 owns native qualification and checks
   TLS policy separately. [Selection and freeze criteria](#mlkem1024-p384).
 
 #### Review decisions R1–R7 {#review-decisions-r1-r7}
@@ -2044,9 +2094,28 @@ separation, or deferral with an owner and a return condition in the tracker
   Zeroize secret intermediates. Keep the fixed-scalar probe in
   `validate_x25519_public_key` for standalone public-key validation,
   outside the sender path. Run the [sender regression](#xwing-freeze)
-  through Node's L0 encapsulation entry point. For §3.3,
-  reuse the ML-KEM backend and the signer's purpose-bound key handle. Keep SEC1 decoding,
-  scalar sampling and the literal suite label with the P-384 profile.
+  through Node's L0 encapsulation entry point.
+- **Native P-384 (P104-014).** Keep the adapter private to `node:crypto`.
+  Reuse the ML-KEM backend and the signer's purpose-bound key handle. Decode
+  each 48-byte scalar candidate once with `p384::NonZeroScalar::try_from`
+  on the byte slice. The pinned implementation checks exact width and
+  `1 ≤ scalar < n`. After splitting the 1,665-byte key or ciphertext,
+  require a 97-byte SEC1 component beginning with `04`. Parse it once with
+  `p384::PublicKey::from_sec1_bytes`. This checks both field elements, the
+  curve equation and exclusion of infinity. Retain the typed point for ECDH
+  and its original bytes for the combiner.
+
+  On encapsulation, borrow the same scalar for `PublicKey::from_secret_scalar`
+  to derive `eG` and for `ecdh::diffie_hellman(&e, peer.as_affine())` to
+  derive `eQ`. Encode `eG` with `to_sec1_point(false)`. On key load,
+  derive the recipient's uncompressed public bytes once from `d` and retain
+  them with the loaded key for decapsulation. On both paths, pass all 48
+  bytes of `raw_secret_bytes()` directly to the §3.3 combiner, including
+  an all-zero coordinate. Zeroize secret intermediates. Keep caller-supplied
+  encapsulation coins and [call counters](#p384-adapter-regressions) in tests.
+  [RustCrypto scalar decoder](https://github.com/RustCrypto/traits/blob/8fffd5b1e6c5b9272b18efa967c55a8bd78d0d9b/elliptic-curve/src/scalar/nonzero.rs#L371-L382)
+  and [point decoder](https://github.com/RustCrypto/elliptic-curves/blob/ef3a3b10c0ff2f48101591a15b403355c3c7adb7/primeorder/src/affine.rs#L94-L110).
+
   The TLS provider owns its RFC 10024 layout. The §3.2 empty-salt
   expansion and authenticated header belong to the envelope profile.
 - **Matrix.** The daemon wires one `MatrixMailboxSealer` into both
@@ -2199,7 +2268,7 @@ Closing an implementation row requires its stated evidence.
 | P104-007 | Peer session v2 | todo | P104-003; P104-004 | P014 freezes the versioned signed hello/ack, binding selection, suite selection, KEM direction and key confirmation. Update `protocol`, Schema Gate, `network` and the signer adapter together. Under §4, bind the transcript and both contributions (3DH and ML-KEM) in `crypto`; vector both directions through hello, ack, session id and tx/rx keys. Exercise signed offers, observed direct-carrier groups and modified transcripts through the normal peer entries. Round-trip an encrypted session frame in both directions, cover a probe-only path and preserve v1 within its dated window. P104-013 owns the first composite-signed peer-message after identity cut-over. `network/tests/network_boundary.rs` and ordinary daemon/peer-runtime paths are acceptance entry points. P014, protocol, crypto and peer-runtime owners |
 | P104-008 | PQ participant, nym and routing role keys | todo | P104-004; P104-012 | Pin §7.3 sources, salt, full versioned labels and output lengths. Reproduce P059's 32-byte packed participant X-Wing seed in Rust and an independent implementation. Restore the phrase and each applicable backed-up role through its ordinary reader. After restart verify the original public key, descriptor CID and successful opening of a pre-backup fixture. Refuse a wrong seed or missing material and an all-zero X25519 result on the restored signer path. Record the [role recovery evidence](#xwing-freeze) alongside P104-003's interoperability results before suite freeze. Preserve legacy derivation vectors, the 12-word participant import, 24-word Guardian derivation from 256 bits shared with P105-014 (R5), and refusal of 12 words for a Guardian. Exercise nym/routing vault export and import, and node identity through profile archive restore. P059, vault and profile recovery owners |
 | P104-013 | Identifier cut-over | todo | P104-007; P104-008; P104-016; P104-017; P104-020 | Cut the live consumers over together. Extend `participant-id-core`, scoped identity constructors, stored identities and versioned readers. Trace today’s `network::sign_signal_marker_envelope_v1`, peer-message and advertisement sign/verify pairs. Exercise their composite profiles over a real v2 peer session through the first authorized application message at the remote consumer. Keep v1 fixtures on their own wire profiles. Check carried descriptors in root packs and in contract fixtures for decision bundles, accession and enrollment. The receiving owners demonstrate their live readers at P104-011. Exercise mixed-suite `node-succession.v2` under R4 through the P014 prepare, operator import and accept paths, including persisted v1 decisions, expiry, cutoff and separate endpoint evidence/pins. Exercise P025 retrieval of immutable descriptors and the R7 family defaults for missing, conflicting, older and revoked status, including replay after restart. Keep P059 nym and routing identifiers in separate distribution scopes. P014, P034, P025 and identity owners |
-| P104-014 | Key-agreement policy levels and native P-384 qualification | todo | P104-002; P104-004; P104-007 | The host resolves controlled-node declarations and federation floors for the authenticated subject and surface. Supply the agreed minimum to transport/session selection. Test `default`, `prefer-cat5` and `require-cat5` with both suite bindings present, missing category-5 support, a concurrent raised floor and a reconnect. A category-5-only TLS listener refuses startup while its group is unavailable. A 768 result under the required minimum yields `kem-policy-unsatisfied`. The RustCrypto prototype (`ml-kem 0.3.4`, `p384 0.14.0`) ↔ `@noble/post-quantum 0.7.1` passed 10/10 CFRG B.3 vectors, P108 V4 and two-way decapsulation. Repeat through Node on Rust 1.88 with the [§3.3 pins and acceptance cases](#mlkem1024-p384). Match complete PQ-first `pk`, `ct` and the CG `ss` for B.3 and V4 (seed `00..1f`, coins `00..4f`), then exchange fresh ciphertexts. Verify scalar and point handling, ML-KEM implicit rejection, the expected signed binding and signer refusals, packed-seed restore and opening a pre-backup envelope through §3.2. Native freeze requires this evidence and P104-016's PQ-first descriptor. Qualify the live TLS group separately in RFC 10024 P-384-first order. Host policy, network, signer and crypto owners |
+| P104-014 | Key-agreement policy levels and native P-384 qualification | todo | P104-002; P104-004; P104-007 | The host resolves controlled-node declarations and federation floors for the authenticated subject and surface. Supply the agreed minimum to transport/session selection. Test `default`, `prefer-cat5` and `require-cat5` with both suite bindings present, missing category-5 support, a concurrent raised floor and a reconnect. A category-5-only TLS listener refuses startup while its group is unavailable. A 768 result under the required minimum yields `kem-policy-unsatisfied`. The RustCrypto prototype (`ml-kem 0.3.4`, `p384 0.14.0`) ↔ `@noble/post-quantum 0.7.1` passed 10/10 CFRG B.3 vectors, P108 V4 and two-way decapsulation. Repeat through Node on Rust 1.88 with the [§3.3 pins and acceptance cases](#mlkem1024-p384). Match complete PQ-first `pk`, `ct` and the CG `ss` for B.3 and V4 (seed `00..1f`, coins `00..4f`), then exchange fresh ciphertexts. Exercise the accepted private L0 adapter through encapsulation and decapsulation. Apply the [scalar and SEC1 regressions](#p384-adapter-regressions). Decode each new scalar and admitted point once, match the full secrets for `x = 0` and `x = 2`, and count one peer ECDH and one CG call per success, zero of each on scalar or SEC1 refusal. Verify ML-KEM implicit rejection, the expected signed binding and signer refusals, packed-seed restore and opening a pre-backup envelope through §3.2. Native freeze requires this evidence and P104-016's PQ-first descriptor. Qualify the live TLS group separately in RFC 10024 P-384-first order. Host policy, network, signer and crypto owners |
 | P104-015 | TLS profiles | todo | P104-002; P104-013; P104-014 | Apply §7.5 at each actual terminator: TLS 1.3 on peer links, zero early data, profile-specific group, certificate authentication and AEAD, including the external-only fallback. On both peer paths verify the durable profile pin at admission and retain independent endpoint-certificate checks. Exercise restart, a stronger concurrent pin and a resumed connection with insufficient evidence. For private mTLS, provision separate client and server credentials, require both identities and test wrong or missing client credentials. `private-cat5` stays unavailable until the required group, ML-DSA-87 handshake and trust path work end to end. Check real negotiated properties and no protected traffic on refusal, with the peer-admission model traces. Network, termination and host persistence owners |
 | P104-009 | ~~Composite signature profile~~ | superseded | P104-001 | Replaced on 2026-11-29 by P104-012: no external gate; suites as in §7 instead of ML-DSA-65 + Ed25519 with an SLH-DSA co-signature |
 | P104-010 | Contact PSI exposure bound | todo | — | Document what a recorder obtains from PSI evaluate and subsequent token lookup. Exercise both HTTP routes against the sidecar, verify live elements and tokens are absent from retained bodies, logs and exports on success and refusal, and specify limits for any retained metadata that Orbiplex controls. Link the P058-028 / S025 result for paired audit rows, expiry, restart and restore when available. Keep that acceptance open until exercised. P058-027 owns candidate completeness. PQ PSI remains research. S025 owner |
