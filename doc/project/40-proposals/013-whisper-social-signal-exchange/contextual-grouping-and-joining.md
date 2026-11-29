@@ -304,8 +304,20 @@ implementing the join transition. Rust parity exercises the production
 transition with the same histories. Runtime supplies effect, durability
 and independent-recipient witnesses. Keep short developmental runs in
 scratch. Freeze the formal producer and qualifier before a fresh campaign.
-File A controls under configuration-contracts with Whisper ownership and
-a P091 reference. File B controls under private-case-continuity after its
-measured live-ref, staged and retention preflight. Proofs and test reports
-identify their revisions and profile. Historical latency results retain
-their existing scope. P013-ADC-005-01 owns the tail diagnosis.
+File A controls under whisper-contextual-grouping with Whisper ownership
+and a P091 reference. File B controls under private-case-continuity after
+its measured live-ref, staged and retention preflight. Proofs and test
+reports identify their revisions and profile. Historical latency results
+retain their existing scope. P013-ADC-005-01 owns the tail diagnosis.
+
+Gate A qualified on 2026-11-29. Its Node record is
+`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`.
+Development runs for Gate B exercised manual and proposal-based joining
+on SQLite and stock Synapse. They observed distinct certified sources,
+a single threshold and association proposal, and exact replay after
+restart. SQLite exercised a relation arriving before its target and
+accepted the exact retry after admitting that target. The private path
+also exercised relayed PEX v1 on SQLite, direct PEX v2 on both backends
+and refusal after observing consent withdrawal. The independent Synapse
+observer verified full PDU and the exact public author documents. Gate B
+qualification and its v5 consumer regression remain open.
