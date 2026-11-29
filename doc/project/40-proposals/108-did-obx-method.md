@@ -1,8 +1,12 @@
 # Proposal 108: The `did:obx` DID Method
 
-Status: **Proposed (Draft)**; decisions D1–D8 accepted on 2026-11-29. Date:
+Status: **Proposed (Draft)**; decision record updated on 2026-11-29. Date:
 **2026-11-29**. Specification version: **v1.0-draft**. Its normative content
 freezes together with the key descriptor contract (P104-016).
+
+The specification text is licensed under CC-BY-4.0. See the
+[P108 package licensing](108-did-obx-method/LICENSING.md) for the exact
+scope and terms for each integration file.
 
 **Dependencies on P104.** On 2026-11-29 the project owner accepted R1–R7
 in the [P104 review decision record](104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
@@ -28,7 +32,7 @@ Based on:
   Recommendation Snapshot, 2026-03-05),
   [Controlled Identifiers v1.0](https://www.w3.org/TR/cid-1.0/) (W3C
   Recommendation, 2025-05-15),
-  [DID Resolution v1](https://www.w3.org/TR/did-resolution/) (Candidate
+  [DID Resolution v1](https://www.w3.org/TR/2026/CRD-did-resolution-1.0-20261128/) (Candidate
   Recommendation Draft, 2026-11-28),
   [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) (JCS),
   [CID](https://specs.ipfs.tech/cid/),
@@ -310,7 +314,7 @@ whitespace, orders the members `public-key`, `suite`, and escapes nothing:
 In Orbiplex this serialization is the named profile
 `orbiplex-canonical-json-jcs-v1`.
 
-#### 4.3 Suite registry, version 1
+#### 4.3 Suite registry, version 1.0
 
 | Suite | Use | Public key, in order | Bytes | base64url characters | `did:obx` subject |
 | --- | --- | --- | ---: | ---: | --- |
@@ -318,8 +322,6 @@ In Orbiplex this serialization is the named profile
 | `mldsa87+slhdsa-sha2-256s@v1` | Signing | ML-DSA-87 key, then SLH-DSA-SHA2-256s `PK.seed ‖ PK.root` | 2,656 | 3,542 | Yes |
 | `x25519-mlkem768@v1` | Envelope KEM | X-Wing (ML-KEM-768 encapsulation key, then X25519 public key) | 1,216 | 1,622 | No |
 | `p384-mlkem1024@v1` | Envelope KEM | MLKEM1024-P384 (ML-KEM-1024 encapsulation key, then uncompressed P-384 point) | 1,665 | 2,220 | No |
-| `session-x25519+mlkem768@v1` | P014 static session keys | ML-KEM-768 encapsulation key, then static X25519 public key | 1,216 | 1,622 | No |
-| `session-p384+mlkem1024@v1` | P014 static session keys | ML-KEM-1024 encapsulation key, then static uncompressed P-384 point | 1,665 | 2,220 | No |
 
 Each entry fixes the components, their order and lengths, their validation and
 their permitted use. Section 7 defines the mechanism for signing suites.
@@ -335,11 +337,6 @@ lengths make unambiguous.
   `id-MLDSA87-Ed448-SHAKE256`.
 - **Key-agreement suites** are listed because they share the descriptor and
   identifier format. Section 5.2 refuses them as DID subjects.
-- **Session keys.** P014 provisions its static components independently of
-  the envelope KEMs. Its reader requires the expected session suite and a
-  binding with purpose `session`. Envelope readers require their own suite
-  and purpose. The hashed suite string distinguishes their CIDs even for
-  a test pair carrying identical public bytes.
 - **Native P-384 order.** `public-key` encodes the 1,568-byte ML-KEM key
   followed by the 97-byte SEC 1 point. The suite fixes this single parse.
   The P-384-first order belongs to the TLS group `SecP384r1MLKEM1024`.
@@ -350,6 +347,8 @@ lengths make unambiguous.
   [CG framework draft-12 §5.5](https://www.ietf.org/archive/id/draft-irtf-cfrg-hybrid-kems-12.html#section-5.5)
   and [RFC 10024 §4](https://www.rfc-editor.org/rfc/rfc10024.html#section-4).
 - **Additions.** A later version may add suites under the same schema tag.
+  P104-007 and P104-026 own any session additions in a P108 v1.x revision
+  after schedule review. Version 1.0 reserves no session suite ids.
   A resolver that does not know a suite reports it as unsupported
   (section 5.6).
 
@@ -382,13 +381,13 @@ Validate in this order before any use of the key:
    decoder follows RFC 8032 §5.2.3: it refuses non-canonical coordinates and
    encodings that recover no point, and the low seven bits of the last byte
    MUST be zero. For ML-KEM it applies the encapsulation-key check of
-   FIPS 203 §7.2. For both X25519 descriptors, interpret the final 32 octets
+   FIPS 203 §7.2. For the X25519 envelope descriptor, interpret the final 32 octets
    as an unsigned little-endian u-coordinate. Bit 255 (the high bit of
    the last octet) MUST be clear and `u < 2^255 − 19`. Check these
    conditions on the received octets. An agreement-key reader MUST reject
    an alias even if the block matches its supplied CID. It MUST NOT mask,
    reduce or re-encode the coordinate to accept the descriptor under
-   either CID. For both P-384 descriptors require the uncompressed SEC 1 encoding
+   either CID. For the P-384 envelope descriptor require the uncompressed SEC 1 encoding
    `0x04 ‖ x ‖ y`, with each coordinate a 48-byte big-endian field
    element. Reject the point at infinity, out-of-field coordinates and
    points off the curve;
@@ -425,9 +424,7 @@ Key validation (section 4.5) follows the CID match in both cases.
 Resolvers MUST enforce the version 1 input limit of 4,096 bytes before
 hashing or parsing a candidate. For canonical-block delivery, also refuse
 a block larger than the largest encoding supported by the resolver.
-The canonical blocks for the X25519 and
-P-384 session descriptors occupy 1,707 and 2,304 bytes respectively.
-The largest of the six canonical blocks occupies 3,628 bytes
+The largest of the four v1.0 canonical blocks occupies 3,628 bytes
 (`mldsa87+slhdsa-sha2-256s@v1`).
 
 ### 5. Operations
@@ -902,14 +899,9 @@ bytes, CID and resolver refusal. X-Wing key generation starts from one
 32-byte secret. P104-003 tests that derivation and the complete encapsulation
 and decapsulation against the full-suite vectors. [X-Wing draft-11, Appendix C](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html#appendix-C)
 
-The published V1–V4 cover the two signing and two envelope suites.
-Before descriptor freeze, P104-016 supplies public fixtures here for
-both session suites, each with independent static key components,
-the exact canonical block, CID and `NOT_A_SIGNING_KEY` result. Include a
-negative cross-use pair with the same public bytes under an envelope
-and a session suite, and check both readers against the expected use.
-P104-007 and P104-026 separately qualify the private derivation and peer
-handshake behind each session descriptor.
+The published V1–V4 cover all four v1.0 entries. Both readers test an
+envelope descriptor at a signing boundary and a signing descriptor at
+an envelope boundary with the candidate's own matching CID.
 
 V4 gives P104-016 the exact native public-key bytes and CID to reproduce.
 Its `p384-key-agreement-descriptor.kem-vector` uses consecutive octets
@@ -984,8 +976,17 @@ Draft entry for `methods/obx.json` in
 | D4. Static method without Update or Deactivate | Accepted by the project owner, 2026-11-29 | A history log with rotation, as in `did:vh` or `did:webvh` | Simple and registry-free. Status and continuity live in application documents (section 8.8) |
 | D5. One text form and a fixed-prefix ABNF | Accepted by the project owner, 2026-11-29 | Accepting several multibase forms | No aliases in signed data. Case-sensitive storage required |
 | D6. Four verification relationships | Accepted by the project owner, 2026-11-29 | `authentication` and `assertionMethod` only | Follows `did:key`. The relationships grant no Orbiplex permission (section 6.3) |
-| D7. Namespace `https://docs.orbiplex.ai/ns/did-obx` for context and error types | Accepted by the project owner, 2026-11-29 | `w3id.org` redirect | Under project control. Persistence is Open Question 1 |
+| D7. Namespace `https://docs.orbiplex.ai/ns/did-obx` for context and error types | Accepted by the project owner, 2026-11-29 | `w3id.org` redirect | The documentation owner maintains the URI and published bytes under P108-002 |
 | D8. Signature mechanism restated in section 7 | Accepted by the project owner, 2026-11-29 | Normative reference to P104 only | External readers get a complete text. Vector S1 guards against drift |
+| D9. Four descriptor suites in v1.0 | Accepted by the project owner, 2026-11-29 | Freeze the four signing and envelope suites now or wait for P014's session schedule review | Session additions follow P104-007/026 in v1.x. Existing blocks and CIDs are independent of those additions |
+| D10. Register extension terms separately (OQ2) | Selected, 2026-11-29 | Separate DID Extensions submission or method-local vocabulary | Prepare the definitions and full versioned JSON-LD context for `OrbiplexKeyDescriptor` and `keyDescriptor`. The documentation owner retains the namespace and the identity owner tracks the two term entries separately from `obx` |
+| D11. Use dated DID Resolution v1 results (OQ4) | Selected, 2026-11-29 | v0.3 cited by DID Core v1.1 or the 2026-11-28 Candidate Recommendation Draft | Sections 5.4–5.6 pin the v1 result model and error types from the dated draft. DID Core supplies the document model |
+| D12. Registry IP posture (OQ5) | Accepted by the project owner, 2026-11-29 | Registry requirements alone or an additional project-wide royalty-free patent commitment | The authorized registrant personally confirms the required statement in P104-021. A separate patent commitment requires a rights-holder decision. Revisit before the first external implementation and by P104-021 at the latest |
+
+The [DID Extensions registration policy](https://www.w3.org/TR/2026/NOTE-did-extensions-20261110/#the-registration-process)
+asks the method registrant to affirm, to the best of their knowledge, that
+the submission respects third-party rights. A known concern requires
+written authorization from the rights holder under F/RAND terms.
 
 ### Further trade-offs
 
@@ -1008,7 +1009,7 @@ Draft entry for `methods/obx.json` in
 | A verifier checks one component | Forgery after a single-algorithm break | One verification method; section 7 requires every component |
 | A backend signs with an empty context | Signatures that no conforming verifier accepts | Backend qualification under P104-012; vector S1 |
 | A remote context replaces the embedded one | Changed term semantics | Embedded copy with its SHA-256; no run-time fetch |
-| The namespace domain lapses | Dangling IRIs in documents and error types | IRIs serve as identifiers; embedded context; Open Question 1 |
+| The namespace domain lapses | Dangling IRIs in documents and error types | Stable URI maintenance in P108-002 and an embedded context |
 | A descriptor is withheld | `NOT_FOUND` | Self-contained artifacts carry descriptors; several sources |
 | A compromised key cannot be deactivated | A valid document for a compromised key | Application status and freshness rules; succession (section 8.8) |
 | A key-agreement descriptor is used as a subject | Confusion of key purposes | `NOT_A_SIGNING_KEY` in V3 and V4 |
@@ -1017,36 +1018,29 @@ Draft entry for `methods/obx.json` in
 
 ## Open Questions
 
-1. **Persistent namespace.** Keep `docs.orbiplex.ai/ns/did-obx` or register a
-   `w3id.org/orbiplex` redirect before registration? The DID Extensions
-   policies ask for a persistent, versioned namespace URI for registered
-   properties.
-2. **Property registration.** The Conformance section of DID Core v1.1
-   expects terms it does not define to be registered in DID Extensions.
-   Register `OrbiplexKeyDescriptor` and `keyDescriptor` after the method, or
-   keep them method-local?
+OQ1 and OQ2 are recorded in D7 and D10. OQ4 and OQ5 are recorded in D11
+and D12. The remaining questions retain their original numbering.
+
 3. **External proof format.** Should a Data Integrity cryptosuite or a COSE
    or JOSE profile for the composites follow, for use in Verifiable
    Credentials?
-4. **Which DID Resolution version to cite.** DID Core v1.1 cites DID
-   Resolution v0.3. DID Resolution v1 was a Candidate Recommendation Draft
-   on 2026-11-28. The error URLs used here appear in v1.
-5. **IP posture.** Registration requires affirming that the entry infringes no
-   third-party rights. Should the project also state a royalty-free
-   commitment for the method?
+
 6. **Resolver interface.** Should resolver drivers, for example for public
    universal resolvers, accept caller-supplied descriptors through a named
    resolution option?
 
 ## Next Actions
 
-1. Freeze the descriptor schema under P104-016. Then mark these vectors and
-   the specification v1.0.
-2. Decide Open Question 1 and publish the context and error anchors
-   (P108-002).
-3. Reproduce the SLH-DSA, ML-KEM and S1 values in Rust and Python
-   (P104-012, P104-017).
-4. Pin the snapshot commit and open the registry pull request (P104-021).
+1. Reproduce the signing and agreement vectors in Rust and Python. Freeze
+   the descriptor schema under P104-016.
+2. Review origin, contribution rights and notices for the exact P108
+   release files under P001-002. Apply the approved P001-004 grants for
+   the spec and integration artifacts before marking P108 v1.0.
+3. Record the local v1.0 snapshot. Verify resolution and dereferencing
+   against the independent reader under P104-017.
+4. Publish the context and error anchors under P108-002. In P104-021, pin
+   the publicly retrievable snapshot commit after integration to `main`
+   and obtain the authorized registrant's attestation before submission.
 5. Before the pull request, check whether `https://www.w3.org/ns/did/v1.1`
    serves a final context. If its bytes differ from `v1.1rc1`, rerun the
    P108-001 scripts.
@@ -1056,5 +1050,5 @@ Draft entry for `methods/obx.json` in
 | ID | Task | Status | Depends on | Acceptance / owners |
 | --- | --- | --- | --- | --- |
 | P108-001 | JSON-LD context validation | done (2026-11-29) | — | Expand and compact the V1 and V2 documents with two independent JSON-LD 1.1 processors, using the embedded context and no network access. `keyDescriptor` expands to a JSON literal equal to the descriptor. Protected terms raise no error with the DID v1.1 context. **Evidence:** jsonld.js 9.0.0 (35/35 checks) and Ruby `json-ld` 3.3.2 (40/40), with identical N-Quads, run against DID context `v1.1rc1`; findings and scripts in section 6.4. Rerun if the final DID v1.1 context differs. Identity owner |
-| P108-002 | Namespace and context publication | todo | Open Question 1 | Serve `did-obx-v1.jsonld` at the chosen URL as `application/ld+json`. The served bytes match the SHA-256 in section 6.4, and each error type of section 5.6 has a stable anchor. Documentation owner |
-| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors for all six registry entries with P104-016. Add both session fixtures from §10 and check their CIDs, use refusals and DID results in both readers. Reproduce the public bytes, descriptor CIDs and `NOT_A_SIGNING_KEY` results for V3 (1,216 bytes) and V4 (1,665 bytes in ML-KEM-first order). P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. For V4 it takes the published `public-key-hex` as input. P104-025 regenerates that key from its seed and matches the frozen descriptor CID for native P-384 qualification. Share the §4.5 vectors with P104-016 and run them on matching-CID candidates with Rust and Python. Refuse the Ed448 identity, small-order and mixed-order keys at signing-descriptor validation. For the agreement-key reader, exercise both §4.6 inputs: accept V3 at its published CID and refuse its high-bit alias at the alias's own CID. With the same ML-KEM key, accept canonical 4 and refuse p and p+4 at their respective CIDs (p = 2^255 − 19). At agreement-key validation refuse compressed P-384 points, infinity, coordinates outside the field and off-curve points. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |
+| P108-002 | Namespace and context publication | todo | D7 | Serve `did-obx-v1.jsonld` at the chosen URL as `application/ld+json`. The served bytes match the SHA-256 in section 6.4, and each error type of section 5.6 has a stable anchor. Documentation owner |
+| P108-003 | Specification v1.0 | todo | P104-016; P108-001; [P108 package licensing](108-did-obx-method/LICENSING.md) | Freeze field names and vectors for all four registry entries with P104-016. Check their CIDs, signing-versus-envelope use refusals and DID results in both readers. Reproduce the public bytes, descriptor CIDs and `NOT_A_SIGNING_KEY` results for V3 (1,216 bytes) and V4 (1,665 bytes in ML-KEM-first order). P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. For V4 it takes the published `public-key-hex` as input. P104-025 regenerates that key from its seed and matches the frozen descriptor CID for native P-384 qualification. Share the §4.5 vectors with P104-016 and run them on matching-CID candidates with Rust and Python. Refuse the Ed448 identity, small-order and mixed-order keys at signing-descriptor validation. For the agreement-key reader, exercise both §4.6 inputs: accept V3 at its published CID and refuse its high-bit alias at the alias's own CID. With the same ML-KEM key, accept canonical 4 and refuse p and p+4 at their respective CIDs (p = 2^255 − 19). At agreement-key validation refuse compressed P-384 points, infinity, coordinates outside the field and off-curve points. Verify §7 ordering against R2, mark the specification v1.0 and record the local snapshot for P104-021. Leave the registry entry's public SHA as a placeholder until the public commit can be retrieved. Identity owner |
