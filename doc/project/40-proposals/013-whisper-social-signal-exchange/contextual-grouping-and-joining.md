@@ -141,7 +141,13 @@ The two proposal families use
 [`whisper-private-exchange-header.v3`](../../../schemas/whisper-private-exchange-header.v3.schema.json).
 The request authenticates its scoped response key in this header. The
 reply carries no second key. The framing version binds the purpose
-independently of relayed or direct delivery authorization. Share the read framing, sealing, bounded replay and
+independently of relayed or direct delivery authorization.
+The direct adapter uses
+[`whisper-pex-key-offer.v4`](../../../schemas/whisper-pex-key-offer.v4.schema.json)
+for the `join-holder` role. The peer offer, holder signing key in the
+candidate grant and case continuity signature have independent checks.
+The offer and sealed request intersect the transport and signed request
+deadlines. Share the read framing, sealing, bounded replay and
 query accounting with the author-basis read. Each owner controls its
 own admission, signing domain and budget. The query consumes no case
 revision. Local statuses are `proposals`, `none`, `consent-absent`,
