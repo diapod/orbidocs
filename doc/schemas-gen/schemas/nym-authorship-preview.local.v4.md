@@ -17,6 +17,7 @@ Local author preview. An optional exact sorted target set selects host-owned con
 | [`profile/digest`](#field-profile-digest) | `yes` | ref: `nym-authorship-preview.local.v1.schema.json#/properties/profile~1digest` |  |
 | [`operation/id`](#field-operation-id) | `yes` | ref: `nym-authorship-preview.local.v1.schema.json#/properties/operation~1id` |  |
 | [`certification/id`](#field-certification-id) | `yes` | ref: `nym-authorship-preview.local.v1.schema.json#/properties/certification~1id` |  |
+| [`proposal/operation-id`](#field-proposal-operation-id) | `no` | string | Local operation holding the exact authorized proposal for one selected public target. |
 | [`local-passphrase`](#field-local-passphrase) | `no` | ref: `nym-authorship-preview.local.v1.schema.json#/properties/local-passphrase` |  |
 | [`content`](#field-content) | `yes` | ref: `#/$defs/content` |  |
 | [`case`](#field-case) | `no` | object |  |
@@ -91,6 +92,14 @@ Then:
 
 - Required: `yes`
 - Shape: ref: `nym-authorship-preview.local.v1.schema.json#/properties/certification~1id`
+
+<a id="field-proposal-operation-id"></a>
+## `proposal/operation-id`
+
+- Required: `no`
+- Shape: string
+
+Local operation holding the exact authorized proposal for one selected public target.
 
 <a id="field-local-passphrase"></a>
 ## `local-passphrase`
