@@ -591,6 +591,12 @@ The identical loopback endpoint is placed in both grants before signing; the
 status signature provides integrity, while this profile makes no TLS or DNS
 claim. A discrepancy between owner and network counts is a finding to resolve.
 
+**Transport follow-up, 2026-11-29.** Each local profile also admits its
+forwarder's exact HTTP base in `identity.issuance_status_loopback_endpoints`.
+The daemon defaults to hybrid HTTPS for both status reads and withdrawal
+publication. A signed grant can use plaintext only at a numeric loopback
+endpoint explicitly admitted on the node making the request.
+
 The `http-failure` terminal count has separate transport, HTTP-status and invalid-body
 cause counts. A client-construction failure is recorded before any HTTP attempt.
 Process epochs use fresh random nonces. These are bounded owner observations;
