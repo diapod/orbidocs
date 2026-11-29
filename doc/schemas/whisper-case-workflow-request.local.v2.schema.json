@@ -3,6 +3,16 @@
   "$id": "urn:orbiplex:schema:whisper-case-workflow-request.local:v2",
   "title": "whisper-case-workflow-request.local.v2",
   "x-dia-maximum-canonical-bytes": 4195328,
+  "$defs": {
+    "sourceProfile": {
+      "oneOf": [
+        {"$ref": "whisper-source-profile.v1.schema.json"},
+        {"$ref": "whisper-source-profile.v2.schema.json"},
+        {"$ref": "whisper-source-profile.v3.schema.json"},
+        {"$ref": "whisper-source-profile.v5.schema.json"}
+      ]
+    }
+  },
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -337,17 +347,7 @@
                   "const": "owned-nym"
                 },
                 "profile": {
-                  "oneOf": [
-                    {
-                      "$ref": "whisper-source-profile.v1.schema.json"
-                    },
-                    {
-                      "$ref": "whisper-source-profile.v2.schema.json"
-                    },
-                    {
-                      "$ref": "whisper-source-profile.v3.schema.json"
-                    }
-                  ]
+                  "$ref": "#/$defs/sourceProfile"
                 },
                 "certification": {
                   "type": "string",
@@ -770,17 +770,7 @@
               "maxLength": 36
             },
             "profile": {
-              "oneOf": [
-                {
-                  "$ref": "whisper-source-profile.v1.schema.json"
-                },
-                {
-                  "$ref": "whisper-source-profile.v2.schema.json"
-                },
-                {
-                  "$ref": "whisper-source-profile.v3.schema.json"
-                }
-              ]
+              "$ref": "#/$defs/sourceProfile"
             },
             "expires/at": {
               "type": "string",
@@ -807,17 +797,7 @@
               "maxLength": 36
             },
             "profile": {
-              "oneOf": [
-                {
-                  "$ref": "whisper-source-profile.v1.schema.json"
-                },
-                {
-                  "$ref": "whisper-source-profile.v2.schema.json"
-                },
-                {
-                  "$ref": "whisper-source-profile.v3.schema.json"
-                }
-              ]
+              "$ref": "#/$defs/sourceProfile"
             }
           }
         },
