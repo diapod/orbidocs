@@ -466,6 +466,40 @@ restoration, then operators SHOULD preserve one of:
 Raw signing-key-only export is therefore a legacy-compatible minimum, not a
 future-complete recovery shape.
 
+#### X-Wing role recovery (P104-008)
+
+The participant uses the 64-byte BIP39 root. A nym or routing subject uses
+the random 32-byte seed of its sealed vault entry. Under `orbiplex/v1/`,
+each role (`participant`, `nym`, `routing-subject`) uses separate HKDF
+labels ending in `sign/mldsa87` (32 bytes), `sign/ed448` (57 bytes) and
+`kem/xwing-768` (32 bytes). Existing Ed25519 and X25519 paths keep their
+own labels. Pairwise and rotated nym seeds belong to P015.
+
+Each role signs its own direct binding using its composite signing key.
+The subject is `participant:did:obx:u…`, `nym:did:obx:u…` or
+`routing:did:obx:u…`. P104-013 owns adoption by live consumers and the
+migration of the legacy X25519 reply key in `routing-subject-binding.v1`.
+P015 owns nym continuity. The private binding omits legacy identifiers and
+parent links. Keep the composite identifier out of public certificates,
+subject summaries, recovery metadata, advertisements and directories.
+
+On restore, match the operator's expected participant and the original
+binding obtained through scoped exchange. For a vault entry, compare both
+legacy public keys, the composite signing CID and the bound X-Wing
+descriptor against the authenticated entry. An older entry without an
+agreement anchor continues to supply its original keys. New issuance needs
+a separate authority for the current history.
+
+Each root and suite label yields one static key. Renew a binding at a higher
+generation with the same key and a self-referencing `supersedes`, under
+P104 §7.7. Effective revocation permanently disables new writes to that key.
+Local owner recovery under R6 survives revocation and records it in the
+trace. A compromised participant needs a new phrase. A nym or routing
+subject needs a new entry. Revisit successor labels when custody separates
+the offline root from online role secrets or a consumer requires periodic
+key rotation. P104-018 must provide mailbox forward secrecy independently
+of the recoverable participant key.
+
 ## Proposed Model / Sequence
 
 ### Scenario: restore after node loss
