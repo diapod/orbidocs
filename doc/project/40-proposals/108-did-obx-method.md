@@ -1,8 +1,8 @@
 # Proposal 108: The `did:obx` DID Method
 
-Status: **Proposed (Draft)**; decision record updated on 2026-11-29. Date:
-**2026-11-29**. Specification version: **v1.0-draft**. Its normative content
-freezes together with the key descriptor contract (P104-016).
+Status: **Proposed**. Date: **2026-11-29**. Specification version: **v1.0**,
+frozen locally with the four-suite key descriptor contract (P104-016).
+Publication and registration have their own tracker rows.
 
 The specification text is licensed under CC-BY-4.0. See the
 [P108 package licensing](108-did-obx-method/LICENSING.md) for the exact
@@ -272,10 +272,10 @@ part after the role prefix is the DID.
 
 #### 3.6 DID URLs
 
-- The only fragment with a defined target is `key`. It identifies the single
-  verification method (section 6).
-- A `did:obx` DID URL has no path. A DID URL with a path is invalid
-  (`INVALID_DID_URL`).
+- The only fragment with a defined target is the literal `key`. It
+  identifies the single verification method (section 6).
+- A `did:obx` DID URL has no path or query. A path, a query or a malformed
+  fragment yields `INVALID_DID_URL`.
 - This method defines no DID parameters and no services.
 
 ### 4. Key descriptor
@@ -507,14 +507,16 @@ under its own freshness rules. Section 8.8 discusses the consequence.
 
 #### 5.5 DID URL dereferencing
 
+The bare DID dereferences to its document. The literal URL
 `did:obx:<cid>#key` dereferences to the verification method of section 6.1.
-Any other fragment yields `NOT_FOUND`.
+Any other syntactically valid fragment yields `NOT_FOUND`.
 
 #### 5.6 Errors
 
-Errors use the DID Resolution types, encoded as RFC 9457 problem details. A
-method-specific refinement sets `type` to its own URL and names the generic
-type it refines:
+On resolution failure, `didDocument` is null and `didDocumentMetadata`
+is empty. `didResolutionMetadata` carries the RFC 9457 problem details.
+A method-specific error sets `type` to the refinement URL and `refines`
+to the generic DID Resolution type.
 
 | Refinement `type` | Refines | Condition |
 | --- | --- | --- |
@@ -769,8 +771,8 @@ because it never changes.
 
 - **Modification** of a block changes its hash, and the resolver discards it.
 - **Insertion** of foreign candidates is discarded the same way. A resolver
-  that consults several sources MUST NOT let one bad candidate end
-  resolution.
+  that consults several sources continues after a candidate without a matching
+  CID. After a CID match, a refusal applies to the immutable descriptor.
 - **Deletion** or withholding of a descriptor leads to `NOT_FOUND`: a denial
   of service, never a substitution. Self-contained artifacts SHOULD carry the
   descriptors they need, so verification does not depend on any catalogue.
@@ -974,6 +976,14 @@ Draft entry for `methods/obx.json` in
 - The registry checklist (DID syntax, CRUD operations, Security
   Considerations, Privacy Considerations) maps to sections 3, 5, 8 and 9.
 
+The separate term submissions under D10 use these definitions and the
+complete [versioned context](108-did-obx-method/did-obx-v1.jsonld) from §6.4.
+
+| Term and IRI | Kind | Definition |
+| --- | --- | --- |
+| `OrbiplexKeyDescriptor` · `https://docs.orbiplex.ai/ns/did-obx#OrbiplexKeyDescriptor` | DID verification method type | One composite signing key with a suite and public component bytes authenticated by the DID's descriptor CID. Every signing component must verify. |
+| `keyDescriptor` · `https://docs.orbiplex.ai/ns/did-obx#keyDescriptor` | Type-scoped DID document property | JSON literal carrying the two-field descriptor. A verifier reconstructs the canonical block and compares its CID to the expected DID. |
+
 ## Trade-offs
 
 ### Decision record
@@ -1041,17 +1051,12 @@ and D12. The remaining questions retain their original numbering.
 
 ## Next Actions
 
-1. Reproduce the signing and agreement vectors in Rust and Python. Freeze
-   the descriptor schema under P104-016.
-2. Review origin, contribution rights and notices for the exact P108
-   release files under P001-002. Apply the approved P001-004 grants for
-   the spec and integration artifacts before marking P108 v1.0.
-3. Record the local v1.0 snapshot. Verify resolution and dereferencing
-   against the independent reader under P104-017.
-4. Publish the context and error anchors under P108-002. In P104-021, pin
-   the publicly retrievable snapshot commit after integration to `main`
-   and obtain the authorized registrant's attestation before submission.
-5. Before the pull request, check whether `https://www.w3.org/ns/did/v1.1`
+1. Publish the context and error anchors under P108-002. Prepare the two
+   D10 term submissions on their own registration track.
+2. In P104-021, pin the publicly retrievable v1.0 snapshot commit after
+   integration to `main` and obtain the authorized registrant's attestation
+   before submission.
+3. Before the pull request, check whether `https://www.w3.org/ns/did/v1.1`
    serves a final context. If its bytes differ from `v1.1rc1`, rerun the
    P108-001 scripts.
 
@@ -1061,4 +1066,4 @@ and D12. The remaining questions retain their original numbering.
 | --- | --- | --- | --- | --- |
 | P108-001 | JSON-LD context validation | done (2026-11-29) | — | Expand and compact the V1 and V2 documents with two independent JSON-LD 1.1 processors, using the embedded context and no network access. `keyDescriptor` expands to a JSON literal equal to the descriptor. Protected terms raise no error with the DID v1.1 context. **Evidence:** jsonld.js 9.0.0 (35/35 checks) and Ruby `json-ld` 3.3.2 (40/40), with identical N-Quads, run against DID context `v1.1rc1`; findings and scripts in section 6.4. Rerun if the final DID v1.1 context differs. Identity owner |
 | P108-002 | Namespace and context publication | todo | D7 | Serve `did-obx-v1.jsonld` at the chosen URL as `application/ld+json`. The served bytes match the SHA-256 in section 6.4, and each error type of section 5.6 has a stable anchor. Documentation owner |
-| P108-003 | Specification v1.0 | todo | P104-016; P108-001; [P108 package licensing](108-did-obx-method/LICENSING.md) | Freeze field names and vectors for all four registry entries with P104-016. Check their CIDs, signing-versus-envelope use refusals and DID results in both readers. Reproduce the public bytes, descriptor CIDs and `NOT_A_SIGNING_KEY` results for V3 (1,216 bytes) and V4 (1,665 bytes in ML-KEM-first order). P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. For V4 it takes the published `public-key-hex` as input. P104-025 regenerates that key from its seed and matches the frozen descriptor CID for native P-384 qualification. Share the §4.5 vectors with P104-016 and run them on matching-CID candidates with Rust and Python. Refuse the Ed448 identity, small-order and mixed-order keys at signing-descriptor validation. For the agreement-key reader, exercise both §4.6 inputs: accept V3 at its published CID and refuse its high-bit alias at the alias's own CID. With the same ML-KEM key, accept canonical 4 and refuse p and p+4 at their respective CIDs (p = 2^255 − 19). At agreement-key validation refuse compressed P-384 points, infinity, coordinates outside the field and off-curve points. Verify §7 ordering against R2, mark the specification v1.0 and record the local snapshot for P104-021. Leave the registry entry's public SHA as a placeholder until the public commit can be retrieved. Identity owner |
+| P108-003 | Specification v1.0 | done (2026-11-29, local snapshot) | P104-016; P108-001; [P108 package licensing](108-did-obx-method/LICENSING.md) | The local snapshot is this Orbidocs revision and Node `d4537b62aa73`. The holder approved the package grants in the linked licensing map. Both readers agree on the published document JCS digests and refusal types. The generator changed only the vector corpus version marker. The §7 signature ordering matches P104 R2, with root authorizations before C1 consents and full ASCII key ID order per class. The offline JSON-LD processors again agree byte for byte. Freeze field names and vectors for all four registry entries with P104-016. Check their CIDs, signing-versus-envelope use refusals and DID results in both readers. Reproduce the public bytes, descriptor CIDs and `NOT_A_SIGNING_KEY` results for V3 (1,216 bytes) and V4 (1,665 bytes in ML-KEM-first order). P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. For V4 it takes the published `public-key-hex` as input. P104-025 regenerates that key from its seed and matches the frozen descriptor CID for native P-384 qualification. Share the §4.5 vectors with P104-016 and run them on matching-CID candidates with Rust and Python. Refuse the Ed448 identity, small-order and mixed-order keys at signing-descriptor validation. For the agreement-key reader, exercise both §4.6 inputs: accept V3 at its published CID and refuse its high-bit alias at the alias's own CID. With the same ML-KEM key, accept canonical 4 and refuse p and p+4 at their respective CIDs (p = 2^255 − 19). At agreement-key validation refuse compressed P-384 points, infinity, coordinates outside the field and off-curve points. Verify §7 ordering against R2, mark the specification v1.0 and record the local snapshot for P104-021. Leave the registry entry's public SHA as a placeholder until the public commit can be retrieved. Identity owner |

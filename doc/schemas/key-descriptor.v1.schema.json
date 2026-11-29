@@ -4,7 +4,7 @@
   "title": "Orbiplex key descriptor candidate",
   "description": "Structural ingress contract. Registry admission, canonical base64url, component validation, and purpose checking apply after the descriptor CID matches.",
   "x-dia-workflow": "project",
-  "x-dia-status": "draft",
+  "x-dia-status": "accepted",
   "type": "object",
   "additionalProperties": false,
   "required": ["suite", "public-key"],
