@@ -187,7 +187,7 @@ Obie wersje językowe odświeża `make capability-registry-docs`.
 Katalog obejmuje każdy wpis z powierzchnią `host-local`, niezależnie od statusu
 i `docs.human-registry` (ta flaga wybiera tylko ręczną tabelę powyżej).
 
-Wpisy: **268** host-local / **300** ogółem; grupy właścicieli: **56**.
+Wpisy: **269** host-local / **301** ogółem; grupy właścicieli: **56**.
 
 Grupowanie zachowuje dokładne wartości `owner` z rejestru; wpisy są sortowane po `capability/id`.
 `dispatchable` i `host-route` to niezależne flagi kwalifikacji; ostatnia kolumna
@@ -428,6 +428,7 @@ zgody i polityka domenowa pozostają odrębnymi kontrolami. Nazwy wire nie są U
 |---|---|---|---|---|---|---|
 | <code>whisper.case.adc-author-basis</code> | <code>host/whisper.case.adc-author-basis</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.case.adc-author.prepare</code> | <code>host/whisper.case.adc-author.prepare</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.case.join-proposals</code> | <code>host/whisper.case.join-proposals</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon bounded HTTP capture host</code>
 

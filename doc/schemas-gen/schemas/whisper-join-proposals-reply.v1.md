@@ -18,6 +18,7 @@ A response signed by the exact named holder and sealed to the request key. It ca
 | [`holder/key`](#field-holder-key) | `yes` | string |  |
 | [`request/digest`](#field-request-digest) | `yes` | string |  |
 | [`observed/at`](#field-observed-at) | `yes` | string |  |
+| [`not-after`](#field-not-after) | `yes` | string |  |
 | [`state`](#field-state) | `yes` | enum: `proposals`, `none`, `consent-absent`, `no-authorized-route`, `expired` |  |
 | [`retry`](#field-retry) | `yes` | enum: `never`, `evidence-change`, `policy-change`, `dependency-recovery`, `at-deadline` |  |
 | [`proposals`](#field-proposals) | `no` | array |  |
@@ -44,6 +45,12 @@ A response signed by the exact named holder and sealed to the request key. It ca
 
 <a id="field-observed-at"></a>
 ## `observed/at`
+
+- Required: `yes`
+- Shape: string
+
+<a id="field-not-after"></a>
+## `not-after`
 
 - Required: `yes`
 - Shape: string

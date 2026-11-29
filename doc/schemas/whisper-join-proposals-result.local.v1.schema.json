@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-join-proposals-result.local:v1",
+  "title": "whisper-join-proposals-result.local.v1",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-maximum-canonical-bytes": 6144,
+  "description": "Local result of preparing, handing off or reading a private proposal query. Transport custody and signed domain observation are separate.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "operation/id",
+        "phase",
+        "exchange/handle",
+        "reply/public-key"
+      ],
+      "properties": {
+        "schema": {
+          "const": "whisper-join-proposals-result.local.v1"
+        },
+        "operation/id": {
+          "$ref": "#/$defs/operation-id"
+        },
+        "phase": {
+          "enum": [
+            "preparing",
+            "prepared",
+            "transport-custody",
+            "result-received"
+          ]
+        },
+        "exchange/handle": {
+          "type": "string",
+          "pattern": "^exchange:[A-Za-z0-9_-]{43}$"
+        },
+        "reply/public-key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "operation/id",
+        "phase",
+        "delivery/id"
+      ],
+      "properties": {
+        "schema": {
+          "const": "whisper-join-proposals-result.local.v1"
+        },
+        "operation/id": {
+          "$ref": "#/$defs/operation-id"
+        },
+        "phase": {
+          "const": "transport-custody"
+        },
+        "delivery/id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "operation/id",
+        "observation"
+      ],
+      "properties": {
+        "schema": {
+          "const": "whisper-join-proposals-result.local.v1"
+        },
+        "operation/id": {
+          "$ref": "#/$defs/operation-id"
+        },
+        "observation": {
+          "$ref": "whisper-join-proposals-reply.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "reason",
+        "retry"
+      ],
+      "properties": {
+        "schema": {
+          "const": "whisper-join-proposals-result.local.v1"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-z][a-z0-9-]+$"
+        },
+        "retry": {
+          "enum": [
+            "never",
+            "evidence-change",
+            "policy-change",
+            "dependency-recovery",
+            "at-deadline"
+          ]
+        },
+        "retry-at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "if": {
+        "properties": {
+          "retry": {
+            "const": "at-deadline"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "retry-at"
+        ]
+      },
+      "else": {
+        "properties": {
+          "retry-at": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "operation-id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "maxLength": 36
+    }
+  }
+}

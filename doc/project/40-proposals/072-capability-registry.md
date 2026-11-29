@@ -965,6 +965,16 @@ protects preparation and exact historical readback. The operation keeps
 the existing case workflow's carriage and AD handoff. Its readiness is
 separate from case acceptance and from publication authority.
 
+The host-only `whisper.case.join-proposals` capability addresses
+`POST /v1/identity/whisper-case-workflow/join-proposals`. Its closed
+operator contracts are `whisper-join-proposals-operation.local.v1`
+and `whisper-join-proposals-result.local.v1`. Begin takes a local accepted
+registration and the independently adopted holder peer and carriage.
+Preparation binds the dedicated S026 purpose. Handoff explicitly submits
+the frozen query through AD. Read returns its exact retained, signed
+observation under current access, with no new submission or authority to
+sign a related signal.
+
 Recipient adoption, signing-domain grant and native domain acceptance remain
 separate authorities. See the P013
 [execution contract](013-whisper-social-signal-exchange/private-case-continuity.md#opening-custody-commitment-and-portable-bridges-2026-11-12).

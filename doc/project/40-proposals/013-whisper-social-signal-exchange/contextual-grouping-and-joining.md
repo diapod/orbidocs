@@ -153,6 +153,16 @@ query accounting with the author-basis read. Each owner controls its
 own admission, signing domain and budget. The query consumes no case
 revision. Local statuses are `proposals`, `none`, `consent-absent`,
 `no-authorized-route` and `expired`, with the shared retry vocabulary.
+The source-side operator capability is `whisper.case.join-proposals`.
+Its [operation](../../../schemas/whisper-join-proposals-operation.local.v1.schema.json)
+and [result](../../../schemas/whisper-join-proposals-result.local.v1.schema.json)
+distinguish begin, prepare, handoff and read. The author host resolves the
+selected accepted registration, verifies the retained private grant and
+uses the S026 continuity key for that case. Source adoption binds the
+named holder's transport peer and separate signing key to exactly one
+admitted carriage. Local transport custody and a signed proposal outcome
+are separate observations.
+
 The operator explicitly chooses fetch, preview and approval. Passive
 views and startup issue zero queries.
 
