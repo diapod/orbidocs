@@ -56,14 +56,15 @@ schedule above the KEM. TLS uses the groups standardized by RFC 10024.
   it with `x25519-mlkem768@v1` and `p384-mlkem1024@v1`.
 
 The project owner accepted [review decisions R1–R7](#review-decisions-r1-r7)
-on 2026-11-29. R1 fixes the layer boundary and leaves the native KEM
-construction open in P104-003.
+on 2026-11-29. R1 fixes the layer boundary. After the P104-003 review the
+owner selected X-Wing for native `x25519-mlkem768@v1` envelopes. Suite
+freeze requires the [interoperability and recovery evidence](#xwing-freeze).
 
 **Review corrections (2026-11-29).** The sender-ephemeral mailbox flow does
 not give forward secrecy against compromise of the recipient; that protection
 stays a requirement, designed by AD in P104-018 (§6.1). Mailbox v2 must
 authenticate the sender before INAC admission. One signed binding authorizes
-a whole key-agreement set (§7.7). Section 3.1 gives a candidate KEM byte
+a whole key-agreement set (§7.7). Section 3.1 defines the selected KEM byte
 profile. Section 7.2 defines the composite signing bytes and §7.3 describes
 recovery per role.
 
@@ -183,7 +184,7 @@ External state:
 - **Fact.** [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073.html)
   was published in November 2026. The standard Orbiplex signature suite
   adopts its composite key encoding. The signing mechanism is specified
-  separately in §7.2. Section 3.1 records the X-Wing alternative.
+  separately in §7.2.
 
 - **Inference.** Exposure grows with how long recorded ciphertext stays
   valuable and with who can record it. Stored formats held by third parties
@@ -222,7 +223,7 @@ the existing use. The tracker gives the implementation dependencies.
 | AD Matrix mailbox / S023 | `node-static-x25519+a256gcm`: one static key per node pair, no forward secrecy | Highest: stored on homeservers | `now` | Candidate `x25519-mlkem768+a256gcm@v1` baseline: per-message sender-ephemeral X25519 plus ML-KEM-768 encapsulation to the recipient's bound key-agreement key (§7.7); sender authenticated before INAC admission; recipient forward secrecy is a requirement designed in P104-018 (§6.1) |
 | Agora vault key wrap / S008, Messaging | v1 admits an X25519 wrap; the current recorded-message writer emits `dev-key-commitment` | A party retaining the ciphertext and a recoverable wrap can archive both | `now` | `x25519-mlkem768-hkdf-sha256+xchacha20-poly1305@v1` per recipient. P104-006 adds a recoverable write/read path and tests the legacy commitment outcome |
 | Peer session layer / P014, `network` | 3DH X25519, `session-v1`, ChaCha20-Poly1305 | Medium while TLS is hybrid; end-to-end across relays | `next` | `session-v2`: the same 3DH plus one ML-KEM-768 encapsulation, both secrets and the transcript bound into HKDF-SHA256; a category-5 variant with P-384 and ML-KEM-1024 under the policy levels of §7.4 |
-| Participant, nym and routing DH roles / P059 | Purpose-separated X25519 keys under their respective role roots | Depends on consumer | `next` | Derive the new components under distinct purposes from each role's own source. Nym and routing recovery requires the corresponding per-item seed in the recovery export (§7.3). Keep v1 purposes for historical reads |
+| Participant, nym and routing DH roles / P059 | Purpose-separated X25519 keys under their respective role roots | Depends on consumer | `next` | Derive one packed X-Wing seed per agreement role from that role's own source and purpose. Nym and routing recovery requires the corresponding per-item seed in the recovery export (§7.3). Keep v1 purposes for historical reads |
 | Key-agreement binding / P037, P014 | — | — | `now` (contract) | `key-agreement-binding.v1` (§7.7, formerly `pq-key-binding.v1`): the composite identity key signs the whole key-agreement set (both keys, suite, purpose, subject, generation, validity); `node-id` derives from the composite key (§7.3) |
 | Long-lived signatures: identity artifacts, succession, federation root, recovery | Ed25519 | Forgery after a quantum computer; long verification lifetime | `now` | `mldsa87+slhdsa-sha2-256s@v1` for org root quorum and every Guardian-key signature. A new non-root custodian signs C1 under the appointed rule (§7.2). Participant and node artifacts use `mldsa87+ed448@v1` (§7). Replaces the earlier ML-DSA-65 + Ed25519 plan |
 | Short-lived signatures: handshakes, receipts, admissions | Ed25519 | Low | `next` | `mldsa87+ed448@v1` with the new `node-id` |
@@ -233,7 +234,7 @@ the existing use. The tracker gives the implementation dependencies.
 | Agora record addresses and long-lived author signatures / P035, S008 | Both v1 preimages normalize string values to NFC. Authors sign with Ed25519. | Retained records, replies and revision chains depend on historical verification | `now` | P104-023 uses JcsV1 for both record preimages and the §7.2 composite proof for new signatures. Original v1 addresses and signatures remain verifiable ([§4.2](#agora-record-canonicalization)) |
 | Organization custody decisions / P076, Agora (S008) | V1 uses NFC for the record target and the quorum's signing input | Both admission paths and ceremony tooling must identify the same root rule and exact author envelope | `now` (contract) | One `org-custody-decision.v2` for P104-024 and P076-042 ([§4.3](#agora-custody-decision)) |
 | Existing KDF, MAC and hash uses | HKDF-SHA256, HMAC-SHA256, SHA-256, Argon2id, PBKDF2-SHA512 | Depends on use | `keep` | Keep existing purposes. New descriptor CIDs use SHA-512 (§7.6). Each new wire profile fixes its own hash |
-| Mnemonic and root derivation / P059 | BIP39 seed after PBKDF2-SHA512; SLIP-0010 for the historical signing branch | Symmetric seed | `keep` | Same root for participant keys; ML-KEM, ML-DSA and Ed448 components derive from it under new purposes. Restoration per role in §7.3: the phrase alone restores no node key, no nym or routing seed and no rotating key-agreement key; new Guardian keys need a 256-bit source |
+| Mnemonic and root derivation / P059 | BIP39 seed after PBKDF2-SHA512; SLIP-0010 for the historical signing branch | Symmetric seed | `keep` | The same participant root supplies separate purposes for the X-Wing seed and the ML-DSA and Ed448 signing components. Restoration per role in §7.3: the phrase alone restores no node key, no nym or routing seed and no rotating key-agreement key; new Guardian keys need a 256-bit source |
 
 ### 3. Hybrid KEM `x25519-mlkem768@v1`
 
@@ -245,62 +246,88 @@ context belongs to the envelope layer above it (§3.2). The earlier formula
 boundaries, order and the kind of reference open, so two correct
 implementations could derive different secrets; it is replaced.
 
-#### 3.1 KEM contract
+#### 3.1 KEM contract {#31-kem-contract}
 
-R1 fixes the L0 interface and assigns the application context to §3.2.
-The HKDF construction below is a candidate. P104-003 owns the choice
-for `x25519-mlkem768@v1` and freezes its bytes after review.
+**Selected on 2026-11-29.** Native `x25519-mlkem768@v1` uses X-Wing as
+specified in draft revision 11, with the Orbiplex input refusals below.
+The published analysis covers this particular combination of X25519 and
+ML-KEM-768 as a standalone KEM. The other candidate used HKDF-SHA256 with
+salt `UTF8("orbiplex/kem/x25519-mlkem768@v1")`, input `ss_M || ss_X`,
+`info = ct || pk` and a 32-byte output. It had
+an explicit byte contract but lacked a comparable security analysis for
+use outside TLS. R1 assigns the application context to §3.2. P104-018
+owns mailbox sender authentication and protection against later compromise
+of the recipient. [X-Wing §§4–6](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html#section-4)
+and [security analysis](https://eprint.iacr.org/2024/039).
+
+The portable private key is a **32-byte packed seed**. Generate it from a
+cryptographic RNG for random keys or derive it under the role's versioned
+purpose (§7.3). SHAKE256 expands the seed to 96 bytes. The first two
+32-byte slices supply the ML-KEM inputs `d` and `z`. The last slice
+supplies the X25519 private input. The signer may cache the expanded
+components locally. Authorized software backup, export and
+import of the private key use the protected packed seed. Import checks
+its length and rederives the public key against the expected descriptor.
+The backend applies the FIPS 203 §7.3 check on loading the ML-KEM
+decapsulation key. Expanded private components never cross an
+implementation boundary. [X-Wing §§5.2 and 5.5.1](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html#section-5.2)
 
 ```text
-pk   = ek_mlkem768 (1,184) || pk_x25519 (32)        1,216 bytes
-ct   = ct_mlkem768 (1,088) || epk_x25519 (32)       1,120 bytes
-ss_m = ML-KEM-768.Decaps(dk, ct_mlkem768)              32 bytes
-ss_x = X25519(sk_x25519, epk_x25519)                   32 bytes
-ss   = HKDF-SHA256(salt = UTF8("orbiplex/kem/x25519-mlkem768@v1"),
-                   ikm  = ss_m || ss_x,
-                   info = ct || pk,
-                   L    = 32)
+pk    = pk_M (1184) || pk_X (32)                      1216 bytes
+ct    = ct_M (1088) || ct_X (32)                      1120 bytes
+label = hex("5c2e2f2f5e5c")                               6 bytes
+ss    = SHA3-256(ss_M || ss_X || ct_X || pk_X || label)  32 bytes
 ```
 
-- The caller selects the authorized recipient key (§7.7). Encapsulation
-  validates the supplied `pk`, encapsulates to its
-  ML-KEM key and generates a fresh ephemeral X25519 pair. It computes
-  `ss_x` against the recipient's X25519 key and returns `(ct, ss)`.
-  Decapsulation takes the recipient's matching key pair and `ct`, uses the
-  same recipient `pk` in HKDF and returns `ss`.
-- Every input has a fixed length, so concatenation needs no length prefix or
-  separator. `pk` and `ct` have the layouts of the X25519MLKEM768 client and
-  server shares (RFC 10024), and the ML-KEM secret comes first, as there.
-- The proposed combiner includes both complete byte strings in `info` so
-  that changing either changes the KDF input. Its security when used outside
-  TLS is a review item for P104-003.
-- The corresponding candidate for `p384-mlkem1024@v1` uses HKDF with salt
-  `UTF8("orbiplex/kem/p384-mlkem1024@v1")`, the component
-  order of SecP384r1MLKEM1024 in `pk`, `ct` and `ikm` (§7.4 rule 6), and the
-  48-byte x-coordinate as the P-384 ECDH secret, as in TLS.
+The family supplies the authorized recipient key (§7.7). Encapsulation
+generates fresh randomness for both components. The combiner takes the
+exact encoded X25519 public values, including the sender's ephemeral
+`ct_X`. The two sides return the same `ss` to the envelope key schedule.
 
 | Outcome | When | Result |
 | --- | --- | --- |
-| `kem-malformed` | Wrong length of `pk` or `ct`; the encapsulation-key check of FIPS 203 §7.2 fails; X25519 yields the all-zero output; the P-384 share fails uncompressed-point decoding or curve validation | Typed refusal before a hybrid secret is returned |
-| Implicit rejection | A correctly sized ML-KEM ciphertext fails the internal re-encryption check (FIPS 203) | Decapsulation still returns a secret. The enclosing consumer detects failure when authenticating the content or handshake |
-| `content-auth-failed` (envelope layer) | The AEAD tag does not verify for a selected local key | The envelope reports the same error for a wrong derived key and altered authenticated content |
+| `kem-malformed` | Wrong length of `pk` or `ct`, or the ML-KEM encapsulation key fails the FIPS 203 §7.2 check | Refuse before returning a hybrid secret. |
+| `kem-malformed` (Orbiplex profile) | X25519 yields an all-zero shared secret during encapsulation with the recipient's `pk_X` or during decapsulation with the received `ct_X` | Reject on both paths before combining the secrets. Check the result in constant time, including for nonzero, low-order inputs. |
+| ML-KEM implicit rejection | A correctly sized `ct_M` fails ML-KEM's internal re-encryption check with a valid X25519 share | L0 returns the combined secret. The caller receives no validity flag. |
+| `content-auth-failed` | The envelope AEAD tag fails | The same outward error covers an incorrect derived key and altered authenticated content. |
 
-The signer applies the decapsulation-key check of FIPS 203 §7.3 when it loads
-a key. Component vectors (FIPS 203, RFC 7748) test the parts only, so
-P104-003 requires full-hybrid vectors from two independent implementations
-with synthetic recipient key material, explicit randomness for both
-encapsulation components, `pk`, `ct` and `ss`. Check both directions,
-each malformed-input refusal, and a correctly sized invalid ML-KEM
-ciphertext that returns a secret at L0 and fails authentication at the
-envelope boundary. Record the review of this construction outside TLS.
+P104-014 separately reviews the native `p384-mlkem1024@v1` candidate. Its
+proposed HKDF-SHA256 uses `UTF8("orbiplex/kem/p384-mlkem1024@v1")` as
+salt, the §7.4 rule 6 component order for its input secrets, `ct || pk`
+as info and a 32-byte output. It rejects a P-384 share that fails
+uncompressed-point decoding or curve validation.
 
-**Alternative for P104-003.** X-Wing hashes `ss_m`, `ss_x`, the X25519 ciphertext
-and public key with SHA3-256 under a label, and publishes vectors. It covers
-only X25519 with ML-KEM-768 and is still a draft. If P104-003's review prefers
-it, its construction defines this suite before the freeze. Any later change
-to the frozen construction needs a new suite id. Existing ciphertexts stay
-readable under their own ids. P104-014 separately qualifies the native
-P-384 construction before enabling it.
+##### Evidence required for suite freeze {#xwing-freeze}
+
+1. **P104-003, byte interoperability.** Pin revision 11, its Appendix C
+   vectors and the versions of two independent full-suite implementations,
+   including Node's RustCrypto-based path. Reproduce every `pk` from its
+   packed seed and every `ct` and `ss` from the 64-byte test encapsulation
+   seed (32 bytes of ML-KEM coins, then 32 bytes of X25519 ephemeral input). Decapsulate
+   each implementation's output with the other. Reload the packed seed
+   and repeat decapsulation. Keep deterministic encapsulation in the test
+   harness. [Published vectors](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html#appendix-C)
+2. **P104-003, refusal and envelope vectors.** Exercise each row above,
+   including low-order `pk_X` and `ct_X` in both implementations' Orbiplex
+   adapters. Show that ML-KEM implicit rejection and a bad AEAD tag have
+   the same observable envelope outcome. An independent §3.2 reader must
+   derive the same AEAD key and open a synthetic envelope. Changing the
+   suite, family domain or expected recipient CID must prevent opening.
+3. **P104-008, role recovery.** Reproduce P059's role seed across
+   implementations. Through the normal role restore path, recover the
+   identical public bytes, descriptor and CID, and open a fixture sealed
+   before recovery. The signer uses the same §3.1 refusal rules after restore.
+
+P104-003 delivers its primitive vectors first so downstream work can use
+them. Freeze the suite when both its results and the P104-008 role recovery
+results above are recorded. P104-005 and P104-006 exercise the live
+family paths. Any later change to the frozen construction requires a new
+suite id.
+
+The 2026-11-29 Go 1.27.0 diagnostic reproduced the recipient public key,
+the ephemeral X25519 public key and the decapsulated shared secret for all
+three Appendix C vectors. Full deterministic encapsulation, independent
+two-way verification and role recovery remain open.
 
 #### 3.2 Envelope key schedule
 
@@ -331,11 +358,12 @@ operation under `DomainPolicy` mirrors `derive_shared_secret`; callers never
 hold the private key.
 
 **Backend (decided `2026-11-28`).** The selected backend for native ML-KEM
-is RustCrypto `ml-kem`, for generated and derived keys alike. The software
-key representation is the 64-byte FIPS 203 seed (`d || z`). P104-003
-introduces the dependency and cross-checks encapsulation against
-`aws-lc-rs` and FIPS 203 vectors. TLS keeps its own provider. P104-012
-selects a context-capable backend for native composite signing.
+is RustCrypto `ml-kem`, for generated and derived keys alike. Its FIPS
+203 input `d || z` is 64 bytes, regenerated inside the signer from the
+32-byte X-Wing seed (§3.1). P104-003 pins the dependency and cross-checks
+the ML-KEM component against `aws-lc-rs` and FIPS 203 vectors. TLS keeps
+its own provider. P104-012 selects a context-capable backend for native
+composite signing.
 
 ### 4. Algorithm agility contract
 
@@ -802,7 +830,7 @@ rule held by Guardian keys and for `software-release`, whose keys form the TUF
 `root` role. Other rules choose from the list of admitted suites, and a client
 refuses a signature below its rule's minimum.
 
-#### 7.3 Keys and identifiers
+#### 7.3 Keys and identifiers {#73-keys-and-identifiers}
 
 - ML-DSA-87 keys derive from a 32-byte seed (FIPS 204 internal key
   generation), SLH-DSA-SHA2-256s keys from three 32-byte seeds, and Ed448 keys
@@ -826,10 +854,10 @@ for each new software role. Start with the existing HKDF role derivation
 | Role | Secret source | Derivation: label, output | Restored from |
 | --- | --- | --- | --- |
 | Participant signing (`mldsa87+ed448@v1`) | BIP39 role root above | `participant/sign/mldsa87` (32 bytes) and `participant/sign/ed448` (57 bytes) | The phrase |
-| Participant static key agreement (§7.7) | The same role root | For the participant agreement purpose, `participant/kem/mlkem768` (64-byte `d‖z`) and `participant/dh/x25519` (32 bytes) | The phrase restores this named static pair. P104-018 owns the separate mailbox retirement and backup rules |
+| Participant static key agreement (§7.7) | The same role root | P059's `derive_role_seed_v1` uses the full label `orbiplex/v1/participant/kem/xwing-768` to derive one 32-byte packed X-Wing seed (§3.1). The binding purpose remains `participant/dh`. | The phrase restores the same static public key, descriptor and CID and permits decapsulation of earlier ciphertext. P104-018 owns mailbox key retirement and backup. |
 | Guardian (`mldsa87+slhdsa-sha2-256s@v1`) | A phrase of at least 256 bits of entropy (24 words) used for this role, or a hardware backend | `guardian/sign/mldsa87` (32 bytes) and `guardian/sign/slhdsa-sha2-256s` (3 × 32 bytes) | That phrase, or the hardware's own recovery |
 | Node identity and static node key agreement | Independent random material from the operating system for each key purpose | None | The node backup restores the identity and its backed-up static keys. P104-018 governs retention and exclusion of retired mailbox secrets. Succession requires access to the predecessor's signing key |
-| Nym and routing identities | An independent random seed per nym or routing subject in the encrypted vault (P059 §4) | New signing and key-agreement component purposes in the corresponding P059 role namespace | Participant phrase and the P059 recovery-bundle snapshot rewrapped for export, plus the destination unlock/provisioning step. The operational vault has its own secret |
+| Nym and routing identities | An independent random seed per nym or routing subject in the encrypted vault (P059 §4) | Separate signing component purposes and one X-Wing seed purpose in the corresponding P059 role namespace | Participant phrase and the P059 recovery-bundle snapshot rewrapped for export, plus the destination unlock/provisioning step. The operational vault has its own secret |
 | Private mTLS keys (§7.5 rule 7) | Node | Own P059 purpose | Reissued; leaf certificates are short-lived |
 
 - **Inference.** A key is no stronger than its source. Deriving two
@@ -845,6 +873,9 @@ for each new software role. Start with the existing HKDF role derivation
   restores the included nym and routing seeds through P059 import. The
   destination opens or provisions its operational secret. A copy of the
   operationally sealed vault plus the phrase alone is insufficient.
+  For each retained X-Wing role, verify the expected public descriptor
+  and CID after restore, then open ciphertext sealed before backup.
+  A wrong seed must fail the expected-CID check before the key is installed.
   A node backup restores the node identity and the static key-agreement
   keys included under their retention contract.
 - `node-id` is `node:did:obx:u…` over the CID of the node's
@@ -1601,6 +1632,10 @@ one record authorizes the whole key-agreement set:
   Decision: RustCrypto `ml-kem` alone. One primitive keeps one implementation,
   seeds replace expanded keys at rest, and P059 derivation needs no workaround;
   the cost is one new pinned dependency.
+- **Native 768 KEM (`2026-11-29`, after R1).** The project owner selected
+  X-Wing draft-11 for `x25519-mlkem768@v1`. Section 3.1 records the HKDF
+  alternative, the outside-TLS rationale and the wire and private-key
+  contracts. P104-003 and P104-008 own the [evidence for suite freeze](#xwing-freeze).
 
 #### Review decisions R1–R7 {#review-decisions-r1-r7}
 
@@ -1608,7 +1643,7 @@ The project owner accepted these seven design decisions on **2026-11-29**.
 
 | ID | Accepted decision | Tracker |
 | --- | --- | --- |
-| R1 | **KEM boundary (§3).** The native L0 KEM operates on fixed-length bytes without an application-context parameter. The envelope binds its family-defined context in the JCS key schedule (§3.2). P104-003 reviews the §3.1 HKDF candidate and X-Wing for X25519/ML-KEM-768 before selecting the construction. X-Wing supplies no P-384 construction. | P104-003 records the security review and full-suite vectors. P104-014 qualifies the P-384 suite separately. |
+| R1 | **KEM boundary (§3).** The native L0 KEM operates on fixed-length bytes without an application-context parameter. The envelope binds its family-defined context in the JCS key schedule (§3.2). The subsequent owner decision selects X-Wing for the native 768 suite. | P104-003 qualifies the primitive and P104-008 qualifies role recovery. P104-014 qualifies the P-384 suite separately. |
 | R2 | **Composite signatures (§7.2).** Each component binds the suite, family domain and binary CID of the signing descriptor in `ctx`. In a root pack, assemble bare root signatures first and wrapped C1 consents second. Within each class sort by the ASCII bytes of the full `key/id` text. Reject a duplicate within a class. A dual-role CID may occur once in each class under its respective domain. A wrapped consent contributes zero to C2 and C3. | P104-012, P104-020, P105-003, P105-005, P105-014 and P108-003 |
 | R3 | **Agreement keys (§7.6–§7.7).** One closed descriptor registry covers signing and key agreement. The suite determines the allowed use. A subject signs a `key-agreement-binding.v1` over the complete agreement key set for one purpose, its generation and validity. Rotation preserves the subject’s signing identifier. | P104-016, P104-004 and P104-017 |
 | R4 | **Historical identity (§7.6 rule 12).** An Ed25519 `did:key` retains its v1 meaning and gets no descriptor alias. Node continuity requires a locally accepted succession with a legacy predecessor proof issued within the permitted window and a composite successor proof. After cutoff, acquisition of the role requires independent authorization or recovery. Endpoint evidence and TLS pins require their own acceptance. | P104-013 with P014 and P108 |
@@ -1626,7 +1661,7 @@ ML-DSA-87 public key is 2,592 bytes and a signature 4,627 bytes, and an
 SLH-DSA-SHA2-256s signature is 29,792 bytes. `aws-lc-rs` is already present and
 FIPS-oriented but is C and assembly. RustCrypto `ml-kem` is pure Rust and adds a
 dependency, but it is the only safe route to seed-derived ML-KEM keys and lets
-the signer store 64-byte seeds instead of 2,400-byte expanded keys. Keeping the
+the signer regenerate the ML-KEM component from the packed X-Wing seed. Keeping the
 primitive behind `node:crypto` lets the backend change without touching
 formats.
 
@@ -1864,8 +1899,10 @@ separation, or deferral with an owner and a return condition in the tracker
 - **KEM.** In `crypto/src/lib.rs`, `X25519Keypair::diffie_hellman` supplies
   raw agreement. `derive_x25519_shared_hkdf_sha256_v1` already expands that
   one secret and rejects empty salt or info. Preserve its existing callers
-  and vectors. Combine the two raw secrets in L0 using the construction selected by P104-003, with
-  zeroizing storage and the all-zero X25519 check. The §3.2 empty-salt
+  and vectors. Put the X-Wing seed expansion and combiner in L0 and
+  zeroize secret intermediates. Reuse the small-order validation in
+  `validate_x25519_public_key` and enforce §3.1's all-zero result check on
+  both encapsulation and decapsulation. The §3.2 empty-salt
   expansion and authenticated header belong to the envelope profile.
 - **Matrix.** The daemon wires one `MatrixMailboxSealer` into both
   `MatrixMailboxDeliveryAdapter` and `MatrixMailboxInboundWorker`.
@@ -2003,7 +2040,7 @@ Closing an implementation row requires its stated evidence.
 | --- | --- | --- | --- | --- |
 | P104-001 | Inventory deployed crypto uses and their migration owners | todo | — | For each wire family identify producer, reader, algorithm field or implicit choice, preimage/KDF, key source, custody, retention and wave. For every NFC use trace direct selections, helper callers and non-Rust equivalents. Classify each operation per §4. Link each live signed or wire use to an owned migration and wave, with dated permission for any continuing legacy writes. Record the retained verification path for historical uses, the persistence/rebuild cost for local-only digests, and the admission rule for validation-only comparisons. Compare canonical schemas and mirrored families with Rust/Python dispatch and actual writer defaults. Include plain vs wrapped Ed25519, Agora commitments, P013 key offers, sealed nym exchanges and the TLS endpoints of §7.5. A new or unmapped supported suite fails the inventory comparison; an allowed but unwritten profile is labelled as such. Record a migration row or explicit owner, exposure and revisit condition for each uncovered family. Identify vector sources and check regulatory dates against IR 8547. Node crypto and family owners |
 | P104-002 | Hybrid TLS by construction | todo | — | In each executable that constructs TLS clients or listeners, establish the intended provider before first use and surface an incompatible process default. Replace the ignored installation result in `network`. Audit normal Cargo feature edges, including reqwest `rustls-tls` and the explicit rustls `ring` feature in `bounded-http-fetch-host`. Verify that no shipped executable enables `ring` as its rustls provider. In separate fresh processes, exercise HTTPS-first and peer-first, both WSS endpoints and the Room and HTTPS routes in the implementation map. Observe the negotiated group on the actual connection; refuse a classical-only Orbiplex route, and record a permitted classical external fallback. Composition roots and TLS termination owners |
-| P104-003 | Hybrid KEM primitive `x25519-mlkem768@v1` | todo | P104-001 | Under R1, review the §3.1 HKDF candidate and X-Wing for native use outside TLS. Record the selected construction and rationale before freezing the suite bytes. Keep application context in §3.2. Pin and review RustCrypto `ml-kem` in `crypto`. Keep ML-KEM at-rest seeds at 64 bytes and verify interoperability with `aws-lc-rs`. Exercise the public KEM operations against full-suite vectors from two independent implementations and the FIPS 203 / RFC 7748 component vectors. Use constant-time comparisons for secret material. Check `kem-malformed`, preserved v1 X25519/KDF vectors, and implicit rejection returning a secret at L0 with failure at the envelope's AEAD. Node crypto owner |
+| P104-003 | Implement and qualify X-Wing for `x25519-mlkem768@v1` | todo | P104-001 | Implement the accepted draft-11 profile in `crypto`. Pin and review RustCrypto `ml-kem`, cross-check the component with `aws-lc-rs` and retain FIPS 203, RFC 7748 and legacy X25519/KDF vectors. From a 32-byte packed seed reproduce the public key and decapsulate again after reload. With two independent full-suite implementations reproduce Appendix C keygen, deterministic encapsulation and two-way decapsulation byte for byte. Verify constant-time all-zero refusal on both X25519 paths, the other `kem-malformed` cases, ML-KEM implicit rejection and the §3.2 cross-reader AEAD vector. Publish the [primitive evidence](#xwing-freeze) for P104-008. Node crypto owner |
 | P104-012 | Composite signature mechanism | todo | P104-001 | Implement §7.2 as a byte-oriented operation in `crypto` with a supplied 68-byte signing CID. Use the caller's family preimage and a fixed expected CID in the primitive vectors. Wire local key selection and descriptor verification through P104-020 and the signer backend once P104-016 supplies the descriptor; keep legacy raw and `apply_domain_wrap` algorithms verifiable. Qualify the component backends (OQ8) with seed/public vectors, Rust–Python cross-verification and refusal of a changed CID, domain, component or signature length. Keep reserved-domain refusals on the generic signer. Crypto and P037 owners |
 | P104-016 | Key descriptor contract | todo | P104-003; P104-012 | Freeze the two-field descriptor schema, closed registry and both delivery profiles of §7.6. Reuse `json-utils` strict parsing and `canonical-json` JcsV1. Validate use, component encoding, order and lengths, Ed448 subgroup rules and the FIPS 203 encapsulation key check before use. Verify descriptor → JCS → SHA-512 → CIDv1 (`raw`, `sha2-512`) → canonical `orbiplex:key:` text with Rust/Python vectors. Reject duplicate fields, invalid points, noncanonical base64url/varints and foreign codecs/hashes per §7.6. Test the explicit SPKI import mapping, including refusal to relabel RFC 10073 keys. Retain the historical Ed25519 reader and reject a descriptor alias for the same key (R4). Identity and crypto owners |
 | P104-017 | `did:obx` method specification and resolver | todo | P104-016; P108-003 | [P108](108-did-obx-method.md) holds the specification (drafted 2026-11-29). Implement its parser and deterministic DID document generation. Reproduce every P108 vector in Rust and Python, including the SLH-DSA and ML-KEM public keys and signature S1 that only OpenSSL has produced so far. Test a supplied descriptor, a wrong CID, a key-agreement descriptor (`NOT_A_SIGNING_KEY`) and each refusal vector; a signing verification method requires all components. The public parser accepts a canonical CID without fetching or claiming live authority. Freeze syntax for P104-013; registration is P104-021. Identity owner |
@@ -2015,7 +2052,7 @@ Closing an implementation row requires its stated evidence.
 | P104-005 | AD Matrix mailbox v2 | todo | P104-003; P104-004; P104-018 | Wire P104-018 into both daemon-installed Matrix paths. Freeze authenticated header, KDF context and nonce handling with a cross-reader vector. Exercise two nodes through send → Matrix event/chunks → open → INAC → peer artifact readback. Cover sender/recipient mismatch, `sender-unauthenticated`, unknown suite, retired key, revocation during send, and retry after room repair. Cryptographic refusal causes zero INAC admissions or peer artifact writes. Measure complete encoded events and exercise the existing bounded chunk store, dated v1 read, pending delivery at cutover, retirement and operator recovery per §4. Expire v1 items where AD controls retention. S023, AD host and daemon signer integration owners |
 | P104-006 | Agora vault key wrap v2 | todo | P104-003; P104-004 | Specify v2 for both the closed vault schema and the recording `vault/profile` pinned by `message-envelope.v1`. Wire the Messaging writer/retry worker, both Schema Gate boundaries, Agora PUT/GET and an authorized recipient reader. Freeze per-recipient KEM, §3.2 context, nonce and AEAD vectors for `x25519-mlkem768-hkdf-sha256+xchacha20-poly1305@v1`. Recover original bytes for two authorized recipients, refuse a substituted wrap, and check public metadata. Cover ambiguous PUT/restart, a v1 recoverable-wrap fixture during the read window and local recovery, and explicit non-recoverability of `dev-key-commitment`. Bound recipients by the encoded host-capability request and Agora's `body_limit_for`. S027/Messaging producer, S008 store and recipient custody owners |
 | P104-007 | Peer session v2 | todo | P104-003; P104-004 | P014 freezes the versioned signed hello/ack, binding selection, suite selection, KEM direction and key confirmation. Update `protocol`, Schema Gate, `network` and the signer adapter together. Under §4, bind the transcript and both contributions (3DH and ML-KEM) in `crypto`; vector both directions through hello, ack, session id and tx/rx keys. Exercise signed offers, observed direct-carrier groups and modified transcripts through the normal peer entries. Round-trip an encrypted session frame in both directions, cover a probe-only path and preserve v1 within its dated window. P104-013 owns the first composite-signed peer-message after identity cut-over. `network/tests/network_boundary.rs` and ordinary daemon/peer-runtime paths are acceptance entry points. P014, protocol, crypto and peer-runtime owners |
-| P104-008 | PQ participant, nym and routing role keys | todo | P104-004; P104-012 | Freeze §7.3 source bytes, salt, versioned purpose labels and output lengths. Preserve existing `crypto::derive_role_seed_v1` vectors. Test the 12-word participant import, 24-word Guardian derivation from 256 bits of source entropy shared with P105-014 (R5), and refusal of 12 words for a Guardian. Exercise nym/routing through actual vault recovery export and import, node identity through profile archive restore and restart, and refusal with missing recovery material. P059, vault and profile recovery owners |
+| P104-008 | PQ participant, nym and routing role keys | todo | P104-004; P104-012 | Pin §7.3 sources, salt, full versioned labels and output lengths. Reproduce P059's 32-byte packed participant X-Wing seed in Rust and an independent implementation. Restore the phrase and each applicable backed-up role through its ordinary reader. After restart verify the original public key, descriptor CID and successful opening of a pre-backup fixture. Refuse a wrong seed or missing material and an all-zero X25519 result on the restored signer path. Record the [role recovery evidence](#xwing-freeze) alongside P104-003's interoperability results before suite freeze. Preserve legacy derivation vectors, the 12-word participant import, 24-word Guardian derivation from 256 bits shared with P105-014 (R5), and refusal of 12 words for a Guardian. Exercise nym/routing vault export and import, and node identity through profile archive restore. P059, vault and profile recovery owners |
 | P104-013 | Identifier cut-over | todo | P104-007; P104-008; P104-016; P104-017; P104-020 | Cut the live consumers over together. Extend `participant-id-core`, scoped identity constructors, stored identities and versioned readers. Trace today’s `network::sign_signal_marker_envelope_v1`, peer-message and advertisement sign/verify pairs. Exercise their composite profiles over a real v2 peer session through the first authorized application message at the remote consumer. Keep v1 fixtures on their own wire profiles. Check carried descriptors in root packs and in contract fixtures for decision bundles, accession and enrollment. The receiving owners demonstrate their live readers at P104-011. Exercise mixed-suite `node-succession.v2` under R4 through the P014 prepare, operator import and accept paths, including persisted v1 decisions, expiry, cutoff and separate endpoint evidence/pins. Exercise P025 retrieval of immutable descriptors and the R7 family defaults for missing, conflicting, older and revoked status, including replay after restart. Keep P059 nym and routing identifiers in separate distribution scopes. P014, P034, P025 and identity owners |
 | P104-014 | Key-agreement policy levels | todo | P104-002; P104-004; P104-007 | The host resolves controlled-node declarations and federation floors for the authenticated subject and surface. Supply the agreed minimum to transport/session selection. Test `default`, `prefer-cat5` and `require-cat5` with both suite bindings present, missing category-5 support, a concurrent raised floor and a reconnect. A category-5-only TLS listener refuses startup while its group is unavailable; a 768 result under the required minimum yields `kem-policy-unsatisfied`. Before enabling native `p384-mlkem1024@v1`, verify independent full-suite vectors and a signer-backed round trip including the P-384 DH operation. Verify the TLS group separately with the selected provider (§7.4). Host policy, network, signer and crypto owners |
 | P104-015 | TLS profiles | todo | P104-002; P104-013; P104-014 | Apply §7.5 at each actual terminator: TLS 1.3 on peer links, zero early data, profile-specific group, certificate authentication and AEAD, including the external-only fallback. On both peer paths verify the durable profile pin at admission and retain independent endpoint-certificate checks. Exercise restart, a stronger concurrent pin and a resumed connection with insufficient evidence. For private mTLS, provision separate client and server credentials, require both identities and test wrong or missing client credentials. `private-cat5` stays unavailable until the required group, ML-DSA-87 handshake and trust path work end to end. Check real negotiated properties and no protected traffic on refusal, with the peer-admission model traces. Network, termination and host persistence owners |

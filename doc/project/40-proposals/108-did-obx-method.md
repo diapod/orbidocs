@@ -9,9 +9,9 @@ in the [P104 review decision record](104-post-quantum-cryptographic-migration.md
 This method uses R2 for signature context and ordering (§7), R3 for descriptor
 use and key-agreement binding (§§4.3 and 5.2), R4 for continuity from a
 historical `did:key` (§5.3), and R7 for application status (§8.8). R1 puts
-application context in the envelope. P104-003 still owns the choice of KEM
-construction. Vector V3 exercises the descriptor and the resolver's
-signing-key restriction.
+application context in the envelope. On the same date the owner selected
+X-Wing (draft-11) for `x25519-mlkem768@v1`. P104-003 owns full KEM interoperability and
+P104-008 owns role recovery before suite freeze. [P104 §3.1](104-post-quantum-cryptographic-migration.md#31-kem-contract)
 
 Based on:
 
@@ -155,7 +155,7 @@ SHOULD, SHOULD NOT and MAY are to be interpreted as described in BCP 14
 | Descriptor | A JSON object naming a suite and its public key (section 4.1) |
 | Block | The canonical UTF-8 bytes that are hashed (section 4.2) |
 | CID | The 68-byte CIDv1 over the block (section 3.1) |
-| Suite | A closed registry entry that fixes key format, use and signature mechanism (section 4.3) |
+| Suite | A closed registry entry that fixes the key format, permitted use and cryptographic mechanism (section 4.3) |
 | Descriptor source | Anything that supplies a block or descriptor: the caller, a cache, a peer, a catalogue or a document |
 | Verification context | The verifier's own expectation of which keys are authorized for an operation |
 
@@ -307,12 +307,13 @@ In Orbiplex this serialization is the named profile
 | --- | --- | --- | ---: | ---: | --- |
 | `mldsa87+ed448@v1` | Signing | ML-DSA-87 key, then Ed448 key | 2,649 | 3,532 | Yes |
 | `mldsa87+slhdsa-sha2-256s@v1` | Signing | ML-DSA-87 key, then SLH-DSA-SHA2-256s `PK.seed ‖ PK.root` | 2,656 | 3,542 | Yes |
-| `x25519-mlkem768@v1` | Key agreement | ML-KEM-768 encapsulation key, then X25519 key | 1,216 | 1,622 | No |
+| `x25519-mlkem768@v1` | Key agreement | X-Wing (ML-KEM-768 encapsulation key, then X25519 public key) | 1,216 | 1,622 | No |
 | `p384-mlkem1024@v1` | Key agreement | Uncompressed P-384 point, then ML-KEM-1024 encapsulation key | 1,665 | 2,220 | No |
 
 Each entry fixes the components, their order and lengths, their validation and
-the signature mechanism (section 7). Components are concatenated without
-markers or length fields, which the fixed lengths make unambiguous.
+their permitted use. Section 7 defines the mechanism for signing suites.
+Components are concatenated without markers or length fields, which the fixed
+lengths make unambiguous.
 
 - **The suite selects the mechanism.** A verifier applies only the rules of
   the named suite. An algorithm is never inferred from a key length, and a
@@ -360,6 +361,11 @@ Validate in this order before any use of the key:
 5. signature verification uses that same validated representation.
 
 A valid encoding proves no possession of the private key.
+
+For X-Wing, the P104 KEM reports `kem-malformed` if X25519 returns an
+all-zero shared secret during encapsulation or decapsulation. DID resolution
+stops at the suite-use check for an agreement key and returns
+`INVALID_DID` / `NOT_A_SIGNING_KEY` (section 5.2).
 
 #### 4.6 Delivery
 
@@ -804,12 +810,17 @@ vectors stay provisional until P104-016 freezes the descriptor schema.
 | --- | --- | --- |
 | V1 | `mldsa87+ed448@v1`: ML-DSA-87 seed `00…1f`, Ed448 secret `20…58` | Resolves |
 | V2 | `mldsa87+slhdsa-sha2-256s@v1`: ML-DSA-87 seed `60…7f`, SLH-DSA seed `80…df` (`SK.seed ‖ SK.prf ‖ PK.seed`) | Resolves |
-| V3 | `x25519-mlkem768@v1`: ML-KEM-768 `d ‖ z` = `00…3f`, X25519 secret `40…5f` | `INVALID_DID` / `NOT_A_SIGNING_KEY` |
+| V3 | Synthetic `x25519-mlkem768@v1` descriptor from ML-KEM-768 `d ‖ z` = `00…3f` and X25519 secret `40…5f` | `INVALID_DID` / `NOT_A_SIGNING_KEY` |
 | S1 | V1 signature over a fixed message, domain `did-obx-test-vector.v1`, 124-byte context | Valid; refused if one CID byte changes |
 | 13 identifier refusals | Other multibase forms, padding, non-zero unused bits, truncation, trailing byte, foreign codec, hash or version, non-minimal varint, uppercase method, case-folded identifier, whitespace | `INVALID_DID` |
 | 8 resolution refusals | Wrong candidate, duplicate member, unknown field, missing candidate | `NOT_FOUND` |
 | | Non-canonical block, invalid Ed448 point, wrong key length | `INVALID_DID` / `INVALID_KEY_DESCRIPTOR` |
 | | Unknown suite | `FEATURE_NOT_SUPPORTED` / `UNSUPPORTED_SUITE` |
+
+V3 constructs its two public components separately to pin the descriptor
+bytes, CID and resolver refusal. X-Wing key generation starts from one
+32-byte secret. P104-003 tests that derivation and the complete encapsulation
+and decapsulation against the full-suite vectors. [X-Wing draft-11, Appendix C](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html#appendix-C)
 
 Selected values:
 
@@ -947,4 +958,4 @@ Draft entry for `methods/obx.json` in
 | --- | --- | --- | --- | --- |
 | P108-001 | JSON-LD context validation | todo | — | Expand and compact the V1 and V2 documents with two independent JSON-LD 1.1 processors, using the embedded context and no network access. `keyDescriptor` expands to a JSON literal equal to the descriptor. Protected terms raise no error with the DID v1.1 context. Identity owner |
 | P108-002 | Namespace and context publication | todo | Open Question 1 | Serve `did-obx-v1.jsonld` at the chosen URL as `application/ld+json`. The served bytes match the SHA-256 in section 6.4, and each error type of section 5.6 has a stable anchor. Documentation owner |
-| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors with the descriptor contract. Check V3 against the agreed public-key encoding for its suite and the R3 signing-key restriction. Regenerate affected vectors if that encoding changes during P104-003 review. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |
+| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors with the descriptor contract. Reproduce V3’s 1,216 public-key bytes, CID and `NOT_A_SIGNING_KEY` result. P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |
