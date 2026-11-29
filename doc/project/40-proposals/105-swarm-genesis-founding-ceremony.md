@@ -512,9 +512,9 @@ identity and signing owners. The software path uses a newly generated
 The backend persists the derived signing material in an explicitly
 versioned encrypted format. Reuse P031's unlocking and wrapping boundary:
 its existing `participant-key-envelope.v1` plaintext holds a single
-32-byte Ed25519 secret. P105-014 defines the composite storage profile,
-its authenticated suite and key identifier, and the hardware key reference.
-Both paths return the same public descriptor to the genesis host.
+32-byte Ed25519 secret. P105-014 owns the following distinct software
+profile and the hardware key reference. Both backends use the same composite
+public descriptor contract at the Genesis boundary.
 
 It differs from the normal **Create Participant** flow:
 
@@ -536,6 +536,66 @@ separate purposes, so the phrase restores the same descriptor. Genesis
 refuses a 12-word phrase for this role. A hardware-generated key uses the
 backend's documented recovery procedure (D16, P104 §7.3). One Guardian
 signature carries about 34 KB.
+
+#### Software custody and the local signer boundary {#software-custody}
+
+The offline signer backend owns a private profile file
+`guardian-signing-profile.v1.json`. Write the complete profile as one
+restricted local record. It contains `schema: guardian-signing-profile.v1`,
+a P031 `operational-secret-root.v1` value in `operational-root`, and a
+`guardian-key-envelope.v1` value in `signing-key`. The random 32-byte
+operational root uses P031's passphrase and recovery slots. The root's
+`key/ref` is `guardian-operational-secret-root:v1`. Its historical
+`participant/ref` field binds the local profile reference
+`participant:<did:obx of the Guardian descriptor>`. The binding authorizes
+local custody under the profile and confers no federation role by itself.
+The hardware form names its provider and key reference and owns its
+authentication and recovery through that provider.
+
+The software key envelope has these fields:
+
+| Field | Encoding |
+| --- | --- |
+| `schema` | `guardian-key-envelope.v1` |
+| `wrap-purpose` | `guardian-signing-key-wrap:v1` |
+| `suite` | `mldsa87+slhdsa-sha2-256s@v1` |
+| `key/id` | Canonical P104 `orbiplex:key:` of the Guardian descriptor |
+| `kdf` | `operational-secret-root-hkdf-sha256` |
+| `salt` | Fresh 16 bytes as unpadded base64url |
+| `aead` | `aes-256-gcm` |
+| `nonce` | Fresh 12 bytes as unpadded base64url |
+| `ciphertext` | Unpadded base64url of 128 encrypted bytes followed by the 16-byte tag |
+
+The wrap key is HKDF-SHA256 of the operational root with the supplied salt,
+and 32 bytes of output. Its `info` is
+`ASCII("orbiplex/v1/guardian-key-envelope/wrap") || 0x00 || cid_bytes`.
+AAD is the ASCII JCS array `[schema, wrap-purpose, suite, key/id]`.
+The seed plaintext is ML-DSA-87 (32 bytes), followed by the one 96-byte
+SLH-DSA-SHA2-256s expansion in P104 order. Refuse mismatched metadata or
+unsupported field shapes before use. After opening, derive the public
+components and require the reconstructed descriptor CID to equal the stored
+and caller-expected CID. Keep the phrase and clear seeds out of persisted
+records and out of signer output. A fresh local recovery provisions a new
+operational root and reproduces the same public descriptor from the phrase.
+
+The local `guardian-sign-request.v1` carries `schema`, `operation`,
+`profile/ref`, the expected `key/id`, `domain` and `message` (unpadded
+base64url of exact `M`). The offline composition supplies the local profile
+reference and selects one of the operation rows. The passphrase reaches
+the helper on a separate local input channel. The helper checks every
+selector and authorizes the operation before it opens and uses the key.
+
+| Operation | Required domain |
+| --- | --- |
+| `guardian-enrollment` | `federation-guardian-enrollment.v1` |
+| `root-authorization` | `federation-root.v1` |
+| `guardian-custody-consent` | `federation-root-custody-consent.v1` |
+
+A successful request returns one bare public P104 §7.2 record. The family
+caller owns the preimage, enrollment checks, C1 wrapping and quorum
+evaluation. A custody refusal yields no signature record. This profile
+defines the offline trial contract. Pack capacity, hardware qualification
+and the full Genesis host have their own acceptance rows.
 
 **Assurance (D19).** The circle declares each seat's IAL in `guardian/ial`
 (P107 §11). Genesis mode records no civil identity.
@@ -1196,7 +1256,7 @@ applicable circle limits and measured headroom.
 | P105-010 | Document bundles and document index | todo | P105-005 | Deliver `federation-document-bundle.v1` and `federation-document-index.v1`. Accept an index meeting the effective `document-index` quorum and suite. Refuse an absent or suspended rule, one eligible signer repeated to meet quorum, a root-only signer set, a retired index roster and a locator changed after signing. Check monotonic versions, every anchored role against the effective root and fetched bytes against their digest. Exercise a charter-only root and two communities sharing one root. Verify that even a valid index or a changed anchor leaves each community's adoption to its own act. |
 | P105-011 | Index and org-act transport | todo | P105-010; P025 | P025 entry type for signed org acts (index, P107 bundles); homepage and mirror fallback; delivery through AD, INAC and contact attachments; verification independent of the channel (D13) |
 | P105-012 | Coordinator mode | deferred | P105-008; D14 | Invitation authoring, enrollment intake, explicit roster confirmation, draft and manifest generation |
-| P105-014 | Guardian composite suite and signed pack size | todo | P104-008; P104-012; P104-020; P105-005 | Under R5, use a 256-bit test entropy input and its 24-word BIP39 encoding to reproduce the same software Guardian descriptor in the genesis host and Python tool. Exercise create, lock, reopen, sign and phrase recovery with the versioned software key format, reject a wrong unlock secret and a 12-word Guardian phrase, and distinguish a hardware key reference and its recovery terms. Under R2, verify both components of a dual-role Guardian's root authorization and C1 consent in their respective domains. Refuse duplicates within either class and count only the root authorization toward quorum. Measure signing time and deliver the signed [pack-size fixtures](#pack-size-acceptance), counts, lengths and pins to P104-019 for startup and archive restore. |
+| P105-014 | Guardian composite suite and signed pack size | in-progress (software custody contract) | P104-008 (Genesis derivation slice); P104-012; P104-020; P105-005 (pack-size fixtures) | The offline trial follows [software custody](#software-custody). Under R5, use a 256-bit test entropy input and its 24-word BIP39 encoding to reproduce the same software Guardian descriptor in the genesis host and Python tool. Exercise create, lock, reopen, sign and phrase recovery with the versioned software key format, reject a wrong unlock secret and a 12-word Guardian phrase, and distinguish a hardware key reference and its recovery terms. Under R2, verify both components of a dual-role Guardian's root authorization and C1 consent in their respective domains. Refuse duplicates within either class and count only the root authorization toward quorum. Measure signing time and deliver the signed [pack-size fixtures](#pack-size-acceptance), counts, lengths and pins to P104-019 for startup and archive restore. |
 | P105-015 | Coordinator presets for Guardian powers | todo | P107-002 | `--powers technical|intervention|<file>` in `root-draft-from-roster`; refusal below P107 class minima; vectors |
 | P105-013 | Documentation and charter alignment | todo | P105-004 | Ceremony HOWTO (EN/PL) gains the genesis path, mesh exchange and C1–C4; `DIA-ROOT-001` amendment proposal for §6–7; glossary entry for *Key Guardian* versus *custodian* |
 | P105-016 | Verify the combined custody rules before the D9 freeze | todo | P105-004; P105-005; P105-006; P106-002; P107-001 | Run a signed minimal org pack and a signed pack combining every purpose in the [inventory](#custody-purpose-revision), with the Messaging pair, a community gate and root-appointed rebuilders. Check canonical schema and Node mirror through Schema Gate, then compare ceremony verification and daemon loading on the same bytes. Assert each purpose resolves to the expected roster, threshold, mode, suite and purpose-specific fields. Exercise §7 consent and root quorum with distinct rosters. Refuse a duplicate purpose within one policy, a missing feature-required rule in an otherwise correctly signed pack, and a rule changed after signing. Retain the fixtures for the named consumers. |
