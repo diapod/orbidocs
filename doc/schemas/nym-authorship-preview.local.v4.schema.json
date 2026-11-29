@@ -9,6 +9,12 @@
   ],
   "type": "object",
   "additionalProperties": false,
+  "dependentSchemas": {
+    "proposal/operation-id": {
+      "required": ["target/ids"],
+      "properties": {"target/ids": {"maxItems": 1}}
+    }
+  },
   "properties": {
     "profile/digest": {
       "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/profile~1digest"
@@ -18,6 +24,12 @@
     },
     "certification/id": {
       "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/certification~1id"
+    },
+    "proposal/operation-id": {
+      "description": "Local operation holding the exact authorized proposal for one selected public target.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "maxLength": 36
     },
     "local-passphrase": {
       "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/local-passphrase"

@@ -201,6 +201,14 @@ Schema registration supplies structural tests. It does not establish that a
 relay has admitted a related signal or that a case author has consented to a
 proposal.
 
+A proposal-based preview refers to one target and its retained proposal
+operation. The host verifies the exact signed reply through the local
+author workflow and keeps its binding with the sealed review. Signing
+rechecks the local grant, exact reply and current public target. The
+original holder lease bounds the commit. Ordinary manual joining remains
+available independently. The local proposal reference stays outside the
+signed public record.
+
 ## Profile and carrier migration
 
 Ordinary writes switch to signal v4 under profile v5 after the
