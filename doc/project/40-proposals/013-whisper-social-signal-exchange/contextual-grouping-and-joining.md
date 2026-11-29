@@ -244,7 +244,7 @@ originally committed.
 | --- | --- | --- |
 | Proof | `whisper-release-proof-package.v2` | Bind profile v5, manifest v1, and a native witnessed detached receipt v2. |
 | Publication intent and content | `whisper-release-intent.v2`, `whisper-embargo-release.v2` | The intent names the exact content family. The content carries that intent and proof v2. Signing, readback and Agora admission check the same pairing. |
-| Transfer to a held custodian | `whisper-embargo-custody-transfer.v2` | Match proof v2 and the recipient's exact transfer family in the signed direct key offer. The held custodian uses the same proof verifier. |
+| Transfer to a held custodian | `whisper-embargo-custody-transfer.v2` | Match proof v2 and the recipient's signed `whisper-pex-key-offer.v5`. The custodian prepares it at `/v2/identity/whisper-case-workflow/held-transfer-v2-offer` and uses the same proof verifier. |
 | Authority control | `whisper-case-adc-request.v2` when a command carries release intent v2 | Request and authority verification bind the same intent and the original approved audience. Authority settlement verifies the exact release and receipt. |
 | Local readback | A versioned workflow result for the changed control family | Expose the exact prepared control and typed refusal through a closed contract. |
 | Digest-only material | Manifest and audience manifest v1, execution and commit-statement v1 | Existing values bind digests or the hiding commitment. Exercise substitution and cross-version negatives before reusing each contract. |

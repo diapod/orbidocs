@@ -173,6 +173,7 @@ SCHEMA_WHITELIST = (
     "whisper-pex-key-offer.v2.schema.json",
     "whisper-pex-key-offer.v3.schema.json",
     "whisper-pex-key-offer.v4.schema.json",
+    "whisper-pex-key-offer.v5.schema.json",
     "whisper-case-authority-policy.v1.schema.json",
     "whisper-case-authorities.local.v1.schema.json",
     "nym-source-status-acquire.local.v1.schema.json",
