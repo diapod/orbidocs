@@ -458,7 +458,11 @@ the key identifier after restoration if the backend supports recovery.
 - `federation-id`, pack version and `issued-at`;
 - the org identifier and whether it recomputes;
 - every custody rule: purpose, mode, threshold and roster, with display names;
-- attestation roots;
+- the attestation roster for endorsements;
+- the [successor signing policy](076-federation-identity-and-network-selector.md#guardian-root-signing-policy):
+  its reference, resolved circle, ordinary quorum and, if present, the founding
+  quorum and exclusive cutoff. Show all Genesis signatures as required even
+  when the first successor may use the founding quorum;
 - bootstrap peers and Seed Directory entries;
 - the document anchors: the root charter and, where present, the constitution;
 - the declared namespace and every fully qualified key with its complete JSON
@@ -600,7 +604,7 @@ the D9 freeze. The last column names the owner of verification of the actual act
 
 | Purpose | Root revision or existing contract | Act and verification owner |
 | :--- | :--- | :--- |
-| `federation-root` | Existing P076-012 and P076-041, P105-005 regression | P076-012 verifies root packs and P076-016 verifies org endorsements of official services. P105-004 and P105-006 add pack continuity. |
+| `federation-root` | Current P076-012/041; P076-044 and P105-005 revise pack signing | P076-012 verifies root packs and P076-016 verifies org endorsements of official services. P105-004 and P105-006 add pack continuity. |
 | `capability-issuance`, `capability-revocation` | Existing P076-033, P105-005 regression | Messaging grants and withdrawals. P076-033 owns the paired rules, threshold issuance and single-authorized-key revocation. |
 | `document-index` | P105-005 | P105-010 verifies the signed document index under the effective rule (§8.2). |
 | `agora-authority` | P105-005 | P104-024 binds the decision to its rule and record. P076-042 enforces it on both Agora admission paths. |
@@ -645,7 +649,7 @@ declared threshold must be reachable by distinct eligible keys. The pack
 signature covers the complete rule, and roster changes follow §7. A new
 Agora custodian supplies C1 consent. Only bare root authorizations count
 toward the pack quorums, under the predecessor's `federation-root` rule for
-signature-based C2 and the candidate's rule for C3. Agora decisions count
+signature-based C2 and the C3 rule below for candidate acceptance. Agora decisions count
 distinct eligible signers under the separate `agora-authority` rule.
 An org without the Agora rule has no root-granted Agora authority.
 
@@ -665,9 +669,15 @@ Let `P(n)` be a pack and `P(n-1)` its predecessor.
 | Rule | Requirement |
 | :--- | :--- |
 | C1 Consent | Each added org custody assignment has the holder's evidence under the [record rules below](#custody-consent). |
-| C2 Continuity | On the signature path, root authorizations meet the predecessor's `federation-root` threshold for each applicable org. D12 defines the other continuity proofs. |
-| C3 Self-consistency | Root authorizations meet the candidate's own `federation-root` thresholds. Each participant root supplies its required self-signature. Every record must have an eligible signer for its class. |
-| C4 Majority floor | An org root's `federation-root` threshold is at least `floor(N/2) + 1` (`electorate-majority`, P103 §8.1) |
+| C2 Continuity | On the signature path, root authorizations meet the effective threshold of the one rule selected by the authenticated predecessor's `guardian/root-signing-policy-ref` (P076-044). D12 defines the other continuity proofs. |
+| C3 Self-consistency | Verify the selected candidate rule and eligible signatures. A change of policy reference, organization, roster, suite or ordinary threshold requires the candidate's ordinary quorum as well. For an unchanged rule on the signature path, the same signatures can satisfy C2 and C3 at the predecessor's effective threshold. Otherwise C3 requires the candidate's ordinary quorum. |
+| C4 Majority floor | The selected ordinary and founding thresholds are each at least `floor(N/2) + 1` (`electorate-majority`, P103 §8.1) |
+
+Both signing fields are fixed at G4 and covered by the pack signatures.
+[P076-044](076-federation-identity-and-network-selector.md#guardian-root-signing-policy)
+defines the founding window, its time evidence and its limits. The candidate's
+settings first govern its own successor. At Genesis C1 requires every initial
+Guardian, even when the ordinary or founding threshold is lower.
 
 #### What the incoming custodian signs {#custody-consent}
 
@@ -701,9 +711,16 @@ sends this detached record (CID and components abbreviated):
 ```
 
 The ceremony and loader derive the consent requirements from the packs.
-For each org attestation root, resolve its referenced policy in the same
-signed pack. Enumerate `(org/id, purpose, descriptor CID)` from its rules.
-Subtract the assignments in the authenticated predecessor named by
+Resolve the designated Guardian policy and each org attestation root's
+referenced policy in the same signed pack. Count shared assignments once.
+Only the designated policy's `federation-root` seats authorize pack signing.
+A new custody assignment used solely for endorsements requires non-root
+custody consent. Merely listing a participant as an attestor creates no
+custody assignment. Compare the designated pack-signing seats separately from
+the other `(org/id, purpose, descriptor CID)` assignments. Promoting an
+endorsement signer into the pack-signing circle requires that holder's bare
+signature even if it already consented to endorse. In each set, subtract the
+assignments in the authenticated predecessor named by
 `previous-pack-digest`. At genesis the predecessor set is empty. Use the
 signed rosters for this comparison. Interventions and local policies do
 not change which assignment the holder was asked to accept.
@@ -719,9 +736,10 @@ unknown wrapper is refused. Moving the same key to a different org or
 purpose creates a new assignment.
 
 Verify a bare root record separately under the eligible root descriptor
-and its root suite. D17 applies to every org-root authorization. A
-participant root follows its own self-signature rule. A newly added org-root
-signer owes its own bare record even when other signers meet C3. If that
+and its root suite. D17 applies to every Guardian root authorization.
+A newly appointed Guardian owes its own bare record even when the
+other Guardians meet C3. Listing a sovereign subject confers no signing
+seat or veto over its removal. If that
 key also gains a non-root duty it supplies **both** records, even when both
 use the strong suite. A predecessor-only signer may count for C2 on the
 signature path. A new-roster-only signer may count for C3. Never retry a
@@ -738,7 +756,8 @@ verified C1 assignments and separate C2/C3 signer sets to the callers.
 
 - C4 uses the majority definition from P076 §6. Charters may demand more:
   `DIA-ROOT-001` requires at least 2-of-3.
-- Single-signer participant roots for local and test use are exempt from C4.
+- A single-key test circle must be appointed explicitly. A 1-of-1 rule meets
+  C4 only where the charter permits that circle size and threshold.
 - Planned rotation under `DIA-ROOT-001` §7 satisfies C1 and C2 by
   construction: outgoing and incoming rosters co-sign the transitional pack.
 - Emergency removal adds no keys. C2 asks for the old threshold without the
@@ -988,7 +1007,8 @@ keys.
 3. Every non-genesis pack carries a continuity proof: its predecessor's
    `federation-root` threshold, a member decision under C2′, or a recorded
    operator acceptance.
-4. An org root's `federation-root` threshold is never below a strict majority.
+4. The designated signing circle's ordinary and founding thresholds both
+   meet C4 and the charter floor.
 5. Root authorizations precede C1 consent records. Each group is ordered by
    the ASCII bytes of its signer’s `key/id` and admits one record per key.
    Both record shapes are closed and carry no timestamp.
@@ -1131,13 +1151,16 @@ the shared schema and loader before the first production pack.
 P104-020 supplies cross-language vectors for the two signature contexts.
 P105-005 supplies the signed genesis, predecessor and successor pack bytes,
 detached records, payload and pack digests, expected assignments and
-per-org C2/C3 signer sets. Use independently generated proofs from each
-implementation and reverse the verifier. Compare assembly bytes only when
+the separate C2/C3 signer sets for the designated policies. Use independently
+generated proofs from each implementation and reverse the verifier. Compare assembly bytes only when
 both assemblers receive the same detached inputs.
 
 | Case | Required result |
 | :--- | :--- |
 | Genesis with root-only seats | Each incoming org-root holder supplies one bare record. A pack missing one holder's signature fails C1 even if the others meet C3. |
+| Separate signing and attestation rosters | Use Guardians A/B/C and a separate participant M authorized to endorse. Accept the addition and removal of M with the required Guardian signatures alone. Refuse M's signature as root authority and a Guardian's personal endorsement without a separate mandate. Also accept a circle explicitly appointed in both roles. |
+| Founding cutoff and replay | With ordinary 3-of-3 and founding 2-of-3, require all three at Genesis. For the unchanged rule accept two signatures with proof of completion before the cutoff. Require three exactly at or after it and when proof is absent or ambiguous. Strict verification, startup and later offline restore must agree on the same bytes and evidence. |
+| Candidate cannot authorize itself | Refuse a missing or ambiguous policy, a sole new circle signing its own rotation on the signature path, a reduced threshold below either floor, or an extended or reinstated founding window. On rotation require the old C2 proof, the new ordinary C3 quorum and each incoming holder's C1. |
 | Rotation with mixed suites | Start with a 3-of-4 root roster A/B/C/D and retain A/B as a 2-of-2 root. Add X, using `mldsa87+ed448@v1`, to two compatible non-root rules. With root records A/B/C and one consent from X, accept both appointments. X appears in neither root threshold. Omit X or submit its valid consent twice and refuse the pack. |
 | Independent quorums | For the same rotation and valid X consent, A/B alone fall short of C2. A/C/D meet C2 and fall short of C3. Adding X's consent cannot repair either shortfall. |
 | One key in both roles | In a separate transition, give a root signer a new non-root appointment whose rule requires the same strong suite. Require its bare record and its wrapped proof. Unwrap the C1 proof or wrap the root record and verify each under the other class in isolation. Both fail the domain check even with the same `M`, CID and suite. |
@@ -1188,10 +1211,10 @@ applicable circle limits and measured headroom.
 | P105-002 | Profile slug and workspace contract | todo | — | Slug derivation with vectors (whitespace, refused characters, length, reserved names, non-injective cases); marker-based resume; refusal of nested and foreign directories; workspace layout |
 | P105-003 | Canonical assembled-pack bytes in the tool | todo | — | `assemble` writes identical bytes from permuted detached inputs under the §6 order (P104 R2). Include a pair of valid CIDs whose ASCII and binary orders differ, and one CID in both classes. `verify` reports the payload and pack digests. Compare exact unsigned bytes, signed-pack bytes and both digests in the Python CLI and Rust loader on one shared fixture. Cover reordered members, escaped ASCII and U+007F in an admitted string. Exercise duplicate names, non-ASCII keys or values, floats and out-of-range integers at raw input in both readers. Preserve historical packs and the digest-pinned fixture. |
 | P105-004 | Continuity rule in tooling | todo | P105-003; P105-005 | Sign and export C1 for the displayed assignments. Run the [C1 and quorum fixtures](#custody-consent-acceptance) through strict assembly and verification in genesis and predecessor modes. Enforce C4 in `root-draft-from-roster` for org roots. Exercise planned rotation, emergency removal and unreachable thresholds. |
-| P105-005 | Common root fields, C1 consent, `document-index` and `agora-authority` in revised v1 | todo | P076-BRAND-001; P104-020 (signed fixture) | Deliver `genesis-ceremony-id`, typed `documents`, `previous-pack-digest`, slug-form `federation-id`, the [org rule collection](#custody-purpose-revision) and the [two evidence shapes and fixtures](#custody-consent-acceptance) under D9/D20. Encode the §3 D9 integer bounds in the revised schema and its mirror. On standalone pack parsing in the CLI and the loader, accept pack version `9007199254740991` and refuse `9007199254740992`. Hand the vectors to P105-004 and P105-006. Reuse the P076-043 packs with and without extensions for [Guardian review](#extension-review-acceptance). Exercise the index fixtures, a root-only org, root plus Agora and root plus Agora plus the Messaging pair. Exercise both [Agora modes](#agora-custody-rule). Refuse a duplicate or unknown purpose, an unpaired Messaging rule, an empty namespace scope, a nonpositive TTL or an unreachable threshold. Changing only a namespace or TTL invalidates the original pack signatures. Supply the signed fixtures to P105-010, P106-002, P107-001, P104-024 and P076-042. |
+| P105-005 | Common root fields, C1 consent, `document-index` and `agora-authority` in revised v1 | todo | P076-BRAND-001; P076-044 (signing contract); P104-020 (signed fixture) | Deliver `genesis-ceremony-id`, typed `documents`, `previous-pack-digest`, slug-form `federation-id`, the [org rule collection](#custody-purpose-revision) and the [two evidence shapes and fixtures](#custody-consent-acceptance) under D9/D20. Encode the §3 D9 integer bounds in the revised schema and its mirror. On standalone pack parsing in the CLI and the loader, accept pack version `9007199254740991` and refuse `9007199254740992`. Hand the vectors to P105-004 and P105-006. Reuse the P076-043 packs with and without extensions for [Guardian review](#extension-review-acceptance). Exercise the index fixtures, a root-only org, root plus Agora and root plus Agora plus the Messaging pair. Exercise both [Agora modes](#agora-custody-rule). Refuse a duplicate or unknown purpose, an unpaired Messaging rule, an empty namespace scope, a nonpositive TTL or an unreachable threshold. Changing only a namespace or TTL invalidates the original pack signatures. Supply the signed fixtures to P105-010, P106-002, P107-001, P104-024 and P076-042. |
 | P105-006 | Loader continuity enforcement | todo | P105-005 | Retain the authenticated predecessor, verify the link and run the [C1/C2/C3 fixtures](#custody-consent-acceptance) through startup and restore under their existing pin and version checks. Refuse a link-less pack on a bound data-dir. Exercise D12 signature and operator proofs, and `decision-bundle` with P107-009. On fresh installation check the chain to pinned genesis, or report D11 unverified continuity and re-evaluate the assignment difference when the chain arrives. |
 | P105-007 | `federation-genesis-core` and genesis host | todo | P105-001; P105-002; P105-003 | Pure core with shared vectors; offline host with identity, signing, workspace and installation owners only; root admission shared with the loader; no network, launcher service or operator-binding publication |
-| P105-008 | Genesis wizard UI | todo | P105-007; P105-014 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering and explanation of the P107 powers summary. Run the [G4/G5 extension review cases](#extension-review-acceptance) with the P105-005 fixtures. |
+| P105-008 | Genesis wizard UI | todo | P105-007; P105-014 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering and explanation of the P107 powers summary. Compare the displayed successor rule and cutoff with the signed fields for packs with and without a founding window. Run the [G4/G5 extension review cases](#extension-review-acceptance) with the P105-005 fixtures. |
 | P105-009 | Backup verification | todo | P105-007; P105-014 | Profile digest manifest; verification from each medium; software recovery-phrase checks and guidance on printed copies and passphrase separation; hardware recovery capability reported for a supported backend; self-revocation signed at G9 and verified from each medium (P107 D30) |
 | P105-010 | Document bundles and document index | todo | P105-005 | Deliver `federation-document-bundle.v1` and `federation-document-index.v1`. Accept an index meeting the effective `document-index` quorum and suite. Refuse an absent or suspended rule, one eligible signer repeated to meet quorum, a root-only signer set, a retired index roster and a locator changed after signing. Check monotonic versions, every anchored role against the effective root and fetched bytes against their digest. Exercise a charter-only root and two communities sharing one root. Verify that even a valid index or a changed anchor leaves each community's adoption to its own act. |
 | P105-011 | Index and org-act transport | todo | P105-010; P025 | P025 entry type for signed org acts (index, P107 bundles); homepage and mirror fallback; delivery through AD, INAC and contact attachments; verification independent of the channel (D13) |

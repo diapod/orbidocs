@@ -1099,7 +1099,7 @@ as input. The ceremony displays its digest for comparison.
 
 | Entry, in assembly order | Domain in `ctx` | Expected signer and effect |
 | --- | --- | --- |
-| Bare §7.2 composite record | `federation-root.v1` | For orgs, use the predecessor's `federation-root` roster for signature-based C2 and the draft's for C3, with the strong suite. Check each quorum independently. A valid signature also supplies C1 for that CID's own new root seats. A participant root's existing self-signature uses this class, its own root key and the applicable root signing profile. |
+| Bare §7.2 composite record | `federation-root.v1` | Use the strong suite for the explicitly appointed Guardian roster. Apply P105 C2 and C3 to the predecessor and draft under [P076-044](076-federation-identity-and-network-selector.md#guardian-root-signing-policy). A valid signature also supplies C1 for that CID's own new root seats. Listing an attestor alone neither requires nor authorizes a bare root signature. |
 | Closed object with exactly `schema` = `federation-root-custody-consent.v1` and `proof` = §7.2 composite record | `federation-root-custody-consent.v1` | Resolve `proof.key/id` against the descriptor newly appointed to a non-root purpose in the signed draft. Verify descriptor, CID, both components and every applicable rule's suite requirement. This evidence supplies C1 only. |
 
 P105 compares the `(org/id, purpose, key/id)` assignments in the org rules

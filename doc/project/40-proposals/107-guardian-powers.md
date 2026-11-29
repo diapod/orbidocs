@@ -168,7 +168,7 @@ rule: a namespace groups at least two keys of one domain.
 | `guardian/selection` | `"guardians"` (default), `"community"`, `"nominated-confirmed"` | Who selects new Guardians (§10); the last two are refused until P107-010 is implemented |
 | `guardian/min`, `guardian/max` | integers | Bounds on the circle size |
 | `guardian/open?` | boolean, default `false` | Whether seats may be added up to `guardian/max`; with `false`, seats are filled only to replace departures |
-| `guardian/warm-up` | `{"until": <time>, "overrides": {...}}` or absent | Founding-period overrides of `guardian/*` and power specs (§10) |
+| `guardian/warm-up` | `{"until": <time>, "overrides": {...}}` or absent | Founding-period overrides of eligible Guardian settings and power specs (§10) |
 | `guardian/min-ial` | `"IAL0"`–`"IAL4"` or `null` | Minimum IAL for a Guardian seat (§11) |
 | `guardian/ial` | map key-id to `{"level", "method"}` | Level and attestation method the circle checked for each seat (§11) |
 | `guardian/ial-class` | `"guardian-circle"` (default) or `"strong"` | Scope of that declaration (§11) |
@@ -177,6 +177,13 @@ rule: a namespace groups at least two keys of one domain.
 | `provisional/max-lifetime` | days, default 14 | Cap on every provisional act, here and in P106 |
 | `provisional/default-lifetime` | days, default 3 | Lifetime when a Guardian power spec names none; P106 sets 14 days for emergency floors |
 | `provisional/default-cooldown` | days, default 7 | Cooldown when a power spec names none |
+
+The two signed top-level members `guardian/root-signing-policy-ref` and
+`guardian/root-signing-warm-up` belong to
+[P076-044](076-federation-identity-and-network-selector.md#guardian-root-signing-policy).
+The shared namespace groups Guardian settings. Neither member is an
+intervention power. Read both and the referenced signing rule directly from
+the authenticated pack, outside all provisional and lasting overlays.
 
 **Speculation.** The defaults are starting values for review, not measured
 optima.
@@ -365,8 +372,9 @@ Folding never replaces the gates of the folded power:
 
 - **Gate symmetry.** A pack that changes a field covered by a power key
   carries a decision bundle that satisfies that key whenever the key has a
-  community gate or its `min-yes` exceeds the `federation-root` threshold the
-  pack must meet (C2). Otherwise a pack signed by a bare majority could
+  community gate or its `min-yes` exceeds the effective pack threshold
+  under the predecessor's signing rule (C2), including any applicable
+  P076-044 founding threshold. Otherwise a pack signed by a bare majority could
   change a field for which the federation demanded, say, unanimity.
 - **Document anchors.** A pack that changes a document anchor cites its
   basis: the competent body's adoption record, or a lasting `constitution` or
@@ -492,7 +500,8 @@ forbids it.
 
 **Warm-up.** `guardian/warm-up` applies its overrides until `until`, for
 example a lower threshold while the circle is small. Overrides may not touch
-`guardian/powers-ratchet?`, `guardian/warm-up` itself or any class minimum.
+`guardian/powers-ratchet?`, `guardian/warm-up` itself, either P076-044 signing
+field, the selected `federation-root` rule or any class minimum.
 Under the ratchet, the warm-up can expire or shorten, never extend.
 
 **Electorate (stage 1).** A new custody purpose, `electorate`, signs
@@ -941,6 +950,10 @@ and loader. Apply the following cases at the layer that owns the constraint.
   different signing rosters and check that the verifier resolves the declared
   roster, threshold and suite for each purpose. Apply the §14 suite floor
   wherever Guardian keys hold a rule.
+- Attempt to change the signing-policy reference, its roster or threshold,
+  or the signing cutoff via a lasting power, a provisional power and general
+  `guardian/warm-up` overrides. Refuse all three routes. A change to the
+  attestation roster leaves the successor signing roster and quorum intact.
 - The power-map validator refuses `root.custody/electorate` as reserved and
   accepts `root.custody/service-identity` only under the constitutive
   constraints in §4. P107-008 and P107-012 exercise the respective signed
