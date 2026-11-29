@@ -697,7 +697,7 @@
           ],
           "properties": {
             "operation": {
-              "const": "prepare-recipient-offer"
+              "enum": ["prepare-recipient-offer", "prepare-held-adc-offer"]
             },
             "sender": {
               "type": "string",

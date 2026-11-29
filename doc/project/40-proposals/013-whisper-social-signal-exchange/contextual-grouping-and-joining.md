@@ -275,6 +275,11 @@ originally committed.
 | Local readback | A versioned workflow result for the changed control family | Expose the exact prepared control and typed refusal through a closed contract. |
 | Digest-only material | Manifest and audience manifest v1, execution and commit-statement v1 | Existing values bind digests or the hiding commitment. Exercise substitution and cross-version negatives before reusing each contract. |
 
+The dedicated held-custodian offer route accepts
+`prepare-held-adc-offer` in the v2 workflow request. The general v2
+workflow refuses that command. The v1 workflow issues the legacy v1
+offer for the same operation.
+
 At the transport boundary, inventory the direct offer predicates, case
 command and returned control allowlists, AD protected families, and the
 Matrix and SQLite classifiers before enabling the new writers. A valid
