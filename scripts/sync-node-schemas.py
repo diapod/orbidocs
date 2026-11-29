@@ -224,6 +224,7 @@ SCHEMA_WHITELIST = (
     "whisper-grouping-preview-result.local.v1.schema.json",
     "nym-authorship-preview.local.v3.schema.json",
     "nym-authorship-preview.local.v4.schema.json",
+    "whisper-related-target-refusal.local.v1.schema.json",
     "whisper-embargo-original.v2.schema.json",
     "whisper-embargo-audience-manifest.v1.schema.json",
     "whisper-embargo-custody-transfer.v1.schema.json",

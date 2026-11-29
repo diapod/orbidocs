@@ -92,6 +92,11 @@ separately approved bootstrap template. An unknown signal version can be a
 well-formed tuple name. Only the adopted family, profile and certificate can
 authorize a concrete publication.
 
+The operator selects a local relay by its admitted component ID in
+`identity.whisper_related_relay_component`. Omission disables target
+lookup. The host checks current admission and the live channel
+registration; a module advertisement alone grants no authority.
+
 The host, holder and relay compose the same pure relation decision with
 local evidence. Retained admission proves the target belongs to an exact
 profile and context. The retained record and access class establish its
