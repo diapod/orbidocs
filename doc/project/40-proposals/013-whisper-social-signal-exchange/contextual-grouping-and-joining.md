@@ -74,6 +74,12 @@ targets must resolve to one context of the same profile instance. A new
 signed signal uses the author's own certification. It uses ordinary
 authorship scope, intent and exact replay.
 
+The v5 publication instance pins the exact permitted tuple set. Its ordinary
+signal schema is v4. It uses exact-use v2 and private issuance v4 with a
+separately approved bootstrap template. An unknown signal version can be a
+well-formed tuple name. Only the adopted family, profile and certificate can
+authorize a concrete publication.
+
 The host, holder and relay compose the same pure relation decision with
 local evidence. Retained admission proves the target belongs to an exact
 profile and context. The retained record and access class establish its
@@ -126,6 +132,21 @@ Relation edges, replays and derived records add no weight. Counting across
 profile instances is assigned to P015-012. The historical later-epoch
 N+1 witness uses a profile without a publication window. Instanced
 profiles v3 through v5 have one eligible epoch for the original context.
+
+### Versioned readers and writers
+
+| Boundary | Migration |
+| --- | --- |
+| Publication | Add signal v4 and profile/certificate v5. Require v5 for the related-authoring path and retain historical v1 through v4 profile dispatch. |
+| Issuance | Add exact-use v2, request and decision v4, plus the matching envelope and its two direction-specific schema families. The admitted profile chooses the exact pair. |
+| Bootstrap | Admit two additional exact artifact families in `capability-passport.v2`, with `nym-bootstrap-consent-v4` as a separate root-admitted template. Key request and offer remain the shared first phase. A v3 delegation grants neither v4 family. |
+| Private local API | Readback consumers distinguish v5 certificates in authorship preview and replay, acquisition of source status, and the release proof package. Issuance consent, reply offers, delivery and readback distinguish v4 sealed artifacts and grant claims. Extend only the consumers that carry these values, with explicit version dispatch at each closed boundary. |
+| Private consent | Reuse the grouped original and registration carriers only when they bind the exact rule and join policy plus role-specific holder grants. The existing manifest commitment may be carried with that original after exact-binding conformance. |
+| Historical material | Keep old signed artifacts and campaign tooling at their pinned revisions. One composed regression follows the migration of the affected consumers. |
+
+Schema registration supplies structural tests. It does not establish that a
+relay has admitted a related signal or that a case author has consented to a
+proposal.
 
 ## Profile and carrier migration
 

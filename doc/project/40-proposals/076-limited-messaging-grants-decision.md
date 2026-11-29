@@ -1059,3 +1059,14 @@ reverse mapping is maintained at `orbidocs:local/host-pseudonyms.json` and is no
 distributed. See the [documentation pseudonym convention](../../ops/howto/documentation-pseudonyms-howto.md).
 Original evidence bytes, signatures and digests remain unchanged; these labels
 only change the documentary presentation.
+
+### Related Whisper authoring bootstrap
+
+`capability-passport.v2` recognizes exactly two additional artifact families
+for `inac-invitation@v1`: `nym-issuance-request-sealed.v4` and
+`nym-issuance-decision-sealed.v4`. Their grants require an independently
+root-admitted `nym-bootstrap-consent-v4` template. The template retains the
+existing caller, cardinality, lifetime, peer, exact artifact identifier and
+single-use laws. Key request and key offer can use the same v4 authority
+during their shared first phase. Predecessor authority selects only its own
+request and decision families. [P015 continuation](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#related-signal-issuance-v4)

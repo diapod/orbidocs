@@ -109,6 +109,15 @@ SCHEMA_WHITELIST = (
     "nym-issuance-request-sealed.v3.schema.json",
     "nym-issuance-decision-sealed.v3.schema.json",
     "whisper-source-exact-use.v1.schema.json",
+    "nym-exchange-sealed.v4.schema.json",
+    "nym-issuance-decision-sealed.v4.schema.json",
+    "nym-issuance-decision.v4.schema.json",
+    "nym-issuance-request-sealed.v4.schema.json",
+    "nym-issuance-request.v4.schema.json",
+    "whisper-signal.v4.schema.json",
+    "whisper-source-certificate.v5.schema.json",
+    "whisper-source-exact-use.v2.schema.json",
+    "whisper-source-profile.v5.schema.json",
     "whisper-source-profile.v4.schema.json",
     "whisper-source-certificate.v4.schema.json",
     "nym-issuer-consent-request.local.v1.schema.json",
@@ -922,6 +931,7 @@ SCHEMA_WHITELIST = (
 )
 
 EXAMPLE_WHITELIST = (
+    "related-case.whisper-signal.v4.json",
     "adc-consent.whisper-case-command.v1.json",
     "adc-consent.whisper-case-command.v2.json",
     "room-release-audience.v1.json",
@@ -1650,6 +1660,9 @@ EXAMPLE_WHITELIST = (
 )
 
 INVALID_EXAMPLE_WHITELIST = (
+    "empty-related.whisper-signal.v4.json",
+    "duplicate-related.whisper-signal.v4.json",
+    "non-signal-target.whisper-signal.v4.json",
     "executor-as-author.whisper-case-workflow-request.local.v1.json",
     "executor-as-author.whisper-case-workflow-request.local.v2.json",
     "missing-coverage.whisper-case-adc-request.v1.json",

@@ -12,7 +12,53 @@ Source schema: [`doc/schemas/whisper-case-result.v1.schema.json`](../../schemas/
 | [`request/id`](#field-request-id) | `yes` | string |  |
 | [`request/digest`](#field-request-digest) | `yes` | string |  |
 | [`evaluated/at`](#field-evaluated-at) | `yes` | string |  |
+| [`signature`](#field-signature) | `no` | string | Optional private Ed25519 proof of a durable ADC refusal. Verify in the domain of the exact operation against the owner pinned by the request. |
 | [`outcome`](#field-outcome) | `yes` | unspecified |  |
+
+## Conditional Rules
+
+### Rule 1
+
+When:
+
+```json
+{
+  "required": [
+    "signature"
+  ]
+}
+```
+
+Then:
+
+```json
+{
+  "properties": {
+    "outcome": {
+      "required": [
+        "state",
+        "reason"
+      ],
+      "properties": {
+        "state": {
+          "const": "refused"
+        },
+        "reason": {
+          "not": {
+            "const": "not-yet-valid"
+          }
+        }
+      },
+      "not": {
+        "required": [
+          "closure/acceptance"
+        ]
+      }
+    }
+  }
+}
+```
+
 ## Field Semantics
 
 <a id="field-schema"></a>
@@ -50,6 +96,14 @@ Source schema: [`doc/schemas/whisper-case-result.v1.schema.json`](../../schemas/
 
 - Required: `yes`
 - Shape: string
+
+<a id="field-signature"></a>
+## `signature`
+
+- Required: `no`
+- Shape: string
+
+Optional private Ed25519 proof of a durable ADC refusal. Verify in the domain of the exact operation against the owner pinned by the request.
 
 <a id="field-outcome"></a>
 ## `outcome`

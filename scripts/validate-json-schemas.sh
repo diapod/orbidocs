@@ -115,6 +115,7 @@ schema_for_file() {
     *.whisper-reviewed-publication-result.local.v1.json) echo "$SCHEMAS_DIR/whisper-reviewed-publication-result.local.v1.schema.json" ;;
     *.whisper-signal-draft.local.v2.json) echo "$SCHEMAS_DIR/whisper-signal-draft.local.v2.schema.json" ;;
     *.whisper-signal.v3.json) echo "$SCHEMAS_DIR/whisper-signal.v3.schema.json" ;;
+    *.whisper-signal.v4.json) echo "$SCHEMAS_DIR/whisper-signal.v4.schema.json" ;;
     *.whisper-source-certificate.v3.json) echo "$SCHEMAS_DIR/whisper-source-certificate.v3.schema.json" ;;
     *.whisper-source-profile.v3.json) echo "$SCHEMAS_DIR/whisper-source-profile.v3.schema.json" ;;
     *artifact-delivery-relay-header.v1.json) echo "$SCHEMAS_DIR/artifact-delivery-relay-header.v1.schema.json" ;;

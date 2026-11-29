@@ -2677,3 +2677,15 @@ binding supports exact replay; current actor/root/disclosure and profile adoptio
 remain gates. This uses the collection-status budget for private retention, not
 a new first-emission permission. Native holds/egress and complete issuance/runtime
 qualification remain under P015-005-ADC and ADC-001/003/004/005.
+
+## Related signal issuance v4
+
+The [P013 related-authoring continuation](../013-whisper-social-signal-exchange/contextual-grouping-and-joining.md)
+uses profile and certificate v5. Its closed request/decision v4 pair uses a
+separately authorized `nym-bootstrap-consent-v4` template for the two exact
+sealed transport families. P076 and P032 retain responsibility for root
+authority, exact invitations, peer and artifact binding and scope revocation.
+The validated profile selects the request and decision families. V5 authorizes
+ordinary `whisper-signal.v4` via its exact-use v2 tuples and carries no derived
+`scope/content-schemas` list. The signed auxiliary ADC uses keep their own
+meaning and domains.
