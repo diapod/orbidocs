@@ -1,0 +1,21 @@
+{
+  "@context": {
+    "@protected": true,
+    "OrbiplexKeyDescriptor": {
+      "@id": "https://docs.orbiplex.ai/ns/did-obx#OrbiplexKeyDescriptor",
+      "@context": {
+        "@protected": true,
+        "id": "@id",
+        "type": "@type",
+        "controller": {
+          "@id": "https://w3id.org/security#controller",
+          "@type": "@id"
+        },
+        "keyDescriptor": {
+          "@id": "https://docs.orbiplex.ai/ns/did-obx#keyDescriptor",
+          "@type": "@json"
+        }
+      }
+    }
+  }
+}

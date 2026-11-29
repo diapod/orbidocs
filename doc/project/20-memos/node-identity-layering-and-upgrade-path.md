@@ -56,8 +56,9 @@ Later, Orbiplex may introduce a richer method. The name `did:orb` first
 noted here is unavailable: it is a registered method maintained by TrustBloc.
 [P104 §7.6](../40-proposals/104-post-quantum-cryptographic-migration.md#key-descriptors)
 (2026-11-29) defines the atomic anchor as a CID-based `key_id` with a narrow,
-static DID method over it, `did:opx`; a rotatable identity stays a separate,
-later layer.
+static DID method over it, `did:obx`
+([P108](../40-proposals/108-did-obx-method.md)); a rotatable identity stays
+a separate, later layer.
 
 This would not replace the usefulness of the atomic key anchor. It would layer
 above it.

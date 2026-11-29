@@ -299,7 +299,7 @@ refuses a signature below its rule's minimum.
 - **Fact.** `aws-lc-rs` builds ML-DSA keys from seeds
   (`PqdsaKeyPair::from_seed`). SLH-DSA and Ed448 need further implementations;
   the choice is Open Question 8.
-- `node-id` is `node:did:opx:u…` over the CID of the node's
+- `node-id` is `node:did:obx:u…` over the CID of the node's
   `mldsa87+ed448@v1` descriptor (§7.6). Every consumer of
   `node:did:key:z6Mk...` identifiers (P014, P034, Seed Directory, AD, INAC,
   fixtures) moves to it in one cut-over; historical artifacts keep their
@@ -681,10 +681,13 @@ already admits needs no schema change either.
 
 **Narrow DID method.** Orbiplex protocols and libraries keep DID as their
 interface, so a narrow, static DID method is defined over the same CID:
-`did:opx:uAVUTQ…`, whose suffix is the same canonical CID text. The two
+`did:obx:uAVUTQ…`, whose suffix is the same canonical CID text. The two
 forms map one to one. **Inference.** Role-prefixed identifiers keep their
-grammar: `node:did:opx:u…` and `participant:did:opx:u…`, as
+grammar: `node:did:obx:u…` and `participant:did:obx:u…`, as
 `node:did:key:` and `participant:did:key:` do today.
+[P108](108-did-obx-method.md) is the method specification for external
+readers, with its ABNF, DID document, JSON-LD context, security and privacy
+considerations and test vectors.
 
 | Operation | Behaviour |
 | --- | --- |
@@ -703,15 +706,20 @@ grammar: `node:did:opx:u…` and `participant:did:opx:u…`, as
   authorization.
 - A composite keeps its AND semantics. Listing ML-DSA and Ed448 as two
   separate verification methods would not oblige anyone to check both
-  signatures. The key and signature representation profile must require the
-  whole composite; a DID resolver alone gives no cryptographic
-  interoperability.
-- **Name: `did:opx`** (decided 2026-11-29; registration to be attempted
-  later). **Fact.** `did:orb` is a registered method maintained by TrustBloc,
-  so the name in the
+  signatures. The DID document therefore has one verification method of the
+  Orbiplex type `OrbiplexKeyDescriptor`, which carries the whole descriptor
+  (accepted 2026-11-29; P108 §6). A DID resolver alone still gives no
+  cryptographic interoperability: the verifier must implement §7.2.
+- **Name: `did:obx`** (selected 2026-11-29 under the project owner's
+  delegation; replaces `did:opx`, decided earlier the same day).
+  **Fact.** `did:orb` is a registered method maintained by TrustBloc, so the
+  name in the
   [identity layering memo](../20-memos/node-identity-layering-and-upgrade-path.md)
-  is unavailable; `opx` was absent from the W3C DID method registry (Group
-  Note of 2026-11-17) when checked on 2026-11-29.
+  is unavailable. A screen on 2026-11-29 found `did:opx` used as an invalid
+  near-miss of the registered `did:op` method in Ocean Protocol's tests, and
+  several software marks and tokens named OPX. Neither name was in the W3C
+  registry. The screen and its limits are recorded in
+  [P108](108-did-obx-method.md#name-screen-2026-11-29).
 
 **Existing methods considered.** As reported in the design discussion of
 2026-11-29; each needs checking against its specification before citing:
@@ -842,6 +850,10 @@ cache, must be able to obtain the descriptor again.
   identifiers; the existing canonicalizer and its vectors; descriptors about
   a third larger than binary ones; case-sensitive comparison everywhere; a
   method specification to write.
+- **DID method name (`2026-11-29`).** Replaces the name in the decision
+  above: `did:obx` instead of `did:opx`, selected under the project owner's
+  delegation after a collision screen. The method specification and its
+  decisions D1–D8 are [P108](108-did-obx-method.md#decision-record).
 - **Key encodings (`2026-11-29`).** Options: standard raw encodings or SPKI
   in the descriptor; one field or per-component fields. Decision (project
   owner): standard raw encodings, exactly one per suite, in a single
@@ -927,8 +939,9 @@ formats.
 9. **Descriptor encoding — resolved on `2026-11-29`.** JCS under
    `orbiplex-canonical-json-jcs-v1`, addressed by the CID codec `raw`. A
    DAG-CBOR variant considered the same day was withdrawn before any freeze.
-10. **DID method name — resolved on `2026-11-29`.** `did:opx`; registration
-    in the W3C registry is to be attempted later (P104-017).
+10. **DID method name — resolved on `2026-11-29`.** `did:obx`, replacing
+    `did:opx` the same day (P108 D1); registration in the W3C registry
+    follows the descriptor freeze (P104-017, P108-003).
 11. **Binary key format — resolved on `2026-11-29`.** Standard raw encodings,
     exactly one per suite, in one `public-key` field; SPKI only as an import
     format (§7.6).
@@ -988,7 +1001,7 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P104-010 | Contact PSI exposure bound | todo | — | Transcript retention bounded and documented; exposure recorded in S025; PQ PSI remains a research item. S025 owner |
 | P104-012 | Composite signature suites | todo | P104-001 | `mldsa87+slhdsa-sha2-256s@v1` and `mldsa87+ed448@v1`; composite record format, context-string binding, `key/id`, mandatory verification of all components; custody-suite minima; seed derivation of every component; libraries chosen (OQ8); known-answer, negative and cross-implementation vectors shared with the Python ceremony tool. Signer and identity owners |
 | P104-016 | Key descriptor contract | todo | P104-012 | Closed descriptor schema (`suite`, `public-key`) and closed suite registry with standard raw encodings, key lengths, component order, validation rules and signature algorithms; explicit identity, small-order and subgroup rules for Ed448 points; SPKI import adapter with an explicit OID-to-suite table, refusing keys whose OID denotes another algorithm (such as RFC 10073 `id-MLDSA87-Ed448-SHAKE256` for `mldsa87+ed448@v1`); block as JCS under `orbiplex-canonical-json-jcs-v1` with the domain tag inside; CIDv1 (`raw`, `sha2-512`, 64-byte digest) in canonical multibase `u` behind `orbiplex:key:`; both delivery contracts; full-path vectors descriptor → JCS bytes → SHA-512 → CID → `key_id` text, added to the existing canonical JSON vectors; negative vectors for duplicate fields, non-canonical base64url in keys and identifiers, wrong key length, unsupported suite, padding, whitespace, non-minimal varints, trailing bytes, non-zero pad bits and foreign codecs or hashes; vectors shared with the Python ceremony tool; deterministic check from an old `did:key` to the descriptor digest of the same key. Identity owner |
-| P104-017 | Narrow static DID method `did:opx` | todo | P104-016 | Method specification over the same CID: syntax, Create, Resolve, unsupported Update and Deactivate, deterministic DID document, composite AND semantics in the representation profile, security and privacy considerations; registration in the W3C DID method registry attempted. Identity owner |
+| P104-017 | `did:obx` method specification and resolver | todo | P104-016; P108-003 | [P108](108-did-obx-method.md) holds the specification (drafted 2026-11-29; decisions D1–D8 accepted). Implement its parser and deterministic DID document generation. Reproduce every P108 vector in Rust and Python, including the SLH-DSA and ML-KEM public keys and signature S1 that only OpenSSL has produced so far. Test a supplied descriptor, a wrong CID and each refusal vector; a signing verification method requires all components. The public parser accepts a canonical CID without fetching or claiming live authority. Attempt registration in the W3C DID method registry with P108's `registry-entry.json` after P108-002 and P108-003. Identity owner |
 | P104-013 | Identifier cut-over | todo | P104-016 | `node-id` and new participant identifiers as descriptor digests; descriptors carried in root packs, decision bundles, accession and enrollment; separate descriptors and distribution scopes for nyms and routing identities; P025 entries for immutable descriptors kept apart from signed mutable status; every consumer, fixture and schema updated in one change before the first production release; historical `did:key` meaning preserved. P014, P034, P025 and identity owners |
 | P104-014 | Key-agreement policy levels | todo | P104-002; P104-003 | `kem/policy` levels `default`, `prefer-cat5`, `require-cat5`; SecP384r1MLKEM1024 in TLS; native `p384-mlkem1024@v1`; controlled-node declaration; post-handshake check for per-peer requirements; refusal `kem-policy-unsatisfied`; negotiated group in traces. `network` and Node crypto owners |
 | P104-015 | TLS profiles | todo | P104-002 | TLS 1.3 only between nodes; 0-RTT neither sent nor accepted anywhere; `TLS_AES_256_GCM_SHA384` first, `TLS_CHACHA20_POLY1305_SHA256` second on public and carrier profiles, AES-128-GCM refused where Orbiplex controls the choice and offered last outbound to external servers; WebPKI ECDSA on public endpoints; post-quantum requirements enforced at acceptance, recorded in the trace and pinned per peer identity; `private-classical-auth` and `private-cat5` with dedicated TLS keys and a deployment-local trust path; `private-cat5` refuses to start until ML-DSA-87 support is verified. `network` owner |

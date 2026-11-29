@@ -1,0 +1,9 @@
+{
+  "name": "obx",
+  "status": "registered",
+  "verifiableDataRegistry": "Ledger-independent: content-addressed key descriptors",
+  "contactName": "Paweł Wilk",
+  "contactEmail": "pw@gnu.org",
+  "contactWebsite": "https://orbiplex.ai/",
+  "specification": "https://github.com/diapod/orbidocs/blob/<commit>/doc/project/40-proposals/108-did-obx-method.md"
+}
