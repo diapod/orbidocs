@@ -2528,10 +2528,12 @@ the contents of backups require separate evidence.
   predecessor and current root quorums. Test real data-directory packs
   with signature verification enabled,
   including the byte and nesting limits; the bundled fixture has its own
-  digest-pinned exception. The Python tool's current unlock helper returns
-  an Ed25519 key record to its caller. For helper- or hardware-backed
-  Guardian keys, request the signing operation at the custody boundary
-  and return only the public result. The daemon's `offline_signing::sign_once`
+  digest-pinned exception. The legacy participant unlock operation returns
+  an Ed25519 key record to its caller. The software Guardian path instead
+  uses the helper's dedicated signing operation. It checks the canonical
+  preimage for the selected family before opening the encrypted profile
+  and returns the public proof. Hardware signers follow the same operation
+  boundary. The daemon's `offline_signing::sign_once`
   has a separate package-import policy. Genesis owns its offline composition.
 
 ## Implementation Tracker

@@ -954,14 +954,12 @@ Selected values:
 | ML-DSA-87 public keys (V1, V2) | `aws-lc-rs` 1.18.1 `PqdsaKeyPair::from_seed` | Equal |
 | X25519 public key (V3) | `aws-lc-rs` 1.18.1 | Equal |
 | Ed448 public key (V1) | A separate implementation of RFC 8032 §5.2.5 in Python | Equal |
-| Blocks, digests, CIDs and DIDs (V1–V3) | Rust (`sha2`, `base64`) and Python | Equal |
+| Descriptor blocks, digests and CIDs (V1–V4), signing DID documents (V1 and V2) | Node and the Python ceremony reader | All reproduce the frozen bytes. Both readers return the agreement-key refusal for V3 and V4. |
 | Native public key, ciphertext, shared secret and descriptor CID (V4) | A second diagnostic used Python `ecdsa` for P-384 and shared the generator's OpenSSL ML-KEM backend | Equal. The P104-025 RustCrypto and Noble prototype also matched V4. Node native qualification remains open. |
 | Identifier refusals | A reference parser and the ABNF of section 3.2 | All refused; positives accepted |
-| S1 signature | OpenSSL only | Valid; a changed CID byte fails both components |
-| SLH-DSA (V2) and ML-KEM-768 (V3) public keys | OpenSSL only | Not yet cross-checked |
-
-The remaining single-implementation values are reproduced in Rust and Python
-under P104-012 and P104-017.
+| S1 signature | OpenSSL 3.6.4 and the P104-012 Rust backend | The deterministic ML-DSA and contextual Ed448 component bytes match S1. The checked Rust and Python readers verify the complete record. |
+| SLH-DSA public key (V2) | OpenSSL 3.6.4 and the P104-012 Rust backend | The Rust signer restores the published key from the three seed components. |
+| ML-KEM-768 public key (V3) | The generator derives this synthetic component with OpenSSL. Both descriptor readers admit its published bytes. | P104-027 owns independent ML-KEM component evidence. |
 
 ### 11. Registration
 
