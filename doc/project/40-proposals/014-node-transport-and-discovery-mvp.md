@@ -477,9 +477,10 @@ This means:
 post-quantum hybrid: X25519MLKEM768 (RFC 10024) is required between Orbiplex
 nodes and offered first elsewhere (P104-002). A later `session-v2` adds
 ML-KEM-768 to the handshake's 3DH schedule (P104-007). TLS still authenticates
-only the endpoint. Since the 2026-11-29 revision of P104, `node-id` derives
-from the node's composite key (P104 §7.3) instead of staying an Ed25519
-`did:key`, and P104 §7.5 sets the TLS profiles.
+only the endpoint. Since the 2026-11-29 revision of P104, `node-id` is the
+digest of the node's composite key descriptor (P104 §7.3, §7.6) instead of an
+Ed25519 `did:key`; existing `did:key` identifiers keep their meaning. P104
+§7.5 sets the TLS profiles, including the refusal of 0-RTT early data.
 
 For public `wss://` endpoints, the client should validate the presented server
 certificate against the hostname carried in the advertised endpoint URL using

@@ -360,8 +360,11 @@ pack either carries the intervened value or cites a decision that lifts the
 intervention. A pack never folds an intervention whose gate is still open.
 Folding never replaces the gates of the folded power:
 
-- **Gate symmetry.** A pack that changes a field covered by a power key with
-  a community gate carries a decision bundle that satisfies that key.
+- **Gate symmetry.** A pack that changes a field covered by a power key
+  carries a decision bundle that satisfies that key whenever the key has a
+  community gate or its `min-yes` exceeds the `federation-root` threshold the
+  pack must meet (C2). Otherwise a pack signed by a bare majority could
+  change a field for which the federation demanded, say, unanimity.
 - **Document anchors.** A pack that changes a document anchor cites its
   basis: the competent body's adoption record, or a lasting `constitution` or
   `root-charter` intervention.
@@ -604,7 +607,11 @@ The channel never adds authority.
    node is bound to, and the ballot, snapshot-authority and certifier key-ids
    belong to sets the node can resolve.
 3. Verify the bundle (P103 §10.1), with keys judged as of the decision's
-   closure against the effective root at that time.
+   closure against the effective root at that time. The bundle is a family
+   profile under the
+   [P032 shared verification contract](032-key-delegation-passports.md#shared-verification-operations):
+   no silent lookup, bounded work, and the expected authority comes from the
+   effective root, never from the bundle itself.
 4. Check disclosure, base state and conflicts (§7.4).
 5. Apply the effect to the effective root, record the bundle as a fact with
    its provenance, and notify the operator once per bundle.
@@ -638,7 +645,11 @@ the suite and the artifact's signing domain bound in the FIPS 204/205 context
 string. One Guardian ballot therefore carries about 34 KB of signatures.
 Custody rules declare their suite as data (`custody/suite`), and the schema
 fixes the minimum: the `federation-root` rule and every rule held by Guardian
-keys require this suite (P104).
+keys require this suite (P104). Each Guardian key is identified by the
+`key_id` of its immutable descriptor, and the root pack carries every
+authorized key's full descriptor, so it verifies without lookup (P104 §7.6).
+The circle's mutable facts, such as seats and IAL, live in the root, never in
+a descriptor.
 
 **Cold keys and speed.** Guardian keys live in cold profiles (P105 §2). A
 ballot is signed there, carried out on removable media and submitted to any
@@ -795,7 +806,8 @@ folds the new anchor in, citing that bundle as its basis (C5).
 
 Status: accepted for this draft. Date: 2026-11-29. Context: the problem
 statement above and the design discussion of 2026-11-28/29. D1–D23 were
-decided by the project owner; D24–D31 are proposed by this draft for review.
+decided by the project owner. D24–D31 were proposed by this draft and accepted
+by the project owner on 2026-11-29, D24 in its broader variant.
 
 | ID | Decision | Options considered | Consequences |
 |---|---|---|---|
@@ -822,7 +834,7 @@ decided by the project owner; D24–D31 are proposed by this draft for review.
 | D21 | Guardian suite ML-DSA-87 + SLH-DSA-SHA2-256s for every Guardian-key signature; custody suites per rule with minima | classical; ML-DSA only; one suite for all rules | hash-based hedge on the trust anchor; about 34 KB per Guardian signature |
 | D22 | One pending proposal per target as a procedural rule | none | fewer conflicts among honest Guardians; validity rests on D18 |
 | D23 | `rebuilders-custody?` selects how rebuilders are appointed (P106) | one fixed mode | separation of duties where a federation wants it |
-| D24 | Gate symmetry for packs and basis citation for document anchors (§7.3) | packs bypass gates | closes the route of changing a gated field by an ordinary pack |
+| D24 | Gate symmetry for packs whenever a key has a community gate or a `min-yes` above the pack threshold; basis citation for document anchors (§7.3) | packs bypass gates; symmetry for gated keys only | closes the route of changing a gated or stricter field by an ordinary pack; the map then also constrains ordinary custody, but only where the federation wrote a stricter rule |
 | D25 | Provisional stage on constitutive keys limited to suspending an entry | no provisional stage; any change | a stolen release key or attestation root can be cut off at once without letting a minority install replacements |
 | D26 | Provisional start at the earliest witnessed time of an interim bundle | start at full closure | brakes act within minutes; needs interim bundles in P103 |
 | D27 | Early certainty closes a decision once the outcome cannot change | always wait for the deadline | immediate lifts and confirmations in small circles |
@@ -864,7 +876,7 @@ class gets its single-key speed from the provisional stage instead.
 | Conflicting interventions reach nodes in different orders | Divergent effective roots | Deterministic validity: base, witnessed closure time, specification digest |
 | Official publication point deleted | Result denied | Self-sufficient bundles; any channel; fact log with provenance |
 | Node eclipsed | Missed brake | Several channels; pre-installation query; offline import of bundles |
-| Gated change routed through an ordinary pack | Gate bypassed | Gate symmetry and basis citation (C5) |
+| Gated or stricter change routed through an ordinary pack | Gate or threshold bypassed | Gate symmetry for gated keys and keys stricter than the pack threshold; basis citation (C5) |
 | Circle mints voters | Rotation captured | No IAL assignment outside seats; technical identities never count |
 | `electorate` role captured | Rotation steered | Reserved, under the ratchet; seniority cutoff; activation delay; target: deterministic log |
 | Junk bundles flood a node | CPU exhaustion | Size limit; prefilter before verification |

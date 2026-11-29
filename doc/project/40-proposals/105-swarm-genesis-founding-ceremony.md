@@ -293,10 +293,14 @@ wizard after the Guardian's identity exists:
   "federation-id": "meadow-commons",
   "genesis-ceremony-id": "meadow-commons-genesis-001",
   "invitation-digest": "sha256:...",
-  "key/id": "sha256:...",
-  "key/suite": "mldsa87+slhdsa-sha2-256s@v1",
-  "key/mldsa87": "...",
-  "key/slhdsa-sha2-256s": "...",
+  "key/id": "<key-id>",
+  "key/descriptor": {
+    "schema": "orbiplex-key-descriptor.v1",
+    "suite": "mldsa87+slhdsa-sha2-256s@v1",
+    "verification-profile": "composite-all-required@v1",
+    "public-keys": [{"alg": "ml-dsa-87", "key": "..."},
+                    {"alg": "slh-dsa-sha2-256s", "key": "..."}]
+  },
   "key/backend": {"kind": "software"},
   "participant-id": "participant:...",
   "display-name": "Alice",
@@ -306,8 +310,10 @@ wizard after the Guardian's identity exists:
 }
 ```
 
-`key/id` is the digest of the suite id and both public keys (P104). `proof`
-signs `"federation-guardian-enrollment.v1\0" || canonical-json(record without
+`key/descriptor` is the Guardian key's immutable descriptor and `key/id` its
+digest (P104 §7.6); descriptor names here are illustrative until P104-016
+freezes them. The wizard recomputes the digest on receipt. `proof` signs
+`"federation-guardian-enrollment.v1\0" || canonical-json(record without
 proof)` with both components of the Guardian key. The proof shows possession
 and catches a mistyped or substituted key before the draft is frozen. It adds
 no authority: the genesis signatures prove possession again. `key/backend`
@@ -326,6 +332,8 @@ they help people recognize each other and never decide anything.
 
 - The unsigned draft is authored from the confirmed roster
   (`root-draft-from-roster --confirm-roster` or its L1 equivalent).
+- The draft's custody rules list each authorized key by its full descriptor,
+  so the assembled pack verifies without any lookup (P104 §7.6).
 - Detached signature records take the composite shape of P104: `suite`,
   `key/id` and one value per component. The CLI uses the same shape.
 - The assembled pack takes the canonical byte form defined in
@@ -393,7 +401,7 @@ nothing, and a ceremony spread over several days resumes where it stopped.
 | G6 Collect | Roster checklist with names and fingerprints; list of received files with signer fingerprint and a ⊖ control to remove a mistaken entry | Each file valid, authorized and unique; **Continue** enabled only when every roster key is signed |
 | G7 Compare | Pack digest, large and grouped, with the payload digest below | Guardian confirms that every Guardian read the same pack digest |
 | G8 Install | Target path | Root admission by the shared L1 core, then an atomic write |
-| G9 Backup | Checklist and verification | Two media verified by digest; recovery phrase printed twice; passphrase kept apart |
+| G9 Backup | Checklist and verification; a self-revocation of the Guardian key is signed and stored with the backup (P107 §13) | Two media verified by digest; recovery phrase printed twice; passphrase kept apart; self-revocation verifies against the key |
 
 **Review panel.** The structured summary comes first:
 
@@ -870,8 +878,9 @@ D14, 5 by D19, 6 and 11 by D10, 7 by D15, 8 by D16, 9 by D17, 10 by D18.
 1. **Hardware attestation.** Which device-attestation format should
    `key/backend` accept once a hardware backend exists, and when may a
    federation require one (D16)?
-2. **Participant identifiers.** Which identifier form do Guardian participant
-   identities take under the composite suites (P104 Open Question 6)?
+2. **Participant identifiers — resolved on 2026-11-29.** Guardian
+   participant identities, like all new identities, are digests of immutable
+   key descriptors (P104 §7.6).
 3. **Genesis pin distribution.** Which forms carry the pinned genesis digest
    to a fresh installation: invitation links, QR codes, the distribution's
    bundled pin, or all of them?
@@ -904,7 +913,7 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P105-006 | Loader continuity enforcement | todo | P105-005 | Predecessor retention, link check, C1 and C2 on upgrade, refusal of a link-less pack on a bound data-dir; continuity proofs of kind `signatures` and `operator-acceptance` (D12), `decision-bundle` with P107-009; fresh-installation chain check to a pinned genesis digest and the `continuity-unverified` status (D11) |
 | P105-007 | `federation-genesis-core` and genesis host | todo | P105-001; P105-002; P105-003 | Pure core with shared vectors; offline host with identity, signing, workspace and installation owners only; root admission shared with the loader; no network, launcher service or operator-binding publication |
 | P105-008 | Genesis wizard UI | todo | P105-007 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering and explanation of the P107 powers summary |
-| P105-009 | Backup verification | todo | P105-007 | Profile digest manifest; verification from each medium; recovery-phrase word check; guidance on passphrase separation and printed copies |
+| P105-009 | Backup verification | todo | P105-007 | Profile digest manifest; verification from each medium; recovery-phrase word check; guidance on passphrase separation and printed copies; self-revocation signed at G9 and verified from each medium (P107 D30) |
 | P105-010 | Document bundles and document index | todo | P105-005; P076 purpose revision | `federation-document-bundle.v1`, `federation-document-index.v1`, `document-index` custody purpose, verifier with anchor consistency for every anchored role and locator digest checks. Exercise a root with its technical charter alone and two communities sharing a root: neither verification nor a changed anchor creates or updates a local adoption |
 | P105-011 | Index and org-act transport | todo | P105-010; P025 | P025 entry type for signed org acts (index, P107 bundles); homepage and mirror fallback; delivery through AD, INAC and contact attachments; verification independent of the channel (D13) |
 | P105-012 | Coordinator mode | deferred | P105-008; D14 | Invitation authoring, enrollment intake, explicit roster confirmation, draft and manifest generation |

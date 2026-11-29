@@ -732,8 +732,13 @@ annul it; every verified copy is an announcement. A consumer therefore accepts
 a verified bundle from any channel, and the channel adds no authority.
 
 **`electum-decision-bundle.v1`** packages a decision for verification without
-any particular server. Every member is referenced by digest. Three forms
-exist:
+any particular server. Every member is referenced by digest, and signer keys
+are carried as full descriptors (P104 §7.6). The bundle is a family profile
+under the
+[P032 shared verification contract](032-key-delegation-passports.md#shared-verification-operations):
+bounded exact evidence, no silent lookup, and carried material never supplies
+its own expected authority, which comes from the consumer's trust anchors.
+Three forms exist:
 
 | Form | Carries | Verification | Use |
 |---|---|---|---|

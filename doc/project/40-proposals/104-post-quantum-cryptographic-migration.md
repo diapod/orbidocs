@@ -52,6 +52,8 @@ identifiers are replaced by §7:
   artifacts;
 - `node-id` derives from the node's composite key; no production release
   exists, so this is a cut-over, not a migration;
+- new node and participant identifiers are digests of immutable key
+  descriptors (§7.6); existing `did:key` identifiers keep their meaning;
 - key agreement by policy level: X25519MLKEM768 by default,
   SecP384r1MLKEM1024 preferred between controlled nodes, and required
   without fallback where a policy demands category 5. Native protocols mirror
@@ -143,10 +145,10 @@ External state:
    rule, to wait for a published composite profile, is replaced.
 4. **Symmetric layer unchanged.** Invariant: symmetric keys are at least
    256 bits; no 128-bit key is introduced.
-5. **Identity (revised 2026-11-29).** `node-id` derives from the node's
-   composite key (§7). The original rule kept `node-id` unchanged; it is
-   replaced because no production release exists yet. The participant
-   identifier form is Open Question 6.
+5. **Identity (revised 2026-11-29).** `node-id` and new participant
+   identifiers are digests of immutable key descriptors (§7.6). The original
+   rule kept `node-id` unchanged; it is replaced because no production release
+   exists yet. Existing `did:key` identifiers keep their meaning.
 
 ### 2. Migration table
 
@@ -213,9 +215,9 @@ encapsulation against `aws-lc-rs` and FIPS 203 vectors.
 
 ### 5. Identity continuity
 
-**Replaced on 2026-11-29.** `node-id` now derives from the composite key
-(§7.3); participant identifiers are Open Question 6. The original text stays
-for the record:
+**Replaced on 2026-11-29.** `node-id` and new participant identifiers are
+digests of immutable key descriptors (§7.6). The original text stays for the
+record:
 
 `node-id` and participant identifiers remain Ed25519 `did:key` (P014, P059). A
 `pq-key-binding.v1` record, signed by the identity key, binds ML-KEM keys and
@@ -267,7 +269,7 @@ only.
 #### 7.2 Composite records
 
 - A record carries `suite`, `key/id` and one value per component, for example
-  `{"suite": "mldsa87+ed448@v1", "key/id": "sha256:...", "mldsa87": "...",
+  `{"suite": "mldsa87+ed448@v1", "key/id": "<key-id>", "mldsa87": "...",
   "ed448": "..."}`.
 - Every component signs the same payload in its pure variant: ML-DSA and
   SLH-DSA per FIPS 204 and FIPS 205, not their pre-hash variants, and Ed448
@@ -276,9 +278,10 @@ only.
   stripped from one record cannot be replayed as a different suite.
 - Verification requires every component. A record missing one is refused;
   there is no fallback to a single algorithm.
-- `key/id` is the `sha256:` digest of the canonical object of the suite id and
-  every component public key, so components of different keys cannot mix.
-  Records are ordered by `key/id`.
+- `key/id` is the digest of the key's immutable descriptor (§7.6), which
+  covers the suite id, every component public key and the verification
+  profile, so components of different keys cannot mix. Records are ordered
+  by the bytes of `key/id`.
 
 **Custody suites.** Each custody rule in the root declares `custody/suite`.
 The schema fixes minima: the strong suite for `federation-root`, for every
@@ -295,17 +298,18 @@ refuses a signature below its rule's minimum.
 - **Fact.** `aws-lc-rs` builds ML-DSA keys from seeds
   (`PqdsaKeyPair::from_seed`). SLH-DSA and Ed448 need further implementations;
   the choice is Open Question 8.
-- `node-id` derives from the node's `mldsa87+ed448@v1` public keys. Every
-  consumer of `did:key:z6Mk...` node identifiers (P014, P034, Seed Directory,
-  AD, INAC, fixtures) changes in one cut-over. The encoding is Open
-  Question 7.
+- `node-id` is the `key_id` of the node's `mldsa87+ed448@v1` descriptor, in
+  an identifier format distinct from `did:key` (§7.6). Every consumer of
+  `did:key:z6Mk...` node identifiers (P014, P034, Seed Directory, AD, INAC,
+  fixtures) moves to it in one cut-over; historical artifacts keep their
+  `did:key` meaning. The textual encoding is Open Question 7.
 
 #### 7.4 Key-agreement policy
 
 | Policy level (`kem/policy`) | TLS group | Native suite | Behaviour |
 | --- | --- | --- | --- |
 | `default` | X25519MLKEM768 | `x25519-mlkem768@v1` | General traffic and varied clients |
-| `prefer-cat5` | SecP384r1MLKEM1024 offered first, X25519MLKEM768 also offered | `p384-mlkem1024@v1`, falling back to `x25519-mlkem768@v1` | Controlled nodes when both ends support the profile; key share only for the preferred group, HelloRetryRequest otherwise |
+| `prefer-cat5` | SecP384r1MLKEM1024 offered first, X25519MLKEM768 also offered | `p384-mlkem1024@v1`, falling back to `x25519-mlkem768@v1` | Controlled nodes when both ends support the profile; key share only for the preferred group, HelloRetryRequest otherwise. Migration and compatibility only: no category-5 guarantee |
 | `require-cat5` | SecP384r1MLKEM1024 only | `p384-mlkem1024@v1` only | Where policy demands a category-5 component; refusal `kem-policy-unsatisfied`, never a fallback to 768 |
 
 Rules:
@@ -342,30 +346,52 @@ implementation.
 
 #### 7.5 TLS profiles
 
-| Profile | Certificate and handshake signature | Key agreement | Cipher suites |
-| --- | --- | --- | --- |
-| Public HTTPS and public `wss://` | WebPKI ECDSA P-256; P-384 where a larger classical margin is wanted | `default` | `TLS_AES_256_GCM_SHA384`, then `TLS_CHACHA20_POLY1305_SHA256` |
-| Node-to-node carrier (P014) | Endpoint certificate as today; ML-DSA-87 once libraries allow | `default`; `prefer-cat5` between controlled nodes | As above |
-| Private mTLS between controlled nodes | ML-DSA-87 in the certificate key and in `CertificateVerify`, under a deployment-local trust path | `prefer-cat5` by default; `require-cat5` where policy demands it | As above |
+| Profile | Certificate and handshake signature | Key agreement | Cipher suites | Guarantee |
+| --- | --- | --- | --- | --- |
+| Public HTTPS and public `wss://` | WebPKI ECDSA P-256; P-384 where a larger classical margin is wanted | `default` | `TLS_AES_256_GCM_SHA384`, then `TLS_CHACHA20_POLY1305_SHA256` | Hybrid confidentiality; classical authentication |
+| Node-to-node carrier (P014) | Endpoint certificate; ML-DSA-87 once libraries allow | `default`; `prefer-cat5` between controlled nodes | As above | Identity and end-to-end protection come from the peer handshake |
+| `private-classical-auth` (interim) | ECDSA P-384, both sides, separate TLS keys | per `kem/policy` | `TLS_AES_256_GCM_SHA384` only | Post-quantum confidentiality; explicitly no post-quantum authentication |
+| `private-cat5` | ML-DSA-87 in the certificate key and in `CertificateVerify`, both sides; deployment-local trust path; separate TLS keys | SecP384r1MLKEM1024 only | `TLS_AES_256_GCM_SHA384` only | Post-quantum confidentiality and authentication |
 
 Rules:
 
 1. **TLS 1.3 only** between Orbiplex nodes. The hybrid groups exist only in
    TLS 1.3.
-2. **No 128-bit suite where Orbiplex controls the choice.**
+2. **No 0-RTT.** Orbiplex nodes never send or accept early data, on any
+   surface. **Fact.** RFC 8446 §8 states that 0-RTT data is not protected
+   against replay across connections. Content-level replay protection
+   remains a separate matter and already exists: acceptance per
+   specification digest, compare-and-swap, monotonic `pack_version` and one
+   counted ballot per unit. Refusing early data is defence in depth. P014
+   already assumes a fresh transport and handshake instead of resumption.
+3. **No 128-bit suite where Orbiplex controls the choice.**
    `TLS_AES_128_GCM_SHA256` is neither offered nor accepted between Orbiplex
    nodes or on endpoints Orbiplex terminates, following the 256-bit invariant
    (§1 rule 4). RFC 8446 §9.1 requires implementing that suite, not
    negotiating it. `TLS_CHACHA20_POLY1305_SHA256` also uses a 256-bit key and
-   suits hardware without AES acceleration, where a node may prefer it.
+   suits hardware without AES acceleration on public and carrier profiles.
    Outbound connections to external servers offer AES-128-GCM last, as a
    recorded fallback like X25519 (§7.4 rule 5).
-3. **Identity stays in the peer handshake.** Between Orbiplex nodes, TLS
+4. **A requirement is enforced; a preference guarantees nothing.** A profile
+   that requires post-quantum protection enforces it when accepting the
+   connection: offered groups, `signature_algorithms` and
+   `signature_algorithms_cert` contain only the required algorithms, with no
+   classical variant for the same identity. The session trace records whether
+   the profile was met, and any policy that depends on post-quantum
+   protection checks that record, never a preference. `prefer-cat5` and a
+   preference for ML-DSA serve migration and compatibility.
+5. **Profile pinning.** Once a peer identity has completed a handshake under a
+   profile that requires post-quantum protection, the node pins that profile
+   to the identity and refuses any later classical handshake for it.
+   Otherwise an attacker could downgrade the connection by posing as an older
+   client. Pins also come from policy, such as an operator relation or a
+   federation floor. Removing a pin is an explicit, recorded operator act.
+6. **Identity stays in the peer handshake.** Between Orbiplex nodes, TLS
    authenticates the endpoint only (P014). Node identity and end-to-end
    confidentiality come from the signed peer handshake and `session-v2`,
    which use the composite node key and a hybrid KEM. ML-DSA certificates on
    the carrier add defence in depth, not identity.
-4. **Private mTLS** serves controlled nodes' services that run no peer
+7. **Private mTLS** serves controlled nodes' services that run no peer
    handshake, such as private HTTP APIs. There TLS is the authentication, so:
    - the certificate key is a dedicated TLS key role (P038) derived under its
      own P059 purpose, never a component of the node identity key;
@@ -378,13 +404,135 @@ Rules:
    artifacts. That is acceptable because TLS signatures are verified live, so
    recorded traffic gives a future forger nothing, and key agreement stays
    hybrid. **Speculation.** Support in `rustls` and `webpki` for ML-DSA
-   certificates and the TLS 1.3 ML-DSA signature schemes is unverified;
-   until it exists, this profile is a target and controlled nodes use ECDSA
-   P-384 certificates.
-5. **Assumption.** The category-5 private profile corresponds to the NSA
-   CNSA 2.0 parameters (ML-KEM-1024, ML-DSA-87, AES-256, SHA-384) plus a
-   P-384 hybrid component. This is from memory and is to be checked against
-   the CNSA 2.0 advisory before any document cites it.
+   certificates and the TLS 1.3 ML-DSA signature schemes is unverified.
+   Until it exists, `private-cat5` is unavailable rather than degraded: a
+   service that requires it does not start. `private-classical-auth` is a
+   separate profile, labelled as giving no post-quantum authentication.
+8. **Assumption.** `private-cat5` corresponds to the NSA CNSA 2.0 parameters
+   (ML-KEM-1024, ML-DSA-87, AES-256, SHA-384) plus a P-384 hybrid component.
+   This is from memory and is to be checked against the CNSA 2.0 advisory
+   before any document cites it.
+
+#### 7.6 Key descriptors and key identifiers (2026-11-29) {#key-descriptors}
+
+An ML-DSA-87 public key has 2,592 bytes, and every suite containing ML-DSA
+inherits that size. `did:key` carries the raw public key, so such an
+identifier would run to several kilobytes. SLH-DSA-SHA2-256s is different: its
+public key has 64 bytes, and its size lies in the signatures. Identifiers
+therefore become digests of an immutable key descriptor, and the descriptor
+travels separately. This is a design sketch, not yet a format specification.
+
+```text
+digest = SHA-512(canonical_encode(["orbiplex/key-descriptor/v1",
+                                   key_descriptor]))
+key_id = encode(format_version, hash_algorithm, digest)
+```
+
+**Descriptor contents:**
+
+- the schema version;
+- the exact algorithm or composite suite id;
+- every public key of the suite, with an unambiguous encoding and component
+  order;
+- the verification profile id, which fixes, for example, that every component
+  of a composite signature is required.
+
+For `mldsa87+ed448@v1` the digest binds both keys and their interpretation.
+Hashing only the classical part would leave the post-quantum part outside the
+binding.
+
+**Rules:**
+
+1. **Immutable.** The descriptor holds no endpoint, name, role or membership,
+   for example in a Guardian circle. Those live in separate signed documents,
+   so a change of network address never changes `key_id`.
+2. **Canonical encoding is protocol.** It fixes the exact bytes independently
+   of any implementation: either the existing canonical JSON profile (JCS,
+   RFC 8785, as in `node:canonical-json`) or a restricted deterministic CBOR
+   profile (Open Question 9). Saying only "hash the JSON" or "use CBOR" does
+   not suffice.
+3. **SHA-512 in full** for this high-assurance profile. Sixty-four bytes cost
+   little, and the margin covers collision resistance too. **Inference.**
+   SHA-256 stays a useful fingerprint: finding a key for a fixed digest and
+   finding any collision are different requirements, which NIST treats
+   separately.
+4. **Self-describing, not self-authorizing.** `key_id` uses a multihash-style
+   encoding with the hash function and digest length. The application profile
+   lists the admitted functions; naming a function in an identifier is not
+   permission to use it.
+5. **`did:key` is not reused.** Its specification encodes the key type and the
+   public-key bytes, so the DID document follows from the DID alone. A digest
+   inside `did:key` would change that contract. New identifiers use a
+   separate `key_id` format, or a DID method that defines digest-based
+   identifiers explicitly.
+6. **Existing identifiers keep their meaning,** including in historical
+   artifacts, as P059 key decision 1 already requires for
+   `mnemonic -> participant:did:key`. The step from an old `did:key` to the
+   descriptor digest of the same key is a deterministic check. A step to new
+   post-quantum keys needs an authorized migration or continuity proof.
+7. **Key agreement is separate.** ML-KEM and other key-agreement keys are
+   authorized in separate signed records and rotate without changing the
+   identity anchor, as DID Core separates verification relationships.
+8. **Nym privacy.** A key digest is still a stable, correlatable identifier.
+   Nyms and routing identities keep separate descriptors and distribution
+   scopes; no public catalogue may become a map from a participant to its
+   pseudonyms.
+9. **Self-contained artifacts carry full verification material:** root packs
+   (each authorized custody key's descriptor), decision bundles, accession and
+   enrollment records, and portable, archival or high-stakes artifacts. Their
+   later verification must not depend on a catalogue being available. This
+   follows the
+   [P032 shared verification contract](032-key-delegation-passports.md#shared-verification-operations):
+   bounded exact evidence, no silent lookup, and carried material never
+   supplies its own expected authority.
+
+**Layers.** The current split between an atomic, self-verifiable key anchor
+and a later identity-continuity layer stays:
+
+| Element | Identifies | On key rotation |
+| --- | --- | --- |
+| `key_id = H(key_descriptor)` | One key or composite suite | A new `key_id` |
+| Optional persistent subject identifier | An identity under a declared update policy | May stay the same |
+| State identifier | One version of a subject's keys and permissions | A new state |
+
+Only the first row is in scope now. A persistent participant identifier could
+later be the digest of an initial document, with later keys authorized by a
+signed history. That needs rules for recovery, forked histories and
+freshness; the digest of a new key alone establishes no continuity with the
+old one.
+
+**First contact.**
+
+1. The verifier knows the expected `key_id`, or takes it from a document it
+   already trusts.
+2. It obtains the descriptor from the peer, the Seed Directory, a cache or the
+   artifact.
+3. It checks the format and recomputes the digest.
+4. Where the operation needs a permission, it checks a signed statement of
+   that permission.
+5. A live peer proves possession through the protocol's proof bound to a
+   fresh challenge or to the connection transcript.
+
+Sending a public key proves no possession of its secret. When an untrusted
+catalogue supplies an identifier, a matching key and a claim such as "this is
+Guardian X", a matching digest proves only that the data is consistent. The
+binding to Guardian X must come from an accepted root pack, a delegation or
+another explicitly adopted source of trust.
+
+**Distribution.** The Seed Directory suits descriptors well: it builds
+discovery projections from signed facts, and clients verify for themselves.
+Two kinds of data stay apart:
+
+- immutable `key_id → descriptor` entries, which can be cached and replicated
+  and are checked by the digest;
+- mutable validity and permission statements, which need signatures,
+  versions and a freshness policy.
+
+A malicious catalogue can refuse to answer, hide a newer state or return an
+older, still validly signed document. The digest defeats substitution under a
+known identifier; freshness needs its own rule. First contact means a given
+verifier's first contact with a given key: a new client, or one that lost its
+cache, must be able to obtain the descriptor again.
 
 ## Invariants
 
@@ -398,6 +546,12 @@ Rules:
 - No negotiated key agreement falls below its policy level; `require-cat5`
   never falls back.
 - A signature below its custody rule's suite minimum is refused.
+- Orbiplex nodes never send or accept TLS early data.
+- A connection under a post-quantum-required profile, or to an identity
+  pinned to one, never completes with a classical variant.
+- A `key_id` covers every component key and the verification profile; a
+  digest never replaces the key inside `did:key`, and existing `did:key`
+  identifiers keep their meaning.
 
 ## Trade-offs
 
@@ -422,6 +576,18 @@ Rules:
   P-384 implementations, and one identifier cut-over before any production
   release. The signature part of decision (C) is replaced; its
   confidentiality part stands.
+- **Identifiers (`2026-11-29`).** Options: `did:key` with a composite
+  multicodec; Ed25519 `did:key` plus a binding record; digests of immutable
+  key descriptors. Decision (project owner): descriptor digests with SHA-512
+  (§7.6); `did:key` keeps its meaning and is not reused for digests.
+  Consequences: identifiers stay short and self-verifiable against a
+  supplied descriptor; descriptors must travel by first contact, Seed
+  Directory, cache or inside self-contained artifacts; freshness of mutable
+  statements needs its own policy.
+- **TLS profiles (`2026-11-29`).** Decision (project owner): no 0-RTT on any
+  surface; post-quantum requirements enforced at acceptance and pinned per
+  peer identity; `private-cat5` as the high-margin private profile;
+  `private-classical-auth` as a separately labelled interim profile.
 - **ML-KEM backend (`2026-11-28`).** Options: `aws-lc-rs` alone (no safe
   seed-based generation; unsafe FFI is forbidden), two backends (`aws-lc-rs`
   for random keys, RustCrypto for derived ones), or RustCrypto `ml-kem` alone.
@@ -458,6 +624,11 @@ formats.
 | Provider initialization order selects `ring` | Provider installed at process start; production graph checked for `ring` as a TLS provider |
 | One component of a composite signature stripped or swapped | Every component required; suite and domain bound in the context string; `key/id` covers all public keys |
 | Key agreement negotiated below its policy level | Post-handshake check against the peer's class; `require-cat5` offers no other group; typed refusal |
+| Attacker poses as an older client to downgrade a pinned peer | Profile pinned per identity; classical handshake refused |
+| Replayed TLS early data repeats an operation | Early data refused; content-level replay protection independent of TLS |
+| Catalogue substitutes a key under a known identifier | Digest of the descriptor recomputed on receipt |
+| Catalogue withholds or serves stale signed status | Freshness policy for mutable statements; several sources; status age shown |
+| Catalogue claims a role for a valid key | Role bindings accepted only from a root pack, delegation or other adopted trust source |
 
 ## Open Questions
 
@@ -473,16 +644,17 @@ formats.
    XChaCha20-Poly1305 is orthogonal and recorded in S023 if chosen.
 5. **Composite signature profile — resolved on `2026-11-29`.** Replaced by
    the suites of §7.
-6. **Participant identifiers.** Should participant identifiers follow
-   `node-id` and derive from the composite key? **Inference.** The argument
-   for `node-id` (no production release yet) applies equally; keeping
-   Ed25519 identifiers would leave a classical anchor under composite
-   signatures.
-7. **Identifier encoding.** Which multicodec or other encoding names a
-   composite public key in `node-id` and `key/id`? The multicodec registry
-   state is to be checked.
+6. **Participant identifiers — resolved on `2026-11-29`.** Participant and
+   node identifiers are digests of immutable key descriptors (§7.6).
+7. **Identifier encoding.** Which textual form carries `key_id` (multibase
+   alphabet, prefix, version byte), and should a DID method that defines
+   digest-based identifiers be adopted or specified?
 8. **SLH-DSA, Ed448 and P-384 implementations.** Which libraries, pinned and
    reviewed like RustCrypto `ml-kem`, serve the new components?
+9. **Descriptor encoding.** The existing JCS profile, or a restricted
+   deterministic CBOR profile? **Inference.** JCS already has an
+   implementation and golden vectors in `node:canonical-json`, provided the
+   profile fixes the binary-to-text encoding of keys.
 
 ## Next Actions
 
@@ -523,9 +695,10 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P104-009 | ~~Composite signature profile~~ | superseded | P104-001 | Replaced on 2026-11-29 by P104-012: no external gate; suites as in §7 instead of ML-DSA-65 + Ed25519 with an SLH-DSA co-signature |
 | P104-010 | Contact PSI exposure bound | todo | — | Transcript retention bounded and documented; exposure recorded in S025; PQ PSI remains a research item. S025 owner |
 | P104-012 | Composite signature suites | todo | P104-001 | `mldsa87+slhdsa-sha2-256s@v1` and `mldsa87+ed448@v1`; composite record format, context-string binding, `key/id`, mandatory verification of all components; custody-suite minima; seed derivation of every component; libraries chosen (OQ8); known-answer, negative and cross-implementation vectors shared with the Python ceremony tool. Signer and identity owners |
-| P104-013 | Identifier cut-over | todo | P104-012 | `node-id` from the composite key with the encoding chosen in OQ7; participant identifiers per OQ6; every consumer, fixture and schema updated in one change before the first production release. P014, P034 and identity owners |
+| P104-016 | Key descriptor contract | todo | P104-012 | Descriptor schema with suite id, component keys, component order and verification profile; canonical encoding per OQ9; SHA-512 multihash-style `key_id` with the textual form per OQ7; admitted hash functions in the application profile; golden vectors; deterministic check from an old `did:key` to the descriptor digest of the same key. Identity owner |
+| P104-013 | Identifier cut-over | todo | P104-016 | `node-id` and new participant identifiers as descriptor digests; descriptors carried in root packs, decision bundles, accession and enrollment; separate descriptors and distribution scopes for nyms and routing identities; P025 entries for immutable descriptors kept apart from signed mutable status; every consumer, fixture and schema updated in one change before the first production release; historical `did:key` meaning preserved. P014, P034, P025 and identity owners |
 | P104-014 | Key-agreement policy levels | todo | P104-002; P104-003 | `kem/policy` levels `default`, `prefer-cat5`, `require-cat5`; SecP384r1MLKEM1024 in TLS; native `p384-mlkem1024@v1`; controlled-node declaration; post-handshake check for per-peer requirements; refusal `kem-policy-unsatisfied`; negotiated group in traces. `network` and Node crypto owners |
-| P104-015 | TLS profiles | todo | P104-002 | TLS 1.3 only between nodes; `TLS_AES_256_GCM_SHA384` first, `TLS_CHACHA20_POLY1305_SHA256` second, AES-128-GCM refused where Orbiplex controls the choice and offered last outbound to external servers; WebPKI ECDSA on public endpoints; dedicated TLS key role and deployment-local trust path for private mTLS; ML-DSA-87 certificates once library support is verified. `network` owner |
+| P104-015 | TLS profiles | todo | P104-002 | TLS 1.3 only between nodes; 0-RTT neither sent nor accepted anywhere; `TLS_AES_256_GCM_SHA384` first, `TLS_CHACHA20_POLY1305_SHA256` second on public and carrier profiles, AES-128-GCM refused where Orbiplex controls the choice and offered last outbound to external servers; WebPKI ECDSA on public endpoints; post-quantum requirements enforced at acceptance, recorded in the trace and pinned per peer identity; `private-classical-auth` and `private-cat5` with dedicated TLS keys and a deployment-local trust path; `private-cat5` refuses to start until ML-DSA-87 support is verified. `network` owner |
 | P104-011 | Convergence review and closeout | todo | P104-002, P104-005, P104-006, P104-007 | Inventory shows every `now`-wave row on hybrid suites; legacy windows dated and visible; residual v1 exposure stated. Node crypto owner |
 
 P104-001 through P104-006 form the first slice. P104-009 cannot start before
