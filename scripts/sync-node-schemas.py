@@ -217,6 +217,7 @@ SCHEMA_WHITELIST = (
     "whisper-source-certificate.v2.schema.json",
     "whisper-source-profile.v2.schema.json",
     "key-descriptor.v1.schema.json",
+    "federation-guardian-enrollment.v1.schema.json",
     "witness-key-delegation.v1.schema.json",
     "witness-signing-request.local.v1.schema.json",
     "witness-signing-request.local.v2.schema.json",
@@ -2394,6 +2395,7 @@ SEMANTIC_INVALID_EXAMPLE_WHITELIST = (
 
 GOLDEN_WHITELIST = (
     "genesis-ascii-jcs.v1.json",
+    "p104-genesis-signatures.v1.json",
     "nym-certificate-signing.v1.golden.json",
     "nym-succession.v2.golden.json",
     "artifact-acquisition-identity-v1.golden.json",
