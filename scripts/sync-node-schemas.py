@@ -128,6 +128,7 @@ SCHEMA_WHITELIST = (
     "nym-issuer-consent.local.v2.schema.json",
     "nym-source-status-acquire-request.local.v1.schema.json",
     "nym-source-status-acquire.local.v2.schema.json",
+    "nym-source-status-acquire.local.v3.schema.json",
     "public-gossip-promotion.local.v2.schema.json",
     "public-gossip.v2.schema.json",
     "sensorium-web-document-snapshot.v2.schema.json",
