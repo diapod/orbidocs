@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-case-adc-request:v2",
+  "title": "whisper-case-adc-request.v2",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "case/anchor",
+    "request/id",
+    "condition/original",
+    "command",
+    "signer",
+    "issued-at",
+    "not-after",
+    "signature",
+    "publication"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-case-adc-request.v2"
+    },
+    "case/anchor": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+    },
+    "request/id": {
+      "type": "string",
+      "format": "uuid",
+      "maxLength": 36
+    },
+    "condition/original": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "body"
+      ],
+      "properties": {
+        "operation": {
+          "const": "release-commit"
+        },
+        "body": {
+          "$ref": "#/$defs/intent"
+        }
+      }
+    },
+    "signer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180
+    },
+    "issued-at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 30
+    },
+    "not-after": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 30
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$"
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "execution"
+      ],
+      "properties": {
+        "intent": {
+          "$ref": "whisper-release-intent.v2.schema.json"
+        },
+        "execution": {
+          "$ref": "whisper-release-execution.v1.schema.json"
+        }
+      },
+      "description": "Exact private executor-signed publication inputs. Required only for release-commit; the execution opening is never part of the Room release."
+    }
+  },
+  "$defs": {
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original",
+        "payload",
+        "proof",
+        "envelope/plan",
+        "trigger",
+        "audience",
+        "executor",
+        "route",
+        "submission",
+        "handover/by"
+      ],
+      "properties": {
+        "original": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "payload": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "proof": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+          "description": "Digest of the exact public whisper-release-intent.v2 carried by publication."
+        },
+        "envelope/plan": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "trigger": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "executor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "route": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "handover/by": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "submission": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "component",
+            "idempotency/key"
+          ],
+          "properties": {
+            "component": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "idempotency/key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            }
+          }
+        }
+      }
+    }
+  },
+  "description": "Private release commit for the exact public v2 release intent with its protected execution descriptor."
+}
