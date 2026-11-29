@@ -269,7 +269,12 @@ are the FIPS 203 seeds `d || z` and the final 32 supply the X25519 private
 input. The signer may cache expanded components locally. An authorized
 transfer of the X-Wing private key uses its 32-byte packed form. The
 `participant/dh` binding authorizes the complete public agreement key for
-that purpose. [P104 §7.7](104-post-quantum-cryptographic-migration.md#key-agreement-binding)
+controlled direct exchange under P059-015. The corresponding `nym/dh`
+and `routing-subject/dh` bindings travel directly within each subject's
+own scope, signed by that subject's identity. Keep all three out of
+standing discovery and publicly projected metadata. The existing
+`routing-subject-binding.v1` in §4 has its own delivery contract.
+[P104 §7.7](104-post-quantum-cryptographic-migration.md#key-agreement-binding)
 
 P104-008 checks that restoring the phrase reproduces the same public key,
 descriptor and CID and opens ciphertext produced before recovery. The v1

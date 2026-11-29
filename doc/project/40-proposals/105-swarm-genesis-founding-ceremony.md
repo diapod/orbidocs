@@ -251,12 +251,28 @@ An air-gapped host is recommended, as in the tool README.
 
 ### 3. Ceremony artifacts {#artifacts}
 
-Ceremony artifacts retain the existing ASCII schema restrictions. The root,
-pack and their digests use the ceremony's existing canonical JSON (sorted
-keys, no insignificant whitespace or floating-point numbers). The new
-enrollment proof and key descriptor use the named JCS profile in P104.
-Field names follow the
-hyphen-case rule of the revised root (D20). Every signature or proof names its
+**Canonical bytes in the revised ceremony.** Use
+`orbiplex-canonical-json-jcs-v1` (`JcsV1`, P104 §4) on the P105 ASCII
+input domain. Member names and string values must be ASCII. Admit JSON
+objects, arrays, strings, booleans, null and integers. For D9, limit integer
+fields to the interoperable range `−(2^53−1)..2^53−1` or a narrower range
+from the field schema. D9 adds this upper bound to the revised pack version.
+The deployed `pack_version` has a schema minimum of zero and a Rust `u64`
+reader. Refuse floating-point tokens and reject duplicate names before a
+map can discard them. Apply these checks at raw input.
+The family projection determines which members enter
+JCS. The key descriptor and its CID follow the separate P104 §7.6 projection.
+
+The daemon's `capability::canonical_json_string` delegates to `JcsV1`.
+The existing Python ceremony function sorts keys, writes compact JSON and
+rejects non-ASCII strings and floats. Its `ensure_ascii=True` escapes
+ASCII DEL (U+007F) as six bytes where JCS emits the literal byte `7f`.
+After rejecting non-ASCII input, the revised Python writer can use
+`ensure_ascii=False` to preserve that byte. P105-003 checks the result in
+both readers. Keep historical fixtures with their recorded bytes and digest
+pins (§6). [JCS primitive serialization](https://www.rfc-editor.org/rfc/rfc8785#section-3.2.2).
+
+Field names follow the hyphen-case rule of the revised root (D20). Every signature or proof names its
 `suite` (P104), so a later suite needs no new shape. Guardian signatures use
 `mldsa87+slhdsa-sha2-256s@v1`: both components are mandatory, and a record
 missing either is refused (D17).
@@ -324,7 +340,7 @@ suite. The wizard parses the descriptor strictly, rebuilds the canonical
 block, checks that its CID equals
 `key/id`, and renders the suite and keys for review. `proof` is an embedded
 proof under the composite byte contract of P104 §7.2: both components of the
-Guardian key sign the JCS bytes of the record without `proof`, with domain
+Guardian key sign the §3 ASCII-profile JCS bytes of the record without `proof`, with domain
 `federation-guardian-enrollment.v1` and the Guardian descriptor CID in
 the P104 context. `proof.key/id` must equal the record's `key/id`.
 A valid proof shows control of the key in that enrollment. A different
@@ -534,10 +550,10 @@ record of the same class and key, even when its signature bytes differ.
 The same key may occur once in each class when it has both duties.
 `issued-at` dates the pack. Receipt times belong in the transcript.
 
-**Bytes.** The assembled pack is exactly
-`canonical-json(pack)`, with `signatures[]` in the order above and no
-trailing newline. The same canonicalization already produces the signed
-payload.
+**Bytes.** The assembled pack is exactly the §3 ASCII-profile JCS
+serialization of the whole pack, with `signatures[]` in the order above
+and no trailing newline. Apply the same serializer to the unsigned
+projection in §7 to obtain the signed payload.
 
 Holders exchange their detached records. Every assembler using the same
 records writes identical bytes, including when the signature algorithm
@@ -617,9 +633,11 @@ roster, `custody/suite` and mode. In `any-authorized` mode one eligible
 key suffices. In `threshold` mode the
 declared threshold must be reachable by distinct eligible keys. The pack
 signature covers the complete rule, and roster changes follow §7. A new
-Agora custodian co-signs under C1. Only keys authorized for
-`federation-root` count toward its threshold. An org without the Agora
-rule has no root-granted Agora authority.
+Agora custodian supplies C1 consent. Only bare root authorizations count
+toward the pack quorums, under the predecessor's `federation-root` rule for
+signature-based C2 and the candidate's rule for C3. Agora decisions count
+distinct eligible signers under the separate `agora-authority` rule.
+An org without the Agora rule has no root-granted Agora authority.
 
 Validate rule membership by purpose. Exactly one `federation-root` rule
 remains mandatory. Issuance and revocation occur together. Agora can occur
@@ -645,7 +663,7 @@ Let `P(n)` be a pack and `P(n-1)` its predecessor.
 
 P105-005 defines two kinds of evidence inside the existing top-level
 `signatures` array. Both use the P104-020 composite verifier. For both,
-`M` is the exact ceremony-canonical JSON bytes of the candidate pack
+`M` is the §3 ASCII-profile JCS serialization of the candidate pack
 after **removing the entire top-level `signatures` member**. Keep every
 other member, including `previous-pack-digest` when present. Both
 components sign `M` directly. The payload digest displayed to a human is
@@ -852,7 +870,7 @@ contracts:
 }
 ```
 
-- **Signing.** Both components sign the ceremony's canonical JSON bytes of
+- **Signing.** Both components sign the §3 ASCII-profile JCS bytes of
   the index without `signatures`. The domain `federation-document-index.v1`
   is supplied once in the P104 §7.2 context. P105-005 adds the optional
   `document-index` rule to the org policy. It carries its own roster, suite
@@ -1147,9 +1165,9 @@ applicable circle limits and measured headroom.
 |---|---|---|---|---|
 | P105-001 | Freeze genesis ceremony artifacts | todo | P076-040 | Schemas for `federation-genesis-invitation.v1`, `federation-guardian-enrollment.v1`, manifest additions (`genesis-ceremony-id`, `invitation-digest`, filled `custodians[]`) and the transcript; composite enrollment proof; enrollment signing domain; drop-dispatch table as data; golden vectors |
 | P105-002 | Profile slug and workspace contract | todo | — | Slug derivation with vectors (whitespace, refused characters, length, reserved names, non-injective cases); marker-based resume; refusal of nested and foreign directories; workspace layout |
-| P105-003 | Canonical assembled-pack bytes in the tool | todo | — | `assemble` writes identical bytes from permuted detached inputs under the §6 order (P104 R2). Include a pair of valid CIDs whose ASCII and binary orders differ, and one CID in both classes. `verify` reports the payload and pack digests. Preserve historical packs and the digest-pinned fixture. |
+| P105-003 | Canonical assembled-pack bytes in the tool | todo | — | `assemble` writes identical bytes from permuted detached inputs under the §6 order (P104 R2). Include a pair of valid CIDs whose ASCII and binary orders differ, and one CID in both classes. `verify` reports the payload and pack digests. Compare exact unsigned bytes, signed-pack bytes and both digests in the Python CLI and Rust loader on one shared fixture. Cover reordered members, escaped ASCII and U+007F in an admitted string. Exercise duplicate names, non-ASCII keys or values, floats and out-of-range integers at raw input in both readers. Preserve historical packs and the digest-pinned fixture. |
 | P105-004 | Continuity rule in tooling | todo | P105-003; P105-005 | Sign and export C1 for the displayed assignments. Run the [C1 and quorum fixtures](#custody-consent-acceptance) through strict assembly and verification in genesis and predecessor modes. Enforce C4 in `root-draft-from-roster` for org roots. Exercise planned rotation, emergency removal and unreachable thresholds. |
-| P105-005 | Common root fields, C1 consent, `document-index` and `agora-authority` in revised v1 | todo | P076-BRAND-001; P104-020 (signed fixture) | Deliver `genesis-ceremony-id`, typed `documents`, `previous-pack-digest`, slug-form `federation-id`, the [org rule collection](#custody-purpose-revision) and the [two evidence shapes and fixtures](#custody-consent-acceptance) under D9/D20. Synchronize schema and mirror, then hand the vectors to P105-004 and P105-006. Exercise the index fixtures, a root-only org, root plus Agora and root plus Agora plus the Messaging pair. Exercise both [Agora modes](#agora-custody-rule). Refuse a duplicate or unknown purpose, an unpaired Messaging rule, an empty namespace scope, a nonpositive TTL or an unreachable threshold. Changing only a namespace or TTL invalidates the original pack signatures. Supply the signed fixtures to P105-010, P106-002, P107-001, P104-024 and P076-042. |
+| P105-005 | Common root fields, C1 consent, `document-index` and `agora-authority` in revised v1 | todo | P076-BRAND-001; P104-020 (signed fixture) | Deliver `genesis-ceremony-id`, typed `documents`, `previous-pack-digest`, slug-form `federation-id`, the [org rule collection](#custody-purpose-revision) and the [two evidence shapes and fixtures](#custody-consent-acceptance) under D9/D20. Encode the §3 D9 integer bounds in the revised schema and its mirror. On standalone pack parsing in the CLI and the loader, accept pack version `9007199254740991` and refuse `9007199254740992`. Hand the vectors to P105-004 and P105-006. Exercise the index fixtures, a root-only org, root plus Agora and root plus Agora plus the Messaging pair. Exercise both [Agora modes](#agora-custody-rule). Refuse a duplicate or unknown purpose, an unpaired Messaging rule, an empty namespace scope, a nonpositive TTL or an unreachable threshold. Changing only a namespace or TTL invalidates the original pack signatures. Supply the signed fixtures to P105-010, P106-002, P107-001, P104-024 and P076-042. |
 | P105-006 | Loader continuity enforcement | todo | P105-005 | Retain the authenticated predecessor, verify the link and run the [C1/C2/C3 fixtures](#custody-consent-acceptance) through startup and restore under their existing pin and version checks. Refuse a link-less pack on a bound data-dir. Exercise D12 signature and operator proofs, and `decision-bundle` with P107-009. On fresh installation check the chain to pinned genesis, or report D11 unverified continuity and re-evaluate the assignment difference when the chain arrives. |
 | P105-007 | `federation-genesis-core` and genesis host | todo | P105-001; P105-002; P105-003 | Pure core with shared vectors; offline host with identity, signing, workspace and installation owners only; root admission shared with the loader; no network, launcher service or operator-binding publication |
 | P105-008 | Genesis wizard UI | todo | P105-007; P105-014 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering and explanation of the P107 powers summary |

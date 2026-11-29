@@ -14,7 +14,8 @@ X-Wing (draft-11) for `x25519-mlkem768@v1`. P104-003 owns full KEM interoperabil
 P104-008 owns role recovery before suite freeze. [P104 §3.1](104-post-quantum-cryptographic-migration.md#31-kem-contract)
 The owner also selected CFRG `MLKEM1024-P384` for native
 `p384-mlkem1024@v1`. P104-016 freezes the agreement descriptor encoding
-in §4.3. P104-014 uses that encoding to qualify the native KEM.
+in §4.3 using V4’s published public key. P104-025 regenerates the same
+bytes from the packed seed and qualifies the native KEM.
 [P104, MLKEM1024-P384](104-post-quantum-cryptographic-migration.md#mlkem1024-p384)
 
 Based on:
@@ -378,7 +379,11 @@ Validate in this order before any use of the key:
    `0x04 ‖ x ‖ y`, with each coordinate a 48-byte big-endian field
    element. Reject the point at infinity, out-of-field coordinates and
    points off the curve;
-5. signature verification uses that same validated representation.
+5. for the Ed448 signing component apply the P104 §7.6 subgroup rule to
+   the decoded point `A`. Require `A ≠ O` and `[L]A = O`, where `O` is
+   the identity and `L` is the Ed448 prime subgroup order. Reject identity,
+   other small-order points and mixed-order points;
+6. signature verification uses that same validated representation.
 
 A valid encoding proves no possession of the private key.
 
@@ -881,7 +886,7 @@ and decapsulation against the full-suite vectors. [X-Wing draft-11, Appendix C](
 V4 gives P104-016 the exact native public-key bytes and CID to reproduce.
 Its `p384-key-agreement-descriptor.kem-vector` uses consecutive octets
 of encapsulation randomness, with `00…1f` for ML-KEM and
-`20…4f` for the ephemeral P-384 scalar. P104-014 checks the complete
+`20…4f` for the ephemeral P-384 scalar. P104-025 checks the complete
 ciphertext and shared secret against this vector and the CFRG suite vectors
 before freezing the KEM. [CFRG Appendix B.3](https://www.ietf.org/archive/id/draft-irtf-cfrg-concrete-hybrid-kems-04.html#appendix-B.3)
 
@@ -906,7 +911,7 @@ Selected values:
 | X25519 public key (V3) | `aws-lc-rs` 1.18.1 | Equal |
 | Ed448 public key (V1) | A separate implementation of RFC 8032 §5.2.5 in Python | Equal |
 | Blocks, digests, CIDs and DIDs (V1–V3) | Rust (`sha2`, `base64`) and Python | Equal |
-| Native public key, ciphertext, shared secret and descriptor CID (V4) | A second diagnostic used Python `ecdsa` for P-384 and shared the generator's OpenSSL ML-KEM backend | Equal. Two independent full KEM implementations remain a P104-014 criterion. |
+| Native public key, ciphertext, shared secret and descriptor CID (V4) | A second diagnostic used Python `ecdsa` for P-384 and shared the generator's OpenSSL ML-KEM backend | Equal. The P104-025 RustCrypto and Noble prototype also matched V4. Node native qualification remains open. |
 | Identifier refusals | A reference parser and the ABNF of section 3.2 | All refused; positives accepted |
 | S1 signature | OpenSSL only | Valid; a changed CID byte fails both components |
 | SLH-DSA (V2) and ML-KEM-768 (V3) public keys | OpenSSL only | Not yet cross-checked |
@@ -1024,4 +1029,4 @@ Draft entry for `methods/obx.json` in
 | --- | --- | --- | --- | --- |
 | P108-001 | JSON-LD context validation | done (2026-11-29) | — | Expand and compact the V1 and V2 documents with two independent JSON-LD 1.1 processors, using the embedded context and no network access. `keyDescriptor` expands to a JSON literal equal to the descriptor. Protected terms raise no error with the DID v1.1 context. **Evidence:** jsonld.js 9.0.0 (35/35 checks) and Ruby `json-ld` 3.3.2 (40/40), with identical N-Quads, run against DID context `v1.1rc1`; findings and scripts in section 6.4. Rerun if the final DID v1.1 context differs. Identity owner |
 | P108-002 | Namespace and context publication | todo | Open Question 1 | Serve `did-obx-v1.jsonld` at the chosen URL as `application/ld+json`. The served bytes match the SHA-256 in section 6.4, and each error type of section 5.6 has a stable anchor. Documentation owner |
-| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors with the descriptor contract. Reproduce the public bytes, descriptor CIDs and `NOT_A_SIGNING_KEY` results for V3 (1,216 bytes) and V4 (1,665 bytes in ML-KEM-first order). P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. It supplies the V4 encoding to P104-014 for native P-384 KEM qualification. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |
+| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors with the descriptor contract. Reproduce the public bytes, descriptor CIDs and `NOT_A_SIGNING_KEY` results for V3 (1,216 bytes) and V4 (1,665 bytes in ML-KEM-first order). P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. For V4 it takes the published `public-key-hex` as input. P104-025 regenerates that key from its seed and matches the frozen descriptor CID for native P-384 qualification. Share the §4.5 vectors with P104-016 and run them on matching-CID candidates with Rust and Python. Refuse the Ed448 identity, small-order and mixed-order keys at signing-descriptor validation. At agreement-key validation refuse compressed P-384 points, infinity, coordinates outside the field and off-curve points. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |
