@@ -134,9 +134,10 @@ authorized holder. The exact documents are
 and
 [`whisper-join-proposals-reply.v1`](../../../schemas/whisper-join-proposals-reply.v1.schema.json).
 Each document is limited to 4096 canonical bytes and has its own signature
-domain. A response binds up to eight distinct public targets in record ID
-order. A proposal in a given reply stops authorizing a new preview by the
-earlier of its own deadline and the request deadline.
+domain. A response binds its content deadline and up to eight distinct
+public targets in record ID order. Its deadline cannot exceed the
+authenticated transport or request deadline. A proposal can shorten the
+window for exact replay and for starting a new preview.
 The two proposal families use
 [`whisper-private-exchange-header.v3`](../../../schemas/whisper-private-exchange-header.v3.schema.json).
 The request authenticates its scoped response key in this header. The

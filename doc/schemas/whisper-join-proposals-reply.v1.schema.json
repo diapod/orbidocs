@@ -16,6 +16,7 @@
     "holder/key",
     "request/digest",
     "observed/at",
+    "not-after",
     "state",
     "retry",
     "signature"
@@ -34,6 +35,11 @@
       "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
     },
     "observed/at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 32
+    },
+    "not-after": {
       "type": "string",
       "format": "date-time",
       "maxLength": 32
