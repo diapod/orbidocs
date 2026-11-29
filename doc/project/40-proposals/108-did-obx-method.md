@@ -316,8 +316,10 @@ In Orbiplex this serialization is the named profile
 | --- | --- | --- | ---: | ---: | --- |
 | `mldsa87+ed448@v1` | Signing | ML-DSA-87 key, then Ed448 key | 2,649 | 3,532 | Yes |
 | `mldsa87+slhdsa-sha2-256s@v1` | Signing | ML-DSA-87 key, then SLH-DSA-SHA2-256s `PK.seed ‖ PK.root` | 2,656 | 3,542 | Yes |
-| `x25519-mlkem768@v1` | Key agreement | X-Wing (ML-KEM-768 encapsulation key, then X25519 public key) | 1,216 | 1,622 | No |
-| `p384-mlkem1024@v1` | Key agreement | MLKEM1024-P384 (ML-KEM-1024 encapsulation key, then uncompressed P-384 point) | 1,665 | 2,220 | No |
+| `x25519-mlkem768@v1` | Envelope KEM | X-Wing (ML-KEM-768 encapsulation key, then X25519 public key) | 1,216 | 1,622 | No |
+| `p384-mlkem1024@v1` | Envelope KEM | MLKEM1024-P384 (ML-KEM-1024 encapsulation key, then uncompressed P-384 point) | 1,665 | 2,220 | No |
+| `session-x25519+mlkem768@v1` | P014 static session keys | ML-KEM-768 encapsulation key, then static X25519 public key | 1,216 | 1,622 | No |
+| `session-p384+mlkem1024@v1` | P014 static session keys | ML-KEM-1024 encapsulation key, then static uncompressed P-384 point | 1,665 | 2,220 | No |
 
 Each entry fixes the components, their order and lengths, their validation and
 their permitted use. Section 7 defines the mechanism for signing suites.
@@ -333,6 +335,11 @@ lengths make unambiguous.
   `id-MLDSA87-Ed448-SHAKE256`.
 - **Key-agreement suites** are listed because they share the descriptor and
   identifier format. Section 5.2 refuses them as DID subjects.
+- **Session keys.** P014 provisions its static components independently of
+  the envelope KEMs. Its reader requires the expected session suite and a
+  binding with purpose `session`. Envelope readers require their own suite
+  and purpose. The hashed suite string distinguishes their CIDs even for
+  a test pair carrying identical public bytes.
 - **Native P-384 order.** `public-key` encodes the 1,568-byte ML-KEM key
   followed by the 97-byte SEC 1 point. The suite fixes this single parse.
   The P-384-first order belongs to the TLS group `SecP384r1MLKEM1024`.
@@ -375,7 +382,13 @@ Validate in this order before any use of the key:
    decoder follows RFC 8032 §5.2.3: it refuses non-canonical coordinates and
    encodings that recover no point, and the low seven bits of the last byte
    MUST be zero. For ML-KEM it applies the encapsulation-key check of
-   FIPS 203 §7.2. For P-384 require the uncompressed SEC 1 encoding
+   FIPS 203 §7.2. For both X25519 descriptors, interpret the final 32 octets
+   as an unsigned little-endian u-coordinate. Bit 255 (the high bit of
+   the last octet) MUST be clear and `u < 2^255 − 19`. Check these
+   conditions on the received octets. An agreement-key reader MUST reject
+   an alias even if the block matches its supplied CID. It MUST NOT mask,
+   reduce or re-encode the coordinate to accept the descriptor under
+   either CID. For both P-384 descriptors require the uncompressed SEC 1 encoding
    `0x04 ‖ x ‖ y`, with each coordinate a 48-byte big-endian field
    element. Reject the point at infinity, out-of-field coordinates and
    points off the curve;
@@ -387,8 +400,10 @@ Validate in this order before any use of the key:
 
 A valid encoding proves no possession of the private key.
 
-For X-Wing, the P104 KEM reports `kem-malformed` if X25519 returns an
-all-zero shared secret during encapsulation or decapsulation. DID resolution
+At the raw X-Wing KEM boundary, P104 §3.1 applies RFC 7748 input decoding
+to both `pk_X` and `ct_X`. The combiner binds the original share bytes.
+The KEM reports `kem-malformed` if X25519 returns an all-zero shared
+secret during encapsulation or decapsulation. DID resolution
 stops at the suite-use check for an agreement key and returns
 `INVALID_DID` / `NOT_A_SIGNING_KEY` (section 5.2).
 
@@ -407,9 +422,13 @@ which one it uses:
 
 Key validation (section 4.5) follows the CID match in both cases.
 
-Resolvers MUST refuse a candidate larger than the largest block of the suites
-they support before hashing or parsing it. For the version 1 suites that limit
-is 4,096 bytes.
+Resolvers MUST enforce the version 1 input limit of 4,096 bytes before
+hashing or parsing a candidate. For canonical-block delivery, also refuse
+a block larger than the largest encoding supported by the resolver.
+The canonical blocks for the X25519 and
+P-384 session descriptors occupy 1,707 and 2,304 bytes respectively.
+The largest of the six canonical blocks occupies 3,628 bytes
+(`mldsa87+slhdsa-sha2-256s@v1`).
 
 ### 5. Operations
 
@@ -883,6 +902,15 @@ bytes, CID and resolver refusal. X-Wing key generation starts from one
 32-byte secret. P104-003 tests that derivation and the complete encapsulation
 and decapsulation against the full-suite vectors. [X-Wing draft-11, Appendix C](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html#appendix-C)
 
+The published V1–V4 cover the two signing and two envelope suites.
+Before descriptor freeze, P104-016 supplies public fixtures here for
+both session suites, each with independent static key components,
+the exact canonical block, CID and `NOT_A_SIGNING_KEY` result. Include a
+negative cross-use pair with the same public bytes under an envelope
+and a session suite, and check both readers against the expected use.
+P104-007 and P104-026 separately qualify the private derivation and peer
+handshake behind each session descriptor.
+
 V4 gives P104-016 the exact native public-key bytes and CID to reproduce.
 Its `p384-key-agreement-descriptor.kem-vector` uses consecutive octets
 of encapsulation randomness, with `00…1f` for ML-KEM and
@@ -1029,4 +1057,4 @@ Draft entry for `methods/obx.json` in
 | --- | --- | --- | --- | --- |
 | P108-001 | JSON-LD context validation | done (2026-11-29) | — | Expand and compact the V1 and V2 documents with two independent JSON-LD 1.1 processors, using the embedded context and no network access. `keyDescriptor` expands to a JSON literal equal to the descriptor. Protected terms raise no error with the DID v1.1 context. **Evidence:** jsonld.js 9.0.0 (35/35 checks) and Ruby `json-ld` 3.3.2 (40/40), with identical N-Quads, run against DID context `v1.1rc1`; findings and scripts in section 6.4. Rerun if the final DID v1.1 context differs. Identity owner |
 | P108-002 | Namespace and context publication | todo | Open Question 1 | Serve `did-obx-v1.jsonld` at the chosen URL as `application/ld+json`. The served bytes match the SHA-256 in section 6.4, and each error type of section 5.6 has a stable anchor. Documentation owner |
-| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors with the descriptor contract. Reproduce the public bytes, descriptor CIDs and `NOT_A_SIGNING_KEY` results for V3 (1,216 bytes) and V4 (1,665 bytes in ML-KEM-first order). P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. For V4 it takes the published `public-key-hex` as input. P104-025 regenerates that key from its seed and matches the frozen descriptor CID for native P-384 qualification. Share the §4.5 vectors with P104-016 and run them on matching-CID candidates with Rust and Python. Refuse the Ed448 identity, small-order and mixed-order keys at signing-descriptor validation. At agreement-key validation refuse compressed P-384 points, infinity, coordinates outside the field and off-curve points. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |
+| P108-003 | Specification v1.0 | todo | P104-016; P108-001 | Freeze field names and vectors for all six registry entries with P104-016. Add both session fixtures from §10 and check their CIDs, use refusals and DID results in both readers. Reproduce the public bytes, descriptor CIDs and `NOT_A_SIGNING_KEY` results for V3 (1,216 bytes) and V4 (1,665 bytes in ML-KEM-first order). P104-016 depends on P104-003's X-Wing primitive and byte interoperability evidence. For V4 it takes the published `public-key-hex` as input. P104-025 regenerates that key from its seed and matches the frozen descriptor CID for native P-384 qualification. Share the §4.5 vectors with P104-016 and run them on matching-CID candidates with Rust and Python. Refuse the Ed448 identity, small-order and mixed-order keys at signing-descriptor validation. For the agreement-key reader, exercise both §4.6 inputs: accept V3 at its published CID and refuse its high-bit alias at the alias's own CID. With the same ML-KEM key, accept canonical 4 and refuse p and p+4 at their respective CIDs (p = 2^255 − 19). At agreement-key validation refuse compressed P-384 points, infinity, coordinates outside the field and off-curve points. Verify §7 ordering against R2, mark the specification v1.0 and record its snapshot commit for P104-021. Identity owner |
