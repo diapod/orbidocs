@@ -144,12 +144,22 @@ The holder checks the original's profile, epoch and context against
 its selected facts. Registration carrying this original uses the closed
 [`whisper-case-command.v3`](../../../schemas/whisper-case-command.v3.schema.json)
 family. It binds the exact private consent digest in the signed control
-and uses the occurrence-counted source evidence limits. Direct delivery
-uses a closed [recipient key offer v3](../../../schemas/whisper-pex-key-offer.v3.schema.json)
-for this command, with an independent signing domain. The authority
-replays its own verified vocabulary for the admitted profile and epoch
-before admitting a new registration. Exact committed responses retain
-their existing replay semantics.
+and uses the occurrence-counted source evidence limits. An author
+retains the original, audience manifests and a reference to the exact
+local epoch pin in the existing sealed source operation. The pin is
+checked against the adopted profile again on readback. Changing or losing
+it withholds the private material.
+
+Direct delivery uses a closed
+[recipient key offer v3](../../../schemas/whisper-pex-key-offer.v3.schema.json)
+for this command and an independent signing domain. The operator-only
+`POST /v2/identity/whisper-case-workflow/grouped-recipient-offer` accepts
+the v2 workflow request for `prepare-recipient-offer`. It returns the
+canonical offer as a v3 document, or a typed v2 workflow refusal. The
+author retains the grouped consent before binding this offer through the
+existing v2 workflow. The authority replays its own verified vocabulary
+for the admitted profile and epoch before admitting a new registration.
+Exact committed responses retain their existing replay semantics.
 
 The hiding commitment covers these fields and
 the private `join/policy` and `holder/grants`. A grant names the holder's
