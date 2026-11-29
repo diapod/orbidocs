@@ -53,10 +53,16 @@ The approved private original binds the exact descriptor, rule identity
 and normalization digest. The holder verifies the binding and derives
 the key independently. Public material carries the allowed context fields.
 
-A qualifies on two independent nodes with equivalent and distinct inputs,
-a real author preview, holder verification, mismatched descriptors, a
-configuration update and restart across an epoch boundary. It can finish
-before the ordinary authoring switch in B.
+Gate A qualified on 2026-11-29 on two independently configured nodes.
+It covered equivalent and distinct inputs, the private operator preview,
+independent holder verification, descriptor substitution refusal and an
+in-epoch configuration update. Restart and the observed epoch boundary
+preserved the exact earlier pin. The run used an ordinary v3 certificate
+and a SQLite full-record anchor. Loose, extracted and fresh reads from
+both adopted stores produced the same result. The shared vocabulary
+validator is covered by the named component tests. Scheduled pulls and
+notice production have separate gates. Evidence is recorded in
+`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`.
 
 ## B. Public relation and private proposal
 

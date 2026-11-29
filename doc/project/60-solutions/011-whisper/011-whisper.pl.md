@@ -378,8 +378,14 @@ Odpowiedzialności:
 Właściciel funkcji i zadanie grupowania znajdują się w
 [rezonansie uśpionych faktów P013](../../40-proposals/013-whisper-social-signal-exchange.pl.md#dormant-fact-resonance-2026-10-27).
 
+Bramka A zakwalifikowała słownik i deskryptor zatwierdzany przez autora
+na niezależnych konfiguracjach, z weryfikacją u posiadacza i odtworzeniem
+pinu epoki. Powiązane autorstwo, planowe pobieranie i propozycje dołączenia
+mają osobne bramki.
+`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`.
+
 Status:
-- `future`
+- `partial`
 
 ### Warunki ujawnienia określane przez autora {#author-disclosure-conditions}
 
@@ -403,7 +409,7 @@ Projekt i tracker znajdują się w
 [warunkach ujawnienia autora P013](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#author-disclosure-conditions).
 
 Status:
-- `future`
+- `partial`
 
 ### Kooperacyjne maskowanie zainteresowania {#cooperative-interest-masking}
 

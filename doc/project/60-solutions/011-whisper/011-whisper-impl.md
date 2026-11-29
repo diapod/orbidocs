@@ -1027,5 +1027,8 @@ Current measured evidence: `node:docs/evidence/sensorium-web/SENSORIUM-WEB-V3-OR
 ## Contextual grouping and related authoring
 
 The [P013 grouping and joining contract](../../40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md)
-owns the pending author preview, holder verification and signed relation.
-The existing runtime qualification retains its recorded profile scope.
+owns the author preview, holder verification and signed relation.
+Gate A qualified the first two on independent Nodes, including the
+in-epoch configuration update and epoch boundary. The signed relation
+and private join proposals still require Gate B. Evidence:
+`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`.

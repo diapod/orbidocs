@@ -366,8 +366,13 @@ Responsibilities:
 The feature owner and grouping task live in
 [P013 dormant-fact resonance](../../40-proposals/013-whisper-social-signal-exchange.md#dormant-fact-resonance-2026-10-27).
 
+Gate A qualified the vocabulary and the author-approved descriptor with
+independent configurations, holder verification and epoch-pin replay.
+Related authoring, scheduled pulling and join proposals have separate gates.
+`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`.
+
 Status:
-- `future`
+- `partial`
 
 ### Author Disclosure Conditions
 
@@ -392,7 +397,7 @@ The design and tracker live in
 [P013 author disclosure conditions](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#author-disclosure-conditions).
 
 Status:
-- `future`
+- `partial`
 
 ### Cooperative Interest Masking
 

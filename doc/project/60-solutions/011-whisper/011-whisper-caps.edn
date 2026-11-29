@@ -114,26 +114,26 @@
    :kind :optional
    :based-on ["doc/project/40-proposals/013-whisper-social-signal-exchange.md"
               "doc/project/30-stories/story-014-dormant-contest-entry.md"]
-   :schemas []
+   :schemas ["whisper-decorrelation-vocabulary.v1" "whisper-vocabulary-epoch-pin.local.v1"]
    :responsibilities
    ["Resolve the versioned decorrelation vocabulary with local P091 layers and validate topic/class"
     "Use one epoch pull plan with decoys and complete coarse-bucket pulls"
     "Project fact-rumor link decisions and a local My rumors view; author related rumors in existing contexts"
     "Hand confirmed contexts to opt-in association rooms with explicit sharing controls"]
-   :status :future}
+   :status :partial}
 
   {:cap/id :author-disclosure-conditions
    :title "Author Disclosure Conditions"
    :kind :optional
    :based-on ["doc/project/40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md"
               "doc/project/30-stories/story-014-dormant-contest-entry.md"]
-   :schemas []
+   :schemas ["whisper-correlation-descriptor.v1" "whisper-embargo-original.v2"]
    :responsibilities
    ["Verify nym-signed embargo manifests and protected-signal/admission bindings without exposing protected text to package verifiers"
     "Derive similarity keys from author-approved correlation descriptors under versioned grouping rules and preserve correlation-scope custody obligations"
     "Count distinct contextual sources per epoch and attest the result separately from coordination thresholds"
     "Release pre-redacted payloads only after a case-authority-accepted release commit and normally author confirmation, at most once per concrete consented audience independently of delivery routes"]
-   :status :future}
+   :status :partial}
 
   {:cap/id :cooperative-interest-masking
    :title "Cooperative Interest Masking"
@@ -217,8 +217,9 @@
   "association-room-proposal.v1"]
 
  :notes
- ["Component status includes the partial local assessment continuation; the existing Agora M4, artifact-trace and bounded phase-1 contextual-authorship capabilities are done; three optional privacy continuations remain future; private case continuity is done in its bounded LLR-012 scope; Historical Authorship remains partial."
+ ["Component status includes the partial local assessment continuation; the existing Agora M4, artifact-trace and bounded phase-1 contextual-authorship capabilities are done; Dormant-Fact Resonance and Author Disclosure Conditions are partial; Cooperative Interest Masking remains future; private case continuity is done in its bounded LLR-012 scope; Historical Authorship remains partial."
   "Independent LLR-012 closes private case continuity and LLR-008 in the ordinary-v1 full-record SQLite/single-Synapse scope. Gate A and the original subset remain historical. Historical Authorship remains partial for LLR-000/004/009; global/release readiness is unchanged. See node:docs/evidence/private-case-continuity/2026-11-15-independent-gate-b/README.md."
+  "Gate A qualifies DFR-001 and ADC-002 on independent configurations and a retained epoch pin. Gate B covers the relation and proposals. See node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md."
   "P013-AE-001 qualifies only the bounded common local view on a generic open resource reference; P013-AE-002 and the full Whisper curation, propagation and attention workflow remain planned."
   "Whisper intake/redaction is a supervised channel_json middleware service with a separately owned intake/trace/operator HTTP surface; shared transport-independent semantics belong in `whisper-core`."
   "Post-M4 productization adds a host-owned provider-policy shape for Inquirium/model-runtime redaction providers and a secretless simulator acceptance bridge without making adapters publication authorities."
