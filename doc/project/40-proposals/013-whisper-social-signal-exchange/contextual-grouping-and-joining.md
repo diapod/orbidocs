@@ -144,7 +144,9 @@ The holder checks the original's profile, epoch and context against
 its selected facts. Registration carrying this original uses the closed
 [`whisper-case-command.v3`](../../../schemas/whisper-case-command.v3.schema.json)
 family. It binds the exact private consent digest in the signed control
-and uses the occurrence-counted source evidence limits. The authority
+and uses the occurrence-counted source evidence limits. Direct delivery
+uses a closed [recipient key offer v3](../../../schemas/whisper-pex-key-offer.v3.schema.json)
+for this command, with an independent signing domain. The authority
 replays its own verified vocabulary for the admitted profile and epoch
 before admitting a new registration. Exact committed responses retain
 their existing replay semantics.
