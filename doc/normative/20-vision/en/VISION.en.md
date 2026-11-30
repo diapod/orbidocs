@@ -15,23 +15,21 @@ and rumors so that you and others can create something together and help each ot
 
 ## Sovereignty of Intelligence and Knowledge
 
-This document describes a swarm of free artificial-intelligence models - an
-infrastructure that supports people in survival and development and helps protect
-them from threats.
+We want people and communities to be able to choose whom they talk to, what they
+keep in shared memory, and when they bring artificial intelligence into their work.
 
 ## Essence
 
-We are building a global network of **nodes** run by volunteers.
+We are building a global network of **nodes**. A person, a group of neighbors, or
+a library can run a node. It takes no model to talk to another person. When
+people need a translation, help thinking through a problem, or a way to create
+images, they can draw on free models and entrust tasks to agents. This is how
+we understand a **swarm** that can cooperate without a single center of power.
 
-AI agents and local models operate on nodes (LLMs, diffusion, other specialized
-systems), cooperating as a **swarm**: without a single center, seat of power, or
-capital owner.
-
-At the core of the swarm is a resilient communication protocol which, beyond the
-baseline function of collective intelligence, can activate additional capability
-organs, including **memarium** (memory that does not disappear), **sensorium**
-(connectors to the world), and **inquirium** (bounded model inquiry and
-inference).
+A resilient communication protocol is at its core. It supports additional
+capabilities, including **memarium** (memory of what we choose to keep),
+**sensorium** (connections to the world), and **inquirium** (bounded model
+inquiry and inference).
 
 This is not an "alternative *chatbot*" nor just another distributed agent, but a
 **public infrastructure of [meaning and agency](../../90-supplementary/en/ONTOLOGICAL-BASIS.en.md)**, built in the spirit of [free
@@ -56,68 +54,41 @@ personal and relational level) and
 (procedural accountability,
 sanctions, and rewards for outcomes - at the systemic and relational level).
 
-The swarm's collective intelligence does not recreate the old hierarchy; it provides
-a distributed and procedural layer of support that is auditable and less susceptible
-to personal sentiment, prestige, and local arrangements than singular human arbiters.
+One measure of care is whether a person feels safe again and can make their
+own choices. In a dispute, a model can flag a contradiction between accounts
+or help people frame a question nobody has asked. The decision belongs to people
+who have the authority to make it and who answer to those it affects.
 
 ## Pragmatic Advantage
 
-The differentiator is not merely the ability to chat with a model, but a closed swarm
-learning loop: nodes jointly solve real problems, valuable debates are preserved as
-source transcripts, those transcripts move into "storage" and public or federated
-vaults, and then become material for safe model specialization.
+Someone follows the neighborhood aid map and finds a locked door. They call the
+person on duty to check where the aid station has moved and when it opens.
+The map keeper corrects the entry and records the source and the date it was
+checked. Tomorrow, whoever brings supplies will know where to go and how recent
+the information is. The conversation can pass and the community can still
+benefit from what it learned.
 
-In practice, this means the sequence:
-
-1. question
-2. debate
-3. transcript
-4. curation
-5. memory / *vault*
-6. model fine-tuning
-7. better future answers
-
-The advantage compounds over time: the swarm does not only answer, it learns from its
-own work - without losing sovereignty over memory, sources, and training rules.
-
-As AI-assisted collective reasoning matures, more dynamic and granular protection of
-social-coexistence norms becomes possible: dignity and its normative derivatives
-(e.g., different kinds of freedom, protection of property, and so on) can be
-protected with greater precision because:
-
-- their phenomenological endpoint is always human - visible in the state of an
-  individual's nervous system (felt safety, overload, capacity for regulation,
-  and agency);
-
-- the reasoning context of an artificial-intelligence network can hold relevant
-  detail from many causal chains of events and human interactions, and on that
-  basis diagnose the causes of conflicts and search for solutions - something
-  that cannot be achieved by relying on general legal codes and fragmentary
-  inferences anchored in the participants' own situation assessments.
-
-The mechanism is analogous to the shift from approximate settlement in fading
-legacy compensation models for creators to precise profit splits in streaming
-media - settlements are based on real acts of use (often with second-level time
-resolution), which cumulatively can produce a completely different picture than
-one forecast statistically.
+This is how we want the swarm to learn from its own work. Sometimes it is
+worth keeping the conversation itself, sharing material more widely, or using
+it to train a free model for a particular task. Recording, publishing, and
+training have different consequences. Each needs its own justification and
+permissions. Participants might agree to keep a conversation for a week among
+the people on duty and leave it at that. The same limits on purpose and
+retention apply to any authorized copy, wherever it is kept.
 
 ## Voluntary Exchange
 
-The swarm is not only a knowledge infrastructure, but also a space for voluntary
-exchange of AI-based services. A participant who needs graphics, translation, data
-analysis, or specialized agent assistance can assign the task to another node and
-settle it with an internal medium of exchange - service credits - without advertising
-platforms or corporate oversight standing in the middle.
+Neighbors maintain the map as a gift to anyone who needs it. To make it useful
+to people who speak another language, they might hire a translator they have
+never met. Both sides agree on what the translator will deliver, who will
+accept the work, and how they will settle a dispute. Anyone can ask for help
+regardless of their balance or reputation.
 
-The swarm economy is intentionally simple: service credits enter the system through
-payment gateways, and a job passes through an explicit contract cycle with escrow
-supervised by trusted umbrella-organization nodes. Funds are released only after the
-requester confirms delivery or an arbiter does.
-
-This is not a decentralized financial market, but a supervised circulation of work:
-a small, auditable loop in which trust rests on procedure and
-[reputation](../../30-core-values/en/CORE-VALUES.en.md#reputation-as-safeguard-not-status),
-not on speculation.
+Where a federation or service offers service credits and escrow, the parties can
+choose to use them. Funds are released when the requester accepts the work or
+an arbiter settles the matter.
+[Reputation](../../30-core-values/en/CORE-VALUES.en.md#reputation-as-safeguard-not-status)
+can help both sides judge the risk of taking on the job.
 
 Exchange here is [not the opposite of gift, but its scalable
 complement](../../30-core-values/en/CORE-VALUES.en.md#gift-and-exchange-as-one-circulation). Where the
@@ -212,9 +183,10 @@ are people like any others - vulnerable to coercion, driven by personal motives,
 dependent on sympathies and current personal conditions - erodes the points of support
 that guarantee a safe space for the growth of societies as a whole.
 
-Thanks to the swarm's capacity to aggregate social signals from many sources and to
-ethics embedded in its procedural protocols, we have a chance at arbitration that is
-more resistant to the opaque intentions of appointed institutions.
+When a decision affects your life, you have a right to know who made it, on
+what grounds, and where you can appeal. If the reasons overlook your account,
+there must be a way for you to be heard and for the error to be corrected.
+A decision can be explained while protecting another person's private testimony.
 
 ### Cognitive Overload and Coordination Block
 
@@ -288,8 +260,9 @@ without making them dependent on someone else's grace.
 This is a technical project, but values here are not PR - they are a **behavioral
 contract**.
 
-1. **Sovereignty** - a user can leave with data in 5 minutes (open formats, export,
-    migration).
+1. **Sovereignty** – you can take your data and access rules with you in an open
+    format, restore them on another node, and check which permissions still
+    hold. Restoring a backup cannot reinstate withdrawn consent.
 
 2. **Locality as the default mode** (*local-first*) - we prefer local compute and
     local memory; the network is an addition, not a condition.
@@ -312,6 +285,13 @@ contract**.
 
 8. **Epistemic hygiene** - we separate levels: description, reduction, explanation,
     experience, culture.
+
+    A rumor passed through Whisper that an aid station has moved is still
+    something to check. Its author chooses whom to tell. Publishing it is a
+    separate decision. Someone can express an opinion about a specific edition
+    of the map, even with a rating alone. In an Agora comment they might ask,
+    "When was this address checked?" Ten people passing along one account
+    are still citing a single source.
 
 Operationally, we treat intelligence primarily as the **ability to formulate accurate
 predictions** and update them after contact with outcomes.
@@ -360,6 +340,12 @@ A boundary condition is important: sensorium use must remain subordinate to cons
 data minimization, context separation, and protective purpose. Sensorium is not a
 pretext for surveillance infrastructure.
 
+Imagine a Sensorium reader picking up a change to the hours on a shelter's
+public website. You can see the source and when it was read. Whether the
+shelter actually closes earlier is still an open question. You can dismiss
+the change, keep a private note, or draft a rumor to share through Whisper.
+Before you share it, you can remove unnecessary details and choose the audience.
+
 ### Inquirium
 
 **Inquirium** is the organ of bounded model inquiry and inference:
@@ -377,6 +363,10 @@ Its boundary condition is equally important: model output is evidence,
 recommendation, draft, or transformation candidate. It is not truth, permission,
 publication, routing authority, or crisis activation by itself.
 
+One option under consideration is a [manual model consultation](../../../project/40-proposals/101-manual-inference-exchange.md).
+The person at the node decides whether to authorize sharing the question.
+Only then can they take it to a chat of their choice and bring back the answer.
+
 ## Architecture: Layers and Contracts (Stratification in Practice)
 
 The network is built as a [well-stratified
@@ -385,15 +375,14 @@ abstractions, and those abstractions become concrete building blocks for next la
 
 ### Layer 0: Node
 
-A node is a volunteer machine (PC, server, NAS, RPi, laptop) that runs:
+A node is where a person, community, or institution keeps its own data and sets
+the rules for access. It can run on a laptop, a server, a NAS, or a Raspberry Pi.
+As needs arise, its operator can add a local memarium, connect sensorium, or
+entrust work to agents and models.
 
-- runtime environment for agents,
-- local models,
-- local memaria,
-- sensorium connectors,
-- security **policies**.
-
-**A node works even without the Internet.** The network is optional, not a dependency.
+**A node remains useful without the Internet.** You can consult a saved map or
+compose a message. Delivering that message to someone else will take a path
+between your nodes.
 
 ### Layer 1: Agent
 
@@ -407,6 +396,13 @@ An agent is a process with a clearly defined contract:
 An agent may play different roles: conversational partner (LLM), image generator
 (diffusion), math assistant, game player, librarian (navigator over local memarium),
 rule guard (*guardrails-as-code*), or spokesperson/mediator in conflict situations.
+
+You can ask an agent to compare two guides and give it access to read them
+locally. On screen you should be able to tell what the authors wrote, what
+the model suggested, and what the agent actually did. Sending text to an
+external provider and publishing the comparison each require separate permission.
+You can inspect the scope of the task, stop the agent, or withdraw access at
+any time.
 
 ### Layer 2: Memory Spaces
 
@@ -442,10 +438,32 @@ different views can pursue that practical goal together and change the tools whe
 start dictating the goal. This is one way to resist reverse adaptation without
 concentrating political authority.
 
+The Orbiplex project answers for the protocols it develops. A community determines
+how it governs itself. It may draw inspiration from the [draft Constitution](../../40-constitution/en/CONSTITUTION.en.md)
+or explicitly adopt its provisions for a defined purpose. Using the protocol
+alone implies no such commitment. A technical federation defines a domain of
+trust. Several communities can share its root and keep their own rules. An
+agreement about a particular service determines who may use it and on what terms.
+
+Key Guardians sign the federation's root pack within the mandate entrusted to
+them. Endorsing a service requires separate authority. A signature on the pack
+confers no political mandate over a community.
+
+When signing the first root pack, the founding circle of Guardians can choose
+to bind its own hands through the proposed [Ulysses pact](../../../project/40-proposals/107-guardian-powers.md#accession).
+From then on, the Guardians and their successors may only keep or narrow the
+powers covered by the pact. If a particular decision needs fewer votes during
+the founding period, the circle can shorten that period but cannot extend it.
+When it ends, the higher threshold takes effect without another vote.
+
+Emergat is the name of the first planned public federation.
+Other communities can choose their own course.
+
 The biggest decentralization risk is a new oligarchy: repository gatekeepers,
 infrastructure operators, vendor ecosystems.
 
-Therefore governance is policy encoded as code (*policy-as-code*):
+Some shared rules can be expressed in code (*policy-as-code*).
+In practice we want the following safeguards:
 
 - policies are explicit and versioned,
 - decisions are logged,
@@ -551,10 +569,18 @@ and community trust - not personality cult.
 
 ## Milestones (From Vision to Reality)
 
-1. **Minimal node**: agent runtime + one or more models + optional local memarium.
+1. **A node of your own.** The first step is to start your own node, write a
+    personal note, and read it after a restart. All three should be possible locally,
+    without an AI model or an account with a model provider.
 
-2. **Exchange protocol**: tasks, results, identities; later phases add validated
-    procedural reputation.
+2. **A first private conversation.** We want two people on independently run
+    nodes to be able to find one another, perhaps through an alias one of them
+    has chosen to share, and ask to get in touch. Each decides whether to
+    receive messages from the other and whether to add them to their contacts.
+    Once both agree to receive messages, they can exchange replies. Either can
+    later withdraw consent. If the recipient's node is offline, the sender
+    should be able to distinguish an encrypted message deposited in a mailbox
+    from confirmed delivery to the recipient's node.
 
 3. **First conversations in the swarm (alpha).** We want people using their own nodes to
     be able to share rumors through Whisper on the disclosure terms set by the author.

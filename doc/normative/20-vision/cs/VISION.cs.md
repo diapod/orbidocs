@@ -15,21 +15,20 @@ společně něco tvořit a navzájem si pomáhat.
 
 ## Suverenita inteligence a vědění
 
-Tento dokument popisuje roj svobodných modelů umělé inteligence – infrastrukturu,
-která podporuje člověka v přežití a rozvoji a chrání jej před hrozbami.
+Chceme, aby lidé a společenství mohli sami rozhodovat, s kým budou mluvit, co si
+uchovají ve společné paměti a kdy si k práci přizvou umělou inteligenci.
 
 ## Esence
 
-Budujeme globální síť **uzlů** provozovaných dobrovolníky.
+Budujeme globální síť **uzlů**. Uzel může provozovat jednotlivec, skupina
+sousedů nebo knihovna. K rozhovoru s druhým člověkem žádný model nepotřebujeme.
+Když potřebujeme něco přeložit, promyslet problém nebo vytvořit obraz, můžeme
+využít svobodné modely a svěřit úkoly agentům. Tak chápeme **roj** schopný
+spolupráce bez jediného mocenského centra.
 
-Na uzlech běží AI agenti a lokální modely (LLM, difuzní i jiné specializované),
-které spolupracují jako **roj**: bez jediného centra, mocenského střediska nebo
-vlastníka kapitálu.
-
-Jádrem roje je odolný komunikační protokol, který kromě základní funkce kolektivní
-inteligence může zapojovat další orgány schopností, mimo jiné **memarium**
-(paměť, která nemizí), **sensorium** (konektory do světa) a **inquirium**
-(omezené dotazování modelů a inference).
+Jádrem roje je odolný komunikační protokol. O něj se opírají další schopnosti:
+**memarium** (paměť toho, co se rozhodneme uchovat), **sensorium** (spojení
+se světem) a **inquirium** (ohraničené dotazování modelů a inference).
 
 Není to „alternativní *chatbot*“ ani další distribuovaný agent, ale **veřejná
 infrastruktura [smyslu a schopnosti jednat](../../90-supplementary/cs/ONTOLOGICAL-BASIS.cs.md)**, budovaná v duchu [svobodného
@@ -53,66 +52,41 @@ osobní a relační úrovni) a
 (procedurální odpovědnost, sankce
 a odměny za důsledky – na systémové a relační úrovni).
 
-Kolektivní inteligence roje neobnovuje starou hierarchii, ale poskytuje
-distribuovanou a procedurální vrstvu podpory, auditovatelnou a méně náchylnou
-k osobním sympatiím, prestiži a lokálním vazbám než jednotliví lidští arbitři.
+Jedním z měřítek péče je, zda se člověk opět cítí v bezpečí a může znovu
+rozhodovat sám o sobě. Ve sporu může model upozornit na rozpor mezi výpověďmi
+nebo pomoci položit otázku, kterou dosud nikdo nepoložil. Rozhodují lidé,
+kteří k tomu mají mandát a odpovídají se těm, jichž se rozhodnutí dotýká.
 
 ## Pragmatická výhoda
 
-Tím, co nás odlišuje, není samotná možnost mluvit s modelem, ale uzavřená smyčka
-učení roje: uzly společně řeší reálné problémy, cenné debaty se uchovávají jako
-zdrojové přepisy, ty putují do „úložiště“ a veřejných nebo federativních vaultů
-a následně se stávají materiálem pro bezpečnou specializaci modelů.
+Někdo se podle sousedské mapy pomoci vydá na uvedenou adresu a najde zamčené
+dveře. Zavolá člověku, který má službu, a ověří si, kam se výdejní místo
+přestěhovalo a kdy má otevřeno. Správkyně mapy opraví údaj a připíše zdroj
+i datum ověření. Kdo tam zítra poveze zásoby, bude vědět, kam jet a jak čerstvá
+zpráva je. Rozhovor může odeznít a to, co se lidé dozvěděli, přesto poslouží
+ostatním.
 
-V praxi to znamená sekvenci:
-
-1. otázka
-2. debata
-3. přepis
-4. kurace
-5. paměť / *vault*
-6. dotrénování modelu
-7. lepší budoucí odpovědi
-
-Výhoda narůstá v čase: roj nejen odpovídá, ale učí se z vlastní práce – bez ztráty
-suverenity nad pamětí, zdroji a pravidly trénování.
-
-S dozráváním kolektivního uvažování podporovaného AI se stává možná dynamičtější
-a granulárnější ochrana zásad společenského soužití: důstojnost a její normativní
-odvozeniny (např. různé druhy svobod, ochrana vlastnictví atd.) lze chránit
-přesněji, protože:
-
-- jejich fenomenologický koncový bod je vždy lidský – viditelný ve stavu nervové
-  soustavy jednotlivce (pocit bezpečí, přetížení, schopnost regulace a jednat);
-
-- kontext uvažování sítě umělé inteligence může pojmout podstatné detaily mnoha
-  řetězců příčin a následků událostí a lidských interakcí a na tomto základě
-  diagnostikovat příčiny konfliktů a hledat řešení – něco, čeho nelze dosáhnout
-  pouze pomocí obecných zásad kodexů a fragmentárních závěrů ukotvených v hodnocení
-  situace účastníky.
-
-Tento mechanismus je analogický přechodu od přibližných zúčtování v odcházejících
-modelech odměňování tvorby k přesným dělením zisků ve streamovacích médiích –
-zúčtování stojí na reálných aktech užití (často se sekundovým časovým rozlišením),
-které mohou kumulativně dát úplně jiný obraz než statisticky předpokládaný.
+Tak se má roj učit z vlastní práce. Někdy stojí za to uchovat i samotný
+rozhovor, zpřístupnit materiál širšímu okruhu lidí nebo jej využít k dotrénování
+svobodného modelu pro určitý úkol. Pořízení záznamu, zveřejnění a trénování
+mají různé důsledky. Každé vyžaduje vlastní důvod a příslušná oprávnění.
+Účastníci mohou dát souhlas s tím, aby záznam zůstal týden k dispozici lidem
+ve službě. Tím jejich souhlas končí. Stejné omezení účelu a doby uchování
+platí také pro povolené kopie, ať jsou uloženy kdekoli.
 
 ## Dobrovolná výměna
 
-Roj není pouze infrastrukturou vědění, ale také prostorem dobrovolné výměny služeb
-založených na umělé inteligenci. Účastník, který potřebuje grafiku, překlad, analýzu
-dat nebo specializovanou agentní pomoc, může zadat úkol jinému uzlu a vyrovnat jej
-interním prostředkem směny – servisními kredity – bez prostřednictví reklamních
-platforem nebo korporátního dohledu.
+Sousedé vedou mapu jako dar pro každého, kdo ji potřebuje. Aby posloužila
+i lidem, kteří mluví jiným jazykem, mohou si najmout překladatelku, kterou
+dosud neznali. Obě strany se domluví, co má vzniknout, kdo překlad převezme
+a jak vyřeší případný spor. O pomoc může člověk požádat bez ohledu na stav
+účtu či dosavadní pověst.
 
-Ekonomika roje je záměrně jednoduchá: servisní kredity vstupují do systému přes
-platební brány a zakázka prochází otevřeným kontraktačním cyklem s blokací
-prostředků (*escrow*) dohlíženou důvěryhodnými uzly zastřešující organizace.
-Prostředky se uvolní teprve po potvrzení splnění úkolu zadavatelem nebo arbitrem.
-
-Nejde o decentralizovaný finanční trh, ale o dohlížený oběh práce: malou,
-auditovatelnou smyčku, v níž se důvěra opírá o proceduru
-a [reputaci](../../30-core-values/cs/CORE-VALUES.cs.md#reputace-jako-zabezpeceni-ne-status),
-nikoli o spekulaci.
+Pokud federace nebo služba nabízí servisní kredity a úschovu prostředků
+(*escrow*), mohou si strany tento způsob vyrovnání zvolit. Peníze se uvolní,
+když zadavatel práci převezme nebo když ve věci rozhodne rozhodce.
+[Reputace](../../30-core-values/cs/CORE-VALUES.cs.md#reputace-jako-zabezpeceni-ne-status)
+může oběma stranám pomoci zvážit rizika zakázky.
 
 Výměna zde není [opakem daru, ale jeho škálovatelným
 doplněním](../../30-core-values/cs/CORE-VALUES.cs.md#dar-a-vymena-jako-jeden-obeh). Tam, kde už osobní
@@ -204,9 +178,10 @@ jsou lidé jako všichni ostatní – vydíratelní, motivovaní osobními pohnu
 závislí na sympatiích a aktuálních osobních podmínkách – způsobuje miznutí opěrných
 bodů, které zaručují bezpečný prostor růstu společností jako celku.
 
-Díky schopnosti roje agregovat společenské signály z mnoha zdrojů a etice vepsané
-do postupových protokolů máme šanci na arbitráže odolnější vůči nejasným úmyslům
-jmenovaných institucí.
+Když rozhodnutí zasáhne do tvého života, máš právo vědět, kdo je učinil,
+z čeho vycházel a kam se můžeš odvolat. Pokud v odůvodnění chybí tvoje svědectví,
+musíš mít možnost promluvit a dosáhnout nápravy omylu. Důvody rozhodnutí lze
+vysvětlit i při zachování důvěrnosti výpovědi jiného člověka.
 
 ### Kognitivní přetížení a blokáda spolupráce
 
@@ -278,8 +253,9 @@ uzávisňování na něčí milosti.
 
 Je to technický projekt, ale hodnoty zde nejsou PR – jsou **kontraktem chování**.
 
-1. **Suverenita** – uživatel může odejít s daty za 5 minut (otevřené formáty,
-    export, migrace).
+1. **Suverenita** – svá data a pravidla přístupu si můžeš odnést v otevřeném
+    formátu, obnovit je na jiném uzlu a ověřit, která oprávnění stále platí.
+    Obnovením zálohy se odvolaný souhlas neobnoví.
 
 2. **Lokalita jako výchozí režim** (*local-first*) – preferujeme výpočty
     a paměť lokálně; síť je doplněk, nikoli podmínka.
@@ -304,6 +280,13 @@ Je to technický projekt, ale hodnoty zde nejsou PR – jsou **kontraktem chová
 
 8. **Epistemická hygiena** – oddělujeme úrovně: popis, redukci, vysvětlení,
     zkušenost, kulturu.
+
+    Když se přes Whisper šíří zvěst, že se výdejní místo přestěhovalo, je to
+    pořád zpráva k ověření. Autor rozhoduje, komu ji svěří. Zveřejnění je
+    samostatné rozhodnutí. Názor na konkrétní vydání mapy lze vyjádřit třeba
+    jen hodnocením. V komentáři v Agoře se někdo může zeptat: "Kdy byla tato
+    adresa ověřena?" I deset lidí, kteří si předali tutéž zprávu, se pořád
+    odvolává na jediný zdroj.
 
 Operativně chápeme inteligenci především jako **schopnost formulovat přesné
 predikce** a aktualizovat je po kontaktu s výsledkem.
@@ -351,6 +334,12 @@ Je třeba mít na paměti hraniční podmínku: použití sensoria musí zůstat
 souhlasu, minimalizaci dat, separaci kontextů a ochrannému účelu. Sensorium není
 záminkou pro budování infrastruktury dohledu.
 
+Představ si, že čtečka Sensoria zachytí změnu otevírací doby na veřejném webu
+noclehárny. Vidíš zdroj a čas, kdy čtečka změnu zaznamenala. Zda se dveře
+skutečně zavírají dřív, zůstává otevřenou otázkou. Změnu můžeš přejít, udělat
+si soukromou poznámku nebo připravit zvěst ke sdílení přes Whisper. Než ji
+předáš dál, můžeš vypustit zbytečné údaje a vybrat, komu ji svěříš.
+
 ### Inquirium
 
 **Inquirium** je orgán omezeného dotazování modelů a inference:
@@ -369,6 +358,10 @@ Stejně důležitá je hraniční podmínka: výstup modelu je důkazní podklad
 doporučení, návrh nebo kandidát transformace. Sám o sobě není pravdou,
 oprávněním, publikací, autoritou routingu ani krizovou aktivací.
 
+Zvažujeme také možnost [ruční konzultace s modelem](../../../project/40-proposals/101-manual-inference-exchange.md).
+Člověk u uzlu rozhodne, zda povolí předání otázky. Teprve potom ji může sám
+přenést do zvoleného chatu a přinést odpověď zpět.
+
 ## Architektura: vrstvy a kontrakty (stratifikace v praxi)
 
 Síť je postavena jako [dobře stratifikovaný
@@ -377,15 +370,14 @@ abstrakcemi a ty se pak mění v konkrétní stavební prvky dalších vrstev.
 
 ### Vrstva 0: Uzel (Node)
 
-Uzel je počítač dobrovolníka (PC, server, NAS, RPi, notebook), který provozuje:
+Uzel je místo, kde si člověk, společenství nebo instituce uchovává vlastní data
+a určuje pravidla přístupu. Může běžet na notebooku, serveru, zařízení NAS
+nebo na Raspberry Pi. Podle potřeby lze přidat místní memarium, připojit
+sensorium nebo svěřit práci agentům a modelům.
 
-- běhové prostředí agentů,
-- lokální modely,
-- lokální memaria,
-- konektory sensoria,
-- bezpečnostní pravidla (*policies*).
-
-**Uzel funguje i bez internetu.** Síť je možnost, ne závislost.
+**Uzel je užitečný i bez internetu.** Můžeš nahlédnout do uložené mapy nebo
+napsat zprávu. K jejímu doručení druhému člověku bude zapotřebí spojení mezi
+vašimi uzly.
 
 ### Vrstva 1: Agent
 
@@ -399,6 +391,12 @@ Agent je proces s jasně určeným kontraktem:
 Agent může plnit různé role: partner v rozhovoru (LLM), tvůrce obrazů (difuze),
 matematický pomocník, hráč, knihovník (navigátor po lokálním memariu), strážce
 pravidel (*guardrails-as-code*) nebo mluvčí a mediátor v konfliktních situacích.
+
+Můžeš agenta požádat, aby porovnal dvě příručky, a povolit mu, aby si je
+místně přečetl. Na obrazovce má být poznat, co napsali autoři, co navrhl
+model a co agent skutečně udělal. Předání textu externímu poskytovateli
+a zveřejnění srovnání je třeba povolit zvlášť. Kdykoli se můžeš
+podívat, co jsi agentovi svěřil, zastavit ho nebo mu přístup odebrat.
 
 ### Vrstva 2: Paměťové prostory
 
@@ -434,10 +432,33 @@ udělování oprávnění a jejich odvolání. Lidé s různými názory mohou s
 praktický cíl a změnit nástroje, pokud jim začnou určovat samotný cíl. Taková spolupráce
 brání zpětné adaptaci bez soustředění politické moci.
 
+Projekt Orbiplex odpovídá za protokoly, které vyvíjí. Každé společenství si
+určuje vlastní zřízení. Může se inspirovat [návrhem Ústavy (anglicky)](../../40-constitution/en/CONSTITUTION.en.md)
+nebo výslovně přijmout jeho ustanovení ve vymezeném rozsahu. Samotným užíváním
+protokolu takový závazek nevzniká. Technická federace vymezuje doménu důvěry.
+Několik společenství může sdílet jeden kořen důvěry a zachovat si vlastní
+pravidla. Kdo smí využívat společnou službu a za jakých podmínek, určuje
+dohoda uzavřená pro tuto službu.
+
+Strážci klíčů podepisují kořenový balíček federace v mezích svěřeného mandátu.
+K tomu, aby se za určitou službu zaručili jménem federace, potřebují zvláštní
+pověření. Samotný podpis balíčku jim nedává politickou moc nad společenstvím.
+
+Při podpisu prvního kořenového balíčku si zakladatelský kruh strážců může
+dobrovolně svázat ruce navrhovaným [Odysseovým paktem](../../../project/40-proposals/107-guardian-powers.md#accession).
+Od té chvíle mohou strážci i jejich nástupci pravomoci zahrnuté do paktu
+už jen zachovat nebo zúžit. Pokud během počátečního období stačí k určitému
+rozhodnutí méně hlasů, kruh může toto období zkrátit, ale nemůže je prodloužit.
+Jakmile skončí, začne platit vyšší práh bez dalšího hlasování.
+
+Emergat je jméno první plánované veřejné federace.
+Jiná společenství mohou jít vlastní cestou.
+
 Největším rizikem decentralizace je nová forma oligarchie: strážci repozitářů,
 operátoři infrastruktury, ekosystémy dodavatelů.
 
-Proto je zde správa (*governance*) politikou zapsanou v kódu (*policy-as-code*):
+Část společných pravidel lze vyjádřit v kódu (*policy-as-code*).
+V praxi nám záleží na těchto zárukách:
 
 - politiky jsou otevřené a verzované,
 - rozhodnutí jsou protokolována,
@@ -543,11 +564,17 @@ z kvality práce, přesnosti rozhodnutí a důvěry komunity – nikoli z kultu 
 
 ## Milníky (cesta od vize ke skutečnosti)
 
-1. **Minimální uzel**: běhové prostředí agentů + jeden nebo více modelů +
-    volitelně lokální memarium.
+1. **Vlastní uzel.** Prvním krokem je spustit vlastní uzel, uložit si osobní
+    poznámku a po restartu si ji znovu přečíst. To vše má jít místně, bez
+    modelu AI a bez účtu u poskytovatele modelu.
 
-2. **Protokol výměny**: úkoly, výsledky, identity; v pozdějších fázích –
-    validovaná procedurální reputace.
+2. **První soukromý rozhovor.** Chceme, aby se dva lidé s nezávisle provozovanými
+    uzly mohli najít, třeba pomocí dobrovolně sdíleného aliasu, a požádat
+    o navázání kontaktu. Každý se rozhodne, zda bude od druhého přijímat zprávy
+    a zda si ho přidá do kontaktů. Když oba souhlasí s přijímáním zpráv, mohou
+    si navzájem odpovídat. Každý může svůj souhlas později odvolat. Je-li
+    uzel příjemce offline, odesílatel má poznat rozdíl mezi uložením zašifrované
+    zprávy do schránky a potvrzeným doručením na uzel příjemce.
 
 3. **První rozhovory v roji (alfa).** Chceme, aby účastníci mohli ze svých uzlů sdílet
     zvěsti prostřednictvím protokolu Whisper za podmínek zpřístupnění, které určí autor.
