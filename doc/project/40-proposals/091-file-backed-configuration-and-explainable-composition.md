@@ -3114,8 +3114,13 @@ write API. See P076-038 and
 
 The [epoch pin contract](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#a-vocabulary-and-author-approval)
 defines application of retained resolutions at the Whisper boundary.
+Gate A qualified independent configurations, the durable pin and the epoch
+boundary. Gate B verifies the downstream use in same-window authoring.
+`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md` and
+`node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`.
 
-Planned (2026-10-27). [P013-DFR-001](013-whisper-social-signal-exchange.md#dormant-fact-resonance-2026-10-27)
+The design recorded on 2026-10-27 for
+[P013-DFR-001](013-whisper-social-signal-exchange.md#dormant-fact-resonance-2026-10-27)
 admits a node-scoped descriptor for `whisper-decorrelation-vocabulary.v1`. The
 Node distribution ships a versioned JSON vocabulary as its factory source;
 ordinary layers may add, relabel, re-parent or explicitly retire terms, or

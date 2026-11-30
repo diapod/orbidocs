@@ -1029,6 +1029,8 @@ Current measured evidence: `node:docs/evidence/sensorium-web/SENSORIUM-WEB-V3-OR
 The [P013 grouping and joining contract](../../40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md)
 owns the author preview, holder verification and signed relation.
 Gate A qualified the first two on independent Nodes, including the
-in-epoch configuration update and epoch boundary. The signed relation
-and private join proposals still require Gate B. Evidence:
-`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`.
+in-epoch configuration update and epoch boundary. Gate B qualified the
+signed relation and manual private join proposals on SQLite and one stock
+Synapse homeserver. Evidence:
+`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md` and
+`node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`.

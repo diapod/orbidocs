@@ -315,7 +315,12 @@ retain their existing scope. P013-ADC-005-01 owns the tail diagnosis.
 
 Gate A qualified on 2026-11-29. Its Node record is
 `node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`.
-Gate B development and offline replay passed on SQLite and stock Synapse.
+Gate B qualified on 2026-11-30 with one stock Synapse homeserver
+and SQLite. Its Node record is
+`node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`.
+The loose, extracted and fresh two-store verdicts agree. The first formal
+attempt refused in the held SQLite release cell. The report preserves its
+actual outcome and the distinct fresh attempt after the bounded retry fix.
 Manual joining recorded distinct certified sources, one threshold and one
 association proposal. Repeating a source preserved the count at two.
 SQLite accepted the exact relation after receiving its target and replayed
@@ -329,5 +334,7 @@ cells with receiving relay restart and native offline verification.
 An independent Synapse observer checked the complete release PDU.
 The held SQLite cell also recovered the exact issuer
 decision after a failed AD attempt and A/D restart. Its replay verified
-the selected registration and custody observations. Formal Gate B
-qualification and retained replay remain open.
+the selected registration and custody observations. This qualification
+covers a single publication window and manual retrieval. Schedule-driven
+pulling, notice-only targeting and cross-window continuity keep their own
+tasks. Historical timing remains tied to its original pins.

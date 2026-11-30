@@ -380,9 +380,12 @@ Właściciel funkcji i zadanie grupowania znajdują się w
 
 Bramka A zakwalifikowała słownik i deskryptor zatwierdzany przez autora
 na niezależnych konfiguracjach, z weryfikacją u posiadacza i odtworzeniem
-pinu epoki. Powiązane autorstwo, planowe pobieranie i propozycje dołączenia
-mają osobne bramki.
-`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`.
+pinu epoki. Bramka B zakwalifikowała powiązane autorstwo w jednym oknie
+publikacji i ręcznie pobierane prywatne propozycje na SQLite i jednym
+niezmodyfikowanym Synapse. Planowe pobieranie i dołączenie na podstawie
+ogłoszenia mają osobne bramki.
+`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`
+oraz `node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`.
 
 Status:
 - `partial`

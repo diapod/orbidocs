@@ -2688,4 +2688,7 @@ authority, exact invitations, peer and artifact binding and scope revocation.
 The validated profile selects the request and decision families. V5 authorizes
 ordinary `whisper-signal.v4` via its exact-use v2 tuples and carries no derived
 `scope/content-schemas` list. The signed auxiliary ADC uses keep their own
-meaning and domains.
+meaning and domains. The 2026-11-30 Gate B qualified this path within a single
+publication window, including exact issuer decision recovery after restart
+and four backend/custody release cells. Cross-window identity remains P015-012.
+`node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`.

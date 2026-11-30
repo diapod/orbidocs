@@ -329,7 +329,7 @@ retained artifact/qualifier. Missing evidence remains pending.
 |---|---|---|
 | S014-A1–A3, A11 (pull and local match) | P013-DFR-001/002; P078-010/011/012; P035-016/017 | Bounded pull trace and canary scan; no fact-specific wire query |
 | S014-A4–A7 (decision and My rumors) | P036-008; P013-DFR-003; P066-DFR-003; P057-015/016 | Retained local decisions/read views; no autonomous publication |
-| S014-A8 (public signal) | P013-DFR-004; P015 Gate B | Deliberate public-target authoring and distinct-source result |
+| S014-A8 (public signal) | P013-DFR-004; P015 Gate B | Gate B observed deliberate public-target authoring and the distinct-source result on SQLite and one stock Synapse homeserver. `node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`. |
 | S014-A21 (notice-related signal) | P013-DFR-004-NOTICE; P013-ADC-007; P015-005 | Notice-only authoring and exact certificate tuple |
 | S014-A9/A10, A16 (coordination and rooms) | P013-DFR-006; P070; P013-ADC-005 | No release at proposal time; room consent/history and slot tests |
 | S014-A12, A18 (custody) | P013-PEX-001; P013-ADC-003 | Two-node private exchange, separate holder roles and all-surface canary scan |

@@ -368,8 +368,11 @@ The feature owner and grouping task live in
 
 Gate A qualified the vocabulary and the author-approved descriptor with
 independent configurations, holder verification and epoch-pin replay.
-Related authoring, scheduled pulling and join proposals have separate gates.
-`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`.
+Gate B qualified same-window related authoring and manual private proposals
+on SQLite and one stock Synapse homeserver. Scheduled pulling and notice-only
+authoring have separate gates.
+`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`
+and `node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`.
 
 Status:
 - `partial`
