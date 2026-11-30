@@ -436,6 +436,32 @@ grant. Archive and recovery bundle exports can carry public references.
 They exclude keys or reusable secret credentials for the device
 delegations. Recovery generates new device keys before delegation.
 
+Use the existing participant BIP39 root as the 64-byte IKM for
+the software recovery ceremony. HKDF-SHA-256 extracts with the P059
+salt `orbiplex-role-derivation-v1`. The info for each provider-bound
+output is the ASCII label, one zero octet and the full canonical
+binary CID of the pinned provider's signing descriptor (68 bytes).
+Use the checked provider descriptor selected by the independent pin.
+The framed labels below are additive. Their outputs have no index or
+authority generation in the derivation.
+
+| Material | Label | Bytes |
+| --- | --- | ---: |
+| Opaque line id | `orbiplex/v1/provider-recovery/line/id` | 32 |
+| Line owner ML-DSA-87 | `orbiplex/v1/provider-recovery/line/owner/sign/mldsa87` | 32 |
+| Line owner Ed448 | `orbiplex/v1/provider-recovery/line/owner/sign/ed448` | 57 |
+| Vault owner ML-DSA-87 | `orbiplex/v1/provider-recovery/vault/owner/sign/mldsa87` | 32 |
+| Vault owner Ed448 | `orbiplex/v1/provider-recovery/vault/owner/sign/ed448` | 57 |
+
+Form each owner as `mldsa87+ed448@v1` using its two seed outputs. The
+ceremony retains the private material while preparing the owner query
+and both cut phases. It hands the provider only the admitted public
+descriptors and scoped proofs. Changing the pinned provider CID
+derives a distinct line and owner pair. A provider succession requires
+the separately authorized migration of existing data and access.
+The [independent vectors](../../schemas/golden/p059-provider-recovery-derivation.v1.json)
+use one public mnemonic with two canonical provider CIDs.
+
 A freshly recovered owner can ask the pinned provider for the current
 authority generation and exact delegate pair. The private lookup uses
 both admitted ceremonial proofs and binds its response to the
