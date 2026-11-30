@@ -422,8 +422,9 @@ same anchored history. The provider checks the retained bytes'
 size and digest and signs the original acceptance and availability.
 The client validates the independent provider pin, query digest,
 selector, digest and byte count before releasing any bytes. This
-process authenticates what the provider retained. Vault recovery
-must authenticate the plaintext separately. Adopting an older
+process authenticates what the provider retained. The recovery ceremony
+opens the [P059 capsule](../../40-proposals/059-participant-and-nym-key-role-derivation.md#vault-recovery-capsule-v1)
+in the authenticated line's audience and validates its private contents. Adopting an older
 snapshot as a content base leaves the authoritative head and current
 generation as the inputs to the repair CAS.
 

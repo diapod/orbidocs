@@ -325,6 +325,60 @@ of roles and purposes, and the ceremonial recipient. The
 provider-bound owner derivations have
 [separate vectors](../../schemas/golden/p059-provider-recovery-derivation.v1.json).
 
+#### Vault recovery capsule v1 {#vault-recovery-capsule-v1}
+
+The capsule carries private recovery content for a provider line or a
+local bundle. Export uses the pinned X-Wing public descriptor and a
+fresh, random 32-byte content key for each capsule. The ceremonial
+recipient reconstructs its private key from the phrase. Keep the
+recipient CID, participant identity, vault id and private inventory
+out of the clear header. Provider acceptance authenticates exact
+capsule octets in its own scope. Only the recovery ceremony can check
+whether their payload opens and satisfies the private vault contract.
+
+| Octets | Field |
+| --- | --- |
+| 0–7 | ASCII `OBXVRE01` |
+| 8–1127 | Raw X-Wing encapsulation ciphertext, ML-KEM first |
+| 1128–1151 | Random XChaCha20-Poly1305 nonce for the content-key wrap |
+| 1152–1175 | Independent random XChaCha20-Poly1305 nonce for the payload |
+| 1176–1223 | Wrapped 32-byte content key and 16-byte authentication tag |
+| 1224–end | Encrypted payload and 16-byte authentication tag |
+
+The profile accepts between 1 and 16775976 plaintext octets. The
+complete capsule has a hard limit of 16777216 octets. Shorter limits
+from the enrolled line and the transport also apply. An unknown
+marker, empty payload or extra unauthenticated octet is refused.
+
+The P104 §3.2 envelope derivation uses the X-Wing shared secret and
+the JCS context below. Values for the recipient and audience come
+from the independently admitted scope. The capsule serializes only
+the octets in the framing table.
+
+| Context member | Value |
+| --- | --- |
+| `suite` | `x25519-mlkem768-hkdf-sha256+xchacha20-poly1305@v1` |
+| `domain` | `orbiplex/p059/vault-recovery/v1` |
+| `recipient/key/id` | CID-based key identifier of the ceremonial recovery recipient |
+| `audience` | Closed object with `kind: provider-line`, `provider/key/id` and the opaque `line/id`, or a closed object with only `kind: local-bundle` |
+
+The key wrap authenticates octets 0–1175 as AAD. The payload
+authenticates octets 0–1223. A provider-line opening uses the line
+and provider of the verified readback. A local bundle supplies its
+explicit local audience. Its outer admission checks the chosen copy's
+provenance before installation. Anyone with the public recipient can
+seal a new capsule. A fresh content key also supplies input
+to the existing domain-separated derivation for an optional
+case-key projection. The projection owner applies the existing case
+policy and audit. Provider readback of a capsule supplies historical
+content. The current observed head and authority generation still
+govern repair and live activation.
+
+The [capsule vectors](../../schemas/golden/p059-vault-recovery-capsule.v1.json)
+use the first public X-Wing draft-11 Appendix C vector. A Python
+generator derives the wrap key and uses libsodium to produce both
+capsules. The Rust reader checks the exact context, key and payload.
+
 ### 3. Participant roles
 
 The minimum role model is:
