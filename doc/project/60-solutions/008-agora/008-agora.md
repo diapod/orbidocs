@@ -254,7 +254,10 @@ proof. A signed receipt for another write also leaves the outcome
 unknown. Once the request starts transmission, reconcile an unknown
 result using the original signed operation and the current provider's
 attested view. An effect that crossed the durable commit boundary
-survives a timeout.
+survives a timeout. An exact retry uses the original signed
+control and ciphertext under the current authority check. The
+[P059 device journal](../../40-proposals/059-participant-and-nym-key-role-derivation.md#device-local-publication-journal)
+preserves those bytes on the caller side.
 
 ### Recovery provider host startup {#recovery-provider-host}
 

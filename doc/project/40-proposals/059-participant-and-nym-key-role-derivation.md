@@ -379,6 +379,29 @@ use the first public X-Wing draft-11 Appendix C vector. A Python
 generator derives the wrap key and uses libsodium to produce both
 capsules. The Rust reader checks the exact context, key and payload.
 
+#### Device-local publication journal
+
+A request for a new publication names the previously confirmed local
+operation, if any. A stale local predecessor is refused before
+contacting the provider. The publisher checks a fresh, nonce-bound
+head before assigning a new operation id and preparing the write.
+If it has a previously confirmed head for this device and line,
+the head in the new reply must agree with it.
+Persist the exact signed CAS control and capsule together before
+transmitting either. A refusal without a confirming proof or a lost
+response leaves the same write pending. After restart the publisher
+can repeat its saved operation without projecting or re-sealing the
+live Vault. A different operation cannot replace a pending write.
+The publisher verifies and persists the exact signed receipt before
+reporting a new confirmation. That receipt establishes the
+historical acceptance of these bytes. A live consumer needs current
+authority for its own operation.
+
+The publication journal lives in provider-device custody. Profile
+backup explicitly excludes that subtree, including future enrolled
+device keys. Restore refuses a cut containing this custody. A new
+profile requires a device enrollment before it can publish.
+
 #### Local export and import with a public recipient {#vault-recovery-bundle-v2}
 
 The local recovery-bundle export capability supports the profile
