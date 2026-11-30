@@ -288,7 +288,11 @@ message-envelope.v1 artifact kind.
 LIST requires strictly increasing entries beyond the exclusive
 cursor and a continuation matching the final entry of a full page.
 An inconsistent response after transmission leaves the outcome
-unknown.
+unknown. The signed LIST selector can restrict the page to one
+`artifact/id`. Its cursor must name the same artifact. A filtered page
+contains only versions visible under the same partition and scoped
+grant rules as the original LIST. The client also checks the filter
+on every returned selector.
 
 The recording producer submits immutable ciphertext. Reconciliation
 reads the exact version before attempting another PUT. Matching
@@ -354,6 +358,29 @@ bounds the local catalog to 1,024 slots per provider. Production
 admission requires slot retirement coordinated with provider expiry.
 Distribution of grantee slots and selection across retained versions
 have separate acceptance criteria.
+
+### Opening the visible recording chain {#opening-visible-recording-chain}
+
+The historical reader takes an independent first-version anchor,
+a private recipient index and the reader's provider reference.
+It verifies the provider and access partition against the passport
+before requesting a page. An absent local index withholds the read.
+Provider scope permits LIST and exact GET. Reading a grant uses the
+grantee's own partition and the provider's authorized version prefix.
+
+The reader obtains the ordered catalog for the selected artifact,
+in pages of up to 16. The current component bounds a single read to
+64 exact versions, each subject to the recording entry byte limit.
+Every GET must match its corresponding LIST entry, including
+acceptance, digest and visibility revision. A deletion or restoration
+observed between the two operations invalidates the read. The current
+grant may limit the catalog to an older prefix of the artifact.
+Slots outside that visible prefix stay local. The application codec
+verifies the complete predecessor chain and immutable content anchor,
+then authenticates the highest visible version for which the local
+index supplies a wrap. A missing wrap index gives no access. An
+inconsistent indexed wrap or broken chain yields an integrity error.
+Local authority is rechecked before releasing bytes.
 
 ### Current recording recipient bindings {#current-recording-recipient-bindings}
 

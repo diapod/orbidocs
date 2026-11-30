@@ -179,6 +179,10 @@
         "op": {
           "const": "list"
         },
+        "artifact/id": {
+          "$ref": "#/$defs/artifact",
+          "description": "Optional restriction to one visible artifact. Any cursor must refer to the same artifact."
+        },
         "after": {
           "oneOf": [
             {
