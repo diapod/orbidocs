@@ -2837,6 +2837,13 @@ published event can continue propagating under the room's rules. AD owns
 transport retries after handoff. Agora owns admission and the author's
 projection of its facts. A transport status supplies no admission decision.
 
+The A1a SQLite exercise uses a public `relayed / soft-fail` signal.
+The delivery and both readback requests may use direct HTTP to the admitted
+relay when current consent and the P013/S010 route policy permit that
+non-anonymous route. The signed `routing/profile: direct` remains ineligible
+for public Whisper publication. A missing route for `hard-fail` or missing
+fallback permission stops the effect before I/O.
+
 For each destination, fold observed facts into transport state, admission
 state, last availability and the permitted next action. Durable admission
 survives later loss of availability or consent. An observation for one relay
