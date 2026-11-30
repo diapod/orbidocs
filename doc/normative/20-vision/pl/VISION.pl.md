@@ -15,21 +15,22 @@ i wzajemnie sobie pomagać.
 
 ## Suwerenność inteligencji i wiedzy
 
-Ten dokument opisuje rój wolnych modeli sztucznej inteligencji – infrastrukturę,
-która wspiera człowieka w przetrwaniu i rozwoju oraz chroni go przed zagrożeniami.
+Chcemy, by ludzie i społeczności mogli sami rozstrzygać, z kim rozmawiają, co
+zachowują we wspólnej pamięci i kiedy zapraszają do współpracy sztuczną
+inteligencję.
 
 ## Esencja
 
-Budujemy globalną sieć **węzłów** uruchamianych przez wolontariuszy.
+Budujemy globalną sieć **węzłów**. Węzeł może prowadzić jedna osoba, grupa
+sąsiadów czy biblioteka. Do rozmowy z drugim człowiekiem nie potrzeba modelu.
+Kiedy przydaje się tłumacz, pomoc w rozumowaniu albo narzędzie do tworzenia
+obrazów, uczestnicy mogą sięgnąć po wolne modele i powierzać zadania agentom.
+Tak rozumiemy **rój** zdolny do współpracy bez jednego ośrodka władzy.
 
-Na węzłach działają agenty AI i lokalne modele (LLM, dyfuzyjne, inne
-wyspecjalizowane), które współpracują jak **rój**: bez jednego centrum, ośrodka
-władzy czy właściciela kapitału.
-
-Rdzeniem roju jest odporny protokół komunikacyjny, który poza bazową funkcją
-zbiorowej inteligencji może włączać dodatkowe organy zdolności, m.in. **memarium**
-(pamięć, która nie znika), **sensorium** (konektory do świata) i **inquirium**
-(ograniczone akty zapytywania modeli oraz inferencji).
+Rdzeniem roju jest odporny protokół komunikacyjny. Na nim opierają się
+dodatkowe zdolności: **memarium** (pamięć tego, co postanawiamy zachować),
+**sensorium** (łączność ze światem) i **inquirium** (ograniczone akty
+zapytywania modeli oraz inferencji).
 
 Nie jest to "alternatywny *chatbot*" ani kolejny rozproszony agent, lecz **publiczna
 infrastruktura [sensu i sprawczości](../../90-supplementary/pl/ONTOLOGICAL-BASIS.pl.md)**, budowana w duchu [wolnego
@@ -51,70 +52,42 @@ poziomie osobistym i relacyjnym) oraz
 **[sprawiedliwościowym](../../30-core-values/pl/CORE-VALUES.pl.md#opieka-i-sprawiedliwosc-jako-dwa-tryby-relacyjne)** (proceduralna
 odpowiedzialność, sankcje i nagrody za skutki – na poziomie systemowym i relacyjnym).
 
-Kolektywna inteligencja roju nie odtwarza dawnej hierarchii, lecz dostarcza
-rozproszonej i proceduralnej warstwy wsparcia, audytowalnej oraz mniej podatnej na
-osobiste sentymenty, prestiż i lokalne układy niż pojedynczy ludzcy arbitrzy.
+Miarą opieki jest również to, czy człowiek odzyskał poczucie bezpieczeństwa
+i może znów decydować o sobie. W sporze model może zauważyć sprzeczność
+w relacjach albo pomóc sformułować pytanie, którego dotąd nikt nie zadał.
+Rozstrzygnięcie należy do ludzi, którzy mają do tego mandat i odpowiadają
+wobec osób dotkniętych decyzją.
 
 ## Pragmatyczna przewaga
 
-Wyróżnikiem nie jest sama możliwość rozmowy z modelem, lecz zamknięta pętla uczenia
-roju: węzły wspólnie rozwiązują realne problemy, wartościowe debaty są zachowywane
-jako transkrypty źródłowe, te trafiają do "przechowalni" i publicznych lub
-federacyjnych vaultów, a następnie stają się materiałem do bezpiecznej specjalizacji
-modeli.
+Ktoś idzie pod adres zaznaczony na sąsiedzkiej mapie pomocy i zastaje
+zamknięte drzwi. Dzwoni do osoby pełniącej dyżur i ustala nowy adres oraz
+godziny otwarcia punktu. Opiekunka mapy nanosi poprawkę wraz ze źródłem
+i datą sprawdzenia. Kto jutro ruszy z dostawą, wie już, dokąd jechać
+i jak świeża jest ta wiadomość. Rozmowa może przeminąć, a to, czego ludzie
+się dowiedzieli, przyda się następnej osobie.
 
-W praktyce oznacza to sekwencję:
-
-1. pytanie
-2. debata
-3. transkrypt
-4. kuracja
-5. pamięć / *vault*
-6. dotrenowanie modelu
-7. lepsze przyszłe odpowiedzi
-
-Przewaga narasta w czasie: rój nie tylko odpowiada, ale uczy się z własnej pracy –
-bez utraty suwerenności nad pamięcią, źródłami i zasadami treningu.
-
-Wraz z dojrzewaniem kolektywnego rozumowania wspieranego przez AI możliwa staje się
-bardziej dynamiczna i granularna ochrona zasad współżycia społecznego: godność i jej
-pochodne normatywne (np. różne rodzaje wolności, ochrona własności itd.) mogą być
-chronione precyzyjniej, ponieważ:
-
-- ich fenomenologiczny punkt końcowy jest zawsze ludzki – widoczny w stanie układu
-  nerwowego jednostki (poczuciu bezpieczeństwa, przeciążeniu, zdolności do regulacji
-  i sprawczości);
-
-- kontekst rozumowania sieci sztucznej inteligencji może pomieścić istotne szczegóły
-  wielu łańcuchów przyczynowo-skutkowych zdarzeń i ludzkich interakcji, a na tej
-  podstawie diagnozować przyczyny konfliktów i szukać rozwiązań – coś, czego nie
-  można osiągnąć posługując się ogólnymi zasadami kodeksów i fragmentarycznymi
-  wnioskami kotwiczonymi w ocenach sytuacji przez uczestników.
-
-Mechanizm ten jest analogiczny do przejścia od przybliżonych rozliczeń w odchodzących
-do lamusa modelach wynagradzania za twórczość do precyzyjnych podziałów zysków
-w mediach strumieniowych – rozliczenia bazują na realnych aktach użycia (z często
-sekundową rozdzielczością czasową), które kumulatywnie mogą dawać zupełnie inny obraz
-niż prognozowany statystycznie.
+Chcemy, żeby rój w ten sposób uczył się z własnej pracy. Czasem warto zachować
+także samą rozmowę, udostępnić materiał szerzej albo użyć go do specjalizacji
+wolnego modelu. Utrwalenie, publikacja i trening mają różne skutki. Każde
+wymaga własnej podstawy i odpowiednich uprawnień. Uczestnicy mogą zgodzić się
+na zachowanie rozmowy przez tydzień w gronie dyżurnych i na tym poprzestać.
+Uzgodniony cel i czas przechowywania dotyczą także dozwolonych kopii,
+gdziekolwiek je zapisano.
 
 ## Dobrowolna wymiana
 
-Rój nie jest wyłącznie infrastrukturą wiedzy, ale również przestrzenią dobrowolnej
-wymiany usług opartych na sztucznej inteligencji. Uczestnik, który potrzebuje
-grafiki, tłumaczenia, analizy danych lub specjalistycznej pomocy agentowej, może
-zlecić zadanie innemu węzłowi i rozliczyć je wewnętrznym środkiem wymiany – kredytami
-usługowymi – bez pośrednictwa platform reklamowych czy nadzoru korporacyjnego.
+Sąsiedzi prowadzą mapę w darze dla każdego, kto jej potrzebuje. Kiedy chcą
+udostępnić ją osobom mówiącym innym językiem, mogą umówić się z nieznaną im
+tłumaczką na pracę za wynagrodzeniem. Obie strony ustalają, co ma powstać,
+kto przyjmie przekład i jak rozstrzygną ewentualny spór. O pomoc można
+poprosić niezależnie od salda i dotychczasowej reputacji.
 
-Ekonomia roju jest celowo prosta: kredyty usługowe wpływają do systemu przez bramki
-płatności, a zlecenie przechodzi przez jawny cykl kontraktowy z blokadą środków
-(ang. escrow) nadzorowaną przez zaufane węzły organizacji parasolowej. Środki są
-zwalniane dopiero po potwierdzeniu realizacji zadania przez zleceniodawcę lub przez
-arbitra.
-
-To nie jest zdecentralizowany rynek finansowy, lecz nadzorowany obieg pracy: mała,
-audytowalna pętla, w której zaufanie opiera się na procedurze
-i [reputacji](../../30-core-values/pl/CORE-VALUES.pl.md#reputacja-jako-zabezpieczenie-nie-status),
-nie na spekulacji.
+Jeśli federacja lub usługa przewiduje kredyty usługowe i depozyt powierniczy
+(*escrow*), strony mogą wybrać takie rozliczenie. Środki zostaną zwolnione po
+potwierdzeniu wykonania przez zleceniodawcę albo po rozstrzygnięciu arbitra.
+[Reputacja](../../30-core-values/pl/CORE-VALUES.pl.md#reputacja-jako-zabezpieczenie-nie-status)
+może pomóc stronom ocenić ryzyko zlecenia.
 
 Wymiana nie jest tu [przeciwieństwem daru, lecz jego skalowalnym
 dopełnieniem](../../30-core-values/pl/CORE-VALUES.pl.md#dar-i-wymiana-jako-jeden-obieg).
@@ -211,9 +184,10 @@ osobistymi pobudkami, zależni od sympatii i aktualnych osobistych warunków �
 że znikają punkty oparcia gwarantujące bezpieczną przestrzeń wzrostu społeczeństw
 jako całości.
 
-Dzięki zdolności roju do agregowania społecznych sygnałów z wielu źródeł i etyce
-zaszytej w protokołach postępowania, mamy szansę na arbitraże bardziej odporne na
-niejasne intencje mianowanych instytucji.
+Gdy rozstrzygnięcie dotyczy twojego życia, masz prawo wiedzieć, kto je podjął,
+na czym się oparł i do kogo możesz się odwołać. Jeśli w uzasadnieniu pominięto
+twoją relację, musi być miejsce na jej wysłuchanie i sprostowanie błędu.
+Można ujawnić podstawę decyzji, chroniąc zarazem cudze prywatne świadectwo.
 
 ### Przeciążenie poznawcze i blokada współdziałania
 
@@ -288,8 +262,9 @@ rozwoju – bez uzależniania od czyjejś łaski.
 To jest projekt techniczny, lecz wartości nie są tu PR-em – są **kontraktem
 zachowań**.
 
-1. **Suwerenność** – użytkownik może odejść z danymi w 5 minut (formaty otwarte,
-    eksport, migracja).
+1. **Suwerenność** – możesz zabrać swoje dane i reguły dostępu w otwartym
+    formacie, odtworzyć je na innym węźle i sprawdzić, które uprawnienia
+    nadal obowiązują. Przywrócenie kopii nie przywraca cofniętej zgody.
 
 2. **Lokalność jako tryb domyślny** (ang. *local-first*) – preferujemy obliczenia
     i pamięć lokalnie; sieć jest dodatkiem, nie warunkiem.
@@ -314,6 +289,13 @@ zachowań**.
 
 8. **Higiena epistemiczna** – oddzielamy poziomy: opis, redukcję, wyjaśnienie,
     doświadczenie, kulturę.
+
+    Kiedy przez Whisper dociera pogłoska, że punkt pomocy zmienił adres,
+    pozostaje ona wiadomością do sprawdzenia. Autor określa, komu ją ujawni,
+    a publikacja wymaga osobnej decyzji. Opinię można wyrazić o konkretnej
+    wersji mapy, choćby samą oceną. W komentarzu w Agorze można zapytać,
+    kiedy sprawdzono podany adres. Dziesięć osób przekazujących jedną
+    relację nadal powołuje się na jedno źródło.
 
 Operacyjnie traktujemy inteligencję przede wszystkim jako **zdolność formułowania
 trafnych predykcji** i aktualizowania ich po kontakcie z wynikiem.
@@ -362,6 +344,12 @@ Warto mieć na uwadze warunek brzegowy: użycie sensorium musi pozostawać
 podporządkowane zgodzie, minimalizacji danych, separacji kontekstów i celowi
 ochronnemu. Sensorium nie jest pretekstem do budowy infrastruktury nadzoru.
 
+Wyobraź sobie, że czytnik Sensorium zauważa zmianę godzin na publicznej stronie
+schroniska. Widzisz źródło i czas odczytu. To, czy schronisko rzeczywiście
+wcześniej zamyka drzwi, jest jeszcze pytaniem. Możesz pominąć zmianę, zachować
+prywatną notatkę albo przygotować pogłoskę do przekazania przez Whisper.
+Zanim ją udostępnisz, możesz usunąć zbędne dane i wybrać odbiorców.
+
 ### Inquirium
 
 **Inquirium** jest organem ograniczonego zapytywania modeli i inferencji:
@@ -380,6 +368,10 @@ Warunek brzegowy jest równie ważny: wynik modelu jest dowodem, rekomendacją,
 szkicem albo kandydatem transformacji. Sam z siebie nie jest prawdą,
 uprawnieniem, publikacją, autorytetem routingu ani aktywacją kryzysową.
 
+Rozważamy również [ręczną konsultację z modelem](../../../project/40-proposals/101-manual-inference-exchange.md).
+Osoba obecna przy węźle decyduje, czy zezwolić na udostępnienie pytania.
+Dopiero wtedy może sama przenieść je do wybranego czatu i przynieść odpowiedź.
+
 ## Architektura: warstwy i kontrakty (stratyfikacja w praktyce)
 
 Sieć jest zbudowana jak [dobrze stratyfikowany
@@ -388,15 +380,14 @@ stają się abstraktami, a te z kolei – konkretami dla kolejnych warstw.
 
 ### Warstwa 0: Węzeł (Node)
 
-Węzeł to komputer wolontariusza (PC, serwer, NAS, RPi, laptop), który uruchamia:
+Węzeł to miejsce, w którym osoba, wspólnota lub instytucja przechowuje własne
+dane i określa zasady dostępu do nich. Może działać na laptopie, serwerze, NAS-ie
+czy Raspberry Pi. Zależnie od potrzeb można na nim uruchomić lokalne memarium,
+podłączyć sensorium lub powierzyć pracę agentom i modelom.
 
-- środowisko uruchomieniowe agentów,
-- lokalne modele,
-- lokalne memaria,
-- konektory sensorium,
-- zasady (ang. *policies*) bezpieczeństwa.
-
-**Węzeł działa nawet bez Internetu.** Sieć jest opcją, nie zależnością.
+**Węzeł zachowuje użyteczność bez Internetu.** Możesz zajrzeć do zachowanej
+mapy lub przygotować wiadomość. Do doręczenia jej drugiej osobie potrzebna
+będzie droga między waszymi węzłami.
 
 ### Warstwa 1: Agent
 
@@ -410,6 +401,13 @@ Agent to proces z jasno określonym kontraktem:
 Agent może pełnić różne role: rozmówca (LLM), twórca obrazów (dyfuzja), pomocnik
 matematyczny, gracz, bibliotekarz (nawigator po lokalnym memarium), strażnik reguł
 (ang. *guardrails-as-code*) czy rzecznik i mediator w sytuacjach konfliktowych.
+
+Możesz poprosić agenta o porównanie dwóch poradników i dać mu prawo do ich
+lokalnego odczytu. Na ekranie powinno być widać, co napisali autorzy, co
+zaproponował model i co agent rzeczywiście zrobił. Przesłanie tekstu
+zewnętrznemu dostawcy i opublikowanie porównania wymagają osobnych uprawnień.
+W każdej chwili możesz sprawdzić zakres zadania, zatrzymać agenta lub cofnąć
+mu dostęp.
 
 ### Warstwa 2: Przestrzenie pamięciowe
 
@@ -446,11 +444,33 @@ cofania. Ludzie o różnych poglądach mogą realizować ten sam praktyczny cel 
 narzędzia, gdy te zaczynają im ten cel dyktować. Taka współpraca przeciwdziała odwrotnej
 adaptacji bez skupiania władzy politycznej w jednym miejscu.
 
+Projekt Orbiplex odpowiada za protokoły, które rozwija. Społeczność ustanawia
+własny ustrój. Może czerpać inspirację z [projektu Konstytucji](../../40-constitution/pl/CONSTITUTION.pl.md)
+albo wyraźnie przyjąć jego postanowienia w określonym zakresie. Samo użycie
+protokołu nie oznacza takiego zobowiązania. Federacja techniczna wyznacza
+domenę zaufania: kilka społeczności może korzystać z tego samego korzenia,
+zachowując własne zasady. O tym, kto może korzystać ze wspólnej usługi
+i na jakich warunkach, decyduje porozumienie zawarte w tej sprawie.
+
+Strażnicy kluczy podpisują pakiet korzenia federacji w granicach powierzonego
+im mandatu. Prawo do poręczenia konkretnej usługi wymaga osobnego umocowania,
+a sam podpis pod pakietem nie daje władzy nad społecznością.
+
+Podpisując pierwszy pakiet korzenia, założycielski krąg strażników może
+dobrowolnie związać sobie ręce proponowanym [paktem Odyseusza](../../../project/40-proposals/107-guardian-powers.md#accession).
+Od tej chwili strażnicy i ich następcy mogą już tylko zachować lub zawęzić
+objęte paktem uprawnienia. Jeśli w okresie wstępnym do podjęcia danej decyzji
+wystarcza mniej głosów, krąg może ten okres skrócić, lecz nie może go przedłużyć.
+Gdy okres wstępny dobiega końca, wyższy próg wchodzi w życie bez kolejnego głosowania.
+
+Emergat to nazwa pierwszej planowanej federacji publicznej.
+Inne społeczności mogą obrać własną drogę.
+
 Największym ryzykiem decentralizacji jest nowa forma oligarchii: strażnicy
 repozytoriów, operatorzy infrastruktury, ekosystemy dostawców.
 
-Zatem ład organizacyjny (ang.  *governance*) jest tu polityką zapisaną w kodzie
-(ang. *policy-as-code*):
+Część wspólnych ustaleń można wyrazić w kodzie (ang. *policy-as-code*).
+W praktyce zależy nam na następujących gwarancjach:
 
 - polityki są jawne i wersjonowane,
 - decyzje są protokołowane,
@@ -557,11 +577,17 @@ wynikać z jakości pracy, trafności decyzji i zaufania wspólnoty – nie z
 
 ## Kamienie milowe (droga od wizji do rzeczy)
 
-1. **Minimalny węzeł**: środowisko uruchomieniowe agentów + jeden lub więcej
-    modeli + opcjonalnie lokalne memarium.
+1. **Własny węzeł.** Pierwszym krokiem jest samodzielne uruchomienie węzła,
+    zapisanie własnej notatki i odczytanie jej po ponownym uruchomieniu.
+    Ma to być możliwe lokalnie, bez modelu AI i bez konta u jego dostawcy.
 
-2. **Protokół wymiany**: zadania, wyniki, tożsamości; w późniejszych fazach –
-    walidowana reputacja proceduralna.
+2. **Pierwsza prywatna rozmowa.** Chcemy, by dwie osoby na niezależnych
+    węzłach mogły się odnaleźć, choćby przez dobrowolnie udostępniony alias,
+    i poprosić o kontakt. Każda decyduje, czy przyjmie wiadomości od drugiej
+    i czy doda ją do kontaktów. Gdy obie się zgodzą na wiadomości, mogą sobie
+    odpisać. Każda może później cofnąć zgodę. Jeśli węzeł odbiorcy jest
+    offline, nadawca ma widzieć różnicę między złożeniem zaszyfrowanej
+    wiadomości w skrzynce a potwierdzeniem doręczenia do węzła odbiorcy.
 
 3. **Pierwsze rozmowy w roju (alfa).** Chcemy, by uczestnicy korzystający z własnych węzłów
     mogli dzielić się pogłoskami przez Whisper na warunkach ujawnienia określonych przez autora.
