@@ -472,6 +472,41 @@ grant revision refuses the update. The component bounds the catalog
 to 64 grantee records and 512 KiB of capsule and reference bytes per
 provider, with at most 4 KiB per reference.
 
+#### Sharing a recording from the stopped owner profile {#operator-pointer-share}
+
+```sh
+orbiplex-node-daemon profile-recovery provider-device share-recording \
+  --data-dir PROFILE --participant PARTICIPANT \
+  --request PRIVATE_JSON --to CAPSULE --mnemonic-stdin
+```
+
+The private request uses `p104-agora-recording-share.local.v1`. Its
+`vault/ref` contains the owner reference. The operator fixes
+`grantee/subject`, `artifact/id`, the positive `version` and
+`entry/sha256`. `grant/previous` is absent, null, or the exact
+`{revision, sha256}` stamp to replace. The three epoch-second fields are
+`grant/not-before`, `grant/not-after` and `request/not-after`. Choose a
+fresh 32-byte multibase base64url `operation/id` and keep the request
+unchanged for retries. The grantee supplies `recipient/role`,
+`recipient/signer/key-id`, `recipient/agreement/key-id`,
+`recipient/agreement/key-index`, `recipient/recovery/key-id` and
+`recipient/recovery/descriptor` by controlled exchange.
+
+The owner catalog supplies the accepted version and content anchor. The
+local writer index supplies the matching grantee wrap and its private
+hint. If that index has aged out, the owner prepares and accepts a new
+rewrap. Use the trusted P059 ceremonial environment for the phrase. The
+private device-local journal bounds retained attempts to 32 per owner
+partition and removes expired attempts when staging a new one. It
+commits the exact signed grant before submission
+and the exact capsule before writing a new private file outside the
+profile. The existing output is preserved. A matching prior file can
+be acknowledged while its attempt is retained. A fresh export, including
+retry to an absent path, requires an effective exact grant at the pinned
+provider. The output report carries the grant stamp for the recipient's
+independent import request. The grant stamp and capsule carry distinct
+evidence of authorization and the historical wrap.
+
 #### Importing a pointer through controlled exchange {#operator-pointer-import}
 
 The recipient saves the received capsule as a private binary file
