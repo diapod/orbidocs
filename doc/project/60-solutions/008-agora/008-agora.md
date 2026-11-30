@@ -216,6 +216,18 @@ time floor and prior acceptance survive provider restart. Challenge
 creation and the cut each release their own share of the owner metadata
 reservation. A rolled-back transaction rolls back its release as well.
 
+The provider signs a [cut response](../../../schemas/agora-recovery-device-cut-response.v1.schema.json)
+only after the corresponding transaction commits. Its signing domain
+is the response schema literal. It binds the full owner intent, the
+provider nonce and a closed result. Challenge evidence includes the
+provider's issue time. Cut evidence includes the original acceptance
+time and the exact successor authority generation. To accept an issue
+response, the client matches it to the outstanding prepare and its
+own time budget. To accept a cut response, it matches the exact
+application, including the nonce. An exact receipt reconciles the
+prior cut even after its challenge expired. It records the generation
+at commit. Check the current generation with fresh provider evidence.
+
 ### Private recovery line records {#private-recovery-line-records}
 
 The records below carry control and evidence for an admitted provider
@@ -230,10 +242,11 @@ described above.
 | [Head query](../../../schemas/agora-recovery-line-head-query.v1.schema.json) | Admitted line reader | Provider, line, current authority generation and a fresh 32-byte client nonce. |
 | [Head attestation](../../../schemas/agora-recovery-line-head-attestation.v1.schema.json) | Independently pinned provider | Query scope and nonce, current authority generation, observed provider time and the current acceptance fact. The fact is null for an admitted empty line. |
 
-For the four single-proof families above, the exact `schema`
+For the single-proof families, the exact `schema`
 literal is the contextual signing domain. The preimage is JCS of the
-bounded closed JSON control record with the top-level `proof` removed. Both components use the P104 §7.2
-profile `mldsa87+ed448@v1`. The signature context uses the signer's
+bounded closed JSON control record with the top-level `proof`
+removed. Both components use the P104 §7.2 profile
+`mldsa87+ed448@v1`. The signature context uses the signer's
 canonical descriptor CID. The reader obtains the signer descriptor
 from independently admitted policy or verified authority with the
 matching role. Control records have a 16 KiB ceiling. Integer fields
@@ -274,9 +287,12 @@ It keeps acceptance facts after their blobs expire, so an exact
 receipt can still be reconciled. The admitted ordinary version count
 bounds these facts across the line's lifetime. Replenishment and a
 capacity increase are provider-authorized lifecycle actions. The
-private store port receives an already authenticated owner act for
-admission, cut and approval of a base. Network authentication and
-provider-signed confirmations belong to the surrounding adapter.
+private store receives verified cut controls and provisioned local
+admission and base approval. Its response adapter assembles exact
+signed proofs from committed storage results. A signer failure after
+commit leaves the caller without evidence of the effect. Exact retry
+reconciles that result before a new operation. Key custody and network
+authentication belong to the service composition.
 
 A client binds the challenge to a current, independently admitted
 provider pin and line scope. Keep exactly one outstanding nonce per

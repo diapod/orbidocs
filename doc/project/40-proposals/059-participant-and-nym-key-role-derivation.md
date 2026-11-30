@@ -436,6 +436,14 @@ grant. Archive and recovery bundle exports can carry public references.
 They exclude keys or reusable secret credentials for the device
 delegations. Recovery generates new device keys before delegation.
 
+A freshly recovered owner can ask the pinned provider for the current
+authority generation and exact delegate pair. The private lookup uses
+both admitted ceremonial proofs and binds its response to the
+client's fresh nonce. It needs only the opaque line, independent
+provider pin and recovered owner keys. The lookup authorizes only the
+disclosure. The cut still compares the
+returned generation and delegate pair inside the effect transaction.
+
 The operator verifies the provider pin before contact. A one-time
 challenge binds the provider, scope and operation. To reclaim an
 existing line and private vault rights, B proves possession of the
