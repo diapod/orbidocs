@@ -413,7 +413,17 @@ owner binding yields `vault.blocked-owner-key`. Additional unavailable
 bindings are reported separately and the encrypted entry may still be
 prepared for the owner. The host keeps recipient identities and key
 material in its private custody. The preparation response binds a digest
-of the entire canonical signed envelope.
+of the entire canonical signed envelope. Before returning the response,
+the host commits the exact encrypted entry with that digest in the
+private owner partition. Repeating PREPARE before the first submit
+returns the same entry and decision after a new authority check. This
+also preserves the original provider address after address-key rotation.
+A different source cannot reserve an active artifact address. The host
+bounds its pending ciphertext copies to 512 KiB per owner partition.
+Backlog pressure is distinct from an individual oversized entry. After
+exact provider acceptance and durable local indexing, the host releases
+its ciphertext copy and keeps the decision fingerprint for readback
+with the bytes Messaging already retained.
 
 Messaging saves the encrypted bytes and exact decision in SQLite before
 calling `agora.vault.submit-recording`. Before crossing that boundary it
@@ -431,6 +441,7 @@ and digest and releases the local retry bytes.
 
 | Effect | Owner and recovery contract |
 | --- | --- |
+| Host preparation | The daemon commits the exact protected candidate in its device-local partition before returning it. Replaying a candidate needs current authority and preserves its provider address, digest and decision. |
 | Local preparation | Messaging SQLite owns the `transactional-withheld` retry record keyed to the accepted envelope and selected recording. Its commit precedes the submit. Historical or unattributed jobs cannot prepare or submit after restore. |
 | Provider PUT | S008 owns the `irreversible-external` effect at its exact version commit. The provider receipt and Messaging row carry its exact identity. Loss of the response requires exact reconciliation with the host. A later refusal cannot settle the earlier possible effect. |
 
