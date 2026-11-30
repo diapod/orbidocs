@@ -212,7 +212,8 @@ admitted recovery line using `recovery-line bind-vault --data-dir DIR
 43 unpadded base64url characters encoding 32 bytes. A binding is
 unique per provider subject and line. Admission charges one 4096-byte
 metadata allowance and retries of the exact binding do not charge
-again. Grantee admission and grant updates have separate owner policy.
+again. A grantee uses a separately admitted read-only partition, with the
+same passport format and independent device authority.
 
 The holder sends
 [`agora-vault-passport-request.v1`](../../../schemas/agora-vault-passport-request.v1.schema.json)
@@ -254,7 +255,7 @@ passport bytes, the live TLS channel binding and one operation selector.
 V2 artifact IDs use `agora-artifact:v2:u` and the 43-character
 unpadded base64url encoding of the 32 opaque address bytes. Order
 pages by the decoded artifact bytes and the numeric version within
-the currently authorized partition. Every page is a new request with
+the currently authorized recording view. Every page is a new request with
 a new channel binding. Only PUT carries a request attachment.
 
 The provider checks the durable generation, holder, validity and
@@ -262,6 +263,55 @@ current partition grant in the same SQLite immediate transaction
 that writes or reads the entry. A cut commits through this same
 transaction boundary. Every new operation checks current authority,
 including a retry of a committed PUT and every page of a list.
+
+### Private recording grants {#private-vault-grants}
+
+A grantee admitted to an independent private line with exactly the
+LIST and GET operations starts with an empty view. The source partition's
+ceremonial Vault owner signs an
+[`agora-vault-grant-request.v1`](../../../schemas/agora-vault-grant-request.v1.schema.json)
+for one opaque artifact address and one such grantee partition. The
+request is scoped to the pinned provider, source line and source
+partition. The signed request carries a nonce, an exclusive deadline
+within 300 seconds of provider time and a closed action. Both request
+and reply use their schema identifiers as P104 §7.2 signature domains.
+The private TLS frame uses operation kind 10 with an empty attachment.
+
+| Action | Durable effect |
+| --- | --- |
+| Inspect | Read the latest grant stamp in the exact source, grantee and artifact scope. |
+| Grant | Compare the exact preceding revision and request digest, or require absence for revision 1. Install access through an existing visible version with the stated exact digest. The grant is effective in its half-open validity interval, bounded by 365 days. |
+| Revoke | Compare the exact current live or expired grant stamp and advance to a terminal revision for that grant. A later grant requires a new owner decision against the revocation stamp. |
+
+The pinned provider signs
+[`agora-vault-grant-result.v1`](../../../schemas/agora-vault-grant-result.v1.schema.json)
+against the exact verified request. The response reports provider time and the
+current or applied fact. Exact retries of the latest mutation return its
+original logical result. A superseded request cannot reinstate access.
+Grant and recall are durable external effects. A fresh inspect can
+reconcile an unknown result before the owner signs another act.
+Each new grant charges the source partition's ordinary capacity for its
+durable metadata and future revocation. Inspection and revocation consume
+no new grant storage. The artifact address in a given grantee view is
+bound to its first source partition across grant revisions.
+
+The provider authorizes a grantee's LIST page or exact GET in one
+transaction against the current device passport, current unrevoked grant,
+provider time, authenticated version ceiling and source retention marker.
+It returns the original ciphertext and unchanged version metadata for
+only the admitted prefix. New versions above the ceiling remain outside
+the view. Expiry, recall and hidden or finalized source entries suppress
+access, including when the grantee passport remains valid. Older grants
+cannot become current through expiry or recall. Cutting the grantee
+device removes its access and preserves the owner's grant.
+The provider stores one ciphertext copy and keeps recipient key
+identifiers outside this protocol. Past copies already received by the
+grantee remain outside provider control.
+
+This grant controls ciphertext retrieval. The private authorization
+index and the independently selected agreement key control successful
+opening. Distribution of that index and fresh-profile grantee
+installation belong to the recording custody workflow.
 
 ### Versioned private Vault entries {#vault-entry-v2}
 
