@@ -2890,6 +2890,16 @@ within the signed read horizon. The author signs the whole JCS challenge under
 relay checks its own saved challenge and consumes it atomically under its
 current read authorization.
 
+The SQLite POST on `/v2/agora/topics/{key}/records` accepts
+[`agora-publication-admission-request.v1`](../../schemas/agora-publication-admission-request.v1.schema.json)
+for a bound full-record attempt. Its closed carrier embeds the existing
+admission request and signed submission. The receiver checks the destination
+against the host's public node identity, then binds it to the witness and
+exact author bytes in SQLite. An unsupported carrier must be refused as a
+whole. The original unbound admission request remains available to its
+existing callers. A successful POST is still distinct from a commit
+observation through the readback protocol.
+
 Expose a minimal authenticated result bound to the exact commit, destination
 and bytes. Whisper's contextual portion supplies its scope and evidence digest.
 The relay keeps status, inventory and witness internals private. Validate the

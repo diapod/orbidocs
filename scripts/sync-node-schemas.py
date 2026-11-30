@@ -216,6 +216,7 @@ SCHEMA_WHITELIST = (
     "agora-admission-material.v3.schema.json",
     "agora-admission-source-policy.v1.schema.json",
     "agora-matrix-homeserver-admission.v1.schema.json",
+    "agora-publication-admission-request.v1.schema.json",
     "agora-publication-submission.v1.schema.json",
     "agora-publication-read-challenge.v1.schema.json",
     "agora-admission-request.v1.schema.json",
