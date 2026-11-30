@@ -278,6 +278,7 @@ SCHEMA_WHITELIST = (
     "agora-vault-prepare-recording-result.local.v1.schema.json",
     "agora-vault-submit-recording.local.v1.schema.json",
     "agora-vault-submit-recording-result.local.v1.schema.json",
+    "agora-recording-recipient-policy.v1.schema.json",
     "agora-vault-grant-request.v1.schema.json",
     "agora-vault-grant-result.v1.schema.json",
     "agora-vault-retention-request.v1.schema.json",

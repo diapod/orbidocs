@@ -340,6 +340,36 @@ facts on each use. A restored profile establishes new authority through
 the recovery ceremony. Copying an older complete custody directory is
 outside the local clock fence's protection.
 
+### Forward recording recipient policy {#forward-recording-recipient-policy}
+
+The daemon admits a complete
+[`agora-recording-recipient-policy.v1`](../../../schemas/agora-recording-recipient-policy.v1.schema.json)
+for one thread, expected owner role and signing descriptor, pinned
+provider and private partition. The P104 composite proof signs the
+canonical JSON body under the schema's domain. Each additional
+recipient names an independently checked signing identity and role.
+Its half-open grant window lies within the policy window. The maximum
+window is 365 days. The closed roster allows up to fifteen additional
+identities, in the owner's signed decision order.
+
+The device seals the highest effective policy generation and exact
+signed-body digest before releasing prepared ciphertext. A new
+generation links to the previous exact revision. An exact replay
+preserves the prior revision. Conflicting content, a gap or an older
+revision withholds preparation. A future roster leaves the current
+revision available until the new roster takes effect. An expired
+effective revision still fences older grants. The initial local
+default admits only the independently authorized owner. After the
+daemon has observed a signed roster, omission of that roster withholds
+new recording until an admissible policy is supplied.
+
+An active grant with no usable binding yields an explicit partial
+result. A binding supplied for an identity absent from the active
+roster adds no wrap. Removal affects future preparations. Historical
+sharing and changes to existing wraps require separate authorization.
+The provider's exact artifact-prefix access grant governs LIST and GET
+independently. The private roster and thread remain within custody.
+
 ### Private recording grants {#private-vault-grants}
 
 A grantee admitted to an independent private line with exactly the
