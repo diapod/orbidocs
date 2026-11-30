@@ -365,5 +365,7 @@ opaque provider partition. Its provider-signed passport binds a
 composite device holder and a generation in the provider's own
 authority store. It carries no public participant chain. Provider
 proof alone supplies no right to perform an artifact effect. The
-consumer also needs exact holder proof and current provider authority.
+consumer verifies a holder proof over the exact passport, selected
+operation and current TLS channel. Current provider authority is
+checked separately at the artifact effect.
 This closed profile stays in its private provider audience.

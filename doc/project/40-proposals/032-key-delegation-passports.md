@@ -908,5 +908,6 @@ uses the same separation of proof, scope, trust and freshness.
 Its opaque partition and composite device reference do not expose a
 portable participant identity chain. A provider-signed passport is
 checked against the exact issuance request. Private effects require
-their own holder proof and the provider's current transactional
-generation and grant.
+a holder proof over the exact passport digest, operation selector and
+jointly derived channel binding. The provider rechecks the current
+generation and grant in the effect transaction.

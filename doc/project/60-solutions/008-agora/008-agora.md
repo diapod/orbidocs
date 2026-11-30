@@ -235,13 +235,34 @@ before adding the identifier and proof. The client checks the
 result against the exact request and the pinned provider. The wire
 records are private, and carry neither a participant ID nor a nym ID.
 
-The local client-token HTTP and host-capability routes refuse canonical
-subjects in this reserved namespace. The passport carries scope
-evidence. Each artifact operation requires a separate holder proof
-over its exact request and an effect-time check of the durable
-authority and current grant. Per-request proof and private artifact
-storage enforcement are separate integration gates. Withdrawing or changing authority can make an
-already issued passport unusable before its printed expiry.
+The local client-token HTTP and host-capability routes refuse the entire
+reserved subject namespace. The holder presents the exact passport with
+a separate
+[`agora-vault-operation.v1`](../../../schemas/agora-vault-operation.v1.schema.json)
+proof. Its P104 §7.2 signature covers the JCS record without `proof` in
+the schema domain, with the holder's CID in the signature context.
+The signed record binds provider, line, the SHA-256 digest of the exact
+passport bytes, the live TLS channel binding and one operation selector.
+
+| Action | Authenticated selector and attachment |
+| --- | --- |
+| `put` | Artifact ID, version and SHA-256 plus length of the exact attached encrypted entry. |
+| `list` | The exclusive cursor `(artifact/id, version)` or null for the first page, and a limit from 1 to 64. |
+| `get` | An exact artifact ID and version. |
+| `delete` | An expected head and the SHA-256 of its exact stored entry bytes. |
+
+V2 artifact IDs use `agora-artifact:v2:u` and the 43-character
+unpadded base64url encoding of the 32 opaque address bytes. Order
+pages by the decoded artifact bytes and the numeric version within
+the currently authorized partition. Every page is a new request with
+a new channel binding. Only PUT carries a request attachment.
+
+The passport carries scoped evidence. Agora must still check the
+durable generation, holder and current operation grant in the same
+transaction that performs a write or reads a page or entry. A cut or
+grant change can make an unexpired passport unusable. Until the store
+implements this boundary, the provider refuses all artifact operations
+on the private listener.
 
 ### Private recovery control ingress {#recovery-private-ingress}
 
@@ -278,24 +299,36 @@ the provider response signer have separate custody.
 Each connection accepts one request. The 41-byte header consists
 of a one-octet operation (1 for authority, 2 for cut, 3 for head,
 4 for CAS, 5 for history read, 6 for successor installation, 7 for Vault
-passport issuance or refresh), the 32 raw
+passport issuance or refresh and 8 for a Vault operation), the 32 raw
 octets of the opaque line, the unsigned 32-bit control length and the
-unsigned 32-bit snapshot length.
-Both lengths use big-endian order. Follow with the exact signed
-control bytes and, for CAS, the exact nonempty snapshot bytes.
-All other operations require a zero snapshot length. The receiver
-checks the header, the 16 KiB control limit and the configured
-snapshot ceiling before allocating the bodies. The admitted line
-policy can further narrow the snapshot ceiling. The host bounds
-concurrent connections and sets an absolute network deadline for
-each exchange, covering handshake and incremental reads.
+unsigned 32-bit attachment length. Both lengths use big-endian order.
+The ordinary signed control is followed by the exact nonempty snapshot
+for CAS. Opcode 8 uses a two-octet big-endian passport length within
+the control, followed by the exact passport and operation proof. Both
+records must be present. The optional attachment carries the exact PUT
+entry. Other requests carry no attachment.
 
-The response to a history read starts with two four-octet big-endian
-lengths for the signed control and the snapshot. A zero snapshot
-length means that no octets follow the control. Apply the 16 KiB
-control ceiling and the configured payload ceiling before allocation.
-The response to the other operations retains its four-octet control
-length and signed result. The connection closes after one response.
+Each side derives the Vault channel binding from its negotiated TLS
+1.3 connection using the label
+`EXPORTER-orbiplex-agora-vault-operation-v1`, an empty context and a
+32-octet output. The caller signs after independently verifying the
+TLS pin, and the provider checks the proof against its own exporter.
+Retry on a fresh connection requires a fresh holder proof and preserves
+the exact prepared PUT entry. One request per connection prevents
+reusing the proof within a connection.
+
+The receiver checks the header, 16 KiB control limit and configured
+attachment ceiling before allocation. The admitted line policy can
+further narrow the CAS snapshot ceiling. The host bounds concurrent
+connections and applies an absolute network deadline covering
+handshake, signing and incremental reads.
+
+History-read and Vault-operation responses start with two four-octet
+big-endian lengths for the control and its attachment. A zero
+attachment length means that no octets follow the control. Apply the
+same two ceilings before allocation. Other responses keep their
+four-octet control length and signed result. The connection closes
+after one response.
 Before a CAS, the client checks the signed input against the exact
 snapshot. A receipt confirms a CAS only if the pinned provider's
 signature covers the same scope, operation, authority generation,
