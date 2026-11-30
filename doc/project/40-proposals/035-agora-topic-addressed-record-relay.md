@@ -2908,6 +2908,24 @@ prepared proof, POST response or room acknowledgement alone cannot confirm
 admission. Different intent keys for identical public bytes have separate
 authorization and observations.
 
+The SQLite challenge endpoint is
+`POST /v2/agora/records/{id}/publication/challenge`. Its body is the signed
+submission, and its response is the challenge. The subsequent
+`GET /v2/agora/records/{id}/publication` presents the challenge nonce and
+proof in the `X-Orbiplex-Agora-Publication-Nonce` and
+`X-Orbiplex-Agora-Publication-Proof` headers. The relay checks its current
+client and topic history access on both requests. Challenges are volatile.
+A restart requires a fresh challenge. Responses carry `Cache-Control: no-store`.
+
+[`agora-publication-readback.v1`](../../schemas/agora-publication-readback.v1.schema.json)
+signs the JCS statement under the `orbiplex.agora-publication-readback.v1`
+prefix followed by a zero byte, using the destination node key under the
+explicit `agora.publication-readback.v1` host signer grant. The observation
+binds the signed submission and challenge nonce. The holder checks both,
+the pinned destination, the observation time and the signature. A committed
+outcome carries the exact store revision, contextual scope and receipt digest.
+An unresolved outcome supplies no negative admission claim.
+
 Under the existing SQLite policy in A1a, a refusal leaves no durable attempt,
 reservation or key binding on the relay. The author may retain its observed
 typed response. A lost refusal can be recovered by re-evaluating the exact
