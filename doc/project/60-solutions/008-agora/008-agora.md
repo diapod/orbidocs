@@ -375,10 +375,20 @@ The owner selects the recipient's independently checked P059 recovery
 descriptor through controlled exchange. The prepared P059 capsule
 uses a recording-grant audience scoped to the pinned provider and the
 grantee access partition. The hint and the recipient key identifier
-stay inside the capsule. The recipient retains the exact ciphertext
-in private recovery custody. The capsule reader checks the owner
-descriptor and source line from independent context. Opening with
-the wrong phrase, expected owner or access partition fails.
+stay inside the capsule. Admission retains the exact verified
+ciphertext with its checked `agora-vault-ref.v1` document in the
+recipient's private recording catalog. The confirmed P059 snapshot
+carries both. Exact retry preserves the prior record. A different
+capsule or reference at the same provider, partition, artifact and
+grant revision refuses the update. The component bounds the catalog
+to 64 grantee records and 512 KiB of capsule and reference bytes per
+provider, with at most 4 KiB per reference.
+
+The clean recipient profile installs this catalog from an authenticated
+selected snapshot. The capsule reader verifies the owner descriptor
+and source line from independent context. It then matches the signed
+artifact, version and grant stamp to the retained locator. A wrong
+phrase, expected owner or access partition causes refusal.
 
 The recovered index directs the historical reader to one exact
 version. The reader rederives the agreement key from the recipient's

@@ -575,8 +575,11 @@ current cumulative Vault under the enrolled public recovery recipient.
 The private `p059-provider-vault-payload.local.v1` object carries
 `schema`, `participant_id`, `seed_contract`, `exported_at` and
 `vault`. It can also carry `recordings/history`, the encrypted
-[owner recording catalog](../60-solutions/008-agora/008-agora.md#recoverable-owner-recordings)
-for that provider. An absent catalog has no entries. The provider-line
+[historical recording catalog](../60-solutions/008-agora/008-agora.md#recoverable-owner-recordings)
+for that provider. The catalog can carry accepted owner slots and exact
+[grantee pointer capsules](../60-solutions/008-agora/008-agora.md#recording-read-pointer)
+with their checked Vault references. An absent catalog has no entries.
+An older catalog without the grant collection carries no grantee pointers. The provider-line
 context authenticates the ciphertext. Local Sealer masters, device keys,
 forward grant policies and staged delivery intents stay outside this
 projection.
