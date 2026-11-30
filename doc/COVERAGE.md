@@ -21,12 +21,12 @@ Generated coverage snapshot for the current `doc/` structure.
 | `10-challenges` (Challenges) | `10` | `2` |
 | `20-memos` (Memos) | `46` | `11` |
 | `30-stories` (Stories) | `19` | `1` |
-| `40-proposals` (Proposals) | `130` | `108` |
+| `40-proposals` (Proposals) | `131` | `109` |
 | `50-requirements` (Requirements) | `17` | `15` |
 | `60-solutions` (Solutions) | `68` | `48` |
 
-- Total project markdown files: `300`
-- Proposals referencing source material: `108` / `130`
+- Total project markdown files: `301`
+- Proposals referencing source material: `109` / `131`
 - Requirements referencing source material: `15` / `17`
 
 ## Schema Workflow
@@ -411,7 +411,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`membership-sponsorship.v1.schema.json`](schemas-gen/schemas/membership-sponsorship.v1.md) | `18` | `0` | `yes` | `yes` | `1` | `1` |
 | [`message-envelope.v1.schema.json`](schemas-gen/schemas/message-envelope.v1.md) | `14` | `1` | `yes` | `yes` | `2` | `1` |
 | [`messaging-admission-identity.v1.schema.json`](schemas-gen/schemas/messaging-admission-identity.v1.md) | `5` | `0` | `yes` | `yes` | `1` | `0` |
-| [`messaging-archive-command.local.v1.schema.json`](schemas-gen/schemas/messaging-archive-command.local.v1.md) | `3` | `0` | `yes` | `no` | `0` | `0` |
+| [`messaging-archive-command.local.v1.schema.json`](schemas-gen/schemas/messaging-archive-command.local.v1.md) | `3` | `0` | `yes` | `yes` | `0` | `0` |
 | [`messaging-consent-renew.local.v1.schema.json`](schemas-gen/schemas/messaging-consent-renew.local.v1.md) | `2` | `0` | `yes` | `yes` | `0` | `0` |
 | [`messaging-consent-renew.local.v2.schema.json`](schemas-gen/schemas/messaging-consent-renew.local.v2.md) | `0` | `0` | `yes` | `yes` | `0` | `0` |
 | [`messaging-issuance-consent-withdraw.local.v1.schema.json`](schemas-gen/schemas/messaging-issuance-consent-withdraw.local.v1.md) | `1` | `0` | `yes` | `yes` | `1` | `0` |
@@ -936,10 +936,10 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`weak-signal-review.v1.schema.json`](schemas-gen/schemas/weak-signal-review.v1.md) | `10` | `0` | `yes` | `yes` | `0` | `0` |
 | [`weak-signal-web-review.v1.schema.json`](schemas-gen/schemas/weak-signal-web-review.v1.md) | `5` | `0` | `yes` | `yes` | `1` | `1` |
 | [`weak-signal-whisper-draft.local.v2.schema.json`](schemas-gen/schemas/weak-signal-whisper-draft.local.v2.md) | `17` | `0` | `yes` | `yes` | `0` | `0` |
-| [`whisper-adc-author-basis-operation.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-operation.local.v1.md) | `2` | `0` | `no` | `no` | `0` | `0` |
-| [`whisper-adc-author-basis-reply.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-reply.v1.md) | `13` | `0` | `no` | `no` | `0` | `2` |
-| [`whisper-adc-author-basis-request.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-request.v1.md) | `10` | `0` | `no` | `no` | `0` | `1` |
-| [`whisper-adc-author-basis-result.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-result.local.v1.md) | `0` | `0` | `no` | `no` | `0` | `1` |
+| [`whisper-adc-author-basis-operation.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-operation.local.v1.md) | `2` | `0` | `no` | `yes` | `0` | `0` |
+| [`whisper-adc-author-basis-reply.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-reply.v1.md) | `13` | `0` | `no` | `yes` | `0` | `2` |
+| [`whisper-adc-author-basis-request.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-request.v1.md) | `10` | `0` | `no` | `yes` | `0` | `1` |
+| [`whisper-adc-author-basis-result.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-result.local.v1.md) | `0` | `0` | `no` | `yes` | `0` | `1` |
 | [`whisper-adc-original-basis.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-original-basis.local.v1.md) | `5` | `0` | `no` | `yes` | `0` | `1` |
 | [`whisper-adc-proposal-request.v1.schema.json`](schemas-gen/schemas/whisper-adc-proposal-request.v1.md) | `11` | `0` | `no` | `yes` | `0` | `1` |
 | [`whisper-adc-source-evaluation.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-source-evaluation.local.v1.md) | `10` | `0` | `no` | `yes` | `0` | `1` |
@@ -970,7 +970,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`whisper-embargo-manifest.v1.schema.json`](schemas-gen/schemas/whisper-embargo-manifest.v1.md) | `12` | `1` | `no` | `yes` | `0` | `0` |
 | [`whisper-embargo-original.v1.schema.json`](schemas-gen/schemas/whisper-embargo-original.v1.md) | `15` | `0` | `no` | `yes` | `0` | `1` |
 | [`whisper-embargo-release.v1.schema.json`](schemas-gen/schemas/whisper-embargo-release.v1.md) | `4` | `0` | `no` | `yes` | `0` | `0` |
-| [`whisper-held-custody-withdrawal.v1.schema.json`](schemas-gen/schemas/whisper-held-custody-withdrawal.v1.md) | `8` | `0` | `yes` | `no` | `0` | `0` |
+| [`whisper-held-custody-withdrawal.v1.schema.json`](schemas-gen/schemas/whisper-held-custody-withdrawal.v1.md) | `8` | `0` | `yes` | `yes` | `0` | `0` |
 | [`whisper-interest.v1.schema.json`](schemas-gen/schemas/whisper-interest.v1.md) | `12` | `11` | `yes` | `yes` | `1` | `1` |
 | [`whisper-origin-lineage.v1.schema.json`](schemas-gen/schemas/whisper-origin-lineage.v1.md) | `2` | `0` | `no` | `yes` | `0` | `0` |
 | [`whisper-origin.v1.schema.json`](schemas-gen/schemas/whisper-origin.v1.md) | `4` | `1` | `no` | `yes` | `0` | `0` |
@@ -2178,6 +2178,6 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md`](project/40-proposals/091-file-backed-configuration-and-explainable-composition.md) | [`capability-guidance.v1.schema.json`](schemas-gen/schemas/capability-guidance.v1.md) |
 
 - Canonical schemas: `977`
-- Generated schema docs: `972`
+- Generated schema docs: `978`
 - Positive examples: `877`
 - Negative examples: `871`

@@ -28,6 +28,7 @@ Source schema: [`doc/schemas/capability-issuance-delegation.v1.schema.json`](../
 | [`request_root_version`](#field-request-root-version) | `yes` | integer |  |
 | [`status_authority`](#field-status-authority) | `yes` | object |  |
 | [`signatures`](#field-signatures) | `yes` | array |  |
+| [`readmission`](#field-readmission) | `no` | unspecified |  |
 
 ## Conditional Rules
 
@@ -85,6 +86,79 @@ Then:
           }
         }
       }
+    }
+  }
+}
+```
+
+### Rule 2
+
+When:
+
+```json
+{
+  "required": [
+    "readmission"
+  ]
+}
+```
+
+Then:
+
+```json
+{
+  "properties": {
+    "templates": {
+      "items": {
+        "properties": {
+          "template": {
+            "enum": [
+              "local-send",
+              "receive-consent",
+              "inac-consent"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### Rule 3
+
+When:
+
+```json
+{
+  "properties": {
+    "issuer_subject_ref": {
+      "pattern": "^org:did:key:"
+    },
+    "readmission": {
+      "properties": {
+        "action": {
+          "const": "replace"
+        }
+      }
+    }
+  },
+  "required": [
+    "issuer_subject_ref",
+    "readmission"
+  ]
+}
+```
+
+Then:
+
+```json
+{
+  "properties": {
+    "readmission": {
+      "required": [
+        "revocation_signatures"
+      ]
     }
   }
 }
@@ -181,3 +255,9 @@ Then:
 
 - Required: `yes`
 - Shape: array
+
+<a id="field-readmission"></a>
+## `readmission`
+
+- Required: `no`
+- Shape: unspecified
