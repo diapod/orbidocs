@@ -234,8 +234,9 @@ the provider response signer have separate custody.
 
 Each connection accepts one request. The 41-byte header consists
 of a one-octet operation (1 for authority, 2 for cut, 3 for head,
-4 for CAS, 5 for history read), the 32 raw octets of the opaque line, the unsigned
-32-bit control length and the unsigned 32-bit snapshot length.
+4 for CAS, 5 for history read, 6 for successor installation), the 32 raw
+octets of the opaque line, the unsigned 32-bit control length and the
+unsigned 32-bit snapshot length.
 Both lengths use big-endian order. Follow with the exact signed
 control bytes and, for CAS, the exact nonempty snapshot bytes.
 All other operations require a zero snapshot length. The receiver
@@ -386,6 +387,43 @@ application, including the nonce. An exact receipt reconciles the
 prior cut even after its challenge expired. It records the generation
 at commit. Check the current generation with fresh provider evidence.
 
+### Private device successor {#recovery-device-successor}
+
+After a cut, the provider operator confirms the exact repaired head
+and prepares the next reserve. An empty line uses a null head. The
+[device-successor control](../../../schemas/agora-recovery-device-successor.v1.schema.json)
+requires fresh proofs from the admitted line and Vault owners in the
+`agora-recovery-device-successor.v1/line-owner` and
+`agora-recovery-device-successor.v1/vault-owner` domains. Both proofs
+cover the closed JCS body with `proofs` omitted. It binds the provider,
+opaque line, cut generation, version and ciphertext digest of the
+prepared head, operation ID, distinct new delegate KeyIds, delegation
+validity and exclusive intent deadline. Both prospective composite
+signing descriptors must be enrolled with the provider for ingress.
+
+The provider matches the exact current head and prepared reserve, then
+checks that both proposed keys are separate from the provider, owners
+and previously cut keys in either role. A preparation uses
+`challenge: null`. The same intent receives the same nonce while the
+challenge is current. An expired unapplied intent can be replaced by
+one with a new operation ID. Apply repeats the intent with that nonce
+and both proofs. It rechecks the bounds with the provider clock inside
+the transaction. The delegation is current at installation and lasts
+up to 365 days. The intent deadline is at most five minutes ahead when
+the provider grants the challenge.
+
+The provider allocates 16 KiB for successor metadata during rearm.
+The prepare and apply transactions progressively release that
+reservation. Installation advances the authority generation, installs
+both delegate references and their validity atomically, preserves the
+exact head as the owner recovery base and makes the prepared capacity
+available to the next cut. The
+[provider response](../../../schemas/agora-recovery-device-successor-response.v1.schema.json)
+binds the exact intent and challenge or acceptance. An exact retry of
+a committed apply returns the historical acceptance after a restart,
+including after expiry or a later cut. A device uses a fresh authority
+observation to confirm its current grant.
+
 ### Private recovery line records {#private-recovery-line-records}
 
 The records below carry control and evidence for an admitted provider
@@ -500,7 +538,8 @@ digest. An empty line uses `head: null`. A nonempty line requires its
 current head to be the repair in the same cut generation. A stale head,
 an active pair or insufficient available provider capacity is refused.
 The command retains the previous repair bytes, allocates the next
-repair slot and two cut metadata reservations, and commits readiness
+repair slot, two cut metadata reservations and the successor reservation,
+and commits readiness
 and capacity accounting together. An empty line reuses its unused
 payload reservation. Exact retry returns the original preparation without
 a second charge. Once prepared, this generation permits replay of the
@@ -509,7 +548,10 @@ cut until an independently authorized successor effect.
 
 The SQLite upgrade keeps the existing repair payloads and accepts
 a separate pending slot for a later generation. Migration of an
-existing store is transactional. During the migration SQLite needs
+existing store is transactional. For an already rearmed line from the
+prior store schema, rerun the same rearm request to reserve successor
+metadata and account for the additional capacity before installation.
+During a legacy repair-slot migration SQLite needs
 space to copy the old table. The provider may retry the upgrade after
 making space if it cannot commit the migration.
 

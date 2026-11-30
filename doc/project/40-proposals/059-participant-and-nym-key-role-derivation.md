@@ -424,11 +424,34 @@ descriptors and the opaque line for provider-local admission. The
 provider's [local admission command](../60-solutions/008-agora/008-agora.md#provider-local-admission-and-preparation-of-the-next-reserve)
 owns quota and the initial delegation. After cut and repair,
 its rearm command protects the accepted repair and prepares the next
-reserve. Rearming carries no successor authority. `confirm` constructs an exact nonce-bearing query using the
-owner pair. It saves a generation only when the pinned provider signs a
+reserve. Rearming carries no successor authority. `confirm` constructs
+an exact nonce-bearing query using the owner pair. It saves a generation only when the pinned provider signs a
 current observation naming both prepared device keys in their correct
 roles. Neither public ceremony report contains the participant ID or
 the phrase. The service never receives the phrase.
+
+For a prepared replacement, the stopped-profile owner runs
+`provider-device succeed --data-dir PROFILE --participant ID --request FILE
+--mnemonic-stdin`. The owner-private request uses
+`p059-provider-succession.local.v1` and carries `provider/key/id`,
+`authority/generation`, `operation/id`, `head` (the repaired
+`version` and `ciphertext/sha256`, or null), `valid/from`,
+`valid/until` and `intent/not-after`. Times are epoch seconds.
+`operation/id` is a fresh multibase base64url encoding of 32 bytes.
+The two proposed delegate IDs come from the profile's prepared device
+keys. The provider operator enrolls both public descriptors before the
+ceremony.
+
+The ceremony checks a fresh authority observation at the adopted pin.
+While cut, it compares the signed head to the operator's exact request
+and runs the
+[dual-owner installation](../60-solutions/008-agora/008-agora.md#recovery-device-successor).
+Only a fresh provider observation of the prepared pair, expected
+successor generation and exact validity permits the local grant to be
+saved. After a lost response, retry the same request and check current
+authority first. The operator can distinguish current provider-confirmed
+device rights from the historical receipt of a particular installation.
+The ceremony leaves role activation to the consumer's R7 policy.
 
 The ordinary daemon exposes `POST
 /v1/operator/identity/p059/provider-publication` through authenticated

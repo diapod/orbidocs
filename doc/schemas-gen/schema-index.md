@@ -79,6 +79,8 @@ This page is generated from canonical JSON Schema files under `/doc/schemas`.
 | [`agora-recovery-authority-query.v1.schema.json`](../schemas/agora-recovery-authority-query.v1.schema.json) | [`agora-recovery-authority-query.v1.md`](schemas/agora-recovery-authority-query.v1.md) |  |
 | [`agora-recovery-device-cut-response.v1.schema.json`](../schemas/agora-recovery-device-cut-response.v1.schema.json) | [`agora-recovery-device-cut-response.v1.md`](schemas/agora-recovery-device-cut-response.v1.md) |  |
 | [`agora-recovery-device-cut.v1.schema.json`](../schemas/agora-recovery-device-cut.v1.schema.json) | [`agora-recovery-device-cut.v1.md`](schemas/agora-recovery-device-cut.v1.md) |  |
+| [`agora-recovery-device-successor-response.v1.schema.json`](../schemas/agora-recovery-device-successor-response.v1.schema.json) | [`agora-recovery-device-successor-response.v1.md`](schemas/agora-recovery-device-successor-response.v1.md) |  |
+| [`agora-recovery-device-successor.v1.schema.json`](../schemas/agora-recovery-device-successor.v1.schema.json) | [`agora-recovery-device-successor.v1.md`](schemas/agora-recovery-device-successor.v1.md) |  |
 | [`agora-recovery-line-cas.v1.schema.json`](../schemas/agora-recovery-line-cas.v1.schema.json) | [`agora-recovery-line-cas.v1.md`](schemas/agora-recovery-line-cas.v1.md) |  |
 | [`agora-recovery-line-head-attestation.v1.schema.json`](../schemas/agora-recovery-line-head-attestation.v1.schema.json) | [`agora-recovery-line-head-attestation.v1.md`](schemas/agora-recovery-line-head-attestation.v1.md) |  |
 | [`agora-recovery-line-head-query.v1.schema.json`](../schemas/agora-recovery-line-head-query.v1.schema.json) | [`agora-recovery-line-head-query.v1.md`](schemas/agora-recovery-line-head-query.v1.md) |  |

@@ -108,6 +108,8 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`agora-recovery-authority-query.v1.schema.json`](schemas-gen/schemas/agora-recovery-authority-query.v1.md) | `6` | `5` | `no` | `yes` | `0` | `0` |
 | [`agora-recovery-device-cut-response.v1.schema.json`](schemas-gen/schemas/agora-recovery-device-cut-response.v1.md) | `11` | `10` | `no` | `yes` | `0` | `0` |
 | [`agora-recovery-device-cut.v1.schema.json`](schemas-gen/schemas/agora-recovery-device-cut.v1.md) | `10` | `9` | `no` | `yes` | `0` | `0` |
+| [`agora-recovery-device-successor-response.v1.schema.json`](schemas-gen/schemas/agora-recovery-device-successor-response.v1.md) | `14` | `13` | `no` | `yes` | `0` | `0` |
+| [`agora-recovery-device-successor.v1.schema.json`](schemas-gen/schemas/agora-recovery-device-successor.v1.md) | `13` | `12` | `no` | `yes` | `0` | `0` |
 | [`agora-recovery-line-cas.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-cas.v1.md) | `10` | `9` | `no` | `yes` | `0` | `0` |
 | [`agora-recovery-line-head-attestation.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-head-attestation.v1.md) | `8` | `7` | `no` | `yes` | `0` | `0` |
 | [`agora-recovery-line-head-query.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-head-query.v1.md) | `6` | `5` | `no` | `yes` | `0` | `0` |
@@ -1144,6 +1146,8 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`agora-recovery-authority-query.v1.schema.json`](schemas-gen/schemas/agora-recovery-authority-query.v1.md) |  |  |
 | [`agora-recovery-device-cut-response.v1.schema.json`](schemas-gen/schemas/agora-recovery-device-cut-response.v1.md) |  |  |
 | [`agora-recovery-device-cut.v1.schema.json`](schemas-gen/schemas/agora-recovery-device-cut.v1.md) |  |  |
+| [`agora-recovery-device-successor-response.v1.schema.json`](schemas-gen/schemas/agora-recovery-device-successor-response.v1.md) |  |  |
+| [`agora-recovery-device-successor.v1.schema.json`](schemas-gen/schemas/agora-recovery-device-successor.v1.md) |  |  |
 | [`agora-recovery-line-cas.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-cas.v1.md) |  |  |
 | [`agora-recovery-line-head-attestation.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-head-attestation.v1.md) |  |  |
 | [`agora-recovery-line-head-query.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-head-query.v1.md) |  |  |
@@ -2286,7 +2290,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`doc/project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md`](project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md) | [`middleware-channel-accepted.v2.schema.json`](schemas-gen/schemas/middleware-channel-accepted.v2.md), [`middleware-channel-frame.v2.schema.json`](schemas-gen/schemas/middleware-channel-frame.v2.md), [`middleware-channel-hello.v2.schema.json`](schemas-gen/schemas/middleware-channel-hello.v2.md), [`middleware-channel-host-capability-call.v2.schema.json`](schemas-gen/schemas/middleware-channel-host-capability-call.v2.md) |
 | [`doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md`](project/40-proposals/091-file-backed-configuration-and-explainable-composition.md) | [`capability-guidance.v1.schema.json`](schemas-gen/schemas/capability-guidance.v1.md) |
 
-- Canonical schemas: `1031`
-- Generated schema docs: `1032`
+- Canonical schemas: `1033`
+- Generated schema docs: `1034`
 - Positive examples: `881`
 - Negative examples: `876`
