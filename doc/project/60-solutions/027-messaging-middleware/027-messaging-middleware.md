@@ -439,6 +439,16 @@ A later refusal, changed policy, mismatched digest or lost reply leaves
 artifact for that job. Success needs the exact provider artifact, version
 and digest and releases the local retry bytes.
 
+The host-local submit route admits the bound Messaging module on
+loopback HTTP or its current supervised channel session. In the
+readback-only implementation, the request selects no provider or owner
+partition. The daemon finds the exact retained decision under the local
+participant and pinned provider, uses a scoped passport, and checks a
+GET of the expected version against the submitted bytes. It returns
+`stored` after the historical owner index is durable. A missing version
+leaves the result withheld. First disclosure and retry of a missing PUT
+require the live recording authority composition.
+
 | Effect | Owner and recovery contract |
 | --- | --- |
 | Host preparation | The daemon commits the exact protected candidate in its device-local partition before returning it. Replaying a candidate needs current authority and preserves its provider address, digest and decision. |
