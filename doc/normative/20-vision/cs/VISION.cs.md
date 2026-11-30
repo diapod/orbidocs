@@ -549,12 +549,19 @@ z kvality práce, přesnosti rozhodnutí a důvěry komunity – nikoli z kultu 
 2. **Protokol výměny**: úkoly, výsledky, identity; v pozdějších fázích –
     validovaná procedurální reputace.
 
-3. **Sensorium starter kit**: teplota + alarmový mikrofon + kamera
+3. **První rozhovory v roji (alfa).** Chceme, aby účastníci mohli ze svých uzlů sdílet
+    zvěsti prostřednictvím protokolu Whisper za podmínek zpřístupnění, které určí autor.
+    Když někdo sdílí odkaz, ostatní mohou vyjádřit názor na odkazovaný materiál
+    a diskutovat o něm v Agoře ve vlákně, kde si navzájem odpovídají na komentáře.
+
+4. **Sensorium starter kit**: teplota + alarmový mikrofon + kamera
     (volitelně).
 
-4. **Krizový režim**: pohotová paměť znalostí, postupy, validace informací.
+5. **Krizový režim**: pohotová paměť znalostí, postupy, validace informací.
 
-5. **Federace komunit**: malé roje se spojují do větších – bez ztráty autonomie.
+6. **Výměna mezi federacemi.** Účastníci z různých federací mohou například diskutovat
+    ve společné místnosti podle dohodnutých pravidel přístupu. Každá federace si zachovává
+    vlastní identitu a určuje, která oprávnění v rámci této spolupráce uznává.
 
 ## Závěr
 
