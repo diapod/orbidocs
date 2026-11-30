@@ -193,6 +193,31 @@ The provider contract distinguishes admission, cryptographic proof
 verification, current authorization and the resulting storage effect.
 
 
+### Provider response key custody {#recovery-provider-response-custody}
+
+Provision a dedicated provider response key from independent OS
+randomness. Its public descriptor supplies the pin used in the
+participant ceremony. Store the software key as a canonical Sealer
+payload envelope with `xchacha20-poly1305@v1`. The protected payload
+is exactly the 32-byte ML-DSA-87 seed followed by the 57-byte Ed448
+seed. Wrapping info is the ASCII string
+`orbiplex/v1/agora/recovery-provider/response-key/wrap`.
+AAD is the ASCII string `orbiplex/v1/agora/recovery-provider/response-key`,
+one zero octet and the full canonical binary provider CID.
+
+Configure the host-owned wrapping key reference independently of the
+envelope. Bind the Sealer policy to the internal
+`p059-provider-response-key` caller and the exact reference. Allow
+sealing for provisioning and opening for response signing. The
+signer uses the sealed material for one closed response operation
+at a time, checks the recovered key against the independent pin
+and drops the expanded key. Its public surfaces expose the descriptor,
+sealed bytes at provisioning and contextual proofs. Restore the
+same provider with its existing envelope, authenticated wrapping
+key and pin. Missing key material or a failed check leaves readback
+unavailable. Re-provisioning creates a new identity and requires
+the provider succession procedure.
+
 ### First owner lookup {#recovery-authority-lookup}
 
 An owner recovering without local state sends a private
