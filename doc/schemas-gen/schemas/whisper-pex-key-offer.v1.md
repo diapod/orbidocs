@@ -18,12 +18,14 @@ Source schema: [`doc/schemas/whisper-pex-key-offer.v1.schema.json`](../../schema
 | [`recipient/role`](#field-recipient-role) | `yes` | enum: `protected-signal-custodian`, `case-authority`, `case-applicant`, `held-custody-recipient` |  |
 | [`sender/id`](#field-sender-id) | `yes` | string |  |
 | [`exchange/handle`](#field-exchange-handle) | `yes` | string |  |
-| [`payload/schema`](#field-payload-schema) | `yes` | enum: `whisper-protected-signal.v1`, `whisper-case-command.v1`, `whisper-case-result.v1`, `whisper-embargo-custody-transfer.v1` |  |
+| [`payload/schema`](#field-payload-schema) | `yes` | enum: `whisper-protected-signal.v1`, `whisper-case-command.v1`, `whisper-case-result.v1`, `whisper-embargo-custody-transfer.v1`, `whisper-held-custody-withdrawal.v1` |  |
 | [`recipient/key`](#field-recipient-key) | `yes` | string |  |
 | [`recipient/key-ref`](#field-recipient-key-ref) | `yes` | string |  |
 | [`reply/key`](#field-reply-key) | `yes` | string |  |
 | [`issued/at`](#field-issued-at) | `yes` | string |  |
 | [`expires/at`](#field-expires-at) | `yes` | string |  |
+| [`custody/profile`](#field-custody-profile) | `no` | const: `whisper-embargo-custody:v1` |  |
+| [`custody/not-after`](#field-custody-not-after) | `no` | string | Signed local custody obligation. Its horizon covers the case independently of the shorter exchange lease. |
 | [`signature`](#field-signature) | `yes` | object |  |
 
 ## Conditional Rules
@@ -46,9 +48,16 @@ Then:
 
 ```json
 {
+  "required": [
+    "custody/profile",
+    "custody/not-after"
+  ],
   "properties": {
     "payload/schema": {
-      "const": "whisper-embargo-custody-transfer.v1"
+      "enum": [
+        "whisper-embargo-custody-transfer.v1",
+        "whisper-held-custody-withdrawal.v1"
+      ]
     }
   }
 }
@@ -96,7 +105,7 @@ Then:
 ## `payload/schema`
 
 - Required: `yes`
-- Shape: enum: `whisper-protected-signal.v1`, `whisper-case-command.v1`, `whisper-case-result.v1`, `whisper-embargo-custody-transfer.v1`
+- Shape: enum: `whisper-protected-signal.v1`, `whisper-case-command.v1`, `whisper-case-result.v1`, `whisper-embargo-custody-transfer.v1`, `whisper-held-custody-withdrawal.v1`
 
 <a id="field-recipient-key"></a>
 ## `recipient/key`
@@ -127,6 +136,20 @@ Then:
 
 - Required: `yes`
 - Shape: string
+
+<a id="field-custody-profile"></a>
+## `custody/profile`
+
+- Required: `no`
+- Shape: const: `whisper-embargo-custody:v1`
+
+<a id="field-custody-not-after"></a>
+## `custody/not-after`
+
+- Required: `no`
+- Shape: string
+
+Signed local custody obligation. Its horizon covers the case independently of the shorter exchange lease.
 
 <a id="field-signature"></a>
 ## `signature`

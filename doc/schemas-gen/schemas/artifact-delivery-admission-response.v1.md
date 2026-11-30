@@ -37,6 +37,7 @@ Response returned by an Artifact Delivery acceptor after admission or fail-close
 | [`idempotency/key`](#field-idempotency-key) | `no` | string \| null |  |
 | [`artifact/ref`](#field-artifact-ref) | `no` | string |  |
 | [`reason`](#field-reason) | `no` | string |  |
+| [`messaging/evidence`](#field-messaging-evidence) | `no` | unspecified |  |
 | [`diagnostic`](#field-diagnostic) | `no` | object |  |
 ## Field Semantics
 
@@ -69,6 +70,12 @@ Response returned by an Artifact Delivery acceptor after admission or fail-close
 
 - Required: `no`
 - Shape: string
+
+<a id="field-messaging-evidence"></a>
+## `messaging/evidence`
+
+- Required: `no`
+- Shape: unspecified
 
 <a id="field-diagnostic"></a>
 ## `diagnostic`

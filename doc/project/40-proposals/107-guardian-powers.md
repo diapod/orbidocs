@@ -162,7 +162,7 @@ rule: a namespace groups at least two keys of one domain.
 | Field | Type and default | Meaning |
 | :--- | :--- | :--- |
 | `guardian/powers` | map, default `{}` | Power key to power spec (§3–§5); a missing key or `null` means no power |
-| `guardian/powers-ratchet?` | boolean, default `false` | Powers may only narrow (§9); once `true`, stays `true` |
+| `guardian/powers-ratchet?` | boolean, default `false` | [Ulysses pact](#accession). The circle commits itself and its successors to keeping or narrowing its powers. Once enabled, the ratchet stays on. |
 | `guardian/community-rotatable?` | boolean, default `false` | Members may replace the circle (§10); refused by validators until P107-009 is implemented |
 | `guardian/term` | days or `null` | Maximum term per seat, counted from the pack that seated the Guardian; expiry opens the selection procedure for that seat |
 | `guardian/selection` | `"guardians"` (default), `"community"`, `"nominated-confirmed"` | Who selects new Guardians (§10); the last two are refused until P107-010 is implemented |
@@ -428,7 +428,13 @@ at accession (§9).
 
 ### 9. Ratchet, accession and visibility {#accession}
 
-**Ratchet.** With `guardian/powers-ratchet?: true`, every later pack may only
+**Ratchet (Ulysses pact).** Odysseus asked his crew to keep him tied to the
+mast even if he later ordered them to release him. The Guardians likewise
+bind their future decisions so members can rely on the limits they see today.
+The signing ceremony groups the affected settings in the
+[Ulysses pact review section](105-swarm-genesis-founding-ceremony.md#ulysses-pact-review).
+
+With `guardian/powers-ratchet?: true`, every later pack may only
 narrow Guardian powers, and a warm-up may only expire or shorten. A step
 narrows when no power becomes easier to use, faster or longer-lasting, and no
 member right shrinks. For each key that remains in the map:

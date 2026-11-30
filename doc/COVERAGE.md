@@ -21,12 +21,12 @@ Generated coverage snapshot for the current `doc/` structure.
 | `10-challenges` (Challenges) | `10` | `2` |
 | `20-memos` (Memos) | `46` | `11` |
 | `30-stories` (Stories) | `19` | `1` |
-| `40-proposals` (Proposals) | `130` | `108` |
+| `40-proposals` (Proposals) | `132` | `109` |
 | `50-requirements` (Requirements) | `17` | `15` |
 | `60-solutions` (Solutions) | `68` | `48` |
 
-- Total project markdown files: `300`
-- Proposals referencing source material: `108` / `130`
+- Total project markdown files: `302`
+- Proposals referencing source material: `109` / `132`
 - Requirements referencing source material: `15` / `17`
 
 ## Schema Workflow
@@ -104,6 +104,10 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`agora-query-attestation.v1.schema.json`](schemas-gen/schemas/agora-query-attestation.v1.md) | `15` | `15` | `yes` | `yes` | `1` | `1` |
 | [`agora-record-authoring.v1.schema.json`](schemas-gen/schemas/agora-record-authoring.v1.md) | `1` | `0` | `yes` | `yes` | `0` | `0` |
 | [`agora-record.v1.schema.json`](schemas-gen/schemas/agora-record.v1.md) | `19` | `19` | `yes` | `yes` | `9` | `0` |
+| [`agora-recovery-line-cas.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-cas.v1.md) | `10` | `9` | `no` | `yes` | `0` | `0` |
+| [`agora-recovery-line-head-attestation.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-head-attestation.v1.md) | `8` | `7` | `no` | `yes` | `0` | `0` |
+| [`agora-recovery-line-head-query.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-head-query.v1.md) | `6` | `5` | `no` | `yes` | `0` | `0` |
+| [`agora-recovery-line-receipt.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-receipt.v1.md) | `5` | `3` | `no` | `yes` | `0` | `0` |
 | [`agora-source-attestation-request.local.v1.schema.json`](schemas-gen/schemas/agora-source-attestation-request.local.v1.md) | `3` | `0` | `no` | `yes` | `1` | `3` |
 | [`agora-vault-entry.v1.schema.json`](schemas-gen/schemas/agora-vault-entry.v1.md) | `7` | `0` | `yes` | `yes` | `1` | `1` |
 | [`agora-vault-ref.v1.schema.json`](schemas-gen/schemas/agora-vault-ref.v1.md) | `9` | `1` | `no` | `yes` | `1` | `0` |
@@ -340,6 +344,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`execution-receipt.v1.schema.json`](schemas-gen/schemas/execution-receipt.v1.md) | `16` | `0` | `yes` | `yes` | `1` | `1` |
 | [`federated-envelope-declaration.v1.schema.json`](schemas-gen/schemas/federated-envelope-declaration.v1.md) | `12` | `0` | `yes` | `yes` | `1` | `1` |
 | [`federated-envelope-declaration.v2.schema.json`](schemas-gen/schemas/federated-envelope-declaration.v2.md) | `13` | `0` | `yes` | `yes` | `1` | `1` |
+| [`federation-guardian-enrollment.v1.schema.json`](schemas-gen/schemas/federation-guardian-enrollment.v1.md) | `11` | `0` | `no` | `yes` | `0` | `0` |
 | [`federation-node.v1.schema.json`](schemas-gen/schemas/federation-node.v1.md) | `16` | `0` | `no` | `yes` | `0` | `0` |
 | [`federation-root.v1.schema.json`](schemas-gen/schemas/federation-root.v1.md) | `12` | `12` | `yes` | `yes` | `4` | `10` |
 | [`federation-run.v1.schema.json`](schemas-gen/schemas/federation-run.v1.md) | `14` | `0` | `no` | `yes` | `0` | `0` |
@@ -387,7 +392,10 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`issuance-revocation-status.v1.schema.json`](schemas-gen/schemas/issuance-revocation-status.v1.md) | `10` | `0` | `yes` | `yes` | `1` | `0` |
 | [`issuer-admission-request-create.local.v1.schema.json`](schemas-gen/schemas/issuer-admission-request-create.local.v1.md) | `2` | `0` | `yes` | `yes` | `0` | `0` |
 | [`issuer-admission-request.v1.schema.json`](schemas-gen/schemas/issuer-admission-request.v1.md) | `14` | `0` | `yes` | `yes` | `0` | `0` |
+| [`key-agreement-binding.v1.schema.json`](schemas-gen/schemas/key-agreement-binding.v1.md) | `10` | `10` | `no` | `yes` | `0` | `0` |
+| [`key-agreement-revocation.v1.schema.json`](schemas-gen/schemas/key-agreement-revocation.v1.md) | `8` | `8` | `no` | `yes` | `0` | `0` |
 | [`key-delegation.v1.schema.json`](schemas-gen/schemas/key-delegation.v1.md) | `12` | `12` | `yes` | `yes` | `0` | `0` |
+| [`key-descriptor.v1.schema.json`](schemas-gen/schemas/key-descriptor.v1.md) | `2` | `0` | `no` | `yes` | `0` | `0` |
 | [`knowledge-artifact.v1.schema.json`](schemas-gen/schemas/knowledge-artifact.v1.md) | `14` | `14` | `yes` | `yes` | `1` | `1` |
 | [`learning-outcome.v1.schema.json`](schemas-gen/schemas/learning-outcome.v1.md) | `16` | `16` | `yes` | `yes` | `1` | `1` |
 | [`ledger-account.v1.schema.json`](schemas-gen/schemas/ledger-account.v1.md) | `16` | `15` | `yes` | `yes` | `2` | `1` |
@@ -411,7 +419,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`membership-sponsorship.v1.schema.json`](schemas-gen/schemas/membership-sponsorship.v1.md) | `18` | `0` | `yes` | `yes` | `1` | `1` |
 | [`message-envelope.v1.schema.json`](schemas-gen/schemas/message-envelope.v1.md) | `14` | `1` | `yes` | `yes` | `2` | `1` |
 | [`messaging-admission-identity.v1.schema.json`](schemas-gen/schemas/messaging-admission-identity.v1.md) | `5` | `0` | `yes` | `yes` | `1` | `0` |
-| [`messaging-archive-command.local.v1.schema.json`](schemas-gen/schemas/messaging-archive-command.local.v1.md) | `3` | `0` | `yes` | `no` | `0` | `0` |
+| [`messaging-archive-command.local.v1.schema.json`](schemas-gen/schemas/messaging-archive-command.local.v1.md) | `3` | `0` | `yes` | `yes` | `0` | `0` |
 | [`messaging-consent-renew.local.v1.schema.json`](schemas-gen/schemas/messaging-consent-renew.local.v1.md) | `2` | `0` | `yes` | `yes` | `0` | `0` |
 | [`messaging-consent-renew.local.v2.schema.json`](schemas-gen/schemas/messaging-consent-renew.local.v2.md) | `0` | `0` | `yes` | `yes` | `0` | `0` |
 | [`messaging-issuance-consent-withdraw.local.v1.schema.json`](schemas-gen/schemas/messaging-issuance-consent-withdraw.local.v1.md) | `1` | `0` | `yes` | `yes` | `1` | `0` |
@@ -936,10 +944,10 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`weak-signal-review.v1.schema.json`](schemas-gen/schemas/weak-signal-review.v1.md) | `10` | `0` | `yes` | `yes` | `0` | `0` |
 | [`weak-signal-web-review.v1.schema.json`](schemas-gen/schemas/weak-signal-web-review.v1.md) | `5` | `0` | `yes` | `yes` | `1` | `1` |
 | [`weak-signal-whisper-draft.local.v2.schema.json`](schemas-gen/schemas/weak-signal-whisper-draft.local.v2.md) | `17` | `0` | `yes` | `yes` | `0` | `0` |
-| [`whisper-adc-author-basis-operation.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-operation.local.v1.md) | `2` | `0` | `no` | `no` | `0` | `0` |
-| [`whisper-adc-author-basis-reply.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-reply.v1.md) | `13` | `0` | `no` | `no` | `0` | `2` |
-| [`whisper-adc-author-basis-request.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-request.v1.md) | `10` | `0` | `no` | `no` | `0` | `1` |
-| [`whisper-adc-author-basis-result.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-result.local.v1.md) | `0` | `0` | `no` | `no` | `0` | `1` |
+| [`whisper-adc-author-basis-operation.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-operation.local.v1.md) | `2` | `0` | `no` | `yes` | `0` | `0` |
+| [`whisper-adc-author-basis-reply.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-reply.v1.md) | `13` | `0` | `no` | `yes` | `0` | `2` |
+| [`whisper-adc-author-basis-request.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-request.v1.md) | `10` | `0` | `no` | `yes` | `0` | `1` |
+| [`whisper-adc-author-basis-result.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-author-basis-result.local.v1.md) | `0` | `0` | `no` | `yes` | `0` | `1` |
 | [`whisper-adc-original-basis.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-original-basis.local.v1.md) | `5` | `0` | `no` | `yes` | `0` | `1` |
 | [`whisper-adc-proposal-request.v1.schema.json`](schemas-gen/schemas/whisper-adc-proposal-request.v1.md) | `11` | `0` | `no` | `yes` | `0` | `1` |
 | [`whisper-adc-source-evaluation.local.v1.schema.json`](schemas-gen/schemas/whisper-adc-source-evaluation.local.v1.md) | `10` | `0` | `no` | `yes` | `0` | `1` |
@@ -970,7 +978,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`whisper-embargo-manifest.v1.schema.json`](schemas-gen/schemas/whisper-embargo-manifest.v1.md) | `12` | `1` | `no` | `yes` | `0` | `0` |
 | [`whisper-embargo-original.v1.schema.json`](schemas-gen/schemas/whisper-embargo-original.v1.md) | `15` | `0` | `no` | `yes` | `0` | `1` |
 | [`whisper-embargo-release.v1.schema.json`](schemas-gen/schemas/whisper-embargo-release.v1.md) | `4` | `0` | `no` | `yes` | `0` | `0` |
-| [`whisper-held-custody-withdrawal.v1.schema.json`](schemas-gen/schemas/whisper-held-custody-withdrawal.v1.md) | `8` | `0` | `yes` | `no` | `0` | `0` |
+| [`whisper-held-custody-withdrawal.v1.schema.json`](schemas-gen/schemas/whisper-held-custody-withdrawal.v1.md) | `8` | `0` | `yes` | `yes` | `0` | `0` |
 | [`whisper-interest.v1.schema.json`](schemas-gen/schemas/whisper-interest.v1.md) | `12` | `11` | `yes` | `yes` | `1` | `1` |
 | [`whisper-origin-lineage.v1.schema.json`](schemas-gen/schemas/whisper-origin-lineage.v1.md) | `2` | `0` | `no` | `yes` | `0` | `0` |
 | [`whisper-origin.v1.schema.json`](schemas-gen/schemas/whisper-origin.v1.md) | `4` | `1` | `no` | `yes` | `0` | `0` |
@@ -1086,6 +1094,10 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`agora-query-attestation.v1.schema.json`](schemas-gen/schemas/agora-query-attestation.v1.md) | [`requirements-006-node-networking-mvp.md`](project/50-requirements/requirements-006-node-networking-mvp.md), [`requirements-008-org-subject-rollout.md`](project/50-requirements/requirements-008-org-subject-rollout.md), [`requirements-010-middleware-executor.md`](project/50-requirements/requirements-010-middleware-executor.md), [`requirements-011-dator-arca-contracts.md`](project/50-requirements/requirements-011-dator-arca-contracts.md), [`requirements-014-resource-opinions.md`](project/50-requirements/requirements-014-resource-opinions.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md), [`story-005-whisper-rumor-intake.md`](project/30-stories/story-005-whisper-rumor-intake.md), [`story-006-buyer-node-components.md`](project/30-stories/story-006-buyer-node-components.md), [`story-006-voluntary-swarm-exchange.md`](project/30-stories/story-006-voluntary-swarm-exchange.md), [`story-007-settlement-capable-node.md`](project/30-stories/story-007-settlement-capable-node.md), [`story-008-cool-site-comment.md`](project/30-stories/story-008-cool-site-comment.md) |
 | [`agora-record-authoring.v1.schema.json`](schemas-gen/schemas/agora-record-authoring.v1.md) |  |  |
 | [`agora-record.v1.schema.json`](schemas-gen/schemas/agora-record.v1.md) | [`requirements-006-node-networking-mvp.md`](project/50-requirements/requirements-006-node-networking-mvp.md), [`requirements-010-middleware-executor.md`](project/50-requirements/requirements-010-middleware-executor.md), [`requirements-011-dator-arca-contracts.md`](project/50-requirements/requirements-011-dator-arca-contracts.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md), [`story-005-whisper-rumor-intake.md`](project/30-stories/story-005-whisper-rumor-intake.md), [`story-006-buyer-node-components.md`](project/30-stories/story-006-buyer-node-components.md), [`story-006-voluntary-swarm-exchange.md`](project/30-stories/story-006-voluntary-swarm-exchange.md), [`story-007-settlement-capable-node.md`](project/30-stories/story-007-settlement-capable-node.md) |
+| [`agora-recovery-line-cas.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-cas.v1.md) |  |  |
+| [`agora-recovery-line-head-attestation.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-head-attestation.v1.md) |  |  |
+| [`agora-recovery-line-head-query.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-head-query.v1.md) |  |  |
+| [`agora-recovery-line-receipt.v1.schema.json`](schemas-gen/schemas/agora-recovery-line-receipt.v1.md) |  |  |
 | [`agora-source-attestation-request.local.v1.schema.json`](schemas-gen/schemas/agora-source-attestation-request.local.v1.md) |  |  |
 | [`agora-vault-entry.v1.schema.json`](schemas-gen/schemas/agora-vault-entry.v1.md) | [`requirements-006-node-networking-mvp.md`](project/50-requirements/requirements-006-node-networking-mvp.md), [`requirements-010-middleware-executor.md`](project/50-requirements/requirements-010-middleware-executor.md), [`requirements-011-dator-arca-contracts.md`](project/50-requirements/requirements-011-dator-arca-contracts.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md), [`story-005-whisper-rumor-intake.md`](project/30-stories/story-005-whisper-rumor-intake.md), [`story-006-buyer-node-components.md`](project/30-stories/story-006-buyer-node-components.md), [`story-006-voluntary-swarm-exchange.md`](project/30-stories/story-006-voluntary-swarm-exchange.md), [`story-007-settlement-capable-node.md`](project/30-stories/story-007-settlement-capable-node.md) |
 | [`agora-vault-ref.v1.schema.json`](schemas-gen/schemas/agora-vault-ref.v1.md) |  |  |
@@ -1322,6 +1334,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`execution-receipt.v1.schema.json`](schemas-gen/schemas/execution-receipt.v1.md) |  |  |
 | [`federated-envelope-declaration.v1.schema.json`](schemas-gen/schemas/federated-envelope-declaration.v1.md) |  |  |
 | [`federated-envelope-declaration.v2.schema.json`](schemas-gen/schemas/federated-envelope-declaration.v2.md) |  |  |
+| [`federation-guardian-enrollment.v1.schema.json`](schemas-gen/schemas/federation-guardian-enrollment.v1.md) |  |  |
 | [`federation-node.v1.schema.json`](schemas-gen/schemas/federation-node.v1.md) |  |  |
 | [`federation-root.v1.schema.json`](schemas-gen/schemas/federation-root.v1.md) | [`requirements-006-node-networking-mvp.md`](project/50-requirements/requirements-006-node-networking-mvp.md), [`requirements-008-org-subject-rollout.md`](project/50-requirements/requirements-008-org-subject-rollout.md), [`requirements-010-middleware-executor.md`](project/50-requirements/requirements-010-middleware-executor.md), [`requirements-011-dator-arca-contracts.md`](project/50-requirements/requirements-011-dator-arca-contracts.md), [`requirements-014-resource-opinions.md`](project/50-requirements/requirements-014-resource-opinions.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md), [`story-005-whisper-rumor-intake.md`](project/30-stories/story-005-whisper-rumor-intake.md), [`story-006-buyer-node-components.md`](project/30-stories/story-006-buyer-node-components.md), [`story-006-voluntary-swarm-exchange.md`](project/30-stories/story-006-voluntary-swarm-exchange.md), [`story-007-settlement-capable-node.md`](project/30-stories/story-007-settlement-capable-node.md), [`story-008-cool-site-comment.md`](project/30-stories/story-008-cool-site-comment.md) |
 | [`federation-run.v1.schema.json`](schemas-gen/schemas/federation-run.v1.md) |  |  |
@@ -1369,7 +1382,10 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`issuance-revocation-status.v1.schema.json`](schemas-gen/schemas/issuance-revocation-status.v1.md) |  |  |
 | [`issuer-admission-request-create.local.v1.schema.json`](schemas-gen/schemas/issuer-admission-request-create.local.v1.md) |  |  |
 | [`issuer-admission-request.v1.schema.json`](schemas-gen/schemas/issuer-admission-request.v1.md) |  |  |
+| [`key-agreement-binding.v1.schema.json`](schemas-gen/schemas/key-agreement-binding.v1.md) |  |  |
+| [`key-agreement-revocation.v1.schema.json`](schemas-gen/schemas/key-agreement-revocation.v1.md) |  |  |
 | [`key-delegation.v1.schema.json`](schemas-gen/schemas/key-delegation.v1.md) | [`requirements-006-node-networking-mvp.md`](project/50-requirements/requirements-006-node-networking-mvp.md), [`requirements-010-middleware-executor.md`](project/50-requirements/requirements-010-middleware-executor.md), [`requirements-011-dator-arca-contracts.md`](project/50-requirements/requirements-011-dator-arca-contracts.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md), [`story-006-buyer-node-components.md`](project/30-stories/story-006-buyer-node-components.md), [`story-006-voluntary-swarm-exchange.md`](project/30-stories/story-006-voluntary-swarm-exchange.md), [`story-007-settlement-capable-node.md`](project/30-stories/story-007-settlement-capable-node.md) |
+| [`key-descriptor.v1.schema.json`](schemas-gen/schemas/key-descriptor.v1.md) |  |  |
 | [`knowledge-artifact.v1.schema.json`](schemas-gen/schemas/knowledge-artifact.v1.md) | [`requirements-002-peer-learning.md`](project/50-requirements/requirements-002-peer-learning.md), [`requirements-003-memory-archivists.md`](project/50-requirements/requirements-003-memory-archivists.md), [`requirements-004-transcript-curation.md`](project/50-requirements/requirements-004-transcript-curation.md), [`requirements-005-transcript-segments.md`](project/50-requirements/requirements-005-transcript-segments.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-002-federated-peer-learning.md`](project/30-stories/story-002-federated-peer-learning.md), [`story-003-remote-memory-preservation.md`](project/30-stories/story-003-remote-memory-preservation.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md) |
 | [`learning-outcome.v1.schema.json`](schemas-gen/schemas/learning-outcome.v1.md) | [`requirements-002-peer-learning.md`](project/50-requirements/requirements-002-peer-learning.md), [`requirements-003-memory-archivists.md`](project/50-requirements/requirements-003-memory-archivists.md), [`requirements-004-transcript-curation.md`](project/50-requirements/requirements-004-transcript-curation.md), [`requirements-005-transcript-segments.md`](project/50-requirements/requirements-005-transcript-segments.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-002-federated-peer-learning.md`](project/30-stories/story-002-federated-peer-learning.md), [`story-003-remote-memory-preservation.md`](project/30-stories/story-003-remote-memory-preservation.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md) |
 | [`ledger-account.v1.schema.json`](schemas-gen/schemas/ledger-account.v1.md) | [`requirements-007-gateway-escrow-mvp.md`](project/50-requirements/requirements-007-gateway-escrow-mvp.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md) |
@@ -2177,7 +2193,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`doc/project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md`](project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md) | [`middleware-channel-accepted.v2.schema.json`](schemas-gen/schemas/middleware-channel-accepted.v2.md), [`middleware-channel-frame.v2.schema.json`](schemas-gen/schemas/middleware-channel-frame.v2.md), [`middleware-channel-hello.v2.schema.json`](schemas-gen/schemas/middleware-channel-hello.v2.md), [`middleware-channel-host-capability-call.v2.schema.json`](schemas-gen/schemas/middleware-channel-host-capability-call.v2.md) |
 | [`doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md`](project/40-proposals/091-file-backed-configuration-and-explainable-composition.md) | [`capability-guidance.v1.schema.json`](schemas-gen/schemas/capability-guidance.v1.md) |
 
-- Canonical schemas: `977`
-- Generated schema docs: `972`
+- Canonical schemas: `985`
+- Generated schema docs: `986`
 - Positive examples: `877`
 - Negative examples: `871`
