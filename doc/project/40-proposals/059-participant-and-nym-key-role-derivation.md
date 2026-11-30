@@ -379,6 +379,50 @@ use the first public X-Wing draft-11 Appendix C vector. A Python
 generator derives the wrap key and uses libsodium to produce both
 capsules. The Rust reader checks the exact context, key and payload.
 
+#### Local export and import with a public recipient {#vault-recovery-bundle-v2}
+
+The local recovery-bundle export capability supports the profile
+`sealed-local-xwing`. It exports a closed
+[`participant-recovery-bundle.v2`](../../schemas/participant-recovery-bundle.v2.schema.json)
+after the ordinary local Vault unlock. The default `sealed-local`
+and the `sealed-local-seed-aux` profile still use their v1 readers.
+
+Participant creation, phrase import and the existing passphrase
+ceremony enroll the public recovery recipient. The daemon derives
+the expected legacy participant and checks it before installing the
+pin. The node-local Sealer authenticates the installed descriptor and
+its CID against the participant scope. Enrollment converges on the
+same pin on retry. An authenticated but different pin, a malformed
+pin and an unavailable pin cause refusal. The record carries public
+material only. A stopped profile archive lists the record as
+`historical-vault-recovery-recipient`. Identity restore leaves
+that source envelope in the archive. The destination enrolls its
+own copy from the phrase during recovery.
+
+Export seals the latest cumulative Vault and optional Sealer master
+recovery envelope inside the local-bundle capsule. It uses the random
+capsule content key as input to the existing Vault snapshot derivation
+and to the independent case-projection derivation. The case owner
+retains opt-in, expiry, erasure, reporting and `require` policy.
+The protected payload carries the participant and seed contract,
+canonical export time, zero or one Vault snapshot, and the optional
+Sealer recovery envelope. The clear report is diagnostic. The
+artifact reserves 64 KiB from the 16 MiB local API limit for its
+import wrapper.
+
+The operator retains `capsule/sha256` separately at export. On B,
+the local import wrapper supplies `expected-capsule/sha256` from
+that independent record, the chosen bundle, the phrase, and the
+target's local passphrase when creating its operational root. Import
+checks the fingerprint of the decoded bytes against the independent
+value and the displayed value before opening the capsule or
+installing any state. The phrase selects the recipient and binds
+the participant in the authenticated payload. The import preserves
+the existing private Vault lineage and case-key checks. A fresh
+profile keeps the public recipient, its new operational root and
+the recovered data. The phrase stays in the recovery operation.
+This is the historical recovery path R6.
+
 ### 3. Participant roles
 
 The minimum role model is:

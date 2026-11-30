@@ -286,6 +286,12 @@ Status:
   requires a target local passphrase before importing vault snapshots or sealer
   recovery material on a fresh host, and fail-closes before mutating local
   identity when that target passphrase is missing.
+- P104-004 adds the opt-in `sealed-local-xwing` profile. A normal Vault
+  unlock and an enrolled public recipient suffice to export the latest
+  Vault and its opted-in case keys. A fresh target checks a separately
+  recorded capsule fingerprint and opens the copy with the phrase, then
+  installs its own operational root and public pin. See the
+  [P059 v2 local bundle contract](../../40-proposals/059-participant-and-nym-key-role-derivation.md#vault-recovery-bundle-v2).
 
 ### Pseudonymous and Routing Metadata Privacy Guard
 
