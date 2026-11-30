@@ -335,29 +335,30 @@ under the existing [private operations](#private-provider-authority).
 ### Historical owner recording catalog {#recoverable-owner-recordings}
 
 The protected writer records an owner slot after accepting an exact
-first-version receipt or a matching readback. The slot carries the
-provider, partition, artifact, exact first-version digest, content
-anchor and acceptance time. The owner role, agreement key ID, key
-derivation index and wrap hint identify the corresponding private
-recipient. Local catalog persistence precedes the success reported to
-the retry owner. An exact replay preserves the same slot. A different
-anchor for that artifact refuses the update. If local persistence fails
-after provider acceptance, the prepared intent remains available for
-exact reconciliation.
+receipt or a matching readback. The first slot fixes the provider,
+partition, artifact, exact first-version digest, content anchor and
+acceptance time. Each accepted rewrap adds its exact version digest,
+predecessor digest, acceptance time and private slot for the same
+owner. The role, agreement key ID, derivation index and hint identify
+each historical recipient. Local catalog persistence precedes success
+reported to the retry owner. An exact replay preserves the same slot.
+An incompatible anchor or successor refuses the update. If local
+persistence fails after provider acceptance, the prepared intent
+remains available for exact reconciliation.
 
 The daemon seals the local catalog under the participant and provider.
 The confirmed P059 capsule carries the catalog inside its encrypted
 payload. A clean profile can import the historical slots from an
 authenticated selected snapshot. It uses its own scoped passport to
-retrieve the first version and rederives the historical key from its
-own source. The reader checks the accepted version and digest, the
-content anchor and the recipient key ID before releasing bytes locally.
-The catalog conveys neither a live grant nor a device credential.
-The current component recovers the first version for the owner and
-bounds the local catalog to 1,024 slots per provider. Production
-admission requires slot retirement coordinated with provider expiry.
-Distribution of grantee slots and selection across retained versions
-have separate acceptance criteria.
+retrieve the retained chain and rederives the key for the highest
+authorized and visible wrap. The reader checks the accepted version
+digests, content anchor and recipient key ID before releasing bytes
+locally. An older catalog with only the first slot still supports
+that slot. Current bounds are 1,024 anchors and 2,048 successor slots
+per provider. Agora admits new versions up to the shared reader limit
+of 64 versions per recording and 176 KiB per encoded entry. Production admission requires slot retirement
+coordinated with provider expiry. The catalog conveys historical
+facts. Current provider rights require independent authorization.
 
 ### Private recovery pointer for a granted recording {#recording-read-pointer}
 
@@ -587,9 +588,17 @@ failed authentication is an integrity refusal. A bad newest wrap
 cannot trigger a read of an older wrap. KEM and plaintext release
 follow chain validation. Authorizing rewrap is a separate owner
 decision. Rewrap uses a short-lived content-key lease, unchanged
-content block, exact latest predecessor and newly generated wraps.
-Messaging outbox integration and authenticated private index
-distribution remain open.
+content block, exactly approved predecessor and newly generated wraps.
+Staging checks that the predecessor has an accepted owner slot.
+The writer stages the exact bytes with the same stable operation ID
+and durable binding decision before any PUT. A fresh disclosure
+requires the same scoped approval and current bindings at effect
+time. Reconciliation first reads the exact version. Identical bytes
+settle a prior acceptance, and absent bytes still require current
+approval before disclosure. The component retains up to eight staged
+operations and 768 KiB of encoded rewrap entries per writer scope
+within the local retry window. Messaging outbox integration and
+operator admission remain open.
 
 
 The first PUT has version 1 and a null predecessor. Each new version
