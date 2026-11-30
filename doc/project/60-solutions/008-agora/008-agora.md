@@ -193,6 +193,25 @@ The provider contract distinguishes admission, cryptographic proof
 verification, current authorization and the resulting storage effect.
 
 
+### Private recovery control ingress {#recovery-private-ingress}
+
+The provider ingress selects the authority lookup, cut, head or CAS
+reader for the corresponding operation and the requested opaque line.
+It takes the provider identity from the protected response signer and
+reads the established owner pair and line writer pin from the admitted
+store. Resolve public descriptors from local installed material by
+those exact CIDs. Carried signatures must match the selected family,
+provider, line and admitted proof roles. Bound the control and CAS
+snapshot to their declared ceilings. Verify the exact ciphertext
+digest before passing a CAS into the transaction.
+
+An admitted descriptor can become stale while a proof is being
+verified. Recheck authority in the effect transaction. A cut that
+commits during descriptor resolution prevents the old writer from
+obtaining even an original receipt by replaying a committed request.
+The enclosing transport must enforce confidentiality and its own
+streaming limits before dispatching to this ingress.
+
 ### Provider response key custody {#recovery-provider-response-custody}
 
 Provision a dedicated provider response key from independent OS
