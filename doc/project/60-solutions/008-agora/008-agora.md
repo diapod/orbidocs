@@ -461,6 +461,36 @@ grant revision refuses the update. The component bounds the catalog
 to 64 grantee records and 512 KiB of capsule and reference bytes per
 provider, with at most 4 KiB per reference.
 
+#### Importing a pointer through controlled exchange {#operator-pointer-import}
+
+The recipient saves the received capsule as a private binary file
+and prepares a separate owner-private request using facts checked
+through the controlled exchange. The stopped-profile command is
+
+```text
+orbiplex-node-daemon profile-recovery provider-device import-recording-pointer \
+  --data-dir PROFILE --participant ID --request REQUEST --capsule CAPSULE \
+  --mnemonic-stdin
+```
+
+The closed `p104-agora-recording-pointer-import.local.v1` request
+contains `vault/ref`, the intended recipient's `agora-vault-ref.v1`
+document, and `artifact/id`, `grant/revision`, and `grant/sha256`.
+It also contains the independently checked `source/line` as a
+multibase base64url value, `source/owner/key-id`, and
+`source/owner/descriptor`. The expected grant digest is the
+SHA-256 of the exact accepted grant request in prefixed base64url
+form. The separately adopted provider pin must match the Vault
+reference. Supply the original capsule bytes.
+
+The operator mnemonic must recover the expected participant.
+The command decrypts the capsule, verifies the expected owner,
+line and partition, and matches the signed artifact and exact grant
+stamp before merging the document and ciphertext into P059 custody.
+It can use a prepared pin before the provider issues the device
+passport. This local effect retains historical provenance. The
+provider authorizes each later read under a current passport.
+
 The clean recipient profile installs this catalog from an authenticated
 selected snapshot. The capsule reader verifies the owner descriptor
 and source line from independent context. It then matches the signed

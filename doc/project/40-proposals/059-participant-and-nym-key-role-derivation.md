@@ -606,6 +606,9 @@ and recovery of a current successor still have their own contracts.
 
 The same checked recovery recipient may receive a
 [private Agora recording pointer](../60-solutions/008-agora/008-agora.md#recording-read-pointer).
+The recipient can place the original ciphertext into the recoverable
+catalog with the stopped-profile import and an independently checked
+operator request. See the [pointer import](../60-solutions/008-agora/008-agora.md#operator-pointer-import).
 Its authenticated audience is the recording provider and grantee
 access partition. The signed pointer belongs to historical recovery
 custody. Current access still comes from the grantee's own valid
