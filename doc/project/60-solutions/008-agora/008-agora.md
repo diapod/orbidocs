@@ -153,6 +153,46 @@ rolled back if the vault write is temporarily unavailable; the messaging layer
 tracks `vault.pending`, `vault.stored`, or failure/retry state and retries
 failed-retryable vault jobs from its outbox worker.
 
+### Private provider authority {#private-provider-authority}
+
+P104-004 and the [P059 recovery contract](../../40-proposals/059-participant-and-nym-key-role-derivation.md#provider-recovery-authority)
+assign private line authority and private vault authority to this provider
+when both resources are admitted in its auditable scope. The provider
+pins two separate ceremonial owner keys for the ordinary owner. It
+adopts the S014 separation of proof, scope, trust and freshness.
+A shared delegation law applies to the line writer and the vault
+operator. The provider accepts the appropriate proof for each owner
+and scope. It issues a short-lived passport bound to the vault
+delegate's key, generation, audience and allowed operations.
+
+For every operation, resolve the exact delegation, verify holder proof,
+bind the request to the audience, resource, action and prepared bytes,
+then check the current generation, cut facts and validity interval
+`[not-before, not-after)` on the provider's observed clock. A vault
+grant further narrows private vault operations. A valid passport with
+a stale delegation is refused. Provider-private device references
+belong to an authenticated authority set and are unique within this
+provider. The owner authorizes cutover with both relevant ceremonial
+proofs bound to the current authority revision. A grantee's ceremony
+uses its own owner proof and device reference.
+
+Store the cut fact and its updated authority projection atomically.
+Authenticate and recheck pending writes at commit, in the same
+transaction as the provider effect. Recheck private reads and passport
+refresh at their authorization point, including each requested page.
+After restart, apply the same durable cut facts before accepting new
+effects. Bytes released by a read authorized before the cut can
+already be in the caller's possession. An authorization refusal has no
+effect. If the response is lost, the caller reconciles against current
+authority and the exact committed operation before retry. The provider
+issues positive confirmation only after durable commit. A stale cut
+request cannot overwrite the current authority revision.
+
+M1 supplies the closed records and wire profiles for these operations.
+The provider contract distinguishes admission, cryptographic proof
+verification, current authorization and the resulting storage effect.
+
+
 ## Scope
 
 This document defines solution-level responsibilities of the Agora component.

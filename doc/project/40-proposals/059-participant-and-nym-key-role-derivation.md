@@ -413,6 +413,49 @@ A synchronised vault is therefore:
 - mutable as local secret state,
 - but not a public append-only fact stream.
 
+#### Provider-backed recovery authority (P104-004) {#provider-recovery-authority}
+
+A fresh profile can use R6 with its recovery material and retained
+ciphertext. Restoring permission for live operations also requires an
+independently pinned provider, current device authority, and the
+provider's confirmation of a new, eligible successor binding. A restored
+snapshot supplies private contents and authenticated historical facts.
+The provider supplies evidence of its own durable authority and data
+heads. The consuming family decides whether the evidence satisfies R7.
+
+Derive an opaque line id and a line owner for the pinned provider from
+separate phrase-derived purposes. A distinct provider-specific owner
+controls private Agora Vault access. The keys for both owner roles stay
+in the ceremonial domain. A device gets separate random keys for
+delegated writes to the line and for its delegated vault operations. The
+line and vault authorities are bound to the two keys through a
+provider-private device reference. Bind that reference only after the
+provider verifies both owner proofs. A grantee uses an independent
+ceremonial owner and device reference for its partition or artifact
+grant. Archive and recovery bundle exports can carry public references.
+They exclude keys or reusable secret credentials for the device
+delegations. Recovery generates new device keys before delegation.
+
+The operator verifies the provider pin before contact. A one-time
+challenge binds the provider, scope and operation. To reclaim an
+existing line and private vault rights, B proves possession of the
+relevant owner keys. The provider atomically records the cut of A's
+delegations before issuing new credentials. The authority revision
+fences the cut independently of the snapshot head. Refer to
+[S008](../60-solutions/008-agora/008-agora.md#private-provider-authority)
+for provider-side authorization and effect ordering.
+
+Publication of issue and renewal facts takes effect once the provider
+durably accepts the snapshot. Authenticated revocation and retirement
+narrow local policy at their effective times and remain exportable to
+correspondents while provider publication is pending. An expired device
+delegation blocks publication until renewal. The provider can attest to
+the latest fact it durably received. If a revocation never left the lost
+device, its absence in a fresh provider response conveys no information
+about that revocation. In the total-history-loss ceremony a fresh
+provider response can support activation of the confirmed successor.
+Historical access to the old key remains an R6 operation.
+
 ### 6. Advisory route ids are a separate class from routing subjects
 
 Orbiplex currently has two route-like surfaces that must not be conflated:

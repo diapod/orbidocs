@@ -218,6 +218,16 @@ marks the operator-visible active/revoked/expired read model and Seed Directory
 publication/sync path as done; richer Node UI screens remain a product-layer
 iteration, not a solution blocker.
 
+### Private Agora provider scope {#private-agora-provider-scope}
+
+P104-004 adopts the bounded verification split for
+[S008 private provider authority](../008-agora/008-agora.md#private-provider-authority).
+The passport holder proves possession of a provider-specific delegated
+device key. The provider checks the exact grant scope, the delegation's
+generation and durable device cut before granting each operation or
+refresh. Use private provider-local owner references for this profile.
+M1 freezes the wire format and verification inputs with the S008 owner.
+
 ## May Implement
 
 ### Multi-Hop Delegation Chains
