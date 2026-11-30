@@ -364,6 +364,48 @@ of 64 versions per recording and 176 KiB per encoded entry. Production
 admission requires slot retirement coordinated with provider expiry. The catalog conveys historical
 facts. Current provider rights require independent authorization.
 
+### Opening a retained recording as the local operator {#operator-recording-recovery}
+
+Run this command with the daemon stopped. The CLI acquires the exclusive
+profile lease and checks the operating-system owner.
+
+```text
+orbiplex-node-daemon profile-recovery provider-device open-recording \
+  --data-dir PROFILE --participant ID --request REQUEST --to OUTPUT \
+  --mnemonic-stdin
+```
+
+The owner-private request uses the closed
+`p104-agora-recording-open.local.v1` shape. It names
+`provider/key/id`, `vault/subject`, and `artifact/id`. Those selectors
+address the installed historical catalog and enrolled provider.
+The `reader` object accepts these two forms.
+
+- `kind: owner` selects the exact owner entry and its verified
+  successor slots. The catalog supplies the provider and partition.
+- `kind: grant` also carries the positive `grant/revision`,
+  `source/line` as a multibase base64url value, and the independently
+  checked `source/owner/key-id` and `source/owner/descriptor`.
+  The installed pointer supplies the reader's scoped Vault reference.
+  Verify the source line and signing descriptor through the grant's
+  controlled exchange before preparing this request.
+
+The `seed` object selects `kind: participant` for derivation from the
+entered phrase. For `kind: nym`, supply `nym/id`, the positive
+`repair/generation`, and `repair/head` with its exact `version` and
+`ciphertext/sha256`. The latter selects the locally journaled accepted
+P059 repair. The operator can read an authenticated retained seed
+marked `Retired`. Its status appears as `retired` in the report.
+Other successful reads report `recovery-only` under `custody/status`.
+
+The provider authorizes LIST and exact GET under the installed
+device's current read passport. The reader uses the V2 entry decoder
+and authenticates the complete visible predecessor chain and its
+selected wrap. The phrase and role seed stay in the local process.
+Success creates a private file outside the profile, preserves any
+existing destination, and reports only the result and selected version
+with the custody status. No plaintext goes to the ordinary daemon API.
+
 ### Private recovery pointer for a granted recording {#recording-read-pointer}
 
 After the provider confirms the exact positive grant, the ceremonial

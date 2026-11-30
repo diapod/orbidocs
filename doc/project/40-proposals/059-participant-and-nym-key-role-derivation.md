@@ -547,6 +547,10 @@ The repaired content base is available to the existing successor
 ceremony. The installed recording catalog conveys historical facts.
 Operational Vault installation, signed revocation ingress and live
 activation each have their own authority and procedure.
+The [local recording reader](../60-solutions/008-agora/008-agora.md#operator-recording-recovery)
+uses that catalog and the newly authorized device. The owner can also
+select the exact verified local repair to obtain a retained nym seed.
+
 
 #### Installing a prepared replacement device
 
