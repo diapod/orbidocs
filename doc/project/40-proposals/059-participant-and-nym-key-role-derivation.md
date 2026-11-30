@@ -493,12 +493,30 @@ a separate authority for the current history.
 Each root and suite label yields one static key. Renew a binding at a higher
 generation with the same key and a self-referencing `supersedes`, under
 P104 §7.7. Effective revocation permanently disables new writes to that key.
+Issuing a terminal revocation requires an authenticated binding for the
+same scope and key, even after complete loss of local history. A signed
+generation identifies the binding used by the issuer across renewals.
 Local owner recovery under R6 survives revocation and records it in the
 trace. A compromised participant needs a new phrase. A nym or routing
 subject needs a new entry. Revisit successor labels when custody separates
 the offline root from online role secrets or a consumer requires periodic
 key rotation. P104-018 must provide mailbox forward secrecy independently
 of the recoverable participant key.
+
+A `Retired` nym or routing entry with a retained seed admits only authorized
+local recovery. Annotate a known revocation first, then a conflict, then
+retirement. A successor vault must retain the retirement. When retiring an
+anchored active entry, issue the terminal revocation before publication.
+Destroying the seed and accounting for older snapshots and storage targets
+is a separate P104-018 retirement operation.
+
+A stopped-profile archive includes the role journal and SQLite sidecars as
+historical evidence. `apply_identity` installs the recovered identity and
+reseals the phrase. It leaves live authority behind. P104-004 owns activation
+after history loss. When a local wall clock has jumped forward, stop the
+profile, preserve its journal, correct the clock and wait for the recorded
+time or recover locally into a separate profile. Keep live operations fenced
+until the consuming family can establish currency independently.
 
 ## Proposed Model / Sequence
 

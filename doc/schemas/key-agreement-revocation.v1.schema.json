@@ -18,34 +18,41 @@
   ],
   "properties": {
     "schema": {
-      "const": "key-agreement-revocation.v1"
+      "const": "key-agreement-revocation.v1",
+      "description": "Versioned record family."
     },
     "subject": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Role-prefixed composite signing subject."
     },
     "purpose": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Single agreement purpose within the subject scope."
     },
     "generation": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 9007199254740991
+      "maximum": 9007199254740991,
+      "description": "Signed provenance: generation of the authenticated binding used to revoke. Revocation covers all renewals of this key."
     },
     "key/id": {
       "type": "string",
       "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
       "minLength": 105,
-      "maxLength": 105
+      "maxLength": 105,
+      "description": "Content identifier of the agreement descriptor."
     },
     "suite": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Agreement suite of the revoked key."
     },
     "effective-at": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "description": "Inclusive instant when the key becomes revoked."
     },
     "proof": {
       "type": "object",
@@ -58,23 +65,33 @@
       ],
       "properties": {
         "suite": {
-          "const": "mldsa87+ed448@v1"
+          "const": "mldsa87+ed448@v1",
+          "description": "Composite signing suite."
         },
         "key/id": {
           "type": "string",
           "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
           "minLength": 105,
-          "maxLength": 105
+          "maxLength": 105,
+          "description": "Content identifier of the subject signing descriptor."
         },
         "mldsa87": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9_-]+$"
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Unpadded base64url ML-DSA-87 signature.",
+          "minLength": 6170,
+          "maxLength": 6170
         },
         "ed448": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9_-]+$"
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Unpadded base64url Ed448 signature.",
+          "minLength": 152,
+          "maxLength": 152
         }
-      }
+      },
+      "description": "Composite signature over the canonical record with proof omitted."
     }
-  }
+  },
+  "description": "Terminally revokes one agreement key in the signed subject and purpose scope."
 }

@@ -19,43 +19,52 @@
   ],
   "properties": {
     "schema": {
-      "const": "key-agreement-binding.v1"
+      "const": "key-agreement-binding.v1",
+      "description": "Versioned record family."
     },
     "subject": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Role-prefixed composite signing subject."
     },
     "purpose": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Single agreement purpose within the subject scope."
     },
     "generation": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 9007199254740991
+      "maximum": 9007199254740991,
+      "description": "Ordinal of the binding in the scoped stream."
     },
     "key/id": {
       "type": "string",
       "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
       "minLength": 105,
-      "maxLength": 105
+      "maxLength": 105,
+      "description": "Content identifier of the agreement descriptor."
     },
     "key/descriptor": {
-      "$ref": "key-descriptor.v1.schema.json"
+      "$ref": "key-descriptor.v1.schema.json",
+      "description": "Complete public agreement descriptor."
     },
     "not-before": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "description": "Inclusive beginning of validity."
     },
     "not-after": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "description": "Exclusive end of validity."
     },
     "supersedes": {
       "type": "string",
       "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
       "minLength": 105,
-      "maxLength": 105
+      "maxLength": 105,
+      "description": "Agreement key identifier in the preceding generation."
     },
     "proof": {
       "type": "object",
@@ -68,23 +77,33 @@
       ],
       "properties": {
         "suite": {
-          "const": "mldsa87+ed448@v1"
+          "const": "mldsa87+ed448@v1",
+          "description": "Composite signing suite."
         },
         "key/id": {
           "type": "string",
           "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
           "minLength": 105,
-          "maxLength": 105
+          "maxLength": 105,
+          "description": "Content identifier of the subject signing descriptor."
         },
         "mldsa87": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9_-]+$"
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Unpadded base64url ML-DSA-87 signature.",
+          "minLength": 6170,
+          "maxLength": 6170
         },
         "ed448": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9_-]+$"
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Unpadded base64url Ed448 signature.",
+          "minLength": 152,
+          "maxLength": 152
         }
-      }
+      },
+      "description": "Composite signature over the canonical record with proof omitted."
     }
-  }
+  },
+  "description": "Authorizes one agreement key for a scoped subject, purpose and interval."
 }
