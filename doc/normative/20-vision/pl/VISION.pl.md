@@ -563,12 +563,19 @@ wynikać z jakości pracy, trafności decyzji i zaufania wspólnoty – nie z
 2. **Protokół wymiany**: zadania, wyniki, tożsamości; w późniejszych fazach –
     walidowana reputacja proceduralna.
 
-3. **Sensorium starter kit**: temperatura + mikrofon alarmowy + kamera
+3. **Pierwsze rozmowy w roju (alfa).** Chcemy, by uczestnicy korzystający z własnych węzłów
+    mogli dzielić się pogłoskami przez Whisper na warunkach ujawnienia określonych przez autora.
+    Gdy ktoś udostępni odnośnik, inni mogą wyrazić opinię o wskazanym materiale
+    i dyskutować o nim w Agorze, odpowiadając sobie w wątku komentarzy.
+
+4. **Sensorium starter kit**: temperatura + mikrofon alarmowy + kamera
     (opcjonalnie).
 
-4. **Tryb kryzysowy**: podręczna pamięć wiedzy, procedury, walidacja informacji.
+5. **Tryb kryzysowy**: podręczna pamięć wiedzy, procedury, walidacja informacji.
 
-5. **Federacja wspólnot**: małe roje łączą się w większe – bez utraty autonomii.
+6. **Wymiana międzyfederacyjna.** Uczestnicy z różnych federacji mogą na przykład prowadzić
+    dyskusję we wspólnym pokoju na uzgodnionych zasadach dostępu. Każda federacja zachowuje
+    własną tożsamość i określa, jakie uprawnienia uznaje w ramach tej współpracy.
 
 ## Zakończenie
 

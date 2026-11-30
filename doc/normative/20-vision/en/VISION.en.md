@@ -556,12 +556,18 @@ and community trust - not personality cult.
 2. **Exchange protocol**: tasks, results, identities; later phases add validated
     procedural reputation.
 
-3. **Sensorium starter kit**: temperature + alarm microphone + camera (optional).
+3. **First conversations in the swarm (alpha).** We want people using their own nodes to
+    be able to share rumors through Whisper on the disclosure terms set by the author.
+    When someone shares a link, others can express an opinion about the linked material
+    and discuss it on Agora by replying to each other in a comment thread.
 
-4. **Crisis mode**: portable knowledge cache, procedures, information validation.
+4. **Sensorium starter kit**: temperature + alarm microphone + camera (optional).
 
-5. **Federation of communities**: small swarms connect into larger ones without
-    losing autonomy.
+5. **Crisis mode**: portable knowledge cache, procedures, information validation.
+
+6. **Cross-federation exchange.** Participants from different federations can, for example,
+    hold a discussion in a shared room under agreed access rules. Each federation keeps its
+    own identity and decides which permissions it recognizes for that collaboration.
 
 ## Closing
 
