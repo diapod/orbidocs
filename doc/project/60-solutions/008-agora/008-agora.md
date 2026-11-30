@@ -264,6 +264,44 @@ that writes or reads the entry. A cut commits through this same
 transaction boundary. Every new operation checks current authority,
 including a retry of a committed PUT and every page of a list.
 
+### Recording client scope and exact readback {#private-recording-client}
+
+The recording host obtains its provider and opaque partition from a
+checked private
+[`agora-vault-ref.v1`](../../../schemas/agora-vault-ref.v1.schema.json)
+which permits `message-envelope.v1`. The private form uses the
+provider key ID and canonical `agora-vault:p059-v1-u…` subject. The
+provider ID must match the independent pin in the participant's
+installed device record. Passport references in the Vault record are
+inventory handles. The host opens the sealed device record for a
+short operation and expands the separate Vault delegate to obtain a
+fresh passport. The passport and proof stay within the provider
+client. The provider reevaluates generation and scope for every
+effect.
+
+The client verifies the locally signed request against the expected
+operation and attachment before transmitting it. Pinned TLS binds the
+response to that exchange. The closed response is then checked
+against the exact selector. GET checks the returned attachment digest.
+Recording writes and returned entries must have the
+message-envelope.v1 artifact kind.
+LIST requires strictly increasing entries beyond the exclusive
+cursor and a continuation matching the final entry of a full page.
+An inconsistent response after transmission leaves the outcome
+unknown.
+
+The recording producer submits immutable ciphertext. Reconciliation
+reads the exact version before attempting another PUT. Matching
+bytes preserve the prior acceptance even when the recording decision
+has since changed. A different stored version digest gives a
+conflict. A missing visible entry allows an exact retry only under
+current disclosure authority. A tombstone still fences the retry
+inside Agora. The client checks disclosure again on the authenticated
+connection immediately before signing a PUT. The pinned provider's
+own authority check applies at the effect transaction. The exact
+response or verified readback identifies the accepted version and its
+ciphertext digest.
+
 ### Private recording grants {#private-vault-grants}
 
 A grantee admitted to an independent private line with exactly the
