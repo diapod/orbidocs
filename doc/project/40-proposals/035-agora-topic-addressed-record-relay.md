@@ -2816,6 +2816,95 @@ require INAC, and private artifacts must never acquire a public fallback.
   schema-gated boundaries, bounded retention and redacted diagnostics. Migrate
   producers incrementally with one selected path per publication, never dual-send.
 
+### Publication intent and destination readback
+
+Design for P035-001. A producer persists the authorized caller, exact signed
+bytes and their digest, record identity, selected destinations and consent
+before AD handoff. The local journal binds the immutable intent to the delivery
+identity and to individually observed destination facts. The destination is an
+admitted relay authority, independent of its address. SQLite uses one transport
+unit per destination. Matrix uses one unit per approved physical room, bound to
+its account, device and transport. One room event can supply the transport
+fact for several independently observed relays. Its acknowledgement attests
+only to transport to the room.
+
+Publish to the approved set. Resolve endpoints under the pinned authority and
+check the current permission and route immediately before every effect,
+including retry and readback. Expansion needs fresh consent. Narrowing stops
+future uncovered effects. Check the room audience and history policy before
+emission. A room with an incompatible audience is ineligible. An already
+published event can continue propagating under the room's rules. AD owns
+transport retries after handoff. Agora owns admission and the author's
+projection of its facts. A transport status supplies no admission decision.
+
+For each destination, fold observed facts into transport state, admission
+state, last availability and the permitted next action. Durable admission
+survives later loss of availability or consent. An observation for one relay
+cannot confirm another. A displayed aggregate can say that some destination
+confirmed admission when at least one authority supplied its evidence.
+Preserve the per-destination result.
+
+#### Delivery deadline and bounded exact retries
+
+For Whisper the hard transport deadline D is the earliest of the signed proof
+expiry, certificate expiry, epoch end and any earlier transport or consent
+cutoff. AD carries D across handoff and restart. It starts no POST or room send
+at or after D. Each SQLite retry preserves delivery identity, exact bytes and
+submission binding. Lost responses use the ordinary exact retry budget. A
+bound, recognized `relation-target-unresolved` response permits evidence-change
+retry in that same budget. Other refusals retain their own disposition.
+
+The AD owner caps all physical POSTs per intent and destination, including
+the first request and transport retries. It preserves the remaining budget and
+next due time across restart. Use bounded backoff with a minimum interval and
+reserve the final feasible retry before D minus the execution margin while
+evidence-change remains unresolved. Skip missed slots after restart. Reserve
+each attempt before I/O, then apply permission, route and deadline at the
+effect boundary. Confirmed admission stops further publication attempts to
+that destination. Measure the cap, minimum spacing and execution margin in
+the SQLite gate.
+
+#### Confirming an outcome at the relay
+
+Use the same post-commit readback after an acknowledged POST or a lost
+response. The author holds an ephemeral Ed25519 key per intent. A submission
+binds the key, destination, record ID and digest, attempt and deadline under a
+dedicated submission domain. Matrix carries the corresponding binding in a
+versioned carrier outside the signed author bytes. The event, room and sender
+must match the receive-side binding. The carrier contains no list of relays.
+A relay challenges the holder with a bounded, single-use nonce. The signed
+response binds the separate read purpose, destination, record and digest,
+intent key and expiry, plus the room attempt for Matrix. Check authorization
+and the publication route for both the challenge and the read. Keep the
+key alive only through the last authorized readback.
+
+Expose a minimal authenticated result bound to the exact commit, destination
+and bytes. Whisper's contextual portion supplies its scope and evidence digest.
+The relay keeps status, inventory and witness internals private. Validate the
+underlying receipt or Matrix event and local decision before projection. A
+prepared proof, POST response or room acknowledgement alone cannot confirm
+admission. Different intent keys for identical public bytes have separate
+authorization and observations.
+
+Under the existing SQLite policy in A1a, a refusal leaves no durable attempt,
+reservation or key binding on the relay. The author may retain its observed
+typed response. A lost refusal can be recovered by re-evaluating the exact
+POST within D. The relay binds the key atomically with a successful commit.
+After D the holder can present the signed submission binding and prove
+possession even when the relay has no prior binding. A confirmed absence for
+that intent must bind the full request and a relay revision that covers all
+eligible writes. The relay enforces D on later entries and orders the read
+with admission transactions so no eligible earlier write can commit after
+that negative observation. Retention gaps, uncertain authority and an open
+write window yield an unknown outcome. A public record admitted under another
+intent remains a separate observation. Unknown and previously rejected
+bindings of the same access class have the same negative readback.
+
+Matrix A1b and the v6 SQLite deferred path may retain private attempt facts
+only for the holder, with explicit admission budgets and retention. Bindings
+and one-time challenges expire, and an unavailable or incomplete read never
+authorizes republishing different bytes automatically.
+
 ### Delivery Integration Tracker
 
 All three rows remain `todo` and are mandatory hard-MVP and `alpha-node` blockers.
@@ -2828,7 +2917,7 @@ here rather than maintaining duplicate task status.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
-| P035-001 | Freeze producer-to-AD publication binding | todo | Existing S023 `agora-default` | Inventory UI, Dator, Seed Directory and other direct publishers; classify local-only/test clients separately; pin caller/authority propagation, exact signed bytes, intent/delivery correlation, timeout semantics and ownership of every existing outbox. Contract fixtures cover policy refusal before effects and recovery after submission ambiguity. |
+| P035-001 | Freeze producer-to-AD publication binding | todo | Existing S023 `agora-default` | Inventory UI, Dator, Seed Directory and other direct publishers; classify local-only/test clients separately; pin caller/authority propagation, exact signed bytes, intent/delivery correlation, timeout semantics and ownership of every existing outbox. Contract fixtures cover policy refusal before effects and recovery after submission ambiguity. Qualify per-destination outcomes with the SQLite and Matrix consumers, including a shared room event with independent relay observations. |
 | P035-002 | Migrate Node-owned publishers | todo | P035-001 | P026 compose/opinion/comment authoring, P067 Dator offer snapshots and accepted Seed facts use the same host delivery seam with explicit route configuration. UI reports pending versus confirmed publication. No duplicate sends or component-private transport retries; raw/unaccepted Seed requests are never published. Domain state survives delivery failure. |
 | P035-003 | Retain local and remote relay acceptance | todo | P035-002 | Exercise actual producer -> signer -> AD -> local/remote Agora -> query with unchanged record id/signature/about fields; outage, remote-accepted/lost-response, restart, duplicate retry, expired/revoked authority and denied topic fixtures pass. Private fallback is refused; Matrix federation and direct relay API compatibility remain intact. |
 
@@ -3353,6 +3442,38 @@ do not establish independent backup protection. These results close the stated
 receipt and first historical-inspection gates; P015-005 issuer exchange,
 LLR-003, ADC runtime, P041 historical ingest and release readiness stay separate.
 
+### Durable SQLite intake for dependency deferral
+
+P035-019-DEFER adds a bounded intake to the separately admitted
+[P015 two-clock profile](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#two-clock-sqlite-deferred-admission).
+Only fully verified exact submissions missing admissible dependency material
+can enter the queue. Persist the bytes or their durable hold, the authenticated
+receive-time evidence, the submission and dependency bindings, and the nonce
+and capacity reservations atomically before reporting custody. Pending supplies
+no public admission or source weight. An exact duplicate shares the existing
+reservation and outcome. A nonce conflict refuses. Final admission releases the
+reservation and commits the exact record, inventory effects and final outcome
+together. The versioned evidence binds both clocks and policy identity.
+
+Apply record and byte limits before durable takeover, globally, per verified
+source and scope, and per authenticated submitter. Apply the same quota laws
+at first use in the Matrix receiver, with the authenticated sender binding
+owned by the receive adapter. Bound unauthenticated ingress separately.
+Privacy-preserving routing must not require disclosure of the participant
+behind a nym. A fresh key, connection or room cannot renew an exhausted
+submitter budget. Refusals identify the class without exposing other
+principals' utilization. Release reservations on settlement or expiration.
+Restart preserves occupancy, expiry and deduplication.
+
+The relay wakes the pending decision when a dependency commits, with bounded
+clock retries and restart reconciliation. A parked request keeps its
+dependencies until settlement or epoch end. Persist the Matrix checkpoint
+together with handling of the original event, so discovery of the target on
+an older page can proceed after durable takeover. A checkpoint cannot discard
+an unresolved event without a durable disposition. Distinct scopes and rooms
+get bounded, independent opportunities to make progress. Readback observes
+the saved decision, while the relay owns dependency reevaluation.
+
 ### Admission Receipt Tracker
 
 | ID | Task | Status | Depends on | Completion gate |
@@ -3360,6 +3481,7 @@ LLR-003, ADC runtime, P041 historical ingest and release readiness stay separate
 | P035-019 | Portable admission receipts | done | P015 publication-time evidence contract | Historical native v1 scope is complete; the current v2 contract/producer switch and source adapters are tracked separately by P035-019a/019b. `agora-admission-receipt.v1` schema and relay signing at admission; carriage beside the envelope in readback and redelivery; verification against admitted time authorities; negative fixtures for altered bytes, unknown authorities and skew. The independent phase-1 SQLite clock receipt remains `agora-publication-receipt.local.v1`; this portable admission contract binds additional v2 evidence and never silently reinterprets the v1 time policy. The detached-manifest profile binds the verified signal and manifest without a hash cycle and attests checked equality of their case key, authority and lifetime; positive offline and wrong-manifest/scope/case-binding refusal vectors qualify that profile. Implement the shared publication-evidence port and adapter-law fixtures described above; local unsigned admission metadata cannot satisfy it. |
 | P035-019a | Ordinary-v1 SQLite receipt witness bridge | done | P035-019; P091; P013-LLR-002 | The closed receipt v2/source domain and independently admitted bridge now qualify on actual ordinary-v1 full-record SQLite anchors through LLR-002 and case registration. Original local receipt and exact retained decision facts stay bound, with distinct publication/commit/attestation clocks, one protected signer/journal/CAS and identical retry/reopen. Wrong policy/source/time/grant and detached/Matrix inputs refuse without fallback. Material outlives production through the affected case horizon. Current independent evidence: `node:docs/evidence/private-case-continuity/2026-11-15-independent-gate-b/README.md`; the original 2026-11-14 receipt subset remains historical. |
 | P035-019b | Matrix full-PDU observation witness | done | P035-019; P091; P013-LLR-002 | Actual ordinary-v1 stock Synapse full-record admission, source-bound receipt v2, portable LLR-002 and case registration qualify. The shared room-v10 verifier, original full-PDU/key/admission capture, atomic checkpoint/deferred material and protected issuance CAS are reused. Source and export buffers remain exact and separately verified; only unsigned metadata differs. Exact author bytes, restart/replay and separate Node/homeserver checks pass. Wrong digest/event/room/server/time/grant/certificate and timestamp-only material refuse without fallback. Independent LLR-012 adds the otherwise-valid missing-receipt refusal and same-anchor/new-ID positive control plus closure/cold negatives on both backends; receipt production itself remains the P035-owned claim. Single homeserver, no federation or detached ordinary claim. Current independent evidence: `node:docs/evidence/private-case-continuity/2026-11-15-independent-gate-b/README.md`; the original 2026-11-14 receipt subset remains historical. |
+| P035-019-DEFER | Durable SQLite intake and two-clock admission | todo | P035-019; [P015 two-clock profile](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#two-clock-sqlite-deferred-admission) | Qualify timely durable takeover, restart, exact replay, finalization after proof expiry, revocation between clocks, epoch end, and quota recovery. Use separately admitted versioned evidence. The qualified P035-019 scope stays done. |
 
 ## Follow-Up
 

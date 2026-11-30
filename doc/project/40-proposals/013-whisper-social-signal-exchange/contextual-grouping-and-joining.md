@@ -101,9 +101,13 @@ The host, holder and relay compose the same pure relation decision with
 local evidence. Retained admission proves the target belongs to an exact
 profile and context. The retained record and access class establish its
 kind and public visibility. Both proofs must bind the same record.
-Confirmation of the target is per relay; outgoing publication is eligible
-only on routes with confirmed material. A relay checks its own material
-when accepting the relation. Matrix delivery and receiver admission remain
+The author's preflight uses the pinned local inventory. Each receiving
+relay checks its own target material at admission. Remote publication
+uses an approved destination and route. An unavailable destination cannot
+prevent progress at another. The author uses the
+[P035 outcome contract](../035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback)
+to distinguish local target confirmation from remote admission. The host,
+reader and bucket consumer issue no targeted remote fetch for the target. Matrix delivery and receiver admission remain
 separate observations. The qualified author host checks one configured local
 relay at preview and signature. Receiving admission is observable at that
 relay. P013-DFR-004-RELAY owns remote destination selection, author-facing
@@ -112,7 +116,11 @@ retention cell already covers target loss between signing and admission.
 
 An unavailable target yields `relation-target-unresolved` with
 `evidence-change`. Retry can submit the exact signed bytes after the
-evidence arrives. This refusal creates no permanent admission tombstone.
+evidence arrives before the delivery deadline. Under the existing SQLite
+policy the refusal leaves no durable receiver attempt or tombstone. AD
+owns any exact retry and bounds it by the same deadline and attempt
+budget. A receiver's separately admitted durable intake may retain the
+submission and reevaluate it under the applicable time policy.
 An external refusal for a nonpublic target has the same shape. Diagnostics
 exclude its identifier, and an unknown id is never a location to fetch.
 A verified public target from another profile or context is ineligible.
@@ -300,6 +308,62 @@ reader. Pairing a v5 proof with a v1 intent or an offer for a different
 transfer family is a structural or binding refusal. Synchronize canonical
 schemas, checked copies and generated documents after closing the
 inventory. Run one regression against the assembled migration.
+
+## Contextual corrections and source retraction
+
+The v5 signal binds a closed operation (publish, correct, retract) in the
+signed content. The profile, context and epoch define its scope. The local
+intent separately binds the publication destinations. A correction targets
+a publish or correction from the current source in the same scope. The host
+compares the reviewed head before signing. It can change text, native
+text/language, confidence, grade and valid related-to edges. It preserves
+polarity, disclosure scope and fields that determine context. A relation
+targets an admitted public statement. When its target is absent, apply the
+receiving policy's bounded dependency retry.
+
+A retraction requires a valid source proof, scope, certificate and target ID
+shape. Its effect excludes only the signing source within that scope.
+Admission has the same predicate when the target is absent, a retraction or
+a statement from another source. Readers use the target as a diagnostic
+anchor. The host authorizes correction and retraction only for its current
+source's statement and refuses references linking its own prior sources to
+its current source, including related-to after private reset. The private
+index covers active scopes through epoch end and clock tolerance, even when
+the authored bytes have already expired. Bind the preview and signature to
+the current identity and index revision. Unknown index history prevents
+signing unsafe references.
+
+For every source and scope, the host enforces the strongest approved or
+selected routing class and failure mode across all subsequent publications
+and destination reads. Persist each increase before exposure. Recheck
+queued effects and reads against that same authority at execution. Warn of
+earlier weaker or unknown exposure. End-of-epoch cleanup preserves the
+final protection floor for still-authorized historical reads or expires
+their authority.
+
+The local evaluator applies issuer revocation and source retraction as
+separate exclusion inputs. Statements are publish and correct. Retraction
+alone contributes zero, and correction alone contributes one eligible
+source. Independent complete relay views may differ before replication.
+Readbacks identify their view owner, revision and freshness. A retraction
+must remain available while its scope admits new statements and while any
+retained statement, basis or latch depends on it. Accepted-source membership
+binds each eligible record. A correction can therefore require a fresh ADC
+attestation at unchanged N. The private evidence also binds the causes of
+exclusion. The public aggregate has the same shape for equal count,
+freshness and epoch irrespective of excluded-source cause. Historical first
+emission and finalized ADC retain their original basis.
+
+A natural proof or certificate expiry can prevent a new admission while the
+previously admitted source still contributes elsewhere. After reconciling
+ambiguous outcomes, the author may approve a fresh retraction of the same
+source in an open epoch, renewing normally if the certificate expired.
+Send only to still-relevant destinations without confirmation, subject to
+room consent. An unconfirmed publish may be issued anew only after proving
+absence of any current or pending effect across all destinations. A new
+correction requires a fresh review and head comparison. A reset retires the
+old source; a new source may count after the P015 activation rules. Readers
+rebuild visible ancestry locally and show forks or incomplete history.
 
 ## Acceptance ownership
 

@@ -384,6 +384,35 @@ reservation uses actual local reception and remains through epoch end. Signal
 preview/signing uses the collection lease, while the separate first aggregate
 emission requires the stricter emission lease.
 
+#### Two-clock SQLite deferred admission
+
+This planned profile is the time law for
+[P035-019-DEFER](../035-agora-topic-addressed-record-relay.md#admission-receipt-tracker).
+One new v6 profile instance authorizes only `whisper-signal.v5`. It reuses
+certificate v5, exact-use v2 and the existing sealed issuance v4 families.
+Before use it requires separately approved profile and policy digests and an
+admitted witness. The existing `witnessed-admission-receipt-v1` policy stays
+single-phase. Its proof remains checked across the decision-to-commit
+interval.
+
+At authenticated T0 before the delivery cutoff, validate exact bytes,
+one-shot proof, certificate and source authorization, and durably reserve
+the nonce for the exact intake. If the prerequisite arrives later, verify
+proof and certificate validity against that same T0. Verify the prerequisite,
+fresh source status, activation, revocation and current profile and witness
+admission at final decision and through the actual commit T1. Require
+T0 <= decision time <= T1 < epoch end and a final decision-to-commit budget
+of five seconds. Clock rollback or missing durable T0 prevents finalization.
+The new evidence binds T0, decision, T1, exact source and proof, and the
+admitted policy. It permits the final decision after proof expiry, while
+the epoch and current authorization still permit admission.
+
+The law applies to every separately admitted version of the two-clock
+policy. The shared 'DeferredAdmission.lean' and Rust witnesses include
+revocation after T0, stale or revoked authority at T1, proof expiry after
+correct intake, and a commit exactly at epoch end. A model using T0 to
+evaluate current status must exhibit the revocation counterexample.
+
 ### Renewal, preview and first emission
 
 Renewal is lazy by default, when the participant next publishes in the context.
