@@ -328,6 +328,33 @@ any PUT. Different bytes give a conflict. The provider verifies its
 device delegation independently and commits the exact-version effect
 under the existing [private operations](#private-provider-authority).
 
+### Historical owner recording catalog {#recoverable-owner-recordings}
+
+The protected writer records an owner slot after accepting an exact
+first-version receipt or a matching readback. The slot carries the
+provider, partition, artifact, exact first-version digest, content
+anchor and acceptance time. The owner role, agreement key ID, key
+derivation index and wrap hint identify the corresponding private
+recipient. Local catalog persistence precedes the success reported to
+the retry owner. An exact replay preserves the same slot. A different
+anchor for that artifact refuses the update. If local persistence fails
+after provider acceptance, the prepared intent remains available for
+exact reconciliation.
+
+The daemon seals the local catalog under the participant and provider.
+The confirmed P059 capsule carries the catalog inside its encrypted
+payload. A clean profile can import the historical slots from an
+authenticated selected snapshot. It uses its own scoped passport to
+retrieve the first version and rederives the historical key from its
+own source. The reader checks the accepted version and digest, the
+content anchor and the recipient key ID before releasing bytes locally.
+The catalog conveys neither a live grant nor a device credential.
+The current component recovers the first version for the owner and
+bounds the local catalog to 1,024 slots per provider. Production
+admission requires slot retirement coordinated with provider expiry.
+Distribution of grantee slots and selection across retained versions
+have separate acceptance criteria.
+
 ### Current recording recipient bindings {#current-recording-recipient-bindings}
 
 Preparing a recording and changing its wraps both use independently
