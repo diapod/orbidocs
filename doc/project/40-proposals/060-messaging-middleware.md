@@ -752,6 +752,9 @@ P104-006 owns the daemon capability that selects authorized recipients and
 prepares exact encrypted entry bytes. Messaging persists those bytes and the
 recipient decision before a provider PUT. After an uncertain result it
 reconciles the original artifact, version and digest under current authority.
+The [V2 custody codec](../60-solutions/008-agora/008-agora.md#vault-recording-wrap-v2)
+returns ciphertext and private recipient slots for the daemon to retain
+with the authorization decision.
 Delivery remains governed by the ordinary outbox and mailbox state.
 The provider retains hidden recording versions through the owner recovery
 window. Only the pinned offline Vault owner can restore visibility or

@@ -276,6 +276,46 @@ and ciphertext. Agora recomputes this anchor and checks the closed
 entry at ingress and egress. It handles ciphertext and holds no
 recipient key.
 
+#### V2 recording keys and recipient selection {#vault-recording-wrap-v2}
+
+The V2 daemon custody codec encrypts the exact bytes of the
+`message-envelope.v1` payload once with a random 32-byte content key
+and a random 24-byte nonce using XChaCha20-Poly1305. The nonce and
+ciphertext are carried in the immutable block. A new random 24-byte
+nonce and 16-byte opaque hint belong to each recipient wrap. The
+artifact address bytes are HMAC-SHA-256 under the private scope
+addressing key over `orbiplex/agora/vault-recording/address/v2`,
+one NUL byte and the UTF-8 message ID. Prepared retries preserve the
+original address and exact entry bytes.
+
+Each wrap encapsulates to the checked X-Wing agreement descriptor
+selected for that recipient. The closed P104 §3.2 context has
+`suite`, `domain`, `recipient/key/id`, `artifact/id`, `version` and
+`content/sha256`. Use suite
+`x25519-mlkem768-hkdf-sha256+xchacha20-poly1305@v1` and domain
+`orbiplex/agora/vault-recording/wrap/v2`. The recipient ID comes from
+the selected local agreement binding and stays outside the entry.
+The wrap AEAD AAD is JCS of the closed object with `domain`,
+`artifact/id`, `version`, `content/sha256`, `previous/sha256` and
+`wrap`. The `wrap` object contains suite, hint, KEM ciphertext and
+nonce. The detached context and AAD are frozen by the independent
+[Python/libsodium vector](../../../schemas/golden/p104-agora-vault-recording.v2.json).
+
+The reader checks exact recorded first-entry and content digests and
+the authenticated provider head, including every preceding version.
+The private authorization index supplies a version's expected hint
+and its locally selected recipient CID. Choose the highest authorized
+wrap in the complete verified chain. With no authorized slot, return
+an explicit recipient-absent result. A missing expected hint or
+failed authentication is an integrity refusal. A bad newest wrap
+cannot trigger a read of an older wrap. KEM and plaintext release
+follow chain validation. Authorizing rewrap is a separate owner
+decision. Rewrap uses a short-lived content-key lease, unchanged
+content block, exact latest predecessor and newly generated wraps.
+Messaging outbox integration and authenticated private index
+distribution remain open.
+
+
 The first PUT has version 1 and a null predecessor. Each new version
 must follow the current head, name the SHA-256 of its exact bytes and
 preserve the first content anchor. The stored head is the highest

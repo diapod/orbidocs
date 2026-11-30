@@ -2467,6 +2467,7 @@ GOLDEN_WHITELIST = (
     "p059-provider-recovery-derivation.v1.json",
     "p059-xwing-purpose-derivation.v1.json",
     "p059-vault-recovery-capsule.v1.json",
+    "p104-agora-vault-recording.v2.json",
     "genesis-ascii-jcs.v1.json",
     "p104-genesis-signatures.v1.json",
     "nym-certificate-signing.v1.golden.json",
