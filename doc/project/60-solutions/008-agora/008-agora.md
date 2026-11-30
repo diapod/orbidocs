@@ -364,6 +364,34 @@ of 64 versions per recording and 176 KiB per encoded entry. Production
 admission requires slot retirement coordinated with provider expiry. The catalog conveys historical
 facts. Current provider rights require independent authorization.
 
+### Installing the private owner reference {#operator-owner-reference}
+
+The stopped-profile operator can adopt an owner `agora-vault-ref.v1`
+in an owner-private request file with this command.
+
+```text
+orbiplex-node-daemon profile-recovery provider-device install-recording-reference \
+  --data-dir PROFILE --participant ID --request REQUEST --mnemonic-stdin
+```
+
+The mnemonic must recover the expected participant. The reference
+names the provider key of the enrolled pin and the exact private
+partition. It must permit `message-envelope.v1`. The current device
+obtains a fresh scoped passport with PUT, LIST, and GET rights and
+performs a one-entry LIST before retaining the reference. The probe
+checks current provider authority before any local catalog update.
+A device holding a read-only grant uses the grantee pointer instead.
+
+The sealed recording catalog holds the validated JSON document as
+one owner reference per partition. Exact replay preserves the
+existing value. Different contents at that partition or a reused
+reference ID at another partition in the same provider catalog give
+a conflict. The bound is 64 documents per provider and 4 KiB per
+encoded document. The document carries historical addressing and
+capability handles. Every live operation obtains its own scoped
+authority. The confirmed P059 capsule carries the document beside
+the recording anchors and successor slots.
+
 ### Opening a retained recording as the local operator {#operator-recording-recovery}
 
 Run this command with the daemon stopped. The CLI acquires the exclusive
@@ -382,7 +410,9 @@ address the installed historical catalog and enrolled provider.
 The `reader` object accepts these two forms.
 
 - `kind: owner` selects the exact owner entry and its verified
-  successor slots. The catalog supplies the provider and partition.
+  successor slots. The recovered document supplies the provider and
+  partition. Older catalogs can resolve the same scope from the
+  accepted owner anchor.
 - `kind: grant` also carries the positive `grant/revision`,
   `source/line` as a multibase base64url value, and the independently
   checked `source/owner/key-id` and `source/owner/descriptor`.

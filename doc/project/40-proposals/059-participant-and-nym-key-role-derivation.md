@@ -591,7 +591,8 @@ The private `p059-provider-vault-payload.local.v1` object carries
 `vault`. It can also carry `recordings/history`, the encrypted
 [historical recording catalog](../60-solutions/008-agora/008-agora.md#recoverable-owner-recordings)
 for that provider. The catalog can carry the immutable owner anchor,
-its accepted successor slots, and exact [grantee pointer capsules](../60-solutions/008-agora/008-agora.md#recording-read-pointer)
+its accepted successor slots, the checked owner Vault references, and exact
+[grantee pointer capsules](../60-solutions/008-agora/008-agora.md#recording-read-pointer)
 with their checked Vault references. An absent catalog has no entries.
 Older catalogs may carry only first-version owner slots. The
 provider-line context authenticates the ciphertext. Local Sealer
