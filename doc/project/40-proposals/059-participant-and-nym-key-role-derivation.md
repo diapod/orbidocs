@@ -528,15 +528,25 @@ The command stages the exact signed control and encrypted capsule in
 the device-local publication journal before sending. A repair slot is
 scoped to the cut generation and the admitted line owner. If the
 response is lost, repeating the approved request replays those exact
-bytes. A different approval cannot replace a pending intent. An
-acknowledged repair reports its original provider receipt. Retry the
-pending write before granting a successor generation. The retry still
-depends on the provider's owner-repair admission for the cut.
+bytes. A different approval cannot replace a pending intent. Retry the
+pending write before granting a successor generation. A write with
+a missing receipt still depends on the provider's owner-repair
+admission for the cut.
 
-A successful repair stores a historical recovery base for the
-existing successor ceremony. It neither installs a local Vault nor
-authorizes activity. Signed revocations, retained external history
-and the operational activation rules have their separate ingress.
+After authenticating and durably recording the exact receipt, the
+stopped-profile repair opens the accepted capsule and merges its
+[historical recording catalog](../60-solutions/008-agora/008-agora.md#recoverable-owner-recordings)
+into local custody. The accepted capsule carries the catalog of the
+approved content base. Replaying a receipt preserves accepted facts
+and refuses conflicting anchors. When the local merge fails after
+receipt persistence, repeat the same approved command to finish
+locally from the journal. `repair-confirmed` reports the number of
+catalog facts in the accepted capsule as `recordings/history-count`.
+
+The repaired content base is available to the existing successor
+ceremony. The installed recording catalog conveys historical facts.
+Operational Vault installation, signed revocation ingress and live
+activation each have their own authority and procedure.
 
 #### Installing a prepared replacement device
 

@@ -348,16 +348,20 @@ remains available for exact reconciliation.
 
 The daemon seals the local catalog under the participant and provider.
 The confirmed P059 capsule carries the catalog inside its encrypted
-payload. A clean profile can import the historical slots from an
-authenticated selected snapshot. It uses its own scoped passport to
+payload. The [stopped-profile repair ceremony](../../40-proposals/059-participant-and-nym-key-role-derivation.md#provider-recovery-owner-repair)
+installs the selected catalog from the exact repaired capsule after
+persisting its checked provider receipt. If the local merge fails,
+retrying that approved repair finishes from the receipt and capsule
+in the journal. The merge preserves accepted anchors and refuses
+a conflict. The new profile uses its own scoped passport to
 retrieve the retained chain and rederives the key for the highest
 authorized and visible wrap. The reader checks the accepted version
 digests, content anchor and recipient key ID before releasing bytes
 locally. An older catalog with only the first slot still supports
 that slot. Current bounds are 1,024 anchors and 2,048 successor slots
 per provider. Agora admits new versions up to the shared reader limit
-of 64 versions per recording and 176 KiB per encoded entry. Production admission requires slot retirement
-coordinated with provider expiry. The catalog conveys historical
+of 64 versions per recording and 176 KiB per encoded entry. Production
+admission requires slot retirement coordinated with provider expiry. The catalog conveys historical
 facts. Current provider rights require independent authorization.
 
 ### Private recovery pointer for a granted recording {#recording-read-pointer}
