@@ -475,6 +475,44 @@ and the last retained version of each generation, as well as versions
 inside the configured recovery window. Routine writes have no authority
 over those protection rules.
 
+#### Provider-local admission and preparation of the next reserve
+
+The provider's OS owner uses `orbiplex-node-agora-service recovery-line
+admit --data-dir DIR --request FILE` with the ordinary provider stopped.
+Use an owner-private directory and request file. The command holds the
+same directory lock as the ordinary service. It reads the installed
+provider signing envelope and descriptor registry from the configured
+private deployment. It accepts the closed
+`agora-recovery-line-admission.local.v1` request for that provider and
+opaque line. The request sets the two owner and two device key IDs,
+`valid/from`, `valid/until`, `limits/snapshot-bytes`,
+`limits/ordinary-bytes`, `limits/ordinary-versions` and
+`recovery-window`. All four descriptors must already be enrolled.
+The admitted byte limit cannot exceed the configured transport limit.
+Initial admission assigns authority generation 1 and charges capacity
+before accepting the line.
+
+After the cut and repair, the same operator can issue `recovery-line
+rearm --data-dir DIR --request FILE`. The closed
+`agora-recovery-line-rearm.local.v1` request names the provider and line,
+`authority/generation`, and `head` as the exact version and ciphertext
+digest. An empty line uses `head: null`. A nonempty line requires its
+current head to be the repair in the same cut generation. A stale head,
+an active pair or insufficient available provider capacity is refused.
+The command retains the previous repair bytes, allocates the next
+repair slot and two cut metadata reservations, and commits readiness
+and capacity accounting together. An empty line reuses its unused
+payload reservation. Exact retry returns the original preparation without
+a second charge. Once prepared, this generation permits replay of the
+accepted repair and refuses another repair. The two delegations remain
+cut until an independently authorized successor effect.
+
+The SQLite upgrade keeps the existing repair payloads and accepts
+a separate pending slot for a later generation. Migration of an
+existing store is transactional. During the migration SQLite needs
+space to copy the old table. The provider may retry the upgrade after
+making space if it cannot commit the migration.
+
 The SQLite reference store charges aggregate admission and physically
 allocates an independent repair payload slot plus metadata pages.
 It keeps acceptance facts after their blobs expire, so an exact

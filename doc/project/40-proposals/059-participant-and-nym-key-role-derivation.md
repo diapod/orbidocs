@@ -421,8 +421,10 @@ the public descriptors and the adopted provider pin references. Repeating
 the same preparation returns the same keys. `owners` accepts the phrase
 on stdin in the stopped-profile ceremony and emits the two owner
 descriptors and the opaque line for provider-local admission. The
-provider's ordinary admission still owns quota and the initial
-delegation. `confirm` constructs an exact nonce-bearing query using the
+provider's [local admission command](../60-solutions/008-agora/008-agora.md#provider-local-admission-and-preparation-of-the-next-reserve)
+owns quota and the initial delegation. After cut and repair,
+its rearm command protects the accepted repair and prepares the next
+reserve. Rearming carries no successor authority. `confirm` constructs an exact nonce-bearing query using the
 owner pair. It saves a generation only when the pinned provider signs a
 current observation naming both prepared device keys in their correct
 roles. Neither public ceremony report contains the participant ID or
