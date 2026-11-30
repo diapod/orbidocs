@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-submission:v1",
+  "title": "agora-publication-submission.v1",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "statement",
+    "signature"
+  ],
+  "properties": {
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "destination/id",
+        "topic/key",
+        "record/id",
+        "author/bytes-digest",
+        "intent/public-key",
+        "intent/opened-at",
+        "delivery/not-after",
+        "read/not-after"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-publication-submission.v1"
+        },
+        "destination/id": {
+          "type": "string",
+          "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$",
+          "maxLength": 77
+        },
+        "topic/key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "record/id": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "author/bytes-digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "intent/public-key": {
+          "type": "string",
+          "pattern": "^z[1-9A-HJ-NP-Za-km-z]+$",
+          "maxLength": 64
+        },
+        "intent/opened-at": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "delivery/not-after": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "read/not-after": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$"
+    }
+  }
+}

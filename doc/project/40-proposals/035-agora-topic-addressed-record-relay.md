@@ -2878,6 +2878,18 @@ intent key and expiry, plus the room attempt for Matrix. Check authorization
 and the publication route for both the challenge and the read. Keep the
 key alive only through the last authorized readback.
 
+The [submission binding](../../schemas/agora-publication-submission.v1.schema.json)
+signs the JCS `statement` under the domain prefix
+`orbiplex.agora-publication-submission.v1` followed by a zero byte. The digest
+of that preimage is the attempt identity. It covers the intent`s start,
+delivery cutoff and read cutoff, so a change to any of them selects a different
+attempt. A [read challenge](../../schemas/agora-publication-read-challenge.v1.schema.json)
+covers this digest, the `GET` method, a relay-generated nonce and a read cutoff
+within the signed read horizon. The author signs the whole JCS challenge under
+`orbiplex.agora-publication-readback-proof.v1` followed by a zero byte. The
+relay checks its own saved challenge and consumes it atomically under its
+current read authorization.
+
 Expose a minimal authenticated result bound to the exact commit, destination
 and bytes. Whisper's contextual portion supplies its scope and evidence digest.
 The relay keeps status, inventory and witness internals private. Validate the
