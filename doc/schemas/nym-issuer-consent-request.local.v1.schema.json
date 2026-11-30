@@ -12,6 +12,9 @@
     },
     {
       "$ref": "nym-issuer-consent.local.v3.schema.json"
+    },
+    {
+      "$ref": "nym-issuer-consent.local.v4.schema.json"
     }
   ]
 }

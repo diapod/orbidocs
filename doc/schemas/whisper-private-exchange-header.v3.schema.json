@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-private-exchange-header:v3",
+  "title": "whisper-private-exchange-header.v3",
+  "description": "Authenticated private framing for a join-proposals query and its named holder reply.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "family",
+    "exchange/handle",
+    "recipient/key-digest",
+    "sender/ephemeral-key",
+    "nonce",
+    "issued/at",
+    "expires/at",
+    "plaintext/size"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-private-exchange-header.v3"
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "join-proposals-request",
+        "join-proposals-reply"
+      ]
+    },
+    "exchange/handle": {
+      "type": "string",
+      "pattern": "^exchange:[A-Za-z0-9_-]{43}$",
+      "maxLength": 52
+    },
+    "recipient/key-digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "maxLength": 50
+    },
+    "sender/ephemeral-key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "maxLength": 43
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{32}$",
+      "maxLength": 32
+    },
+    "issued/at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 30
+    },
+    "expires/at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 30
+    },
+    "plaintext/size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096
+    },
+    "response/public-key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "maxLength": 43
+    }
+  },
+  "x-dia-maximum-canonical-bytes": 523,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "join-proposals-request"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "response/public-key"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "response/public-key"
+          ]
+        }
+      }
+    }
+  ],
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ]
+}

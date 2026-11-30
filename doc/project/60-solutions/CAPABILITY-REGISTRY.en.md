@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **268** host-local / **300** total; **56** owner groups.
+Entries: **269** host-local / **301** total; **56** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -426,6 +426,7 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 |---|---|---|---|---|---|---|
 | <code>whisper.case.adc-author-basis</code> | <code>host/whisper.case.adc-author-basis</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.case.adc-author.prepare</code> | <code>host/whisper.case.adc-author.prepare</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.case.join-proposals</code> | <code>host/whisper.case.join-proposals</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon bounded HTTP capture host</code>
 

@@ -8,9 +8,10 @@
 
 > *Agency does not exist in a vacuum — it is born in relationships that lead us to act together. Orbiplex's relational agency is sovereign AI nodes in service of community.*
 
-Imagine a network of bulletin board systems (BBSs) in the spirit of FidoNet, where each community
-sets its own rules and you use your own node to read shared boards, exchange private messages,
-share opinions and rumors, and build something together with others.
+Imagine a swarm of interconnected bulletin board systems (BBSs) in the spirit of early networks
+like FidoNet and the newsgroups of Usenet. Each community sets its own rules, and you have a node
+of your own where you read announcements and comments, exchange private messages, and share opinions
+and rumors so that you and others can create something together and help each other.
 
 ## Sovereignty of Intelligence and Knowledge
 

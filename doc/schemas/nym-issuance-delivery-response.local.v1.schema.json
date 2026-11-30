@@ -12,6 +12,9 @@
     },
     {
       "$ref": "nym-issuance-delivery.local.v3.schema.json"
+    },
+    {
+      "$ref": "nym-issuance-delivery.local.v4.schema.json"
     }
   ]
 }

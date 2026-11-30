@@ -35,6 +35,11 @@ percentages below do not measure the subsequent changes.
   The independent LLR-012 result closes Gate B and LLR-008 for ordinary-v1
   private full-record SQLite and one stock Synapse homeserver. Current evidence:
   `node:docs/evidence/private-case-continuity/2026-11-15-independent-gate-b/README.md`.
+  Whisper contextual grouping Gate A separately qualified DFR-001 and
+  ADC-002. Gate B qualified same-window public-target authoring and manual
+  private proposals (DFR-004 and ADC-006). Evidence:
+  `node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md` and
+  `node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`.
   The original subset and scope correction remain historical. This navigation
   pointer changes no historical percentages or global/release readiness.
   Historical Gate A credential scope and receipt v1 pins are unchanged. P015-005,

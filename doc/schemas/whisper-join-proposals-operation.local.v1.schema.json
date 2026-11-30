@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-join-proposals-operation.local:v1",
+  "title": "whisper-join-proposals-operation.local.v1",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-maximum-canonical-bytes": 6144,
+  "description": "Deliberate local operator pull of private join proposals. The case registration, holder and carriage are explicit; no passive read starts a pull.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "command"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-join-proposals-operation.local.v1"
+    },
+    "command": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "operation/id",
+            "registration/id",
+            "holder/node",
+            "request/not-after",
+            "transport/carriage"
+          ],
+          "properties": {
+            "operation": {
+              "const": "begin"
+            },
+            "operation/id": {
+              "$ref": "#/$defs/operation-id"
+            },
+            "registration/id": {
+              "$ref": "#/$defs/operation-id"
+            },
+            "holder/node": {
+              "type": "string",
+              "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$",
+              "maxLength": 180
+            },
+            "request/not-after": {
+              "type": "string",
+              "format": "date-time",
+              "maxLength": 40
+            },
+            "transport/carriage": {
+              "enum": [
+                "v1",
+                "v2"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "operation/id"
+          ],
+          "properties": {
+            "operation": {
+              "const": "prepare"
+            },
+            "operation/id": {
+              "$ref": "#/$defs/operation-id"
+            },
+            "offer/bytes": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "maxLength": 5464
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "operation/id"
+          ],
+          "properties": {
+            "operation": {
+              "const": "handoff"
+            },
+            "operation/id": {
+              "$ref": "#/$defs/operation-id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "operation/id"
+          ],
+          "properties": {
+            "operation": {
+              "const": "read"
+            },
+            "operation/id": {
+              "$ref": "#/$defs/operation-id"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "operation-id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "maxLength": 36
+    }
+  }
+}

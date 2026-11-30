@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-vocabulary-epoch-pin.local:v1",
+  "title": "Whisper vocabulary epoch pin",
+  "description": "Local owner fact binding one profile epoch to the exact retained P091 snapshot. Never carried in a Whisper publication or pull request.",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md",
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "profile/digest",
+    "epoch",
+    "resolution/id",
+    "resolution/digest",
+    "activated/at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-vocabulary-epoch-pin.local.v1"
+    },
+    "profile/digest": {
+      "$ref": "configuration-common.v1.schema.json#/$defs/digest"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "resolution/id": {
+      "$ref": "configuration-common.v1.schema.json#/$defs/digest"
+    },
+    "resolution/digest": {
+      "$ref": "configuration-common.v1.schema.json#/$defs/digest"
+    },
+    "activated/at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

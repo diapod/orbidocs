@@ -1023,3 +1023,14 @@ author-class reception, mixed authorship holds, clock/load/fault, all-producer
 window/cutoff, P082/gossip privacy and full two-backend gates remain open. Parent
 statuses and production adoption are unchanged.
 Current measured evidence: `node:docs/evidence/sensorium-web/SENSORIUM-WEB-V3-ORIGIN-MONITORING-20261107.md`.
+
+## Contextual grouping and related authoring
+
+The [P013 grouping and joining contract](../../40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md)
+owns the author preview, holder verification and signed relation.
+Gate A qualified the first two on independent Nodes, including the
+in-epoch configuration update and epoch boundary. Gate B qualified the
+signed relation and manual private join proposals on SQLite and one stock
+Synapse homeserver. Evidence:
+`node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md` and
+`node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`.

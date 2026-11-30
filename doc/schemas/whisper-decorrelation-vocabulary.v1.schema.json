@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-decorrelation-vocabulary:v1",
+  "title": "Whisper decorrelation vocabulary",
+  "description": "Factory or resolved node-local vocabulary. Semantic admission verifies term keys, parents, rule definitions and golden vectors.",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md",
+    "doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "vocabulary/version",
+    "terms",
+    "rules"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-decorrelation-vocabulary.v1"
+    },
+    "vocabulary/version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "terms": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 512,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "$defs": {
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "term/id",
+        "topic/key",
+        "origin",
+        "term/status",
+        "labels",
+        "aliases"
+      ],
+      "properties": {
+        "term/id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z][a-z0-9.-]*$"
+        },
+        "topic/key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^ai\\.orbiplex\\.whispers/[a-z][a-z0-9.-]*$"
+        },
+        "origin": {
+          "enum": [
+            "factory",
+            "local"
+          ]
+        },
+        "term/status": {
+          "enum": [
+            "active",
+            "retired"
+          ]
+        },
+        "parent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z][a-z0-9.-]*$"
+        },
+        "labels": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 16,
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^[a-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "population/hint": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "population/meets-floor": {
+          "type": "boolean"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "origin": {
+              "const": "factory"
+            }
+          },
+          "required": [
+            "population/hint",
+            "population/meets-floor"
+          ]
+        },
+        {
+          "properties": {
+            "origin": {
+              "const": "local"
+            },
+            "population/hint": false,
+            "population/meets-floor": false
+          }
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule/id",
+        "rule/version",
+        "term/ids",
+        "fields",
+        "rendering",
+        "vectors"
+      ],
+      "properties": {
+        "rule/id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z][a-z0-9.-]*$"
+        },
+        "rule/version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "term/ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z][a-z0-9.-]*$"
+          }
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "rendering": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "pl"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "pl": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          }
+        },
+        "vectors": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "input",
+              "normalized",
+              "similarity-key"
+            ],
+            "properties": {
+              "input": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/field-value"
+                }
+              },
+              "normalized": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/field-value"
+                }
+              },
+              "similarity-key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 47,
+                "pattern": "^gk1:[A-Za-z0-9_-]{43}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field/id",
+        "type"
+      ],
+      "properties": {
+        "field/id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "type": {
+          "enum": [
+            "domain",
+            "canonical-url",
+            "registry-id",
+            "normalized-text",
+            "closed-enum"
+          ]
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "type": {
+              "const": "closed-enum"
+            }
+          },
+          "required": [
+            "choices"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "not": {
+                "const": "closed-enum"
+              }
+            },
+            "choices": false
+          }
+        }
+      ]
+    },
+    "field-value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field/id",
+        "value"
+      ],
+      "properties": {
+        "field/id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      }
+    }
+  }
+}

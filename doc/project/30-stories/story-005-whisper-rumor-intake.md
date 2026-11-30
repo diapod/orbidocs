@@ -48,6 +48,12 @@ v1 is simpler:
   fixture-grade thresholding,
 - and no hard semantic-equivalence gate for "the same rumor".
 
+The later P013-DFR-004 gate qualified ordinary related `whisper-signal.v4`
+authoring within one publication window. It observed a second distinct source
+on SQLite and one stock Synapse homeserver. Redaction and the historical M4
+smoke keep their own evidence scope.
+`node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`.
+
 ## Sequence of Steps
 
 1. A user or operator writes a sensitive social signal into the Node UI or Pod UI,
@@ -277,3 +283,9 @@ The last two examples should still be separated carefully:
   productization contracts: the post-M4 slice defines the data contracts and
   acceptance seams, while final operator/user workflows and real relay execution
   remain separate runtime/product layers.
+
+## Contextual grouping and related authoring
+
+The [P013 grouping and joining contract](../40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md)
+owns the pending author preview, holder verification and signed relation.
+The existing runtime qualification retains its recorded profile scope.

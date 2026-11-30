@@ -46,7 +46,8 @@ When:
             "enum": [
               "nym-bootstrap-consent",
               "nym-bootstrap-consent-v2",
-              "nym-bootstrap-consent-v3"
+              "nym-bootstrap-consent-v3",
+              "nym-bootstrap-consent-v4"
             ]
           }
         },
@@ -75,7 +76,8 @@ Then:
             "enum": [
               "nym-bootstrap-consent",
               "nym-bootstrap-consent-v2",
-              "nym-bootstrap-consent-v3"
+              "nym-bootstrap-consent-v3",
+              "nym-bootstrap-consent-v4"
             ]
           },
           "issuance_caller": {

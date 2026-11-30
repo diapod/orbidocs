@@ -51,6 +51,8 @@ schema_for_file() {
     */whisper-release-execution.v1.json) echo "$SCHEMAS_DIR/whisper-release-execution.v1.schema.json" ;;
     *.whisper-release-intent.v1.json) echo "$SCHEMAS_DIR/whisper-release-intent.v1.schema.json" ;;
     */whisper-release-intent.v1.json) echo "$SCHEMAS_DIR/whisper-release-intent.v1.schema.json" ;;
+    *.whisper-release-intent.v2.json|*/whisper-release-intent.v2.json)
+      echo "$SCHEMAS_DIR/whisper-release-intent.v2.schema.json" ;;
     *.memarium-admission-custody-request.local.v1.json) echo "$SCHEMAS_DIR/memarium-admission-custody-request.local.v1.schema.json" ;;
     *.memarium-admission-custody-request.local.v2.json) echo "$SCHEMAS_DIR/memarium-admission-custody-request.local.v2.schema.json" ;;
     *.memarium-admission-custody-export.v2.json) echo "$SCHEMAS_DIR/memarium-admission-custody-export.v2.schema.json" ;;
@@ -115,6 +117,7 @@ schema_for_file() {
     *.whisper-reviewed-publication-result.local.v1.json) echo "$SCHEMAS_DIR/whisper-reviewed-publication-result.local.v1.schema.json" ;;
     *.whisper-signal-draft.local.v2.json) echo "$SCHEMAS_DIR/whisper-signal-draft.local.v2.schema.json" ;;
     *.whisper-signal.v3.json) echo "$SCHEMAS_DIR/whisper-signal.v3.schema.json" ;;
+    *.whisper-signal.v4.json) echo "$SCHEMAS_DIR/whisper-signal.v4.schema.json" ;;
     *.whisper-source-certificate.v3.json) echo "$SCHEMAS_DIR/whisper-source-certificate.v3.schema.json" ;;
     *.whisper-source-profile.v3.json) echo "$SCHEMAS_DIR/whisper-source-profile.v3.schema.json" ;;
     *artifact-delivery-relay-header.v1.json) echo "$SCHEMAS_DIR/artifact-delivery-relay-header.v1.schema.json" ;;
@@ -129,6 +132,7 @@ schema_for_file() {
     *whisper-case-command.v1.json) echo "$SCHEMAS_DIR/whisper-case-command.v1.schema.json" ;;
     *whisper-case-registration.v1.json) echo "$SCHEMAS_DIR/whisper-case-registration.v1.schema.json" ;;
     *whisper-case-adc-request.v1.json) echo "$SCHEMAS_DIR/whisper-case-adc-request.v1.schema.json" ;;
+    *whisper-case-adc-request.v2.json) echo "$SCHEMAS_DIR/whisper-case-adc-request.v2.schema.json" ;;
     *whisper-case-closure.v1.json) echo "$SCHEMAS_DIR/whisper-case-closure.v1.schema.json" ;;
     *whisper-case-acceptance.v1.json) echo "$SCHEMAS_DIR/whisper-case-acceptance.v1.schema.json" ;;
     *whisper-case-status.v1.json) echo "$SCHEMAS_DIR/whisper-case-status.v1.schema.json" ;;

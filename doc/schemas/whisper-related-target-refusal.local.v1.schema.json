@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-related-target-refusal.local:v1",
+  "title": "whisper-related-target-refusal.local.v1",
+  "description": "Coarse operator refusal without the target identifier or private diagnostic.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "field",
+    "reason",
+    "retry"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-related-target-refusal.local.v1"
+    },
+    "field": {
+      "const": "target/ids"
+    },
+    "reason": {
+      "enum": [
+        "relation-target-list-invalid",
+        "relation-target-unresolved",
+        "relation-target-scope-mismatch"
+      ]
+    },
+    "retry": {
+      "enum": [
+        "never",
+        "evidence-change"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "reason": {
+        "const": "relation-target-unresolved"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "retry": {
+        "const": "evidence-change"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "retry": {
+        "const": "never"
+      }
+    }
+  }
+}

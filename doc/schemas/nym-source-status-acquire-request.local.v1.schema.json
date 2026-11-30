@@ -5,6 +5,9 @@
   "description": "Named current adapter union; historical closed v1 remains unchanged. Certificate and independently adopted profile still require owner verification.",
   "anyOf": [
     {
+      "$ref": "nym-source-status-acquire.local.v3.schema.json"
+    },
+    {
       "$ref": "nym-source-status-acquire.local.v2.schema.json"
     },
     {

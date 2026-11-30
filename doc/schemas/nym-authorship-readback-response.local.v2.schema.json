@@ -19,6 +19,9 @@
     },
     {
       "$ref": "nym-authorship-readback.local.v4.schema.json"
+    },
+    {
+      "$ref": "nym-authorship-readback.local.v5.schema.json"
     }
   ]
 }

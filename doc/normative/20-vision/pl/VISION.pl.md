@@ -10,7 +10,8 @@
 
 Wyobraź sobie rój połączonych BBS-ów, w duchu dawnych sieci typu FidoNet czy systemu grup dyskusyjnych Usenet.
 Każda społeczność suwerennie ustala własne zasady, a ty masz własny węzeł, na którym czytasz ogłoszenia
-i komentarze, wymieniasz prywatne wiadomości, opinie oraz pogłoski i tworzysz coś wspólnie z innymi.
+i komentarze, wymieniasz prywatne wiadomości, opinie oraz pogłoski, aby wspólnie z innymi tworzyć coś
+i wzajemnie sobie pomagać.
 
 ## Suwerenność inteligencji i wiedzy
 
