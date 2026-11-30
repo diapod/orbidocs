@@ -249,7 +249,7 @@ passport bytes, the live TLS channel binding and one operation selector.
 | `put` | Artifact ID, version and SHA-256 plus length of the exact attached encrypted entry. |
 | `list` | The exclusive cursor `(artifact/id, version)` or null for the first page, and a limit from 1 to 64. |
 | `get` | An exact artifact ID and version. |
-| `delete` | An expected head and the SHA-256 of its exact stored entry bytes. |
+| `delete` | An expected head, the SHA-256 of its exact stored entry bytes and the current visible retention revision. |
 
 V2 artifact IDs use `agora-artifact:v2:u` and the 43-character
 unpadded base64url encoding of the 32 opaque address bytes. Order
@@ -285,14 +285,51 @@ version has committed. A different digest at the same version
 conflicts. A scoped GET retrieves the exact stored bytes. Each list
 page presents bounded version metadata in the order defined above.
 
-A delegated delete names the exact head and adds a durable tombstone
-with provider time, delegation generation, holder and the end of the
-line's recovery window. The marker hides all versions from live GET
-and list and blocks every ordinary PUT for that artifact. An exact
-authorized delete retry returns the original marker result. The
-provider preserves the encrypted bytes and the tombstone. Owner
-restore, extension, finalization and disposal are separate retention
-transitions still pending in this implementation.
+A delegated delete names the exact head and current visible revision.
+GET and LIST supply `live/revision`, with zero for a recording yet to
+be restored. The deletion marker retains provider time, delegation
+generation, holder and the end of the line's recovery window. It hides
+all versions from live GET and LIST and blocks ordinary PUT while
+hidden or finalized. An exact authorized delete retry returns the
+original deletion result. Restoration advances the visible revision,
+which fences a repeated DELETE prepared before restoration. PUT
+receipts retain the original version, acceptance time and digest.
+
+#### Owner retention transitions {#private-vault-retention}
+
+The pinned ceremonial Vault owner signs
+[`agora-vault-retention-request.v1`](../../../schemas/agora-vault-retention-request.v1.schema.json)
+for the exact provider, line and partition. The capped request validity
+uses the private recovery provider clock. The separate Vault delegate
+and line writer have no right to make these transitions.
+The owner can list current hidden and finalized markers in pages of
+up to 16, ordered by decoded artifact ID. The marker identifies the
+head by version and exact digest, the retention revision, the
+deletion device and time, and the current exclusive recovery deadline.
+
+An owner mutating request names the exact marker revision and head.
+Before the deadline the owner may restore visibility, move the
+deadline strictly later, or finalize deletion immediately. Each
+accepted transition advances the revision in the same write
+transaction. The exact latest request can recover its committed
+result. A superseded request must read the current marker before
+another decision. The provider signs
+[`agora-vault-retention-result.v1`](../../../schemas/agora-vault-retention-result.v1.schema.json)
+over the digest of the exact owner request and the resulting marker
+or catalog page. The client verifies that proof and the matching
+request scope.
+
+At the recovery deadline restoration and extension are refused.
+The catalog reports terminal expiry even while byte disposal is
+pending. The supervised provider sweeps bounded batches using its
+trusted time and the durable line clock floor, including after
+restart and during idle periods. Finalization removes the encoded
+versions and releases their logical quota in the marker transaction.
+A terminal marker keeps one metadata reservation and continues to
+fence stale PUTs. The provider enables SQLite secure deletion for
+the managed database. This disposal covers the primary store;
+retaining or destroying copies on backups and replicas requires
+their own custody and deployment evidence.
 
 Each version charges its encoded size and one 4096-byte record
 allowance. The first record allowance covers the deletion marker.
@@ -347,7 +384,8 @@ the provider response signer have separate custody.
 Each connection accepts one request. The 41-byte header consists
 of a one-octet operation (1 for authority, 2 for cut, 3 for head,
 4 for CAS, 5 for history read, 6 for successor installation, 7 for Vault
-passport issuance or refresh and 8 for a Vault operation), the 32 raw
+passport issuance or refresh, 8 for a Vault operation and 9 for an
+owner retention control), the 32 raw
 octets of the opaque line, the unsigned 32-bit control length and the
 unsigned 32-bit attachment length. Both lengths use big-endian order.
 The ordinary signed control is followed by the exact nonempty snapshot

@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-vault-retention-result:v1",
+  "title": "Private Vault provider retention readback",
+  "description": "Provider-signed result bound to an exact authenticated owner request and provider time.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "provider/key/id",
+    "line/id",
+    "vault/subject",
+    "proof",
+    "request/sha256",
+    "observed/at",
+    "result"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-vault-retention-result.v1"
+    },
+    "provider/key/id": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "minLength": 105,
+      "maxLength": 105,
+      "description": "Independently pinned provider audience."
+    },
+    "line/id": {
+      "type": "string",
+      "pattern": "^u[A-Za-z0-9_-]{43}$",
+      "minLength": 44,
+      "maxLength": 44,
+      "description": "Opaque provider-specific line id."
+    },
+    "vault/subject": {
+      "type": "string",
+      "pattern": "^agora-vault:p059-v1-u[A-Za-z0-9_-]{43}$",
+      "minLength": 64,
+      "maxLength": 64,
+      "description": "Opaque subject of a provider-admitted private partition."
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "key/id",
+        "mldsa87",
+        "ed448"
+      ],
+      "properties": {
+        "suite": {
+          "const": "mldsa87+ed448@v1",
+          "description": "P104 composite signing suite."
+        },
+        "key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "minLength": 105,
+          "maxLength": 105,
+          "description": "Contextual identifier of the independently admitted signing key."
+        },
+        "mldsa87": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 6170,
+          "maxLength": 6170,
+          "description": "Unpadded base64url ML-DSA-87 signature."
+        },
+        "ed448": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 152,
+          "maxLength": 152,
+          "description": "Unpadded base64url Ed448 signature."
+        }
+      },
+      "description": "P104 section 7.2 signature over the canonical record with proof omitted."
+    },
+    "request/sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "observed/at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "result": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/page"
+        },
+        {
+          "$ref": "#/$defs/applied"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "artifact": {
+      "type": "string",
+      "pattern": "^agora-artifact:v2:u[A-Za-z0-9_-]{43}$",
+      "minLength": 62,
+      "maxLength": 62,
+      "description": "Opaque v2 artifact identifier with a canonical 32-byte base64url value."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50,
+      "description": "SHA-256 and an unpadded canonical base64url digest."
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact/id",
+        "head/version",
+        "head/sha256",
+        "retention/revision"
+      ],
+      "properties": {
+        "artifact/id": {
+          "$ref": "#/$defs/artifact"
+        },
+        "head/version": {
+          "$ref": "#/$defs/version"
+        },
+        "head/sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "retention/revision": {
+          "$ref": "#/$defs/version"
+        }
+      }
+    },
+    "marker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "state",
+        "deleted/at",
+        "recover/until",
+        "device/generation",
+        "device/vault/key/id"
+      ],
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "state": {
+          "enum": [
+            "hidden",
+            "restored",
+            "finalized"
+          ]
+        },
+        "deleted/at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "recover/until": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "device/generation": {
+          "$ref": "#/$defs/version"
+        },
+        "device/vault/key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "minLength": 105,
+          "maxLength": 105,
+          "description": "Composite Vault delegate key pinned for this generation."
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "markers",
+        "next"
+      ],
+      "properties": {
+        "kind": {
+          "const": "page"
+        },
+        "markers": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/marker"
+          }
+        },
+        "next": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/artifact"
+            }
+          ]
+        }
+      }
+    },
+    "applied": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "marker"
+      ],
+      "properties": {
+        "kind": {
+          "const": "applied"
+        },
+        "marker": {
+          "$ref": "#/$defs/marker"
+        }
+      }
+    }
+  }
+}

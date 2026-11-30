@@ -753,6 +753,9 @@ prepares exact encrypted entry bytes. Messaging persists those bytes and the
 recipient decision before a provider PUT. After an uncertain result it
 reconciles the original artifact, version and digest under current authority.
 Delivery remains governed by the ordinary outbox and mailbox state.
+The provider retains hidden recording versions through the owner recovery
+window. Only the pinned offline Vault owner can restore visibility or
+change that window under the [S008 retention contract](../60-solutions/008-agora/008-agora.md#private-vault-retention).
 
 Three classes of state need recovery treatment:
 

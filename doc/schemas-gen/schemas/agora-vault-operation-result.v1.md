@@ -22,6 +22,8 @@ A result sent over the same pinned connection that carried the exact operation p
 | [`list`](#def-list) | object |  |
 | [`delete`](#def-delete) | object |  |
 | [`failure`](#def-failure) | object |  |
+| [`put`](#def-put) | object |  |
+| [`accepted`](#def-accepted) | object |  |
 ## Field Semantics
 
 ## Definition Semantics
@@ -72,5 +74,15 @@ SHA-256 and an unpadded canonical base64url digest.
 
 <a id="def-failure"></a>
 ## `$defs.failure`
+
+- Shape: object
+
+<a id="def-put"></a>
+## `$defs.put`
+
+- Shape: object
+
+<a id="def-accepted"></a>
+## `$defs.accepted`
 
 - Shape: object

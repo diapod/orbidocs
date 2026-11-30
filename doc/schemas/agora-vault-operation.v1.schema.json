@@ -223,7 +223,8 @@
         "op",
         "artifact/id",
         "version",
-        "head/sha256"
+        "head/sha256",
+        "live/revision"
       ],
       "properties": {
         "op": {
@@ -237,6 +238,12 @@
         },
         "head/sha256": {
           "$ref": "#/$defs/digest"
+        },
+        "live/revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Last observed visible revision, or zero when the artifact has never been restored."
         }
       }
     }

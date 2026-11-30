@@ -17,6 +17,9 @@
     },
     {
       "$ref": "#/$defs/failure"
+    },
+    {
+      "$ref": "#/$defs/put"
     }
   ],
   "$defs": {
@@ -62,7 +65,8 @@
         "artifact/id",
         "version",
         "sha256",
-        "accepted/at"
+        "accepted/at",
+        "live/revision"
       ],
       "properties": {
         "artifact/id": {
@@ -75,6 +79,11 @@
           "$ref": "#/$defs/digest"
         },
         "accepted/at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "live/revision": {
           "type": "integer",
           "minimum": 0,
           "maximum": 9007199254740991
@@ -95,10 +104,7 @@
           "const": "agora-vault-operation-result.v1"
         },
         "op": {
-          "enum": [
-            "put",
-            "get"
-          ]
+          "const": "get"
         },
         "status": {
           "const": "applied"
@@ -214,6 +220,56 @@
             "conflict",
             "capacity"
           ]
+        }
+      }
+    },
+    "put": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "op",
+        "status",
+        "entry"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-operation-result.v1"
+        },
+        "op": {
+          "const": "put"
+        },
+        "status": {
+          "const": "applied"
+        },
+        "entry": {
+          "$ref": "#/$defs/accepted"
+        }
+      }
+    },
+    "accepted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact/id",
+        "version",
+        "sha256",
+        "accepted/at"
+      ],
+      "properties": {
+        "artifact/id": {
+          "$ref": "#/$defs/artifact"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "accepted/at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
         }
       }
     }
