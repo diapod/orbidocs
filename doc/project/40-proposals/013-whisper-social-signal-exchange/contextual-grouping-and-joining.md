@@ -305,8 +305,11 @@ transition with the same histories. Runtime supplies effect, durability
 and independent-recipient witnesses. Keep short developmental runs in
 scratch. Freeze the formal producer and qualifier before a fresh campaign.
 File A controls under whisper-contextual-grouping with Whisper ownership
-and a P091 reference. File B controls under private-case-continuity after
-its measured live-ref, staged and retention preflight. Proofs and test
+and a P091 reference. The 2026-11-30 owner decision admits operator-only
+Gate B evidence in the adopted DEV and BIGBOY stores. Use campaign
+`P013-DFR-004` and file its path-free controls under
+`whisper-contextual-grouping` within the existing limits. Measure the live
+refs, staged files and retention headroom before formal capture. Proofs and test
 reports identify their revisions and profile. Historical latency results
 retain their existing scope. P013-ADC-005-01 owns the tail diagnosis.
 
