@@ -246,6 +246,37 @@ transmission, reconcile an unknown result using the original signed
 operation and the current provider's attested view. Timeouts do
 not undo an effect that crossed the durable commit boundary.
 
+### Recovery provider host startup {#recovery-provider-host}
+
+The ordinary Agora service can enroll the dedicated recovery
+listener using a complete local operator profile. The profile
+selects the bind address, response provider pin, wrapping-key
+epoch, existing store budget and bounded snapshot size. An
+omitted profile leaves the socket closed. The factory and public
+service configuration supply no recovery enrollment.
+
+Require owner-private, disjoint locations for the TLS and
+response envelope, installed host wrapping key and recovery
+database. The service loads an existing key from the exact
+configured epoch and authorizes only response-envelope opening
+in runtime. Explicit local provisioning may seal the original
+envelope. Credentials must match their pinned provider and
+transport identities. The descriptor registry resolves admitted
+CIDs from operator-installed public material. Startup requires
+an existing database with the installed budget. A provider must
+retain its durable cut history across restart and restore. Missing
+or invalid custody or state stops startup
+before recovery can accept requests.
+
+The listener uses bounded workers and closes overloaded sockets
+without sending bytes. Complete TLS and read the bounded frame
+before acquiring the store. Recheck the exchange deadline and
+host stop state before dispatch. The same service shutdown drains
+both the ordinary HTTP listener and the dedicated recovery
+listener. Startup enrollment concerns the private control socket.
+Private Vault rights and participant activation consume separate
+authority decisions.
+
 ### Provider response key custody {#recovery-provider-response-custody}
 
 Provision a dedicated provider response key from independent OS
