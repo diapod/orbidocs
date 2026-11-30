@@ -322,8 +322,9 @@ and both permission controls. The independent Synapse observer matched
 the full PDU to the exact author documents and local time observations.
 
 The dependent v5 release regression completed all four backend/custody
-cells with independent receiving relay restart and native offline
-verification. The held SQLite cell also recovered the exact issuer
+cells with receiving relay restart and native offline verification.
+An independent Synapse observer checked the complete release PDU.
+The held SQLite cell also recovered the exact issuer
 decision after a failed AD attempt and A/D restart. Its replay verified
 the selected registration and custody observations. Formal Gate B
 qualification and retained replay remain open.
