@@ -472,7 +472,8 @@ the key identifier after restoration if the backend supports recovery.
 - the Guardian powers (P107): each power in plain words with its `min-yes`,
   class, community gate, provisional lifetime and cooldown, followed by the
   ratchet flag, rotation and selection settings and assurance fields. Each
-  setting has an explanation on demand.
+  setting has an explanation on demand. When the ratchet is enabled, group
+  its settings as described in the [Ulysses pact review](#ulysses-pact-review).
 
 The host derives the extension view and payload digest from the same admitted,
 frozen draft. In G4, render values as literal JSON text within the panel so a
@@ -508,6 +509,35 @@ same in a browser and in the desktop window.
 **Assumption.** Under Tauri v2, the genesis window must disable the native
 file-drop handler (`dragDropEnabled: false`) so the web view receives
 standard drop events. This needs checking against the pinned Tauri version.
+
+#### Ulysses pact in the signing review {#ulysses-pact-review}
+
+When the frozen draft has `guardian/powers-ratchet?: true`, G4 groups the
+flag and all settings governed by the [P107 ratchet](107-guardian-powers.md#accession)
+in one section of the existing powers summary. This includes any founding
+warm-up for those powers. Show the following heading and explanation above
+the actual values, before the Guardian proceeds to signing:
+
+**Ulysses pact**
+
+With this pack, the Guardians promise federation members a lasting limit
+on their powers. This circle and its successors can keep or narrow those
+powers, for example by requiring more votes for a decision. Once the pack
+is accepted, future packs cannot switch this rule off.
+
+**Pakt Odyseusza**
+
+Przyjmując ten pakiet, strażnicy zobowiązują się wobec członków federacji,
+że nie rozszerzą pokazanych tu uprawnień. Obecny krąg i jego następcy
+mogą je zachować lub zawęzić, choćby wymagając większej liczby głosów do
+podjęcia decyzji. Po przyjęciu pakietu tej reguły nie można już wyłączyć.
+
+**P105-008 acceptance.** Review drafts with the flag set to `true`, set to
+`false` and omitted in both UI languages. For `true`, verify that G4 shows
+the localized heading, explanation and covered values together, once, and
+that those values match the draft presented for signature at G5. For
+`false` or omission, the ordinary powers summary remains available and the
+pact section is absent.
 
 ### 5. Guardian identity in genesis mode {#identity}
 
@@ -1243,7 +1273,7 @@ applicable circle limits and measured headroom.
 | P105-005 | Common root fields, C1 consent, `document-index` and `agora-authority` in revised v1 | todo | P076-BRAND-001; P076-044 (signing contract); P104-020 (signed fixture) | Deliver `genesis-ceremony-id`, typed `documents`, `previous-pack-digest`, slug-form `federation-id`, the [org rule collection](#custody-purpose-revision) and the [two evidence shapes and fixtures](#custody-consent-acceptance) under D9/D20. Encode the §3 D9 integer bounds in the revised schema and its mirror. On standalone pack parsing in the CLI and the loader, accept pack version `9007199254740991` and refuse `9007199254740992`. Include the detached [time-receipt vectors](#root-signing-time-acceptance), its canonical signing bytes and pinned witness descriptor for P105-004 and P105-006. Reuse the P076-043 packs with and without extensions for [Guardian review](#extension-review-acceptance). Exercise the index fixtures, a root-only org, root plus Agora and root plus Agora plus the Messaging pair. Exercise both [Agora modes](#agora-custody-rule). Refuse a duplicate or unknown purpose, an unpaired Messaging rule, an empty namespace scope, a nonpositive TTL or an unreachable threshold. Changing only a namespace or TTL invalidates the original pack signatures. Supply the signed fixtures to P105-010, P106-002, P107-001, P104-024 and P076-042. |
 | P105-006 | Loader continuity enforcement | todo | P105-005 | Retain the authenticated predecessor, verify the link and run the [C1/C2/C3 fixtures](#custody-consent-acceptance) through startup and restore under their existing pin and version checks. Refuse a link-less pack on a bound data-dir. Exercise D12 signature and operator proofs, and `decision-bundle` with P107-009. On fresh installation check the chain to pinned genesis, or report D11 unverified continuity and re-evaluate the assignment difference when the chain arrives. |
 | P105-007 | `federation-genesis-core` and genesis host | todo | P105-001; P105-002; P105-003 | Pure core with shared vectors; offline host with identity, signing, workspace and installation owners only; root admission shared with the loader; no network, launcher service or operator-binding publication |
-| P105-008 | Genesis wizard UI | todo | P105-007; P105-014 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering and explanation of the P107 powers summary. Compare the displayed successor rule, cutoff, witness fingerprint and clock-error bound with the signed fields for packs with and without a founding window. Run the [G4/G5 extension review cases](#extension-review-acceptance) with the P105-005 fixtures. |
+| P105-008 | Genesis wizard UI | todo | P105-007; P105-014 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering of the P107 powers summary and [localized Ulysses pact review cases](#ulysses-pact-review). Compare the displayed successor rule, cutoff, witness fingerprint and clock-error bound with the signed fields for packs with and without a founding window. Run the [G4/G5 extension review cases](#extension-review-acceptance) with the P105-005 fixtures. |
 | P105-009 | Backup verification | todo | P105-007; P105-014 | Profile digest manifest; verification from each medium; software recovery-phrase checks and guidance on printed copies and passphrase separation; hardware recovery capability reported for a supported backend; self-revocation signed at G9 and verified from each medium (P107 D30) |
 | P105-010 | Document bundles and document index | todo | P105-005 | Deliver `federation-document-bundle.v1` and `federation-document-index.v1`. Accept an index meeting the effective `document-index` quorum and suite. Refuse an absent or suspended rule, one eligible signer repeated to meet quorum, a root-only signer set, a retired index roster and a locator changed after signing. Check monotonic versions, every anchored role against the effective root and fetched bytes against their digest. Exercise a charter-only root and two communities sharing one root. Verify that even a valid index or a changed anchor leaves each community's adoption to its own act. |
 | P105-011 | Index and org-act transport | todo | P105-010; P025 | P025 entry type for signed org acts (index, P107 bundles); homepage and mirror fallback; delivery through AD, INAC and contact attachments; verification independent of the channel (D13) |
