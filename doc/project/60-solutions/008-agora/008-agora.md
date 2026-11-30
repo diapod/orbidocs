@@ -245,6 +245,16 @@ and the last retained version of each generation, as well as versions
 inside the configured recovery window. Routine writes have no authority
 over those protection rules.
 
+The SQLite reference store charges aggregate admission and physically
+allocates an independent repair payload slot plus metadata pages.
+It keeps acceptance facts after their blobs expire, so an exact
+receipt can still be reconciled. The admitted ordinary version count
+bounds these facts across the line's lifetime. Replenishment and a
+capacity increase are provider-authorized lifecycle actions. The
+private store port receives an already authenticated owner act for
+admission, cut and approval of a base. Network authentication and
+provider-signed confirmations belong to the surrounding adapter.
+
 A client binds the challenge to a current, independently admitted
 provider pin and line scope. Keep exactly one outstanding nonce per
 recovery operation and enforce a bounded deadline on the client's
