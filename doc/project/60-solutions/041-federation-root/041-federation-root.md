@@ -74,6 +74,12 @@ Its technical selector remains `orbiplex-main`. A public name or domain supplies
 neither root authority nor evidence of production activation; the gates in
 the Status section still apply. This naming does not extend to other federations.
 
+**Planned successor signing.** [P076-044](../../40-proposals/076-federation-identity-and-network-selector.md#guardian-root-signing-policy)
+gives pack succession an explicit Guardian policy, independent of the attestation
+roster used for endorsements. P105-004/006 track strict ceremony verification
+and loader continuity, including offline verification of the founding cutoff.
+The current loader still applies the attestation-root signature checks.
+
 **Planned presentation extension:** P076-BRAND-001 owns name, optional localized
 tagline/description, optional homepage and optional embedded PNG logo in
 versioned root configuration, plus a bounded projection from the verified active

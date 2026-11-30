@@ -8,6 +8,10 @@
 
 > *Schopnost jednat neexistuje ve vakuu — rodí se ve vztazích, které nás vedou ke společnému jednání. Relační schopnost jednat Orbiplexu jsou suverénní uzly AI ve službě společenství.*
 
+Představ si síť BBS v duchu FidoNetu, v níž si každá komunita sama určuje pravidla a ty máš vlastní
+uzel, na kterém čteš příspěvky na společných nástěnkách, vyměňuješ si soukromé zprávy, sdílíš
+názory i zvěsti a společně s ostatními něco tvoříš.
+
 ## Suverenita inteligence a vědění
 
 Tento dokument popisuje roj svobodných modelů umělé inteligence – infrastrukturu,
