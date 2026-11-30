@@ -193,6 +193,29 @@ The provider contract distinguishes admission, cryptographic proof
 verification, current authorization and the resulting storage effect.
 
 
+Read both signed phases of the [device-cut control](../../../schemas/agora-recovery-device-cut.v1.schema.json)
+against the admitted owners in the independent domains `agora-recovery-device-cut.v1/line-owner` and
+`agora-recovery-device-cut.v1/vault-owner`. Both proofs cover the same
+closed JCS body with `proofs` omitted. The body names the exact two
+delegated device keys, independent provider pin, opaque line, preceding
+authority generation, stable operation id and exclusive deadline.
+
+The prepare phase uses `challenge: null`. When both owners and both
+delegation references match the durable state, the provider issues a
+random 32-byte nonce. It keeps one outstanding challenge per admitted
+line and generation until the signed deadline, at most five minutes
+from issuance by the provider clock. The signed prepare cannot request
+new challenges after that deadline. Retrying the same preparation
+returns the outstanding challenge until expiry.
+The apply phase repeats the intent with that nonce. Both owners sign
+again. The provider rechecks current authority and consumes the
+challenge with the cut in one transaction. It refuses a different
+operation, key pair, deadline or nonce. An exact retry of a committed
+act returns the original acceptance, even after expiry. Expiry applies before the initial effect. Generation,
+time floor and prior acceptance survive provider restart. Challenge
+creation and the cut each release their own share of the owner metadata
+reservation. A rolled-back transaction rolls back its release as well.
+
 ### Private recovery line records {#private-recovery-line-records}
 
 The records below carry control and evidence for an admitted provider
@@ -207,9 +230,9 @@ described above.
 | [Head query](../../../schemas/agora-recovery-line-head-query.v1.schema.json) | Admitted line reader | Provider, line, current authority generation and a fresh 32-byte client nonce. |
 | [Head attestation](../../../schemas/agora-recovery-line-head-attestation.v1.schema.json) | Independently pinned provider | Query scope and nonce, current authority generation, observed provider time and the current acceptance fact. The fact is null for an admitted empty line. |
 
-For each family, its exact `schema` literal is the contextual signing
-domain. The preimage is JCS of the bounded closed JSON control record
-with the top-level `proof` removed. Both components use the P104 §7.2
+For the four single-proof families above, the exact `schema`
+literal is the contextual signing domain. The preimage is JCS of the
+bounded closed JSON control record with the top-level `proof` removed. Both components use the P104 §7.2
 profile `mldsa87+ed448@v1`. The signature context uses the signer's
 canonical descriptor CID. The reader obtains the signer descriptor
 from independently admitted policy or verified authority with the

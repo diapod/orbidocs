@@ -441,7 +441,9 @@ challenge binds the provider, scope and operation. To reclaim an
 existing line and private vault rights, B proves possession of the
 relevant owner keys. The provider atomically records the cut of A's
 delegations before issuing new credentials. The authority revision
-fences the cut independently of the snapshot head. Refer to
+fences the cut independently of the snapshot head. Each owner signs the
+exact delegate pair, target, generation, operation and deadline in its
+own role domain. Applying the cut also signs the issued nonce. Refer to
 [S008](../60-solutions/008-agora/008-agora.md#private-provider-authority)
 for provider-side authorization and effect ordering.
 

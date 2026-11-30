@@ -222,6 +222,7 @@ SCHEMA_WHITELIST = (
     "agora-recovery-line-receipt.v1.schema.json",
     "agora-recovery-line-head-query.v1.schema.json",
     "agora-recovery-line-head-attestation.v1.schema.json",
+    "agora-recovery-device-cut.v1.schema.json",
     "key-descriptor.v1.schema.json",
     "federation-guardian-enrollment.v1.schema.json",
     "witness-key-delegation.v1.schema.json",
