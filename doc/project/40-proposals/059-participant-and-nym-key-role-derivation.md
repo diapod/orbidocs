@@ -430,6 +430,42 @@ current observation naming both prepared device keys in their correct
 roles. Neither public ceremony report contains the participant ID or
 the phrase. The service never receives the phrase.
 
+#### Reviewing the recovery base after a cut {#provider-recovery-base-review}
+
+The stopped-profile owner runs
+`provider-device review --data-dir PROFILE --participant ID --request FILE
+--mnemonic-stdin` after the provider has cut both old delegates. The
+owner-private request uses `p059-provider-base-review.local.v1` and
+names `provider/key/id`, the expected cut `authority/generation`, and
+a `selection` object. The event is `loss`, `theft-with-protection`,
+or `theft-or-unknown`. Both theft classes require `accepted/before`,
+an exclusive cutoff in provider epoch seconds. Any class can name
+an `exact` version with its ciphertext digest. Selecting that exact
+entry still applies the cutoff. Without an exact selection, the
+reader considers predecessors until it opens an eligible base.
+
+The ceremony checks the pin and the fresh absence of both old grants.
+It follows the signed catalog from the provider's exact current head.
+It compares continuity across page boundaries and matches each
+fetched snapshot to its catalog acceptance before authenticating the
+capsule and inner Vault. An unreadable or pruned version appears as a
+gap. A missing or invalid provider proof aborts the review. The review
+scans up to 128 entries and 64 MiB of retained snapshots, and stops
+starting new fetches after two minutes. Reaching a bound before
+selection yields a review-limit result without a selected base.
+
+The local report separates the provider head and the selected base.
+Across readable newer versions in the same private Vault it retains
+every validated `Retired` subject, including a subject absent in the
+base. It shows missing subjects relative to the newest readable
+version of that Vault, later additions awaiting approval and gaps
+for unreadable versions or other Vault IDs. The report contains
+private subject IDs and no seeds or agreement proofs. Archive
+restrictions and signed revocations have separate verification.
+Review performs no write, disclosure grant, or activation.
+
+#### Installing a prepared replacement device
+
 For a prepared replacement, the stopped-profile owner runs
 `provider-device succeed --data-dir PROFILE --participant ID --request FILE
 --mnemonic-stdin`. The owner-private request uses
