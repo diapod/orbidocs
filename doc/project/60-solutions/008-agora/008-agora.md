@@ -448,6 +448,17 @@ version. It also binds the historical role, agreement CID, derivation
 index and private hint for that version. A different grant ceiling or
 artifact refuses export.
 
+If an earlier grant submission has an ambiguous result, the owner can
+send a new signed, read-only inspection with a fresh nonce and a short
+deadline. The pinned provider's reply is bound to the exact inspection.
+The original signed grant fixes the source, grantee, artifact, revision,
+request digest, ceiling and effective interval. The reply confirms the
+grant only if that exact fact remains effective at the observed time.
+The original submission deadline can elapse while the accepted grant
+remains effective. A missing, revoked, replaced or expired fact withholds
+a new pointer. The reader still needs admission under current provider
+policy.
+
 The owner selects the recipient's independently checked P059 recovery
 descriptor through controlled exchange. The prepared P059 capsule
 uses a recording-grant audience scoped to the pinned provider and the
