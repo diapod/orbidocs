@@ -8,6 +8,10 @@
 
 > *Agency does not exist in a vacuum — it is born in relationships that lead us to act together. Orbiplex's relational agency is sovereign AI nodes in service of community.*
 
+Imagine a network of bulletin board systems (BBSs) in the spirit of FidoNet, where each community
+sets its own rules and you use your own node to read shared boards, exchange private messages,
+share opinions and rumors, and build something together with others.
+
 ## Sovereignty of Intelligence and Knowledge
 
 This document describes a swarm of free artificial-intelligence models - an
@@ -429,6 +433,13 @@ In the target form, the protocol is simple, documented, auditable, and implement
 in many languages.
 
 ## Governance Without Priests: Rules Instead of Authority
+
+Orbiplex aims to extend the reach of local self-government to national and global
+cooperation. Independent communities can coordinate aid in a crisis, for example, through
+federations with agreed protocols for requests, permissions and withdrawal. People with
+different views can pursue that practical goal together and change the tools when the tools
+start dictating the goal. This is one way to resist reverse adaptation without
+concentrating political authority.
 
 The biggest decentralization risk is a new oligarchy: repository gatekeepers,
 infrastructure operators, vendor ecosystems.

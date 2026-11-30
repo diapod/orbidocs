@@ -125,6 +125,12 @@ independence allows:
 - independent revocation per capability,
 - partial updates without re-registering all capabilities.
 
+A planned consumer is the [P058 alias allocation role](058-contact-catalog.md#federation-contact-alias).
+The designated Contact Catalog registers a second capability (proposed ID
+`contact-alias-allocation`) alongside `contact-catalog`. This lets the
+federation endorse or revoke allocation separately, even on the same node.
+The ordinary lookup registration remains usable when only allocation is revoked.
+
 ### 2. Registration Requires a Valid Passport
 
 The `PUT /cap/{node-id}/{capability-id}` request body MUST carry:
@@ -1053,6 +1059,12 @@ artifact conveys no remote authority. Existing federation work remains separate;
 P072-GUIDE-003 owns the no-network-fallback proof, with no new federation task here.
 
 ## Implementation Tracker
+
+P104-004 owns the choice of publication channel for key-agreement bindings
+and revocations. If it selects Seed Directory, the directory distributes
+the signed evidence. Each consuming artifact family defines its freshness
+rule and decides whether the evidence authorizes a new action under
+[P104 R7](104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
 
 | ID | Task | Status | Notes |
 |---|---|---|---|

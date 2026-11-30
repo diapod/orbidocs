@@ -8,6 +8,10 @@
 
 > *Sprawczość nie istnieje w próżni — rodzi się w relacjach, które prowadzą nas do wspólnego działania. Relacyjna sprawczość Orbipleksu to suwerenne węzły AI w służbie wspólnoty.*
 
+Wyobraź sobie rój połączonych BBS-ów, w duchu dawnych sieci typu FidoNet czy systemu grup dyskusyjnych Usenet.
+Każda społeczność suwerennie ustala własne zasady, a ty masz własny węzeł, na którym czytasz ogłoszenia
+i komentarze, wymieniasz prywatne wiadomości, opinie oraz pogłoski i tworzysz coś wspólnie z innymi.
+
 ## Suwerenność inteligencji i wiedzy
 
 Ten dokument opisuje rój wolnych modeli sztucznej inteligencji – infrastrukturę,
@@ -433,6 +437,13 @@ W wersji docelowej protokół jest prosty, opisany, audytowalny i implementowa
 w wielu językach.
 
 ## Governance bez kapłanów: zasady zamiast autorytetu
+
+Orbiplex ma pomóc rozszerzyć zasięg lokalnej samorządności na współpracę w skali kraju i
+świata. Niezależne społeczności mogą na przykład wspólnie organizować pomoc w kryzysie
+dzięki federacjom, które uzgodniły protokoły zgłaszania potrzeb, udzielania uprawnień i ich
+cofania. Ludzie o różnych poglądach mogą realizować ten sam praktyczny cel i zmieniać
+narzędzia, gdy te zaczynają im ten cel dyktować. Taka współpraca przeciwdziała odwrotnej
+adaptacji bez skupiania władzy politycznej w jednym miejscu.
 
 Największym ryzykiem decentralizacji jest nowa forma oligarchii: strażnicy
 repozytoriów, operatorzy infrastruktury, ekosystemy dostawców.

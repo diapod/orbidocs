@@ -43,7 +43,7 @@ Production trust in `orbiplex-main` is additionally gated by governance, not
 only code: the root charter (`DIA-ROOT-001`,
 `doc/normative/50-constitutional-ops/en/ORBIPLEX-MAIN-ROOT-CHARTER.en.md`)
 is adopted at version 0.1.0, but production activation still requires a filled
-custodian roster and keys before the bundled fixture is replaced by a
+Guardian roster and keys before the bundled fixture is replaced by a
 production pack and `federation.allow_bundled_fixture_root` is disabled
 (P076-004).
 
@@ -57,6 +57,12 @@ Federation Root and Network Selector defines the local trust anchor that binds a
 node to one federation's identity, official service policy, Seed Directory
 bootstrap set, and routing/discovery defaults.
 
+Key Guardians hold the keys that sign the federation root pack under its custody
+policy. Verifying the pack establishes the technical trust domain. A community's
+constitution, its membership and the mandate to represent it require separate
+evidence. The active selector and root cannot serve as a record of constitutional
+adoption (see the [proposed jurisdiction rule](../../../normative/40-constitution/en/CONSTITUTION.en.md#const:norm.13)).
+
 The root does not make remote facts true by itself. It defines which local
 policy material may be used to evaluate official-service endorsements,
 bootstrap candidates, Seed Directory trust, and federation-scoped discovery.
@@ -67,6 +73,12 @@ The intended first public federation is named **Emergat**, with primary domain
 Its technical selector remains `orbiplex-main`. A public name or domain supplies
 neither root authority nor evidence of production activation; the gates in
 the Status section still apply. This naming does not extend to other federations.
+
+**Planned successor signing.** [P076-044](../../40-proposals/076-federation-identity-and-network-selector.md#guardian-root-signing-policy)
+gives pack succession an explicit Guardian policy, independent of the attestation
+roster used for endorsements. P105-004/006 track strict ceremony verification
+and loader continuity, including offline verification of the founding cutoff.
+The current loader still applies the attestation-root signature checks.
 
 **Planned presentation extension:** P076-BRAND-001 owns name, optional localized
 tagline/description, optional homepage and optional embedded PNG logo in
@@ -111,6 +123,14 @@ defines:
 Official service status is carried by `federation-service-endorsement.v1`, not
 by capability passports alone. Consumers must verify endorsements against the
 active federation root before treating a service as official.
+
+**Planned consumer, P058-024.** For [alias allocation](../025-contact-catalog/025-contact-catalog.md#alias-allocation-authority),
+the active federation configuration must authenticate the selected allocation
+policy and its revision. The initial policy designates one writer by stable
+node identity. Its current endpoint is discovered through Seed Directory.
+The existing bootstrap entries suffice for locating that directory. P058-024
+still has to specify and test the binding between the configuration and the
+policy before clients can rely on it.
 
 Root activation is restart-only. Runtime reload may validate candidate config,
 but changing the active root fingerprint requires daemon restart so a federation
@@ -253,13 +273,13 @@ Responsibilities:
   commands for root and endorsement artifacts;
 - enforce the production `orbiplex-main` ceremony profile for manifest,
   assembly, and verification;
-- generate passphrase-encrypted PEM custodian keys by default, with plaintext
+- generate passphrase-encrypted PEM Guardian keys by default, with plaintext
   PEM output limited to explicit disposable fixtures;
 - allow participant mnemonic, data-dir, and key-record signing variants;
 - reject unknown or unauthorized signers in strict mode;
 - keep org-governed issuance ceremony-bound rather than pretending one
-  custodian can issue.
-- keep custodian identity and operator identity stratified: a custodian key may
+  Guardian can issue.
+- keep Guardian identity and operator identity stratified: a Guardian key may
   attest or authorize a separate operator identity through an explicit binding,
   but tooling MUST NOT convert, promote, or derive that key into a full operator
   identity.
@@ -340,7 +360,7 @@ Status:
   itself;
 - switching active federation roots during hot reload;
 - making capability passports official without endorsements;
-- deriving full operator identities from federation-root custodian keys;
+- deriving full operator identities from federation-root signing keys;
 - enforcing consumer-specific cross-federation admission; Proposal 079 defines
   the minimal alliance policy contract plus runtime verifier/resolver
   foundation, while Room/Whisper/Corpus/AD/INAC/Agora hooks remain future

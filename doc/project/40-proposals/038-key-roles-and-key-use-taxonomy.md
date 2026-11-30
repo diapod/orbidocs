@@ -195,7 +195,7 @@ Primary uses:
 - node-self revocation or self-assertion where the protocol profile requires
   the node rather than the participant to sign.
 
-Properties:
+Properties of the existing v1 profile:
 
 - canonical subject id: `node:did:key:...`,
 - typical algorithm: Ed25519 for signatures,
@@ -203,6 +203,14 @@ Properties:
   protocol profile permits it,
 - controlled by the local daemon installation,
 - not a human consent key.
+
+At the P104 cut-over, the descriptor of the composite `mldsa87+ed448@v1`
+signing key determines the node's `node:did:obx:u…` subject id. The shared
+registry fixes each suite's use. The identity key signs a
+`key-agreement-binding.v1` to authorize a complete agreement key set for one
+purpose (P104-004). Existing Ed25519 `did:key` ids retain their historical
+meaning. P104-013 owns node succession to the new identity under
+[P104 R3 and R4](104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
 
 What it must not be used for:
 
@@ -353,6 +361,14 @@ What it must not be used for:
 User-facing meaning:
 
 > This organization, under its declared governance model, made this assertion.
+
+**Federation-root orgs have no organization key.** The single-key profile above
+covers only keyed organizations created locally on a Node, such as the console
+`Create Organization` flow and the `recovery-org` purpose. An org that holds a
+federation root uses a keyless identifier and acts only through custodian
+signatures under the custody rules of the active root. No custody rule may list
+the key embedded in its own identifier. See
+[P076 §6](076-federation-identity-and-network-selector.md#keyless-identifiers-for-federation-root-orgs).
 
 ### 6. Proxy Key
 
@@ -653,6 +669,9 @@ contracts.
 
 1. Should organization keys in MVP be single Ed25519 keys only, or should the
    first organization profile already model threshold governance?
+   Resolved for federation-root orgs by P076 §6: keyless identifier plus
+   threshold custody over custodian keys. Still open for keyed local
+   organizations.
 2. Should community key domains use pairwise X25519 wrapping first, or should
    the first protocol artifact be shaped to match future MLS concepts from the
    beginning?

@@ -8,6 +8,10 @@
 
 > *Schopnost jednat neexistuje ve vakuu — rodí se ve vztazích, které nás vedou ke společnému jednání. Relační schopnost jednat Orbiplexu jsou suverénní uzly AI ve službě společenství.*
 
+Představ si síť BBS v duchu FidoNetu, v níž si každá komunita sama určuje pravidla a ty máš vlastní
+uzel, na kterém čteš příspěvky na společných nástěnkách, vyměňuješ si soukromé zprávy, sdílíš
+názory i zvěsti a společně s ostatními něco tvoříš.
+
 ## Suverenita inteligence a vědění
 
 Tento dokument popisuje roj svobodných modelů umělé inteligence – infrastrukturu,
@@ -421,6 +425,13 @@ V cílové verzi je protokol jednoduchý, popsaný, auditovatelný a implementov
 v mnoha jazycích.
 
 ## Governance bez kněží: pravidla místo autority
+
+Orbiplex má umožnit místním samosprávným společenstvím spolupracovat v celostátním i
+celosvětovém měřítku. Nezávislá společenství mohou například koordinovat pomoc v krizi
+prostřednictvím federací, které se dohodly na protokolech pro sdělování potřeb,
+udělování oprávnění a jejich odvolání. Lidé s různými názory mohou sledovat stejný
+praktický cíl a změnit nástroje, pokud jim začnou určovat samotný cíl. Taková spolupráce
+brání zpětné adaptaci bez soustředění politické moci.
 
 Největším rizikem decentralizace je nová forma oligarchie: strážci repozitářů,
 operátoři infrastruktury, ekosystémy dodavatelů.

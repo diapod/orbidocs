@@ -242,8 +242,15 @@ Current implementation status:
 - Matrix mailbox is a carrier, not an authority. Outbound mailbox delivery
   requires explicit INAC authorization in the target addressing, seals the
   `inac-control.v1` frame as `artifact-mailbox-sealed.v1` to the recipient
-  node, and posts it as a Matrix event. The receiver unseals, revalidates size
-  and `sha256:*`, feeds the frame through the same INAC/Artifact Delivery
+  node, and posts it as a Matrix event. The current suite
+  `node-static-x25519+a256gcm` derives a shared secret from the two nodes'
+  static keys. A successful open implicitly authenticates the sender to the
+  recipient. P104-005 plans the hybrid suite `x25519-mlkem768+a256gcm@v1`
+  and a dated v1 network read window. P104-018 specifies how v2 authenticates
+  the sender and when erasing the recipient's key protects stored envelopes.
+  Only the authenticated sender identity reaches INAC. [P104 §6.1, Mailbox v2 security requirements](../../40-proposals/104-post-quantum-cryptographic-migration.md#61-mailbox-v2-security-requirements)
+  The receiver may reassemble sealed chunks in its bounded transport store.
+  It unseals, revalidates size and `sha256:*`, feeds the frame through the same INAC/Artifact Delivery
   admission path used by WSS, including the same explicit
   invitation/capability/custody passport modes, and only caches inline payload
   bytes in the host-owned peer artifact store after the frame is accepted.

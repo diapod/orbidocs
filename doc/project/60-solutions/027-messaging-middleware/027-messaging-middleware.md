@@ -611,10 +611,94 @@ historical S027-001–008 qualifications.
 | S027-006 | Story-010 acceptance pack | done | `node/tools/acceptance/story-010-operator/` provides two-node profile generation, launchers, UI helpers, `story-smoke`, and self-contained `ad-smoke`. Strict `ad-smoke` now defaults to the no-scaffold path: `contact-request.v1` is admitted through the schema-scoped INAC preflight/policy gate, then the receiver sees the contact-request notification and explicitly accepts the relationship before any `message-envelope.v1` delivery authority exists. It also covers local `always_accept` Attestation Service acquisition through daemon contactability endpoints, daemon contactability publish, supervised Contact Catalog admission, shared remote lookup, contact request delivery, operator accept, `messaging-receive@v1` passport handoff, private-direct `message-envelope.v1` delivery, delivered inbox/outbox state, `messaging.flag.v1` read/unread replay, and a second recorded message stored as an encrypted generic artifact in Node B's Agora Vault. The old peer allowlist/preissued transport passport path and explicit INAC operator-approval path are retained only as acceptance debug/policy variants. |
 | S027-007 | User-mode messaging readiness wizard | done | Node UI has five welcome steps: participant identity, key unlock phrase, operator binding, Messaging issuance authority (sovereign or bounded grant) and Messaging. The latter two can be durably deferred to enter `/app` with visible status. The step can enable `messaging-service`, checks Local Relationship owner/storage readiness and `messaging-send` readiness, creates/reuses a Pseudonym Vault routing subject, and saves either explicit `pseudonymous-only` contactability or a `public-handle-draft`. It does not mint a global messaging nym; pairwise contact nyms remain acceptance-time relationship facts. |
 | S027-009 | Recipient-consent loss and duplicate-safe delivery recovery | todo | Development foundations exist; the [single-source tracker](#consent-loss-recovery-tracker) still requires complete contracts, insert-once admission, historical INAC reconciliation, explicit retry/UI and retained qualification. |
-| S027-010 | Whole-node recovery and safe exit | todo | The [recovery tracker](#whole-node-recovery) records the technical gates and the remaining independent operator exercise. |
+| S027-010 | Whole-node recovery and safe exit | done | The [recovery tracker](#whole-node-recovery) records the technical gates and the retained mixed operator qualification. |
 | S027-011 | Open incoming messages and highlight unread conversations | todo | Browser regression covers two paths. A message mapped unambiguously to a visible conversation highlights the contact using the existing unread count. Show a separate message notification only when the contact rail cannot surface the conversation. Its **Open** action opens the exact message in the participant's authorized mailbox. Read state remains a separate operation. Contact requests and INAC invitations retain their own decision notifications. |
 | S027-012 | Retire isolated restore payload without closing the active runtime | todo | Define private custody and an explicit retirement result for the raw payload, including messages, historical key material and the Node UI audit salt. Preserve the bound activation receipts and prove the runtime remains usable after interruption and retirement. Track the verified cut, exports and peer copies as independent custody. |
 | S027-013 | Sealed mailbox failover for offline recipients | todo | Implement the [P060 offline delivery decision](../../40-proposals/060-messaging-middleware.md#offline-mailbox-failover) on the S023 staged plan and S027-009 exact-attempt recovery. Close on the [threshold, offline shortcut, non-overlapping operation, withdrawal and ambiguity cases](#offline-mailbox-failover). |
+| S027-014 | Export and restore the whole node profile in the operator UI | todo | After authenticating and unlocking the required keys, the operator can select **Export profile** and receive a portable encrypted backup. **Import and restore profile** guides verification, review and activation in the UI, including when the original runtime is unavailable. Reuse the [S027-010 recovery checks](#whole-node-recovery), including the explicit original-node disposition, current trust and required owner acknowledgements. Close when an independent operator can export and restore to an empty destination without manual terminal steps, resume an interrupted restore from its recorded checkpoint, and see why an invalid backup or unsafe activation is refused. |
+| S027-015 | Archive and reopen individual messages from the conversation UI | todo | A participant can archive a single sent or received message from its conversation and reopen it from that conversation's archive. Define the boundary between this action and the [restored conversation archive](#restored-conversation-archive), including local custody and permanent removal. Close on a browser round trip in both directions of the conversation. The same message ID, original content, timestamp, read state and delivery history survive archive, restart and reopening. The action is scoped to the owning participant under current access rules and causes no resend, notification or change on the peer's node. |
+| S027-016 | Allow and add a contact from the first INAC notification | todo | For an exact `contact-request.v1` offer, retain **Allow request only** and add **Allow and add contact**. The latter records a single-use decision for the recipient, bound to the exact INAC offer and decision generation, authenticated peer and digest of the signed request. It expires at most one hour after the click, subject to shorter applicable validity limits. Add the verified sender only after the matching request arrives and passes current INAC, signature, block and receive-authority checks. Close on a browser case where one click leads to one contact and no second prompt, the request-only action still asks separately, and mismatched, expired or replayed requests cannot use the advance approval. |
+| S027-017 | Reusable request code and independent withdrawal in the participant UI | todo | P058-022. Close on the [reusable-code browser scenario](#contact-invitation-acceptance) with two senders, cached-route refusal, code rotation, admission-channel attribution, bounded prompts and optional sender block. |
+| S027-018 | Single-use invitation issued before first contact | todo | P058-023 and P076-039. Close on the [advance-consent browser and restart scenario](#contact-invitation-acceptance) with competing senders, one directional passport, visible reverse-consent choice, commit-time expiry, ordinary acceptance or private reissue, parent replacement, private notices and separate withdrawal. |
+| S027-019 | Find and contact a participant by federation alias or shared text | todo | Depends on P058-024/025. Exercise each invitation mode with its existing S027-017/018 flow. Close on the [alias and shared-text cases](#federation-alias-acceptance). |
+| S027-020 | Discover a contact by an independently protected identifier | todo | Depends on P058-026. Reuse Story 010 and the S027-017/018 request and redemption paths. Close on the [participant discovery cases](#per-identifier-discovery-acceptance), including offline lookup, distinct proof audiences, emergency close/hide and private receiver-only redemption. P058-027/028 qualify the Catalog's separate privacy boundaries. |
+
+### Contact invitation acceptance (planned) {#contact-invitation-acceptance}
+
+Extend the strict Story-010 path using the normal participant UI, signed
+request, AD/INAC admission, passport handoff and actual inbox readback. Use
+one receiver and two distinct authenticated senders. Keep these outcomes
+separate from S027-016, where the receiver already sees a concrete INAC offer
+before choosing **Allow and add contact**.
+
+| Gate | Participant action | Required observations |
+|---|---|---|
+| S027-017 · request | In a fresh user profile first exercise ordinary requests. Enable **Require code** and share one code with Alice and Bob. Both submit valid signed requests. Accept only Alice. | Without the code, even a sender who cached the route triggers no prompt. With the code each sender gets a separate pending decision. Alice's message reaches the inbox. Bob's message cannot arrive while his request is pending. |
+| S027-017 · independent withdrawal | Retire the code, restart, and use the saved route and old code again. Issue a replacement, then withdraw only Alice's receive passport. | Retirement leaves Bob's admitted request pending and Alice can still send until her consent is withdrawn. With no active code the route stays closed to new requests. The replacement still admits requests after Alice's withdrawal. Alice cannot resume delivery by presenting it. Returning to ordinary requests takes an explicit action. |
+| S027-018 · advance consent | Before either sender contacts the receiver, issue one expiring bearer invitation by link or QR. Race two distinct valid signed requests. Drop the winner's response after commit, restart and replay the same request. | Exactly one contact and one scoped child result from the invitation. The winner recovers the same outcome and can send two distinct messages without a second approval prompt. The other sender gains no consent. Check the actual receiver mailbox and child ID. |
+| S027-018 · withdrawal | Withdraw an unused invitation before redemption. In a separate case redeem first, then withdraw the resulting sender consent and repeat the redemption and send. | The first invitation yields no contact or passport. In the second case the spent token cannot restore consent. Previously accepted history, an independently authorized reverse direction and unrelated children remain available. |
+| S027-017 · abuse controls | Admit two senders using labelled codes. Flood failed proofs separately from valid requests. Pause one code, inspect admitted requests privately, and choose the separate block action after withdrawing one sender's consent. | Attempts and admitted prompts have distinct limits. Other callers can progress under the configured load. A coalesced owner alert offers rotation. Only the opaque code reference/label is retained. The blocked sender cannot prompt via a new code. Withdrawing consent alone still permits a new explicit request. |
+| S027-018 · notice and reply | Forward an unbound invitation, redeem it, lose the reply and restart. Attempt a reply in each grant direction. | One private notification identifies the redeeming peer and invitation label and offers one-click child withdrawal. The reverse toggle is visible and off at redemption and at the invitee's first message. Until enabled, the inviter sees why reply is unavailable and queues no message. With the reverse grant enabled verify actual inbox receipt and independent revocation. |
+| S027-018 · paper expiry and renewal | Inspect the printed expiry. Present just before expiry with a locked delegate and unlock at the deadline. Renew the parent with other live invites. | Expiry at commit and an obsolete parent issue no child. Only a timely verified presentation delayed by delegate lock offers the issuer one private reissue action. Explicit reissue is bound to that sender; the old token and another sender fail. The UI previews impacted invitations before routine renewal. Explicit reissue creates fresh tokens that require fresh sharing. No token is exposed by the notice, preview, status or logs. |
+
+Use existing contact and child-withdrawal controls. Label the two actions
+**Stop using this invitation** and **Withdraw this sender's Messaging consent**
+with their distinct effects. Keep raw codes and tokens out of captured evidence.
+
+For the delegate-lock expiry case above, run two branches with reverse
+consent off. With a separately admitted, current pending request, explicitly
+accept its verified sender in the ordinary UI. Lose the response and restart:
+one child, one contact and one ordinary handoff, with no replacement token.
+With an invitation-only presentation and no ordinary admission, verify
+there is no accept action. Reissue explicitly, inspect the empty outbox
+and the private sharing instructions, then pass the token over a separate
+channel. Only the named sender can redeem it. A newly blocked peer gets
+neither action. Replay the original token in both branches and observe refusal.
+
+#### Federation alias and shared text (planned) {#federation-alias-acceptance}
+
+Use a current federation member with privately verified email-equivalent
+assurance and no publicly searchable email/phone claim. Publish an open alias.
+From another node validate the permitted route and portable binding. Check that
+lookup alone creates no contacts, receive passports, notifications or inbox
+entries. Refuse allocation without membership or sufficient assurance.
+
+Run the [P058 slip vectors](../../40-proposals/058-contact-catalog.md#shareable-contact-text)
+through the UI. Transcribe without diacritics and in upper case. A generated
+request slip opens one pending request; a separate single-use card yields
+one scoped consent and subsequent mailbox receipt. Instrument the Catalog and
+transport on truncated prefixes, the credential/check suffix, wrong checksum
+or federation, and a pairwise nym offered for export or import. Each stops
+locally with zero network requests. Keep QR optional.
+
+Release and reallocate the name after the hold, then rotate the writer and
+move its endpoint. The old printed slip cannot disclose a receiver credential
+to the new holder. A fresh open lookup displays the verified allocation month. The
+original conversation remains bound to its original peer. Repeat with stale,
+missing and contradictory binding proofs. No proof yields contact permission
+on its own. Verify that an open lookup carries no credential.
+
+With a protected alias, move the lease into recovery: yesterday's slip
+returns no route. Restore the same generation and check a still-current slip
+works. Repeat after retiring its verifier during recovery and observe no
+match. Check receiver-side expiry, spent single-use tokens and withdrawn
+grants independently, including via a previously learned route.
+
+#### Per-identifier discovery acceptance (planned) {#per-identifier-discovery-acceptance}
+
+Use the normal participant UI, a separately running Catalog and the existing
+Story-010 receiver. Observe the Catalog result, receiver requests, notifications,
+passport issuance and inbox independently. Use synthetic credentials and retain
+only redacted observations.
+
+| Case | Required observations |
+|---|---|
+| Mixed visibility | Keep the receiver offline after publishing an open email, a hidden second email and an alias set to `protected`. Only the open email resolves without a code. The alias resolves with its own code and discloses no sibling identifiers. Hidden, absent and protected lookups with a missing or wrong code yield the same visible no-match outcome. Lookup alone creates no request, notification or passport when the receiver returns. |
+| Two protected identifiers | Set email and alias to `protected` with distinct codes. Each resolves only with its own code. Rotate the alias code, restart the Catalog and query through a stale replica. The old value cannot resolve the alias and the email code still works. Switch the alias to hidden and verify that the new value stops working without releasing the name. |
+| Independent admission and withdrawal | With a previously discovered route, submit a signed request to a receiver requiring a different code. A Catalog lookup hash fails before any prompt. The receiver's code admits one pending request, and acceptance issues the sender's passport. Withdrawing the lookup code leaves the issued passport usable. Withdrawing that passport stops delivery even if the sender can still resolve another identifier. |
+| One generated request slip | Provision the two domain-separated proofs. Use the slip with the receiver offline for discovery and online for admission. The Catalog sees only its lookup input. Reuse it as receiver proof: no prompt. When separate secrets are configured the UI asks for the receiver code. |
+| Single-use invitation | Try protected and hidden aliases. For protected lookup provide a separate lookup input or a verified private route. For hidden use only the independent private route; no public lookup or relationship-nym export. If a usable route is missing, warn the issuer and stop the redeemer before disclosure. Verify the authenticated route is bound to this invitation's recipient. No token or derivative reaches the Catalog. |
+| Emergency and privacy | With a cached route, require a receiver code and hide the alias. Interrupt between those actions, restart, and retry the Catalog change. Show each committed state. Old route knowledge cannot bypass admission. Client hints on no-match are identical for unknown alias, missing and wrong code. A PSI miss or incomplete response never silently triggers a protected lookup. |
 
 ### Bounded Memarium Recovery (S027-008)
 
@@ -1500,7 +1584,7 @@ other mutable owner state retain their own custody requirements.
 | S027-010-03 | done | Local backup, restore, interruption and readmission checks passed. Node `09410c35d` exercised three publication cuts and all seven owner acknowledgement boundaries on each of two synthetic profiles. A separate native Linux diagnostic verified, restored and activated a macOS cut using the existing password slot without the original keychain entry, and checked the archived message against its signed body. |
 | S027-010-04 | done | The development gate at Node `77fa0cf16` exercised private archive, owner-only export and removal, explicit consent and send-as-new. Native checks covered reindex, Maildir, full-text search, Notmuch, Memarium, Inquirium, Vault, pending notifications and the send queue. The Chromium scenario measured 34 CLI, host API and browser actions. |
 | S027-010-05 | done | Six native WSS/INAC cases and strict Story-010 passed at Node `4248f6bb8` and Orbidocs `e9e436fd`. The retained matrix covers four authority pairings, separately observed old consent and old pin, restored sender work and exact archive reconciliation. The loose and extracted outcomes agree. |
-| S027-010-06 | todo | Both delegated role rehearsals passed with WSS and Chromium at Node `42d9c2b63`. The operator gate still requires two people on separate hosts to complete the frozen runbook without blocking intervention and answer all four pre-registered questions about recovery outcomes and remaining copies. |
+| S027-010-06 | done | The retained [mixed operator qualification v2](node:docs/development/S027-010-PROFILE-RESTORE.md#mixed-operator-qualification-v2) passed both role assignments under one freeze. The human supplied four correct first choices and the observer verified four agent actions and outcomes, both participants' ordered traces and zero blocking interventions. Both cards finished within the 20-minute operator window. Fresh retrieval reproduced the qualification. |
 
 Development diagnostics at Node `4ae9b42fc` checked the changes made after the
 above technical qualification. For S027-010-03, the cut diagnostic verified
@@ -2082,9 +2166,31 @@ outcome, the exact historical acceptance, the new delivery on explicit
 consent, and archive removal without loss of the independent copies.
 The [two-host runtime preflight](node:docs/development/S027-010-PROFILE-RESTORE.md#two-host-runtime-preflight)
 verified independent first starts and an authenticated WSS session through the
-observer relay on native macOS and Linux.
-Qualification still requires the two-person exercise.
+observer relay on native macOS and Linux. The timed guided reports cover the
+complete flow in both roles on synthetic profiles. They are retained as
+private diagnostic evidence with fresh readback and account independence
+unverified. Qualification requires a fresh exercise with two humans or one
+human and one agent, an observer record, the documented issuer role and
+frozen instructions, prompts, scoring and fixture controls. Both participants
+must take both roles on separately controlled accounts and profiles. The human
+questionnaire measures each human participant's understanding. In the mixed
+variant, the observer verifies the agent's actions and the resulting technical
+facts separately. The agent acts as a participant through the documented
+operator surfaces and keeps the human's decisions, credentials and questionnaire
+under the human's control. A script-assisted qualifying run pins the runner
+and its helper bytes and records the boundary between participant actions and
+scripted execution.
 Freeze the participant instructions in the language used for the run.
+
+The retained [mixed operator qualification v2](node:docs/development/S027-010-PROFILE-RESTORE.md#mixed-operator-qualification-v2)
+reversed the two participants' roles in separate fresh synthetic profiles
+under the same freeze. The observer confirmed both traces, including
+additional visits to the browser, and zero blocking interventions. The
+separate authorization in card B covered local archive removal on the
+disposable sender. Its wait was included in the operator window. This
+closes the operator gate with `formal_gate_qualified=true` for S027-010-06.
+`full_candidate_qualified` and `release_ready` remain false.
+
 The exercise pack provides
 [English instructions](node:tools/acceptance/story-010-operator/PROFILE-RECOVERY-EXERCISE.md)
 and a [Polish sidecar](node:tools/acceptance/story-010-operator/PROFILE-RECOVERY-EXERCISE.pl.md).

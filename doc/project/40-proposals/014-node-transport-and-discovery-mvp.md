@@ -473,6 +473,28 @@ This means:
 - and reconnect should assume a fresh transport plus a fresh signed handshake,
   not protocol continuity derived from TLS session resumption.
 
+[P104](104-post-quantum-cryptographic-migration.md) makes the carrier a
+post-quantum hybrid: X25519MLKEM768 (RFC 10024) is required between Orbiplex
+nodes by default and offered first elsewhere (P104-002). P104-014 sets the
+applicable carrier and session floors. Session v2 uses static node
+descriptors `session-x25519+mlkem768@v1` (P104-007) or
+`session-p384+mlkem1024@v1` (P104-026). Each endpoint verifies its
+peer's P104 §7.7 node binding for purpose `session` and the exact suite
+required by the negotiated profile. The static session keys come from
+independent node seeds under P104 §7.3. An envelope KEM descriptor or
+signer handle cannot authorize a session operation.
+
+P014 owns the signed offers and selection, both peers' expected static
+key references, ephemeral shares, ordered 3DH terms, ML-KEM direction and
+contribution, authenticated transcript and key confirmation. Before freezing
+each profile, P104-007 and P104-026 must publish its reviewed schedule
+and independent peer vectors. Qualification of X-Wing or MLKEM1024-P384
+covers the envelope KEM only. TLS authenticates the endpoint.
+Since the 2026-11-29 revision of P104, `node-id` is the
+digest of the node's composite key descriptor (P104 §7.3, §7.6) instead of an
+Ed25519 `did:key`; existing `did:key` identifiers keep their meaning. P104
+§7.5 sets the TLS profiles, including the refusal of 0-RTT early data.
+
 For public `wss://` endpoints, the client should validate the presented server
 certificate against the hostname carried in the advertised endpoint URL using
 normal WebPKI rules.
@@ -998,6 +1020,13 @@ The local NT-018 slice is implemented in Node as of 2026-06-29:
 covered by Story 000 `rotation-smoke`. Seed Directory publication/replay of
 succession proofs and automatic endpoint-evidence migration are deliberately
 not part of this slice.
+
+For the Ed25519-to-composite transition, P104-013 owns the planned
+`node-succession.v2`. Both identities sign the same succession payload.
+The verifier checks the expected predecessor and the successor's descriptor
+CID before the operator accepts succession under NT-018. The predecessor
+signs before its write cutoff or under a dated migration permission.
+Historical v1 proofs keep their own verifier. See [P104 R4 and R6](104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
 
 Decisions after the local NT-018 slice:
 

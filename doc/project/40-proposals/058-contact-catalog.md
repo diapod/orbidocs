@@ -19,6 +19,8 @@ Draft, MVP contract seeded
 
 MVP contract update: 2026-05-16
 
+Alias and invitation design revision: 2026-11-27 (planned, P058-022–028).
+
 ## Executive Summary
 
 Contact discovery is the problem of answering:
@@ -364,6 +366,241 @@ Pairwise nyms improve decorrelation, but they are not a reputation reset
 mechanism. Abuse, sanctions, and recovery procedures must be able to reason
 through the private mapping under explicit policy thresholds.
 
+#### Federation-scoped contact alias {#federation-contact-alias}
+
+**Planned, 2026-11-27 (P058-024).** An active federation member may reserve
+a name such as `random:seed` without publishing an email or phone claim.
+At first allocation verify current membership and fresh evidence of at least
+verified-email-equivalent contact control, bound to that member. For the pilot,
+reuse Contact Claim Admission's verification of `email-control@v1` or a
+federation-accepted `phone-control@v1` privately. [P061](061-contact-attestation-service.md)
+describes these passports. Its draft status adds no new issuance dependency.
+The federation may accept stronger evidence under an explicit policy.
+The pilot applies its alias quota per member. Two independently eligible
+members may control the same mailbox or phone. Each supplies fresh proof
+bound to their own membership. Contact control establishes reachability;
+it does not establish one person per address. Do not build an address
+deduplication index for alias eligibility.
+
+Treat `alias` as a first-class `contact/kind` alongside `email` and `phone`.
+Reuse the opt-in claim, exact lookup, purpose filter and route set. The current
+reservation proves control of the alias. Scope the index by trusted federation
+ID, handle kind and canonical match key. A spelling can have different holders
+in different federations.
+
+One public name can lead to a pseudonymous invitation route. After acceptance
+each relationship can use its own `contact-nym`. Looking up the public name
+reveals neither the participant's root identity nor a list of their pairwise
+nyms. Finding a route leaves the recipient's request policy, block decisions
+and Messaging consent in force.
+
+**Allocation authority (decision, 2026-11-27, implementation planned).** A
+federation may endorse several Contact Catalogs for lookup. For the first
+deployment it designates one of them to allocate aliases. That catalog
+advertises a separate capability (proposed ID `contact-alias-allocation`)
+through Seed Directory. The federation can withdraw this role independently
+of ordinary lookup. The service endpoint belongs in discovery and can move
+without updating the federation root.
+
+The client verifies the federation's endorsement for that exact node and
+capability, then checks the allocation receipt under the versioned policy
+selected by its active federation configuration. For example, if A and B
+both offer official lookup but only B has the allocation mandate, A may
+forward a reservation sealed to B after the claimant verifies its mandate.
+An `authoritative` flag set by A cannot turn A's
+receipt into proof. The initial policy selects one writer by stable identity.
+Receipt verification follows the policy, so quorum or unanimous approval
+can be considered later. [S025 specifies discovery, verification and writer handover](../60-solutions/025-contact-catalog/025-contact-catalog.md#alias-allocation-authority).
+
+**Allocation lifecycle.** The writer serializes these transitions per name and
+generation. Its signed state records each deadline and the policy that set it.
+
+| Transition | Effect |
+|---|---|
+| Reserve a free name | Atomically check eligibility, intent, route control, quota, match key and confusable reservation key. Exact retry returns the original receipt. Other claimants see only "unavailable". Default quota: one active, recoverable or suspended allocation per member. |
+| Renew an active lease | During notice, the current member signs for the term being extended. Set the next nominal expiry to one term after the later of the old expiry and the renewal commit. |
+| Expire into recovery | After the renewal opportunity below, stop discovery and reserve the name exclusively for its existing key. Default recovery: 30 days. No other participant can claim it. |
+| Restore in recovery | Before its exclusive end, the current member and alias key can restore the same generation. A fresh full term begins at the restore commit. |
+| Release into hold | Voluntary signed release skips recovery. Otherwise commit release after recovery is exhausted or membership loss becomes final as described below. Freeze `reusable/at` at writer commit plus the federation hold (default 30 days of 24 hours). Both reservation keys are held against everyone, including the former holder. |
+| Reallocate | At or after `reusable/at`, the next allocation increments the generation. Keep its high-water mark through compaction. Earlier contacts, invitations and consents stay with their original peers. |
+
+**Term and replay (Schema Gate).** Initial allocation and restoration set
+`lease/expires-at` to commit time plus the policy term (default 12 calendar
+months in UTC, clamping to the last valid day of the target month).
+Renewal preserves the unused part of the old term. The signed renew or
+restore intent names the operation, federation, allocation, generation and
+current `lease/revision`. The witnessed transition binds the intent digest,
+prior and next revision, commit time, term policy and resulting nominal expiry.
+At commit, check membership, current alias key, expected revision and window.
+Advance the revision, record the outcome and reset window baselines atomically.
+An exact retry returns the original receipt, even after restart. This proves
+the earlier commit only. A different intent for a consumed revision is stale.
+The next revision cannot be renewed
+until its own notice window, so early retries cannot prepay successive terms.
+Route rotation preserves the term. A rename within quota requires an atomic
+exchange or a free slot. Routine renewal requires no fresh email/phone proof.
+
+For example, for expiry on 1 September 2027 a renewal on 2 August keeps
+1 September 2028 as the next expiry. If the name instead enters recovery
+and is restored on 10 September 2027, the new expiry is 10 September 2028.
+
+**Lost device or key.** Offer inclusion of the alias-specific key in the
+holder's [sealed participant backup](../60-solutions/026-pseudonym-vault-and-key-roles/026-pseudonym-vault-and-key-roles.md#alias-control-key-recovery)
+at allocation and after rotation. Show whether a current export covers this
+key. With the backup and its unlock factors, a replacement node can prove
+control of the same key. Rotation requires signatures from the current and
+replacement alias keys over the same transition. Membership or renewed control
+of an email alone cannot replace a key. If all authorized copies are lost,
+tell the holder that recovery of this generation is unavailable. The pilot
+uses ordinary reallocation after the hold, with no former-holder priority
+or extra retention of the private member-to-alias link. Before release,
+explain that the earliest application date is not yet known. Once the
+private holder UI can verify the committed `reusable/at`, show its UTC date
+and time, for example: "From 2027-11-10 09:00 UTC you can apply again,
+without priority."
+Recheck availability, disputes, membership, contact control and quota at
+reservation. A successful application starts a new generation with a fresh
+key. Keep the existing public "unavailable" response.
+
+**Notice and outage.** Notify the holder privately 30 and 7 days before nominal
+expiry. By default an online holder node attempts one alias-key-signed renewal
+per due lease during notice. Allow opt-out, reuse an idempotent renewal on retry,
+and notify the holder of the confirmed outcome. A locked key requires a holder
+action. The writer cannot renew on the holder's behalf.
+
+The federation publishes a minimum usable renewal window (pilot default 30
+days, starting at first notice becoming due). Expiry into recovery requires
+**both** nominal expiry and that much cumulative time when the authorized
+service could commit both eligible renewals and restorations. Read elapsed
+service time from the [S025 witnessed clock](../60-solutions/025-contact-catalog/025-contact-catalog.md#alias-service-clock).
+The federation bounds the gap that can earn credit. Writer downtime, fencing,
+missing witnesses or stale membership evidence suspend credit. An absent
+holder does not pause it. Persist progress across restart and handover. If
+10 of the 30 notice days were unavailable, allow the remaining 10 after
+service resumes.
+No availability adjustment extends an expired route or signed read proof.
+
+Start a full owner-only recovery window at the committed expiry transition.
+Measure it with the same witnessed service clock. Never backdate expiry and
+consume recovery during the same outage. At the exclusive end of recovery a
+restore is too late. The hold starts at the actual release commit. A replica
+with no fresh binding withholds lookup while the holder can still renew or restore.
+
+Recovery or membership suspension pauses discovery, including use of a
+`protected` lookup verifier. On same-generation restoration or reinstatement,
+resume only the current visibility, verified route and still-live verifier.
+A previously printed `ask` slip can work again if its codes remain current.
+Retired verifiers stay retired. Release retires this generation's discovery
+bindings and verifiers. Cached routes, receiver request codes, single-use
+invitations and issued consents retain their own expiry and revocation rules.
+
+**Membership loss and dispute.** On final authenticated voluntary departure,
+suppress discovery and commit ordinary release into hold as soon as the
+writer can do so. The hold starts at commit. No exclusion appeal is required.
+Tell the member this before confirming departure. An existing dispute still
+bars reuse. Verified exclusion suspends discovery and blocks renewal/restoration.
+Replicas suppress on observation and withhold on stale membership evidence.
+Unknown membership also withholds reads but cannot cause permanent release.
+For exclusion, reserve the name through the federation's appeal window and any pending
+[P051 review](051-swarm-membership-and-reputation-bootstrap.md). Pause adverse
+lease transitions during review. An unresolved appeal bars release even if
+the original lease or appeal deadline passes. Reinstatement resumes the same
+generation and remaining renewal/recovery opportunity, subject to fresh route
+and policy checks. Final exclusion commits release into the ordinary hold.
+Quarantine takes precedence over reuse. Alias suspension does not retarget existing pairwise
+conversations or independently change a Messaging grant.
+
+The UI explains that a hidden name can still be recognized as unavailable
+at reservation. On a fresh open lookup of a reassigned alias, show the UTC
+month of the verified allocation commit (for example, "Held since 2026-03").
+Keep the permanent generation check on saved contacts and printed slips.
+
+**Alias profile v1.** Freeze the following three representations as versioned
+data before Schema Gate. Use the same profile for reservation and lookup.
+
+| Representation | Derivation and use |
+|---|---|
+| Display | NFC, locale-independent Unicode lowercase, NFC. Admit the pinned Latin allowlist (ASCII letters and an explicit selection from Latin-1 Supplement and Latin Extended-A, plus Romanian Ș/ș and Ț/ț from Latin Extended-B), ASCII digits, and the separators `.-_:`. Pin allowed input spellings and their case/canonical equivalents. Reject fullwidth forms, other scripts, IPA lookalikes, format/bidi controls, joiners, and colons other than ASCII before any lossy mapping. Reject a remaining combining mark, including the lowercase expansion of U+0130. |
+| Match key | From the validated display spelling, case-fold, decompose accents, strip combining marks, apply the complete pinned variant table (including ł→l, ß→ss, æ→ae, ø→o, đ→d) and remove separators. Require a nonempty ASCII `[a-z0-9]+` result for every allowed spelling. Use this key for equality, indexing and the slip checksum. |
+| Confusable reservation key | From the ASCII match key apply the pinned pilot folds `0→o` and `1→l`. Reserve the key atomically with the name. A collision blocks registration. Lookup uses the match key. |
+
+Initial lowercase display repertoire (literal Unicode characters, spaces
+between groups for readability):
+
+```text
+abcdefghijklmnopqrstuvwxyz
+àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿß
+āăąćĉċčďđēĕėęěĝğġģĥħĩīĭįĵķĺļľłńņňōŏőœŕŗřśŝşšţťũūŭůűųŵŷźżžșț
+```
+
+Accept ASCII digits and the four separators separately. After NFC admit only
+these lowercase letters and their single-code-point uppercase counterparts
+(including ẞ for ß). Reject U+0130, long s and compatibility lookalikes even
+if a later fold would map them to allowed letters. For the match key, strip
+canonical accents as above and map the remaining exceptions exactly:
+æ→ae, ð→d, ø→o, þ→th, đ→d, ħ→h, ł→l, œ→oe (case folding already maps ß→ss).
+Qualify the entire repertoire and freeze its Unicode data version with vectors
+for each nontrivial mapping; unassigned characters remain invalid.
+
+Require 3–32 display code points (a federation may raise the enrollment minimum) and at
+most 128 UTF-8 bytes. Both ends must be alphanumeric, separators must occur
+singly, and at most one ASCII colon is allowed. Before stripping separators
+from the full name, compare the first colon-delimited segment under the same
+match rules against reserved locator kinds (`contact-nym`, `email`, `phone`)
+and tag families (`ask`, `once`, including decimal suffixes). Reserve official
+service names, `admin`, `support` and their confusing equivalents. Apply the
+reservation to bare reserved names too. For the finite reserved-name list,
+compare both sides using the same additional, registration-only projection:
+map `0→o`, `1→i`, `l→i`, `3→e`, `4→a`, `5→s`, `7→t`, `m→rn` and `w→vv` in one
+pass over the ASCII key. Apply it to the whole key for reserved names and
+to the first segment for reserved locator kinds. Refuse `adm1n`, `adrnin`,
+`4dmin`, `supp0rt` and `5upport`.
+
+For a tag family, split the first segment's match key **before** projection:
+reject if it can be split into a stem projecting to `ask` or `once` and an
+empty or all-ASCII-digit suffix. Leave suffix digits untouched, including
+leading zeros. For example, `0nce1`, `4sk02:foo` and `0nc31` are reserved:
+the last splits as `0nc3` + `1`. The tag check alone admits `once1x`.
+Ordinary aliases keep the narrower reservation key. These enrollment rules
+leave slip parsing, lookup keys and checksums unchanged.
+
+**Profile compatibility gate.** Pin repertoire, casing and variant tables,
+Unicode version, reservation mapping, reserved segments and limits. Alias
+claims and allocation receipts carry the identifier and revision of the
+federation-selected profile. The v1 slip carries neither. For *every spelling*
+accepted by an earlier frozen revision of the same slip format, a successor must still
+parse it and produce exactly the same match-key bytes. This covers unallocated names,
+case variants, separators and decomposed inputs. The Catalog index and slip
+checksum therefore remain stable. A tightened enrollment policy may restrict
+new allocations independently of parsing outstanding slips.
+
+Before activating a revision, compare the old and new admitted ranges and
+transform tables, including casing/normalization, grammar and bounds, then
+replay old vectors, indexes and slips. Reject a changed key even if it causes
+no collision today. A breaking change requires a distinct version discriminator
+(for example, a newly registered tag), a checksum domain for the new format and an explicit
+index migration. Existing tags keep their decoder and old index bindings.
+A new profile revision alone cannot change how an old card is interpreted.
+Additional scripts require script-mixing, bidi, digit and cross-script collision rules.
+New reservation rules cannot silently evict an allocated or held name.
+
+Qualify `pawe1` / `pawel` as a blocked collision and `clan` / `dan`,
+`modern` / `modem` and `corn` / `com` as separately allocatable. Offer a
+private appeal of an excessive reservation block. An appeal cannot assign
+an occupied match key. Include Romanian comma-below and cedilla spellings,
+case and canonical equivalents, reserved names, a script mix, a fullwidth
+colon, a bidi override and an invisible joiner in admission vectors. See
+[Unicode confusable detection](https://www.unicode.org/reports/tr39/#Confusable_Detection).
+
+Lookup stops on release at the authority. Readers must verify the current
+binding before forwarding a request or presenting a credential to the receiver.
+Bind the request presentation to that recipient, federation and generation
+so a delayed request cannot be admitted by a later holder.
+If freshness cannot be established, leave the action pending or refuse.
+Use exact, rate-limited lookup without enumeration or prefix suggestions.
+Releasing an alias retires that discovery path. Existing pairwise relationships
+and independently issued receive consents keep their own lifecycle.
+
 ### 7. Local Contact Store vs Federated Contact Catalog
 
 The node should distinguish:
@@ -422,6 +659,199 @@ The catalog never answers "who owns this contact". It only allows the caller to
 submit a contact request, which the owner may accept, reject, or ignore.
 
 This is the safest default for public or semi-public catalogs.
+
+#### Discovery policy per contact identifier {#per-identifier-discovery}
+
+**Planned (P058-026).** A *lookup code* permits a Catalog to return a route.
+A *request code* permits the receiver to consider a signed request. The slip
+tag `ask` represents a request for a decision, while `once` represents
+one advance consent redeemed privately at the receiver. Their proofs have
+different audiences. The closed visibility vocabulary is `hidden`, `open`,
+`protected`. Reject `ask` in the visibility field. An `ask` slip may address
+an open alias and a `once` slip may address a protected alias.
+Each email, phone or alias claim has its own policy:
+
+| Visibility | Result for this identifier |
+|---|---|
+| `hidden` | No match even with an earlier valid code. The reservation or claim remains active. |
+| `open` | A current, purpose-limited route under the ordinary lookup policy. |
+| `protected` | The route only after confidential verification of the identifier-specific lookup proof. Missing, wrong, expired and withdrawn credentials yield the ordinary negative response. |
+
+**Discovery privacy contract** (what the Catalog can learn). The authenticated
+or network context can expose the caller on any path. None of these modes
+promises transport anonymity.
+
+| Query mode | Miss, including wrong code | Hit |
+|---|---|---|
+| Exact / invitation-only | The target, or a normalized index often dictionary-recoverable. The Node invitation-only profile rejects raw handles. | The matching entry. |
+| Blinded digest | A digest. For phone numbers and common emails it may identify the target if the key or a guessing oracle is available. | The matching entry. |
+| PSI, open entries only | Blinded input and protocol metadata. The queried non-member identifier stays private. | The Catalog can learn the selected entry when the client presents its match token. |
+| Code-protected lookup | The target identifier or its lookup-equivalent index, even on failure. This is an explicit exact-mode request. | The matching entry. |
+
+The sensitive observation is *who sought which entry*. Keep that association
+only for the configured rate-limit window. Entry counters aggregate across
+callers. Durable audit, status and exports must not reconstruct the pair.
+A PSI miss must never silently trigger an exact lookup. A partial PSI evaluation
+has an explicit incomplete outcome. [S025 owns both independent follow-ups](../60-solutions/025-contact-catalog/025-contact-catalog.md#lookup-privacy-follow-ups).
+
+For example, set one email to `open` and the alias to `protected`, or set both
+to `protected` with separately rotatable codes. A result for one identifier must
+not list the owner's other identifiers or their visibility. An absent opt-in
+stays hidden. Preserve existing explicitly published claims under their
+previous restrictions during migration. An unknown policy or stale policy
+revision cannot authorize an open lookup.
+
+The Catalog can answer from a current claim, policy and verifier while the
+recipient node is offline. The caller learns a route, and can later submit
+a signed contact request. The receiving host independently enforces its own
+request policy, even on a cached route. To issue one shareable ask slip for
+both gates, provision two purpose-separated credentials from one freshly
+generated secret. Keep the Catalog proof unusable for request admission.
+If the gates have independent secrets, ask explicitly for the second input
+at the corresponding step. A separate recipient-only code can still be short.
+Switching to hidden or rotating a lookup code affects future lookups. It
+cannot erase a route already learned or revoke an existing sender's passport.
+Offer a local emergency action to require a receiver code and hide the
+identifier. Close the receiver gate first, show which changes committed and
+allow retry if the Catalog is offline. Offer verified route rotation where
+supported and show existing consents separately. A no-match client may say
+"If you supplied a code, check it. The same result is shown for an absent
+entry and an incorrect code."
+
+Only `protected` visibility has a Catalog verifier. Keep `once` and all
+derivatives of that token exclusive to the recipient-side redemption flow. If a `once` invite
+names a protected alias, obtain its route with a separate lookup
+credential or use an independently verified private route to the intended recipient.
+For a hidden alias only the private path works. Before issuing paper, warn
+if the recipient could not be reached from the supplied information. A future
+self-contained hidden-alias card requires a separate Schema Gate profile with
+a fresh invitation-specific, authenticated locator resolvable by its addressee
+without prior contact or public lookup. Keep its
+routing reference separate from the redemption secret. A `once` token
+cannot unlock discovery. [S025 defines the salted verifier and its limits](../60-solutions/025-contact-catalog/025-contact-catalog.md#catalog-ask-verifier).
+
+#### Recipient-issued contact invitations {#recipient-issued-contact-invitations}
+
+**Planned, 2026-11-27.** The recipient can share two kinds of invitation for
+first contact. The Catalog still resolves a route. The recipient's host enforces
+the invitation at request admission, including direct or previously cached routes.
+
+| What the recipient shares | What the holder can do | When the recipient decides |
+|---|---|---|
+| Reusable request code | Submit a signed `contact-request.v1` for Messaging. Each sender gets a separate decision. | On each new request, through the existing accept/reject notification. |
+| Single-use invitation with advance consent | Redeem a private, expiring token with one signed request. On successful redemption the host issues the ordinary sender-specific receive passport. | At invitation creation, for exactly one contact. [P076 owns the issuance rule](076-limited-messaging-grants-decision.md#advance-contact-consent). |
+
+**Reusable request code.** The recipient-only manual input accepts
+`[A-Za-z0-9]{3,32}` with ASCII lowercase comparison. Short human-chosen
+codes are confined to this private, online, rate-limited gate. Generated
+shareable codes use the [slip alphabet and limits](#shareable-contact-text).
+Never request an account password. A receiver checks the proof before any
+prompt and records only its private opaque `code/ref` and optional local
+label with an admitted request. This identifies the admission channel.
+
+Separate failed-proof work from accepted-request/prompt budgets. Bound both
+per peer and across peers, and cap admissions per code. Apply bounded delay
+and fair scheduling under pressure, with a fixed work ceiling and uniform
+responses. Invalid guesses cannot indefinitely lock an entire name. Allow
+the recipient to pause one code and coalesce private flood alerts offering
+rotation. The UI shows "New requests closed (no active code)" when applicable.
+
+The receiver chooses an explicit policy for ordinary first-contact requests.
+With no code configured initially, retain the existing transport and block
+policy (including the user and headless defaults). Enabling **code required**
+persists that choice independently of the active code. Revoking, expiring or
+rotating the last code keeps the gate closed to the old code across restart.
+Only the recipient's explicit choice to reopen requests restores ordinary
+admission. Requests already admitted remain available for their own decisions.
+
+**Single-use invitation.** Issue a separate bearer token sampled uniformly
+from the [27-symbol token format](#shareable-contact-text) for private
+sharing. Apply the [P076 redemption window and renewal rules](076-limited-messaging-grants-decision.md#advance-contact-consent).
+Bind its opaque `invite/ref` to the recipient, route, Messaging purpose and
+expiry. Optionally bind it to the intended sender's key. For an unbound token,
+the first eligible presenter can claim the invitation, including someone to
+whom it was forwarded. Show that consequence before issue. A valid redemption
+satisfies the invitation requirement for its own request. Both modes still
+require the applicable INAC/AD policy, block checks and signed-request validation.
+
+Keep three references distinct: the invitation's `invite/ref`, the signed
+`request/id`, and the issued passport ID. Retiring the invitation stops new
+admissions through it. Withdrawing a sender's consent targets that sender's
+passport as specified in [P060](060-messaging-middleware.md#contact-invitations-and-receive-consent).
+It leaves a reusable code available to other senders. A later request from the
+withdrawn sender through that code requires a fresh explicit decision.
+
+#### Shareable contact text {#shareable-contact-text}
+
+**Planned (P058-025).** The v1 paper/copy/QR line is
+`tag:locator:credential:check`. Read the tag up to the first ASCII colon and
+split off two fields from the right. The intervening alias is literal, including
+its optional colon. This replaces the earlier escaped, locator-first draft.
+Wire and stored records carry separate typed fields. A pairwise `contact-nym`
+belongs to one existing relationship. Refuse both exporting and importing it
+on a first-contact slip and explain that sharing it would link relationships.
+Reserve typed locator prefixes for separately qualified profiles.
+
+| Field | Canonical v1 form |
+|---|---|
+| Tag | `ask` or `once` for alias generation 1. For later allocations append the decimal generation ≥2 without leading zeros. Reject unknown tags, explicit 1, overflow of the allocation counter or a suffix for a non-alias locator. |
+| Locator | The display spelling under the federation's alias profile. `kuźnia:dźwięku`, `kuznia-dzwieku` and `KUZNIA.DZWIEKU` all yield `kuzniadzwieku`. |
+| Credential | Exchange alphabet `23456789abcdefghjkmnpqrstvwxyz` (30 symbols), lowercase on export and ASCII-case-insensitive on input. Sample uniformly with a cryptographic RNG. Export `ask` with 16–32 symbols (default 16), `once` with exactly 27 (about 132 bits). Manual request codes of 3–32 ASCII alphanumerics remain usable only at the receiver. |
+| Check | Four symbols from the exchange alphabet, including leading zero digits (symbol `2`). For each trusted candidate federation use its own pinned alias profile. |
+
+For the check, join the UTF-8 strings `orbiplex/contact-slip/v1`, canonical
+federation ID, lowercase tag including generation, locator match key and folded
+credential with one NUL byte between fields, no terminator. Interpret the
+first four SHA-256 digest bytes as an unsigned big-endian integer, reduce
+modulo 810000, then encode in four base-30 digits, most significant first.
+This detects transcription errors (roughly one random collision in 810000).
+Use it to suggest a locally trusted federation. Require a previously selected
+trusted context or explicit selection before network access. Even a unique
+checksum match confers no federation trust. No match or ambiguous match
+requires local correction or explicit context resolution and revalidation.
+
+Synthetic vectors for `orbiplex-main`:
+
+| Input | Expected |
+|---|---|
+| `ask:random:seed:k7m2qx9dfh3c4z8w:z2zd` | Alias `random:seed`, generation 1, request. |
+| `ask2:random:seed:k7m2qx9dfh3c4z8w:mccc` | Same name, generation 2. |
+| `once:kuźnia:dźwięku:7hq2mx4kvd9cpz3wnbr8tyg5ej6:s8mj` | Generation 1, single use. Uppercase ASCII transcription with locator `KUZNIA:DZWIEKU` must verify identically. |
+
+**Import order.** Trim whitespace and the listed boundary format characters
+(ZWSP, LRM, RLM, BOM) at the two outer edges only. Validate grammar, locator
+profile, credential, checksum and trusted federation locally. Reject interior
+whitespace/format controls, unknown tags, `ask1`, `ask02`, missing fields,
+bad checksum, a second alias colon and confusable punctuation. Keep **Paste
+invitation** separate from **Search alias**. A truncated slip, even the
+plausible suffix `credential:check`, must never silently become a lookup.
+In free-form search ask for clarification locally on slip-like suffixes.
+After local validation use only the minimum lookup material. Verify the current
+holder-signed route and generation before presenting anything to the receiver.
+
+Every `ask` slip denotes an issuer-generated secret. The issuing UI generates
+it internally and offers no manual override. Import checks the exchange
+alphabet, length and checksum locally; the string cannot prove how its issuer
+chose it. A hand-chosen request code goes only in the separate **Request code**
+field and only over the receiver channel after route verification. Never
+serialize that field into a slip, derive a Catalog lookup credential from it
+or ask the redeemer to guess its origin.
+
+A slip with a generated secret covering both gates still requires selection of
+the intended identifier and federation. A per-purpose lookup input may then
+go to the Catalog. A receiver presentation goes only to the verified receiver.
+For a private route accompanying an alias slip, supply current binding evidence
+independently; knowing the route string alone cannot satisfy the generation check.
+
+**Card and UI.** Print the display alias, invitation purpose and expiry with
+time zone beside the canonical line. Label an unbound token "first eligible
+presenter can redeem". Spaces or hyphens for reading in groups of four belong
+only to a separate credential input/display. Bidi isolation is display-only.
+A QR carries exactly the line. Links carry it only in the fragment on a
+trusted import surface. Avoid history, referrers, analytics and third-party
+scripts on that surface. Never log the line, checksum or credentials or
+include them in notifications. Local syntax errors may explain the position
+and remedy. Remote denials remain uniform.
 
 ### 9. Admission Policy
 
@@ -828,15 +1258,15 @@ The remaining open questions are post-MVP:
 
 ## Post-MVP Next Actions
 
-The hard-MVP tracker below is complete. The remaining actions are production
+The original hard-MVP rows are complete. The remaining actions are production
 hardening and privacy/federation expansion beyond the hard-MVP acceptance gate.
 
 1. Harden the daemon-managed Contact Catalog provider trust policy beyond the
    MVP trusted/uncertain/blocked cache.
 2. Exercise `contact-request.v1` accept/reject through broader failure-matrix
    Artifact Delivery tests beyond the Story 010 strict smoke.
-3. Extend focused PSI/blinded lookup coverage beyond the current runtime
-   mode/index gate.
+3. Close the independent PSI completeness and caller–entry retention gates
+   (P058-027 and P058-028) before claiming the stronger discovery guarantees.
 4. Define the production federation acceptance matrix for provider sync,
    provider trust expiry, and provider policy rotation.
 
@@ -872,3 +1302,10 @@ tables in this project (see Proposal 057 §Tracking for precedent).
 | P058-019 | `selector/kind = "contact-lookup"` as a host-composed *recipient selector kind* in Artifact Delivery, normalising lookup-safe contact references into `routing-subject` / `node` targets via a configured Contact Catalog provider. | done | AD core defines `RecipientSelector::ContactLookup`, selector shape validation, `SelectorClass::ContactLookup`, `ContactLookupNodeLookup`, and selector-purpose-aware outbound allow. Daemon wires the trait to local supervised HTTP `contact-catalog-service`, consumes `contact-lookup-result.v1` route sets, rejects raw handles, supports `invitation-only`, `blinded-digest`, and `psi` lookup modes for `contact-request/messaging` with `max/nodes = 1`, uses only remote providers whose Contact Catalog passport advertises the requested lookup mode, and fails closed for `no-match`, `ambiguous`, `policy-denied`, `rate-limited`, unavailable provider, and `contact-nym/id` without a routable target. Explicitly distinguished from an `artifact/ref` resolver scheme. |
 | P058-020 | Provider-to-provider Contact Catalog sync contract without Agora: no anonymous public dumps, host-authorized direct fetch, cursor/high-water replay, tombstone/revocation handling, and loop prevention over generic catalog mechanics. | done | Decision captured in MVP decisions, §11, §12.4, and the Agora non-goal. Node exposes authenticated `GET /v1/contact-catalog/sync/claims` as a trusted-provider snapshot fetch contract, extends `RemoteContactClaimFilter` with an opaque cursor, runs trusted-provider refresh through generic `node/catalog::sync_catalog_provider(...)`, derives high-water from accepted provider records/tombstones, rejects self-originated records when the daemon injects the local node id, stores provider sync last-run counts, cumulative total counts, high-water/cursor/error/failure-class state in the service sidecar, keeps durable provider-policy audit for trust changes, requires trusted/fresh providers before remote cache participates in lookup, exports local tombstone/revocation facts, and maintains durable remote tombstone cache that hides tombstoned provider claims after restart/replay. Broader production federation matrices remain post-MVP hardening, not a hard-MVP blocker. |
 | P058-021 | Adapt trusted-provider sync to the P081 bounded replication contracts | done | Contact Catalog claim and tombstone refresh now constructs schema-gated `replication-delta-batch.v1` values, recomputes canonical artifact and sequence digests, enforces the direct provider source/origin binding, and passes every item through shared bounded apply before the existing SQLite merge. Provider authentication, private lookup policy, cursor/high-water state, tombstone dominance, redacted diagnostics, and the no-public-dump invariant remain domain-owned and unchanged. |
+| P058-022 | Reusable request code and receiver-owned first-contact gate | todo | Test 3/32 and 2/33 character manual boundaries, mixed case, cached routes, pause/rotation across restart, uniform pre-prompt refusal and private code/ref. Flood invalid proofs and valid prompts separately. A legitimate caller can progress under the documented fair budget. S027-017. |
+| P058-023 | Single-use invitation lifecycle | todo | Bind recipient, route, purpose, optional sender and commit-time expiry. Refuse invalid claims without spending the token. Exercise parent replacement, lost response, notification and separate child withdrawal with P076-039 and S027-018. |
+| P058-024 | Federation alias, verified allocation and current binding | todo | Before Schema Gate freeze the alias profile, signed lease revision and expiry, key rotation/recovery binding, tick gap and membership freshness evidence. Before enabling writes qualify reserved tag suffixes, private assurance and quota, same-key restore and reapplication without priority, selective omission, departure versus exclusion, hold boundaries, forks and handover. Pass the [S025 clock and authority cases](../60-solutions/025-contact-catalog/025-contact-catalog.md#alias-allocation-authority). |
+| P058-025 | First-contact slip presentation | todo | Freeze the [codec vectors](#shareable-contact-text), including manual-field isolation, 15/16-symbol boundaries, cross-revision keys and equivalent spellings, wrong federation, ambiguous checksum, truncated prefix/suffix, disallowed nyms and malformed generations. Observe zero network calls on local failure. S027-019 checks actual receipt and reassignment. |
+| P058-026 | Visibility and scoped lookup proof per identifier | todo | Freeze hidden/open/protected and reject ask as visibility. Exercise generated-secret provisioning, separate lookup/request purposes, no per-entry parameter request, explicit second input and receiver-only once. Rotate at one identifier, restart and query stale replicas. Test cross-scope proof misuse, stored verifier replay, and no automatic PSI downgrade. S027-020 owns participant acceptance. |
+| P058-027 | PSI-128 bounded candidate completeness | todo | [S025 completeness gate](../60-solutions/025-contact-catalog/025-contact-catalog.md#lookup-privacy-follow-ups). Test 127/128/129 unique eligible entries, duplicates, different insertion orders and a smaller requested limit. Require a verified hit or explicit incomplete result whenever truncation could hide it. |
+| P058-028 | Caller–entry association retention | todo | [S025 retention gate](../60-solutions/025-contact-catalog/025-contact-catalog.md#lookup-privacy-follow-ups). Inspect existing and new audit, rate state, diagnostics and backup/restore across TTL and restart. Prove paired identifiers cannot be recovered from retained outputs and independent aggregate limits still apply. |

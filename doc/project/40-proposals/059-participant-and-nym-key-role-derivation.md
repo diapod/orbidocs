@@ -251,6 +251,39 @@ The core invariant is:
 - multiple role-specific derivation contexts,
 - no informal “private key A becomes private key B” chaining.
 
+[P104 §7.3](104-post-quantum-cryptographic-migration.md#73-keys-and-identifiers)
+adds signing and static key-agreement roles derived from the 64-byte BIP39
+participant root before the historical SLIP-0010 signing branch. For the
+static participant key of suite `x25519-mlkem768@v1`, the project owner
+selected X-Wing on 2026-11-29. P104-008 derives its 32-byte packed
+decapsulation key with the existing `derive_role_seed_v1` contract:
+
+```text
+HKDF-SHA256(ikm = participant BIP39 seed,
+            salt = ASCII("orbiplex-role-derivation-v1"),
+            info = ASCII("orbiplex/v1/participant/kem/xwing-768"), L = 32)
+```
+
+X-Wing expands these 32 bytes with SHAKE256 to 96 bytes: the first 64
+are the FIPS 203 seeds `d || z` and the final 32 supply the X25519 private
+input. The signer may cache expanded components locally. An authorized
+transfer of the X-Wing private key uses its 32-byte packed form. The
+`participant/dh` binding authorizes the complete public agreement key for
+controlled direct exchange under P059-015. The corresponding `nym/dh`
+and `routing-subject/dh` bindings travel directly within each subject's
+own scope, signed by that subject's identity. Keep all three out of
+standing discovery and publicly projected metadata. The existing
+`routing-subject-binding.v1` in §4 has its own delivery contract.
+[P104 §7.7](104-post-quantum-cryptographic-migration.md#key-agreement-binding)
+
+P104-008 checks that restoring the phrase reproduces the same public key,
+descriptor and CID and opens ciphertext produced before recovery. The v1
+participant identifier and X25519 derivation keep their existing vectors.
+Nym and routing roles use their own per-item seeds and purpose labels (§4).
+Their recovery also requires the exported vault snapshot and the destination
+unlock or provisioning step. Rotating mailbox keys follow the retention and
+recovery policy in [P104 §6.1](104-post-quantum-cryptographic-migration.md#61-mailbox-v2-security-requirements).
+
 ### 3. Participant roles
 
 The minimum role model is:
@@ -558,6 +591,10 @@ required before implementation can proceed), `deferred` (explicitly post-MVP
 for this proposal). Status values are kept consistent with other tracker
 tables in this project (see Proposal 057 §Tracking and Proposal 058
 §Tracking for precedent).
+
+P104-003 and P104-008 track qualification of the X-Wing primitive and
+recovery of the new participant role respectively. The completed X25519
+entries below refer to the v1 role.
 
 | ID | Feature | Status | Evidence |
 |---|---|---|---|

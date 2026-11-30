@@ -9,10 +9,10 @@ Generated coverage snapshot for the current `doc/` structure.
 | `10-ideas` (Ideas) | `1` | `0` | `0` | `1` |
 | `20-vision` (Vision) | `3` | `1` | `1` | `1` |
 | `30-core-values` (Core Values) | `3` | `1` | `1` | `1` |
-| `40-constitution` (Constitution) | `2` | `1` | `1` | `0` |
+| `40-constitution` (Constitution) | `4` | `2` | `2` | `0` |
 | `50-constitutional-ops` (Constitutional Ops) | `60` | `30` | `30` | `0` |
 
-- Total normative markdown files: `77`
+- Total normative markdown files: `79`
 
 ## Project Workflow
 
@@ -21,12 +21,12 @@ Generated coverage snapshot for the current `doc/` structure.
 | `10-challenges` (Challenges) | `10` | `2` |
 | `20-memos` (Memos) | `46` | `11` |
 | `30-stories` (Stories) | `19` | `1` |
-| `40-proposals` (Proposals) | `126` | `103` |
+| `40-proposals` (Proposals) | `132` | `109` |
 | `50-requirements` (Requirements) | `17` | `15` |
 | `60-solutions` (Solutions) | `68` | `48` |
 
-- Total project markdown files: `296`
-- Proposals referencing source material: `103` / `126`
+- Total project markdown files: `302`
+- Proposals referencing source material: `109` / `132`
 - Requirements referencing source material: `15` / `17`
 
 ## Schema Workflow

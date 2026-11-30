@@ -89,6 +89,13 @@ boundaries. The MVP recorded-message writer may emit `key-wrap =
 "dev-key-commitment"`; that value is a non-recoverable development custody
 commitment to the discarded symmetric key, not recipient key wrapping. Durable
 recipient recovery requires `x25519-hkdf-sha256+xchacha20-poly1305`.
+P104-006 tracks the proposed `x25519-mlkem768-hkdf-sha256+xchacha20-poly1305@v1`
+wrap for new entries. Its selected KEM is X-Wing. The HKDF in the wrap
+name derives the envelope key from the KEM output and the authenticated
+context. P104-003 and P104-008 own the [suite freeze criteria](../../40-proposals/104-post-quantum-cryptographic-migration.md#xwing-freeze).
+Live acceptance of the X25519-only wrap ends at the dated cutoff. An authorized
+operator may still recover and re-seal a stored entry locally while the necessary keys exist,
+including after that cutoff. See [P104 R6](../../40-proposals/104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
 
 The public lookup surface is:
 
