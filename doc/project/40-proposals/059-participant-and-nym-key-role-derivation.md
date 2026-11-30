@@ -585,6 +585,13 @@ the staged ciphertext without opening the Vault or using the phrase.
 A receipt confirms a historical storage effect. Prospective admission
 and recovery of a current successor still have their own contracts.
 
+The same checked recovery recipient may receive a
+[private Agora recording pointer](../60-solutions/008-agora/008-agora.md#recording-read-pointer).
+Its authenticated audience is the recording provider and grantee
+access partition. The signed pointer belongs to historical recovery
+custody. Current access still comes from the grantee's own valid
+provider delegation.
+
 #### Local export and import with a public recipient {#vault-recovery-bundle-v2}
 
 The local recovery-bundle export capability supports the profile

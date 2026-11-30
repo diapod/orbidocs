@@ -359,6 +359,36 @@ admission requires slot retirement coordinated with provider expiry.
 Distribution of grantee slots and selection across retained versions
 have separate acceptance criteria.
 
+### Private recovery pointer for a granted recording {#recording-read-pointer}
+
+After the provider confirms the exact positive grant, the ceremonial
+Vault owner can export an
+[`agora-recording-read-pointer.v1`](../../../schemas/agora-recording-read-pointer.v1.schema.json).
+The P104 composite signature binds the provider, source line and
+partition, grantee access partition, artifact, immutable content anchor,
+first accepted digest, exact grant stamp and digest at the granted
+version. It also binds the historical role, agreement CID, derivation
+index and private hint for that version. A different grant ceiling or
+artifact refuses export.
+
+The owner selects the recipient's independently checked P059 recovery
+descriptor through controlled exchange. The prepared P059 capsule
+uses a recording-grant audience scoped to the pinned provider and the
+grantee access partition. The hint and the recipient key identifier
+stay inside the capsule. The recipient retains the exact ciphertext
+in private recovery custody. The capsule reader checks the owner
+descriptor and source line from independent context. Opening with
+the wrong phrase, expected owner or access partition fails.
+
+The recovered index directs the historical reader to one exact
+version. The reader rederives the agreement key from the recipient's
+own role material and compares its CID before provider I/O. It
+compares the signed version digest with authenticated LIST before
+fetching attachments. The historical grant stamp records provenance.
+Access still requires an authorized local read and a current
+passport for the grantee partition. A recall withholds remote
+versions even when the recipient can still open the pointer.
+
 ### Opening the visible recording chain {#opening-visible-recording-chain}
 
 The historical reader takes an independent first-version anchor,
