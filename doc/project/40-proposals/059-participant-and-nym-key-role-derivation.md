@@ -402,6 +402,50 @@ backup explicitly excludes that subtree, including future enrolled
 device keys. Restore refuses a cut containing this custody. A new
 profile requires a device enrollment before it can publish.
 
+#### Device enrollment and explicit publication
+
+The profile's OS owner runs `orbiplex-node-daemon profile-recovery
+provider-device` with the profile stopped. `prepare` takes the exact
+`p059-provider-pin.local.v1` file and a separately compared
+`sha256:<base64url>` fingerprint. The closed local pin carries
+`address`, `server_name`, `trust_anchor_der`, `leaf_sha256`,
+`provider_key_id`, `provider_descriptor` and `snapshot_bytes`.
+The address is a numeric socket address. The DER anchor uses unpadded
+base64url. Local interface addresses, loopback, unspecified and multicast
+addresses are refused. Physical independence still depends on the
+operator's provider selection.
+
+`prepare` seals two independently generated device signing keys under
+node-local custody and the participant scope. Its output carries only
+the public descriptors and the adopted provider pin references. Repeating
+the same preparation returns the same keys. `owners` accepts the phrase
+on stdin in the stopped-profile ceremony and emits the two owner
+descriptors and the opaque line for provider-local admission. The
+provider's ordinary admission still owns quota and the initial
+delegation. `confirm` constructs an exact nonce-bearing query using the
+owner pair. It saves a generation only when the pinned provider signs a
+current observation naming both prepared device keys in their correct
+roles. Neither public ceremony report contains the participant ID or
+the phrase. The service never receives the phrase.
+
+The ordinary daemon exposes `POST
+/v1/operator/identity/p059/provider-publication` through authenticated
+loopback. The current local operator binding must match the Vault
+participant. The
+[closed request](../../schemas/p059-provider-publication-request.local.v1.schema.json)
+selects `publish` with the last confirmed operation or `resume`.
+Publication requires the local operational Vault unlock. It reuses
+the case-key projection policy of the local bundle and seals the
+current cumulative Vault under the enrolled public recovery recipient.
+The private `p059-provider-vault-payload.local.v1` object carries
+`schema`, `participant_id`, `seed_contract`, `exported_at` and
+`vault`. The provider-line context authenticates the ciphertext.
+Local Sealer masters and device keys stay outside this payload.
+If the result is uncertain, the operator uses `resume`, which sends
+the staged ciphertext without opening the Vault or using the phrase.
+A receipt confirms a historical storage effect. Prospective admission
+and recovery of a current successor still have their own contracts.
+
 #### Local export and import with a public recipient {#vault-recovery-bundle-v2}
 
 The local recovery-bundle export capability supports the profile

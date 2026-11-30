@@ -264,6 +264,7 @@ SCHEMA_WHITELIST = (
     "agora-recovery-line-history-query.v1.schema.json",
     "agora-recovery-line-history-readback.v1.schema.json",
     "participant-recovery-bundle.v2.schema.json",
+    "p059-provider-publication-request.local.v1.schema.json",
     "agora-recovery-device-cut.v1.schema.json",
     "agora-recovery-device-cut-response.v1.schema.json",
     "agora-recovery-authority-query.v1.schema.json",

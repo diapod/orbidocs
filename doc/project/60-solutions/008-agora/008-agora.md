@@ -193,6 +193,13 @@ The provider contract distinguishes admission, cryptographic proof
 verification, current authorization and the resulting storage effect.
 
 
+An enrolled caller supplies its two device descriptors through the
+[P059 ceremony](../../40-proposals/059-participant-and-nym-key-role-derivation.md#device-enrollment-and-explicit-publication).
+The admitted descriptors enter the provider's local registry before
+the caller can confirm them through the private authority query.
+The caller publishes only its opaque capsule. Admission and limits
+remain responsibilities of the provider.
+
 ### Private recovery control ingress {#recovery-private-ingress}
 
 The provider ingress selects the authority lookup, cut, head or CAS
