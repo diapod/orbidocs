@@ -104,7 +104,11 @@ kind and public visibility. Both proofs must bind the same record.
 Confirmation of the target is per relay; outgoing publication is eligible
 only on routes with confirmed material. A relay checks its own material
 when accepting the relation. Matrix delivery and receiver admission remain
-separate observations.
+separate observations. The qualified author host checks one configured local
+relay at preview and signature. Receiving admission is observable at that
+relay. P013-DFR-004-RELAY owns remote destination selection, author-facing
+readback and independent-route progress during an outage. The SQLite
+retention cell already covers target loss between signing and admission.
 
 An unavailable target yields `relation-target-unresolved` with
 `evidence-change`. Retry can submit the exact signed bytes after the
@@ -196,6 +200,14 @@ profiles v3 through v5 have one eligible epoch for the original context.
 | Private local API | Readback consumers distinguish v5 certificates in authorship preview and replay, acquisition of source status, and the release proof package. Issuance consent, reply offers, delivery and readback distinguish v4 sealed artifacts and grant claims. Extend only the consumers that carry these values, with explicit version dispatch at each closed boundary. |
 | Private consent | Reuse the grouped original and registration carriers only when they bind the exact rule and join policy plus role-specific holder grants. The existing manifest commitment may be carried with that original after exact-binding conformance. |
 | Historical material | Keep old signed artifacts and campaign tooling at their pinned revisions. One composed regression follows the migration of the affected consumers. |
+
+P015-013 gates the next inner version or PEX offer and the first release.
+In the qualified layout the sealed P015 family also scopes the root grant,
+AD artifact ID and issuer replay key. Direct PEX offers instead bind the
+recipient role and response key under a version-specific signing domain.
+Their replay slot is scoped by recipient, sender and exchange. The offer
+itself grants no AD handoff. The catalogue preserves these existing
+bindings until the separately qualified migration.
 
 Schema registration supplies structural tests. It does not establish that a
 relay has admitted a related signal or that a case author has consented to a
@@ -338,3 +350,8 @@ the selected registration and custody observations. This qualification
 covers a single publication window and manual retrieval. Schedule-driven
 pulling, notice-only targeting and cross-window continuity keep their own
 tasks. Historical timing remains tied to its original pins.
+
+The consumer witness map in `node:docs/evidence/whisper-contextual-grouping/README.md`
+records which operations were rerun on v5 and which consumers had component
+regression only. Gate A's vocabulary boundary and independent interpretation
+used the short v3 fixture. The v5 registration and consent witnesses come from B.

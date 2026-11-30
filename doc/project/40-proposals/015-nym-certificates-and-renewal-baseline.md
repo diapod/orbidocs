@@ -818,7 +818,7 @@ Resolved 2026-07-04:
 3. Messaging, contact, and Corpus application families should inherit the same
    nym-certificate embedding pattern where artifacts are nym-authored.
 
-### Participant applicant and authorship tracker — 2026-11-06
+### Applicant, authorship and exchange tracker
 
 The operator-qualified Gates A/B and P015-001–003/006 remain their recorded evidence.
 [P098 §8](098-alpha-ui.md#8-participant-access-contract-memarium-and-whisper)
@@ -831,6 +831,8 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 |---|---|---|---|---|---|
 | P015-009 | Freeze participant certification and authorship operations | todo | P024-009; P013-PA-001; P015-001 | Freeze verified actor/context selection, participant-specific Vault/key/certificate custody, operation/idempotency/readback namespaces and exact candidate-to-v2-review binding. Preserve current status, first-emission, audience/consent and recovery rules; candidate/context changes invalidate review. Record canonical operation/schema/registry mappings and the independent operator adapter. No arbitrary client clock/certificate, raw signer or local-primary substitution. | P015-010; P098-010c |
 | P015-010 | Deliver participant-bound applicant and authorship paths | todo | P015-009; P024-010; P015-002; P015-003; P015-006; P013-LLR-006 | Implement actor-bound certification, Vault/review/signing, retained cryptographic result and authorized operation readback. Preserve the existing authorized publication handoff; P013-PA-003 owns integrated contribution orchestration/result projection, not a second cryptographic operation store. Participant methods take verifier-created `AdmittedParticipant`; implicit operator selection is confined to the explicit operator adapter. Prove O/P/Q separation, locked/wrong key, stale status, changed review, cross-participant operation/certificate references and lost-reply recovery without repeating effects. Preserve independent certification/signing/transport/disclosure states and operator regressions. Use typed candidate fixtures; do not depend on P013's integrated intake/UI runtime. ADC/LLR succession stays under its own gates. | P013-PA-003; P098-006 |
+| P015-012 | Context identity across publication windows | todo | P015-003; P015-005 | Prove a locally admitted context survives independent per-epoch publication grants while preserving existing signed contexts. Qualify later-epoch relations and the reachable counting window against the [joining contract](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#profile-and-carrier-migration). | P013-DFR-004; P013-ADC-004 |
+| P015-013 | Separate private exchange format from authority and identity before release | todo | P015-003; P013-PEX-001 | The next inner revision or PEX offer triggers this migration before adding another wrapper. Adopt a versioned shape, explicit stable grant family, artifact identity and replay namespace, and purpose-bound signature domains with the version in the signed preimage. Coordinate the cutover with the [AD identity namespace enablement gate](013-whisper-social-signal-exchange/author-disclosure-conditions.md#executor-and-accountable-abandonment), preserve historical readers and require a separately adopted bootstrap policy. Requalify ordinary issuance, joining Gate B and the four ADC release cells together before release. | P013-DFR-004; P013-ADC-005; P013-ADC-006 |
 
 ## Next Actions
 
@@ -1298,12 +1300,3 @@ change to either completion gate or production readiness. Historical case-contin
 audits and capsules that name P015-009 for authoring-journal retention retain their
 exact bytes; that historical use resolves to P015-011. References from participant
 UI and P013-PA-001 continue to mean the distinct P015-009 contract.
-
-## Context identity across publication windows
-
-| Task | Outcome | Status | Acceptance |
-| --- | --- | --- | --- |
-| P015-012 | Context identity across publication windows | todo | Prove a locally admitted context surviving independent per-epoch publication grants, while preserving existing signed contexts. Qualify later-epoch relations for P013-DFR-004 and the reachable counting window for P013-ADC-004. |
-
-[Contextual grouping and joining](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#profile-and-carrier-migration)
-defines the v5 authoring cut with publication confined to one window.
