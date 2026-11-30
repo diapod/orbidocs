@@ -200,6 +200,49 @@ the caller can confirm them through the private authority query.
 The caller publishes only its opaque capsule. Admission and limits
 remain responsibilities of the provider.
 
+### Private Vault passport issuance {#private-vault-passport}
+
+The provider operator binds exactly one owner partition to an
+admitted recovery line using `recovery-line bind-vault --data-dir DIR
+--request FILE` while Agora is stopped. The owner-private
+`agora-recovery-vault-partition.local.v1` request names
+`provider/key/id`, the opaque `line/id`, the independently allocated
+`vault/subject` and a nonempty unique set drawn from `put`, `list`,
+`get` and `delete`. Subjects use `agora-vault:p059-v1-u` followed by
+43 unpadded base64url characters encoding 32 bytes. A binding is
+unique per provider subject and line. Admission charges one 4096-byte
+metadata allowance and retries of the exact binding do not charge
+again. Grantee admission and grant updates have separate owner policy.
+
+The holder sends
+[`agora-vault-passport-request.v1`](../../../schemas/agora-vault-passport-request.v1.schema.json)
+on the pinned private TLS listener. The signed request binds provider,
+line, subject, current generation, holder key, nonce and deadline.
+The ingress chooses the Vault delegate descriptor from the admitted
+authority. The provider checks the current generation, same holder,
+exact partition and validity inside the transaction used for the cut
+and its monotone provider clock. The sealed response signer signs
+[`agora-vault-passport.v1`](../../../schemas/agora-vault-passport.v1.schema.json)
+after that check. Issue and refresh use the same proof and transaction.
+A request permits at most 120 seconds, and a passport expires at the
+earlier of that request deadline and the delegate's expiry. Replaying
+the request cannot extend that upper bound.
+
+The passport copies the provider-admitted operation set and binds
+the exact signed request by digest. `passport/id` uses
+`passport:capability:u` and the base64url SHA-256 of the JCS claims
+before adding the identifier and proof. The client checks the
+result against the exact request and the pinned provider. The wire
+records are private, and carry neither a participant ID nor a nym ID.
+
+The local client-token HTTP and host-capability routes refuse canonical
+subjects in this reserved namespace. The passport carries scope
+evidence. Each artifact operation requires a separate holder proof
+over its exact request and an effect-time check of the durable
+authority and current grant. Per-request proof and private artifact
+storage enforcement are separate integration gates. Withdrawing or changing authority can make an
+already issued passport unusable before its printed expiry.
+
 ### Private recovery control ingress {#recovery-private-ingress}
 
 The provider ingress selects the authority lookup, cut, head or CAS
@@ -234,7 +277,8 @@ the provider response signer have separate custody.
 
 Each connection accepts one request. The 41-byte header consists
 of a one-octet operation (1 for authority, 2 for cut, 3 for head,
-4 for CAS, 5 for history read, 6 for successor installation), the 32 raw
+4 for CAS, 5 for history read, 6 for successor installation, 7 for Vault
+passport issuance or refresh), the 32 raw
 octets of the opaque line, the unsigned 32-bit control length and the
 unsigned 32-bit snapshot length.
 Both lengths use big-endian order. Follow with the exact signed

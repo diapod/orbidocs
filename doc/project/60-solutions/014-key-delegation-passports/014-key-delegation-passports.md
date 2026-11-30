@@ -355,3 +355,15 @@ trust on macOS, with a separate verdict for operator-enabled attestation.
 P015-004 still establishes authentic succession. LLR-008 acceptance and current
 case/source observations supply separate results. The proof scope and retained
 offline measurements are at `node:docs/evidence/private-case-continuity/2026-11-22-llr009-portable-succession/README.md`.
+
+
+## Private Agora Vault scope
+
+The [S008 private Vault profile](../008-agora/008-agora.md#private-vault-passport)
+applies the same separation of proof, scope, trust and freshness to an
+opaque provider partition. Its provider-signed passport binds a
+composite device holder and a generation in the provider's own
+authority store. It carries no public participant chain. Provider
+proof alone supplies no right to perform an artifact effect. The
+consumer also needs exact holder proof and current provider authority.
+This closed profile stays in its private provider audience.

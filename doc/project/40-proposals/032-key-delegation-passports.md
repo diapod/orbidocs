@@ -898,3 +898,15 @@ revision and withdrawal knowledge while use remains pending. The local retry at
 `as_of` rechecks the current root and profile without another status acquisition.
 This tolerance never extends `valid_until` or the 300-second lease. See
 [P076-038](076-limited-messaging-grants-decision.md#p076-038-two-physical-host-consent-renewal-qualification).
+
+## Private provider-bound Vault profile
+
+S008 defines
+[`agora-vault@v1`](../60-solutions/008-agora/008-agora.md#private-vault-passport)
+for private holder proof at one admitted Agora provider. The profile
+uses the same separation of proof, scope, trust and freshness.
+Its opaque partition and composite device reference do not expose a
+portable participant identity chain. A provider-signed passport is
+checked against the exact issuance request. Private effects require
+their own holder proof and the provider's current transactional
+generation and grant.
