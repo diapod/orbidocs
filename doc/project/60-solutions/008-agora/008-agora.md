@@ -302,6 +302,32 @@ own authority check applies at the effect transaction. The exact
 response or verified readback identifies the accepted version and its
 ciphertext digest.
 
+### Exact recording preparation and disclosure {#exact-recording-disclosure}
+
+Before returning a preparation, the device seals an opaque decision
+reference and generation under the owner and provider partition. The
+private record binds the canonical signed source digest, exact
+artifact version and ciphertext digest, policy revision, ordered
+outcomes and actual wrap slots. The Messaging retry owner retains the
+ciphertext. The device-local record has the 30-day retry window from
+preparation and a bounded capacity. The current component retains up
+to 128 decisions per device partition.
+
+Submission matches the exact local intent before opening a provider
+session. A new PUT also needs current owner authority, the same
+effective policy and exact current bindings for every actual wrap.
+The check uses the durable clock and the time sampled at submission.
+It runs again on the authenticated connection before signing the PUT.
+A missing or stale grant, expired binding, newer preparation for the
+same artifact, or insufficient suite withholds new disclosure.
+
+A reconciliation with the same bound intent reads the exact provider
+version first. Matching accepted bytes acknowledge the prior effect.
+A missing version still needs a current disclosure decision before
+any PUT. Different bytes give a conflict. The provider verifies its
+device delegation independently and commits the exact-version effect
+under the existing [private operations](#private-provider-authority).
+
 ### Current recording recipient bindings {#current-recording-recipient-bindings}
 
 Preparing a recording and changing its wraps both use independently

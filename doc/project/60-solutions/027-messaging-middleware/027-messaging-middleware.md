@@ -444,9 +444,11 @@ V2 caps are 176 KiB for the raw entry and 248 KiB for the JSON control
 body within the default 256 KiB middleware channel. Negotiated framing
 and the private provider limit still apply.
 
-The producer and local retry contract are implemented. The daemon
-capability handlers, private grant index distribution, and integrated
-provider qualification remain P104-006 work.
+The producer and local retry contract are implemented. The daemon has
+the protected [exact preparation and disclosure owner](../008-agora/008-agora.md#exact-recording-disclosure).
+The authenticated Messaging capability handlers, recovery installation
+of the private grant index, and integrated provider qualification
+remain P104-006 work.
 
 ## Mailbox Resolution
 
