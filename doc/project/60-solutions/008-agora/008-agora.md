@@ -327,6 +327,19 @@ blocks recording, while a grantee with an unavailable binding receives
 no wrap. Recovery and historical readback keep their separate custody
 and authorization.
 
+The daemon's local write projection is separately sealed for the
+participant, pinned provider and opaque partition. The same owner lock
+covers reading the prior fence, selecting the recipient keys and
+replacing the projection durably before returning a result. An
+authenticated effective head is recorded even if it is expired or
+revoked and the write is refused. Reopening with only an older binding
+cannot satisfy that floor. A corrupt projection withholds preparation.
+This device-local projection is excluded from profile archives. It
+requires independent family authority and the authenticated recipient
+facts on each use. A restored profile establishes new authority through
+the recovery ceremony. Copying an older complete custody directory is
+outside the local clock fence's protection.
+
 ### Private recording grants {#private-vault-grants}
 
 A grantee admitted to an independent private line with exactly the
