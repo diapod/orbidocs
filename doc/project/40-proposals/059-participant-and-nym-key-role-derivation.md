@@ -464,6 +464,43 @@ private subject IDs and no seeds or agreement proofs. Archive
 restrictions and signed revocations have separate verification.
 Review performs no write, disclosure grant, or activation.
 
+#### Approving and applying a repair {#provider-recovery-owner-repair}
+
+Use the exact `review/sha256` printed by the review. The digest covers
+the canonical JCS report fields before adding the digest itself.
+The stopped-profile owner uses
+`provider-device repair --data-dir PROFILE --participant ID --request FILE
+--mnemonic-stdin` with the owner-private
+`p059-provider-owner-repair.local.v1` request. It carries
+`provider/key/id`, `authority/generation`, the previous `selection`,
+`head` and `base` as exact version and digest pairs, and `review/sha256`.
+A new repair requires a fresh cut view, the same provider head and
+selected base, and the same reviewed facts and gaps. A change requires
+a fresh review and explicit approval.
+
+The approved base supplies content. Any verified later `Retired` in
+the same Vault narrows that content. A later-only retired subject is
+retained for historical custody. Later active additions require a
+separate decision. The owner rewraps the base's optional case
+projection for a fresh capsule key with the existing case scope and
+unchanged inner bytes and horizons. The inner Vault advances from
+its selected lineage. The CAS predecessor is the current provider
+head, whose storage version has its own sequence.
+
+The command stages the exact signed control and encrypted capsule in
+the device-local publication journal before sending. A repair slot is
+scoped to the cut generation and the admitted line owner. If the
+response is lost, repeating the approved request replays those exact
+bytes. A different approval cannot replace a pending intent. An
+acknowledged repair reports its original provider receipt. Retry the
+pending write before granting a successor generation. The retry still
+depends on the provider's owner-repair admission for the cut.
+
+A successful repair stores a historical recovery base for the
+existing successor ceremony. It neither installs a local Vault nor
+authorizes activity. Signed revocations, retained external history
+and the operational activation rules have their separate ingress.
+
 #### Installing a prepared replacement device
 
 For a prepared replacement, the stopped-profile owner runs
