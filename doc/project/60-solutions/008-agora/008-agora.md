@@ -243,11 +243,18 @@ lengths for the signed control and the snapshot. A zero snapshot
 length means that no octets follow the control. Apply the 16 KiB
 control ceiling and the configured payload ceiling before allocation.
 The response to the other operations retains its four-octet control
-length and signed result. The connection closes after one response. A refused, truncated or lost exchange
-gives the caller no positive proof. Once the request starts
-transmission, reconcile an unknown result using the original signed
-operation and the current provider's attested view. Timeouts do
-not undo an effect that crossed the durable commit boundary.
+length and signed result. The connection closes after one response.
+Before a CAS, the client checks the signed input against the exact
+snapshot. A receipt confirms a CAS only if the pinned provider's
+signature covers the same scope, operation, authority generation,
+predecessor, ciphertext digest, byte count and append lane.
+
+A refused, truncated or lost exchange gives the caller no positive
+proof. A signed receipt for another write also leaves the outcome
+unknown. Once the request starts transmission, reconcile an unknown
+result using the original signed operation and the current provider's
+attested view. An effect that crossed the durable commit boundary
+survives a timeout.
 
 ### Recovery provider host startup {#recovery-provider-host}
 
