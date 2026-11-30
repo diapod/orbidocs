@@ -8,6 +8,10 @@
 
 > *Sprawczość nie istnieje w próżni — rodzi się w relacjach, które prowadzą nas do wspólnego działania. Relacyjna sprawczość Orbipleksu to suwerenne węzły AI w służbie wspólnoty.*
 
+Wyobraź sobie sieć BBS-ów w duchu FidoNetu, w której każda społeczność suwerennie ustala własne zasady,
+a ty masz własny węzeł, na którym czytasz wspólne tablice ogłoszeń, wymieniasz prywatne wiadomości,
+opinie oraz pogłoski i tworzysz coś razem z innymi.
+
 ## Suwerenność inteligencji i wiedzy
 
 Ten dokument opisuje rój wolnych modeli sztucznej inteligencji – infrastrukturę,
