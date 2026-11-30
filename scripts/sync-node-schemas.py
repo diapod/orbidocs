@@ -272,6 +272,8 @@ SCHEMA_WHITELIST = (
     "agora-vault-passport-request.v1.schema.json",
     "agora-vault-passport.v1.schema.json",
     "agora-vault-operation.v1.schema.json",
+    "agora-vault-entry.v2.schema.json",
+    "agora-vault-operation-result.v1.schema.json",
     "agora-recovery-authority-query.v1.schema.json",
     "agora-recovery-authority-observation.v1.schema.json",
     "key-descriptor.v1.schema.json",

@@ -257,12 +257,60 @@ pages by the decoded artifact bytes and the numeric version within
 the currently authorized partition. Every page is a new request with
 a new channel binding. Only PUT carries a request attachment.
 
-The passport carries scoped evidence. Agora must still check the
-durable generation, holder and current operation grant in the same
-transaction that performs a write or reads a page or entry. A cut or
-grant change can make an unexpired passport unusable. Until the store
-implements this boundary, the provider refuses all artifact operations
-on the private listener.
+The provider checks the durable generation, holder, validity and
+current partition grant in the same SQLite immediate transaction
+that writes or reads the entry. A cut commits through this same
+transaction boundary. Every new operation checks current authority,
+including a retry of a committed PUT and every page of a list.
+
+### Versioned private Vault entries {#vault-entry-v2}
+
+[`agora-vault-entry.v2`](../../../schemas/agora-vault-entry.v2.schema.json)
+contains one opaque content block and up to 16 recipient wraps. Each
+wrap has a distinct opaque hint within its entry. Content AAD is JCS
+of `{profile, "artifact/id", "artifact/kind"}` using the content
+profile `agora-vault-entry.content-xchacha20-poly1305.v2`.
+`content/sha256` hashes JCS of `{aad, content}` with the derived
+AAD object and the closed content object containing profile, nonce
+and ciphertext. Agora recomputes this anchor and checks the closed
+entry at ingress and egress. It handles ciphertext and holds no
+recipient key.
+
+The first PUT has version 1 and a null predecessor. Each new version
+must follow the current head, name the SHA-256 of its exact bytes and
+preserve the first content anchor. The stored head is the highest
+accepted version for the admitted partition and artifact. Agora
+returns the original result for an exact live retry, even if a later
+version has committed. A different digest at the same version
+conflicts. A scoped GET retrieves the exact stored bytes. Each list
+page presents bounded version metadata in the order defined above.
+
+A delegated delete names the exact head and adds a durable tombstone
+with provider time, delegation generation, holder and the end of the
+line's recovery window. The marker hides all versions from live GET
+and list and blocks every ordinary PUT for that artifact. An exact
+authorized delete retry returns the original marker result. The
+provider preserves the encrypted bytes and the tombstone. Owner
+restore, extension, finalization and disposal are separate retention
+transitions still pending in this implementation.
+
+Each version charges its encoded size and one 4096-byte record
+allowance. The first record allowance covers the deletion marker.
+The partition limit uses the line's admitted ordinary byte ceiling
+as a separate Vault bound. Both contribute to provider capacity.
+Vault PUT charges only unreserved provider capacity after accounting
+for line admission and repair reserves. An exact retry charges zero.
+Read and delete remain possible when the partition reaches its limit.
+
+The closed
+[`agora-vault-operation-result.v1`](../../../schemas/agora-vault-operation-result.v1.schema.json)
+response travels over the pinned connection. Each applied PUT or GET
+returns the stored version and exact digest. Only applied GET includes
+the exact entry attachment. The response distinguishes invalid entries,
+conflicts, missing entries and capacity limits after authorization.
+Authorization failure closes the private exchange without a positive
+effect result. The caller reconciles any unknown PUT outcome by exact
+artifact, version and digest under current authority.
 
 ### Private recovery control ingress {#recovery-private-ingress}
 

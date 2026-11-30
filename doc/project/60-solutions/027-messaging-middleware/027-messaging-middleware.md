@@ -393,6 +393,13 @@ message delivery. Replies or forwards to a locally known recorded parent must
 carry `recording.required = true`; otherwise inbound admission refuses before
 Maildir write with `recording-lineage-required`.
 
+The [versioned S008 Vault provider](../008-agora/008-agora.md#vault-entry-v2)
+checks exact retries, immutable content and tombstones transactionally.
+The planned P104-006 integration supplies prepared entries at the daemon
+custody boundary. Messaging will preserve the prepared artifact ID, version
+and exact bytes in the existing outbox job. The receiver obtains the
+encrypted versions through its own admitted Vault access.
+
 ## Mailbox Resolution
 
 Inbound messaging always calls `local-recipient-mailbox.resolve`; it never
