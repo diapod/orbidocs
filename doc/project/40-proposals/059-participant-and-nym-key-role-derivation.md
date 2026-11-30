@@ -507,6 +507,9 @@ A `Retired` nym or routing entry with a retained seed admits only authorized
 local recovery. Annotate a known revocation first, then a conflict, then
 retirement. A successor vault must retain the retirement. When retiring an
 anchored active entry, issue the terminal revocation before publication.
+The first production operation that retires an entry must use the same
+vault transition checks as import and reuse Node's `apply_retirements`
+step before publishing the new version.
 Destroying the seed and accounting for older snapshots and storage targets
 is a separate P104-018 retirement operation.
 

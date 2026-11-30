@@ -1999,18 +1999,18 @@ one record authorizes the whole key-agreement set:
    that subject and purpose and check them against durable state. For the
    three P059 roles, reacquire the binding through controlled direct exchange
    in the original subject's scope. Publicly discoverable node bindings may
-   use an advertisement reference or P025 under the family profile. After loss
-   of that state require the family's
-   evidence for a current binding. A matching signature and unexpired
-   interval alone cannot establish currency. Refuse a write lacking an
-   admissible binding (`ka-binding-unavailable`); surface a detected
-   conflict or rollback under its §7.6 reason. A P059 handle restored
-   without durable status is
-   `recovery-only` under the [§4 local recovery rule](#4-algorithm-agility-contract).
-   A retained key can open local data after revocation. Activation, live
-   receipt and new writes require admissible current status. An old signed
-   binding can establish the expected historical key, but cannot reactivate
-   the handle. Restore never mints a replacement binding with a new interval.
+   use an advertisement reference or P025 under the family profile. After
+   loss of durable state, require the family's evidence for a current
+   binding. A matching signature and unexpired interval alone cannot
+   establish currency. Refuse a write lacking an admissible binding
+   (`ka-binding-unavailable`). Surface a detected conflict or rollback
+   under its §7.6 reason. Under the
+   [§4 local recovery rule](#4-algorithm-agility-contract), a P059 handle
+   restored without durable status is `recovery-only`. A retained key can
+   open local data after revocation. An old signed binding can establish
+   the expected historical key. Activation, live receipt and new writes
+   require admissible current status. Restore never mints a replacement
+   binding with a new interval.
    Apply `require-cat5` when selecting a recipient for a new write. An
    existing X-Wing envelope remains recoverable locally.
 7. **One contract.** P104-004 defines it; session v2 (P104-007 and P104-026), the AD
@@ -2720,17 +2720,24 @@ rejected all 14 low-order inputs before the combiner. Lean 4.19 checked the
 already-effective history abstraction. The paired live-family traces belong
 to P104-004.
 
-On Apple M4 Max (macOS 27.2.1), the 12 development cases measured a
-participant with retained phrase and nyms in vaults of 1, 10 and 100 entries.
-Each role and vault size was exercised with 1, 10 and 100 journal records.
-Each cell contains one first receive after restart and three warm receives
-through the test-authorized signer. Cold calls ranged from 70.3–1389.0 ms.
-Warm medians ranged from 65.5–178.3 ms with one record to
-1273.9–1383.6 ms with 100. A separate debugger run observed one successful
-journal commit, three SQLite VFS sync calls and four Darwin `fsync` calls
-on the receive thread in each of the 48 calls. The archive contains all
-samples and the per-cell counts. P104-028 owns the production budget and
-the evidence required to enable a live caller.
+On Apple M4 Max (macOS 27.2.1), the daemon libtest used Cargo's `test`
+profile, which inherits `dev`. At the pinned Node revision, workspace
+crates used `opt-level = 1`. Non-workspace dependencies used
+`opt-level = 0`, with `sha2` at `opt-level = 3`. These timings describe
+the development build. P104-028 requires an optimized run to set the
+production latency budget.
+
+The 12 cases covered a participant with a retained phrase and a nym in
+vaults of 1, 10 and 100 entries, each with 1, 10 or 100 journal records.
+The larger journals used synthetic future-dated revocations. Each cell
+contains one first receive after restart and three warm receives through
+the test-authorized signer. Cold calls took 70.3–1389.0 ms. Warm medians
+were 65.5–178.3 ms with one record and 1273.9–1383.6 ms with 100 records.
+
+A separate debugger run observed one successful journal commit, three
+SQLite VFS sync calls and four Darwin `fsync` calls on the receive thread
+in each of the 48 calls. These operation counts are the historical I/O
+baseline. The archive contains the samples and per-cell counts.
 
 ## Implementation Tracker
 
@@ -2750,7 +2757,7 @@ Closing an implementation row requires its stated evidence.
 | P104-004 | Signer KEM operations and key-agreement binding | in-progress (2026-11-29, private P059 custody qualified) | P104-003; P104-016; P104-020 | **2026-11-30 review.** The first live family owns operator ingress, closed decoder dispatch and scoped delivery of issued revocations. Online authorization and custody depend on P104-028. Node `fab950e03fc3` qualifies the private role-agreement port, historical file authorization, retained history and restore activation in the [P104-008 campaign](#xwing-role-recovery-qualification). Node `41c0d70ff` checks both closed record schemas, subject-scoped composite signatures and effective-time inputs. An independent Python/OpenSSL fixture covers both records and five invalid bindings. Rust 1.88 passed 29 identity tests with one unrelated skip. Lean 4.19 checks the restored-handle safety properties. The first live family (P104-005 or P104-006) owns activation after total history loss, its `select_write_binding` trace and its R7 evidence policy. Review this candidate with that family: keep all three role histories in the private P059 vault, make issuance, renewal and revocation effective after a storage target acknowledges the version, and challenge the independently pinned target for its latest version and predecessor. The target sees ciphertext and version metadata. Unavailable or conflicting attestations leave the handle recovery-only (`status-unavailable` or `status-conflict`). This would recover history and cannot distinguish a stolen phrase. Node publication remains with this row. P059 uses a typed AGPL service port beside the existing Apache `HostSigner` on one engine. Separate caller labels, domains and unlock capabilities guard local recovery, live receipt and binding management. Revoking the participant signing key disables live operations. An explicit operator recovery unlock can still open retained files. P104-025 supplies the second backend for reviewing a generic, purpose-bound decapsulation primitive on `HostSigner`. Such an extraction needs a separate owner grant, package file list and audit. The signer selects the authorized handle by subject, purpose, suite and generation. Exercise purpose refusal before any primitive is called. P104-007/026 run the cross-family checks with concrete session handles. Exercise recovery-only, current and revoked handles. Check identical input through operator-local and live paths, explicit local unlock, fresh activation and refusal of recovery output at live sinks. Qualify the common signer interface with X-Wing, including correct-key parity and locked, revoked, wrong-purpose and wrong-suite refusals. P104-025 integrates and exercises the P-384 backend through that interface. Preserve legacy X25519 DH callers. Identity verifies the two §7.7 record profiles against the expected subject; the consuming family selects the binding at write time. Exercise conflict, revocation before binding, cache and durable state loss, restart and the corresponding Lean/Rust traces. Resolve node publication (OQ2). Exercise direct delivery of each P059 binding only to the intended subject scope and verify its absence from discovery and advertisement projections. P037 and identity owners |
 | P104-018 | Mailbox v2 security design | todo | — | Before v2 freeze, S023 accepts a design aligned with P104-004. Specify which sender proof binds recipient and content, its deniability, and when later recipient compromise stops exposing a message (§6.1, OQ13). Map the chosen design to the existing signer, `MatrixMailboxSealer`, backup/restore owner and INAC boundary. Define send, retry, late delivery and interrupted key retirement against backed-up or derivable secrets. Record the remaining exposure and whether the conditional Lean model applies. S023 and Node crypto owners |
 | P104-019 | Capacity budget for composite-signed artifacts | todo | P104-020; P105-014 (signed fixtures); P105-006 (root admission) | Reconcile the [byte calculation](#root-pack-byte-budget) with P105-014's measured pack lengths for root-only, dual-role and mixed rosters. Qualify the [P105 boundary fixtures](105-swarm-genesis-founding-ceremony.md#pack-size-acceptance) through strict assembly and verification, non-bundled daemon startup, public archive recovery and startup of the restored profile. Require identical bytes and raw pin through acceptance, a size-specific refusal one byte over the limit, and preservation of the prior pack, version floor and recovery head. Retain separate depth and duplicate-member refusals. Check Schema Gate and any P025/AD carrier used, including reference resolution. Record supported composition and field bounds in P105/P107 under D24. Genesis and daemon owners. |
-| P104-028 | Online P059 custody and per-message cost | todo | P104-008; P104-004 (private P059 custody tranche) | Before enabling the first live family, specify the versioned, zeroizing online role record, archive disposition and `apply_identity` behavior. Migrate at unlock from a retained phrase or by one-time explicit operator input. Remove the mnemonic file after migration and exercise `LiveReceive` and `SelectForWrite`. Measure cold/warm participant and nym receives for 1/10/100 journal records and 1/10/100 vault entries, counting commits and file syncs. Agree a per-message time and I/O budget using the [November 30 development baseline](#p104-008-historical-review), then demonstrate it through the family. Bind any cache to unlock expiry and journal version, including concurrent revocation and clock rollback. Enable the family-specific caller only after these checks. Node custody and first family owners |
+| P104-028 | Online P059 custody and per-message cost | todo | P104-008; P104-004 (private P059 custody tranche) | Before enabling the first live family, specify the versioned, zeroizing online role record, archive disposition and `apply_identity` behavior. Migrate at unlock from a retained phrase or by one-time explicit operator input. Remove the mnemonic file after migration and exercise `LiveReceive` and `SelectForWrite`. Repeat the cold/warm matrix for the participant with 1/10/100 journal records and the nym with the same record counts at each of 1/10/100 vault entries. Use an optimized build (`--release` or `--config 'profile.dev.package."*".opt-level=3'`) in a separate target directory, and record the build profile and overrides. Set the per-message latency budget from that optimized run. Count journal commits and file syncs in the same matrix. Use the [November 30 I/O counts](#p104-008-historical-review) as a baseline for commits and file syncs. Verify the latency and I/O budgets through the first live family. Bind any cache to unlock expiry and journal version, including concurrent revocation and clock rollback. Enable the family-specific caller only after these checks. Node custody and first family owners |
 | P104-005 | AD Matrix mailbox v2 | todo | P104-003; P104-004; P104-018; P104-028 | Where P104-018 selects time-dependent secret retirement, model the order of delivery and retirement before Rust implementation and compare the same traces. Wire P104-018 into both daemon-installed Matrix paths. Freeze authenticated header, KDF context and nonce handling with a cross-reader vector. Run the §3.2 local-recipient check after direct delivery and after chunk reassembly. Exercise two nodes through send → Matrix event/chunks → open → INAC → peer artifact readback. Cover sender/recipient mismatch, `sender-unauthenticated`, unknown suite, retired key, revocation during send, and retry after room repair. Cryptographic refusal causes zero INAC admissions or peer artifact writes. Measure complete encoded events and exercise the existing bounded chunk store, dated v1 read, pending delivery at cutover, retirement and operator recovery per §4. Expire v1 items where AD controls retention. S023, AD host and daemon signer integration owners |
 | P104-006 | Agora vault key wrap v2 | todo | P104-003; P104-004; P104-028 | Specify v2 for both the closed vault schema and the recording `vault/profile` pinned by `message-envelope.v1`. Wire the Messaging writer/retry worker, both Schema Gate boundaries, Agora PUT/GET and an authorized recipient reader. Freeze per-recipient KEM, §3.2 context, nonce and AEAD vectors for `x25519-mlkem768-hkdf-sha256+xchacha20-poly1305@v1`. Recover original bytes for two authorized recipients, refuse a substituted wrap, and check public metadata. Run the §3.2 local-recipient check through the authorized reader with the same opaque hint. Cover ambiguous PUT/restart, a v1 recoverable-wrap fixture during the read window and local recovery, and explicit non-recoverability of `dev-key-commitment`. Bound recipients by the encoded host-capability request and Agora's `body_limit_for`. S027/Messaging producer, S008 store and recipient custody owners |
 | P104-007 | Baseline peer session v2 (3DH X25519 and ML-KEM-768) | todo | P104-003; P104-004 | Start with a P014 schedule review covering static and ephemeral roles, ML-KEM direction, transcript, key confirmation and protection after later long-term key compromise. Qualify the reviewed baseline under P014. For any required static descriptor, publish an independent Rust/Python fixture and add the reviewed suite to P108 v1.x. Vector its derivation, public bytes and CID through generation and backup restore. Use a matching-CID equal-layout cross-family control when layouts coincide. Refuse envelope-key substitution, a reused static component at import, and a binding for another purpose. Freeze the signed hello/ack, selected profile and static suite, binding selection, ML-KEM direction and key confirmation after review of the 3DH/ML-KEM schedule. Update `protocol`, Schema Gate, `network` and the signer adapter together. Publish independently checked vectors for both peers covering the three ordered DH terms, ML-KEM contribution, signed transcript and confirmation, session ID and tx/rx keys. Exercise signed offers, observed direct-carrier groups and modified transcripts through the normal peer entries. Round-trip an encrypted session frame in both directions, cover a probe-only path and preserve v1 within its dated window. P104-013 owns the first composite-signed peer-message after identity cut-over. `network/tests/network_boundary.rs` and ordinary daemon/peer-runtime paths are acceptance entry points. P014, protocol, crypto and peer-runtime owners |
