@@ -302,6 +302,31 @@ own authority check applies at the effect transaction. The exact
 response or verified readback identifies the accepted version and its
 ciphertext digest.
 
+### Current recording recipient bindings {#current-recording-recipient-bindings}
+
+Preparing a recording and changing its wraps both use independently
+authorized recipient scopes. Each expected participant or nym signing
+descriptor comes from the daemon's private decision. The signed
+agreement record must name that subject and the `agora-vault` purpose,
+and its X-Wing descriptor must match its own key ID. The same
+verification boundary authenticates revocations. Facts in different
+subject, purpose or suite streams cannot fill a history gap or revoke a
+key in the selected stream.
+
+A new write requires a durable family basis. The basis records the
+effective clock and, once known, the generation and exact signed-body
+digest. The daemon owns the clock fence, including evaluations that
+refuse a write, and serializes the persisted basis against concurrent
+policy or history changes before disclosure. Prepublication does not
+advance the selected generation before its time. A remembered
+effective generation prevents use of an older binding after clock
+rollback; expiry, revocation or conflicting content closes that path.
+Only the X-Wing profile is admitted for V2. A category-5 minimum
+refuses the write before encapsulation. An unavailable owner key
+blocks recording, while a grantee with an unavailable binding receives
+no wrap. Recovery and historical readback keep their separate custody
+and authorization.
+
 ### Private recording grants {#private-vault-grants}
 
 A grantee admitted to an independent private line with exactly the
