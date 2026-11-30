@@ -10,7 +10,7 @@
 
 Wyobraź sobie sieć BBS-ów w duchu FidoNetu, w której każda społeczność suwerennie ustala własne zasady,
 a ty masz własny węzeł, na którym czytasz wspólne tablice ogłoszeń, wymieniasz prywatne wiadomości,
-opinie oraz pogłoski i tworzysz coś razem z innymi.
+opinie oraz pogłoski i tworzysz coś wspólnie z innymi.
 
 ## Suwerenność inteligencji i wiedzy
 
