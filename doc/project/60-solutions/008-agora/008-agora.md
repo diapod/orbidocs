@@ -227,7 +227,7 @@ the provider response signer have separate custody.
 
 Each connection accepts one request. The 41-byte header consists
 of a one-octet operation (1 for authority, 2 for cut, 3 for head,
-4 for CAS), the 32 raw octets of the opaque line, the unsigned
+4 for CAS, 5 for history read), the 32 raw octets of the opaque line, the unsigned
 32-bit control length and the unsigned 32-bit snapshot length.
 Both lengths use big-endian order. Follow with the exact signed
 control bytes and, for CAS, the exact nonempty snapshot bytes.
@@ -238,9 +238,12 @@ policy can further narrow the snapshot ceiling. The host bounds
 concurrent connections and sets an absolute network deadline for
 each exchange, covering handshake and incremental reads.
 
-The server returns a four-octet big-endian length and the exact
-signed result within the 16 KiB control limit. The connection
-closes after one response. A refused, truncated or lost exchange
+The response to a history read starts with two four-octet big-endian
+lengths for the signed control and the snapshot. A zero snapshot
+length means that no octets follow the control. Apply the 16 KiB
+control ceiling and the configured payload ceiling before allocation.
+The response to the other operations retains its four-octet control
+length and signed result. The connection closes after one response. A refused, truncated or lost exchange
 gives the caller no positive proof. Once the request starts
 transmission, reconcile an unknown result using the original signed
 operation and the current provider's attested view. Timeouts do
@@ -379,6 +382,8 @@ described above.
 | [Receipt](../../../schemas/agora-recovery-line-receipt.v1.schema.json) | Independently pinned provider | Line and immutable acceptance fact. Acknowledges the committed effect for this operation id. |
 | [Head query](../../../schemas/agora-recovery-line-head-query.v1.schema.json) | Admitted line reader | Provider, line, current authority generation and a fresh 32-byte client nonce. |
 | [Head attestation](../../../schemas/agora-recovery-line-head-attestation.v1.schema.json) | Independently pinned provider | Query scope and nonce, current authority generation, observed provider time and the current acceptance fact. The fact is null for an admitted empty line. |
+| [History query](../../../schemas/agora-recovery-line-history-query.v1.schema.json) | Admitted ceremonial line owner | Provider, line, current authority generation and exact head, fresh nonce, exclusive deadline and exact page or snapshot selector. |
+| [History readback](../../../schemas/agora-recovery-line-history-readback.v1.schema.json) | Independently pinned provider | SHA-256 of the exact signed query, provider observation time, immutable acceptances and payload availability. A fetch can carry the exact committed ciphertext separately. |
 
 For the single-proof families, the exact `schema`
 literal is the contextual signing domain. The preimage is JCS of the
@@ -390,6 +395,39 @@ from independently admitted policy or verified authority with the
 matching role. Control records have a 16 KiB ceiling. Integer fields
 stay in the exact nonnegative JSON integer range, up to
 `9007199254740991`. Times are UTC Unix seconds.
+
+### Read the recovery catalog and snapshots {#read-recovery-history}
+
+B obtains a fresh authority observation and head proof, then uses
+the ceremonial line key to sign each history read. The provider
+checks its admitted line owner, authority generation, current head
+version and digest, and a deadline up to 300 seconds ahead on the
+same storage transaction that selects the result. A cut or a new
+head requires fresh evidence. Old delegates cannot browse or fetch
+history. Requests carry separate nonces and replies bind the SHA-256
+of the complete signed control. The local recovery ceremony also
+bounds elapsed time when awaiting a response.
+
+Catalog pages contain up to 16 contiguous acceptance facts in
+descending order. A null `start` selects the current head. The next
+page starts at the exact predecessor of the lowest returned version,
+including its digest. Older payloads and append-only acceptance records
+have separate retention rules. The availability flag reflects
+payload retention at the observation point. A pruned version retains
+its acceptance and can be located in the same history. Availability
+may change before a separate fetch.
+
+A fetch names an exact version and ciphertext digest within the
+same anchored history. The provider checks the retained bytes'
+size and digest and signs the original acceptance and availability.
+The client validates the independent provider pin, query digest,
+selector, digest and byte count before releasing any bytes. This
+process authenticates what the provider retained. Vault recovery
+must authenticate the plaintext separately. Adopting an older
+snapshot as a content base leaves the authoritative head and current
+generation as the inputs to the repair CAS.
+
+### Write the recovery line
 
 Submit the CAS control with separate snapshot octets. Validate the
 admitted byte limit before reading a full snapshot and verify the
