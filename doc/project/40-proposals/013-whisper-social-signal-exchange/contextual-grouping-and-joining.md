@@ -312,12 +312,18 @@ retain their existing scope. P013-ADC-005-01 owns the tail diagnosis.
 
 Gate A qualified on 2026-11-29. Its Node record is
 `node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`.
-Development runs for Gate B exercised manual and proposal-based joining
-on SQLite and stock Synapse. They observed distinct certified sources,
-a single threshold and association proposal, and exact replay after
-restart. SQLite exercised a relation arriving before its target and
-accepted the exact retry after admitting that target. The private path
-also exercised relayed PEX v1 on SQLite, direct PEX v2 on both backends
-and refusal after observing consent withdrawal. The independent Synapse
-observer verified full PDU and the exact public author documents. Gate B
-qualification and its v5 consumer regression remain open.
+Gate B development and offline replay passed on SQLite and stock Synapse.
+Manual joining recorded distinct certified sources, one threshold and one
+association proposal. Repeating a source preserved the count at two.
+SQLite accepted the exact relation after receiving its target and replayed
+the original admission after target retirement. The private path passed
+relayed PEX v1 and direct PEX v2, explicit approval, observed withdrawal
+and both permission controls. The independent Synapse observer matched
+the full PDU to the exact author documents and local time observations.
+
+The dependent v5 release regression completed all four backend/custody
+cells with independent receiving relay restart and native offline
+verification. The held SQLite cell also recovered the exact issuer
+decision after a failed AD attempt and A/D restart. Its replay verified
+the selected registration and custody observations. Formal Gate B
+qualification and retained replay remain open.
