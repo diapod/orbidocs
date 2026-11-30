@@ -2940,6 +2940,24 @@ write window yield an unknown outcome. A public record admitted under another
 intent remains a separate observation. Unknown and previously rejected
 bindings of the same access class have the same negative readback.
 
+The native SQLite readback may return `closed-absent` only with
+`time/policy = witnessed-admission-receipt-v1`, a positive coverage
+revision, its coverage start and the already closed time boundary. The start
+must be no later than the submission's signed opening time. The closed
+boundary is at or after D and no later than the signed observation time.
+The revision identifies this local coverage snapshot; a committed result's
+revision identifies its binding row.
+
+The owner seals its bounded binding journal and coverage clock against a
+separate durable file. It prepares the next fence before committing SQLite.
+A restart reconciles a pending fence with the exact database head. Lost
+coverage, restored older SQL or mismatched journal contents leave the result
+unresolved. Completing a negative read advances the durable time floor in
+the same writer lane as admissions. Clock rollback cannot reopen that
+window. An existing binding remains a known possible commit even if its
+receipt or payload is unavailable. Migration begins coverage at activation
+and preserves older positive readback while that evidence is retained.
+
 Matrix A1b and the v6 SQLite deferred path may retain private attempt facts
 only for the holder, with explicit admission budgets and retention. Bindings
 and one-time challenges expire, and an unavailable or incomplete read never

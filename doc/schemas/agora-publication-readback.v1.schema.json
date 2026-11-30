@@ -104,6 +104,39 @@
                   "const": "unresolved"
                 }
               }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "time/policy",
+                "coverage/revision",
+                "coverage/started-at",
+                "coverage/closed-through"
+              ],
+              "properties": {
+                "state": {
+                  "const": "closed-absent"
+                },
+                "time/policy": {
+                  "const": "witnessed-admission-receipt-v1"
+                },
+                "coverage/revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "coverage/started-at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "maxLength": 40
+                },
+                "coverage/closed-through": {
+                  "type": "string",
+                  "format": "date-time",
+                  "maxLength": 40
+                }
+              }
             }
           ]
         }
