@@ -77,6 +77,12 @@ binding's release scope, not the scope of the other continuations below.
 | Consumer path | Delivery/admission composition | Authoritative plan and tracker |
 |---|---|---|
 | Node-owned Agora publishers | Sign first; AD `agora-default`; ordinary Agora admission | [P035-001–003](../../40-proposals/035-agora-topic-addressed-record-relay.md#delivery-integration-tracker), consumed by P026/P067 and Seed publishers |
+
+For [Agora producer publication](../../40-proposals/035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback),
+AD owns the exact transport effect and its bounded retry after handoff.
+One AD delivery can represent a Matrix room send used by several relay
+outcomes. Agora supplies the independently authenticated admission decision
+per destination. The transport result leaves that decision to the relay.
 | Nym issuance and renewal | Private AD/INAC with separate issuer/applicant acceptors | [P015-001–003](../../40-proposals/015-nym-certificates-and-renewal-baseline.md#delivery-integration-tracker) |
 | Memarium federation replication | P081 bounded replication, AD/INAC, Memarium policy/write port | [P036-001–003](../../40-proposals/036-memarium.md#replication-tracker) |
 | Schema/contract transfer | INAC or P088 acquisition -> AD exact descriptor acceptor | [P028-001–003](../../40-proposals/028-service-schema-catalog.md#descriptor-integration-tracker), [P024-008](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#capability-schema-acquisition) |
