@@ -212,6 +212,40 @@ obtaining even an original receipt by replaying a committed request.
 The enclosing transport must enforce confidentiality and its own
 streaming limits before dispatching to this ingress.
 
+### Private recovery transport {#recovery-private-transport}
+
+The private recovery socket runs TLS 1.3 with the Orbiplex
+`X25519MLKEM768` group and ALPN `orbiplex-agora-recovery/1`. Use a
+dedicated listener. At enrollment the caller independently adopts
+the address, server name, trust anchor, SHA-256 leaf fingerprint and
+provider response KeyId. Verify the TLS route, certificate chain,
+name and fingerprint before transmitting private data. The
+provider verifies the admitted application proofs inside the private
+ingress. The caller checks the response against the independent
+provider KeyId and original request. The TLS credential and
+the provider response signer have separate custody.
+
+Each connection accepts one request. The 41-byte header consists
+of a one-octet operation (1 for authority, 2 for cut, 3 for head,
+4 for CAS), the 32 raw octets of the opaque line, the unsigned
+32-bit control length and the unsigned 32-bit snapshot length.
+Both lengths use big-endian order. Follow with the exact signed
+control bytes and, for CAS, the exact nonempty snapshot bytes.
+All other operations require a zero snapshot length. The receiver
+checks the header, the 16 KiB control limit and the configured
+snapshot ceiling before allocating the bodies. The admitted line
+policy can further narrow the snapshot ceiling. The host bounds
+concurrent connections and sets an absolute network deadline for
+each exchange, covering handshake and incremental reads.
+
+The server returns a four-octet big-endian length and the exact
+signed result within the 16 KiB control limit. The connection
+closes after one response. A refused, truncated or lost exchange
+gives the caller no positive proof. Once the request starts
+transmission, reconcile an unknown result using the original signed
+operation and the current provider's attested view. Timeouts do
+not undo an effect that crossed the durable commit boundary.
+
 ### Provider response key custody {#recovery-provider-response-custody}
 
 Provision a dedicated provider response key from independent OS
