@@ -125,9 +125,13 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`agora-vault-operation.v1.schema.json`](schemas-gen/schemas/agora-vault-operation.v1.md) | `7` | `6` | `no` | `yes` | `0` | `0` |
 | [`agora-vault-passport-request.v1.schema.json`](schemas-gen/schemas/agora-vault-passport-request.v1.md) | `9` | `8` | `no` | `yes` | `0` | `0` |
 | [`agora-vault-passport.v1.schema.json`](schemas-gen/schemas/agora-vault-passport.v1.md) | `13` | `12` | `no` | `yes` | `0` | `0` |
+| [`agora-vault-prepare-recording-result.local.v1.schema.json`](schemas-gen/schemas/agora-vault-prepare-recording-result.local.v1.md) | `0` | `0` | `no` | `yes` | `0` | `0` |
+| [`agora-vault-prepare-recording.local.v1.schema.json`](schemas-gen/schemas/agora-vault-prepare-recording.local.v1.md) | `4` | `1` | `no` | `yes` | `0` | `0` |
 | [`agora-vault-ref.v1.schema.json`](schemas-gen/schemas/agora-vault-ref.v1.md) | `9` | `1` | `no` | `yes` | `1` | `0` |
 | [`agora-vault-retention-request.v1.schema.json`](schemas-gen/schemas/agora-vault-retention-request.v1.md) | `8` | `6` | `no` | `yes` | `0` | `0` |
 | [`agora-vault-retention-result.v1.schema.json`](schemas-gen/schemas/agora-vault-retention-result.v1.md) | `8` | `4` | `no` | `yes` | `0` | `0` |
+| [`agora-vault-submit-recording-result.local.v1.schema.json`](schemas-gen/schemas/agora-vault-submit-recording-result.local.v1.md) | `0` | `0` | `no` | `yes` | `0` | `0` |
+| [`agora-vault-submit-recording.local.v1.schema.json`](schemas-gen/schemas/agora-vault-submit-recording.local.v1.md) | `3` | `0` | `no` | `yes` | `0` | `0` |
 | [`alliance-policy.v1.schema.json`](schemas-gen/schemas/alliance-policy.v1.md) | `14` | `14` | `yes` | `yes` | `1` | `5` |
 | [`answer-room-metadata.v1.schema.json`](schemas-gen/schemas/answer-room-metadata.v1.md) | `16` | `1` | `no` | `yes` | `3` | `1` |
 | [`arca-strategy-entry.v1.schema.json`](schemas-gen/schemas/arca-strategy-entry.v1.md) | `10` | `0` | `yes` | `yes` | `1` | `1` |
@@ -1172,9 +1176,13 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`agora-vault-operation.v1.schema.json`](schemas-gen/schemas/agora-vault-operation.v1.md) |  |  |
 | [`agora-vault-passport-request.v1.schema.json`](schemas-gen/schemas/agora-vault-passport-request.v1.md) |  |  |
 | [`agora-vault-passport.v1.schema.json`](schemas-gen/schemas/agora-vault-passport.v1.md) |  |  |
+| [`agora-vault-prepare-recording-result.local.v1.schema.json`](schemas-gen/schemas/agora-vault-prepare-recording-result.local.v1.md) |  |  |
+| [`agora-vault-prepare-recording.local.v1.schema.json`](schemas-gen/schemas/agora-vault-prepare-recording.local.v1.md) |  |  |
 | [`agora-vault-ref.v1.schema.json`](schemas-gen/schemas/agora-vault-ref.v1.md) |  |  |
 | [`agora-vault-retention-request.v1.schema.json`](schemas-gen/schemas/agora-vault-retention-request.v1.md) |  |  |
 | [`agora-vault-retention-result.v1.schema.json`](schemas-gen/schemas/agora-vault-retention-result.v1.md) |  |  |
+| [`agora-vault-submit-recording-result.local.v1.schema.json`](schemas-gen/schemas/agora-vault-submit-recording-result.local.v1.md) |  |  |
+| [`agora-vault-submit-recording.local.v1.schema.json`](schemas-gen/schemas/agora-vault-submit-recording.local.v1.md) |  |  |
 | [`alliance-policy.v1.schema.json`](schemas-gen/schemas/alliance-policy.v1.md) | [`requirements-006-node-networking-mvp.md`](project/50-requirements/requirements-006-node-networking-mvp.md), [`requirements-010-middleware-executor.md`](project/50-requirements/requirements-010-middleware-executor.md), [`requirements-011-dator-arca-contracts.md`](project/50-requirements/requirements-011-dator-arca-contracts.md), [`requirements-014-resource-opinions.md`](project/50-requirements/requirements-014-resource-opinions.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md), [`story-005-whisper-rumor-intake.md`](project/30-stories/story-005-whisper-rumor-intake.md), [`story-006-buyer-node-components.md`](project/30-stories/story-006-buyer-node-components.md), [`story-006-voluntary-swarm-exchange.md`](project/30-stories/story-006-voluntary-swarm-exchange.md), [`story-007-settlement-capable-node.md`](project/30-stories/story-007-settlement-capable-node.md), [`story-008-cool-site-comment.md`](project/30-stories/story-008-cool-site-comment.md), [`story-009-bielik-blog-arca.md`](project/30-stories/story-009-bielik-blog-arca.md) |
 | [`answer-room-metadata.v1.schema.json`](schemas-gen/schemas/answer-room-metadata.v1.md) |  |  |
 | [`arca-strategy-entry.v1.schema.json`](schemas-gen/schemas/arca-strategy-entry.v1.md) |  |  |
@@ -2308,7 +2316,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`doc/project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md`](project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md) | [`middleware-channel-accepted.v2.schema.json`](schemas-gen/schemas/middleware-channel-accepted.v2.md), [`middleware-channel-frame.v2.schema.json`](schemas-gen/schemas/middleware-channel-frame.v2.md), [`middleware-channel-hello.v2.schema.json`](schemas-gen/schemas/middleware-channel-hello.v2.md), [`middleware-channel-host-capability-call.v2.schema.json`](schemas-gen/schemas/middleware-channel-host-capability-call.v2.md) |
 | [`doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md`](project/40-proposals/091-file-backed-configuration-and-explainable-composition.md) | [`capability-guidance.v1.schema.json`](schemas-gen/schemas/capability-guidance.v1.md) |
 
-- Canonical schemas: `1042`
-- Generated schema docs: `1043`
+- Canonical schemas: `1046`
+- Generated schema docs: `1047`
 - Positive examples: `881`
 - Negative examples: `876`

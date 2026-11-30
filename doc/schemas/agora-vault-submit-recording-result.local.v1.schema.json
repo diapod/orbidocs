@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-vault-submit-recording-result:local:v1",
+  "title": "AgoraVaultSubmitRecordingResult",
+  "description": "Observe an exact encrypted version from the pinned provider or report a withheld operation.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "status",
+        "entry"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-submit-recording-result.local.v1"
+        },
+        "status": {
+          "const": "stored"
+        },
+        "entry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "artifact/id",
+            "version",
+            "entry/sha256"
+          ],
+          "properties": {
+            "artifact/id": {
+              "type": "string",
+              "pattern": "^agora-artifact:v2:u[A-Za-z0-9_-]{43}$",
+              "minLength": 62,
+              "maxLength": 62
+            },
+            "version": {
+              "const": 1
+            },
+            "entry/sha256": {
+              "type": "string",
+              "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+              "minLength": 50,
+              "maxLength": 50
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-submit-recording-result.local.v1"
+        },
+        "status": {
+          "const": "withheld"
+        },
+        "reason": {
+          "enum": [
+            "owner-key",
+            "policy-changed",
+            "provider-unavailable",
+            "conflict",
+            "capacity"
+          ]
+        }
+      }
+    }
+  ]
+}

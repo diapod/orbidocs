@@ -395,10 +395,58 @@ Maildir write with `recording-lineage-required`.
 
 The [versioned S008 Vault provider](../008-agora/008-agora.md#vault-entry-v2)
 checks exact retries, immutable content and tombstones transactionally.
-The planned P104-006 integration supplies prepared entries at the daemon
-custody boundary. Messaging will preserve the prepared artifact ID, version
-and exact bytes in the existing outbox job. The receiver obtains the
-encrypted versions through its own admitted Vault access.
+The signed `recording.vault/profile` selects the V1 or V2 recording
+contract. In V2 the signed envelope's `recording.artifact/id` is its
+Messaging correlation identifier. The daemon supplies the separate
+provider artifact ID derived in the owner's private addressing scope.
+
+### V2 recording retry {#vault-recording-retry}
+
+Messaging creates a job in the same transaction as the first inbound
+projection or durable outbound admission confirmation. It calls
+`agora.vault.prepare-recording` with the admitted envelope, direction and
+locally expected participant. The custody owner verifies caller and scope,
+selects current recipient bindings, and returns the exact encrypted entry,
+its version and digest, a protected decision reference and generation, and
+ordered recipient outcomes. The first outcome is the owner. Missing the
+owner binding yields `vault.blocked-owner-key`. Additional unavailable
+bindings are reported separately and the encrypted entry may still be
+prepared for the owner. The host keeps recipient identities and key
+material in its private custody. The preparation response binds a digest
+of the entire canonical signed envelope.
+
+Messaging saves the encrypted bytes and exact decision in SQLite before
+calling `agora.vault.submit-recording`. Before crossing that boundary it
+durably records that the effect is possible. The initial operation asks
+for first disclosure. The host verifies the bound authorization, including
+the current decision, before any first provider PUT. After possible
+disclosure the operation starts with a read for the exact provider
+artifact version. The host may repeat the exact PUT following an
+inconclusive read only with current authorization. An authenticated
+readback of a matching committed version can acknowledge a prior effect.
+A later refusal, changed policy, mismatched digest or lost reply leaves
+`vault.outcome-unknown`. The worker does not reseal or allocate a second
+artifact for that job. Success needs the exact provider artifact, version
+and digest and releases the local retry bytes.
+
+| Effect | Owner and recovery contract |
+| --- | --- |
+| Local preparation | Messaging SQLite owns the `transactional-withheld` retry record keyed to the accepted envelope and selected recording. Its commit precedes the submit. Historical or unattributed jobs cannot prepare or submit after restore. |
+| Provider PUT | S008 owns the `irreversible-external` effect at its exact version commit. The provider receipt and Messaging row carry its exact identity. Loss of the response requires exact reconciliation with the host. A later refusal cannot settle the earlier possible effect. |
+
+For a current profile, up to 64 active V2 jobs and 32 MiB of staged
+preparation data are retained. The retry deadline is 30 days from the
+first job. Expiry stops retry and releases the local ciphertext copy.
+It preserves the exact identity and unknown-effect diagnostic for any
+possible PUT. An oversized payload is visible as a terminal recording
+failure. These conditions do not undo message delivery. The host-local
+V2 caps are 176 KiB for the raw entry and 248 KiB for the JSON control
+body within the default 256 KiB middleware channel. Negotiated framing
+and the private provider limit still apply.
+
+The producer and local retry contract are implemented. The daemon
+capability handlers, private grant index distribution, and integrated
+provider qualification remain P104-006 work.
 
 ## Mailbox Resolution
 
