@@ -193,6 +193,70 @@ The provider contract distinguishes admission, cryptographic proof
 verification, current authorization and the resulting storage effect.
 
 
+### Private recovery line records {#private-recovery-line-records}
+
+The records below carry control and evidence for an admitted provider
+line. Both sides apply Schema Gate at ingress and egress. The provider
+takes the actual writer or reader authority from the private scope
+described above.
+
+| Record | Expected signing key | Bindings |
+| --- | --- | --- |
+| [CAS](../../../schemas/agora-recovery-line-cas.v1.schema.json) | Current line writer or ceremonial owner for a granted repair | Provider key id, opaque line id, authority generation, operation id, exact predecessor, ciphertext digest, byte count and capacity lane. |
+| [Receipt](../../../schemas/agora-recovery-line-receipt.v1.schema.json) | Independently pinned provider | Line and immutable acceptance fact. Acknowledges the committed effect for this operation id. |
+| [Head query](../../../schemas/agora-recovery-line-head-query.v1.schema.json) | Admitted line reader | Provider, line, current authority generation and a fresh 32-byte client nonce. |
+| [Head attestation](../../../schemas/agora-recovery-line-head-attestation.v1.schema.json) | Independently pinned provider | Query scope and nonce, current authority generation, observed provider time and the current acceptance fact. The fact is null for an admitted empty line. |
+
+For each family, its exact `schema` literal is the contextual signing
+domain. The preimage is JCS of the bounded closed JSON control record
+with the top-level `proof` removed. Both components use the P104 §7.2
+profile `mldsa87+ed448@v1`. The signature context uses the signer's
+canonical descriptor CID. The reader obtains the signer descriptor
+from independently admitted policy or verified authority with the
+matching role. Control records have a 16 KiB ceiling. Integer fields
+stay in the exact nonnegative JSON integer range, up to
+`9007199254740991`. Times are UTC Unix seconds.
+
+Submit the CAS control with separate snapshot octets. Validate the
+admitted byte limit before reading a full snapshot and verify the
+declared length and digest of its exact octets. The effect transaction
+reads the current line, authority and prior operation result in the
+same snapshot. The deduplication key is the provider-scoped
+`(line/id, operation/id)`. A retry under current authority over the
+same signed body and snapshot digest returns the original acceptance
+fact, even when a later version has become head. A different body under
+that id is a conflict. A new write compares the exact previous version
+and digest. The provider assigns the successor version and sets the
+time of acceptance. Write blob, acceptance and projection atomically
+before signing the receipt. A response lost after commit leaves the
+outcome unknown to the caller until verified readback. Reconciliation
+compares the entire acceptance with the prepared write, including the
+lane, authority generation and exact predecessor.
+
+Admission charges physical capacity for ordinary payload byte and
+version quotas, plus a separate owner repair allowance. Reserve at least
+one maximum-size snapshot and space for its fact and authority updates.
+A recorded cut grants the repair lane for the new generation. Ordinary
+writes consume their own allowance. A successful repair uses the reserved
+slot once. Retrying its original operation leaves the usage unchanged.
+Before another delegation, replenish the reserved capacity under the
+provider's retention policy. Protect the owner-approved base, the head
+and the last retained version of each generation, as well as versions
+inside the configured recovery window. Routine writes have no authority
+over those protection rules.
+
+A client binds the challenge to a current, independently admitted
+provider pin and line scope. Keep exactly one outstanding nonce per
+recovery operation and enforce a bounded deadline on the client's
+monotonic clock. Match the response to that nonce and generation before
+consuming the result. The provider time must be at least the accepted
+head's time. Read and check the exact fetched bytes against the accepted
+digest before trying to unwrap the snapshot. An owner-selected older
+base supplies contents. The confirmed current head is the predecessor
+for the repair CAS. The recovery ceremony and consuming family still
+decide whether a confirmed successor can receive live authority.
+
+
 ## Scope
 
 This document defines solution-level responsibilities of the Agora component.
