@@ -430,6 +430,43 @@ current observation naming both prepared device keys in their correct
 roles. Neither public ceremony report contains the participant ID or
 the phrase. The service never receives the phrase.
 
+#### Cutting the previous device {#provider-recovery-device-cut}
+
+Run `provider-device observe --data-dir PROFILE --participant ID
+--mnemonic-stdin` against the previously adopted provider pin. The
+stopped-profile owner receives a fresh generation and exact registered
+writer and Vault delegate, with their validity interval. The scope
+may have an expired registered pair. Cutting that pair is an owner
+operation and does not depend on the device's validity.
+
+Use `provider-device cut --data-dir PROFILE --participant ID --request
+FILE --mnemonic-stdin` with an owner-private
+`p059-provider-device-cut.local.v1` request. It names
+`provider/key/id`, the previous `authority/generation`,
+`device/writer/key/id`, `device/vault/key/id`, a new
+`operation/id` (32 bytes in multibase base64url), and
+`intent/not-after` in epoch seconds. The deadline must be within
+the owner-control window. Fresh observation must match the approved
+generation and both keys before signing the prepare phase. A
+[S008 cut challenge](../60-solutions/008-agora/008-agora.md#recovery-device-cut)
+binds the admitted line and Vault owners.
+
+The Node stages the exact signed application in its private,
+generation-scoped journal before sending. A lost or unverifiable
+reply leaves the result uncertain. Repeating the same approval
+replays the exact bytes, including after the challenge deadline.
+The provider can acknowledge a committed act after expiry. An
+uncommitted application remains subject to provider expiry.
+
+Replacing a pending approval requires a different operation ID and
+a fresh signed provider observation at or beyond the old deadline.
+The same earlier generation and both earlier keys must still be
+registered. A confirmed journal record remains historical. Use
+`observe` for proof of current authority before reviewing the
+recovery base. Vault capability enforcement uses the shared
+revocation state described by S008 and remains a distinct
+integration gate.
+
 #### Reviewing the recovery base after a cut {#provider-recovery-base-review}
 
 The stopped-profile owner runs
