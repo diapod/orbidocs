@@ -193,6 +193,35 @@ The provider contract distinguishes admission, cryptographic proof
 verification, current authorization and the resulting storage effect.
 
 
+### First owner lookup {#recovery-authority-lookup}
+
+An owner recovering without local state sends a private
+[authority query](../../../schemas/agora-recovery-authority-query.v1.schema.json).
+Both owner proofs bind the provider pin, opaque line, a fresh client
+nonce and an exclusive deadline. The owner domains are
+`agora-recovery-authority-query.v1/line-owner` and
+`agora-recovery-authority-query.v1/vault-owner`. Follow the same
+JCS projection as the cut control, with `proofs` omitted.
+
+The provider rechecks the exact admitted owner pair before disclosing
+anything. It samples time under the transaction, accepts a deadline up
+to five minutes ahead and signs an
+[authority observation](../../../schemas/agora-recovery-authority-observation.v1.schema.json)
+in that schema's domain. The result echoes the nonce and deadline and
+reports the authority generation and registered delegate pair as of the
+transaction. An expired pair remains visible to its owners. A null
+pair means neither delegation is installed. The observation authorizes
+only this disclosure. A subsequent cut compares its signed generation
+and both key references with current storage.
+
+Use a confidential transport with an independent provider pin. A
+client consumes the outstanding nonce and enforces its own monotonic
+time budget. Lookup requests can be retried until their signed deadline.
+The provider requires separate authorization and a fresh effect-time
+authority comparison for every operation that follows.
+
+### Private device cut {#recovery-device-cut}
+
 Read both signed phases of the [device-cut control](../../../schemas/agora-recovery-device-cut.v1.schema.json)
 against the admitted owners in the independent domains `agora-recovery-device-cut.v1/line-owner` and
 `agora-recovery-device-cut.v1/vault-owner`. Both proofs cover the same

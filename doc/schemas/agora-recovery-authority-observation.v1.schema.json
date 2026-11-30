@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "$id": "urn:orbiplex:schema:agora-recovery-authority-observation:v1",
+  "title": "Private recovery authority observation",
+  "description": "Provider-signed view of the authority and delegate pair admitted for this line.",
+  "properties": {
+    "schema": {
+      "const": "agora-recovery-authority-observation.v1"
+    },
+    "provider/key/id": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "minLength": 105,
+      "maxLength": 105,
+      "description": "Independently pinned provider audience."
+    },
+    "line/id": {
+      "type": "string",
+      "pattern": "^u[A-Za-z0-9_-]{43}$",
+      "minLength": 44,
+      "maxLength": 44,
+      "description": "Opaque provider-specific line id."
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "minLength": 43,
+      "maxLength": 43,
+      "description": "Fresh 32-byte nonce in canonical unpadded base64url."
+    },
+    "query/not-after": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Exclusive provider-clock deadline signed by both owners."
+    },
+    "authority/generation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Current authority generation at observation."
+    },
+    "observed/at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Provider time of the authority read transaction."
+    },
+    "delegates": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "device/writer/key/id": {
+              "type": "string",
+              "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+              "minLength": 105,
+              "maxLength": 105,
+              "description": "Exact admitted line writer delegation key to cut."
+            },
+            "device/vault/key/id": {
+              "type": "string",
+              "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+              "minLength": 105,
+              "maxLength": 105,
+              "description": "Exact admitted vault delegation key to cut."
+            },
+            "valid/from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Inclusive start of the registered delegate interval."
+            },
+            "valid/until": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "description": "Exclusive end of the registered delegate interval."
+            }
+          },
+          "required": [
+            "device/writer/key/id",
+            "device/vault/key/id",
+            "valid/from",
+            "valid/until"
+          ]
+        }
+      ],
+      "description": "Registered delegate pair including expired pairs. Null while the cut has no installed successor."
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "key/id",
+        "mldsa87",
+        "ed448"
+      ],
+      "properties": {
+        "suite": {
+          "const": "mldsa87+ed448@v1",
+          "description": "P104 composite signing suite."
+        },
+        "key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "minLength": 105,
+          "maxLength": 105,
+          "description": "Contextual identifier of the independently admitted signing key."
+        },
+        "mldsa87": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 6170,
+          "maxLength": 6170,
+          "description": "Unpadded base64url ML-DSA-87 signature."
+        },
+        "ed448": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 152,
+          "maxLength": 152,
+          "description": "Unpadded base64url Ed448 signature."
+        }
+      },
+      "description": "P104 section 7.2 signature over the canonical record with proof omitted."
+    }
+  },
+  "required": [
+    "schema",
+    "provider/key/id",
+    "line/id",
+    "nonce",
+    "query/not-after",
+    "authority/generation",
+    "observed/at",
+    "delegates",
+    "proof"
+  ]
+}
