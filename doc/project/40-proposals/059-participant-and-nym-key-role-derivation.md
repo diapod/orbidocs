@@ -284,6 +284,47 @@ Their recovery also requires the exported vault snapshot and the destination
 unlock or provisioning step. Rotating mailbox keys follow the retention and
 recovery policy in [P104 §6.1](104-post-quantum-cryptographic-migration.md#61-mailbox-v2-security-requirements).
 
+#### P104-004 agreement purposes and successor keys {#indexed-xwing-derivation}
+
+Take the IKM from the role. The participant uses its 64-byte BIP39
+root and a nym or routing subject uses the 32-byte seed of its sealed
+vault entry. HKDF-SHA-256 uses the existing P059 extraction salt
+`orbiplex-role-derivation-v1` and produces a 32-byte X-Wing packed
+seed. The purpose chooses the full label from this table.
+
+| Role | Role agreement label | Agora Vault label |
+| --- | --- | --- |
+| Participant | `orbiplex/v1/participant/kem/xwing-768` | `orbiplex/v1/participant/agora-vault/kem/xwing-768` |
+| Nym | `orbiplex/v1/nym/kem/xwing-768` | `orbiplex/v1/nym/agora-vault/kem/xwing-768` |
+| Routing subject | `orbiplex/v1/routing-subject/kem/xwing-768` | `orbiplex/v1/routing-subject/agora-vault/kem/xwing-768` |
+
+The key index ranges from 1 to 4294967295. At index 1, HKDF info is
+the ASCII label alone. This preserves all three P104-008 agreement
+keys. At higher indices the info is the ASCII label followed by one
+zero octet and the index as four big-endian octets. Renewal of the
+same key preserves its index. A successor has a higher index and
+requires the [provider recovery authority](#provider-recovery-authority)
+and its publication checks.
+Use authenticated private history to choose that index. Index
+exhaustion leaves the existing label unavailable for new successors.
+Binding generation remains a distinct fact. Family policy grants the
+right to use `agora-vault` to a specific subject. The owner's
+private grant can refer to the recipient's independently held key.
+
+The ceremonial X-Wing recipient for Vault recovery uses the
+participant BIP39 root and the ASCII label
+`orbiplex/v1/participant/vault-recovery/kem/xwing-768` as its entire
+info. There is no key index or provider frame. This permits
+recovery of portable Vault exports with the same phrase. Online
+export consumes the independently installed public descriptor.
+Provider-facing exports omit the recovery recipient CID.
+
+The [independent vectors](../../schemas/golden/p059-xwing-purpose-derivation.v1.json)
+cover both IKM sizes, initial and successor indices, the separation
+of roles and purposes, and the ceremonial recipient. The
+provider-bound owner derivations have
+[separate vectors](../../schemas/golden/p059-provider-recovery-derivation.v1.json).
+
 ### 3. Participant roles
 
 The minimum role model is:
@@ -569,18 +610,19 @@ descriptor against the authenticated entry. An older entry without an
 agreement anchor continues to supply its original keys. New issuance needs
 a separate authority for the current history.
 
-Each root and suite label yields one static key. Renew a binding at a higher
-generation with the same key and a self-referencing `supersedes`, under
+Each root, suite label and key index yields one static key. Renew a binding
+at a higher generation with the same key and a self-referencing
+`supersedes`, under
 P104 §7.7. Effective revocation permanently disables new writes to that key.
 Issuing a terminal revocation requires an authenticated binding for the
 same scope and key, even after complete loss of local history. A signed
 generation identifies the binding used by the issuer across renewals.
 Local owner recovery under R6 survives revocation and records it in the
-trace. A compromised participant needs a new phrase. A nym or routing
-subject needs a new entry. Revisit successor labels when custody separates
-the offline root from online role secrets or a consumer requires periodic
-key rotation. P104-018 must provide mailbox forward secrecy independently
-of the recoverable participant key.
+trace. Loss without evidence of exposure can use an indexed successor
+under P104-004. Compromise of the participant root or its binding-signing
+material calls for a new phrase. A nym or routing subject with an exposed
+entry seed needs a new entry. P104-018 must provide mailbox forward
+secrecy independently of the recoverable participant key.
 
 A `Retired` nym or routing entry with a retained seed admits only authorized
 local recovery. Annotate a known revocation first, then a conflict, then
