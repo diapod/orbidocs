@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-outcome.local:v1",
+  "title": "agora-publication-outcome.local.v1",
+  "description": "Author-side per-place transport and authenticated historical admission observations.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "agora-publication-outcome.local.v1"
+    },
+    "operation/id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "record/id": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+    },
+    "destinations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "destination/id": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+          },
+          "transport": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "not-handed-off",
+                      "unavailable"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "const": "handed-off"
+                  },
+                  "delivery/id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "delivery/status": {
+                    "enum": [
+                      "accepted",
+                      "running",
+                      "succeeded",
+                      "partial",
+                      "failed-retryable",
+                      "failed-permanent",
+                      "expired"
+                    ]
+                  },
+                  "attempt/reason": {
+                    "const": "relation-target-unresolved"
+                  }
+                },
+                "required": [
+                  "state",
+                  "delivery/id",
+                  "delivery/status"
+                ]
+              }
+            ]
+          },
+          "admission": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "const": "unknown"
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "const": "confirmed"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "scope": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "profile/digest": {
+                        "type": "string",
+                        "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+                      },
+                      "context/digest": {
+                        "type": "string",
+                        "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+                      },
+                      "epoch": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "profile/digest",
+                      "context/digest",
+                      "epoch"
+                    ]
+                  },
+                  "evidence/digest": {
+                    "type": "string",
+                    "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+                  }
+                },
+                "required": [
+                  "state",
+                  "revision",
+                  "scope",
+                  "evidence/digest"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "const": "closed-absent"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "closed-through": {
+                    "type": "string",
+                    "format": "date-time",
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "state",
+                  "revision",
+                  "closed-through"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "destination/id",
+          "transport",
+          "admission"
+        ]
+      }
+    },
+    "admission/any-confirmed": {
+      "type": "boolean"
+    },
+    "observe/destination": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observe/state": {
+      "enum": [
+        "not-requested",
+        "recorded",
+        "unresolved",
+        "unavailable"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "operation/id",
+    "record/id",
+    "destinations",
+    "admission/any-confirmed",
+    "observe/destination",
+    "observe/state"
+  ]
+}

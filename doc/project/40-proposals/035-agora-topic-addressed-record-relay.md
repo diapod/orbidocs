@@ -2845,6 +2845,17 @@ The response reports [local handoff facts](../../schemas/nym-authorship-publicat
 for each selected place. The relay observation protocol establishes
 admission independently.
 
+The local operator uses [nym-authorship-publication-readback.local.v1](../../schemas/nym-authorship-publication-readback.local.v1.schema.json)
+to read retained outcomes. Explicitly selecting one previously approved relay
+allows a challenged read. A request without a selected relay reads local
+facts. The author owner keeps the verified terminal statement and challenge
+for each place in a sealed journal with the author operation's retention and
+rollback protection. Existing terminal observations are replayed locally.
+[`agora-publication-outcome.local.v1`](../../schemas/agora-publication-outcome.local.v1.schema.json)
+keeps its transport status and authenticated admission separate per place.
+A failed observation can leave admission unknown. A transport ACK leaves
+admission unknown until the relay proves its commit.
+
 Publish to the approved set. Resolve endpoints under the pinned authority and
 check the current permission and route immediately before every effect,
 including retry and readback. Expansion needs fresh consent. Narrowing stops
