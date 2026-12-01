@@ -191,29 +191,7 @@
                     "type": "integer",
                     "minimum": 1
                   },
-                  "scope": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                      "profile/digest": {
-                        "type": "string",
-                        "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
-                      },
-                      "context/digest": {
-                        "type": "string",
-                        "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
-                      },
-                      "epoch": {
-                        "type": "integer",
-                        "minimum": 0
-                      }
-                    },
-                    "required": [
-                      "profile/digest",
-                      "context/digest",
-                      "epoch"
-                    ]
-                  },
+                  "scope": {"$ref": "#/$defs/publication-scope"},
                   "evidence/digest": {
                     "type": "string",
                     "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
@@ -247,6 +225,25 @@
                   "revision",
                   "evidence/digest"
                 ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["state", "revision", "evidence/digest"],
+                "properties": {
+                  "state": {"const": "confirmed-matrix-event"},
+                  "revision": {"type": "integer", "minimum": 1},
+                  "scope": {"$ref": "#/$defs/publication-scope"},
+                  "evidence/digest": {"type": "string", "pattern": "^sha256:[A-Za-z0-9_-]{43}$"}
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["state"],
+                "properties": {
+                  "state": {"const": "waiting-for-evidence"}
+                }
               },
               {
                 "type": "object",
@@ -343,5 +340,30 @@
     "admission/any-confirmed",
     "observe/destination",
     "observe/state"
-  ]
+  ],
+  "$defs": {
+    "publication-scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profile/digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "context/digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "profile/digest",
+        "context/digest",
+        "epoch"
+      ]
+    }
+  }
 }

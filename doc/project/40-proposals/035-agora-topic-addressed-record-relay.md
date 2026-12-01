@@ -3100,14 +3100,27 @@ prepared proof, POST response or room acknowledgement alone cannot confirm
 admission. Different intent keys for identical public bytes have separate
 authorization and observations.
 
-The SQLite challenge endpoint is
+The challenge endpoint is
 `POST /v2/agora/records/{id}/publication/challenge`. Its body is the signed
-submission, and its response is the challenge. The subsequent
+SQLite submission or the signed `submission` from the named Matrix carrier.
+It returns the same challenge shape for either backend. The subsequent
 `GET /v2/agora/records/{id}/publication` presents the challenge nonce and
 proof in the `X-Orbiplex-Agora-Publication-Nonce` and
 `X-Orbiplex-Agora-Publication-Proof` headers. The relay checks its current
 client and topic history access on both requests. Challenges are volatile.
 A restart requires a fresh challenge. Responses carry `Cache-Control: no-store`.
+
+For Matrix, the challenge's `submission/digest` is SHA-256 over
+`orbiplex.agora-matrix-readback-binding.v1`, a zero byte, and the JCS array
+`[destination/id, room-submission/digest]`. This ties the shared room intent
+to one relay's node key for this read. The relay checks its adopted room,
+sender and topic at both requests. The read can locate the exact signed
+attempt before the author knows the event ID. A verified retained PDU and
+local commit yield `committed-matrix-event` with the local source revision,
+PDU digest and scope when contextual. A live, independently verified inbox
+entry for that attempt yields `waiting-for-evidence`. Missing or pruned
+material yields `unresolved`. An unknown attempt makes no claim about
+another intent with the same author bytes.
 
 [`agora-publication-readback.v1`](../../schemas/agora-publication-readback.v1.schema.json)
 signs the JCS statement under the `orbiplex.agora-publication-readback.v1`
