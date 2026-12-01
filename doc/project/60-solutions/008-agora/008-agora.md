@@ -738,6 +738,17 @@ delegation requires successor adoption through the recovery ceremony.
 Recovering or republishing an earlier signed catalog preserves its
 facts for review and historical use.
 
+For a replacement device, the same stopped command accepts
+`p104-agora-recording-writer-replacement.local.v1` with `provider/key/id`,
+`vault/subject`, `thread/id`, the exact repaired `head`, `not-before`
+and `not-after`. The repaired floor must be eligible under
+[P059](../../40-proposals/059-participant-and-nym-key-role-derivation.md#provider-recovery-authority).
+The ceremony uses the phrase to issue one distinct recipient binding.
+It retains the existing proof bytes on an identical retry. The first
+publication resolves a fresh repaired-head comparison through the
+provider CAS. The daemon still requires the separate current-writer
+check against the accepted new catalog before preparation.
+
 Preparation resolves the exact owner key and its private index under
 the adopted revision floor and the confirmed catalog window. The
 thread roster follows its authenticated effective chain, including the

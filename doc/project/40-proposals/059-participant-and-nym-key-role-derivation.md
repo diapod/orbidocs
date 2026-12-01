@@ -785,11 +785,23 @@ A v4 catalog has no address keys and keeps the original digest profile.
 An approved loss repair preserves the keys of the selected confirmed
 base. An approved theft or unknown-incident repair rotates them before
 staging the repair ciphertext. An exact repair retry replays those
-staged bytes. Installation under the current cut retains the recovered
-addressing material in local excluded custody. Restaging the owner
-partition under the successor generation takes the matching recovered
-key. This operation leaves the live binding inactive until the
-independent successor adoption.
+staged bytes. The private v6 repair payload can include
+`recordings/replacement-floor`, the 32-byte digest of the corrected writer
+catalog, including its addressing commitments. The floor is eligible
+after confirmed loss or a recorded theft-with-protection decision.
+Later reviewed versions must establish the same catalog. Changed or
+unreadable later writer facts leave write authority withheld pending
+review of restrictions. Historical reads remain available.
+
+Installation verifies the exact current repair acceptance while the
+line is cut. It retains the eligible floor and addresses in local
+excluded custody. Issuance on the stopped replacement profile requires
+the phrase and a fresh observation of that exact repaired head under
+the succeeding device generation. One distinct derived recipient
+key extends the authenticated binding history at the next key index.
+The first delegated publication compares against the repaired head.
+Only current provider confirmation of the resulting catalog makes the
+staged key eligible for live recording.
 
 If the result is uncertain, the operator uses `resume`, which sends
 the staged ciphertext without opening the Vault or using the phrase.
