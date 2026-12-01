@@ -3008,6 +3008,21 @@ the operation tombstone for seven days. The result
 reports local handoff for each place. Confirmed admission requires the
 separate observation below.
 
+The operator can read the retained
+[`agora-publication-outcome.local.v1`](../../schemas/agora-publication-outcome.local.v1.schema.json)
+using [the opinion readback command](../../schemas/agora-opinion-publication-readback.local.v1.schema.json)
+on `POST /v1/agora/opinion-publication/readback`. An explicit observation
+selects one approved place with a possible handoff and uses the same named
+route authorization as publication. Verified local receipts project as
+`confirmed-local-receipt`, with revision and evidence digest. Contextual
+admissions retain their profile, context and epoch scope. A terminal opinion
+observation and the end of retries for that place commit together. The
+operator can withdraw selected places via
+[`POST /v1/agora/opinion-publication/withdraw`](../../schemas/agora-opinion-publication-withdraw.local.v1.schema.json).
+Withdrawal closes future posts and observations. It preserves any retained
+outcome, and a response still in flight cannot add a new observation after
+the withdrawal commits.
+
 Expose a minimal authenticated result bound to the exact commit, destination
 and bytes. Whisper's contextual portion supplies its scope and evidence digest.
 The relay keeps status, inventory and witness internals private. Validate the
