@@ -316,11 +316,14 @@ operation (publish, correct, retract) in the signed content. The profile,
 context and epoch define its scope. The local
 intent separately binds the publication destinations. A correction targets
 a publish or correction from the current source in the same scope. The host
-compares the reviewed head before signing. It can change text, native
-text/language, confidence, grade and valid related-to edges. It preserves
-polarity, disclosure scope and fields that determine context. A relation
-targets an admitted public statement. When its target is absent, apply the
-receiving policy's bounded dependency retry.
+compares the reviewed head before signing. The author and admitting relay
+enforce a closed edit list on the statement content. A correction can
+change text, native text/language, confidence, grade and valid related-to
+edges. The routing class and failure mode can each increase along the
+order below. The remaining fields, including polarity, disclosure scope
+and fields that determine context, keep their exact predecessor values.
+A relation targets an admitted public statement. When its target is absent,
+apply the receiving policy's bounded dependency retry.
 
 A retraction requires a valid source proof, scope, certificate and target ID
 shape. Its content carries the direct author class, scope, routing fields and
