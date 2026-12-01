@@ -2407,6 +2407,25 @@ that restored copies cannot recreate it. Application shutdown, an expired
 epoch, or an API-level deletion acknowledgement by itself supplies no
 such evidence.
 
+**Software custody.** The device stages a fresh X-Wing seed under an
+independent random per-epoch wrapping key. A separate device-local root
+protects the wrapping-key record. The capsule and wrapping record use
+separate contexts that bind the exact signed epoch and agreement.
+Publication requires both records and the durable fence. An exact
+publication retry can verify existing custody after restart. Missing
+keys or fence records withhold publication.
+
+The software receive operation holds the fence lease through local
+decapsulation and releases the temporary secrets when the callback
+returns. Once retirement is durable, the same owner removes the
+wrapping record and its pending file and synchronizes their directory.
+An authenticated retirement resumes cleanup without a time sample.
+A failure to remove a local record leaves retirement in force. The
+backend reports when it observed local absence. This observation
+covers the local directory and retained capsule in that test. Filesystem
+snapshots, system backups and media can retain recoverable wrapping
+records when they have access to the device wrapping root.
+
 **macOS development diagnostic (2026-12-01).** On macOS 27.2.1, two fresh
 synthetic trials removed the live CryptoKit representation and started
 a new process using only the archived copy. It reconstructed the same
