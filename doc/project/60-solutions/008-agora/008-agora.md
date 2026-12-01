@@ -306,6 +306,28 @@ own authority check applies at the effect transaction. The exact
 response or verified readback identifies the accepted version and its
 ciphertext digest.
 
+### Delegated recording deletion
+
+The active operator can submit
+[`agora-recording-delete.local.v1`](../../../schemas/agora-recording-delete.local.v1.schema.json)
+by POST to `/v1/operator/identity/p059/recording-delete` at the
+daemon's authenticated loopback endpoint. The daemon checks the
+current operator binding and the retained owner index for the
+requested provider, partition and artifact before opening its installed
+Vault delegation. It verifies the operator again at signing. The
+protected passport must include `delete`. The isolated P104 recording
+profile admits this operator path.
+
+The selector contains the exact version, head digest and live visibility
+revision. Use zero for the initial visibility revision. A successfully
+restored marker supplies its new revision. Agora checks all three values
+in the same transaction that checks current device authority and commits
+the tombstone. A different head or revision gives a conflict. An exact
+retry while the same marker and delegation remain valid returns the
+original deletion result. In an ambiguous transport failure, retain the
+same selector for reconciliation. The local response identifies the
+hidden head, deletion time and recovery deadline.
+
 ### Recording retention from the owner ceremony {#recording-owner-retention}
 
 A successful delegated delete hides the current artifact and retains
