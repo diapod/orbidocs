@@ -232,6 +232,13 @@ Reputation is a feature vector, e.g. reliability, competence, safety, benevolenc
 Events related to protecting the community and its members have a separate weighting
 path and dominate in the safety domain.
 
+It matters what someone was trusted to do, and for whom. Esteem within one
+circle tells us little on its own about how a person treats people outside it.
+An unfamiliar affiliation or a lack of shared history is no evidence of abuse.
+An assessment can be corrected as new evidence emerges. People answer for
+what they do or authorize. Belonging to the same community does not make
+others culpable.
+
 "Evidence of harm" (especially repeated) triggers red-flag mode: restriction of
 routing permissions regardless of a node's technical track record. Anti-Sybil:
 ratings from new/untrusted nodes have low weight until there is history/evidence. If
@@ -363,6 +370,13 @@ value does not duplicate privacy or transparency; it closes the incentives layer
 whenever tension appears between user good and system interest, the conflict must be
 defused mechanically through settlement rules, budgets, role limits, and incentive
 audits, not through narrative.
+
+Serving a community means taking account of people outside it who bear the
+consequences of its decisions. Loyalty to our own community cannot justify
+shifting harm onto our neighbours or taking away their ability to shape their
+own lives. Anyone affected should be able to give their account and challenge
+a decision before those empowered to review it, including people who do not
+belong to the community.
 
 DIA does not optimize for "engagement" or attachment. It optimizes for user outcome
 and reversibility of harm, measured directly, even when that means the user leaves
@@ -938,26 +952,17 @@ not a passport to power.
 
 ### Gift and Exchange as One Circulation
 
-Gift economies work best in small communities: giver and recipient know each other
-personally, gratitude has a face, and the cost of abuse is high because reputation is
-visible and local. As the system grows, that mechanism weakens: accountability stops
-being personal, the giver does not see the recipient, the recipient does not feel an
-obligation, and abuse becomes a statistic rather than shame or guilt.
+When people know each other, it is easier to see whom a gift helped and who
+bore its cost. In a larger community, institutions can preserve that
+accountability by giving anyone who suffers harm someone to turn to. Strangers
+can agree on the work, the payment and a way to settle disputes. Even with a
+clear contract, someone still answers for the consequences of a decision.
 
-That is why large social systems historically move toward exchange economies:
-accountability is converted into a means of payment, contract replaces relationship,
-and personal trust becomes procedure. This makes cooperation between strangers
-easier, but it creates pathologies of its own: alienation, reduction of the human
-being to a transaction party, and the disappearance of the sense that a concrete
-person stands behind the consequences of a decision. The means of payment thus
-becomes a moral buffer between intention and effect.
-
-DIA holds that both orders, gift and exchange, have limits of effectiveness defined
-by scale, and that neither of them alone solves the problem of accountability in a
-large system. Gift degenerates into clientelism when it reaches people who are not
-in a position to reciprocate or to hold the giver accountable for intent. Exchange,
-in turn, degenerates into bureaucracy when procedure replaces judgment and no one is
-at fault because "the system works that way."
+A gift can become an instrument of patronage when a giver makes help conditional
+on loyalty and recipients risk losing support if they refuse, leave or question
+the terms. People who cannot give anything in return retain their right to
+help. Exchange carries a risk of its own. When procedure takes the place of
+judgment, everyone can come to think that someone else answers for the harm.
 
 In addition, transactional economics has a more brutal effect when it produces what
 may be called an "agency laundromat." This happens when a means of payment or its

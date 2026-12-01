@@ -229,6 +229,13 @@ Reputace je vektor vlastností, např. reliability, competence, safety, benevole
 Události spojené s ochranou komunity a jejích členů mají vlastní váhovou dráhu
 a dominují v oblasti bezpečnosti.
 
+Záleží na tom, v jaké věci a vůči komu se člověk osvědčil. Uznání uvnitř
+jednoho okruhu samo o sobě vypovídá jen málo o tom, jak zachází s lidmi
+mimo něj. Příslušnost k jiné skupině ani chybějící společná zkušenost nejsou
+důkazem provinění. Hodnocení lze na základě nových poznatků opravit. Člověk
+odpovídá za to, co udělal nebo k čemu dal souhlas. Samotné členství ve stejném
+společenství nepřenáší vinu na ostatní.
+
 „Důkaz újmy“ (zvlášť opakované) spouští režim červené vlajky: omezení routingových
 oprávnění bez ohledu na technické zásluhy uzlu. Anti-Sybil: hodnocení od nových
 či nedůvěryhodných uzlů mají nízkou váhu, dokud neexistuje historie/důkazy.
@@ -358,6 +365,13 @@ v ekonomice systému. Tato hodnota neopakuje soukromí ani transparentnost, ale
 uzavírá vrstvu pobídek: objeví-li se napětí mezi dobrem uživatele a zájmem systému,
 má být konflikt mechanicky odzbrojen pravidly vyúčtování, rozpočty, limity rolí
 a auditem pobídek, nikoli narativem.
+
+Sloužit společenství znamená brát ohled i na lidi mimo ně, kteří nesou
+důsledky jeho rozhodnutí. Loajalita vůči vlastním lidem neospravedlňuje
+přenášení újmy na sousedy ani omezování jejich možnosti rozhodovat o vlastním
+životě. Každý, koho se rozhodnutí dotýká, má mít možnost říci, jak věc vidí,
+a napadnout rozhodnutí u těch, kdo mají pravomoc je přezkoumat, i když sám
+ke společenství nepatří.
 
 DIA neoptimalizuje na „engagement“ ani připoutání. Optimalizuje na výsledek
 uživatele a reverzibilitu škody, měřené přímo, i kdyby to znamenalo, že uživatel
@@ -906,25 +920,17 @@ jednou z bran vstupu do roje, nikoli průkazkou k moci.
 
 ### Dar a výměna jako jeden oběh
 
-Ekonomiky daru fungují nejlépe v malých komunitách: dárce a příjemce se znají
-osobně, vděčnost má tvář a cena zneužití je vysoká, protože reputace je viditelná
-a lokální. Jak systém roste, tento mechanismus slábne: odpovědnost přestává být
-osobní, dárce nevidí příjemce, příjemce necítí závazek a zneužití se stává
-statistikou, nikoli studem nebo vinou.
+Když se lidé znají osobně, snáze vidí, komu dar pomohl a kdo nesl jeho
+náklady. Ve větším společenství mohou tuto odpovědnost pomoci zachovat
+i instituce, díky nimž člověk ví, na koho se obrátit, když utrpí újmu. Lidé,
+kteří se neznají, se mohou domluvit na rozsahu práce, odměně i způsobu řešení
+sporu. I při jasné smlouvě za důsledky rozhodnutí odpovídá konkrétní člověk.
 
-Proto se velké společenské systémy historicky přesouvají k ekonomice výměny:
-odpovědnost se mění v platební prostředek, kontrakt nahrazuje vztah a osobní důvěra
-se proměňuje v proceduru. To usnadňuje spolupráci mezi cizími lidmi, ale vytváří si
-vlastní patologie: odcizení, redukci člověka na transakční stranu a ztrátu pocitu,
-že za důsledky rozhodnutí stojí konkrétní osoba. Platební prostředek se pak stává
-morálním bufferem mezi intencí a následkem.
-
-DIA uznává, že oba řády – daru i výměny – mají hranice účinnosti určené měřítkem
-a že žádný z nich sám o sobě neřeší problém odpovědnosti ve velkém systému. Dar
-degeneruje v klientelismus, když dopadá na lidi, kteří nejsou schopni reciprocitu
-vrátit nebo dárce volat k odpovědnosti za jeho intenci. Výměna naopak degeneruje
-v byrokracii, když procedura nahradí úsudek a nikdo nenese vinu, protože „systém
-tak funguje“.
+Dar se může stát nástrojem klientelismu, když dárce podmiňuje pomoc loajalitou
+a příjemce riskuje ztrátu podpory, pokud odmítne, odejde nebo zpochybní
+podmínky. Kdo se nemůže odvděčit, má stále právo na pomoc. Také výměna má
+své riziko. Když postup nahradí vlastní úsudek, každý si může myslet, že za
+způsobenou újmu odpovídá někdo jiný.
 
 Transakční ekonomika má navíc ještě tvrdší důsledek, když v ní vzniká jev, který
 lze nazvat „prádelnou akceschopnosti“. Dochází k tomu tehdy, když platební prostředek

@@ -44,6 +44,14 @@ autonomie](../../30-core-values/cs/CORE-VALUES.cs.md#odpovedna-autonomie-agent-m
 Odstraňuje nebo snižuje hranice
 spolupráce: kognitivní, komunikační, infrastrukturní, ekonomické a reputační.
 
+Někdy stačí najít jednoho člověka, se kterým se dá udělat první krok.
+Dvě společenství v téže federaci mohou mít odlišné názory i pravidla, a přesto
+společně přeložit příručku nebo zajistit dobrovolnickou službu. Chceme, aby
+lidé mohli žádat o pomoc i mimo svůj obvyklý okruh a také ji tam nabízet.
+Každá strana může odmítnout, domluvit se jen na jedné věci a za sjednaných
+podmínek spolupráci ukončit. Každý přitom může dál patřit ke svému společenství.
+Za důsledky společného jednání odpovídáme i lidem, kteří u stolu neseděli.
+
 Roj funguje přinejmenším ve dvou komplementárních základních relačních režimech:
 **[pečujícím](../../30-core-values/cs/CORE-VALUES.cs.md#pece-a-spravedlnost-jako-dva-relacni-rezimy)**
 (koregulace, deeskalace, mediace, obnova schopnosti jednat – na

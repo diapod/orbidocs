@@ -45,6 +45,15 @@ Orbiplex nie usuwa [granic autonomii](../../30-core-values/pl/CORE-VALUES.pl.md#
 Usuwa lub obniża granice współdziałania:
 poznawcze, komunikacyjne, infrastrukturalne, ekonomiczne i reputacyjne.
 
+Czasem wystarczy znaleźć jedną osobę, z którą można zrobić pierwszy krok.
+Dwie wspólnoty w tej samej federacji mogą różnić się przekonaniami i zasadami,
+a mimo to wspólnie przetłumaczyć poradnik albo zorganizować dyżur. Chcemy,
+żeby można było poprosić o pomoc poza własnym kręgiem i takiej pomocy
+udzielić. Każda strona może odmówić, umówić się tylko na tę jedną sprawę
+i zakończyć współpracę na uzgodnionych warunkach, zachowując własną
+przynależność. Za skutki wspólnego działania odpowiadamy także wobec ludzi,
+których nie było przy stole.
+
 Rój działa co najmniej w dwóch komplementarnych, bazowych trybach relacyjnych:
 **[opiekuńczym](../../30-core-values/pl/CORE-VALUES.pl.md#opieka-i-sprawiedliwosc-jako-dwa-tryby-relacyjne)**
 (koregulacja, deeskalacja, mediacja, odbudowa sprawczości – na

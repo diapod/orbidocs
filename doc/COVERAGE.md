@@ -19,13 +19,13 @@ Generated coverage snapshot for the current `doc/` structure.
 | Step | Markdown Files | With `Based on:` |
 |---|---:|---:|
 | `10-challenges` (Challenges) | `10` | `2` |
-| `20-memos` (Memos) | `46` | `11` |
+| `20-memos` (Memos) | `49` | `11` |
 | `30-stories` (Stories) | `19` | `1` |
 | `40-proposals` (Proposals) | `133` | `109` |
 | `50-requirements` (Requirements) | `17` | `15` |
 | `60-solutions` (Solutions) | `68` | `48` |
 
-- Total project markdown files: `303`
+- Total project markdown files: `306`
 - Proposals referencing source material: `109` / `133`
 - Requirements referencing source material: `15` / `17`
 
@@ -104,6 +104,8 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`agora-query-attestation.v1.schema.json`](schemas-gen/schemas/agora-query-attestation.v1.md) | `15` | `15` | `yes` | `yes` | `1` | `1` |
 | [`agora-record-authoring.v1.schema.json`](schemas-gen/schemas/agora-record-authoring.v1.md) | `1` | `0` | `yes` | `yes` | `0` | `0` |
 | [`agora-record.v1.schema.json`](schemas-gen/schemas/agora-record.v1.md) | `19` | `19` | `yes` | `yes` | `9` | `0` |
+| [`agora-recording-delete.local.v1.schema.json`](schemas-gen/schemas/agora-recording-delete.local.v1.md) | `7` | `0` | `no` | `yes` | `0` | `0` |
+| [`agora-recording-read-pointer.v1.schema.json`](schemas-gen/schemas/agora-recording-read-pointer.v1.md) | `17` | `16` | `no` | `yes` | `0` | `0` |
 | [`agora-recording-recipient-policy.v1.schema.json`](schemas-gen/schemas/agora-recording-recipient-policy.v1.md) | `11` | `11` | `no` | `yes` | `0` | `0` |
 | [`agora-recovery-authority-observation.v1.schema.json`](schemas-gen/schemas/agora-recovery-authority-observation.v1.md) | `9` | `8` | `no` | `yes` | `0` | `0` |
 | [`agora-recovery-authority-query.v1.schema.json`](schemas-gen/schemas/agora-recovery-authority-query.v1.md) | `6` | `5` | `no` | `yes` | `0` | `0` |
@@ -1156,6 +1158,8 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`agora-query-attestation.v1.schema.json`](schemas-gen/schemas/agora-query-attestation.v1.md) | [`requirements-006-node-networking-mvp.md`](project/50-requirements/requirements-006-node-networking-mvp.md), [`requirements-008-org-subject-rollout.md`](project/50-requirements/requirements-008-org-subject-rollout.md), [`requirements-010-middleware-executor.md`](project/50-requirements/requirements-010-middleware-executor.md), [`requirements-011-dator-arca-contracts.md`](project/50-requirements/requirements-011-dator-arca-contracts.md), [`requirements-014-resource-opinions.md`](project/50-requirements/requirements-014-resource-opinions.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md), [`story-005-whisper-rumor-intake.md`](project/30-stories/story-005-whisper-rumor-intake.md), [`story-006-buyer-node-components.md`](project/30-stories/story-006-buyer-node-components.md), [`story-006-voluntary-swarm-exchange.md`](project/30-stories/story-006-voluntary-swarm-exchange.md), [`story-007-settlement-capable-node.md`](project/30-stories/story-007-settlement-capable-node.md), [`story-008-cool-site-comment.md`](project/30-stories/story-008-cool-site-comment.md) |
 | [`agora-record-authoring.v1.schema.json`](schemas-gen/schemas/agora-record-authoring.v1.md) |  |  |
 | [`agora-record.v1.schema.json`](schemas-gen/schemas/agora-record.v1.md) | [`requirements-006-node-networking-mvp.md`](project/50-requirements/requirements-006-node-networking-mvp.md), [`requirements-010-middleware-executor.md`](project/50-requirements/requirements-010-middleware-executor.md), [`requirements-011-dator-arca-contracts.md`](project/50-requirements/requirements-011-dator-arca-contracts.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md), [`story-005-whisper-rumor-intake.md`](project/30-stories/story-005-whisper-rumor-intake.md), [`story-006-buyer-node-components.md`](project/30-stories/story-006-buyer-node-components.md), [`story-006-voluntary-swarm-exchange.md`](project/30-stories/story-006-voluntary-swarm-exchange.md), [`story-007-settlement-capable-node.md`](project/30-stories/story-007-settlement-capable-node.md) |
+| [`agora-recording-delete.local.v1.schema.json`](schemas-gen/schemas/agora-recording-delete.local.v1.md) |  |  |
+| [`agora-recording-read-pointer.v1.schema.json`](schemas-gen/schemas/agora-recording-read-pointer.v1.md) |  |  |
 | [`agora-recording-recipient-policy.v1.schema.json`](schemas-gen/schemas/agora-recording-recipient-policy.v1.md) |  |  |
 | [`agora-recovery-authority-observation.v1.schema.json`](schemas-gen/schemas/agora-recovery-authority-observation.v1.md) |  |  |
 | [`agora-recovery-authority-query.v1.schema.json`](schemas-gen/schemas/agora-recovery-authority-query.v1.md) |  |  |
@@ -2318,7 +2322,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`doc/project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md`](project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md) | [`middleware-channel-accepted.v2.schema.json`](schemas-gen/schemas/middleware-channel-accepted.v2.md), [`middleware-channel-frame.v2.schema.json`](schemas-gen/schemas/middleware-channel-frame.v2.md), [`middleware-channel-hello.v2.schema.json`](schemas-gen/schemas/middleware-channel-hello.v2.md), [`middleware-channel-host-capability-call.v2.schema.json`](schemas-gen/schemas/middleware-channel-host-capability-call.v2.md) |
 | [`doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md`](project/40-proposals/091-file-backed-configuration-and-explainable-composition.md) | [`capability-guidance.v1.schema.json`](schemas-gen/schemas/capability-guidance.v1.md) |
 
-- Canonical schemas: `1047`
-- Generated schema docs: `1048`
+- Canonical schemas: `1049`
+- Generated schema docs: `1050`
 - Positive examples: `881`
 - Negative examples: `876`
