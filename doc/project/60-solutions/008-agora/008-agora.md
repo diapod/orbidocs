@@ -1317,7 +1317,13 @@ Before another delegation, replenish the reserved capacity under the
 provider's retention policy. Protect the owner-approved base, the head
 and the last retained version of each generation, as well as versions
 inside the configured recovery window. Routine writes have no authority
-over those protection rules.
+over those protection rules. The hosted provider prunes expired ordinary
+ciphertext in bounded transactions. The window starts at the durable
+acceptance of the following version. Each batch checks the current line
+and its clock floor, then releases blob usage and records the new clock
+floor atomically. It retains the acceptance facts, their version quota
+and any protected repair bytes. Reads still return the exact signed
+metadata of a version whose ciphertext has expired.
 
 #### Provider-local admission and preparation of the next reserve
 
