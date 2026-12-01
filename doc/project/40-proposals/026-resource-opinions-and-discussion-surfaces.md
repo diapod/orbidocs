@@ -1519,10 +1519,13 @@ envelope. A missing or hidden predecessor and a reference outside the admitted
 read scope yield `opinion-revision-predecessor-unresolved`. A visible predecessor
 under the requested topic and record family can establish an author or subject
 mismatch. The reader checks the same edge law on locally admitted,
-visible records after replay or import. Show known heads, competing heads
-and incomplete visible history. Missing history requires no targeted
-network read and conveys no facts about hidden records. A third party's
-response retains its own author and does not replace the original.
+visible records after replay or import. The view identifies the bounded
+local inventory and shows known heads, competing heads and incomplete
+visible history. An unresolved predecessor appears without its ID. Hidden
+and missing predecessors produce the same unresolved state.
+Reconstructing the history needs only the local subject inventory. A
+third party's response keeps its original author and forms a separate
+history when linked by an invalid revision edge.
 
 The positive gate uses an explicit profile without assessment exposure.
 With exposure active, `viewer-aware-reference-authoring-required` refuses

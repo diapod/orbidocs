@@ -1586,9 +1586,12 @@ koperty. Brak lub ukrycie poprzednika oraz wskazanie poza dopuszczonym
 zakresem odczytu dają `opinion-revision-predecessor-unresolved`. Widoczny
 poprzednik w danym temacie i rodzinie rekordu pozwala stwierdzić
 niezgodność autora lub zasobu. Czytelnik niezależnie sprawdza krawędź na lokalnych,
-dopuszczonych i widocznych rekordach po imporcie lub replayu. Pokazuje
-znane czoła, rozgałęzienia i luki. Odpowiedź osoby trzeciej zachowuje
-własne autorstwo. Brakująca historia nie powoduje celowanego pobrania.
+dopuszczonych i widocznych rekordach po imporcie lub replayu. Widok określa
+zakres lokalnego inwentarza i pokazuje znane czoła, rozgałęzienia oraz luki.
+Brakujący i ukryty poprzednik mają ten sam stan nierozstrzygnięty, bez ID. Do
+odtworzenia historii wystarcza lokalny inwentarz zasobu. Odpowiedź osoby
+trzeciej zachowuje własne autorstwo, a nieprawidłowa krawędź rewizji
+pozostawia ją w osobnej historii.
 
 Pozytywna bramka używa jawnego profilu bez ekspozycji ocen. Aktywna
 ekspozycja daje `viewer-aware-reference-authoring-required` przed
