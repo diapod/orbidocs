@@ -430,24 +430,24 @@ calling `agora.vault.submit-recording`. Before crossing that boundary it
 durably records that the effect is possible. The initial operation asks
 for first disclosure. The host verifies the bound authorization, including
 the current decision, before any first provider PUT. After possible
-disclosure the operation starts with a read for the exact provider
-artifact version. The host may repeat the exact PUT following an
-inconclusive read only with current authorization. An authenticated
-readback of a matching committed version can acknowledge a prior effect.
+disclosure the worker requests `reconcile`. This operation reads the exact
+provider artifact version and cannot issue a PUT. A missing version leaves
+the effect unknown even while the authorization for an explicit first
+publication would be current. An authenticated readback of a matching
+committed version can acknowledge a prior effect.
 A later refusal, changed policy, mismatched digest or lost reply leaves
 `vault.outcome-unknown`. The worker does not reseal or allocate a second
 artifact for that job. Success needs the exact provider artifact, version
 and digest and releases the local retry bytes.
 
 The host-local submit route admits the bound Messaging module on
-loopback HTTP or its current supervised channel session. In the
-readback-only implementation, the request selects no provider or owner
-partition. The daemon finds the exact retained decision under the local
+loopback HTTP or its current supervised channel session. The reconcile
+request selects no provider or owner partition. The daemon finds the exact retained decision under the local
 participant and pinned provider, uses a scoped passport, and checks a
 GET of the expected version against the submitted bytes. It returns
 `stored` after the historical owner index is durable. A missing version
-leaves the result withheld. First disclosure and retry of a missing PUT
-require the live recording authority composition.
+leaves the result withheld. A new PUT enters through explicit first
+disclosure and requires live recording authority.
 
 | Effect | Owner and recovery contract |
 | --- | --- |
