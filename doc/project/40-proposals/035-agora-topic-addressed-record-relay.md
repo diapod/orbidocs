@@ -3700,6 +3700,13 @@ lease, current authority and target material. Retain the original T1 for
 receipt and replay. Expiry or a conflicting observation before this
 publication leaves the record withheld.
 
+The authorized destination read uses the retained writer binding and the
+private intake basis to reconstruct the exact intake digest. It verifies
+the author proof and the two signed statuses at their original clocks,
+under the relay's locally admitted inspection policy. The signed response
+discloses the existing committed scope and evidence digest. A missing
+intake basis leaves the publication outcome unresolved.
+
 The deferred policy pin is the SHA-256 digest of the JCS object with
 `policy` equal to `witnessed-deferred-admission-receipt-v1`,
 `profile/digest` equal to the exact adopted profile digest, and
