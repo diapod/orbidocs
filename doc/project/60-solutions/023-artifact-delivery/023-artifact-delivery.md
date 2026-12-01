@@ -2473,10 +2473,20 @@ without using the key. Tests checked initial and in-flight denial, empty INAC
 and peer cache effects, and clock rollback after reopening the exact custody.
 Rust 1.88 passed all 126 AD host unit tests. Linux Rust 1.94.1 passed 67
 Matrix tests and checked the ordinary daemon binary target. Two Linux clock
-process tests were excluded from that command. The revised receiver still
-needs the deployed revocation replay. Live issuer updates, ingress refusal
-matrix, the maximum carrier boundary, optimized CPU and operational clock
-and erasure are separate qualification work.
+process tests were excluded from that command.
+
+Node harness `dcd936071` repeated the two positive cases on the revised
+receiver and exercised an additional signed revocation enrolled only at the
+receiver. After the clock's upper bound reached the signed effective time,
+Synapse accepted one further sealed event. The receiver recorded one terminal
+refusal with zero matching INAC admissions and zero peer cache entries. The
+read-only exporter verified all six full v10 PDUs, including the 13,171-byte
+refused carrier. The acceptance archive holds
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/deployed-receiver-revocation-v1/manifest.sha256`
+with SHA-256 `cb2171ad3e9995978c594d8d6fdc71583e104b4ccb712d54ae53c7ef994f1cf0`.
+The run used a preloaded signed fact, diagnostic build and synthetic clock.
+Live issuer updates, the remaining ingress refusals, carrier boundary,
+optimized CPU and operational clock and erasure remain qualification work.
 
 #### Mailbox retirement and bounded retry {#mailbox-retirement-and-bounded-retry}
 
