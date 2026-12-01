@@ -425,10 +425,12 @@ provider's [local admission command](../60-solutions/008-agora/008-agora.md#prov
 owns quota and the initial delegation. After cut and repair,
 its rearm command protects the accepted repair and prepares the next
 reserve. Rearming carries no successor authority. `confirm` constructs
-an exact nonce-bearing query using the owner pair. It saves a generation only when the pinned provider signs a
-current observation naming both prepared device keys in their correct
-roles. Neither public ceremony report contains the participant ID or
-the phrase. The service never receives the phrase.
+an exact nonce-bearing query using the owner pair. It requires a signed
+current observation naming both prepared keys in their correct roles.
+It can install initial admission at generation 1 or acknowledge the
+same previously saved grant. New successor grants require the receipt
+verified by `succeed`. Neither public ceremony report contains the
+participant ID or the phrase. The service never receives the phrase.
 
 #### Cutting the previous device {#provider-recovery-device-cut}
 
@@ -570,11 +572,13 @@ The ceremony checks a fresh authority observation at the adopted pin.
 While cut, it compares the signed head to the operator's exact request
 and runs the
 [dual-owner installation](../60-solutions/008-agora/008-agora.md#recovery-device-successor).
-Only a fresh provider observation of the prepared pair, expected
-successor generation and exact validity permits the local grant to be
-saved. After a lost response, retry the same request and check current
-authority first. The operator can distinguish current provider-confirmed
-device rights from the historical receipt of a particular installation.
+To save the local grant, the device verifies the exact signed acceptance
+and then observes the prepared pair, expected successor generation and
+exact validity in a fresh provider response. After a lost response, the
+same request recovers the committed challenge and acceptance. A different
+operation ID or head cannot reconcile that effect, even when the pair and
+validity match. The recovered receipt records a historical effect. Current
+provider-confirmed device rights still depend on the fresh observation.
 The ceremony leaves role activation to the consumer's R7 policy.
 
 The ordinary daemon exposes `POST

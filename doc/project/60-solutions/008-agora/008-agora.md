@@ -1059,10 +1059,12 @@ both delegate references and their validity atomically, preserves the
 exact head as the owner recovery base and makes the prepared capacity
 available to the next cut. The
 [provider response](../../../schemas/agora-recovery-device-successor-response.v1.schema.json)
-binds the exact intent and challenge or acceptance. An exact retry of
-a committed apply returns the historical acceptance after a restart,
-including after expiry or a later cut. A device uses a fresh authority
-observation to confirm its current grant.
+binds the exact intent and challenge or acceptance. Once the operation
+has committed, the same preparation can recover the original challenge
+and the exact apply can recover its historical acceptance after restart,
+expiry or a later cut. An intent with a different operation ID or head
+cannot recover either result. The device verifies the exact acceptance
+before observing current authority anew and saving its grant.
 
 ### Private recovery line records {#private-recovery-line-records}
 
