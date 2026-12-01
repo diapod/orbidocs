@@ -548,14 +548,37 @@ receipt persistence, repeat the same approved command to finish
 locally from the journal. `repair-confirmed` reports the number of
 catalog facts in the accepted capsule as `recordings/history-count`.
 
-The repaired content base is available to the existing successor
-ceremony. The installed recording catalog conveys historical facts.
-Operational Vault installation, signed revocation ingress and live
-activation each have their own authority and procedure.
-The [local recording reader](../60-solutions/008-agora/008-agora.md#operator-recording-recovery)
+The installed recording catalog conveys historical facts. The
+[local recording reader](../60-solutions/008-agora/008-agora.md#operator-recording-recovery)
 uses that catalog and the newly authorized device. The owner can also
 select the exact verified local repair to obtain a retained nym seed.
 
+#### Installing the repaired local Vault {#installing-the-repaired-local-vault}
+
+While the provider line remains cut, run `provider-device
+install-repaired-vault --data-dir PROFILE --participant ID --request FILE
+--credentials-stdin` on the stopped, prepared replacement. The
+owner-private request uses `p059-provider-vault-install.local.v1` and
+names `provider/key/id`, `authority/generation` and `head` from the exact
+repair response. The `head` contains `version` and `ciphertext/sha256`.
+Standard input supplies the mnemonic on the first line and the local
+operational Vault passphrase in the remainder. Each is bounded to 4096
+bytes. The credentials stay in the local ceremony process.
+
+The ceremony matches the adopted local recovery recipient, verifies the
+retained signed repair and receipt, then requires a fresh signed head
+with the same complete acceptance in the cut generation. It opens the
+exact capsule and rewraps the selected revision for the local operational
+root. Case projections use the existing accounted import policy and
+report their outcomes. A different published local Vault is a conflict.
+The immutable sealed revision reaches local storage before the `latest`
+projection. When publication stops between those writes, repeating the
+request resumes from the authenticated sealed revision. The response is
+`vault-installed` with the exact repaired head and local Vault version.
+
+Complete this installation before granting replacement device authority
+with `succeed`. Installation supplies recovered Vault contents. Live
+binding activation and signed revocation ingress have separate authority.
 
 #### Installing a prepared replacement device
 
