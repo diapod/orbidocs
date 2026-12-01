@@ -337,8 +337,11 @@ source's statement and refuses references linking its own prior sources to
 its current source, including related-to after private reset. The private
 index covers active scopes through epoch end and clock tolerance, even when
 the authored bytes have already expired. Bind the preview and signature to
-the current identity and index revision. Unknown index history prevents
-signing unsafe references.
+the current identity and index revision. The authoring owner commits the
+sealed index and exact signed result together before returning the result.
+The index is keyed by local participant, profile, context and epoch, so a
+renewal or private reset keeps the earlier record IDs available inside
+that scope. An old index revision or unverifiable history prevents signing.
 
 For every source and scope, the host enforces the strongest approved or
 selected routing class and failure mode across all subsequent publications
