@@ -62,6 +62,7 @@ schema_for_file() {
     *.agora-admission-write-result.local.v2.json) echo "$SCHEMAS_DIR/agora-admission-write-result.local.v2.schema.json" ;;
     *.agora-admission-readback.v3.json) echo "$SCHEMAS_DIR/agora-admission-readback.v3.schema.json" ;;
     *.witness-signing-request.local.v2.json) echo "$SCHEMAS_DIR/witness-signing-request.local.v2.schema.json" ;;
+    *.witness-signing-request.local.v3.json) echo "$SCHEMAS_DIR/witness-signing-request.local.v3.schema.json" ;;
     *.witness-signing-request.local.v1.json) echo "$SCHEMAS_DIR/witness-signing-request.local.v1.schema.json" ;;
     *.agora-admission-material.v3.json) echo "$SCHEMAS_DIR/agora-admission-material.v3.schema.json" ;;
     *.agora-admission-source-policy.v1.json) echo "$SCHEMAS_DIR/agora-admission-source-policy.v1.schema.json" ;;

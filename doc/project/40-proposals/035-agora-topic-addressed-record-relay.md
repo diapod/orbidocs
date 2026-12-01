@@ -3739,7 +3739,10 @@ Restart preserves occupancy, expiry and deduplication.
 
 The relay wakes the pending decision when a dependency commits, with bounded
 clock retries and restart reconciliation. A parked request keeps its
-dependencies until settlement or epoch end. Persist the Matrix checkpoint
+dependencies until settlement or epoch end. The SQLite owner's S020 launch
+leases bounded work and acquires fresh collection status through the host
+before it opens a witness ticket. The ordinary retention sweep handles expiry
+even after the scheduled job is withdrawn. Persist the Matrix checkpoint
 together with handling of the original event, so discovery of the target on
 an older page can proceed after durable takeover. A checkpoint cannot discard
 an unresolved event without a durable disposition. Distinct scopes and rooms

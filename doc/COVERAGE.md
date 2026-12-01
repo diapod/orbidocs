@@ -1066,6 +1066,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`witness-key-delegation.v1.schema.json`](schemas-gen/schemas/witness-key-delegation.v1.md) | `10` | `0` | `no` | `yes` | `0` | `0` |
 | [`witness-signing-request.local.v1.schema.json`](schemas-gen/schemas/witness-signing-request.local.v1.md) | `0` | `0` | `no` | `yes` | `0` | `1` |
 | [`witness-signing-request.local.v2.schema.json`](schemas-gen/schemas/witness-signing-request.local.v2.md) | `0` | `0` | `no` | `yes` | `1` | `2` |
+| [`witness-signing-request.local.v3.schema.json`](schemas-gen/schemas/witness-signing-request.local.v3.md) | `4` | `0` | `no` | `yes` | `1` | `1` |
 | [`witness-signing-result.local.v1.schema.json`](schemas-gen/schemas/witness-signing-result.local.v1.md) | `0` | `0` | `no` | `yes` | `0` | `0` |
 
 ## Schema Project Lineage
@@ -2105,6 +2106,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`witness-key-delegation.v1.schema.json`](schemas-gen/schemas/witness-key-delegation.v1.md) |  |  |
 | [`witness-signing-request.local.v1.schema.json`](schemas-gen/schemas/witness-signing-request.local.v1.md) |  |  |
 | [`witness-signing-request.local.v2.schema.json`](schemas-gen/schemas/witness-signing-request.local.v2.md) |  |  |
+| [`witness-signing-request.local.v3.schema.json`](schemas-gen/schemas/witness-signing-request.local.v3.md) |  |  |
 | [`witness-signing-result.local.v1.schema.json`](schemas-gen/schemas/witness-signing-result.local.v1.md) |  |  |
 
 ## Schema Traceability
@@ -2292,7 +2294,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`doc/project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md`](project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md) | [`middleware-channel-accepted.v2.schema.json`](schemas-gen/schemas/middleware-channel-accepted.v2.md), [`middleware-channel-frame.v2.schema.json`](schemas-gen/schemas/middleware-channel-frame.v2.md), [`middleware-channel-hello.v2.schema.json`](schemas-gen/schemas/middleware-channel-hello.v2.md), [`middleware-channel-host-capability-call.v2.schema.json`](schemas-gen/schemas/middleware-channel-host-capability-call.v2.md) |
 | [`doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md`](project/40-proposals/091-file-backed-configuration-and-explainable-composition.md) | [`capability-guidance.v1.schema.json`](schemas-gen/schemas/capability-guidance.v1.md) |
 
-- Canonical schemas: `1034`
-- Generated schema docs: `1035`
-- Positive examples: `886`
-- Negative examples: `886`
+- Canonical schemas: `1035`
+- Generated schema docs: `1036`
+- Positive examples: `887`
+- Negative examples: `887`

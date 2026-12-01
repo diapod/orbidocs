@@ -1126,6 +1126,13 @@ finish within the policy budget after its original admission commit. Earlier
 payload times cannot hide a late signature. Source fact verification and source-use
 adoption remain with Agora; a signing ticket grants neither admission nor trust.
 
+The [v3 local request](../../schemas/witness-signing-request.local.v3.schema.json)
+adds preparation for the `sqlite-deferred-admission` source. The v3 source
+requires its own purpose grant and exact policy digest. The sign and time
+operations use their existing v2 request shape. The signer binds a prepared
+ticket to exactly one source, profile, policy and caller, including the live
+channel session. It checks the deferred receipt in its protected v3 domain.
+
 The source-preparation port has component conformance coverage. It does not renew
 the historical P035-019 gate or qualify ordinary-v1 source production or Gate B.
 
