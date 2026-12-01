@@ -2929,6 +2929,17 @@ selects due work before applying its batch limit. Each due pass owns one
 attempt with an exclusive launch bound, distinct from its completion
 deadline. The adapter rechecks both immediately before the POST.
 
+The operator's local outcome reports the signed delivery cutoff and whether
+the author store's durable clock reached it. New author checkpoints retain
+all bounds that set that cutoff. Earlier checkpoints can report the signed
+cutoff with an empty list of recorded bounds. When the clock is fenced at
+or after D and AD has complete history showing no handoff for that exact
+intent and destination, the local transport reports `closed-before-handoff`.
+It establishes that this attempt did not start transport. A missing result
+in incomplete AD history or an expired retained delivery leaves possible
+effects unresolved. A relay's `closed-absent` is a distinct, signed admission
+observation, with its own coverage revision.
+
 #### Confirming an outcome at the relay
 
 Use the same post-commit readback after an acknowledged POST or a lost

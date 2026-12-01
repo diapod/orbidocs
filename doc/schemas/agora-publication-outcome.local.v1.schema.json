@@ -35,6 +35,43 @@
             "maxLength": 128,
             "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
           },
+          "delivery/window": {
+            "description": "The signed delivery cutoff as observed by the author owner. An empty limits list means the original cutoff basis was not retained.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "state": {
+                "enum": [
+                  "open",
+                  "closed"
+                ]
+              },
+              "not-after": {
+                "type": "string",
+                "format": "date-time",
+                "maxLength": 40
+              },
+              "limits": {
+                "type": "array",
+                "maxItems": 5,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "proof",
+                    "certificate",
+                    "epoch",
+                    "buffer",
+                    "consent"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "state",
+              "not-after",
+              "limits"
+            ]
+          },
           "transport": {
             "oneOf": [
               {
@@ -44,6 +81,7 @@
                   "state": {
                     "enum": [
                       "not-handed-off",
+                      "closed-before-handoff",
                       "unavailable"
                     ]
                   }
@@ -186,9 +224,39 @@
         },
         "required": [
           "destination/id",
+          "delivery/window",
           "transport",
           "admission"
-        ]
+        ],
+        "if": {
+          "properties": {
+            "transport": {
+              "properties": {
+                "state": {
+                  "const": "closed-before-handoff"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "delivery/window": {
+              "properties": {
+                "state": {
+                  "const": "closed"
+                }
+              }
+            },
+            "admission": {
+              "properties": {
+                "state": {
+                  "const": "unknown"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "admission/any-confirmed": {
