@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-publication-withdraw.local:v1",
+  "title": "nym-authorship-publication-withdraw.local.v1",
+  "description": "Withdraw future effects for selected previously approved publication destinations.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile/digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+    },
+    "operation/id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "certification/id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "local-passphrase": {
+      "type": "string",
+      "maxLength": 4096,
+      "writeOnly": true
+    },
+    "destination/ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+      }
+    }
+  },
+  "required": [
+    "profile/digest",
+    "operation/id",
+    "certification/id",
+    "destination/ids"
+  ]
+}

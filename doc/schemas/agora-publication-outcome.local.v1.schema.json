@@ -77,13 +77,24 @@
                   },
                   "attempt/reason": {
                     "const": "relation-target-unresolved"
+                  },
+                  "attempt/retry": {
+                    "const": "evidence-change"
                   }
                 },
                 "required": [
                   "state",
                   "delivery/id",
                   "delivery/status"
-                ]
+                ],
+                "dependentRequired": {
+                  "attempt/reason": [
+                    "attempt/retry"
+                  ],
+                  "attempt/retry": [
+                    "attempt/reason"
+                  ]
+                }
               }
             ]
           },

@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **271** host-local / **303** total; **56** owner groups.
+Entries: **272** host-local / **304** total; **56** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -478,6 +478,7 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 |---|---|---|---|---|---|---|
 | <code>identity.nym.authorship.preview</code> | <code>host/identity.nym.authorship.preview</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>identity.nym.authorship.publication-readback</code> | <code>host/identity.nym.authorship.publication-readback</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>identity.nym.authorship.publication-withdraw</code> | <code>host/identity.nym.authorship.publication-withdraw</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>identity.nym.authorship.publish</code> | <code>host/identity.nym.authorship.publish</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>identity.nym.authorship.readback</code> | <code>host/identity.nym.authorship.readback</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>identity.nym.authorship.sign</code> | <code>host/identity.nym.authorship.sign</code> | <code>active</code> | <code>host-local</code> | false | true | — |

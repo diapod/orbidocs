@@ -2856,6 +2856,20 @@ keeps its transport status and authenticated admission separate per place.
 A failed observation can leave admission unknown. A transport ACK leaves
 admission unknown until the relay proves its commit.
 
+The local operator submits [`nym-authorship-publication-withdraw.local.v1`](../../schemas/nym-authorship-publication-withdraw.local.v1.schema.json)
+to withdraw selected previously approved places. The author owner durably
+closes those authorizations. Exact replay cannot reopen a closed place.
+Every named HTTP POST rechecks the approval under the author's current
+operator identity, exact transport coordinates, and signed delivery window.
+Withdrawal also stops new observation requests to the selected places.
+Prior observations remain locally readable. Recording a terminal authenticated
+observation closes further emission for that place in the same commit.
+The [withdrawal readback](../../schemas/nym-authorship-publication-withdrawn.local.v1.schema.json)
+confirms the local decision. An effect already authorized and in flight can
+still finish. A recognized evidence-change refusal is an attempt fact in the
+transport readback. The retained deadline, retry budget and current consent
+continue to govern later POSTs.
+
 Publish to the approved set. Resolve endpoints under the pinned authority and
 check the current permission and route immediately before every effect,
 including retry and readback. Expansion needs fresh consent. Narrowing stops
