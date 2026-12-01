@@ -2879,6 +2879,14 @@ effect boundary. Confirmed admission stops further publication attempts to
 that destination. Measure the cap, minimum spacing and execution margin in
 the SQLite gate.
 
+The named SQLite transport verifies the signed cutoff at handoff. AD
+freezes it and the retry parameters in the first exact plan and carries
+the earlier of this cutoff and its transport TTL as run expiry. The SQLite
+reservation publishes the next due time together with the debit. Recovery
+selects due work before applying its batch limit. Each due pass owns one
+attempt with an exclusive launch bound, distinct from its completion
+deadline. The adapter rechecks both immediately before the POST.
+
 #### Confirming an outcome at the relay
 
 Use the same post-commit readback after an acknowledged POST or a lost
