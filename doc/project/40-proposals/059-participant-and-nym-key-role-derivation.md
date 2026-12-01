@@ -778,9 +778,19 @@ The private v5 payload carries the writer catalog with the partition
 addressing keys in its encrypted portion. Its local publication digest
 is SHA-256 over JCS of the public-key and policy facts plus the address
 projection. The projection uses `addressing/commitments` and maps each
-private partition to its introduction generation and SHA-256 of the
+private partition to its address generation and SHA-256 of the
 32-byte address key. The signed CAS still binds the exact ciphertext.
 A v4 catalog has no address keys and keeps the original digest profile.
+
+An owner can rotate one partition on the stopped profile under the same
+enrolled device. The ceremony matches the requested predecessor
+operation against the fresh provider observation and the sealed local
+catalog. It retains the newly generated key and its local revision
+before preparing any provider publication. The first publication of
+the changed catalog compares against that exact predecessor head.
+Other partitions and the current binding remain in place. A repair can
+advance a partition again when its address generation is already at or
+beyond the delegation generation. The line CAS orders publications.
 
 An approved loss repair preserves the keys of the selected confirmed
 base unless a later reviewed version shows an address key change in

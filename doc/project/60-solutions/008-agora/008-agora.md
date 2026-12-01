@@ -295,11 +295,11 @@ grant rules as the original LIST. The client also checks the filter
 on every returned selector.
 
 The recording producer submits immutable ciphertext. Reconciliation
-reads the exact version before attempting another PUT. Matching
-bytes preserve the prior acceptance even when the recording decision
-has since changed. A different stored version digest gives a
-conflict. A missing visible entry allows an exact retry only under
-current disclosure authority. A tombstone still fences the retry
+reads the exact version. Matching bytes preserve the prior acceptance
+even when the recording decision has since changed. A different stored
+version digest gives a conflict. A missing visible entry leaves the
+possible effect unresolved. PUT requires an explicit first-disclosure
+attempt and its current authority. A tombstone fences any such PUT
 inside Agora. The client checks disclosure again on the authenticated
 connection immediately before signing a PUT. The pinned provider's
 own authority check applies at the effect transaction. The exact
@@ -757,6 +757,15 @@ A grant first observed after the selected base stays on the operator's
 approval list. This limits future wraps while earlier exact ciphertext
 and wraps retain their historical semantics. Pending changes and gaps
 in authority leave new writes withheld.
+
+The stopped command also accepts
+`p104-agora-recording-address-rotation.local.v1` with `provider/key/id`,
+`vault/subject` and `predecessor/operation-id` taken from the confirmed
+catalog publication. It verifies the owner phrase and the exact
+current provider observation before generating a new key for that
+partition. An identical request returns the retained local result.
+New preparations use the rotated key after provider confirmation.
+Existing preparations keep the original artifact, version and bytes.
 
 Preparation resolves the exact owner key and its private index under
 the adopted revision floor and the confirmed catalog window. The

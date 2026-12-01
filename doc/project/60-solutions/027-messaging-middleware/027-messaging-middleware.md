@@ -441,6 +441,10 @@ artifact for that job. Success needs the exact provider artifact, version
 and digest and releases the local retry bytes. The local attempt counter can
 advance during channel startup before the provider receives a request.
 Recovery uses the exact provider readback to establish the prior effect.
+An owner address rotation may be staged during that interval.
+Reconciliation can settle the exact original entry while the new
+catalog awaits publication. The first new preparation uses the
+rotated address only after provider confirmation.
 
 The host-local routes admit the bound Messaging module on loopback HTTP
 or its current supervised channel session. On the channel, the daemon
