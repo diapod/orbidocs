@@ -2849,7 +2849,15 @@ and physical room, while the saved submission binds the carrier bytes and
 configured route. Altering the bytes or route under that key conflicts. Before
 a physical retry, AD checks that its retained room binding and route version
 still match configuration. The producer's current authority checks audience,
-history and route consent at the transport boundary. An acknowledged Matrix
+history and route consent at the transport boundary. The first adopted room
+profile uses version 10, invite-only joins and joined-only history. The sender
+must be joined. Encryption, pending invitations, guest access and incomplete
+room state prevent emission. The homeserver supplies a bounded
+current state observation for every attempt. Immediately before the PUT, the
+producer compares the observed joined accounts with the audience authorized
+for this exact intent. The state read and PUT are separate Matrix operations.
+The room's governing operators and the adopted homeserver remain responsible
+for the exposure of events across state changes. An acknowledged Matrix
 event ID belongs to AD's transport result and can be shared by the independent
 destination readbacks.
 
