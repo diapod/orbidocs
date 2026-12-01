@@ -487,11 +487,25 @@ The ceremony checks the pin and the fresh absence of both old grants.
 It follows the signed catalog from the provider's exact current head.
 It compares continuity across page boundaries and matches each
 fetched snapshot to its catalog acceptance before authenticating the
-capsule and inner Vault. An unreadable or pruned version appears as a
-gap. A missing or invalid provider proof aborts the review. The review
+capsule and inner Vault. A version without readable, authenticated
+content appears as a gap. A missing or invalid provider proof aborts
+the scan. The review
 scans up to 128 entries and 64 MiB of retained snapshots, and stops
 starting new fetches after two minutes. Reaching a bound before
 selection yields a review-limit result without a selected base.
+
+An optional `snapshot/copies` array supplies up to 16 independently
+retained encrypted capsules. An item contains the exact `head` and a
+local absolute `file` path to an owner-private regular file. Each
+declared version must lie in the reviewed prefix, with one copy per
+version. When the provider no longer holds the bytes, a fresh signed
+snapshot reply still has to match the catalog acceptance. The copy
+must match its length and ciphertext digest and open in the same
+provider line before its Vault facts are considered. File paths and
+ciphertext are absent from the review report. A successfully opened
+copy contributes `content/source: retained-copy` to the corresponding
+version. An invalid copy aborts the attempt. A version for which no
+authentic bytes can be supplied remains a gap.
 
 The local report separates the provider head and the selected base.
 Across readable newer versions on the authenticated provider line it
@@ -515,6 +529,9 @@ The stopped-profile owner uses
 `p059-provider-owner-repair.local.v1` request. It carries
 `provider/key/id`, `authority/generation`, the previous `selection`,
 `head` and `base` as exact version and digest pairs, and `review/sha256`.
+Supply the same optional `snapshot/copies` when the review used retained
+bytes. The repair rereads and verifies the copies before staging a new
+CAS. A started repair retries its staged bytes from the journal.
 A new repair requires a fresh cut view, the same provider head and
 selected base, and the same reviewed facts and gaps. A change requires
 a fresh review and explicit approval.

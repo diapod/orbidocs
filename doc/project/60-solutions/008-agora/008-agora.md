@@ -755,8 +755,11 @@ the repaired roster even when a later observed revision names it again.
 The ceremony signs the narrowed successor to the latest linked policy.
 A grant first observed after the selected base stays on the operator's
 approval list. This limits future wraps while earlier exact ciphertext
-and wraps retain their historical semantics. Pending changes and gaps
-in authority leave new writes withheld.
+and wraps retain their historical semantics. A provider-pruned version
+can contribute facts when the owner review authenticates its retained
+capsule against the exact signed acceptance. Pending changes and
+unresolved gaps in authority leave new writes withheld.
+[P059 recovery review](../../40-proposals/059-participant-and-nym-key-role-derivation.md#provider-recovery-base-review)
 
 The stopped command also accepts
 `p104-agora-recording-address-rotation.local.v1` with `provider/key/id`,
