@@ -1917,6 +1917,26 @@ guarantee nor a measurement of secret destruction.
   Isolation may use smaller times through an explicitly admitted test
   profile. Production refuses that profile.
 
+The original AD work lifetime and a single invocation have separate
+deadlines. AD stores the absolute work expiry with the first submission
+and returns that expiry in the P055 handle. A requested lifetime beyond
+the ordinary 15-minute limit needs a durable ledger and an explicit
+timing policy for every resolved target. The most restrictive target
+limits the retained lifetime. A recovery-call limit only shortens the
+invocation. If an emission budget applies, its retained expiry can
+shorten the authority to emit. The S023 sender still checks the remaining
+work against `E + W + R` before first preparation.
+
+The sender's local SQLite floor belongs to the adopted directed route,
+account, device and room. Missing state refuses. A bounded observation
+moves the clock floor forward even when there is no eligible epoch.
+The same generation must match the exact retained signed reference.
+A higher generation must have a verified continuation from that
+reference. An effective revocation of the selected epoch remains in
+the floor across restart. The sender consumes verified inputs from
+the scope owner. Matrix history carries no write authority. Prepared
+attempt storage and live daemon use remain P104-005 work.
+
 The AD timing check takes one independently bounded observation and an
 absolute work deadline. The common interval stays in effect even if the
 established error is smaller than `T`. The receiver accepts a saved fence
