@@ -1924,6 +1924,27 @@ only for the exact signed epoch and agreement pair. Its decision proposes
 an advance or a retirement of that fence. The custody owner serializes
 and commits the decision before key access or erasure.
 
+#### Bounded time on Linux {#mailbox-v2-bounded-linux-clock}
+
+The Linux adapter consumes a short-lived root-owned observation from a
+separate chrony observer. The operator admits an NTS source with an
+independently established UTC error budget. The observer checks an
+authenticated measurement and verifies the selected address, synchronization
+status, reference age and local clock continuity. It includes the source's
+UTC error budget, chrony's root distance and offset, and the time spent
+capturing them. Source authentication and correct upstream time remain
+separate requirements. [Chrony tracking](https://chrony-project.org/doc/4.7/chronyc.html)
+
+The node needs read access to the observation. It checks the kernel boot
+identity, ownership, age and the realtime reading against the Linux
+suspend-aware boot clock. It charges the short observation age and
+measured discrepancy to the error budget. A sample older than five
+seconds, an observed discontinuity or an error above the common bound
+refuses live use. The observer and daemon share a host and time namespace.
+The local observation conveys neither portable authority nor a reason to
+trust a peer timestamp. Deployment and acceptance procedures belong to
+the [Node observer](node:tools/mailbox-clock/README.md).
+
 #### Local receive fence {#mailbox-v2-local-receive-fence}
 
 A device's custody owner prepares the fence while staging a fresh X-Wing
@@ -1947,8 +1968,8 @@ fence and withholds authority when a portable restore omits it.
 This store assumes a device directory that cooperating owners do not roll
 back outside the application. Device-local archive exclusion applies to
 portable profile cuts. Full-device rollback and physical erasure require
-separate backend evidence. The runtime clock, key backend and physical
-erasure qualification remain part of M3.
+separate backend evidence. Qualification of the deployed clock source,
+key backend and physical erasure remains part of M3.
 
 #### Signed mailbox epoch record {#signed-mailbox-epoch-record}
 
