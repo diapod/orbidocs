@@ -2219,9 +2219,8 @@ and keeps them across restart. A temporary fragment-quota refusal
 preserves the pending row. A lost INAC result needs reconciliation
 before another push. The worker checks due retirements even while the
 queue is idle. The isolated receive pin supplies a bounded fixture
-epoch list. Live revocation selection, the outbound mailbox adapter,
-signed retirement replies and two-node qualification remain separate
-P104-005 checkpoints.
+epoch list. Live revocation selection, signed retirement replies and
+two-node qualification remain separate P104-005 checkpoints.
 
 [The byte vector](../../../schemas/golden/p104-matrix-mailbox-wire.v2.json)
 uses public test inputs and records the exact ciphertext, attempt
@@ -2353,6 +2352,43 @@ loader refused missing device-local consent. The archive verifier also
 refused case aliases of both the epoch and admission directories.
 This checkpoint verifies startup and the cut boundary. The v2 workers
 and their INAC effects still need the composed run.
+
+#### First send and transport repair {#mailbox-v2-first-send}
+
+The isolated daemon may adopt `artifact-mailbox-send.local.v1` from the
+device-local epoch custody directory. The private pin names the directed
+route, Matrix homeserver, account, device and concrete recipient room.
+It refers to the exact signed epoch and binding pairs and can supply
+issuer-signed revocations. The independently enrolled roster authorizes
+the local signing descriptor and the direction. The launcher checks
+that the device-local envelope signer owns this descriptor and checks
+the active Matrix account and device. An explicitly enrolled SQLite
+journal supplies the write floor and work retention. Startup refuses
+an absent or wrong-scope journal for an adopted sender. The profile
+archive excludes the epoch custody directory and its send state.
+
+The AD owner checks the candidate's effective absolute work deadline
+before accepting a new submission. The ordinary timeout, the earliest
+applicable emission budget, and any resume deadline can shorten it.
+The adapter requires the full S023 horizon at that boundary and again
+before a fresh seal. It builds the INAC correlation from the logical
+transfer to keep its exact frame stable across recovery. The journal
+commits the original deadline, frame digest, epoch reference and
+attempt reference with the ordered JSON bodies and Matrix transaction
+IDs. The sender verifies the retained identity and a checksum over
+these fields and bodies before replay. A shorter remaining first-seal
+horizon can still permit replay of the committed attempt until its
+original deadline and current authority allow disclosure. Admission
+of a successor never authorizes ordinary replay of a retired attempt.
+
+Each PUT or repair rechecks execution authority, live epoch and work
+deadline. The HTTP client transmits the retained JSON bytes with the
+same transaction ID and applies the invocation's remaining limit. At
+most one room repair is attempted per adapter invocation. The response
+must identify the original concrete room. Matrix transport success
+provides no INAC acknowledgement. Signed retirement replacement and
+the issuer-state feed that supplies live epoch and revocation updates
+remain separate P104-005 checkpoints.
 
 #### Mailbox retirement and bounded retry {#mailbox-retirement-and-bounded-retry}
 
