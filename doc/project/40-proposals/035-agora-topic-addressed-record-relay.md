@@ -3663,6 +3663,14 @@ reservation and outcome. A nonce conflict refuses. Final admission releases the
 reservation and commits the exact record, inventory effects and final outcome
 together. The versioned evidence binds both clocks and policy identity.
 
+When all dependencies are available at T0, the same writer records the
+intake with an empty set of missing targets and assigns its first work
+lease in the transaction that confirms T0. The relay can evaluate it
+immediately. A retry or restart keeps the original observation. The
+owner can recover an expired lease without charging another attempt or
+assigning a new T0. This disposition reserves local capacity and remains
+private until the receipt, record and inventory effect commit together.
+
 The takeover observation follows durable storage of the intake. If restart
 finds a reservation without that observation, its outcome is unresolved.
 Replay preserves this result and the reservation cannot authorize final
