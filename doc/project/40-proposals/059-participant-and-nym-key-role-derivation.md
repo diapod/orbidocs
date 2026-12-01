@@ -483,6 +483,28 @@ an `exact` version with its ciphertext digest. Selecting that exact
 entry still applies the cutoff. Without an exact selection, the
 reader considers predecessors until it opens an eligible base.
 
+For `theft-with-protection`, the owner may include a closed
+`participant/protection` object in `selection`. It names
+`participant/id`, `provider/key/id`, the cut `authority/generation`,
+the same `accepted/before` cutoff, and a short operator `reason`.
+The `root`, `binding-signer` and `older-copies` members each name an
+owner-private local `file` and the expected `sha256` of its exact bytes,
+encoded as `sha256:` followed by unpadded base64url.
+These are the owner's reviewed evidence about the root, the composite
+binding signer and its reconstruction material, and earlier copies.
+The operator establishes the protection facts for the incident. The
+ceremony checks the scope and the bytes of each private regular file, up
+to 64 KiB each. It reports the reason, case and evidence digests under
+`participant/protection`. Keep that private report with the owner's
+evidence. The approval digest and exact repair operation commit to it.
+
+Without this object, the theft review and historical repair remain
+available. Participant successor issuance and the positive recording
+writer floor require either declared loss or a protected-theft decision
+checked for this exact incident. Changed evidence or a changed reason
+requires a new review and approval before staging. A staged exact repair
+can still replay its bytes after a lost response.
+
 The ceremony checks the pin and the fresh absence of both old grants.
 It follows the signed catalog from the provider's exact current head.
 It compares continuity across page boundaries and matches each
@@ -564,8 +586,9 @@ supplies the Vault contents and recording index. The review lists the
 number of candidate records, while proof verification determines which
 facts enter the repaired capsule.
 
-The initial issuance path handles declared device loss. An eligible review
-prints `participant/successor-predecessor` with `key/id`, `key/index`,
+The issuance path handles declared device loss and an admitted
+protected-theft decision. An eligible review prints
+`participant/successor-predecessor` with `key/id`, `key/index`,
 `generation` and the SHA-256 digest of the canonical signed body. The
 review digest covers this selector. A complete, contiguous, effective
 participant history in the reviewed snapshots supplies the predecessor.
@@ -592,9 +615,9 @@ revisions for `binding` and `predecessor`. Readers continue to
 support v1 and v2. Installation imports the authenticated history and
 keeps the handle recovery-only. Live activation requires the candidate to
 be verified against the accepted bytes and independently checked against
-fresh provider authority. Protected-theft issuance also requires evidence
-about the participant's root and the binding signer or its reconstruction
-material. Historical repair retains its existing treatment of theft.
+fresh provider authority. Protected-theft issuance uses the checked
+local decision. Declared theft without admitted protection retains the
+historical repair path. See [base review](#provider-recovery-base-review).
 
 The command stages the exact signed control and encrypted capsule in
 the device-local publication journal before sending. A repair slot is

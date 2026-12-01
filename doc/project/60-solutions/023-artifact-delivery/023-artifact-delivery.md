@@ -2503,7 +2503,14 @@ acceptance collection is
 (SHA-256 `345e6a9e5df971338f8537f4cd9a0675a32375510e20ea4c955ad3bb44f27858`).
 This diagnostic uses the synthetic clock input and one homeserver.
 The current revision gate, carrier boundary and full isolated campaign
-have separate acceptance evidence.
+have separate acceptance evidence. The first cutoff search on runtime
+`e9beb4c0d` settled the 26,400-byte probe as fragmented. That probe
+fell below the search's assumed lower bound for fragmentation, so the
+diagnostic stopped before the revocation controls and signed PDU export.
+The corrected harness starts from both observed carrier modes and logs
+the size of each positive probe. See the acceptance workspace's
+`fed-crypto/p104-mailbox-m4-two-daemon/diag-13/diagnostic.log`
+(SHA-256 `099c2e9b942e53d53d45fefb0297b4ef3c2ce830ae26109ea7bc56176a07d133`).
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
