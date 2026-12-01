@@ -3678,6 +3678,14 @@ host signer requires a separate v3 purpose grant and a one-use preparation
 bound to the caller, profile and policy. Receipt inspection also requires
 the corresponding witness source grant.
 
+The deferred policy pin is the SHA-256 digest of the JCS object with
+`policy` equal to `witnessed-deferred-admission-receipt-v1`,
+`profile/digest` equal to the exact adopted profile digest, and
+`receipt/profile` equal to `full-record`. The pin is encoded as unpadded
+base64url with the `sha256:` prefix. The profile binds both clock
+budgets and the witness key window. A relay requires an exact local policy
+pin and a deferred source grant at intake, decision and commit.
+
 The receipt binds the exact author bytes, including the author proof. The
 intake evidence digest binds the durable intake for those same bytes. It
 does not disclose the submitter binding, private attempt keys, quotas or
