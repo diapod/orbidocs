@@ -2527,12 +2527,21 @@ Only the admitted peer can invoke the bounded query reader. A process
 limit permits sixteen queries per peer in a rolling sixty-second window.
 The sender-side reader checks the actual response kind, correlation,
 fresh nonce, exact prior attempt, deadline and recipient proof. The
-replacement owner still needs independent selection and a challenge
-bound to the active session through the atomic commit. An acknowledged
-Matrix PUT records carrier success. Work must remain eligible for
-readback of the INAC outcome during its original lifetime. Both the
-replacement worker and the deployed two-node exchange remain acceptance
-obligations.
+isolated adapter can use this proof when AD recovers an ambiguous
+Matrix write. The WSS runtime assigns the response to the exact worker
+that sent the challenge. Its session pin orders the SQLite commit with
+worker removal and canonical replacement. The adapter reselects the
+successor after the exchange, checks the original transfer, frame
+and deadline, and persists the new batch and the single replacement
+in the same transaction. Another invocation reads the retained bytes
+and rechecks authority before each PUT. Admission of the first batch
+requires the original full horizon. A replacement uses the remaining
+original lifetime.
+
+An acknowledged Matrix PUT still records carrier success. AD settlement
+must also keep such work eligible for authorized readback of its INAC
+outcome during the original lifetime. That scheduling and the deployed
+two-node exchange remain acceptance obligations.
 
 #### Mailbox epoch model {#mailbox-epoch-model}
 
