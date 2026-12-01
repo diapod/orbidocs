@@ -2415,8 +2415,30 @@ Node `aaa8b5852` checked 22 [issuer model traces](
 node:ad-host/lean/mailbox-issuer-traces.txt) in Lean 4.19. The model covers
 updates crossing a prepared send, future and effective revocation, restart,
 conflict, and loss of the durable basis. A changed expected result for early
-use was detected. The durable Rust transition, admission boundary, and runtime
-replay with the deployed workers remain open.
+use was detected.
+
+Node `88c7a7147` implements the isolated sender transition in the existing
+SQLite route journal. A newly provisioned route can explicitly adopt the
+private feed before the first write-floor observation. The source supplies
+only exact epoch/binding pairs and signed revocations. The existing roster
+and transport pin still own admission. The sender observes the source under
+its execution lock and rechecks the committed view, exact prepared epoch,
+clock and deadline at each external effect. Removing the source file retains
+the authenticated facts. An established live route refuses a matching
+static pin after restart. An absent issuer row in an enrolled journal cannot
+mint another basis.
+
+Rust tests verified restart with an earlier effective revocation, conflict
+retention, no bootstrap after row loss, and retention of narrowing facts
+within a conflict. Five native daemon sender tests passed on Rust 1.88.
+Their loopback carrier published a signed revocation after accepting the
+first fragment. The sender disclosed precisely one PUT, refused restart
+after removal of the source and refused a static-pin downgrade. The Linux
+suite passed 69 Matrix tests with two process clock cases ignored. The
+ordinary installed daemon reopened both isolated profiles at the
+prepublication control. Its SQLite readback contained revision one and the
+exact enrolled epoch. The full deployed
+sender replay, receiver updates and shared trace correspondence remain open.
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
