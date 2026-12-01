@@ -1916,11 +1916,155 @@ guarantee nor a measurement of secret destruction.
   Isolation may use smaller times through an explicitly admitted test
   profile. Production refuses that profile.
 
-Wire bytes, the runtime source of bounded time and physical erasure
-qualification remain part of M3. The sender signs the closed header and
-frame digest in a mailbox-specific composite domain and carries the proof
-inside the authenticated ciphertext. The signer binding and exact encoder
-remain prerequisites to implementation.
+The runtime source of bounded time and physical erasure qualification
+remain part of M3. The wire reader uses the following candidate profile.
+
+#### Mailbox v2 wire profile {#mailbox-v2-wire-profile}
+
+This profile specifies `S`, the exact bytes both event shapes carry. All
+binary fields use RFC 4648 base64url without padding. A reader checks
+decoded length and requires re-encoding to match. For `sha256:` references,
+append the canonical encoding of the 32 digest bytes. Every named JSON
+object below is closed. Their canonical serialization is UTF-8 JCS
+(`orbiplex-canonical-json-jcs-v1`, RFC 8785). The standardized values
+contain only ASCII. The original INAC frame is an opaque byte string
+until admitted by INAC. [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785.html)
+
+| Header `H` member | Value |
+| --- | --- |
+| `suite` | `x25519-mlkem768+a256gcm@v1` |
+| `sender/node-id` | Node address in the selected federation and route profile. |
+| `recipient/node-id` | Node address established by the admitted route. |
+| `recipient/key/id` | The exact `orbiplex:key:u…` of the selected `ad-mailbox` epoch key. |
+| `transfer/id` | Stable logical transfer identifier, fixed before sealing. |
+| `kem/ciphertext` | The 1,120-byte draft-11 X-Wing ciphertext. |
+| `nonce/base64url` | Twelve fresh random bytes per cryptographic attempt. |
+
+Use the same node-id parsing as Orbiplex node identity. In the isolated
+profile a root-authorized private enrollment binds a legacy address to
+its expected composite signer and route scope before use. The enrollment
+must match the isolated root and profile. A production profile rejects
+such enrollments even after import or restore. Production composite
+addresses and their continuity use the authority from P104-013. Claimed
+addresses only select among independently authorized node bindings.
+Matrix room membership, the Matrix event author and a public signature
+descriptor supplied by a peer confer no Orbiplex identity or authority.
+
+The producer forms `transfer/id` as `matrix-mailbox-transfer:` followed
+by the base64url SHA-256 of
+`JCS(["orbiplex/ad/mailbox/transfer/v2", deliveryId, stageId, recipientNodeId, artifactDigest])`.
+AD supplies all four values from the admitted work item. The artifact digest
+uses its existing descriptor representation. The same transfer retains
+its original exact INAC bytes and idempotency key on retry.
+
+Let `F` be the active federation ID from the independently established
+route. It is an input to the byte profile at both endpoints. It is absent
+from the carrier header. The closed P104 §3.2 context has exactly six
+members. Use `suite` from the admitted profile, `domain` equal to
+`orbiplex/ad/mailbox/envelope/v2`, `federation/id` equal to `F`,
+`sender/node-id` equal to the route-authorized sender,
+`recipient/node-id` equal to the local recipient on open, and
+`recipient/key/id` equal to the verified local epoch binding on open.
+Compare the header's claims with those values before KEM. A declared key
+ID only selects a match among authorized local epochs. HKDF uses the §3.2 empty salt and the X-Wing
+shared secret.
+
+Both composite signing components use the same preimage and the same
+P104 §7.2 context. The domain is `ad-mailbox-envelope.v2`, reserved to
+the typed mailbox signing operation. The daemon supplies its authorized
+node identity and the signer's expected descriptor CID. The message and
+envelope inputs are as follows.
+
+```text
+frameDigest = "sha256:" || base64url(SHA256(exactInacFrame))
+M = JCS({"federation/id": F, "frame/sha256": frameDigest, "header": H})
+proof = P104-7.2 composite record for M, suite "mldsa87+ed448@v1"
+B = JCS({"schema":"artifact-mailbox-body.v2",
+         "frame/base64url":base64url(exactInacFrame), "proof":proof})
+C = AES-256-GCM(aeadKey, decode(H["nonce/base64url"]), JCS(H), B)
+S = JCS({"schema":"artifact-mailbox-sealed-payload.v2",
+         "header":H, "ciphertext/base64url":base64url(C)})
+attemptRef = "sha256:" || base64url(SHA256(S))
+```
+
+Here `C` consists of ciphertext followed immediately by the 16-byte tag.
+The proof carries `suite`, `key/id`, `mldsa87` and `ed448`. The two
+component signatures are 4,627 and 114 bytes. The proof and frame digest
+remain out of the public header. Each fresh attempt needs a new X-Wing
+encapsulation and nonce. A transport retry of the same attempt reuses
+`S` exactly. Authenticated resealing to a new epoch changes `S` and
+`attemptRef` while keeping the transfer and INAC idempotency key fixed.
+
+The Matrix event type is `org.orbiplex.artifact-delivery.mailbox.v2`.
+Both event shapes carry `schema`, `source/adapter` equal to
+`daemon.matrix-mailbox`, `control/schema` equal to `inac-control.v1`,
+`payload/security` equal to `sealed` and both node addresses. The direct
+shape uses `artifact-mailbox-sealed.v2` and adds only `sealed/payload`,
+a JSON string whose contents are the ASCII bytes of `S`. Matrix's
+serialization of that string leaves those bytes recoverable. The
+fragment shape uses `artifact-mailbox-chunk.v2` and adds only the
+following members.
+
+| Fragment member | Value |
+| --- | --- |
+| `transfer/id` | Logical transfer from `H`. |
+| `sealed/sha256` | `attemptRef` of the full `S`. |
+| `sealed/size-bytes` | Length of the full `S` in bytes. |
+| `chunk/index`, `chunk/count` | Zero-based index and positive count as safe JSON integers. |
+| `chunk/sha256` | SHA-256 reference of this decoded fragment. |
+| `sealed/bytes` | Encoded nonempty slice of `S`. |
+| `expires/at` | RFC 3339 sender expiry hint. It can only shorten the local buffering deadline. |
+
+The storage key scopes fragments by the admitted route, sender, local
+recipient, logical transfer and attempt reference. An exact fragment
+retry is idempotent. Conflicting bytes or manifest values are refused.
+Before storing a fragment, the receiver enforces local byte, count,
+expiry and concurrent-transfer budgets independently of the declarations.
+Before admitting a reassembled payload it requires all indices, the
+exact declared length and the full digest. Before new send the producer
+checks both full encoded shapes against the selected route's body budget
+and the known homeserver PDU limit. Complete signed PDU measurement
+remains the P104-005 transport qualification. [Matrix size limits](
+https://spec.matrix.org/v1.16/client-server-api/#size-limits)
+
+Both paths give the same immutable `S` to one reader. AD checks the outer
+shape, agreement of addresses and, for fragments, the inner transfer ID.
+Validate the raw event content and `S` without losing duplicate names.
+Require `S` to equal the canonical serialization of its validated value.
+The receiver uses admissible epoch state for the KEM handle, checks AEAD,
+validates the closed, canonical `B`, recomputes `M` from the exact frame,
+and verifies both signature components with the independently authorized
+sender descriptor. A signing CID in the proof is a selector rather than
+proof of its own authority. Only this verified sender and frame reach
+INAC. Only successful INAC admission can trigger the peer artifact write.
+A retired epoch carries no sender proof on its own. A Matrix event alone
+cannot trigger a signed retirement response or authorize a retry.
+
+The separate legacy Matrix event type and v1 reader follow the dated
+cutover policy. A failure in a v2 path cannot fall back to v1.
+
+[The byte vector](../../../schemas/golden/p104-matrix-mailbox-wire.v2.json)
+uses public test inputs and records the exact ciphertext, attempt
+reference and intermediate byte digests. The [generator](
+node:tools/acceptance/fed-crypto/generate-matrix-mailbox-vector.py) uses
+OpenSSL 3.6.4 and Node.js 26.8.2. The independent Rust reader at Node
+`7c6f9ff16` recovered the original frame and checked the composite proof,
+the exact transfer ID and the AAD. Keeping the same KEM secret and
+ciphertext while changing the expected recipient, agreement key or
+federation prevented AEAD open. A frame re-encoding and a changed signing
+domain invalidated the proof. Rust 1.88 passed 58 ordinary crypto tests.
+Two existing optional peer tests were outside this run.
+
+An independent account on the pinned Synapse recovered the vector's
+11,684 bytes from the direct event and two fragments published in reverse
+order. The complete signed PDUs were 12,772 bytes for the direct event
+and 9,153 for each fragment. Two fresh carrier runs agreed.
+The scoped result is `fed-crypto/p104-mailbox-m3-wire/carrier/vector-carrier.json`
+in the acceptance workspace, SHA-256
+`d65a0db924fde41ecb04adb628bcfe53ed54da3b508f8fa3792e0770b8fef401`.
+The carrier trial used the Matrix API directly. Enrollment, Node fragment
+admission, signed retirement responses and the INAC boundary still need
+their runtime checks.
 
 #### Mailbox epoch model {#mailbox-epoch-model}
 
