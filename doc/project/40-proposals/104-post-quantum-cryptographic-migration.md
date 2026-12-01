@@ -1973,9 +1973,11 @@ one record authorizes the whole key-agreement set:
    interval is 365 days. Revocation of the static key is terminal across all
    its renewals for that root and suite label. To revoke, authenticate a binding
    for that same subject, purpose, suite and key. Current status is unnecessary.
-   The signed generation identifies the source binding. Check the successor
-   link against the known predecessor;
-   a gap needs the intervening evidence or a family-authorized fresh
+   The signed generation identifies the source binding. A P059 local
+   issuer reuses the exact earliest retained revocation when it is
+   effective by the requested time. An earlier effective time adds a
+   signed fact. Check the successor link against the known predecessor.
+   A gap needs the intervening evidence or a family-authorized fresh
    checkpoint. Compare verified content without the randomized proof.
    A different binding at the same generation is a conflict, including
    when it names the same key with different validity. Persist the highest
