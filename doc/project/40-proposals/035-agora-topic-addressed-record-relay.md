@@ -3727,6 +3727,15 @@ under the relay's locally admitted inspection policy. The signed response
 discloses the existing committed scope and evidence digest. A missing
 intake basis leaves the publication outcome unresolved.
 
+Ordinary SQLite fetch, topic listing and subscription replay expose the
+exact author envelope under the local committed admission. They verify the
+author and receipt signatures and bind the local receipt to the retained
+admission fact. Missing payload or proof withholds the record. A retained,
+inconsistent receipt or projection is a read error. Live subscriptions
+receive the record only after the commit and its owner fence complete.
+Ordinary reads follow topic access policy. They create no destination
+proof or admission.
+
 The deferred policy pin is the SHA-256 digest of the JCS object with
 `policy` equal to `witnessed-deferred-admission-receipt-v1`,
 `profile/digest` equal to the exact adopted profile digest, and
