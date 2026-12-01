@@ -2176,6 +2176,33 @@ acknowledgement cannot remove a new observation. This transaction
 owns transport coverage. INAC and the mailbox effect owner supply the
 durable decision for an effect whose response was lost.
 
+The isolated daemon opts in with the exact v2 event type and requires
+the verified non-default root, the private signer roster and exclusive
+profile runtime ownership. Before polling Matrix, it reads the
+device-local `receive.local.v1.json` in the mailbox epoch custody
+directory. The closed record `artifact-mailbox-receive.local.v1` pins
+the federation, directed peer and recipient, homeserver URL, Matrix
+account, device and concrete room. It carries one to four adjacent
+pairs of exact signed epoch and agreement bytes encoded as UTF-8
+strings. The launcher checks them against the roster, a bounded Linux
+clock and the corresponding retained key or retirement fence. Each
+fixture has its own private wrapping and fence roots. The epoch custody
+directory, transport inbox and fragment store stay outside portable
+archives. An ordinary profile fails preflight for the v2 event type.
+
+The configured token must identify the pinned account and device before
+the worker starts sync. The inbox binds its checkpoint to the pinned
+source and route. The worker removes an exact event after fragment
+persistence, permanent refusal or a correlated durable outcome with
+available cache material where required. It scans past unresolved rows
+and keeps them across restart. A temporary fragment-quota refusal
+preserves the pending row. A lost INAC result needs reconciliation
+before another push. The worker checks due retirements even while the
+queue is idle. The isolated receive pin supplies a bounded fixture
+epoch list. Live revocation selection, the outbound mailbox adapter,
+signed retirement replies and two-node qualification remain separate
+P104-005 checkpoints.
+
 [The byte vector](../../../schemas/golden/p104-matrix-mailbox-wire.v2.json)
 uses public test inputs and records the exact ciphertext, attempt
 reference and intermediate byte digests. The [generator](
