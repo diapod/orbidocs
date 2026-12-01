@@ -438,7 +438,9 @@ committed version can acknowledge a prior effect.
 A later refusal, changed policy, mismatched digest or lost reply leaves
 `vault.outcome-unknown`. The worker does not reseal or allocate a second
 artifact for that job. Success needs the exact provider artifact, version
-and digest and releases the local retry bytes.
+and digest and releases the local retry bytes. The local attempt counter can
+advance during channel startup before the provider receives a request.
+Recovery uses the exact provider readback to establish the prior effect.
 
 The host-local routes admit the bound Messaging module on loopback HTTP
 or its current supervised channel session. On the channel, the daemon
