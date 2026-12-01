@@ -2193,12 +2193,73 @@ and surviving copies. The proofs rule out early writing and dual
 selection at an adjacent boundary. They keep each selected write within
 the associated binding's hard expiry and check the remaining receive
 slack and the latest application open deadline under an independently
-established clock bound. The positive erasure
-claim assumes that the only usable wrapping key has been destroyed and
-that the copy inventory is complete. A local macOS development probe
-reported the Secure Enclave API available. Access by the signed product
-binary, timed erasure with the host shut down and behaviour after restore
-still require the backend qualification.
+established clock bound. The positive erasure claim assumes destruction
+of the only usable wrapping key and a complete copy inventory.
+
+#### Mailbox epoch custody and restore {#mailbox-epoch-custody-and-restore}
+
+Use a device-local owner for the epoch seed, wrapped seed, control journal,
+retirement markers and clock fence. The daemon reserves the profile
+subtree `storage/artifact-delivery/matrix-mailbox-epochs` for this custody.
+The portable profile cut excludes the entire subtree and verifies that
+a restored cut carries none of it. System backups and separate device
+providers have their own scope. The operator must account for recoverable
+copies at those boundaries. A restored profile without the device-local
+fence cannot open old envelopes or attest to absence of admission.
+It needs authorized fresh epoch provisioning. Node `23203e0cc` checked
+the exclusion through an actual portable cut and restore. The verifier
+also rejected a manifest that named the subtree with an uppercase
+alias. All 54 ordinary profile recovery tests passed on Rust 1.88,
+and the focused cut and restore test passed again on its own.
+
+The order of effects is durable logical retirement, no new key leases,
+completion of any admitted leases, and removal of the final wrapping
+authority. The actual deletion result is separate from the point at
+which the worker stops opening envelopes. An interruption leaves
+retirement in force and removal pending. Check the original ciphertext
+after restarting the owner. Apply the same check after materializing a
+restored profile. A newly enrolled epoch generates an independent seed.
+
+The existing [application keystore](node:nym-issuer-service/README.md)
+supplies an owner lock, bounded cryptographic use, staged destruction and
+recovery before access. Mailbox custody can reuse those lifecycle laws.
+The nym issuer's specific purpose and publication policy remain with that
+owner. A local software backend may support best-effort retirement by
+closing access durably and removing its local secret inputs while running.
+For this classification report the observed deletion time and the copy
+boundary. A deadline-backed backend must demonstrate that its last usable
+wrapping authority is gone by the bound even during host shutdown and
+that restored copies cannot recreate it. Application shutdown, an expired
+epoch, or an API-level deletion acknowledgement by itself supplies no
+such evidence.
+
+**macOS development diagnostic (2026-12-01).** On macOS 27.2.1, two fresh
+synthetic trials removed the live CryptoKit representation and started
+a new process using only the archived copy. It reconstructed the same
+enclave key and opened the original capsule. A different enclave key
+failed to unwrap the same bytes. This agrees with Apple's documented
+same-device restoration of the encrypted representation. Include any
+retained `dataRepresentation` in the inventory of usable key copies.
+[Apple CryptoKit key storage](https://developer.apple.com/documentation/cryptokit/storing-cryptokit-keys-in-the-keychain)
+
+An independent test attempted to create a permanent, randomly tagged
+Secure Enclave key with Security.framework and the data protection
+keychain. The ad hoc helper had no team identifier. Creation returned
+`errSecMissingEntitlement` (`-34018`) in both attempts, so persistent
+creation, deletion and post-deletion access were unexercised.
+The signed release-like service in its actual LaunchAgent context still
+needs a test. It must end all private-key references before declaring
+destruction. Apple does not specify whether a retained reference remains
+usable immediately after keychain deletion. The host-off erasure check
+remains open.
+[Apple Keychain diagnosis](https://developer.apple.com/forums/thread/114456) · [Apple DTS on retained references](https://developer.apple.com/forums/thread/843527)
+
+The diagnostic report is
+`fed-crypto/p104-mailbox-m3-epoch-custody/hardware-custody-diagnostic.json`
+in the acceptance workspace, SHA-256
+`f7d0f2facc683308e4eb3d2105a3126538af404243a238deb14b31d3734da556`.
+The report identifies the direct development helper and exact build.
+No key representations are part of the retained observation.
 
 ### Shared Exclusive Route Registry Primitive
 
