@@ -1917,8 +1917,16 @@ guarantee nor a measurement of secret destruction.
   Isolation may use smaller times through an explicitly admitted test
   profile. Production refuses that profile.
 
-The runtime source of bounded time and physical erasure qualification
-remain part of M3. The wire reader uses the following candidate profile.
+The AD timing check takes one independently bounded observation and an
+absolute work deadline. The common interval stays in effect even if the
+established error is smaller than `T`. The receiver accepts a saved fence
+only for the exact signed epoch and agreement pair. Its decision proposes
+an advance or a retirement of that fence. The custody owner serializes
+and commits the decision before key access or erasure.
+
+The runtime source of bounded time, the durable fence and physical erasure
+qualification remain part of M3. The wire reader uses the following
+candidate profile.
 
 #### Signed mailbox epoch record {#signed-mailbox-epoch-record}
 
