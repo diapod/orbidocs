@@ -2828,6 +2828,14 @@ its account, device and transport. One room event can supply the transport
 fact for several independently observed relays. Its acknowledgement attests
 only to transport to the room.
 
+For a named SQLite handoff, the ephemeral intent key and relay authority
+select one AD identity within the producer's scope. Different carrier bytes
+at that identity conflict. Restoring a saved intent can recover the same
+delivery ID after the send cutoff, without another handoff. A first handoff
+requires current consent and an open window. AD must prove exact absence
+under its retained history before the producer can submit for the first time.
+Incomplete history requires reconciliation.
+
 Publish to the approved set. Resolve endpoints under the pinned authority and
 check the current permission and route immediately before every effect,
 including retry and readback. Expansion needs fresh consent. Narrowing stops
