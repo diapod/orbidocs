@@ -3685,6 +3685,21 @@ host signer requires a separate v3 purpose grant and a one-use preparation
 bound to the caller, profile and policy. Receipt inspection also requires
 the corresponding witness source grant.
 
+For a live decision, the relay checks its current work lease, target
+material, status and admitted authority under the writer. It persists the
+exact decision before observing the commit clock. The observation follows
+durable commit and conservatively bounds it from above. Only a timely
+observation authorizes receipt preparation. A restart cannot assign a
+commit time to a decision whose observation was lost. A late observation
+advances the clock fence while leaving the decision withheld.
+
+The private decision and clock observation create no public record or
+inventory contribution. Publish the exact record, committed inventory
+effect and receipt together after checking the decision and its live
+lease, current authority and target material. Retain the original T1 for
+receipt and replay. Expiry or a conflicting observation before this
+publication leaves the record withheld.
+
 The deferred policy pin is the SHA-256 digest of the JCS object with
 `policy` equal to `witnessed-deferred-admission-receipt-v1`,
 `profile/digest` equal to the exact adopted profile digest, and
