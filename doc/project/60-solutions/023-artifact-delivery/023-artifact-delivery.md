@@ -2111,15 +2111,25 @@ following members.
 | `expires/at` | RFC 3339 sender expiry hint. It can only shorten the local buffering deadline. |
 
 The storage key scopes fragments by the admitted route, sender, local
-recipient, logical transfer and attempt reference. An exact fragment
-retry is idempotent. Conflicting bytes or manifest values are refused.
-Before storing a fragment, the receiver enforces local byte, count,
-expiry and concurrent-transfer budgets independently of the declarations.
-Before admitting a reassembled payload it requires all indices, the
-exact declared length and the full digest. Before new send the producer
-checks both full encoded shapes against the selected route's body budget
-and the known homeserver PDU limit. Complete signed PDU measurement
-remains the P104-005 transport qualification. [Matrix size limits](
+recipient, logical transfer and attempt reference. The buffer commits
+fragment and manifest facts in one device-local transaction. An exact
+retry can recover the same completed bytes until expiry. Conflicting
+bytes or manifest values are refused. Before storing a fragment, the
+receiver enforces a local byte budget, declared fragment slots and
+concurrent-transfer budget. The sender expiry hint must fall after the
+upper bound of the current time sample and within the local retention
+horizon. An exact replay cannot renew the reservation. Completion
+requires all indices, the exact declared length and the full digest.
+The buffer records transport observations. INAC owns idempotency for
+effects.
+
+The producer checks the complete serialized event content against the
+smaller of the route's event body budget and its PDU content allowance.
+The Matrix transaction identifier binds the attempt, the direct event
+or fragment position, and the digest of the canonical event content.
+The transport owner must persist the resulting events and identifiers
+for exact retry. Complete signed PDU measurement remains the P104-005
+transport qualification. [Matrix size limits](
 https://spec.matrix.org/v1.16/client-server-api/#size-limits)
 
 Both paths give the same immutable `S` to one reader. AD checks the outer
@@ -2158,9 +2168,16 @@ durable receive decision. After AEAD and both signature checks, the
 result carries the authorized sender, the exact frame, transfer ID and
 reference to the exact attempt. The retirement outcome supplies no
 sender proof. The component tests exercise the independent vector and a
-fresh roundtrip through software key custody. Matrix carrier encoding,
-fragment assembly, INAC effects and full PDU measurement have their own
-qualification.
+fresh roundtrip through software key custody. The carrier component
+(Node `7e0ea6900`, 2026-12-01) opens fresh sealed attempts from both Matrix
+content shapes through the shared reader and software custody. It checks
+the direct-content boundary, exact retry, adversarial manifest changes,
+independent attempts with a common transfer, expiry and durable assembly
+across database reopen. The scoped evidence is
+`fed-crypto/p104-mailbox-m4-carrier/carrier-component-manifest.json` in the
+acceptance workspace (SHA-256 `8a407936752dd895a0ca0caee51f2cfa3eadc833a9192f6d5b00f14c02e9f98d`).
+Daemon transport wiring, INAC effects and full signed PDU measurement
+remain P104-005 work.
 
 Two existing optional peer tests were outside this run.
 
