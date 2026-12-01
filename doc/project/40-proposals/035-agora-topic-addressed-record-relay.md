@@ -2949,6 +2949,15 @@ the pinned destination, the observation time and the signature. A committed
 outcome carries the exact store revision, contextual scope and receipt digest.
 An unresolved outcome supplies no negative admission claim.
 
+The contextual SQLite client recovers the exact signed submission from the
+author's retained delivery. It checks possession of the intent key before
+contacting the relay and rechecks the adopted outbound route for both
+requests. Reconciliation remains available within the signed read horizon
+after the delivery cutoff. The client also checks that a confirmed scope
+matches the retained author record. A validated observation can enter the
+author's journal with its challenge and verification time. An unsigned
+response or a failure to observe leaves the current result unproven.
+
 Under the existing SQLite policy in A1a, a refusal leaves no durable attempt,
 reservation or key binding on the relay. The author may retain its observed
 typed response. A lost refusal can be recovered by re-evaluating the exact
