@@ -441,9 +441,12 @@ artifact for that job. Success needs the exact provider artifact, version
 and digest and releases the local retry bytes.
 
 The host-local routes admit the bound Messaging module on loopback HTTP
-or its current supervised channel session. Preparation also requires the
-current Messaging caller and send or receive authority for the signed
-envelope. The expected owner has to match the current local participant.
+or its current supervised channel session. On the channel, the daemon
+binds preparation and submission to the configured Messaging executor
+and checks its exact current launch and session. A separately registered
+instance also needs its current signed package admission. Preparation
+requires the current Messaging caller and send or receive authority for
+the signed envelope. The expected owner has to match the current local participant.
 The confirmed writer catalog resolves one installed private owner partition
 for the signed thread. The request supplies neither provider nor partition.
 For reconciliation the daemon finds the exact retained decision under the
