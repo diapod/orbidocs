@@ -224,6 +224,8 @@ SCHEMA_WHITELIST = (
     "agora-matrix-homeserver-admission.v1.schema.json",
     "agora-publication-admission-request.v1.schema.json",
     "agora-publication-record-request.v1.schema.json",
+    "agora-opinion-publication.local.v1.schema.json",
+    "agora-publication-handoff.local.v1.schema.json",
     "agora-publication-submission.v1.schema.json",
     "agora-publication-readback.v1.schema.json",
     "agora-publication-read-challenge.v1.schema.json",

@@ -2992,6 +2992,22 @@ transaction commits the opinion, author bytes, receipt and intent binding
 before D. Exact replay recovers that binding. A separate intent for the
 same exact public bytes needs its own binding within its window.
 
+For an ordinary P026 opinion, the local operator can submit
+[`agora-opinion-publication.local.v1`](../../schemas/agora-opinion-publication.local.v1.schema.json)
+to `POST /v1/agora/opinion-publication`. This requires an authenticated
+operator session and current local participant authority. The host verifies
+the signed author bytes and their digest. Consent names the exact relay
+authorities, the direct route and separate delivery and readback cutoffs.
+The delivery cutoff precedes the readback cutoff. The signed window lasts
+at most 24 hours. An exact operation replay recovers the original intent.
+A changed digest, destination set, route or cutoff requires a new operation.
+The owner commits the sealed intent and exact place grants before AD
+can take ownership. Expiry retires the sealed material and grants, keeping
+the operation tombstone for seven days. The result
+[`agora-publication-handoff.local.v1`](../../schemas/agora-publication-handoff.local.v1.schema.json)
+reports local handoff for each place. Confirmed admission requires the
+separate observation below.
+
 Expose a minimal authenticated result bound to the exact commit, destination
 and bytes. Whisper's contextual portion supplies its scope and evidence digest.
 The relay keeps status, inventory and witness internals private. Validate the
