@@ -686,8 +686,29 @@ body. A verified changed head or delegation durably fences the recorded
 authority. An owner cut naming the locally installed pair fences it
 before attempting the provider effect. A remote cut unknown to this
 profile can leave a residual window until the observation expires.
-Historical local reads keep their separate authorization. A live family
-still owns ongoing R7 refresh and its operation-level policy.
+Historical local reads keep their separate authorization.
+
+The local v3 custody also pins the accepted head and the delegated
+line scope. When an authorized participant selection or live receive
+finds an expired window, the daemon can renew it without the mnemonic.
+The installed line writer signs a fresh nonce-bound query. The pinned
+provider must report the same exact head at that delegate generation,
+and the protected journal must still select the same signed binding.
+The new window uses a strictly newer observation and the existing
+60-second and delegation bounds. A transport refusal supplies no
+authority. The query holds no role lock. Before live use, the signer
+reopens the protected authority under the same lock as durable fences,
+so a loaded role cannot bypass a recorded change. A local wall clock
+below the recorded journal floor suspends the live window until the
+clock catches up or the operator resolves the clock state.
+
+Advancing to a later publication requires independent provenance for
+the binding carried by that publication. An attested change of the
+accepted head fences the existing authority. The v1 and v2 readers
+continue to work with their original rules, and v2 requires a fresh
+stopped activation to gain the v3 anchor. Agora Vault recipient
+authority is independently scoped to the `agora-vault` bindings and
+the current owner policy.
 
 #### Publishing from the ordinary daemon
 
@@ -1056,9 +1077,10 @@ a revocation use a distinct ceremony. Verified revocations still narrow
 local use. Legacy journal entries remain historical after migration. A
 current local basis requires an authenticated head. The device-local
 v2 custody records the exact body revision and a bounded authority
-window for an explicitly activated successor. It is also excluded from
-profile archives. The v1 reader retains the migrated historical and
-inherited custody behavior.
+window for an explicitly activated successor. The v3 custody adds the
+accepted provider head and line scope for delegated renewal. Both
+versions are excluded from profile archives. The v1 reader retains
+the migrated historical and inherited custody behavior.
 
 #### X-Wing role recovery (P104-008)
 
