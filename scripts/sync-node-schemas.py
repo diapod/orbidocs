@@ -257,6 +257,7 @@ SCHEMA_WHITELIST = (
     "whisper-source-profile.v2.schema.json",
     "key-agreement-binding.v1.schema.json",
     "key-agreement-revocation.v1.schema.json",
+    "artifact-mailbox-fixture-roster.local.v1.schema.json",
     "artifact-mailbox-retirement-query.v1.schema.json",
     "artifact-mailbox-retirement-refusal.v1.schema.json",
     "agora-recovery-line-cas.v1.schema.json",

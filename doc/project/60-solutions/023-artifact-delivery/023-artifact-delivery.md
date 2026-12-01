@@ -2066,6 +2066,56 @@ The carrier trial used the Matrix API directly. Enrollment, Node fragment
 admission, signed retirement responses and the INAC boundary still need
 their runtime checks.
 
+#### Isolated mailbox signer admission {#isolated-mailbox-signer-admission}
+
+The isolation ceremony selects one federation with a verified active
+root pack and one sovereign subject authorized to issue this fixture.
+The local operator adopts the exact roster digest in a protected,
+device-local opt-in. The opt-in binds the federation, active root
+version and digest, authorized subject and roster digest. Each daemon
+uses its activated root snapshot and the subject's existing participant
+signature or organization threshold. Fixture enrollment uses distinct
+root keys held outside the participating daemons.
+
+The [private roster](../../../schemas/artifact-mailbox-fixture-roster.local.v1.schema.json)
+contains two to eight legacy node addresses and their P108 composite
+signing descriptors. Every node and signing CID is unique. The reader
+validates the legacy Ed25519 address and reproduces the signing CID
+from its `mldsa87+ed448@v1` descriptor. Up to 32 directed routes connect
+members. Both directions require separate entries when both are allowed.
+A matching route supplies one signer for the envelope and the other for
+the recipient's signed retirement response on that route. Transport
+admission and INAC authorization retain their own checks. The roster
+carries public keys; each node holds its own private key.
+
+The import limit is 48 KiB of canonical UTF-8 JCS, including signatures.
+Both times are whole-second RFC 3339 UTC. The validity window is
+`[not-before, not-after)` and lasts at most 24 hours. An observed time
+interval must fit entirely inside that window. Root custodians sign
+raw Ed25519 over JCS of
+`["orbiplex/ad/mailbox/fixture-roster/v1", rosterWithoutSignatures]`.
+The operator pins SHA-256 of the complete canonical roster. The
+import checks the pin and active root before resolving route signers.
+The domain and custody rule are specific to this fixture enrollment.
+
+The daemon's isolated composition must load the opt-in from local
+operator custody, separate from the portable profile, before starting
+workers. Production composition supplies no opt-in. A new roster
+requires explicit local adoption with the workers stopped. A root pack
+change also requires a restart. Receiving an old roster or restoring a
+portable archive grants no fixture authority. For the live acceptance,
+run the same build with and without protected opt-in, after restart and
+after profile restore. Verify the effect counts at INAC and peer storage.
+The production composite assignment and continuity stay with P104-013.
+
+Node `d6285db5b` implements the [roster import and selector](
+node:ad-host/src/matrix_mailbox_roster.rs). Rust 1.88 passed all 71 AD
+host tests and 208 Schema Gate tests. The four focused cases passed
+again. They cover absent admission, changed otherwise valid signed
+bytes, root and issuer mismatch, organization threshold, descriptor
+CID mismatch, federation and direction, and both validity edges.
+This evidence is at the AD library boundary.
+
 #### Mailbox retirement and bounded retry {#mailbox-retirement-and-bounded-retry}
 
 The first v2 profile permits one cryptographic replacement after
