@@ -772,6 +772,23 @@ scoped to the enrolled generation. A fresh publication can confirm
 the catalog after replacement while the binding still requires a
 successor adoption.
 
+The private v5 payload carries the writer catalog with the partition
+addressing keys in its encrypted portion. Its local publication digest
+is SHA-256 over JCS of the public-key and policy facts plus the address
+projection. The projection uses `addressing/commitments` and maps each
+private partition to its introduction generation and SHA-256 of the
+32-byte address key. The signed CAS still binds the exact ciphertext.
+A v4 catalog has no address keys and keeps the original digest profile.
+
+An approved loss repair preserves the keys of the selected confirmed
+base. An approved theft or unknown-incident repair rotates them before
+staging the repair ciphertext. An exact repair retry replays those
+staged bytes. Installation under the current cut retains the recovered
+addressing material in local excluded custody. Restaging the owner
+partition under the successor generation takes the matching recovered
+key. This operation leaves the live binding inactive until the
+independent successor adoption.
+
 If the result is uncertain, the operator uses `resume`, which sends
 the staged ciphertext without opening the Vault or using the phrase.
 A receipt confirms a historical storage effect. Prospective admission

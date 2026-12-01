@@ -677,7 +677,8 @@ Adding a thread uses the same owner history. An update of one grantee
 preserves the histories of other grantees. The store bounds the number
 of scopes and facts admitted through a command and the total catalog
 size. Profile archives exclude this device-local catalog. The normal
-P059 publication carries its facts inside the v4 encrypted capsule.
+P059 publication carries its facts inside an encrypted capsule. Payload
+v5 includes the private addressing state of the enrolled partitions.
 
 This ceremony stages the participant owner scope. Participant and nym
 grantee records can be staged under the participant owner's signed
@@ -781,8 +782,18 @@ ciphertext are carried in the immutable block. A new random 24-byte
 nonce and 16-byte opaque hint belong to each recipient wrap. The
 artifact address bytes are HMAC-SHA-256 under the private scope
 addressing key over `orbiplex/agora/vault-recording/address/v2`,
-one NUL byte and the UTF-8 message ID. Prepared retries preserve the
-original address and exact entry bytes.
+one NUL byte and the UTF-8 message ID. The daemon generates the
+32-byte key during the first enrollment of the owner partition. The
+provider and partition select its device-local sealed custody. A
+confirmed P059 recovery capsule preserves the key after loss. Repair
+after theft introduces a fresh random key under that repair's
+generation before CAS. The addressing generation identifies this
+transition independently of the agreement key index. The former
+device's key cannot derive the new addresses. The daemon resolves the
+address internally from the verified envelope and current partition.
+A prepared retry uses the original address and exact entry bytes
+when the same source remains eligible. Historical readback uses the
+exact retained address even after a binding or policy change.
 
 Each wrap encapsulates to the checked X-Wing agreement descriptor
 selected for that recipient. The closed P104 §3.2 context has
