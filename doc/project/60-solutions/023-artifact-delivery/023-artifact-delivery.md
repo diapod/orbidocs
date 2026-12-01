@@ -2408,6 +2408,19 @@ INAC and signed PDU run remains an open diagnostic. The acceptance archive
 holds `fed-crypto/p104-mailbox-m4-two-daemon/evidence/preflight-v1/manifest.sha256`
 with SHA-256 `fc05ac04d7a86c8fdd01395565ac167ddfdd2b6f1ad26b3973b54ceb809df683`.
 
+The first actual direct send passed the isolated Matrix carrier and reached
+the receiving INAC and AD acceptor. The fixture selected a JSON-e role
+executor contract and rejected the invocation at its missing `capability_id`.
+The receiver produced zero matching peer cache entries. Node `8693b94a3`
+uses the AD acceptor invocation contract. A separate local AD ingress probe
+on the installed daemon accepted both payload sizes with this correction.
+An independent stock Synapse exporter control verified a complete 738-byte
+signed PDU and its content hash. The corrected two-daemon run must still
+confirm both carriers, INAC acceptance, cache readback and sender settlement.
+The acceptance archive holds
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/direct-refusal-v1/manifest.sha256`
+with SHA-256 `8c7dc9aa4db91192838834fc370ab39bf0ce6235b67f83fd013502e485d6fc26`.
+
 #### Mailbox retirement and bounded retry {#mailbox-retirement-and-bounded-retry}
 
 The first v2 profile permits one cryptographic replacement after
