@@ -749,6 +749,15 @@ publication resolves a fresh repaired-head comparison through the
 provider CAS. The daemon still requires the separate current-writer
 check against the accepted new catalog before preparation.
 
+Choosing an older content base retains only grants that survive every
+verified later roster in that scope. A removed recipient is absent from
+the repaired roster even when a later observed revision names it again.
+The ceremony signs the narrowed successor to the latest linked policy.
+A grant first observed after the selected base stays on the operator's
+approval list. This limits future wraps while earlier exact ciphertext
+and wraps retain their historical semantics. Pending changes and gaps
+in authority leave new writes withheld.
+
 Preparation resolves the exact owner key and its private index under
 the adopted revision floor and the confirmed catalog window. The
 thread roster follows its authenticated effective chain, including the

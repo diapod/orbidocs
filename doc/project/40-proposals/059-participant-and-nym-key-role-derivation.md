@@ -783,15 +783,29 @@ private partition to its introduction generation and SHA-256 of the
 A v4 catalog has no address keys and keeps the original digest profile.
 
 An approved loss repair preserves the keys of the selected confirmed
-base. An approved theft or unknown-incident repair rotates them before
-staging the repair ciphertext. An exact repair retry replays those
+base unless a later reviewed version shows an address key change in
+a base partition. In that case, and for theft or an unknown incident,
+repair generates fresh keys before staging the ciphertext. Review
+uses address commitments and discards the later keys. An exact repair retry replays those
 staged bytes. The private v6 repair payload can include
 `recordings/replacement-floor`, the 32-byte digest of the corrected writer
 catalog, including its addressing commitments. The floor is eligible
 after confirmed loss or a recorded theft-with-protection decision.
-Later reviewed versions must establish the same catalog. Changed or
-unreadable later writer facts leave write authority withheld pending
-review of restrictions. Historical reads remain available.
+For each base writer scope, B authenticates the later roster history
+under the same provider, partition, thread and owner. A linked,
+effective chain permits the ceremony to append a narrowing revision.
+Each retained grant belongs to the base and to every observed later
+roster, with the half-open intersection of its intervals. Removed
+or reintroduced rights and rights first observed later require an
+independent owner decision. The owner sees held positives in
+`recordings/writer-review` before approving the exact repair.
+
+Verified key revocations survive independently of the roster decision.
+A later binding for a grantee requires reconsideration of that grantee
+before a new wrap. A changed owner binding, unauthenticated or missing
+writer history, equivocation or a pending changed roster withholds
+the writer floor. A previous repair with a withheld floor is not
+sufficient to establish one. Historical reads remain available.
 
 Installation verifies the exact current repair acceptance while the
 line is cut. It retains the eligible floor and addresses in local
@@ -801,7 +815,9 @@ the succeeding device generation. One distinct derived recipient
 key extends the authenticated binding history at the next key index.
 The first delegated publication compares against the repaired head.
 Only current provider confirmation of the resulting catalog makes the
-staged key eligible for live recording.
+staged key eligible for live recording. Its observation window and the
+owner-authenticated repair time bound the clock used to select the
+replacement roster.
 
 If the result is uncertain, the operator uses `resume`, which sends
 the staged ciphertext without opening the Vault or using the phrase.
