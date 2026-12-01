@@ -643,9 +643,11 @@ For a prepared replacement, the stopped-profile owner runs
 `version` and `ciphertext/sha256`, or null), `valid/from`,
 `valid/until` and `intent/not-after`. Times are epoch seconds.
 `operation/id` is a fresh multibase base64url encoding of 32 bytes.
-The two proposed delegate IDs come from the profile's prepared device
-keys. The provider operator enrolls both public descriptors before the
-ceremony.
+The stopped profile supplies the two public descriptors from its prepared
+device keys. Both owner proofs bind their role-specific KeyIds. The
+provider verifies the canonical blocks at those CIDs and installs both
+with the successor authority. The provider operator still approves the
+repaired head and prepares its capacity reserve.
 
 The ceremony checks a fresh authority observation at the adopted pin.
 While cut, it compares the signed head to the operator's exact request

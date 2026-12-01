@@ -942,15 +942,17 @@ the provider response signer have separate custody.
 Each connection accepts one request. The 41-byte header consists
 of a one-octet operation (1 for authority, 2 for cut, 3 for head,
 4 for CAS, 5 for history read, 6 for successor installation, 7 for Vault
-passport issuance or refresh, 8 for a Vault operation and 9 for an
-owner retention control), the 32 raw
+passport issuance or refresh, 8 for a Vault operation, 9 for an
+owner retention control and 10 for an owner grant control), the 32 raw
 octets of the opaque line, the unsigned 32-bit control length and the
 unsigned 32-bit attachment length. Both lengths use big-endian order.
 The ordinary signed control is followed by the exact nonempty snapshot
 for CAS. Opcode 8 uses a two-octet big-endian passport length within
 the control, followed by the exact passport and operation proof. Both
-records must be present. The optional attachment carries the exact PUT
-entry. Other requests carry no attachment.
+records must be present. The optional kind-8 attachment carries the
+exact PUT entry. Kind 6 can carry the two canonical
+[successor blocks](#recovery-device-successor). All other request kinds
+carry no attachment.
 
 Each side derives the Vault channel binding from its negotiated TLS
 1.3 connection using the label
@@ -961,9 +963,10 @@ Retry on a fresh connection requires a fresh holder proof and preserves
 the exact prepared PUT entry. One request per connection prevents
 reusing the proof within a connection.
 
-The receiver checks the header, 16 KiB control limit and configured
-attachment ceiling before allocation. The admitted line policy can
-further narrow the CAS snapshot ceiling. The host bounds concurrent
+The receiver checks the header and the 16 KiB control limit before
+allocation. CAS and Vault attachments use the configured size ceiling.
+The admitted line policy can further narrow the CAS snapshot ceiling.
+The successor block pair has its own 7258-byte ceiling. The host bounds concurrent
 connections and applies an absolute network deadline covering
 handshake, signing and incremental reads.
 
@@ -1119,8 +1122,18 @@ requires fresh proofs from the admitted line and Vault owners in the
 cover the closed JCS body with `proofs` omitted. It binds the provider,
 opaque line, cut generation, version and ciphertext digest of the
 prepared head, operation ID, distinct new delegate KeyIds, delegation
-validity and exclusive intent deadline. Both prospective composite
-signing descriptors must be enrolled with the provider for ingress.
+validity and exclusive intent deadline.
+
+The kind-6 private recovery frame can carry both prospective descriptor
+blocks as an attachment to the signed control. Its first two bytes give
+the unsigned big-endian byte count of the writer block. The writer
+block follows, then the Vault block consumes the remaining bytes. Each
+block uses the exact P104 `key-descriptor` CID representation, at most
+3628 bytes, with suite `mldsa87+ed448@v1`. The two signed role-specific
+KeyIds authenticate the exact blocks. Both prepare and apply carry the
+pair. A frame with an empty attachment uses the existing provider-local
+registry for both prospective descriptors. The provider supports the
+attachment before a stopped profile uses it to enroll new devices.
 
 The provider matches the exact current head and prepared reserve, then
 checks that both proposed keys are separate from the provider, owners
@@ -1135,10 +1148,14 @@ the provider grants the challenge.
 
 The provider allocates 16 KiB for successor metadata during rearm.
 The prepare and apply transactions progressively release that
-reservation. Installation advances the authority generation, installs
-both delegate references and their validity atomically, preserves the
-exact head as the owner recovery base and makes the prepared capacity
-available to the next cut. The
+reservation. Installation advances the authority generation and commits
+both delegate references, their validity and any enrolled blocks in the
+same transaction. The exact head becomes the owner recovery base and the
+prepared capacity becomes available to the next cut. The current line
+and generation scope reads of the stored blocks after restart. A cut
+removes both blocks together with the delegate references. The initial
+admission, the owner pins and the pre-enrolled compatibility form use
+the startup registry. The
 [provider response](../../../schemas/agora-recovery-device-successor-response.v1.schema.json)
 binds the exact intent and challenge or acceptance. Once the operation
 has committed, the same preparation can recover the original challenge
