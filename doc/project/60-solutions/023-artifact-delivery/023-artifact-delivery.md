@@ -1873,9 +1873,10 @@ guarantee nor a measurement of secret destruction.
 | Prepublication lead | At least `T` | Recipient schedules successor publication before the authenticated boundary. |
 | Remaining sender horizon | At least `E + W + R`, 176,400 at the defaults | AD checks the effective deadline from delivery, recovery and policy at submission. |
 
-- A signed epoch record binds the expected recipient, purpose
-  `ad-mailbox`, exact verified binding CID, generation, epoch start and
-  end and `W`. Adjacent epochs share a boundary. The recipient gives the
+- A [signed epoch record](#signed-mailbox-epoch-record) binds the
+  expected recipient, purpose `ad-mailbox`, exact signed binding digest,
+  generation, epoch start and end and `W`. Adjacent epochs share a
+  boundary. The recipient gives the
   associated agreement binding the same start and a hard `not-after` at
   the epoch end plus `2T`. This covers the latest possible selection
   under the bounded clock without extending the receive grace. A known
@@ -1918,6 +1919,49 @@ guarantee nor a measurement of secret destruction.
 
 The runtime source of bounded time and physical erasure qualification
 remain part of M3. The wire reader uses the following candidate profile.
+
+#### Signed mailbox epoch record {#signed-mailbox-epoch-record}
+
+The recipient publishes an [epoch record](../../../schemas/artifact-mailbox-epoch.v1.schema.json)
+alongside the matching `key-agreement-binding.v1`. The P104 subject is
+`node:did:obx` for the expected composite signer, and the binding purpose
+is `ad-mailbox`. The binding authorizes a fresh X-Wing descriptor under
+that single purpose. The epoch record adds the S023 route's `federation/id`
+and `recipient/node-id`, the generation, `key/id`, `binding/sha256`,
+`epoch/start`, `epoch/end` and `receive-grace/seconds`. The recipient
+authority comes from the independently established route. In isolation,
+the route can name a legacy address enrolled to the composite signer.
+
+The epoch record is at most 12 KiB, and the binding is at most 16 KiB.
+Both complete records use exact UTF-8 JCS, including their proofs.
+`binding/sha256` addresses those complete binding bytes. Under the
+`ad-mailbox-epoch.v1` domain, the recipient signs JCS of the epoch
+record with only `proof` removed. Both records use
+`mldsa87+ed448@v1` with the expected signing CID under P104 §7.2.
+The epoch verifier uses the same canonical record and descriptor readers
+as the agreement verifier. Its result exposes the agreement key and the
+exact pair of signed digests carried by a retirement reference.
+
+Both epoch times are whole UTC seconds on or after the Unix epoch.
+`epoch/start` equals binding `not-before`. Binding `not-after` equals
+`epoch/end + 2T`. Apply the federation's narrower bounds for duration
+and receive grace when configured. An immediate successor uses fresh
+ML-KEM and X25519 public components, identifies the previous key in
+`supersedes`, increments generation by one, and begins at the precise
+previous epoch end. The history owner
+retains exact published bytes across retries and applies P104 §7.7
+conflict, freshness and revocation rules before selection. The immutable
+epoch pair supplies parameters for that decision.
+
+Node `3e54db34c` checked the [reader](node:ad-host/src/matrix_mailbox_epoch.rs)
+using the admitted route and independently altered signed inputs. The
+five scoped cases passed twice. They cover exact bytes, scope and domain,
+window limits, successor linkage and the rejection of a repeated ML-KEM
+or X25519 component even with a different CID. In the same workstream,
+420 library tests and both existing wire vectors passed. Three optional
+library tests stayed ignored. Lean reran 22 epoch and 25 retry traces
+under the existing model assumptions. The runtime clock and worker
+checks remain separate from this record evidence.
 
 #### Mailbox v2 wire profile {#mailbox-v2-wire-profile}
 
