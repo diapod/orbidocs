@@ -233,6 +233,13 @@ Reputacja to wektor cech, np. reliability, competence, safety, benevolence. Zdar
 związane z ochroną społeczności i jej członków mają osobną ścieżkę wag i dominują
 w obszarze bezpieczeństwa.
 
+Warto pytać, w jakiej sprawie i wobec kogo ktoś okazał się godny zaufania.
+Uznanie we własnym kręgu samo w sobie niewiele mówi o traktowaniu osób
+spoza niego. Z kolei brak wspólnej historii lub przynależność do innej grupy
+nie daje podstaw do zarzutu. Ocenę można sprostować w świetle nowych ustaleń.
+Za działanie odpowiada ten, kto je podjął lub do niego upoważnił. Sama
+przynależność do tej samej wspólnoty nie przenosi winy na innych.
+
 "Dowód krzywdy" (zwłaszcza wielokrotnej) uruchamia tryb czerwonej flagi: ograniczenie
 uprawnień routingowych niezależnie od technicznego dorobku węzła. Anty-Sybil: oceny
 od nowych/niezaufanych węzłów mają niską wagę, dopóki nie ma historii/dowodów. Jeżeli
@@ -367,6 +374,13 @@ ekonomii systemu. Ta wartość nie powiela prywatności ani przejrzystości, tyl
 warstwę bodźców: jeżeli pojawia się napięcie między dobrem użytkownika a interesem
 systemu, konflikt ma być rozbrojony mechanicznie przez reguły rozliczania, budżety,
 limity ról i audyt zachęt, a nie przez narrację.
+
+Służąc wspólnocie, bierzemy pod uwagę także tych, którzy ponoszą skutki jej
+decyzji poza jej granicami. Lojalność wobec swoich nie usprawiedliwia
+przerzucania szkody na sąsiadów ani odbierania im wpływu na własne życie.
+Osoba dotknięta działaniem powinna móc przedstawić swoje racje i zakwestionować
+decyzję przed tymi, którzy mają mandat do jej rozpatrzenia, także gdy sama do
+wspólnoty nie należy.
 
 DIA nie optymalizuje na "zaangażowanie" ani przywiązanie. Optymalizuje na rezultat
 użytkownika i odwracalność szkody, mierzone wprost, nawet jeśli oznacza to, że
@@ -939,26 +953,18 @@ przepustką do władzy.
 
 ### Dar i wymiana jako jeden obieg
 
-Ekonomie daru działają najlepiej w małych społecznościach: dawca i odbiorca
-znają się osobiście, wdzięczność ma twarz, a koszt nadużycia jest wysoki, bo
-reputacja jest widoczna i lokalna. Wraz ze wzrostem systemu ten mechanizm
-słabnie: odpowiedzialność przestaje być osobista, dawca nie widzi odbiorcy,
-odbiorca nie czuje zobowiązania, a nadużycia stają się statystyką, a nie
-wstydem czy winą.
+Kiedy ludzie znają się osobiście, łatwiej im dostrzec, komu dar pomógł i kto
+ponosi jego koszty. W większej społeczności tę odpowiedzialność pomagają
+zachować także instytucje, dzięki którym wiadomo, do kogo zwrócić się
+w razie szkody. Ludzie, którzy się nie znają, mogą uzgodnić zakres pracy,
+wynagrodzenie i sposób rozstrzygnięcia sporu. Nawet przy jasnej umowie za
+skutkami decyzji stoi konkretna osoba.
 
-Dlatego duże systemy społeczne historycznie przechodzą na ekonomię wymiany:
-odpowiedzialność zostaje zamieniona w środek płatniczy, kontrakt zastępuje relację,
-a osobiste zaufanie zmienia się w procedurę. To ułatwia współdziałanie między obcymi,
-lecz rodzi własne patologie: alienację, redukcję człowieka do strony transakcji
-i zanik poczucia, że za skutkami decyzji stoi konkretna osoba. Środek płatniczy staje
-się wtedy buforem moralnym między intencją a skutkiem.
-
-DIA uznaje, że oba porządki, daru i wymiany, mają granice skuteczności wyznaczone
-przez skalę, i że żaden z nich sam nie rozwiązuje problemu odpowiedzialności w dużym
-systemie. Dar degeneruje się do klientelizmu, gdy trafia do ludzi, którzy nie są
-w stanie odwzajemnić się ani rozliczyć dawcy z intencji. Z kolei wymiana degeneruje
-się do biurokracji, gdy procedura zastępuje osąd, a nikt nie jest winien, bo "system
-tak działa".
+Dar może stać się narzędziem klientelizmu, gdy dawca uzależnia pomoc od
+lojalności, a osoba przyjmująca ryzykuje utratę wsparcia, jeśli odmówi,
+odejdzie lub zakwestionuje warunki. Kto nie może się odwzajemnić, zachowuje
+prawo do pomocy. Wymiana ma własne ryzyko: gdy procedura zastępuje osąd,
+każdy może uznać, że za wyrządzoną szkodę odpowiada ktoś inny.
 
 Dodatkowo, transakcyjna ekonomia ma również bardziej brutalny skutek, gdy powstaje
 w niej zjawisko "pralni sprawczości". Dzieje się tak, gdy środek płatniczy bądź jego
