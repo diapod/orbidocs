@@ -690,8 +690,25 @@ the round trip. A different head, a restaged catalog or the absence of
 a current delegate prevents the writer from acquiring a witness. A
 stored receipt remains evidence of the original effect. The witness
 expires at the earlier of the query lifetime and the end of the
-delegation. Preparation and first disclosure also require effective
-family history and current message authorization.
+delegation.
+
+The initial stopped ceremony can adopt the exact effective owner
+binding under the first enrolled delegation. The adoption stays in
+local device custody. An earlier catalog format is readable and needs
+an explicit restaging ceremony before any initial adoption. A later
+delegation requires successor adoption through the recovery ceremony.
+Recovering or republishing an earlier signed catalog preserves its
+facts for review and historical use.
+
+Preparation resolves the exact owner key and its private index under
+the adopted revision floor and the confirmed catalog window. The
+thread roster follows its authenticated effective chain, including the
+last saved revision. A prepublished roster leaves its predecessor in
+effect until the transition. A gap or conflict in the effective chain
+withholds preparation. Expiry of the effective head keeps the old
+roster displaced. The writer also refuses an earlier clock sample
+than its durable floor. Current message authorization still governs
+the Messaging ingress and the first disclosure.
 
 ### Private recording grants {#private-vault-grants}
 

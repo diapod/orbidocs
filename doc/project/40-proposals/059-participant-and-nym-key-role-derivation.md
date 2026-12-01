@@ -765,8 +765,12 @@ publication journal. The live recording family obtains a fresh
 observation from the enrolled delegate and checks the scope,
 generation and exact staged CAS before opening that seal. Older
 participant-only seals remain usable for the participant binding.
-Local Sealer masters, device keys, role seeds, staged delivery intents
-and local authority windows stay outside the capsule.
+Local Sealer masters, device keys, role seeds, staged delivery intents,
+the device-local binding adoption and local authority windows stay
+outside the capsule. The adopted recording binding is independently
+scoped to the enrolled generation. A fresh publication can confirm
+the catalog after replacement while the binding still requires a
+successor adoption.
 
 If the result is uncertain, the operator uses `resume`, which sends
 the staged ciphertext without opening the Vault or using the phrase.
