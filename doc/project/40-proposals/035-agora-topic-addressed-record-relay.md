@@ -2914,6 +2914,24 @@ history readable.
 describes the room's transport state. Individual relays establish their own
 admission decisions.
 
+The room's local admission read names the saved room approval. With no
+selected destination, it reads the author's retained observations. Selecting
+one relay from the approved `destination/ids` permits a fresh challenge
+through its adopted read route. Each relay's outcome stands on its own.
+The common transport handoff remains a room fact. The read uses the frozen
+intent and can proceed after the send cutoff, within the signed read horizon.
+The approved relay list and private intent key stay in the author checkpoint.
+
+The author verifies a response before recording it under the exact room
+attempt and selected destination. A waiting observation may advance to a
+confirmed local commit. A later waiting, unavailable or unresolved read
+preserves any confirmed result. Repeated equivalent observations do not use
+new journal capacity. The author rechecks consent at both network requests
+and at the commit that records an observation. Withdrawal closes fresh reads
+while retained authorized history remains readable within its existing
+retention horizon. A failed read leaves the room handoff and every other
+relay outcome unchanged.
+
 The local operator uses [nym-authorship-publication-readback.local.v1](../../schemas/nym-authorship-publication-readback.local.v1.schema.json)
 to read retained outcomes. Explicitly selecting one previously approved relay
 allows a challenged read. A request without a selected relay reads local
