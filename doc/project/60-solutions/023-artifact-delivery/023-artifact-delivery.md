@@ -2554,15 +2554,26 @@ The reply is a canonical JSON string of at most 192 UTF-8 bytes with only
 bytes. The outcome is one of `accepted`, `refused`, `unknown` and
 `retired-not-attempted`. A `null` payload leaves the observation unavailable.
 The recipient pins the direction and reads the exact durable epoch fact.
-A possible-call marker and uncovered absence remain unknown. An accepted
-or refused terminal fact can settle the work while the epoch is still live.
+A covered possible-call marker can advance only from a terminal receipt
+for the exact peer and attempt. For standard AD ingress, INAC supplies the
+device-local attempt identity after validating and authorizing the push. AD
+commits the binding with the admission result in one durable transaction.
+An absent, foreign or nonterminal receipt leaves the attempt unknown. A
+refusal before AD cannot supply this receipt. On another local profile
+without the continuous epoch fence, the receipt cannot create coverage.
+
+A live receiver may repair a missing peer-cache projection from the
+original authenticated frame after an accepted fact. It publishes the
+projection without replacing a different current index and without a
+second INAC call. The WSS reader may settle an exact receipt after epoch
+retirement. It reads no payload and the retired epoch stays closed.
 
 `retired-not-attempted` permits the caller to consider the normal
 replacement pipeline. That pipeline independently requires the signed
 retirement refusal and the active-session commit. The read itself neither
-spends an emission nor authorizes a replacement. Reconciliation for a
-possible call whose result was lost, peer-cache repair and the deployed
-two-node exchange remain acceptance obligations.
+spends an emission nor authorizes a replacement. Live issuer updates,
+signed PDU measurements and the deployed two-node exchange remain
+acceptance obligations.
 
 #### Mailbox epoch model {#mailbox-epoch-model}
 
