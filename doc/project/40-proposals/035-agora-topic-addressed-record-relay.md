@@ -3663,6 +3663,13 @@ reservation and outcome. A nonce conflict refuses. Final admission releases the
 reservation and commits the exact record, inventory effects and final outcome
 together. The versioned evidence binds both clocks and policy identity.
 
+The takeover observation follows durable storage of the intake. If restart
+finds a reservation without that observation, its outcome is unresolved.
+Replay preserves this result and the reservation cannot authorize final
+admission or establish absence. Expiration releases the material and capacity.
+Keep the covered attempt binding for the remaining authorized read window so
+pruning cannot turn the reservation into an assertion of no effect.
+
 [Admission receipt v3](../../schemas/agora-admission-receipt.v3.schema.json)
 is the full-record SQLite deferral claim. The witness signs JCS canonical JSON
 under `orbiplex.agora-admission-receipt.v3` followed by a zero byte, with
