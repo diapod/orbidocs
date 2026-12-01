@@ -388,8 +388,11 @@ emission requires the stricter emission lease.
 
 This planned profile is the time law for
 [P035-019-DEFER](../035-agora-topic-addressed-record-relay.md#admission-receipt-tracker).
-One new v6 profile instance authorizes only `whisper-signal.v5`. It reuses
-certificate v5, exact-use v2 and the existing sealed issuance v4 families.
+The [v6 profile family](../../../schemas/whisper-source-profile.v6.schema.json)
+uses `witnessed-deferred-admission-receipt-v1` for SQLite. A new instance
+authorizes only `whisper-signal.v5` for signal publication, including every
+signal in its optional uniform request set. It reuses certificate v5,
+exact-use v2 and the existing sealed issuance v4 families.
 Before use it requires separately approved profile and policy digests and an
 admitted witness. The existing `witnessed-admission-receipt-v1` policy stays
 single-phase. Its proof remains checked across the decision-to-commit

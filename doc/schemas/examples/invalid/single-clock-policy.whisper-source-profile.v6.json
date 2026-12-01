@@ -1,0 +1,38 @@
+{
+  "schema": "whisper-source-profile.v6",
+  "profile/kind": "production",
+  "federation/id": "federation:example",
+  "issuer/id": "council:did:key:z123",
+  "epoch/anchor": "1970-01-05T00:00:00Z",
+  "source/derivation": "issuer-derived-v1",
+  "renewal/default": "on-demand",
+  "key/active-limit": 4096,
+  "renewal/consent-limit": 7,
+  "clock/skew-seconds": 5,
+  "epoch/seconds": 604800,
+  "certificate/ttl-seconds": 86400,
+  "request/ttl-seconds": 900,
+  "status/collection-max-age-seconds": 3600,
+  "status/emission-max-age-seconds": 300,
+  "retention/identifying-seconds": 86400,
+  "retention/reset-buffer-seconds": 300,
+  "retention/tombstone-seconds": 604800,
+  "epoch/certificate-limit": 2048,
+  "publication/matrix-time-policy": "authenticated-admitted-homeserver-v1",
+  "publication/sqlite-time-policy": "witnessed-admission-receipt-v1",
+  "source/activation-policy": "post-reset-collection-drain-v1",
+  "publication/window-start": "2026-11-30T00:00:00Z",
+  "publication/window-end": "2026-12-07T00:00:00Z",
+  "receipt/key-window-seconds": 3600,
+  "receipt/commit-budget-seconds": 5,
+  "scope/use-selection": "explicit-request",
+  "scope/authorized-uses": [
+    {
+      "record/kind": "whisper-signal",
+      "content/schema": "whisper-signal.v5",
+      "topic/key": "ai.orbiplex.whispers/workplace-load",
+      "disclosure/scope": "federation-scoped",
+      "signing/use": "publication"
+    }
+  ]
+}

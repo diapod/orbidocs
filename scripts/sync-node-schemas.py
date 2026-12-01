@@ -124,6 +124,7 @@ SCHEMA_WHITELIST = (
     "whisper-source-certificate.v5.schema.json",
     "whisper-source-exact-use.v2.schema.json",
     "whisper-source-profile.v5.schema.json",
+    "whisper-source-profile.v6.schema.json",
     "whisper-source-profile.v4.schema.json",
     "whisper-source-certificate.v4.schema.json",
     "nym-issuer-consent-request.local.v1.schema.json",
@@ -968,6 +969,7 @@ SCHEMA_WHITELIST = (
 )
 
 EXAMPLE_WHITELIST = (
+    "production.whisper-source-profile.v6.json",
     "related-case.whisper-signal.v4.json",
     "publish.whisper-signal.v5.json",
     "correct.whisper-signal.v5.json",
@@ -1702,6 +1704,8 @@ EXAMPLE_WHITELIST = (
 )
 
 INVALID_EXAMPLE_WHITELIST = (
+    "mixed-signal-families.whisper-source-profile.v6.json",
+    "single-clock-policy.whisper-source-profile.v6.json",
     "empty-related.whisper-signal.v4.json",
     "duplicate-related.whisper-signal.v4.json",
     "non-signal-target.whisper-signal.v4.json",
