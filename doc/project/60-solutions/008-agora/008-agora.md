@@ -826,8 +826,21 @@ grantee remain outside provider control.
 
 This grant controls ciphertext retrieval. The private authorization
 index and the independently selected agreement key control successful
-opening. Distribution of that index and fresh-profile grantee
-installation belong to the recording custody workflow.
+opening. In the isolated custody profile, the stopped grantee stages
+the controlled encrypted pointer with the recovery phrase and an
+ordinary operator unlock. The daemon seals a current index scoped to
+the pinned provider, grantee partition, artifact, exact grant revision
+and installed device generation. Historical admission alone leaves
+that index absent. Replacement devices stage it under their own grant
+authority after independently restoring access.
+
+A current read uses the ordinary operator passphrase, a finite signer
+lease and a fresh List/Get-only passport. The provider checks current
+retrieval authority, while the daemon matches the admitted version
+and wrap against the sealed index. A nym read also requires the exact
+active entry in the local private Vault. The daemon rechecks the
+local lease and custody before publishing an owner-only file. The
+historical R6 path retains its separate unlock and local authority.
 
 ### Versioned private Vault entries {#vault-entry-v2}
 
