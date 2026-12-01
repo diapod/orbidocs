@@ -2139,11 +2139,15 @@ Require `S` to equal the canonical serialization of its validated value.
 The receiver uses admissible epoch state for the KEM handle, checks AEAD,
 validates the closed, canonical `B`, recomputes `M` from the exact frame,
 and verifies both signature components with the independently authorized
-sender descriptor. A signing CID in the proof is a selector rather than
-proof of its own authority. Only this verified sender and frame reach
-INAC. Only successful INAC admission can trigger the peer artifact write.
-A retired epoch carries no sender proof on its own. A Matrix event alone
-cannot trigger a signed retirement response or authorize a retry.
+sender descriptor. A signing CID in the proof selects an independently
+authorized key. The v2 mailbox accepts an INAC push with explicit
+authorization and an idempotency key. It checks the closed INAC frame
+schema, verifies inline byte identity and rechecks the route window
+before calling the bridge with the verified sender. INAC verifies the
+passport and decides admission. Only an ingested push may populate the
+peer artifact cache. A retired epoch carries no sender proof on its own.
+A Matrix event alone cannot trigger a signed retirement response or
+authorize a retry.
 
 The separate legacy Matrix event type and v1 reader follow the dated
 cutover policy. A failure in a v2 path cannot fall back to v1.
@@ -2188,9 +2192,17 @@ and 9,153 for each fragment. Two fresh carrier runs agreed.
 The scoped result is `fed-crypto/p104-mailbox-m3-wire/carrier/vector-carrier.json`
 in the acceptance workspace, SHA-256
 `d65a0db924fde41ecb04adb628bcfe53ed54da3b508f8fa3792e0770b8fef401`.
-The carrier trial used the Matrix API directly. Enrollment, Node fragment
-admission, signed retirement responses and the INAC boundary still need
-their runtime checks.
+The carrier trial used the Matrix API directly. Daemon enrollment,
+durable account reception, signed retirement responses and the INAC
+boundary still need their two-node runtime checks.
+
+A 2026-12-01 compiler audit matched six macOS timing, receive-fence,
+bounded-clock, software custody, envelope and carrier logs to artifacts
+compiled by Homebrew rustc 1.98. Cargo was version 1.88 in those runs.
+The original manifests retain their recorded labels. The audit is
+`fed-crypto/p104-mailbox-m4-inbound/macos-compiler-audit.json` in the
+acceptance workspace (SHA-256
+`8c1f49df537c48905daf86e19478f4f12e23f2940f0eefce8f50217c48a2ab5f`).
 
 #### Isolated mailbox signer admission {#isolated-mailbox-signer-admission}
 
