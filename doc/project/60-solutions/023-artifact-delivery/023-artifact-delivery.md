@@ -2468,8 +2468,27 @@ revocation in the running owner while successor custody was unavailable,
 and refused before INAC and peer storage. It retained the successor after
 staging and refused a separate old-epoch event after source removal and
 restart. Linux Rust 1.94.1 checked the daemon and the provisioner and passed
-69 selected Matrix tests with two process clock cases opt-in. The installed
-live sender and receiver replay and shared trace correspondence remain open.
+69 selected Matrix tests with two process clock cases opt-in.
+
+Node `e9beb4c0d` checks the issuer revision within the write-floor
+transaction. A stale revision grants no selection and still records the
+bounded clock observation. It is retryable under the same retained
+deadline. A new send effect still requires the exact prepared epoch, the
+independently authorized route and execution lease. The receive owner
+returns history without a sender selection handle.
+
+The same 22 issuer rows run through Lean and the Rust selection owner.
+Rust constructs actual signed epochs, bindings and revocations under the
+fixture roster. A randomized proof replay keeps the first wire reference.
+Each effect uses a branch of the SQLite cut to keep its clock floor from
+influencing other issuer cases. The cumulative floor and receive grace
+have their own shared models. On Rust 1.88, 129 native AD host tests and 13
+daemon mailbox tests passed. On Linux Rust 1.94.1, the daemon check and 70
+Matrix tests passed with two process clock cases opt-in. The acceptance
+workspace holds
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/issuer-revision-cut-v1/manifest.sha256`
+(SHA-256 `c0d63f890e112859ba12c97599ae88a92ae870bc21bec7506f27b268f931da49`).
+The installed-worker repeat and full isolated qualification remain open.
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
