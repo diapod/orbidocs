@@ -57,6 +57,7 @@ This page is generated from canonical JSON Schema files under `/doc/schemas`.
 | [`agora-admission-readback.v3.schema.json`](../schemas/agora-admission-readback.v3.schema.json) | [`agora-admission-readback.v3.md`](schemas/agora-admission-readback.v3.md) |  |
 | [`agora-admission-receipt.v1.schema.json`](../schemas/agora-admission-receipt.v1.schema.json) | [`agora-admission-receipt.v1.md`](schemas/agora-admission-receipt.v1.md) |  |
 | [`agora-admission-receipt.v2.schema.json`](../schemas/agora-admission-receipt.v2.schema.json) | [`agora-admission-receipt.v2.md`](schemas/agora-admission-receipt.v2.md) |  |
+| [`agora-admission-receipt.v3.schema.json`](../schemas/agora-admission-receipt.v3.schema.json) | [`agora-admission-receipt.v3.md`](schemas/agora-admission-receipt.v3.md) |  |
 | [`agora-admission-request.v1.schema.json`](../schemas/agora-admission-request.v1.schema.json) | [`agora-admission-request.v1.md`](schemas/agora-admission-request.v1.md) |  |
 | [`agora-admission-source-policy.v1.schema.json`](../schemas/agora-admission-source-policy.v1.schema.json) | [`agora-admission-source-policy.v1.md`](schemas/agora-admission-source-policy.v1.md) | [`doc/project/40-proposals/035-agora-topic-addressed-record-relay.md`](../project/40-proposals/035-agora-topic-addressed-record-relay.md) |
 | [`agora-admission-write-result.local.v1.schema.json`](../schemas/agora-admission-write-result.local.v1.schema.json) | [`agora-admission-write-result.local.v1.md`](schemas/agora-admission-write-result.local.v1.md) |  |

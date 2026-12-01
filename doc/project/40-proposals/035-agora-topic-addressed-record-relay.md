@@ -3663,6 +3663,30 @@ reservation and outcome. A nonce conflict refuses. Final admission releases the
 reservation and commits the exact record, inventory effects and final outcome
 together. The versioned evidence binds both clocks and policy identity.
 
+[Admission receipt v3](../../schemas/agora-admission-receipt.v3.schema.json)
+is the full-record SQLite deferral claim. The witness signs JCS canonical JSON
+under `orbiplex.agora-admission-receipt.v3` followed by a zero byte, with
+`signature` omitted from the preimage. `intake.received/at` is T0. The
+`intake.committed/at` observation bounds
+durable takeover from above and must precede `intake.deadline`. At final
+admission `accepted/at` is the decision clock, `committed/at` is T1 and
+`attested/at` is the witness signing observation. Require T0 through
+takeover within the delivery and intake commit limits. Require takeover
+no later than the final decision. Both the final decision and the witness
+use the independently admitted profile and deferred receipt policy. The
+host signer requires a separate v3 purpose grant and a one-use preparation
+bound to the caller, profile and policy. Receipt inspection also requires
+the corresponding witness source grant.
+
+The receipt binds the exact author bytes, including the author proof. The
+intake evidence digest binds the durable intake for those same bytes. It
+does not disclose the submitter binding, private attempt keys, quotas or
+the relay's dependency index. The nested status fields identify the
+verified intake snapshot. The top-level status fields identify the
+snapshot used at the final decision and commit. Consumers verify both
+roles explicitly. The established v1 and v2 readers retain their original
+clock and source semantics.
+
 Apply record and byte limits before durable takeover, globally, per verified
 source and scope, and per authenticated submitter. Apply the same quota laws
 at first use in the Matrix receiver, with the authenticated sender binding

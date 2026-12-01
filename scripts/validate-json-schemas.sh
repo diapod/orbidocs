@@ -68,6 +68,7 @@ schema_for_file() {
     *.agora-matrix-homeserver-admission.v1.json) echo "$SCHEMAS_DIR/agora-matrix-homeserver-admission.v1.schema.json" ;;
     *.agora-admission-receipt.v1.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v1.schema.json" ;;
     *.agora-admission-receipt.v2.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v2.schema.json" ;;
+    *.agora-admission-receipt.v3.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v3.schema.json" ;;
     # Explicit versioned P084 fixture families; legacy aliases remain below.
     *.artifact-custody-configuration.local.v1.json) echo "$SCHEMAS_DIR/artifact-custody-configuration.local.v1.schema.json" ;;
     *.artifact-custody-policy.v1.json) echo "$SCHEMAS_DIR/artifact-custody-policy.v1.schema.json" ;;
@@ -2020,6 +2021,12 @@ validate_with_ajv() {
   data_file=$2
 
   case "$schema_file" in
+    *agora-admission-receipt.v3.schema.json)
+      ajv validate --spec=draft2020 --strict=false -s "$schema_file" \
+        -r "$SCHEMAS_DIR/agora-admission-receipt.v2.schema.json" \
+        -r "$SCHEMAS_DIR/witness-key-delegation.v1.schema.json" \
+        -d "$data_file" >/dev/null
+      ;;
     *whisper-embargo-original.v1.schema.json|*whisper-embargo-audience-manifest.v1.schema.json|*whisper-release-intent.v1.schema.json)
       ajv validate --spec=draft2020 --strict=false -s "$schema_file" \
         -r "$SCHEMAS_DIR/room-release-audience.v1.schema.json" -d "$data_file" >/dev/null

@@ -126,7 +126,9 @@ class ResolveNodeRootTests(unittest.TestCase):
                     self.assertEqual(result.stdout.strip(), str(SYNC.SCHEMAS_DIR / (name + ".schema.json")))
 
     def test_source_bound_receipts_are_mirrored_and_dispatched_by_version(self) -> None:
-        self.assertIn("agora-admission-receipt.v2.schema.json", SYNC.SCHEMA_WHITELIST)
+        for version in ("v2", "v3"):
+            self.assertIn(f"agora-admission-receipt.{version}.schema.json",
+                          SYNC.SCHEMA_WHITELIST)
         script = SCRIPT.with_name("validate-json-schemas.sh")
         setup, _ = script.read_text().split('\necho "Checking JSON syntax..."', 1)
         for directory, names in ((SYNC.EXAMPLES_DIR, SYNC.EXAMPLE_WHITELIST),
@@ -134,7 +136,7 @@ class ResolveNodeRootTests(unittest.TestCase):
             for example in sorted(directory.glob("*.agora-admission-receipt.v*.json")):
                 with self.subTest(example=example.name):
                     self.assertIn(example.name, names)
-                    version = "v1" if example.name.endswith(".v1.json") else "v2"
+                    version = example.suffixes[-2].removeprefix(".")
                     completed = subprocess.run(
                         ["sh", "-c", setup + '\nschema_for_file "$2"\n',
                          str(script), "--syntax-only", str(example)],
