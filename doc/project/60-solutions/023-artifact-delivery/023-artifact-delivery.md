@@ -2401,12 +2401,15 @@ key. Room repair cannot reset any of them.
 A retired epoch cannot authenticate a newly observed Matrix envelope.
 The recipient handles a
 [body-free query](../../../schemas/artifact-mailbox-retirement-query.v1.schema.json)
-over the existing authenticated WSS peer session, under a distinct S023
-control operation of AD. The daemon supplies the negotiated route and
-peer identity. It checks sender, local recipient, federation and current
-route permission before any state lookup. The structures for
-Messaging's exact admission-status operation remain with INAC. AD reuses
-its established-session, exact-response and bounded-deadline discipline.
+over the existing authenticated WSS peer session with
+`ad.mailbox.retirement.v1` and its correlated `.response`. The outer
+peer envelope carries the exact inner JCS document as a UTF-8 JSON string.
+This preserves duplicate-name detection and the signed bytes at the AD
+boundary. A `null` payload means only that a signed refusal is unavailable.
+The daemon supplies the negotiated route and peer identity. It checks
+sender, local recipient, federation and current route permission before
+any admission lookup. Messaging's exact admission-status operation stays
+with INAC. AD reuses the established-session and bounded-deadline port.
 
 The query carries both node addresses, the federation, logical
 `transfer/id`, exact `attempt/ref`, the prior epoch reference and a fresh
@@ -2518,8 +2521,18 @@ admission result invalidate the proof. Rust 1.88 passed 59 ordinary
 crypto tests, two external-peer tests stayed opt-in, and all 69
 signer-service tests passed. The signer now reserves both mailbox
 domains and the wildcard test exercises both legacy signing modes.
-Control dispatch, proof-to-authority binding and the admission journal
-remain subject to the live worker acceptance.
+The isolated responder shares the worker's device-local epoch owner.
+The operator-pinned recipient signer uses the separate retirement domain.
+Only the admitted peer can invoke the bounded query reader. A process
+limit permits sixteen queries per peer in a rolling sixty-second window.
+The sender-side reader checks the actual response kind, correlation,
+fresh nonce, exact prior attempt, deadline and recipient proof. The
+replacement owner still needs independent selection and a challenge
+bound to the active session through the atomic commit. An acknowledged
+Matrix PUT records carrier success. Work must remain eligible for
+readback of the INAC outcome during its original lifetime. Both the
+replacement worker and the deployed two-node exchange remain acceptance
+obligations.
 
 #### Mailbox epoch model {#mailbox-epoch-model}
 
