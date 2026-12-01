@@ -158,6 +158,8 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`artifact-delivery-status.v1.schema.json`](schemas-gen/schemas/artifact-delivery-status.v1.md) | `13` | `0` | `yes` | `yes` | `2` | `1` |
 | [`artifact-extraction-profile.v1.schema.json`](schemas-gen/schemas/artifact-extraction-profile.v1.md) | `10` | `0` | `yes` | `yes` | `1` | `2` |
 | [`artifact-location-advice.v1.schema.json`](schemas-gen/schemas/artifact-location-advice.v1.md) | `3` | `0` | `yes` | `yes` | `2` | `4` |
+| [`artifact-mailbox-retirement-query.v1.schema.json`](schemas-gen/schemas/artifact-mailbox-retirement-query.v1.md) | `8` | `6` | `no` | `yes` | `0` | `0` |
+| [`artifact-mailbox-retirement-refusal.v1.schema.json`](schemas-gen/schemas/artifact-mailbox-retirement-refusal.v1.md) | `6` | `5` | `no` | `yes` | `0` | `0` |
 | [`artifact-mailbox-sealed.v1.schema.json`](schemas-gen/schemas/artifact-mailbox-sealed.v1.md) | `7` | `0` | `no` | `yes` | `0` | `0` |
 | [`artifact-object-pointer.v1.schema.json`](schemas-gen/schemas/artifact-object-pointer.v1.md) | `14` | `2` | `yes` | `yes` | `1` | `1` |
 | [`artifact-source.v1.schema.json`](schemas-gen/schemas/artifact-source.v1.md) | `17` | `0` | `yes` | `yes` | `2` | `6` |
@@ -1212,6 +1214,8 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`artifact-delivery-status.v1.schema.json`](schemas-gen/schemas/artifact-delivery-status.v1.md) |  |  |
 | [`artifact-extraction-profile.v1.schema.json`](schemas-gen/schemas/artifact-extraction-profile.v1.md) |  |  |
 | [`artifact-location-advice.v1.schema.json`](schemas-gen/schemas/artifact-location-advice.v1.md) |  |  |
+| [`artifact-mailbox-retirement-query.v1.schema.json`](schemas-gen/schemas/artifact-mailbox-retirement-query.v1.md) |  |  |
+| [`artifact-mailbox-retirement-refusal.v1.schema.json`](schemas-gen/schemas/artifact-mailbox-retirement-refusal.v1.md) |  |  |
 | [`artifact-mailbox-sealed.v1.schema.json`](schemas-gen/schemas/artifact-mailbox-sealed.v1.md) |  |  |
 | [`artifact-object-pointer.v1.schema.json`](schemas-gen/schemas/artifact-object-pointer.v1.md) |  |  |
 | [`artifact-source.v1.schema.json`](schemas-gen/schemas/artifact-source.v1.md) |  |  |
@@ -2322,7 +2326,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`doc/project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md`](project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md) | [`middleware-channel-accepted.v2.schema.json`](schemas-gen/schemas/middleware-channel-accepted.v2.md), [`middleware-channel-frame.v2.schema.json`](schemas-gen/schemas/middleware-channel-frame.v2.md), [`middleware-channel-hello.v2.schema.json`](schemas-gen/schemas/middleware-channel-hello.v2.md), [`middleware-channel-host-capability-call.v2.schema.json`](schemas-gen/schemas/middleware-channel-host-capability-call.v2.md) |
 | [`doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md`](project/40-proposals/091-file-backed-configuration-and-explainable-composition.md) | [`capability-guidance.v1.schema.json`](schemas-gen/schemas/capability-guidance.v1.md) |
 
-- Canonical schemas: `1049`
-- Generated schema docs: `1050`
+- Canonical schemas: `1051`
+- Generated schema docs: `1052`
 - Positive examples: `881`
 - Negative examples: `876`

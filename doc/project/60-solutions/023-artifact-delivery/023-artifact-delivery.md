@@ -2066,6 +2066,116 @@ The carrier trial used the Matrix API directly. Enrollment, Node fragment
 admission, signed retirement responses and the INAC boundary still need
 their runtime checks.
 
+#### Mailbox retirement and bounded retry {#mailbox-retirement-and-bounded-retry}
+
+The first v2 profile permits one cryptographic replacement after
+`recipient-key-retired`. Ordinary Matrix transport retries keep the
+already prepared bytes and do not spend this replacement. The original
+AD record owns the deadline, route, frozen INAC bytes and idempotency
+key. Room repair cannot reset any of them.
+
+A retired epoch cannot authenticate a newly observed Matrix envelope.
+The recipient handles a
+[body-free query](../../../schemas/artifact-mailbox-retirement-query.v1.schema.json)
+over the existing authenticated WSS peer session, under a distinct S023
+control operation of AD. The daemon supplies the negotiated route and
+peer identity. It checks sender, local recipient, federation and current
+route permission before any state lookup. The structures for
+Messaging's exact admission-status operation remain with INAC. AD reuses
+its established-session, exact-response and bounded-deadline discipline.
+
+The query carries both node addresses, the federation, logical
+`transfer/id`, exact `attempt/ref`, the prior epoch reference and a fresh
+32-byte `nonce`. An epoch reference includes the agreement key ID,
+binding generation and digests of the complete canonical signed binding
+and epoch records, including their proofs. Request and response limits
+are 2 KiB and 12 KiB of canonical UTF-8 bytes, respectively. Check the
+encoded input bound before parsing and the closed family after parsing
+with duplicate-name rejection. The semantic reader also verifies exact
+P108 identifiers and canonical decoded base64url values. Limit queries
+to one in flight per exact
+attempt and a bounded per-peer budget. The sender's challenge expires
+at its original work deadline or 60 elapsed seconds, whichever comes
+first. Session loss or a restart without the active challenge abandons
+that challenge. Any new query uses fresh randomness for the same
+persisted attempt. A query carries only the small scoped metadata in
+its schema. Matrix alone never triggers this operation.
+
+The receiver's AD worker maintains one durable admission fence for each
+published mailbox epoch. Coverage starts before publication. In the
+same durable authority, the worker and any retirement command serialize
+the following decisions.
+
+| Local evidence | Result |
+| --- | --- |
+| Epoch is retired, continuous coverage exists and the exact attempt has never called INAC | May attest to `not-attempted` for the authorized query. |
+| Admission was recorded as possible before the INAC call, and the worker stopped or lost its result | Effect remains unknown. Preserve the marker across restart. |
+| Positive outcome survives | Follow the authorized historical read path for that outcome. |
+| Epoch remains usable, prior reference is unknown, or continuous history is missing | No signed retirement refusal. |
+
+The journal records the possible-call marker before invoking INAC,
+after successful envelope and sender verification. It binds the same
+federation, sender, recipient, transfer, attempt and prior epoch.
+When retirement commits first, a pending worker cannot cross the
+admission barrier. When the marker commits first, retirement cannot
+erase it. A mere missing row in an unverified, restored or compacted
+journal is unknown. A process restart can use retained facts from the
+same authenticated store. A profile restored without the coverage
+fence cannot attest to absence. Cleanup must durably close the epoch's
+ability to prove absence before dropping any marker that participated
+in coverage. A v2 route retains completeness at least through
+`end + W + T + R` while it continues serving this profile. These are
+transport facts about effects at INAC, separate from the key-erasure
+owner and from Matrix event retention.
+
+The signed
+[retirement refusal](../../../schemas/artifact-mailbox-retirement-refusal.v1.schema.json)
+echoes the entire query, carries `outcome = recipient-key-retired`,
+`admission = not-attempted` and names the exact successor reference.
+The recipient independently resolves that successor before signing.
+It signs UTF-8 JCS of the entire refusal with only `proof` removed.
+Use both components of `mldsa87+ed448@v1` in the P104 §7.2 context and
+reserve the domain `ad-mailbox-retirement.v1` to this family. The sender
+verifies the proof against the expected recipient's authorized signing
+descriptor and checks the full request, active challenge and original
+work horizon. The receipt attests to the recorded attempt. It supplies
+neither general receive authority nor a new AD deadline.
+
+The sender independently resolves the current effective `ad-mailbox`
+epoch, rechecks present authorization and demands the exact successor
+reference, a greater generation and a different key. Then it prepares
+a fresh encapsulation and nonce for the unchanged frame. A single
+local transaction checks the original attempt and challenge, consumes
+the challenge and retains the exact replacement bytes before any
+external write. Concurrent preparation can commit one winner. After
+restart, an exact repeat can recover those bytes. The disclosure
+boundary again checks the independently resolved epoch, authorization
+and the original deadline. A changed binding or missing authority
+halts the prepared work. Unknown evidence, expired work, unavailable
+WSS or exhaustion of the one replacement leaves a typed operator
+outcome without a new disclosure. The original INAC idempotency key and
+AD reconciliation remain in force.
+
+Node `84493173b` checked 25
+[Lean traces](node:ad-host/lean/mailbox-retry-traces.txt). They cover both
+orders of retirement and admission, loss of coverage, exact challenge and
+successor matching, deadline edges, revocation, session loss, clock
+rollback and retention of exact replacement bytes on replay. A control
+with the wrong expected result after a possible effect failed. The
+model assumes a verified proof, a current independently selected epoch
+and authenticated durable facts. P104-005 replays these cases against the
+ordinary worker and both stores.
+
+The [signed vector](../../../schemas/golden/p104-matrix-mailbox-retirement.v1.json)
+passed both closed schemas and the Rust proof check after generation in
+OpenSSL 3.6.4. Changes to the attempt, nonce, federation, successor or
+admission result invalidate the proof. Rust 1.88 passed 59 ordinary
+crypto tests, two external-peer tests stayed opt-in, and all 69
+signer-service tests passed. The signer now reserves both mailbox
+domains and the wildcard test exercises both legacy signing modes.
+Control dispatch, proof-to-authority binding and the admission journal
+remain subject to the live worker acceptance.
+
 #### Mailbox epoch model {#mailbox-epoch-model}
 
 The [Lean model](node:ad-host/lean/MailboxEpoch.lean) checks I3 and I5
