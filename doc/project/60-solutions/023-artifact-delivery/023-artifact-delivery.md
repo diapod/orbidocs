@@ -2538,9 +2538,30 @@ and rechecks authority before each PUT. Admission of the first batch
 requires the original full horizon. A replacement uses the remaining
 original lifetime.
 
-An acknowledged Matrix PUT still records carrier success. AD settlement
-must also keep such work eligible for authorized readback of its INAC
-outcome during the original lifetime. That scheduling and the deployed
+An acknowledged complete PUT batch records a carrier fact. The exact
+reference joins that acknowledgement to the latest prepared batch in
+the local sender journal. AD retains the pending stage, earlier target
+outcomes and next observation time. After reopen, it reads admission
+before reserving an emission. An unavailable or unknown result leaves
+the work eligible for observation with bounded backoff in the original
+lifetime. No confirmed batch is posted again to obtain an observation.
+
+The body-free observation uses `ad.mailbox.observe.v1` and its correlated
+`.response` on an established authenticated WSS session. The request uses
+the same bounded canonical attempt query and fresh nonce as retirement.
+The reply is a canonical JSON string of at most 192 UTF-8 bytes with only
+`query/sha256` and `outcome`. The digest covers the exact canonical query
+bytes. The outcome is one of `accepted`, `refused`, `unknown` and
+`retired-not-attempted`. A `null` payload leaves the observation unavailable.
+The recipient pins the direction and reads the exact durable epoch fact.
+A possible-call marker and uncovered absence remain unknown. An accepted
+or refused terminal fact can settle the work while the epoch is still live.
+
+`retired-not-attempted` permits the caller to consider the normal
+replacement pipeline. That pipeline independently requires the signed
+retirement refusal and the active-session commit. The read itself neither
+spends an emission nor authorizes a replacement. Reconciliation for a
+possible call whose result was lost, peer-cache repair and the deployed
 two-node exchange remain acceptance obligations.
 
 #### Mailbox epoch model {#mailbox-epoch-model}
