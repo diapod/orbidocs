@@ -643,6 +643,48 @@ sharing and changes to existing wraps require separate authorization.
 The provider's exact artifact-prefix access grant governs LIST and GET
 independently. The private roster and thread remain within custody.
 
+### Private recording writer catalog {#recording-writer-catalog}
+
+The stopped profile's operating-system owner can run
+`profile-recovery provider-device stage-recording-writer` with the profile,
+participant, private `--request` file and `--mnemonic-stdin`. The
+`agora-recording-writer-authority.local.v1` file fixes the provider key,
+opaque Vault subject and thread. It carries the participant owner's
+signing descriptor, the indexed key IDs, the existing signed binding
+and revocation records, the complete signed roster records and any
+controlled-exchange grantee records. The request names the scope in
+`provider/key/id`, `vault/subject` and `thread/id`. In `owner`,
+`signer/key/id` and `signer/descriptor` identify the expected signer.
+Each `keys` item pairs `key/id` with `key/index`. A `facts` item
+contains `kind` (`binding` or `revocation`) and the signed `record`.
+Each `grantees` item specifies `role`, signer ID, signer descriptor
+and facts. The `policies` array carries complete signed rosters. An
+owner-only roster explicitly authorizes an empty grant set.
+
+The ceremony matches the supplied
+partition with the locally installed owner reference and verifies the
+participant against the phrase. It independently derives the owner
+signing descriptor and indexed `agora-vault` key IDs. A grantee's
+descriptor and role must match the signed roster before the shared
+agreement record verifier admits facts for that subject.
+
+The device keeps a sealed writer catalog per participant and provider.
+An owner or grantee history is shared by all enrolled threads in that
+provider. The rosters remain scoped to partition and thread. A retry
+of identical facts preserves the stored record. An incoming history
+must preserve the preceding signed facts, including revocations.
+Adding a thread uses the same owner history. An update of one grantee
+preserves the histories of other grantees. The store bounds the number
+of scopes and facts admitted through a command and the total catalog
+size. Profile archives exclude this device-local catalog. The normal
+P059 publication carries its facts inside the v4 encrypted capsule.
+
+This ceremony stages the participant owner scope. Nym ownership needs
+its own custody proof. Participant and nym grantee records can be
+staged under the participant owner's signed roster. Preparation and
+first disclosure still depend on fresh provider evidence, effective
+family history and current message authorization.
+
 ### Private recording grants {#private-vault-grants}
 
 A grantee admitted to an independent private line with exactly the

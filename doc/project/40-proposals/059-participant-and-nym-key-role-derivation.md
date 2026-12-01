@@ -750,10 +750,18 @@ its accepted successor slots, the checked owner Vault references, and exact
 [grantee pointer capsules](../60-solutions/008-agora/008-agora.md#recording-read-pointer)
 with their checked Vault references. An absent catalog has no entries.
 Older catalogs may carry only first-version owner slots. The
-provider-line context authenticates the ciphertext. Local Sealer
-masters, device keys,
-forward grant policies and staged delivery intents stay outside this
-projection.
+provider-line context authenticates the ciphertext.
+
+The private v4 payload additionally carries the
+[recording writer catalog](../60-solutions/008-agora/008-agora.md#recording-writer-catalog)
+under `recordings/writers`. The catalog contains the stopped ceremony's
+signed Agora binding, revocation and recipient policy facts with indexed
+owner key references. The provider has access to the capsule ciphertext.
+A reader can recover the exact facts for review. The family still
+requires a separately established current basis before use. Local
+Sealer masters, device keys, role seeds, staged delivery intents and
+local authority windows stay outside this projection.
+
 If the result is uncertain, the operator uses `resume`, which sends
 the staged ciphertext without opening the Vault or using the phrase.
 A receipt confirms a historical storage effect. Prospective admission
