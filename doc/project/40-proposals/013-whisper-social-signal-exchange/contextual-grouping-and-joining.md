@@ -395,7 +395,12 @@ room consent. An unconfirmed publish may be issued anew only after proving
 absence of any current or pending effect across all destinations. A new
 correction requires a fresh review and head comparison. A reset retires the
 old source; a new source may count after the P015 activation rules. Readers
-rebuild visible ancestry locally and show forks or incomplete history.
+rebuild ancestry from a bounded local inventory under topic access and local
+visibility. They show known heads, competing heads and incomplete history.
+An unavailable predecessor is unnamed. A visible retraction appears alongside
+the history as an action by its signing source in this scope. Its diagnostic
+anchor may be absent, foreign or another retraction. The count and the private
+reasons for exclusion belong to separate evidence.
 
 ## Acceptance ownership
 
