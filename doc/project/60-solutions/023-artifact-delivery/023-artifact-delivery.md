@@ -2443,11 +2443,40 @@ The receiver produced zero matching peer cache entries. Node `8693b94a3`
 uses the AD acceptor invocation contract. A separate local AD ingress probe
 on the installed daemon accepted both payload sizes with this correction.
 An independent stock Synapse exporter control verified a complete 738-byte
-signed PDU and its content hash. The corrected two-daemon run must still
-confirm both carriers, INAC acceptance, cache readback and sender settlement.
+signed PDU and its content hash. The subsequent two-daemon result uses the
+corrected acceptor and the actual mailbox carrier.
 The acceptance archive holds
 `fed-crypto/p104-mailbox-m4-two-daemon/evidence/direct-refusal-v1/manifest.sha256`
 with SHA-256 `8c7dc9aa4db91192838834fc370ab39bf0ce6235b67f83fd013502e485d6fc26`.
+
+#### Two-daemon delivery diagnostic {#mailbox-v2-two-daemon-delivery}
+
+The corrected harness at Node `8693b94a3` sent through the ordinary Linux
+daemon and stock Synapse 1.162.0. The receiver accepted the direct 26-byte
+artifact from one event and the 12,288-byte artifact from four fragments.
+Both exact peer cache readbacks matched. The sending daemon settled both AD
+records through the established authenticated peer session. A repeatable-read
+export from Synapse produced complete v10 PDUs. It matched their event IDs
+and verified the content hash and server signature for every event. The
+canonical sizes were 13,171 bytes for the direct PDU and 10,200–16,644 bytes
+for the four fragment PDUs. The acceptance archive holds
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/two-daemon-v1/manifest.sha256`
+with SHA-256 `64f7b9698d1afaacf6e3fe6089d3143f10e239ccdff808f3ee5668c175ea8a51`.
+The diagnostic used a synthetic chrony observation, an unoptimized daemon
+and the explicitly enrolled receiving peer allowlist.
+
+Node `8ec488d80` pairs a retained receive epoch with its authenticated
+revocations. Sender and receiver use the same upper-bound effectiveness
+rule. The receiver rechecks during custody access and before starting INAC.
+An observed effective revocation advances the authenticated local clock floor
+without using the key. Tests checked initial and in-flight denial, empty INAC
+and peer cache effects, and clock rollback after reopening the exact custody.
+Rust 1.88 passed all 126 AD host unit tests. Linux Rust 1.94.1 passed 67
+Matrix tests and checked the ordinary daemon binary target. Two Linux clock
+process tests were excluded from that command. The revised receiver still
+needs the deployed revocation replay. Live issuer updates, ingress refusal
+matrix, the maximum carrier boundary, optimized CPU and operational clock
+and erasure are separate qualification work.
 
 #### Mailbox retirement and bounded retry {#mailbox-retirement-and-bounded-retry}
 
