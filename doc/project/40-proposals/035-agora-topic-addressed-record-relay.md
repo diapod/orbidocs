@@ -3671,6 +3671,15 @@ owner can recover an expired lease without charging another attempt or
 assigning a new T0. This disposition reserves local capacity and remains
 private until the receipt, record and inventory effect commit together.
 
+The bound SQLite POST verifies the exact destination and author bytes under
+the relay's authenticated ingress grant. The relay obtains its own scoped
+status and adopts the exact profile independently of the carrier. Its
+configured ingress principal retains one quota across credential rotation.
+A `202` response reports durable intake for that submission. A `200`
+response reports a committed admission, including exact replay. The response
+uses the local v2 write-result envelope. The challenged publication read
+supplies the signed outcome and checks the retained receipt and commit.
+
 The takeover observation follows durable storage of the intake. If restart
 finds a reservation without that observation, its outcome is unresolved.
 Replay preserves this result and the reservation cannot authorize final
