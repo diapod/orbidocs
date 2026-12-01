@@ -311,8 +311,9 @@ inventory. Run one regression against the assembled migration.
 
 ## Contextual corrections and source retraction
 
-The v5 signal binds a closed operation (publish, correct, retract) in the
-signed content. The profile, context and epoch define its scope. The local
+The [v5 signal](../../../schemas/whisper-signal.v5.schema.json) binds a closed
+operation (publish, correct, retract) in the signed content. The profile,
+context and epoch define its scope. The local
 intent separately binds the publication destinations. A correction targets
 a publish or correction from the current source in the same scope. The host
 compares the reviewed head before signing. It can change text, native
@@ -322,7 +323,10 @@ targets an admitted public statement. When its target is absent, apply the
 receiving policy's bounded dependency retry.
 
 A retraction requires a valid source proof, scope, certificate and target ID
-shape. Its effect excludes only the signing source within that scope.
+shape. Its content carries the direct author class, scope, routing fields and
+target. The closed shape excludes statement text, confidence, grade, material
+origin, relationships and case or embargo fields. Its effect excludes only
+the signing source within that scope.
 Admission has the same predicate when the target is absent, a retraction or
 a statement from another source. Readers use the target as a diagnostic
 anchor. The host authorizes correction and retraction only for its current

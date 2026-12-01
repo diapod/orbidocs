@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-signal:v5",
+  "title": "whisper-signal.v5",
+  "description": "Contextual publication, correction or retraction. A retraction excludes only its signing source in this scope.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md",
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "signal/op",
+    "topic/class",
+    "signal/similarity-key",
+    "disclosure/scope",
+    "routing/profile",
+    "routing/failure-mode",
+    "forwarding/max-hops",
+    "profile/digest",
+    "context/digest",
+    "epoch",
+    "epoch/end",
+    "source/ref",
+    "source/class"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-signal.v5"
+    },
+    "signal/op": {
+      "enum": [
+        "publish",
+        "correct",
+        "retract"
+      ],
+      "description": "The signed operation. Its effect is scoped to the verified source, profile, context and epoch."
+    },
+    "signal/target": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/signal~1related-to/items/properties/record~1id",
+      "description": "The predecessor of a correction or the reader anchor of a retraction."
+    },
+    "signal/polarity": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/signal~1polarity"
+    },
+    "epistemic/class": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/epistemic~1class"
+    },
+    "signal/text": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/signal~1text"
+    },
+    "signal/text-native": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/signal~1text-native"
+    },
+    "signal/text-native-lang": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/signal~1text-native-lang"
+    },
+    "topic/class": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/topic~1class"
+    },
+    "signal/similarity-key": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/signal~1similarity-key"
+    },
+    "context/facets": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/context~1facets"
+    },
+    "confidence": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/confidence"
+    },
+    "disclosure/scope": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/disclosure~1scope"
+    },
+    "source/class": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/source~1class"
+    },
+    "source/signal-kinds": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/source~1signal-kinds"
+    },
+    "signal/grade": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/signal~1grade"
+    },
+    "routing/profile": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/routing~1profile"
+    },
+    "routing/failure-mode": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/routing~1failure-mode"
+    },
+    "relay/acceptable-classes": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/relay~1acceptable-classes"
+    },
+    "forwarding/max-hops": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/forwarding~1max-hops"
+    },
+    "forwarding/budget": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/forwarding~1budget"
+    },
+    "profile/digest": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/profile~1digest"
+    },
+    "context/digest": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/context~1digest"
+    },
+    "epoch": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/epoch"
+    },
+    "epoch/end": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/epoch~1end"
+    },
+    "source/ref": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/source~1ref"
+    },
+    "embargo/manifest-digest": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/embargo~1manifest-digest"
+    },
+    "case/continuity-key-digest": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/case~1continuity-key-digest"
+    },
+    "case/status-authority": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/case~1status-authority"
+    },
+    "case/not-after": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/case~1not-after"
+    },
+    "origin/source-kinds": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/origin~1source-kinds"
+    },
+    "origin/collection-method": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/origin~1collection-method"
+    },
+    "origin/processing": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/origin~1processing"
+    },
+    "origin/coverage": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/origin~1coverage"
+    },
+    "disclosure/original": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/disclosure~1original"
+    },
+    "signal/related-to": {
+      "$ref": "whisper-signal.v4.schema.json#/properties/signal~1related-to"
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "whisper-signal.v4.schema.json#/allOf/0"
+    },
+    {
+      "$ref": "whisper-signal.v4.schema.json#/allOf/1"
+    }
+  ],
+  "oneOf": [
+    {
+      "$ref": "#/$defs/statement",
+      "properties": {
+        "signal/op": {
+          "const": "publish"
+        }
+      },
+      "not": {
+        "required": [
+          "signal/target"
+        ]
+      }
+    },
+    {
+      "$ref": "#/$defs/statement",
+      "properties": {
+        "signal/op": {
+          "const": "correct"
+        }
+      },
+      "required": [
+        "signal/target"
+      ]
+    },
+    {
+      "properties": {
+        "signal/op": {
+          "const": "retract"
+        },
+        "source/class": {
+          "const": "direct-user"
+        }
+      },
+      "required": [
+        "signal/target"
+      ],
+      "propertyNames": {
+        "enum": [
+          "schema",
+          "signal/op",
+          "topic/class",
+          "signal/similarity-key",
+          "disclosure/scope",
+          "routing/profile",
+          "routing/failure-mode",
+          "forwarding/max-hops",
+          "profile/digest",
+          "context/digest",
+          "epoch",
+          "epoch/end",
+          "source/ref",
+          "source/class",
+          "forwarding/budget",
+          "relay/acceptable-classes",
+          "signal/target"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "statement": {
+      "required": [
+        "signal/polarity",
+        "epistemic/class",
+        "signal/text",
+        "context/facets",
+        "confidence",
+        "signal/grade",
+        "origin/source-kinds",
+        "origin/collection-method",
+        "origin/processing",
+        "origin/coverage"
+      ],
+      "dependentRequired": {
+        "signal/text-native": [
+          "signal/text-native-lang"
+        ],
+        "signal/text-native-lang": [
+          "signal/text-native"
+        ],
+        "embargo/manifest-digest": [
+          "case/continuity-key-digest",
+          "case/status-authority",
+          "case/not-after"
+        ],
+        "case/continuity-key-digest": [
+          "case/status-authority",
+          "case/not-after"
+        ],
+        "case/status-authority": [
+          "case/continuity-key-digest",
+          "case/not-after"
+        ],
+        "case/not-after": [
+          "case/continuity-key-digest",
+          "case/status-authority"
+        ],
+        "disclosure/original": [
+          "case/continuity-key-digest",
+          "case/status-authority",
+          "case/not-after"
+        ]
+      }
+    }
+  }
+}

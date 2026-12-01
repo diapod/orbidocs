@@ -1,0 +1,17 @@
+{
+  "schema": "whisper-signal.v5",
+  "signal/op": "retract",
+  "topic/class": "topic",
+  "signal/similarity-key": "alpha",
+  "disclosure/scope": "federation-scoped",
+  "routing/profile": "direct",
+  "routing/failure-mode": "soft-fail",
+  "forwarding/max-hops": 0,
+  "profile/digest": "sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "context/digest": "sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "epoch": 1,
+  "epoch/end": "2026-11-02T00:10:00Z",
+  "source/ref": "source:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "source/class": "direct-user",
+  "signal/target": "record:invalid"
+}
