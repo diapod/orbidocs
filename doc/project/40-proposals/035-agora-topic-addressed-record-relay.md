@@ -3069,6 +3069,17 @@ Under the existing SQLite policy in A1a, a refusal leaves no durable attempt,
 reservation or key binding on the relay. The author may retain its observed
 typed response. A lost refusal can be recovered by re-evaluating the exact
 POST within D. The relay binds the key atomically with a successful commit.
+Before witness signing, the named relay commits a private preparation that
+binds the exact submission, the witness decision, and the status and
+certificate digests. It keeps the author material in the active request.
+The preparation is unavailable through historical and destination readback.
+Only the final transaction publishes the record, receipt, nonce and binding.
+It preserves authenticated status observations and rechecks the target and
+revocation before the commit. A refusal discards the private preparation.
+Exclusive reopen discards interrupted preparations. Scheduled retention
+also clears them after their existing commit window. The same native receipt
+policy and commit budget apply.
+
 After D the holder can present the signed submission binding and prove
 possession even when the relay has no prior binding. A confirmed absence for
 that intent must bind the full request and a relay revision that covers all
