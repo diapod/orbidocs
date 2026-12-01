@@ -1226,8 +1226,9 @@ Issuing a terminal revocation requires an authenticated binding for the
 same scope and key, even after complete loss of local history. A signed
 generation identifies the binding used by the issuer across renewals.
 A local repeat returns the exact earliest retained revocation for that
-key when its effective time already covers the request. An earlier
-request appends a new signed revocation and preserves the prior records.
+key when its effective time already covers the request. A request for
+an earlier effective time appends a signed revocation and preserves
+the prior records.
 Local owner recovery under R6 survives revocation and records it in the
 trace. Loss without evidence of exposure can use an indexed successor
 under P104-004. Compromise of the participant root or its binding-signing
