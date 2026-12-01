@@ -1581,7 +1581,11 @@ Orbipleksowi ani gwarancji, że opóźnione ujawnianie poprawi oceny każdej wsp
 
 Host podpisuje `record/supersedes` dla poprzednika o tym samym
 zweryfikowanym autorze, rodzaju i temacie oraz dokładnej parze zasobu
-z `record/about[0]`. Czytelnik niezależnie sprawdza krawędź na lokalnych,
+z `record/about[0]`. Autor zatwierdza poprzednika jako część podpisywanej
+koperty. Brak lub ukrycie poprzednika oraz wskazanie poza dopuszczonym
+zakresem odczytu dają `opinion-revision-predecessor-unresolved`. Widoczny
+poprzednik w danym temacie i rodzinie rekordu pozwala stwierdzić
+niezgodność autora lub zasobu. Czytelnik niezależnie sprawdza krawędź na lokalnych,
 dopuszczonych i widocznych rekordach po imporcie lub replayu. Pokazuje
 znane czoła, rozgałęzienia i luki. Odpowiedź osoby trzeciej zachowuje
 własne autorstwo. Brakująca historia nie powoduje celowanego pobrania.
@@ -1604,7 +1608,7 @@ dowodów Node.
 | P026-001 | Generyczne autorstwo zasobów w UI opinii i compose | done | Istniejąca baza signera i indeksu przedmiotów Agory | Oba formularze używają edytora rodzaju/id i wypełniają `record/about` koperty; pozostaje wygodny tryb URL; nieznany rodzaj działa bez rejestracji; przechodzą testy nieprzezroczystych id, limitów pól, escapowania i odmowy publikacji. |
 | P026-002 | Kanoniczne publiczne klucze opinii i migracja starszej projekcji | done | Kontrakt tożsamości §1; S028 | Wspólne konwersje zachowują `kind:id`; zapytania używają dokładnej pary; usunięte nazwy parametrów digestu są odrzucane; przestarzała kolumna nigdy nie jest czytana; odbudowa domeny i zmiany konsumentów są udokumentowane; przerwana odbudowa, równoważność replayu i diagnostyka niekompletnego źródła są testowane bez przepisywania podpisanych rekordów. |
 | P026-003 | Akceptacja konsumentów otwartych przestrzeni nazw | done | P026-001, P026-002 | Zachowane dowody UI i runtime obejmują macierz granicy akceptacji dla opinii i publicznej plotki, w tym dwie przestrzenie nazw z tym samym id, restart/replay i ścieżki odmów; zakres raportu odróżnia podstawowe referencje od nawigacji linków Agora P17; uzgodnione są odpowiednie dowody ledgera/MVP Node. |
-| P026-003-REVISE | Autorstwo i odczyt rewizji opinii | todo | P026-003; kontrakt dostawy P035-001 | Opublikuj rewizję zwykłą ścieżką i odtwórz widoczną historię po restarcie albo imporcie. Sprawdź obcego autora, inny zasób, lukę, rozgałęzienie i odmowę przy aktywnej ekspozycji ocen. |
+| P026-003-REVISE | Autorstwo i odczyt rewizji opinii | in-progress | P026-003; kontrakt dostawy P035-001 | Opublikuj rewizję zwykłą ścieżką i odtwórz widoczną historię po restarcie albo imporcie. Sprawdź obcego autora, inny zasób, lukę, rozgałęzienie i odmowę przy aktywnej ekspozycji ocen. |
 
 Zakwalifikowany checkpoint (2026-10-12): `node:docs/evidence/open-references/README.md`
 zachowuje istniejący profil `story-008.smoke-result.v1`, jego kwalifikator

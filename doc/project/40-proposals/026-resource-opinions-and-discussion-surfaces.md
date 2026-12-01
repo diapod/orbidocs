@@ -1514,7 +1514,11 @@ community's judgments.
 
 The authoring host checks that `record/supersedes` points to an opinion of
 the same verified author, kind and topic about the same exact resource pair
-in 'record/about[0]'. The reader checks the same edge law on locally admitted,
+in `record/about[0]`. The author reviews the predecessor as part of the signed
+envelope. A missing or hidden predecessor and a reference outside the admitted
+read scope yield `opinion-revision-predecessor-unresolved`. A visible predecessor
+under the requested topic and record family can establish an author or subject
+mismatch. The reader checks the same edge law on locally admitted,
 visible records after replay or import. Show known heads, competing heads
 and incomplete visible history. Missing history requires no targeted
 network read and conveys no facts about hidden records. A third party's
@@ -1537,7 +1541,7 @@ the already implemented substrate. Statuses are `todo`, `in-progress`, `partial`
 | P026-001 | Generic resource authoring in opinion and compose UI | done | Existing Agora signer and subject-index baseline | Both forms reuse a kind/id editor and populate envelope `record/about`; URL convenience remains; an unknown kind works without registration; opaque ids, field limits, escaping and denied-publication tests pass. |
 | P026-002 | Canonical public opinion keys and legacy projection migration | done | §1 identity contract; S028 | Shared conversions preserve `kind:id`; queries use the exact pair; removed digest parameter names are rejected; the obsolete column is never read; domain rebuild and consumer changes are documented; interrupted rebuild, replay equivalence and incomplete-source diagnostics are tested without rewriting signed records. |
 | P026-003 | Open-namespace consumer acceptance | done | P026-001, P026-002 | Retained UI and runtime evidence covers the Acceptance Boundary matrix for opinions and public gossip, including two namespaces with the same id, restart/replay and refusal paths; report scope distinguishes basic references from Agora P17 link navigation; relevant Node ledger/MVP evidence is reconciled. |
-| P026-003-REVISE | Author and read an opinion revision | todo | P026-003; P035-001 delivery contract | Publish a revision through the opinion entry point and reconstruct its visible history after restart or import. Cover foreign author, wrong subject, missing predecessor, fork, and refusal when assessment exposure is active. |
+| P026-003-REVISE | Author and read an opinion revision | in-progress | P026-003; P035-001 delivery contract | Publish a revision through the opinion entry point and reconstruct its visible history after restart or import. Cover foreign author, wrong subject, missing predecessor, fork, and refusal when assessment exposure is active. |
 
 Qualified checkpoint (2026-10-12): `node:docs/evidence/open-references/README.md`
 retains the existing `story-008.smoke-result.v1` profile, its qualifier and
