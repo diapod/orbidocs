@@ -114,10 +114,16 @@
                     ]
                   },
                   "attempt/reason": {
-                    "const": "relation-target-unresolved"
+                    "enum": [
+                      "relation-target-unresolved",
+                      "commit-budget-exceeded"
+                    ]
                   },
                   "attempt/retry": {
-                    "const": "evidence-change"
+                    "enum": [
+                      "evidence-change",
+                      "never"
+                    ]
                   }
                 },
                 "required": [
@@ -132,6 +138,30 @@
                   "attempt/retry": [
                     "attempt/reason"
                   ]
+                },
+                "if": {
+                  "required": [
+                    "attempt/reason"
+                  ],
+                  "properties": {
+                    "attempt/reason": {
+                      "const": "relation-target-unresolved"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "attempt/retry": {
+                      "const": "evidence-change"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "attempt/retry": {
+                      "const": "never"
+                    }
+                  }
                 }
               }
             ]

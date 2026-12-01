@@ -2910,6 +2910,9 @@ at or after D. Each SQLite retry preserves delivery identity, exact bytes and
 submission binding. Lost responses use the ordinary exact retry budget. A
 bound, recognized `relation-target-unresolved` response permits evidence-change
 retry in that same budget. Other refusals retain their own disposition.
+The named adapter retains `commit-budget-exceeded` from the exact 422 refusal
+as a permanent attempt diagnostic. It does not replace signed evidence about
+admission or closed absence.
 
 The AD owner caps all physical POSTs per intent and destination, including
 the first request and transport retries. It preserves the remaining budget and
