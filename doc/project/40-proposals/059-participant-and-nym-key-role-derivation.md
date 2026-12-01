@@ -547,6 +547,38 @@ supplies the Vault contents and recording index. The review lists the
 number of candidate records, while proof verification determines which
 facts enter the repaired capsule.
 
+The initial issuance path handles declared device loss. An eligible review
+prints `participant/successor-predecessor` with `key/id`, `key/index`,
+`generation` and the SHA-256 digest of the canonical signed body. The
+review digest covers this selector. A complete, contiguous, effective
+participant history in the reviewed snapshots supplies the predecessor.
+The ceremony verifies each distinct key against its indexed derivation.
+Renewal of the same key preserves its index. An expired or revoked key
+can still establish the predecessor of a distinct key. The ceremony folds
+locally retained restrictions without displacing the provider-derived
+predecessor. Gaps, pending statements or conflicting generations prevent
+issuance. Historical content repair can still preserve valid facts.
+
+To approve issuance, add the closed `participant/successor` object to the
+repair request with `predecessor/sha256`, `predecessor/key/index`,
+`not-before` and `not-after`. The two predecessor fields must match
+the reviewed evidence. The owner derives the next index, checks that
+the new key has no prior binding or revocation and signs a distinct
+`participant/dh` binding. The declared interval must cover staging
+and fit the existing 365-day limit. Its binding generation advances separately.
+The exact approval, including the interval, commits to a single CAS operation.
+
+A repair carrying this candidate uses
+`p059-provider-vault-payload.local.v3`. It includes the v2 history and
+`participant/agreement-successor` with `key/index` and exact body
+revisions for `binding` and `predecessor`. Readers continue to
+support v1 and v2. Installation imports the authenticated history and
+keeps the handle recovery-only. Live activation requires the candidate to
+be verified against the accepted bytes and independently checked against
+fresh provider authority. Protected-theft issuance also requires evidence
+about the participant's root and the binding signer or its reconstruction
+material. Historical repair retains its existing treatment of theft.
+
 The command stages the exact signed control and encrypted capsule in
 the device-local publication journal before sending. A repair slot is
 scoped to the cut generation and the admitted line owner. If the
