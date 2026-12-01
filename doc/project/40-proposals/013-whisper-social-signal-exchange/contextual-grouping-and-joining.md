@@ -375,7 +375,12 @@ alone contributes zero, and correction alone contributes one eligible
 source. Independent complete relay views may differ before replication.
 Readbacks identify their view owner, revision and freshness. A retraction
 must remain available while its scope admits new statements and while any
-retained statement, basis or latch depends on it. Accepted-source membership
+retained statement, basis or latch depends on it. A statement dependency binds
+the same source and scope. Release of a proof hold is independent of ordinary
+statement retirement. The relay records an explicit retirement at the erasure
+boundary and advances its live inventory revision. A record whose payload is
+missing without that retirement cannot support a complete inventory cut.
+Accepted-source membership
 binds each eligible record. A correction can therefore require a fresh ADC
 attestation at unchanged N. Count and verification derive the operation
 from the exact admitted author bytes. For profiles with explicit operations,
