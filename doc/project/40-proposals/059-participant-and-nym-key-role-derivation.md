@@ -1196,6 +1196,16 @@ the migrated historical and inherited custody behavior.
 
 #### Staging the first participant agreement
 
+For a fresh or imported profile, the authenticated local
+`POST /v1/host/identity/participant/set-passphrase` accepts
+`persist_recovery_seed: false` with the supplied recovery mnemonic. It
+uses that input to protect the operational root with both recovery and
+passphrase slots. It creates no durable mnemonic record. A profile with
+an existing stored seed refuses this mode before rotation, leaving the
+stored material available for a separately reviewed migration. Omitting
+the field preserves the previous setup behaviour. Keeping the mnemonic
+out of durable profile state still requires a trusted setup environment.
+
 On a stopped profile created with a fresh participant and an offline
 mnemonic, the operator can run
 `provider-device stage-initial-participant-agreement --data-dir PROFILE

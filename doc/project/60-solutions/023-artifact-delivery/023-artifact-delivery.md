@@ -1835,6 +1835,25 @@ The scoped parser result is held in the local acceptance workspace at
 (SHA-256 `b86d48d6acdf4e51be2672dfa93940138429986226c968e84bb3c4cbba8f41f4`).
 The numeric epoch contract and runtime qualification remain open.
 
+#### Mailbox epoch model {#mailbox-epoch-model}
+
+The [Lean model](node:ad-host/lean/MailboxEpoch.lean) checks I3 and I5
+with authenticated effective times. Sending needs the entire epoch, its
+receive grace and one retry cycle in the remaining horizon. Receiving
+requires a device-local authenticated clock fence. The owner commits
+retirement before attempting erasure. Restart and clock rollback preserve
+the refusal after expiry. A restored profile with an old key and an
+unavailable fence also refuses to open frames.
+
+The [shared corpus](node:ad-host/lean/mailbox-epoch-traces.txt) passed 13
+traces in Lean 4.19. These include reachable delivery, the exact retirement
+boundary, interrupted erase and surviving copies. The positive erasure
+claim assumes that the only usable wrapping key has been destroyed and
+that the copy inventory is complete. A local macOS development probe
+reported the Secure Enclave API available. Access by the signed product
+binary, timed erasure with the host shut down and behaviour after restore
+still require the backend qualification.
+
 ### Shared Exclusive Route Registry Primitive
 
 Based on:
