@@ -2369,6 +2369,27 @@ in coverage. A v2 route retains completeness at least through
 transport facts about effects at INAC, separate from the key-erasure
 owner and from Matrix event retention.
 
+The software custody record authenticates its high-water clock,
+retirement bit and exact attempt facts together. The device lease
+serializes retirement and the possible-call marker. Fresh staging
+establishes coverage before first publication. A fence from the earlier
+time-only layout can enforce key retirement and yields unknown for
+admission coverage. Every marker binds the federation, sender,
+recipient, transfer, envelope digest and exact signed epoch and
+agreement. The receiver writes the possible-call marker durably before
+calling the INAC bridge. An explicitly terminal, correlated result
+can advance that marker to accepted or refused. An uncertain result
+survives reopening and requires reconciliation. An accepted marker
+can survive interruption before the peer cache is materialized.
+
+The component retains up to 4,096 attempts in each epoch record. It
+keeps all retained facts and refuses new effects at capacity. Exact
+replays and terminal confirmations remain available at that limit.
+The deployed campaign measures the cost of rewriting the bounded
+record. The coverage claim assumes retention of the authenticated
+device-local state. Whole-device rollback and physical erasure require
+their separate backend evidence.
+
 The signed
 [retirement refusal](../../../schemas/artifact-mailbox-retirement-refusal.v1.schema.json)
 echoes the entire query, carries `outcome = recipient-key-retired`,
