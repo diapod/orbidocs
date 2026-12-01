@@ -395,6 +395,36 @@ capability handles. Every live operation obtains its own scoped
 authority. The confirmed P059 capsule carries the document beside
 the recording anchors and successor slots.
 
+### Finding retained recording selectors {#operator-recording-catalog}
+
+After recovering the private recording catalog, list its selectors with
+the stopped-profile CLI.
+
+```text
+orbiplex-node-daemon profile-recovery provider-device list-recordings \
+  --data-dir PROFILE --participant ID --mnemonic-stdin
+```
+
+The operating-system owner must hold the stopped-profile lease and enter
+the phrase for that participant. The command authenticates the locally
+sealed catalog for the enrolled provider and reports
+`status: recording-catalog`, `provider/key/id`, and `recordings`. Each
+row includes `vault/subject`, `artifact/id`, and a `history` object.
+An owner row carries `kind: owner`, `recipient/role`, and the first
+acceptance time in epoch seconds as `first/accepted-at`. A grantee row
+carries `kind: grant`, `grant/revision`, and `granted/version`. Rows
+are sorted by the stored canonical partition and artifact identifiers,
+with the owner first and grants in ascending revision for an equal
+selector. The catalog bounds the list to 1,024 owner anchors and
+64 grant pointers per provider.
+
+The local projection also works while the provider is offline. It
+carries selectors and historical facts only. Use the exact partition
+and artifact together when preparing an open request. A grantee still
+supplies the independently checked source context from the controlled
+exchange. The provider determines current visibility when admitting
+the scoped LIST and GET required by `open-recording`.
+
 ### Opening a retained recording as the local operator {#operator-recording-recovery}
 
 Run this command with the daemon stopped. The CLI acquires the exclusive
