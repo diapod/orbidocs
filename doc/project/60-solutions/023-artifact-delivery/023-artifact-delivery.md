@@ -2148,6 +2148,20 @@ the exact transfer ID and the AAD. Keeping the same KEM secret and
 ciphertext while changing the expected recipient, agreement key or
 federation prevented AEAD open. A frame re-encoding and a changed signing
 domain invalidated the proof. Rust 1.88 passed 58 ordinary crypto tests.
+
+The AD host uses one codec for the complete `S`. Before signing the first
+attempt it checks the authorized route's time window, the remaining work
+horizon and the exact encoded size. The reader matches sender address,
+recipient address, epoch key and any outer fragment transfer before
+requesting local custody. It checks the route's window again around the
+durable receive decision. After AEAD and both signature checks, the
+result carries the authorized sender, the exact frame, transfer ID and
+reference to the exact attempt. The retirement outcome supplies no
+sender proof. The component tests exercise the independent vector and a
+fresh roundtrip through software key custody. Matrix carrier encoding,
+fragment assembly, INAC effects and full PDU measurement have their own
+qualification.
+
 Two existing optional peer tests were outside this run.
 
 An independent account on the pinned Synapse recovered the vector's
