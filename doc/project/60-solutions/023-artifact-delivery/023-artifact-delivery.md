@@ -2488,7 +2488,22 @@ Matrix tests passed with two process clock cases opt-in. The acceptance
 workspace holds
 `fed-crypto/p104-mailbox-m4-two-daemon/evidence/issuer-revision-cut-v1/manifest.sha256`
 (SHA-256 `c0d63f890e112859ba12c97599ae88a92ae870bc21bec7506f27b268f931da49`).
-The installed-worker repeat and full isolated qualification remain open.
+The installed replay at Node `8bb19b114` used Synapse 1.162.0 with two
+ordinary daemon processes. It kept the private profiles on a native Linux
+tmpfs across daemon restarts. The direct and four-fragment deliveries
+completed with exact peer bytes. B refused one signed event after live
+revocation and a second after feed removal and restart. Each produced
+zero INAC admissions and zero peer-cache writes. A then refused two
+ordinary submissions after adopting the same fact and reopened into the
+intended sender denial. No new Matrix events appeared during those sender
+controls. The read-only Synapse export verified seven complete PDU content
+hashes and server signatures. The largest PDU was 16,644 bytes. The private
+acceptance collection is
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/deployed-live-issuer-replay-v1/manifest.sha256`
+(SHA-256 `345e6a9e5df971338f8537f4cd9a0675a32375510e20ea4c955ad3bb44f27858`).
+This diagnostic uses the synthetic clock input and one homeserver.
+The current revision gate, carrier boundary and full isolated campaign
+have separate acceptance evidence.
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
