@@ -2936,12 +2936,15 @@ The operator's local outcome reports the signed delivery cutoff and whether
 the author store's durable clock reached it. New author checkpoints retain
 all bounds that set that cutoff. Earlier checkpoints can report the signed
 cutoff with an empty list of recorded bounds. When the clock is fenced at
-or after D and AD has complete history showing no handoff for that exact
-intent and destination, the local transport reports `closed-before-handoff`.
-It establishes that this attempt did not start transport. A missing result
-in incomplete AD history or an expired retained delivery leaves possible
-effects unresolved. A relay's `closed-absent` is a distinct, signed admission
-observation, with its own coverage revision.
+or after D, `closed-before-handoff` requires both a fenced author fact that
+the handoff never started and an exact absent result from the selected AD
+ledger. The author records a possible handoff before allowing the initial
+AD submission. A newly initialized ledger may lack an earlier submission.
+After a possible handoff, the exact retained AD identity supports replay.
+When that identity is unavailable, the author requires reconciliation before
+any further effect. Older approvals with unknown handoff history follow the
+same rule. A relay's `closed-absent` is a distinct, signed admission
+observation with its own coverage revision.
 
 #### Confirming an outcome at the relay
 
@@ -3006,13 +3009,15 @@ outcome carries the exact store revision, contextual scope and receipt digest.
 An unresolved outcome supplies no negative admission claim.
 
 The contextual SQLite client recovers the exact signed submission from the
-author's retained delivery. It checks possession of the intent key before
-contacting the relay and rechecks the adopted outbound route for both
-requests. Reconciliation remains available within the signed read horizon
-after the delivery cutoff. The client also checks that a confirmed scope
-matches the retained author record. A validated observation can enter the
-author's journal with its challenge and verification time. An unsigned
-response or a failure to observe leaves the current result unproven.
+author's frozen intent. It uses the retained delivery plan when available.
+Otherwise it can resolve the current read route for that exact intent without
+creating an AD delivery or reserving a POST. It checks possession of the
+intent key before contacting the relay and rechecks the adopted outbound route
+and author permission for both requests. Reconciliation remains available
+within the signed read horizon after the delivery cutoff. The client also
+checks that a confirmed scope matches the retained author record. A validated
+observation can enter the author's journal with its challenge and verification
+time. An unsigned response or a failure to observe leaves the result unproven.
 
 Under the existing SQLite policy in A1a, a refusal leaves no durable attempt,
 reservation or key binding on the relay. The author may retain its observed
