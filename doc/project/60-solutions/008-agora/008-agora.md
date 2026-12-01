@@ -306,6 +306,46 @@ own authority check applies at the effect transaction. The exact
 response or verified readback identifies the accepted version and its
 ciphertext digest.
 
+### Recording retention from the owner ceremony {#recording-owner-retention}
+
+A successful delegated delete hides the current artifact and retains
+the exact version chain for the admitted recovery window. The marker
+identifies the deleted head and digest, retention revision, deleting
+device and generation, deletion time, and recovery deadline. Restore
+reopens the same ciphertext under a new visibility revision. Extension
+moves the deadline later. Owner finalization or expiry releases the
+retained entry bytes and keeps the terminal marker to fence reuse of
+the artifact identifier.
+
+The stopped-profile operator uses
+`orbiplex-node-daemon profile-recovery provider-device recording-retention`
+with `--data-dir`, `--participant`, `--request`, `--signed` and
+`--mnemonic-stdin`. The private request uses
+`p104-agora-recording-retention.local.v1` with `provider/key/id`,
+`vault/subject`, `operation/id`, `request/not-after` and `action`.
+Use a canonical multibase base64url operation ID of 32 decoded bytes
+and a UTC deadline at most five minutes ahead. The mnemonic derives
+the Vault owner for the independently pinned provider and opaque line.
+
+A list action selects `op: list`, an exclusive `after` artifact or
+`null`, and a `limit` between 1 and 16. The provider signs the exact
+page and continuation. A restore, extension or finalization takes
+the unchanged `target` from the last applicable marker. Extension
+also takes `recover/until`. The provider checks the exact head digest,
+marker revision and provider time in the transition transaction.
+
+The command creates the owner-signed
+[`agora-vault-retention-request.v1`](../../../schemas/agora-vault-retention-request.v1.schema.json)
+in a private file outside the profile before sending it. Keep the
+same private request and signed file if a reply is lost. A changed
+intent cannot reuse that file. A retry sends the original signed bytes
+and verifies the pinned provider's signed
+[`agora-vault-retention-result.v1`](../../../schemas/agora-vault-retention-result.v1.schema.json)
+against that request. An exact committed mutation can reconcile after
+its request deadline while its receipt remains the current marker
+transition. Retain the verified response for audit. An incomplete
+exchange leaves the outcome unknown.
+
 ### Exact recording preparation and disclosure {#exact-recording-disclosure}
 
 Before returning a preparation, the device seals an opaque decision
