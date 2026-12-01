@@ -1194,6 +1194,28 @@ accepted provider head and line scope for delegated renewal. Both
 versions are excluded from profile archives. The v1 reader retains
 the migrated historical and inherited custody behavior.
 
+#### Staging the first participant agreement
+
+On a stopped profile created with a fresh participant and an offline
+mnemonic, the operator can run
+`provider-device stage-initial-participant-agreement --data-dir PROFILE
+--participant ID --not-before RFC3339 --not-after RFC3339 --mnemonic-stdin`.
+The ceremony verifies the enrolled recovery recipient and the exact
+participant. An authenticated empty birth journal and a currently valid
+interval admit the first `participant/dh` binding for derivation index 1.
+A profile imported from the phrase without that birth has no authority to
+issue the first binding.
+
+The journal commits the signed body and clears the local birth basis in
+one transaction. The ceremony then stages the sealed KEM slot. A failure
+between those steps can be resumed with exactly the same interval. The
+recorded bytes remain the source of truth. A different first request
+conflicts once a body is stored. The CLI reports a body digest and
+`authority: withheld`. Recreating the custody slot cannot restore the
+birth basis. The ordinary publisher can carry the signed fact to the
+pinned recovery provider without the mnemonic. A confirmed successor
+still requires the independent [activation ceremony](#activating-the-confirmed-participant-agreement-locally).
+
 #### X-Wing role recovery (P104-008)
 
 The participant uses the 64-byte BIP39 root. A nym or routing subject uses
