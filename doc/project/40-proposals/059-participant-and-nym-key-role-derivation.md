@@ -494,12 +494,14 @@ starting new fetches after two minutes. Reaching a bound before
 selection yields a review-limit result without a selected base.
 
 The local report separates the provider head and the selected base.
-Across readable newer versions in the same private Vault it retains
-every validated `Retired` subject, including a subject absent in the
-base. It shows missing subjects relative to the newest readable
-version of that Vault, later additions awaiting approval and gaps
-for unreadable versions or other Vault IDs. The report contains
-private subject IDs and no seeds or agreement proofs. Archive
+Across readable newer versions on the authenticated provider line it
+retains every validated `Retired` subject, including a subject absent from
+the base. Each ordinary Vault revision has its own inner snapshot ID.
+The authenticated provider line supplies the common scope for the fold.
+The report shows missing subjects relative to the newest readable
+version, later additions awaiting approval and gaps for unavailable or
+unreadable versions. It contains
+private subject IDs and excludes seed or agreement proof material. Archive
 restrictions and signed revocations have separate verification.
 Review performs no write, disclosure grant, or activation.
 
@@ -517,14 +519,15 @@ A new repair requires a fresh cut view, the same provider head and
 selected base, and the same reviewed facts and gaps. A change requires
 a fresh review and explicit approval.
 
-The approved base supplies content. Any verified later `Retired` in
-the same Vault narrows that content. A later-only retired subject is
-retained for historical custody. Later active additions require a
-separate decision. The owner rewraps the base's optional case
+The approved base supplies content. Any verified later `Retired` on
+the same authenticated provider line narrows that content. A later-only
+retired subject is retained for historical custody. Later active additions
+require a separate decision. The owner rewraps the base's optional case
 projection for a fresh capsule key with the existing case scope and
-unchanged inner bytes and horizons. The inner Vault advances from
-its selected lineage. The CAS predecessor is the current provider
-head, whose storage version has its own sequence.
+unchanged inner bytes and horizons. The repaired inner Vault gets a new
+snapshot ID and names the selected inner base in `supersedes`. The CAS
+predecessor is the current provider head, whose storage version has its
+own sequence.
 
 The command stages the exact signed control and encrypted capsule in
 the device-local publication journal before sending. A repair slot is
