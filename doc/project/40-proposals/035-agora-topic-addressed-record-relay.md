@@ -2844,6 +2844,14 @@ non-anonymous route. The signed `routing/profile: direct` remains ineligible
 for public Whisper publication. A missing route for `hard-fail` or missing
 fallback permission stops the effect before I/O.
 
+The SQLite AD selector is `agora-destination` with `destination/id`.
+The outbound rule explicitly grants both the selector and the authority.
+One such delivery contains one bound admission request for one destination.
+It uses AD's exact frozen-plan identity and durable emission budget. The
+host resolves that authority to a local origin and credentials. The client
+does not follow redirects or perform its own request retry. The signed
+delivery cutoff also bounds adapter I/O.
+
 For each destination, fold observed facts into transport state, admission
 state, last availability and the permitted next action. Durable admission
 survives later loss of availability or consent. An observation for one relay
