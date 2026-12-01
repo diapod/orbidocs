@@ -3686,10 +3686,13 @@ bound to the caller, profile and policy. Receipt inspection also requires
 the corresponding witness source grant.
 
 For a live decision, the relay checks its current work lease, target
-material, status and admitted authority under the writer. It persists the
-exact decision before observing the commit clock. The observation follows
-durable commit and conservatively bounds it from above. Only a timely
-observation authorizes receipt preparation. A restart cannot assign a
+material, status and admitted authority under the writer. The protected
+signer prepares the one-use ticket before that transaction. The writer
+binds the decision to the exact ticket time and independently samples its
+local clock and budget. It persists the decision before observing the
+commit clock. The observation follows durable commit and conservatively
+bounds it from above. Only a timely observation authorizes signing with
+that ticket. A restart cannot assign a
 commit time to a decision whose observation was lost. A late observation
 advances the clock fence while leaving the decision withheld.
 
