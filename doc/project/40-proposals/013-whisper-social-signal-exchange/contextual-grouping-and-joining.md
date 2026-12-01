@@ -360,6 +360,15 @@ earlier weaker or unknown exposure. End-of-epoch cleanup preserves the
 final protection floor for still-authorized historical reads or expires
 their authority.
 
+The named SQLite direct fallback uses an opaque local permit at each
+consented place. A signed protection increase that rules out direct
+fallback ends those permits in the same author-store commit. The source
+and scope stay private to that owner. The worker rechecks the permit
+before handoff, retry and destination observation. Remote observation
+under this permit ends with the active scope, including clock tolerance.
+Verified observations already in the local journal remain readable
+through their existing retention horizon.
+
 The local evaluator applies issuer revocation and source retraction as
 separate exclusion inputs. Statements are publish and correct. Retraction
 alone contributes zero, and correction alone contributes one eligible
