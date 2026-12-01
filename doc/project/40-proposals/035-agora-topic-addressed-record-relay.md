@@ -2855,7 +2855,11 @@ must be joined. Encryption, pending invitations, guest access and incomplete
 room state prevent emission. The homeserver supplies a bounded
 current state observation for every attempt. Immediately before the PUT, the
 producer compares the observed joined accounts with the audience authorized
-for this exact intent. The state read and PUT are separate Matrix operations.
+for this exact intent. All observed accounts must belong to the approved set.
+Approval is retained with the exact handoff and a finite deadline. Divergent
+approval under the same frozen handoff conflicts. Withdrawal closes the
+effect across replay and restart. A SQLite publication grant carries no
+room authority. The state read and PUT are separate Matrix operations.
 The room's governing operators and the adopted homeserver remain responsible
 for the exposure of events across state changes. An acknowledged Matrix
 event ID belongs to AD's transport result and can be shared by the independent
