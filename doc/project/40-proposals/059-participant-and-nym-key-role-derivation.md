@@ -702,13 +702,33 @@ so a loaded role cannot bypass a recorded change. A local wall clock
 below the recorded journal floor suspends the live window until the
 clock catches up or the operator resolves the clock state.
 
-Advancing to a later publication requires independent provenance for
-the binding carried by that publication. An attested change of the
-accepted head fences the existing authority. The v1 and v2 readers
-continue to work with their original rules, and v2 requires a fresh
-stopped activation to gain the v3 anchor. Agora Vault recipient
-authority is independently scoped to the `agora-vault` bindings and
-the current owner policy.
+Advancing to a later publication requires device-local provenance
+for the exact effective binding carried in that capsule. The publisher
+derives the revision from the same authenticated journal read that
+exports the signed facts. It seals that revision against the participant
+and the SHA-256 of the exact signed CAS. The delegated publication
+journal stages this seal alongside the control and ciphertext before
+the first send. The provider receives its existing CAS and ciphertext.
+The versioned local frame retains support for older journals.
+
+The receipt or a fresh head observation must confirm the staged CAS
+exactly. The signer advances across its current exact predecessor in
+the same line and delegation and for the same signed binding. The
+receipt alone leaves the live window unchanged. A fresh observation
+can renew it under the usual time and journal checks even after loss
+of the CAS response. The original intent remains available for exact
+receipt reconciliation. Before replacing a confirmed intent, the
+publisher reconciles its local anchor to preserve consecutive
+publications across interruptions. An attested changed head without
+matching provenance fences the existing authority. The publisher also
+fences immediately when it acknowledges a changed head without a seal
+for the current binding. A busy or unreadable local journal withholds
+renewal until the comparison is available.
+
+The v1 and v2 readers continue to work with their original rules, and
+v2 requires a fresh stopped activation to gain the v3 anchor. Agora
+Vault recipient authority is independently scoped to the
+`agora-vault` bindings and the current owner policy.
 
 #### Publishing from the ordinary daemon
 
