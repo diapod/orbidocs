@@ -780,7 +780,7 @@ Today `federation-root` custody covers root packs and official-service
 endorsements (above), while `capability-issuance` and `capability-revocation`
 cover limited Messaging grants (P076-033). No purpose substitutes for another.
 A new class of org act requires an explicit schema revision. P105-005,
-P106-002 and P107-001 contribute to the same pre-production revision.
+P076-045, P106-002 and P107-001 contribute to the same pre-production revision.
 P105-016 checks their combined fixtures. P107 assigns `electorate` to
 community gates on Guardian acts, circle rotation and selection. P103-002
 tracks the separate designation of an inter-federation snapshot issuer.
@@ -1247,6 +1247,13 @@ signing threshold, and the evidence an offline verifier needs for validity
 and withdrawal. A roster entry alone, a matching slug or an endorsement for
 a public service cannot authorize schema issuance or endorsement.
 
+Implement P076-045 against the P105-005 org custody rule collection. Use the
+referenced org policy's optional `artifact-schema-endorsement` rule for the
+declared family/version scope. Count distinct eligible signing keys under
+that rule. Supply the verified offline decisions and signed packs with and
+without the rule to [P105-017](105-swarm-genesis-founding-ceremony.md#artifact-schema-mandate-acceptance).
+P105-016 requires that integration before the D9 freeze.
+
 ## Implementation Tracker
 
 Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
@@ -1285,7 +1292,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-042 | Resolve Agora org authority from root custody rules | todo | Consume the signed root fixtures from P105-005, the coexistence fixture from P106-002, and the [P104-024](104-post-quantum-cryptographic-migration.md#agora-custody-decision) decision schema and vectors. Project the referenced org rule into one effective policy for `agora-service` and `agora.record.admit`. On both paths admit an in-scope `any-authorized` record with valid delegation and a P104-023 record with a tool-assembled v2 threshold decision. Refuse root-backed authority when the rule is absent, the topic is outside scope or the configured delegation TTL is exceeded. Accept a valid delegation exactly at the TTL limit in each mode. Match the ceremony's v2 SHA-512 target before and after all three relay stamps. Refuse a v1 SHA-256 target in a v2 decision, a substituted rule or target and the key embedded in the org's own `org/id` (P076-041). Exercise startup rejection of conflicting local custody, including a local grant absent from the root. Ship ceremony digest, sign, assemble and verify commands and verify archived v1 under its historical authority. Decide whether the local registry continues for orgs outside the active root under the embedded-key rule or is retired with a migration note. [§6](#agora-root-custody-decision) |
 | P076-043 | Admit [federation-specific component configuration](#federation-component-extensions) in the revised root | todo | Coordinate with P105-005 before the root format freezes. Verify signed packs with and without `extensions` through the ceremony and loader. With the example component installed, read its exact value after activation. Without it, verify and preserve the same pack and digest. Refuse a foreign prefix, a malformed key, an unknown top-level field and a value changed after signing. Switching to another federation with the same slug must never return the previous pack's value. |
 | P076-044 | Separate successor signing authority from the attestation roster before the D9 freeze | todo | Freeze the two Guardian fields and [detached time receipt](#root-signing-time-receipt) with P105-005. Run the [offline cutoff and quorum fixtures](105-swarm-genesis-founding-ceremony.md#root-signing-time-acceptance) through P105-004/006. Check an independent endorsement roster, a missing or ambiguous policy, rotation and both threshold floors. P107-001 checks that overlays cannot change this authority. |
-| P076-045 | Freeze the [federation mandate for field definitions](#artifact-definition-mandate) for [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047) | todo | Bind own issuance and external endorsement to the verified federation, publisher, field, target family/version and definition digest. Reuse subject and threshold verification. A participant node and a service accept both with no local allowlist entry. Exercise colliding slugs, a service endorsement used for the wrong purpose, and withdrawal or expiry. Missing current evidence withholds federation-wide standing. |
+| P076-045 | Freeze the [federation mandate for field definitions](#artifact-definition-mandate) for [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047) | todo | Required by [P105-017](105-swarm-genesis-founding-ceremony.md#artifact-schema-mandate-acceptance). Bind own issuance and external endorsement to the verified federation, publisher, field, target family/version and definition digest. Reuse subject and threshold verification. A participant node and a service accept both with no local allowlist entry. Exercise colliding slugs, a service endorsement used for the wrong purpose, and withdrawal or expiry. Missing current evidence withholds federation-wide standing. |
 
 ## Implementation Recommendations
 

@@ -458,6 +458,8 @@ the key identifier after restoration if the backend supports recovery.
 - `federation-id`, pack version and `issued-at`;
 - the org identifier and whether it recomputes;
 - every custody rule: purpose, mode, threshold and roster, with display names;
+- the family/version scope of the [schema endorsement mandate](#artifact-schema-mandate-acceptance),
+  or its absence, using the same review data as the ceremony CLI;
 - the attestation roster for endorsements;
 - the [successor signing policy](076-federation-identity-and-network-selector.md#guardian-root-signing-policy):
   its reference, resolved circle, ordinary quorum and, if present, the founding
@@ -629,8 +631,9 @@ digest, in the same change as the loader.
 #### Custody purposes in the revised root {#custody-purpose-revision}
 
 P076 owns the signed root format and its loader. P105-005 revises the common
-org rule collection and adds `document-index` and `agora-authority`. P106-002 and
-P107-001 extend that same schema. P105-016 checks their composition before
+org rule collection and adds `document-index` and `agora-authority`.
+[P076-045](076-federation-identity-and-network-selector.md#artifact-definition-mandate),
+P106-002 and P107-001 extend that same schema. P105-016 checks their composition before
 the D9 freeze. The last column names the owner of verification of the actual act.
 
 | Purpose | Root revision or existing contract | Act and verification owner |
@@ -639,6 +642,7 @@ the D9 freeze. The last column names the owner of verification of the actual act
 | `capability-issuance`, `capability-revocation` | Existing P076-033, P105-005 regression | Messaging grants and withdrawals. P076-033 owns the paired rules, threshold issuance and single-authorized-key revocation. |
 | `document-index` | P105-005 | P105-010 verifies the signed document index under the effective rule (§8.2). |
 | `agora-authority` | P105-005 | P104-024 binds the decision to its rule and record. P076-042 enforces it on both Agora admission paths. |
+| `artifact-schema-endorsement` (proposed) | [P076-045](076-federation-identity-and-network-selector.md#artifact-definition-mandate) | P076-045 verifies the mandate for federation issuance or endorsement of an exact field definition. [P105-017](#artifact-schema-mandate-acceptance) verifies its presentation in the ceremony. |
 | `software-release` | P106-002 | P106-003, P106-004 and P106-014 bind TUF root metadata to the release roster, threshold and suite. |
 | `conformance-policy` | P106-002 | P106-001, P106-005 and P106-011 verify regular policy and ratification under charter procedure. |
 | `conformance-emergency` | P106-002 | P106-011 verifies temporary floors. P106-004 checks authorization to shorten a release delay. |
@@ -1166,8 +1170,9 @@ D14, 5 by D19, 6 and 11 by D10, 7 by D15, 8 by D16, 9 by D17, 10 by D18.
    UI exists.
 3. Build `federation-genesis-core` and the genesis host, then the wizard.
 4. Deliver the common root fields and the Agora and document-index rules
-   under P105-005. Integrate the P106-002 and P107-001 contributions in
-   P105-016 before the first production pack. P105-006 adds loader
+   under P105-005. Complete P076-045 and exercise its signed fixtures in
+   P105-017. Integrate that result with P106-002 and P107-001 in P105-016
+   before the first production pack. P105-006 adds loader
    continuity and the fresh-installation chain check.
 5. Propose the continuity rule as a `DIA-ROOT-001` amendment through its §10.
 6. Freeze the document index artifact and verify it against the P105-005
@@ -1242,6 +1247,26 @@ Use the P076-043 fixtures in the ordinary offline G4 to G5 flow:
 | Change only an extension value after review | G5 refuses to sign the replacement under the old confirmation. G4 shows the changed value and payload digest. After fresh confirmation, the signature verifies only on the replacement. |
 | Foreign prefix or malformed key | Shared root admission refuses the draft before G5 can produce a signature. |
 
+#### P105-017 acceptance for the schema endorsement mandate {#artifact-schema-mandate-acceptance}
+
+Reuse the signed packs and offline decisions from
+[P076-045](076-federation-identity-and-network-selector.md#artifact-definition-mandate).
+Before signing, the ceremony CLI shows which org can issue or endorse field
+definitions, for which artifact families and versions, and with which keys
+and threshold. The P105-008 wizard displays the same data at G4.
+Use different root-signing and schema-endorsement rosters. With the optional
+rule absent, the pack remains valid and the review shows no federation mandate
+for schemas. With the rule present, the review and the loader must resolve
+the same mandate from the signed bytes.
+
+On the same fixtures, a participant node and an Agora offline must recognize
+an authorized 2-of-3 decision without installing the publisher's middleware.
+One repeated key, root-only signatures or a substituted definition digest
+cannot establish the mandate for that definition. A known withdrawal removes
+federation standing. Stale status leaves current standing unconfirmed and the
+otherwise valid base artifact readable. Reuse the P076-045 verifier and its
+results in the combined P105-016 fixture.
+
 #### P105-014 acceptance for pack size {#pack-size-acceptance}
 
 Use the P105-005 evidence shapes and the [P104-019 byte budget](104-post-quantum-cryptographic-migration.md#root-pack-byte-budget). In a
@@ -1281,4 +1306,5 @@ applicable circle limits and measured headroom.
 | P105-014 | Guardian composite suite and signed pack size | todo | P104-008; P104-012; P104-020; P105-005 | Under R5, use a 256-bit test entropy input and its 24-word BIP39 encoding to reproduce the same software Guardian descriptor in the genesis host and Python tool. Exercise create, lock, reopen, sign and phrase recovery with the versioned software key format, reject a wrong unlock secret and a 12-word Guardian phrase, and distinguish a hardware key reference and its recovery terms. Under R2, verify both components of a dual-role Guardian's root authorization and C1 consent in their respective domains. Refuse duplicates within either class and count only the root authorization toward quorum. Measure signing time and deliver the signed [pack-size fixtures](#pack-size-acceptance), counts, lengths and pins to P104-019 for startup and archive restore. |
 | P105-015 | Coordinator presets for Guardian powers | todo | P107-002 | `--powers technical|intervention|<file>` in `root-draft-from-roster`; refusal below P107 class minima; vectors |
 | P105-013 | Documentation and charter alignment | todo | P105-004 | Ceremony HOWTO (EN/PL) gains the genesis path, mesh exchange and C1–C4; `DIA-ROOT-001` amendment proposal for §6–7; glossary entry for *Key Guardian* versus *custodian* |
-| P105-016 | Verify the combined custody rules before the D9 freeze | todo | P105-004; P105-005; P105-006; P106-002; P107-001 | Run a signed minimal org pack and a signed pack combining every purpose in the [inventory](#custody-purpose-revision), with the Messaging pair, a community gate and root-appointed rebuilders. Check canonical schema and Node mirror through Schema Gate, then compare ceremony verification and daemon loading on the same bytes. Assert each purpose resolves to the expected roster, threshold, mode, suite and purpose-specific fields. Exercise §7 consent and root quorum with distinct rosters. Refuse a duplicate purpose within one policy, a missing feature-required rule in an otherwise correctly signed pack, and a rule changed after signing. Retain the fixtures for the named consumers. |
+| P105-016 | Verify the combined custody rules before the D9 freeze | todo | P105-004; P105-005; P105-006; P105-017; P106-002; P107-001 | Run a signed minimal org pack and a signed pack combining every purpose in the [inventory](#custody-purpose-revision), with the Messaging pair, a community gate and root-appointed rebuilders. Check canonical schema and Node mirror through Schema Gate, then compare ceremony verification and daemon loading on the same bytes. Assert each purpose resolves to the expected roster, threshold, mode, suite and purpose-specific fields. Exercise §7 consent and root quorum with distinct rosters. Refuse a duplicate purpose within one policy, a missing feature-required rule in an otherwise correctly signed pack, and a rule changed after signing. Retain the fixtures for the named consumers. |
+| P105-017 | Integrate the federation's schema endorsement mandate into Genesis | todo | P105-005; [P076-045](076-federation-identity-and-network-selector.md#artifact-definition-mandate) | Complete P076-045 and run the [CLI and offline acceptance](#artifact-schema-mandate-acceptance) with its fixtures. Supply both the minimal pack and the pack carrying the mandate to P105-016. |
