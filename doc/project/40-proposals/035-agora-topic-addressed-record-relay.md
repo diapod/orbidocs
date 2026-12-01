@@ -2847,6 +2847,11 @@ selector. The retained target carries a digest of its origin, physical room,
 sender account and device. An exact AD handoff key binds the intent public key
 and physical room, while the saved submission binds the carrier bytes and
 configured route. Altering the bytes or route under that key conflicts. Before
+a first handoff the producer freezes the verified carrier, transaction, AD
+route binding and version in its private checkpoint. First submission checks
+the current route against those pins and requires exact consent inside the
+signed delivery window. A retained matching handoff remains readable after
+the cutoff or a route change. Before
 a physical retry, AD checks that its retained room binding and route version
 still match configuration. The producer's current authority checks audience,
 history and route consent at the transport boundary. The first adopted room
