@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-matrix-carrier:v2",
+  "title": "Agora room-bound Matrix carrier v2",
+  "description": "P035 content for org.orbiplex.agora.record.v3. The intent proof covers a physical room, Matrix account, exact author buffer and a bounded send and read window. Verification also requires independent Matrix room and sender coordinates.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": ["doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"],
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "envelope/encoding", "envelope/bytes", "submission"],
+  "properties": {
+    "schema": {"const": "agora-matrix-carrier.v2"},
+    "envelope/encoding": {"const": "base64url"},
+    "envelope/bytes": {"type": "string", "maxLength": 65536, "pattern": "^[A-Za-z0-9_-]+$"},
+    "submission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "signature"],
+      "properties": {
+        "statement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema", "matrix/room-id", "matrix/sender", "topic/key", "record/id",
+            "author/bytes-digest", "intent/public-key", "intent/opened-at",
+            "delivery/not-after", "read/not-after"
+          ],
+          "properties": {
+            "schema": {"const": "agora-matrix-submission.v1"},
+            "matrix/room-id": {"type": "string", "pattern": "^![!-~]+$", "maxLength": 255},
+            "matrix/sender": {"type": "string", "pattern": "^@[!-~]+$", "maxLength": 255},
+            "topic/key": {"type": "string", "minLength": 1, "maxLength": 512},
+            "record/id": {"$ref": "#/$defs/digest"},
+            "author/bytes-digest": {"$ref": "#/$defs/digest"},
+            "intent/public-key": {"type": "string", "pattern": "^z[1-9A-HJ-NP-Za-km-z]+$", "maxLength": 64},
+            "intent/opened-at": {"$ref": "#/$defs/time"},
+            "delivery/not-after": {"$ref": "#/$defs/time"},
+            "read/not-after": {"$ref": "#/$defs/time"}
+          }
+        },
+        "signature": {"type": "string", "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$"}
+      }
+    }
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"},
+    "time": {"type": "string", "format": "date-time", "maxLength": 40}
+  }
+}

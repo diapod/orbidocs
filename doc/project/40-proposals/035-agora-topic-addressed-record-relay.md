@@ -2828,6 +2828,29 @@ its account, device and transport. One room event can supply the transport
 fact for several independently observed relays. Its acknowledgement attests
 only to transport to the room.
 
+Named Matrix emission uses the non-state event type
+`org.orbiplex.agora.record.v3` and the closed
+[opaque carrier v2](../../schemas/agora-matrix-carrier.v2.schema.json).
+The host freezes the exact author buffer and signs the JCS submission statement
+with the ephemeral Ed25519 intent key under `orbiplex.agora-matrix-submission.v1`
+followed by a zero byte. The statement covers the physical room ID, Matrix
+sender account, topic, record ID, digest of the author buffer, public intent key,
+opening time, exclusive delivery cutoff and exclusive read cutoff. It contains
+no destination list, account credential or device identifier. The device and
+origin are pinned in the private emission plan. Distinct intent keys select
+different room attempts for identical author bytes. The domain-separated
+statement digest is the stable room attempt identity.
+
+The receiver compares the signed room and sender to independently verified PDU
+coordinates. It checks the complete PDU and exact author buffer without rewriting
+either. A signature made under the intent key authenticates the binding only.
+The relay independently adopts the Matrix source, sender and publication clock,
+then applies local admission. Delivery uses the bound publication time in the
+signed window. Affected places retain their own read authorization and local
+decisions. `org.orbiplex.agora.record.v2` continues to use the historical opaque
+carrier v1. The event type selects its carrier; cross-family substitution
+fails without trying another decoder.
+
 For a named SQLite handoff, the ephemeral intent key and relay authority
 select one AD identity within the producer's scope. Different carrier bytes
 at that identity conflict. Restoring a saved intent can recover the same
