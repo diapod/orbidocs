@@ -1924,9 +1924,31 @@ only for the exact signed epoch and agreement pair. Its decision proposes
 an advance or a retirement of that fence. The custody owner serializes
 and commits the decision before key access or erasure.
 
-The runtime source of bounded time, the durable fence and physical erasure
-qualification remain part of M3. The wire reader uses the following
-candidate profile.
+#### Local receive fence {#mailbox-v2-local-receive-fence}
+
+A device's custody owner prepares the fence while staging a fresh X-Wing
+key before publishing the matching epoch. The local index separates
+federation, recipient and generation. The authenticated record binds the
+exact signed epoch and agreement digests. A second signed value in the
+same slot cannot reuse the first value's fence. The state carries the
+highest committed clock observation and terminal retirement. Its local
+authentication key and the epoch secret have separate lifecycles.
+
+The AD receiver holds one exclusive device-local lease through atomic
+fence replacement, directory synchronization and local key use. It
+checks a new time sample after the write. A clock regression, missing
+bound or expired receive interval at that point prevents opening. On
+restart a pending authenticated successor can advance the saved state
+while preserving its time and retirement. A committed retirement allows
+resuming erasure when the time service is unavailable. Initial staging
+requires fresh local key material. The receive path requires an existing
+fence and withholds authority when a portable restore omits it.
+
+This store assumes a device directory that cooperating owners do not roll
+back outside the application. Device-local archive exclusion applies to
+portable profile cuts. Full-device rollback and physical erasure require
+separate backend evidence. The runtime clock, key backend and physical
+erasure qualification remain part of M3.
 
 #### Signed mailbox epoch record {#signed-mailbox-epoch-record}
 
