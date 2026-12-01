@@ -2437,8 +2437,39 @@ after removal of the source and refused a static-pin downgrade. The Linux
 suite passed 69 Matrix tests with two process clock cases ignored. The
 ordinary installed daemon reopened both isolated profiles at the
 prepublication control. Its SQLite readback contained revision one and the
-exact enrolled epoch. The full deployed
-sender replay, receiver updates and shared trace correspondence remain open.
+exact enrolled epoch.
+
+The installed sender diagnostic at Node harness `b927a2437` then denied
+two ordinary submissions after an effective signed revocation was supplied
+and after removal of its source. Its journal retained revision two, one
+revocation and a revoked write floor. The restarted daemon refused earlier
+at the private receive custody directory. A separate probe of the same
+Docker bind filesystem observed UID 0 on immediate descriptor reopen of a
+directory owned by the unprivileged user before and after the probe. The
+diagnostic produced no completed signed PDU export. Its private scope
+manifest in the acceptance workspace is
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/deployed-sender-restart-diagnostic-v1/manifest.sha256`
+(SHA-256 `152a7216dfe6fe631ed2fe887898f2b62f355fc6640972b8ce5a129dc800524a`).
+The next run uses native Linux profile storage and the same ownership gate.
+
+Node `8bb19b114` adds a separately enrolled issuer journal for the
+isolated receiver. The roster and inbox source bind the authority to the
+same directed route, homeserver, account, device and concrete room. The
+receiver verifies local custody before retaining each new exact epoch.
+An unstaged successor does not postpone an authenticated revocation. An
+admission cut orders source updates with a new receive or signed retirement
+response. Exact receipt observation and due key erasure retain access when
+an issuer conflict denies new admissions. A changed or removed static pin
+cannot bypass an existing live journal.
+
+On macOS Rust 1.88 passed 13 daemon mailbox tests and 128 AD host tests.
+The live receiver case admitted one exact artifact, observed the signed
+revocation in the running owner while successor custody was unavailable,
+and refused before INAC and peer storage. It retained the successor after
+staging and refused a separate old-epoch event after source removal and
+restart. Linux Rust 1.94.1 checked the daemon and the provisioner and passed
+69 selected Matrix tests with two process clock cases opt-in. The installed
+live sender and receiver replay and shared trace correspondence remain open.
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
