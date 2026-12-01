@@ -2098,15 +2098,31 @@ The operator pins SHA-256 of the complete canonical roster. The
 import checks the pin and active root before resolving route signers.
 The domain and custody rule are specific to this fixture enrollment.
 
-The daemon's isolated composition must load the opt-in from local
-operator custody, separate from the portable profile, before starting
-workers. Production composition supplies no opt-in. A new roster
-requires explicit local adoption with the workers stopped. A root pack
-change also requires a restart. Receiving an old roster or restoring a
-portable archive grants no fixture authority. For the live acceptance,
-run the same build with and without protected opt-in, after restart and
-after profile restore. Verify the effect counts at INAC and peer storage.
-The production composite assignment and continuity stay with P104-013.
+`artifact_delivery_adapters.matrix_mailbox.isolated_signer_roster`
+requests startup verification and defaults to `false`. An explicit
+request requires a verified non-default root and enrollment of the
+already provisioned local node. Identity lookup respects the existing
+key-hold policy. The device-local directory is
+`storage/artifact-delivery/matrix-mailbox-admission`. Place the signed
+canonical bytes in `roster.local.v1.json` and the operator's pin in
+`admission.local.v1.json`. The pin is a closed JSON object of at most
+1 KiB with `schema = artifact-mailbox-fixture-admission.local.v1`,
+`federation/id`, `root/version`, `root/sha256`, `issuer/subject` and
+`roster/sha256`. Both digests use `sha256:` followed by canonical
+unpadded base64url. Root pack version zero is valid under P076.
+
+The daemon reads both inputs relative to the same owner-private directory
+under its existing profile lease. Files must be regular, single-link and
+readable by the owning OS user, with group and other permission bits
+clear. Backup and restore exclude that directory. A regular profile
+skips the import. After a restore, requesting the isolated check requires
+independent local adoption of both inputs. A new roster takes effect
+on startup. Stop workers before replacing the pin. A root pack change
+also requires a restart. Route selection still evaluates current bounded
+time. For live acceptance, run the same build with and without the
+opt-in, after restart and after restore, and verify INAC and peer-storage
+effects. The production composite assignment and continuity stay with
+P104-013.
 
 Node `d6285db5b` implements the [roster import and selector](
 node:ad-host/src/matrix_mailbox_roster.rs). Rust 1.88 passed all 71 AD
@@ -2115,6 +2131,19 @@ again. They cover absent admission, changed otherwise valid signed
 bytes, root and issuer mismatch, organization threshold, descriptor
 CID mismatch, federation and direction, and both validity edges.
 This evidence is at the AD library boundary.
+
+Node `ad948b2bd` exercises the
+[daemon startup gate](node:daemon/src/ad_host_wiring/mailbox_fixture.rs)
+using a verified non-default version-zero root. Startup accepted a
+matching provisioned node, refused a missing or unprotected input and
+refused absent enrollment. The missing-node control left the node
+identity absent. The ordinary startup path skipped fixture import.
+A real portable cut verified and restored without either fixture file.
+With the source root context and the restored directory, the isolated
+loader refused missing device-local consent. The archive verifier also
+refused case aliases of both the epoch and admission directories.
+This checkpoint verifies startup and the cut boundary. The v2 workers
+and their INAC effects still need the composed run.
 
 #### Mailbox retirement and bounded retry {#mailbox-retirement-and-bounded-retry}
 
