@@ -2836,6 +2836,15 @@ requires current consent and an open window. AD must prove exact absence
 under its retained history before the producer can submit for the first time.
 Incomplete history requires reconciliation.
 
+For a signed Whisper author operation, the local operator submits
+[`nym-authorship-publication.local.v1`](../../schemas/nym-authorship-publication.local.v1.schema.json).
+The command binds the exact author digest, relay authorities, direct-fallback
+consent and delivery cutoff. The author owner seals the frozen material and
+the ephemeral key in the bounded author checkpoint before AD submission.
+The response reports [local handoff facts](../../schemas/nym-authorship-publication-handoff.local.v1.schema.json)
+for each selected place. The relay observation protocol establishes
+admission independently.
+
 Publish to the approved set. Resolve endpoints under the pinned authority and
 check the current permission and route immediately before every effect,
 including retry and readback. Expansion needs fresh consent. Narrowing stops
