@@ -400,7 +400,10 @@ visibility. They show known heads, competing heads and incomplete history.
 An unavailable predecessor is unnamed. A visible retraction appears alongside
 the history as an action by its signing source in this scope. Its diagnostic
 anchor may be absent, foreign or another retraction. The count and the private
-reasons for exclusion belong to separate evidence.
+reasons for exclusion belong to separate evidence. Replay binds each visible
+record to its first committed local admission. A named Matrix source supplies
+the retained full PDU and its original times. A later observation with the same
+record ID cannot fill in a missing primary proof.
 
 ## Acceptance ownership
 
