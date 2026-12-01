@@ -2152,6 +2152,30 @@ authorize a retry.
 The separate legacy Matrix event type and v1 reader follow the dated
 cutover policy. A failure in a v2 path cannot fall back to v1.
 
+##### Durable mailbox reception {#durable-mailbox-reception}
+
+The device-local inbox binds an independently selected homeserver and
+account/device scope to an adopted concrete mailbox room. It retains
+bounded carrier content and exact Matrix event identifiers, without any
+credential, together with the account checkpoint. A sync transaction
+compares the cursor used to request the response, retains pending
+events, records any limited-timeline gap and advances the cursor
+atomically. History backfill uses the mailbox event type. A history
+page commits the corresponding gap revision and retained events in
+one transaction. A missing predecessor or unusable history token
+leaves an explicit blocked gap.
+
+Count, byte and gap limits apply before the checkpoint advances. The
+deployed account receiver must choose limits that admit a whole bounded
+source response once the inbox is drained. An exact pending event
+deduplicates across sync and history. Different carrier content for the
+same pending event is a conflict. The worker reads retained ciphertext
+without acknowledging it. Only a terminal observation permits removing
+the exact pending row. Pending work survives a restart and an old row
+acknowledgement cannot remove a new observation. This transaction
+owns transport coverage. INAC and the mailbox effect owner supply the
+durable decision for an effect whose response was lost.
+
 [The byte vector](../../../schemas/golden/p104-matrix-mailbox-wire.v2.json)
 uses public test inputs and records the exact ciphertext, attempt
 reference and intermediate byte digests. The [generator](
