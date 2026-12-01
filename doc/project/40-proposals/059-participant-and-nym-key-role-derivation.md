@@ -529,6 +529,24 @@ snapshot ID and names the selected inner base in `supersedes`. The CAS
 predecessor is the current provider head, whose storage version has its
 own sequence.
 
+A provider capsule that carries participant agreement history uses
+`p059-provider-vault-payload.local.v2`. The reader retains support for v1
+capsules with Vault contents and recording anchors. The private v2
+projection contains an expected signing KeyId and up to 128 bounded
+signed records for `participant/dh`. Each record retains its exact bytes.
+Ordinary publication verifies the local journal and exports these facts
+through the staged participant custody, without opening the mnemonic.
+The provider sees the encrypted capsule and its outer acceptance.
+
+When repairing the line, the ceremony derives the expected composite
+signer independently from the participant's mnemonic. It checks each
+binding and revocation in the selected base and newer readable versions.
+Signed bodies deduplicate across randomized proof encodings. A valid
+restriction survives an invalid sibling record. The selected base still
+supplies the Vault contents and recording index. The review lists the
+number of candidate records, while proof verification determines which
+facts enter the repaired capsule.
+
 The command stages the exact signed control and encrypted capsule in
 the device-local publication journal before sending. A repair slot is
 scoped to the cut generation and the admitted line owner. If the
@@ -570,7 +588,10 @@ retained signed repair and receipt, then requires a fresh signed head
 with the same complete acceptance in the cut generation. It opens the
 exact capsule and rewraps the selected revision for the local operational
 root. Case projections use the existing accounted import policy and
-report their outcomes. A different published local Vault is a conflict.
+report their outcomes. It imports the repaired participant observations
+with no current basis before publishing the local Vault. This retains
+known revocations and conflicts alongside existing local evidence. A
+different published local Vault is a conflict.
 The immutable sealed revision reaches local storage before the `latest`
 projection. When publication stops between those writes, repeating the
 request resumes from the authenticated sealed revision. The response is
