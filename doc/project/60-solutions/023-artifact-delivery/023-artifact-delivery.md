@@ -2390,6 +2390,34 @@ provides no INAC acknowledgement. Signed retirement replacement and
 the issuer-state feed that supplies live epoch and revocation updates
 remain separate P104-005 checkpoints.
 
+#### Live issuer evidence {#mailbox-v2-live-issuer-evidence}
+
+The planned live owner admits a successor or revocation in the independently
+enrolled recipient's agreement stream. Epoch admission verifies the existing
+signed epoch and binding as one pair. A verified revocation can arrive first.
+The owner retains the earliest effective time for each key. The same signed
+epoch body preserves the first exact published pair. A differing body at the
+same generation fences the scope. A detached generation supplies no new
+selection. Recovery from a conflict requires an independently adopted basis.
+An ordinary successor alone leaves the conflict in force.
+
+Each ordered change advances the device-local issuer revision. For each new
+external release, the AD sender checks that revision at its effect admission
+boundary and re-evaluates changed state under the same work deadline. An
+already initiated effect can still have an ambiguous result. Prepublication
+leaves the old eligible epoch available before the signed boundary. The
+separate write floor prevents generation and clock rollback. Reopening retains
+accepted narrowing facts. Loss of the durable issuer basis requires dedicated
+adoption. Receiver startup and prepublication also require the existing local
+key custody coverage. The Matrix carrier provides ciphertext delivery.
+
+Node `aaa8b5852` checked 22 [issuer model traces](
+node:ad-host/lean/mailbox-issuer-traces.txt) in Lean 4.19. The model covers
+updates crossing a prepared send, future and effective revocation, restart,
+conflict, and loss of the durable basis. A changed expected result for early
+use was detected. The durable Rust transition, admission boundary, and runtime
+replay with the deployed workers remain open.
+
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
 Node `fcb6ccb17` adds the [disposable diagnostic](
