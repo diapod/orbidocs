@@ -757,10 +757,16 @@ The private v4 payload additionally carries the
 under `recordings/writers`. The catalog contains the stopped ceremony's
 signed Agora binding, revocation and recipient policy facts with indexed
 owner key references. The provider has access to the capsule ciphertext.
-A reader can recover the exact facts for review. The family still
-requires a separately established current basis before use. Local
-Sealer masters, device keys, role seeds, staged delivery intents and
-local authority windows stay outside this projection.
+A reader can recover the exact facts for review. Before the delegated
+CAS, the publisher seals the SHA-256 of the JCS catalog beside the
+exact signed control. The digest is computed from the same payload
+object that is encrypted and uploaded. It stays in the device-local
+publication journal. The live recording family obtains a fresh
+observation from the enrolled delegate and checks the scope,
+generation and exact staged CAS before opening that seal. Older
+participant-only seals remain usable for the participant binding.
+Local Sealer masters, device keys, role seeds, staged delivery intents
+and local authority windows stay outside the capsule.
 
 If the result is uncertain, the operator uses `resume`, which sends
 the staged ciphertext without opening the Vault or using the phrase.

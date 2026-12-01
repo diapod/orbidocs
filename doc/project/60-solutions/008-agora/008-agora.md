@@ -679,10 +679,18 @@ of scopes and facts admitted through a command and the total catalog
 size. Profile archives exclude this device-local catalog. The normal
 P059 publication carries its facts inside the v4 encrypted capsule.
 
-This ceremony stages the participant owner scope. Nym ownership needs
-its own custody proof. Participant and nym grantee records can be
-staged under the participant owner's signed roster. Preparation and
-first disclosure still depend on fresh provider evidence, effective
+This ceremony stages the participant owner scope. Participant and nym
+grantee records can be staged under the participant owner's signed
+roster. A nym owner needs a custody proof for that role.
+
+The writer's currency check requires a fresh nonce-bound observation
+that confirms the exact staged delegated CAS at the current provider
+head. It compares the sealed digest with the local catalog again after
+the round trip. A different head, a restaged catalog or the absence of
+a current delegate prevents the writer from acquiring a witness. A
+stored receipt remains evidence of the original effect. The witness
+expires at the earlier of the query lifetime and the end of the
+delegation. Preparation and first disclosure also require effective
 family history and current message authorization.
 
 ### Private recording grants {#private-vault-grants}
