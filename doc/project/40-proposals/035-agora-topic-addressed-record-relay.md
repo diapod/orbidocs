@@ -2900,8 +2900,8 @@ admission independently.
 For an adopted Matrix room the operator submits
 [`nym-authorship-room-publication.local.v1`](../../schemas/nym-authorship-room-publication.local.v1.schema.json)
 to `POST /v1/identity/nym-issuance/authoring-room-publication`. The command
-selects one room binding and requests handoff, transport readback or
-withdrawal. Handoff binds the exact author digest, configured route,
+selects one room binding and requests handoff, transport readback, admission
+readback or withdrawal. Handoff binds the exact author digest, configured route,
 approved accounts, selected relay authorities and direct-fallback consent.
 The host intersects the consent deadline with the existing authoring and
 delivery limits and seals the intent before handing off. Readback and
@@ -2911,11 +2911,11 @@ reconciliation before the operator can replace its device or route. Withdrawal
 closes further emission and leaves prior AD
 history readable.
 [`nym-authorship-room-publication-result.local.v1`](../../schemas/nym-authorship-room-publication-result.local.v1.schema.json)
-describes the room's transport state. Individual relays establish their own
-admission decisions.
+describes the room's transport state and locally retained relay observations.
+Individual relays establish their own admission decisions.
 
-The room's local admission read names the saved room approval. With no
-selected destination, it reads the author's retained observations. Selecting
+The `read-admission` action names the saved room approval. With no
+`destination/id`, it reads the author's retained observations. Selecting
 one relay from the approved `destination/ids` permits a fresh challenge
 through its adopted read route. Each relay's outcome stands on its own.
 The common transport handoff remains a room fact. The read uses the frozen
@@ -2926,7 +2926,10 @@ The author verifies a response before recording it under the exact room
 attempt and selected destination. A waiting observation may advance to a
 confirmed local commit. A later waiting, unavailable or unresolved read
 preserves any confirmed result. Repeated equivalent observations do not use
-new journal capacity. The author rechecks consent at both network requests
+new journal capacity. A room journal retains at most one waiting proof and
+one commit proof per approved place. Retention and the per-operation byte
+budget bound the room journals, and retirement deletes them with the author
+operation. The author rechecks consent at both network requests
 and at the commit that records an observation. Withdrawal closes fresh reads
 while retained authorized history remains readable within its existing
 retention horizon. A failed read leaves the room handoff and every other

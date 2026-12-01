@@ -13,7 +13,8 @@
     "operation/id": {"$ref": "#/$defs/operator-id"},
     "certification/id": {"$ref": "#/$defs/operator-id"},
     "room/binding": {"$ref": "#/$defs/digest"},
-    "action": {"enum": ["handoff", "read-transport", "withdraw"]},
+    "action": {"enum": ["handoff", "read-transport", "read-admission", "withdraw"]},
+    "destination/id": {"$ref": "#/$defs/destination"},
     "local-passphrase": {"type": "string", "maxLength": 4096, "writeOnly": true},
     "consent": {
       "type": "object",
@@ -29,7 +30,7 @@
         },
         "destination/ids": {
           "type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true,
-          "items": {"type": "string", "maxLength": 128, "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"}
+          "items": {"$ref": "#/$defs/destination"}
         }
       },
       "required": ["author/digest", "route/ref", "route/consent", "consent/not-after", "room/approved-accounts", "destination/ids"]
@@ -37,11 +38,23 @@
   },
   "required": ["profile/digest", "operation/id", "certification/id", "room/binding", "action"],
   "oneOf": [
-    {"properties": {"action": {"const": "handoff"}}, "required": ["consent"]},
-    {"properties": {"action": {"enum": ["read-transport", "withdraw"]}}, "not": {"required": ["consent"]}}
+    {
+      "properties": {"action": {"const": "handoff"}},
+      "required": ["consent"],
+      "not": {"required": ["destination/id"]}
+    },
+    {
+      "properties": {"action": {"enum": ["read-transport", "withdraw"]}},
+      "not": {"anyOf": [{"required": ["consent"]}, {"required": ["destination/id"]}]}
+    },
+    {
+      "properties": {"action": {"const": "read-admission"}},
+      "not": {"required": ["consent"]}
+    }
   ],
   "$defs": {
     "digest": {"type": "string", "pattern": "^sha256:[A-Za-z0-9_-]{43}$"},
-    "operator-id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"}
+    "operator-id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"},
+    "destination": {"type": "string", "maxLength": 128, "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"}
   }
 }
