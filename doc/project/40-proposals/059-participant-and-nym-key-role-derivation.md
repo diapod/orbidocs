@@ -658,7 +658,38 @@ same request recovers the committed challenge and acceptance. A different
 operation ID or head cannot reconcile that effect, even when the pair and
 validity match. The recovered receipt records a historical effect. Current
 provider-confirmed device rights still depend on the fresh observation.
-The ceremony leaves role activation to the consumer's R7 policy.
+#### Activating the confirmed participant agreement locally
+
+After installing the repaired local Vault and succeeding the device,
+use `provider-device activate-participant-agreement --data-dir PROFILE
+--participant ID --request FILE --mnemonic-stdin`. The request is the
+same private `p059-provider-succession.local.v1` file used for `succeed`.
+Its head must identify the accepted owner repair carrying the v3
+participant successor. The stopped ceremony reopens the exact repair
+and its retained signed receipt. It authenticates the binding body,
+the predecessor and both indexed recipient keys.
+
+Activation reconciles the already installed device's exact success
+receipt and verifies fresh nonce-bound head and delegation observations
+at the adopted pin. The head and the locally installed delegate pair,
+generation and validity must match. The local authenticated role history
+must still select the same effective, unrevoked binding and exclude a
+competing statement. Missing local history or a changed binding prevents
+activation. The ceremony stores the exact signed-body revision with the
+stopped profile's local key slots and stages all indexed predecessors
+within the custody bound for R6.
+
+The initial local freshness window ends at the earlier of delegate
+expiry and 60 seconds from the oldest checked observation. Each local
+live decision uses the protected history's time floor and exact current
+body. A verified changed head or delegation durably fences the recorded
+authority. An owner cut naming the locally installed pair fences it
+before attempting the provider effect. A remote cut unknown to this
+profile can leave a residual window until the observation expires.
+Historical local reads keep their separate authorization. A live family
+still owns ongoing R7 refresh and its operation-level policy.
+
+#### Publishing from the ordinary daemon
 
 The ordinary daemon exposes `POST
 /v1/operator/identity/p059/provider-publication` through authenticated
@@ -1023,7 +1054,11 @@ no new live authority. A newer effective binding that lacks confirmation
 suspends live use of the inherited revision. Issuance, renewal and signing
 a revocation use a distinct ceremony. Verified revocations still narrow
 local use. Legacy journal entries remain historical after migration. A
-current local basis requires an authenticated head.
+current local basis requires an authenticated head. The device-local
+v2 custody records the exact body revision and a bounded authority
+window for an explicitly activated successor. It is also excluded from
+profile archives. The v1 reader retains the migrated historical and
+inherited custody behavior.
 
 #### X-Wing role recovery (P104-008)
 
