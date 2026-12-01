@@ -2982,6 +2982,16 @@ whole. The original unbound admission request remains available to its
 existing callers. A successful POST is still distinct from a commit
 observation through the readback protocol.
 
+The same POST accepts
+[`agora-publication-record-request.v1`](../../schemas/agora-publication-record-request.v1.schema.json)
+for an ordinary public opinion. The carrier contains the signed submission
+and exact base64url author bytes. The relay applies the ordinary topic,
+content and reference gates. It uses an independently authorized local
+clock receipt whose authority equals the destination node. The same SQLite
+transaction commits the opinion, author bytes, receipt and intent binding
+before D. Exact replay recovers that binding. A separate intent for the
+same exact public bytes needs its own binding within its window.
+
 Expose a minimal authenticated result bound to the exact commit, destination
 and bytes. Whisper's contextual portion supplies its scope and evidence digest.
 The relay keeps status, inventory and witness internals private. Validate the
@@ -3006,7 +3016,12 @@ explicit `agora.publication-readback.v1` host signer grant. The observation
 binds the signed submission and challenge nonce. The holder checks both,
 the pinned destination, the observation time and the signature. A committed
 outcome carries the exact store revision, contextual scope and receipt digest.
-An unresolved outcome supplies no negative admission claim.
+An ordinary opinion uses `committed-local-receipt` with its store revision
+and the digest of `agora-publication-receipt.local.v1`. Its signed observation
+uses the same challenge and signature domain. Consumers require the proof
+class that matches their submitted carrier. The closed cutoff observation
+attests coverage of the shared SQLite binding index. An unresolved outcome
+supplies no negative admission claim.
 
 The contextual SQLite client recovers the exact signed submission from the
 author's frozen intent. It uses the retained delivery plan when available.

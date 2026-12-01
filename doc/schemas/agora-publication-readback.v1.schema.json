@@ -97,6 +97,28 @@
               "type": "object",
               "additionalProperties": false,
               "required": [
+                "state",
+                "revision",
+                "evidence/digest"
+              ],
+              "properties": {
+                "state": {
+                  "const": "committed-local-receipt"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "evidence/digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
                 "state"
               ],
               "properties": {
