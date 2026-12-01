@@ -2841,6 +2841,18 @@ origin are pinned in the private emission plan. Distinct intent keys select
 different room attempts for identical author bytes. The domain-separated
 statement digest is the stable room attempt identity.
 
+The named Matrix handoff uses the existing AD `route/ref` for one configured
+room. The outbound grant must explicitly allow that route and the named-room
+selector. The retained target carries a digest of its origin, physical room,
+sender account and device. An exact AD handoff key binds the intent public key
+and physical room, while the saved submission binds the carrier bytes and
+configured route. Altering the bytes or route under that key conflicts. Before
+a physical retry, AD checks that its retained room binding and route version
+still match configuration. The producer's current authority checks audience,
+history and route consent at the transport boundary. An acknowledged Matrix
+event ID belongs to AD's transport result and can be shared by the independent
+destination readbacks.
+
 The receiver compares the signed room and sender to independently verified PDU
 coordinates. It checks the complete PDU and exact author buffer without rewriting
 either. A signature made under the intent key authenticates the binding only.
