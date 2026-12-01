@@ -356,8 +356,12 @@ Readbacks identify their view owner, revision and freshness. A retraction
 must remain available while its scope admits new statements and while any
 retained statement, basis or latch depends on it. Accepted-source membership
 binds each eligible record. A correction can therefore require a fresh ADC
-attestation at unchanged N. The private evidence also binds the causes of
-exclusion. The public aggregate has the same shape for equal count,
+attestation at unchanged N. Count and verification derive the operation
+from the exact admitted author bytes. For profiles with explicit operations,
+the private basis commitment uses the `whisper-epoch-source-basis.local.v2`
+domain and binds each exclusion cause to its record and admission proof.
+Profiles with implicit publication keep the v1 commitment preimage.
+The public aggregate has the same shape for equal count,
 freshness and epoch irrespective of excluded-source cause. Historical first
 emission and finalized ADC retain their original basis.
 
