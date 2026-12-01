@@ -570,11 +570,15 @@ It can use a prepared pin before the provider issues the device
 passport. This local effect retains historical provenance. The
 provider authorizes each later read under a current passport.
 
-The clean recipient profile installs this catalog from an authenticated
-selected snapshot. The capsule reader verifies the owner descriptor
-and source line from independent context. It then matches the signed
-artifact, version and grant stamp to the retained locator. A wrong
-phrase, expected owner or access partition causes refusal.
+Publish the grantee catalog to the grantee's enrolled line after the
+initial controlled import. On a replacement profile, install the catalog
+from the authenticated, approved recovery snapshot. The selector and
+capsule travel in that snapshot. Supply the expected source line and
+owner descriptor from the independently checked exchange again at open.
+The capsule reader matches the signed artifact, version and grant stamp
+to the retained locator. A wrong phrase, expected owner or access
+partition causes refusal. The replacement uses its own newly enrolled
+device delegate and a current passport for the grantee partition.
 
 The recovered index directs the historical reader to one exact
 version. The reader rederives the agreement key from the recipient's
