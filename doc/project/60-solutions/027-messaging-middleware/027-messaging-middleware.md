@@ -440,10 +440,14 @@ A later refusal, changed policy, mismatched digest or lost reply leaves
 artifact for that job. Success needs the exact provider artifact, version
 and digest and releases the local retry bytes.
 
-The host-local submit route admits the bound Messaging module on
-loopback HTTP or its current supervised channel session. The reconcile
-request selects no provider or owner partition. The daemon finds the exact retained decision under the local
-participant and pinned provider, uses a scoped passport, and checks a
+The host-local routes admit the bound Messaging module on loopback HTTP
+or its current supervised channel session. Preparation also requires the
+current Messaging caller and send or receive authority for the signed
+envelope. The expected owner has to match the current local participant.
+The confirmed writer catalog resolves one installed private owner partition
+for the signed thread. The request supplies neither provider nor partition.
+For reconciliation the daemon finds the exact retained decision under the
+local participant and pinned provider, uses a scoped passport, and checks a
 GET of the expected version against the submitted bytes. It returns
 `stored` after the historical owner index is durable. A missing version
 leaves the result withheld. A new PUT enters through explicit first
@@ -467,9 +471,11 @@ and the private provider limit still apply.
 
 The producer and local retry contract are implemented. The daemon has
 the protected [exact preparation and disclosure owner](../008-agora/008-agora.md#exact-recording-disclosure).
-The authenticated Messaging capability handlers, recovery installation
-of the private grant index, and integrated provider qualification
-remain P104-006 work.
+Preparation and first disclosure require a live isolated profile with a
+separate device-local operator pin for the exact signed federation root.
+The default federation refuses both operations. Profile archives omit the
+pin. Recovery installation of the private grant index and the integrated
+campaign remain P104-006 work.
 
 ## Mailbox Resolution
 

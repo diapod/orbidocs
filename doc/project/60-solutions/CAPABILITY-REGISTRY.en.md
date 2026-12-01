@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **270** host-local / **302** total; **57** owner groups.
+Entries: **271** host-local / **303** total; **57** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -661,6 +661,7 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 
 | capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
 |---|---|---|---|---|---|---|
+| <code>agora.vault.prepare-recording</code> | <code>host/agora.vault.prepare-recording</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 | <code>agora.vault.submit-recording</code> | <code>host/agora.vault.submit-recording</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 
 ### <code>daemon signer host (P037 typed witness lifecycle)</code>

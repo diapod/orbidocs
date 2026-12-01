@@ -320,15 +320,18 @@ to 128 decisions per device partition.
 Submission matches the exact local intent before opening a provider
 session. A new PUT also needs current owner authority, the same
 effective policy and exact current bindings for every actual wrap.
-The check uses the durable clock and the time sampled at submission.
+The check uses the fresh catalog observation and the durable clock.
 It runs again on the authenticated connection before signing the PUT.
-A missing or stale grant, expired binding, newer preparation for the
-same artifact, or insufficient suite withholds new disclosure.
+Changed local writer evidence, an expired witness, a displaced or stale
+grant, an expired binding, a newer preparation for the same artifact,
+or an insufficient suite withholds new disclosure. The first family
+uses Category 3 in the isolated profile. Its operator pin binds the
+exact active signed federation root and stays in excluded device custody.
 
 A reconciliation with the same bound intent reads the exact provider
-version first. Matching accepted bytes acknowledge the prior effect.
-A missing version still needs a current disclosure decision before
-any PUT. Different bytes give a conflict. The provider verifies its
+version. Matching accepted bytes acknowledge the prior effect. A missing
+version leaves the effect unknown. Different bytes give a conflict. Only
+an explicit first-disclosure attempt can issue a PUT. The provider verifies its
 device delegation independently and commits the exact-version effect
 under the existing [private operations](#private-provider-authority).
 
