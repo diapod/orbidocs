@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-readback.local:v6",
+  "title": "nym-authorship-readback.local.v6",
+  "description": "Exact local preview and signed result for an explicit Whisper operation. The aggregation effect is conditional on relay admission in the stated epoch.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "operation/id",
+    "certification/id",
+    "profile/digest",
+    "state",
+    "availability/state",
+    "storage/mode",
+    "buffer/until",
+    "reference/until",
+    "tombstone/until",
+    "preview/expires-at",
+    "preview/digest",
+    "document",
+    "record",
+    "aggregation/effect"
+  ],
+  "properties": {
+    "operation/id": {
+      "$ref": "nym-authorship-readback.local.v5.schema.json#/oneOf/0/properties/operation~1id"
+    },
+    "certification/id": {
+      "$ref": "nym-authorship-readback.local.v5.schema.json#/oneOf/0/properties/certification~1id"
+    },
+    "profile/digest": {
+      "$ref": "nym-authorship-readback.local.v5.schema.json#/oneOf/0/properties/profile~1digest"
+    },
+    "availability/state": {
+      "$ref": "nym-authorship-readback.local.v5.schema.json#/oneOf/0/properties/availability~1state"
+    },
+    "buffer/until": {
+      "$ref": "nym-authorship-readback.local.v5.schema.json#/oneOf/0/properties/buffer~1until"
+    },
+    "tombstone/until": {
+      "$ref": "nym-authorship-readback.local.v5.schema.json#/oneOf/0/properties/tombstone~1until"
+    },
+    "preview/expires-at": {
+      "$ref": "nym-authorship-readback.local.v5.schema.json#/oneOf/0/properties/preview~1expires-at"
+    },
+    "preview/digest": {
+      "$ref": "nym-authorship-readback.local.v5.schema.json#/oneOf/0/properties/preview~1digest"
+    },
+    "schema": {
+      "const": "nym-authorship-readback.local.v6"
+    },
+    "state": {
+      "enum": [
+        "review-required",
+        "preview-expired",
+        "signed"
+      ]
+    },
+    "storage/mode": {
+      "enum": [
+        "buffer-only",
+        "handoff-available",
+        "handed-off"
+      ]
+    },
+    "reference/until": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/oneOf/2/properties/reference~1until"
+        }
+      ]
+    },
+    "aggregation/effect": {
+      "enum": [
+        "statement",
+        "retract-source"
+      ]
+    },
+    "document": {
+      "$ref": "#/$defs/document"
+    },
+    "record": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/record"
+        }
+      ]
+    },
+    "source/detached-manifest": {
+      "$ref": "whisper-embargo-manifest.v1.schema.json"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "signed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "record": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "record": {
+            "type": "null"
+          }
+        },
+        "not": {
+          "required": [
+            "source/detached-manifest"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "storage/mode": {
+            "const": "handed-off"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "state": {
+            "const": "signed"
+          },
+          "reference/until": {
+            "type": "string"
+          }
+        },
+        "not": {
+          "required": [
+            "source/detached-manifest"
+          ]
+        }
+      },
+      "else": {
+        "properties": {
+          "reference/until": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "document": {
+            "properties": {
+              "content": {
+                "properties": {
+                  "signal/op": {
+                    "const": "retract"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "aggregation/effect": {
+            "const": "retract-source"
+          }
+        },
+        "not": {
+          "required": [
+            "source/detached-manifest"
+          ]
+        }
+      },
+      "else": {
+        "properties": {
+          "aggregation/effect": {
+            "const": "statement"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "record/id",
+        "record/kind",
+        "topic/key",
+        "author/participant-id",
+        "author/nym-proof",
+        "authored/at",
+        "content/schema",
+        "content",
+        "signature"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/schema"
+        },
+        "record/kind": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/record~1kind"
+        },
+        "topic/key": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/topic~1key"
+        },
+        "author/participant-id": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1participant-id"
+        },
+        "authored/at": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/authored~1at"
+        },
+        "record/id": {
+          "type": "string"
+        },
+        "author/nym-proof": {
+          "$ref": "#/$defs/proof"
+        },
+        "content/schema": {
+          "const": "whisper-signal.v5"
+        },
+        "content": {
+          "$ref": "whisper-signal.v5.schema.json"
+        },
+        "signature": {
+          "type": "object"
+        }
+      }
+    },
+    "document": {
+      "$ref": "#/$defs/envelope",
+      "properties": {
+        "record/id": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/record~1id"
+        },
+        "signature": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/signature"
+        }
+      }
+    },
+    "record": {
+      "$ref": "#/$defs/envelope",
+      "properties": {
+        "record/id": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/record/anyOf/1/properties/record~1id"
+        },
+        "signature": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/record/anyOf/1/properties/signature"
+        }
+      }
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "schema/v",
+        "proof/suite",
+        "proof/mode",
+        "proof/audience",
+        "proof/context",
+        "nym/certificate",
+        "scoped-claim/request",
+        "scoped-claim/presentation"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/schema"
+        },
+        "schema/v": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/schema~1v"
+        },
+        "proof/suite": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/proof~1suite"
+        },
+        "proof/mode": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/proof~1mode"
+        },
+        "proof/audience": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/proof~1audience"
+        },
+        "nym/certificate": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/nym~1certificate"
+        },
+        "scoped-claim/request": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/scoped-claim~1request"
+        },
+        "scoped-claim/presentation": {
+          "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/scoped-claim~1presentation"
+        },
+        "proof/context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "topic/key",
+            "record/kind",
+            "content/schema",
+            "disclosure/scope",
+            "federation/id"
+          ],
+          "properties": {
+            "topic/key": {
+              "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/proof~1context/properties/topic~1key"
+            },
+            "record/kind": {
+              "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/proof~1context/properties/record~1kind"
+            },
+            "disclosure/scope": {
+              "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/proof~1context/properties/disclosure~1scope"
+            },
+            "federation/id": {
+              "$ref": "nym-authorship-readback.local.v5.schema.json#/$defs/document/properties/author~1nym-proof/properties/proof~1context/properties/federation~1id"
+            },
+            "content/schema": {
+              "const": "whisper-signal.v5"
+            }
+          }
+        }
+      }
+    }
+  }
+}

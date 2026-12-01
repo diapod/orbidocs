@@ -343,6 +343,15 @@ The index is keyed by local participant, profile, context and epoch, so a
 renewal or private reset keeps the earlier record IDs available inside
 that scope. An old index revision or unverifiable history prevents signing.
 
+The operator previews an explicit operation through
+`nym-authorship-preview.local.v5`. The host supplies the certified scope
+and resolves any separately selected public targets into signed relations.
+Ordinary sign and readback use `nym-authorship-readback-response.local.v3`.
+Its `nym-authorship-readback.local.v6` branch exposes the exact operation
+and its aggregation effect conditional on relay admission in the reviewed
+epoch. A retraction has no statement narration or confidence and does not
+change the historical first threshold crossing.
+
 For every source and scope, the host enforces the strongest approved or
 selected routing class and failure mode across all subsequent publications
 and destination reads. Persist each increase before exposure. Recheck

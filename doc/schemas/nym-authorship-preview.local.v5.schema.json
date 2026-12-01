@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-preview.local:v5",
+  "title": "nym-authorship-preview.local.v5",
+  "description": "Operator input for freezing a publish, correction or retraction under an adopted profile. The host supplies signed scope, case material and admitted relations.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile/digest",
+    "operation/id",
+    "certification/id",
+    "content"
+  ],
+  "properties": {
+    "profile/digest": {
+      "$ref": "nym-authorship-preview.local.v4.schema.json#/properties/profile~1digest"
+    },
+    "operation/id": {
+      "$ref": "nym-authorship-preview.local.v4.schema.json#/properties/operation~1id"
+    },
+    "certification/id": {
+      "$ref": "nym-authorship-preview.local.v4.schema.json#/properties/certification~1id"
+    },
+    "proposal/operation-id": {
+      "$ref": "nym-authorship-preview.local.v4.schema.json#/properties/proposal~1operation-id"
+    },
+    "local-passphrase": {
+      "$ref": "nym-authorship-preview.local.v4.schema.json#/properties/local-passphrase"
+    },
+    "case": {
+      "$ref": "nym-authorship-preview.local.v4.schema.json#/properties/case"
+    },
+    "target/ids": {
+      "$ref": "nym-authorship-preview.local.v4.schema.json#/properties/target~1ids"
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "signal/op",
+        "disclosure/scope",
+        "routing/profile",
+        "routing/failure-mode",
+        "forwarding/max-hops",
+        "source/class"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/schema"
+        },
+        "signal/op": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/signal~1op"
+        },
+        "signal/target": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/signal~1target"
+        },
+        "signal/polarity": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/signal~1polarity"
+        },
+        "epistemic/class": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/epistemic~1class"
+        },
+        "signal/text": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/signal~1text"
+        },
+        "signal/text-native": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/signal~1text-native"
+        },
+        "signal/text-native-lang": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/signal~1text-native-lang"
+        },
+        "topic/class": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/topic~1class"
+        },
+        "signal/similarity-key": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/signal~1similarity-key"
+        },
+        "context/facets": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/context~1facets"
+        },
+        "confidence": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/confidence"
+        },
+        "disclosure/scope": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/disclosure~1scope"
+        },
+        "source/class": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/source~1class"
+        },
+        "source/signal-kinds": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/source~1signal-kinds"
+        },
+        "signal/grade": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/signal~1grade"
+        },
+        "routing/profile": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/routing~1profile"
+        },
+        "routing/failure-mode": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/routing~1failure-mode"
+        },
+        "relay/acceptable-classes": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/relay~1acceptable-classes"
+        },
+        "forwarding/max-hops": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/forwarding~1max-hops"
+        },
+        "forwarding/budget": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/forwarding~1budget"
+        },
+        "origin/source-kinds": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/origin~1source-kinds"
+        },
+        "origin/collection-method": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/origin~1collection-method"
+        },
+        "origin/processing": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/origin~1processing"
+        },
+        "origin/coverage": {
+          "$ref": "whisper-signal.v5.schema.json#/properties/origin~1coverage"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "whisper-signal.v4.schema.json#/allOf/0"
+        },
+        {
+          "$ref": "whisper-signal.v4.schema.json#/allOf/1"
+        }
+      ],
+      "oneOf": [
+        {
+          "$ref": "whisper-signal.v5.schema.json#/oneOf/0"
+        },
+        {
+          "$ref": "whisper-signal.v5.schema.json#/oneOf/1"
+        },
+        {
+          "$ref": "whisper-signal.v5.schema.json#/oneOf/2"
+        }
+      ]
+    }
+  },
+  "dependentSchemas": {
+    "proposal/operation-id": {
+      "required": [
+        "target/ids"
+      ],
+      "properties": {
+        "target/ids": {
+          "maxItems": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "target/ids"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "case"
+          ]
+        },
+        "properties": {
+          "content": {
+            "properties": {
+              "signal/op": {
+                "enum": [
+                  "publish",
+                  "correct"
+                ]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "topic/class"
+                  ]
+                },
+                {
+                  "required": [
+                    "signal/similarity-key"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "content": {
+            "required": [
+              "topic/class",
+              "signal/similarity-key"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "case"
+        ]
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "properties": {
+              "signal/op": {
+                "const": "publish"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

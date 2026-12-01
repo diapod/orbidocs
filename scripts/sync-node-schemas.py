@@ -65,7 +65,9 @@ SCHEMA_WHITELIST = (
     'whisper-authoring-output-policy.local.v1.schema.json',
     'nym-authorship-readback.local.v4.schema.json',
     'nym-authorship-readback.local.v5.schema.json',
+    'nym-authorship-readback.local.v6.schema.json',
     'nym-authorship-readback-response.local.v2.schema.json',
+    'nym-authorship-readback-response.local.v3.schema.json',
 
     "memarium-admission-custody-request.local.v2.schema.json",
     "memarium-admission-custody-export.v2.schema.json",
@@ -247,6 +249,7 @@ SCHEMA_WHITELIST = (
     "whisper-grouping-preview-result.local.v1.schema.json",
     "nym-authorship-preview.local.v3.schema.json",
     "nym-authorship-preview.local.v4.schema.json",
+    "nym-authorship-preview.local.v5.schema.json",
     "whisper-related-target-refusal.local.v1.schema.json",
     "whisper-embargo-original.v2.schema.json",
     "whisper-embargo-audience-manifest.v1.schema.json",
