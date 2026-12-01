@@ -2390,6 +2390,24 @@ provides no INAC acknowledgement. Signed retirement replacement and
 the issuer-state feed that supplies live epoch and revocation updates
 remain separate P104-005 checkpoints.
 
+#### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
+
+Node `fcb6ccb17` adds the [disposable diagnostic](
+node:tools/acceptance/fed-crypto/matrix-mailbox-two-daemon.py). The example
+prepared a signed disposable root. Two installed Linux daemons provisioned
+distinct identities under that root, then the example enrolled their roster
+and epoch evidence against stock Synapse. The same daemon refused startup
+with the roster opt-in removed and with the exact pins
+before the send epoch became eligible. A separate missing-carrier control
+passed the authenticated middleware and Schema Gate checks with an explicitly
+allowed `route/ref`. The test uses an explicit receiving peer allowlist.
+
+These runs cover configuration, enrollment and startup refusals. The clock
+observer consumed synthetic chrony input. The first complete send, receive,
+INAC and signed PDU run remains an open diagnostic. The acceptance archive
+holds `fed-crypto/p104-mailbox-m4-two-daemon/evidence/preflight-v1/manifest.sha256`
+with SHA-256 `fc05ac04d7a86c8fdd01395565ac167ddfdd2b6f1ad26b3973b54ceb809df683`.
+
 #### Mailbox retirement and bounded retry {#mailbox-retirement-and-bounded-retry}
 
 The first v2 profile permits one cryptographic replacement after
