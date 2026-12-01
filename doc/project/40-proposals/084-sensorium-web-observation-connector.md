@@ -1240,6 +1240,13 @@ treat it as a checklist. For each of the twenty V1 schemas complete all of:
 9. a negative example in the invalid-example list;
 10. membership in the family coverage list.
 
+When reusing this checklist for a family that opts into an `extensions` map,
+link the family proposal's adoption task to the shared
+[P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047).
+Register the exact base version and include a bounded unknown entry and an
+over-budget entry in its fixtures. [Whisper](013-whisper-social-signal-exchange.md#p013-ext-001)
+is the first planned consumer.
+
 Canonical schemas live in `orbidocs` and are synchronized into the Node contract
 root. Both schema copies, both example sets, and the coverage generators must
 move together; drift between those copies has been a recurring CI failure and is

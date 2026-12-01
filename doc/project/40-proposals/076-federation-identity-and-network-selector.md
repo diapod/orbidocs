@@ -1232,6 +1232,21 @@ Resolved 2026-07-02:
    `federation-service-endorsement.v1`. Community/address-only pointers may
    load as advisory unendorsed pointers, but not as official.
 
+### Mandate to endorse an artifact field definition {#artifact-definition-mandate}
+
+Under [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047),
+authorized issuance of the federation's own definition and endorsement of an
+external publisher's definition both admit the exact schema federation-wide.
+Every participant node and every service handling the target family/version in
+that federation must honor either decision. Endorsement preserves the external
+publisher's identity. Local admission remains available independently.
+
+P076-045 must freeze how the active trust configuration identifies an
+authorized subject among `attestation_roots[]`, its purpose, scope and
+signing threshold, and the evidence an offline verifier needs for validity
+and withdrawal. A roster entry alone, a matching slug or an endorsement for
+a public service cannot authorize schema issuance or endorsement.
+
 ## Implementation Tracker
 
 Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
@@ -1270,6 +1285,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-042 | Resolve Agora org authority from root custody rules | todo | Consume the signed root fixtures from P105-005, the coexistence fixture from P106-002, and the [P104-024](104-post-quantum-cryptographic-migration.md#agora-custody-decision) decision schema and vectors. Project the referenced org rule into one effective policy for `agora-service` and `agora.record.admit`. On both paths admit an in-scope `any-authorized` record with valid delegation and a P104-023 record with a tool-assembled v2 threshold decision. Refuse root-backed authority when the rule is absent, the topic is outside scope or the configured delegation TTL is exceeded. Accept a valid delegation exactly at the TTL limit in each mode. Match the ceremony's v2 SHA-512 target before and after all three relay stamps. Refuse a v1 SHA-256 target in a v2 decision, a substituted rule or target and the key embedded in the org's own `org/id` (P076-041). Exercise startup rejection of conflicting local custody, including a local grant absent from the root. Ship ceremony digest, sign, assemble and verify commands and verify archived v1 under its historical authority. Decide whether the local registry continues for orgs outside the active root under the embedded-key rule or is retired with a migration note. [§6](#agora-root-custody-decision) |
 | P076-043 | Admit [federation-specific component configuration](#federation-component-extensions) in the revised root | todo | Coordinate with P105-005 before the root format freezes. Verify signed packs with and without `extensions` through the ceremony and loader. With the example component installed, read its exact value after activation. Without it, verify and preserve the same pack and digest. Refuse a foreign prefix, a malformed key, an unknown top-level field and a value changed after signing. Switching to another federation with the same slug must never return the previous pack's value. |
 | P076-044 | Separate successor signing authority from the attestation roster before the D9 freeze | todo | Freeze the two Guardian fields and [detached time receipt](#root-signing-time-receipt) with P105-005. Run the [offline cutoff and quorum fixtures](105-swarm-genesis-founding-ceremony.md#root-signing-time-acceptance) through P105-004/006. Check an independent endorsement roster, a missing or ambiguous policy, rotation and both threshold floors. P107-001 checks that overlays cannot change this authority. |
+| P076-045 | Freeze the [federation mandate for field definitions](#artifact-definition-mandate) for [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047) | todo | Bind own issuance and external endorsement to the verified federation, publisher, field, target family/version and definition digest. Reuse subject and threshold verification. A participant node and a service accept both with no local allowlist entry. Exercise colliding slugs, a service endorsement used for the wrong purpose, and withdrawal or expiry. Missing current evidence withholds federation-wide standing. |
 
 ## Implementation Recommendations
 

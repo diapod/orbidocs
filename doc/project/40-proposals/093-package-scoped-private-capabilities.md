@@ -371,6 +371,12 @@ Validation points:
   caches them by digest, and validates the output before releasing it to its local
   consumer.
 
+[P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047)
+plans to reuse the signing-key/package-name binding, exact member digests and
+bounded offline schema compiler above for optional fields in signed artifacts.
+Reading such a field needs the verified definition and schema. It requires
+neither an invocation passport nor activation of the publisher's middleware.
+
 ### 7. Reach, caller evidence, and requirement edges
 
 | scope \\ caller | same-package | local-component | local-control | remote-peer |

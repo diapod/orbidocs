@@ -396,6 +396,25 @@ Rules:
   be merged into this proposal.
 - Applications MUST NOT assume that all relays understand all kinds.
 
+#### Optional fields in public gossip (planned) {#public-gossip-extensions}
+
+The public half of [P013-EXT-001](013-whisper-social-signal-exchange.md#p013-ext-001)
+opts a successor to `public-gossip.v2` into
+[P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047).
+Acceptance uses the normal relay admission and readback path. It preserves
+the exact reviewed public entries in the signed record. A reader lacking a
+field definition can read the base gossip without indexing or attributing
+the opaque value. A private entry withheld by the author must leave no field
+name or value in the public record or its indexes.
+
+A federation Agora accepts valid fields under both federation-issued and
+federation-endorsed definitions on the same terms as participant nodes. Its
+operator may also admit a publisher's exact definition for this relay alone.
+Replication carries the original signed record. Relay B applies its own
+admission policy to the copy received from A. Exercise this distinction
+through [the P085-047 two-relay acceptance](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047),
+using the same record before and after federation endorsement.
+
 ### 4. Topic Relay Role
 
 An **Agora topic relay** is an umbrella-operated Node-attached service whose

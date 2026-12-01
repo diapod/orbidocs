@@ -310,6 +310,32 @@ counting. This extension makes origin visible; it does not solve syndicated-copy
 or Sybil independence. Urgent protection retains its existing path and authority,
 without silently waiving the origin claim's meaning.
 
+### 2.2. Package-defined fields in reviewed rumors (planned) {#p013-ext-001}
+
+Whisper is the first proposed consumer of the
+[P085-047 extension contract](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047).
+Target a successor to the closed `whisper-signal.v4` body. A middleware or
+JSON-e Flow can propose a field before review. Show its name, value, definition
+publisher and intended audience to the author; a change invalidates approval
+of the previous preview. Preserve the [contextual nym](015-nym-certificates-and-renewal-baseline.md#contextual-whisper-continuation-2026-10-25)
+and epistemic class. Even the field name may disclose an affiliation.
+
+Public disclosure is a separate adoption in a successor to `public-gossip.v2`
+under [P035](035-agora-topic-addressed-record-relay.md#public-gossip-extensions).
+Include only entries explicitly reviewed for that public audience. Keep opaque
+private entries out of the public projection. Both current versions retain
+their closed schemas.
+
+For the shelter pilot, a participant node and an Agora both recognize an
+external publisher's definition once their federation endorses that digest.
+Before endorsement, an operator's local admission applies only at that
+operator's node or service. The view identifies the publisher, the source of
+admission and the author reporting the three places separately.
+
+| ID | Work item | Status | Acceptance |
+| :--- | :--- | :--- | :--- |
+| P013-EXT-001 | Adopt P085-047 for a reviewed signal and its separately approved public projection | todo | A Flow proposes three available shelter places. A second node without the middleware verifies the signed signal and the field definition offline and attributes the count to the author and the definition to its publisher. Without the definition it still reads the base rumor. A change after review cannot be signed with the old approval. Public readback omits a withheld field, including its name. Claiming the shelter confirmed the count requires separate evidence. |
+
 ### 3. Bounded anti-Sybil controls in v1
 
 The v1 baseline should use simpler controls instead of semantic dedup:

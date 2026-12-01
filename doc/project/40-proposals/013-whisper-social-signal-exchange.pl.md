@@ -313,6 +313,33 @@ pochodzenie; nie rozwiązuje niezależności kopii syndykowanych ani Sybili.
 Pilna ochrona zachowuje dotychczasową ścieżkę i autorytet, bez niejawnego
 uchylania znaczenia deklaracji pochodzenia.
 
+### 2.2. Pola pakietowe w pogłosce zatwierdzanej przez autora (planowane) {#p013-ext-001}
+
+Whisper jest pierwszym proponowanym zastosowaniem
+[kontraktu rozszerzeń P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047).
+Pola przewidziano dla następcy zamkniętego schematu `whisper-signal.v4`.
+Middleware lub przepływ JSON-e może zaproponować pole przed przeglądem.
+Autor widzi nazwę, wartość, wydawcę definicji i krąg odbiorców. Zmiana
+unieważnia zatwierdzenie poprzedniego podglądu. Sygnał zachowuje
+[nym kontekstowy](015-nym-certificates-and-renewal-baseline.md#contextual-whisper-continuation-2026-10-25)
+i klasę epistemiczną. Już sama nazwa pola może ujawniać przynależność do grupy.
+
+Publikacja wymaga osobnego dopuszczenia rozszerzeń w następcy `public-gossip.v2`
+pod [P035](035-agora-topic-addressed-record-relay.md#public-gossip-extensions).
+Do publicznej pogłoski trafiają tylko pola jawnie zatwierdzone dla tej
+publiczności. Nierozpoznane pola prywatnego sygnału pozostają poza publikacją.
+Obie obecne wersje zachowują zamknięte schematy.
+
+W pilotażu ze schroniskiem zarówno węzeł uczestnika, jak i Agora uznają
+definicję zewnętrznego wydawcy, gdy ich federacja poświadczy jej dokładny
+skrót. Wcześniej decyzja lokalna obowiązuje tylko na węźle lub w usłudze
+operatora, który ją podjął. Widok osobno wskazuje wydawcę definicji, podmiot
+dopuszczający ją do użycia i autora informacji o trzech wolnych miejscach.
+
+| ID | Zadanie | Status | Kryteria odbioru |
+| :--- | :--- | :--- | :--- |
+| P013-EXT-001 | Zastosować P085-047 w zatwierdzonym sygnale i przy odrębnej zgodzie na publikację | todo | Przepływ proponuje informację o trzech wolnych miejscach w schronisku. Drugi węzeł bez middleware weryfikuje offline podpisany sygnał i definicję pola. Przypisuje liczbę autorowi, a definicję jej wydawcy. Bez definicji nadal odczytuje podstawową treść pogłoski. Zmiana po przeglądzie uniemożliwia podpisanie na podstawie starej zgody. W publicznym odczycie nie ma wartości ani nazwy pola, którego autor nie ujawnił. Przypisanie potwierdzenia liczby miejsc schronisku wymaga osobnego poświadczenia. |
+
 ### 3. Ograniczone kontrole antysybilowe w v1 {#3-bounded-anti-sybil-controls-in-v1}
 
 Wersja bazowa v1 powinna stosować prostsze kontrole zamiast semantycznej deduplikacji:

@@ -1143,6 +1143,78 @@ or loss therefore fences new use synchronously. Session audit `recorded_at` is t
 host observation time, and the store admits at most one fact for each
 `(package/ref, activation/ref, event-kind)` tuple.
 
+#### Signed definitions for optional artifact fields (proposed) {#signed-artifact-extensions}
+
+Proposal, 2026-12-01; [P085-047](#p085-047) tracks the shared contract.
+A family owner can introduce one optional `extensions` map in a new version of
+a content schema. Packages and JSON-e Flows can then supply values without a
+host release for each field. The canonical schema still owns its standard
+fields, required checks and admission boundaries. Installing a package cannot
+patch it. This design keeps the common validator small and leaves the decision
+to disclose or act on a value with the artifact owner.
+
+Each map entry binds its field identifier and exact definition digest to the
+value in the signed artifact. The signed definition identifies the publisher
+or federation, the local name and version, the allowed artifact family and
+version, and the digest of the value schema. For package fields, reuse the
+[P093 signing-key and package binding and digest-pinned schema members](093-package-scoped-private-capabilities.md#6-the-contract-digest-and-package-bound-schemas).
+For a federation field such as `emergat/shelter-availability.v1`, resolve
+the slug within the verified federation identity. Two federations can choose
+the same slug. Federation-wide admission requires the
+[federation mandate tracked by P076-045](076-federation-identity-and-network-selector.md#artifact-definition-mandate).
+
+The definition signature attributes the field's meaning to its publisher. The
+artifact signature attributes the reported value to its author. A claim that a
+third party confirmed the value requires its own evidence bound to that value
+and context. A definition or a valid value grants no capability, routing
+change, wider audience or higher epistemic status.
+
+**Who admits the definition.** Apply these rules to every participant node
+and service operating in the federation context of the artifact:
+
+| Decision | Who must recognize valid fields for the declared family and version |
+| :--- | :--- |
+| The federation issues its own definition under its field-definition mandate. | All nodes and services of that federation that handle the family and version. The authorized issuance itself suffices. |
+| The federation endorses an external publisher's exact signed definition under that mandate. | The same federation-wide obligation, without per-operator approval. The external publisher keeps its namespace and authorship. |
+| A node or service operator admits an external signed definition locally. | The decision applies only to the node or service covered by the operator's policy. Other participants may independently admit the same definition. |
+
+Bind each decision to the publisher, field identifier, definition digest and
+target family/version; bind federation decisions to the verified federation.
+An update with a different digest needs its own admission. Record the publisher
+and all applicable admission sources separately. Withdrawal or expiry of one
+source removes its standing, including in cached views. An independent, still
+valid local decision may continue to apply under the applicable safety policy.
+With no admission, the field stays opaque.
+
+Federation membership alone cannot admit a publisher's schemas. Conversely,
+once a federation decision is current, an empty local allowlist cannot veto
+it. Services and participant nodes must accept valid fields on their ordinary
+paths subject to the same signature, consent, disclosure and resource checks
+as the base artifact. Recognition does not require installing the producer,
+publishing or indexing a field, or implementing an unrelated artifact family.
+Make the signed definition, schema dependencies and evidence of admission
+available as data independently of the executable package. A disconnected
+node can verify these from local copies. If material for a known federation
+admission is missing or stale, report verification as pending and recheck when
+it becomes available. Preserve normal base-content handling in the meantime.
+
+On authoring, the host admits the definition, validates the candidate value and
+includes the entry in the ordinary review and signing flow. On receipt, the
+base schema enforces count, byte and depth limits even for unknown entries.
+A reader can verify a known definition and validate the value offline from
+locally available evidence without activating the producer or fetching a
+`$ref`. Cache schemas and validators by digest. Re-evaluate current endorsement
+against the applicable trust policy, validity and revocation state. A missing
+definition leaves the bounded entry opaque and the otherwise valid base
+content readable. A supplied definition with a bad signature, a wrong digest
+or an invalid value cannot yield a verified field. Preserve signed bytes under
+the family's normal retention and disclosure rules.
+
+Every adopting family must link its proposal and tracker to [P085-047](#p085-047),
+identify the exact schema versions and boundaries, and specify review,
+unknown-field handling and disclosure tests. The first proposed adoption is
+[Whisper P013-EXT-001](013-whisper-social-signal-exchange.md#p013-ext-001).
+
 ### 14. Refusal Corpus Is Part of the Package Contract
 
 Every experiment package includes machine-readable negative fixtures proving at
@@ -2459,6 +2531,21 @@ mirrors and import/export Schema Gate negatives move together.
 | `P085-044` | Make Corpus turn order operator-configurable and Flow-consumable | `done` | **Dependencies:** P085 `P085-005`, `P085-007`, `P085-009`, `P085-014`, `P085-039`, and `P085-040`; P069 `P069-TURN-001` and completed `P069-TURN-002`; P049 `P049-008`. The accepted `nse-select-turn-order-table.v1` contract is Schema-Gated and compiles one closed role-order table into the common `order` proposal. Ordinary package activation, restart recovery, terminal revocation, producer lookup, opaque Flow consumption, single-use authority, centrally registered host-local `agent.turn-order.resolve` dispatch, and durable Corpus decision replay are implemented. Unit and process evidence cover reference and alternate policy order, exact candidate containment, target-specific ordinary HIL and floor admission, exact duplicate resolution, changed-body and stale-authority conflict, node-A restart with durable replay, producer revocation without semantic fallback, and absence of floor authority in Flow output or scenario helpers. A separate no-producer three-node run records the exact distribution-policy source and completes floor assign/release through the same Chair and Room admission path. |
 | `P085-045` | Resolve asset-pinned semantic entries for domain consumers | `done` | 2026-09-26, for P094 task profiles (`P094-005a`): the package stores no asset bytes, so `OperatorExtensionService::package_entry_activation` resolves a semantic entry whose payload the caller supplies. The registration must carry exactly the caller's digest for the exact domain, ref and revision; the answer is `not-installed`, `not-bound`, `inactive` (no current activation, expiry, revocation, a failed dependency or safe mode) or the single current activation with its generation, operator binding and operational class, and more than one current activation refuses as ambiguous. The domain owner defines the digest rule, and callers never cache the answer; unlike the code-backed projection, current capability grants and the current operator binding are left to the consumer, and a malformed clock is the caller's error, not an inactive package. Owner tests cover the exact tuple, restart, rollback to a new generation and revocation. |
 | `P085-046` | Gate conformance and use on domain evidence for asset-pinned entries | `done` | 2026-09-27, for P094 pack facts (`P094-005b`): `record_domain_conformance` stores one domain's evidence for one bound semantic entry, only for the installed package digest and the exact registered entry, and only when `evidence/digest` is the SHA-256 of the evidence's JCS v1 canonical JSON; the evidence is domain-owned and opaque to P085. The host composition declares the domains that need it with `require_domain_conformance`; for their entries, recording the conformance report and every use of an activation (`ensure_activation_dependencies`) require current passing evidence, so a later failing run withdraws use at once. Store version 7 adds the evidence table; evidence survives restart and the required set is declared again after every open. Read-time validation rechecks the byte bound and canonical digest, with regression tests for corrupted evidence after restart and activation-use refusal. |
+
+### Artifact extension definitions {#p085-047}
+
+Acceptance for the admission rules uses a participant node and two Agoras in
+one federation. With no middleware installed, all three must validate both a
+federation-issued definition and an endorsed external definition using offline
+evidence. Before endorsement, a local admission by Agora A enables only A;
+after withdrawal only A retains its independent local admission. Check a new
+digest, a second federation with the same slug, and a node catching up after
+disconnection. No result may attribute the external schema to the federation
+as publisher or alter the author of the value.
+
+| ID | Work item | Status | Done criteria |
+| :--- | :--- | :--- | :--- |
+| `P085-047` | Freeze and verify [signed extension definitions](#signed-artifact-extensions) for opt-in content families | `todo` | Freeze the namespace and entry encoding, digest/signature inputs, bounds and failure outcomes. Through the [host Schema Gate](014-node-transport-and-discovery-mvp.md#schema-gate-boundary), verify a publisher definition offline without its middleware. Exercise absent definitions, wrong signer, digest substitution, wrong family, invalid value and over-budget input. Demonstrate the [Whisper consumer](013-whisper-social-signal-exchange.md#p013-ext-001). Official federation attribution additionally depends on P076-045. |
 
 ## Next Actions
 
