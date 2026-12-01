@@ -187,6 +187,8 @@ SCHEMA_WHITELIST = (
     "nym-authorship-preview.local.v1.schema.json",
     "nym-authorship-sign.local.v1.schema.json",
     "nym-authorship-publication.local.v1.schema.json",
+    "nym-authorship-room-publication.local.v1.schema.json",
+    "nym-authorship-room-publication-result.local.v1.schema.json",
     "nym-authorship-publication-handoff.local.v1.schema.json",
     "nym-authorship-publication-readback.local.v1.schema.json",
     "nym-authorship-publication-withdraw.local.v1.schema.json",

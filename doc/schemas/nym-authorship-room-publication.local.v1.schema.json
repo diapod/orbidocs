@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-room-publication.local:v1",
+  "title": "nym-authorship-room-publication.local.v1",
+  "description": "Operator actions on a retained Whisper publication to one adopted Matrix room.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": ["doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile/digest": {"$ref": "#/$defs/digest"},
+    "operation/id": {"$ref": "#/$defs/operator-id"},
+    "certification/id": {"$ref": "#/$defs/operator-id"},
+    "room/binding": {"$ref": "#/$defs/digest"},
+    "action": {"enum": ["handoff", "read-transport", "withdraw"]},
+    "local-passphrase": {"type": "string", "maxLength": 4096, "writeOnly": true},
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "author/digest": {"$ref": "#/$defs/digest"},
+        "route/ref": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[!-~]+$"},
+        "route/consent": {"const": "direct-fallback"},
+        "consent/not-after": {"type": "string", "format": "date-time", "maxLength": 40},
+        "room/approved-accounts": {
+          "type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true,
+          "items": {"type": "string", "maxLength": 255, "pattern": "^@[^: ]+:[!-~]+$"}
+        },
+        "destination/ids": {
+          "type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true,
+          "items": {"type": "string", "maxLength": 128, "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"}
+        }
+      },
+      "required": ["author/digest", "route/ref", "route/consent", "consent/not-after", "room/approved-accounts", "destination/ids"]
+    }
+  },
+  "required": ["profile/digest", "operation/id", "certification/id", "room/binding", "action"],
+  "oneOf": [
+    {"properties": {"action": {"const": "handoff"}}, "required": ["consent"]},
+    {"properties": {"action": {"enum": ["read-transport", "withdraw"]}}, "not": {"required": ["consent"]}}
+  ],
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[A-Za-z0-9_-]{43}$"},
+    "operator-id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"}
+  }
+}

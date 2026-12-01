@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-room-publication-result.local:v1",
+  "title": "nym-authorship-room-publication-result.local.v1",
+  "description": "Local Matrix handoff, withdrawal or transport observation. Relay admission has its own evidence.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": ["doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "nym-authorship-room-publication-result.local.v1"},
+    "operation/id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"},
+    "record/id": {"type": "string", "pattern": "^sha256:[A-Za-z0-9_-]{43}$"},
+    "room/binding": {"type": "string", "pattern": "^sha256:[A-Za-z0-9_-]{43}$"},
+    "state": {"enum": ["handed-off", "transport", "withdrawn", "not-started", "window-closed", "refused", "reconciliation-required", "unavailable"]},
+    "delivery/id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "delivery/status": {"enum": ["accepted", "running", "succeeded", "partial", "failed-retryable", "failed-permanent", "expired"]},
+    "matrix/event-id": {"type": "string", "minLength": 2, "maxLength": 255, "pattern": "^\\$[!-~]+$"}
+  },
+  "required": ["schema", "operation/id", "record/id", "room/binding", "state"],
+  "if": {"required": ["matrix/event-id"]},
+  "then": {"properties": {"delivery/status": {"const": "succeeded"}}, "required": ["delivery/status"]},
+  "oneOf": [
+    {
+      "properties": {"state": {"const": "transport"}},
+      "required": ["delivery/id", "delivery/status"]
+    },
+    {
+      "properties": {"state": {"const": "handed-off"}},
+      "required": ["delivery/id"],
+      "not": {"anyOf": [{"required": ["delivery/status"]}, {"required": ["matrix/event-id"]}]}
+    },
+    {
+      "properties": {"state": {"enum": ["withdrawn", "not-started", "window-closed", "refused", "reconciliation-required", "unavailable"]}},
+      "not": {"anyOf": [{"required": ["delivery/id"]}, {"required": ["delivery/status"]}, {"required": ["matrix/event-id"]}]}
+    }
+  ]
+}

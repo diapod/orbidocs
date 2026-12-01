@@ -2897,6 +2897,23 @@ The response reports [local handoff facts](../../schemas/nym-authorship-publicat
 for each selected place. The relay observation protocol establishes
 admission independently.
 
+For an adopted Matrix room the operator submits
+[`nym-authorship-room-publication.local.v1`](../../schemas/nym-authorship-room-publication.local.v1.schema.json)
+to `POST /v1/identity/nym-issuance/authoring-room-publication`. The command
+selects one room binding and requests handoff, transport readback or
+withdrawal. Handoff binds the exact author digest, configured route,
+approved accounts, selected relay authorities and direct-fallback consent.
+The host intersects the consent deadline with the existing authoring and
+delivery limits and seals the intent before handing off. Readback and
+withdrawal name the saved room approval. A changed approval conflicts with
+the saved intent. A second binding for the same physical room requires
+reconciliation before the operator can replace its device or route. Withdrawal
+closes further emission and leaves prior AD
+history readable.
+[`nym-authorship-room-publication-result.local.v1`](../../schemas/nym-authorship-room-publication-result.local.v1.schema.json)
+describes the room's transport state. Individual relays establish their own
+admission decisions.
+
 The local operator uses [nym-authorship-publication-readback.local.v1](../../schemas/nym-authorship-publication-readback.local.v1.schema.json)
 to read retained outcomes. Explicitly selecting one previously approved relay
 allows a challenged read. A request without a selected relay reads local
