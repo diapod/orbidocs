@@ -949,6 +949,29 @@ restoration, then operators SHOULD preserve one of:
 Raw signing-key-only export is therefore a legacy-compatible minimum, not a
 future-complete recovery shape.
 
+#### Device-local participant agreement custody (P104-028)
+
+On a stopped profile, `provider-device provision-participant-agreement
+--data-dir PROFILE --participant ID --index INDEX --mnemonic-stdin`
+checks the enrolled recovery recipient against the ceremony. The
+operator keeps the mnemonic outside the online profile before provisioning.
+The ceremony stages the indexed `participant/dh` key and preserves index
+1 for the original retained envelopes. Each slot binds an index, a key
+ID and its 32-byte seed. The sealed `p059-participant-agreement-custody.local.v1`
+record retains up to 32 slots, the public composite signing descriptor
+and the scoped journal protection key. The profile archive excludes
+this record with the other device-local custody.
+
+A migrated signer uses this record with the ordinary participant unlock.
+Any inherited current permission names the exact effective binding body
+in the authenticated local journal at migration. A clean replacement
+starts with historical use only. Staged keys and observed signatures carry
+no new live authority. A newer effective binding that lacks confirmation
+suspends live use of the inherited revision. Issuance, renewal and signing
+a revocation use a distinct ceremony. Verified revocations still narrow
+local use. Legacy journal entries remain historical after migration. A
+current local basis requires an authenticated head.
+
 #### X-Wing role recovery (P104-008)
 
 The participant uses the 64-byte BIP39 root. A nym or routing subject uses
