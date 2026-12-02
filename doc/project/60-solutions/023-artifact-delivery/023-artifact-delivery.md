@@ -2659,6 +2659,38 @@ each has five verified members. This resolves the harness readiness defect in
 this diagnostic. It does not qualify the operational clock, erasure, production
 admission, remaining refusal matrix or fresh isolated campaign.
 
+#### Installed wire refusal retake {#mailbox-v2-installed-wire-refusals}
+
+A first stock-Synapse diagnostic on 2026-12-02 UTC accepted direct and
+fragmented delivery and the unknown-suite refusal, but left a carrier
+with a conflicting inner sender pending. That immutable event blocked the
+next inbox item. Node `bd3df5e4c` distinguishes disagreement between a
+carrier's outer and inner addresses from a route refusal that can depend
+on current authority or time. Of these two cases, only the immutable
+address disagreement is terminal. Rust 1.88 passed all 129 AD host library
+tests, including the distinction between terminal and retryable carrier
+failures.
+
+A fresh run with the rebuilt daemon on two ordinary processes and stock
+Synapse 1.162.0 delivered a 26-byte artifact directly and 12,288 bytes in
+four fragments, with exact peer-cache readback. Three separate altered
+events, carrying an unknown suite, a conflicting inner sender and a changed
+ciphertext, each received one terminal refusal. Each caused zero additional
+INAC admissions and zero new peer-cache indexes. The read-only exporter
+verified content hashes and server signatures for all eight complete PDUs.
+The private six-member collection is
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-wire-refusals-v1/manifest.sha256`
+(SHA-256 `4d4ec87c7915393aad16675a7ebf314dc226c81f98bde950b539950c36b69a47`,
+6/6 readback). It retains the exact source patch, launcher, result and PDU
+export; the preceding failed candidate remains separate.
+
+This is a scoped diagnostic with synthetic chrony input and a development
+build whose dependencies were not optimized. Operational time, erasure,
+production signer mapping, the remaining refusal cases and fresh isolated
+qualification remain open. `CarrierError::Expired` still groups elapsed
+deadlines, future deadlines and clock regression; its terminal disposition
+needs a separate decision and test.
+
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
 Node `fcb6ccb17` adds the [disposable diagnostic](
