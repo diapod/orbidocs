@@ -2691,6 +2691,26 @@ qualification remain open. `CarrierError::Expired` still groups elapsed
 deadlines, future deadlines and clock regression; its terminal disposition
 needs a separate decision and test.
 
+A subsequent installed retake on 2026-12-02 UTC distinguishes a carrier's
+immutable outer recipient mismatch from a route refusal dependent on the
+current time. The ingress returns terminal `OutsidePinnedRoute` for both a
+direct event and a fragment addressed to another node. The fragment store
+separately returns terminal `AddressMismatch` for an address that differs
+from its supplied authorized route; time outside that route still returns
+retryable `Route`. Rust 1.88 passed 129/129 AD host tests. The rebuilt Linux
+daemon (SHA-256 `569883d2ea4c41f3b62708ede7d3e372ed180da15d8d3b1bbc6dccab03833139`)
+and stock Synapse 1.162.0 delivered the same direct 26 bytes and four-fragment
+12,288 bytes with exact peer readback. The three earlier wire refusals and
+both new outer-recipient refusals were terminal, each with zero additional
+INAC admissions and zero peer-cache indexes. All 10 complete signed PDUs
+passed content-hash and server-signature verification. The private six-member
+manifest `fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-route-refusals-v1/manifest.sha256`
+passed 6/6 readback (SHA-256
+`d87cf51b0996ce506725d9a03919ef8989f1debb73fc1c203e5bd23e8dfacdda`).
+This remains a synthetic-clock development diagnostic. Unknown sender routes,
+deadline disposition, operational time, erasure, production mapping and fresh
+isolated qualification remain open.
+
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
 Node `fcb6ccb17` adds the [disposable diagnostic](
