@@ -2615,6 +2615,31 @@ debug-info-free, unoptimized daemon and synthetic chrony input. Operational
 clock, erasure, production admission, remaining refusal cases and fresh
 qualification remain open.
 
+A separate run on the same binaries and unmodified Synapse exercised all
+installed controls together. Seventeen probes found the exact adjacent
+carrier cases: a 20,661-byte artifact produced one event with 61,440 bytes
+of encoded content and a 62,090-byte signed PDU; 20,662 bytes produced
+three events. Both reached exact peer readback and sender settlement. The
+running and reopened receiver each refused one old-epoch event with zero INAC
+admissions and zero peer-cache writes. After adopting the same signed fact,
+the sender refused two ordinary submissions and startup, with zero new Matrix
+events during the sender controls. All eleven selected complete signed PDUs
+passed the exporter checks. The five-member private collection is
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-all-controls-v1/manifest.sha256`
+(SHA-256 `6ad776db2e65d54953e9c400bb3b5fb665cd938059cd7b3c6b035d124669b673`).
+The same synthetic clock and unoptimized-build limits apply.
+
+The independent no-mailbox WSS restart control is retained at
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-peer-reconnect-control-v1/manifest.sha256`
+(SHA-256 `3c78e9181e93336179178c258fb2894ab72845e415fa959eb6a25104ab41a6e7`).
+The two earlier post-mailbox reconnect timeouts and available daemon logs
+are retained at
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-peer-reconnect-refusal-v1/manifest.sha256`
+(SHA-256 `849fb89229fc0d183679843d8b678c4a0d38d0c4f6d7775f62c4bc7a8ac94d3d`).
+The refused POST status was not captured in those attempts. Their cause
+remains open; neither the ordinary WSS control nor the successful mailbox
+refusal proves post-mailbox reconnection.
+
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
 Node `fcb6ccb17` adds the [disposable diagnostic](
