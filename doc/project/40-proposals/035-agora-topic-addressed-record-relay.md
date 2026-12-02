@@ -3871,6 +3871,16 @@ byte. The challenge and proof headers are the ones used by publication
 readback. Ordinary observation and private material proofs cannot be
 exchanged between routes.
 
+The producer selects the frozen submission using a verified committed
+observation for that relay. Its signed evidence digest fixes the exact
+receipt expected from the private read. The producer checks the receipt
+signature and its binding to the same relay, record, profile, exact
+author bytes and complete case tuple. It rechecks current local and route
+authority after validating the bounded response, within the original read
+window and the new challenge deadline. This read creates no AD delivery
+or retry. The custody owner independently admits the material under its
+own inspection grant and lifecycle policy.
+
 The relay releases an `agora-admission-material.v3` bundle under
 `Cache-Control: no-store` only for the exact committed submission with a
 v3 full-record case receipt. It takes the author bytes, receipt, profile,
