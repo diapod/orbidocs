@@ -36,6 +36,31 @@ and S026 case-key custody. Voluntary disclosure, privacy and accountable authori
 are preserved as concrete recipient/scope checks, explicit consent and replayable
 outcomes; transport success confers no domain permission.
 
+### Registration from a Named Publication {#registration-from-a-named-publication}
+
+A profile v6 author can select a confirmed SQLite destination for the exact
+signed opening record. The local operator sends the existing case workflow
+operation, continuity commitment and audience together with references to the
+authorship operation, certification, profile and destination. The
+[`whisper-case-publication-registration.local.v1`](../../../schemas/whisper-case-publication-registration.local.v1.schema.json)
+request carries no author document, proof bytes or relay credentials.
+
+The source checks the current operator, live workflow and continuity key. Its
+sealed authorship journal binds the selected relay, author digest and committed
+receipt. The authenticated read acquires the exact portable material using the
+approved route. P036 independently verifies it against the existing full-record
+promise before replacing the reservation with retained custody. The source
+prepares the existing private registration using that captured material and
+normal case authorization. A retry uses the same captured receipt and the same
+status references even when unrelated status evidence has since been observed.
+
+A missing commitment, scope mismatch, expiry, revoked route or erased custody
+stops preparation. Replaying a request cannot renew a promise or revive erased
+material. Capture, registration preparation and authority acceptance are
+distinct facts. This local contract covers named SQLite deferred admission.
+The independent Synapse registration path retains its existing PDU-based
+qualification and scope.
+
 ## Context and Problem
 
 Existing host authoring already prepares an exposed case commitment before
