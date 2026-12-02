@@ -478,6 +478,22 @@ generation available for another owner-approved renewal. The publication
 journal can then read a confirmed old receipt as a historical predecessor.
 It refuses to send any pending CAS from an earlier generation.
 
+Same-device renewal stages private nym and routing activation only for
+entries anchored to the exact approved predecessor. The stage closes
+the old local windows before the owner act. The verified renewal
+receipt and fresh delegate-pair observation become durable before the
+replacement credential is available. The stage binds the exact owner
+approval and the next generation. A cut or local retirement clears it.
+
+The first accepted direct successor in the renewed generation must
+carry the identical private entry scope, birth anchor and signed
+binding revision. Its receipt can carry the lease forward with an
+empty window. A fresh observation and the current local signed history
+are required to admit live use with the same key index. If the first
+CAS reply is lost, the fresh head can verify the exact staged
+publication. Missing proof or a conflicting replacement head withholds
+the affected scope. R6 remains available.
+
 #### Carrying a recording writer catalog across renewal {#provider-recording-writer-renewal}
 
 After `renew-delegation`, run the stopped `provider-device
