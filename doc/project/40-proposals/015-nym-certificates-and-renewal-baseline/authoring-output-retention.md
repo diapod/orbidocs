@@ -69,6 +69,21 @@ Handoff atomically replaces all local payload revisions with a sealed reference.
 After handed-off there is no local fallback. A detached capture records its
 observed profile but leaves the local buffer to end with expired.
 
+An ordinary named publication of a public v6 full-record case requires the
+completed signed author binding and its current P036 promise. The host checks
+both when preparing the named intent. Before each physical POST or room send,
+the AD adapter presents the verified carrier author and digest to the producer
+for a fresh owner check. A live bound reservation or its still-available
+captured material can satisfy the original promise. The P036 policy, profile,
+provider and signed case horizon still apply.
+
+The sealed named intent retains signed transport bindings and the original
+carrier commitment. Author bytes come from the live authoring checkpoint
+before custody transfer and from the pinned P036 owner after it. Rebuilding the
+carrier checks its original digest before use. Local consent withdrawal uses
+the signed intent identity and works during custody loss. The relay's proof
+of commit follows its own publication readback contract in P035.
+
 Use custody-local-material for exact full-record readback. A closed local
 consumer enum distinguishes CaseKnowledge and AuthorshipReadback in the current
 egress policy. Both pre/post handoff use the same current operator/Vault checks
