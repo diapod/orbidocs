@@ -1591,13 +1591,15 @@ allocates an independent repair payload slot plus metadata pages.
 It keeps acceptance facts after their blobs expire, so an exact
 receipt can still be reconciled. The admitted ordinary version count
 bounds these facts across the line's lifetime. Replenishment and a
-capacity increase are provider-authorized lifecycle actions. The
-current hosted implementation has neither action. In the
+capacity increase are provider-authorized lifecycle actions. The hosted
+implementation now supports a stopped-provider local capacity increase;
+replenishment remains open. In the
 [fresh successor write](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-successor-live-agora-write),
 six historical ordinary facts and two new B facts filled an eight-version
 admission; the reserved repair remained separate. Sustained publication
-therefore needs an explicit provider-authorized capacity lifecycle before
-production admission. The private store receives verified cut controls,
+therefore needs the now available provider-authorized local increase and
+separate aggregate-budget planning before sustained production admission. The
+private store receives verified cut controls,
 provisioned local admission and base approval. Its response adapter
 assembles exact signed proofs from committed storage results.
 A signer failure after commit leaves the caller without evidence of the
@@ -1633,8 +1635,13 @@ Node implements the local decision, v9 fact table and stopped-provider CLI.
 Its component tests cover full quota, exact retry, a later write, old-device
 refusal after a cut, budget failure and v8-to-v9 migration. The isolated
 provider process test exercises the stopped-provider CLI, exact retry and
-conflicting reuse of the operation id. A refreshed A-to-B acceptance pass
-remains open.
+conflicting reuse of the operation id. A fresh isolated A-to-B continuation
+then increased the exhausted owner line from eight to ten ordinary versions,
+replayed the local request without another charge and published a second new
+recording as version ten after provider and B restart. It preserved historical
+owner and grantee readback. The [P104 evidence](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-capacity-renewal-fresh)
+is scoped runtime evidence; physical snapshot storage, aggregate provider-budget
+migration and production qualification remain open.
 
 A client binds the challenge to a current, independently admitted
 provider pin and line scope. Keep exactly one outstanding nonce per
