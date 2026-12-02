@@ -373,6 +373,36 @@ under this permit ends with the active scope, including clock tolerance.
 Verified observations already in the local journal remain readable
 through their existing retention horizon.
 
+### Replacement publication after the delivery window
+
+The author owner evaluates a replacement review against one fenced snapshot
+of the signed operation and its complete inventory of approved delivery
+units. Each named SQLite destination is one unit. Each Matrix room send is
+one unit, shared by its observing relays. An empty inventory gives no basis
+for replacing a publication.
+
+For an ordinary `publish`, every unit must be closed and have a proved
+absence of effect. A signed `closed-absent` observation from a named SQLite
+relay covers its exact bound submission. Closure before handoff requires the
+fenced fact that handoff never started and a complete AD lookup with no
+handoff. A mere expiry, transport refusal or incomplete AD lookup leaves
+the outcome unresolved. A possible Matrix handoff can still yield a room
+event that relays receive later, so missing relay observations cannot close
+that unit. A confirmed effect or any unresolved unit blocks the review.
+
+The operator route `authoring-publication-reissue-eligibility` reads this
+snapshot locally and returns the
+[eligibility contract](../../../schemas/nym-authorship-publication-reissue-eligibility.local.v1.schema.json).
+`eligible-for-review` offers an explicit fresh review. Authorization for the
+replacement must check the complete inventory again and seal the predecessor
+against new delivery effects before enabling the new operation. The review
+requires fresh signing and consent. A correction still binds a fresh preview
+to the current head. After a retraction's proof expires, a new retraction
+requires explicit consent, the same source and an open epoch. An expired
+certificate also requires ordinary renewal.
+
+### Counting and retained evidence
+
 The local evaluator applies issuer revocation and source retraction as
 separate exclusion inputs. Statements are publish and correct. Retraction
 alone contributes zero, and correction alone contributes one eligible

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-publication-reissue-eligibility.local:v1",
+  "title": "nym-authorship-publication-reissue-eligibility.local.v1",
+  "description": "Local eligibility snapshot for starting an explicitly reviewed replacement publication.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "nym-authorship-publication-reissue-eligibility.local.v1"
+    },
+    "operation/id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "record/id": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+    },
+    "reissue/state": {
+      "enum": [
+        "blocked",
+        "eligible-for-review"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "operation/id",
+    "record/id",
+    "reissue/state"
+  ]
+}
