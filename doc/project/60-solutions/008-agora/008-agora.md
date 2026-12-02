@@ -721,6 +721,19 @@ not a typed admission refusal. The private five-member manifest is
 (SHA-256 `b28ecac4e77db759105059cbf54bc59ae396a926b6a6a6d1f1a569d88f171213`).
 The full family fault matrix and production admission remain open.
 
+The later [typed-HTTP head-loss retake](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-typed-http-head-loss-retake)
+repeated the loss of accepted head six with the corrected private
+transport. After cutting A and restarting Agora, the ordinary operator
+DELETE on A returned HTTP 403 `recording-delete-authority` while its
+passport was still in-window. B repaired from readable base two, and
+both the owner and independent grantee opened the original 1,140 bytes.
+The recovered participant and stale writer remained unable to act live.
+The private 13-member manifest is
+`fed-crypto/p104-m2-typed-head-loss-v3-fresh/scoped-evidence/manifest.sha256`
+(SHA-256 `c6cb4f88e6571b180ce782e043114cad6506d3a33033b301d51a3159f958185f`).
+This is one joined isolated path with synthetic incident observations;
+the complete old-device HTTP matrix and production qualification remain open.
+
 ### Opening the visible recording chain {#opening-visible-recording-chain}
 
 The historical reader takes an independent first-version anchor,
