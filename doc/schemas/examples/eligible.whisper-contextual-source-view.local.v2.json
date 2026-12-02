@@ -1,0 +1,17 @@
+{
+  "schema": "whisper-contextual-source-view.local.v2",
+  "profile/digest": "sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "context/digest": "sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "epoch": 1,
+  "authority": "participant:did:key:z123",
+  "state": "eligible",
+  "freshness": "fresh",
+  "current/sources": 2,
+  "last-evaluation": {
+    "evaluated/at": "2026-10-30T00:00:00Z",
+    "sources/distinct-count": 2,
+    "source/revision": 4
+  },
+  "first-emission": null,
+  "view/relay": "relay.example"
+}

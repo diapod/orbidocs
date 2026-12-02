@@ -400,9 +400,11 @@ profiles with explicit operations,
 the private basis commitment uses the `whisper-epoch-source-basis.local.v2`
 domain and binds each exclusion cause to its record and admission proof.
 Profiles with implicit publication keep the v1 commitment preimage.
-The public aggregate has the same shape for equal count,
-freshness and epoch irrespective of excluded-source cause. Historical first
-emission and finalized ADC retain their original basis.
+The [reader annotation](../../../schemas/whisper-contextual-source-view.local.v2.schema.json)
+carries the relay, last evaluated source revision, clock and distinct-source count.
+It omits status references and private basis commitments. With the same public
+view inputs, the annotation bytes are identical across exclusion causes.
+Historical first emission and finalized ADC retain their original basis.
 
 A natural proof or certificate expiry can prevent a new admission while the
 previously admitted source still contributes elsewhere. After reconciling
