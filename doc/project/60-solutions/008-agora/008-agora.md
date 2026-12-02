@@ -734,6 +734,19 @@ The private 13-member manifest is
 This is one joined isolated path with synthetic incident observations;
 the complete old-device HTTP matrix and production qualification remain open.
 
+The [current-source full retake](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-current-head-loss-retake)
+repeated the whole path on Node `576c794886` and Orbidocs `f191338f`.
+The Agora binary was unchanged; daemon and Messaging were rebuilt. The accepted
+head-six blob alone was lost, B reviewed and repaired from base two into head
+seven, and both owner and independent grantee recovered the same original
+1,140 bytes with local `recovery-only` custody. The old A's ordinary DELETE
+returned HTTP 403 after the provider restart, while B's participant activation
+and stale recording writer were refused. The private 13-member manifest is
+`fed-crypto/p104-m2-head-loss-fixed-agora-20261202/scoped-evidence/manifest.sha256`
+(SHA-256 `98e9587820814bf85c45540faadc8bd3a2c83b8016a74579165feb98f4ac5ba6`).
+Synthetic incident observations and the remaining production gates retain
+their earlier limits.
+
 ### Opening the visible recording chain {#opening-visible-recording-chain}
 
 The historical reader takes an independent first-version anchor,
