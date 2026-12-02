@@ -2964,10 +2964,26 @@ operational custody and no persisted mnemonic.
 The private acceptance workspace retains
 `fed-crypto/p104-theft-combined-readback/scoped-evidence/manifest.sha256`
 with SHA-256 `17f797227e28298670c6ebf0dfda6f721a5952284172fda88cda541183526795` and ten verified members.
-This scope covers version-count exhaustion and exact replay through
-ordinary entrances. Byte exhaustion, unreadable heads, pre-issued
-passport probes and platform protection evidence have separate scope.
-The functional Linux build provides no optimized timing verdict.
+This pass covers version-count exhaustion and exact replay through
+ordinary entrances.
+
+The separate fresh byte-limit pass stored five of twelve admitted
+ordinary versions. The provider held 244,790 bytes of snapshot
+ciphertext under the 262,144-byte budget. A's next staged capsule was
+49,366 bytes, within the per-snapshot limit. The sum exceeded the
+ordinary budget, the rejected attempt recorded no receipt, and the head
+stayed at version five. Clean B cut both delegates and committed
+version six from base two using the separate reserve. Exact replay
+added no version. The owner restored the tombstone, reopened all 1,140
+recording bytes after provider restart and activated index two after
+enrollment.
+
+The private acceptance workspace retains
+`fed-crypto/p104-theft-byte-quota-readback/scoped-evidence/manifest.sha256`
+with SHA-256 `72ebc88e80a6b328d57942d3dc233f076bfc705e3a1994f8517432bc9bbe5bcc` and ten verified members.
+Unreadable heads, pre-issued passport probes and platform protection
+evidence have separate scope. The functional Linux build provides no
+optimized timing verdict.
 
 ## Implementation Tracker
 

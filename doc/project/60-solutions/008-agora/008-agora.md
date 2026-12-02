@@ -1044,8 +1044,10 @@ request scope.
 The [combined protected-theft readback](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-combined-protected-theft)
 observed a delegated tombstone, an owner repair at the ordinary line
 version quota, and an exact owner restore through separate Agora and
-Node processes. The recovered device read the original version after
-provider restart.
+Node processes. A separate fresh run reached the ordinary byte limit
+with version slots available and completed the same owner repair and
+restore transitions. The recovered device read the original recording
+after provider restart in both runs.
 
 At the recovery deadline restoration and extension are refused.
 The catalog reports terminal expiry even while byte disposal is
