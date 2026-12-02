@@ -3046,8 +3046,13 @@ the SQLite gate.
 
 The named SQLite transport verifies the signed cutoff at handoff. AD
 freezes it and the retry parameters in the first exact plan and carries
-the earlier of this cutoff and its transport TTL as run expiry. The SQLite
-reservation publishes the next due time together with the debit. Recovery
+the earlier of this cutoff and its transport TTL as run expiry. The local
+transport owner may set a shorter TTL for a named relay. Freeze the effective
+expiry when creating a run and keep it across restart and configuration
+changes. A transport expiry before the signed cutoff leaves admission
+unresolved until the relay attests a commit or attests closure at or after the
+signed cutoff with complete coverage. The separate read horizon still applies.
+The SQLite reservation publishes the next due time together with the debit. Recovery
 selects due work before applying its batch limit. Each due pass owns one
 attempt with an exclusive launch bound, distinct from its completion
 deadline. The adapter rechecks both immediately before the POST.
