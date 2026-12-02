@@ -478,6 +478,33 @@ generation available for another owner-approved renewal. The publication
 journal can then read a confirmed old receipt as a historical predecessor.
 It refuses to send any pending CAS from an earlier generation.
 
+#### Carrying a recording writer catalog across renewal {#provider-recording-writer-renewal}
+
+After `renew-delegation`, run the stopped `provider-device
+stage-recording-writer-renewal` with the same private request and mnemonic.
+The command checks the exact retained renewal and signed receipt, the installed
+device pair, and a fresh observation of the renewed authority. The catalog
+commitment in the exact approved predecessor must agree with the catalog at
+the current head and the sealed local catalog. A local change without a
+confirmed publication, a changed provider catalog or missing prior adoption
+withholds transfer. An absent catalog has no writer authority to transfer.
+
+The local operation retains the binding floor, grants, restrictions and
+addressing keys. It binds the existing usable recipient slot to the new
+delegation generation and records the exact publication anchor. Replay leaves
+that anchor in place. If no owner key is currently usable, the catalog is
+retained and new writes remain blocked by its binding policy. A lost history
+or a replacement device still follows repair and succession. Carrying the
+catalog neither issues a key binding nor changes a recipient's validity.
+
+The ordinary writer needs the matching catalog at the current, authenticated
+provider head accepted in the renewed generation. Continue from the exact
+prior CAS and publish the catalog in that generation. If ordinary publication
+already confirmed the identical catalog in that generation, it supplies the
+same proof. Old-generation publication and local staging alone withhold new
+writes. Pending preparations retain their exact bytes and addresses. After a
+confirmed PUT the retry path reconciles it by exact readback.
+
 #### Renewing the participant binding {#provider-participant-binding-renewal}
 
 Provider-side renewal and the same-key participant binding use separate

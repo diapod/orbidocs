@@ -1318,6 +1318,11 @@ generation. A previous-generation CAS or Vault passport loses current
 authority at the transition. The operator ceremony verifies fresh
 current authority and separately confirms the signed P059 binding.
 
+The client renews its recording writer catalog separately using the
+[stopped P059 ceremony](../../40-proposals/059-participant-and-nym-key-role-derivation.md#provider-recording-writer-renewal).
+For live recording writes the client needs the exact catalog in a current
+publication accepted under the new authority generation.
+
 ### Private device successor {#recovery-device-successor}
 
 After a cut, the provider operator confirms the exact repaired head
