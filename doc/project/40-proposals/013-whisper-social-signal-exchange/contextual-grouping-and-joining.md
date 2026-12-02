@@ -380,10 +380,19 @@ the same source and scope. Release of a proof hold is independent of ordinary
 statement retirement. The relay records an explicit retirement at the erasure
 boundary and advances its live inventory revision. A record whose payload is
 missing without that retirement cannot support a complete inventory cut.
-Accepted-source membership
-binds each eligible record. A correction can therefore require a fresh ADC
-attestation at unchanged N. Count and verification derive the operation
-from the exact admitted author bytes. For profiles with explicit operations,
+For explicit operations, the owner retains the exact private basis for the
+current evaluation and the first emission through the admitted profile's
+status proof horizon. That horizon ends at epoch end plus the collection
+freshness window and reset buffer. An explicit finite hold can keep a specific
+basis and the retractions it names. Replacing the current basis releases its
+old material unless the first emission or a live hold still needs it. After
+proof expiry the first emission keeps the original commitment, and private
+readback reports unavailable material.
+
+Accepted-source membership binds each eligible record. A correction can
+therefore require a fresh ADC attestation at unchanged N. Count and
+verification derive the operation from the exact admitted author bytes. For
+profiles with explicit operations,
 the private basis commitment uses the `whisper-epoch-source-basis.local.v2`
 domain and binds each exclusion cause to its record and admission proof.
 Profiles with implicit publication keep the v1 commitment preimage.
