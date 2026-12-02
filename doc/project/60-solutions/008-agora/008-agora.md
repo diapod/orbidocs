@@ -699,6 +699,17 @@ their original expiry. The fresh private collection
 retains the scoped result and recipe. This positive case complements the
 separate unavailable-head refusal; it is not the complete M2 campaign.
 
+The 2026-12-02 [joined tombstone readback](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-joined-retention-readback)
+then combined the ordinary worker and independent grantee with an actual
+delegated hide and owner restoration. The current grantee received a typed
+`recording-recipient` refusal without a file while hidden. After the owner
+cut and restoration, clean owner and grantee devices reopened the exact same
+1,140 bytes; the prior devices were refused before delegation expiry. The
+private fresh manifest
+`fed-crypto/p104-m2-joined-retention-fresh/scoped-evidence/manifest.sha256`
+has SHA-256 `3a15310966bacf7df7ecfe0bbabd611d430d5674f6c518b96db811e125a453e0`.
+The quota and missing-head faults remain separate evidence.
+
 ### Opening the visible recording chain {#opening-visible-recording-chain}
 
 The historical reader takes an independent first-version anchor,
