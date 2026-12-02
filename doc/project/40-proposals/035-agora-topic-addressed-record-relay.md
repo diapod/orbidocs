@@ -3836,6 +3836,19 @@ intake status, nonce reservation digest and ordered missing targets. The
 receipt must match those bytes even when its signature and both reported
 clocks agree. These inputs remain private to the authorized owner path.
 
+For private case verification, the compact intake basis carries the exact
+signed SQLite submission and ordered missing targets. The full record,
+profile and two signed status snapshots travel in their existing evidence
+roles. Together they reconstruct the original commitment without a second
+copy of the author envelope and T0 status. If the record opens a case, the
+receipt also binds the exact continuity-key digest, status authority and
+case deadline. The three fields occur together. The receiver checks the exact
+profile and receipt policy under its locally adopted `CaseAnchor` grant.
+The signed attestation bounds the decision budget and must precede or equal
+the receiver's evaluation time. Independent clock observation remains a
+local writer requirement. Case registration separately establishes scope,
+revocation completeness and current authorization.
+
 Ordinary SQLite fetch, topic listing and subscription replay expose the
 exact author envelope under the local committed admission. They verify the
 author and receipt signatures and bind the local receipt to the retained

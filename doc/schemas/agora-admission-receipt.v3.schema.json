@@ -30,6 +30,24 @@
     "signature",
     "intake"
   ],
+  "oneOf": [
+    {
+      "required": [
+        "case/continuity-key-digest",
+        "case/status-authority",
+        "case/not-after"
+      ]
+    },
+    {
+      "not": {
+        "anyOf": [
+          {"required": ["case/continuity-key-digest"]},
+          {"required": ["case/status-authority"]},
+          {"required": ["case/not-after"]}
+        ]
+      }
+    }
+  ],
   "properties": {
     "schema": {
       "const": "agora-admission-receipt.v3"
@@ -42,6 +60,15 @@
     },
     "record/id": {
       "$ref": "#/$defs/digest"
+    },
+    "case/continuity-key-digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1continuity-key-digest"
+    },
+    "case/status-authority": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1status-authority"
+    },
+    "case/not-after": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1not-after"
     },
     "author/bytes-digest": {
       "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/author~1bytes-digest"
