@@ -3034,6 +3034,16 @@ The named adapter retains `commit-budget-exceeded` from the exact 422 refusal
 as a permanent attempt diagnostic. It does not replace signed evidence about
 admission or closed absence.
 
+For a new bound SQLite decision, the carried snapshot identifies the stream
+and its submitted head. If the relay has already observed a newer authenticated
+head of that stream, it uses that head for eligibility and binds it in the
+receipt. The issuer, scope, revision, timestamps and cumulative revocations
+must agree with the stream's advance law. A conflicting head refuses. Current
+freshness and revocation checks still apply at admission. AD resends the
+original POST under the original author proof and delivery cutoff.
+Exact replay of a committed binding uses the snapshot named in the receipt,
+including after the relay learns a later revocation.
+
 The AD owner caps all physical POSTs per intent and destination, including
 the first request and transport retries. It preserves the remaining budget and
 next due time across restart. Use bounded backoff with a minimum interval and
