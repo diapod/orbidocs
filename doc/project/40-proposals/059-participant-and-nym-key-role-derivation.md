@@ -794,13 +794,40 @@ verifies the local Vault entry and its unchanged anchor, the requested
 subject and signed binding, and the presence of that exact binding body
 in the authenticated entry journal. It rederives only within the
 historical format's index bound and uses a key whose descriptor CID
-matches the binding. An absent
-or unreadable journal withholds an indexed key. The first key can still
-be recovered from its original anchor. Expiry or a local revocation
+matches the binding. An absent or unreadable journal withholds an
+indexed key. The first key can still be recovered from its original
+anchor. Expiry or a local revocation
 changes the historical status where applicable and leaves the retained
 secret available to the authorized operator. An indexed key opened in
 this way conveys no live basis. The output remains available only through
 the owner-local recovery channel.
+
+Use the stopped `provider-device activate-private-agreement` command
+after installing the repaired Vault and the replacement device pair.
+Supply `--request FILE --credentials-stdin`. The closed
+`p059-provider-private-activation.local.v1` request carries the exact
+`vault/subject/ref` and the approved `successor` request. The credential
+input supplies the mnemonic and local Vault passphrase on separate lines.
+
+The ceremony checks the pinned provider's accepted v8 repair and the
+fresh observations of its head and replacement delegates. The installed
+Vault must name the same private snapshot and the selected entry must
+have the original anchor. The private role journal must contain the same
+effective signed revision. The device-local record stores the checked
+scope, revision, index, provider head and finite authority window under
+the custody fence. The selected key derives from the existing Vault
+entry. The authority record contains no copy of that seed and shares
+the device-local exclusion from profile archives.
+
+Live receipt and write selection check the authenticated journal and the
+window. A fresh observation of the exact same head can renew the window.
+A different acknowledged head fences the existing private window pending
+proof that the new publication preserves the exact scoped binding. A
+local device cut fences its windows before the owner act. Retirement
+fences the entry and records signed restrictions for its original and
+locally activated keys before Vault publication. An earlier effective
+revocation continues to withhold live use. The operator can still open
+retained local files under R6.
 
 The issuance path handles declared device loss and an admitted
 protected-theft decision. An eligible review prints
