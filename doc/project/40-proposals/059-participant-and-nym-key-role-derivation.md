@@ -446,6 +446,38 @@ works for an expired pair after fresh owner observation. It uses
 the original intent to recover an unknown result and an independent
 current observation before adopting the new credentials locally.
 
+The stopped operator uses `provider-device review-renewal` with
+`--data-dir`, `--participant` and `--mnemonic-stdin`. The report shows
+the exact same-device keys, signed authority generation, prior interval,
+and approved head candidate, including null for an empty line. It
+also reports the renewal threshold and the provider's observed time.
+The `provider-device renew-delegation` command takes the same local
+arguments and a private `--request FILE`. The closed
+`p059-provider-renewal.local.v1` request copies `provider/key/id`,
+`line/id`, `authority/generation`, both device KeyIds,
+`previous/valid-from`, `previous/valid-until` and `head` from the review.
+The operator supplies `operation/id`, `valid/from`, `valid/until` and
+the exclusive `intent/not-after`. Show the provider and both access
+scopes before approving the request. The operator must independently
+recognize the reviewed head as the base to keep.
+
+A local publication with a pending CAS requires reconciliation before
+staging a renewal. A confirmed local publication must agree with the
+reviewed head. The daemon persists the exact signed intent, withholds
+the prior live participant basis and sets a sealed pending commitment
+before sending. On an unknown result retry with the same approval.
+The pending commitment keeps device use unavailable while the result
+is unresolved, including across restart. A changed approval can replace
+an unconfirmed intent after provider-proven expiry, while the same
+generation, pair and exact head are still current. The local daemon
+keeps the previous grant until it has the authenticated receipt and
+observes the exact currently registered replacement. It can reconcile
+that generation even when its new validity interval already ended.
+Ordinary loads enforce the expiration. This leaves the registered
+generation available for another owner-approved renewal. The publication
+journal can then read a confirmed old receipt as a historical predecessor.
+It refuses to send any pending CAS from an earlier generation.
+
 The ceremony prepares any same-key participant binding renewal from
 verified history and checks the published revision and current
 provider authority before activation. In-flight changes, expiry and
