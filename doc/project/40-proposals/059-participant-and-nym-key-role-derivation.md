@@ -820,14 +820,23 @@ entry. The authority record contains no copy of that seed and shares
 the device-local exclusion from profile archives.
 
 Live receipt and write selection check the authenticated journal and the
-window. A fresh observation of the exact same head can renew the window.
-A different acknowledged head fences the existing private window pending
-proof that the new publication preserves the exact scoped binding. A
-local device cut fences its windows before the owner act. Retirement
-fences the entry and records signed restrictions for its original and
-locally activated keys before Vault publication. An earlier effective
-revocation continues to withhold live use. The operator can still open
-retained local files under R6.
+window. Ordinary publication collects the current signed revision and
+its exact supplemental history from the same journal read for each
+active private entry. The sealed device-local publication provenance
+binds the private scope, original anchor and signed revision to the
+exact CAS. Its scope commitments stay in the local journal.
+
+The exact accepted direct successor advances the head for each matching
+lease and preserves its deadline. Renewal requires a fresh observation
+from the current delegate and an effective local signed revision. If a
+reply was lost, that observation can also confirm the exact staged CAS
+and its scope commitments. A different acknowledged head without the
+binding evidence fences the affected lease. A local device cut fences
+its windows before the owner act. Retirement fences the entry and
+records signed restrictions for its original and locally activated
+keys before Vault publication. An earlier effective revocation
+continues to withhold live use. The operator can still open retained
+local files under R6.
 
 The issuance path handles declared device loss and an admitted
 protected-theft decision. An eligible review prints
