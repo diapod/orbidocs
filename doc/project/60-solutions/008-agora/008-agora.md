@@ -1592,12 +1592,17 @@ It keeps acceptance facts after their blobs expire, so an exact
 receipt can still be reconciled. The admitted ordinary version count
 bounds these facts across the line's lifetime. Replenishment and a
 capacity increase are provider-authorized lifecycle actions. The
-private store receives verified cut controls and provisioned local
-admission and base approval. Its response adapter assembles exact
-signed proofs from committed storage results. A signer failure after
-commit leaves the caller without evidence of the effect. Exact retry
-reconciles that result before a new operation. Key custody and network
-authentication belong to the service composition.
+current hosted implementation has neither action. In the
+[fresh successor write](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-successor-live-agora-write),
+six historical ordinary facts and two new B facts filled an eight-version
+admission; the reserved repair remained separate. Sustained publication
+therefore needs an explicit provider-authorized capacity lifecycle before
+production admission. The private store receives verified cut controls,
+provisioned local admission and base approval. Its response adapter
+assembles exact signed proofs from committed storage results.
+A signer failure after commit leaves the caller without evidence of the
+effect. An exact retry reconciles that result before a new operation.
+Key custody and network authentication belong to the service composition.
 
 A client binds the challenge to a current, independently admitted
 provider pin and line scope. Keep exactly one outstanding nonce per
