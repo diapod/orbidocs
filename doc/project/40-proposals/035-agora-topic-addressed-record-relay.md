@@ -3130,13 +3130,33 @@ observation through the readback protocol.
 
 The same POST accepts
 [`agora-publication-record-request.v1`](../../schemas/agora-publication-record-request.v1.schema.json)
-for an ordinary public opinion. The carrier contains the signed submission
-and exact base64url author bytes. The relay applies the ordinary topic,
-content and reference gates. It uses an independently authorized local
-clock receipt whose authority equals the destination node. The same SQLite
-transaction commits the opinion, author bytes, receipt and intent binding
-before D. Exact replay recovers that binding. A separate intent for the
-same exact public bytes needs its own binding within its window.
+for ordinary public records in these admitted envelope families:
+
+| Record kind | Content schema | Producer owns |
+|---|---|---|
+| `opinion` | `resource-opinion.v1` | Reviewed P026 opinion and permitted revision. |
+| `comment` | `plain-comment.v1` | Reviewed P026 comment and its authorized references. |
+| `offer-snapshot` | `service-offer.v1` | Authorized P067 offer snapshot. |
+| `seed.node-advertisement.accepted` | `node-advertisement.v1` | Accepted P025 advertisement. |
+| `seed.capability-registration.accepted` | `seed-capability-registration.v1` | Accepted P025 registration and its sequence. |
+| `seed.capability-revocation.accepted` | `capability-passport-revocation.v1` | Accepted P025 revocation. |
+
+The carrier contains the signed submission and exact base64url author bytes.
+An unsupported pair, witnessed author proof, detached manifest or declared
+routing policy refuses at this boundary. The relay applies the ordinary
+author, topic, content, custody and reference gates. It uses an independently
+authorized local clock receipt whose authority equals the destination node.
+The same SQLite transaction commits the record, author bytes, receipt and
+intent binding before D. Exact replay recovers that binding. A separate
+intent for the same exact public bytes needs its own binding within its window.
+
+Each producer authorizes its own facts and named routes. In Seed Directory,
+this input is a bounded read of the owner's committed local ingress facts.
+It preserves the exact accepted registration sequence and signed artifact.
+Projection or replay from Agora does not create local publication work.
+The publisher can advance its source cursor only after recording the
+disposition of the exact fact and its selected delivery units. Recovery
+consults the frozen submission and AD ledger before any further handoff.
 
 For an ordinary P026 opinion, the local operator can submit
 [`agora-opinion-publication.local.v1`](../../schemas/agora-opinion-publication.local.v1.schema.json)
@@ -3206,7 +3226,7 @@ explicit `agora.publication-readback.v1` host signer grant. The observation
 binds the signed submission and challenge nonce. The holder checks both,
 the pinned destination, the observation time and the signature. A committed
 outcome carries the exact store revision, contextual scope and receipt digest.
-An ordinary opinion uses `committed-local-receipt` with its store revision
+An ordinary public record uses `committed-local-receipt` with its store revision
 and the digest of `agora-publication-receipt.local.v1`. Its signed observation
 uses the same challenge and signature domain. Consumers require the proof
 class that matches their submitted carrier. The closed cutoff observation
