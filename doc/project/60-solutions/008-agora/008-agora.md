@@ -377,7 +377,11 @@ The [hosted recording retention readback](../../40-proposals/104-post-quantum-cr
 exercised extension and byte-identical restore after the original
 deadline. Early owner finalization and expiry through the provider
 worker each released the stored entry bytes and kept the terminal
-marker across restart.
+marker across restart. The
+[expired PUT readback](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-expired-recording-put)
+repeated the original ciphertext under a still-valid passport after
+restart and observed a typed conflict with no change to the terminal
+marker or partition charge.
 
 ### Exact recording preparation and disclosure {#exact-recording-disclosure}
 
