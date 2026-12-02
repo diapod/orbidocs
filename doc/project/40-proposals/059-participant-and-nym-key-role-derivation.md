@@ -1277,6 +1277,23 @@ about that revocation. In the total-history-loss ceremony a fresh
 provider response can support activation of the confirmed successor.
 Historical access to the old key remains an R6 operation.
 
+For a nym or routing subject, an eligible successor preserves the role,
+subject and initial signed anchor of the private vault entry. Recover
+the next indexed agreement key from the authenticated seed. The new
+binding takes the next binding generation from the verified predecessor.
+These are separate counters, since renewing a binding keeps its key
+index. Loss permits succession when the signed history is complete.
+After theft, the protection evidence and approval must cover this exact
+entry, its seed, binding signer and recoverable copies. An exposed seed
+requires a new entry. A retired entry can still serve R6 while its seed
+exists. Its ineligibility for staging and live activation survives repair.
+
+Keep staged successors in the exact repair approved by the operator.
+Activate only the matching signed revision after checking the accepted
+repair, the new device authority and current local history. The same
+proof cannot activate another entry. Private subjects and anchors stay
+within their scopes.
+
 ### 6. Advisory route ids are a separate class from routing subjects
 
 Orbiplex currently has two route-like surfaces that must not be conflated:
