@@ -36,6 +36,13 @@ Author-side per-place transport and authenticated historical admission observati
 | [`admission/any-confirmed`](#field-admission-any-confirmed) | `yes` | boolean |  |
 | [`observe/destination`](#field-observe-destination) | `yes` | unspecified |  |
 | [`observe/state`](#field-observe-state) | `yes` | enum: `not-requested`, `recorded`, `unresolved`, `unavailable` |  |
+
+## Definitions
+
+| Definition | Shape | Description |
+|---|---|---|
+| [`admission`](#def-admission) | unspecified |  |
+| [`publication-scope`](#def-publication-scope) | object |  |
 ## Field Semantics
 
 <a id="field-schema"></a>
@@ -79,3 +86,15 @@ Author-side per-place transport and authenticated historical admission observati
 
 - Required: `yes`
 - Shape: enum: `not-requested`, `recorded`, `unresolved`, `unavailable`
+
+## Definition Semantics
+
+<a id="def-admission"></a>
+## `$defs.admission`
+
+- Shape: unspecified
+
+<a id="def-publication-scope"></a>
+## `$defs.publication-scope`
+
+- Shape: object

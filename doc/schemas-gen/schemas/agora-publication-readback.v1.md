@@ -10,6 +10,12 @@ A receiving relay's signed observation for one challenged publication submission
 |---|---|---|---|
 | [`statement`](#field-statement) | `yes` | object |  |
 | [`signature`](#field-signature) | `yes` | string |  |
+
+## Definitions
+
+| Definition | Shape | Description |
+|---|---|---|
+| [`publication-scope`](#def-publication-scope) | object |  |
 ## Field Semantics
 
 <a id="field-statement"></a>
@@ -23,3 +29,10 @@ A receiving relay's signed observation for one challenged publication submission
 
 - Required: `yes`
 - Shape: string
+
+## Definition Semantics
+
+<a id="def-publication-scope"></a>
+## `$defs.publication-scope`
+
+- Shape: object

@@ -12,6 +12,9 @@ A witness claim for an admitted full record under the two-clock SQLite policy. I
 | [`receipt/profile`](#field-receipt-profile) | `yes` | const: `full-record` |  |
 | [`receipt/source`](#field-receipt-source) | `yes` | const: `sqlite-deferred-admission` |  |
 | [`record/id`](#field-record-id) | `yes` | ref: `#/$defs/digest` |  |
+| [`case/continuity-key-digest`](#field-case-continuity-key-digest) | `no` | ref: `agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1continuity-key-digest` |  |
+| [`case/status-authority`](#field-case-status-authority) | `no` | ref: `agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1status-authority` |  |
+| [`case/not-after`](#field-case-not-after) | `no` | ref: `agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1not-after` |  |
 | [`author/bytes-digest`](#field-author-bytes-digest) | `yes` | ref: `agora-admission-receipt.v2.schema.json#/$defs/common/properties/author~1bytes-digest` |  |
 | [`certificate/digest`](#field-certificate-digest) | `yes` | ref: `agora-admission-receipt.v2.schema.json#/$defs/common/properties/certificate~1digest` |  |
 | [`issuer/id`](#field-issuer-id) | `yes` | ref: `agora-admission-receipt.v2.schema.json#/$defs/common/properties/issuer~1id` |  |
@@ -60,6 +63,24 @@ A witness claim for an admitted full record under the two-clock SQLite policy. I
 
 - Required: `yes`
 - Shape: ref: `#/$defs/digest`
+
+<a id="field-case-continuity-key-digest"></a>
+## `case/continuity-key-digest`
+
+- Required: `no`
+- Shape: ref: `agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1continuity-key-digest`
+
+<a id="field-case-status-authority"></a>
+## `case/status-authority`
+
+- Required: `no`
+- Shape: ref: `agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1status-authority`
+
+<a id="field-case-not-after"></a>
+## `case/not-after`
+
+- Required: `no`
+- Shape: ref: `agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1not-after`
 
 <a id="field-author-bytes-digest"></a>
 ## `author/bytes-digest`
