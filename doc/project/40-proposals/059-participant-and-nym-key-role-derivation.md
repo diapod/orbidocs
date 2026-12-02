@@ -432,6 +432,26 @@ same previously saved grant. New successor grants require the receipt
 verified by `succeed`. Neither public ceremony report contains the
 participant ID or the phrase. The service never receives the phrase.
 
+#### Renewing both delegations of the same device {#provider-recovery-device-renewal}
+
+At two thirds of either credential lifetime, show the operator the
+expiry and scope that needs renewal. A P059 binding, the pair of
+provider delegations and a Vault passport have distinct validity.
+Routine provider renewal keeps the two enrolled device keys and
+requires both ceremonial owners to approve their exact existing
+generation and the accepted Vault head. The
+[S008 renewal](../60-solutions/008-agora/008-agora.md#recovery-device-renewal)
+commits the next generation for both delegates. The operation also
+works for an expired pair after fresh owner observation. It uses
+the original intent to recover an unknown result and an independent
+current observation before adopting the new credentials locally.
+
+The ceremony prepares any same-key participant binding renewal from
+verified history and checks the published revision and current
+provider authority before activation. In-flight changes, expiry and
+restarts must preserve the separate historical R6 path. Provider-side
+renewal and the participant binding use separate signatures.
+
 #### Cutting the previous device {#provider-recovery-device-cut}
 
 Run `provider-device observe --data-dir PROFILE --participant ID

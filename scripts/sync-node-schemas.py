@@ -274,6 +274,8 @@ SCHEMA_WHITELIST = (
     "agora-recovery-device-cut-response.v1.schema.json",
     "agora-recovery-device-successor.v1.schema.json",
     "agora-recovery-device-successor-response.v1.schema.json",
+    "agora-recovery-device-renewal.v1.schema.json",
+    "agora-recovery-device-renewal-receipt.v1.schema.json",
     "agora-vault-passport-request.v1.schema.json",
     "agora-vault-passport.v1.schema.json",
     "agora-vault-operation.v1.schema.json",

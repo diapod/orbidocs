@@ -1107,8 +1107,8 @@ Each connection accepts one request. The 41-byte header consists
 of a one-octet operation (1 for authority, 2 for cut, 3 for head,
 4 for CAS, 5 for history read, 6 for successor installation, 7 for Vault
 passport issuance or refresh, 8 for a Vault operation, 9 for an
-owner retention control and 10 for an owner grant control), the 32 raw
-octets of the opaque line, the unsigned 32-bit control length and the
+owner retention control, 10 for an owner grant control and 11 for
+same-device renewal), the 32 raw octets of the opaque line, the unsigned 32-bit control length and the
 unsigned 32-bit attachment length. Both lengths use big-endian order.
 The ordinary signed control is followed by the exact nonempty snapshot
 for CAS. Opcode 8 uses a two-octet big-endian passport length within
@@ -1274,6 +1274,49 @@ own time budget. To accept a cut response, it matches the exact
 application, including the nonce. An exact receipt reconciles the
 prior cut even after its challenge expired. It records the generation
 at commit. Check the current generation with fresh provider evidence.
+
+### Private device renewal {#recovery-device-renewal}
+
+Both ceremonial owners sign one
+[renewal intent](../../../schemas/agora-recovery-device-renewal.v1.schema.json).
+Their P104 §7.2 domains are
+`agora-recovery-device-renewal.v1/line-owner` and
+`agora-recovery-device-renewal.v1/vault-owner`. Each proof covers
+the same JCS body with `proofs` omitted. Opcode 11 carries the signed
+record without an attachment. The body names the provider, line, operation,
+the existing generation, two registered key IDs and their exact interval,
+the accepted head, the new interval and the deadline. The new interval
+holds the same device keys and ends strictly later. An unknown device,
+a different head or an open cut challenge refuses a new renewal.
+A retired device goes through the cut and successor ceremony.
+
+The first eligible renewal second is the old exclusive end less one third
+of its duration rounded down. The provider can also accept a renewal
+after the old interval ends. The new interval must cover the commit
+time, last at most 365 days and start at or after the old interval's
+start. The owner deadline uses the same five-minute bound as the other
+private owner controls. The original signed owner act with the same
+operation ID is the recovery input for an unknown result.
+
+The provider uses one transaction for current clock and predecessor
+checks, the receipt fact, both new validity bounds and the next
+authority generation. The accepted head becomes the protected owner
+base. The snapshot version remains a separate sequence. A pending
+cut prevents the renewal until the challenge expires or the cut commits.
+On an expired pending cut the provider recovers the reserved challenge
+space when it commits a renewal. The immutable renewal receipt uses
+provider capacity allocated outside the cut and repair reserves.
+When capacity is unavailable the authority generation cannot change.
+
+The [receipt](../../../schemas/agora-recovery-device-renewal-receipt.v1.schema.json)
+uses the `agora-recovery-device-renewal-receipt.v1` proof domain. It binds
+the scoped operation, SHA-256 of the JCS owner intent, the new generation
+and the actual time of commit. A retry of that intent returns the
+historical acceptance, including after a later cut. A different intent
+under the same ID conflicts. Current effects still check their own
+generation. A previous-generation CAS or Vault passport loses current
+authority at the transition. The operator ceremony verifies fresh
+current authority and separately confirms the signed P059 binding.
 
 ### Private device successor {#recovery-device-successor}
 
