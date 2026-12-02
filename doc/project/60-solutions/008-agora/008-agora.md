@@ -710,6 +710,17 @@ private fresh manifest
 has SHA-256 `3a15310966bacf7df7ecfe0bbabd611d430d5674f6c518b96db811e125a453e0`.
 The quota and missing-head faults remain separate evidence.
 
+The 2026-12-02 [joined head-loss readback](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-joined-gap-readback)
+then combined the normal worker, grantee, delegated hide, exhausted owner
+line and loss of the accepted head's ciphertext in one isolated history.
+Clean B repaired from version two against accepted head six, restored the
+recording after cutting A, and both replacement readers opened the exact
+1,140 bytes. A's old delete returned 503 without a positive effect; it is
+not a typed admission refusal. The private five-member manifest is
+`fed-crypto/p104-m2-joined-gap-fresh/scoped-evidence/manifest.sha256`
+(SHA-256 `b28ecac4e77db759105059cbf54bc59ae396a926b6a6a6d1f1a569d88f171213`).
+The full family fault matrix and production admission remain open.
+
 ### Opening the visible recording chain {#opening-visible-recording-chain}
 
 The historical reader takes an independent first-version anchor,
