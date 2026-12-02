@@ -1555,6 +1555,35 @@ birth basis. The ordinary publisher can carry the signed fact to the
 pinned recovery provider without the mnemonic. A confirmed successor
 still requires the independent [activation ceremony](#activating-the-confirmed-participant-agreement-locally).
 
+#### Revoking a participant agreement after loss of history {#revoking-participant-agreement}
+
+On a stopped migrated profile, the operator can run
+`provider-device revoke-participant-agreement --data-dir PROFILE
+--participant ID --binding FILE --index INDEX --effective-at RFC3339
+--mnemonic-stdin`. The private regular file carries the exact retained
+signed binding. The ceremony verifies the enrolled recovery recipient,
+the participant signing identity, the role purpose and the X-Wing CID
+for the specified key index. The index selects key material independently
+of the signed binding's generation. The effective time must be at or
+before the ceremony's sampled clock.
+
+The local journal commits the prior binding and terminal key revocation
+in one transaction. This needs the authenticated binding and recovered
+secret even when the profile has no live basis or provider connection.
+An equal or later retry returns the earliest applicable signed record.
+If the publication custody record is absent, the ceremony stages it for
+historical use with authority withheld. A retry can complete that local
+step after an interrupted journal commit. The ceremony returns the
+signed `key-agreement-revocation.v1` JSON for controlled distribution.
+
+The ordinary publisher reads the committed record without reopening the
+mnemonic. The local restriction and its export take effect independently
+of publication. An expired delegation leaves publication pending the
+next owner ceremony. Only a verified provider receipt confirms storage.
+R6 historical read remains available with a retained key and the
+revocation annotation. Subsequent admission checks continue to enforce
+the authenticated restriction.
+
 #### X-Wing role recovery (P104-008)
 
 The participant uses the 64-byte BIP39 root. A nym or routing subject uses
