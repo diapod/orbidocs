@@ -727,6 +727,26 @@ supplies the Vault contents and recording index. The review lists the
 number of candidate records, while proof verification determines which
 facts enter the repaired capsule.
 
+A provider capsule that carries the nym and routing history projection
+uses `p059-provider-vault-payload.local.v7`. The encrypted
+`vault/agreement-histories` map uses the private Vault subject reference
+of each anchored entry. Each value carries the format
+`p059-vault-entry-agreement-history.local.v1`, the entry signing KeyId,
+and up to 128 bounded exact signed bindings and revocations. The
+original binding stays in its existing Vault anchor. An empty map
+carries no additional facts. The reader also opens v1 through v6.
+
+Ordinary publication verifies the local journals against the inspected
+Vault entries. In repair, the selected Vault determines which entries
+can contribute history, including later `Retired` entries restored
+for historical custody. The recovered seed and original anchor set the
+expected signer and scope. Repair retains a valid restriction even if
+another readable version omits its entry or contains a damaged record.
+Installation verifies and records the carried facts. It withholds the
+live basis for every anchored entry before making the Vault current.
+Later issuance still needs proof of a complete prefix and a fresh
+basis. The carried facts establish local history.
+
 The issuance path handles declared device loss and an admitted
 protected-theft decision. An eligible review prints
 `participant/successor-predecessor` with `key/id`, `key/index`,
