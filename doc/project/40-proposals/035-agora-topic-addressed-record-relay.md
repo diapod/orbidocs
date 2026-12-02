@@ -2828,16 +2828,19 @@ its account, device and transport. One room event can supply the transport
 fact for several independently observed relays. Its acknowledgement attests
 only to transport to the room.
 
-For named SQLite case publication, a retained observation can outlive explicit
-loss of the author's full-record material. The owner seals the observation,
-verified contextual scope and signed destination submission in the existing
-journal. This history carries no author document, intent signing key or
-delivery authority. It is readable only by the current local authoring owner,
-before the original signed read cutoff and the recorded journal horizon. A
-replay rechecks the relay proof at its original observation time. An unobserved
-destination remains unknown. Replay makes no new transport query and cannot
-recreate a submission. The authoring tombstone bounds journal cleanup. Ordinary
-time retirement removes the journal with the operation.
+For a named case publication, a retained observation can outlive explicit loss
+of the author's full-record material. The owner seals the observation,
+verified contextual scope and signed submission in the existing journal.
+SQLite retains one signed submission per destination. Matrix retains one
+signed room submission and the approved relay set. This history carries no
+author document, private intent key or delivery authority. It is readable only
+by the current local authoring owner before the original signed read cutoff
+and the recorded journal horizon. Replay rechecks each relay's proof at its
+original verification time. An unobserved relay stays unknown. A stored
+Matrix waiting observation also projects as unknown after material loss,
+since there is no current queue observation. Replay makes no new transport
+query and cannot recreate a submission. The authoring tombstone bounds journal
+cleanup. Ordinary time retirement removes the journal with the operation.
 A journal without the retained coordinates still requires its original material.
 
 Named Matrix emission uses the non-state event type
