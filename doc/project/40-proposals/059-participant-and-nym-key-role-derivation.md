@@ -645,6 +645,12 @@ an `exact` version with its ciphertext digest. Selecting that exact
 entry still applies the cutoff. Without an exact selection, the
 reader considers predecessors until it opens an eligible base.
 
+The [hosted unreadable-head readback](104-post-quantum-cryptographic-migration.md#p104-unreadable-head-and-issued-passport)
+exercised the same fallback with and without a cutoff. It installed
+the older contents through one repair CAS against the current head.
+The new device enrollment left the unproven participant successor
+withheld.
+
 For `theft-with-protection`, the owner may include a closed
 `participant/protection` object in `selection`. It names
 `participant/id`, `provider/key/id`, the cut `authority/generation`,

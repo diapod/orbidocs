@@ -176,6 +176,11 @@ provider. The owner authorizes cutover with both relevant ceremonial
 proofs bound to the current authority revision. A grantee's ceremony
 uses its own owner proof and device reference.
 
+The [hosted issued-passport probe](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-unreadable-head-and-issued-passport)
+verified the same in-window passport before and after the cut.
+After the provider restarted, all four operations withheld effects.
+The entry and tombstone counts were unchanged.
+
 Store the cut fact and its updated authority projection atomically.
 Authenticate and recheck pending writes at commit, in the same
 transaction as the provider effect. Recheck private reads and passport
