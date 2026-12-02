@@ -1232,6 +1232,14 @@ control and ciphertext under the current authority check. The
 [P059 device journal](../../40-proposals/059-participant-and-nym-key-role-derivation.md#device-local-publication-journal)
 preserves those bytes on the caller side.
 
+The local
+[`agora-vault-submit-recording-result.local.v1`](../../../schemas/agora-vault-submit-recording-result.local.v1.schema.json)
+projects a complete pre-effect transport refusal as `provider-denied`.
+Other transport or local index failures yield `provider-unavailable`.
+A denied current
+reconciliation request does not settle a previously unknown PUT;
+Messaging retains its `outcome-unknown` state.
+
 ### Recovery provider host startup {#recovery-provider-host}
 
 The ordinary Agora service can enroll the dedicated recovery

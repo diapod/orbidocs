@@ -68,6 +68,7 @@
           "enum": [
             "owner-key",
             "policy-changed",
+            "provider-denied",
             "provider-unavailable",
             "conflict",
             "capacity"
