@@ -393,11 +393,19 @@ that unit. A confirmed effect or any unresolved unit blocks the review.
 The operator route `authoring-publication-reissue-eligibility` reads this
 snapshot locally and returns the
 [eligibility contract](../../../schemas/nym-authorship-publication-reissue-eligibility.local.v1.schema.json).
-`eligible-for-review` offers an explicit fresh review. Authorization for the
-replacement must check the complete inventory again and seal the predecessor
-against new delivery effects before enabling the new operation. The review
-requires fresh signing and consent. A correction still binds a fresh preview
-to the current head. After a retraction's proof expires, a new retraction
+`eligible-for-review` offers an explicit fresh review. Review the same
+statement under a new operation reference with the current certification.
+`authoring-sign-replacement` requires the predecessor reference and the
+digest of that fresh preview in the
+[local signing request](../../../schemas/nym-authorship-sign-replacement.local.v1.schema.json).
+The author owner checks the same reviewed intent and the complete delivery
+inventory again under its writer fence. It commits the predecessor's private
+closure and the successor's exact signed result together. The same request
+recovers that result. A different successor or a changed statement is refused.
+Historical outcomes remain readable until their original horizons. The signed
+replacement requires a separate consent before any new delivery.
+
+A correction still binds a fresh preview to the current head. After a retraction's proof expires, a new retraction
 requires explicit consent, the same source and an open epoch. An expired
 certificate also requires ordinary renewal.
 

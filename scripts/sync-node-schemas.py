@@ -194,6 +194,7 @@ SCHEMA_WHITELIST = (
     "nym-authorship-publication-handoff.local.v1.schema.json",
     "nym-authorship-publication-readback.local.v1.schema.json",
     "nym-authorship-publication-reissue-eligibility.local.v1.schema.json",
+    "nym-authorship-sign-replacement.local.v1.schema.json",
     "nym-authorship-publication-withdraw.local.v1.schema.json",
     "nym-authorship-publication-withdrawn.local.v1.schema.json",
     "agora-publication-outcome.local.v1.schema.json",
