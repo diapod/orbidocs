@@ -3830,6 +3830,12 @@ under the relay's locally admitted inspection policy. The signed response
 discloses the existing committed scope and evidence digest. A missing
 intake basis leaves the publication outcome unresolved.
 
+Finalization and authorized readback both reconstruct the original intake
+commitment from the exact submitted envelope, destination binding, profile,
+intake status, nonce reservation digest and ordered missing targets. The
+receipt must match those bytes even when its signature and both reported
+clocks agree. These inputs remain private to the authorized owner path.
+
 Ordinary SQLite fetch, topic listing and subscription replay expose the
 exact author envelope under the local committed admission. They verify the
 author and receipt signatures and bind the local receipt to the retained
