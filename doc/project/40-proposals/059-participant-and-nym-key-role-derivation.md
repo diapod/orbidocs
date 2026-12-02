@@ -740,7 +740,11 @@ The [combined protected-theft readback](104-post-quantum-cryptographic-migration
 exercised this split through the ordinary stopped CLI. Version two
 supplied the repair contents and head six remained its CAS
 predecessor. The cut was durable before repair and activation required
-the enrolled replacement device.
+the enrolled replacement device. The
+[later Vault restrictions readback](104-post-quantum-cryptographic-migration.md#p104-later-vault-restrictions-readback)
+verified both retirements and the exact installed contents through
+the ordinary X-Wing bundle export. Later active additions still
+required owner approval.
 
 A provider capsule that carries participant agreement history uses
 `p059-provider-vault-payload.local.v2`. The reader retains support for v1
