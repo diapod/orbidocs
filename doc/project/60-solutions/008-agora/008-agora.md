@@ -689,6 +689,16 @@ The private acceptance workspace holds
 This diagnostic covers the historical operator read. Live authority,
 optimized timing and the fresh isolated campaign have their own criteria.
 
+A separate diagnostic and fresh retake on 2026-12-02 used the corrected
+Node `3bdbbb8de` binaries. The ordinary worker wrote once, and clean B and C
+recovered the same 1,140 bytes after their own line repairs, generation-three
+device enrollments and provider restart. Both old devices were denied before
+their original expiry. The fresh private collection
+`fed-crypto/p104-m2-joined-current-head-fresh/scoped-evidence/manifest.sha256`
+(SHA-256 `b0e9306fbaf145659cb4c4cd57d4498f67053c7afe96d873f965978b7a332807`)
+retains the scoped result and recipe. This positive case complements the
+separate unavailable-head refusal; it is not the complete M2 campaign.
+
 ### Opening the visible recording chain {#opening-visible-recording-chain}
 
 The historical reader takes an independent first-version anchor,
