@@ -373,6 +373,12 @@ its request deadline while its receipt remains the current marker
 transition. Retain the verified response for audit. An incomplete
 exchange leaves the outcome unknown.
 
+The [hosted recording retention readback](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-recording-retention-timing)
+exercised extension and byte-identical restore after the original
+deadline. Early owner finalization and expiry through the provider
+worker each released the stored entry bytes and kept the terminal
+marker across restart.
+
 ### Exact recording preparation and disclosure {#exact-recording-disclosure}
 
 Before returning a preparation, the device seals an opaque decision
