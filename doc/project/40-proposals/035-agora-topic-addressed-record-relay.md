@@ -3214,9 +3214,11 @@ observation can enter the author's journal with its challenge and verification
 time. An unsigned response or a failure to observe leaves the result unproven.
 
 Under the existing SQLite policy in A1a, a refusal leaves no durable attempt,
-reservation or key binding on the relay. The author may retain its observed
-typed response. A lost refusal can be recovered by re-evaluating the exact
-POST within D. The relay binds the key atomically with a successful commit.
+reservation or key binding on the relay. The relay may advance its scoped
+status cursor using authenticated issuer material and retain the cursor's
+status and profile as source-scope authority state. The author may retain its
+observed typed response. A lost refusal can be recovered by re-evaluating the
+exact POST within D. The relay binds the key atomically with a successful commit.
 Before witness signing, the named relay commits a private preparation that
 binds the exact submission, the witness decision, and the status and
 certificate digests. It keeps the author material in the active request.
