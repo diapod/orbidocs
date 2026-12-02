@@ -1582,7 +1582,10 @@ of publication. An expired delegation leaves publication pending the
 next owner ceremony. Only a verified provider receipt confirms storage.
 R6 historical read remains available with a retained key and the
 revocation annotation. Subsequent admission checks continue to enforce
-the authenticated restriction.
+the authenticated restriction. The
+[hosted readback](104-post-quantum-cryptographic-migration.md#p104-hosted-participant-revocation)
+retained the same signed record through ordinary publication, older-base
+repair and provider restart.
 
 #### X-Wing role recovery (P104-008)
 
