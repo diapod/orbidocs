@@ -2991,6 +2991,17 @@ non-anonymous route. The signed `routing/profile: direct` remains ineligible
 for public Whisper publication. A missing route for `hard-fail` or missing
 fallback permission stops the effect before I/O.
 
+A1b also requires [S010-002-AGORA](../60-solutions/010-anon/010-anon.md#single-hop-https-egress-for-named-agora-publication).
+A single approved Matrix room emission retains one adopted egress route.
+Live observations from its separately approved relays use that egress with
+each relay's own upstream and admission authority. Reuse today's exact room
+transaction, signed challenge and proof format without changing the public
+carrier. The local approval binds the provider, upstream coordinates and
+credential scope before handoff. Retried requests use the same physical
+route and current authorization, including requests made to reconcile a lost
+response. Admission proofs and historical observations keep their original
+meaning.
+
 The SQLite AD selector is `agora-destination` with `destination/id`.
 The outbound rule explicitly grants both the selector and the authority.
 One such delivery contains one bound admission request for one destination.
@@ -3243,7 +3254,7 @@ here rather than maintaining duplicate task status.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
-| P035-001 | Freeze producer-to-AD publication binding | todo | Existing S023 `agora-default` | Inventory UI, Dator, Seed Directory and other direct publishers; classify local-only/test clients separately; pin caller/authority propagation, exact signed bytes, intent/delivery correlation, timeout semantics and ownership of every existing outbox. Contract fixtures cover policy refusal before effects and recovery after submission ambiguity. Qualify per-destination outcomes with the SQLite and Matrix consumers, including a shared room event with independent relay observations. |
+| P035-001 | Freeze producer-to-AD publication binding | todo | Existing S023 `agora-default`; S010-002-AGORA for A1b | Inventory UI, Dator, Seed Directory and other direct publishers; classify local-only/test clients separately; pin caller/authority propagation, exact signed bytes, intent/delivery correlation, timeout semantics and ownership of every existing outbox. Contract fixtures cover policy refusal before effects and recovery after submission ambiguity. Qualify per-destination outcomes with the SQLite and Matrix consumers, including a shared room event with independent relay observations and the qualified single-hop egress path. |
 | P035-002 | Migrate Node-owned publishers | todo | P035-001 | P026 compose/opinion/comment authoring, P067 Dator offer snapshots and accepted Seed facts use the same host delivery seam with explicit route configuration. UI reports pending versus confirmed publication. No duplicate sends or component-private transport retries; raw/unaccepted Seed requests are never published. Domain state survives delivery failure. |
 | P035-003 | Retain local and remote relay acceptance | todo | P035-002 | Exercise actual producer -> signer -> AD -> local/remote Agora -> query with unchanged record id/signature/about fields; outage, remote-accepted/lost-response, restart, duplicate retry, expired/revoked authority and denied topic fixtures pass. Private fallback is refused; Matrix federation and direct relay API compatibility remain intact. |
 
