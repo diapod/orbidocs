@@ -2512,6 +2512,25 @@ the size of each positive probe. See the acceptance workspace's
 `fed-crypto/p104-mailbox-m4-two-daemon/diag-13/diagnostic.log`
 (SHA-256 `099c2e9b942e53d53d45fefb0297b4ef3c2ce830ae26109ea7bc56176a07d133`).
 
+The repeat used runtime `e9beb4c0d` and harness `8d96de806`. Seventeen
+probes bracketed the direct-to-fragment transition on stock Synapse
+1.162.0. At 20,661 artifact bytes, the canonical event content was
+exactly 61,440 bytes and the full signed PDU was 62,090 bytes. At
+20,662 artifact bytes, the same route used three events, each with at
+most 33,408 content bytes. Both cases completed exact peer readback
+and authenticated sender settlement. The raw cutoff describes these
+envelopes and this route. The daemon still checks serialized event content.
+
+The running and reopened receiver each refused one old-epoch event
+before INAC or peer-cache writes. The sender refused two submissions
+and startup after adopting the same revocation, with zero new Matrix
+events. The stock exporter verified the complete content hashes and
+server signatures of all 11 selected PDUs. The profiles ran on the
+native Linux mount and the observer read synthetic clock input.
+The acceptance workspace holds
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/deployed-live-issuer-boundary-v1/manifest.sha256`
+(SHA-256 `c4c6e182bf01819408c24658d5e6143360ccb6d0302cd4c0ca838e2d9d990b68`).
+
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
 Node `fcb6ccb17` adds the [disposable diagnostic](
