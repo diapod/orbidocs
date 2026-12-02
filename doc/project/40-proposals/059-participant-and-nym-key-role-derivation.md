@@ -788,6 +788,20 @@ signed revision in the corresponding journal history. Restored entries
 keep their original anchors and require separate authorization for use on
 the live path.
 
+The private signer port's operator-file R6 path can open historical
+envelopes for an indexed nym or routing key after installation. It
+verifies the local Vault entry and its unchanged anchor, the requested
+subject and signed binding, and the presence of that exact binding body
+in the authenticated entry journal. It rederives only within the
+historical format's index bound and uses a key whose descriptor CID
+matches the binding. An absent
+or unreadable journal withholds an indexed key. The first key can still
+be recovered from its original anchor. Expiry or a local revocation
+changes the historical status where applicable and leaves the retained
+secret available to the authorized operator. An indexed key opened in
+this way conveys no live basis. The output remains available only through
+the owner-local recovery channel.
+
 The issuance path handles declared device loss and an admitted
 protected-theft decision. An eligible review prints
 `participant/successor-predecessor` with `key/id`, `key/index`,
