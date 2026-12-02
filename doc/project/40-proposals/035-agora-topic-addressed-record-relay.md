@@ -3859,6 +3859,29 @@ metadata tracks the compact source only by digest. The exact compact
 basis is available only within the authorized private proof path.
 Existing case scope and current authorization checks still apply.
 
+The SQLite relay offers an explicit private material read at
+`GET /v2/agora/records/{id}/publication/case-material`. Request a fresh
+challenge by posting the exact signed SQLite submission to the same URL
+with `/challenge` appended. Both requests require the relay's client
+authentication and current topic read access. The relay binds each
+challenge to its purpose and consumes it before reading material. The
+intent key signs the existing canonical challenge in domain
+`orbiplex.agora-publication-case-material-proof.v1` followed by a zero
+byte. The challenge and proof headers are the ones used by publication
+readback. Ordinary observation and private material proofs cannot be
+exchanged between routes.
+
+The relay releases an `agora-admission-material.v3` bundle under
+`Cache-Control: no-store` only for the exact committed submission with a
+v3 full-record case receipt. It takes the author bytes, receipt, profile,
+certificate and status snapshots from the retained commit. It verifies
+the same two-clock claim as in ordinary committed readback before
+releasing the compact intake basis. Pending intake, an unrelated intent
+for duplicate public bytes, or a record without the required case proof
+cannot supply material. Recipients independently verify the carrier and
+revocation completeness. The ordinary outcome and general material
+routes keep their existing disclosure scopes.
+
 Ordinary SQLite fetch, topic listing and subscription replay expose the
 exact author envelope under the local committed admission. They verify the
 author and receipt signatures and bind the local receipt to the retained
