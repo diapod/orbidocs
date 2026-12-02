@@ -1195,14 +1195,23 @@ attachment length means that no octets follow the control. Apply the
 same two ceilings before allocation. Other responses keep their
 four-octet control length and signed result. The connection closes
 after one response.
+An ingress refusal before the requested effect uses a reserved zero
+control length over the already pinned TLS connection. History-read
+and Vault-operation refusals also carry a zero attachment length.
+No successful control can have zero length. A complete refusal frame
+is a typed local denial, not a portable signed proof. A truncated
+frame, missing second length or failure after the requested effect
+leaves the outcome unknown. Older clients fail closed on the zero
+length and must not infer that the provider accepted the request.
 Before a CAS, the client checks the signed input against the exact
 snapshot. A receipt confirms a CAS only if the pinned provider's
 signature covers the same scope, operation, authority generation,
 predecessor, ciphertext digest, byte count and append lane.
 
-A refused, truncated or lost exchange gives the caller no positive
-proof. A signed receipt for another write also leaves the outcome
-unknown. Once the request starts transmission, reconcile an unknown
+A typed refusal gives the caller no positive proof and permits a
+local authorization error. A truncated or lost exchange, and a signed
+receipt for another write, leave the outcome unknown. Once the request
+starts transmission, reconcile an unknown
 result using the original signed operation and the current provider's
 attested view. An effect that crossed the durable commit boundary
 survives a timeout. An exact retry uses the original signed
