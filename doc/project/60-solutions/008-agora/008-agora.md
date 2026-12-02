@@ -1631,8 +1631,10 @@ available physical storage at its own commit.
 
 Node implements the local decision, v9 fact table and stopped-provider CLI.
 Its component tests cover full quota, exact retry, a later write, old-device
-refusal after a cut, budget failure and v8-to-v9 migration. A hosted CLI run
-and a refreshed A-to-B acceptance pass remain open.
+refusal after a cut, budget failure and v8-to-v9 migration. The isolated
+provider process test exercises the stopped-provider CLI, exact retry and
+conflicting reuse of the operation id. A refreshed A-to-B acceptance pass
+remains open.
 
 A client binds the challenge to a current, independently admitted
 provider pin and line scope. Keep exactly one outstanding nonce per
