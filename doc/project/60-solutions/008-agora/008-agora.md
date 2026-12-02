@@ -747,6 +747,16 @@ and stale recording writer were refused. The private 13-member manifest is
 Synthetic incident observations and the remaining production gates retain
 their earlier limits.
 
+The [separate prepared-submit test](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-prepared-submit-after-cut)
+kept the recipient key active and retained a second, unpublished preparation
+before B cut A. After provider restart, A's module-authenticated first
+disclosure returned `policy-changed` and added no Vault artifact. The current
+writer-catalog observation refuses the old generation before disclosure.
+The private seven-member manifest is
+`fed-crypto/p104-m2-stale-submit-policy-20261202/scoped-evidence/manifest.sha256`
+(SHA-256 `6d29a693dd886fccc248fa76066d0241c1b5d3ba49d51f945230e4538d46ab3f`).
+The test does not establish a signed portable denial or production admission.
+
 ### Opening the visible recording chain {#opening-visible-recording-chain}
 
 The historical reader takes an independent first-version anchor,
