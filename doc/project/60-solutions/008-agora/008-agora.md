@@ -1604,6 +1604,36 @@ A signer failure after commit leaves the caller without evidence of the
 effect. An exact retry reconciles that result before a new operation.
 Key custody and network authentication belong to the service composition.
 
+#### Provider-local increase of ordinary line capacity
+
+The provider's OS owner may use a stopped-provider `recovery-line increase-capacity`
+command. Its closed `agora-recovery-line-capacity.local.v1` request names the exact
+provider and line, a 32-byte operation id, the expected current ordinary byte and
+version limits, and both requested new limits. The snapshot-size limit, recovery
+window, line owners, device delegations and data head are outside this action.
+Neither a passport nor a signed line CAS can invoke it. A higher quota grants no
+writer authority; every subsequent write still checks its current delegation.
+
+The store compares the expected limits, requires a strict increase in at least one
+dimension and forbids a decrease in either. It charges the ordinary byte delta,
+4,096 bytes per additional version fact and 4,096 bytes for its own immutable
+capacity fact against currently free aggregate provider capacity. The owner repair
+reserve remains charged and untouched. The fact, updated line limits and aggregate
+charge commit in one transaction. An exact operation retry returns its original
+fact without another charge, including after a later ordinary write; reusing the
+operation id for different limits conflicts. An unavailable aggregate budget or
+physical storage refuses without changing the limits. The provider may still
+need a separately reviewed aggregate-budget migration when no capacity remains;
+this command does not silently increase that budget. The immutable fact's
+4,096-byte room is materialized during the transaction. The newly charged
+ordinary payload room is a logical reservation: a later write still depends on
+available physical storage at its own commit.
+
+Node implements the local decision, v9 fact table and stopped-provider CLI.
+Its component tests cover full quota, exact retry, a later write, old-device
+refusal after a cut, budget failure and v8-to-v9 migration. A hosted CLI run
+and a refreshed A-to-B acceptance pass remain open.
+
 A client binds the challenge to a current, independently admitted
 provider pin and line scope. Keep exactly one outstanding nonce per
 recovery operation and enforce a bounded deadline on the client's
