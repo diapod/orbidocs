@@ -747,6 +747,47 @@ live basis for every anchored entry before making the Vault current.
 Later issuance still needs proof of a complete prefix and a fresh
 basis. The carried facts establish local history.
 
+##### Reviewing private entry successors {#provider-private-entry-successors}
+
+Add `vault/successor-review` to the stopped `provider-device review`
+request to review named private Vault subject references. Each map value
+is an empty object for declared loss. After protected theft it carries a
+`protection` object with the incident and three evidence files used for
+participant protection. For this use, the `root` file addresses the
+entry seed. The protection also carries `vault/entry` with
+`subject/ref` and `anchor/sha256`, the digest of that entry's original
+signed binding body. The operator reviews its seed, binding signer and
+recoverable copies. The review report commits to the scoped evidence
+digests and excludes paths.
+
+For requested entries the stopped Node follows the authenticated
+provider catalog from the current head to the start of the line, within
+the review's version, byte and time bounds. Each entry must appear
+continuously from its first publication, with the original anchor and the
+private history projection on that interval. Keep the separately supplied
+snapshot copies to authenticate unavailable versions. A missing ancestor,
+missing projection, competing signed revision, changed anchor, retirement
+or failed protection keeps the entry ineligible. Historical recovery
+can use the selected base. The report names each eligible predecessor and
+its current binding generation, key index, signed-body digest and first
+acceptance. It also checks separately retained local facts before approving
+the provider predecessor.
+
+Copy `vault/successor-review` into the repair request and submit
+`vault/successors` with the exact selected entries. Each value carries
+`predecessor/sha256`, `predecessor/key/index`, `not-before` and
+`not-after`. The request files for review and repair are limited to
+64 KiB. The repair rechecks the exact report before signing, verifies
+each scoped predecessor and deterministically derives the next indexed
+X-Wing key. The repair operation id binds the requested scopes and
+intervals. A successful repair carries the signed records and
+`vault/agreement-successors` inside
+`p059-provider-vault-payload.local.v8`. A retry uses the original
+sealed CAS bytes. Installation verifies each recorded index and exact
+signed revision in the corresponding journal history. Restored entries
+keep their original anchors and require separate authorization for use on
+the live path.
+
 The issuance path handles declared device loss and an admitted
 protected-theft decision. An eligible review prints
 `participant/successor-predecessor` with `key/id`, `key/index`,
