@@ -651,6 +651,29 @@ Access still requires an authorized local read and a current
 passport for the grantee partition. A recall withholds remote
 versions even when the recipient can still open the pointer.
 
+#### Joined recording recovery diagnostic {#joined-recording-recovery-diagnostic}
+
+The installed diagnostic used the ordinary Messaging artifact acceptor and
+worker. The worker retained the original attempt, recorded a possible
+effect and read back a stored opaque artifact ID and entry digest from
+its durable job. Agora ran independently. The operator shared a private
+pointer with a grantee outside the conversation and the grantee published
+its recovered catalog to its own line.
+
+Fresh owner and grantee profiles recovered their separate lines. Each
+enrolled a generation-three device with the original provider registry
+intact. After provider restart, both used authenticated LIST and exact GET
+to open the same 1,140 bytes into mode-0600 files. The grantee replacement
+read the original pointer from its provider snapshot using the separately
+checked source authority. Both prior devices were refused before their
+original delegations expired.
+
+The private acceptance workspace holds
+`fed-crypto/p104-m2-joined-owner-grantee-v2/joined-evidence/manifest.sha256`
+(SHA-256 `b3ff4fefdee6fc833a00eeeee4c6b796a68fe8f42985d8384ffabe1cb37bc7c9`).
+This diagnostic covers the historical operator read. Live authority,
+optimized timing and the fresh isolated campaign have their own criteria.
+
 ### Opening the visible recording chain {#opening-visible-recording-chain}
 
 The historical reader takes an independent first-version anchor,
