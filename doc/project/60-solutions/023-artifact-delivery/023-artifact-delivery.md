@@ -2603,8 +2603,8 @@ post-restart refusal. That session did not reconnect within 60 seconds. The
 harness now tests the cryptographic refusal independently of a peer session,
 which is the intended pre-INAC boundary. A separate two-daemon WSS probe on
 the same binaries connected before and after restart without mailbox traffic.
-The post-mailbox peer-reconnect observation remains open for its own diagnosis;
-this retake makes no claim that it passed. Failed daemon logs were retained for
+At this checkpoint the post-mailbox peer-reconnect observation remained open;
+this retake made no claim that it passed. Failed daemon logs were retained for
 that investigation.
 
 The private collection is
@@ -2636,9 +2636,28 @@ The two earlier post-mailbox reconnect timeouts and available daemon logs
 are retained at
 `fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-peer-reconnect-refusal-v1/manifest.sha256`
 (SHA-256 `849fb89229fc0d183679843d8b678c4a0d38d0c4f6d7775f62c4bc7a8ac94d3d`).
-The refused POST status was not captured in those attempts. Their cause
-remains open; neither the ordinary WSS control nor the successful mailbox
-refusal proves post-mailbox reconnection.
+The refused POST status was not captured in those attempts. At that checkpoint
+its cause remained open; neither the ordinary WSS control nor the successful
+mailbox refusal proved post-mailbox reconnection.
+
+A focused follow-up captured `rejected-other` with `peer supervisor is not
+running` immediately after the restart. The harness could accept the previous
+process's persisted `/v1/status` snapshot as current readiness. The typed
+refusal is consistent with that race. Its new live `/v1/node/subsystems` check (Node harness `213df3027`) waits for the current
+peer supervisor. With the same installed daemon binaries, a fresh two-daemon
+retake established a peer session after the mailbox revocation and restart:
+`accepted`, then `connected`. The direct and four-fragment deliveries again
+reached exact readback, both receiver refusals preceded INAC and peer caching,
+and the exporter verified seven complete signed PDUs. The private refusal and
+retake collections are respectively
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-peer-reconnect-stale-readiness-v1/manifest.sha256`
+(SHA-256 `c86211a4675e55aa12ef3f01087361095b767554dbb999b665bb3393bec3262f`)
+and
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-peer-reconnect-live-readiness-v1/manifest.sha256`
+(SHA-256 `166494dbd6cc38c056d0bb183640cb469670f4703596da4c03f9dd77e4960d27`);
+each has five verified members. This resolves the harness readiness defect in
+this diagnostic. It does not qualify the operational clock, erasure, production
+admission, remaining refusal matrix or fresh isolated campaign.
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
