@@ -478,11 +478,47 @@ generation available for another owner-approved renewal. The publication
 journal can then read a confirmed old receipt as a historical predecessor.
 It refuses to send any pending CAS from an earlier generation.
 
-The ceremony prepares any same-key participant binding renewal from
-verified history and checks the published revision and current
-provider authority before activation. In-flight changes, expiry and
-restarts must preserve the separate historical R6 path. Provider-side
-renewal and the participant binding use separate signatures.
+#### Renewing the participant binding {#provider-participant-binding-renewal}
+
+Provider-side renewal and the same-key participant binding use separate
+signatures and separate confirmations. Run the stopped CLI
+`provider-device review-participant-renewal` with `--data-dir`,
+`--participant` and `--mnemonic-stdin`. It reads the authenticated current
+provider snapshot under the locally installed device pair. It reports the
+exact previous binding, key index, accepted head and the rounded
+two-thirds renewal threshold. The same-key renewal can also follow
+binding expiry, when the effective signed chain remains complete and the
+key is eligible.
+
+`provider-device stage-participant-renewal` uses the same arguments and a
+private `--request FILE`. The closed `p059-participant-renewal.local.v1`
+request copies `provider/key/id`, `line/id`, `authority/generation`, `head`,
+`binding/sha256` and `key/index` from the review. The operator adds the new
+RFC 3339 `not-before` and `not-after`. The new binding takes the next
+binding generation and retains the KEM key and index. Local history must
+agree with the exact predecessor or include the identical staged revision.
+Routine renewal requires locally authenticated first issuance of that
+predecessor or earlier confirmed activation of the same revision. A fresh
+profile importing signed facts cannot recreate either. A profile whose
+initial issuance predates the local proof must use the succession ceremony
+when it lacks confirmed activation. The authenticated local origin is
+recorded with the first binding in one journal transaction.
+The stopped profile seals the chosen head and revision and fences live use
+before inserting the signed fact. Identical staging after restart is
+idempotent. Local revocation, conflict, unavailable history or a changed
+pending approval prevents staging.
+
+Publish the staged revision through the ordinary provider publication as
+the direct successor to the approved head. Open the stopped profile again
+and run `provider-device confirm-participant-renewal` with the unchanged
+request. It independently checks both snapshots and matches the current
+accepted CAS and exact revision to the local publication and sealed
+approval. It rechecks the installed delegate pair and fresh provider
+observation, followed by the effective local journal. The short live use
+window is bounded by the observation deadline and delegation expiry.
+Staging, a publication receipt alone and a provider-side delegation renewal
+leave participant authority withheld. R6 still opens retained ciphertext
+under its own operator authorization.
 
 #### Cutting the previous device {#provider-recovery-device-cut}
 
