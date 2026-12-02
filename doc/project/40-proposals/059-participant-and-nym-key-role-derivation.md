@@ -730,6 +730,12 @@ snapshot ID and names the selected inner base in `supersedes`. The CAS
 predecessor is the current provider head, whose storage version has its
 own sequence.
 
+The [combined protected-theft readback](104-post-quantum-cryptographic-migration.md#p104-combined-protected-theft)
+exercised this split through the ordinary stopped CLI. Version two
+supplied the repair contents and head six remained its CAS
+predecessor. The cut was durable before repair and activation required
+the enrolled replacement device.
+
 A provider capsule that carries participant agreement history uses
 `p059-provider-vault-payload.local.v2`. The reader retains support for v1
 capsules with Vault contents and recording anchors. The private v2

@@ -1041,6 +1041,12 @@ over the digest of the exact owner request and the resulting marker
 or catalog page. The client verifies that proof and the matching
 request scope.
 
+The [combined protected-theft readback](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-combined-protected-theft)
+observed a delegated tombstone, an owner repair at the ordinary line
+version quota, and an exact owner restore through separate Agora and
+Node processes. The recovered device read the original version after
+provider restart.
+
 At the recovery deadline restoration and extension are refused.
 The catalog reports terminal expiry even while byte disposal is
 pending. The supervised provider sweeps bounded batches using its
