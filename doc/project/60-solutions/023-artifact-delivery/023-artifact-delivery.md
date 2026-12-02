@@ -1803,6 +1803,58 @@ Status:
   before unseal/admission, maintains deterministic room ensure/repair, and
   exposes room/chunk/worker counters through AD status/UI.
 
+#### Mailbox v2 security design decision {#mailbox-v2-design-decision}
+
+Status: `accepted design for the isolated v2 profile` (2026-12-02).
+P104-018 owns this decision; P104-005 owns runtime qualification. This
+decision neither enables a production route nor certifies physical erasure.
+
+**Context and alternatives.** P104 §6.1 requires sender authentication and
+protection of stored ciphertext after later recipient compromise. The
+deterministic P059 role key and the v1 node-static key remain recoverable
+from retained material, so neither can establish recipient forward secrecy.
+The selected design uses a fresh random X-Wing key for each signed epoch.
+Software custody is an available best-effort backend. A deadline-backed
+backend is a separate qualification target, not an assumed property of the
+software implementation.
+
+**Decision.** The recipient publishes a purpose-bound agreement binding and
+the signed epoch record described below. The first profile fixes the E, W,
+T, R and prepublication bounds in the [time profile](#mailbox-v2-time-profile).
+The [wire profile](#mailbox-v2-wire-profile) signs the exact directed header
+and complete INAC-frame digest with the online composite node identity key,
+then encrypts the proof and frame to the selected epoch key. The proof is
+transferable: an authorized recipient can disclose it to a third party.
+This profile does **not** promise sender deniability. A Matrix account,
+room or event author supplies transport context, never Orbiplex sender
+authority. Isolated enrollment supplies the sender-to-signer binding only
+under its own root; production identity and succession remain P104-013 work.
+
+The same AD reader handles a direct event and a bounded reassembled event.
+It checks the admitted route, exact signed epoch and recipient, committed
+time and custody fences, AEAD and sender proof before INAC. INAC alone
+authorizes the domain effect; only its acceptance permits a peer artifact
+cache write. A transport retry retains exact prepared bytes. A new sealing
+attempt after a signed `recipient-key-retired` refusal is bounded by the
+original work deadline and the
+[admission history and retry rule](#mailbox-retirement-and-bounded-retry).
+An unknown INAC effect cannot authorize another attempt.
+
+**Guarantee and consequences.** The application stops opening at the
+retirement fence even if key material survives. A later compromise stops
+exposing a stored envelope only after the last usable epoch secret or
+wrapping authority and every recoverable copy are gone. The `E + W + T`
+application window is a cryptographic exposure bound only for a backend
+that proves deadline-backed destruction during shutdown and across backup
+and restore. The current software backend has no such bound; report its
+observed deletion time and copy boundary as best effort. A production route
+without an independently supported homeserver delivery minimum or bounded
+clock must refuse live use. The [epoch model](#mailbox-epoch-model) proves
+conditional ordering properties under these stated assumptions, while installed
+two-daemon and carrier probes remain diagnostic evidence. The operational
+clock, backend destruction, remaining refusal matrix and fresh isolated
+campaign are gates of P104-005.
+
 #### Mailbox v2 carrier baseline {#mailbox-v2-carrier-baseline}
 
 The P104-018 design probe on 2026-12-01 read Synapse 1.162.0 from the
@@ -1859,8 +1911,8 @@ final point-read result comes from a distinct read after the purge check.
 
 #### Mailbox v2 time profile {#mailbox-v2-time-profile}
 
-The proposed first S023 profile uses the following integer seconds and
-half-open UTC intervals. These bounds are design inputs for the pilot.
+The accepted first S023 design profile uses the following integer seconds and
+half-open UTC intervals. These bounds are inputs for the isolated pilot.
 The live carrier probe above supplies neither a multiday availability
 guarantee nor a measurement of secret destruction.
 
