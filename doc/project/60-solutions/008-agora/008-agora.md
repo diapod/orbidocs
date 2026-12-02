@@ -1492,7 +1492,11 @@ acceptance of the following version. Each batch checks the current line
 and its clock floor, then releases blob usage and records the new clock
 floor atomically. It retains the acceptance facts, their version quota
 and any protected repair bytes. Reads still return the exact signed
-metadata of a version whose ciphertext has expired.
+metadata of a version whose ciphertext has expired. The
+[hosted owner-base readback](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-owner-base-after-expiry)
+used the normal renewal to pin an exact older base. A clean replacement
+recovered that base after the provider pruned other ordinary ciphertext
+and restarted. The reserved repair used the current head as predecessor.
 
 #### Provider-local admission and preparation of the next reserve
 
