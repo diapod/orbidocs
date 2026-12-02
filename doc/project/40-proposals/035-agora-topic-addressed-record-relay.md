@@ -2917,7 +2917,11 @@ For an adopted Matrix room the operator submits
 to `POST /v1/identity/nym-issuance/authoring-room-publication`. The command
 selects one room binding and requests handoff, transport readback, admission
 readback or withdrawal. Handoff binds the exact author digest, configured route,
-approved accounts, selected relay authorities and direct-fallback consent.
+approved accounts, selected relay authorities and one explicit transport
+consent. `direct-fallback` applies to the direct room type. `https-egress`
+applies to the frozen single-hop HTTPS route and its configured relay origins.
+A mismatch refuses before a handoff. The signed Whisper posture must also
+admit the requested route.
 The host intersects the consent deadline with the existing authoring and
 delivery limits and seals the intent before handing off. Readback and
 withdrawal name the saved room approval. A changed approval conflicts with

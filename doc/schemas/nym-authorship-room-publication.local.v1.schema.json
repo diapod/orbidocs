@@ -22,7 +22,7 @@
       "properties": {
         "author/digest": {"$ref": "#/$defs/digest"},
         "route/ref": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[!-~]+$"},
-        "route/consent": {"const": "direct-fallback"},
+        "route/consent": {"enum": ["direct-fallback", "https-egress"]},
         "consent/not-after": {"type": "string", "format": "date-time", "maxLength": 40},
         "room/approved-accounts": {
           "type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true,
