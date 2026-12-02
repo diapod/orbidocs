@@ -3846,8 +3846,18 @@ case deadline. The three fields occur together. The receiver checks the exact
 profile and receipt policy under its locally adopted `CaseAnchor` grant.
 The signed attestation bounds the decision budget and must precede or equal
 the receiver's evaluation time. Independent clock observation remains a
-local writer requirement. Case registration separately establishes scope,
-revocation completeness and current authorization.
+local writer requirement.
+
+Use exactly one private `anchor-source` occurrence in the v2 full-record
+case carrier. Carry the exact T0 and final decision statuses in
+`anchor-status` roles, using one occurrence when the digests coincide.
+Receiver-local knowledge may supplement revocation history under its own
+budget. Both historical status inputs must be present in the carrier.
+Evaluate revocation completeness over the final decision and T1. T0
+establishes eligibility for takeover. Retention of the verified anchor's
+metadata tracks the compact source only by digest. The exact compact
+basis is available only within the authorized private proof path.
+Existing case scope and current authorization checks still apply.
 
 Ordinary SQLite fetch, topic listing and subscription replay expose the
 exact author envelope under the local committed admission. They verify the
