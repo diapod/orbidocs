@@ -9,7 +9,8 @@
         {"$ref": "whisper-source-profile.v1.schema.json"},
         {"$ref": "whisper-source-profile.v2.schema.json"},
         {"$ref": "whisper-source-profile.v3.schema.json"},
-        {"$ref": "whisper-source-profile.v5.schema.json"}
+        {"$ref": "whisper-source-profile.v5.schema.json"},
+        {"$ref": "whisper-source-profile.v6.schema.json"}
       ]
     }
   },
