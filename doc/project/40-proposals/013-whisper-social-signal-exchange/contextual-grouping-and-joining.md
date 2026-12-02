@@ -323,7 +323,11 @@ edges. The routing class and failure mode can each increase along the
 order below. The remaining fields, including polarity, disclosure scope
 and fields that determine context, keep their exact predecessor values.
 A relation targets an admitted public statement. When its target is absent,
-apply the receiving policy's bounded dependency retry.
+apply the receiving policy's bounded dependency retry. Named Matrix room
+admission checks the same local dependencies at preparation and inside the
+commit that advances the receiver checkpoint. If a checked dependency becomes
+unavailable, the receiver keeps its previous checkpoint. A later observation
+can stage the exact event for bounded retry with its original publication time.
 
 A retraction requires a valid source proof, scope, certificate and target ID
 shape. Its content carries the direct author class, scope, routing fields and
