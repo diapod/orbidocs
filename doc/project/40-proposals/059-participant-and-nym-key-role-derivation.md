@@ -650,6 +650,10 @@ exercised the same fallback with and without a cutoff. It installed
 the older contents through one repair CAS against the current head.
 The new device enrollment left the unproven participant successor
 withheld.
+The [physical head-blob-loss readback](104-post-quantum-cryptographic-migration.md#p104-accepted-head-payload-loss)
+repeats the review against a missing provider blob. It retains the
+signed acceptance and later restrictions, opens the older base locally,
+and withholds successor and writer authority.
 
 For `theft-with-protection`, the owner may include a closed
 `participant/protection` object in `selection`. It names
@@ -675,6 +679,10 @@ can still replay its bytes after a lost response.
 
 The ceremony checks the pin and the fresh absence of both old grants.
 It follows the signed catalog from the provider's exact current head.
+During the cut with an unused repair reserve, the accepted head remains
+an authenticated fact even if its ciphertext is missing or damaged.
+The owner reviews that gap against the exact head version and digest;
+the provider must not substitute a readable predecessor as the head.
 It compares continuity across page boundaries and matches each
 fetched snapshot to its catalog acceptance before authenticating the
 capsule and inner Vault. A version without readable, authenticated

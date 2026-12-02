@@ -1444,8 +1444,22 @@ page starts at the exact predecessor of the lowest returned version,
 including its digest. Older payloads and append-only acceptance records
 have separate retention rules. The availability flag reflects
 payload retention at the observation point. A pruned version retains
-its acceptance and can be located in the same history. Availability
-may change before a separate fetch.
+its acceptance and can be located in the same history. In a catalog,
+availability is a retention hint based on the stored length. The
+separate exact snapshot fetch checks the digest and may report a
+same-length damaged blob as unavailable. Availability can also change
+between the two requests.
+
+After the dual-owner cut, an admitted ceremonial owner with an unused
+repair reserve can observe the accepted head and traverse its catalog
+even if that head's ciphertext is missing or fails exact-byte checking.
+The provider attests acceptance. An exact snapshot fetch marks missing
+or damaged content unavailable rather than releasing it. An owner
+repair CAS names the accepted head's exact version and digest as its
+predecessor.
+Ordinary writes and reactivation do not acquire authority from an
+unavailable payload. Historical content needs an independently
+authenticated retained snapshot.
 
 A fetch names an exact version and ciphertext digest within the
 same anchored history. The provider checks the retained bytes'
