@@ -2583,6 +2583,38 @@ The acceptance workspace holds
 `fed-crypto/p104-mailbox-m4-two-daemon/evidence/deployed-live-issuer-boundary-v1/manifest.sha256`
 (SHA-256 `c4c6e182bf01819408c24658d5e6143360ccb6d0302cd4c0ca838e2d9d990b68`).
 
+#### Current-source live receiver retake {#mailbox-v2-current-source-receiver-retake}
+
+A retake using daemon and provisioner binaries built from Node `43d8686fb`
+and harness `9a3400b01` used two ordinary daemon processes and unmodified
+Synapse 1.162.0. The direct 26-byte artifact used one event; the 12,288-byte
+artifact used four fragments. Both reached exact peer-cache readback and
+authenticated sender settlement. After the receiver adopted the signed
+revocation in the running process, it refused one further sealed event before
+INAC and peer caching. After both daemons restarted and the issuer feed was
+removed, it refused a second event at the same boundary. Each refusal had
+zero matching INAC admissions and zero peer-cache writes. The exporter
+verified the content hashes and server signatures of all seven complete
+signed PDUs; the largest was 16,644 bytes.
+
+Two preceding current-source attempts reached the live refusal but stopped
+while the diagnostic harness required a new peer session before testing the
+post-restart refusal. That session did not reconnect within 60 seconds. The
+harness now tests the cryptographic refusal independently of a peer session,
+which is the intended pre-INAC boundary. A separate two-daemon WSS probe on
+the same binaries connected before and after restart without mailbox traffic.
+The post-mailbox peer-reconnect observation remains open for its own diagnosis;
+this retake makes no claim that it passed. Failed daemon logs were retained for
+that investigation.
+
+The private collection is
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-live-receiver-v1/manifest.sha256`
+(SHA-256 `6a95aaad1a810690f741aaf4806941bcf64c41f8516a22397578b605d0dda35f`,
+5 members). This is a functional diagnostic on Linux Rust 1.94.1, with a
+debug-info-free, unoptimized daemon and synthetic chrony input. Operational
+clock, erasure, production admission, remaining refusal cases and fresh
+qualification remain open.
+
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
 Node `fcb6ccb17` adds the [disposable diagnostic](
