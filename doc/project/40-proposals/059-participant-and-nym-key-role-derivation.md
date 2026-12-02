@@ -547,6 +547,32 @@ Staging, a publication receipt alone and a provider-side delegation renewal
 leave participant authority withheld. R6 still opens retained ciphertext
 under its own operator authorization.
 
+#### Operator expiry status {#provider-credential-expiry}
+
+`GET /v1/operator/identity/p059/credential-expiry` reports the latest
+locally verified participant binding, the installed provider device
+delegation, and the recording owner's signed binding in the local
+catalog. The response follows
+[`p059-credential-expiry.local.v1`](../../schemas/p059-credential-expiry.local.v1.schema.json).
+Its intervals include the renewal threshold at two-thirds
+of the validity period, rounded up to the credential's clock precision.
+A staged binding can appear here while live authority remains withheld.
+The view requires operator access and reads existing protected custody.
+The provider can be offline and the profile can lack a stored mnemonic.
+Provider receipts, passphrases, keys and private subject identifiers
+are outside this local response.
+
+With the scheduler enabled, the daemon checks those three intervals
+once a minute and keeps the scan schedule across restarts. It logs
+the transition into the renewal window or expiry and, when host
+notifications are enabled,
+publishes a durable operator notice linked to the status view. Repeating
+the same observation after a restart reuses the notice. Short scoped
+Vault passports are issued on demand.
+Their interval is checked at issue and use, where a due or expired
+passport can produce a diagnostic. An idle device has no passport
+timer. These observations confer no authority.
+
 #### Cutting the previous device {#provider-recovery-device-cut}
 
 Run `provider-device observe --data-dir PROFILE --participant ID
