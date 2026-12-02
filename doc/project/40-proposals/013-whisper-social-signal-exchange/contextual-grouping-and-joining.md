@@ -405,9 +405,29 @@ recovers that result. A different successor or a changed statement is refused.
 Historical outcomes remain readable until their original horizons. The signed
 replacement requires a separate consent before any new delivery.
 
-A correction still binds a fresh preview to the current head. After a retraction's proof expires, a new retraction
-requires explicit consent, the same source and an open epoch. An expired
-certificate also requires ordinary renewal.
+A correction still binds a fresh preview to the current head. After a
+retraction's proof expires, a new retraction requires explicit consent, the
+same source and an open epoch. An expired certificate also requires ordinary
+renewal.
+
+The operator reviews the retraction with the current certification under a
+fresh operation reference. The
+[retraction retry request](../../../schemas/nym-authorship-sign-retraction-reissue.local.v1.schema.json)
+binds that preview to the predecessor's private operation and certification
+references. The author owner opens the predecessor under its original
+certification and verifies the exact source, profile, context, epoch and
+anchor before signing with the current certification. It calculates the
+permitted delivery units and seals them with the new result. The paired
+write closes further sends from the predecessor. It preserves the exact
+prior observations for readback within their original horizons.
+
+SQLite destinations require an authenticated closure or a fenced, exact
+proof that handoff never started. Confirmed places stay outside the new
+consent. An unsettled place requires reconciliation. A room with an event
+confirmed at all its authorized relays needs no later event. A room may be
+selected again after proof of no handoff. Its physical room, route and
+approved audience must match. The new operation still requires an explicit
+fresh consent for each selected delivery unit.
 
 ### Counting and retained evidence
 

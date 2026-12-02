@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-outcome.local:v2",
+  "title": "agora-publication-outcome.local.v2",
+  "description": "Author-side per-place transport, unsigned relay refusal observations and authenticated historical admission observations. An attempt reason never proves absence of admission.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "agora-publication-outcome.local.v2"
+    },
+    "operation/id": {
+      "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/operation~1id"
+    },
+    "record/id": {
+      "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/record~1id"
+    },
+    "destinations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "destination/id": {
+            "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/destinations/items/properties/destination~1id"
+          },
+          "delivery/window": {
+            "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/destinations/items/properties/delivery~1window"
+          },
+          "transport": {
+            "oneOf": [
+              {
+                "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/destinations/items/properties/transport/oneOf/0"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "const": "handed-off"
+                  },
+                  "delivery/id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "delivery/status": {
+                    "enum": [
+                      "accepted",
+                      "running",
+                      "succeeded",
+                      "partial",
+                      "failed-retryable",
+                      "failed-permanent",
+                      "expired"
+                    ]
+                  },
+                  "attempt/reason": {
+                    "enum": [
+                      "relation-target-unresolved",
+                      "commit-budget-exceeded",
+                      "certificate-expired",
+                      "epoch-ended",
+                      "publication-delivery-window-closed",
+                      "revoked"
+                    ]
+                  },
+                  "attempt/retry": {
+                    "enum": [
+                      "evidence-change",
+                      "never"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "delivery/id",
+                  "delivery/status"
+                ],
+                "dependentRequired": {
+                  "attempt/reason": [
+                    "attempt/retry"
+                  ],
+                  "attempt/retry": [
+                    "attempt/reason"
+                  ]
+                },
+                "if": {
+                  "required": [
+                    "attempt/reason"
+                  ],
+                  "properties": {
+                    "attempt/reason": {
+                      "const": "relation-target-unresolved"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "attempt/retry": {
+                      "const": "evidence-change"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "attempt/retry": {
+                      "const": "never"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "admission": {
+            "$ref": "agora-publication-outcome.local.v1.schema.json#/$defs/admission"
+          }
+        },
+        "required": [
+          "destination/id",
+          "delivery/window",
+          "transport",
+          "admission"
+        ],
+        "if": {
+          "properties": {
+            "transport": {
+              "properties": {
+                "state": {
+                  "const": "closed-before-handoff"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "delivery/window": {
+              "properties": {
+                "state": {
+                  "const": "closed"
+                }
+              }
+            },
+            "admission": {
+              "properties": {
+                "state": {
+                  "const": "unknown"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "admission/any-confirmed": {
+      "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/admission~1any-confirmed"
+    },
+    "observe/destination": {
+      "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/observe~1destination"
+    },
+    "observe/state": {
+      "anyOf": [
+        {"$ref": "agora-publication-outcome.local.v1.schema.json#/properties/observe~1state"},
+        {"const": "observed"}
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "operation/id",
+    "record/id",
+    "destinations",
+    "admission/any-confirmed",
+    "observe/destination",
+    "observe/state"
+  ]
+}

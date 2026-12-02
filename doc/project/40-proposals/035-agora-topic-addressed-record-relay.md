@@ -2965,6 +2965,17 @@ keeps its transport status and authenticated admission separate per place.
 A failed observation can leave admission unknown. A transport ACK leaves
 admission unknown until the relay proves its commit.
 
+An operator can explicitly request the more detailed
+[`agora-publication-outcome.local.v2`](../../schemas/agora-publication-outcome.local.v2.schema.json)
+from `POST /v1/identity/nym-issuance/authoring-publication-readback-v2`.
+The route uses the same command, operator access and destination read grants.
+It adds the relay's `certificate-expired`, `epoch-ended`,
+`publication-delivery-window-closed` and `revoked` refusals to the transport
+view. Each is a terminal observation of that delivery attempt and carries
+`retry: never`. It cannot establish admission or absence of an effect.
+The typed `relation-target-unresolved` refusal retains `retry: evidence-change`.
+The v1 author and opinion routes retain their original response schemas.
+
 The local operator submits [`nym-authorship-publication-withdraw.local.v1`](../../schemas/nym-authorship-publication-withdraw.local.v1.schema.json)
 to withdraw selected previously approved places. The author owner durably
 closes those authorizations. Exact replay cannot reopen a closed place.
@@ -3985,7 +3996,16 @@ together with handling of the original event, so discovery of the target on
 an older page can proceed after durable takeover. A checkpoint cannot discard
 an unresolved event without a durable disposition. Distinct scopes and rooms
 get bounded, independent opportunities to make progress. Readback observes
-the saved decision, while the relay owns dependency reevaluation.
+the saved decision, while the relay owns dependency reevaluation. A live,
+fenced SQLite takeover yields a signed `waiting-for-evidence` observation
+only under its exact challenged submission binding. Observation cannot
+repair an unconfirmed takeover. The operator's v2 readback can return
+`observe/state: observed` for this live reply. The author rechecks the
+binding and retains final observations in the SQLite journal. A delayed
+waiting observation preserves any already retained final decision.
+An exact POST replay can recover an admitted result after the delivery
+cutoff and before the signed read horizon. This lookup creates no admission
+or coverage fact. A new attempt still requires an open delivery window.
 
 ### Admission Receipt Tracker
 
