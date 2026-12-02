@@ -494,6 +494,11 @@ CAS reply is lost, the fresh head can verify the exact staged
 publication. Missing proof or a conflicting replacement head withholds
 the affected scope. R6 remains available.
 
+The [fresh isolated Agora readback](104-post-quantum-cryptographic-migration.md#p104-private-hosted-readback)
+exercised this sequence through the ordinary stopped operator CLI,
+two daemon publications and an independent provider restart. Direct
+live KEM use of the private leases remains a separate claim.
+
 #### Carrying a recording writer catalog across renewal {#provider-recording-writer-renewal}
 
 After `renew-delegation`, run the stopped `provider-device
