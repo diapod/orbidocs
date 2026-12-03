@@ -3087,10 +3087,13 @@ bytes. The V1 schema also permits
 `x25519-hkdf-sha256+xchacha20-poly1305`, but the Node and Orbidocs review and
 the owner's archive review found no corresponding writer, retained entry or
 exact KDF/AAD contract. This finding does not prove that no such entry exists
-elsewhere. P104-006 must report the known commitment as non-recoverable. If
-actual recoverable V1 bytes surface, their exact contract and a preserved
-fixture must precede any historical reader claim. A newly invented V1 fixture
-cannot qualify recovery of historical bytes.
+elsewhere. The original Node writer commit `eb6ba9068` explicitly describes
+X25519 wrapping as future work and emits only a digest of the discarded key.
+P104-006 must report the known commitment as non-recoverable. If actual
+recoverable V1 bytes surface, their exact contract and a preserved fixture
+must precede any historical reader claim. A newly invented V1 fixture cannot
+qualify recovery of historical bytes. The absent V1 evidence does not block
+the separately versioned V2 recording qualification.
 
 **New-write refusal (2026-12-03).** Messaging no longer constructs a V1
 `dev-key-commitment` entry. A current or pre-existing queued V1 job ends in

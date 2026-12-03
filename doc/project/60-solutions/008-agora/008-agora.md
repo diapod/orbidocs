@@ -100,9 +100,12 @@ including after that cutoff. See [P104 R6](../../40-proposals/104-post-quantum-c
 The former V1 recorded-message writer discarded the content key and emitted only
 `dev-key-commitment`. As of 2026-12-03, the repository and owner archive
 reviews have found no retained X25519-wrapped V1 entry or exact KDF/AAD
-contract for one. The schema's permitted value alone is not evidence that a
-recoverable V1 entry was produced. A V1 reader needs those historical bytes
-and their exact contract before it can claim compatibility. P104-006 requires
+contract for one. The original Node writer commit `eb6ba9068` names X25519
+wrapping as future work and emits only a digest of the discarded key. The
+schema's permitted value alone is not evidence that a recoverable V1 entry was
+produced. A V1 reader needs authentic historical bytes and their exact
+contract before it can claim compatibility. This conditional V1 reader gate
+does not block the separately versioned V2 recording path. P104-006 requires
 an explicit non-recoverable outcome for the known commitment.
 Since the 2026-12-03 P104-006 runtime change, ordinary Messaging no longer
 constructs that entry. Both legacy Agora HTTP PUT routes reject a new
