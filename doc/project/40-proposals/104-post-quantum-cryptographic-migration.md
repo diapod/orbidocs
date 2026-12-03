@@ -4335,6 +4335,26 @@ This process test covers the complete old-A private operation matrix. The
 ordinary joined A-to-B host diagnostic still checks only old-A HTTP DELETE;
 the production-profile M2 campaign remains open.
 
+### Private Agora effect readback after device cut (2026-12-03) {#p104-agora-cut-effect-readback}
+
+The normal Agora process refused the detached device's still-valid passport
+for an unpublished V2 PUT, LIST, version listing, GET and a DELETE naming
+the current visible version. A fresh passport request was also refused.
+The same checks passed immediately after the cut and on the restarted
+provider. A read-only SQLite query observed unchanged entry and tombstone
+counts and usage. After replacement enrollment, the ordinary private
+read returned the exact original version, and the proposed new version
+was absent. The store test also denied a prepared and verified LIST
+when the cut committed before the effect transaction.
+
+Rust 1.88 passed 38 library and 3 process and vector tests. The six-member
+private collection is
+`fed-crypto/p104-m2-cut-effects-20261203/retained-provider-effect-test/manifest.sha256`
+(SHA-256 `52feb6a46f32a7b8f278114cefa00d2ff236bfb61df18c7f90a9d1b271acfb07`).
+The new check covers the private provider process and committed state.
+The joined campaign with the ordinary daemon, production admission and
+managed-copy retention remain open.
+
 ### Prepared first disclosure after device cut (2026-12-02) {#p104-prepared-submit-after-cut}
 
 A separate fresh isolated run at Node `c33784641` and Orbidocs `e3be9464`
