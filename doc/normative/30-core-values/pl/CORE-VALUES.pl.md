@@ -61,6 +61,9 @@ tryby pracy, tempo zmian, jasne komunikaty i kontrolę nad intensywnością
 interakcji. Jednocześnie system nie ma udawać terapeuty: ma być narzędziem, które
 wspiera człowieczeństwo.
 
+Jak gniew pomaga pracownikowi nazwać to, co umknęło w rozmowie, pokazuje przykład
+[Jestem tylko rekordem w bazie kadr](../../90-supplementary/pl/ONTOLOGICAL-BASIS.pl.md#jestem-tylko-rekordem-w-bazie-kadr).
+
 ### Ochrona naturalnej inteligencji
 
 DIA zakłada, że kryzys nie jest wadą w "kodzie" człowieka, lecz wynikiem warunków

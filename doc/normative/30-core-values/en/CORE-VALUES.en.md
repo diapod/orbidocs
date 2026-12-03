@@ -60,6 +60,9 @@ this, for example through work modes, pace of change, clear communication, and
 control over interaction intensity. At the same time, the system should not pretend
 to be a therapist: it should be a tool that supports humanity.
 
+In [I'm Just a Record in the HR Database](../../90-supplementary/en/ONTOLOGICAL-BASIS.en.md#im-just-a-record-in-the-hr-database),
+anger helps an employee put into words what was missed in a conversation.
+
 ### Protection of Natural Intelligence
 
 DIA assumes that crisis is not a defect in the human "code," but a result of
