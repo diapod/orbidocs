@@ -2815,6 +2815,14 @@ require INAC, and private artifacts must never acquire a public fallback.
 - Keep adapters thin under `node:DEV-GUIDELINES.md`: pure mapping below host I/O,
   schema-gated boundaries, bounded retention and redacted diagnostics. Migrate
   producers incrementally with one selected path per publication, never dual-send.
+- Apply the public custody guard to ordinary P026 Compose before opening the
+  named publication journal. A public comment schema grants no authority to
+  carry a recognizable private custody document as serialized JSON in its
+  body. The signing, AD and receiving boundaries independently enforce their
+  existing public custody checks. A refusal creates no public handoff or
+  fallback. Negative acceptance checks the owner and both receiving relays
+  with synthetic private material, and verifies that a public control still
+  reaches both destinations.
 
 ### Publication intent and destination readback
 
@@ -3322,8 +3330,8 @@ authorizes republishing different bytes automatically.
 
 ### Delivery Integration Tracker
 
-All three rows remain `todo` and are mandatory hard-MVP and `alpha-node` blockers.
-Hard MVP cannot be complete until all three are `done`, including the local and
+All three rows are mandatory hard-MVP and `alpha-node` blockers until `done`.
+Hard MVP requires all three gates, including the local and
 remote runtime acceptance in P035-003. Completion requires retained Node runtime
 evidence and reconciliation of `docs/MVP.md`, the
 `agora-producer-delivery-integration` ledger row and the release profile. Existing
