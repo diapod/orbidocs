@@ -85,7 +85,7 @@ Agora MUST reject a vault entry that is not valid JSON, does not validate
 against `agora-vault-entry.v1`, contains plaintext payload fields, lacks
 ciphertext, or lacks at least one key envelope. The runtime currently accepts
 `xchacha20-poly1305` entries and validates the envelope at ingest and export
-boundaries. The MVP recorded-message writer may emit `key-wrap =
+boundaries. The historical MVP recorded-message writer emitted `key-wrap =
 "dev-key-commitment"`; that value is a non-recoverable development custody
 commitment to the discarded symmetric key, not recipient key wrapping. Durable
 recipient recovery requires `x25519-hkdf-sha256+xchacha20-poly1305`.
@@ -97,16 +97,19 @@ Live acceptance of the X25519-only wrap ends at the dated cutoff. An authorized
 operator may still recover and re-seal a stored entry locally while the necessary keys exist,
 including after that cutoff. See [P104 R6](../../40-proposals/104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
 
-The current V1 recorded-message writer discards the content key and emits only
+The former V1 recorded-message writer discarded the content key and emitted only
 `dev-key-commitment`. As of 2026-12-03, the repository and owner archive
 reviews have found no retained X25519-wrapped V1 entry or exact KDF/AAD
 contract for one. The schema's permitted value alone is not evidence that a
 recoverable V1 entry was produced. A V1 reader needs those historical bytes
 and their exact contract before it can claim compatibility. P104-006 requires
 an explicit non-recoverable outcome for the known commitment.
-Once recoverable V2 recording is enabled, new `dev-key-commitment` writes are
-restricted to an explicit isolated diagnostic profile; P104-006 owns the
-runtime refusal for ordinary writes.
+Since the 2026-12-03 P104-006 runtime change, ordinary Messaging no longer
+constructs that entry. Both legacy Agora HTTP PUT routes reject a new
+`dev-key-commitment` entry with `422 new-dev-key-commitment-write-refused`.
+Stored historical entries remain readable as ciphertext and retain the
+explicit non-recoverable outcome. The schema still accepts their bytes for
+historical validation; this does not authorize a new write.
 
 The public lookup surface is:
 
@@ -157,12 +160,13 @@ Possession of only a public participant id is not sufficient for list/get/delete
 Recovery requires restored key or recovery material that can open the sealed
 vault reference.
 
-Recorded messaging is the first production profile that uses Agora Vault: a
-recorded `message-envelope.v1` is encrypted as a generic vault artifact and
-stored best-effort through `agora.vault.put`. Delivery of the message is not
-rolled back if the vault write is temporarily unavailable; the messaging layer
-tracks `vault.pending`, `vault.stored`, or failure/retry state and retries
-failed-retryable vault jobs from its outbox worker.
+Recorded messaging V2 is the first recoverable profile using Agora Vault.
+The daemon prepares the encrypted entry under the current private authority;
+Messaging retains its exact bytes and decision, then submits to the private
+provider with bounded retry and reconciliation. Message delivery remains
+best effort and is not rolled back by a Vault failure. Messaging exposes
+`vault.pending`, `vault.stored` and typed failure states. A historical V1
+job using `dev-key-commitment` is terminalized without a new PUT.
 
 ### Private provider authority {#private-provider-authority}
 
