@@ -3174,6 +3174,18 @@ the operation tombstone for seven days. The result
 reports local handoff for each place. Confirmed admission requires the
 separate observation below.
 
+For a P026 record from Compose, the operator submits
+[`agora-composed-publication.local.v1`](../../schemas/agora-composed-publication.local.v1.schema.json)
+to `POST /v1/agora/composed-publication`. The command accepts signed
+`resource-opinion.v1` opinions and `plain-comment.v1` comments. The host
+checks the same live operator and participant authority and commits the same
+kind of named handoff. The local review binds the unsigned document,
+including its references, to the exact destination set and both cutoffs.
+Named publication uses AD for every effect. If handoff is uncertain, the
+operator reads the existing operation. Composed operations use the existing
+owner's readback and withdrawal commands below. The opinion approval command
+continues to require an opinion.
+
 The operator can read the retained
 [`agora-publication-outcome.local.v1`](../../schemas/agora-publication-outcome.local.v1.schema.json)
 using [the opinion readback command](../../schemas/agora-opinion-publication-readback.local.v1.schema.json)

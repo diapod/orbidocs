@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-composed-publication.local:v1",
+  "title": "agora-composed-publication.local.v1",
+  "description": "Operator approval of a composed P026 opinion or plain comment for exact handoff to named SQLite destinations.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "agora-composed-publication.local.v1" },
+    "operation/id": {
+      "$ref": "agora-opinion-publication.local.v1.schema.json#/properties/operation~1id"
+    },
+    "author/bytes": {
+      "$ref": "agora-opinion-publication.local.v1.schema.json#/properties/author~1bytes"
+    },
+    "local-passphrase": {
+      "$ref": "agora-opinion-publication.local.v1.schema.json#/properties/local-passphrase"
+    },
+    "consent": {
+      "$ref": "agora-opinion-publication.local.v1.schema.json#/properties/consent"
+    }
+  },
+  "required": ["schema", "operation/id", "author/bytes", "consent"]
+}
