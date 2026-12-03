@@ -3352,9 +3352,34 @@ The A1b named-room run qualified one shared AD handoff, independent
 waiting and committed relay readbacks, replay across restarts, and a
 refusal after room audience expansion under the adopted HTTPS egress.
 P035-001 still requires the separate S010-002-AGORA egress privacy
-witness and the remaining outbox inventory. Inter-homeserver federation
-has separate acceptance criteria.
+witness. Inter-homeserver federation has separate acceptance criteria.
 `node:docs/evidence/agora-publication-delivery/2026-12-03-named-room/README.md`.
+
+#### Publication producers and outbox ownership
+
+Source inventory for P035-001, 2026-12-03. Named publications use the
+common frozen-intent seam. Compatibility and relay ingress stay explicit
+so their transport result cannot appear as a named destination decision.
+
+| Producer or boundary | Authority and exact bytes | Durable owner and replay |
+|---|---|---|
+| Whisper authoring, selected SQLite relays or Matrix rooms | The operator owns the reviewed authoring operation and approves the destination set and route. The host freezes the signed author buffer and independently signs and binds each SQLite submission or shared Matrix room submission. | The host authoring journal owns the intent, route consent and observation references. AD owns a handoff's transport and exact retry. Each relay owns admission. The UI reads the host result after an ambiguous response. |
+| Agora UI Compose, Opinion and Comment with named publication | The UI reviews the document and consent together, then hands exact JCS signed bytes and the reviewed-operation ID to the host. The host verifies the participant and author binding. | The sealed host publication journal records approval and AD correlation. The UI reads this operation after timeout. It has no additional transport outbox. |
+| Dator selected or standing offer publication | The host's Dator owner signs an eligible offer snapshot under the current grant and freezes the exact publication intent. Standing publication rechecks authority under S020. | Dator retains the domain operation and material. Its scheduled work recovers the handoff and observations, while AD retries the existing transport. |
+| Accepted Seed Directory facts | The Seed Directory owner freezes only signed accepted facts under the publication grant. Raw intake and unaccepted facts stay private. | The Seed owner retains the domain fact and bounded publication intent. S020 recovers the handoff and observes its outcomes. AD is the transport owner. |
+| ADC release | The case authority and executor bind the exact release and its admitted carrier to the reserved AD identity. It has a separate versioned custody and authorization contract. | The case and executor retain the committed release and reservation. AD owns transport. This inventory does not qualify the v6 release path. |
+| Configured-relay UI and explicit `agora records post` | Historical direct relay clients use the configured Agora endpoint and its existing ingress permissions. The CLI parses and serializes its JSON input. This interface cannot attest to the original input byte framing. | SQLite owns its local admission. Matrix compatibility may stage forwarding in the relay's publication journal. These routes have no named author-side intent, per-place readback or recovery guarantee. |
+| AD local inbox, relay-native projections and Matrix sync/history | These are relay ingress or relay-owned derived records. Their caller, signer and publication policy are scoped to that role. | Agora owns its admission, forwarding, and receiver journals. An inbound AD call to the local Agora channel is an admission boundary. It creates no producer-side retry owner. |
+
+The initial inventory references the Node owners in
+`daemon/src/nym_applicant_host/publication.rs`,
+`daemon/src/identity_host/agora_opinion_publication.rs`,
+`daemon/src/dator_publication.rs` and
+`daemon/src/seed_directory_host/publication.rs`. Configured-relay callers are in
+`agora-ui/src/agora.rs`, `agora-ui/src/authorship.rs` and
+`agora-cli/src/main.rs`. Inbound AD composition is in
+`middleware-supervisor/src/lib.rs`; relay-owned forwarding and receiver
+replay are in `agora-relay-matrix` and `agora-service`.
 
 ## Decorrelated Bucket Pull (2026-10-27)
 
