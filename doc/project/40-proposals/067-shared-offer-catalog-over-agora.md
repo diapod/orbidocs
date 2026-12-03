@@ -447,6 +447,14 @@ That workflow records the exact approved request and its destination binding
 in one owner transaction. A withdrawal inherits the original destination even
 when the publication lost its acknowledgement. A failed binding leaves the
 new request unaccepted, and a completed binding survives exact replay.
+The standing-offer publisher checks the current provider and exact catalog
+revision before signing. It rechecks the signed content against the current
+revision before transport. A newer revision or expiry refuses the old
+publication attempt. The task-pack publisher checks the exact signed record
+under its retained operation ID and revalidates approval before transport,
+including after local catalog admission.
+The local catalog compares the sequence and writes the replacement under one
+writer transaction. A delayed lower sequence cannot overwrite a newer entry.
 
 On 2026-11-04 the operator promoted P035-001–003, including this publisher
 migration, to mandatory Node hard-MVP completion conditions and `alpha-node`
