@@ -2707,16 +2707,34 @@ passed content-hash and server-signature verification. The private six-member
 manifest `fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-route-refusals-v1/manifest.sha256`
 passed 6/6 readback (SHA-256
 `d87cf51b0996ce506725d9a03919ef8989f1debb73fc1c203e5bd23e8dfacdda`).
-This remains a synthetic-clock development diagnostic. Installed
+That run remained a synthetic-clock development diagnostic. Installed
 unknown-sender routes, deadline disposition, operational time, erasure,
-production mapping and fresh isolated qualification remain open.
+production mapping and fresh isolated qualification were open at that point.
 
 At the AD component boundary, an outer sender absent from the admitted roster
 now has a terminal `UnknownSender` result. The worker acknowledges that event;
 it keeps a missing route for an enrolled sender pending for a new authority or
 time decision. A unit probe used a syntactically valid unenrolled node ID and
 observed no INAC or peer-cache effect. Rust 1.88 passed 130/130 `ad-host` unit
-tests. This has not yet been repeated through an installed Matrix account.
+tests. This component result had not yet been repeated through an installed
+Matrix account at this checkpoint.
+
+#### Installed unknown roster sender refusal {#mailbox-v2-installed-unknown-sender}
+
+On 2026-12-03 UTC, a fresh two-daemon run against stock Synapse 1.162.0
+repeated exact direct 26-byte and four-fragment 12,288-byte readback. The
+existing five wire and outer-address cases and a syntactically valid but
+unenrolled `did:key` sender each received one terminal refusal. Each caused
+zero additional INAC admissions and zero peer-cache indexes. A read-only
+export verified content hashes and server signatures for all 11 complete
+PDUs. The private six-member collection is
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-unknown-sender-v1/manifest.sha256`
+(SHA-256 `349c271cd65c0d7cefd7a096e9ae22e210c884f7bc4405bc3b18e92bcfb1e0df`,
+6/6 readback). It retains exact source, launcher, result and PDU export without
+Synapse credentials or signing keys. The observer used synthetic chrony and
+an unoptimized daemon package build; operational time, erasure, production
+signer mapping, deadline disposition and
+fresh qualification remain open.
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
