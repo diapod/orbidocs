@@ -467,6 +467,17 @@ unavailable named route leaves publication pending or refused without a direct
 POST. Existing module configurations that omit the delivery setting retain
 legacy direct delivery.
 
+Operator status for a standing offer queries the publication owner with
+[`dator-named-publication-readback.local.v1`](../../schemas/dator-named-publication-readback.local.v1.schema.json).
+The host resolves an existing standing operation for the current participant
+and returns the same
+[`agora-publication-outcome.local.v1`](../../schemas/agora-publication-outcome.local.v1.schema.json)
+projection as reconciliation. The query requires only the signed record ID.
+It reads retained authority and delivery facts without signing, creating an
+intent, handing off to AD or contacting a relay. An absent, expired or foreign
+operation yields an unavailable readback for the module's status view. Health
+and readiness continue to report the module's last local attempt.
+
 On 2026-11-04 the operator promoted P035-001–003, including this publisher
 migration, to mandatory Node hard-MVP completion conditions and `alpha-node`
 blockers. The completed catalog baseline retains its historical scope; it does

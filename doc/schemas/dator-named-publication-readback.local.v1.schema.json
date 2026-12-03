@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:dator-named-publication-readback.local:v1",
+  "title": "dator-named-publication-readback.local.v1",
+  "description": "Read the retained outcome of one standing Dator offer by signed record ID under the current local participant.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md",
+    "doc/project/40-proposals/067-shared-offer-catalog-over-agora.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "record/id"],
+  "properties": {
+    "schema": {"const": "dator-named-publication-readback.local.v1"},
+    "record/id": {
+      "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/record~1id"
+    }
+  }
+}
