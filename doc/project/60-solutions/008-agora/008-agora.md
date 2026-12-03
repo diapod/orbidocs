@@ -104,6 +104,9 @@ contract for one. The schema's permitted value alone is not evidence that a
 recoverable V1 entry was produced. A V1 reader needs those historical bytes
 and their exact contract before it can claim compatibility. P104-006 requires
 an explicit non-recoverable outcome for the known commitment.
+Once recoverable V2 recording is enabled, new `dev-key-commitment` writes are
+restricted to an explicit isolated diagnostic profile; P104-006 owns the
+runtime refusal for ordinary writes.
 
 The public lookup surface is:
 
