@@ -1313,6 +1313,11 @@ is a typed local denial, not a portable signed proof. A truncated
 frame, missing second length or failure after the requested effect
 leaves the outcome unknown. Older clients fail closed on the zero
 length and must not infer that the provider accepted the request.
+A verified delegated append uses this frame when the store refuses it
+at the ordinary version or byte quota before accepting a new version.
+The store checks exact accepted replay before applying this quota.
+Indeterminate storage, commit and receipt failures still leave the
+outcome unknown.
 Before a CAS, the client checks the signed input against the exact
 snapshot. A receipt confirms a CAS only if the pinned provider's
 signature covers the same scope, operation, authority generation,
