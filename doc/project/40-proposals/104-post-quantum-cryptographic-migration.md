@@ -3097,6 +3097,17 @@ the separately versioned V2 recording qualification. The historical X25519
 reader is conditional work, activated only if authentic bytes and their exact
 KDF/AAD contract surface; it is not an unconditional P104-006 closure gate.
 
+**Archive follow-up (2026-12-03).** The owner reports a search of `cyc.local`
+and BIGBOY directories on `self.local` without an authentic V1 X25519 wrap.
+The [Story-010 manifest](node:docs/evidence/messaging-onboarding/2026-10-16/candidate-manifest.json)
+pins Node `6cb581de6`; that revision's Messaging writer explicitly stores
+`SHA-256(key)` as `dev-key-commitment` and discards the content key. This
+confirms non-recoverability for that known producer, not nonexistence of a
+different V1 producer. Reopen the X25519 search only on a concrete lead such
+as another branch, experimental client or pre-commit working copy. A candidate
+must pair its writer code and exact KDF/AAD contract with a retained
+`agora.vault.put` request or `vault_entries.entry_json` row from the same run.
+
 **New-write refusal (2026-12-03).** Messaging no longer constructs a V1
 `dev-key-commitment` entry. A current or pre-existing queued V1 job ends in
 `vault.failed-terminal` with reason
