@@ -1611,7 +1611,13 @@ dowodów Node.
 | P026-001 | Generyczne autorstwo zasobów w UI opinii i compose | done | Istniejąca baza signera i indeksu przedmiotów Agory | Oba formularze używają edytora rodzaju/id i wypełniają `record/about` koperty; pozostaje wygodny tryb URL; nieznany rodzaj działa bez rejestracji; przechodzą testy nieprzezroczystych id, limitów pól, escapowania i odmowy publikacji. |
 | P026-002 | Kanoniczne publiczne klucze opinii i migracja starszej projekcji | done | Kontrakt tożsamości §1; S028 | Wspólne konwersje zachowują `kind:id`; zapytania używają dokładnej pary; usunięte nazwy parametrów digestu są odrzucane; przestarzała kolumna nigdy nie jest czytana; odbudowa domeny i zmiany konsumentów są udokumentowane; przerwana odbudowa, równoważność replayu i diagnostyka niekompletnego źródła są testowane bez przepisywania podpisanych rekordów. |
 | P026-003 | Akceptacja konsumentów otwartych przestrzeni nazw | done | P026-001, P026-002 | Zachowane dowody UI i runtime obejmują macierz granicy akceptacji dla opinii i publicznej plotki, w tym dwie przestrzenie nazw z tym samym id, restart/replay i ścieżki odmów; zakres raportu odróżnia podstawowe referencje od nawigacji linków Agora P17; uzgodnione są odpowiednie dowody ledgera/MVP Node. |
-| P026-003-REVISE | Autorstwo i odczyt rewizji opinii | in-progress | P026-003; kontrakt dostawy P035-001 | Opublikuj rewizję zwykłą ścieżką i odtwórz widoczną historię po restarcie albo imporcie. Sprawdź obcego autora, inny zasób, lukę, rozgałęzienie i odmowę przy aktywnej ekspozycji ocen. |
+| P026-003-REVISE | Autorstwo i odczyt rewizji opinii | done | P026-003; kontrakt dostawy P035-001 | Opublikuj rewizję zwykłą ścieżką i odtwórz widoczną historię po restarcie albo imporcie. Sprawdź obcego autora, inny zasób, lukę, rozgałęzienie i odmowę przy aktywnej ekspozycji ocen. |
+
+Kwalifikacja z 2026-12-03 obejmuje dwa niezależne relaye SQLite i
+zwykłą ścieżkę opinii. Przebieg pozytywny wyłącza ekspozycję ocen.
+Świadkowie obejmują cztery odmowy podpisu, odczyt lokalnej historii
+po restarcie i zero celowanych zapytań czytelnika. Dowód zachowano w
+`node:docs/evidence/whisper-publication-revisions/2026-12-03-opinion-revision/README.md`.
 
 Zakwalifikowany checkpoint (2026-10-12): `node:docs/evidence/open-references/README.md`
 zachowuje istniejący profil `story-008.smoke-result.v1`, jego kwalifikator
