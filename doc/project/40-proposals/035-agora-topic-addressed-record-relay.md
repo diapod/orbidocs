@@ -4079,6 +4079,16 @@ requires the original admission policy, the retained exact source proof
 and explicit author consent for this proof use. The full-record receipt and
 the author's public signal retain their existing formats.
 
+The projection policy pin is the SHA-256 digest of the JCS object with
+`policy` equal to `adopted-detached-projection-v1`, `profile/digest` equal
+to the exact adopted profile digest, `receipt/profile` equal to
+`detached-manifest` and `receipt/source` equal to the selected source
+class. The pin uses unpadded base64url with the `sha256:` prefix. The
+profile pins the witness key window and clock skew. The witness grant
+requires `receipt/uses: detached-projection` and the corresponding
+`receipt/source-uses` entry `sqlite-detached-projection` or
+`matrix-detached-projection`.
+
 The named relay verifies the retained commit and its private evidence. It
 verifies `whisper-embargo-manifest.v1` under the exact source certificate
 and adopted auxiliary tuple at the source's certificate-validity clock.
