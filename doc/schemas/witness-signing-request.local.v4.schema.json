@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:witness-signing-request.local:v4",
+  "title": "witness-signing-request.local.v4",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "description": "Protected host preparation for a projection of one committed v6 admission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "operation",
+    "policy",
+    "projection"
+  ],
+  "properties": {
+    "operation": {
+      "const": "prepare-projection"
+    },
+    "policy": {
+      "$ref": "witness-signing-request.local.v3.schema.json#/properties/policy"
+    },
+    "schema": {
+      "const": "witness-signing-request.local.v4"
+    },
+    "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt/source",
+        "policy/digest",
+        "author/bytes-digest",
+        "manifest/digest"
+      ],
+      "properties": {
+        "receipt/source": {
+          "enum": [
+            "sqlite-deferred-admission",
+            "matrix-homeserver-observation"
+          ]
+        },
+        "policy/digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "author/bytes-digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "manifest/digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        }
+      }
+    }
+  }
+}

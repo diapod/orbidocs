@@ -1058,4 +1058,5 @@ This page is generated from canonical JSON Schema files under `/doc/schemas`.
 | [`witness-signing-request.local.v1.schema.json`](../schemas/witness-signing-request.local.v1.schema.json) | [`witness-signing-request.local.v1.md`](schemas/witness-signing-request.local.v1.md) |  |
 | [`witness-signing-request.local.v2.schema.json`](../schemas/witness-signing-request.local.v2.schema.json) | [`witness-signing-request.local.v2.md`](schemas/witness-signing-request.local.v2.md) |  |
 | [`witness-signing-request.local.v3.schema.json`](../schemas/witness-signing-request.local.v3.schema.json) | [`witness-signing-request.local.v3.md`](schemas/witness-signing-request.local.v3.md) |  |
+| [`witness-signing-request.local.v4.schema.json`](../schemas/witness-signing-request.local.v4.schema.json) | [`witness-signing-request.local.v4.md`](schemas/witness-signing-request.local.v4.md) |  |
 | [`witness-signing-result.local.v1.schema.json`](../schemas/witness-signing-result.local.v1.schema.json) | [`witness-signing-result.local.v1.md`](schemas/witness-signing-result.local.v1.md) |  |

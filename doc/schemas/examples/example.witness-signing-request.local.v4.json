@@ -1,0 +1,18 @@
+{
+  "schema": "witness-signing-request.local.v4",
+  "operation": "prepare-projection",
+  "policy": {
+    "profile/digest": "sha256:ExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExM",
+    "epoch/anchor": "2026-11-13T00:00:00.000000000Z",
+    "epoch/seconds": 600,
+    "receipt/key-window-seconds": 60,
+    "receipt/commit-budget-seconds": 5,
+    "clock/skew-seconds": 5
+  },
+  "projection": {
+    "receipt/source": "sqlite-deferred-admission",
+    "policy/digest": "sha256:FxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxc",
+    "author/bytes-digest": "sha256:ExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExM",
+    "manifest/digest": "sha256:FxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxc"
+  }
+}

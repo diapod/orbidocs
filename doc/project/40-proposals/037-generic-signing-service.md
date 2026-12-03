@@ -1133,6 +1133,16 @@ operations use their existing v2 request shape. The signer binds a prepared
 ticket to exactly one source, profile, policy and caller, including the live
 channel session. It checks the deferred receipt in its protected v3 domain.
 
+The [v4 local request](../../schemas/witness-signing-request.local.v4.schema.json)
+prepares a protected detached projection for P035-019-DETACHED-V6. It
+binds the source, projection policy, exact author-bytes commitment and
+manifest digest to the one-use ticket. It requires the caller's separate
+projection-domain grant and the host's own node witness. The v2 sign and
+time requests still apply. The generic signing route cannot issue this
+statement through either the declared domain or its signing prefix.
+The relay remains responsible for authorization, both original source
+clocks and the durable projection commit before publishing the result.
+
 The source-preparation port has component conformance coverage. It does not renew
 the historical P035-019 gate or qualify ordinary-v1 source production or Gate B.
 
