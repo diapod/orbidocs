@@ -3662,6 +3662,15 @@ the typed private denial to HTTP 403; the
 route. The remaining M2 matrix is still open. This refusal is
 TLS-authenticated only and is not portable evidence of provider state.
 
+**Grantee refusal after provider restart (2026-12-03, Node `2fa80a834`).**
+The same normal-Agora process test now cuts the independent grantee's
+device, restarts the provider while the old passport is still valid, and
+requires typed `Denied` for passport renewal, LIST and GET with that
+credential. The replacement grantee then reads its retained older base
+and repairs its line through the restarted provider. The focused offline
+Linux run passed (1 test, Rust 1.94.1); this is a regression check, not
+the remaining fresh M2 qualification or portable provider-state evidence.
+
 ### Fresh typed-HTTP head-loss retake (2026-12-02) {#p104-typed-http-head-loss-retake}
 
 A separate fresh isolated run combined the private transport change with the
