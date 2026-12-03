@@ -3163,6 +3163,15 @@ publisher persists that cursor only after recording the disposition of
 each returned fact and its selected delivery units. Recovery consults the
 frozen submission and AD ledger before any further handoff.
 
+For the embedded Node publisher, configuring the Seed HTTP server enables
+local acceptance. Publication additionally requires S020 and an explicit
+AD allow for `seed-directory-publication` and
+`agora-publication-record-request.v1`. The allow names the exact
+`agora-destination` relay authorities. The owner checks the original
+committed fact and current destination grant before each POST. It checks
+the same authority before challenging a relay for a signed result. A
+transport acknowledgement alone does not establish admission.
+
 For an ordinary P026 opinion, the local operator can submit
 [`agora-opinion-publication.local.v1`](../../schemas/agora-opinion-publication.local.v1.schema.json)
 to `POST /v1/agora/opinion-publication`. This requires an authenticated
