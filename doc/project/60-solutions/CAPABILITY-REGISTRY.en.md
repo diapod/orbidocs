@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **272** host-local / **304** total; **56** owner groups.
+Entries: **273** host-local / **305** total; **57** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -349,6 +349,12 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 | <code>corpus.task-pack.position.read</code> | <code>host/corpus.task-pack.position.read</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 | <code>corpus.task-pack.proposal.author</code> | <code>host/corpus.task-pack.proposal.author</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 | <code>corpus.task-pack.review.author</code> | <code>host/corpus.task-pack.review.author</code> | <code>active</code> | <code>host-local</code> | true | true | — |
+
+### <code>daemon Dator named publication</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>dator.offer.publication</code> | <code>host/dator.offer.publication</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 
 ### <code>daemon Inquirium host runtime</code>
 

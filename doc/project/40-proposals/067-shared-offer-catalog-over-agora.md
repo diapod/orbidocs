@@ -456,6 +456,17 @@ including after local catalog admission.
 The local catalog compares the sequence and writes the replacement under one
 writer transaction. A delayed lower sequence cannot overwrite a newer entry.
 
+For a named deployment, the supervised Dator module uses
+[`dator-named-publication.local.v1`](../../schemas/dator-named-publication.local.v1.schema.json)
+to submit and inspect the same exact signed bytes. The host freezes the
+destinations from the exact Dator AD grant. Standing offers bind the operation
+to the signed record ID. Task-pack offers retain their approved operation ID.
+The host rechecks the current producer before the first handoff and every AD
+emission. Signed relay readback supplies admission. A host refusal or an
+unavailable named route leaves publication pending or refused without a direct
+POST. Existing module configurations that omit the delivery setting retain
+legacy direct delivery.
+
 On 2026-11-04 the operator promoted P035-001–003, including this publisher
 migration, to mandatory Node hard-MVP completion conditions and `alpha-node`
 blockers. The completed catalog baseline retains its historical scope; it does

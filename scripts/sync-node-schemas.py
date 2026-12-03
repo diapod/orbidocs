@@ -239,6 +239,7 @@ SCHEMA_WHITELIST = (
     "agora-publication-record-request.v1.schema.json",
     "agora-opinion-publication.local.v1.schema.json",
     "agora-composed-publication.local.v1.schema.json",
+    "dator-named-publication.local.v1.schema.json",
     "agora-opinion-publication-readback.local.v1.schema.json",
     "agora-opinion-publication-withdraw.local.v1.schema.json",
     "agora-publication-withdrawn.local.v1.schema.json",
