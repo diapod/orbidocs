@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-projection-challenge:v1",
+  "title": "agora-publication-projection-challenge.v1",
+  "description": "Bind a single-use proof to an exact submission, manifest, and destination.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "read/method",
+    "destination/id",
+    "submission/digest",
+    "manifest/digest",
+    "challenge/nonce",
+    "challenge/not-after"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-publication-projection-challenge.v1"
+    },
+    "read/method": {
+      "const": "POST"
+    },
+    "destination/id": {
+      "$ref": "agora-publication-submission.v1.schema.json#/properties/statement/properties/destination~1id"
+    },
+    "submission/digest": {
+      "$ref": "agora-publication-read-challenge.v1.schema.json#/properties/submission~1digest"
+    },
+    "manifest/digest": {
+      "$ref": "agora-publication-read-challenge.v1.schema.json#/properties/submission~1digest"
+    },
+    "challenge/nonce": {
+      "$ref": "agora-publication-read-challenge.v1.schema.json#/properties/challenge~1nonce"
+    },
+    "challenge/not-after": {
+      "$ref": "agora-publication-read-challenge.v1.schema.json#/properties/challenge~1not-after"
+    }
+  }
+}

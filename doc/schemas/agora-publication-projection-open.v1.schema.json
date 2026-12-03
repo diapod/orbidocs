@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-projection-open:v1",
+  "title": "agora-publication-projection-open.v1",
+  "description": "Request a named relay challenge for the manifest digest of one exact publication.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "submission",
+    "manifest/digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-publication-projection-open.v1"
+    },
+    "submission": {
+      "oneOf": [
+        {
+          "$ref": "agora-publication-submission.v1.schema.json"
+        },
+        {
+          "$ref": "agora-matrix-carrier.v2.schema.json#/properties/submission"
+        }
+      ]
+    },
+    "manifest/digest": {
+      "$ref": "agora-publication-read-challenge.v1.schema.json#/properties/submission~1digest"
+    }
+  }
+}
