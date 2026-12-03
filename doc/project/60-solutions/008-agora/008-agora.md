@@ -1199,11 +1199,14 @@ custody. State the claimed boundary of physical disposal for the backend used.
 The first Node adapter uses one explicitly configured filesystem directory
 per provider. The stopped provider operator selects exact accepted versions
 and the live SQLite owner retains the inventory. Authorized owner history
-can use a line copy when the primary ciphertext is missing. Vault GET
-continues to read the primary. The filesystem adapter demonstrates durable
-absence of entries and their staged names after a restart. Its sweeper
-requires the provider to run. Other backups and system snapshots retain
-separate custody and evidence.
+can use a line copy when the primary ciphertext is missing. Vault GET can
+use a retained copy when its primary payload fails validation. The
+transaction still requires current read authority, a visible marker and the
+exact primary acceptance. Verify the copy against the accepted digest,
+recording version, content anchor and response limit before disclosure. The
+filesystem adapter demonstrates durable absence of entries and their
+staged names after a restart. Its sweeper requires the provider to run.
+Other backups and system snapshots retain separate custody and evidence.
 
 The model is in `node:identity/lean/ProviderCopyRetention.lean`. Qualification
 requires a deployed backend and independently observed readback across restart,
