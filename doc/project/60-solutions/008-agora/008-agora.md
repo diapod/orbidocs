@@ -97,6 +97,14 @@ Live acceptance of the X25519-only wrap ends at the dated cutoff. An authorized
 operator may still recover and re-seal a stored entry locally while the necessary keys exist,
 including after that cutoff. See [P104 R6](../../40-proposals/104-post-quantum-cryptographic-migration.md#review-decisions-r1-r7).
 
+The current V1 recorded-message writer discards the content key and emits only
+`dev-key-commitment`. As of 2026-12-03, the repository and owner archive
+reviews have found no retained X25519-wrapped V1 entry or exact KDF/AAD
+contract for one. The schema's permitted value alone is not evidence that a
+recoverable V1 entry was produced. A V1 reader needs those historical bytes
+and their exact contract before it can claim compatibility. P104-006 requires
+an explicit non-recoverable outcome for the known commitment.
+
 The public lookup surface is:
 
 - `GET /v1/agora/vault-artifacts/{artifact_id}`.
