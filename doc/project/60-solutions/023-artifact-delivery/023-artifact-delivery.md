@@ -2759,6 +2759,26 @@ Operational-clock behavior, late receive after retirement, the signed
 retirement query, erasure, production signer mapping and fresh isolated
 qualification remain open.
 
+#### Installed pinned-room repair {#mailbox-v2-installed-room-repair}
+
+On 2026-12-03 UTC, a fresh run on Node `1f66584d6` rebuilt the ordinary
+Linux daemon before provisioning two profiles against stock Synapse 1.162.0.
+A left B's pinned receiving room. B invited A; a direct PUT under A's Matrix
+account still received HTTP 403 because A had not rejoined. The normal AD
+submission rejoined only that concrete room and delivered one 31-byte
+artifact. B accepted it once through INAC and retained the exact peer bytes.
+Direct 26-byte and four-fragment 12,288-byte controls passed in the same run.
+The sender retries the frozen JSON body with its original transaction ID; the
+exporter checked content hashes and server signatures of all six complete
+PDUs. The private collection at
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-room-repair-v1/manifest.sha256`
+passed 6/6 readback. Its SHA-256 is
+`651baf41720e09555a23a45fb1989ff4f0be9b0b4229489bca24c86614a422fd`.
+The collection excludes credentials and private profiles. The clock
+observer used synthetic chrony and the dependencies were unoptimized. This closes only the installed pinned-room repair diagnostic;
+operational time, late receive, erasure, production mapping and fresh M4
+qualification remain open.
+
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
 Node `fcb6ccb17` adds the [disposable diagnostic](
