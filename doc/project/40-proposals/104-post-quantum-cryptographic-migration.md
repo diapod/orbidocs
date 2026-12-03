@@ -3323,6 +3323,32 @@ Provider replica retention, the remaining private method matrix and
 production admission therefore remain open. This is diagnostic evidence,
 not full M2 qualification.
 
+### Ordinary owner loss and successor activation (2026-12-03) {#p104-m2-ordinary-owner-loss}
+
+A separate empty-profile run exercised the owner's `loss` ceremony with
+no incident-protection attachments. The harness independently selected
+version two and its exact digest from the provider's committed facts.
+B verified the readable history from head six through version two and
+replayed one reserved repair at version seven. B installed the repaired
+Vault before enrollment, and the activation attempt at that point was refused.
+After enrollment in generation three and provider restart, B activated
+only participant key index two, published writer catalog eight, stored
+a distinct recording through normal Messaging, and backed up catalog
+nine. B and the replacement device of the independent grantee each
+recovered the same 1,140 original bytes. After the provider restarted,
+the still unexpired A delegate received HTTP 403 for DELETE.
+
+The private 45-member collection is
+`fed-crypto/p104-m2-loss-owner-20261203/scoped-evidence/manifest.sha256`
+(SHA-256 `40a24690a998c8a4192ee1ce0ef83df5abff22ba1a9096fd722625e28903e1b3`).
+The collector verified the exact binaries, reported facts and equality
+of recovered content, and kept the plaintext and profiles outside the
+collection. The initial candidate stopped before profile creation because
+a copied harness import was missing. The completed run used retained
+Node `5a5468157` binaries from before SQLite mode readback was added.
+Qualification of protected theft, managed replicas, the joined private
+method matrix and production admission remains open.
+
 ### Mutable M2 binary target audit (2026-12-03) {#p104-m2-mutable-binary-target-audit}
 
 The earlier `p104-m2-current-full-20261203` diagnostic collection still
