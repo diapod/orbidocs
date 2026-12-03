@@ -443,6 +443,10 @@ the Agora authorship time. A task-pack offer uses the time of its approved
 intent. Both use the same inner and outer signing operations. Offers bearing
 `operator-task/profile` enter publication through the task-pack approval
 workflow only.
+That workflow records the exact approved request and its destination binding
+in one owner transaction. A withdrawal inherits the original destination even
+when the publication lost its acknowledgement. A failed binding leaves the
+new request unaccepted, and a completed binding survives exact replay.
 
 On 2026-11-04 the operator promoted P035-001–003, including this publisher
 migration, to mandatory Node hard-MVP completion conditions and `alpha-node`
