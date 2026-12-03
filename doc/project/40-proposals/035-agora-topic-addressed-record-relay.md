@@ -3341,8 +3341,15 @@ here rather than maintaining duplicate task status.
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
 | P035-001 | Freeze producer-to-AD publication binding | in-progress | Existing S023 `agora-default`; S010-002-AGORA for A1b | Inventory UI, Dator, Seed Directory and other direct publishers; classify local-only/test clients separately; pin caller/authority propagation, exact signed bytes, intent/delivery correlation, timeout semantics and ownership of every existing outbox. Contract fixtures cover policy refusal before effects and recovery after submission ambiguity. Qualify per-destination outcomes with the SQLite and Matrix consumers, including a shared room event with independent relay observations and the qualified single-hop egress path. A1a qualified the SQLite subset under P013-DFR-004-RELAY. `node:docs/evidence/agora-publication-delivery/2026-12-02-named-sqlite/README.md`. |
-| P035-002 | Migrate Node-owned publishers | todo | P035-001 | P026 compose/opinion/comment authoring, P067 Dator offer snapshots and accepted Seed facts use the same host delivery seam with explicit route configuration. UI reports pending versus confirmed publication. No duplicate sends or component-private transport retries; raw/unaccepted Seed requests are never published. Domain state survives delivery failure. |
-| P035-003 | Retain local and remote relay acceptance | todo | P035-002 | Exercise actual producer -> signer -> AD -> local/remote Agora -> query with unchanged record id/signature/about fields; outage, remote-accepted/lost-response, restart, duplicate retry, expired/revoked authority and denied topic fixtures pass. Private fallback is refused; Matrix federation and direct relay API compatibility remain intact. |
+| P035-002 | Migrate Node-owned publishers | in-progress | P035-001 | P026 compose/opinion/comment authoring, P067 Dator offer snapshots and accepted Seed facts use the same host delivery seam with explicit route configuration. UI reports pending versus confirmed publication. No duplicate sends or component-private transport retries. Raw and unaccepted Seed requests are kept out of publication. Domain state survives delivery failure. The A2 run qualified the installed producers. |
+| P035-003 | Retain local and remote relay acceptance | in-progress | P035-002 | Exercise actual producer -> signer -> AD -> local/remote Agora -> query with unchanged record id/signature/about fields. Outage, remote-accepted/lost-response, restart, duplicate retry, expired/revoked authority and denied topic fixtures pass. Private fallback is refused. Preserve Matrix federation and direct relay API compatibility. The A2 run qualified ten runtime cases. |
+
+The 2026-12-03 A2 evidence covers the named SQLite producers and ordinary
+Matrix publication on one stock Synapse homeserver with two relays.
+Named Matrix room delivery through the approved egress and
+inter-homeserver federation have separate acceptance criteria. Completion
+follows the dependencies in the tracker.
+`node:docs/evidence/agora-publication-delivery/2026-12-03-named-publishers/README.md`.
 
 ## Decorrelated Bucket Pull (2026-10-27)
 
