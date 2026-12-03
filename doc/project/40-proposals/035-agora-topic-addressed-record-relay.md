@@ -4125,9 +4125,13 @@ needed to order a public release. Use the existing `author/bytes-digest`,
 `manifest/digest`, `accepted/at` and `committed/at` meanings for those
 claims. SQLite preserves the accepted decision and its committed
 observation T1. Matrix preserves the authenticated PDU publication time
-and the relay's committed observation. The source policy still owns the
-relation between those clocks. Require both to precede or equal the
-projection's `attested/at`. The admitted relay and its delegated witness use the
+and the relay's committed observation. The Matrix writer checks its clock
+during final admission and persists that instant in the same transaction
+as the exact PDU observation and event decision. Replay keeps the original
+clock. A retained observation without a writer clock cannot produce a
+projection. The source policy still owns the relation between the two
+times. Require both to precede or equal the projection's `attested/at`.
+The admitted relay and its delegated witness use the
 projection signing time for key validity and domain
 `orbiplex.agora-detached-admission.v1` followed by a zero byte for the
 canonical signature. This signing window is independent of the original
