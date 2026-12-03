@@ -1017,7 +1017,10 @@ or offering a public release. The author's signed choice of proof use
 and the admitted audience both remain necessary.
 
 Use the v3 intent, release proof package and embargo release families with
-an exact closed pairing for the v6 source profile. The package carries
+an exact closed pairing for the v6 source profile. The private
+`whisper-case-adc-request.v3` carries the exact v3 public intent through
+the existing private case exchange. Its signed preimage binds its schema
+under the existing release-commit purpose. The package carries
 the public profile, the signed detached source manifest and projection,
 one signed `M_A`, and the approved `C_P` opening. The existing public
 commit statement binds the exact versioned intent and package identity.
@@ -1029,12 +1032,13 @@ the payload commitment, and the authority's commit statement. The public
 intent's authoring time follows the durable source commit and projection.
 The v1 and v2 release readers keep their existing signed semantics.
 
-Gate B uses a separate ordinary case for each order on SQLite and stock
-Synapse. With retraction first, recompute the basis and refuse an otherwise
-valid commit that falls below the threshold. Verify unchanged slots,
-public output and AD handoff state. With commit first, preserve the signed
-acceptance and finish the exact reserved release after retraction, even
-though the current basis is below threshold. Repeat the relevant readbacks
+Gate B uses a separate ordinary withheld case for each order on SQLite
+and stock Synapse. With retraction first, recompute the basis and refuse
+an otherwise valid commit that falls below the threshold. Verify unchanged
+slots, public output and AD handoff state for that release. With commit
+first, preserve the signed acceptance and finish the exact reserved
+release after retraction, even though the current basis is below threshold.
+Repeat the relevant readbacks
 after restart and verify the release on a cold recipient. A correction at
 the same N requires a new attestation when its membership commitment
 changes. A synthesized detached proof or a private proposal response is

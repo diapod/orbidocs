@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-detached-admission:v1",
+  "title": "agora-detached-admission.v1",
+  "description": "Witness projection of a committed v6 source. The projection attests the detached manifest without carrying the full-record admission evidence.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-maximum-canonical-bytes": 4096,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "receipt/profile",
+    "receipt/source",
+    "author/bytes-digest",
+    "manifest/digest",
+    "profile/digest",
+    "policy/digest",
+    "witness/node-id",
+    "accepted/at",
+    "committed/at",
+    "attested/at",
+    "witness/delegation-digest",
+    "witness/delegation",
+    "signature"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-detached-admission.v1"
+    },
+    "receipt/profile": {
+      "const": "detached-manifest"
+    },
+    "receipt/source": {
+      "enum": [
+        "sqlite-deferred-admission",
+        "matrix-homeserver-observation"
+      ]
+    },
+    "author/bytes-digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/author~1bytes-digest"
+    },
+    "manifest/digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/manifest~1digest"
+    },
+    "profile/digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/profile~1digest"
+    },
+    "policy/digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/policy~1digest"
+    },
+    "witness/node-id": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/witness~1node-id"
+    },
+    "accepted/at": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/accepted~1at"
+    },
+    "committed/at": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/committed~1at"
+    },
+    "attested/at": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/attested~1at"
+    },
+    "witness/delegation-digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/witness~1delegation-digest"
+    },
+    "witness/delegation": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/witness~1delegation"
+    },
+    "signature": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/signature"
+    }
+  }
+}

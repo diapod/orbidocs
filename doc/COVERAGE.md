@@ -93,6 +93,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`agora-admission-write-result.local.v2.schema.json`](schemas-gen/schemas/agora-admission-write-result.local.v2.md) | `6` | `0` | `no` | `yes` | `1` | `1` |
 | [`agora-authority-policy.v1.schema.json`](schemas-gen/schemas/agora-authority-policy.v1.md) | `11` | `4` | `yes` | `yes` | `1` | `1` |
 | [`agora-composed-publication.local.v1.schema.json`](schemas-gen/schemas/agora-composed-publication.local.v1.md) | `5` | `0` | `yes` | `yes` | `0` | `0` |
+| [`agora-detached-admission.v1.schema.json`](schemas-gen/schemas/agora-detached-admission.v1.md) | `14` | `0` | `no` | `yes` | `0` | `2` |
 | [`agora-historical-ingest-request.v1.schema.json`](schemas-gen/schemas/agora-historical-ingest-request.v1.md) | `2` | `0` | `no` | `yes` | `0` | `0` |
 | [`agora-historical-ingest-result.local.v1.schema.json`](schemas-gen/schemas/agora-historical-ingest-result.local.v1.md) | `9` | `0` | `no` | `yes` | `0` | `0` |
 | [`agora-matrix-carrier.v1.schema.json`](schemas-gen/schemas/agora-matrix-carrier.v1.md) | `5` | `0` | `no` | `yes` | `0` | `0` |
@@ -990,6 +991,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`whisper-case-acceptance.v1.schema.json`](schemas-gen/schemas/whisper-case-acceptance.v1.md) | `12` | `1` | `no` | `yes` | `0` | `1` |
 | [`whisper-case-adc-request.v1.schema.json`](schemas-gen/schemas/whisper-case-adc-request.v1.md) | `10` | `1` | `no` | `yes` | `2` | `6` |
 | [`whisper-case-adc-request.v2.schema.json`](schemas-gen/schemas/whisper-case-adc-request.v2.md) | `10` | `1` | `no` | `yes` | `1` | `1` |
+| [`whisper-case-adc-request.v3.schema.json`](schemas-gen/schemas/whisper-case-adc-request.v3.md) | `10` | `1` | `no` | `yes` | `1` | `1` |
 | [`whisper-case-authorities.local.v1.schema.json`](schemas-gen/schemas/whisper-case-authorities.local.v1.md) | `0` | `0` | `yes` | `yes` | `2` | `2` |
 | [`whisper-case-authority-policy.v1.schema.json`](schemas-gen/schemas/whisper-case-authority-policy.v1.md) | `15` | `1` | `yes` | `yes` | `1` | `1` |
 | [`whisper-case-closure.v1.schema.json`](schemas-gen/schemas/whisper-case-closure.v1.md) | `7` | `0` | `no` | `yes` | `0` | `1` |
@@ -1022,6 +1024,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`whisper-embargo-original.v2.schema.json`](schemas-gen/schemas/whisper-embargo-original.v2.md) | `18` | `0` | `yes` | `yes` | `0` | `0` |
 | [`whisper-embargo-release.v1.schema.json`](schemas-gen/schemas/whisper-embargo-release.v1.md) | `4` | `0` | `no` | `yes` | `0` | `0` |
 | [`whisper-embargo-release.v2.schema.json`](schemas-gen/schemas/whisper-embargo-release.v2.md) | `4` | `0` | `no` | `yes` | `0` | `0` |
+| [`whisper-embargo-release.v3.schema.json`](schemas-gen/schemas/whisper-embargo-release.v3.md) | `4` | `0` | `no` | `yes` | `0` | `0` |
 | [`whisper-grouping-preview-request.local.v1.schema.json`](schemas-gen/schemas/whisper-grouping-preview-request.local.v1.md) | `6` | `0` | `yes` | `yes` | `0` | `0` |
 | [`whisper-grouping-preview-result.local.v1.schema.json`](schemas-gen/schemas/whisper-grouping-preview-result.local.v1.md) | `10` | `0` | `yes` | `yes` | `0` | `0` |
 | [`whisper-held-custody-withdrawal.v1.schema.json`](schemas-gen/schemas/whisper-held-custody-withdrawal.v1.md) | `8` | `0` | `yes` | `yes` | `0` | `0` |
@@ -1046,8 +1049,10 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`whisper-release-execution.v1.schema.json`](schemas-gen/schemas/whisper-release-execution.v1.md) | `5` | `0` | `no` | `yes` | `0` | `1` |
 | [`whisper-release-intent.v1.schema.json`](schemas-gen/schemas/whisper-release-intent.v1.md) | `11` | `0` | `no` | `yes` | `0` | `1` |
 | [`whisper-release-intent.v2.schema.json`](schemas-gen/schemas/whisper-release-intent.v2.md) | `11` | `0` | `no` | `yes` | `0` | `1` |
+| [`whisper-release-intent.v3.schema.json`](schemas-gen/schemas/whisper-release-intent.v3.md) | `11` | `0` | `no` | `yes` | `0` | `0` |
 | [`whisper-release-proof-package.v1.schema.json`](schemas-gen/schemas/whisper-release-proof-package.v1.md) | `7` | `0` | `no` | `yes` | `0` | `0` |
 | [`whisper-release-proof-package.v2.schema.json`](schemas-gen/schemas/whisper-release-proof-package.v2.md) | `7` | `0` | `no` | `yes` | `0` | `0` |
+| [`whisper-release-proof-package.v3.schema.json`](schemas-gen/schemas/whisper-release-proof-package.v3.md) | `7` | `0` | `no` | `yes` | `0` | `0` |
 | [`whisper-reviewed-publication-check.local.v1.schema.json`](schemas-gen/schemas/whisper-reviewed-publication-check.local.v1.md) | `1` | `0` | `no` | `yes` | `0` | `0` |
 | [`whisper-reviewed-publication-result.local.v1.schema.json`](schemas-gen/schemas/whisper-reviewed-publication-result.local.v1.md) | `3` | `0` | `no` | `yes` | `0` | `0` |
 | [`whisper-signal-draft.local.v1.schema.json`](schemas-gen/schemas/whisper-signal-draft.local.v1.md) | `19` | `18` | `yes` | `yes` | `0` | `0` |
@@ -1148,6 +1153,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`agora-admission-write-result.local.v2.schema.json`](schemas-gen/schemas/agora-admission-write-result.local.v2.md) |  |  |
 | [`agora-authority-policy.v1.schema.json`](schemas-gen/schemas/agora-authority-policy.v1.md) | [`requirements-006-node-networking-mvp.md`](project/50-requirements/requirements-006-node-networking-mvp.md), [`requirements-008-org-subject-rollout.md`](project/50-requirements/requirements-008-org-subject-rollout.md), [`requirements-010-middleware-executor.md`](project/50-requirements/requirements-010-middleware-executor.md), [`requirements-011-dator-arca-contracts.md`](project/50-requirements/requirements-011-dator-arca-contracts.md), [`requirements-014-resource-opinions.md`](project/50-requirements/requirements-014-resource-opinions.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md), [`story-005-whisper-rumor-intake.md`](project/30-stories/story-005-whisper-rumor-intake.md), [`story-006-buyer-node-components.md`](project/30-stories/story-006-buyer-node-components.md), [`story-006-voluntary-swarm-exchange.md`](project/30-stories/story-006-voluntary-swarm-exchange.md), [`story-007-settlement-capable-node.md`](project/30-stories/story-007-settlement-capable-node.md), [`story-008-cool-site-comment.md`](project/30-stories/story-008-cool-site-comment.md) |
 | [`agora-composed-publication.local.v1.schema.json`](schemas-gen/schemas/agora-composed-publication.local.v1.md) | [`requirements-006-node-networking-mvp.md`](project/50-requirements/requirements-006-node-networking-mvp.md), [`requirements-010-middleware-executor.md`](project/50-requirements/requirements-010-middleware-executor.md), [`requirements-011-dator-arca-contracts.md`](project/50-requirements/requirements-011-dator-arca-contracts.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md), [`story-005-whisper-rumor-intake.md`](project/30-stories/story-005-whisper-rumor-intake.md), [`story-006-buyer-node-components.md`](project/30-stories/story-006-buyer-node-components.md), [`story-006-voluntary-swarm-exchange.md`](project/30-stories/story-006-voluntary-swarm-exchange.md), [`story-007-settlement-capable-node.md`](project/30-stories/story-007-settlement-capable-node.md) |
+| [`agora-detached-admission.v1.schema.json`](schemas-gen/schemas/agora-detached-admission.v1.md) |  |  |
 | [`agora-historical-ingest-request.v1.schema.json`](schemas-gen/schemas/agora-historical-ingest-request.v1.md) |  |  |
 | [`agora-historical-ingest-result.local.v1.schema.json`](schemas-gen/schemas/agora-historical-ingest-result.local.v1.md) |  |  |
 | [`agora-matrix-carrier.v1.schema.json`](schemas-gen/schemas/agora-matrix-carrier.v1.md) |  |  |
@@ -2045,6 +2051,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`whisper-case-acceptance.v1.schema.json`](schemas-gen/schemas/whisper-case-acceptance.v1.md) |  |  |
 | [`whisper-case-adc-request.v1.schema.json`](schemas-gen/schemas/whisper-case-adc-request.v1.md) |  |  |
 | [`whisper-case-adc-request.v2.schema.json`](schemas-gen/schemas/whisper-case-adc-request.v2.md) |  |  |
+| [`whisper-case-adc-request.v3.schema.json`](schemas-gen/schemas/whisper-case-adc-request.v3.md) |  |  |
 | [`whisper-case-authorities.local.v1.schema.json`](schemas-gen/schemas/whisper-case-authorities.local.v1.md) |  |  |
 | [`whisper-case-authority-policy.v1.schema.json`](schemas-gen/schemas/whisper-case-authority-policy.v1.md) |  |  |
 | [`whisper-case-closure.v1.schema.json`](schemas-gen/schemas/whisper-case-closure.v1.md) |  |  |
@@ -2077,6 +2084,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`whisper-embargo-original.v2.schema.json`](schemas-gen/schemas/whisper-embargo-original.v2.md) |  |  |
 | [`whisper-embargo-release.v1.schema.json`](schemas-gen/schemas/whisper-embargo-release.v1.md) |  |  |
 | [`whisper-embargo-release.v2.schema.json`](schemas-gen/schemas/whisper-embargo-release.v2.md) |  |  |
+| [`whisper-embargo-release.v3.schema.json`](schemas-gen/schemas/whisper-embargo-release.v3.md) |  |  |
 | [`whisper-grouping-preview-request.local.v1.schema.json`](schemas-gen/schemas/whisper-grouping-preview-request.local.v1.md) |  |  |
 | [`whisper-grouping-preview-result.local.v1.schema.json`](schemas-gen/schemas/whisper-grouping-preview-result.local.v1.md) |  |  |
 | [`whisper-held-custody-withdrawal.v1.schema.json`](schemas-gen/schemas/whisper-held-custody-withdrawal.v1.md) |  |  |
@@ -2101,8 +2109,10 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`whisper-release-execution.v1.schema.json`](schemas-gen/schemas/whisper-release-execution.v1.md) |  |  |
 | [`whisper-release-intent.v1.schema.json`](schemas-gen/schemas/whisper-release-intent.v1.md) |  |  |
 | [`whisper-release-intent.v2.schema.json`](schemas-gen/schemas/whisper-release-intent.v2.md) |  |  |
+| [`whisper-release-intent.v3.schema.json`](schemas-gen/schemas/whisper-release-intent.v3.md) |  |  |
 | [`whisper-release-proof-package.v1.schema.json`](schemas-gen/schemas/whisper-release-proof-package.v1.md) |  |  |
 | [`whisper-release-proof-package.v2.schema.json`](schemas-gen/schemas/whisper-release-proof-package.v2.md) |  |  |
+| [`whisper-release-proof-package.v3.schema.json`](schemas-gen/schemas/whisper-release-proof-package.v3.md) |  |  |
 | [`whisper-reviewed-publication-check.local.v1.schema.json`](schemas-gen/schemas/whisper-reviewed-publication-check.local.v1.md) |  |  |
 | [`whisper-reviewed-publication-result.local.v1.schema.json`](schemas-gen/schemas/whisper-reviewed-publication-result.local.v1.md) |  |  |
 | [`whisper-signal-draft.local.v1.schema.json`](schemas-gen/schemas/whisper-signal-draft.local.v1.md) |  |  |
@@ -2325,7 +2335,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`doc/project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md`](project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md) | [`middleware-channel-accepted.v2.schema.json`](schemas-gen/schemas/middleware-channel-accepted.v2.md), [`middleware-channel-frame.v2.schema.json`](schemas-gen/schemas/middleware-channel-frame.v2.md), [`middleware-channel-hello.v2.schema.json`](schemas-gen/schemas/middleware-channel-hello.v2.md), [`middleware-channel-host-capability-call.v2.schema.json`](schemas-gen/schemas/middleware-channel-host-capability-call.v2.md) |
 | [`doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md`](project/40-proposals/091-file-backed-configuration-and-explainable-composition.md) | [`capability-guidance.v1.schema.json`](schemas-gen/schemas/capability-guidance.v1.md) |
 
-- Canonical schemas: `1050`
-- Generated schema docs: `1051`
-- Positive examples: `889`
-- Negative examples: `888`
+- Canonical schemas: `1055`
+- Generated schema docs: `1056`
+- Positive examples: `892`
+- Negative examples: `891`

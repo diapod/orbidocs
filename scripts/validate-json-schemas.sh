@@ -53,6 +53,12 @@ schema_for_file() {
     */whisper-release-intent.v1.json) echo "$SCHEMAS_DIR/whisper-release-intent.v1.schema.json" ;;
     *.whisper-release-intent.v2.json|*/whisper-release-intent.v2.json)
       echo "$SCHEMAS_DIR/whisper-release-intent.v2.schema.json" ;;
+    *.whisper-release-intent.v3.json|*/whisper-release-intent.v3.json)
+      echo "$SCHEMAS_DIR/whisper-release-intent.v3.schema.json" ;;
+    *.whisper-case-adc-request.v3.json)
+      echo "$SCHEMAS_DIR/whisper-case-adc-request.v3.schema.json" ;;
+    *.agora-detached-admission.v1.json|*/agora-detached-admission.v1.json)
+      echo "$SCHEMAS_DIR/agora-detached-admission.v1.schema.json" ;;
     *.memarium-admission-custody-request.local.v1.json) echo "$SCHEMAS_DIR/memarium-admission-custody-request.local.v1.schema.json" ;;
     *.memarium-admission-custody-request.local.v2.json) echo "$SCHEMAS_DIR/memarium-admission-custody-request.local.v2.schema.json" ;;
     *.memarium-admission-custody-export.v2.json) echo "$SCHEMAS_DIR/memarium-admission-custody-export.v2.schema.json" ;;

@@ -4094,7 +4094,7 @@ transferred only to the authorized witness.
 The closed `agora-detached-admission.v1` statement binds the source class,
 exact adopted profile and projection policy digests, the signature-bearing
 author-bytes commitment, exact manifest digest, and the original clocks
-needed to order a public release. Use the existing `author/digest`,
+needed to order a public release. Use the existing `author/bytes-digest`,
 `manifest/digest`, `accepted/at` and `committed/at` meanings for those
 claims. SQLite preserves the accepted decision and its committed
 observation T1. Matrix preserves the authenticated PDU publication time
