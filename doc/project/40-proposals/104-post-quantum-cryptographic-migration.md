@@ -4135,7 +4135,15 @@ fixture script; the rerun with executable temporary storage passed. Neither
 the fixture nor this parser proves upstream UTC accuracy. At this checkpoint
 there is no admitted operational NTS source or chrony configuration for the
 isolated federation, and no independently qualified UTC budget. The S023
-operational-clock gate and P104-005 remain open.
+operational-clock gate and P104-005 remain open. On 2026-12-03 the operator
+confirmed that the isolated federation has neither an admitted NTS source nor
+an installed chrony configuration. `ptbtime1.ptb.de` is a candidate for review;
+the suggested 100 ms upstream UTC budget is an unverified planning assumption.
+Before qualification, the operator must admit the actual synchronized numeric
+source and independent UTC bound, then retain the installed configuration,
+`chronyc -N authdata`, `tracking`, `ntpdata` and observation readback from the
+same runtime. The synthetic source and its 5 ms budget remain test
+fixtures only.
 
 ### Installed late receive after epoch retirement (2026-12-03) {#p104-installed-mailbox-late-receive}
 
