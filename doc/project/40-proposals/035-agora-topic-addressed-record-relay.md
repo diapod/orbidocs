@@ -3153,10 +3153,15 @@ intent for the same exact public bytes needs its own binding within its window.
 Each producer authorizes its own facts and named routes. In Seed Directory,
 this input is a bounded read of the owner's committed local ingress facts.
 It preserves the exact accepted registration sequence and signed artifact.
-Projection or replay from Agora does not create local publication work.
-The publisher can advance its source cursor only after recording the
-disposition of the exact fact and its selected delivery units. Recovery
-consults the frozen submission and AD ledger before any further handoff.
+The draft uses the Seed transaction's commit time for `authored/at`. The
+publishing authority supplies its own identity and outer signature. Each
+page records the transaction cursor covered by its snapshot. A full page
+with more local facts covers only the returned prefix. A page that exhausts
+the local facts covers the snapshot head, including any trailing projection
+or replay transactions, which create no local publication work. The
+publisher persists that cursor only after recording the disposition of
+each returned fact and its selected delivery units. Recovery consults the
+frozen submission and AD ledger before any further handoff.
 
 For an ordinary P026 opinion, the local operator can submit
 [`agora-opinion-publication.local.v1`](../../schemas/agora-opinion-publication.local.v1.schema.json)
