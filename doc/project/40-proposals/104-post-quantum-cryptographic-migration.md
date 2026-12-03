@@ -3093,7 +3093,9 @@ P104-006 must report the known commitment as non-recoverable. If actual
 recoverable V1 bytes surface, their exact contract and a preserved fixture
 must precede any historical reader claim. A newly invented V1 fixture cannot
 qualify recovery of historical bytes. The absent V1 evidence does not block
-the separately versioned V2 recording qualification.
+the separately versioned V2 recording qualification. The historical X25519
+reader is conditional work, activated only if authentic bytes and their exact
+KDF/AAD contract surface; it is not an unconditional P104-006 closure gate.
 
 **New-write refusal (2026-12-03).** Messaging no longer constructs a V1
 `dev-key-commitment` entry. A current or pre-existing queued V1 job ends in

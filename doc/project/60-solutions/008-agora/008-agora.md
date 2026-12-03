@@ -87,10 +87,11 @@ ciphertext, or lacks at least one key envelope. The runtime currently accepts
 `xchacha20-poly1305` entries and validates the envelope at ingest and export
 boundaries. The historical MVP recorded-message writer emitted `key-wrap =
 "dev-key-commitment"`; that value is a non-recoverable development custody
-commitment to the discarded symmetric key, not recipient key wrapping. Durable
-recipient recovery requires `x25519-hkdf-sha256+xchacha20-poly1305`.
-P104-006 tracks the proposed `x25519-mlkem768-hkdf-sha256+xchacha20-poly1305@v1`
-wrap for new entries. Its selected KEM is X-Wing. The HKDF in the wrap
+commitment to the discarded symmetric key, not recipient key wrapping. The V1
+schema names `x25519-hkdf-sha256+xchacha20-poly1305` as a possible recoverable
+wrap, but no authentic entry or KDF/AAD contract for it has been found.
+P104-006 uses the separately versioned
+`x25519-mlkem768-hkdf-sha256+xchacha20-poly1305@v1` wrap for new entries. Its selected KEM is X-Wing. The HKDF in the wrap
 name derives the envelope key from the KEM output and the authenticated
 context. P104-003 and P104-008 own the [suite freeze criteria](../../40-proposals/104-post-quantum-cryptographic-migration.md#xwing-freeze).
 Live acceptance of the X25519-only wrap ends at the dated cutoff. An authorized
