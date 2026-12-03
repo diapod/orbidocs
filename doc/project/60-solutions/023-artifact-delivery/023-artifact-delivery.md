@@ -2796,10 +2796,18 @@ six-member private manifest at
 passed checksum readback (SHA-256
 `a4cd9e264c352e05f1faac6fafb5e9050ceac6402c1902fe682530321c1fc036`).
 The first harness did not retain the INAC record's exact status; its summary
-hardcoded `accepted` after allowing `accepted` or `already-present`. A strict
-retake is pending. The signed peer reply bytes were not retained independently.
-The observer used synthetic chrony; operational time, erasure, production
-signer mapping and a fresh isolated campaign remain open.
+hardcoded `accepted` after allowing `accepted` or `already-present`.
+A separate strict retake asserted the actual INAC status `accepted` and
+repeated one generation-two replacement, one Matrix event and exact 35-byte
+peer readback. It again reconciled a retryable result after local confirmation
+without a duplicate. The complete PDU passed content-hash and signature
+checks. Its six-member private manifest at
+`fed-crypto/p104-m4-rollover-admission-20261203/scoped-evidence/manifest.sha256`
+passed 6/6 checksum readback (SHA-256
+`6a5552610611b0fb66ee54d384ebc275ce612857ca74d4475a272d69ea07e64e`).
+The signed peer reply bytes were not retained independently. Both runs used
+synthetic chrony; operational NTS, erasure, production signer mapping and a
+fresh isolated campaign remain open.
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
