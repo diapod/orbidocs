@@ -421,9 +421,12 @@ evaluate current status must exhibit the revocation counterexample.
 The optional [detached projection](../035-agora-topic-addressed-record-relay.md#detached-projection-for-a-committed-v6-source)
 uses the existing exact `embargo-manifest` auxiliary use alongside the
 single-audience `embargo-audience-manifest` use. The author explicitly
-selects this proof use in the protected original's intent. The host freezes
-the signed detached manifest with the original and the audience manifests
-before it releases the source signature. The full-record signal keeps
+selects this proof use with the existing local `source/detached` field
+on the protected original's intent. For v6 it requires withheld
+custody and keeps a full-record P036 reservation. The host freezes the
+signed detached manifest with the original and the audience manifests
+before it releases the source signature. The operator readback withholds
+the private manifest. The full-record signal keeps
 `disclosure/original` and its case binding. The authenticated author path
 transfers the detached manifest separately to the named witness. A v6
 certificate without the granted exact auxiliary tuple cannot produce it.
