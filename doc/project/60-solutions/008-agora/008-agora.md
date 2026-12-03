@@ -1105,7 +1105,10 @@ preserve the first content anchor. The stored head is the highest
 accepted version for the admitted partition and artifact. Agora
 returns the original result for an exact live retry, even if a later
 version has committed. A different digest at the same version
-conflicts. A scoped GET retrieves the exact stored bytes. Each list
+conflicts. Before returning that original result, Agora compares the
+retained entry bytes with the retried attachment in the same writer
+transaction; a damaged blob cannot produce a positive replay receipt.
+A scoped GET retrieves the exact stored bytes. Each list
 page presents bounded version metadata in the order defined above.
 
 A delegated delete names the exact head and current visible revision.
