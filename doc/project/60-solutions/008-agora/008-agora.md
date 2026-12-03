@@ -1166,10 +1166,9 @@ trusted time and the durable line clock floor, including after
 restart and during idle periods. Finalization removes the encoded
 versions and releases their logical quota in the marker transaction.
 A terminal marker keeps one metadata reservation and continues to
-fence stale PUTs. The provider enables SQLite secure deletion for
-the managed database. This disposal covers the primary store;
-retaining or destroying copies on backups and replicas requires
-their own custody and deployment evidence.
+fence stale PUTs. Agora confirms the required SQLite settings,
+including secure deletion, before opening the primary store for use.
+Backups and replicas require their own custody and deployment evidence.
 
 Each version charges its encoded size and one 4096-byte record
 allowance. The first record allowance covers the deletion marker.

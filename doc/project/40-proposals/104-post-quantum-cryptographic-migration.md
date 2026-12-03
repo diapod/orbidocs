@@ -4243,6 +4243,17 @@ signed root. They do not prove a deployed production profile, post-restore
 admission across all paths, provider replica pruning or the complete M2
 fault matrix. P104-004 and P104-006 remain in progress.
 
+### Provider SQLite mode readback (2026-12-03) {#p104-provider-sqlite-mode-readback}
+
+Agora now reads back foreign key enforcement, DELETE journal mode, FULL
+synchronization and secure deletion before taking the private recovery database
+into use. Both initialization and runtime reopen use the same check. A regression
+test starts from a real reopened store and verifies refusal for each setting
+independently. The Agora library passed all 38 tests on Rust 1.88.
+This checkpoint covers the primary database connection. Managed backup and
+replica disposition still requires inventory, deadlines and disposal readback
+for those copies. See [S008](../60-solutions/008-agora/008-agora.md#private-vault-retention).
+
 ### Provider content-anchor regression (2026-12-03) {#p104-m2-content-anchor-regression}
 
 A focused Rust 1.88 provider-store test now accepts a second version that
