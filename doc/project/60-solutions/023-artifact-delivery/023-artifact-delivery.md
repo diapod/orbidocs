@@ -2790,6 +2790,12 @@ AD record owns the deadline, route, frozen INAC bytes and idempotency
 key. Room repair cannot reset any of them.
 
 A retired epoch cannot authenticate a newly observed Matrix envelope.
+Once the local custody store has durably retired the epoch and erased its
+wrapping record, the AD inbox acknowledges that Matrix event as a terminal
+local refusal. It does not call INAC or create a peer artifact. An unavailable
+clock, missing route, or unavailable custody storage remains pending for retry.
+The event refusal itself is not a signed `recipient-key-retired` response;
+the sender obtains that response through the authenticated peer query below.
 The recipient handles a
 [body-free query](../../../schemas/artifact-mailbox-retirement-query.v1.schema.json)
 over the existing authenticated WSS peer session with
