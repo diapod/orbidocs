@@ -4101,6 +4101,19 @@ requires current route and topic authorization and the frozen intent key.
 The Matrix event carries the existing intent binding, with the manifest
 transferred only to the authorized witness.
 
+Use two bounded POST exchanges on the approved route. The challenge request
+carries the existing signed SQLite or room submission and the manifest
+digest. It carries no manifest bytes. The relay binds its own identity,
+the exact submission digest, the manifest digest and a fresh single-use
+nonce with the existing short challenge lifetime and signed read horizon.
+The author's proof signs that challenge in a distinct projection-read
+domain. Only the second request carries the manifest, in its private body
+under that proof. The relay checks current authority and consumes the exact
+challenge before processing the manifest. Digest mismatch, read-purpose
+substitution and cross-relay replay refuse. SQLite keeps its own submission
+binding. Matrix resolves the locally committed event from the exact room
+submission and checks that event's own carrier and observed PDU.
+
 The closed `agora-detached-admission.v1` statement binds the source class,
 exact adopted profile and projection policy digests, the signature-bearing
 author-bytes commitment, exact manifest digest, and the original clocks
