@@ -4290,7 +4290,37 @@ release requires durable absence for the exact copy, backend and removal
 revision. The model assumes a current primary, serialized publication and
 verified backend readback. Lean 4.19.0 checked all five theorems with only
 standard axioms. The storage adapter, interruption tests and qualification of
-actual copies remain open.
+actual copies were pending at the model checkpoint.
+
+### Managed Agora copies through provider restart (2026-12-03) {#p104-managed-agora-copy-runtime}
+
+Agora now binds an optional filesystem copy store to its primary inventory.
+The stopped provider operator can retain an exact accepted line or Vault
+version. The ordinary owner history reader can use a retained line copy
+while the primary acceptance and authority remain current. A store test
+removed the primary blob, read the exact bytes before the deadline and
+withheld them at expiry. It verified that the protected owner base and head
+survived. A failed quota update left disposal pending after the file had
+gone. Restart verified absence and released its payload charge once.
+Another test confirmed that one failed object did not block a later one.
+
+The normal provider process stored three exact copies and retried without
+an additional charge. An unavailable backend at recording finalization
+left its copy present and charged. After the provider restarted with the
+same enrolled backend, the sweeper verified absence and released only
+that payload charge. The other recording copy and repaired line base
+remained present. The terminal marker refused the old copy request and
+ordinary GET returned no payload for the finalized recording.
+
+Rust 1.88 passed 42 library and 3 process and vector tests. The private
+six-member collection
+`fed-crypto/p104-m2-managed-copies-20261203/scoped-evidence/manifest.sha256`
+passed independent readback (SHA-256
+`2c5012ed9e5ff47674e477f3fa93a06b255572184583ca28ead20246286be857`).
+This establishes managed filesystem entry disposition on the tested host.
+Physical media and external backups have separate custody. Vault GET still
+uses the primary. The fully joined M2 campaign and production admission
+remain open.
 
 ### Provider content-anchor regression (2026-12-03) {#p104-m2-content-anchor-regression}
 

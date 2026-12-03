@@ -1196,6 +1196,15 @@ A missing or unexpected backend leaves removal pending. Prior recipient copies
 and filesystem or system backups outside the managed inventory have separate
 custody. State the claimed boundary of physical disposal for the backend used.
 
+The first Node adapter uses one explicitly configured filesystem directory
+per provider. The stopped provider operator selects exact accepted versions
+and the live SQLite owner retains the inventory. Authorized owner history
+can use a line copy when the primary ciphertext is missing. Vault GET
+continues to read the primary. The filesystem adapter demonstrates durable
+absence of entries and their staged names after a restart. Its sweeper
+requires the provider to run. Other backups and system snapshots retain
+separate custody and evidence.
+
 The model is in `node:identity/lean/ProviderCopyRetention.lean`. Qualification
 requires a deployed backend and independently observed readback across restart,
 including a protected base still readable, a finalized recording fenced, and
