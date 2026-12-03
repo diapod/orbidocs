@@ -2779,6 +2779,28 @@ observer used synthetic chrony and the dependencies were unoptimized. This close
 operational time, late receive, erasure, production mapping and fresh M4
 qualification remain open.
 
+#### Installed retirement replacement {#mailbox-v2-installed-retirement-replacement}
+
+On 2026-12-03 UTC, two ordinary daemons on stock Synapse 1.162.0 retained an
+exact generation-one attempt after a retryable Matrix failure with no event.
+They stopped until the predecessor's real receive window plus the S023 clock
+tolerance elapsed. After restart, the normal recovery route used the
+session-bound retirement query and retained one generation-two replacement
+for the same transfer. One Matrix event reached the installed reader, which
+found one INAC admission record; the peer cache returned the original 35
+bytes. A retryable recovery response after the event reconciled to
+`succeeded` on the next call without duplicate publication. The exported
+complete PDU passed homeserver content-hash and signature checks. The
+six-member private manifest at
+`fed-crypto/p104-m4-rollover-20261203/scoped-evidence/manifest.sha256`
+passed checksum readback (SHA-256
+`a4cd9e264c352e05f1faac6fafb5e9050ceac6402c1902fe682530321c1fc036`).
+The first harness did not retain the INAC record's exact status; its summary
+hardcoded `accepted` after allowing `accepted` or `already-present`. A strict
+retake is pending. The signed peer reply bytes were not retained independently.
+The observer used synthetic chrony; operational time, erasure, production
+signer mapping and a fresh isolated campaign remain open.
+
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
 Node `fcb6ccb17` adds the [disposable diagnostic](
