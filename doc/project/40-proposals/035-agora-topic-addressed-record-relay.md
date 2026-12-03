@@ -3346,10 +3346,15 @@ here rather than maintaining duplicate task status.
 
 The 2026-12-03 A2 evidence covers the named SQLite producers and ordinary
 Matrix publication on one stock Synapse homeserver with two relays.
-Named Matrix room delivery through the approved egress and
-inter-homeserver federation have separate acceptance criteria. Completion
-follows the dependencies in the tracker.
 `node:docs/evidence/agora-publication-delivery/2026-12-03-named-publishers/README.md`.
+
+The A1b named-room run qualified one shared AD handoff, independent
+waiting and committed relay readbacks, replay across restarts, and a
+refusal after room audience expansion under the adopted HTTPS egress.
+P035-001 still requires the separate S010-002-AGORA egress privacy
+witness and the remaining outbox inventory. Inter-homeserver federation
+has separate acceptance criteria.
+`node:docs/evidence/agora-publication-delivery/2026-12-03-named-room/README.md`.
 
 ## Decorrelated Bucket Pull (2026-10-27)
 
