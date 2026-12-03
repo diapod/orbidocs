@@ -401,6 +401,11 @@ repeated the original ciphertext under a still-valid passport after
 restart and observed a typed conflict with no change to the terminal
 marker or partition charge.
 
+The [current-runtime retake](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-current-retention)
+repeated all three retention outcomes through ordinary Messaging and the
+independent provider. It also obtained a typed HTTP 403 from the cut A after
+provider restart. This remains a scoped diagnostic, not full M2 admission.
+
 ### Exact recording preparation and disclosure {#exact-recording-disclosure}
 
 Before returning a preparation, the device seals an opaque decision
