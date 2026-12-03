@@ -2707,9 +2707,16 @@ passed content-hash and server-signature verification. The private six-member
 manifest `fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-route-refusals-v1/manifest.sha256`
 passed 6/6 readback (SHA-256
 `d87cf51b0996ce506725d9a03919ef8989f1debb73fc1c203e5bd23e8dfacdda`).
-This remains a synthetic-clock development diagnostic. Unknown sender routes,
-deadline disposition, operational time, erasure, production mapping and fresh
-isolated qualification remain open.
+This remains a synthetic-clock development diagnostic. Installed
+unknown-sender routes, deadline disposition, operational time, erasure,
+production mapping and fresh isolated qualification remain open.
+
+At the AD component boundary, an outer sender absent from the admitted roster
+now has a terminal `UnknownSender` result. The worker acknowledges that event;
+it keeps a missing route for an enrolled sender pending for a new authority or
+time decision. A unit probe used a syntactically valid unenrolled node ID and
+observed no INAC or peer-cache effect. Rust 1.88 passed 130/130 `ad-host` unit
+tests. This has not yet been repeated through an installed Matrix account.
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
