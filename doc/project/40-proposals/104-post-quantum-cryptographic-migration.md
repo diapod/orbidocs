@@ -4608,6 +4608,11 @@ to `succeeded` without a second event.
 One synthetic time query timed out while the daemons were stopped in the
 wait. The same fixture publisher resumed before the real receive window
 and clock tolerance elapsed. Its recovery fact is retained with the proof.
+The synthetic harness now logs and retries a refresh failure. The first
+publication still gates startup, and a failed refresh leaves the previous
+sample subject to the receiver's freshness cutoff. Three focused harness
+tests passed, including a failed child followed by a fresh publication.
+The six observer tests also passed.
 The private manifest at
 `fed-crypto/p104-m4-peer-reply-capture-20261203/real-reply-v1/scoped-evidence/manifest.sha256`
 passed 20/20 checksum readback (SHA-256
