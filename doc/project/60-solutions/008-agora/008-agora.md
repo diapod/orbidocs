@@ -1170,6 +1170,42 @@ fence stale PUTs. Agora confirms the required SQLite settings,
 including secure deletion, before opening the primary store for use.
 Backups and replicas require their own custody and deployment evidence.
 
+#### Managed copy disposition {#private-provider-managed-copy-disposition}
+
+The initial design covers non-serving copies of exact ciphertexts. A copy can
+supply historical bytes subject to primary retention and exact-digest checks.
+Only the current primary can establish a head or delegate authority. A
+whole-database snapshot with old authority requires an independent current
+fence before it could serve as a provider.
+
+The primary owns the inventory and the retention decision. Each managed
+location has an enrolled backend identity. Each copy identifies its backend,
+object scope, version, digest and byte count. Reserve and charge the copy
+before its first write. Verify the current primary retention decision and exact
+bytes before making the copy available. Record the applicable protection or
+deadline using the existing owner base, head, generation boundary and
+recovery-window rules. A terminal recording marker
+continues to block disclosure and delegated writes while deletion is pending.
+
+Commit the copy removal intent with the primary's disposition, binding it to
+that exact copy and removal revision. Serialize delayed copy publication with
+that transition. Reconcile removal idempotently after restart. Release the
+copy's charge after durable absence of published and staged bytes is observed
+at that exact enrolled backend and the copy writer is fenced.
+A missing or unexpected backend leaves removal pending. Prior recipient copies
+and filesystem or system backups outside the managed inventory have separate
+custody. State the claimed boundary of physical disposal for the backend used.
+
+The model is in `node:identity/lean/ProviderCopyRetention.lean`. Qualification
+requires a deployed backend and independently observed readback across restart,
+including a protected base still readable, a finalized recording fenced, and
+expired managed bytes absent at the enrolled location. Pause a copy after
+staging and overlap it with finalization. Verify that delayed publication
+cannot recreate the copy and that quota is released once after the restart
+and readback.
+
+#### Capacity and operation results
+
 Each version charges its encoded size and one 4096-byte record
 allowance. The first record allowance covers the deletion marker.
 The partition limit uses the line's admitted ordinary byte ceiling

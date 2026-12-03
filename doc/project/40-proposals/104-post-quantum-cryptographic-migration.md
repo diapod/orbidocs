@@ -4280,6 +4280,18 @@ This checkpoint covers the primary database connection. Managed backup and
 replica disposition still requires inventory, deadlines and disposal readback
 for those copies. See [S008](../60-solutions/008-agora/008-agora.md#private-vault-retention).
 
+### Managed Agora copy model (2026-12-03) {#p104-managed-agora-copy-model}
+
+[S008 defines the managed-copy design](../60-solutions/008-agora/008-agora.md#private-provider-managed-copy-disposition).
+The Lean model in `node:identity/lean/ProviderCopyRetention.lean` checks
+one exact copy from reservation through verified disposal. Pending removal
+withholds historical readback, including across replay and restart. Quota
+release requires durable absence for the exact copy, backend and removal
+revision. The model assumes a current primary, serialized publication and
+verified backend readback. Lean 4.19.0 checked all five theorems with only
+standard axioms. The storage adapter, interruption tests and qualification of
+actual copies remain open.
+
 ### Provider content-anchor regression (2026-12-03) {#p104-m2-content-anchor-regression}
 
 A focused Rust 1.88 provider-store test now accepts a second version that
