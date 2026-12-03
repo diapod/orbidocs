@@ -2192,6 +2192,9 @@ concurrent-transfer budget. The sender expiry hint must fall after the
 upper bound of the current time sample and within the local retention
 horizon. An exact replay cannot renew the reservation. Completion
 requires all indices, the exact declared length and the full digest.
+The buffer checks its persisted clock before treating a sender-supplied
+deadline as a terminal refusal. A clock regression remains pending for a
+fresh sample; an elapsed deadline or one beyond local retention is terminal.
 The buffer records transport observations. INAC owns idempotency for
 effects.
 
@@ -2735,6 +2738,26 @@ Synapse credentials or signing keys. The observer used synthetic chrony and
 an unoptimized daemon package build; operational time, erasure, production
 signer mapping, deadline disposition and
 fresh qualification remain open.
+
+#### Installed fragment deadline refusals {#mailbox-v2-installed-deadline-refusals}
+
+On 2026-12-03 UTC, a fresh two-daemon run against stock Synapse 1.162.0
+repeated exact direct 26-byte and four-fragment 12,288-byte readback. Eight
+altered events, including an elapsed fragment deadline and one beyond local
+retention, each received one terminal refusal with zero additional INAC
+admissions and zero peer-cache indexes. The read-only exporter verified
+content hashes and server signatures for all 13 complete PDUs. Rust 1.88
+passed 130/130 `ad-host` unit tests, including the control that a persisted
+clock regression takes precedence over a sender-supplied deadline and stays
+retryable. The private six-member collection is
+`fed-crypto/p104-mailbox-m4-two-daemon/evidence/current-source-deadline-refusals-v1/manifest.sha256`
+(SHA-256 `63d225e0e4673f645ed39fede8f0f970f68badfe60318c5c0611bf8343cbc3a2`,
+6/6 readback). The launcher copy omits its disposable fixture password; its
+exact source digest remains in the private scope record. This is a scoped
+synthetic-clock diagnostic with an unoptimized daemon package build.
+Operational-clock behavior, late receive after retirement, the signed
+retirement query, erasure, production signer mapping and fresh isolated
+qualification remain open.
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
