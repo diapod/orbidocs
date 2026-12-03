@@ -3106,6 +3106,15 @@ new-write refusal, not the historical recoverable V1 read: no authentic wrap
 or KDF/AAD contract has surfaced. Rust 1.88 passed 212 Messaging library
 tests and 241 Agora binary tests after the change.
 
+**V2 reply lineage checkpoint (2026-12-03, Node `f0ab314e2`).** An outbound
+reply that inherits recording from a locally known V2 parent now retains the
+signed V2 `vault/profile`, whether the parent is in the inbox or outbox. A V1
+parent is not promoted implicitly. Malformed or conflicting local parent
+projections refuse before a new queue write. All 217 Messaging library tests
+passed on Rust 1.88; the ledger checks passed. This closes only the reply
+profile selection defect. The strict Story-010 remote recording campaign and
+the remaining P104-006 gates stay open.
+
 ### Recording retention timing and capacity (2026-12-02) {#p104-recording-retention-timing}
 
 An isolated diagnostic and a fresh pass on Node runtime `f9a87d287`

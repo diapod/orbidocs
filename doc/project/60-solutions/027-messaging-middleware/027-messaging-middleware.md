@@ -395,6 +395,11 @@ roll back message delivery; recoverable new recording uses V2. Replies or
 forwards to a locally known recorded parent must
 carry `recording.required = true`; otherwise inbound admission refuses before
 Maildir write with `recording-lineage-required`.
+For an outbound reply whose recording is inherited from a locally known
+recorded parent, the composer retains the parent's signed V2 `vault/profile`
+when no profile is explicitly supplied. It does not silently promote a V1
+parent to V2. The parent may be in the local inbox or outbox; conflicting or
+damaged local parent projections refuse composition before queue persistence.
 
 The [versioned S008 Vault provider](../008-agora/008-agora.md#vault-entry-v2)
 checks exact retries, immutable content and tombstones transactionally.
