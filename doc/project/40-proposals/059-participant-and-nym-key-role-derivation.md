@@ -388,14 +388,39 @@ head before assigning a new operation id and preparing the write.
 If it has a previously confirmed head for this device and line,
 the head in the new reply must agree with it.
 Persist the exact signed CAS control and capsule together before
-transmitting either. A refusal without a confirming proof or a lost
-response leaves the same write pending. After restart the publisher
-can repeat its saved operation without projecting or re-sealing the
-live Vault. A different operation cannot replace a pending write.
+transmitting either. For a delegated publication, keep the last
+confirmed operation and the pending write under one authenticated
+local journal record. Durably mark a prepared write as potentially
+sent before its first exchange. Recheck the local authority before
+handing the request to the transport.
+
+A [complete before-effect refusal from the pinned provider](../60-solutions/008-agora/008-agora.md#recovery-private-transport)
+can settle the first exchange while that process still owns the
+journal. The local refusal is bound to the exact attempted write and
+preserves the previous signed receipt. A lost or truncated reply and
+a refusal of a later retry leave a possibly sent write pending. If a
+process stops during settlement, reopen the authenticated journal and
+use its durable result. Older journal entries without receipts are
+treated as possibly sent. After restart the publisher can repeat its
+saved operation without projecting or re-sealing the live Vault.
+A different operation cannot replace a pending write.
+
 The publisher verifies and persists the exact signed receipt before
-reporting a new confirmation. That receipt establishes the
-historical acceptance of these bytes. A live consumer needs current
-authority for its own operation.
+reporting a new confirmation. That receipt establishes the historical
+acceptance of these bytes. After a definitive refusal, `resume` reports
+the stored refusal without replaying the refused request or returning
+the previous receipt as a new confirmation. The local publication
+endpoint returns `503` with `status: refused` and
+`reason: p059-provider-publication-refused`. An unknown outcome uses
+`status: outcome-unknown` and `retry: resume`.
+
+A newly authorized publication can name the last confirmed operation
+as its predecessor. Reusing the confirmed catalog for a live recording
+requires an independently fresh provider observation of that exact
+head and generation and a matching current catalog. With an unresolved
+write, only a fresh observation that proves the exact pending effect
+can witness current authority. The model and runtime evidence are
+tracked under [P104-004](104-post-quantum-cryptographic-migration.md#p104-cas-before-effect-model).
 
 The publication journal lives in provider-device custody. Profile
 backup explicitly excludes that subtree, including future enrolled
