@@ -416,6 +416,26 @@ revocation after T0, stale or revoked authority at T1, proof expiry after
 correct intake, and a commit exactly at epoch end. A model using T0 to
 evaluate current status must exhibit the revocation counterexample.
 
+#### Auxiliary manifest for detached v6 proof
+
+The optional [detached projection](../035-agora-topic-addressed-record-relay.md#detached-projection-for-a-committed-v6-source)
+uses the existing exact `embargo-manifest` auxiliary use alongside the
+single-audience `embargo-audience-manifest` use. The author explicitly
+selects this proof use in the protected original's intent. The host freezes
+the signed detached manifest with the original and the audience manifests
+before it releases the source signature. The full-record signal keeps
+`disclosure/original` and its case binding. The authenticated author path
+transfers the detached manifest separately to the named witness. A v6
+certificate without the granted exact auxiliary tuple cannot produce it.
+
+For SQLite the witness checks the auxiliary manifest and source certificate
+against T0, and the retained commit against T1. For Matrix it uses the
+authenticated source publication time and the original observation law.
+Projection authorization has its own later clock and admitted policy.
+That clock supplies no new evidence about certificate validity, source
+status, or the original commit. A producer which lacks the exact original
+proof cannot sign a projection.
+
 ### Renewal, preview and first emission
 
 Renewal is lazy by default, when the participant next publishes in the context.

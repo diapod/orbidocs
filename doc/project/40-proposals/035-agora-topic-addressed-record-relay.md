@@ -4068,6 +4068,67 @@ An exact POST replay can recover an admitted result after the delivery
 cutoff and before the signed read horizon. This lookup creates no admission
 or coverage fact. A new attempt still requires an open delivery window.
 
+### Detached projection for a committed v6 source
+
+P035-019-DETACHED-V6 defines a separate, signed projection of verified
+full-record admission for a public single-audience proof. Its source is
+either a committed SQLite two-clock admission or a committed, authenticated
+Matrix homeserver observation. Each adapter has an independently adopted
+projection policy digest and a distinct witness-use grant. Production also
+requires the original admission policy, the retained exact source proof
+and explicit author consent for this proof use. The full-record receipt and
+the author's public signal retain their existing formats.
+
+The named relay verifies the retained commit and its private evidence. It
+verifies `whisper-embargo-manifest.v1` under the exact source certificate
+and adopted auxiliary tuple at the source's certificate-validity clock.
+It checks equality of the signed original commitment, nym, profile,
+certificate, context, epoch, continuity key, case authority and case
+horizon. The source must have been admitted as `publish`. The manifest is
+supplied privately through a distinct challenged read, bound to the exact
+committed submission or Matrix event and the manifest digest. The read
+requires current route and topic authorization and the frozen intent key.
+The Matrix event carries the existing intent binding, with the manifest
+transferred only to the authorized witness.
+
+The closed `agora-detached-admission.v1` statement binds the source class,
+exact adopted profile and projection policy digests, the signature-bearing
+author-bytes commitment, exact manifest digest, and the original clocks
+needed to order a public release. Use the existing `author/digest`,
+`manifest/digest`, `accepted/at` and `committed/at` meanings for those
+claims. SQLite preserves the accepted decision and its committed
+observation T1. Matrix preserves the authenticated PDU publication time
+and the relay's committed observation. The source policy still owns the
+relation between those clocks. Require both to precede or equal the
+projection's `attested/at`. The admitted relay and its delegated witness use the
+projection signing time for key validity and domain
+`orbiplex.agora-detached-admission.v1` followed by a zero byte for the
+canonical signature. This signing window is independent of the original
+admission witness's window and requires the same relay identity.
+The verifier trusts the adopted relay to have checked the omitted source
+proof. That trust supplies a detached audience proof for ADC. Independent
+case registration still uses the full private evidence above.
+
+The projection carries no record ID, private receipt or status digest,
+certificate bytes, source reference, submitter identity, intake basis, PDU,
+room or dependency index. The signature-bearing commitment has the same
+correlation boundary as the existing detached profile. Manifest fields and
+the published time remain visible. Projection signing creates no admission,
+inventory, nonce or transport effect. A fence release follows durable
+storage of the private source proof identity and exact signed result. Exact
+retry uses the saved result. A new proof cannot repair a missing commit,
+advance its time, extend its retained life or reuse a revoked grant. One
+projection per source, manifest and approved policy is charged to finite
+owner limits. Retain the verification material through any explicit live
+proof hold and compact it under the owner's retention policy.
+
+Qualification uses both source adapters, a fresh recipient with no network,
+independent trust, and refusals for pending or unavailable source evidence,
+wrong manifest, witness grant, role, time or policy, plus replay after
+restart and concurrent projection. Privacy scanning includes outputs,
+logs, traces, AD, and full Matrix carrier events. The qualified P035-019
+profiles keep their original evidence and closure.
+
 ### Admission Receipt Tracker
 
 | ID | Task | Status | Depends on | Completion gate |
@@ -4076,6 +4137,7 @@ or coverage fact. A new attempt still requires an open delivery window.
 | P035-019a | Ordinary-v1 SQLite receipt witness bridge | done | P035-019; P091; P013-LLR-002 | The closed receipt v2/source domain and independently admitted bridge now qualify on actual ordinary-v1 full-record SQLite anchors through LLR-002 and case registration. Original local receipt and exact retained decision facts stay bound, with distinct publication/commit/attestation clocks, one protected signer/journal/CAS and identical retry/reopen. Wrong policy/source/time/grant and detached/Matrix inputs refuse without fallback. Material outlives production through the affected case horizon. Current independent evidence: `node:docs/evidence/private-case-continuity/2026-11-15-independent-gate-b/README.md`; the original 2026-11-14 receipt subset remains historical. |
 | P035-019b | Matrix full-PDU observation witness | done | P035-019; P091; P013-LLR-002 | Actual ordinary-v1 stock Synapse full-record admission, source-bound receipt v2, portable LLR-002 and case registration qualify. The shared room-v10 verifier, original full-PDU/key/admission capture, atomic checkpoint/deferred material and protected issuance CAS are reused. Source and export buffers remain exact and separately verified; only unsigned metadata differs. Exact author bytes, restart/replay and separate Node/homeserver checks pass. Wrong digest/event/room/server/time/grant/certificate and timestamp-only material refuse without fallback. Independent LLR-012 adds the otherwise-valid missing-receipt refusal and same-anchor/new-ID positive control plus closure/cold negatives on both backends; receipt production itself remains the P035-owned claim. Single homeserver, no federation or detached ordinary claim. Current independent evidence: `node:docs/evidence/private-case-continuity/2026-11-15-independent-gate-b/README.md`; the original 2026-11-14 receipt subset remains historical. |
 | P035-019-DEFER | Durable SQLite intake and two-clock admission | todo | P035-019; [P015 two-clock profile](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#two-clock-sqlite-deferred-admission) | Qualify timely durable takeover, restart, exact replay, finalization after proof expiry, revocation between clocks, epoch end, and quota recovery. Use separately admitted versioned evidence. The qualified P035-019 scope stays done. |
+| P035-019-DETACHED-V6 | Detached projection of committed v6 admission | todo | P035-019; P035-019b; P035-019-DEFER; P015-005-ADC-V6 | [Detached projection](#detached-projection-for-a-committed-v6-source). Verify exact manifest and source commit, separate projection grants, exact replay and a cold recipient on both backends. Refuse missing authorization or retained source evidence. Check the public field allowlist and egress canaries. |
 
 ## Follow-Up
 
