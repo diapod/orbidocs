@@ -438,6 +438,12 @@ provider admission and queries remain unchanged. Withdrawal sequence/expiry and
 P090 offer bindings survive byte-for-byte; receipt of a snapshot by one relay
 does not prove all catalog projections have applied it. The integration gate
 must cover delayed/reordered snapshots and restart without resurrecting an offer.
+An ordinary snapshot uses the standing offer's retained publication time as
+the Agora authorship time. A task-pack offer uses the time of its approved
+intent. Both use the same inner and outer signing operations. Offers bearing
+`operator-task/profile` enter publication through the task-pack approval
+workflow only.
+
 On 2026-11-04 the operator promoted P035-001–003, including this publisher
 migration, to mandatory Node hard-MVP completion conditions and `alpha-node`
 blockers. The completed catalog baseline retains its historical scope; it does
