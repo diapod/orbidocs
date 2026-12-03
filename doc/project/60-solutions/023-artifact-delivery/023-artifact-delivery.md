@@ -2812,6 +2812,31 @@ The signed peer reply bytes were not retained independently. Both runs used
 synthetic chrony; operational NTS, erasure, production signer mapping and a
 fresh isolated campaign remain open.
 
+#### Independent verification of an installed retirement reply {#mailbox-v2-installed-peer-reply}
+
+On 2026-12-03 UTC, a fresh diagnostic on stock Synapse 1.162.0 retained a
+generation-one send that had produced no Matrix event. The installed
+daemons stopped for the predecessor's full receive grace and the S023
+clock tolerance. After restart A used the ordinary session-bound query.
+An A-only instrument retained the exact query and B's actual signed
+`recipient-key-retired` reply. B ran its ordinary uninstrumented binary.
+
+Independent OpenSSL 3.6.4 checked ML-DSA-87 and Ed448 against B's signer
+in the verified fixture roster. It bound the reply to the exact nonce,
+transfer and prior attempt and checked it against the confirmed generation-two
+successor. Changing the domain or either signature component was refused.
+An independent live read matched the retained exchange byte for byte.
+The normal recovery confirmed one replacement and produced one Matrix
+event. The receiver recorded `accepted` in INAC and returned the exact
+35 bytes. The complete Synapse PDU passed content-hash and signature checks.
+
+The synthetic observer stopped after a query timeout during the wait. The
+same fixture publisher resumed while both daemons were stopped. The elapsed
+receive window remained in effect. The [P104-005 checkpoint](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-installed-verified-peer-reply)
+records the scope and manifest. Operational NTS, physical and backed-up
+erasure, production signer mapping and fresh isolated qualification remain
+open.
+
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
 Node `fcb6ccb17` adds the [disposable diagnostic](
