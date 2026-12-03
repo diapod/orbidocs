@@ -3106,6 +3106,16 @@ new-write refusal, not the historical recoverable V1 read: no authentic wrap
 or KDF/AAD contract has surfaced. Rust 1.88 passed 212 Messaging library
 tests and 241 Agora binary tests after the change.
 
+**Inventory reconciliation (2026-12-03).** The Node crypto inventory now
+classifies `dev-key-commitment` as a retired writer with historical entry
+inspection only. Its X25519 alternative remains a schema-only option, not a
+verified historical decryptor. The use-census control checks that the former
+Messaging writer marker is absent and that the Messaging and Agora refusal
+markers remain present. The current-source census validated 64 family records,
+three active writer controls and one refused writer control. This static
+control complements the runtime refusal tests above; it does not prove a
+decryptor for a V1 X25519 wrap.
+
 **V2 reply lineage checkpoint (2026-12-03, Node `f0ab314e2`).** An outbound
 reply that inherits recording from a locally known V2 parent now retains the
 signed V2 `vault/profile`, whether the parent is in the inbox or outbox. A V1
