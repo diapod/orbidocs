@@ -2983,8 +2983,22 @@ The 11-member manifest at
 `fed-crypto/p104-028-integrated-candidate-20261203/linux-n1-evidence/manifest.sha256`
 passed readback (SHA-256
 `aed12d30c4509546ee8566118261735840b6acbbad328f17d692e2274e3441a5`).
-The comparable native provider timing and independent I/O matrix remain
-open.
+The exact Agora ELF also passed a paired startup control in a fresh
+Ubuntu ARM64 guest. Configuration without `listen_port` made Agora exit
+with code 101. Setting `listen_port: 0` allowed the same executable to
+serve `/readyz` on guest loopback and shut down normally. The four-member
+private manifest at
+`fed-crypto/p104-028-integrated-candidate-20261203/native-vm-provider-abi-config/scoped-evidence/manifest.sha256`
+passed readback (SHA-256
+`16579ece12d92bed6eb6fdb4fe0584bd55b27be1849ddf4772e3de0e7925fcad`).
+A separate Rust 1.88 native CLI for ordinary profile setup linked without
+the measurement feature and refused missing profile arguments before any
+effects. Its six-member private manifest at
+`fed-crypto/p104-028-integrated-candidate-20261203/native-admin-evidence/manifest.sha256`
+passed readback (SHA-256
+`7e802b981162d88067fd26ad41a0977031a209a5c187941130838a78fc016bf2`).
+Fresh private-listener admission and the comparable native timing and
+independent I/O matrix remain open.
 
 ### Hosted private succession and Agora readback (2026-12-02) {#p104-private-hosted-readback}
 
