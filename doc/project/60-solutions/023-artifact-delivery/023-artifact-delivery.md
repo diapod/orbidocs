@@ -1880,9 +1880,9 @@ serving all three and removed their rows from `event_json`. A later
 timeline event remained readable. The stock configuration still served and
 stored all three at the end of the observation. The stock instance's
 verified signed PDUs measured 44,384 bytes for the single event and 33,493
-bytes for each fragment. The probe used synthetic content on the current
-event type. P104-005 still owns exact v2 limits, decryption, reassembly and
-INAC admission on that carrier.
+bytes for each fragment. The probe used synthetic content on the legacy
+Matrix mailbox v1 event type. P104-005 still owns exact v2 limits,
+decryption, reassembly and INAC admission on that carrier.
 
 The mailbox design uses an independent sender retry horizon and the
 recipient's authenticated epoch schedule. Admission must check the
@@ -2833,9 +2833,11 @@ event. The receiver recorded `accepted` in INAC and returned the exact
 The synthetic observer stopped after a query timeout during the wait. The
 same fixture publisher resumed while both daemons were stopped. The elapsed
 receive window remained in effect. The [P104-005 checkpoint](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-installed-verified-peer-reply)
-records the scope and manifest. Operational NTS, physical and backed-up
-erasure, production signer mapping and fresh isolated qualification remain
-open.
+records the scope and both manifests. On 2026-12-04 an offline OpenSSL
+replay reproduced the verification report byte for byte, and a separate
+readback matched the retained signed PDU to the accepted event. Operational
+NTS, physical and backed-up erasure, production signer mapping and fresh
+isolated qualification remain open.
 
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
