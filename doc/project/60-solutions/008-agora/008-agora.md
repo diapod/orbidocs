@@ -1048,6 +1048,14 @@ Use starts at `valid/from` and ends before `valid/until`. The usual
 per-request signing and provider authorization still apply. The wait counts
 toward the reader's local cost.
 
+Hosted recording submission uses that preflight before signing the first
+PUT or the exact GET used in reconciliation. After any wait, the daemon
+rechecks the current caller and profile. Before a first PUT it also
+re-evaluates the private writer catalog and recipient binding. An expired
+passport or a lost authorization withholds the operation. Reconciliation
+can only read the prepared version and requires matching bytes to settle
+its possible effect.
+
 ### Versioned private Vault entries {#vault-entry-v2}
 
 [`agora-vault-entry.v2`](../../../schemas/agora-vault-entry.v2.schema.json)
