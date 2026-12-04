@@ -1616,7 +1616,9 @@ dowodów Node.
 Kwalifikacja z 2026-12-03 obejmuje dwa niezależne relaye SQLite i
 zwykłą ścieżkę opinii. Przebieg pozytywny wyłącza ekspozycję ocen.
 Świadkowie obejmują cztery odmowy podpisu, odczyt lokalnej historii
-po restarcie i zero celowanych zapytań czytelnika. Dowód zachowano w
+po restarcie. Podczas odczytu historii licznik skonfigurowanych tras
+wykazał zero żądań publikacji i odczytów wyniku dopuszczonych przez filtr.
+Ówczesny licznik pomijał odrzucone żądania GET. Dowód zachowano w
 `node:docs/evidence/whisper-publication-revisions/2026-12-03-opinion-revision/README.md`.
 
 Zakwalifikowany checkpoint (2026-10-12): `node:docs/evidence/open-references/README.md`

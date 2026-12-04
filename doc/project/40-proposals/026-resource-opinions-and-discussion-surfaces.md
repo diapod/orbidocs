@@ -1549,7 +1549,9 @@ the already implemented substrate. Statuses are `todo`, `in-progress`, `partial`
 The 2026-12-03 qualification uses two SQLite relay authorities and the
 ordinary opinion entry point. The positive profile disables assessment
 exposure. It covers the four signing refusals, bounded reader history
-after restart and zero targeted reader requests. Evidence is retained at
+after restart. During reader queries, the meter counted zero publication
+or allowlisted readback requests on the configured routes. The historical
+meter omitted rejected GETs. Evidence is retained at
 `node:docs/evidence/whisper-publication-revisions/2026-12-03-opinion-revision/README.md`.
 
 Qualified checkpoint (2026-10-12): `node:docs/evidence/open-references/README.md`
