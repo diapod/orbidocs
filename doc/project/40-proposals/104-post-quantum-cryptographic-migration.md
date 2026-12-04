@@ -3891,8 +3891,23 @@ acceptance manifests passed six-member readback each.
 - `fed-crypto/p104-028-nym-projection-retake-gnuxz7cl/scoped-refusal/manifest.sha256`
   has SHA-256 `0c89ff25668bbe1e6af123fb6209d3ed574d6c05bef7c43a317b378cdaf9fdf0`.
 
-This component checkpoint leaves the native N100/J1 provider retake
-and the warm budget open. The next comparison needs the same build and
+An installed N100/J1 trial then stored one ordinary recording. The same
+private grantee installed a V2 index through `stage-recording-grant`,
+repeated the command with byte-identical sealed custody, and read the
+original 1,143 bytes through `read-granted-recording`. The recording
+writer probe observed a settled job and one provider recording row. This
+run did not reproduce the previous `outcome-unknown`.
+
+The timing inspector refused the new sealed record. The pinned inspector
+accepts V1. It authenticated the same stopped fixture with its exact
+V1 grant and verified N100/J1. The fixture then restored the exact V2
+record. No timing samples came from this trial. The four-member private
+manifest
+`fed-crypto/p104-028-writer-window-probe-Q0Amthp0/ordinary-v2-evidence/manifest.sha256`
+passed readback (SHA-256
+`50eb7d97c2e640305e29aa9c34174008bc9eee885ea74b33c43afe36d68ba2c2`).
+
+The native N100/J1 provider timing retake and the warm budget remain open. The next comparison needs the same build and
 admitted profile with both the earlier index and the exact-publication
 projection. Include the signed passport start in local elapsed time.
 
