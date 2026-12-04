@@ -3877,6 +3877,20 @@ manifest
 passed readback (SHA-256
 `9a15240adc839e6ce14d8b9ba6b5fe4fb23329505f194f13e1e2a2d09bfb56b3`).
 
+The first installed N100/J1 attempt reached the ordinary recording and
+V1 stage. The candidate refused the fixture's ambiguous middleware roots
+before V2 stage. A stopped-profile probe with one resource root reached
+the expected provider-authority refusal after the provider stopped. The
+fresh retake then stopped earlier. Its ordinary Messaging job retained an
+`outcome-unknown` preparation after two attempts. Both providers shut
+down cleanly. The two trials produced zero timing samples. Their private
+acceptance manifests passed six-member readback each.
+
+- `fed-crypto/p104-028-nym-projection-component-JFfH13O8/scoped-refusal/manifest.sha256`
+  has SHA-256 `e2bab7a120d59ae373a08a213e00011341e30da4d4a6c1c76347fad1bad70627`.
+- `fed-crypto/p104-028-nym-projection-retake-gnuxz7cl/scoped-refusal/manifest.sha256`
+  has SHA-256 `0c89ff25668bbe1e6af123fb6209d3ed574d6c05bef7c43a317b378cdaf9fdf0`.
+
 This component checkpoint leaves the native N100/J1 provider retake
 and the warm budget open. The next comparison needs the same build and
 admitted profile with both the earlier index and the exact-publication
