@@ -1872,6 +1872,21 @@ The local two-binary diagnostic verified owner isolation, idempotent
 removal, export filtering and an unchanged receipt after exact replay.
 Physical disposition of the raw profile remains open.
 
+### Archive evidence and runtime paths {#archive-runtime-paths}
+
+The cut inventory can retain an owner artifact solely as historical
+evidence. The P059 historical vault-recovery recipient is one such
+artifact. Include it in the package census and validate its recorded
+disposition. It contributes no path to the restored runtime
+configuration. Current P059 authority requires the appropriate
+re-enrollment ceremony after activation.
+
+An older cut may list that artifact in its captured runtime paths.
+Apply the compatibility rule to the exact identity owner, resource
+and operator-derived relative path, with the corresponding cut
+disposition. A duplicate binding or a mismatched path refuses. Keep
+the ordinary captured-path checks for all remaining runtime inputs.
+
 ### Restored conversation archive
 
 An activated restore links the participant's live contact conversation to
