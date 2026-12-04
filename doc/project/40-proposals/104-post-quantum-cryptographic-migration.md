@@ -3505,8 +3505,17 @@ were unchanged. The separate seven-member collection
 `fed-crypto/p104-restored-writer-delegation-renewal-UJR8rU6L/manifest.sha256`
 passed readback (SHA-256
 `e447fd61b81d986b9a0f28b35436398af0593041325374f763c89de3bb9a6668`).
-The installed owner-binding ceremony, exact-limit run and M2 qualification
-remain open.
+The clean Node `13bb5f2e6` Linux build passed. In two exact-limit attempts
+Docker presented different inodes for the retained B runtime and control
+directories than the S027 activation recorded. Two independent containers
+confirmed the new values. The actual daemon refused ordinary startup and
+left the saved activation, identity and original cut intact. The refusal
+collection `fed-crypto/p104-restored-writer-anchor-refusal-JRJB2rIq/manifest.sha256`
+passed readback (SHA-256
+`7dbac9188edd81aee9386ceddf94eaf12074c3f267f44387829fef4486e3312b`). The installed
+owner-binding ceremony, exact-limit run and M2 qualification remain open.
+The next run needs a fresh recovery executor activation on the destination
+used for the measurement and a stable mount across daemon restarts.
 
 #### Fresh S027 restore, roster publication and exact Messaging retry {#p104-s027-fresh-recording-renewal}
 
