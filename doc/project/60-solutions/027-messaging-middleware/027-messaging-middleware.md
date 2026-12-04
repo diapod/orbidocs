@@ -1678,6 +1678,17 @@ future policy decision for the model-storage owner. Such a policy needs exact
 digests, checked availability and a recovery procedure. The registry and
 other mutable owner state retain their own custody requirements.
 
+An operator can continue an already activated image with an explicitly
+configured, verified empty model store. The stopped action takes the exact
+selection digest and checks the approved configuration against the verified
+cut. The ModelStore owner compares the captured marker and registry, checks
+the empty root layout, and creates a fresh owner pair for the selected path.
+One durable local intent binds the restart and retry sequence. Ordinary
+registry admission and profile backup remain closed until the owner has
+committed the new pair and its receipt. A populated or migrated archive
+requires a separate model-owner disposition. The old model store remains
+in the cut, and startup uses the already approved runtime and configuration.
+
 | Task | Status | Completion gate |
 |---|---|---|
 | S027-010-01 | done | The older-cut reproducer and normal restart control freeze the recovery contract. The owner inventory names storage, fences and effect boundaries. Programmatic checks cover registered storage owners, missing, foreign and duplicate activation bindings, and direct owner refusals. The native backup and activation diagnostic passed again at Node `4c0d1fb90`. |
