@@ -1909,6 +1909,35 @@ expiry boundary can observe different outcomes for adjacent events. The
 final point-read result comes from a distinct read after the purge check.
 [Synapse retention documentation](https://element-hq.github.io/synapse/latest/message_retention_policies)
 
+#### Two-hour stock Matrix carrier readback {#mailbox-v2-stock-carrier-readback}
+
+On 2026-12-04 a fresh stock Synapse 1.162.0 fixture with PostgreSQL 16.13
+reposted one direct mailbox v2 event and four fragments from the retained
+isolated two-daemon run. The new homeserver assigned and signed its own
+Matrix events in one non-federating v10 room with stock retention disabled.
+A separate Matrix account read the same five IDs and exact bodies through
+point GET and room history at all three checkpoints. Synapse alone restarted
+on the same PostgreSQL instance and volume. The post-restart readback
+completed 3,606.425 monotonic seconds after the last PUT acknowledgement.
+
+The first final point read completed at 7,200.019 seconds and the final
+history read at 7,200.047 seconds relative to that acknowledgement. The
+complete canonical PDUs ranged from 10,185 to 16,629 bytes. The initial
+and final exports passed content-hash and homeserver-signature checks,
+and their signed projections and homeserver verification keys matched.
+The fixture shut down and removed its own Compose resources.
+
+The six-member private collection in the acceptance archive passed 6/6
+checksum readback at
+`fed-crypto/p104-m4-carrier-minimum-run-d0fe5d6a25ba/scoped-evidence/manifest.sha256`
+(SHA-256 `88f13587599f8082fac465149b6024d826c879481a0882af64c3050090a28988`).
+It preserves the checksummed observations, both signed exports and source
+pins. This observed carrier lower bound covers the minimum pilot `E + W`
+in the sampled room. The operator-supported minimum for a named deployed
+route and coverage of the default `E + W` of 172,800 seconds remain open.
+Operational NTS, epoch-key erasure and fresh isolated AD qualification
+remain open under P104-005.
+
 #### Mailbox v2 time profile {#mailbox-v2-time-profile}
 
 The accepted first S023 design profile uses the following integer seconds and
