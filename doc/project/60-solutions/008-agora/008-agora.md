@@ -1034,6 +1034,15 @@ active entry in the local private Vault. The daemon rechecks the
 local lease and custody before publishing an owner-only file. The
 historical R6 path retains its separate unlock and local authority.
 
+The current owner, grantee and historical operator readers use the
+same preflight before their first LIST or GET. When the verified
+passport's signed start is ahead of local UTC by at most one second,
+the reader may wait once on the same passport. It then samples
+local UTC and the applicable authorization again. Use starts at
+`valid/from` and ends before `valid/until`. The usual per-request
+signing and provider authorization still apply. The wait counts
+toward the reader's local cost.
+
 ### Versioned private Vault entries {#vault-entry-v2}
 
 [`agora-vault-entry.v2`](../../../schemas/agora-vault-entry.v2.schema.json)
