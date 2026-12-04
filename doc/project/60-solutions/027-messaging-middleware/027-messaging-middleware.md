@@ -1689,6 +1689,11 @@ committed the new pair and its receipt. A populated or migrated archive
 requires a separate model-owner disposition. The old model store remains
 in the cut, and startup uses the already approved runtime and configuration.
 
+The [installed B diagnostic](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-s027-installed-empty-model-owner)
+observed an exact repeat and ordinary startup and graceful shutdown on the
+same isolated restored image. The P059 device was prepared while stopped.
+Its provider grant requires separate readmission.
+
 | Task | Status | Completion gate |
 |---|---|---|
 | S027-010-01 | done | The older-cut reproducer and normal restart control freeze the recovery contract. The owner inventory names storage, fences and effect boundaries. Programmatic checks cover registered storage owners, missing, foreign and duplicate activation bindings, and direct owner refusals. The native backup and activation diagnostic passed again at Node `4c0d1fb90`. |
