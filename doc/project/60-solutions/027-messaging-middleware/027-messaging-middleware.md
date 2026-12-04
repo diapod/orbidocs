@@ -1692,7 +1692,11 @@ in the cut, and startup uses the already approved runtime and configuration.
 The [installed B diagnostic](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-s027-installed-empty-model-owner)
 observed an exact repeat and ordinary startup and graceful shutdown on the
 same isolated restored image. The P059 device was prepared while stopped.
-Its provider grant requires separate readmission.
+Its provider grant requires separate readmission. The
+[same-B P059 loss diagnostic](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-s027-same-b-p059-readmission)
+exercised that ceremony and historical recording recovery on the exact
+runtime. Ordinary Messaging work under the successor is a separate
+qualification step.
 
 | Task | Status | Completion gate |
 |---|---|---|
