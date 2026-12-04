@@ -3978,6 +3978,15 @@ do not isolate the cause. The private 22-member manifest
 passed readback (SHA-256
 `d243d42ffff371a691a7e5b553218ddcd53dcfbac9bbfdb01a9e4922ef2177f0`).
 
+A separate N10/J100 attempt stopped while installing the owner reference.
+The ordinary command returned `p059-provider-device-recording-authority`
+before the writer started. The provider's after-readback found zero
+recording rows and the provider and guest stopped cleanly. This trial
+produced no timing samples. Its eight-member private evidence manifest
+`fed-crypto/p104-028-native-n10-j100-k31va439/scoped-refusal/manifest.sha256`
+passed readback (SHA-256
+`9c8e1f7433836889969a8d36cfdc5455c6fece7ad871923fb509a641accc57b9`).
+
 The complete native matrix and fresh joined qualification remain open.
 
 ### Private Vault concurrent write and delete (2026-12-04) {#p104-native-vault-write-serialization}
