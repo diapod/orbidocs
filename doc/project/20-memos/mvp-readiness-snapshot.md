@@ -46,8 +46,13 @@ percentages below do not measure the subsequent changes.
   LLR-009/010/011, PEX-002, S023-002 and global readiness remain separate.
 - The primary integration passed the repeated software gates documented in
   `node:docs/audits/WHISPER-INTEGRATION-2026-11-04.md`. This does not renew runtime
-  acceptance or imply release approval. P035-001–003 remain mandatory unfinished
-  hard-MVP conditions under the separate 2026-11-04 scope amendment.
+  acceptance or imply release approval. At that checkpoint, P035-001–003
+  remained mandatory unfinished hard-MVP conditions under the separate scope
+  amendment.
+- The 2026-12-03 A1a, A1b/S010 and A2 evidence now satisfies the bounded
+  P035-001–003 producer-delivery scope. Matrix used one stock Synapse
+  homeserver per campaign. The release profile owns the current alpha-node
+  verdict. `node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`.
 
 ## Earlier dated checkpoints
 

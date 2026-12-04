@@ -127,7 +127,7 @@ that anonymity is implemented.
 | S010-001 | Freeze privacy profile and metadata threat model | todo | S023 routing/admission contract | Record observable data per actor, request/result shapes, hop authority, budgets, downgrade/refusal rules and metadata-retention limits; evaluate AD ledger/recipient expansion and whether INAC is suitable per hop. Unsupported guarantees remain explicit. |
 | S010-002 | Compose privacy provider with AD route selection | todo | S010-001 | Reuse declared middleware/host adapter contracts, sealer and AD lifecycle; unavailable required privacy refuses before enqueue/transmission, allowed downgrade is visible, and retry/fallback cannot weaken a hard requirement. No consumer-owned relay topology or private delivery queue. |
 | S010-003 | Retain privacy and failure-boundary acceptance | todo | S010-002 | Prove missing-provider refusal, policy changes during retry, relay failure, bounded loops, duplicate/replay handling, return-path scope and diagnostic redaction. Any implemented multi-hop profile has retained per-actor metadata evidence against S010-001; direct TLS/INAC success is not anonymity evidence. Reconcile Node ledger with only the proven profile. |
-| S010-002-AGORA | Realize a single-hop HTTPS route for named Agora publication | todo | S010-001 (profile-specific limits below); S023 exact named routing | Prove the scoped Matrix publication and live relay readback path defined below. Show refusal before transmission with missing or changed authority, and retain observations at the origin, the egress, the homeserver and both relays. This row can close independently of the broader S010-002 and S010-003 profiles. |
+| S010-002-AGORA | Realize a single-hop HTTPS route for named Agora publication | done | S010-001 (profile-specific limits below); S023 exact named routing | Prove the scoped Matrix publication and live relay readback path defined below. Show refusal before transmission with missing or changed authority, and retain observations at the origin, the egress, the homeserver and both relays. This row can close independently of the broader S010-002 and S010-003 profiles. `node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`. |
 
 ## Out of Scope
 
@@ -223,6 +223,14 @@ historical readbacks. Verify that an unrelated upstream cannot be reached
 using the admitted route. Report the observed metadata and actor topology
 without publishing addresses, credentials or per-intent route correlations.
 The PEX-001 evidence does not establish these properties for Agora.
+
+The 2026-12-03 A1b run measured three separately observed HTTPS upstreams
+with 18 matched requests across the homeserver and the two relays.
+A blocked egress yielded zero direct requests and historical readback
+still verified. The unrelated upstream refused with HTTP 403. The fixture
+used one homeserver on a single host. Onion routing, collusion and timing
+correlation retain separate acceptance criteria. `node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`.
+
 
 ### Ordered-case runtime qualification, 2026-11-07
 

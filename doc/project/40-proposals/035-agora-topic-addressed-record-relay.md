@@ -3340,9 +3340,9 @@ here rather than maintaining duplicate task status.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
-| P035-001 | Freeze producer-to-AD publication binding | in-progress | Existing S023 `agora-default`; S010-002-AGORA for A1b | Inventory UI, Dator, Seed Directory and other direct publishers; classify local-only/test clients separately; pin caller/authority propagation, exact signed bytes, intent/delivery correlation, timeout semantics and ownership of every existing outbox. Contract fixtures cover policy refusal before effects and recovery after submission ambiguity. Qualify per-destination outcomes with the SQLite and Matrix consumers, including a shared room event with independent relay observations and the qualified single-hop egress path. A1a qualified the SQLite subset under P013-DFR-004-RELAY. `node:docs/evidence/agora-publication-delivery/2026-12-02-named-sqlite/README.md`. |
-| P035-002 | Migrate Node-owned publishers | in-progress | P035-001 | P026 compose/opinion/comment authoring, P067 Dator offer snapshots and accepted Seed facts use the same host delivery seam with explicit route configuration. UI reports pending versus confirmed publication. No duplicate sends or component-private transport retries. Raw and unaccepted Seed requests are kept out of publication. Domain state survives delivery failure. The A2 run qualified the installed producers. |
-| P035-003 | Retain local and remote relay acceptance | in-progress | P035-002 | Exercise actual producer -> signer -> AD -> local/remote Agora -> query with unchanged record id/signature/about fields. Outage, remote-accepted/lost-response, restart, duplicate retry, expired/revoked authority and denied topic fixtures pass. Private fallback is refused. Preserve Matrix federation and direct relay API compatibility. The A2 run qualified ten runtime cases. |
+| P035-001 | Freeze producer-to-AD publication binding | done | Existing S023 `agora-default`; S010-002-AGORA for A1b | Inventory UI, Dator, Seed Directory and other direct publishers; classify local-only/test clients separately; pin caller/authority propagation, exact signed bytes, intent/delivery correlation, timeout semantics and ownership of every existing outbox. Contract fixtures cover policy refusal before effects and recovery after submission ambiguity. Qualify per-destination outcomes with the SQLite and Matrix consumers, including a shared room event with independent relay observations and the qualified single-hop egress path. A1a qualified the SQLite subset under P013-DFR-004-RELAY. `node:docs/evidence/agora-publication-delivery/2026-12-02-named-sqlite/README.md`. The A1b single-hop egress witness satisfies S010-002-AGORA. The producer/outbox inventory below records the scoped owners. `node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`. |
+| P035-002 | Migrate Node-owned publishers | done | P035-001 | P026 compose/opinion/comment authoring, P067 Dator offer snapshots and accepted Seed facts use the same host delivery seam with explicit route configuration. UI reports pending versus confirmed publication. No duplicate sends or component-private transport retries. Raw and unaccepted Seed requests are kept out of publication. Domain state survives delivery failure. The A2 run qualified the installed producers. P035-001 now satisfies the delivery-binding dependency. |
+| P035-003 | Retain local and remote relay acceptance | done | P035-002 | Exercise actual producer -> signer -> AD -> local/remote Agora -> query with unchanged record id/signature/about fields. Outage, remote-accepted/lost-response, restart, duplicate retry, expired/revoked authority and denied topic fixtures pass. Private fallback is refused. Preserve Matrix federation and direct relay API compatibility. The A2 run qualified ten runtime cases. The named publishers and compatibility case use the topology described below. |
 
 The 2026-12-03 A2 evidence covers the named SQLite producers and ordinary
 Matrix publication on one stock Synapse homeserver with two relays.
@@ -3351,9 +3351,10 @@ Matrix publication on one stock Synapse homeserver with two relays.
 The A1b named-room run qualified one shared AD handoff, independent
 waiting and committed relay readbacks, replay across restarts, and a
 refusal after room audience expansion under the adopted HTTPS egress.
-P035-001 still requires the separate S010-002-AGORA egress privacy
-witness. Inter-homeserver federation has separate acceptance criteria.
-`node:docs/evidence/agora-publication-delivery/2026-12-03-named-room/README.md`.
+The qualified S010-002-AGORA witness measures the one-hop path to the
+homeserver and both relays, with zero direct requests after egress loss.
+Inter-homeserver federation has separate acceptance criteria.
+`node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`.
 
 #### Publication producers and outbox ownership
 
