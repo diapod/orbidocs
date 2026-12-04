@@ -482,8 +482,13 @@ The mnemonic must recover the expected participant. The reference
 names the provider key of the enrolled pin and the exact private
 partition. It must permit `message-envelope.v1`. The current device
 obtains a fresh scoped passport with PUT, LIST, and GET rights and
-performs a one-entry LIST before retaining the reference. The probe
-checks current provider authority before any local catalog update.
+performs a one-entry LIST before retaining the reference. If that verified
+passport's signed `valid/from` is ahead of local UTC by at most one second,
+the stopped operator command may wait once on the same passport. It samples
+local UTC again, and the device checks current scope, delegation and the
+signed half-open interval when signing LIST. A larger gap, missing authority
+or expiry refuses installation. The probe checks current provider authority
+before any local catalog update.
 A device holding a read-only grant uses the grantee pointer instead.
 
 The sealed recording catalog holds the validated JSON document as
@@ -1034,13 +1039,13 @@ active entry in the local private Vault. The daemon rechecks the
 local lease and custody before publishing an owner-only file. The
 historical R6 path retains its separate unlock and local authority.
 
-The current owner, grantee and historical operator readers use the
-same preflight before their first LIST or GET. When the verified
-passport's signed start is ahead of local UTC by at most one second,
-the reader may wait once on the same passport. It then samples
-local UTC and the applicable authorization again. Use starts at
-`valid/from` and ends before `valid/until`. The usual per-request
-signing and provider authorization still apply. The wait counts
+The current owner, grantee and historical operator readers, along with
+the stopped owner-reference installer, use the same local preflight before
+their first LIST or GET. When the verified passport's signed start is ahead
+of local UTC by at most one second, the caller may wait once on the same
+passport. It then samples local UTC and the applicable authorization again.
+Use starts at `valid/from` and ends before `valid/until`. The usual
+per-request signing and provider authorization still apply. The wait counts
 toward the reader's local cost.
 
 ### Versioned private Vault entries {#vault-entry-v2}
