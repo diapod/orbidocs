@@ -4788,6 +4788,62 @@ with SHA-256 `881028dde865130f27086f5db757fdeeeed47f0f0f8c72c216c1d030d71af79a`.
 scratch disk was released. The file and directory durability requirements,
 latency budget and open operational NTS gate still apply.
 
+### ORB durable publication control (2026-12-10) {#p104-orb-publication-control}
+
+An isolated Rust 1.88.0 probe performed 32 file publications of 1,143
+synthetic bytes on the migrated external APFS volume. Each publication
+used a file sync before installing the name without overwrite, followed
+by a parent-directory sync. All 32 byte checks passed. Median publication
+time was 2.447 ms and the maximum was 7.742 ms. The two sync stages had
+medians of 1.027 ms and 1.036 ms respectively. The private control at
+`fed-crypto/p104-028-orb-sync-control-XgTW9Jgm/manifest.sha256` has SHA-256
+`30e83d0e0c4d826274336d72c260f6c01d5e9dbf84750f17e5c093728a3fb6df`.
+
+The control exercised local publication with no grant, provider operation
+or key resolution. It gives a storage reference for this host and volume.
+The ordinary receiver matrix still requires comparable FileVault-backed
+profiles and the signature, time, network and output checks of P104-028.
+
+### N100/J100 after volume migration (2026-12-10) {#p104-n100-j100-orb-retake}
+
+A fresh FileVault-backed N100/J100 profile stored one recording with the
+ordinary Messaging writer and returned an exact ordinary readback. An
+independent inspector authenticated the 100 Nym entries and 100 journal
+records. The timed reader stopped during startup because it lacked the
+pinned middleware descriptors. It produced zero timing samples. The
+provider and guest shut down cleanly. The verified refusal and writer
+readback summary are retained under
+`fed-crypto/p104-028-n100-j100-paired-20261210-v7teivns/writer-completed-reader-start-refused/manifest.sha256`
+with SHA-256 `06995804a6ec0ac89b1d1807731982d7cdc8fbfeab62636d875ecb39c1ee5248`.
+
+The next ordinary writer durably staged one entry and ended with four
+`outcome-unknown` attempts and its possible-effect flag set. Independent
+readback checked the staged entry digest. The provider reported zero
+recordings at both observations. Channel shutdown reported zero timeouts
+and late replies. This run produced no reader samples and leaves the
+first submission unclassified. The private readback at
+`fed-crypto/p104-028-n100-j100-paired-20261210-r3dzx89i/writer-unsettled-readback/manifest.sha256`
+has SHA-256 `a7aa9b6d698006286fb06f072732e8f565248468882923d7b453d64b297e30a1`.
+The verified profile and guest shutdown preceded deletion of that trial's
+FileVault scratch.
+
+The archived writer probe stopped before admission. Its resource check
+found six changed schemas in the current checkout, and the archived
+binary contained a development resource root on the former volume. The
+provider held no admissions. The refused run is recorded at
+`fed-crypto/p104-028-n100-j100-attribution-20261210-y5fcdcf0/before-admission-readback/manifest.sha256`
+with SHA-256 `176f6a396d2d196a98cd1b2e16339a043c44003534248f08730d25a19bcdd92b`.
+
+The fresh diagnostic build uses Node `77322f9b4`: Rust 1.88.0 for the
+native writer, daemon and reader, and Rust 1.94.1 for the Linux arm64
+provider. Both use the locked `release` profile with incremental builds
+disabled. The earlier ordinary matrix used a different optimisation
+profile. The Linux executable's ELF dependency comparison matched the
+loader, shared libraries and symbol versions of the previously booted
+provider. The build references and comparison are in
+`fed-crypto/p104-028-provider-build-20261210.mfJeZcS7/pins.sha256`
+with SHA-256 `2a8eed05babaa7d06a4db018f900422a378bd2c95206349403018f75b772fd70`.
+
 ### N10/J10 first submission diagnostic (2026-12-04) {#p104-n10-j10-first-submission}
 
 A fresh N10/J10 profile used the pinned same-source writer probe. Its
@@ -7134,6 +7190,11 @@ generation and interval for both lanes. The joined gate remains open.
 **Owner Vault retention (2026-11-30, Node `c399eb1f9`).** S008 accepts owner-signed marker catalog, restore, extension and early finalization. The pinned provider signs exact-request readback. Ordinary Agora refuses a delegate's retention act and an owner act for an obsolete revision. It restores the exact bytes, fences the old DELETE, removes finalized versions and reuses the released quota. A v4-to-v5 migration preserves the original deletion deadline for retry. The restarted SQLite store refuses restore at the exclusive deadline, expires the marker in the periodic sweep transition and preserves its terminal fence when the clock regresses. The provider schedules bounded expiry batches; disposal covers the primary managed database. Rust 1.88 passed 511 tests, with one independent Genesis writer ignored, and the focused migration retry passed. Lean 4.19 checked the retention and authority models and 24 recovery-line traces. Orbidocs verified 2,474 schema mirror pairs. Replica and backup disposition, grantee custody and private index installation (see P104-006), recording custody and recovery, routine renewal, a separate provider host, signed revocation and archive-source merge, operational Vault installation from the confirmed repair (historical recording catalog covered below in P104-006), live successor activation and family qualification remain open. Node publication remains with this row. P059 uses a typed AGPL service port beside the existing Apache `HostSigner` on one engine. Separate caller labels, domains and unlock capabilities guard local recovery, live receipt and binding management. Revoking the participant signing key disables live operations. An explicit operator recovery unlock can still open retained files. P104-025 supplies the second backend for reviewing a generic, purpose-bound decapsulation primitive on `HostSigner`. Such an extraction needs a separate owner grant, package file list and audit. The signer selects the authorized handle by subject, purpose, suite and generation. Exercise purpose refusal before any primitive is called. P104-007/026 run the cross-family checks with concrete session handles. Exercise recovery-only, current and revoked handles. Check identical input through operator-local and live paths, explicit local unlock, fresh activation and refusal of recovery output at live sinks. Qualify the common signer interface with X-Wing, including correct-key parity and locked, revoked, wrong-purpose and wrong-suite refusals. P104-025 integrates and exercises the P-384 backend through that interface. Preserve legacy X25519 DH callers. Identity verifies the two §7.7 record profiles against the expected subject; the consuming family selects the binding at write time. Exercise conflict, revocation before binding, cache and durable state loss, restart and the corresponding Lean/Rust traces. Resolve node publication (OQ2). Exercise direct delivery of each P059 binding only to the intended subject scope and verify its absence from discovery and advertisement projections. P037 and identity owners
 
 ### P104-028 criteria and diagnostic history {#p104-028-tracker-history}
+
+**2026-12-10 [volume migration retakes](#p104-n100-j100-orb-retake).**
+The ordinary writer returned exact bytes in one rebuilt fixture. The
+diagnostic attempts had no timed samples. The last comparable ordinary
+matrix remains at eight passing cells out of eleven measured.
 
 **2026-12-04 [paired N1/J100 publication timing](#p104-n1-j100-output-timing).** A 25.993 ms diagnostic warm read included 18.080 ms in two output syncs. All ordinary paired reads met the limits and the earlier matrix breaches remain unattributed.
 
