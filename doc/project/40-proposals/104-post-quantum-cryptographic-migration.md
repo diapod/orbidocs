@@ -4875,6 +4875,35 @@ with SHA-256 `3659a004cbaabb35fa272b21ab7e8ba6091b0cc27687ab17d4a8c9c74516f492`.
 This release diagnostic exceeded the warm limit. The earlier comparable
 matrix and the joined qualification decision are unchanged.
 
+A paired retake on the same release profile ran two ordinary timing
+processes around two instrumented ones. The provider stored one
+recording, and the ordinary read plus all sixteen timing reads
+matched the original bytes. All four cold reads met 125 ms. Five of six
+ordinary warm reads and all six instrumented warm reads exceeded 25 ms.
+
+The guest clock led the host by 363.81–364.72 ms across the authenticated
+clock brackets. In a 376.363 ms warm sample, the wait for the signed
+`valid/from` took 340.160 ms. An ordinary warm read took 404.285 ms
+without stage attribution. The other five instrumented warm reads
+waited 0.079–0.190 ms for the passport and used 7.440–10.489 ms for
+output sync. Four of those reads would fit 25 ms after subtracting their
+observed sync time. The 49.357 ms read still took 41.058 ms after that
+subtraction, including 17.743 ms in local session setup and 11.988 ms
+in local fetch work. The budget includes both output syncs.
+
+The independent paired I/O process timed out in LLDB before returning
+any output. The orphaned reader was sampled in `open` and stopped.
+Agora and the guest shut down cleanly. The paired scope and transcripts
+are indexed by
+`fed-crypto/p104-028-77322f9-n100-j100-2nyt_hr7/paired-diagnostic-readback/manifest.sha256`
+with SHA-256 `67612ed480ab6619a8c3aab1d4221e83985c6d9749e85acbf0b24c305858153d`.
+An independent launch control also timed out under LLDB with
+`/dev/null` on stdin. The same local test executable returned exact
+bytes when run directly. The control is recorded at
+`fed-crypto/p104-028-current-stage-build-20261210.K04aIuQt/fifo-probe/control.sha256`
+with SHA-256 `a6eb96615e4a0f02b6e43c1482484d6214218fd285ca7c980141e2665907d42c`. The host and guest clock observations cover this
+run. The separate operational NTS requirement remains open.
+
 ### N10/J10 first submission diagnostic (2026-12-04) {#p104-n10-j10-first-submission}
 
 A fresh N10/J10 profile used the pinned same-source writer probe. Its
@@ -7225,8 +7254,10 @@ generation and interval for both lanes. The joined gate remains open.
 **2026-12-10 [volume migration retakes](#p104-n100-j100-orb-retake).**
 The current release run stored exactly one recording and verified nine
 byte-identical reads. Four I/O samples met the output-only sync budget
-on independent readback. Two warm samples exceeded 25 ms. The earlier
-comparable ordinary matrix remains at eight passing cells out of eleven.
+on independent readback. A paired retake reproduced warm overruns and
+captured passport-start, file sync and other local costs. Its own I/O
+process timed out before producing samples. The earlier comparable
+ordinary matrix remains at eight passing cells out of eleven.
 
 **2026-12-04 [paired N1/J100 publication timing](#p104-n1-j100-output-timing).** A 25.993 ms diagnostic warm read included 18.080 ms in two output syncs. All ordinary paired reads met the limits and the earlier matrix breaches remain unattributed.
 
