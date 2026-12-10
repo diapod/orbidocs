@@ -19,13 +19,13 @@ Generated coverage snapshot for the current `doc/` structure.
 | Step | Markdown Files | With `Based on:` |
 |---|---:|---:|
 | `10-challenges` (Challenges) | `10` | `2` |
-| `20-memos` (Memos) | `46` | `11` |
+| `20-memos` (Memos) | `49` | `11` |
 | `30-stories` (Stories) | `19` | `1` |
 | `40-proposals` (Proposals) | `132` | `109` |
 | `50-requirements` (Requirements) | `17` | `15` |
 | `60-solutions` (Solutions) | `68` | `48` |
 
-- Total project markdown files: `302`
+- Total project markdown files: `305`
 - Proposals referencing source material: `109` / `132`
 - Requirements referencing source material: `15` / `17`
 

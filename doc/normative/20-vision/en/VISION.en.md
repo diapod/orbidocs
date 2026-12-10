@@ -46,6 +46,15 @@ It removes or lowers the
 boundaries of cooperation: cognitive, communicative, infrastructural, economic, and
 reputational.
 
+Sometimes all it takes is finding one person to take the first step with.
+Two communities in the same federation can hold different beliefs and set
+different rules, yet translate a guide together or organize a volunteer shift.
+We want people to be able to ask for help beyond their usual circle and to
+offer it there. Either side can decline, agree to help with just this one
+task, and end the collaboration on the agreed terms. Each keeps its own
+affiliations. We also answer for the consequences to people who were never
+at the table.
+
 The swarm operates in at least two complementary baseline relational modes:
 **[care](../../30-core-values/en/CORE-VALUES.en.md#care-and-justice-as-two-relational-modes)**
 (co-regulation, de-escalation, mediation, restoration of agency - at the

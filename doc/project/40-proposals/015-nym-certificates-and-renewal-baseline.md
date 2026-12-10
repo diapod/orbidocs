@@ -324,6 +324,12 @@ time, lazy renewal and bounded issuer erasure. It supersedes public-continuation
 as the default only for that Whisper profile; the generic baseline and historical
 evidence retain their scope. Its two runtime gates remain pending.
 
+For the planned [P013-EXT-001](013-whisper-social-signal-exchange.md#p013-ext-001)
+adoption of [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047),
+the contextual author signs the reviewed extension entries in the signal body.
+The definition publisher needs no identifying link to that author. Test that
+substituting a value or its definition digest invalidates the signed signal.
+
 ## Succession After Expiry and the Narrow Successor (2026-10-27)
 
 ### Current State

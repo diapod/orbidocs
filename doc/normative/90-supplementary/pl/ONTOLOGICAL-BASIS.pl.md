@@ -1597,6 +1597,29 @@ medium, ekonomię i nawyk – nie awaria pojedynczej warstwy, lecz zastygnięc
 stosu. Świadomie utrzymywana stratyfikacja pozwala działać w drugą stronę: upłynnia
 to, co *reverse adaptation* zdążyła usztywnić.
 
+#### Jestem tylko rekordem w bazie kadr
+
+Pracownik przychodzi do kadr, bo od kilku tygodni przejmuje dyżury nieobecnej
+osoby i potrzebuje pomocy. Kadrowa otwiera jego kartę. W ostatniej ocenie rocznej
+zapisano, że dobrze radzi sobie z obciążeniem. Formularz pozwala skorygować ocenę.
+Pracownik chce porozmawiać o tym, kto weźmie najbliższy dyżur. Wychodzi bez
+odpowiedzi. Później mówi koledze: "Zezłościłem się. Nie zauważyli nic poza moimi
+przeglądami rocznymi, gdy przyszedłem do nich z kłopotem".
+
+Gniew jest tu **telemetrią w pierwszej osobie**. Pracownik czuje, że w tym
+spotkaniu rozminęło się coś dla niego ważnego. Jego słowa pozwalają zrozumieć, co umknęło.
+Przyszedł po pomoc w sprawie następnego dyżuru, a cała rozmowa dotyczyła tego,
+jak oceniono jego pracę w zeszłym roku.
+
+Tu widać **granicę warstwy jako granicę sensu**. Z karty można zasadnie
+wyczytać, jaką ocenę wystawiono. Pytanie "kto może mnie zastąpić w piątek?" ma
+sens w rozmowie o wspólnej pracy, choć w formularzu nie ma dla niego pola. Do
+**kradzieży ontologii** dochodzi wtedy, gdy organizacja uznaje, że zapis w karcie
+wyczerpuje to, co może wiedzieć o sytuacji pracownika. Jej praktycznym skutkiem
+jest *reverse adaptation*. Z czasem nawet osoba, do której można przyjść
+i opowiedzieć o kłopocie własnymi słowami, potrafi już tylko zaproponować
+korektę oceny.
+
 <span id="inferencja-do-architektury"></span>
 
 #### Przykładowe zastosowanie w architekturze

@@ -1682,6 +1682,28 @@ spread across medium, economy, and habit — not the failure of a single layer, 
 stiffening of the whole stack. Deliberately maintained stratification works the
 other way: it re-fluidizes what reverse adaptation has stiffened.
 
+#### I'm Just a Record in the HR Database
+
+An employee goes to HR after weeks of covering an absent colleague's shifts. He
+needs help. The HR officer opens his file. His last annual review says he handles
+his workload well. The form lets her revise that assessment. He wants to talk
+about who can cover the next shift. He leaves without an answer. Later he tells
+a colleague, "I was angry. I went to them with a problem, and all they saw were
+my annual reviews."
+
+His anger is **first-person telemetry**. He can feel that something important to
+him was missed in the meeting. His words tell us what it was. He came for help
+with the next shift, and the whole conversation was about how his work was rated
+last year.
+
+Here a **layer boundary is a boundary of meaning**. The file tells us what rating
+he received. "Who can cover for me on Friday?" makes sense to the people sharing
+the work, even though the form has no field for it. The **theft of ontology**
+occurs when the organization treats the file as all it can know about the
+employee's situation. The practical consequence is *reverse adaptation*. In time,
+even the person he can sit down with and tell about the problem in his own words
+can only offer to revise his rating.
+
 <span id="inference-to-architecture"></span>
 
 #### An Illustrative Application in Architecture

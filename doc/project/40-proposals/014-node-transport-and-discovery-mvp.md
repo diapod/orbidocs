@@ -886,6 +886,20 @@ That means:
 - and post-networking participant binding may widen that gate later without
   collapsing transport and application layers.
 
+For application content that opts into package-defined fields, the planned
+host boundary is [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047).
+Select the registered base validator by family, version and boundary before
+inspecting its optional `extensions` map. Apply its structural limits even
+when the reader lacks a definition. Resolve supported definitions offline
+from digest-pinned schemas through the existing Schema Gate. Every participant
+node handling that family/version uses the current federation's issued or
+endorsed definitions even with an empty local allowlist. Its operator can
+admit additional exact definitions for local use. Domain owners retain
+signature, consent and publication decisions. Each opting-in proposal
+must link its own acceptance task to P085-047, starting with
+[Whisper P013-EXT-001](013-whisper-social-signal-exchange.md#p013-ext-001).
+Transport handshakes and identity files keep their existing contracts.
+
 ## MVP Seed Checklist
 
 1. Define local Node identity file format. **Done.**
