@@ -2282,9 +2282,16 @@ legacy event type. It checks the fence before retaining each fragment,
 before opening the envelope and before calling INAC. Peer caching
 still requires INAC acceptance. The current carrier subscription
 supplies no independent pre-cutoff publication proof. A route that
-requires it refuses reception. Daemon enrollment, the installed
-backlog campaign and durable reconciliation across process loss remain
-open.
+requires it refuses reception.
+
+The daemon's isolated profile requires explicit device-local enrollment
+and the active signed roster for both peer directions. It authenticates
+the Matrix account and device before starting either carrier. Startup
+observes both fences even without incoming events. Selecting v2 requires
+committed v1 write closure. The v1 receive tail has its own subscription
+and chunk storage. The archive excludes the legacy pin, key, fences and
+partial fragments. The installed backlog campaign and durable
+reconciliation across process loss remain open.
 
 ##### Durable mailbox reception {#durable-mailbox-reception}
 

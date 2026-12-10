@@ -7126,9 +7126,28 @@ archive at
 `fed-crypto/p104-005-legacy-receiver-20261210.f1dN9Hjt/readback/manifest.sha256`
 with SHA-256 `e53eb0be362ba177936e5b9b242aeac49fa490ec0b3b2e0557c19261fac69c67`.
 
-Daemon route enrollment and selection, reconciliation after process
-loss, the dated installed backlog campaign, and the supported carrier
-delivery minimum remain open.
+The [daemon composition](node:daemon/src/ad_host_wiring/mailbox_legacy.rs)
+then added explicit stopped-profile enrollment under the signed isolated
+roster. Startup requires the exact configured endpoint, live Matrix
+account and device, both directed peer routes and existing device-local
+fences. It observes both deadlines before installing workers, including
+for an idle room. Selecting v2 requires retained legacy write closure
+and starts a separate read-only legacy subscription. The archive excludes
+the pin, fences, key and partial fragments. Tests covered absent custody,
+changed device, room or window, premature switching, regressed time and
+actual profile cut and restore.
+
+The follow-up passed 24 affected daemon tests, the separate archive
+case, all 151 AD Host tests and 30 Lean traces. The daemon test crate used
+`opt-level=0` with optimized dependencies. The archive and local carrier
+checks used controlled time. Evidence is indexed in the private
+acceptance archive at
+`fed-crypto/p104-005-legacy-daemon-20261210.AfHDcNkw/readback/manifest.sha256`
+with SHA-256 `275fc622a0299dd733ae0d3cadc8ecc20724d5e73d410e0f21321c3ce5f82bf4`.
+
+Durable reconciliation after process loss, the dated installed
+backlog campaign and the supported carrier delivery minimum remain
+open. The operational NTS gate is open separately.
 
 ### Retired event ingress (2026-12-03) {#p104-retired-mailbox-ingress}
 
@@ -7570,7 +7589,7 @@ requires the comparable native storage setup.
 
 **2026-12-04 [stock Matrix carrier readback](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-v2-stock-carrier-readback).** One direct v2 event and four fragments retained their IDs and exact bodies across Synapse restart and through the 7,200-second observation. The independently supported deployed-route minimum and operational NTS remain open.
 
-**2026-12-04 [legacy transition model](#p104-mailbox-legacy-transition-model).** Lean checked 30 cases for dated write and read boundaries, restart, observation-only retry and verified-no-effect eligibility under v2. Rust replay, device-local fence reopening and component checks at the regular AD write and receive paths passed on 2026-12-10. Installed route adoption and dated runtime qualification remain open.
+**2026-12-04 [legacy transition model](#p104-mailbox-legacy-transition-model).** Lean checked 30 cases for dated write and read boundaries, restart, observation-only retry and verified-no-effect eligibility under v2. Rust replay, device-local fence reopening and component checks at the regular AD write and receive paths passed on 2026-12-10. Daemon composition and profile archive checks passed. The installed dated backlog campaign and runtime qualification remain open.
 
 **2026-12-04 archive verification.** The [pinned offline replay](#p104-installed-verified-peer-reply) reproduced the OpenSSL report byte for byte and verified the 20-member collection and separate replay receipt. Operational NTS with an independent UTC error bound remains open.
 
