@@ -2282,7 +2282,11 @@ the batch as possibly emitted before the first irreversible-external
 PUT. An acknowledgement or complete no-effect proof covers the same
 work, route and ordered batch. The observation path can settle
 confirmed work. Missing proof or an older unclassified admission
-leaves new publication withheld. Rust integration is tracked in
+leaves new publication withheld. The AD admission guard now preserves
+the original transport profile and withholds dispatch to a replacement
+adapter before emission debit. The dated v2 adapter also withholds older
+unclassified jobs. Assembly, reservation and readback of the exact
+legacy PUT batch remain open in
 [P104](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-outbound-attempt-recovery).
 
 AD's dated inbound composition subscribes to the admitted room and
