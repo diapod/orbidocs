@@ -2267,8 +2267,16 @@ serializes the update and authenticates the route, cutoffs and publication
 policy with a dedicated device-local key. Restore excludes that key and
 record when the route adopts the store. A later emit, room repair or
 admission needs a fresh decision. Unknown or confirmed legacy attempts
-permit only observation. Ordinary v2 keeps its own gate. Adoption of the
-dated policy and fence at the installed v1 entry points remains open.
+permit only observation. Ordinary v2 keeps its own gate.
+
+AD's dated outbound composition reopens the fence for the exact
+homeserver, Matrix account, room, event type and both peers. It checks
+before sealing and before each carrier write. The carrier uses the
+adopted room ID. Publication is an irreversible external effect. A
+carrier error or an interrupted partially sent transfer withholds
+another attempt from the adapter and calls for observation of the
+original. Daemon enrollment, the legacy live receiver and durable
+reconciliation across process loss remain open.
 
 ##### Durable mailbox reception {#durable-mailbox-reception}
 
