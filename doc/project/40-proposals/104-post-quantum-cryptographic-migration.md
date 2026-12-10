@@ -7166,6 +7166,17 @@ deadlines. Operational NTS, the supported carrier delivery minimum,
 durable outbound reconciliation after process loss and fresh isolated
 qualification remain open.
 
+The selector review found that selecting v2 while removing the dated
+profile flag could skip the retained fence. Startup now requires the
+dated profile for either event type when legacy custody is present.
+The check refuses an undated v2 selection both before and after the
+v1 write cutoff. An ordinary v2 profile without legacy custody follows
+its own admission path. Rust 1.88 passed 19 affected daemon tests and a
+separate test of device-local custody exclusion across cut and restore.
+The private technical collection is indexed at
+`fed-crypto/p104-005-retained-profile-20261210.ncv7I9J8/readback/manifest.sha256`
+with SHA-256 `b040755e8cab0b188662a1d6cd929133c41899b4c4f56f96346dfa850aaef492`.
+
 #### Outbound attempt recovery across process loss {#p104-mailbox-outbound-attempt-recovery}
 
 AD currently selects a runtime adapter by `MatrixMailbox` for both

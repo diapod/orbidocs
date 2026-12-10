@@ -2296,8 +2296,10 @@ The daemon's isolated profile requires explicit device-local enrollment
 and the active signed roster for both peer directions. It authenticates
 the Matrix account and device before starting either carrier. Startup
 observes both fences even without incoming events. Selecting v2 requires
-committed v1 write closure. The v1 receive tail has its own subscription
-and chunk storage. The archive excludes the legacy pin, key, fences and
+committed v1 write closure. Both event types require the dated selector
+when enrolled legacy custody is present. Ordinary v2 on a profile
+without legacy custody uses its own admission. The v1 receive tail has
+its own subscription and chunk storage. The archive excludes the legacy pin, key, fences and
 partial fragments. The 2026-12-10 installed diagnostic on two Linux
 daemons and stock Synapse 1.162.0 crossed both cutoffs under the
 fixture clock. The read-only tail recovered a direct and a fragmented
