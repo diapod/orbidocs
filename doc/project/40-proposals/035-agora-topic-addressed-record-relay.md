@@ -3324,6 +3324,23 @@ write window yield an unknown outcome. A public record admitted under another
 intent remains a separate observation. Unknown and previously rejected
 bindings of the same access class have the same negative readback.
 
+The installed challenge owner holds at most 1,024 concurrent challenges
+across read purposes. Each one expires after at most 30 seconds and by the
+signed read cutoff. Exhaustion returns HTTP 429 with `admission-capacity`.
+Before returning an outcome, private material or projection, the relay
+checks both the challenge lifetime and current read authority again.
+The installed SQLite binding journal retains at most 16,384 committed
+bindings through their individual read cutoffs, bounded by the signed
+24-hour horizon. Exhaustion refuses a new binding with HTTP 503
+`admission-unavailable`. It preserves existing commitments and readback.
+
+These limits are shared on the installed profile. Partitioning challenges
+by signed submission requires proving possession of the intent key before
+charging that submission's quota. The submitted carrier can be public.
+A partition of durable commitments requires an authenticated producer or
+admitted topic as the resource key. Qualification of such quotas must show
+that a full partition still leaves room for an independent authorized one.
+
 The native SQLite readback may return `closed-absent` only with
 `time/policy = witnessed-admission-receipt-v1`, a positive coverage
 revision, its coverage start and the already closed time boundary. The start

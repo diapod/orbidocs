@@ -509,8 +509,12 @@ MVP engine keeps `wrap_with_domain = false` for wire compatibility. See
 
 ### Policy
 
-Declared in daemon configuration; the engine's `DomainPolicy::authorize` is the
-one and only check:
+The engine applies the configured `DomainPolicy::authorize` before key access.
+Reserved controls require their typed owner operations. For raw Agora
+publication receipts and destination readbacks, the signer additionally
+requires the exact pairing of declared domain and signed preimage prefix.
+A different domain cannot use either prefix and the matched raw path retains
+the existing wire signatures.
 
 ```toml
 [signer.domain_policy]

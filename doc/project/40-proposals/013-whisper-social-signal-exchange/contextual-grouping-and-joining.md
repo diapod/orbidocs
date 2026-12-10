@@ -346,6 +346,13 @@ sealed index and exact signed result together before returning the result.
 The index is keyed by local participant, profile, context and epoch, so a
 renewal or private reset keeps the earlier record IDs available inside
 that scope. An old index revision or unverifiable history prevents signing.
+A sealed entry establishes ownership of its own record. Classifying an
+unknown ID as another author's statement requires a scope-opening witness:
+the verified first-issuance request was prepared after local participant
+registration. Renewal, private reset and import of an older request cannot
+establish that witness. The owner retains it in the sealed index. A legacy
+index can resolve entries it contains. If it lacks the witness, an unknown
+reference requires reconciliation before the host signs it.
 
 The operator previews an explicit operation through
 `nym-authorship-preview.local.v5`. The host supplies the certified scope
@@ -432,9 +439,12 @@ fresh consent for each selected delivery unit.
 ### Counting and retained evidence
 
 The local evaluator applies issuer revocation and source retraction as
-separate exclusion inputs. Statements are publish and correct. Retraction
-alone contributes zero, and correction alone contributes one eligible
-source. Independent complete relay views may differ before replication.
+separate exclusion inputs. An admitted and retained retraction continues
+to exclude its signing source after the signing certificate is revoked.
+Admissibility is decided at the relay boundary under the then-current
+status. Only that admitted fact enters the fold, and later certificate
+revocation cannot retract the retraction. Statements are publish and correct. Retraction alone
+contributes zero, and correction alone contributes one eligible source. Independent complete relay views may differ before replication.
 Readbacks identify their view owner, revision and freshness. A retraction
 must remain available while its scope admits new statements and while any
 retained statement, basis or latch depends on it. A statement dependency binds
