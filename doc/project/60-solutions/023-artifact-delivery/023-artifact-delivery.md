@@ -2259,6 +2259,13 @@ authorize a retry.
 The separate legacy Matrix event type and v1 reader follow the dated
 cutover policy. A failure in a v2 path cannot fall back to v1.
 
+The [legacy transition decision](node:ad-host/src/matrix_mailbox/legacy_transition.rs)
+uses the upper bound of the admitted S023 clock. The route owner must
+commit the exact prior and next fence before a legacy-dependent effect.
+Unknown or confirmed legacy attempts permit only observation. Ordinary
+v2 keeps its own gate. Adoption of the dated policy and the durable
+fence at the installed v1 send and receive entry points remain open.
+
 ##### Durable mailbox reception {#durable-mailbox-reception}
 
 The device-local inbox binds an independently selected homeserver and
