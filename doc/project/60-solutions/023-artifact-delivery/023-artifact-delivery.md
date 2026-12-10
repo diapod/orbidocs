@@ -2031,10 +2031,10 @@ The Linux adapter consumes a short-lived root-owned observation from a
 separate chrony observer. The operator admits an NTS source with an
 independently established UTC error budget. The observer requires chrony's
 `authdata -a` to report exactly the admitted numeric source in NTS mode with
-usable cookies; `Authenticated: Yes` alone also permits symmetric-key NTP and
-therefore does not establish NTS. It then checks an authenticated measurement,
-the selected address, synchronization status, reference age and local clock
-continuity. The bound includes the source's UTC error budget, chrony's root
+usable cookies and no NTS negative acknowledgement (NAK). The authenticated
+`ntpdata` measurement must report the same remote address. The observer also
+checks the selected address, synchronization status, reference age and local
+clock continuity. The bound includes the source's UTC error budget, chrony's root
 distance and offset, and the time spent capturing them. Source authentication
 and correct upstream time remain
 separate requirements. [Chrony tracking](https://chrony-project.org/doc/4.7/chronyc.html)
