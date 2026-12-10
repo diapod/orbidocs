@@ -2262,9 +2262,13 @@ cutover policy. A failure in a v2 path cannot fall back to v1.
 The [legacy transition decision](node:ad-host/src/matrix_mailbox/legacy_transition.rs)
 uses the upper bound of the admitted S023 clock. The route owner must
 commit the exact prior and next fence before a legacy-dependent effect.
-Unknown or confirmed legacy attempts permit only observation. Ordinary
-v2 keeps its own gate. Adoption of the dated policy and the durable
-fence at the installed v1 send and receive entry points remain open.
+The [local store](node:ad-host/src/matrix_mailbox/legacy_transition/store.rs)
+serializes the update and authenticates the route, cutoffs and publication
+policy with a dedicated device-local key. Restore excludes that key and
+record when the route adopts the store. A later emit, room repair or
+admission needs a fresh decision. Unknown or confirmed legacy attempts
+permit only observation. Ordinary v2 keeps its own gate. Adoption of the
+dated policy and fence at the installed v1 entry points remains open.
 
 ##### Durable mailbox reception {#durable-mailbox-reception}
 

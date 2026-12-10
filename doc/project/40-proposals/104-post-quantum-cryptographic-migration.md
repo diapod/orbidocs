@@ -7084,8 +7084,23 @@ AD Host tests passed on Rust 1.88 release. The compiled decision,
 shared traces, both test outputs and executable digest are indexed by
 `fed-crypto/p104-005-legacy-transition-20261210.4YBjIDTL/readback/manifest.sha256`
 with SHA-256 `831331da623070e5869d1260382db054b922210d62373c3fa0ebef8bcd02d7c8`.
-The actual route selection, durable fence adoption, dated backlog and
-restart campaign, and the supported carrier delivery minimum remain open.
+The [device-local store](node:ad-host/src/matrix_mailbox/legacy_transition/store.rs)
+then exercised the same policy with real file commits and reopen. A route
+lease serializes the fence update. The AEAD record binds the exact route,
+both cutoffs and the publication policy. Reopen requires an existing
+record and refuses an altered record or a different device key. An
+interrupted authenticated closure can advance the saved fence, and a
+staged regression is refused. Complete-directory rollback remains outside
+the local authentication guarantee. The installed owner must provide a
+device-local key and exclude the key and fence from profile restore.
+
+The follow-up passed all 138 AD Host tests on Rust 1.88 release and the
+same 30 Lean traces. The component evidence is indexed in the private
+acceptance archive at
+`fed-crypto/p104-005-legacy-fence-20261210.yJ855Jyr/readback/manifest.sha256`
+with SHA-256 `ac4e55c49c5914d2a32f39a6a44a5acd4906b8781338ee236ff4aff812390458`.
+Installed route adoption, the dated backlog and restart campaign, and
+the supported carrier delivery minimum remain open.
 
 ### Retired event ingress (2026-12-03) {#p104-retired-mailbox-ingress}
 
@@ -7527,7 +7542,7 @@ requires the comparable native storage setup.
 
 **2026-12-04 [stock Matrix carrier readback](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-v2-stock-carrier-readback).** One direct v2 event and four fragments retained their IDs and exact bodies across Synapse restart and through the 7,200-second observation. The independently supported deployed-route minimum and operational NTS remain open.
 
-**2026-12-04 [legacy transition model](#p104-mailbox-legacy-transition-model).** Lean checked 30 cases for dated write and read boundaries, restart, observation-only retry and verified-no-effect eligibility under v2. Rust replay passed on 2026-12-10. Durable route adoption and dated runtime qualification remain open.
+**2026-12-04 [legacy transition model](#p104-mailbox-legacy-transition-model).** Lean checked 30 cases for dated write and read boundaries, restart, observation-only retry and verified-no-effect eligibility under v2. Rust replay and device-local fence reopening passed on 2026-12-10. Installed route adoption and dated runtime qualification remain open.
 
 **2026-12-04 archive verification.** The [pinned offline replay](#p104-installed-verified-peer-reply) reproduced the OpenSSL report byte for byte and verified the 20-member collection and separate replay receipt. Operational NTS with an independent UTC error bound remains open.
 
