@@ -3384,6 +3384,13 @@ The 2026-12-03 A2 evidence covers the named SQLite producers and ordinary
 Matrix publication on one stock Synapse homeserver with two relays.
 `node:docs/evidence/agora-publication-delivery/2026-12-03-named-publishers/README.md`.
 
+The 2026-12-10 requalification repeated ten A2 cases after reviewing
+the publisher authorization window. The ordinary Matrix compatibility
+case used one stock Synapse homeserver. The native Story 013 case
+used the newly verified VFKit image. Fresh reads from the adopted
+stores reproduced the qualified result.
+`node:docs/evidence/agora-publication-delivery/2026-12-10-named-publishers-regression/README.md`.
+
 The A1b named-room run qualified one shared AD handoff, independent
 waiting and committed relay readbacks, replay across restarts, and a
 refusal after room audience expansion under the adopted HTTPS egress.
