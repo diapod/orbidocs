@@ -2301,7 +2301,13 @@ adapter can invoke the retained v1 observer without invoking either
 send path. A two-daemon diagnostic on stock Synapse verified the exact
 six acknowledged v1 PUT bodies and transaction echoes in both room-history
 formats, legacy backlog after write closure, and refusal after read closure.
-Installed process-loss evidence and operational time remain open in
+Two further installed trials killed the sender while it awaited the
+original PUT result. After v2 startup a committed PUT settled by exact
+observation and its original artifact was admitted by the v1 tail. A
+PUT withheld before reaching the homeserver stayed pending across two
+observations. That work created zero replacement events and receiver
+effects, while independently admitted v2 work succeeded. Operational
+time and verified no-effect promotion remain open in
 [P104](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-outbound-attempt-recovery).
 
 AD's dated inbound composition subscribes to the admitted room and
