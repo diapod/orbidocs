@@ -1243,6 +1243,12 @@ staging and overlap it with finalization. Verify that delayed publication
 cannot recreate the copy and that quota is released once after the restart
 and readback.
 
+The [release retake and staged-file regression](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-agora-release-managed-copy-expiry)
+observed these decisions for the first filesystem adapter. One isolated
+provider retained its protected bases and original recording while finalizing
+an older line copy and a distinct deleted recording. A separate local
+regression reproduced interrupted publication at the staged-file boundary.
+
 #### Capacity and operation results
 
 Each version charges its encoded size and one 4096-byte record
