@@ -437,8 +437,14 @@ Messaging saves the encrypted bytes and exact decision in SQLite before
 calling `agora.vault.submit-recording`. Before crossing that boundary it
 durably records that the effect is possible. The initial operation asks
 for first disclosure. The host verifies the bound authorization, including
-the current decision, before any first provider PUT. After possible
-disclosure the worker requests `reconcile`. This operation reads the exact
+the current decision, before any first provider PUT. If the correlated
+first submission returns `provider-unavailable-before-disclosure`, the
+worker may clear its possible-effect flag for the exact saved preparation
+while the job still has current work authority. That reply means the host
+stopped at the writer-catalog or provider-session gate before any PUT.
+The same saved bytes can enter first disclosure again after a fresh
+authority check. After a lost or uncertain submit the worker requests
+`reconcile`. This operation reads the exact
 provider artifact version and cannot issue a PUT. A missing version leaves
 the effect unknown even while the authorization for an explicit first
 publication would be current. An authenticated readback of a matching

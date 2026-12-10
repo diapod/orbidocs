@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:orbiplex:schema:agora-vault-submit-recording-result:local:v1",
   "title": "AgoraVaultSubmitRecordingResult",
-  "description": "Observe an exact encrypted version from the pinned provider or report a withheld operation.",
+  "description": "Observe an exact encrypted version from the pinned provider or report a withheld operation. The provider-unavailable-before-disclosure reason attests that the correlated first submission stopped before PUT. It does not resolve an earlier submission.",
   "x-dia-workflow": "project",
   "x-dia-status": "draft",
   "oneOf": [
@@ -70,6 +70,7 @@
             "policy-changed",
             "provider-denied",
             "provider-unavailable",
+            "provider-unavailable-before-disclosure",
             "conflict",
             "capacity"
           ]

@@ -429,6 +429,11 @@ or an insufficient suite withholds new disclosure. The first family
 uses Category 3 in the isolated profile. Its operator pin binds the
 exact active signed federation root and stays in excluded device custody.
 
+A first submission can return `provider-unavailable-before-disclosure`
+when its current writer catalog or provider session is unavailable.
+This result attests that the host stopped the correlated invocation
+before any PUT. It carries no authority for a new attempt.
+
 A reconciliation with the same bound intent reads the exact provider
 version. Matching accepted bytes acknowledge the prior effect. A missing
 version leaves the effect unknown. Different bytes give a conflict. Only
