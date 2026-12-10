@@ -3027,6 +3027,50 @@ The run used a preloaded signed fact, diagnostic build and synthetic clock.
 Live issuer updates, the remaining ingress refusals, carrier boundary,
 optimized CPU and operational clock and erasure remain qualification work.
 
+#### Optimized Matrix carrier retake (2026-12-10 UTC) {#mailbox-v2-optimized-carrier-retake}
+
+Two ordinary Linux arm64 daemons from Node `7841578ca` and Orbidocs
+`e3626949` ran on the pinned Rust 1.94.1 release build with stock Synapse
+1.162.0. The installed port accepted and returned the exact 26-byte
+direct artifact and 32,768-byte fragmented artifact. The sender left the
+pinned room, got a send refusal while invited, and then used the normal
+rejoin path and delivered the 31-byte repair control once.
+
+Seventeen probes found the adjacent boundary. The 20,661-byte payload
+produced 61,440 bytes of event content in one event. The 20,662-byte
+payload required three fragments. A separate offline process using the
+pinned Synapse image verified the event IDs, content hashes and
+homeserver signatures of all 40 complete v10 PDUs. The largest PDU was
+62,090 bytes. An effective signed receiver update produced one terminal
+refusal with zero INAC admissions and zero peer writes. Removing the
+update input and restarting the receiver repeated that result from the
+durable state.
+
+| Delivery | Events | Max full PDU (bytes) | Sender CPU (ms) | Receiver CPU (ms) | Wall (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 26-byte direct | 1 | 13,171 | 140 | 190 | 11.369 |
+| 32,768-byte fragmented | 4 | 34,058 | 120 | 170 | 9.397 |
+| Pinned-room repair | 1 | 13,184 | 150 | 170 | 10.428 |
+| Last direct | 1 | 62,090 | 100 | 120 | 10.351 |
+| First fragmented | 3 | 34,058 | 90 | 120 | 9.278 |
+
+These are single observations from 20 delivery intervals, using process
+user and system ticks at 100 Hz and wall time through authenticated
+sender settlement. CPU includes concurrent work in the two daemons.
+The separate homeserver, database and fixture processes are outside
+the CPU measure. The initial candidate stopped at startup because the
+separately mounted binaries could not locate the distribution assets.
+The retake used the same binaries with the pinned asset directory
+explicitly configured.
+
+The 18-member report in
+`fed-crypto/p104-m4-optimized-carrier-7841578ca.08uT7cK6/retained-carrier`
+passed SHA-256 readback
+`aa8a0ef0ea18b0d1f1fc5a177846f42a50796b11f59812a2b4b2238450a1ea66`.
+The clock used a synthetic chrony observation. The operational NTS gate,
+the admitted delivery minimum for a named deployed route and the
+stronger host-off erasure claim remain open.
+
 #### Mailbox retirement and bounded retry {#mailbox-retirement-and-bounded-retry}
 
 The first v2 profile permits one cryptographic replacement after
