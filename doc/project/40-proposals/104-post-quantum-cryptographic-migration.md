@@ -7214,9 +7214,22 @@ probe and all 212 AD, 151 AD Host and 19 related daemon tests passed
 on Rust 1.88. The private technical collection is indexed at
 `fed-crypto/p104-005-transport-profile-20261210.AIWACJpg/readback/manifest.sha256`
 with SHA-256 `9bf7e322975534cab81521623941e3048ab5b73b37820f7d58fb151e0a461366`.
-The durable reservation and reading of exact legacy PUT batches,
-the full Rust replay of the attempt corpus and the installed
-process-loss trial remain open.
+The dated v1 sender now commits an authenticated possible-effect
+record together with the exact ordered PUT batch and transaction IDs.
+It uses the exact HTTP PUT port and checks authority and time for each
+event. A failed or partial batch remains observable after reopen. A
+returned complete acknowledgement settles the original work. The
+component loss-of-response control retained one event after reopen
+and an explicit repeat attempt. Deleting a work row did not produce
+an authenticated empty history. The indirect observation withheld
+the object-store write. Rust 1.88 passed 153 AD Host, 39 Matrix
+client and 19 related daemon tests plus one archive exclusion case.
+The private technical collection is indexed at
+`fed-crypto/p104-005-legacy-put-20261210.cuyCzUf8/readback/manifest.sha256`
+with SHA-256 `2cd5b4a775c1bf5a07aa16b04a1f780b4aaf11dbced4cba1344f33b9bf792f01`.
+
+Independent readback after an ambiguous PUT, the full Rust replay of
+the attempt corpus and the installed process-loss trial remain open.
 
 ### Retired event ingress (2026-12-03) {#p104-retired-mailbox-ingress}
 
@@ -7660,7 +7673,7 @@ requires the comparable native storage setup.
 
 **2026-12-04 [legacy transition model](#p104-mailbox-legacy-transition-model).** Lean checked 30 cases for dated write and read boundaries, restart, observation-only retry and verified-no-effect eligibility under v2. Rust replay, device-local fence reopening and component checks at the regular AD write and receive paths passed on 2026-12-10. Daemon composition and profile archive checks passed. The installed dated cutoff diagnostic recovered both v1 envelopes, carried one v2 envelope and proved zero effects for late v1 operations. Durable outbound reconciliation, operational NTS and fresh runtime qualification remain open.
 
-**2026-12-10 [outbound attempt recovery](#p104-mailbox-outbound-attempt-recovery).** Lean checked nine additional theorems and 18 traces for durable profile provenance, one reservation and exact receipt matching. The Rust admission guard passed its SQLite restart probe. Exact legacy PUT journaling and the installed process-loss trial remain open.
+**2026-12-10 [outbound attempt recovery](#p104-mailbox-outbound-attempt-recovery).** Lean checked nine additional theorems and 18 traces for durable profile provenance, one reservation and exact receipt matching. The Rust admission guard and exact PUT reservation passed component restart probes. Independent carrier readback and the installed process-loss trial remain open.
 
 **2026-12-04 archive verification.** The [pinned offline replay](#p104-installed-verified-peer-reply) reproduced the OpenSSL report byte for byte and verified the 20-member collection and separate replay receipt. Operational NTS with an independent UTC error bound remains open.
 

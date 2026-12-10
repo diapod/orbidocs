@@ -2285,8 +2285,11 @@ confirmed work. Missing proof or an older unclassified admission
 leaves new publication withheld. The AD admission guard now preserves
 the original transport profile and withholds dispatch to a replacement
 adapter before emission debit. The dated v2 adapter also withholds older
-unclassified jobs. Assembly, reservation and readback of the exact
-legacy PUT batch remain open in
+unclassified jobs. The dated v1 sender now freezes the exact PUT batch
+in its device-local journal under an authenticated index. One committed
+reservation authorizes the attempt. The original complete acknowledgement
+can settle that work after reopen. An unresolved batch stays pending.
+Independent readback of a lost acknowledgement remains open in
 [P104](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-outbound-attempt-recovery).
 
 AD's dated inbound composition subscribes to the admitted room and
