@@ -2285,11 +2285,9 @@ confirmed work. Missing proof or an older unclassified admission
 leaves new publication withheld. Using an empty local journal as proof
 requires AD to bind the exact enrolled journal to the original work.
 Re-enrolling the same route creates new custody and cannot confer
-absence for earlier work. The currently retained static v1 admission
-profile supports positive observations of original attempts. The AD
-admission guard now preserves
-the original transport profile and withholds dispatch to a replacement
-adapter before emission debit. The dated v2 adapter also withholds older
+absence for earlier work. A v1 admission without a recorded enrollment
+can still settle by positive observation. The AD admission guard keeps
+original transport provenance and checks the replacement before debit. The dated v2 adapter also withholds older
 unclassified jobs. The dated v1 sender now freezes the exact PUT batch
 in its device-local journal under an authenticated index. One committed
 reservation authorizes the attempt. The original complete acknowledgement
@@ -2306,8 +2304,18 @@ original PUT result. After v2 startup a committed PUT settled by exact
 observation and its original artifact was admitted by the v1 tail. A
 PUT withheld before reaching the homeserver stayed pending across two
 observations. That work created zero replacement events and receiver
-effects, while independently admitted v2 work succeeded. Operational
-time and verified no-effect promotion remain open in
+effects, while independently admitted v2 work succeeded.
+
+For direct work with the original enrollment, the sender durably
+closes the old write fence before reading authenticated absence under
+the journal's writer lock. Each legacy reserver checks that fence
+inside its write transaction. AD then applies its ordinary remaining
+budget and deadline and v2 applies current authority and horizon.
+Dated v1 and v2 use the same maximum for explicitly requested work
+lifetimes. Existing earlier deadlines remain authoritative. The
+indirect object-store route cannot infer absence of its outer PUT
+from the Matrix journal. Operational time and independent no-effect
+promotion for a reserved batch remain open in
 [P104](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-outbound-attempt-recovery).
 
 AD's dated inbound composition subscribes to the admitted room and
