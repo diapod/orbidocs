@@ -2293,7 +2293,10 @@ The observation port matches exact decoded content and transaction IDs
 through the authenticated Matrix device and concrete room, under bounded
 read limits. Only complete corroboration settles the batch. The dated v2
 adapter can invoke the retained v1 observer without invoking either
-send path. Installed process-loss evidence remains open in
+send path. A two-daemon diagnostic on stock Synapse verified the exact
+six acknowledged v1 PUT bodies and transaction echoes in both room-history
+formats, legacy backlog after write closure, and refusal after read closure.
+Installed process-loss evidence and operational time remain open in
 [P104](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-outbound-attempt-recovery).
 
 AD's dated inbound composition subscribes to the admitted room and
