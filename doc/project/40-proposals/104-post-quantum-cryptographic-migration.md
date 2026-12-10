@@ -7166,6 +7166,33 @@ deadlines. Operational NTS, the supported carrier delivery minimum,
 durable outbound reconciliation after process loss and fresh isolated
 qualification remain open.
 
+#### Outbound attempt recovery across process loss {#p104-mailbox-outbound-attempt-recovery}
+
+AD currently selects a runtime adapter by `MatrixMailbox` for both
+wire profiles. Under the dated profile, keep the original local
+admission provenance with the same AD work identity before it becomes
+recoverable. A missing provenance on an older row or unavailable
+history yields an observation-only decision. Existing v2 history can
+only settle a matching original attempt. Selecting the v2 adapter at
+startup supplies no fact about earlier carrier effects.
+
+The Matrix sender durably prepares the ordered exact PUT batch under
+that work and route. The route includes the isolated profile, pinned
+homeserver, account/device, room and event type. A reservation commits
+the possible-effect fact before the first PUT. A process recovering
+that fact may observe the original effect. The absence of an event in
+a bounded readback leaves the outcome unknown. A verified no-effect
+fact must exclude partial and delayed application for the entire exact
+batch. Only an authenticated complete empty or un-emitted journal, or
+that independent no-effect fact, permits a new v2 preparation under
+the original deadline, budget and current v2 authority. A confirmed
+batch stays confirmed. Fresh ordinary v2 work follows its own gates.
+
+Lean 4.19 checked nine new theorems and 18 attempt-recovery traces in
+[the legacy transition model](node:ad-host/lean/MatrixLegacyTransition.lean),
+alongside the original 30 cutoff traces. Rust integration and a
+process-loss trial through two installed daemons remain open.
+
 ### Retired event ingress (2026-12-03) {#p104-retired-mailbox-ingress}
 
 The AD worker acknowledges a Matrix event after the local epoch store returns
@@ -7607,6 +7634,8 @@ requires the comparable native storage setup.
 **2026-12-04 [stock Matrix carrier readback](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-v2-stock-carrier-readback).** One direct v2 event and four fragments retained their IDs and exact bodies across Synapse restart and through the 7,200-second observation. The independently supported deployed-route minimum and operational NTS remain open.
 
 **2026-12-04 [legacy transition model](#p104-mailbox-legacy-transition-model).** Lean checked 30 cases for dated write and read boundaries, restart, observation-only retry and verified-no-effect eligibility under v2. Rust replay, device-local fence reopening and component checks at the regular AD write and receive paths passed on 2026-12-10. Daemon composition and profile archive checks passed. The installed dated cutoff diagnostic recovered both v1 envelopes, carried one v2 envelope and proved zero effects for late v1 operations. Durable outbound reconciliation, operational NTS and fresh runtime qualification remain open.
+
+**2026-12-10 [outbound attempt recovery](#p104-mailbox-outbound-attempt-recovery).** Lean checked nine additional theorems and 18 traces for durable profile provenance, one reservation and exact receipt matching. Rust integration and the process-loss trial remain open.
 
 **2026-12-04 archive verification.** The [pinned offline replay](#p104-installed-verified-peer-reply) reproduced the OpenSSL report byte for byte and verified the 20-member collection and separate replay receipt. Operational NTS with an independent UTC error bound remains open.
 

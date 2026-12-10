@@ -2275,7 +2275,15 @@ before sealing and before each carrier write. The carrier uses the
 adopted room ID. Publication is an irreversible external effect. A
 carrier error or an interrupted partially sent transfer withholds
 another attempt from the adapter and calls for observation of the
-original.
+original. The process-loss contract keeps the original admission
+profile in AD and the ordered exact PUT batch with the dated sender.
+Preparation is transactional-withheld and a durable reservation marks
+the batch as possibly emitted before the first irreversible-external
+PUT. An acknowledgement or complete no-effect proof covers the same
+work, route and ordered batch. The observation path can settle
+confirmed work. Missing proof or an older unclassified admission
+leaves new publication withheld. Rust integration is tracked in
+[P104](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-outbound-attempt-recovery).
 
 AD's dated inbound composition subscribes to the admitted room and
 legacy event type. It checks the fence before retaining each fragment,
