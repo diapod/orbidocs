@@ -2314,8 +2314,11 @@ budget and deadline and v2 applies current authority and horizon.
 Dated v1 and v2 use the same maximum for explicitly requested work
 lifetimes. Existing earlier deadlines remain authoritative. The
 indirect object-store route cannot infer absence of its outer PUT
-from the Matrix journal. Operational time and independent no-effect
-promotion for a reserved batch remain open in
+from the Matrix journal. An installed stock-Synapse trial continued
+one ordinary deferred v1 admission on v2 with the same identity,
+enrollment binding and expiry. The exact artifact and its single
+signed v2 event survived another restart. Operational time and
+independent no-effect promotion for a reserved batch remain open in
 [P104](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-outbound-attempt-recovery).
 
 AD's dated inbound composition subscribes to the admitted room and
