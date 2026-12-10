@@ -5013,6 +5013,15 @@ The 12-member preflight collection is indexed by
 `fed-crypto/p104-028-fresh-matrix-20261210.lQnVXZ7I/preflight-readback/manifest.sha256`
 with SHA-256 `03fc9517a75bcfaee2e29fcf50c874309fd567e4c9a8af6006fed15f66fea1fe`.
 
+### Signed scope host readback (2026-12-10) {#p104-signed-scope-readback}
+
+The process and library sources, results and executable digests are
+indexed by
+`fed-crypto/p104-004-signed-scope-20261210.2330gw3a/readback/manifest.sha256`
+with SHA-256 `3e02869bfd5c79c0d915071962c7bc551977e651626b15736ebab83469158005`.
+The process verdict for the changed intent relies on the subsequent
+signed state observation and acceptance of the original intent.
+
 ### N10/J10 first submission diagnostic (2026-12-04) {#p104-n10-j10-first-submission}
 
 A fresh N10/J10 profile used the pinned same-source writer probe. Its
@@ -7169,6 +7178,17 @@ the set with the new generation and checks it at passport issuance and
 each Vault effect. The shared delegate predicate checks the role, holder,
 generation and interval for both lanes. The joined gate remains open.
 [Scoped successor and renewal](../60-solutions/008-agora/008-agora.md#recovery-device-successor).
+
+**2026-12-10 signed scope through Agora.** In the ordinary process test,
+a differing scope on a prepared successor left the signed authority
+observation at the cut generation. Completing the original intent
+preserved the approved scope across restart. A separate grantee needed
+a new intent within its partition ceiling and received exactly
+`list/get`. The library probe verified that renewal's narrowed scope
+still governs both passport issue and use after reopening the store.
+Rust 1.88 release passed the three host tests and the targeted renewal
+test. The [nine-member readback index](#p104-signed-scope-readback)
+records this M1 diagnostic. The joined gate remains open.
 
 **2026-12-04 [current-source owner and grantee retake](#p104-m2-current-custody-readback).** B selected base two, committed reserved repair seven and activated index two only after enrollment and provider restart. The clean grantee replacement opened identical historical bytes.
 
