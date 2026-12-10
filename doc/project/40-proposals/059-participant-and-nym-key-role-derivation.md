@@ -481,10 +481,13 @@ arguments and a private `--request FILE`. The closed
 `p059-provider-renewal.local.v1` request copies `provider/key/id`,
 `line/id`, `authority/generation`, both device KeyIds,
 `previous/valid-from`, `previous/valid-until` and `head` from the review.
-The operator supplies `operation/id`, `valid/from`, `valid/until` and
-the exclusive `intent/not-after`. Show the provider and both access
-scopes before approving the request. The operator must independently
-recognize the reviewed head as the base to keep.
+The operator supplies `operation/id`, `valid/from`, `valid/until`,
+`vault/operations` and the exclusive `intent/not-after`. The Vault
+operations are an explicit set, listed in `put`, `list`, `get`, `delete`
+order. An empty set grants only the line-writer lane. The command displays
+the exact provider, opaque line, device KeyIds and Vault operations before
+signing. The operator must independently recognize the reviewed head as
+the base to keep.
 
 A local publication with a pending CAS requires reconciliation before
 staging a renewal. A confirmed local publication must agree with the
@@ -1003,8 +1006,12 @@ For a prepared replacement, the stopped-profile owner runs
 `p059-provider-succession.local.v1` and carries `provider/key/id`,
 `authority/generation`, `operation/id`, `head` (the repaired
 `version` and `ciphertext/sha256`, or null), `valid/from`,
-`valid/until` and `intent/not-after`. Times are epoch seconds.
-`operation/id` is a fresh multibase base64url encoding of 32 bytes.
+`valid/until`, `vault/operations` and `intent/not-after`. Times are epoch
+seconds. `operation/id` is a fresh multibase base64url encoding of 32 bytes.
+The same ordered Vault operation set as in renewal is mandatory. The
+ceremony displays the scope before signing the successor intent. A retained
+approval file without the scope can reconcile an existing proof and receipt
+from an admission-only generation. A fresh act requires the explicit set.
 The stopped profile supplies the two public descriptors from its prepared
 device keys. Both owner proofs bind their role-specific KeyIds. The
 provider verifies the canonical blocks at those CIDs and installs both
@@ -1017,8 +1024,9 @@ and runs the
 [dual-owner installation](../60-solutions/008-agora/008-agora.md#recovery-device-successor).
 To save the local grant, the device verifies the exact signed acceptance
 and then observes the prepared pair, expected successor generation and
-exact validity in a fresh provider response. After a lost response, the
-same request recovers the committed challenge and acceptance. A different
+exact validity and Vault operation set in a fresh provider response. After
+a lost response, the same request recovers the committed challenge and
+acceptance. A different
 operation ID or head cannot reconcile that effect, even when the pair and
 validity match. The recovered receipt records a historical effect. Current
 provider-confirmed device rights still depend on the fresh observation.

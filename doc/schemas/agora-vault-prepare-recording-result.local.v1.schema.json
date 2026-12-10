@@ -86,6 +86,8 @@
               "type": "array",
               "minItems": 1,
               "maxItems": 16,
+              "description": "The first outcome is the owner and must be wrapped. Later outcomes are grantees in decision order.",
+              "prefixItems": [{ "const": "wrapped" }],
               "items": {
                 "enum": [
                   "wrapped",

@@ -10,6 +10,7 @@ Prepares or installs an authorized successor pair after the exact cut and reserv
 |---|---|---|---|
 | [`schema`](#field-schema) | `yes` | const: `agora-recovery-device-successor.v1` |  |
 | [`provider/key/id`](#field-provider-key-id) | `yes` | string | Independently pinned provider audience. |
+| [`vault/operations`](#field-vault-operations) | `no` | array | Owner-approved Vault operations for the generation, in put, list, get, delete order. Empty grants no Vault operations. Omission represents a historical or initial generation without an owner-approved operation set. |
 | [`line/id`](#field-line-id) | `yes` | string | Opaque provider-specific line id. |
 | [`authority/generation`](#field-authority-generation) | `yes` | integer | Cut generation from which the successor can be installed. |
 | [`operation/id`](#field-operation-id) | `yes` | string | Stable operation id for both signing phases and exact retries. |
@@ -42,6 +43,14 @@ Prepares or installs an authorized successor pair after the exact cut and reserv
 - Shape: string
 
 Independently pinned provider audience.
+
+<a id="field-vault-operations"></a>
+## `vault/operations`
+
+- Required: `no`
+- Shape: array
+
+Owner-approved Vault operations for the generation, in put, list, get, delete order. Empty grants no Vault operations. Omission represents a historical or initial generation without an owner-approved operation set.
 
 <a id="field-line-id"></a>
 ## `line/id`

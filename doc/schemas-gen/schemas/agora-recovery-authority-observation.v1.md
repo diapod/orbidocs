@@ -10,6 +10,7 @@ Provider-signed view of the authority and delegate pair admitted for this line.
 |---|---|---|---|
 | [`schema`](#field-schema) | `yes` | const: `agora-recovery-authority-observation.v1` |  |
 | [`provider/key/id`](#field-provider-key-id) | `yes` | string | Independently pinned provider audience. |
+| [`vault/operations`](#field-vault-operations) | `no` | array | Owner-approved Vault operations for the generation, in put, list, get, delete order. Empty grants no Vault operations. Omission represents a historical or initial generation without an owner-approved operation set. |
 | [`line/id`](#field-line-id) | `yes` | string | Opaque provider-specific line id. |
 | [`nonce`](#field-nonce) | `yes` | string | Fresh 32-byte nonce in canonical unpadded base64url. |
 | [`query/not-after`](#field-query-not-after) | `yes` | integer | Exclusive provider-clock deadline signed by both owners. |
@@ -32,6 +33,14 @@ Provider-signed view of the authority and delegate pair admitted for this line.
 - Shape: string
 
 Independently pinned provider audience.
+
+<a id="field-vault-operations"></a>
+## `vault/operations`
+
+- Required: `no`
+- Shape: array
+
+Owner-approved Vault operations for the generation, in put, list, get, delete order. Empty grants no Vault operations. Omission represents a historical or initial generation without an owner-approved operation set.
 
 <a id="field-line-id"></a>
 ## `line/id`

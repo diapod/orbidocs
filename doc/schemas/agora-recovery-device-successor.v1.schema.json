@@ -33,6 +33,13 @@
       "maxLength": 105,
       "description": "Independently pinned provider audience."
     },
+    "vault/operations": {
+      "type": "array",
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "enum": ["put", "list", "get", "delete"] },
+      "description": "Owner-approved Vault operations for the generation, in put, list, get, delete order. Empty grants no Vault operations. Omission represents a historical or initial generation without an owner-approved operation set."
+    },
     "line/id": {
       "type": "string",
       "pattern": "^u[A-Za-z0-9_-]{43}$",

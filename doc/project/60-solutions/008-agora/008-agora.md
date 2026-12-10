@@ -1494,7 +1494,8 @@ Their P104 §7.2 domains are
 the same JCS body with `proofs` omitted. Opcode 11 carries the signed
 record without an attachment. The body names the provider, line, operation,
 the existing generation, two registered key IDs and their exact interval,
-the accepted head, the new interval and the deadline. The new interval
+the accepted head, the new interval, the deadline and the new generation's
+`vault/operations`. The new interval
 holds the same device keys and ends strictly later. An unknown device,
 a different head or an open cut challenge refuses a new renewal.
 A retired device goes through the cut and successor ceremony.
@@ -1508,8 +1509,8 @@ private owner controls. The original signed owner act with the same
 operation ID is the recovery input for an unknown result.
 
 The provider uses one transaction for current clock and predecessor
-checks, the receipt fact, both new validity bounds and the next
-authority generation. The accepted head becomes the protected owner
+checks, the receipt fact, both new validity bounds, the approved Vault
+operations and the next authority generation. The accepted head becomes the protected owner
 base. The snapshot version remains a separate sequence. A pending
 cut prevents the renewal until the challenge expires or the cut commits.
 On an expired pending cut the provider recovers the reserved challenge
@@ -1543,7 +1544,23 @@ requires fresh proofs from the admitted line and Vault owners in the
 cover the closed JCS body with `proofs` omitted. It binds the provider,
 opaque line, cut generation, version and ciphertext digest of the
 prepared head, operation ID, distinct new delegate KeyIds, delegation
-validity and exclusive intent deadline.
+validity, exclusive intent deadline and `vault/operations`.
+
+The provider and opaque line identify the partition resource. The line
+writer's lane is fixed by its KeyId field. Both owners approve the Vault
+operation set for the new generation. Its members use the canonical
+`put`, `list`, `get`, `delete` order. An empty set allows the line writer
+to proceed with no Vault access. The stopped provider's partition admission
+sets the ceiling. Prepare and apply refuse a scope above that ceiling.
+Successor apply and renewal commit store the scope with the generation.
+Passport issuance and each Vault effect use that scope intersected with
+the partition ceiling, under the same generation and time checks.
+The provider's fresh authority observation exposes the approved scope.
+
+Existing admission-only generations keep the partition policy until their
+next dual-owner act. A retained act without the scope can still identify
+a committed receipt. It cannot authorize a new renewal or successor.
+Already issued passport bytes never authorize a later generation.
 
 The kind-6 private recovery frame can carry both prospective descriptor
 blocks as an attachment to the signed control. Its first two bytes give
@@ -1675,6 +1692,20 @@ before signing the receipt. A response lost after commit leaves the
 outcome unknown to the caller until verified readback. Reconciliation
 compares the entire acceptance with the prepared write, including the
 lane, authority generation and exact predecessor.
+
+The provider's monotonic clock floor is a durable local observation.
+An authenticated call can advance it even when the requested effect is
+refused. The sample comes from the provider after acquiring the write
+transaction. The persisted floor protects against using an expired
+authority after a clock rollback and restart. A refusal creates no
+acceptance, record or grant. Equal timestamps require no new floor write.
+
+The current draft of owner repair CAS uses the cut generation, exact
+current predecessor and one available repair slot as its validity fence.
+It has no separate wall-clock deadline. Replay of a committed repair
+still requires the exact operation, body and current repair generation.
+A new generation closes that replay path. The deadline question stays
+open for contract freeze.
 
 Admission charges physical capacity for ordinary payload byte and
 version quotas, plus a separate owner repair allowance. Reserve at least

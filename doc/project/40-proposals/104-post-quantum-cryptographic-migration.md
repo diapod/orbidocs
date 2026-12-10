@@ -6938,6 +6938,13 @@ corresponding row and full campaign.
 
 ### P104-004 criteria and diagnostic history {#p104-004-tracker-history}
 
+**2026-12-10 authority review.** S008 binds Vault operations to both
+owner signatures for successor and renewal. The provider caps and stores
+the set with the new generation and checks it at passport issuance and
+each Vault effect. The shared delegate predicate checks the role, holder,
+generation and interval for both lanes. The joined gate remains open.
+[Scoped successor and renewal](../60-solutions/008-agora/008-agora.md#recovery-device-successor).
+
 **2026-12-04 [current-source owner and grantee retake](#p104-m2-current-custody-readback).** B selected base two, committed reserved repair seven and activated index two only after enrollment and provider restart. The clean grantee replacement opened identical historical bytes.
 
 **2026-12-04 [fresh stable-mount activation](#p104-agora-restored-exact-limit).** The isolated provider cut both still-valid predecessors, confirmed repaired head 8 and admitted generation 6. The fresh S027 profile activated Participant key index 3 and opened the original 1,140 bytes through local recovery.
@@ -7307,6 +7314,11 @@ corresponding row and full campaign.
 **Installed fragment deadlines (2026-12-03).** The [fresh two-daemon retake](#p104-installed-mailbox-deadline) retained exact direct and four-fragment readback while both elapsed and beyond-retention fragment deadlines joined six earlier terminal refusals with zero additional INAC/cache effects. All 13 signed PDUs passed exporter checks. The synthetic-clock diagnostic resolves the installed deadline disposition only; late receive, operational time, erasure, production mapping and fresh qualification remain open. Where P104-018 selects time-dependent secret retirement, model the order of delivery and retirement before Rust implementation and compare the same traces. Wire P104-018 into both daemon-installed Matrix paths. Freeze authenticated header, KDF context and nonce handling with a cross-reader vector. Run the §3.2 local-recipient check after direct delivery and after chunk reassembly. Exercise two nodes through send → Matrix event/chunks → open → INAC → peer artifact readback. Cover sender/recipient mismatch, `sender-unauthenticated`, unknown suite, retired key, revocation during send, and retry after room repair. Cryptographic refusal causes zero INAC admissions or peer artifact writes. Measure complete encoded events and exercise the existing bounded chunk store, dated v1 read, pending delivery at cutover, retirement and operator recovery per §4. Expire v1 items where AD controls retention. S023, AD host and daemon signer integration owners
 
 ### P104-006 criteria and diagnostic history {#p104-006-tracker-history}
+
+**2026-12-10 recording review.** Schema Gate checks that the first
+recipient outcome is a wrapped owner at both prepare-result and submit
+boundaries. Persisted V1 decisions keep their owner-first order. The
+joined gate still depends on P104-028.
 
 **2026-12-04 [N10/J10 first submission diagnostic](#p104-n10-j10-first-submission).** The probe observed `stored` on its first submission, one provider write and eight exact reads. The earlier ordinary response remains unknown and the separate latency sample exceeded its limit.
 

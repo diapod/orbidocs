@@ -10,6 +10,7 @@ Both ceremonial owners approve a new validity interval for the exact existing pa
 |---|---|---|---|
 | [`schema`](#field-schema) | `yes` | const: `agora-recovery-device-renewal.v1` |  |
 | [`provider/key/id`](#field-provider-key-id) | `yes` | string | Independently pinned provider audience. |
+| [`vault/operations`](#field-vault-operations) | `no` | array | Owner-approved Vault operations for the generation, in put, list, get, delete order. Empty grants no Vault operations. Omission represents a historical or initial generation without an owner-approved operation set. |
 | [`line/id`](#field-line-id) | `yes` | string | Opaque provider-specific line id. |
 | [`operation/id`](#field-operation-id) | `yes` | string | Stable operation id for exact renewal and receipt readback. |
 | [`authority/generation`](#field-authority-generation) | `yes` | integer | Expected currently registered authority generation. |
@@ -43,6 +44,14 @@ Both ceremonial owners approve a new validity interval for the exact existing pa
 - Shape: string
 
 Independently pinned provider audience.
+
+<a id="field-vault-operations"></a>
+## `vault/operations`
+
+- Required: `no`
+- Shape: array
+
+Owner-approved Vault operations for the generation, in put, list, get, delete order. Empty grants no Vault operations. Omission represents a historical or initial generation without an owner-approved operation set.
 
 <a id="field-line-id"></a>
 ## `line/id`
