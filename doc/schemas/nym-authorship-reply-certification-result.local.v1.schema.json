@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-reply-certification-result.local:v1",
+  "title": "nym-authorship-reply-certification-result.local.v1",
+  "description": "The unique local certification reference, when found by scope and certificate validity. Ordinary authorship independently verifies current authority.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "nym-authorship-reply-certification-result.local.v1"
+    },
+    "record/id": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50
+    },
+    "profile/digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50
+    },
+    "context/digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50
+    },
+    "topic/key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "disclosure/scope": {
+      "enum": [
+        "federation-scoped",
+        "cross-federation",
+        "public-aggregate-only"
+      ]
+    },
+    "match": {
+      "enum": [
+        "none",
+        "unique",
+        "multiple"
+      ]
+    },
+    "certification/id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$",
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "required": [
+    "schema",
+    "record/id",
+    "profile/digest",
+    "context/digest",
+    "topic/key",
+    "disclosure/scope",
+    "match",
+    "certification/id"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "match": {
+          "const": "unique"
+        },
+        "certification/id": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "properties": {
+        "match": {
+          "enum": [
+            "none",
+            "multiple"
+          ]
+        },
+        "certification/id": {
+          "type": "null"
+        }
+      }
+    }
+  ]
+}

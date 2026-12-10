@@ -2733,6 +2733,21 @@ remain gates. This uses the collection-status budget for private retention, not
 a new first-emission permission. Native holds/egress and complete issuance/runtime
 qualification remain under P015-005-ADC and ADC-001/003/004/005.
 
+## Local certification lookup for a v5 reply
+
+The operator can start a related draft from an admitted public v5 statement
+in the local relay view. The operator-only lookup resolves that target through
+the existing local relation resolver. It reads local sealed applicant
+checkpoints and matches the current epoch, profile, context, certificate time
+and exact publication use. It returns an operation reference only for a
+unique match. A match guides form preparation. Ordinary preview and signing
+recheck current status, key use and target authority, and publication still
+requires separate destination consent.
+
+The local lookup uses `nym-authorship-reply-certification-request.local.v1`
+and `nym-authorship-reply-certification-result.local.v1`. It does not contact
+an issuer or create a preview, certificate, signature or delivery request.
+
 ## Related signal issuance v4
 
 The [P013 related-authoring continuation](../013-whisper-social-signal-exchange/contextual-grouping-and-joining.md)
