@@ -2275,8 +2275,16 @@ before sealing and before each carrier write. The carrier uses the
 adopted room ID. Publication is an irreversible external effect. A
 carrier error or an interrupted partially sent transfer withholds
 another attempt from the adapter and calls for observation of the
-original. Daemon enrollment, the legacy live receiver and durable
-reconciliation across process loss remain open.
+original.
+
+AD's dated inbound composition subscribes to the admitted room and
+legacy event type. It checks the fence before retaining each fragment,
+before opening the envelope and before calling INAC. Peer caching
+still requires INAC acceptance. The current carrier subscription
+supplies no independent pre-cutoff publication proof. A route that
+requires it refuses reception. Daemon enrollment, the installed
+backlog campaign and durable reconciliation across process loss remain
+open.
 
 ##### Durable mailbox reception {#durable-mailbox-reception}
 
