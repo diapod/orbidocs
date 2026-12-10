@@ -2290,8 +2290,17 @@ the Matrix account and device before starting either carrier. Startup
 observes both fences even without incoming events. Selecting v2 requires
 committed v1 write closure. The v1 receive tail has its own subscription
 and chunk storage. The archive excludes the legacy pin, key, fences and
-partial fragments. The installed backlog campaign and durable
-reconciliation across process loss remain open.
+partial fragments. The 2026-12-10 installed diagnostic on two Linux
+daemons and stock Synapse 1.162.0 crossed both cutoffs under the
+fixture clock. The read-only tail recovered a direct and a fragmented
+v1 envelope through INAC with exact peer-cache readback. A v2 delivery
+also succeeded during the tail window. A late v1 send created no
+events. Replaying the original direct event content after the read
+cutoff and restart created no INAC or peer-cache entries. The
+[P104 evidence](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-legacy-transition-model)
+indexes the eight signed PDUs. Durable reconciliation across process
+loss, the supported carrier delivery minimum and the operational NTS
+and runtime qualification gates remain open.
 
 ##### Durable mailbox reception {#durable-mailbox-reception}
 
