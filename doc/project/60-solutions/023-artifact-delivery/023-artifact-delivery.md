@@ -2317,9 +2317,17 @@ indirect object-store route cannot infer absence of its outer PUT
 from the Matrix journal. An installed stock-Synapse trial continued
 one ordinary deferred v1 admission on v2 with the same identity,
 enrollment binding and expiry. The exact artifact and its single
-signed v2 event survived another restart. Operational time and
-independent no-effect promotion for a reserved batch remain open in
-[P104](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-outbound-attempt-recovery).
+signed v2 event survived another restart.
+
+A successful legacy reservation now yields one permit for the initial
+carrier invocation. The same executor can instead commit the exact
+before-PUT stop against the reserved batch when a local gate refuses.
+The original journal can prove this state after reopen and before new
+v2 preparation. An invoked PUT, lost permit or incomplete commit leaves
+recovery at observation. The [local regression](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-local-before-put-settlement)
+checks this branch and the earlier admission binding. Installed
+qualification, operational time and independent no-effect evidence
+after invocation remain open.
 
 AD's dated inbound composition subscribes to the admitted room and
 legacy event type. It checks the fence before retaining each fragment,
