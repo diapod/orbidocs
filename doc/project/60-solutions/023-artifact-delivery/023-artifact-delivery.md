@@ -2282,7 +2282,12 @@ the batch as possibly emitted before the first irreversible-external
 PUT. An acknowledgement or complete no-effect proof covers the same
 work, route and ordered batch. The observation path can settle
 confirmed work. Missing proof or an older unclassified admission
-leaves new publication withheld. The AD admission guard now preserves
+leaves new publication withheld. Using an empty local journal as proof
+requires AD to bind the exact enrolled journal to the original work.
+Re-enrolling the same route creates new custody and cannot confer
+absence for earlier work. The currently retained static v1 admission
+profile supports positive observations of original attempts. The AD
+admission guard now preserves
 the original transport profile and withholds dispatch to a replacement
 adapter before emission debit. The dated v2 adapter also withholds older
 unclassified jobs. The dated v1 sender now freezes the exact PUT batch

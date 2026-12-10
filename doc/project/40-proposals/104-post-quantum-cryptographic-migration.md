@@ -7201,7 +7201,14 @@ batch stays confirmed. Fresh ordinary v2 work follows its own gates.
 
 Lean 4.19 checked nine new theorems and 18 attempt-recovery traces in
 [the legacy transition model](node:ad-host/lean/MatrixLegacyTransition.lean),
-alongside the original 30 cutoff traces.
+alongside the original 30 cutoff traces. Three additional theorems
+check the join required for local absence to grant retry eligibility.
+A complete authenticated journal must belong to the exact route and
+enrollment captured by AD at original admission. An empty replacement
+journal on the same route leaves old work unclassified, as does a
+static v1 profile with no enrollment identity. This restriction leaves
+positive observation of the exact old PUT available. The Rust
+admission and promotion path has yet to adopt this join.
 
 The AD provenance guard now records the host-selected transport
 profile with first admission. A restarted dated v2 adapter keeps
