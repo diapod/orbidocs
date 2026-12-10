@@ -1707,9 +1707,11 @@ effect-transaction clock against `valid/from` inclusively and
 no first-write authority. The delegated lane cannot carry this field.
 
 The interval authorizes the effect and is separate from the prepared write.
-An owner in the current repair generation can recover the original receipt
-after expiry by resubmitting the exact operation and snapshot. A new
-generation closes that replay path. A new invocation of the owner's
+An owner in the current repair generation can obtain a signed receipt
+for the original acceptance after expiry by resubmitting the exact
+operation and snapshot. The provider can sign the same acceptance again.
+The signature bytes can differ between receipts. A new generation
+closes that replay path. A new invocation of the owner's
 ceremony can sign a fresh interval for an unacknowledged staged write.
 The ceremony preserves its operation id, predecessor and ciphertext.
 The provider linearizes this retry with the same operation lookup and
