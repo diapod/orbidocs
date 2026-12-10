@@ -4992,6 +4992,27 @@ revision, compiler identity and readback. Its index is
 `fed-crypto/p104-028-77322f9-n100-j100-yfiy5yki/combined-timing-readback/manifest.sha256`
 with SHA-256 `3187736e88cbc0e964640c41cbced1e5174f3f0225abcfbfece33bc24ff859f1`.
 
+#### Fresh matrix preflight (2026-12-10) {#p104-fresh-matrix-preflight}
+
+The staged campaign verifies the ordinary reader, provider, writer and
+attached I/O observer before boot. It uses one pinned build set across
+the twelve cells. Participant cells export the accepted grant and use
+the Participant inspector to verify the signed journal in the stopped
+profile. Nym cells use the Nym inspector. The two paths use the
+credentials required by their own inspector. The duration and I/O
+limits are unchanged.
+
+Five synthetic checks passed. They cover both inspector paths,
+refusal of a substituted grant or an active Participant basis, and
+rejection of duplicate cells, mixed reader pins, missing refusal
+observations and false budget verdicts. The staged Participant cell
+passed the launch-manifest check. The preflight started no profile or
+guest and produced no new timing or I/O samples.
+
+The 12-member preflight collection is indexed by
+`fed-crypto/p104-028-fresh-matrix-20261210.lQnVXZ7I/preflight-readback/manifest.sha256`
+with SHA-256 `03fc9517a75bcfaee2e29fcf50c874309fd567e4c9a8af6006fed15f66fea1fe`.
+
 ### N10/J10 first submission diagnostic (2026-12-04) {#p104-n10-j10-first-submission}
 
 A fresh N10/J10 profile used the pinned same-source writer probe. Its
@@ -7361,6 +7382,11 @@ reads, with 21 exact reads in total. The six warm controls took
 20.040–23.140 ms. The guest clock was behind the host and the signed-start
 stage took less than 0.1 ms in the probes. The earlier misses and normal
 matrix status are unchanged.
+
+**2026-12-10 [fresh matrix preflight](#p104-fresh-matrix-preflight).**
+The harness verified the shared build pins and staged a Participant
+cell on ORB. Five synthetic harness checks passed. The full run still
+requires the comparable native storage setup.
 
 **2026-12-04 [paired N1/J100 publication timing](#p104-n1-j100-output-timing).** A 25.993 ms diagnostic warm read included 18.080 ms in two output syncs. All ordinary paired reads met the limits and the earlier matrix breaches remain unattributed.
 
