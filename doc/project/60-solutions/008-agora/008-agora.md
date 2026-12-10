@@ -1611,7 +1611,7 @@ described above.
 
 | Record | Expected signing key | Bindings |
 | --- | --- | --- |
-| [CAS](../../../schemas/agora-recovery-line-cas.v1.schema.json) | Current line writer or ceremonial owner for a granted repair | Provider key id, opaque line id, authority generation, operation id, exact predecessor, ciphertext digest, byte count and capacity lane. |
+| [CAS](../../../schemas/agora-recovery-line-cas.v1.schema.json) | Current line writer or ceremonial owner for a granted repair | Provider key id, opaque line id, authority generation, operation id, exact predecessor, ciphertext digest, byte count, capacity lane and signed validity interval for the first owner repair effect. |
 | [Receipt](../../../schemas/agora-recovery-line-receipt.v1.schema.json) | Independently pinned provider | Line and immutable acceptance fact. Acknowledges the committed effect for this operation id. |
 | [Head query](../../../schemas/agora-recovery-line-head-query.v1.schema.json) | Admitted line reader | Provider, line, current authority generation and a fresh 32-byte client nonce. |
 | [Head attestation](../../../schemas/agora-recovery-line-head-attestation.v1.schema.json) | Independently pinned provider | Query scope and nonce, current authority generation, observed provider time and the current acceptance fact. The fact is null for an admitted empty line. |
@@ -1683,12 +1683,12 @@ declared length and digest of its exact octets. The effect transaction
 reads the current line, authority and prior operation result in the
 same snapshot. The deduplication key is the provider-scoped
 `(line/id, operation/id)`. A retry under current authority over the
-same signed body and snapshot digest returns the original acceptance
-fact, even when a later version has become head. A different body under
-that id is a conflict. A new write compares the exact previous version
-and digest. The provider assigns the successor version and sets the
-time of acceptance. Write blob, acceptance and projection atomically
-before signing the receipt. A response lost after commit leaves the
+same prepared write returns the original acceptance fact, even when a
+later version has become head. A changed predecessor, snapshot digest,
+byte count, generation or lane under that id is a conflict. A new write
+compares the exact previous version and digest. The provider assigns the
+successor version and the acceptance time. Write blob, acceptance and
+projection atomically before signing the receipt. A response lost after commit leaves the
 outcome unknown to the caller until verified readback. Reconciliation
 compares the entire acceptance with the prepared write, including the
 lane, authority generation and exact predecessor.
@@ -1700,12 +1700,20 @@ transaction. The persisted floor protects against using an expired
 authority after a clock rollback and restart. A refusal creates no
 acceptance, record or grant. Equal timestamps require no new floor write.
 
-The current draft of owner repair CAS uses the cut generation, exact
-current predecessor and one available repair slot as its validity fence.
-It has no separate wall-clock deadline. Replay of a committed repair
-still requires the exact operation, body and current repair generation.
-A new generation closes that replay path. The deadline question stays
-open for contract freeze.
+A first owner repair also requires a signed
+`repair/validity` interval of at most 300 seconds. The provider compares its
+effect-transaction clock against `valid/from` inclusively and
+`valid/until` exclusively. A missing interval gives historical controls
+no first-write authority. The delegated lane cannot carry this field.
+
+The interval authorizes the effect and is separate from the prepared write.
+An owner in the current repair generation can recover the original receipt
+after expiry by resubmitting the exact operation and snapshot. A new
+generation closes that replay path. A new invocation of the owner's
+ceremony can sign a fresh interval for an unacknowledged staged write.
+The ceremony preserves its operation id, predecessor and ciphertext.
+The provider linearizes this retry with the same operation lookup and
+can consume the repair slot only once.
 
 Admission charges physical capacity for ordinary payload byte and
 version quotas, plus a separate owner repair allowance. Reserve at least
