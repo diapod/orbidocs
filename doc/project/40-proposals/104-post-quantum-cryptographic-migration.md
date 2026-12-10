@@ -4904,6 +4904,27 @@ bytes when run directly. The control is recorded at
 with SHA-256 `a6eb96615e4a0f02b6e43c1482484d6214218fd285ca7c980141e2665907d42c`. The host and guest clock observations cover this
 run. The separate operational NTS requirement remains open.
 
+The repaired observer starts libtest directly and attaches after its
+startup marker. The reader receives its credential on a private stdin
+pipe only after LLDB arms the breakpoints. A local control measured four
+pairs of file and directory syncs. A missing breakpoint gave a refusal
+with zero output and no surviving reader. The exact observer source and
+controls are indexed by
+`fed-crypto/p104-028-observer-controls-20261210.gxl8XPPy/verified-observer.sha256`
+with SHA-256 `bd245d1d2cf9b4d0cd0902dc0459a91373bd59e75eee0870d12a0cf2af115f56`.
+
+The first attached-observer retake stopped at a local API refusal before
+any recording job or I/O sample. The verified refusal is indexed by
+`fed-crypto/p104-028-77322f9-n100-j100-utt2cet1/before-observer-refusal/manifest.sha256`
+with SHA-256 `e9d6c5ed0950b3cf0be9c598410541bbbbd8b323780838adcad88b5a4308d9b7`.
+The fresh retake stored one recording and produced one exact ordinary
+read and four exact independently observed I/O reads. Each had two
+`F_FULLFSYNC` calls, zero journal commits and zero SQLite `xSync` calls.
+Both provider and guest shut down cleanly. The readback is indexed by
+`fed-crypto/p104-028-77322f9-n100-j100-icaqfcvi/attached-io-readback/manifest.sha256`
+with SHA-256 `b9660720b1e49130cf06e7fecf14a074e97ede780129619fab37b30eb42202e5`.
+This retake measured I/O. The paired warm timing overruns remain open.
+
 ### N10/J10 first submission diagnostic (2026-12-04) {#p104-n10-j10-first-submission}
 
 A fresh N10/J10 profile used the pinned same-source writer probe. Its
@@ -7256,7 +7277,8 @@ The current release run stored exactly one recording and verified nine
 byte-identical reads. Four I/O samples met the output-only sync budget
 on independent readback. A paired retake reproduced warm overruns and
 captured passport-start, file sync and other local costs. Its own I/O
-process timed out before producing samples. The earlier comparable
+process timed out before producing samples. The attached-observer retake
+verified all four independent I/O samples. The earlier comparable
 ordinary matrix remains at eight passing cells out of eleven.
 
 **2026-12-04 [paired N1/J100 publication timing](#p104-n1-j100-output-timing).** A 25.993 ms diagnostic warm read included 18.080 ms in two output syncs. All ordinary paired reads met the limits and the earlier matrix breaches remain unattributed.
