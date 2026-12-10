@@ -2855,6 +2855,12 @@ its account, device and transport. One room event can supply the transport
 fact for several independently observed relays. Its acknowledgement attests
 only to transport to the room.
 
+The local operator can list adopted direct relay authorities via
+[`agora-publication-destinations.local.v1`](../../schemas/agora-publication-destinations.local.v1.schema.json).
+The local read exposes only the configured authority IDs. Publication requires
+the operator to approve the exact record, destinations, route and consent
+deadline separately.
+
 For a named case publication, a retained observation can outlive explicit loss
 of the author's full-record material. The owner seals the observation,
 verified contextual scope and signed submission in the existing journal.

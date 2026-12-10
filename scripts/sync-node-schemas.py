@@ -245,6 +245,7 @@ SCHEMA_WHITELIST = (
     "dator-named-publication-readback.local.v1.schema.json",
     "agora-opinion-publication-readback.local.v1.schema.json",
     "agora-opinion-publication-withdraw.local.v1.schema.json",
+    "agora-publication-destinations.local.v1.schema.json",
     "agora-publication-withdrawn.local.v1.schema.json",
     "agora-publication-handoff.local.v1.schema.json",
     "agora-publication-submission.v1.schema.json",

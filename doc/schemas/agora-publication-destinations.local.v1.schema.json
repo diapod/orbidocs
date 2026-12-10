@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-destinations.local:v1",
+  "title": "agora-publication-destinations.local.v1",
+  "description": "Operator-local catalog of adopted named direct Agora relay authorities. Entries are selectable destinations and convey no consent or delivery authorization.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "agora-publication-destinations.local.v1"
+    },
+    "destination/ids": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "destination/ids"
+  ]
+}
