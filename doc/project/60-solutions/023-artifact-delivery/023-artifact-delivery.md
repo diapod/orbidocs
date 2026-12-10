@@ -2289,7 +2289,11 @@ unclassified jobs. The dated v1 sender now freezes the exact PUT batch
 in its device-local journal under an authenticated index. One committed
 reservation authorizes the attempt. The original complete acknowledgement
 can settle that work after reopen. An unresolved batch stays pending.
-Independent readback of a lost acknowledgement remains open in
+The observation port matches exact decoded content and transaction IDs
+through the authenticated Matrix device and concrete room, under bounded
+read limits. Only complete corroboration settles the batch. The dated v2
+adapter can invoke the retained v1 observer without invoking either
+send path. Installed process-loss evidence remains open in
 [P104](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-outbound-attempt-recovery).
 
 AD's dated inbound composition subscribes to the admitted room and
