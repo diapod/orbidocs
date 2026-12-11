@@ -4,12 +4,12 @@
   "title": "agora-destination-coverage-inspection.local.v1",
   "x-dia-workflow": "project",
   "x-dia-status": "draft",
-  "description": "Local observation of a stopped SQLite relay. The revision identifies the exact inspector executable by SHA-256. The report grants no recovery authority.",
+  "description": "Local observation of a stopped SQLite relay. Inspection grants no recovery authority.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema",
-    "revision",
+    "inspector/executable-sha256",
     "scope",
     "observation",
     "sql",
@@ -19,8 +19,12 @@
     "schema": {
       "const": "agora-destination-coverage-inspection.local.v1"
     },
-    "revision": {
-      "$ref": "#/$defs/digest"
+    "inspector/executable-sha256": {
+      "description": "SHA-256 of the inspecting executable, in lowercase hexadecimal as printed by sha256sum.",
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
     },
     "scope": {
       "$ref": "#/$defs/digest"
@@ -89,5 +93,96 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "observation": {
+            "const": "pending-matched"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sql": {
+            "type": "object"
+          },
+          "fence": {
+            "properties": {
+              "pending": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observation": {
+            "const": "ambiguous-pending"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fence": {
+            "properties": {
+              "pending": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observation": {
+            "const": "committed-matched"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sql": {
+            "type": "object"
+          },
+          "fence": {
+            "properties": {
+              "pending": {
+                "type": "null"
+              },
+              "committed": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observation": {
+            "const": "coverage-unavailable"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fence": {
+            "properties": {
+              "pending": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

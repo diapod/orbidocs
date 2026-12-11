@@ -2,14 +2,14 @@
 
 Source schema: [`doc/schemas/agora-destination-coverage-inspection.local.v1.schema.json`](../../schemas/agora-destination-coverage-inspection.local.v1.schema.json)
 
-Local observation of a stopped SQLite relay. The revision identifies the exact inspector executable by SHA-256. The report grants no recovery authority.
+Local observation of a stopped SQLite relay. Inspection grants no recovery authority.
 
 ## Fields
 
 | Field | Required | Shape | Description |
 |---|---|---|---|
 | [`schema`](#field-schema) | `yes` | const: `agora-destination-coverage-inspection.local.v1` |  |
-| [`revision`](#field-revision) | `yes` | ref: `#/$defs/digest` |  |
+| [`inspector/executable-sha256`](#field-inspector-executable-sha256) | `yes` | string | SHA-256 of the inspecting executable, in lowercase hexadecimal as printed by sha256sum. |
 | [`scope`](#field-scope) | `yes` | ref: `#/$defs/digest` |  |
 | [`observation`](#field-observation) | `yes` | enum: `committed-matched`, `pending-matched`, `ambiguous-pending`, `coverage-unavailable` |  |
 | [`sql`](#field-sql) | `yes` | ref: `#/$defs/nullableHead` |  |
@@ -21,6 +21,138 @@ Local observation of a stopped SQLite relay. The revision identifies the exact i
 |---|---|---|
 | [`digest`](#def-digest) | string |  |
 | [`nullableHead`](#def-nullablehead) | unspecified |  |
+
+## Conditional Rules
+
+### Rule 1
+
+When:
+
+```json
+{
+  "properties": {
+    "observation": {
+      "const": "pending-matched"
+    }
+  }
+}
+```
+
+Then:
+
+```json
+{
+  "properties": {
+    "sql": {
+      "type": "object"
+    },
+    "fence": {
+      "properties": {
+        "pending": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}
+```
+
+### Rule 2
+
+When:
+
+```json
+{
+  "properties": {
+    "observation": {
+      "const": "ambiguous-pending"
+    }
+  }
+}
+```
+
+Then:
+
+```json
+{
+  "properties": {
+    "fence": {
+      "properties": {
+        "pending": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}
+```
+
+### Rule 3
+
+When:
+
+```json
+{
+  "properties": {
+    "observation": {
+      "const": "committed-matched"
+    }
+  }
+}
+```
+
+Then:
+
+```json
+{
+  "properties": {
+    "sql": {
+      "type": "object"
+    },
+    "fence": {
+      "properties": {
+        "pending": {
+          "type": "null"
+        },
+        "committed": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}
+```
+
+### Rule 4
+
+When:
+
+```json
+{
+  "properties": {
+    "observation": {
+      "const": "coverage-unavailable"
+    }
+  }
+}
+```
+
+Then:
+
+```json
+{
+  "properties": {
+    "fence": {
+      "properties": {
+        "pending": {
+          "type": "null"
+        }
+      }
+    }
+  }
+}
+```
+
 ## Field Semantics
 
 <a id="field-schema"></a>
@@ -29,11 +161,13 @@ Local observation of a stopped SQLite relay. The revision identifies the exact i
 - Required: `yes`
 - Shape: const: `agora-destination-coverage-inspection.local.v1`
 
-<a id="field-revision"></a>
-## `revision`
+<a id="field-inspector-executable-sha256"></a>
+## `inspector/executable-sha256`
 
 - Required: `yes`
-- Shape: ref: `#/$defs/digest`
+- Shape: string
+
+SHA-256 of the inspecting executable, in lowercase hexadecimal as printed by sha256sum.
 
 <a id="field-scope"></a>
 ## `scope`
