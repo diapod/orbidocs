@@ -3387,7 +3387,7 @@ attests what the operator inspected and carries no authority to advance a fence.
 |---|---|
 | `pending-matched` | Restart the original relay. Its normal reconciliation promotes exactly this SQL successor. Inspect again after a clean stop for `committed-matched`. |
 | `committed-matched` | Resume the original installation. The ordinary readback still checks the signed window and the installed coverage start. |
-| `ambiguous-pending` | SQL at the preceding head is consistent with both an interrupted transaction and a later restore. Compare independent backup, restore and transaction history. Recover the exact pending SQL head, including its WAL, on the original backing if available. Only a verified head match enables promotion. |
+| `ambiguous-pending` | Compare the reported SQL head with the committed head in the marker. Equality is consistent with both an interrupted transaction and a later restore. An unrelated or missing SQL head gives no continuity evidence. Check independent backup, restore and transaction history. Recover the exact pending SQL head, including its WAL, on the original backing if available. Only a verified head match enables promotion. |
 | `coverage-unavailable` or inspection refusal | Preserve the incident. For a live writer stop it cleanly. Let the original owner perform normal staged-file recovery before inspection. If the matching backing cannot be recovered, start fresh coverage on a separately admitted installation. Earlier windows remain unresolved. |
 
 An operator assertion alone cannot distinguish rollback from restore. Deleting a
