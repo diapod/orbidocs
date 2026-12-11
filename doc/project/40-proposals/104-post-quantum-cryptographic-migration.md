@@ -8409,8 +8409,28 @@ transaction and response stages on a dedicated opt-in log target; 46 provider
 tests, one filter test and the binary build passed. A stage before transport
 does not prove a provider effect, while an absent commit stage does not prove
 the absence of one. A fresh joined run with one job in flight, the independent
-provider row and the Messaging receipt is still required to locate the earlier
-timeout and qualify the writer.
+provider row and the Messaging receipt is required to discriminate a fresh
+failure. A successful fresh run alone cannot explain the earlier timeout or
+qualify the writer.
+
+**2026-12-11 current-source writer trace.** On Node `8847269eaa`, the
+ordinary Messaging acceptor and worker, Daemon and independent Agora ran from
+one pinned optimized Linux arm64 build. One signed synthetic message reached
+one committed provider PUT, one durable provider entry and a `stored` Messaging
+receipt with the same exact-entry digest. The read-only job observer saw
+`absent → pending → outcome-unknown → stored` with zero deferrals; its
+`attempt_count` is a deferral counter, not a count of successful PUTs. The
+selected 24-member private collection
+`fed-crypto/p104-m2-writer-trace-current-20261211/retained-writer` passed
+retained-only verification; its manifest SHA-256 is
+`c88a367f429fe44842a25bc3b53119673c0ee71f7f5af86cb00449146d4df2e8`.
+The first copied harness refused before provider effects due to a mismatched
+daemon-command guard; the passing run used a fresh profile. A read-only
+postcheck corrected the counter interpretation without repeating PUT. This
+successful writer trace does not explain the earlier four-deferral timeout.
+The [Node audit](node:docs/audits/P104-004-006-AGORA-RESTART-READBACK-2026-12-11.md)
+records pins and scope. The joined M1/M2 fault matrix and production gates
+remain open, so P104-006 stays in progress.
 
 #### Signed current-source near-limit retake (2026-12-11) {#p104-006-signed-current-size}
 
