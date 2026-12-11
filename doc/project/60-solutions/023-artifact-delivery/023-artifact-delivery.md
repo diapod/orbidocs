@@ -2324,10 +2324,11 @@ carrier invocation. The same executor can instead commit the exact
 before-PUT stop against the reserved batch when a local gate refuses.
 The original journal can prove this state after reopen and before new
 v2 preparation. An invoked PUT, lost permit or incomplete commit leaves
-recovery at observation. The [local regression](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-local-before-put-settlement)
-checks this branch and the earlier admission binding. Installed
-qualification, operational time and independent no-effect evidence
-after invocation remain open.
+recovery at observation. The [installed release retake](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-installed-before-first-put)
+checked continuation of the original admission after a stop, conservative
+recovery after an unobserved invocation, and exact settlement after a
+committed invocation lost its response. The operational time gate and
+independent no-effect evidence after invocation remain open.
 
 AD's dated inbound composition subscribes to the admitted room and
 legacy event type. It checks the fence before retaining each fragment,
