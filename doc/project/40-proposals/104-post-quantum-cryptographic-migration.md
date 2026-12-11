@@ -7448,6 +7448,37 @@ This establishes these three installed recovery cases under the fixture
 clock. Independent no-effect evidence after carrier invocation, full
 corpus replay and operational NTS remain open.
 
+#### Shared durable-journal traces (2026-12-11) {#p104-mailbox-durable-journal-traces}
+
+Lean 4.19 and Rust 1.88 replayed the same 16 traces at the durable
+boundary of a dated direct Matrix submission. Preparation remains in
+memory until the sender commits the exact ordered batch together with
+its possible-effect state. Lean projects that preparation to an
+absent reservation and proves that the projection preserves the
+recovery decision. The separate 18-trace model retains its abstract
+preparation and authenticated carrier-proof cases.
+
+The Rust replay uses the production SQLite journal and adapter.
+A deferred foreign-key constraint lets the attempted update reach
+`COMMIT` and verifies rollback. After reopen, a failed reservation
+has no permit, and a failed acknowledgement or before-PUT settlement
+preserves the possible-effect state. An existing acknowledgement
+and a certified local stop each resist a conflicting later settlement.
+The test compares exact transaction IDs, encoded content and
+acknowledgements, checks the original enrollment and verifies zero
+carrier calls from the recovery decision.
+
+The complete native run passed 158 AD Host and 212 Artifact Delivery
+library tests. Lean also checked the earlier 30 cutoff and 18 abstract
+attempt traces. The five-member archive
+`fed-crypto/p104-m4-journal-traces.hvm1Qr4w/retained-regression`
+passed SHA-256 readback
+`65e544b156109ed7751efb86292847e38a8178411e717e92daa16c372c50be53`.
+The [installed retake](#p104-mailbox-installed-before-first-put) supplies
+the carrier evidence separately. The abstract preparation and independent
+proof cases still have their own correspondence and qualification work.
+Operational NTS remains open.
+
 ### Retired event ingress (2026-12-03) {#p104-retired-mailbox-ingress}
 
 The AD worker acknowledges a Matrix event after the local epoch store returns
@@ -8056,6 +8087,11 @@ requires the comparable native storage setup.
 **Current independent nym grantee (2026-12-01, Node `45a3f3feb`).** The ordinary daemon minted two private nyms and exported one encrypted recovery bundle. The synthetic provisioning helper emitted only the selected binding and public descriptors. The normal writer wrapped one recording to the owner and selected nym. A distinct read-only device admitted the owner-signed encrypted pointer and listed the exact artifact. Selecting the other active nym refused without creating a current index. Exact staging replay preserved the device-sealed bytes. After an independent provider restart the intended nym opened the original 1140 bytes using the ordinary passphrase, with the mnemonic file moved out of the profile. After grant expiry the same attempt produced no output with the device delegation still valid. The private acceptance archive retains `fed-crypto/p104-agora-current-nym/evidence/current-nym-manifest.json`, SHA-256 `38166a2524acc950573aa462bf9d3b37b9a2a4d7a2bbaa5439cbb40f028ec8f2`. The fixture selects an already known artifact and role. At this 2026-12-01 checkpoint, optimized first-family latency and journal I/O remained open; the 2026-12-02 diagnostic subsequently met that local cost budget under its recorded pins. Fresh integrated qualification and production admission remain open. Node custody and first family owners
 
 ### P104-005 criteria and diagnostic history {#p104-005-tracker-history}
+
+**2026-12-11 [shared durable-journal traces](#p104-mailbox-durable-journal-traces).**
+Lean and the production Rust store and adapter agreed on 16 durable
+cases, including acknowledgement conflicts, old enrollment and
+SQLite rollback. Rust checked exact retained bytes after reopen.
 
 **2026-12-11 [installed stop and outcome controls](#p104-mailbox-installed-before-first-put).**
 The ordinary release daemon resumed the proven before-PUT stop once
