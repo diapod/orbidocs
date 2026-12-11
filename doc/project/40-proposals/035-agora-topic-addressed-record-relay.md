@@ -3386,8 +3386,11 @@ Each invocation creates a private directory under the incident. Only a
 successful inspection publishes the final report. Failed attempts can leave a
 temporary file in their own directory. Keep the executable in place during
 inspection. Compare `inspector/executable-sha256` directly with the release
-artifact's lowercase hexadecimal SHA-256. For an installed executable use
-`shasum -a 256 "$(command -v orbiplex-node-agora-service)"`. Sign the report
+artifact's lowercase hexadecimal SHA-256. Use
+`sha256sum "$(command -v orbiplex-node-agora-service)"` on Linux or
+`shasum -a 256 "$(command -v orbiplex-node-agora-service)"` on macOS.
+If the executable digest cannot be read, the inspector reports
+`coverage-inspector-digest-unavailable`. Sign the report
 according to local incident policy where required. The observation grants no
 authority to advance or discard a fence.
 
@@ -3451,7 +3454,7 @@ here rather than maintaining duplicate task status.
 | P035-001 | Freeze producer-to-AD publication binding | done | Existing S023 `agora-default`; S010-002-AGORA for A1b | Inventory UI, Dator, Seed Directory and other direct publishers; classify local-only/test clients separately; pin caller/authority propagation, exact signed bytes, intent/delivery correlation, timeout semantics and ownership of every existing outbox. Contract fixtures cover policy refusal before effects and recovery after submission ambiguity. Qualify per-destination outcomes with the SQLite and Matrix consumers, including a shared room event with independent relay observations and the qualified single-hop egress path. A1a qualified the SQLite subset under P013-DFR-004-RELAY. `node:docs/evidence/agora-publication-delivery/2026-12-02-named-sqlite/README.md`. The A1b single-hop egress witness satisfies S010-002-AGORA. The producer/outbox inventory below records the scoped owners. `node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`. |
 | P035-002 | Migrate Node-owned publishers | done | P035-001 | P026 compose/opinion/comment authoring, P067 Dator offer snapshots and accepted Seed facts use the same host delivery seam with explicit route configuration. UI reports pending versus confirmed publication. No duplicate sends or component-private transport retries. Raw and unaccepted Seed requests are kept out of publication. Domain state survives delivery failure. The A2 run qualified the installed producers. P035-001 now satisfies the delivery-binding dependency. |
 | P035-003 | Retain local and remote relay acceptance | done | P035-002 | Exercise actual producer -> signer -> AD -> local/remote Agora -> query with unchanged record id/signature/about fields. Outage, remote-accepted/lost-response, restart, duplicate retry, expired/revoked authority and denied topic fixtures pass. Private fallback is refused. Preserve Matrix federation and direct relay API compatibility. The A2 run qualified ten runtime cases. The named publishers and compatibility case use the topology described below. |
-| P035-003-PERF | Qualify destination coverage cost before alpha-node | todo | P035-003; P035-019-DEFER | Relay owner measures fresh writes, repeated positive reads and deferred intake on the weakest supported hardware class under contention, including time queued on the writer and impact on ordinary ingest. Evaluate a verified head cached under the owner lock. Document all SQL writers, advisory-lock assumptions, restore detection and invalidation on errors. Require full reconciliation on open and after failure, independent inspection, and crash/restore tests before adopting a cache. |
+| P035-003-PERF | Qualify destination coverage cost before alpha-node | todo | P035-003; P035-019-DEFER | The reference-host full-journal baseline is recorded in the Node implementation ledger under `agora-producer-delivery-integration`. Relay owner measures fresh writes, repeated positive reads and deferred intake on the weakest supported hardware class under contention, including time queued on the writer and impact on ordinary ingest. Evaluate a verified head cached under the owner lock. Document all SQL writers, advisory-lock assumptions, restore detection and invalidation on errors. Require full reconciliation on open and after failure, independent inspection, and crash/restore tests before adopting a cache. |
 
 The 2026-12-03 A2 evidence covers the named SQLite producers and ordinary
 Matrix publication on one stock Synapse homeserver with two relays.
