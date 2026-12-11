@@ -7753,6 +7753,35 @@ records the phase boundary: B's later authorized write in the first cell is
 separate from A's refusal. Fixture incident observations and the remaining
 production and joined fault gates keep P104-004 and P104-006 in progress.
 
+#### Post-merge Agora and Matrix retake (2026-12-11) {#p104-post-merge-retake-1211}
+
+After integrating Node master `899a55ad4` and Orbidocs main `ae7ce70a`,
+two fresh Agora cells and three fresh Matrix cells passed on the pinned
+Node `17cd3c867` Linux arm64 release build and Orbidocs `0a82ce05`.
+Both Agora cells refused old A with HTTP 403 after provider restart and
+recovered exactly 1,140 original bytes through R6 for both B and the
+replacement grantee. The complete-history cell permitted one authorized
+successor write. The missing-head cell repaired from base two to head
+seven, withheld activation and the stale writer, and retained only the
+original recording.
+
+The Matrix backlog case reopened exact direct and fragmented v1 and one
+v2 payload. A late write produced zero events and replay after read closure
+produced zero INAC admissions and cache entries. The committed PUT with a
+lost response yielded one original v1 event and exact readback, with no
+replacement event. The unobserved attempt remained pending through two
+observations without carrier or receive effects. An independent v2 control
+completed. Stock Synapse verified all ten PDU signatures and content hashes
+offline. The S023 fixture clock was used throughout. Operational NTS
+remains open under P104-005.
+
+The 55-member private collection
+`fed-crypto/merge-master-main-20261211/retained-merge-retake` passed retained-only
+verification. Its manifest SHA-256 is
+`7108c3141fa54f800ff6c1b48c79da22e0e5df99ef40dab01a7f9efbe47b9a3a`.
+The [Node audit](node:docs/audits/P104-004-006-AGORA-RESTART-READBACK-2026-12-11.md)
+records pins, checks and scope. The three tracker rows remain in progress.
+
 #### Current Rust 1.88 grantee process regression (2026-12-11) {#p104-agora-current-grantee-process}
 
 All three tests in the current Node Agora `private_recovery_host` process
@@ -8291,6 +8320,10 @@ requires the comparable native storage setup.
 
 ### P104-005 criteria and diagnostic history {#p104-005-tracker-history}
 
+**2026-12-11 post-merge retake.** The three fresh installed cutover cells
+passed signed PDU verification and exact readback after restart. Operational
+NTS remains open. See the [common retake](#p104-post-merge-retake-1211).
+
 **2026-12-11 [repeatable offline carrier readback](#p104-mailbox-offline-pdu-replay).**
 The shared v10 verifier replayed 43 retained PDUs and one fresh stock
 export and refused seven invalid inputs. Use it for the carrier readback
@@ -8389,6 +8422,11 @@ admissions and zero peer writes. The operational NTS gate remains open.
 **Installed fragment deadlines (2026-12-03).** The [fresh two-daemon retake](#p104-installed-mailbox-deadline) retained exact direct and four-fragment readback while both elapsed and beyond-retention fragment deadlines joined six earlier terminal refusals with zero additional INAC/cache effects. All 13 signed PDUs passed exporter checks. The synthetic-clock diagnostic resolves the installed deadline disposition only; late receive, operational time, erasure, production mapping and fresh qualification remain open. Where P104-018 selects time-dependent secret retirement, model the order of delivery and retirement before Rust implementation and compare the same traces. Wire P104-018 into both daemon-installed Matrix paths. Freeze authenticated header, KDF context and nonce handling with a cross-reader vector. Run the §3.2 local-recipient check after direct delivery and after chunk reassembly. Exercise two nodes through send → Matrix event/chunks → open → INAC → peer artifact readback. Cover sender/recipient mismatch, `sender-unauthenticated`, unknown suite, retired key, revocation during send, and retry after room repair. Cryptographic refusal causes zero INAC admissions or peer artifact writes. Measure complete encoded events and exercise the existing bounded chunk store, dated v1 read, pending delivery at cutover, retirement and operator recovery per §4. Expire v1 items where AD controls retention. S023, AD host and daemon signer integration owners
 
 ### P104-006 criteria and diagnostic history {#p104-006-tracker-history}
+
+**2026-12-11 post-merge retake.** The fresh full-history and missing-head
+cells verified provider restart refusal and byte-exact owner and grantee
+R6. The missing-head cell made zero new Vault recordings. See the
+[common retake](#p104-post-merge-retake-1211).
 
 **2026-12-11 writer-state observation.** Two earlier M0 setup attempts
 retained exact prepared entries but ended `outcome-unknown` after four
