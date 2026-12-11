@@ -3365,6 +3365,35 @@ window. An existing binding remains a known possible commit even if its
 receipt or payload is unavailable. Migration begins coverage at activation
 and preserves older positive readback while that evidence is retained.
 
+#### Operator recovery of destination coverage
+
+On `publication-coverage-unavailable`, stop the SQLite relay and retain its
+database, WAL and coverage markers together before recovery. Run this command
+from the Node checkout against the original installation. The local scope binds
+the file identity and installation. A copied database has a different identity.
+
+```sh
+umask 077
+cargo run --locked -p orbiplex-node-agora-relay-sqlite --example inspect_destination_coverage -- "$RELAY_DB" > "$INCIDENT/coverage.json" &&
+  ssh-keygen -Y sign -f "$OPERATOR_KEY" -n orbiplex.coverage-inspection.v1 "$INCIDENT/coverage.json"
+```
+
+The relay operator signs the observation with their registered incident-signing
+key. Verify the detached signature against the independently maintained operator
+key list before using the report. Keep it with the incident. The signature
+attests what the operator inspected and carries no authority to advance a fence.
+
+| Observed state | Action |
+|---|---|
+| `pending-matched` | Restart the original relay. Its normal reconciliation promotes exactly this SQL successor. Inspect again after a clean stop for `committed-matched`. |
+| `committed-matched` | Resume the original installation. The ordinary readback still checks the signed window and the installed coverage start. |
+| `ambiguous-pending` | SQL at the preceding head is consistent with both an interrupted transaction and a later restore. Compare independent backup, restore and transaction history. Recover the exact pending SQL head, including its WAL, on the original backing if available. Only a verified head match enables promotion. |
+| `coverage-unavailable` or inspection refusal | Preserve the incident. For a live writer stop it cleanly. Let the original owner perform normal staged-file recovery before inspection. If the matching backing cannot be recovered, start fresh coverage on a separately admitted installation. Earlier windows remain unresolved. |
+
+An operator assertion alone cannot distinguish rollback from restore. Deleting a
+pending marker or copying a committed marker from a snapshot can produce a false
+negative readback and is prohibited.
+
 Matrix A1b and the v6 SQLite deferred path may retain private attempt facts
 only for the holder, with explicit admission budgets and retention. Bindings
 and one-time challenges expire, and an unavailable or incomplete read never
