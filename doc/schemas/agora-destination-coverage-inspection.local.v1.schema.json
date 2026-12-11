@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-destination-coverage-inspection.local:v1",
+  "title": "agora-destination-coverage-inspection.local.v1",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "description": "Local observation of a stopped SQLite relay. Inspection grants no recovery authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "inspector/executable-sha256",
+    "scope",
+    "observation",
+    "sql",
+    "fence"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-destination-coverage-inspection.local.v1"
+    },
+    "inspector/executable-sha256": {
+      "description": "SHA-256 of the inspecting executable, in lowercase hexadecimal as printed by sha256sum.",
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "scope": {
+      "$ref": "#/$defs/digest"
+    },
+    "observation": {
+      "enum": [
+        "committed-matched",
+        "pending-matched",
+        "ambiguous-pending",
+        "coverage-unavailable"
+      ]
+    },
+    "sql": {
+      "$ref": "#/$defs/nullableHead"
+    },
+    "fence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "committed",
+        "pending"
+      ],
+      "properties": {
+        "committed": {
+          "$ref": "#/$defs/nullableHead"
+        },
+        "pending": {
+          "$ref": "#/$defs/nullableHead"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+      "minLength": 50,
+      "maxLength": 50
+    },
+    "nullableHead": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope_digest",
+            "revision",
+            "digest"
+          ],
+          "properties": {
+            "scope_digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "observation": {
+            "const": "pending-matched"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sql": {
+            "type": "object"
+          },
+          "fence": {
+            "properties": {
+              "pending": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observation": {
+            "const": "ambiguous-pending"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fence": {
+            "properties": {
+              "pending": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observation": {
+            "const": "committed-matched"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sql": {
+            "type": "object"
+          },
+          "fence": {
+            "properties": {
+              "pending": {
+                "type": "null"
+              },
+              "committed": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observation": {
+            "const": "coverage-unavailable"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fence": {
+            "properties": {
+              "pending": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

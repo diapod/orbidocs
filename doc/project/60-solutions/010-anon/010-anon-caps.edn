@@ -60,4 +60,5 @@
  :notes
  ["Callers should depend on declared outbound privacy capability rather than the module name."
   "Anon is reusable beyond Whisper traffic."
+  "S010-002-AGORA qualified the single-hop HTTPS path for named Matrix publication and relay readback on one homeserver. See node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md."
   "PEX-001 qualifies only the bounded single-relay loopback AD profile; onion and general profile realization remain open. See node:docs/audits/ACCEPTANCE-LLR007-LLR008-PEX001-2026-11-07.md."]}

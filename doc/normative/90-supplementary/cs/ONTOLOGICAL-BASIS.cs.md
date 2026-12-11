@@ -1542,6 +1542,28 @@ Je to náhodná reifikace rozprostřená přes médium, ekonomiku a návyk – n
 jediné vrstvy, nýbrž ztuhnutí celého vrstvení. Vědomě udržovaná stratifikace působí
 opačně: znovu zkapalňuje to, co reverse adaptation stačila ztužit.
 
+#### Jsem jen záznam v personální databázi
+
+Zaměstnanec přichází na personální oddělení. Už několik týdnů bere směny za
+nepřítomného kolegu a potřebuje pomoc. Personalistka otevře jeho kartu.
+V posledním ročním hodnocení stojí, že pracovní zátěž zvládá dobře. Formulář jí
+umožňuje hodnocení upravit. Zaměstnanec chce probrat, kdo vezme příští směnu.
+Odchází bez odpovědi. Později řekne kolegovi: "Naštvalo mě to. Přišel jsem za
+nimi s problémem a oni viděli jen moje roční hodnocení."
+
+Hněv tu slouží jako **telemetrie v první osobě**. Zaměstnanec cítí, že při
+rozhovoru zůstalo stranou něco pro něj důležitého. Jeho slova tomu dávají
+konkrétní podobu. Přišel požádat o pomoc s příští směnou a celou dobu se mluvilo
+o tom, jak loni hodnotili jeho práci.
+
+Zde se ukazuje **hranice vrstvy jako hranice smyslu**. Z karty lze vyčíst, jaké
+hodnocení dostal. Otázka "Kdo mě může v pátek vystřídat?" dává smysl lidem,
+kteří si práci rozdělují, přestože pro ni ve formuláři chybí kolonka. Ke
+**krádeži ontologie** dochází ve chvíli, kdy organizace považuje zápis v kartě
+za vše, co může o situaci zaměstnance vědět. Praktickým důsledkem je *reverse
+adaptation*. Časem už i člověk, za kterým může zaměstnanec přijít a vlastními
+slovy mu říct, co ho trápí, dokáže nabídnout jen úpravu hodnocení.
+
 <span id="inference-k-architekture"></span>
 
 #### Příklad použití v architektuře

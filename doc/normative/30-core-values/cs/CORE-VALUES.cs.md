@@ -60,6 +60,9 @@ prostřednictvím pracovních režimů, tempa změn, jasných sdělení a kontro
 intenzitou interakce. Zároveň systém nemá předstírat terapeuta: má být nástrojem,
 který podporuje lidství.
 
+Jak hněv pomáhá zaměstnanci pojmenovat, co při rozhovoru zůstalo stranou, ukazuje příklad
+[Jsem jen záznam v personální databázi](../../90-supplementary/cs/ONTOLOGICAL-BASIS.cs.md#jsem-jen-zaznam-v-personalni-databazi).
+
 ### Ochrana přirozené inteligence
 
 DIA předpokládá, že krize není vadou v „kódu“ člověka, ale výsledkem podmínek

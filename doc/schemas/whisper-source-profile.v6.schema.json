@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-source-profile:v6",
+  "title": "whisper-source-profile.v6",
+  "description": "Contextual source profile with signal operations and a distinct SQLite policy for durable two-clock admission.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline.md",
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "profile/kind",
+    "federation/id",
+    "issuer/id",
+    "epoch/anchor",
+    "source/derivation",
+    "renewal/default",
+    "key/active-limit",
+    "renewal/consent-limit",
+    "clock/skew-seconds",
+    "epoch/seconds",
+    "certificate/ttl-seconds",
+    "request/ttl-seconds",
+    "status/collection-max-age-seconds",
+    "status/emission-max-age-seconds",
+    "retention/identifying-seconds",
+    "retention/reset-buffer-seconds",
+    "retention/tombstone-seconds",
+    "epoch/certificate-limit",
+    "publication/matrix-time-policy",
+    "publication/sqlite-time-policy",
+    "source/activation-policy",
+    "receipt/key-window-seconds",
+    "receipt/commit-budget-seconds",
+    "scope/authorized-uses",
+    "publication/window-start",
+    "publication/window-end",
+    "scope/use-selection"
+  ],
+  "properties": {
+    "schema": {
+      "const": "whisper-source-profile.v6"
+    },
+    "profile/kind": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/profile~1kind"
+    },
+    "federation/id": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/federation~1id"
+    },
+    "issuer/id": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/issuer~1id"
+    },
+    "epoch/anchor": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/epoch~1anchor"
+    },
+    "source/derivation": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/source~1derivation"
+    },
+    "renewal/default": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/renewal~1default"
+    },
+    "key/active-limit": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/key~1active-limit"
+    },
+    "renewal/consent-limit": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/renewal~1consent-limit"
+    },
+    "clock/skew-seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/clock~1skew-seconds"
+    },
+    "epoch/seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/epoch~1seconds"
+    },
+    "certificate/ttl-seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/certificate~1ttl-seconds"
+    },
+    "request/ttl-seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/request~1ttl-seconds"
+    },
+    "status/collection-max-age-seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/status~1collection-max-age-seconds"
+    },
+    "status/emission-max-age-seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/status~1emission-max-age-seconds"
+    },
+    "retention/identifying-seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/retention~1identifying-seconds"
+    },
+    "retention/reset-buffer-seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/retention~1reset-buffer-seconds"
+    },
+    "retention/tombstone-seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/retention~1tombstone-seconds"
+    },
+    "epoch/certificate-limit": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/epoch~1certificate-limit"
+    },
+    "publication/matrix-time-policy": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/publication~1matrix-time-policy"
+    },
+    "publication/sqlite-time-policy": {
+      "const": "witnessed-deferred-admission-receipt-v1"
+    },
+    "source/activation-policy": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/source~1activation-policy"
+    },
+    "receipt/key-window-seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/receipt~1key-window-seconds"
+    },
+    "receipt/commit-budget-seconds": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/receipt~1commit-budget-seconds"
+    },
+    "scope/authorized-uses": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/scope~1authorized-uses",
+      "items": {
+        "$ref": "#/$defs/signalForProfile"
+      }
+    },
+    "publication/window-start": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/publication~1window-start"
+    },
+    "publication/window-end": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/publication~1window-end"
+    },
+    "scope/use-selection": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/scope~1use-selection"
+    },
+    "request/uniform-uses": {
+      "$ref": "whisper-source-profile.v5.schema.json#/properties/request~1uniform-uses",
+      "items": {
+        "$ref": "#/$defs/signalForProfile"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "whisper-source-profile.v5.schema.json#/allOf/0"
+    },
+    {
+      "$ref": "whisper-source-profile.v5.schema.json#/allOf/1"
+    }
+  ],
+  "$defs": {
+    "signalForProfile": {
+      "if": {
+        "properties": {
+          "record/kind": {
+            "const": "whisper-signal"
+          }
+        },
+        "required": [
+          "record/kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "content/schema": {
+            "const": "whisper-signal.v5"
+          }
+        }
+      }
+    }
+  }
+}

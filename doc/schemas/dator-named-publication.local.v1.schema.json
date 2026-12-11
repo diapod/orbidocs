@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:dator-named-publication.local:v1",
+  "title": "dator-named-publication.local.v1",
+  "description": "Authenticated local reconciliation of one exact Dator offer with host-adopted named Agora destinations.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md",
+    "doc/project/40-proposals/067-shared-offer-catalog-over-agora.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "source", "operation/id", "author/bytes"],
+  "properties": {
+    "schema": {"const": "dator-named-publication.local.v1"},
+    "source": {"enum": ["standing", "task-pack"]},
+    "operation/id": {
+      "$ref": "agora-opinion-publication.local.v1.schema.json#/properties/operation~1id"
+    },
+    "author/bytes": {
+      "$ref": "agora-publication-record-request.v1.schema.json#/properties/author~1bytes"
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-admission-receipt:v3",
+  "title": "agora-admission-receipt.v3",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-maximum-canonical-bytes": 4096,
+  "description": "A witness claim for an admitted full record under the two-clock SQLite policy. Intake does not imply admission. The verifier checks the clock interval, exact source evidence and separate policy grant.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "receipt/profile",
+    "receipt/source",
+    "record/id",
+    "author/bytes-digest",
+    "certificate/digest",
+    "issuer/id",
+    "profile/digest",
+    "policy/digest",
+    "status/digest",
+    "status/revision",
+    "witness/node-id",
+    "accepted/at",
+    "committed/at",
+    "attested/at",
+    "outcome",
+    "witness/delegation-digest",
+    "witness/delegation",
+    "signature",
+    "intake"
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "case/continuity-key-digest",
+        "case/status-authority",
+        "case/not-after"
+      ]
+    },
+    {
+      "not": {
+        "anyOf": [
+          {"required": ["case/continuity-key-digest"]},
+          {"required": ["case/status-authority"]},
+          {"required": ["case/not-after"]}
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-admission-receipt.v3"
+    },
+    "receipt/profile": {
+      "const": "full-record"
+    },
+    "receipt/source": {
+      "const": "sqlite-deferred-admission"
+    },
+    "record/id": {
+      "$ref": "#/$defs/digest"
+    },
+    "case/continuity-key-digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1continuity-key-digest"
+    },
+    "case/status-authority": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1status-authority"
+    },
+    "case/not-after": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/source-fields/properties/case~1not-after"
+    },
+    "author/bytes-digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/author~1bytes-digest"
+    },
+    "certificate/digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/certificate~1digest"
+    },
+    "issuer/id": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/issuer~1id"
+    },
+    "profile/digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/profile~1digest"
+    },
+    "policy/digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/policy~1digest"
+    },
+    "status/digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/status~1digest"
+    },
+    "status/revision": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/status~1revision"
+    },
+    "witness/node-id": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/witness~1node-id"
+    },
+    "accepted/at": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/accepted~1at"
+    },
+    "committed/at": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/committed~1at"
+    },
+    "attested/at": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/attested~1at"
+    },
+    "outcome": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/outcome"
+    },
+    "witness/delegation-digest": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/witness~1delegation-digest"
+    },
+    "witness/delegation": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/witness~1delegation"
+    },
+    "signature": {
+      "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/signature"
+    },
+    "intake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "received/at",
+        "committed/at",
+        "deadline",
+        "evidence/digest",
+        "status/digest",
+        "status/revision"
+      ],
+      "properties": {
+        "received/at": {
+          "$ref": "#/$defs/time"
+        },
+        "committed/at": {
+          "$ref": "#/$defs/time"
+        },
+        "deadline": {
+          "$ref": "#/$defs/time"
+        },
+        "evidence/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "status/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "status/revision": {
+          "$ref": "agora-admission-receipt.v2.schema.json#/$defs/common/properties/status~1revision"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    }
+  }
+}

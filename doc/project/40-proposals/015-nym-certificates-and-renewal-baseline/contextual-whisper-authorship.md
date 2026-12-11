@@ -384,6 +384,61 @@ reservation uses actual local reception and remains through epoch end. Signal
 preview/signing uses the collection lease, while the separate first aggregate
 emission requires the stricter emission lease.
 
+#### Two-clock SQLite deferred admission
+
+This planned profile is the time law for
+[P035-019-DEFER](../035-agora-topic-addressed-record-relay.md#admission-receipt-tracker).
+The [v6 profile family](../../../schemas/whisper-source-profile.v6.schema.json)
+uses `witnessed-deferred-admission-receipt-v1` for SQLite. A new instance
+authorizes only `whisper-signal.v5` for signal publication, including every
+signal in its optional uniform request set. It reuses certificate v5,
+exact-use v2 and the existing sealed issuance v4 families.
+Before use it requires separately approved profile and policy digests and an
+admitted witness. The existing `witnessed-admission-receipt-v1` policy stays
+single-phase. Its proof remains checked across the decision-to-commit
+interval.
+
+At authenticated T0 before the delivery cutoff, validate exact bytes,
+one-shot proof, certificate and source authorization, and durably reserve
+the nonce for the exact intake. If the prerequisite arrives later, verify
+proof and certificate validity against that same T0. Verify the prerequisite,
+fresh source status, activation, revocation and current profile and witness
+admission at final decision and through the actual commit T1. Require
+T0 <= decision time <= T1 < epoch end and a final decision-to-commit budget
+of five seconds. Clock rollback or missing durable T0 prevents finalization.
+The new evidence binds T0, decision, T1, exact source and proof, and the
+admitted policy. It permits the final decision after proof expiry, while
+the epoch and current authorization still permit admission.
+
+The law applies to every separately admitted version of the two-clock
+policy. The shared 'DeferredAdmission.lean' and Rust witnesses include
+revocation after T0, stale or revoked authority at T1, proof expiry after
+correct intake, and a commit exactly at epoch end. A model using T0 to
+evaluate current status must exhibit the revocation counterexample.
+
+#### Auxiliary manifest for detached v6 proof
+
+The optional [detached projection](../035-agora-topic-addressed-record-relay.md#detached-projection-for-a-committed-v6-source)
+uses the existing exact `embargo-manifest` auxiliary use alongside the
+single-audience `embargo-audience-manifest` use. The author explicitly
+selects this proof use with the existing local `source/detached` field
+on the protected original's intent. For v6 it requires withheld
+custody and keeps a full-record P036 reservation. The host freezes the
+signed detached manifest with the original and the audience manifests
+before it releases the source signature. The operator readback withholds
+the private manifest. The full-record signal keeps
+`disclosure/original` and its case binding. The authenticated author path
+transfers the detached manifest separately to the named witness. A v6
+certificate without the granted exact auxiliary tuple cannot produce it.
+
+For SQLite the witness checks the auxiliary manifest and source certificate
+against T0, and the retained commit against T1. For Matrix it uses the
+authenticated source publication time and the original observation law.
+Projection authorization has its own later clock and admitted policy.
+That clock supplies no new evidence about certificate validity, source
+status, or the original commit. A producer which lacks the exact original
+proof cannot sign a projection.
+
 ### Renewal, preview and first emission
 
 Renewal is lazy by default, when the participant next publishes in the context.
@@ -2677,6 +2732,44 @@ binding supports exact replay; current actor/root/disclosure and profile adoptio
 remain gates. This uses the collection-status budget for private retention, not
 a new first-emission permission. Native holds/egress and complete issuance/runtime
 qualification remain under P015-005-ADC and ADC-001/003/004/005.
+
+## Local certification lookup for a v5 reply
+
+The operator can start a related draft from an admitted public v5 statement
+in the local relay view. The operator-only lookup resolves that target through
+the existing local relation resolver. It reads local sealed applicant
+checkpoints and matches the current epoch, profile, context, certificate time
+and exact publication use. It returns an operation reference only for a
+unique match. A match guides form preparation. Ordinary preview and signing
+recheck current status, key use and target authority, and publication still
+requires separate destination consent.
+
+The local lookup uses `nym-authorship-reply-certification-request.local.v1`
+and `nym-authorship-reply-certification-result.local.v1`. It does not contact
+an issuer or create a preview, certificate, signature or delivery request.
+
+## Scope opening across renewal, reset and recovery
+
+The issuer retains one private participant binding per issuer, adopted profile,
+context and epoch. Once created, that binding refuses another initial issue,
+including a request from a recovered participant with a fresh nym. Renewal
+and private reset require a matching prior certificate. They preserve the
+scope history. Reset replaces its active source.
+
+For public references the author follows the verified local decision chain
+through matching predecessor certificate digests to the first issue. That
+request must postdate the local participant registration. A sealed index
+with this opening witness continues across ordinary renewal and private reset,
+including a renewal before the first publication. A locally indexed record
+can prove its own ownership. For an unindexed reference an incomplete chain
+or an opening predating recovery gives `author-reference-index-unavailable`.
+The operator can use the original authoring node or prepare an unrelated signal.
+This witness assumes that the applicant journal and the authoring index with its
+fences cannot roll back together. A complete machine snapshot restored to an
+earlier consistent revision cannot reveal signatures made after that snapshot.
+Local scope opening therefore supplies no continuity guarantee across such a
+restore. A reference from that restored host would require independent evidence
+covering the missing interval.
 
 ## Related signal issuance v4
 

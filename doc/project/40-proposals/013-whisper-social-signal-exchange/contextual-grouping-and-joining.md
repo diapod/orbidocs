@@ -101,9 +101,13 @@ The host, holder and relay compose the same pure relation decision with
 local evidence. Retained admission proves the target belongs to an exact
 profile and context. The retained record and access class establish its
 kind and public visibility. Both proofs must bind the same record.
-Confirmation of the target is per relay; outgoing publication is eligible
-only on routes with confirmed material. A relay checks its own material
-when accepting the relation. Matrix delivery and receiver admission remain
+The author's preflight uses the pinned local inventory. Each receiving
+relay checks its own target material at admission. Remote publication
+uses an approved destination and route. An unavailable destination cannot
+prevent progress at another. The author uses the
+[P035 outcome contract](../035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback)
+to distinguish local target confirmation from remote admission. The host,
+reader and bucket consumer issue no targeted remote fetch for the target. Matrix delivery and receiver admission remain
 separate observations. The qualified author host checks one configured local
 relay at preview and signature. Receiving admission is observable at that
 relay. P013-DFR-004-RELAY owns remote destination selection, author-facing
@@ -112,7 +116,11 @@ retention cell already covers target loss between signing and admission.
 
 An unavailable target yields `relation-target-unresolved` with
 `evidence-change`. Retry can submit the exact signed bytes after the
-evidence arrives. This refusal creates no permanent admission tombstone.
+evidence arrives before the delivery deadline. Under the existing SQLite
+policy the refusal leaves no durable receiver attempt or tombstone. AD
+owns any exact retry and bounds it by the same deadline and attempt
+budget. A receiver's separately admitted durable intake may retain the
+submission and reevaluate it under the applicable time policy.
 An external refusal for a nonpublic target has the same shape. Diagnostics
 exclude its identifier, and an unknown id is never a location to fetch.
 A verified public target from another profile or context is ineligible.
@@ -300,6 +308,201 @@ reader. Pairing a v5 proof with a v1 intent or an offer for a different
 transfer family is a structural or binding refusal. Synchronize canonical
 schemas, checked copies and generated documents after closing the
 inventory. Run one regression against the assembled migration.
+
+## Contextual corrections and source retraction
+
+The [v5 signal](../../../schemas/whisper-signal.v5.schema.json) binds a closed
+operation (publish, correct, retract) in the signed content. The profile,
+context and epoch define its scope. The local
+intent separately binds the publication destinations. A correction targets
+a publish or correction from the current source in the same scope. The host
+compares the reviewed head before signing. The author and admitting relay
+enforce a closed edit list on the statement content. A correction can
+change text, native text/language, confidence, grade and valid related-to
+edges. The routing class and failure mode can each increase along the
+order below. The remaining fields, including polarity, disclosure scope
+and fields that determine context, keep their exact predecessor values.
+A public reply can cite individually visible federation-scoped or cross-federation
+statements. It may use cross-federation disclosure only if every target permits it.
+Both signal v4 and v5 allow a `public-aggregate-only` reply to individually
+visible statements. A federation-scoped target permits federation-scoped or
+aggregate-only disclosure for the reply. A correction keeps its predecessor's
+disclosure and must satisfy the audience bound for every referenced target,
+including added edges. The author checks the bound before signing and the relay
+checks it at admission. Aggregate-only material cannot itself serve as the
+target of an individual reference.
+When a target is absent,
+apply the receiving policy's bounded dependency retry. Named Matrix room
+admission checks the same local dependencies at preparation and inside the
+commit that advances the receiver checkpoint. If a checked dependency becomes
+unavailable, the receiver keeps its previous checkpoint. A later observation
+can stage the exact event for bounded retry with its original publication time.
+
+A retraction requires a valid source proof, scope, certificate and target ID
+shape. Its content carries the direct author class, scope, routing fields and
+target. The closed shape excludes statement text, confidence, grade, material
+origin, relationships and case or embargo fields. Its effect excludes only
+the signing source within that scope.
+Admission has the same predicate when the target is absent, a retraction or
+a statement from another source. Readers use the target as a diagnostic
+anchor. The host authorizes correction and retraction only for its current
+source's statement and refuses references linking its own prior sources to
+its current source, including related-to after private reset. The private
+index covers active scopes through epoch end and clock tolerance, even when
+the authored bytes have already expired. Bind the preview and signature to
+the current identity and index revision. The authoring owner commits the
+sealed index and exact signed result together before returning the result.
+The index is keyed by local participant, profile, context and epoch, so a
+renewal or private reset keeps the earlier record IDs available inside
+that scope. An old index revision or unverifiable history prevents signing.
+A sealed entry establishes ownership of its own record. Classifying an
+unknown ID as another author's statement requires a scope-opening witness:
+the verified first-issuance request was prepared after local participant
+registration. On renewal or private reset the owner can recover this witness
+from the [verified predecessor chain](../015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#scope-opening-across-renewal-reset-and-recovery),
+including before the first publication. The owner seals the witness with the
+index at signing. A legacy index can resolve its own entries. When neither
+the index nor the local chain proves continuity, an unknown reference receives
+`author-reference-index-unavailable`.
+
+The operator previews an explicit operation through
+`nym-authorship-preview.local.v5`. The host supplies the certified scope
+and resolves any separately selected public targets into signed relations.
+Ordinary sign and readback use `nym-authorship-readback-response.local.v3`.
+Its `nym-authorship-readback.local.v6` branch exposes the exact operation
+and its aggregation effect conditional on relay admission in the reviewed
+epoch. A retraction has no statement narration or confidence and does not
+change the historical first threshold crossing.
+
+For every source and scope, the host enforces the strongest approved or
+selected routing class and failure mode across all subsequent publications
+and destination reads. Persist each increase before exposure. Recheck
+queued effects and reads against that same authority at execution. Warn of
+earlier weaker or unknown exposure. End-of-epoch cleanup preserves the
+final protection floor for still-authorized historical reads or expires
+their authority.
+
+The named SQLite direct fallback uses an opaque local permit at each
+consented place. A signed protection increase that rules out direct
+fallback ends those permits in the same author-store commit. The source
+and scope stay private to that owner. The worker rechecks the permit
+before handoff, retry and destination observation. Remote observation
+under this permit ends with the active scope, including clock tolerance.
+Verified observations already in the local journal remain readable
+through their existing retention horizon.
+
+### Replacement publication after the delivery window
+
+The author owner evaluates a replacement review against one fenced snapshot
+of the signed operation and its complete inventory of approved delivery
+units. Each named SQLite destination is one unit. Each Matrix room send is
+one unit, shared by its observing relays. An empty inventory gives no basis
+for replacing a publication.
+
+For an ordinary `publish`, every unit must be closed and have a proved
+absence of effect. A signed `closed-absent` observation from a named SQLite
+relay covers its exact bound submission. Closure before handoff requires the
+fenced fact that handoff never started and a complete AD lookup with no
+handoff. A mere expiry, transport refusal or incomplete AD lookup leaves
+the outcome unresolved. A possible Matrix handoff can still yield a room
+event that relays receive later, so missing relay observations cannot close
+that unit. A confirmed effect or any unresolved unit blocks the review.
+
+The operator route `authoring-publication-reissue-eligibility` reads this
+snapshot locally and returns the
+[eligibility contract](../../../schemas/nym-authorship-publication-reissue-eligibility.local.v1.schema.json).
+`eligible-for-review` offers an explicit fresh review. Review the same
+statement under a new operation reference with the current certification.
+`authoring-sign-replacement` requires the predecessor reference and the
+digest of that fresh preview in the
+[local signing request](../../../schemas/nym-authorship-sign-replacement.local.v1.schema.json).
+The author owner checks the same reviewed intent and the complete delivery
+inventory again under its writer fence. It commits the predecessor's private
+closure and the successor's exact signed result together. The same request
+recovers that result. A different successor or a changed statement is refused.
+Historical outcomes remain readable until their original horizons. The signed
+replacement requires a separate consent before any new delivery.
+
+A correction still binds a fresh preview to the current head. After a
+retraction's proof expires, a new retraction requires explicit consent, the
+same source and an open epoch. An expired certificate also requires ordinary
+renewal.
+
+The operator reviews the retraction with the current certification under a
+fresh operation reference. The
+[retraction retry request](../../../schemas/nym-authorship-sign-retraction-reissue.local.v1.schema.json)
+binds that preview to the predecessor's private operation and certification
+references. The author owner opens the predecessor under its original
+certification and verifies the exact source, profile, context, epoch and
+anchor before signing with the current certification. It calculates the
+permitted delivery units and seals them with the new result. The paired
+write closes further sends from the predecessor. It preserves the exact
+prior observations for readback within their original horizons.
+
+SQLite destinations require an authenticated closure or a fenced, exact
+proof that handoff never started. Confirmed places stay outside the new
+consent. An unsettled place requires reconciliation. A room with an event
+confirmed at all its authorized relays needs no later event. A room may be
+selected again after proof of no handoff. Its physical room, route and
+approved audience must match. The new operation still requires an explicit
+fresh consent for each selected delivery unit.
+
+### Counting and retained evidence
+
+The local evaluator applies issuer revocation and source retraction as
+separate exclusion inputs. An admitted and retained retraction continues
+to exclude its signing source after the signing certificate is revoked.
+Admissibility is decided at the relay boundary under the then-current
+status. Only that admitted fact enters the fold, and later certificate
+revocation cannot retract the retraction. Statements are publish and correct. Retraction alone
+contributes zero, and correction alone contributes one eligible source. Independent complete relay views may differ before replication.
+Readbacks identify their view owner, revision and freshness. A retraction
+must remain available while its scope admits new statements and while any
+retained statement, basis or latch depends on it. A statement dependency binds
+the same source and scope. Release of a proof hold is independent of ordinary
+statement retirement. The relay records an explicit retirement at the erasure
+boundary and advances its live inventory revision. A record whose payload is
+missing without that retirement cannot support a complete inventory cut.
+For explicit operations, the owner retains the exact private basis for the
+current evaluation and the first emission through the admitted profile's
+status proof horizon. That horizon ends at epoch end plus the collection
+freshness window and reset buffer. An explicit finite hold can keep a specific
+basis and the retractions it names. Replacing the current basis releases its
+old material unless the first emission or a live hold still needs it. After
+proof expiry the first emission keeps the original commitment, and private
+readback reports unavailable material.
+
+Accepted-source membership binds each eligible record. A correction can
+therefore require a fresh ADC attestation at unchanged N. Count and
+verification derive the operation from the exact admitted author bytes. For
+profiles with explicit operations,
+the private basis commitment uses the `whisper-epoch-source-basis.local.v2`
+domain and binds each exclusion cause to its record and admission proof.
+Profiles with implicit publication keep the v1 commitment preimage.
+The [reader annotation](../../../schemas/whisper-contextual-source-view.local.v2.schema.json)
+carries the relay, last evaluated source revision, clock and distinct-source count.
+It omits status references and private basis commitments. With the same public
+view inputs, the annotation bytes are identical across exclusion causes.
+Historical first emission and finalized ADC retain their original basis.
+
+A natural proof or certificate expiry can prevent a new admission while the
+previously admitted source still contributes elsewhere. After reconciling
+ambiguous outcomes, the author may approve a fresh retraction of the same
+source in an open epoch, renewing normally if the certificate expired.
+Send only to still-relevant destinations without confirmation, subject to
+room consent. An unconfirmed publish may be issued anew only after proving
+absence of any current or pending effect across all destinations. A new
+correction requires a fresh review and head comparison. A reset retires the
+old source; a new source may count after the P015 activation rules. Readers
+rebuild ancestry from a bounded local inventory under topic access and local
+visibility. They show known heads, competing heads and incomplete history.
+An unavailable predecessor is unnamed. A visible retraction appears alongside
+the history as an action by its signing source in this scope. Its diagnostic
+anchor may be absent, foreign or another retraction. The count and the private
+reasons for exclusion belong to separate evidence. Replay binds each visible
+record to its first committed local admission. A named Matrix source supplies
+the retained full PDU and its original times. A later observation with the same
+record ID cannot fill in a missing primary proof.
 
 ## Acceptance ownership
 

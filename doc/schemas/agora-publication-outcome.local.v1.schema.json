@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-outcome.local:v1",
+  "title": "agora-publication-outcome.local.v1",
+  "description": "Author-side per-place transport and authenticated historical admission observations.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "agora-publication-outcome.local.v1"
+    },
+    "operation/id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "record/id": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+    },
+    "destinations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "destination/id": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+          },
+          "delivery/window": {
+            "description": "The signed delivery cutoff as observed by the author owner. An empty limits list means the original cutoff basis was not retained.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "state": {
+                "enum": [
+                  "open",
+                  "closed"
+                ]
+              },
+              "not-after": {
+                "type": "string",
+                "format": "date-time",
+                "maxLength": 40
+              },
+              "limits": {
+                "type": "array",
+                "maxItems": 5,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "proof",
+                    "certificate",
+                    "epoch",
+                    "buffer",
+                    "consent"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "state",
+              "not-after",
+              "limits"
+            ]
+          },
+          "transport": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "not-handed-off",
+                      "closed-before-handoff",
+                      "unavailable"
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "state": {
+                    "const": "handed-off"
+                  },
+                  "delivery/id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "delivery/status": {
+                    "enum": [
+                      "accepted",
+                      "running",
+                      "succeeded",
+                      "partial",
+                      "failed-retryable",
+                      "failed-permanent",
+                      "expired"
+                    ]
+                  },
+                  "attempt/reason": {
+                    "enum": [
+                      "relation-target-unresolved",
+                      "commit-budget-exceeded"
+                    ]
+                  },
+                  "attempt/retry": {
+                    "enum": [
+                      "evidence-change",
+                      "never"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "delivery/id",
+                  "delivery/status"
+                ],
+                "dependentRequired": {
+                  "attempt/reason": [
+                    "attempt/retry"
+                  ],
+                  "attempt/retry": [
+                    "attempt/reason"
+                  ]
+                },
+                "if": {
+                  "required": [
+                    "attempt/reason"
+                  ],
+                  "properties": {
+                    "attempt/reason": {
+                      "const": "relation-target-unresolved"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "attempt/retry": {
+                      "const": "evidence-change"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "attempt/retry": {
+                      "const": "never"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "admission": {"$ref": "#/$defs/admission"}
+        },
+        "required": [
+          "destination/id",
+          "delivery/window",
+          "transport",
+          "admission"
+        ],
+        "if": {
+          "properties": {
+            "transport": {
+              "properties": {
+                "state": {
+                  "const": "closed-before-handoff"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "delivery/window": {
+              "properties": {
+                "state": {
+                  "const": "closed"
+                }
+              }
+            },
+            "admission": {
+              "properties": {
+                "state": {
+                  "const": "unknown"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "admission/any-confirmed": {
+      "type": "boolean"
+    },
+    "observe/destination": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observe/state": {
+      "enum": [
+        "not-requested",
+        "recorded",
+        "unresolved",
+        "unavailable"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "operation/id",
+    "record/id",
+    "destinations",
+    "admission/any-confirmed",
+    "observe/destination",
+    "observe/state"
+  ],
+  "$defs": {
+    "admission": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "confirmed"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "scope": {"$ref": "#/$defs/publication-scope"},
+            "evidence/digest": {
+              "type": "string",
+              "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+            }
+          },
+          "required": [
+            "state",
+            "revision",
+            "scope",
+            "evidence/digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "confirmed-local-receipt"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "evidence/digest": {
+              "type": "string",
+              "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+            }
+          },
+          "required": [
+            "state",
+            "revision",
+            "evidence/digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["state", "revision", "evidence/digest"],
+          "properties": {
+            "state": {"const": "confirmed-matrix-event"},
+            "revision": {"type": "integer", "minimum": 1},
+            "scope": {"$ref": "#/$defs/publication-scope"},
+            "evidence/digest": {"type": "string", "pattern": "^sha256:[A-Za-z0-9_-]{43}$"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["state"],
+          "properties": {
+            "state": {"const": "waiting-for-evidence"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "closed-absent"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "closed-through": {
+              "type": "string",
+              "format": "date-time",
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "state",
+            "revision",
+            "closed-through"
+          ]
+        }
+      ]
+    },
+    "publication-scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profile/digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "context/digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "profile/digest",
+        "context/digest",
+        "epoch"
+      ]
+    }
+  }
+}

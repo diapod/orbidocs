@@ -225,6 +225,15 @@ also pass. Evidence: `node:docs/evidence/matrix-opaque-envelope/2026-10-14-defau
 This transport default does not extend the qualified Whisper families, nym
 issuance, key custody, Anon, federation or production scope described above.
 
+## Two-node publication and correction
+
+[The P035 publication contract](../../40-proposals/035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback)
+defines the relay-owned outcome consumed by the author. The
+[P013 joining continuation](../../40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#contextual-corrections-and-source-retraction)
+owns source references, route continuity, correction and retraction.
+Their trackers distinguish SQLite readback, dual-clock deferred admission
+and the independent operator exercise. Follow those rows for acceptance.
+
 ## Post-M4 productization tracker
 
 Status values:

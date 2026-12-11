@@ -120,13 +120,14 @@ bounded lifecycle and honest recovery semantics.
 ### Privacy Integration Tracker
 
 This is the single-source tracker for the S010/P013 AD integration, not a claim
-that anonymity is implemented. All entries are `todo`.
+that anonymity is implemented.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
 | S010-001 | Freeze privacy profile and metadata threat model | todo | S023 routing/admission contract | Record observable data per actor, request/result shapes, hop authority, budgets, downgrade/refusal rules and metadata-retention limits; evaluate AD ledger/recipient expansion and whether INAC is suitable per hop. Unsupported guarantees remain explicit. |
 | S010-002 | Compose privacy provider with AD route selection | todo | S010-001 | Reuse declared middleware/host adapter contracts, sealer and AD lifecycle; unavailable required privacy refuses before enqueue/transmission, allowed downgrade is visible, and retry/fallback cannot weaken a hard requirement. No consumer-owned relay topology or private delivery queue. |
 | S010-003 | Retain privacy and failure-boundary acceptance | todo | S010-002 | Prove missing-provider refusal, policy changes during retry, relay failure, bounded loops, duplicate/replay handling, return-path scope and diagnostic redaction. Any implemented multi-hop profile has retained per-actor metadata evidence against S010-001; direct TLS/INAC success is not anonymity evidence. Reconcile Node ledger with only the proven profile. |
+| S010-002-AGORA | Realize a single-hop HTTPS route for named Agora publication | done | S010-001 (profile-specific limits below); S023 exact named routing | Prove the scoped Matrix publication and live relay readback path defined below. Show refusal before transmission with missing or changed authority, and retain observations at the origin, the egress, the homeserver and both relays. This row can close independently of the broader S010-002 and S010-003 profiles. `node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`. |
 
 ## Out of Scope
 
@@ -169,6 +170,66 @@ three-loopback-process WSS/AD/INAC fixture observes one-way receipt, exact sourc
 replay and no return output with raw privacy scans. Domain ports remain fixtures:
 this does not close S010 or PEX retained qualification, implement onion routing,
 or establish resistance to relay/destination collusion or physical independence.
+
+
+### Single-hop HTTPS egress for named Agora publication
+
+Design decision for [P035 publication](../../40-proposals/035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback),
+2026-12-02. Implementation and qualification are tracked in S010-002-AGORA.
+
+The first positive non-direct profile uses one explicitly adopted HTTPS
+forward proxy with CONNECT for the Matrix Client-Server origin and each
+approved Agora readback origin. The operator controls the egress and admits
+the exact upstream HTTPS authorities and bounded connection use. The origin
+holds its publication and relay credentials and performs normal upstream TLS
+verification inside the tunnel. Ambient proxy selection, redirects, TLS
+interception and direct fallback are excluded from this profile.
+
+The source requests `relayed / hard-fail` for this path. The provider must meet
+the declared relay class and hop constraints. One egress cannot satisfy
+`onion-relayed`. The PEX circuit remains the sealed, bounded artifact exchange
+for its admitted families. HTTPS tunnelling preserves the caller's authority
+checks at each request boundary and does not add another enqueue or retry owner.
+
+| Actor | Observable material in the bounded profile |
+|---|---|
+| Origin | Adopted egress, upstream identities, the exact author material and all requests. |
+| Egress | Origin connection identity, upstream authority, encrypted traffic sizes and timing. |
+| Homeserver | Egress connection identity, the admitted Matrix account and device, room, transaction and event. |
+| Each Agora relay | Its room observation and admitted readback inputs, including the intent key in the signed binding. Its HTTPS handler sees the egress connection and can correlate requests for the same attempt. |
+
+Use upstream credentials and account/device metadata that do not identify
+the origin node or participant to the destination for this profile. A token,
+client certificate, forwarded origin header or account binding that reveals the
+origin makes the route ineligible. A signed author nym and its declared scope
+remain visible to the ordinary recipients of the record. The profile protects
+the origin network address from upstream peers that do not collude with the
+egress. It provides no guarantee against timing correlation, a colluding
+egress, or an upstream with independent identity evidence.
+
+AD binds one egress route to the exact handoff. Current consent, egress
+adoption, upstream identity and credential scope are checked before the Matrix
+identity probe, audience check and event send. Agora applies the same checks to
+its challenge and signed readback requests. A changed origin or relay binding,
+withdrawal, expiry or missing provider stops new effects. Failure keeps any
+unresolved admission unresolved. A retained authenticated fact remains
+verifiable without an egress.
+
+Qualify on separately controlled origin, egress and upstream endpoints.
+Observe the socket peer and metadata at the homeserver and at both relays,
+including after restart and loss of the Matrix acknowledgement. With the
+egress removed, prove zero direct requests while preserving confirmed
+historical readbacks. Verify that an unrelated upstream cannot be reached
+using the admitted route. Report the observed metadata and actor topology
+without publishing addresses, credentials or per-intent route correlations.
+The PEX-001 evidence does not establish these properties for Agora.
+
+The 2026-12-03 A1b run measured three separately observed HTTPS upstreams
+with 18 matched requests across the homeserver and the two relays.
+A blocked egress yielded zero direct requests and historical readback
+still verified. The unrelated upstream refused with HTTP 403. The fixture
+used one homeserver on a single host. Onion routing, collusion and timing
+correlation retain separate acceptance criteria. `node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`.
 
 
 ### Ordered-case runtime qualification, 2026-11-07

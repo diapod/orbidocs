@@ -18,12 +18,42 @@ Authorizes one exact snapshot and compares its predecessor at the effect boundar
 | [`snapshot/bytes`](#field-snapshot-bytes) | `yes` | integer | Number of exact ciphertext octets, subject to the provider admission limit. |
 | [`lane`](#field-lane) | `yes` | enum: `delegated`, `owner-repair` | Admission lane for this write. |
 | [`proof`](#field-proof) | `yes` | object | P104 section 7.2 signature over the canonical record with proof omitted. |
+| [`repair/validity`](#field-repair-validity) | `no` | object | Signed interval required for a first owner repair effect. Historical controls may omit it for authenticated readback. |
 
 ## Definitions
 
 | Definition | Shape | Description |
 |---|---|---|
 | [`head`](#def-head) | object | Exact identity of a version in this recovery line. |
+
+## Conditional Rules
+
+### Rule 1
+
+When:
+
+```json
+{
+  "properties": {
+    "lane": {
+      "const": "delegated"
+    }
+  }
+}
+```
+
+Then:
+
+```json
+{
+  "not": {
+    "required": [
+      "repair/validity"
+    ]
+  }
+}
+```
+
 ## Field Semantics
 
 <a id="field-schema"></a>
@@ -103,6 +133,14 @@ Admission lane for this write.
 - Shape: object
 
 P104 section 7.2 signature over the canonical record with proof omitted.
+
+<a id="field-repair-validity"></a>
+## `repair/validity`
+
+- Required: `no`
+- Shape: object
+
+Signed interval required for a first owner repair effect. Historical controls may omit it for authenticated readback.
 
 ## Definition Semantics
 

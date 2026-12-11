@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-record-request:v1",
+  "title": "agora-publication-record-request.v1",
+  "description": "Exact ordinary Agora author bytes with a signed SQLite destination binding.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "submission", "author/bytes"],
+  "properties": {
+    "schema": {"const": "agora-publication-record-request.v1"},
+    "submission": {"$ref": "agora-publication-submission.v1.schema.json"},
+    "author/bytes": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "maxLength": 87382
+    }
+  }
+}

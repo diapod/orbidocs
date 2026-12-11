@@ -1510,6 +1510,29 @@ testing concealment of aggregates/popularity cues first; it does not establish
 an Orbiplex-specific duration or guarantee that delayed disclosure improves every
 community's judgments.
 
+### Opinion revision in a profile without assessment exposure
+
+The authoring host checks that `record/supersedes` points to an opinion of
+the same verified author, kind and topic about the same exact resource pair
+in `record/about[0]`. The author reviews the predecessor as part of the signed
+envelope. A missing or hidden predecessor and a reference outside the admitted
+read scope yield `opinion-revision-predecessor-unresolved`. A visible predecessor
+under the requested topic and record family can establish an author or subject
+mismatch. The reader checks the same edge law on locally admitted,
+visible records after replay or import. The view identifies the bounded
+local inventory and shows known heads, competing heads and incomplete
+visible history. An unresolved predecessor appears without its ID. Hidden
+and missing predecessors produce the same unresolved state.
+Reconstructing the history needs only the local subject inventory. A
+third party's response keeps its original author and forms a separate
+history when linked by an invalid revision edge.
+
+The positive gate uses an explicit profile without assessment exposure.
+With exposure active, `viewer-aware-reference-authoring-required` refuses
+before signing or delivery. Viewer-aware authoring and withdrawal without a
+successor require separate decisions. Publication and readback reuse the
+[P035 intent and outcome contract](035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback).
+
 ## Implementation Tracker
 
 This tracker covers the consumer continuation, not a retrospective inventory of
@@ -1521,6 +1544,15 @@ the already implemented substrate. Statuses are `todo`, `in-progress`, `partial`
 | P026-001 | Generic resource authoring in opinion and compose UI | done | Existing Agora signer and subject-index baseline | Both forms reuse a kind/id editor and populate envelope `record/about`; URL convenience remains; an unknown kind works without registration; opaque ids, field limits, escaping and denied-publication tests pass. |
 | P026-002 | Canonical public opinion keys and legacy projection migration | done | §1 identity contract; S028 | Shared conversions preserve `kind:id`; queries use the exact pair; removed digest parameter names are rejected; the obsolete column is never read; domain rebuild and consumer changes are documented; interrupted rebuild, replay equivalence and incomplete-source diagnostics are tested without rewriting signed records. |
 | P026-003 | Open-namespace consumer acceptance | done | P026-001, P026-002 | Retained UI and runtime evidence covers the Acceptance Boundary matrix for opinions and public gossip, including two namespaces with the same id, restart/replay and refusal paths; report scope distinguishes basic references from Agora P17 link navigation; relevant Node ledger/MVP evidence is reconciled. |
+| P026-003-REVISE | Author and read an opinion revision | done | P026-003; P035-001 delivery contract | Publish a revision through the opinion entry point and reconstruct its visible history after restart or import. Cover foreign author, wrong subject, missing predecessor, fork, and refusal when assessment exposure is active. |
+
+The 2026-12-03 qualification uses two SQLite relay authorities and the
+ordinary opinion entry point. The positive profile disables assessment
+exposure. It covers the four signing refusals, bounded reader history
+after restart. During reader queries, the meter counted zero publication
+or allowlisted readback requests on the configured routes. The historical
+meter omitted rejected GETs. Evidence is retained at
+`node:docs/evidence/whisper-publication-revisions/2026-12-03-opinion-revision/README.md`.
 
 Qualified checkpoint (2026-10-12): `node:docs/evidence/open-references/README.md`
 retains the existing `story-008.smoke-result.v1` profile, its qualifier and

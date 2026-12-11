@@ -509,8 +509,12 @@ MVP engine keeps `wrap_with_domain = false` for wire compatibility. See
 
 ### Policy
 
-Declared in daemon configuration; the engine's `DomainPolicy::authorize` is the
-one and only check:
+The engine applies the configured `DomainPolicy::authorize` before key access.
+Reserved controls require their typed owner operations. For raw Agora
+publication receipts and destination readbacks, the signer additionally
+requires the exact pairing of declared domain and signed preimage prefix.
+A different domain cannot use either prefix and the matched raw path retains
+the existing wire signatures.
 
 ```toml
 [signer.domain_policy]
@@ -1125,6 +1129,23 @@ If the statement claims contemporary evidence, the actual signature must also
 finish within the policy budget after its original admission commit. Earlier
 payload times cannot hide a late signature. Source fact verification and source-use
 adoption remain with Agora; a signing ticket grants neither admission nor trust.
+
+The [v3 local request](../../schemas/witness-signing-request.local.v3.schema.json)
+adds preparation for the `sqlite-deferred-admission` source. The v3 source
+requires its own purpose grant and exact policy digest. The sign and time
+operations use their existing v2 request shape. The signer binds a prepared
+ticket to exactly one source, profile, policy and caller, including the live
+channel session. It checks the deferred receipt in its protected v3 domain.
+
+The [v4 local request](../../schemas/witness-signing-request.local.v4.schema.json)
+prepares a protected detached projection for P035-019-DETACHED-V6. It
+binds the source, projection policy, exact author-bytes commitment and
+manifest digest to the one-use ticket. It requires the caller's separate
+projection-domain grant and the host's own node witness. The v2 sign and
+time requests still apply. The generic signing route cannot issue this
+statement through either the declared domain or its signing prefix.
+The relay remains responsible for authorization, both original source
+clocks and the durable projection commit before publishing the result.
 
 The source-preparation port has component conformance coverage. It does not renew
 the historical P035-019 gate or qualify ordinary-v1 source production or Gate B.

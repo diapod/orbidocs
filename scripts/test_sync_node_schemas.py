@@ -126,7 +126,9 @@ class ResolveNodeRootTests(unittest.TestCase):
                     self.assertEqual(result.stdout.strip(), str(SYNC.SCHEMAS_DIR / (name + ".schema.json")))
 
     def test_source_bound_receipts_are_mirrored_and_dispatched_by_version(self) -> None:
-        self.assertIn("agora-admission-receipt.v2.schema.json", SYNC.SCHEMA_WHITELIST)
+        for version in ("v2", "v3"):
+            self.assertIn(f"agora-admission-receipt.{version}.schema.json",
+                          SYNC.SCHEMA_WHITELIST)
         script = SCRIPT.with_name("validate-json-schemas.sh")
         setup, _ = script.read_text().split('\necho "Checking JSON syntax..."', 1)
         for directory, names in ((SYNC.EXAMPLES_DIR, SYNC.EXAMPLE_WHITELIST),
@@ -134,7 +136,7 @@ class ResolveNodeRootTests(unittest.TestCase):
             for example in sorted(directory.glob("*.agora-admission-receipt.v*.json")):
                 with self.subTest(example=example.name):
                     self.assertIn(example.name, names)
-                    version = "v1" if example.name.endswith(".v1.json") else "v2"
+                    version = example.suffixes[-2].removeprefix(".")
                     completed = subprocess.run(
                         ["sh", "-c", setup + '\nschema_for_file "$2"\n',
                          str(script), "--syntax-only", str(example)],
@@ -142,6 +144,29 @@ class ResolveNodeRootTests(unittest.TestCase):
                     self.assertEqual(completed.returncode, 0, completed.stderr)
                     self.assertEqual(completed.stdout.strip(), str(
                         SYNC.SCHEMAS_DIR / f"agora-admission-receipt.{version}.schema.json"))
+
+    def test_whisper_two_node_fixtures_dispatch_to_exact_contract_versions(self) -> None:
+        script = SCRIPT.with_name("validate-json-schemas.sh")
+        setup, _ = script.read_text().split('\necho "Checking JSON syntax...', 1)
+        fixtures = {
+            "eligible.whisper-contextual-source-view.local.v2.json": "whisper-contextual-source-view.local.v2",
+            "example.witness-signing-request.local.v4.json": "witness-signing-request.local.v4",
+            "invalid/missing-manifest.witness-signing-request.local.v4.json": "witness-signing-request.local.v4",
+            "whisper-case-publication-registration.local.v1.json": "whisper-case-publication-registration.local.v1",
+            "invalid/inline-evidence.whisper-case-publication-registration.local.v1.json":
+                "whisper-case-publication-registration.local.v1",
+        }
+        for fixture, family in fixtures.items():
+            with self.subTest(fixture=fixture):
+                example = SYNC.EXAMPLES_DIR / fixture
+                self.assertTrue(example.is_file())
+                completed = subprocess.run(
+                    ["sh", "-c", setup + '\nschema_for_file "$2"\n',
+                     str(script), "--syntax-only", str(example)],
+                    text=True, capture_output=True, check=True,
+                )
+                schema = SYNC.SCHEMAS_DIR / (family + ".schema.json")
+                self.assertEqual(completed.stdout.strip(), str(schema))
 
     def test_new_local_nym_examples_have_explicit_validator_dispatch(self) -> None:
         script = SCRIPT.with_name("validate-json-schemas.sh")
@@ -235,6 +260,7 @@ class ResolveNodeRootTests(unittest.TestCase):
             "nym-issuance-delivery.local.v1.schema.json",
             "nym-issuance-consent-result.local.v1.schema.json",
             "nym-issuance-error.local.v1.schema.json",
+            "agora-destination-coverage-inspection.local.v1.schema.json",
             "agora-admission-inspection.local.v1.schema.json",
             "agora-admission-material.v1.schema.json",
             "agora-admission-readback.v1.schema.json",

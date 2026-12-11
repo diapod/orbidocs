@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-readback:v1",
+  "title": "agora-publication-readback.v1",
+  "description": "A receiving relay's signed observation for one challenged publication submission.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "statement",
+    "signature"
+  ],
+  "properties": {
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "destination/id",
+        "submission/digest",
+        "challenge/nonce",
+        "observed/at",
+        "outcome"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-publication-readback.v1"
+        },
+        "destination/id": {
+          "type": "string",
+          "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$",
+          "maxLength": 77
+        },
+        "submission/digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "challenge/nonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "observed/at": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "outcome": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "revision",
+                "scope",
+                "evidence/digest"
+              ],
+              "properties": {
+                "state": {
+                  "const": "committed"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "scope": {"$ref": "#/$defs/publication-scope"},
+                "evidence/digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "revision",
+                "evidence/digest"
+              ],
+              "properties": {
+                "state": {
+                  "const": "committed-local-receipt"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "evidence/digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state"
+              ],
+              "properties": {
+                "state": {
+                  "const": "unresolved"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["state", "revision", "evidence/digest"],
+              "properties": {
+                "state": {"const": "committed-matrix-event"},
+                "revision": {"type": "integer", "minimum": 1},
+                "scope": {"$ref": "#/$defs/publication-scope"},
+                "evidence/digest": {"type": "string", "pattern": "^sha256:[A-Za-z0-9_-]{43}$"}
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["state"],
+              "properties": {
+                "state": {"const": "waiting-for-evidence"}
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "time/policy",
+                "coverage/revision",
+                "coverage/started-at",
+                "coverage/closed-through"
+              ],
+              "properties": {
+                "state": {
+                  "const": "closed-absent"
+                },
+                "time/policy": {
+                  "const": "witnessed-admission-receipt-v1"
+                },
+                "coverage/revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "coverage/started-at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "maxLength": 40
+                },
+                "coverage/closed-through": {
+                  "type": "string",
+                  "format": "date-time",
+                  "maxLength": 40
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$"
+    }
+  },
+  "$defs": {
+    "publication-scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile/digest",
+        "context/digest",
+        "epoch"
+      ],
+      "properties": {
+        "profile/digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "context/digest": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

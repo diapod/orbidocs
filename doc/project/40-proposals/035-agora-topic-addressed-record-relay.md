@@ -2834,11 +2834,615 @@ require INAC, and private artifacts must never acquire a public fallback.
 - Keep adapters thin under `node:DEV-GUIDELINES.md`: pure mapping below host I/O,
   schema-gated boundaries, bounded retention and redacted diagnostics. Migrate
   producers incrementally with one selected path per publication, never dual-send.
+- Apply the public custody guard to ordinary P026 Compose before opening the
+  named publication journal. A public comment schema grants no authority to
+  carry a recognizable private custody document as serialized JSON in its
+  body. The signing, AD and receiving boundaries independently enforce their
+  existing public custody checks. A refusal creates no public handoff or
+  fallback. Negative acceptance checks the owner and both receiving relays
+  with synthetic private material, and verifies that a public control still
+  reaches both destinations.
+
+### Publication intent and destination readback
+
+Design for P035-001. A producer persists the authorized caller, exact signed
+bytes and their digest, record identity, selected destinations and consent
+before AD handoff. The local journal binds the immutable intent to the delivery
+identity and to individually observed destination facts. The destination is an
+admitted relay authority, independent of its address. SQLite uses one transport
+unit per destination. Matrix uses one unit per approved physical room, bound to
+its account, device and transport. One room event can supply the transport
+fact for several independently observed relays. Its acknowledgement attests
+only to transport to the room.
+
+The local operator can list adopted direct relay authorities via
+[`agora-publication-destinations.local.v1`](../../schemas/agora-publication-destinations.local.v1.schema.json).
+The local read exposes only the configured authority IDs. Publication requires
+the operator to approve the exact record, destinations, route and consent
+deadline separately.
+
+For a named case publication, a retained observation can outlive explicit loss
+of the author's full-record material. The owner seals the observation,
+verified contextual scope and signed submission in the existing journal.
+SQLite retains one signed submission per destination. Matrix retains one
+signed room submission and the approved relay set. This history carries no
+author document, private intent key or delivery authority. It is readable only
+by the current local authoring owner before the original signed read cutoff
+and the recorded journal horizon. Replay rechecks each relay's proof at its
+original verification time. An unobserved relay stays unknown. A stored
+Matrix waiting observation also projects as unknown after material loss,
+since there is no current queue observation. Replay makes no new transport
+query and cannot recreate a submission. The authoring tombstone bounds journal
+cleanup. Ordinary time retirement removes the journal with the operation.
+A journal without the retained coordinates still requires its original material.
+
+Named Matrix emission uses the non-state event type
+`org.orbiplex.agora.record.v3` and the closed
+[opaque carrier v2](../../schemas/agora-matrix-carrier.v2.schema.json).
+The host freezes the exact author buffer and signs the JCS submission statement
+with the ephemeral Ed25519 intent key under `orbiplex.agora-matrix-submission.v1`
+followed by a zero byte. The statement covers the physical room ID, Matrix
+sender account, topic, record ID, digest of the author buffer, public intent key,
+opening time, exclusive delivery cutoff and exclusive read cutoff. It contains
+no destination list, account credential or device identifier. The device and
+origin are pinned in the private emission plan. Distinct intent keys select
+different room attempts for identical author bytes. The domain-separated
+statement digest is the stable room attempt identity.
+
+The named Matrix handoff uses the existing AD `route/ref` for one configured
+room. The outbound grant must explicitly allow that route and the named-room
+selector. The retained target carries a digest of its origin, physical room,
+sender account and device. An exact AD handoff key binds the intent public key
+and physical room, while the saved submission binds the carrier bytes and
+configured route. Altering the bytes or route under that key conflicts. Before
+a first handoff the producer freezes the verified carrier, transaction, AD
+route binding and version in its private checkpoint. First submission checks
+the current route against those pins and requires exact consent inside the
+signed delivery window. A retained matching handoff remains readable after
+the cutoff or a route change. Before
+a physical retry, AD checks that its retained room binding and route version
+still match configuration. The producer's current authority checks audience,
+history and route consent at the transport boundary. The first adopted room
+profile uses version 10, invite-only joins and joined-only history. The sender
+must be joined. Encryption, pending invitations, guest access and incomplete
+room state prevent emission. The homeserver supplies a bounded
+current state observation for every attempt. Immediately before the PUT, the
+producer compares the observed joined accounts with the audience authorized
+for this exact intent. All observed accounts must belong to the approved set.
+Approval is retained with the exact handoff and a finite deadline. Divergent
+approval under the same frozen handoff conflicts. Withdrawal closes the
+effect across replay and restart. A SQLite publication grant carries no
+room authority. The state read and PUT are separate Matrix operations.
+The room's governing operators and the adopted homeserver remain responsible
+for the exposure of events across state changes. An acknowledged Matrix
+event ID belongs to AD's transport result and can be shared by the independent
+destination readbacks.
+
+The receiver compares the signed room and sender to independently verified PDU
+coordinates. It checks the complete PDU and exact author buffer without rewriting
+either. A signature made under the intent key authenticates the binding only.
+The relay independently adopts the Matrix source, sender and publication clock,
+then applies local admission. Delivery uses the bound publication time in the
+signed window. Affected places retain their own read authorization and local
+decisions. `org.orbiplex.agora.record.v2` continues to use the historical opaque
+carrier v1. The event type selects its carrier; cross-family substitution
+fails without trying another decoder.
+
+For a named SQLite handoff, the ephemeral intent key and relay authority
+select one AD identity within the producer's scope. Different carrier bytes
+at that identity conflict. Restoring a saved intent can recover the same
+delivery ID after the send cutoff, without another handoff. A first handoff
+requires current consent and an open window. AD must prove exact absence
+under its retained history before the producer can submit for the first time.
+Incomplete history requires reconciliation.
+
+For a signed Whisper author operation, the local operator submits
+[`nym-authorship-publication.local.v1`](../../schemas/nym-authorship-publication.local.v1.schema.json).
+The command binds the exact author digest, relay authorities, direct-fallback
+consent and delivery cutoff. The author owner seals the frozen material and
+the ephemeral key in the bounded author checkpoint before AD submission.
+The response reports [local handoff facts](../../schemas/nym-authorship-publication-handoff.local.v1.schema.json)
+for each selected place. The relay observation protocol establishes
+admission independently.
+
+For an adopted Matrix room the operator submits
+[`nym-authorship-room-publication.local.v1`](../../schemas/nym-authorship-room-publication.local.v1.schema.json)
+to `POST /v1/identity/nym-issuance/authoring-room-publication`. The command
+selects one room binding and requests handoff, transport readback, admission
+readback or withdrawal. Handoff binds the exact author digest, configured route,
+approved accounts, selected relay authorities and one explicit transport
+consent. `direct-fallback` applies to the direct room type. `https-egress`
+applies to the frozen single-hop HTTPS route and its configured relay origins.
+A mismatch refuses before a handoff. The signed Whisper posture must also
+admit the requested route.
+The host intersects the consent deadline with the existing authoring and
+delivery limits and seals the intent before handing off. Readback and
+withdrawal name the saved room approval. A changed approval conflicts with
+the saved intent. A second binding for the same physical room requires
+reconciliation before the operator can replace its device or route. Withdrawal
+closes further emission and leaves prior AD
+history readable.
+[`nym-authorship-room-publication-result.local.v1`](../../schemas/nym-authorship-room-publication-result.local.v1.schema.json)
+describes the room's transport state and locally retained relay observations.
+Individual relays establish their own admission decisions.
+
+The `read-admission` action names the saved room approval. With no
+`destination/id`, it reads the author's retained observations. Selecting
+one relay from the approved `destination/ids` permits a fresh challenge
+through its adopted read route. Each relay's outcome stands on its own.
+The common transport handoff remains a room fact. The read uses the frozen
+intent and can proceed after the send cutoff, within the signed read horizon.
+The approved relay list and private intent key stay in the author checkpoint.
+
+The author verifies a response before recording it under the exact room
+attempt and selected destination. A waiting observation may advance to a
+confirmed local commit. A later waiting, unavailable or unresolved read
+preserves any confirmed result. Repeated equivalent observations do not use
+new journal capacity. A room journal retains at most one waiting proof and
+one commit proof per approved place. Retention and the per-operation byte
+budget bound the room journals, and retirement deletes them with the author
+operation. The author rechecks consent at both network requests
+and at the commit that records an observation. Withdrawal closes fresh reads
+while retained authorized history remains readable within its existing
+retention horizon. A failed read leaves the room handoff and every other
+relay outcome unchanged.
+
+The local operator uses [nym-authorship-publication-readback.local.v1](../../schemas/nym-authorship-publication-readback.local.v1.schema.json)
+to read retained outcomes. Explicitly selecting one previously approved relay
+allows a challenged read. A request without a selected relay reads local
+facts. The author owner keeps the verified terminal statement and challenge
+for each place in a sealed journal with the author operation's retention and
+rollback protection. Existing terminal observations are replayed locally.
+[`agora-publication-outcome.local.v1`](../../schemas/agora-publication-outcome.local.v1.schema.json)
+keeps its transport status and authenticated admission separate per place.
+A failed observation can leave admission unknown. A transport ACK leaves
+admission unknown until the relay proves its commit.
+
+An operator can explicitly request the more detailed
+[`agora-publication-outcome.local.v2`](../../schemas/agora-publication-outcome.local.v2.schema.json)
+from `POST /v1/identity/nym-issuance/authoring-publication-readback-v2`.
+The route uses the same command, operator access and destination read grants.
+It adds the relay's `certificate-expired`, `epoch-ended`,
+`publication-delivery-window-closed` and `revoked` refusals to the transport
+view. Each is a terminal observation of that delivery attempt and carries
+`retry: never`. It cannot establish admission or absence of an effect.
+The typed `relation-target-unresolved` refusal retains `retry: evidence-change`.
+The v1 author and opinion routes retain their original response schemas.
+
+The local operator submits [`nym-authorship-publication-withdraw.local.v1`](../../schemas/nym-authorship-publication-withdraw.local.v1.schema.json)
+to withdraw selected previously approved places. The author owner durably
+closes those authorizations. Exact replay cannot reopen a closed place.
+Every named HTTP POST rechecks the approval under the author's current
+operator identity, exact transport coordinates, and signed delivery window.
+Withdrawal also stops new observation requests to the selected places.
+Prior observations remain locally readable. Recording a terminal authenticated
+observation closes further emission for that place in the same commit.
+The [withdrawal readback](../../schemas/nym-authorship-publication-withdrawn.local.v1.schema.json)
+confirms the local decision. An effect already authorized and in flight can
+still finish. A recognized evidence-change refusal is an attempt fact in the
+transport readback. The retained deadline, retry budget and current consent
+continue to govern later POSTs.
+
+Publish to the approved set. Resolve endpoints under the pinned authority and
+check the current permission and route immediately before every effect,
+including retry and readback. Expansion needs fresh consent. Narrowing stops
+future uncovered effects. Check the room audience and history policy before
+emission. A room with an incompatible audience is ineligible. An already
+published event can continue propagating under the room's rules. AD owns
+transport retries after handoff. Agora owns admission and the author's
+projection of its facts. A transport status supplies no admission decision.
+
+The A1a SQLite exercise uses a public `relayed / soft-fail` signal.
+The delivery and both readback requests may use direct HTTP to the admitted
+relay when current consent and the P013/S010 route policy permit that
+non-anonymous route. The signed `routing/profile: direct` remains ineligible
+for public Whisper publication. A missing route for `hard-fail` or missing
+fallback permission stops the effect before I/O.
+
+A1b also requires [S010-002-AGORA](../60-solutions/010-anon/010-anon.md#single-hop-https-egress-for-named-agora-publication).
+A single approved Matrix room emission retains one adopted egress route.
+Live observations from its separately approved relays use that egress with
+each relay's own upstream and admission authority. Reuse today's exact room
+transaction, signed challenge and proof format without changing the public
+carrier. The local approval binds the provider, upstream coordinates and
+credential scope before handoff. Retried requests use the same physical
+route and current authorization, including requests made to reconcile a lost
+response. Admission proofs and historical observations keep their original
+meaning.
+
+The SQLite AD selector is `agora-destination` with `destination/id`.
+The outbound rule explicitly grants both the selector and the authority.
+One such delivery contains one bound admission request for one destination.
+It uses AD's exact frozen-plan identity and durable emission budget. The
+host resolves that authority to a local origin and credentials. The client
+does not follow redirects or perform its own request retry. The signed
+delivery cutoff also bounds adapter I/O.
+
+For each destination, fold observed facts into transport state, admission
+state, last availability and the permitted next action. Durable admission
+survives later loss of availability or consent. An observation for one relay
+cannot confirm another. A displayed aggregate can say that some destination
+confirmed admission when at least one authority supplied its evidence.
+Preserve the per-destination result.
+
+#### Delivery deadline and bounded exact retries
+
+For Whisper the hard transport deadline D is the earliest of the signed proof
+expiry, certificate expiry, epoch end and any earlier transport or consent
+cutoff. AD carries D across handoff and restart. It starts no POST or room send
+at or after D. Each SQLite retry preserves delivery identity, exact bytes and
+submission binding. Lost responses use the ordinary exact retry budget. A
+bound, recognized `relation-target-unresolved` response permits evidence-change
+retry in that same budget. Other refusals retain their own disposition.
+The named adapter retains `commit-budget-exceeded` from the exact 422 refusal
+as a permanent attempt diagnostic. It does not replace signed evidence about
+admission or closed absence.
+
+For a new bound SQLite decision, the carried snapshot identifies the stream
+and its submitted head. If the relay has already observed a newer authenticated
+head of that stream, it uses that head for eligibility and binds it in the
+receipt. The issuer, scope, revision, timestamps and cumulative revocations
+must agree with the stream's advance law. A conflicting head refuses. Current
+freshness and revocation checks still apply at admission. AD resends the
+original POST under the original author proof and delivery cutoff.
+Exact replay of a committed binding uses the snapshot named in the receipt,
+including after the relay learns a later revocation.
+
+The AD owner caps all physical POSTs per intent and destination, including
+the first request and transport retries. It preserves the remaining budget and
+next due time across restart. Use bounded backoff with a minimum interval and
+reserve the final feasible retry before D minus the execution margin while
+evidence-change remains unresolved. Skip missed slots after restart. Reserve
+each attempt before I/O, then apply permission, route and deadline at the
+effect boundary. Confirmed admission stops further publication attempts to
+that destination. Measure the cap, minimum spacing and execution margin in
+the SQLite gate.
+
+The named SQLite transport verifies the signed cutoff at handoff. AD
+freezes it and the retry parameters in the first exact plan and carries
+the earlier of this cutoff and its transport TTL as run expiry. The local
+transport owner may set a shorter TTL for a named relay. Freeze the effective
+expiry when creating a run and keep it across restart and configuration
+changes. A transport expiry before the signed cutoff leaves admission
+unresolved until the relay attests a commit or attests closure at or after the
+signed cutoff with complete coverage. The separate read horizon still applies.
+The SQLite reservation publishes the next due time together with the debit. Recovery
+selects due work before applying its batch limit. Each due pass owns one
+attempt with an exclusive launch bound, distinct from its completion
+deadline. The adapter rechecks both immediately before the POST.
+
+The operator's local outcome reports the signed delivery cutoff and whether
+the author store's durable clock reached it. New author checkpoints retain
+all bounds that set that cutoff. Earlier checkpoints can report the signed
+cutoff with an empty list of recorded bounds. When the clock is fenced at
+or after D, `closed-before-handoff` requires both a fenced author fact that
+the handoff never started and an exact absent result from the selected AD
+ledger. The author records a possible handoff before allowing the initial
+AD submission. A newly initialized ledger may lack an earlier submission.
+After a possible handoff, the exact retained AD identity supports replay.
+When that identity is unavailable, the author requires reconciliation before
+any further effect. Older approvals with unknown handoff history follow the
+same rule. A relay's `closed-absent` is a distinct, signed admission
+observation with its own coverage revision.
+
+#### Confirming an outcome at the relay
+
+Use the same post-commit readback after an acknowledged POST or a lost
+response. The author holds an ephemeral Ed25519 key per intent. A submission
+binds the key, destination, record ID and digest, attempt and deadline under a
+dedicated submission domain. Matrix carries the corresponding binding in a
+versioned carrier outside the signed author bytes. The event, room and sender
+must match the receive-side binding. The carrier contains no list of relays.
+A relay challenges the holder with a bounded, single-use nonce. The signed
+response binds the separate read purpose, destination, record and digest,
+intent key and expiry, plus the room attempt for Matrix. Check authorization
+and the publication route for both the challenge and the read. Keep the
+key alive only through the last authorized readback.
+
+The [submission binding](../../schemas/agora-publication-submission.v1.schema.json)
+signs the JCS `statement` under the domain prefix
+`orbiplex.agora-publication-submission.v1` followed by a zero byte. The digest
+of that preimage is the attempt identity. It covers the intent`s start,
+delivery cutoff and read cutoff, so a change to any of them selects a different
+attempt. A [read challenge](../../schemas/agora-publication-read-challenge.v1.schema.json)
+covers this digest, the `GET` method, a relay-generated nonce and a read cutoff
+within the signed read horizon. The author signs the whole JCS challenge under
+`orbiplex.agora-publication-readback-proof.v1` followed by a zero byte. The
+relay checks its own saved challenge and consumes it atomically under its
+current read authorization.
+
+The SQLite POST on `/v2/agora/topics/{key}/records` accepts
+[`agora-publication-admission-request.v1`](../../schemas/agora-publication-admission-request.v1.schema.json)
+for a bound full-record attempt. Its closed carrier embeds the existing
+admission request and signed submission. The receiver checks the destination
+against the host's public node identity, then binds it to the witness and
+exact author bytes in SQLite. An unsupported carrier must be refused as a
+whole. The original unbound admission request remains available to its
+existing callers. A successful POST is still distinct from a commit
+observation through the readback protocol.
+
+The same POST accepts
+[`agora-publication-record-request.v1`](../../schemas/agora-publication-record-request.v1.schema.json)
+for ordinary public records in these admitted envelope families:
+
+| Record kind | Content schema | Producer owns |
+|---|---|---|
+| `opinion` | `resource-opinion.v1` | Reviewed P026 opinion and permitted revision. |
+| `comment` | `plain-comment.v1` | Reviewed P026 comment and its authorized references. |
+| `offer-snapshot` | `service-offer.v1` | Authorized P067 offer snapshot. |
+| `seed.node-advertisement.accepted` | `node-advertisement.v1` | Accepted P025 advertisement. |
+| `seed.capability-registration.accepted` | `seed-capability-registration.v1` | Accepted P025 registration and its sequence. |
+| `seed.capability-revocation.accepted` | `capability-passport-revocation.v1` | Accepted P025 revocation. |
+
+The carrier contains the signed submission and exact base64url author bytes.
+An unsupported pair, witnessed author proof, detached manifest or declared
+routing policy refuses at this boundary. The relay applies the ordinary
+author, topic, content, custody and reference gates. It uses an independently
+authorized local clock receipt whose authority equals the destination node.
+The same SQLite transaction commits the record, author bytes, receipt and
+intent binding before D. Exact replay recovers that binding. A separate
+intent for the same exact public bytes needs its own binding within its window.
+
+Each producer authorizes its own facts and named routes. In Seed Directory,
+this input is a bounded read of the owner's committed local ingress facts.
+It preserves the exact accepted registration sequence and signed artifact.
+The draft uses the Seed transaction's commit time for `authored/at`. The
+publishing authority supplies its own identity and outer signature. Each
+page records the transaction cursor covered by its snapshot. A full page
+with more local facts covers only the returned prefix. A page that exhausts
+the local facts covers the snapshot head, including any trailing projection
+or replay transactions, which create no local publication work. The
+publisher persists that cursor only after recording the disposition of
+each returned fact and its selected delivery units. Recovery consults the
+frozen submission and AD ledger before any further handoff.
+
+For the embedded Node publisher, configuring the Seed HTTP server enables
+local acceptance. Publication additionally requires S020 and an explicit
+AD allow for `seed-directory-publication` and
+`agora-publication-record-request.v1`. The allow names the exact
+`agora-destination` relay authorities. The owner checks the original
+committed fact and current destination grant before each POST. It checks
+the same authority before challenging a relay for a signed result. A
+transport acknowledgement alone does not establish admission.
+
+For an ordinary P026 opinion, the local operator can submit
+[`agora-opinion-publication.local.v1`](../../schemas/agora-opinion-publication.local.v1.schema.json)
+to `POST /v1/agora/opinion-publication`. This requires an authenticated
+operator session and current local participant authority. The host verifies
+the signed author bytes and their digest. Consent names the exact relay
+authorities, the direct route and separate delivery and readback cutoffs.
+The delivery cutoff precedes the readback cutoff. The signed window lasts
+at most 24 hours. An exact operation replay recovers the original intent.
+A changed digest, destination set, route or cutoff requires a new operation.
+The owner commits the sealed intent and exact place grants before AD
+can take ownership. Expiry retires the sealed material and grants, keeping
+the operation tombstone for seven days. The result
+[`agora-publication-handoff.local.v1`](../../schemas/agora-publication-handoff.local.v1.schema.json)
+reports local handoff for each place. Confirmed admission requires the
+separate observation below.
+
+For a P026 record from Compose, the operator submits
+[`agora-composed-publication.local.v1`](../../schemas/agora-composed-publication.local.v1.schema.json)
+to `POST /v1/agora/composed-publication`. The command accepts signed
+`resource-opinion.v1` opinions and `plain-comment.v1` comments. The host
+checks the same live operator and participant authority and commits the same
+kind of named handoff. The local review binds the unsigned document,
+including its references, to the exact destination set and both cutoffs.
+Named publication uses AD for every effect. If handoff is uncertain, the
+operator reads the existing operation. Composed operations use the existing
+owner's readback and withdrawal commands below. The opinion approval command
+continues to require an opinion.
+
+The operator can read the retained
+[`agora-publication-outcome.local.v1`](../../schemas/agora-publication-outcome.local.v1.schema.json)
+using [the opinion readback command](../../schemas/agora-opinion-publication-readback.local.v1.schema.json)
+on `POST /v1/agora/opinion-publication/readback`. An explicit observation
+selects one approved place with a possible handoff and uses the same named
+route authorization as publication. Verified local receipts project as
+`confirmed-local-receipt`, with revision and evidence digest. Contextual
+admissions retain their profile, context and epoch scope. A terminal opinion
+observation and the end of retries for that place commit together. The
+operator can withdraw selected places via
+[`POST /v1/agora/opinion-publication/withdraw`](../../schemas/agora-opinion-publication-withdraw.local.v1.schema.json).
+Withdrawal closes future posts and observations. It preserves any retained
+outcome, and a response still in flight cannot add a new observation after
+the withdrawal commits.
+
+Expose a minimal authenticated result bound to the exact commit, destination
+and bytes. Whisper's contextual portion supplies its scope and evidence digest.
+The relay keeps status, inventory and witness internals private. Validate the
+underlying receipt or Matrix event and local decision before projection. A
+prepared proof, POST response or room acknowledgement alone cannot confirm
+admission. Different intent keys for identical public bytes have separate
+authorization and observations.
+
+The challenge endpoint is
+`POST /v2/agora/records/{id}/publication/challenge`. Its body is the signed
+SQLite submission or the signed `submission` from the named Matrix carrier.
+It returns the same challenge shape for either backend. The subsequent
+`GET /v2/agora/records/{id}/publication` presents the challenge nonce and
+proof in the `X-Orbiplex-Agora-Publication-Nonce` and
+`X-Orbiplex-Agora-Publication-Proof` headers. The relay checks its current
+client and topic history access on both requests. Challenges are volatile.
+A restart requires a fresh challenge. Responses carry `Cache-Control: no-store`.
+
+For Matrix, the challenge's `submission/digest` is SHA-256 over
+`orbiplex.agora-matrix-readback-binding.v1`, a zero byte, and the JCS array
+`[destination/id, room-submission/digest]`. This ties the shared room intent
+to one relay's node key for this read. The relay checks its adopted room,
+sender and topic at both requests. The read can locate the exact signed
+attempt before the author knows the event ID. A verified retained PDU and
+local commit yield `committed-matrix-event` with the local source revision,
+PDU digest and scope when contextual. A live, independently verified inbox
+entry for that attempt yields `waiting-for-evidence`. Missing or pruned
+material yields `unresolved`. An unknown attempt makes no claim about
+another intent with the same author bytes.
+
+[`agora-publication-readback.v1`](../../schemas/agora-publication-readback.v1.schema.json)
+signs the JCS statement under the `orbiplex.agora-publication-readback.v1`
+prefix followed by a zero byte, using the destination node key under the
+explicit `agora.publication-readback.v1` host signer grant. The observation
+binds the signed submission and challenge nonce. The holder checks both,
+the pinned destination, the observation time and the signature. A committed
+outcome carries the exact store revision, contextual scope and receipt digest.
+An ordinary public record uses `committed-local-receipt` with its store revision
+and the digest of `agora-publication-receipt.local.v1`. Its signed observation
+uses the same challenge and signature domain. Consumers require the proof
+class that matches their submitted carrier. The closed cutoff observation
+attests coverage of the shared SQLite binding index. An unresolved outcome
+supplies no negative admission claim.
+
+The contextual SQLite client recovers the exact signed submission from the
+author's frozen intent. It uses the retained delivery plan when available.
+Otherwise it can resolve the current read route for that exact intent without
+creating an AD delivery or reserving a POST. It checks possession of the
+intent key before contacting the relay and rechecks the adopted outbound route
+and author permission for both requests. Reconciliation remains available
+within the signed read horizon after the delivery cutoff. The client also
+checks that a confirmed scope matches the retained author record. A validated
+observation can enter the author's journal with its challenge and verification
+time. An unsigned response or a failure to observe leaves the result unproven.
+
+Under the existing SQLite policy in A1a, a refusal leaves no durable attempt,
+reservation or key binding on the relay. The relay may advance its scoped
+status cursor using authenticated issuer material and retain the cursor's
+status and profile as source-scope authority state. The author may retain its
+observed typed response. A lost refusal can be recovered by re-evaluating the
+exact POST within D. The relay binds the key atomically with a successful commit.
+Before witness signing, the named relay commits a private preparation that
+binds the exact submission, the witness decision, and the status and
+certificate digests. It keeps the author material in the active request.
+The preparation is unavailable through historical and destination readback.
+Only the final transaction publishes the record, receipt, nonce and binding.
+It preserves authenticated status observations and rechecks the target and
+revocation before the commit. A refusal discards the private preparation.
+Exclusive reopen discards interrupted preparations. Scheduled retention
+also clears them after their existing commit window. The same native receipt
+policy and commit budget apply.
+
+After D the holder can present the signed submission binding and prove
+possession even when the relay has no prior binding. A confirmed absence for
+that intent must bind the full request and a relay revision that covers all
+eligible writes. The relay enforces D on later entries and orders the read
+with admission transactions so no eligible earlier write can commit after
+that negative observation. Retention gaps, uncertain authority and an open
+write window yield an unknown outcome. A public record admitted under another
+intent remains a separate observation. Unknown and previously rejected
+bindings of the same access class have the same negative readback.
+
+The installed challenge owner holds at most 1,024 concurrent challenges
+across read purposes. Each one expires after at most 30 seconds and by the
+signed read cutoff. Exhaustion returns HTTP 429 with `admission-capacity`.
+Before returning an outcome, private material or projection, the relay
+checks both the challenge lifetime and current read authority again.
+The installed SQLite binding journal retains at most 16,384 committed
+bindings through their individual read cutoffs, bounded by the signed
+24-hour horizon. Exhaustion refuses a new binding with HTTP 503
+`admission-unavailable`. It preserves existing commitments and readback.
+
+These limits are shared on the installed profile. Partitioning challenges
+by signed submission requires proving possession of the intent key before
+charging that submission's quota. The submitted carrier can be public.
+A partition of durable commitments requires an authenticated producer or
+admitted topic as the resource key. Qualification of such quotas must show
+that a full partition still leaves room for an independent authorized one.
+
+The native SQLite readback may return `closed-absent` only with
+`time/policy = witnessed-admission-receipt-v1`, a positive coverage
+revision, its coverage start and the already closed time boundary. The start
+must be no later than the submission's signed opening time. The closed
+boundary is at or after D and no later than the signed observation time.
+The revision identifies this local coverage snapshot; a committed result's
+revision identifies its binding row.
+
+The owner seals its bounded binding journal and coverage clock against a
+separate durable file. It prepares the next fence before committing SQLite.
+A restart reconciles a pending fence with the exact database head. Lost
+coverage, restored older SQL or mismatched journal contents leave the result
+unresolved. Completing a negative read advances the durable time floor in
+the same writer lane as admissions. Clock rollback cannot reopen that
+window. An existing binding remains a known possible commit even if its
+receipt or payload is unavailable. Migration begins coverage at activation
+and preserves older positive readback while that evidence is retained.
+
+#### Operator recovery of destination coverage
+
+On `publication-coverage-unavailable`, stop the SQLite relay and retain its
+database, WAL and coverage markers together before recovery. Run the installed
+relay executable on the original, stopped installation. The local scope binds
+the file identity and installation. A copied database has a different identity.
+
+```sh
+(
+  umask 077
+  attempt=$(mktemp -d "${INCIDENT:?}/coverage.XXXXXXXX") || exit 1
+  orbiplex-node-agora-service --inspect-destination-coverage "${RELAY_DB:?}" > "$attempt/report.tmp" &&
+    mv "$attempt/report.tmp" "$attempt/coverage.json" &&
+    printf '%s\n' "$attempt/coverage.json"
+)
+```
+
+Each invocation creates a private directory under the incident. Only a
+successful inspection publishes the final report. Failed attempts can leave a
+temporary file in their own directory. Keep the executable in place during
+inspection. Compare `inspector/executable-sha256` directly with the release
+artifact's lowercase hexadecimal SHA-256. Use
+`sha256sum "$(command -v orbiplex-node-agora-service)"` on Linux or
+`shasum -a 256 "$(command -v orbiplex-node-agora-service)"` on macOS.
+If the executable digest cannot be read, the inspector reports
+`coverage-inspector-digest-unavailable`. Sign the report
+according to local incident policy where required. The observation grants no
+authority to advance or discard a fence.
+
+| Observed state | Action |
+|---|---|
+| `pending-matched` | Restart the original relay. Its normal reconciliation promotes exactly this SQL successor. Inspect again after a clean stop for `committed-matched`. |
+| `committed-matched` | Resume the original installation. The ordinary readback still checks the signed window and the installed coverage start. |
+| `ambiguous-pending` | Compare the reported SQL head with the committed head in the marker. Equality is consistent with both an interrupted transaction and a later restore. An unrelated or missing SQL head gives no continuity evidence. Check independent backup, restore and transaction history. Recover the exact pending SQL head, including its WAL, on the original backing if available. Only a verified head match enables promotion. If the exact pending head cannot be recovered, start fresh coverage on a separately admitted installation. Earlier windows remain unresolved. |
+| `coverage-unavailable` or inspection refusal | Preserve the incident. For a live writer stop it cleanly. Let the original owner perform normal staged-file recovery before inspection. If the matching backing cannot be recovered, start fresh coverage on a separately admitted installation. Earlier windows remain unresolved. |
+
+An operator assertion alone cannot distinguish rollback from restore. Deleting a
+pending marker or copying a committed marker from a snapshot can produce a false
+negative readback and is prohibited.
+
+Deferred intake confirms its SQL change after fence promotion. The contextual
+inventory companion opens an independent connection and can read a committed
+snapshot without consulting the destination fence. The marker also shares
+the installation's storage failure domain. Restoring SQL and the marker
+together can erase local evidence of a newer head. Equality with the previous
+committed head therefore does not establish that the successor was never
+observed. Changing reconciliation would require an observation-order proof
+covering every external reader and a marker that survives the supported restore.
+
+Before the next campaign, run the following check on the reference host with
+`TMPDIR` set to the acceptance volume:
+
+```sh
+cargo test --locked -p orbiplex-node-agora-relay-sqlite --test publication_receipts full_binding_journal_publication_and_readback -- --ignored --nocapture
+```
+
+The budgets are **100 ms for a fresh bound publication** and **50 ms for a
+positive binding read**. Both apply to the maximum of 21 warm samples on the
+reference host. Each publication starts and ends with 16,384 bindings. One
+old binding expires and one new binding is committed. Time the entire
+`ingest_bound_record` call through reconciliation, binding insertion, pending
+mark, SQL commit and final promotion. Separately time
+`local_receipt_destination_commit` through receipt lookup, verification and
+reconciliation. Check that the read returns the newly committed binding.
+Keep signing, fixture setup and assertions outside the timers. The reference
+fixture uses an ordinary SQLite receipt, one caller, and empty deferred and
+projection tables. Investigate any breach before campaign entry. The Node
+implementation ledger records both distributions.
+
+Matrix A1b and the v6 SQLite deferred path may retain private attempt facts
+only for the holder, with explicit admission budgets and retention. Bindings
+and one-time challenges expire, and an unavailable or incomplete read never
+authorizes republishing different bytes automatically.
 
 ### Delivery Integration Tracker
 
-All three rows remain `todo` and are mandatory hard-MVP and `alpha-node` blockers.
-Hard MVP cannot be complete until all three are `done`, including the local and
+All three rows are mandatory hard-MVP and `alpha-node` blockers until `done`.
+Hard MVP requires all three gates, including the local and
 remote runtime acceptance in P035-003. Completion requires retained Node runtime
 evidence and reconciliation of `docs/MVP.md`, the
 `agora-producer-delivery-integration` ledger row and the release profile. Existing
@@ -2847,9 +3451,55 @@ here rather than maintaining duplicate task status.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
-| P035-001 | Freeze producer-to-AD publication binding | todo | Existing S023 `agora-default` | Inventory UI, Dator, Seed Directory and other direct publishers; classify local-only/test clients separately; pin caller/authority propagation, exact signed bytes, intent/delivery correlation, timeout semantics and ownership of every existing outbox. Contract fixtures cover policy refusal before effects and recovery after submission ambiguity. |
-| P035-002 | Migrate Node-owned publishers | todo | P035-001 | P026 compose/opinion/comment authoring, P067 Dator offer snapshots and accepted Seed facts use the same host delivery seam with explicit route configuration. UI reports pending versus confirmed publication. No duplicate sends or component-private transport retries; raw/unaccepted Seed requests are never published. Domain state survives delivery failure. |
-| P035-003 | Retain local and remote relay acceptance | todo | P035-002 | Exercise actual producer -> signer -> AD -> local/remote Agora -> query with unchanged record id/signature/about fields; outage, remote-accepted/lost-response, restart, duplicate retry, expired/revoked authority and denied topic fixtures pass. Private fallback is refused; Matrix federation and direct relay API compatibility remain intact. |
+| P035-001 | Freeze producer-to-AD publication binding | done | Existing S023 `agora-default`; S010-002-AGORA for A1b | Inventory UI, Dator, Seed Directory and other direct publishers; classify local-only/test clients separately; pin caller/authority propagation, exact signed bytes, intent/delivery correlation, timeout semantics and ownership of every existing outbox. Contract fixtures cover policy refusal before effects and recovery after submission ambiguity. Qualify per-destination outcomes with the SQLite and Matrix consumers, including a shared room event with independent relay observations and the qualified single-hop egress path. A1a qualified the SQLite subset under P013-DFR-004-RELAY. `node:docs/evidence/agora-publication-delivery/2026-12-02-named-sqlite/README.md`. The A1b single-hop egress witness satisfies S010-002-AGORA. The producer/outbox inventory below records the scoped owners. `node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`. |
+| P035-002 | Migrate Node-owned publishers | done | P035-001 | P026 compose/opinion/comment authoring, P067 Dator offer snapshots and accepted Seed facts use the same host delivery seam with explicit route configuration. UI reports pending versus confirmed publication. No duplicate sends or component-private transport retries. Raw and unaccepted Seed requests are kept out of publication. Domain state survives delivery failure. The A2 run qualified the installed producers. P035-001 now satisfies the delivery-binding dependency. |
+| P035-003 | Retain local and remote relay acceptance | done | P035-002 | Exercise actual producer -> signer -> AD -> local/remote Agora -> query with unchanged record id/signature/about fields. Outage, remote-accepted/lost-response, restart, duplicate retry, expired/revoked authority and denied topic fixtures pass. Private fallback is refused. Preserve Matrix federation and direct relay API compatibility. The A2 run qualified ten runtime cases. The named publishers and compatibility case use the topology described below. |
+| P035-003-PERF | Qualify destination coverage cost before alpha-node | todo | P035-003; P035-019-DEFER | The reference-host full-journal baseline is recorded in the Node implementation ledger under `agora-producer-delivery-integration`. Relay owner measures fresh writes, repeated positive reads and deferred intake on the weakest supported hardware class under contention, including time queued on the writer and impact on ordinary ingest. Evaluate a verified head cached under the owner lock. Document all SQL writers, advisory-lock assumptions, restore detection and invalidation on errors. Require full reconciliation on open and after failure, independent inspection, and crash/restore tests before adopting a cache. |
+
+The 2026-12-03 A2 evidence covers the named SQLite producers and ordinary
+Matrix publication on one stock Synapse homeserver with two relays.
+`node:docs/evidence/agora-publication-delivery/2026-12-03-named-publishers/README.md`.
+
+The 2026-12-10 requalification repeated ten A2 cases after reviewing
+the publisher authorization window. The ordinary Matrix compatibility
+case used one stock Synapse homeserver. The native Story 013 case
+used the newly verified VFKit image. Fresh reads from the adopted
+stores reproduced the qualified result.
+`node:docs/evidence/agora-publication-delivery/2026-12-10-named-publishers-regression/README.md`.
+
+The A1b named-room run qualified one shared AD handoff, independent
+waiting and committed relay readbacks, replay across restarts, and a
+refusal after room audience expansion under the adopted HTTPS egress.
+The qualified S010-002-AGORA witness measures the one-hop path to the
+homeserver and both relays, with zero direct requests after egress loss.
+Inter-homeserver federation has separate acceptance criteria.
+`node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`.
+
+#### Publication producers and outbox ownership
+
+Source inventory for P035-001, 2026-12-03. Named publications use the
+common frozen-intent seam. Compatibility and relay ingress stay explicit
+so their transport result cannot appear as a named destination decision.
+
+| Producer or boundary | Authority and exact bytes | Durable owner and replay |
+|---|---|---|
+| Whisper authoring, selected SQLite relays or Matrix rooms | The operator owns the reviewed authoring operation and approves the destination set and route. The host freezes the signed author buffer and independently signs and binds each SQLite submission or shared Matrix room submission. | The host authoring journal owns the intent, route consent and observation references. AD owns a handoff's transport and exact retry. Each relay owns admission. The UI reads the host result after an ambiguous response. |
+| Agora UI Compose, Opinion and Comment with named publication | The UI reviews the document and consent together, then hands exact JCS signed bytes and the reviewed-operation ID to the host. The host verifies the participant and author binding. | The sealed host publication journal records approval and AD correlation. The UI reads this operation after timeout. It has no additional transport outbox. |
+| Dator selected or standing offer publication | The host's Dator owner signs an eligible offer snapshot under the current grant and freezes the exact publication intent. Standing publication rechecks authority under S020. | Dator retains the domain operation and material. Its scheduled work recovers the handoff and observations, while AD retries the existing transport. |
+| Accepted Seed Directory facts | The Seed Directory owner freezes only signed accepted facts under the publication grant. Raw intake and unaccepted facts stay private. | The Seed owner retains the domain fact and bounded publication intent. S020 recovers the handoff and observes its outcomes. AD is the transport owner. |
+| ADC release | The case authority and executor bind the exact release and its admitted carrier to the reserved AD identity. It has a separate versioned custody and authorization contract. | The case and executor retain the committed release and reservation. AD owns transport. This inventory does not qualify the v6 release path. |
+| Configured-relay UI and explicit `agora records post` | Historical direct relay clients use the configured Agora endpoint and its existing ingress permissions. The CLI parses and serializes its JSON input. This interface cannot attest to the original input byte framing. | SQLite owns its local admission. Matrix compatibility may stage forwarding in the relay's publication journal. These routes have no named author-side intent, per-place readback or recovery guarantee. |
+| AD local inbox, relay-native projections and Matrix sync/history | These are relay ingress or relay-owned derived records. Their caller, signer and publication policy are scoped to that role. | Agora owns its admission, forwarding, and receiver journals. An inbound AD call to the local Agora channel is an admission boundary. It creates no producer-side retry owner. |
+
+The initial inventory references the Node owners in
+`daemon/src/nym_applicant_host/publication.rs`,
+`daemon/src/identity_host/agora_opinion_publication.rs`,
+`daemon/src/dator_publication.rs` and
+`daemon/src/seed_directory_host/publication.rs`. Configured-relay callers are in
+`agora-ui/src/agora.rs`, `agora-ui/src/authorship.rs` and
+`agora-cli/src/main.rs`. Inbound AD composition is in
+`middleware-supervisor/src/lib.rs`; relay-owned forwarding and receiver
+replay are in `agora-relay-matrix` and `agora-service`.
 
 ## Decorrelated Bucket Pull (2026-10-27)
 
@@ -3372,6 +4022,294 @@ do not establish independent backup protection. These results close the stated
 receipt and first historical-inspection gates; P015-005 issuer exchange,
 LLR-003, ADC runtime, P041 historical ingest and release readiness stay separate.
 
+### Durable SQLite intake for dependency deferral
+
+P035-019-DEFER adds a bounded intake to the separately admitted
+[P015 two-clock profile](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#two-clock-sqlite-deferred-admission).
+Only fully verified exact submissions missing admissible dependency material
+can enter the queue. Persist the bytes or their durable hold, the authenticated
+receive-time evidence, the submission and dependency bindings, and the nonce
+and capacity reservations atomically before reporting custody. Pending supplies
+no public admission or source weight. An exact duplicate shares the existing
+reservation and outcome. A nonce conflict refuses. Final admission releases the
+reservation and commits the exact record, inventory effects and final outcome
+together. The versioned evidence binds both clocks and policy identity.
+
+When all dependencies are available at T0, the same writer records the
+intake with an empty set of missing targets and assigns its first work
+lease in the transaction that confirms T0. The relay can evaluate it
+immediately. A retry or restart keeps the original observation. The
+owner can recover an expired lease without charging another attempt or
+assigning a new T0. This disposition reserves local capacity and remains
+private until the receipt, record and inventory effect commit together.
+
+The bound SQLite POST verifies the exact destination and author bytes under
+the relay's authenticated ingress grant. The relay obtains its own scoped
+status and adopts the exact profile independently of the carrier. Its
+configured ingress principal retains one quota across credential rotation.
+A `202` response reports durable intake for that submission. A `200`
+response reports a committed admission, including exact replay. The response
+uses the local v2 write-result envelope. The challenged publication read
+supplies the signed outcome and checks the retained receipt and commit.
+
+The takeover observation follows durable storage of the intake. If restart
+finds a reservation without that observation, its outcome is unresolved.
+Replay preserves this result and the reservation cannot authorize final
+admission or establish absence. Expiration releases the material and capacity.
+Keep the covered attempt binding for the remaining authorized read window so
+pruning cannot turn the reservation into an assertion of no effect.
+
+[Admission receipt v3](../../schemas/agora-admission-receipt.v3.schema.json)
+is the full-record SQLite deferral claim. The witness signs JCS canonical JSON
+under `orbiplex.agora-admission-receipt.v3` followed by a zero byte, with
+`signature` omitted from the preimage. `intake.received/at` is T0. The
+`intake.committed/at` observation bounds
+durable takeover from above and must precede `intake.deadline`. At final
+admission `accepted/at` is the decision clock, `committed/at` is T1 and
+`attested/at` is the witness signing observation. Require T0 through
+takeover within the delivery and intake commit limits. Require takeover
+no later than the final decision. Both the final decision and the witness
+use the independently admitted profile and deferred receipt policy. The
+host signer requires a separate v3 purpose grant and a one-use preparation
+bound to the caller, profile and policy. Receipt inspection also requires
+the corresponding witness source grant.
+
+For a live decision, the relay checks its current work lease, target
+material, status and admitted authority under the writer. The protected
+signer prepares the one-use ticket before that transaction. The writer
+binds the decision to the exact ticket time and independently samples its
+local clock and budget. It persists the decision before observing the
+commit clock. The observation follows durable commit and conservatively
+bounds it from above. Only a timely observation authorizes signing with
+that ticket. A restart cannot assign a
+commit time to a decision whose observation was lost. A late observation
+advances the clock fence while leaving the decision withheld.
+
+The private decision and clock observation create no public record or
+inventory contribution. Publish the exact record, committed inventory
+effect and receipt together after checking the decision and its live
+lease, current authority and target material. Retain the original T1 for
+receipt and replay. Expiry or a conflicting observation before this
+publication leaves the record withheld.
+
+The authorized destination read uses the retained writer binding and the
+private intake basis to reconstruct the exact intake digest. It verifies
+the author proof and the two signed statuses at their original clocks,
+under the relay's locally admitted inspection policy. The signed response
+discloses the existing committed scope and evidence digest. A missing
+intake basis leaves the publication outcome unresolved.
+
+Finalization and authorized readback both reconstruct the original intake
+commitment from the exact submitted envelope, destination binding, profile,
+intake status, nonce reservation digest and ordered missing targets. The
+receipt must match those bytes even when its signature and both reported
+clocks agree. These inputs remain private to the authorized owner path.
+
+For private case verification, the compact intake basis carries the exact
+signed SQLite submission and ordered missing targets. The full record,
+profile and two signed status snapshots travel in their existing evidence
+roles. Together they reconstruct the original commitment without a second
+copy of the author envelope and T0 status. If the record opens a case, the
+receipt also binds the exact continuity-key digest, status authority and
+case deadline. The three fields occur together. The receiver checks the exact
+profile and receipt policy under its locally adopted `CaseAnchor` grant.
+The signed attestation bounds the decision budget and must precede or equal
+the receiver's evaluation time. Independent clock observation remains a
+local writer requirement.
+
+Use exactly one private `anchor-source` occurrence in the v2 full-record
+case carrier. Carry the exact T0 and final decision statuses in
+`anchor-status` roles, using one occurrence when the digests coincide.
+Receiver-local knowledge may supplement revocation history under its own
+budget. Both historical status inputs must be present in the carrier.
+Evaluate revocation completeness over the final decision and T1. T0
+establishes eligibility for takeover. Retention of the verified anchor's
+metadata tracks the compact source only by digest. The exact compact
+basis is available only within the authorized private proof path.
+Existing case scope and current authorization checks still apply.
+
+The SQLite relay offers an explicit private material read at
+`GET /v2/agora/records/{id}/publication/case-material`. Request a fresh
+challenge by posting the exact signed SQLite submission to the same URL
+with `/challenge` appended. Both requests require the relay's client
+authentication and current topic read access. The relay binds each
+challenge to its purpose and consumes it before reading material. The
+intent key signs the existing canonical challenge in domain
+`orbiplex.agora-publication-case-material-proof.v1` followed by a zero
+byte. The challenge and proof headers are the ones used by publication
+readback. Ordinary observation and private material proofs cannot be
+exchanged between routes.
+
+The producer selects the frozen submission using a verified committed
+observation for that relay. Its signed evidence digest fixes the exact
+receipt expected from the private read. The producer checks the receipt
+signature and its binding to the same relay, record, profile, exact
+author bytes and complete case tuple. It rechecks current local and route
+authority after validating the bounded response, within the original read
+window and the new challenge deadline. This read creates no AD delivery
+or retry. The custody owner independently admits the material under its
+own inspection grant and lifecycle policy.
+
+The relay releases an `agora-admission-material.v3` bundle under
+`Cache-Control: no-store` only for the exact committed submission with a
+v3 full-record case receipt. It takes the author bytes, receipt, profile,
+certificate and status snapshots from the retained commit. It verifies
+the same two-clock claim as in ordinary committed readback before
+releasing the compact intake basis. Pending intake, an unrelated intent
+for duplicate public bytes, or a record without the required case proof
+cannot supply material. Recipients independently verify the carrier and
+revocation completeness. The ordinary outcome and general material
+routes keep their existing disclosure scopes.
+
+Ordinary SQLite fetch, topic listing and subscription replay expose the
+exact author envelope under the local committed admission. They verify the
+author and receipt signatures and bind the local receipt to the retained
+admission fact. Missing payload or proof withholds the record. A retained,
+inconsistent receipt or projection is a read error. Live subscriptions
+receive the record only after the commit and its owner fence complete.
+Ordinary reads follow topic access policy. They create no destination
+proof or admission.
+
+The deferred policy pin is the SHA-256 digest of the JCS object with
+`policy` equal to `witnessed-deferred-admission-receipt-v1`,
+`profile/digest` equal to the exact adopted profile digest, and
+`receipt/profile` equal to `full-record`. The pin is encoded as unpadded
+base64url with the `sha256:` prefix. The profile binds both clock
+budgets and the witness key window. A relay requires an exact local policy
+pin and a deferred source grant at intake, decision and commit.
+
+The receipt binds the exact author bytes, including the author proof. The
+intake evidence digest binds the durable intake for those same bytes. It
+does not disclose the submitter binding, private attempt keys, quotas or
+the relay's dependency index. The nested status fields identify the
+verified intake snapshot. The top-level status fields identify the
+snapshot used at the final decision and commit. Consumers verify both
+roles explicitly. The established v1 and v2 readers retain their original
+clock and source semantics.
+
+Apply record and byte limits before durable takeover, globally, per verified
+source and scope, and per authenticated submitter. Apply the same quota laws
+at first use in the Matrix receiver, with the authenticated sender binding
+owned by the receive adapter. Bound unauthenticated ingress separately.
+Privacy-preserving routing must not require disclosure of the participant
+behind a nym. A fresh key, connection or room cannot renew an exhausted
+submitter budget. Refusals identify the class without exposing other
+principals' utilization. Release reservations on settlement or expiration.
+Restart preserves occupancy, expiry and deduplication.
+
+The relay wakes the pending decision when a dependency commits, with bounded
+clock retries and restart reconciliation. A parked request keeps its
+dependencies until settlement or epoch end. The SQLite owner's S020 launch
+leases bounded work and acquires fresh collection status through the host
+before it opens a witness ticket. The ordinary retention sweep handles expiry
+even after the scheduled job is withdrawn. Persist the Matrix checkpoint
+together with handling of the original event, so discovery of the target on
+an older page can proceed after durable takeover. A checkpoint cannot discard
+an unresolved event without a durable disposition. Distinct scopes and rooms
+get bounded, independent opportunities to make progress. Readback observes
+the saved decision, while the relay owns dependency reevaluation. A live,
+fenced SQLite takeover yields a signed `waiting-for-evidence` observation
+only under its exact challenged submission binding. Observation cannot
+repair an unconfirmed takeover. The operator's v2 readback can return
+`observe/state: observed` for this live reply. The author rechecks the
+binding and retains final observations in the SQLite journal. A delayed
+waiting observation preserves any already retained final decision.
+An exact POST replay can recover an admitted result after the delivery
+cutoff and before the signed read horizon. This lookup creates no admission
+or coverage fact. A new attempt still requires an open delivery window.
+
+### Detached projection for a committed v6 source
+
+P035-019-DETACHED-V6 defines a separate, signed projection of verified
+full-record admission for a public single-audience proof. Its source is
+either a committed SQLite two-clock admission or a committed, authenticated
+Matrix homeserver observation. Each adapter has an independently adopted
+projection policy digest and a distinct witness-use grant. Production also
+requires the original admission policy, the retained exact source proof
+and explicit author consent for this proof use. The full-record receipt and
+the author's public signal retain their existing formats.
+
+The projection policy pin is the SHA-256 digest of the JCS object with
+`policy` equal to `adopted-detached-projection-v1`, `profile/digest` equal
+to the exact adopted profile digest, `receipt/profile` equal to
+`detached-manifest` and `receipt/source` equal to the selected source
+class. The pin uses unpadded base64url with the `sha256:` prefix. The
+profile pins the witness key window and clock skew. The witness grant
+requires `receipt/uses: detached-projection` and the corresponding
+`receipt/source-uses` entry `sqlite-detached-projection` or
+`matrix-detached-projection`.
+
+The named relay verifies the retained commit and its private evidence. It
+verifies `whisper-embargo-manifest.v1` under the exact source certificate
+and adopted auxiliary tuple at the source's certificate-validity clock.
+It checks equality of the signed original commitment, nym, profile,
+certificate, context, epoch, continuity key, case authority and case
+horizon. The source must have been admitted as `publish`. The manifest is
+supplied privately through a distinct challenged read, bound to the exact
+committed submission or Matrix event and the manifest digest. The read
+requires current route and topic authorization and the frozen intent key.
+The Matrix event carries the existing intent binding, with the manifest
+transferred only to the authorized witness.
+
+Use two bounded POST exchanges on the approved route. The
+`agora-publication-projection-open.v1` request carries the existing
+signed SQLite or room submission and the manifest digest. It carries no
+manifest bytes. The relay binds its own identity, the relay-bound
+submission digest, the manifest digest and a fresh single-use nonce in
+`agora-publication-projection-challenge.v1`. Reuse the short challenge
+lifetime and signed read horizon. The author's proof signs the challenge
+under domain `orbiplex.agora-publication-projection-proof.v1` followed
+by a zero byte and the challenge's JCS bytes. Only the second request,
+`agora-publication-projection-request.v1`, carries the exact manifest
+as unpadded base64url in its private body under that proof. It uses the
+existing nonce and proof transport headers. The relay checks current authority and consumes the exact
+challenge before processing the manifest. Digest mismatch, read-purpose
+substitution and cross-relay replay refuse. SQLite keeps its own submission
+binding. Matrix resolves the locally committed event from the exact room
+submission and checks that event's own carrier and observed PDU.
+
+The closed `agora-detached-admission.v1` statement binds the source class,
+exact adopted profile and projection policy digests, the signature-bearing
+author-bytes commitment, exact manifest digest, and the original clocks
+needed to order a public release. Use the existing `author/bytes-digest`,
+`manifest/digest`, `accepted/at` and `committed/at` meanings for those
+claims. SQLite preserves the accepted decision and its committed
+observation T1. Matrix preserves the authenticated PDU publication time
+and the relay's committed observation. The Matrix writer checks its clock
+during final admission and persists that instant in the same transaction
+as the exact PDU observation and event decision. Replay keeps the original
+clock. A retained observation without a writer clock cannot produce a
+projection. The source policy still owns the relation between the two
+times. Require both to precede or equal the projection's `attested/at`.
+The admitted relay and its delegated witness use the
+projection signing time for key validity and domain
+`orbiplex.agora-detached-admission.v1` followed by a zero byte for the
+canonical signature. This signing window is independent of the original
+admission witness's window and requires the same relay identity.
+The verifier trusts the adopted relay to have checked the omitted source
+proof. That trust supplies a detached audience proof for ADC. Independent
+case registration still uses the full private evidence above.
+
+The projection carries no record ID, private receipt or status digest,
+certificate bytes, source reference, submitter identity, intake basis, PDU,
+room or dependency index. The signature-bearing commitment has the same
+correlation boundary as the existing detached profile. Manifest fields and
+the published time remain visible. Projection signing creates no admission,
+inventory, nonce or transport effect. A fence release follows durable
+storage of the private source proof identity and exact signed result. Exact
+retry uses the saved result. A new proof cannot repair a missing commit,
+advance its time, extend its retained life or reuse a revoked grant. One
+projection per source, manifest and approved policy is charged to finite
+owner limits. Retain the verification material through any explicit live
+proof hold and compact it under the owner's retention policy.
+
+Qualification uses both source adapters, a fresh recipient with no network,
+independent trust, and refusals for pending or unavailable source evidence,
+wrong manifest, witness grant, role, time or policy, plus replay after
+restart and concurrent projection. Privacy scanning includes outputs,
+logs, traces, AD, and full Matrix carrier events. The qualified P035-019
+profiles keep their original evidence and closure.
+
 ### Admission Receipt Tracker
 
 | ID | Task | Status | Depends on | Completion gate |
@@ -3379,6 +4317,8 @@ LLR-003, ADC runtime, P041 historical ingest and release readiness stay separate
 | P035-019 | Portable admission receipts | done | P015 publication-time evidence contract | Historical native v1 scope is complete; the current v2 contract/producer switch and source adapters are tracked separately by P035-019a/019b. `agora-admission-receipt.v1` schema and relay signing at admission; carriage beside the envelope in readback and redelivery; verification against admitted time authorities; negative fixtures for altered bytes, unknown authorities and skew. The independent phase-1 SQLite clock receipt remains `agora-publication-receipt.local.v1`; this portable admission contract binds additional v2 evidence and never silently reinterprets the v1 time policy. The detached-manifest profile binds the verified signal and manifest without a hash cycle and attests checked equality of their case key, authority and lifetime; positive offline and wrong-manifest/scope/case-binding refusal vectors qualify that profile. Implement the shared publication-evidence port and adapter-law fixtures described above; local unsigned admission metadata cannot satisfy it. |
 | P035-019a | Ordinary-v1 SQLite receipt witness bridge | done | P035-019; P091; P013-LLR-002 | The closed receipt v2/source domain and independently admitted bridge now qualify on actual ordinary-v1 full-record SQLite anchors through LLR-002 and case registration. Original local receipt and exact retained decision facts stay bound, with distinct publication/commit/attestation clocks, one protected signer/journal/CAS and identical retry/reopen. Wrong policy/source/time/grant and detached/Matrix inputs refuse without fallback. Material outlives production through the affected case horizon. Current independent evidence: `node:docs/evidence/private-case-continuity/2026-11-15-independent-gate-b/README.md`; the original 2026-11-14 receipt subset remains historical. |
 | P035-019b | Matrix full-PDU observation witness | done | P035-019; P091; P013-LLR-002 | Actual ordinary-v1 stock Synapse full-record admission, source-bound receipt v2, portable LLR-002 and case registration qualify. The shared room-v10 verifier, original full-PDU/key/admission capture, atomic checkpoint/deferred material and protected issuance CAS are reused. Source and export buffers remain exact and separately verified; only unsigned metadata differs. Exact author bytes, restart/replay and separate Node/homeserver checks pass. Wrong digest/event/room/server/time/grant/certificate and timestamp-only material refuse without fallback. Independent LLR-012 adds the otherwise-valid missing-receipt refusal and same-anchor/new-ID positive control plus closure/cold negatives on both backends; receipt production itself remains the P035-owned claim. Single homeserver, no federation or detached ordinary claim. Current independent evidence: `node:docs/evidence/private-case-continuity/2026-11-15-independent-gate-b/README.md`; the original 2026-11-14 receipt subset remains historical. |
+| P035-019-DEFER | Durable SQLite intake and two-clock admission | done | P035-019; [P015 two-clock profile](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#two-clock-sqlite-deferred-admission) | Qualify timely durable takeover, restart, exact replay, finalization after proof expiry, revocation between clocks, epoch end, and quota recovery. Use separately admitted versioned evidence. The qualified P035-019 scope stays done. The two-clock contract qualified on two named SQLite relays with 30 component tests. `node:docs/evidence/whisper-publication-revisions/2026-12-03-deferred-sqlite/README.md`. |
+| P035-019-DETACHED-V6 | Detached projection of committed v6 admission | done | P035-019; P035-019b; P035-019-DEFER; P015-005-ADC-V6 | [Detached projection](#detached-projection-for-a-committed-v6-source). Verify exact manifest and source commit, separate projection grants, exact replay and a cold recipient on both backends. Refuse missing authorization or retained source evidence. Check the public field allowlist and egress canaries. Qualified for the committed full-record source on SQLite and one Synapse homeserver. Both approved replicas reproduced the same offline outcome. `node:docs/evidence/whisper-publication-revisions/2026-12-04-adc-v6/README.md`. |
 
 ## Follow-Up
 

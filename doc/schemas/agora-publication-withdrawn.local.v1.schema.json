@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-withdrawn.local:v1",
+  "title": "agora-publication-withdrawn.local.v1",
+  "description": "Local acknowledgement of the operator withdrawal of future effects for the selected places.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "agora-publication-withdrawn.local.v1"
+    },
+    "operation/id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "destination/ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+      }
+    },
+    "state": {
+      "const": "withdrawn"
+    }
+  },
+  "required": [
+    "schema",
+    "operation/id",
+    "destination/ids",
+    "state"
+  ]
+}

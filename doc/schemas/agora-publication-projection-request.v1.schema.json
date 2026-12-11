@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-projection-request:v1",
+  "title": "agora-publication-projection-request.v1",
+  "description": "Private exact manifest transfer with a fresh projection challenge proof in the transport.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "manifest/bytes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-publication-projection-request.v1"
+    },
+    "manifest/bytes": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "maxLength": 43691
+    }
+  }
+}

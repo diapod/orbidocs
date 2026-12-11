@@ -1188,6 +1188,23 @@ objects and payload-bearing enrichment refuse before persistence. Erasure, provi
 must make both unreachable, even under a longer metadata hold. This is not a
 new public PDU digest, transport or lifetime policy.
 
+The compact intake basis of a full-record SQLite v3 case receipt is also
+payload. Capture authenticates it by reconstructing the exact signed intake
+commitment with the author buffer, profile and T0 status. Verify the decision
+status at the final decision under P036's independently adopted inspection
+grant. The case owner's grant and current decision remain separate. Obtain
+the exact payload reference from this verified basis. The receipt's intake
+and policy digests commit to different values. Retain the basis beside the
+author under the same payload key and horizon. Keep both signed clock
+statuses in proof metadata, including on enrichment. The source-aware P036
+operator route v2 uses the existing material v2 envelope for this metadata-only
+enrichment and for export after payload loss. It preserves the exact v3 signed
+receipt and the retained entry's source-aware encoding. While payload is live,
+export carries material v3. Metadata-only material cannot satisfy a complete
+deferred case proof. The legacy P036 route refuses this family on enrichment
+and export. Byte and retention limits remain those of the versioned payload
+container and existing owner.
+
 Capture verifies the complete original source proof before storage. Enrichment
 may change cumulative status/closure knowledge but cannot replace source facts,
 add payload or restore erased bytes. Explicit versioned export and local reads

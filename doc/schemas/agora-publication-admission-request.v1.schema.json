@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-publication-admission-request:v1",
+  "title": "agora-publication-admission-request.v1",
+  "description": "A full witnessed SQLite admission request with a signed destination binding. Its author bytes remain inside the existing admission material.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "submission",
+    "admission"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-publication-admission-request.v1"
+    },
+    "submission": {
+      "$ref": "agora-publication-submission.v1.schema.json"
+    },
+    "admission": {
+      "$ref": "agora-admission-request.v1.schema.json",
+      "properties": {
+        "receipt/profile": {
+          "const": "full-record"
+        }
+      }
+    }
+  }
+}

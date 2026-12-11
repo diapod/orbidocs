@@ -789,6 +789,10 @@ Conditional fields:
   `signed_by == "subject"`
 - `reason` — optional human-readable note (both paths)
 
+When no reason was supplied, writers omit it on the wire. The v1 signing
+projection represents that absence as `"reason": null`, preserving the
+preimage used by historical signers. A supplied reason is signed as given.
+
 ### Seed Directory Registration Request
 
 ```json
@@ -955,12 +959,17 @@ current ordering state.
   projects only `public-unlinked` entries into node candidates.
 - `GET /attest/node-address/{node-id}` assembles
   `node-address-attestation.v1` from the current signed advertisement. In the
-  embedded daemon implementation both `PUT /adv/{node-id}` and
+  embedded daemon implementation both an advancing `PUT /adv/{node-id}` and
   `GET /attest/node-address/{node-id}` use an active WSS
   `peer-handshake.v1` probe when a probe is configured. `GET /attest` issues
   `directory-confirmed` evidence only after a fresh successful probe; if a
   deployment has no probe configured, the same surface can still emit
   `directory-accepted` evidence.
+- A signature-verified node advertisement whose sequence cannot advance the
+  directory returns `409 stale-sequence` before taking a probe slot. The
+  writer checks the sequence again at commit. A publisher recognizes the
+  refusal as an already-known advertisement only when the node and submitted
+  sequence match the request and the current sequence is at least as high.
 - The two probes have different purposes: the PUT-time probe protects the
   directory write gate, while the attestation-time probe produces fresh
   third-party evidence. A PUT followed immediately by GET may therefore dial

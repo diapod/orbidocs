@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-room-publication-result.local:v1",
+  "title": "nym-authorship-room-publication-result.local.v1",
+  "description": "The local Matrix handoff, withdrawal, transport result or authenticated admission observations for its relays.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": ["doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "nym-authorship-room-publication-result.local.v1"},
+    "operation/id": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"},
+    "record/id": {"type": "string", "pattern": "^sha256:[A-Za-z0-9_-]{43}$"},
+    "room/binding": {"type": "string", "pattern": "^sha256:[A-Za-z0-9_-]{43}$"},
+    "state": {"enum": ["handed-off", "transport", "admission", "withdrawn", "not-started", "window-closed", "refused", "reconciliation-required", "unavailable"]},
+    "delivery/id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "delivery/status": {"enum": ["accepted", "running", "succeeded", "partial", "failed-retryable", "failed-permanent", "expired"]},
+    "matrix/event-id": {"type": "string", "minLength": 2, "maxLength": 255, "pattern": "^\\$[!-~]+$"},
+    "destinations": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["destination/id", "admission"],
+        "properties": {
+          "destination/id": {"$ref": "#/$defs/destination"},
+          "admission": {
+            "allOf": [
+              {"$ref": "agora-publication-outcome.local.v1.schema.json#/$defs/admission"},
+              {"properties": {"state": {"enum": ["unknown", "waiting-for-evidence", "confirmed-matrix-event"]}}}
+            ]
+          }
+        }
+      }
+    },
+    "admission/any-confirmed": {"type": "boolean"},
+    "observe/destination": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/destination"}]},
+    "observe/state": {"enum": ["not-requested", "recorded", "unresolved", "unavailable"]}
+  },
+  "required": ["schema", "operation/id", "record/id", "room/binding", "state"],
+  "if": {"required": ["matrix/event-id"]},
+  "then": {"properties": {"delivery/status": {"const": "succeeded"}}, "required": ["delivery/status"]},
+  "allOf": [
+    {
+      "if": {"properties": {"state": {"const": "admission"}}},
+      "then": {
+        "required": ["destinations", "admission/any-confirmed", "observe/destination", "observe/state"]
+      },
+      "else": {
+        "not": {"anyOf": [
+          {"required": ["destinations"]}, {"required": ["admission/any-confirmed"]},
+          {"required": ["observe/destination"]}, {"required": ["observe/state"]}
+        ]}
+      }
+    }
+  ],
+  "oneOf": [
+    {
+      "properties": {"state": {"const": "transport"}},
+      "required": ["delivery/id", "delivery/status"]
+    },
+    {
+      "properties": {"state": {"const": "handed-off"}},
+      "required": ["delivery/id"],
+      "not": {"anyOf": [{"required": ["delivery/status"]}, {"required": ["matrix/event-id"]}]}
+    },
+    {
+      "properties": {"state": {"enum": ["admission", "withdrawn", "not-started", "window-closed", "refused", "reconciliation-required", "unavailable"]}},
+      "not": {"anyOf": [{"required": ["delivery/id"]}, {"required": ["delivery/status"]}, {"required": ["matrix/event-id"]}]}
+    }
+  ],
+  "$defs": {
+    "destination": {"type": "string", "maxLength": 128, "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"}
+  }
+}

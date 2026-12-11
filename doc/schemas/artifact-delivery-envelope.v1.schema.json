@@ -176,6 +176,19 @@
         {
           "type": "object",
           "additionalProperties": false,
+          "required": ["selector/kind", "destination/id"],
+          "properties": {
+            "selector/kind": { "const": "agora-destination" },
+            "destination/id": {
+              "type": "string",
+              "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$",
+              "maxLength": 77
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
           "required": ["selector/kind", "capability/id"],
           "properties": {
             "selector/kind": { "const": "capability-first" },

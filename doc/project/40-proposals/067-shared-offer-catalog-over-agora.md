@@ -438,6 +438,46 @@ provider admission and queries remain unchanged. Withdrawal sequence/expiry and
 P090 offer bindings survive byte-for-byte; receipt of a snapshot by one relay
 does not prove all catalog projections have applied it. The integration gate
 must cover delayed/reordered snapshots and restart without resurrecting an offer.
+An ordinary snapshot uses the standing offer's retained publication time as
+the Agora authorship time. A task-pack offer uses the time of its approved
+intent. Both use the same inner and outer signing operations. Offers bearing
+`operator-task/profile` enter publication through the task-pack approval
+workflow only.
+That workflow records the exact approved request and its destination binding
+in one owner transaction. A withdrawal inherits the original destination even
+when the publication lost its acknowledgement. A failed binding leaves the
+new request unaccepted, and a completed binding survives exact replay.
+The standing-offer publisher checks the current provider and exact catalog
+revision before signing. It rechecks the signed content against the current
+revision before transport. A newer revision or expiry refuses the old
+publication attempt. The task-pack publisher checks the exact signed record
+under its retained operation ID and revalidates approval before transport,
+including after local catalog admission.
+The local catalog compares the sequence and writes the replacement under one
+writer transaction. A delayed lower sequence cannot overwrite a newer entry.
+
+For a named deployment, the supervised Dator module uses
+[`dator-named-publication.local.v1`](../../schemas/dator-named-publication.local.v1.schema.json)
+to submit and inspect the same exact signed bytes. The host freezes the
+destinations from the exact Dator AD grant. Standing offers bind the operation
+to the signed record ID. Task-pack offers retain their approved operation ID.
+The host rechecks the current producer before the first handoff and every AD
+emission. Signed relay readback supplies admission. A host refusal or an
+unavailable named route leaves publication pending or refused without a direct
+POST. Existing module configurations that omit the delivery setting retain
+legacy direct delivery.
+
+Operator status for a standing offer queries the publication owner with
+[`dator-named-publication-readback.local.v1`](../../schemas/dator-named-publication-readback.local.v1.schema.json).
+The host resolves an existing standing operation for the current participant
+and returns the same
+[`agora-publication-outcome.local.v1`](../../schemas/agora-publication-outcome.local.v1.schema.json)
+projection as reconciliation. The query requires only the signed record ID.
+It reads retained authority and delivery facts without signing, creating an
+intent, handing off to AD or contacting a relay. An absent, expired or foreign
+operation yields an unavailable readback for the module's status view. Health
+and readiness continue to report the module's last local attempt.
+
 On 2026-11-04 the operator promoted P035-001–003, including this publisher
 migration, to mandatory Node hard-MVP completion conditions and `alpha-node`
 blockers. The completed catalog baseline retains its historical scope; it does

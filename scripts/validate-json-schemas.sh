@@ -53,6 +53,12 @@ schema_for_file() {
     */whisper-release-intent.v1.json) echo "$SCHEMAS_DIR/whisper-release-intent.v1.schema.json" ;;
     *.whisper-release-intent.v2.json|*/whisper-release-intent.v2.json)
       echo "$SCHEMAS_DIR/whisper-release-intent.v2.schema.json" ;;
+    *.whisper-release-intent.v3.json|*/whisper-release-intent.v3.json)
+      echo "$SCHEMAS_DIR/whisper-release-intent.v3.schema.json" ;;
+    *.whisper-case-adc-request.v3.json)
+      echo "$SCHEMAS_DIR/whisper-case-adc-request.v3.schema.json" ;;
+    *.agora-detached-admission.v1.json|*/agora-detached-admission.v1.json)
+      echo "$SCHEMAS_DIR/agora-detached-admission.v1.schema.json" ;;
     *.memarium-admission-custody-request.local.v1.json) echo "$SCHEMAS_DIR/memarium-admission-custody-request.local.v1.schema.json" ;;
     *.memarium-admission-custody-request.local.v2.json) echo "$SCHEMAS_DIR/memarium-admission-custody-request.local.v2.schema.json" ;;
     *.memarium-admission-custody-export.v2.json) echo "$SCHEMAS_DIR/memarium-admission-custody-export.v2.schema.json" ;;
@@ -62,12 +68,16 @@ schema_for_file() {
     *.agora-admission-write-result.local.v2.json) echo "$SCHEMAS_DIR/agora-admission-write-result.local.v2.schema.json" ;;
     *.agora-admission-readback.v3.json) echo "$SCHEMAS_DIR/agora-admission-readback.v3.schema.json" ;;
     *.witness-signing-request.local.v2.json) echo "$SCHEMAS_DIR/witness-signing-request.local.v2.schema.json" ;;
+    *.witness-signing-request.local.v3.json) echo "$SCHEMAS_DIR/witness-signing-request.local.v3.schema.json" ;;
+    *.witness-signing-request.local.v4.json|*/witness-signing-request.local.v4.json)
+      echo "$SCHEMAS_DIR/witness-signing-request.local.v4.schema.json" ;;
     *.witness-signing-request.local.v1.json) echo "$SCHEMAS_DIR/witness-signing-request.local.v1.schema.json" ;;
     *.agora-admission-material.v3.json) echo "$SCHEMAS_DIR/agora-admission-material.v3.schema.json" ;;
     *.agora-admission-source-policy.v1.json) echo "$SCHEMAS_DIR/agora-admission-source-policy.v1.schema.json" ;;
     *.agora-matrix-homeserver-admission.v1.json) echo "$SCHEMAS_DIR/agora-matrix-homeserver-admission.v1.schema.json" ;;
     *.agora-admission-receipt.v1.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v1.schema.json" ;;
     *.agora-admission-receipt.v2.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v2.schema.json" ;;
+    *.agora-admission-receipt.v3.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v3.schema.json" ;;
     # Explicit versioned P084 fixture families; legacy aliases remain below.
     *.artifact-custody-configuration.local.v1.json) echo "$SCHEMAS_DIR/artifact-custody-configuration.local.v1.schema.json" ;;
     *.artifact-custody-policy.v1.json) echo "$SCHEMAS_DIR/artifact-custody-policy.v1.schema.json" ;;
@@ -118,8 +128,10 @@ schema_for_file() {
     *.whisper-signal-draft.local.v2.json) echo "$SCHEMAS_DIR/whisper-signal-draft.local.v2.schema.json" ;;
     *.whisper-signal.v3.json) echo "$SCHEMAS_DIR/whisper-signal.v3.schema.json" ;;
     *.whisper-signal.v4.json) echo "$SCHEMAS_DIR/whisper-signal.v4.schema.json" ;;
+    *.whisper-signal.v5.json) echo "$SCHEMAS_DIR/whisper-signal.v5.schema.json" ;;
     *.whisper-source-certificate.v3.json) echo "$SCHEMAS_DIR/whisper-source-certificate.v3.schema.json" ;;
     *.whisper-source-profile.v3.json) echo "$SCHEMAS_DIR/whisper-source-profile.v3.schema.json" ;;
+    *.whisper-source-profile.v6.json) echo "$SCHEMAS_DIR/whisper-source-profile.v6.schema.json" ;;
     *artifact-delivery-relay-header.v1.json) echo "$SCHEMAS_DIR/artifact-delivery-relay-header.v1.schema.json" ;;
     *whisper-case-continuation-decision.local.v1.json) echo "$SCHEMAS_DIR/whisper-case-continuation-decision.local.v1.schema.json" ;;
     *whisper-case-reception.v1.json) echo "$SCHEMAS_DIR/whisper-case-reception.v1.schema.json" ;;
@@ -131,6 +143,8 @@ schema_for_file() {
     *whisper-case-workflow-result.local.v1.json) echo "$SCHEMAS_DIR/whisper-case-workflow-result.local.v1.schema.json" ;;
     *whisper-case-command.v1.json) echo "$SCHEMAS_DIR/whisper-case-command.v1.schema.json" ;;
     *whisper-case-registration.v1.json) echo "$SCHEMAS_DIR/whisper-case-registration.v1.schema.json" ;;
+    *.whisper-case-publication-registration.local.v1.json|*/whisper-case-publication-registration.local.v1.json)
+      echo "$SCHEMAS_DIR/whisper-case-publication-registration.local.v1.schema.json" ;;
     *whisper-case-adc-request.v1.json) echo "$SCHEMAS_DIR/whisper-case-adc-request.v1.schema.json" ;;
     *whisper-case-adc-request.v2.json) echo "$SCHEMAS_DIR/whisper-case-adc-request.v2.schema.json" ;;
     *whisper-case-closure.v1.json) echo "$SCHEMAS_DIR/whisper-case-closure.v1.schema.json" ;;
@@ -149,6 +163,8 @@ schema_for_file() {
     *.nym-source-status-acquire.local.v1.json) echo "$SCHEMAS_DIR/nym-source-status-acquire.local.v1.schema.json" ;;
     *.nym-source-status-result.local.v1.json) echo "$SCHEMAS_DIR/nym-source-status-result.local.v1.schema.json" ;;
     *.whisper-contextual-source-view.local.v1.json) echo "$SCHEMAS_DIR/whisper-contextual-source-view.local.v1.schema.json" ;;
+    *.whisper-contextual-source-view.local.v2.json|*/whisper-contextual-source-view.local.v2.json)
+      echo "$SCHEMAS_DIR/whisper-contextual-source-view.local.v2.schema.json" ;;
     *.inac-admission-status.query.json) echo "$SCHEMAS_DIR/inac-admission-status.query.v1.schema.json" ;;
     *.inac-admission-status.result.json) echo "$SCHEMAS_DIR/inac-admission-status.result.v1.schema.json" ;;
     *.agent-outcome.v4.json) echo "$SCHEMAS_DIR/agent.outcome.v4.schema.json" ;;
@@ -2018,6 +2034,17 @@ validate_with_ajv() {
   data_file=$2
 
   case "$schema_file" in
+    *witness-signing-request.local.v4.schema.json)
+      ajv validate --spec=draft2020 --strict=false -s "$schema_file" \
+        -r "$SCHEMAS_DIR/witness-signing-request.local.v3.schema.json" \
+        -d "$data_file" >/dev/null
+      ;;
+    *agora-admission-receipt.v3.schema.json)
+      ajv validate --spec=draft2020 --strict=false -s "$schema_file" \
+        -r "$SCHEMAS_DIR/agora-admission-receipt.v2.schema.json" \
+        -r "$SCHEMAS_DIR/witness-key-delegation.v1.schema.json" \
+        -d "$data_file" >/dev/null
+      ;;
     *whisper-embargo-original.v1.schema.json|*whisper-embargo-audience-manifest.v1.schema.json|*whisper-release-intent.v1.schema.json)
       ajv validate --spec=draft2020 --strict=false -s "$schema_file" \
         -r "$SCHEMAS_DIR/room-release-audience.v1.schema.json" -d "$data_file" >/dev/null

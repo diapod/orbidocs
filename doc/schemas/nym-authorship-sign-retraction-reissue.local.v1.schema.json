@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-sign-retraction-reissue.local:v1",
+  "title": "nym-authorship-sign-retraction-reissue.local.v1",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange/contextual-grouping-and-joining.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile/digest": {
+      "$ref": "nym-authorship-sign-replacement.local.v1.schema.json#/properties/profile~1digest"
+    },
+    "operation/id": {
+      "$ref": "nym-authorship-sign-replacement.local.v1.schema.json#/properties/operation~1id"
+    },
+    "certification/id": {
+      "$ref": "nym-authorship-sign-replacement.local.v1.schema.json#/properties/certification~1id"
+    },
+    "local-passphrase": {
+      "$ref": "nym-authorship-sign-replacement.local.v1.schema.json#/properties/local-passphrase"
+    },
+    "preview/digest": {
+      "$ref": "nym-authorship-sign-replacement.local.v1.schema.json#/properties/preview~1digest"
+    },
+    "predecessor/operation-id": {
+      "$ref": "nym-authorship-sign-replacement.local.v1.schema.json#/properties/predecessor~1operation-id"
+    },
+    "predecessor/certification-id": {
+      "$ref": "nym-authorship-sign-replacement.local.v1.schema.json#/properties/certification~1id"
+    }
+  },
+  "required": [
+    "profile/digest",
+    "operation/id",
+    "certification/id",
+    "preview/digest",
+    "predecessor/operation-id",
+    "predecessor/certification-id"
+  ]
+}
