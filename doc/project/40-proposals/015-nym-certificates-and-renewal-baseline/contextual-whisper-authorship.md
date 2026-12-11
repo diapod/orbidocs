@@ -2764,6 +2764,12 @@ including a renewal before the first publication. A locally indexed record
 can prove its own ownership. For an unindexed reference an incomplete chain
 or an opening predating recovery gives `author-reference-index-unavailable`.
 The operator can use the original authoring node or prepare an unrelated signal.
+This witness assumes that the applicant journal and the authoring index with its
+fences cannot roll back together. A complete machine snapshot restored to an
+earlier consistent revision cannot reveal signatures made after that snapshot.
+Local scope opening therefore supplies no continuity guarantee across such a
+restore. A reference from that restored host would require independent evidence
+covering the missing interval.
 
 ## Related signal issuance v4
 

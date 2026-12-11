@@ -324,10 +324,13 @@ order below. The remaining fields, including polarity, disclosure scope
 and fields that determine context, keep their exact predecessor values.
 A public reply can cite individually visible federation-scoped or cross-federation
 statements. It may use cross-federation disclosure only if every target permits it.
-A federation-scoped target bounds the reply to its federation-scoped disclosure
-in the same admitted context. The author checks the bound before signing and the
-relay checks the signed reply against its admitted targets. Aggregate-only
-material cannot supply an individually cited public statement.
+Both signal v4 and v5 allow a `public-aggregate-only` reply to individually
+visible statements. A federation-scoped target permits federation-scoped or
+aggregate-only disclosure for the reply. A correction keeps its predecessor's
+disclosure and must satisfy the audience bound for every referenced target,
+including added edges. The author checks the bound before signing and the relay
+checks it at admission. Aggregate-only material cannot itself serve as the
+target of an individual reference.
 When a target is absent,
 apply the receiving policy's bounded dependency retry. Named Matrix room
 admission checks the same local dependencies at preparation and inside the
