@@ -8404,10 +8404,13 @@ traces before claiming the earlier outcome is explained.
 Node `c6528e0fd` emits bounded daemon debug stages for disclosure preparation,
 provider PUT, exact readback and durable local indexing. Transport denial,
 unknown outcome and invalid response have distinct classes. Twenty focused
-Rust 1.88 tests passed. The stage before transport does not prove a provider
-effect. A fresh joined run with one job in flight, the independent provider
-row and the Messaging receipt is still required to locate the earlier timeout
-and qualify the writer.
+Rust 1.88 tests passed. Node `8847269ea` adds provider ingress, verification,
+transaction and response stages on a dedicated opt-in log target; 46 provider
+tests, one filter test and the binary build passed. A stage before transport
+does not prove a provider effect, while an absent commit stage does not prove
+the absence of one. A fresh joined run with one job in flight, the independent
+provider row and the Messaging receipt is still required to locate the earlier
+timeout and qualify the writer.
 
 #### Signed current-source near-limit retake (2026-12-11) {#p104-006-signed-current-size}
 
