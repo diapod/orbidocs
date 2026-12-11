@@ -355,10 +355,12 @@ that scope. An old index revision or unverifiable history prevents signing.
 A sealed entry establishes ownership of its own record. Classifying an
 unknown ID as another author's statement requires a scope-opening witness:
 the verified first-issuance request was prepared after local participant
-registration. Renewal, private reset and import of an older request cannot
-establish that witness. The owner retains it in the sealed index. A legacy
-index can resolve entries it contains. If it lacks the witness, an unknown
-reference requires reconciliation before the host signs it.
+registration. On renewal or private reset the owner can recover this witness
+from the [verified predecessor chain](../015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#scope-opening-across-renewal-reset-and-recovery),
+including before the first publication. The owner seals the witness with the
+index at signing. A legacy index can resolve its own entries. When neither
+the index nor the local chain proves continuity, an unknown reference receives
+`author-reference-index-unavailable`.
 
 The operator previews an explicit operation through
 `nym-authorship-preview.local.v5`. The host supplies the certified scope
