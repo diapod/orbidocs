@@ -8390,6 +8390,17 @@ admissions and zero peer writes. The operational NTS gate remains open.
 
 ### P104-006 criteria and diagnostic history {#p104-006-tracker-history}
 
+**2026-12-11 writer-state observation.** Two earlier M0 setup attempts
+retained exact prepared entries but ended `outcome-unknown` after four
+attempts, while the stopped provider had zero recording rows. The former
+observer reported only a timeout; these facts do not establish where the
+first disclosure stopped. Node `05e5c3ecc` adds a bounded, read-only
+[Messaging job observer](node:tools/acceptance/fed-crypto/recording_job_observer.py)
+that preserves state transitions and attempt counts without prepared bytes or
+artifact identifiers. Its six focused tests passed. A fresh joined M2 run
+must capture this observation together with matching daemon and provider
+traces before claiming the earlier outcome is explained.
+
 #### Signed current-source near-limit retake (2026-12-11) {#p104-006-signed-current-size}
 
 On Node `a862f2c77`, ordinary Messaging accepted one signed 133,408-byte
