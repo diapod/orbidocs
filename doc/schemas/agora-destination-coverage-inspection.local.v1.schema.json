@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-destination-coverage-inspection.local:v1",
+  "title": "agora-destination-coverage-inspection.local.v1",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "description": "Local observation of a stopped SQLite relay. The revision identifies the exact inspector executable by SHA-256. The report grants no recovery authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "revision",
+    "scope",
+    "observation",
+    "sql",
+    "fence"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-destination-coverage-inspection.local.v1"
+    },
+    "revision": {
+      "$ref": "#/$defs/digest"
+    },
+    "scope": {
+      "$ref": "#/$defs/digest"
+    },
+    "observation": {
+      "enum": [
+        "committed-matched",
+        "pending-matched",
+        "ambiguous-pending",
+        "coverage-unavailable"
+      ]
+    },
+    "sql": {
+      "$ref": "#/$defs/nullableHead"
+    },
+    "fence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "committed",
+        "pending"
+      ],
+      "properties": {
+        "committed": {
+          "$ref": "#/$defs/nullableHead"
+        },
+        "pending": {
+          "$ref": "#/$defs/nullableHead"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+      "minLength": 50,
+      "maxLength": 50
+    },
+    "nullableHead": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope_digest",
+            "revision",
+            "digest"
+          ],
+          "properties": {
+            "scope_digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

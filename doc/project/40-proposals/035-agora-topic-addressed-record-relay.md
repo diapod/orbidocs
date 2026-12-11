@@ -3368,31 +3368,55 @@ and preserves older positive readback while that evidence is retained.
 #### Operator recovery of destination coverage
 
 On `publication-coverage-unavailable`, stop the SQLite relay and retain its
-database, WAL and coverage markers together before recovery. Run this command
-from the Node checkout against the original installation. The local scope binds
-the file identity and installation. A copied database has a different identity.
+database, WAL and coverage markers together before recovery. Run the installed relay executable on the original, stopped
+installation. The scope binds the database file identity and installation. A
+copied database has a different identity. Keep the executable in place during
+inspection and compare the report's `revision` (base64url SHA-256 of that
+executable) with the installed release artifact.
 
 ```sh
 umask 077
-cargo run --locked -p orbiplex-node-agora-relay-sqlite --example inspect_destination_coverage -- "$RELAY_DB" > "$INCIDENT/coverage.json" &&
-  ssh-keygen -Y sign -f "$OPERATOR_KEY" -n orbiplex.coverage-inspection.v1 "$INCIDENT/coverage.json"
+set -C  # Preserve earlier incident reports.
+orbiplex-node-agora-service --inspect-destination-coverage "$RELAY_DB" > "$INCIDENT/coverage.json"
 ```
 
-The relay operator signs the observation with their registered incident-signing
-key. Verify the detached signature against the independently maintained operator
-key list before using the report. Keep it with the incident. The signature
-attests what the operator inspected and carries no authority to advance a fence.
+Keep the report only on successful exit. Sign it according to local incident
+policy when that policy requires a signature. The observation grants no
+authority to advance or discard a fence.
 
 | Observed state | Action |
 |---|---|
 | `pending-matched` | Restart the original relay. Its normal reconciliation promotes exactly this SQL successor. Inspect again after a clean stop for `committed-matched`. |
 | `committed-matched` | Resume the original installation. The ordinary readback still checks the signed window and the installed coverage start. |
-| `ambiguous-pending` | Compare the reported SQL head with the committed head in the marker. Equality is consistent with both an interrupted transaction and a later restore. An unrelated or missing SQL head gives no continuity evidence. Check independent backup, restore and transaction history. Recover the exact pending SQL head, including its WAL, on the original backing if available. Only a verified head match enables promotion. |
+| `ambiguous-pending` | Compare the reported SQL head with the committed head in the marker. Equality is consistent with both an interrupted transaction and a later restore. An unrelated or missing SQL head gives no continuity evidence. Check independent backup, restore and transaction history. Recover the exact pending SQL head, including its WAL, on the original backing if available. Only a verified head match enables promotion. If the exact pending head cannot be recovered, start fresh coverage on a separately admitted installation. Earlier windows remain unresolved. |
 | `coverage-unavailable` or inspection refusal | Preserve the incident. For a live writer stop it cleanly. Let the original owner perform normal staged-file recovery before inspection. If the matching backing cannot be recovered, start fresh coverage on a separately admitted installation. Earlier windows remain unresolved. |
 
 An operator assertion alone cannot distinguish rollback from restore. Deleting a
 pending marker or copying a committed marker from a snapshot can produce a false
 negative readback and is prohibited.
+
+Deferred intake confirms its SQL change after fence promotion. The contextual
+inventory companion opens an independent connection and can read a committed
+snapshot without consulting the destination fence. The marker also shares
+the installation's storage failure domain. Restoring SQL and the marker
+together can erase local evidence of a newer head. Equality with the previous
+committed head therefore does not establish that the successor was never
+observed. Changing reconciliation would require an observation-order proof
+covering every external reader and a marker that survives the supported restore.
+
+Before the next campaign, run `hash_full_binding_journal` on the acceptance
+build host with the fixture on the acceptance volume:
+
+```sh
+cargo test --locked -p orbiplex-node-agora-relay-sqlite --lib hash_full_binding_journal -- --ignored --nocapture
+```
+
+With 16,384 bindings and empty deferred and projection tables, the reference
+budget is 100 ms maximum over 21 warm calls to `Journal::prepare`. The timer
+includes the SQL coverage update, head verification and durable pending write.
+The timer excludes reconciliation, SQL commit and promotion. Investigate any
+breach before campaign entry. The Node implementation ledger records the
+reference hardware and both latency series.
 
 Matrix A1b and the v6 SQLite deferred path may retain private attempt facts
 only for the holder, with explicit admission budgets and retention. Bindings

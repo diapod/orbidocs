@@ -260,6 +260,7 @@ class ResolveNodeRootTests(unittest.TestCase):
             "nym-issuance-delivery.local.v1.schema.json",
             "nym-issuance-consent-result.local.v1.schema.json",
             "nym-issuance-error.local.v1.schema.json",
+            "agora-destination-coverage-inspection.local.v1.schema.json",
             "agora-admission-inspection.local.v1.schema.json",
             "agora-admission-material.v1.schema.json",
             "agora-admission-readback.v1.schema.json",
