@@ -8401,6 +8401,14 @@ artifact identifiers. Its six focused tests passed. A fresh joined M2 run
 must capture this observation together with matching daemon and provider
 traces before claiming the earlier outcome is explained.
 
+Node `c6528e0fd` emits bounded daemon debug stages for disclosure preparation,
+provider PUT, exact readback and durable local indexing. Transport denial,
+unknown outcome and invalid response have distinct classes. Twenty focused
+Rust 1.88 tests passed. The stage before transport does not prove a provider
+effect. A fresh joined run with one job in flight, the independent provider
+row and the Messaging receipt is still required to locate the earlier timeout
+and qualify the writer.
+
 #### Signed current-source near-limit retake (2026-12-11) {#p104-006-signed-current-size}
 
 On Node `a862f2c77`, ordinary Messaging accepted one signed 133,408-byte
