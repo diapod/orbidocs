@@ -7721,6 +7721,22 @@ completed. The [Node audit](node:docs/audits/P104-004-006-AGORA-RESTART-READBACK
 records pins and limits. This is a scoped diagnostic, not full M1/M2
 qualification.
 
+#### Current Rust 1.88 grantee process regression (2026-12-11) {#p104-agora-current-grantee-process}
+
+All three tests in the current Node Agora `private_recovery_host` process
+binary passed on macOS arm64 with Rust 1.88.0 and an offline locked graph.
+After the grantee's device cut and provider restart, its original still-valid
+passport could neither renew nor LIST or GET. The replacement grantee repaired
+its private history, obtained a new passport and reopened the original exact
+recording bytes. The other cases covered an independent recipient vector and
+a near-maximum recording across restart. The selected private 3-member
+collection is `fed-crypto/p104-grantee-current-test-20261211/retained-grantee`;
+its manifest SHA-256 is
+`c7555707d53423bac2e4ae4d7611d756cb9a2d7f929ad2caab3d35d3f2d00e14`.
+The [Node audit](node:docs/audits/P104-004-006-AGORA-RESTART-READBACK-2026-12-11.md)
+separates this provider process regression from ordinary daemon coverage and
+the still-open M1/M2 qualification.
+
 
 <a id="p104-joined-current-receive-cost"></a>
 
@@ -7907,6 +7923,8 @@ records this M1 diagnostic. The joined gate remains open.
 **2026-12-03 joined old-A passport.** The [private method matrix](#p104-agora-joined-old-passport) passed before and after provider restart with the same unexpired passport, six remote denials per phase and unchanged Vault effects. Ordinary B and the replacement grantee recovered exact bytes.
 
 **2026-12-11 [current-source old-A matrix](#p104-agora-old-passport-current-1211).** The fresh private TLS continuation repeated six old-passport denials after the cut and provider restart with unchanged Vault effects. Ordinary B repaired the older base, activated index two and completed exact historical owner/grantee readback. Full M1 qualification remains open.
+
+**2026-12-11 [current grantee process regression](#p104-agora-current-grantee-process).** Rust 1.88 passed all three Agora process tests. After grantee cut and provider restart, old LIST/GET and passport renewal were denied, while the replacement grantee read exact retained bytes. This is a provider boundary check; M1 qualification remains open.
 
 **2026-12-03 automatic managed-copy expiry.** The [isolated provider-clock diagnostic](#p104-agora-managed-clock-expiry) observed both 300-second windows, zero quota release while disposal was pending, and verified release of 67,365 bytes after restart. External replicas and deployment qualification remain open.
 
@@ -8422,6 +8440,8 @@ qualification remains open.
 **2026-12-11 [current-source joined Agora readback](#p104-agora-joined-current-restart).** Both hosted conflict orders retain post-restart refusal, zero new recording writes and exact R6 output. A fresh same-binary B recovery and protected-pin control reproduced the refusal, one unchanged provider row before readmission and exact owner/grantee bytes; full qualification remains open.
 
 **2026-12-11 [current-source old-A matrix](#p104-agora-old-passport-current-1211).** The same unexpired A passport lost PUT, list, list-versions, GET, delete and renewal after B's cut and provider restart; provider Vault effects stayed unchanged. B and C2 opened the original 1,140 bytes exactly through R6. The private method client is an acceptance overlay; full M2 qualification remains open.
+
+**2026-12-11 [current grantee process regression](#p104-agora-current-grantee-process).** The old grantee passport was still valid at the cut but could not LIST or GET after provider restart. The replacement grantee opened the exact retained message. This Rust process test leaves ordinary daemon and full M2 qualification separate.
 
 **2026-12-11 [competing writer bindings](#p104-competing-writer-bindings).**
 Both arrival orders and a fresh process refused new preparation and
