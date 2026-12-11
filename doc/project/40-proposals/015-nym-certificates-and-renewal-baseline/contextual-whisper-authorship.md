@@ -2748,6 +2748,23 @@ The local lookup uses `nym-authorship-reply-certification-request.local.v1`
 and `nym-authorship-reply-certification-result.local.v1`. It does not contact
 an issuer or create a preview, certificate, signature or delivery request.
 
+## Scope opening across renewal, reset and recovery
+
+The issuer retains one private participant binding per issuer, adopted profile,
+context and epoch. Once created, that binding refuses another initial issue,
+including a request from a recovered participant with a fresh nym. Renewal
+and private reset require a matching prior certificate. They preserve the
+scope history. Reset replaces its active source.
+
+For public references the author follows the verified local decision chain
+through matching predecessor certificate digests to the first issue. That
+request must postdate the local participant registration. A sealed index
+with this opening witness continues across ordinary renewal and private reset,
+including a renewal before the first publication. A locally indexed record
+can prove its own ownership. For an unindexed reference an incomplete chain
+or an opening predating recovery gives `author-reference-index-unavailable`.
+The operator can use the original authoring node or prepare an unrelated signal.
+
 ## Related signal issuance v4
 
 The [P013 related-authoring continuation](../013-whisper-social-signal-exchange/contextual-grouping-and-joining.md)

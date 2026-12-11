@@ -322,7 +322,13 @@ change text, native text/language, confidence, grade and valid related-to
 edges. The routing class and failure mode can each increase along the
 order below. The remaining fields, including polarity, disclosure scope
 and fields that determine context, keep their exact predecessor values.
-A relation targets an admitted public statement. When its target is absent,
+A public reply can cite individually visible federation-scoped or cross-federation
+statements. It may use cross-federation disclosure only if every target permits it.
+A federation-scoped target bounds the reply to its federation-scoped disclosure
+in the same admitted context. The author checks the bound before signing and the
+relay checks the signed reply against its admitted targets. Aggregate-only
+material cannot supply an individually cited public statement.
+When a target is absent,
 apply the receiving policy's bounded dependency retry. Named Matrix room
 admission checks the same local dependencies at preparation and inside the
 commit that advances the receiver checkpoint. If a checked dependency becomes
