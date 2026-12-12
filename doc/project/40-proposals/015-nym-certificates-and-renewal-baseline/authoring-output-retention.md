@@ -218,6 +218,12 @@ are publication, reply, correction and retraction. They describe the work,
 without changing the signal schema. Only the user may supply a label, at
 most 80 Unicode scalar values and 320 UTF-8 bytes. Omit an absent label.
 Warn against sensitive text. Never derive labels from signed content.
+The operator may supply a nonblank `work/label` on local preview v1, v3,
+v4 or v5. Keep it outside the content, review binding and public operation
+intent. Seal it once at the first checkpoint. A repeat with the same intent
+keeps the original descriptor even if the submitted label has changed or
+was omitted. Inspect My operations to see the saved value. Producers using
+a reviewed contribution cannot label it on the operator's behalf.
 
 Apply [the original horizons](#horizons) on access, including before a sweep.
 A preview timeout cannot expire a saved signature. Custody handoff removes

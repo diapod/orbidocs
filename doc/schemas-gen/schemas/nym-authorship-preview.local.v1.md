@@ -15,6 +15,7 @@ Source schema: [`doc/schemas/nym-authorship-preview.local.v1.schema.json`](../..
 | [`profile/digest`](#field-profile-digest) | `yes` | string |  |
 | [`operation/id`](#field-operation-id) | `yes` | string |  |
 | [`certification/id`](#field-certification-id) | `yes` | string |  |
+| [`work/label`](#field-work-label) | `no` | string | Optional user label for this operator's private retained work. Sealed at the first checkpoint only. Never enters the signed document. |
 | [`local-passphrase`](#field-local-passphrase) | `no` | string |  |
 | [`content`](#field-content) | `yes` | ref: `whisper-signal-draft.local.v1.schema.json` |  |
 | [`case`](#field-case) | `no` | object |  |
@@ -37,6 +38,14 @@ Source schema: [`doc/schemas/nym-authorship-preview.local.v1.schema.json`](../..
 
 - Required: `yes`
 - Shape: string
+
+<a id="field-work-label"></a>
+## `work/label`
+
+- Required: `no`
+- Shape: string
+
+Optional user label for this operator's private retained work. Sealed at the first checkpoint only. Never enters the signed document.
 
 <a id="field-local-passphrase"></a>
 ## `local-passphrase`

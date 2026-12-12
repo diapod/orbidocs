@@ -512,11 +512,11 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`nse-middleware-evidence.v1.schema.json`](schemas-gen/schemas/nse-middleware-evidence.v1.md) | `16` | `0` | `yes` | `yes` | `1` | `1` |
 | [`nse-policy-table.v1.schema.json`](schemas-gen/schemas/nse-policy-table.v1.md) | `8` | `0` | `yes` | `yes` | `1` | `1` |
 | [`nse-select-turn-order-table.v1.schema.json`](schemas-gen/schemas/nse-select-turn-order-table.v1.md) | `7` | `1` | `yes` | `yes` | `1` | `1` |
-| [`nym-authorship-preview.local.v1.schema.json`](schemas-gen/schemas/nym-authorship-preview.local.v1.md) | `6` | `0` | `yes` | `yes` | `2` | `2` |
+| [`nym-authorship-preview.local.v1.schema.json`](schemas-gen/schemas/nym-authorship-preview.local.v1.md) | `7` | `1` | `yes` | `yes` | `2` | `2` |
 | [`nym-authorship-preview.local.v2.schema.json`](schemas-gen/schemas/nym-authorship-preview.local.v2.md) | `8` | `0` | `yes` | `yes` | `0` | `0` |
-| [`nym-authorship-preview.local.v3.schema.json`](schemas-gen/schemas/nym-authorship-preview.local.v3.md) | `6` | `0` | `yes` | `yes` | `0` | `0` |
-| [`nym-authorship-preview.local.v4.schema.json`](schemas-gen/schemas/nym-authorship-preview.local.v4.md) | `8` | `1` | `yes` | `yes` | `0` | `0` |
-| [`nym-authorship-preview.local.v5.schema.json`](schemas-gen/schemas/nym-authorship-preview.local.v5.md) | `8` | `0` | `yes` | `yes` | `0` | `0` |
+| [`nym-authorship-preview.local.v3.schema.json`](schemas-gen/schemas/nym-authorship-preview.local.v3.md) | `7` | `0` | `yes` | `yes` | `0` | `0` |
+| [`nym-authorship-preview.local.v4.schema.json`](schemas-gen/schemas/nym-authorship-preview.local.v4.md) | `9` | `1` | `yes` | `yes` | `0` | `0` |
+| [`nym-authorship-preview.local.v5.schema.json`](schemas-gen/schemas/nym-authorship-preview.local.v5.md) | `9` | `0` | `yes` | `yes` | `0` | `0` |
 | [`nym-authorship-proof.v1.schema.json`](schemas-gen/schemas/nym-authorship-proof.v1.md) | `9` | `5` | `yes` | `yes` | `0` | `0` |
 | [`nym-authorship-publication-handoff.local.v1.schema.json`](schemas-gen/schemas/nym-authorship-publication-handoff.local.v1.md) | `4` | `0` | `yes` | `yes` | `0` | `0` |
 | [`nym-authorship-publication-readback.local.v1.schema.json`](schemas-gen/schemas/nym-authorship-publication-readback.local.v1.md) | `5` | `0` | `yes` | `yes` | `0` | `0` |
