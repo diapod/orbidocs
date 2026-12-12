@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-work-stopped.local:v1",
+  "title": "nym-authorship-work-stopped.local.v1",
+  "description": "The operation stop is durable. Actions already started may finish and an independently authorized observation can still recover their outcome.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md",
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "nym-authorship-work-stopped.local.v1"
+    },
+    "work/ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{32}$",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "stopped": {
+      "const": true
+    }
+  },
+  "required": [
+    "schema",
+    "work/ref",
+    "stopped"
+  ]
+}

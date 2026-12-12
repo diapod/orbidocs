@@ -247,6 +247,20 @@ Keep them out of URLs, history, access logs and telemetry. Declare writes
 to a clock or fence as mutations. Register the schemas, routes and effects
 in the schema gate and API projection before exposure.
 
+The operator posts the [list](../../../schemas/nym-authorship-work-list.local.v1.schema.json)
+to `/v1/identity/nym-issuance/authoring-work-list` for a
+[page](../../../schemas/nym-authorship-work-page.local.v1.schema.json). A
+`limited` request always yields the restricted projection (`locked = true`).
+It accepts neither a group filter nor a passphrase. A `full` request
+requires Vault access even for an empty group. Recheck access before
+returning the page. A changed view requires starting a new cursor.
+Post [stop](../../../schemas/nym-authorship-work-stop.local.v1.schema.json)
+to `/v1/identity/nym-issuance/authoring-work-stop` for the
+[durable result](../../../schemas/nym-authorship-work-stopped.local.v1.schema.json).
+Both routes use the operator session. They use the existing readback
+and publication withdrawal capabilities respectively. They do not depend
+on the issuer controller or an adopted source profile.
+
 One page uses one bounded owner acquisition, one verification and one
 set query. Select owner and family, join aggregated effects, classify and
 filter, apply the exclusive position and sort by descending

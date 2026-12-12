@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-work-page.local:v1",
+  "title": "nym-authorship-work-page.local.v1",
+  "description": "A local activity summary, with an opaque stop handle. The locked view projects only codes and deadlines. Activity is not proof of admission.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md",
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "nym-authorship-work-page.local.v1"
+    },
+    "locked": {
+      "type": "boolean"
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 64
+    },
+    "next/after": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "locked",
+    "items",
+    "next/after"
+  ],
+  "if": {
+    "properties": {
+      "locked": {
+        "const": true
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "items": {
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "work/ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{32}$",
+              "minLength": 32,
+              "maxLength": 32
+            },
+            "work/code": {
+              "type": "string",
+              "pattern": "^W-[A-Za-z0-9_-]{8}$",
+              "minLength": 10,
+              "maxLength": 10
+            },
+            "buffer/until": {
+              "type": "string",
+              "format": "date-time",
+              "maxLength": 40
+            },
+            "reference/until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tombstone/until": {
+              "type": "string",
+              "format": "date-time",
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "work/ref",
+            "work/code",
+            "buffer/until",
+            "reference/until",
+            "tombstone/until"
+          ]
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "items": {
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "work/ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{32}$",
+              "minLength": 32,
+              "maxLength": 32
+            },
+            "work/code": {
+              "type": "string",
+              "pattern": "^W-[A-Za-z0-9_-]{8}$",
+              "minLength": 10,
+              "maxLength": 10
+            },
+            "buffer/until": {
+              "type": "string",
+              "format": "date-time",
+              "maxLength": 40
+            },
+            "reference/until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tombstone/until": {
+              "type": "string",
+              "format": "date-time",
+              "maxLength": 40
+            },
+            "prepared/at": {
+              "type": "string",
+              "format": "date-time",
+              "maxLength": 40
+            },
+            "preview/until": {
+              "type": "string",
+              "format": "date-time",
+              "maxLength": 40
+            },
+            "work/kind": {
+              "enum": [
+                "whisper-publication",
+                "whisper-reply",
+                "whisper-correction",
+                "whisper-retraction"
+              ]
+            },
+            "work/revision": {
+              "type": "string",
+              "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+              "minLength": 50,
+              "maxLength": 50
+            },
+            "group": {
+              "enum": [
+                "in-preparation",
+                "needs-attention",
+                "saved-result",
+                "expired"
+              ]
+            },
+            "phase": {
+              "enum": [
+                "prepared",
+                "reviewed",
+                "signed",
+                null
+              ]
+            },
+            "terminal": {
+              "enum": [
+                "preview-expired",
+                "expired",
+                "expired-before-handoff",
+                "material-unavailable",
+                "dependency-unavailable",
+                "legacy-unknown",
+                null
+              ]
+            },
+            "stopped": {
+              "type": "boolean"
+            },
+            "activity": {
+              "enum": [
+                "publication-recorded",
+                "no-recorded-effect"
+              ]
+            },
+            "target/refs": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+                "minLength": 50,
+                "maxLength": 50
+              }
+            },
+            "work/label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "required": [
+            "work/ref",
+            "work/code",
+            "buffer/until",
+            "reference/until",
+            "tombstone/until",
+            "prepared/at",
+            "preview/until",
+            "work/kind",
+            "work/revision",
+            "group",
+            "phase",
+            "terminal",
+            "stopped",
+            "activity"
+          ],
+          "if": {
+            "properties": {
+              "group": {
+                "const": "expired"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target/refs": false,
+              "work/label": false,
+              "terminal": {
+                "type": "string"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "terminal": {
+                "type": "null"
+              },
+              "phase": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

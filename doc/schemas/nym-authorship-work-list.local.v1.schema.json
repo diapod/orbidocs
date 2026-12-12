@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-work-list.local:v1",
+  "title": "nym-authorship-work-list.local.v1",
+  "description": "Operator-local live page of retained Whisper work. Limited view needs no Vault access. The cursor is exclusive and bound to the owner, access generation and selected view.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md",
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "nym-authorship-work-list.local.v1"
+    },
+    "view": {
+      "enum": [
+        "limited",
+        "full"
+      ]
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 20
+    },
+    "after": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "group": {
+      "enum": [
+        "in-preparation",
+        "needs-attention",
+        "saved-result",
+        "expired"
+      ]
+    },
+    "local-passphrase": {
+      "type": "string",
+      "maxLength": 4096,
+      "writeOnly": true
+    }
+  },
+  "required": [
+    "schema",
+    "view"
+  ],
+  "if": {
+    "properties": {
+      "view": {
+        "const": "limited"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "group": false,
+      "local-passphrase": false
+    }
+  }
+}
