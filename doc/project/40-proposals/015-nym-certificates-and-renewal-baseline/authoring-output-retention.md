@@ -178,6 +178,143 @@ inventory of user data or proof of deployment. No payload was decrypted.
 | Time observation | fence owner | Durable monotonic fact; never reset to request time. |
 | Capture/private audit | P036 | Foreign effects; authoring never executes or replays them. |
 
+### Retained operation lookup
+
+P015-011-LOOKUP is an additional local contract. The original qualification
+of P015-011 covers its own horizons and recovery rules. Lookup requires its
+own evidence. An authenticated owner who lost the preparation response or
+the UI session can recover a retained operation without supplying the
+original operation ID. A reference identifies work. The result belongs to
+its existing owner, a continuation describes an available action and only
+current authority permits an effect.
+
+#### Identity and lifetime
+
+At first preparation, admit the checkpoint and locator together under the
+same owner fence. Verify actor and expected revision again at commit.
+Persist the pending head before the database commit and finalize it before
+returning success. Cover both envelopes, their binding, the owner tag,
+family, code, sort keys, expiry metadata, projection and stop fact in the
+state root. Never maintain a second result or consent journal.
+
+| Part | Contents | Last possible use |
+|---|---|---|
+| Sealed locator | Original operation ID, work kind, certification reference and profile digest | Before the original tombstone deadline |
+| Separately sealed descriptor | Optional target reference and optional user label | Before local material expiry, permanent loss or full custody handoff, whichever comes first |
+| Integrity-protected index | Random opaque `work/ref`, random `work/code`, owner tag, family, original preparation time, stable insertion order, lifecycle bounds and minimal phase, review and activity projection | Before the original tombstone deadline |
+| Operation stop fact | Irreversible `stopped` bound to this operation | Throughout possible intent recovery, at most through the tombstone |
+
+The owner tag uses a separate host HMAC domain available with a locked
+author Vault. It must not be used to index public record IDs. Bind sealed
+fields to the owner, operation and purpose. The clear index excludes nyms,
+content, labels, targets, record IDs and destinations. Reserve the work code
+uniquely among this owner's retained operations, redrawing on collision.
+Neither reference nor code grants access. The caller never needs to type
+either into a form. Replacing the operator cannot transfer work.
+
+The operator inventory selects only Whisper signals. Keep opinions in a
+separate family even when the owner store is shared. The four work kinds
+are publication, reply, correction and retraction. They describe the work,
+without changing the signal schema. Only the user may supply a label, at
+most 80 Unicode scalar values and 320 UTF-8 bytes. Omit an absent label.
+Warn against sensitive text. Never derive labels from signed content.
+
+Apply [the original horizons](#horizons) on access, including before a sweep.
+A preview timeout cannot expire a saved signature. Custody handoff removes
+the descriptor with the buffer. A live reference obeys its own earlier
+deadline. Material loss may preserve the authorized observation journal
+without permitting emission. Temporary dependency loss cannot change mode
+or extend time. After material and reference expiry the unlocked owner may
+still see the code, kind, deadlines and terminal reason. At the tombstone
+deadline remove lookup data and deny recovery, including emission on replay.
+
+Recognize pre-lookup operations explicitly during a versioned, fenced upgrade.
+Leave them on their existing read path without synthesizing locators or
+guessing deadlines. Finite entries age out. Legacy entries with no reliable
+horizon retain the original behavior. A missing required locator in the new
+format is corruption. Never infer legacy status from that absence. Restore of
+an older database alone requires reconciliation. Test interrupted upgrades
+on isolated copies of populated older stores, including legacy, full stores,
+each fence boundary, restart and repeat upgrade.
+
+#### Page and detail
+
+The local POST schema pairs are `nym-authorship-work-list.local.v1` and
+`nym-authorship-work-page.local.v1`, `nym-authorship-work-read.local.v1` and
+`nym-authorship-work-detail.local.v1`, `nym-authorship-work-stop.local.v1` and
+`nym-authorship-work-stopped.local.v1`. Carry references only in the body.
+Keep them out of URLs, history, access logs and telemetry. Declare writes
+to a clock or fence as mutations. Register the schemas, routes and effects
+in the schema gate and API projection before exposure.
+
+One page uses one bounded owner acquisition, one verification and one
+set query. Select owner and family, join aggregated effects, classify and
+filter, apply the exclusive position and sort by descending
+`(prepared_at, work_ref)` before taking limit plus one unique operations.
+Default 20, maximum 64. Use the same keyset law as P036-012. The opaque
+authenticated `next/after` binds owner, view, filter, direction, access
+generation, expiry, exclusive key and an immutable owner-local admission
+ceiling from page one. Later insertions stay out even at equal clock times.
+Deleting the cursor row preserves the position. Pages are live views.
+Expiry or reclassification can remove an item. Never expose a store-wide
+revision or invalidate pages for unrelated writes.
+
+Recheck the actor after locking and immediately before release. On lost
+access refuse without disclosing contents. If still authorized but the view,
+filter or generation changed, require refresh. Fail the page on integrity
+failure. Open only the selected small envelopes, never full checkpoints in
+a loop. Local activity cannot attest to relay admission. A locked card
+reveals only the owner's code and deadlines and offers stop through an
+opaque action binding. It opens neither envelope. Lock changes alone do
+not invalidate stop. Actor, session and authority changes do.
+
+Apply the first matching group before limiting the page.
+
+| Predicate | Group |
+|---|---|
+| Wrong owner or family, pre-lookup entry or tombstone ended | Excluded |
+| Effective material or reference horizon reached, or terminal knowledge only | Expired |
+| An explicit observation, authorized retry or other decision remains available | Needs attention |
+| Unsigned, open and not stopped | In preparation |
+| Other retained work, including signed but unsent, stopped or closed with no action | Saved result |
+
+The owner maintains only the classification inputs in the same transaction
+as their source. List items include reference, code, kind, work revision, activity and
+buffer, reference and tombstone deadlines. Omit unavailable labels and
+targets. A page returns an exclusive next cursor only if more work matches.
+A list never probes AD or a relay. Detail opens the existing
+P015 result and composes it with the [P035 destination projection](../035-agora-topic-addressed-record-relay.md#operation-stop-and-observation).
+Keep retention, signature, transport, admission and consent distinct.
+Return available actions with their destination sets and preconditions.
+Recheck at use even if the client presents a current revision.
+
+#### Revision and stop
+
+Compute `work/revision` as SHA-256 over this JCS array.
+
+```text
+["orbiplex.nym-authorship-work-revision.v1", checkpointRevision,
+ publicationJournalRevision, sortedEffects, stopped, retentionState]
+```
+
+Encode missing revisions as null. Sort effects by stable key and include
+key, consent state, handoff witness (true, false or null) and consent bounds.
+Include mode, effective deadlines and availability class in retention state.
+Exclude the running clock and other operations. Stale changes require
+refresh except for monotone stop. Page and stop share a monotonic wait
+budget of the smaller of one second and remaining request time. Exhaustion
+returns typed busy without partial results, cursor advancement or success.
+
+Authenticate the live owner and verify the tag. Stop requires neither a
+current work revision, signing lock, unlocked Vault, admitted source profile
+nor available custody. Recheck authority before commit. Record the operation
+fact even with zero effects. Return confirmation only after the final fence.
+A lost response allows local readback and idempotent repetition. Apply the
+[P035 effect rules](../035-agora-topic-addressed-record-relay.md#operation-stop-and-observation)
+to all future attempts. A missing live operation never authorizes recovery
+of emission. Verify this boundary before and after restart and with a busy
+delivery worker.
+
 ## Trade-offs and Boundaries
 
 Clear deadlines reveal approximate activity locally, but never author commitments.

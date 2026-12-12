@@ -3065,6 +3065,47 @@ cannot confirm another. A displayed aggregate can say that some destination
 confirmed admission when at least one authority supplied its evidence.
 Preserve the per-destination result.
 
+#### Operation stop and observation
+
+This extension applies to retained author operations. Selective withdrawal
+above still closes both emission and further external observations for the
+selected place. The independent [P015 operation stop](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#revision-and-stop)
+closes future sending across the operation. It is irreversible. A new
+sending intention needs a new operation. Local presentation of already
+authorized history remains possible without contacting a relay.
+
+| Boundary | Required decision and recovery |
+|---|---|
+| Persist or reopen intent | Resolve the same operation under its owner fence. A stopped operation cannot adopt effects, even if none existed when stopped. |
+| Begin handoff | Reserve the exact effect durably before crossing the boundary. Only an explicit true start permits subsequent remote observation after stop. A start proves neither delivery nor admission. |
+| Handoff to AD | Recover by looking up the exact intent. Only AD retries transport after acceptance. |
+| Begin an emission | Serialize the last authorization for this attempt with stop. Check the live owner, binding, route, time and consent again, including probes, retries, room sends and shared opinion paths. A prior handoff grants no exception. An already authorized attempt may finish. |
+| Stop the operation | Preserve all effect rows, individual consents, handoff witnesses and previous facts. Do not mark the places withdrawn. Repeat safely after a lost response. |
+| Observe after stop | Require explicit selection, started handoff, current read authority, binding, authorized route and no selective withdrawal. Missing rows, false and unknown starts fail. Check every selector, including Any and Registered. Never adopt, resubmit or send a publication on this path. |
+| Withdraw one approval | Preserve terminal facts and refuse new sends and remote reads for that approval. Still available after stop. |
+| Confirm admission | Require evidence of the matching committed bytes at this place. Preserve that observation across stop or withdrawal. |
+
+A shared room transport does not merge relay decisions. Check the room
+approval and the selected observation authority independently. Test an
+operation stopped before adoption, a second operation unaffected by it,
+and a succeeded transport with unknown admission that can still be checked
+after stop. Count publication requests separately from observation requests.
+
+After the delivery cutoff, report **not sent** for a named AD destination
+only with a durable false handoff witness and proven absence of the exact
+delivery in complete local AD history. Missing history after cleanup, unknown
+start, conflict or error leaves the result unknown. This conclusion covers
+that delivery alone. Closed time alone proves neither absence nor admission.
+
+The author owner reconciles on authorized detail access and in bounded
+per-owner batches after unlock, including startup already unlocked. Use one
+local lookup rule, budget both time and count, resume by cursor and revisit
+unresolved items fairly. A locked maintenance job cannot open the intent.
+Recheck authority, intent and effect at commit. Save the resolution once in
+the existing journal and its minimal list projection. A later AD sweep cannot
+invalidate a saved resolution. Neither trigger contacts a relay or emits a
+publication. Remote observation is always a separate explicit action.
+
 #### Delivery deadline and bounded exact retries
 
 For Whisper the hard transport deadline D is the earliest of the signed proof

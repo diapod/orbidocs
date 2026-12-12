@@ -1278,6 +1278,7 @@ unknown. A recoverable-root buffer is not a cryptographic-erasure guarantee.
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
 | P015-011 | Bound protected authoring prepared-output retention | done | P015-003; P036 retention; S026 | Before nonsynthetic private-case rollout or production P015-005 activation, bind a finite original horizon to protected authoring prepared output; do not renew it on read/import/restart. Preserve exact completion/readback within that horizon, make the Memarium handoff and local references explicit, and return a typed unavailable outcome after expiry. Preserve unknown legacy rows pending reviewed migration. Qualify expiry/replay/recovery and state the recoverable-root, filesystem-copy and erasure boundary; a recoverable operational key alone cannot prove crypto-erasure. |
+| P015-011-LOOKUP | Recover retained author operations | todo | P015-011 | [Lookup](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#retained-operation-lookup) requires verified paging under concurrent writes, exact recovery after restart, bounded stop without Vault, protected upgrade and proof of expiry. Cover A01–A03, A05, A08 and A10–A15 separately from the original finite buffer qualification. |
 
 The [finite-output contract](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md)
 freezes P015-011 full-record scope, dependency selection and reference lifetime.
