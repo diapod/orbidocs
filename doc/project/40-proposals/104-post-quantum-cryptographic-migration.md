@@ -7784,7 +7784,8 @@ fixture with the launcher and hosted Agora. The focused rerun passed
 all 33 launcher contracts and both Story-005 cases. One formerly failing
 launcher case and the hosted Agora case also passed in separate fresh
 processes. The light gate, all-target Clippy with warnings denied and the
-path check passed. The entire workspace was not rerun after this fix.
+path check passed. At that checkpoint only focused tests had been
+rerun after the launcher fix.
 
 With the default macOS temporary directory, 39 provider tests and 12
 mailbox tests failed because SQLite refuses symlinked ancestors. Node
@@ -7801,6 +7802,37 @@ records passed validation and descriptor dispatch matched Rust and
 Python. These are local regression checks. The installed retake below
 retains its own revisions. Operational NTS and joint qualification
 remain open.
+
+**macOS follow-up (F-80 and F-81, 2026-12-12).** The operator's full
+rerun passed all 33 launcher contracts and both Story-005 cases but
+reported 12,312 passes and four failures in the daemon's
+`mailbox_legacy` module. On the same pre-fix binary, two of six cases
+passed with the default temporary directory and all six passed with
+its physical path. Node `97c52ad0b` shares a test-only SQLite directory
+fixture across Agora, AD host and the daemon. Only the ambient temporary
+root is resolved. Database path checks and the gate environment are
+unchanged. Both workspace runs below passed all six cases, including
+enrollment without recreating lost state, changed device or room or
+window and missing profile, idle-room read closure, and retaining the
+legacy write closure when selecting v2.
+
+Node `1178ad2ad` distinguishes a missing Agora service from a listener
+that cannot serve local replay. Scheduled replay reports a configuration
+error and all three Seed Directory lanes record the listener diagnosis
+for a LAN address or `localhost`. An explicit HTTPS publication endpoint
+does not enable these routes. The focused run passed 68 tests.
+
+On macOS with Rust 1.98 and the default temporary directory, the first
+full Rust run passed 12,288 tests with two timing failures. Whisper native
+registration exceeded 500 ms on the admission path and the Memarium
+fixture did not observe the Seed Directory revocation within seven seconds.
+Both passed separately on the same binaries. Their cause remains unconfirmed.
+The full `tools/check-workspace.sh` rerun on Node `72ca698ac` with
+`RUST_TEST_THREADS=3` (default four) passed without changing deadlines.
+Cargo's top-level results total 12,290 passed, zero failed and 184 ignored.
+Including 27 nested child results gives 12,317 passes. All 257 daemon
+lifecycle cases, 33 launcher contracts and both Story-005 cases passed.
+These checks leave operational NTS and joint qualification open.
 
 #### Post-merge Agora and Matrix retake (2026-12-11) {#p104-post-merge-retake-1211}
 
