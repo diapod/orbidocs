@@ -7772,7 +7772,19 @@ addresses and refusal of non-local HTTP destinations.
 
 Daemon tests install the same TLS provider as the CLI in their own
 process. The renewal test checks that the provider was queried before
-interpreting the local decision, including the refusal case.
+interpreting the local decision, including the refusal case. On Rust
+1.98 the daemon library passed 3,805 tests with 136 ignored. The four
+in-process daemon integration targets passed all 265 tests, including
+all 257 in `daemon_lifecycle`. Story-009 passed all six cases with PyNaCl.
+
+The workspace sweep reported 12,269 passed, 184 ignored and 20 failed.
+All failures came from a separate process, `launcher_contract`, opening
+the daemon without the provider. Node `203ad01ec` shares the daemon test
+fixture with the launcher and hosted Agora. The focused rerun passed
+all 33 launcher contracts and both Story-005 cases. One formerly failing
+launcher case and the hosted Agora case also passed in separate fresh
+processes. The light gate, all-target Clippy with warnings denied and the
+path check passed. The entire workspace was not rerun after this fix.
 
 With the default macOS temporary directory, 39 provider tests and 12
 mailbox tests failed because SQLite refuses symlinked ancestors. Node
