@@ -261,6 +261,22 @@ Both routes use the operator session. They use the existing readback
 and publication withdrawal capabilities respectively. They do not depend
 on the issuer controller or an adopted source profile.
 
+Post the [detail request](../../../schemas/nym-authorship-work-read.local.v1.schema.json)
+to `/v1/identity/nym-issuance/authoring-work-read` with the selected
+`work/ref` and `work/revision`. Require both author and publication
+readback admission. Return the [detail](../../../schemas/nym-authorship-work-detail.local.v1.schema.json)
+only while the original operator, unlocked access, revision and horizon
+still match. If a read switches custody, require fresh selection. Use the
+sealed locator for the original P015 read. An expired operation can return
+its terminal reason without the original certification or profile.
+
+Keep direct P035 outcomes and room outcomes in their existing formats.
+Join each place by destination and optional room binding. A room shares
+its transport and withdrawal across its relays. Each observation selects
+one relay. A missing effect is unregistered, an unknown start stays null.
+An unavailable projection does not establish that no publication was
+attempted. Opening detail never sends a publication or probes a relay.
+
 One page uses one bounded owner acquisition, one verification and one
 set query. Select owner and family, join aggregated effects, classify and
 filter, apply the exclusive position and sort by descending

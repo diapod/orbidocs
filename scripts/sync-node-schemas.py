@@ -272,6 +272,8 @@ SCHEMA_WHITELIST = (
     "nym-authorship-work-page.local.v1.schema.json",
     "nym-authorship-work-stop.local.v1.schema.json",
     "nym-authorship-work-stopped.local.v1.schema.json",
+    "nym-authorship-work-read.local.v1.schema.json",
+    "nym-authorship-work-detail.local.v1.schema.json",
     "nym-authorship-reply-certification-request.local.v1.schema.json",
     "nym-authorship-reply-certification-result.local.v1.schema.json",
     "nym-authorship-preview.local.v5.schema.json",
