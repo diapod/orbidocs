@@ -2581,6 +2581,39 @@ provides no INAC acknowledgement. Signed retirement replacement and
 the issuer-state feed that supplies live epoch and revocation updates
 remain separate P104-005 checkpoints.
 
+#### Mailbox incident after device theft {#mailbox-incident-handoff}
+
+The node's online signing key authorizes messages and new mailbox epochs.
+An Agora delegation cut does not disable that key. Until P104-013 establishes
+node succession, a stolen signer may impersonate the node or direct later
+mail to a key the thief controls. Review protection of that signer separately
+from the P059 root. Treat unknown exposure as theft.
+
+In the isolated profile the [P059 review](../../40-proposals/059-participant-and-nym-key-role-derivation.md#provider-recovery-base-review)
+takes an optional operator hint naming one federation, the affected recipient
+and the exact epoch references known to each correspondent. The
+[operator procedure](node:daemon/README.md#theft-review-and-isolated-mailbox-handoff)
+keeps the following observations separate.
+
+1. Prepare one warning and one revocation request per route. Each names the
+   federation, both nodes, `ad-mailbox` and the exact epoch references. Hand
+   each item to its intended party through a controlled private channel.
+   Record actual delivery separately. Keep the provider review private.
+2. The recipient authority checks the exact bindings independently. Without
+   an authorized signature the request remains pending. The issuer feed
+   accepts the existing signed facts. Neither an advisory nor a provider
+   receipt changes the issuer history.
+3. At the stopped Linux correspondent inspect the enrolled sender journal.
+   The report binds the route, issuer revision and exact epoch references to
+   the digest of each earliest retained signed restriction and its effective
+   time. A future restriction can already be present. Its effect on selection
+   still follows the bounded clock. A file awaiting admission proves nothing
+   about adoption. A missing basis, foreign scope or conflict cannot confirm it.
+
+This is local readback. The operator must compare the exact target and body
+with the issuer's record. Delivery to another correspondent, a portable
+receipt and revocation of the node identity require separate evidence.
+
 #### Live issuer evidence {#mailbox-v2-live-issuer-evidence}
 
 The planned live owner admits a successor or revocation in the independently

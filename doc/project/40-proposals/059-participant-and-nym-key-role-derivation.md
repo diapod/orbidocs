@@ -673,6 +673,15 @@ an `exact` version with its ciphertext digest. Selecting that exact
 entry still applies the cutoff. Without an exact selection, the
 reader considers predecessors until it opens an eligible base.
 
+The provider cut does not revoke the node signer. Either theft class can
+include the private `mailbox/incident` input described in
+[S023](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-incident-handoff).
+The review prepares separate warnings and issuer requests for the named
+correspondents. Without targets, the review reports `targets-required`.
+A plain loss review refuses this input. The advisory lies outside
+`review/sha256`. It grants no repair authority, changes no historical
+facts and cannot confirm the receipt of a warning or a revocation.
+
 The [hosted unreadable-head readback](104-post-quantum-cryptographic-migration.md#p104-unreadable-head-and-issued-passport)
 exercised the same fallback with and without a cutoff. It installed
 the older contents through one repair CAS against the current head.
