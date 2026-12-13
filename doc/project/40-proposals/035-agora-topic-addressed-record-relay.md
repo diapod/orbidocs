@@ -3115,6 +3115,21 @@ command to the [author owner](015-nym-certificates-and-renewal-baseline/authorin
 Only that owner can authorize each physical POST. All participant entry
 points use this port, including the HTTP authentication refresh.
 
+Send the unmodified author buffer to
+`POST /v2/agora/topics/{key}/publication/local` on the same authenticated
+loopback connection class as [observation](#local-participant-observation).
+Use one percent-encoded topic segment and no query. In exactly one
+`X-Orbiplex-Agora-Local-Submission` header carry unpadded base64url of the
+canonical `agora-publication-submission.v1` (at most 8192 decoded bytes).
+Keep the binding and both access credentials out of diagnostics and
+forwarded records. Require a separate local owner credential, ordinary
+client authentication, topic write access and the ordinary publisher
+checks. A 401 authorizes refresh only for failed ordinary client authentication
+before ingress. A refused owner or topic does not authorize refresh.
+Apply the admission rate and concurrency limits. Refuse a missing or
+misrouted binding, an incompatible document, a different destination or
+a Matrix backend. Never retry through the ordinary publication route.
+
 A successful effect is one commit of the frozen bytes with the original
 `agora-publication-receipt.local.v1`. Count physical attempts separately.
 Expose a protected local read across the service boundary. The owner
