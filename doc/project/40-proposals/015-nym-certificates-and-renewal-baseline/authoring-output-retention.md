@@ -531,6 +531,15 @@ Omission alone cannot authorize transmission. A retained run and a fresh
 still describe its own checkpoints. An accepted handoff proves neither
 delivery to the issuer nor an issuance decision.
 
+The optional private `invitation` reports a committed INAC decision for
+the participant and the exact reply currently bound by the checkpoint.
+Return only the inbound phase (`key-offer` or `decision`) and the historical
+decision `accepted`, with no next step on this observation. Do not expose
+the key, notification, generation, passport or delegation. Acceptance
+alone proves neither present authority nor receipt of the reply. A missing
+field does not authorize an effect. Only an observed current pending offer
+can support a new explicit consent step. Never infer a decision from AD.
+
 For each prepared phase, derive the outbound identity from the verified
 checkpoint in the admitted partition. Require an adopted profile and peer,
 matching bootstrap descriptor and a current owner witness. Only proven

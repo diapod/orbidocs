@@ -393,6 +393,15 @@
         "recovery/current": {
           "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/recovery~1current"
         },
+        "invitation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "phase": { "enum": ["key-offer", "decision"] },
+            "decision": { "const": "accepted" }
+          },
+          "required": ["phase", "decision"]
+        },
         "outbound": {
           "type": "object",
           "additionalProperties": false,
@@ -412,6 +421,13 @@
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/step"
+          }
+        }
+      },
+      "dependentSchemas": {
+        "invitation": {
+          "properties": {
+            "steps": { "maxItems": 0 }
           }
         }
       },
