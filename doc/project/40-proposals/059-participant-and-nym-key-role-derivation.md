@@ -1651,7 +1651,7 @@ birth basis. The ordinary publisher can carry the signed fact to the
 pinned recovery provider without the mnemonic. A confirmed successor
 still requires the independent [activation ceremony](#activating-the-confirmed-participant-agreement-locally).
 
-#### Revoking a participant agreement after loss of history {#revoking-participant-agreement}
+#### Revoking a P059 agreement after loss of history {#revoking-participant-agreement}
 
 When the offline signer is unavailable, the stopped profile owner may
 first run `provider-device hold-participant-agreement --data-dir PROFILE
@@ -1688,6 +1688,36 @@ If the publication custody record is absent, the ceremony stages it for
 historical use with authority withheld. A retry can complete that local
 step after an interrupted journal commit. The ceremony returns the
 signed `key-agreement-revocation.v1` JSON for controlled distribution.
+
+##### Private nym and routing agreements {#revoking-private-agreements}
+
+On the stopped profile the local passphrase unlocks an active, anchored
+entry. The participant mnemonic and a current provider delegation are
+unnecessary. The operator uses `provider-device review-private-agreement`
+and `provider-device revoke-private-agreement` with `--data-dir PROFILE
+--participant ID --request FILE --passphrase-stdin`. Each private request
+is bounded to 4096 bytes.
+
+The review request uses `p059-private-agreement-review.local.v1` and
+`scope`, the private local entry ID. Review returns the generation,
+agreement `key/id` and `binding/sha256` for each distinct signed binding
+in the anchor and retained journal. The digest covers the signed content
+without the proof. It makes no claim of currency. Alternatively, supply
+`binding/file`, an absolute private regular file up to 16 KiB, to select
+only that authenticated binding in both requests.
+
+The decision uses `p059-private-agreement-revoke.local.v1`, the same
+scope, the selected key and digest and an `effective-at` RFC3339 time no
+later than the sampled clock. The signer checks the scope and derives
+the original or indexed key from the entry seed. It commits the binding
+and terminal restriction through the same journal transaction as the
+private signer port. The receipt gives the byte length and SHA-256 of
+the retained signed record. A renewal of that key remains revoked.
+A different key retains its own status. This operation leaves the entry
+status unchanged and grants no live authority. A `Retired` entry permits
+R6 and export of an existing signature but refuses new management acts.
+
+##### Exporting the retained signature
 
 On a stopped, passphrase-protected profile,
 `provider-device export-agreement-revocation` reads one retained
