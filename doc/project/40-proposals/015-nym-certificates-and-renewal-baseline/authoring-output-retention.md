@@ -532,6 +532,24 @@ the outstanding invitation and leave no push reservation or token.
 The same transfer can resume under current authority after acceptance.
 Consumption alone never proves that the applicant received a reply.
 
+In a participant installation, the supervisor must route issuer replies
+to the enrolled session owner before enabling peer ingress. Once attached,
+loss of this owner disables reception. Never try the operator account.
+For a key offer or decision, derive the artifact ID from the canonical
+exchange handle and phase. Use the actual peer, schema, media type and
+byte digest to locate a consumed invitation. Resolve its participant
+from the issuing owner's exact retained child, decision generation and
+bootstrap template. Reject stale authority or a mismatched adopted peer,
+profile, exchange, request recipient, descriptor or approved offer.
+
+Require one eligible bound session, live consent permission, private lease
+and matching nym in that participant's custody. An absent key, busy writer
+or unavailable session permits retry within the original limits. Pin the
+enrollment and permission, check authority and time at checkpoint commit
+and before acknowledgement. Exact replay returns the same acceptance
+without a new revision. Neither receiving a key offer nor receiving a
+decision authorizes another delivery, recovery export or publication.
+
 For both digests use SHA-256 with unpadded base64url and the `sha256:`
 prefix. Resolve the target again and compare the entire step before the
 effect. Show the peer, action, phase, deadline and target digest. Reject
