@@ -1748,6 +1748,32 @@ the authenticated restriction. The
 retained the same signed record through ordinary publication, older-base
 repair and provider restart.
 
+##### Checking provider storage for one restriction {#revocation-storage-review}
+
+The stopped owner can compare `record/sha256` from a local issuance or
+export with a particular retained acceptance. The request names the
+pinned provider, the participant or private entry scope and one lane.
+Ordinary publication selects the last confirmed device operation by
+`operation/id`. Owner repair selects its generation and exact head.
+`provider-device review-revocation-receipt` uses the owner's mnemonic
+on protected stdin to open the corresponding provider-line capsule
+locally. There is no need for a live delegation or a network exchange.
+
+The reader verifies the signed write and provider receipt together.
+Within the resulting capsule it authenticates the selected history
+against the recovered participant or anchored Vault entry. It compares
+the digest of each signed revocation before coalescing equivalent facts.
+An invalid record in that scope prevents a positive result even if a
+matching record precedes it.
+
+`revocation-in-accepted-snapshot` witnesses historical storage of the
+exact representation. `revocation-not-in-snapshot` says only that the
+selected snapshot lacks that match. A missing or mismatched receipt
+leaves the comparison unresolved. An earlier confirmation cannot cover
+a later operation. Neither result establishes a live basis, updates the
+publication journal's confirmed or pending state, or counts towards
+correspondent delivery.
+
 #### X-Wing role recovery (P104-008)
 
 The participant uses the 64-byte BIP39 root. A nym or routing subject uses
