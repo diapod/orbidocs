@@ -3149,6 +3149,46 @@ Before consent, explain that the relay controls onward forwarding after
 local acceptance. Stopping author sends cannot undo it. Local acceptance
 alone says nothing about reach to other recipients.
 
+##### Local participant observation
+
+Use an authenticated host-only connection to the configured SQLite service.
+Require explicit access to this local route, current topic history access
+and proof of possession of the frozen intent key. Fail closed when client
+authentication is disabled. Share the publication challenge store, quotas,
+single-use consumption and expiry checks with named observations. Check
+authority again immediately before returning the result. Do not follow
+redirects, log proof headers or place the submission in a URL.
+
+* Open with the existing signed submission at
+  `POST /v2/agora/records/{id}/publication/local/challenge`.
+  Verify the destination against the local contextual clock authority.
+  Return an `agora-publication-read-challenge.v1` for this intent only.
+* Use the existing nonce and proof headers on
+  `GET /v2/agora/records/{id}/publication/local`. Sign the canonical challenge
+  under `orbiplex.agora-publication-local-proof.v1` followed by a zero byte.
+  An ordinary outcome, case material or projection proof cannot substitute.
+* Return a signed `agora-publication-observation.local.v1` statement using
+  the existing publication readback signing domain and prefix. Bind the
+  distinct schema, destination, submission digest, challenge nonce, observation
+  time and outcome. Require an explicit readback grant for the configured
+  clock key. No implicit grant follows from the receipt signing permission.
+  Loss of that dependency leaves the remote observation unavailable.
+  Previously verified local results remain readable within retention.
+
+The two successful outcomes are `committed` carrying the original
+`agora-publication-receipt.local.v1`, and `absent-as-of` carrying the
+positive coverage revision at the coherent read. Keep this global revision
+inside the host adapter. It must not reach the participant view, the work
+revision or the cursor. Use the snapshot time
+for absence. Verify the outer signature, live challenge and original
+receipt with the same pinned authority. Require acceptance inside the
+delivery window and no later than observation. An absence can authorize
+a human retry only during that execution, under the same command guard.
+It cannot seal a negative result, survive restart as a permission or
+prove that no request is in flight. Any uncertainty withholds retry.
+These local implementation schemas stay with Node. They carry neither
+a participant identifier nor an archive membership.
+
 #### Covered local admission feed
 
 Design dependency of [P013-ARCHIVE-001](013-whisper-social-signal-exchange.md#shared-public-archive).
