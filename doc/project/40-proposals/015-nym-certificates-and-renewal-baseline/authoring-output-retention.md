@@ -446,6 +446,52 @@ of absence. Reject stale forms. Keep the exact buffer, signature, intent,
 effect, memory choice, consent and deadline unchanged. This is the sole
 retry owner on this path.
 
+#### Participant local publication commands
+
+The private P024 receiver `nym-authorship` accepts a
+[local publication command](../../../schemas/nym-authorship-local-command.local.v1.schema.json)
+only from the trusted session owner. Resolve the P007 partition and the
+signed P015 operation there. Never accept a participant, URL, issuer,
+service credential, author buffer or private key as an input. Bind the
+validated command, action and purpose, contract version, response family,
+receiver incarnation and permission generation to the authenticated
+session. As for [full pages](#participant-full-work-page), each grant
+is independent and bound to the session's current interactive Vault lease. Replacing the lease or
+grant invalidates outstanding calls. Neither grant implies the other.
+
+| Host-only action | Purpose | Allowed commands |
+|---|---|---|
+| `whisper.participant.local-publish` | `submit-own-local-record` | `publish`, `retry-local-publication` |
+| `whisper.participant.local-observe` | `observe-own-local-admission` | `observe-admission` |
+
+Publishing authority includes only the observation needed to resolve
+its own command. Observation alone can never debit an attempt. Neither
+action can sign a record, unlock a Vault, change a memory decision,
+resume a stopped operation, act on a different place or access named AD
+or room publication. No public capability, module dispatch, browser form
+or operator token may stand in for admission.
+
+The trusted presenter binds the work handle, expected revision, exact
+author digest and selected destination. Compare all four with the current
+owner values before accepting the command. Validate the consent and memory
+choice for a first send. Derive command ordinals inside the owner, starting
+at one and increasing from the last durable command for each new human retry.
+The P024 reservation is single-use. The journal revision changes with
+each debit, including a refresh. Preserve the command's admitted input
+and follow only its own successful compare-and-set transitions. Recheck
+the current generation at each boundary, including the final debit, the
+last serialized send check, challenge and proof, receipt commit and
+release. Never hold the owner lock across HTTP. A change to the work
+revision calls for fresh selection. Observation of a started handoff
+remains possible from that selection after stop.
+
+Return the [local result](../../../schemas/nym-authorship-local-result.local.v1.schema.json)
+only through that session. Include the current work revision. A successful
+write or transport response alone leaves admission unknown. A covered
+absence describes one snapshot and cannot authorize a later send. Show
+`accepted/at` only from the verified original receipt. Do not expose
+coverage revisions, raw proof material or the private journal.
+
 ## Trade-offs and Boundaries
 
 Clear deadlines reveal approximate activity locally, but never author commitments.

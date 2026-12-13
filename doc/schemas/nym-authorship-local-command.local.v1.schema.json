@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-local-command.local:v1",
+  "title": "nym-authorship-local-command.local.v1",
+  "description": "Private P024 command for one retained P015 operation and one local SQLite authority. The host resolves the exact signed bytes.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md",
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "nym-authorship-local-command.local.v1"
+    },
+    "work/ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{32}$",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "work/revision": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "destination/id": {
+      "type": "string",
+      "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$",
+      "maxLength": 77
+    },
+    "author/bytes-digest": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "action": {
+      "type": "string"
+    },
+    "consent/until": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 30,
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "memory/choice": {
+      "enum": [
+        "remember",
+        "decline"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "work/ref",
+    "work/revision",
+    "destination/id",
+    "author/bytes-digest",
+    "action"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "action": {
+          "const": "publish"
+        }
+      },
+      "required": [
+        "consent/until",
+        "memory/choice"
+      ]
+    },
+    {
+      "properties": {
+        "action": {
+          "enum": [
+            "retry-local-publication",
+            "observe-admission"
+          ]
+        },
+        "consent/until": false,
+        "memory/choice": false
+      }
+    }
+  ]
+}
