@@ -1769,7 +1769,9 @@ od pierwszej strony. Nie przedłużamy go. Sprawdzamy znacznik w stałym
 czasie i wymagamy widocznej kotwicy. Zmiana uprawnienia, audytorium
 albo polityki wymaga świeżej listy. Strony nie tworzą migawki. Nowo
 dostępne wcześniejsze identyfikatory wymagają powrotu do początku.
-Przed wydaniem sprawdzamy ponownie każdy rekord oraz kotwicę. Jeśli
+Przed wydaniem sprawdzamy ponownie poprzednią kotwicę, każdy wybrany
+rekord i dodatkowy widoczny rekord uzasadniający kontynuację. Identyfikator
+tego ostatniego pozostaje u właściciela. Jeśli
 istnieje kolejna widoczna strona, a brakuje uprawnienia kontynuacji,
 odmawiamy zapytania. Nie przenosimy ani nie logujemy kursora w URL.
 
@@ -1820,7 +1822,7 @@ jest odwrotną zależnością od ukończenia P026-007/008 ani P098.
 | ID | Pozycja | Status | Zależności | Rezultat i bramka | Konsumenci (nie warunki wstępne) |
 |---|---|---|---|---|---|
 | P026-014 | Zamrożenie kontraktu widza-uczestnika i kontynuacji | done | P024-009 | Tylko [kontrakt](#participant-rumor-viewer-v1). Implementacja należy do P026-015. Związać dopuszczonego uczestnika z widzem, audytorium, projekcją właściciela i ograniczoną kontynuacją. Zachować rozdzielenie admit/expose, strumienie własny/ochronny, embargo/private-correlation i brak liczników/porządku/kursorów/ETagów pochodzących od innych przy ukryciu. Zamrozić kanoniczne kształty odczytu/kontynuacji i odmów, dokładne mapowanie tras/rejestru i brak surowego fallbacku; bez nowego kontraktu rundy. Samo powiązanie widza nie zapisuje zetknięcia ani publikacji; zachować przejścia zetknięcia określone przez właściciela. | P026-015; P098-010c |
-| P026-015 | Dostarczenie projekcji odczytu Agory bezpiecznych dla uczestnika | partial | P026-014; P024-010; P026-006 | Node `042918657` sprawdza ograniczony wybór i widoczne kotwice przy dostarczonych decyzjach o dostępie, także na podpisanych rekordach SQLite. Pozostają uwierzytelniona kontynuacja, bieżące audytorium i ekspozycja oraz testy P/Q u właściciela. Wdrożyć ograniczone listy/szczegóły/kontynuację uczestnika i projekcje ocen. Dowieść izolacji widzów P/Q, zmiany kontekstu/polityki między stronami, niedostępnej ekspozycji, perturbacji ukrytych danych w porządku/licznikach/linkach i regresji widza operatorskiego. Zachować dowody właściciela/API niezależnie od renderowania P098. Rzeczywisty konsument Whisper i integracja kuracji/uwagi są ćwiczone przez P013-PA-003 i P098; przekazać wyniki do P013-AE-001/P026-008 bez uzależniania tego zadania właściciela od konsumentów. | P013-PA-003; P098-006 |
+| P026-015 | Dostarczenie projekcji odczytu Agory bezpiecznych dla uczestnika | partial | P026-014; P024-010; P026-006 | Node `042918657` sprawdza ograniczony wybór i widoczne kotwice przy dostarczonych decyzjach o dostępie, także na podpisanych rekordach SQLite. Node `548fa10c3` sprawdza uwierzytelnione kontynuacje w sesjach dwóch zarejestrowanych uczestników z dostarczoną polityką i inwentarzem. Pozostają bieżące audytorium i ekspozycja oraz pełna integracja P/Q u właściciela. Wdrożyć ograniczone listy/szczegóły/kontynuację uczestnika i projekcje ocen. Dowieść izolacji widzów P/Q, zmiany kontekstu/polityki między stronami, niedostępnej ekspozycji, perturbacji ukrytych danych w porządku/licznikach/linkach i regresji widza operatorskiego. Zachować dowody właściciela/API niezależnie od renderowania P098. Rzeczywisty konsument Whisper i integracja kuracji/uwagi są ćwiczone przez P013-PA-003 i P098; przekazać wyniki do P013-AE-001/P026-008 bez uzależniania tego zadania właściciela od konsumentów. | P013-PA-003; P098-006 |
 
 ### Tracker profilu opinii o URL-u {#url-opinion-aspects-tracker}
 

@@ -1692,8 +1692,9 @@ the earliest of the session, lease, grants and a ten-minute bound from
 the first page. Carry it unchanged, reject future extensions, compare
 the tag in constant time and require a matching visible anchor. A changed
 grant, audience or policy requires a fresh list. Pages are live, not a
-snapshot. Newly eligible earlier IDs require a new list. Recheck every
-selected record, including the last visible anchor, before release. If continuation
+snapshot. Newly eligible earlier IDs require a new list. Before release, recheck the previous
+anchor, each selected record and the extra visible record that justifies
+a continuation. The extra identifier stays with the owner. If continuation
 permission is absent and another eligible page exists, refuse the query.
 Do not emit or log cursor material through a URL.
 
@@ -1744,7 +1745,7 @@ reverse dependency on P026-007/008 completion or on P098.
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
 | P026-014 | Freeze the participant viewer and continuation contract | done | P024-009 | [Contract](#participant-rumor-viewer-v1) only. P026-015 owns runtime. Bind the admitted participant to viewer, audience, owner projection and bounded continuation. Preserve admit/expose separation, own/protective lanes, embargo/private-correlation and absence of peer-derived counts/order/cursors/ETags while withheld. Freeze canonical read/continuation and refusal shapes, exact route/registry mapping and no raw fallback; no new round contract. Viewer binding alone records no encounter or publication; preserve owner-defined encounter transitions. | P026-015; P098-010c |
-| P026-015 | Deliver participant-safe Agora read projections | partial | P026-014; P024-010; P026-006 | Node `042918657` checks bounded selection and visible anchors with supplied access decisions, including signed SQLite fixtures. Authenticated continuation, live audience and exposure, and the P/Q owner tests remain open. Implement bounded participant list/detail/continuation and assessment projections. Prove P/Q viewer isolation, context/policy change between pages, unavailable exposure, hidden-data perturbations across order/count/links and operator-viewer regressions. Retain owner/API evidence independently of P098 rendering. The real Whisper consumer and curation/attention integration are exercised by P013-PA-003 and P098; feed their results into P013-AE-001/P026-008 without making this owner task wait for those consumers. | P013-PA-003; P098-006 |
+| P026-015 | Deliver participant-safe Agora read projections | partial | P026-014; P024-010; P026-006 | Node `042918657` checks bounded selection and visible anchors with supplied access decisions, including signed SQLite fixtures. Node `548fa10c3` checks authenticated continuations in two enrolled sessions with supplied policy and inventory. Live audience, exposure and complete P/Q owner integration remain open. Implement bounded participant list/detail/continuation and assessment projections. Prove P/Q viewer isolation, context/policy change between pages, unavailable exposure, hidden-data perturbations across order/count/links and operator-viewer regressions. Retain owner/API evidence independently of P098 rendering. The real Whisper consumer and curation/attention integration are exercised by P013-PA-003 and P098; feed their results into P013-AE-001/P026-008 without making this owner task wait for those consumers. | P013-PA-003; P098-006 |
 
 ### URL opinion profile tracker {#url-opinion-aspects-tracker}
 
