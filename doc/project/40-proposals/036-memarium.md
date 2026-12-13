@@ -986,9 +986,159 @@ consumes that seam and its own custody contract; it need not wait for the explor
 
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
-| P036-012 | Freeze participant resource bindings and read views | todo | P024-009 | Freeze canonical binding/view/read API contracts over existing entry/fact references: trusted producer/domain owner, participant or explicit shared collection, stable view reference/revision and append-only correction/revocation. Define legacy attribution, owner-journal/private-intake exclusions, current classification/retention predicate, bounded materialization, links/counts and continuation invalidation. New membership must obey the pinned selection rule; widening/reassignment needs fresh admission. Personal-record content forms remain P036-007's contract. Membership assertions and withdrawals are append-only facts with producer, recorded time and referenced binding; absent binding excludes a record. No legacy attribution is required to start. Continuation uses an opaque/authenticated participant/view-revision/filter-digest token with a stable `(recorded_at, record_ref)` keyset position, bounded validity and typed refresh; record references include the kind where needed for uniqueness. Freeze insertion/high-water and tie semantics without claiming snapshot isolation from an offset. | P024-011; P036-013; P013-PA-001; P098-010b; P036-014; P024-013 |
+| P036-012 | [Freeze participant resource bindings and read views](#participant-resource-selection-v1) | done | P024-009 | Freeze canonical binding/view/read API contracts over existing entry/fact references: trusted producer/domain owner, participant or explicit shared collection, stable view reference/revision and append-only correction/revocation. Define legacy attribution, owner-journal/private-intake exclusions, current classification/retention predicate, bounded materialization, links/counts and continuation invalidation. New membership must obey the pinned selection rule; widening/reassignment needs fresh admission. Personal-record content forms remain P036-007's contract. Membership assertions and withdrawals are append-only facts with producer, recorded time and referenced binding; absent binding excludes a record. No legacy attribution is required to start. Continuation uses an opaque/authenticated participant/view-revision/filter-digest token with a stable `(recorded_at, record_ref)` keyset position, bounded validity and typed refresh; record references include the kind where needed for uniqueness. Freeze insertion/high-water and tie semantics without claiming snapshot isolation from an offset. | P024-011; P036-013; P013-PA-001; P098-010b; P036-014; P024-013 |
 | P036-013 | Deliver participant memory views at the owner boundary | todo | P036-012; P036-014; P024-013; P036-004; P036-005; P036-006; P036-007 | Consume owner binding facts and provisioned view grants; implement filtered list/detail/attachment/count reads and bounded content/continuation through Memarium host/runtime/sidecar. Intersect current membership, classification, quarantine, forget and retention before selection or metadata disclosure. Prove P/Q isolation, explicit legacy migration/exclusion, policy changes between pages, no resurrection after rebuild and no raw/unscoped fallback. Generic entry/fact reads may be an earlier partial output; completion includes personal records and retention. A participant/view/time sidecar index accelerates selection; the host remains the decision boundary and checks current policy. Rebuild replays binding/withdrawal facts and cannot create membership. | P047-001; P098-009 |
 | P036-014 | Deliver trusted producer bindings and withdrawals | todo | P036-012; P024-010 | Implement the host-owned append-only binding/withdrawal seam independently of participant explorer reads. Authenticate the producer and, for participant-bound writes, the admitted participant under existing owner write authority, validate record/collection scope and replay idempotency, preserve provenance, and refuse cross-owner attachment or legacy inference. Rebuild derives membership only from accepted facts; writes cannot grant reads. Qualify P/Q and a private-intake producer with owner fixtures, including withdrawal and restart. Domain owners retain their own custody/retention duties. Qualify the [shared archive producer](#shared-public-archive-producer) separately. No dependency on the read-view grant, personal-record explorer or P098. | P013-ARCHIVE-001; P013-PA-002; P024-013; P036-013 |
+
+#### Participant resource selection v1
+
+P036-012 closes the contract for a local owner port. Node checks all four
+document families in `schema-gate/tests/participant_memory.rs`. Runtime
+selection and producer admission remain open under P036-013 and P036-014.
+[P024-009](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+identifies the live represented participant. P024-011 owns the matching
+view grant, P024-013 its provisioning and P036-014 the producer port.
+A caller can present selectors. Only the owner resolves resources, assigns
+membership and applies read policy. These contracts confer no authority.
+
+##### Membership facts
+
+The [membership fact](../../schemas/memarium-membership.local.v1.schema.json)
+is a sealed owner fact. Bind one existing entry or fact to exactly one
+participant or explicitly shared collection. The owner maps the pair
+`(record/type, record/ref)` to one immutable local identity, space, class
+and lifecycle. Use a random opaque reference for each lifecycle. Bind
+participants through the local enrollment, independently of operator
+selection. Keep the durable mapping private. Issue each new reference
+once as a uniformly random 32-byte value in canonical unpadded base64url.
+Check uniqueness before admission. Reuse it only for the same object
+and purpose. Preserve original IDs behind this mapping, including the entry
+or fact kind. A change of operator cannot transfer any private mapping.
+
+Resolve the producer and its exact domain authority from the authenticated
+host port. For a module verify the current package, execution grant,
+instance and exact operation. For a participant write require the current
+participant and write grant as well. A trusted host-only shared producer
+requires an explicit collection grant. Verify the record, space, class
+and collection under the same owner serialization as the final append.
+The two audiences cannot substitute for one another. A private Whisper
+intake binding is for owner synchronization only. Reject any attempt to
+give that record shared or explorer membership. Exclude owner journals,
+suppression tags and removable authorship decisions from this port.
+
+The producer retains its operation reference for exact retry. Within
+its admitted domain, bind that reference to the canonical JCS assertion
+or withdrawal input, including resource and audience. Recheck authority
+before returning a saved result. A changed input under the same key
+conflicts. Only the owner assigns fact references, UTC recording times
+and append order. The latter is authoritative for ties and reconstruction.
+An assertion's fact reference is the binding reference. A withdrawal
+names one earlier live assertion with the same producer, resource and
+audience. Refuse an orphan or a mismatched producer. An exact replay
+after withdrawal returns the historical result without reviving it.
+
+Only one live binding per record lifecycle is permitted. A correction
+withdraws the previous binding and asserts a fresh one under fresh
+admission, serialized so readers never combine both. A replacement
+cannot widen an existing view. Rebuild in append order from verified
+facts. Gaps, incomplete withdrawals and loss of the owner checkpoint
+withhold the affected selection. Exclude unbound records, including
+legacy rows. Explicit migration requires a fresh, owner-approved
+attribution with verified provenance. Never infer it from content, a
+login, a tag or the current operator.
+
+##### View and reads
+
+A [view definition](../../schemas/memarium-participant-view.local.v1.schema.json)
+pins one participant and an exact set of selection clauses. Each clause
+matches all its fields, including the producer. A Personal view
+selects only the participant's own bindings. A separate shared view
+selects Community or Public bindings for explicitly admitted collections.
+Never mix the two modes. Each shared clause names a single collection. Require the exact
+collection and community authority independently. Exclude Crisis from
+this version. Preserve space and community restrictions. No wildcard, implicit sharing
+or raw space fallback exists. Match clauses by set union and
+deduplicate selected records. Require 1–32 clauses, sorted in ascending
+JCS byte order without duplicates. Refuse unsupported producer classes.
+A generic view cannot select a private intake producer, even through
+an otherwise valid Personal clause. An unchanged rule admits
+new matching records. Replace any changed rule under a new increasing
+revision, requiring fresh admission. A new subject needs a new reference.
+Revoked definitions and superseded revisions cannot be selected again.
+
+The [read request](../../schemas/memarium-view-read.local.v1.schema.json)
+and [result](../../schemas/memarium-view-result.local.v1.schema.json)
+are private host documents. Bind the exact operation, view reference,
+revision, normalized request and caller generation through P024. Resolve
+the active definition and matching subject-bound grant for each call.
+Listing grants no detail, count or attachment access. Apply the same
+intersection before selection and again before disclosure, including to
+each endpoint of a link.
+
+```text
+current session and subject + current exact view grant + live assertion
++ pinned selection clause + space and community authority
++ classification, quarantine, disclosure, custody, retention and forget checks
+```
+
+A missing decision cannot count as permission. Derived rows only
+accelerate this test. Never materialize content or metadata before
+selection. Expose kind, reference and time only for eligible summaries.
+Return detail and attachment bytes only after their own checks. Project
+only authorized links. Withhold an over-budget projection as a whole.
+Accept only supported, authorized text for detail, at most 64 KiB of
+UTF-8. Never substitute ciphertext. Limit each detail to 64 links and
+64 attachment references. Limit each requested binary chunk to 64 KiB.
+Check canonical base64url, offset, actual byte length and chunk finality against the authorized immutable object.
+Offsets start at zero. Each nonfinal chunk fills the request. The final
+chunk is nonempty except for an empty object at offset zero.
+Total canonical result size is at most 128 KiB. No secret-bearing raw
+object, audit data or producer mapping belongs in a result. An exact
+count requires its own grant and complete selection. Never return a
+partial count or the number of excluded rows.
+
+Order pages by descending UTC `recorded/at` (nanoseconds), then descending
+`(record/type, record/ref)` in ASCII byte order. The timestamp is the
+original record time. Use an exclusive position, even after its record
+disappears. Filter before taking 1–64 visible rows and look ahead by one
+eligible row. Return `next/after` only with that witness. Freeze the
+selection's admitted membership high-water on the first page. Exclude
+later assertions, including backdated inserts and corrected memberships.
+Recheck withdrawals on every page. These pages do not form a snapshot.
+
+Seal the continuation locally for at most ten minutes, bounded also by
+the original session and grant. Bind subject, receiver, session and
+permission generations, view and revision, policy generation, source
+continuity, visible selection boundary, filter digest, limit, position
+and absolute expiry. Use the JCS array
+`["orbiplex.memarium-view-filter.v1", filter]` with SHA-256 and an empty
+object for an omitted filter. Omit the token on the last page. Never
+expose a global counter. Unrelated writes cannot invalidate the cursor.
+Use an owner-local bounded index. Count only eligible rows against
+the limit of 4,096 per count request. Refuse larger exact counts with
+`limit-exceeded`. A hidden row must never turn a valid count into a
+refusal. Resolve list pages from a scoped index, independent of counts.
+If the index cannot establish complete coverage under the current
+policy, return `owner-unavailable` without any partial result.
+Return `refresh-required` for invalid, expired or stale continuation
+under a still authorized request. Indistinguishably refuse foreign,
+excluded and absent point targets. Lost authority takes precedence over
+refresh. Never disclose a target, cursor or count in an error.
+
+| Refusal | Recovery |
+|---|---|
+| `invalid-request` | Correct the shape or operation before retrying. |
+| `not-authorized` | Establish current session and exact authority. |
+| `key-locked` | Unlock explicitly where required by the view, before any target lookup. |
+| `refresh-required` | Discard continuation and restart from the current admitted definition. |
+| `not-available` | No accessible projection. Retry only after an authorized change. |
+| `owner-unavailable` | Restore the owner, current policy or complete index. |
+| `limit-exceeded` | Narrow the query or request a supported representation. |
+
+Exercise both audiences, immutable correction history, legacy exclusion,
+same-time entry and fact ties, concurrent insertions and withdrawals,
+cursor substitution and a locked participant. P036-013 and P036-014
+retain the live P/Q, restart, producer and sidecar gates.
 
 #### Shared public archive producer
 

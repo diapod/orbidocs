@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:memarium-participant-view.local:v1",
+  "title": "memarium-participant-view.local.v1",
+  "description": "Owner-resolved selection for one subject. The revision is immutable and grants no read rights.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "memarium-participant-view.local.v1"
+    },
+    "view/ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "view/revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "participant/ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "select": {
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "producer/id": {
+                "$ref": "#/$defs/name"
+              },
+              "domain/id": {
+                "$ref": "#/$defs/name"
+              },
+              "space": {
+                "const": "personal"
+              },
+              "record/kind": {
+                "$ref": "#/$defs/name"
+              },
+              "record/type": {
+                "$ref": "#/$defs/type"
+              },
+              "audience": {
+                "const": "participant"
+              }
+            },
+            "required": [
+              "producer/id",
+              "domain/id",
+              "space",
+              "record/kind",
+              "record/type",
+              "audience"
+            ]
+          },
+          "uniqueItems": true
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "producer/id": {
+                "$ref": "#/$defs/name"
+              },
+              "domain/id": {
+                "$ref": "#/$defs/name"
+              },
+              "space": {
+                "enum": [
+                  "community",
+                  "public"
+                ]
+              },
+              "record/kind": {
+                "$ref": "#/$defs/name"
+              },
+              "record/type": {
+                "$ref": "#/$defs/type"
+              },
+              "audience": {
+                "const": "shared"
+              },
+              "collection/ref": {
+                "$ref": "#/$defs/reference"
+              }
+            },
+            "required": [
+              "producer/id",
+              "domain/id",
+              "space",
+              "record/kind",
+              "record/type",
+              "audience",
+              "collection/ref"
+            ]
+          },
+          "uniqueItems": true
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "view/ref",
+    "view/revision",
+    "participant/ref",
+    "select"
+  ],
+  "$defs": {
+    "reference": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:[-./][a-z0-9]+)*$"
+    },
+    "type": {
+      "enum": [
+        "entry",
+        "fact"
+      ]
+    }
+  }
+}
