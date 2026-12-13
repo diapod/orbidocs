@@ -1586,6 +1586,43 @@ run.
 | P013-DFR-005 | Decide the wire conjunction rule | todo | P013-DFR-001; P078-011–012 | A fixture-corpus comparison of OR-only and pre-composed conjunction terms reports local match recall and precision, bytes per epoch and an estimated anonymity-set size per query. The decision is recorded in this section; OR-only remains the default until then. |
 | P013-DFR-006 | Association-room handoff with work sharing | todo | P070; S018; P036-007 | After opt-in, the Room handoff offers pasted text, a linked message thread and external links. Sharing a Memarium attachment requires explicit per-share declassification and shows the Room audience; external links carry an outside-guarantees warning. Joining a room shares nothing automatically. |
 
+#### Participant review of a contribution
+
+P013-PA-001/003 records two explicit decisions by the admitted participant.
+An editor or a model can suggest a candidate. Only the current participant
+can approve either review. Keep both bases in the participant's private
+partition. The API returns owner-built data. Echoing a digest cannot
+authenticate an actor or supply the basis.
+
+1. Before certification, [candidate review](../../schemas/whisper-candidate-review.local.v1.schema.json)
+   binds the opaque participant and draft references, draft revision, candidate,
+   provenance, audience, conditions, disclosure and exclusive review deadline.
+   Show the actual values. No nym is required. Repeating this step clears
+   the final decision, even for an identical candidate.
+2. After certification, [document review](../../schemas/whisper-contribution-review.local.v1.schema.json)
+   binds the same participant and verified first digest to the certification
+   reference, certificate digest, profile, context, epoch and exact P015 preview
+   digest for this operation. Show the selected nym, exact text, public fields,
+   audience and conditions. Derive the exclusive deadline as the earliest
+   of the first review, certificate and preview deadlines. Shorten the first
+   deadline for any earlier applicable draft or policy limit.
+
+For each basis remove only its own `review/digest`. Compute
+`sha256:` followed by unpadded base64url of SHA-256 over JCS of
+`["orbiplex." + schema, basis]` with the concatenated domain string first.
+Bind the complete schema including its version. The four input digests
+identify the owner's exact canonical candidate, provenance, audience and
+conditions. Use the existing P015 digest of the preview unchanged.
+Preserve the exact UTC timestamp strings when verifying. Rebuild the first
+basis from the current authorized draft and verify correspondence to the
+P015 document before final review and again before a new signature.
+
+Refuse a change to the first basis until both reviews are repeated.
+A change confined to the second basis requires fresh document approval.
+Check current authority and both deadlines at the effect boundary.
+No approval can issue another signature after success. P015 owns recovery
+of a saved result. Signing grants no route, publication or memory consent.
+
 ### Participant access tracker — 2026-11-06
 
 These proposed tasks implement the domain prerequisites of

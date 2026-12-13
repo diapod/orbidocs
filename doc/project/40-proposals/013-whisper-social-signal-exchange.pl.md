@@ -1516,6 +1516,42 @@ zamyka się dopiero po złożonym przebiegu Story 014.
 | P013-DFR-005 | Decyzja o koniunkcji w transmisji | todo | P013-DFR-001; P078-011–012 | Porównanie wyłącznie OR ze złożonymi terminami koniunkcyjnymi na korpusie fixture’ów raportuje pełność i precyzję lokalnych dopasowań, bajty na epokę oraz szacowaną liczebność zbioru anonimowości na zapytanie. Decyzję zapisuje się w tej sekcji; do tego czasu domyślne pozostaje wyłącznie OR. |
 | P013-DFR-006 | Przekazanie do pokoju zrzeszenia z udostępnianiem prac | todo | P070; S018; P036-007 | Po opt-in przekazanie do Room oferuje wklejony tekst, powiązany wątek wiadomości i linki zewnętrzne. Udostępnienie załącznika Memarium wymaga jawnego obniżenia klasyfikacji dla każdego udostępnienia i pokazuje audytorium Room; linki zewnętrzne niosą ostrzeżenie o wyjściu poza gwarancje. Dołączenie do pokoju niczego nie udostępnia automatycznie. |
 
+#### Przegląd wkładu przez uczestnika {#participant-review-of-a-contribution}
+
+P013-PA-001/003 zapisuje dwie jawne decyzje dopuszczonego uczestnika.
+Redaktor lub model może zaproponować kandydata. Oba przeglądy zatwierdza
+wyłącznie bieżący uczestnik. Obie podstawy pozostają w jego prywatnej
+partycji. API zwraca dane złożone przez właściciela. Odesłanie skrótu
+nie uwierzytelnia aktora ani nie dostarcza podstawy.
+
+1. Przed certyfikacją [przegląd kandydata](../../schemas/whisper-candidate-review.local.v1.schema.json)
+   wiąże nieprzezroczyste referencje uczestnika i szkicu, rewizję szkicu,
+   kandydata, pochodzenie, odbiorców, warunki, zakres ujawnienia i wyłączny
+   termin przeglądu. Pokaż rzeczywiste wartości. Nym jest zbędny. Powtórzenie
+   tego kroku usuwa drugą decyzję nawet dla identycznego kandydata.
+2. Po certyfikacji [przegląd dokumentu](../../schemas/whisper-contribution-review.local.v1.schema.json)
+   wiąże tego samego uczestnika i zweryfikowany pierwszy skrót z referencją
+   certyfikacji, skrótem certyfikatu, profilem, kontekstem, epoką i skrótem
+   dokładnego podglądu P015 tej operacji. Pokaż wybrany nym, dokładną treść,
+   publiczne pola, odbiorców i warunki. Wyłączny termin wyznacza najwcześniejszy
+   z terminów pierwszego przeglądu, certyfikatu i podglądu. Pierwszy termin
+   uwzględnia wcześniejsze ograniczenia szkicu i polityki.
+
+Z każdej podstawy usuń tylko jej własne `review/digest`. Po prefiksie
+`sha256:` zapisz bez dopełnienia base64url wyniku SHA-256 z JCS tablicy
+`["orbiplex." + schema, basis]`. Pierwszy element to połączony napis domeny
+z pełną nazwą schematu i wersją. Cztery wejściowe skróty wskazują dokładne
+kanoniczne wartości kandydata, pochodzenia, odbiorców i warunków u właściciela.
+Zachowaj istniejący skrót podglądu P015 i dokładne napisy czasu UTC.
+Przed ostatecznym przeglądem i ponownie przed nowym podpisem odtwórz pierwszą
+podstawę z bieżącego, autoryzowanego szkicu i sprawdź zgodność z dokumentem P015.
+
+Zmiana pierwszej podstawy wymaga powtórzenia obu przeglądów. Zmiana
+ograniczona do drugiej wymaga ponownego zatwierdzenia dokumentu. Na granicy
+skutku sprawdź aktualność uprawnienia i oba terminy. Po sukcesie nie wolno
+podpisać ponownie. Za odzyskanie wyniku odpowiada P015. Podpis nie uprawnia
+do wyboru trasy, publikacji ani zapamiętania autorstwa.
+
 ### Tracker dostępu uczestnika – 2026-11-06 {#participant-access-tracker-2026-11-06}
 
 Te proponowane zadania implementują domenowe warunki wstępne

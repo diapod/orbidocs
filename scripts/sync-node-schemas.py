@@ -270,6 +270,8 @@ SCHEMA_WHITELIST = (
     "nym-authorship-preview.local.v4.schema.json",
     "nym-authorship-work-list.local.v1.schema.json",
     "nym-authorship-work-page.local.v1.schema.json",
+    "whisper-candidate-review.local.v1.schema.json",
+    "whisper-contribution-review.local.v1.schema.json",
     "nym-authorship-work-stop.local.v1.schema.json",
     "nym-authorship-work-stopped.local.v1.schema.json",
     "nym-authorship-work-read.local.v1.schema.json",
