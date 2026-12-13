@@ -187,7 +187,7 @@ Obie wersje językowe odświeża `make capability-registry-docs`.
 Katalog obejmuje każdy wpis z powierzchnią `host-local`, niezależnie od statusu
 i `docs.human-registry` (ta flaga wybiera tylko ręczną tabelę powyżej).
 
-Wpisy: **299** host-local / **331** ogółem; grupy właścicieli: **60**.
+Wpisy: **303** host-local / **335** ogółem; grupy właścicieli: **61**.
 
 Grupowanie zachowuje dokładne wartości `owner` z rejestru; wpisy są sortowane po `capability/id`.
 `dispatchable` i `host-route` to niezależne flagi kwalifikacji; ostatnia kolumna
@@ -708,6 +708,15 @@ zgody i polityka domenowa pozostają odrębnymi kontrolami. Nazwy wire nie są U
 | <code>whisper.participant.intake-receive</code> | <code>host/whisper.participant.intake-receive</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.participant.intake-redact</code> | <code>host/whisper.participant.intake-redact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.participant.intake-result</code> | <code>host/whisper.participant.intake-result</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon participant viewer with Agora assessment owner</code>
+
+| capability_id | Nazwa wire | Status | Powierzchnie | `dispatchable` | `host-route` | Pozostałe włączone flagi |
+|---|---|---|---|---|---|---|
+| <code>agora.participant.assessment</code> | <code>host/agora.participant.assessment</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>agora.participant.continue</code> | <code>host/agora.participant.continue</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>agora.participant.detail</code> | <code>host/agora.participant.detail</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>agora.participant.list</code> | <code>host/agora.participant.list</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon signer host (P037 typed witness lifecycle)</code>
 

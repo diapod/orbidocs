@@ -164,7 +164,7 @@ P098-010 has three independently reviewable subgates, initially `todo`:
 |---|---|---|---|---|
 | P098-010a | done | P024-009; P080-048 | [Contract reconciliation](../098-alpha-ui.md#8-participant-access-contract-memarium-and-whisper) only. Reconcile the trusted participant source/subject contract and receiver-bound host/module carrier. P095-012 implements the session producer later; its runtime is not needed to freeze the contract. | P098-004b; P098-006; P098-009; P098-012; P098-015 |
 | P098-010b | todo | P036-012; P024-011 | Reconcile resource membership, participant read-view profile/API, legacy attribution, classification/materialization, issuer/provisioning policy and continuation limits. | P098-009; independent of Whisper runtime |
-| P098-010c | todo | P013-PA-001; P015-009; P026-014 | Reconcile the contracts for Browse, Contribute and My rumors: participant viewer, intake custody, owner references and exact v2 review/authorship/publication binding. DFR-003 already owns My rumors semantics. | P098-006; independent of the explorer UI and optional ADC/LLR controls |
+| P098-010c | done | P013-PA-001; P015-009; P026-014 | [Reconciled contracts](../098-alpha-ui.md#whisper-separate-admissions-for-separate-effects) for Browse, Contribute and My rumors cover the participant viewer, intake custody, owner references and exact v2 review/authorship/publication binding. DFR-003 already owns My rumors semantics. | P098-006; independent of the explorer UI and optional ADC/LLR controls |
 
 ### Optional Owner Integrations
 

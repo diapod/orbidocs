@@ -1708,6 +1708,105 @@ Oba zadania są odroczone wraz z klientem perspektyw. MVP i alfa mogą powsta�
 | P026-013a | Rejestracja parserów rodzajów i ograniczone przejście po przodkach | deferred | P026-001/002, konfiguracja P091 | Wektory offline potwierdzają [kontrakt](#resource-kind-hierarchies) dla rodzaju płaskiego i nieznanego, braku profilu, korzenia, kilku poziomów, cyklu i wyczerpania budżetu. Dwa węzły z różnymi profilami weryfikują tę samą podpisaną opinię i znajdują ją po tej samej parze. Sprawdzić granice HTTP/HTTPS, portów i subdomen. |
 | P026-013b | Podpowiedzi o opiniach na temat przodków dostępnych widzowi | deferred | P026-013a, odczyty z admisją dla widza wybranej powierzchni (P026-015 dla odczytów uczestnika) | Przejść [ścieżkę odczytu](#ancestor-opinion-implementation) z opiniami o pliku, jego katalogu i hoście. Jeden widz widzi obie podpowiedzi o przodkach, drugi tylko jedną. Dodanie ukrytej opinii nie zmienia widocznych podpowiedzi, liczników, linków ani kolejności. Powtórzyć po cofnięciu dostępu. Po wyłączeniu podpowiedzi lub przy braku profilu bezpośredni odczyt opinii o pliku nadal działa. W API i przeglądarce potwierdzić dokładny cel każdego linku oraz brak dziedziczenia i uśredniania ocen. |
 
+### Widok pogłosek uczestnika v1 {#participant-rumor-viewer-v1}
+
+P026-014 wiąże [sesję P024](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+z lokalnym właścicielem Agory przez prywatne wywołanie hosta przy
+odblokowanym kluczu. Odbiorca to `host` / `agora-viewer`. Każde
+wywołanie wymaga świeżej prezentacji dla dokładnego kontraktu
+[żądania](../../schemas/agora-participant-browse.local.v1.schema.json)
+i [odpowiedzi](../../schemas/agora-participant-view.local.v1.schema.json),
+związanej z instancją hosta, generacją trasy i celem. Wpisy rejestru
+są lokalne dla hosta, z nazwą `host/<P072>`. Nie przyznają paszportu,
+publicznej obsługi żądania, podpisu, odkrywania ani dostępu modułom.
+
+| `action` | P072 | `purpose` |
+|---|---|---|
+| `list` | `agora.participant.list` | `list-visible-rumors` |
+| `continue` | `agora.participant.continue` | `continue-visible-rumors` |
+| `detail` | `agora.participant.detail` | `read-visible-rumor` |
+| `assessment` | `agora.participant.assessment` | `read-rumor-assessment` |
+
+Właściciel sesji wyprowadza widza z bieżącego uczestnika. Tożsamość
+modułu, sesja operatora ani zadeklarowany widz go nie zastępują.
+Przy wyborze oraz tuż przed wydaniem sprawdzamy audytorium, admisję
+tematu, ujawnienie i zasady ekspozycji. Na obu granicach i po kosztownym
+przygotowaniu ponownie sprawdzamy pierwotną sesję, generację, uprawnienia,
+aktora i dzierżawę. Odczyt nie wymaga nyma, certyfikatu ani wyszukania
+autora. Nie rozpoczyna wydawania, nie zapisuje spotkania, oceny ani
+pominięcia i nie otwiera strumienia ocen. Spotkanie i odblokowanie
+zachowują własne jawne polecenia.
+
+#### Widoczny zbiór i kontynuacja
+
+Korzystamy z lokalnej projekcji dopuszczonych pogłosek. Wybieramy
+publiczne pogłoski i indywidualnie ujawnialne wypowiedzi oraz odwołania
+Whisper zgodnie z kontraktami właścicieli. Wykluczamy prywatną korelację,
+embargo, materiał przeznaczony tylko do agregacji, niedostępne przedmioty
+oraz wiersze niewidoczne dla audytorium. Filtrujemy **przed** sortowaniem
+i limitem. Różne widoczne identyfikatory rekordów porządkujemy rosnąco
+według bajtów ASCII postaci kanonicznej. Nie używamy pozycji w globalnym inwentarzu, aktywności innych
+widzów, ocen ani czasów odsłonięcia. Żądany limit wynosi 1–64. Strona
+może być pusta. Zwracamy `next/after` tylko dla ostatniego zwróconego
+elementu, gdy istnieje dalszy *widoczny* element. Ucięte surowe zapytanie
+nie dowodzi kompletności.
+
+Kontynuacja wymaga tego samego limitu oraz aktualnych uprawnień listy
+i kontynuacji. Kursor wyznacza pozycję wyłączną i nie nadaje uprawnień.
+Przy stałych widocznych wejściach, widzu, zegarze i oknie uprawnień jest
+deterministyczny. Host trzyma efemeryczny klucz na sesję. `binding`
+to HMAC-SHA-256 z tym kluczem po JCS
+`["orbiplex.agora-participant-page.v1", scopeDigest, limit, afterId, untilMs]`,
+z prefiksem `sha256:` i base64url bez dopełnienia. Prywatny
+`scopeDigest` liczymy po JCS
+`["orbiplex.agora-participant-scope.v1", subject, sessionGeneration, listAdmissionDigest, continueAdmissionDigest, audienceDigest, policyDigest]`.
+Używamy obu skrótów admisji P024 i niezależnych od poszczególnych
+rekordów skrótów audytorium oraz polityki widoczności właściciela.
+Skróty liczymy SHA-256 z tym samym kodowaniem. Obie generacje uprawnień
+muszą być aktualne. Wyłączny termin w milisekundach Uniksa ustalamy raz
+jako minimum z końca sesji, dzierżawy, uprawnień oraz dziesięciu minut
+od pierwszej strony. Nie przedłużamy go. Sprawdzamy znacznik w stałym
+czasie i wymagamy widocznej kotwicy. Zmiana uprawnienia, audytorium
+albo polityki wymaga świeżej listy. Strony nie tworzą migawki. Nowo
+dostępne wcześniejsze identyfikatory wymagają powrotu do początku.
+Przed wydaniem sprawdzamy ponownie każdy rekord oraz kotwicę. Jeśli
+istnieje kolejna widoczna strona, a brakuje uprawnienia kontynuacji,
+odmawiamy zapytania. Nie przenosimy ani nie logujemy kursora w URL.
+
+Publiczne pogłoski i pierwotne sygnały mają operację `publish`. Tylko
+publiczne pogłoski mogą mieć klasę `observation`. Zachowujemy dokładną
+operację `correct` albo `retract`. Treść nie zmienia klasy epistemicznej.
+`detail` zwraca niezaufany tekst i klasę epistemiczną wypowiedzi albo
+fakt odwołania poparcia. Kotwice sprostowań i odwołań rozstrzygamy
+wyłącznie w widocznym lokalnym inwentarzu po kontroli źródła, operacji
+i zakresu P013. Brak, ukrycie i niezgodność kotwicy dają
+`unavailable` bez identyfikatora. Odwołanie cofa poparcie w zakresie.
+Historia nadal podlega własnym warunkom odczytu.
+
+`assessment` wymaga tego samego widocznego rekordu oraz istniejącego
+[widoku ocen](../../schemas/resource-assessment-view.v1.schema.json)
+dla `rumor:<record/id>`. Sprawdzamy widza, przedmiot, profil, wiązania
+zagnieżdżonych opinii oraz ekspozycję u właściciela. Zachowujemy własny
+i ochronny strumień, w tym puste `exempt` w pilotażu. Przy wstrzymaniu
+lub braku zapisanego ujawnienia obowiązuje `peers: null`. Po odsłonięciu
+każda opinia nadal wymaga zwykłej admisji. Ukryte oceny nie wpływają na
+liczniki, kolejność, świeżość, ETag, kontynuację, linki, cache ani SSE.
+Odpowiedzi są prywatne z `no-store`. Błąd albo brak zależności nigdy
+nie otwiera surowego odczytu.
+
+Granice JCS wynoszą 4 KiB na wejściu i 256 KiB na wyjściu.
+`capacity` oznacza zbyt duży **widoczny** wynik bez zwracania fragmentu.
+`not-available` obejmuje brak rekordu, jego ukrycie i brak uprawnień,
+`refresh-required` odrzuconą kontynuację lub zmianę dopuszczonego
+widoku, a `exposure-unavailable` niedostępność usługi polityki całej
+klasy zapytań przed sprawdzeniem przedmiotu. Utrata autoryzacji przed
+wydaniem wstrzymuje całą odpowiedź zgodnie z P024. P026-015 ma zmieniać
+ukryte dane przy stałym zegarze, również między stronami, i porównać
+bajty oraz zdarzenia oddzielnie dla P i Q. Sprawdzić błędne selektory,
+zmianę polityki i sesji, brak ekspozycji, utratę kotwicy, zachowanie
+jawnego spotkania i regresje operatora.
+
+
 ### Tracker widza będącego uczestnikiem – 2026-11-06 {#participant-viewer-tracker-2026-11-06}
 
 [P098 §8](098-alpha-ui.md#8-participant-access-contract-memarium-and-whisper)
@@ -1720,7 +1819,7 @@ jest odwrotną zależnością od ukończenia P026-007/008 ani P098.
 
 | ID | Pozycja | Status | Zależności | Rezultat i bramka | Konsumenci (nie warunki wstępne) |
 |---|---|---|---|---|---|
-| P026-014 | Zamrożenie kontraktu widza-uczestnika i kontynuacji | todo | P024-009 | Związać dopuszczonego uczestnika z widzem, audytorium, projekcją właściciela i ograniczoną kontynuacją. Zachować rozdzielenie admit/expose, strumienie własny/ochronny, embargo/private-correlation i brak liczników/porządku/kursorów/ETagów pochodzących od innych przy ukryciu. Zamrozić kanoniczne kształty odczytu/kontynuacji i odmów, dokładne mapowanie tras/rejestru i brak surowego fallbacku; bez nowego kontraktu rundy. Samo powiązanie widza nie zapisuje zetknięcia ani publikacji; zachować przejścia zetknięcia określone przez właściciela. | P026-015; P098-010c |
+| P026-014 | Zamrożenie kontraktu widza-uczestnika i kontynuacji | done | P024-009 | Tylko [kontrakt](#participant-rumor-viewer-v1). Implementacja należy do P026-015. Związać dopuszczonego uczestnika z widzem, audytorium, projekcją właściciela i ograniczoną kontynuacją. Zachować rozdzielenie admit/expose, strumienie własny/ochronny, embargo/private-correlation i brak liczników/porządku/kursorów/ETagów pochodzących od innych przy ukryciu. Zamrozić kanoniczne kształty odczytu/kontynuacji i odmów, dokładne mapowanie tras/rejestru i brak surowego fallbacku; bez nowego kontraktu rundy. Samo powiązanie widza nie zapisuje zetknięcia ani publikacji; zachować przejścia zetknięcia określone przez właściciela. | P026-015; P098-010c |
 | P026-015 | Dostarczenie projekcji odczytu Agory bezpiecznych dla uczestnika | todo | P026-014; P024-010; P026-006 | Wdrożyć ograniczone listy/szczegóły/kontynuację uczestnika i projekcje ocen. Dowieść izolacji widzów P/Q, zmiany kontekstu/polityki między stronami, niedostępnej ekspozycji, perturbacji ukrytych danych w porządku/licznikach/linkach i regresji widza operatorskiego. Zachować dowody właściciela/API niezależnie od renderowania P098. Rzeczywisty konsument Whisper i integracja kuracji/uwagi są ćwiczone przez P013-PA-003 i P098; przekazać wyniki do P013-AE-001/P026-008 bez uzależniania tego zadania właściciela od konsumentów. | P013-PA-003; P098-006 |
 
 ### Tracker profilu opinii o URL-u {#url-opinion-aspects-tracker}
