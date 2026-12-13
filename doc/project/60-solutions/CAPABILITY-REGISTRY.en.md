@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **279** host-local / **311** total; **58** owner groups.
+Entries: **288** host-local / **320** total; **59** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -676,6 +676,20 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 | <code>whisper.participant.work-limited</code> | <code>host/whisper.participant.work-limited</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.participant.work-list</code> | <code>host/whisper.participant.work-list</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 | <code>whisper.participant.work-stop</code> | <code>host/whisper.participant.work-stop</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon participant intake owner</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>whisper.participant.intake-candidate</code> | <code>host/whisper.participant.intake-candidate</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-create</code> | <code>host/whisper.participant.intake-create</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-detail</code> | <code>host/whisper.participant.intake-detail</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-discard</code> | <code>host/whisper.participant.intake-discard</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-list</code> | <code>host/whisper.participant.intake-list</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-quarantine</code> | <code>host/whisper.participant.intake-quarantine</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-receive</code> | <code>host/whisper.participant.intake-receive</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-redact</code> | <code>host/whisper.participant.intake-redact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-result</code> | <code>host/whisper.participant.intake-result</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon signer host (P037 typed witness lifecycle)</code>
 
