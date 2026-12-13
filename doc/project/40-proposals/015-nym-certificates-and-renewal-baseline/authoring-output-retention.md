@@ -522,6 +522,16 @@ an unchanged pending decision, reusing an existing valid delegation for the
 same decision. Never issue automatically on restart or infer consent from
 the presence of an applicant checkpoint.
 
+On the inbound push, INAC verifies the current delegation again. Within
+the transaction that consumes a single-use invitation, require the exact
+accepted notification for this peer, schema, content type, artifact ID
+and digest. The retained passport ID and complete passport must match
+the verified presentation. Apply the same rule to retries. When the
+decision is missing or differs, refuse before AD admission. Preserve
+the outstanding invitation and leave no push reservation or token.
+The same transfer can resume under current authority after acceptance.
+Consumption alone never proves that the applicant received a reply.
+
 For both digests use SHA-256 with unpadded base64url and the `sha256:`
 prefix. Resolve the target again and compare the entire step before the
 effect. Show the peer, action, phase, deadline and target digest. Reject
