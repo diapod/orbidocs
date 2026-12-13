@@ -427,12 +427,22 @@ backup explicitly excludes that subtree, including future enrolled
 device keys. Restore refuses a cut containing this custody. A new
 profile requires a device enrollment before it can publish.
 
-#### Device enrollment and explicit publication
+#### Device enrollment and explicit publication {#device-enrollment-and-explicit-publication}
 
 The profile's OS owner runs `orbiplex-node-daemon profile-recovery
 provider-device` with the profile stopped. `prepare` takes the exact
-`p059-provider-pin.local.v1` file and a separately compared
-`sha256:<base64url>` fingerprint. The closed local pin carries
+`p059-provider-pin.local.v1` file as a candidate. The operator confirms
+the bytes using an independent `sha256:<base64url>` fingerprint
+(`fingerprint-compare`), an independently designated exact copy
+(`designated-copy`), or both. All supplied evidence must agree before
+enrollment or recipient reinstallation. A disagreement between sources
+stops preparation (`p059-provider-device-pin-status-conflict`). A
+candidate from a recovery bundle has no authority by itself. The copy
+comparison requires a separate file. Only the operator can establish
+independent provenance, including independence from a lost profile after
+theft.
+
+The closed local pin carries
 `address`, `server_name`, `trust_anchor_der`, `leaf_sha256`,
 `provider_key_id`, `provider_descriptor` and `snapshot_bytes`.
 The address is a numeric socket address. The DER anchor uses unpadded
@@ -441,11 +451,19 @@ addresses are refused. Physical independence still depends on the
 operator's provider selection.
 
 `prepare` seals two independently generated device signing keys under
-node-local custody and the participant scope. Its output carries only
-the public descriptors and the adopted provider pin references. Repeating
-the same preparation returns the same keys. `owners` accepts the phrase
-on stdin in the stopped-profile ceremony and emits the two owner
-descriptors and the opaque line for provider-local admission. The
+node-local custody and the participant scope. New enrollments seal the
+approval method and local Unix time in seconds alongside the pin and its
+digest. The result includes the public descriptors, pin references and
+`pin/adoption` with `source` and `adopted/at`. The combined source is
+`fingerprint-compare+designated-copy`. The time records a local decision
+and gives no freshness guarantee. A retry checks the supplied evidence
+and returns the original keys and decision. Legacy enrollments omit the
+decision. Older strict readers cannot load the extended local metadata.
+The archive still excludes this device-local state.
+
+`owners` accepts the phrase on stdin in the stopped-profile ceremony.
+It emits the two owner descriptors and the opaque line for provider-local
+admission. The
 provider's [local admission command](../60-solutions/008-agora/008-agora.md#provider-local-admission-and-preparation-of-the-next-reserve)
 owns quota and the initial delegation. After cut and repair,
 its rearm command protects the accepted repair and prepares the next
