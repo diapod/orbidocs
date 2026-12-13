@@ -1447,6 +1447,13 @@ fixture as Whisper acceptance. The limited and stop paths stay host-owned.
 Other module uses need their own closed mapping with an admitted P072 row
 and exact schemas before use. No implicit catch-all dispatch.
 
+The full-view participant profile requires a current participant unlock
+lease at the owner. Reject the optional operator field `local-passphrase`
+on this path before computing any digest or reserving a parent, even for
+an empty value. Do not silently drop it. Check this refusal with zero
+dispatches and unchanged reservation capacity. A module cannot open,
+refresh or select the lease. The operator-only page contract is unchanged.
+
 The first parent input for the P024 request digest is the JCS array
 `["POST", "/middleware/whisper-work-view", "/participant/whisper/work-list", pageRequest, "nym-authorship-work-page.local.v1"]`.
 The corresponding child input is

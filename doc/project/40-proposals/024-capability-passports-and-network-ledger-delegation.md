@@ -746,6 +746,23 @@ A fresh assertion cannot lengthen a bound. Session validity and owner
 permission must be current even in that window. These Alpha ceilings are
 design choices for the local port and require measurement under P024-010.
 
+The Alpha in-process owner reserves eight session slots per active
+participant, counting pending logins. A login has at most 30 seconds to
+complete. Bind it to one freshly generated session pair on the current
+installation and source. Consume it before verifying control, even on a
+failed attempt, and check activation and time again after verification.
+An enrollment handle selects the protected credential. Possession of that
+handle alone proves nothing. An existing unlock cannot establish a session.
+Session validity ends at the earlier of the verified P095 deadline and
+one hour from establishment start. A shorter local lifetime is allowed.
+
+Cancel abandoned logins. Invalidate before switching. Clock or custody loss
+must not prevent local cancellation or logout. Neither the session limit nor
+login verification grants an unlock lease or replaces P095's interactive
+attempt controls. Test one owner at capacity alongside a successful second
+owner, credential failure, time regression, deactivation and reconnection.
+Measure these local limits separately from the per-call challenge budget.
+
 ### Exact operation and authority
 
 The host constructs [participant-operation.local.v1](../../schemas/participant-operation.local.v1.schema.json)
