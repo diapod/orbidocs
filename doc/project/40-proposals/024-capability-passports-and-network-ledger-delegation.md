@@ -686,6 +686,139 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P024-007 | Reuse Capability Passport for exact-resource Sensorium Interface peer admission | done | P082 defines and Node implements `sensorium-interface@v1` scope over exact interface ids, remote node ids, read/subscribe operation, classification ceiling, batch/lease caps, and revocation freshness. |
 | P024-008 | Bind capability-schema consumers to shared acquisition | todo | Depends on P028-001/002. Peer AD/INAC and admitted pull resolve an exact schema ref through one verifier/cache path; wrong digest/family, oversized/transitive fetch and unknown publisher policy fixtures refuse. A hostile schema cannot grant capabilities or alter active validators; offline and restart/replay fixtures pass. |
 
+## Represented participant admission v1
+
+P024-009 owns this local contract. It extends the existing S006 verifier
+with a subject resolved under [P007 ownership](007-pod-identity-and-tenancy-model.md#local-ownership-and-role-selection).
+P095 owns the verified session. P080 transports a bounded child context.
+The destination owner decides membership, visibility, retention, private
+key use and the actual operation. A session establishes identity only.
+
+### Private session port
+
+Admit a dedicated, authenticated, confidential session-owner channel for
+the supervised Node UI instance. Bind both ends to the current host and UI
+incarnations at launch through a private, host-provisioned connection.
+In-process adapters must provide the same provenance through a restricted
+handle. Other clients, including ordinary control-token clients, have no
+access to this port. Keep it off HTTP routing, module calls and the public
+capability catalogue. Provide three typed interactions on this boundary.
+
+1. **Bind or invalidate a session.** The host resolves a fresh, verified
+   proof of control of the enrolled credential to exactly one active subject
+   and activation witness. Bind it to the authenticated session owner and
+   the particular verified session. Require one-time login evidence
+   bound to this installation, session establishment and source. Only the host issues the random session
+   reference and its generation. Never accept a participant identifier as
+   this proof. The UI associates the pair with that session server-side.
+   Logout, switch or invalidation revokes the generation at the host before
+   reporting success. Disconnection invalidates every binding of the source.
+2. **Prepare one call.** The session owner verifies the live session, route
+   and required interaction protection. The host resolves the registered
+   route and validates the exact owner input before reserving a single-use
+   challenge against the session pair, channel, operation digest and deadline.
+   Return the operation, digest, deadline and challenge on that channel. Refuse before
+   work if either the global or per-session reservation budget is exhausted.
+   Permit at most 8 outstanding challenges per session and 1024 per host.
+   Remove consumed, expired or invalidated reservations. No eviction of
+   another live call and no refresh on replay.
+3. **Present once.** The UI verifies the same session and intended operation
+   then returns a [session assertion](../../schemas/participant-session-assertion.local.v1.schema.json)
+   only on that channel. Authenticate the source independently of the fields.
+   Match the complete reservation, consume it atomically at admission and
+   resolve current authority. Reject substituted, unsolicited or repeated
+   calls. Losing a reply does not authorize another effect. Recover by the
+   domain's normal lookup and idempotence law under fresh admission.
+
+All opaque references, incarnations, generations and challenges in these
+two documents use fresh host-generated 32-byte random values encoded as unpadded
+base64url. Verify canonical decoding. Never give these handles to the
+browser. They are volatile. A reconnect, restart, reinstall, re-admission
+or restore must replace the relevant incarnation and invalidate its
+descendants. Fail closed if a fresh binding cannot be established.
+
+Times are safe positive Unix milliseconds. Require host issue time of
+the reservation ≤ `issued/at-ms` ≤ current host time < `valid/until-ms`
+≤ reservation deadline. The deadline is at most 30 seconds from reservation
+and never exceeds session, lease (where required), grant, receiver or
+operation validity. A regressing clock or unknown bound refuses use.
+A fresh assertion cannot lengthen a bound. Session validity and owner
+permission must be current even in that window. These Alpha ceilings are
+design choices for the local port and require measurement under P024-010.
+
+### Exact operation and authority
+
+The host constructs [participant-operation.local.v1](../../schemas/participant-operation.local.v1.schema.json)
+from its own dispatch and validated input. The UI checks the returned
+binding against its intended destination, action, request digest and
+reservation before presentation. Do not select a route by an asserted name.
+Validate both documents at ingress and egress. Reject duplicate keys,
+unexpected fields, unresolved versions and noncanonical binary encodings.
+For each digest use `sha256:` followed by unpadded base64url of SHA-256
+over JCS of the indicated array, with its domain as the first string.
+
+| Field | Verified input |
+| --- | --- |
+| `receiver/kind`, `receiver/id`, `receiver/incarnation` | Host owner or admitted module and its current dispatch incarnation. Use the registered local receiver name. Bind the full package identity separately in the admission digest. Derive these from the active route and channel. |
+| `admission/digest` | `["orbiplex.receiver-admission.v1", hostIncarnation, kind, id, receiverIncarnation, binding]`. For a host, binding is the active route generation. For a module use the exact P080 package, admission, instance and channel identity. |
+| `contract/digest` | `["orbiplex.participant-contract.v1", contract]` over the admitted route descriptor including exact request and response schemas, authority mapping and version. |
+| `operation/id`, `purpose` | Exact owner operation and declared use from that descriptor. A host call requires the P072 operation and the corresponding permission. No prefix, wildcard, unknown purpose or implicit conversion to operator. |
+| `request/digest` | `["orbiplex.participant-request.v1", operationId, purpose, input]` over the exact validated typed operation, including resource, representation, parameters and effect preconditions. Bind binary bytes by canonical base64url. Exclude only the outer assertion and transport framing. |
+| `operation/digest` in the assertion | `["orbiplex.participant-operation.v1", operation]` over the complete operation document. |
+
+A route without a closed descriptor or explicit binding of all inputs
+is ineligible. This contract installs no routes. P080-048 owns the child
+call mapping. Never forward the source assertion to a module. A child
+must narrow the parent's scope and bind a fresh exact operation.
+
+Use existing S006 issuer, signature, delegation scope, holder, validity
+and revocation checks for the represented participant wherever applicable.
+Intersect the current participant permission, receiver admission, module
+execution ceiling for a module caller, exact resource membership, purpose
+and owner policy. No check can substitute for another. Do not issue a
+passport, bind a primary operator, unlock custody or sign on lookup.
+Existing explicit operator and module callers retain their old contracts.
+
+P024-010 constructs the internal `AdmittedParticipant` exclusively after
+verification. Keep its fields private with no unchecked conversion or
+deserialization. Bind the subject, activation and session witnesses, both
+incarnations, receiver, operation, purpose, digest and deadline. Check
+at entry, after expensive preparation, before each effect, at owner commit,
+before releasing bytes and before presenting a result. Serialize revocation
+with commit. Revocation first prevents the effect. Commit first preserves
+the fact but requires current authorization to return it. For the limited
+Whisper card, locking allows only codes, deadlines and stop-all. It does
+not revoke an otherwise current stop form. Never reuse that form to read
+private details.
+
+### Refusal fixtures
+
+Start with an admitted P session, one live challenge and an allowed read
+on P's resource. Each row changes only the stated condition. Reject before
+the affected owner action or disclosure. Use a single public refusal for
+invalid or unauthorized context, without revealing another actor's existence.
+The private audit vocabulary below carries a coarse class and a locally
+resolved operation (omit the operation if unresolved),
+never a credential, reference, subject, challenge, content or digest.
+
+| Mutation | Private class |
+| --- | --- |
+| Missing field, invalid encoding or an added participant, caller or operator field | `malformed` |
+| Ordinary control client, forwarded browser headers or a different UI channel | `source` |
+| Session Q, missing subject, changed activation, logout or replaced session | `session` |
+| Wrong receiver, package, contract, instance, admission or channel after restore | `receiver` |
+| Changed purpose, resource, action, input or representation | `operation` |
+| Future assertion, lifetime over bound, clock regression or equality at deadline | `time` |
+| Consumed challenge or late reply after disconnect | `stale` |
+| Insufficient issuer, subject, delegation, membership or module permission | `authority` |
+| Locked private action, lost custody or unavailable current owner | `dependency` |
+| No reservation capacity | `capacity` |
+
+Retry only under a current session and a new challenge after resolving the
+cause. Check prior outcomes before any possible repeat effect. Run the
+shape negatives through Schema Gate. Run valid-shaped substitutions against
+the live verifier under P024-010. Schema conformance alone proves no authority.
+
 ### Participant access tracker — 2026-11-06
 
 These proposed tasks supply the missing access primitives identified by
@@ -694,11 +827,11 @@ They extend S006 caller/capability binding, not P034's primary-operator binding:
 an ordinary participant need not become a node operator. A trusted session
 assertion identifies a subject and source; it is not a passport or a grant.
 Contract tasks precede runtime tasks. Consumer links are traceability only;
-none of these tasks waits for P098 completion. All rows are unimplemented `todo`.
+none of these tasks waits for P098 completion. P024-009 closes the [admission contract](#represented-participant-admission-v1) only. P024-010 owns live verification and remains open.
 
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
-| P024-009 | Freeze represented-participant admission | todo | P024-001; P024-002; P007-LP-001 | Freeze the authenticated session-owner/host port, source and subject binding, intended receiver/operation, session/instance generation, bounded validity, invalidation and audit vocabulary. Reuse issuer/delegation rules; module execution authority remains an additional ceiling. Ordinary body/header participant IDs and the UI control token cannot assert a human actor. Freeze canonical carrier/operation schemas and negative fixtures; preserve existing operator/module callers. | P095-012; P080-048; P036-012; P013-PA-001; P026-014; P098-010a |
+| P024-009 | Freeze represented-participant admission | done | P024-001; P024-002; P007-LP-001 | Freeze the authenticated session-owner/host port, source and subject binding, intended receiver/operation, session/instance generation, bounded validity, invalidation and audit vocabulary. Reuse issuer/delegation rules; module execution authority remains an additional ceiling. Ordinary body/header participant IDs and the UI control token cannot assert a human actor. Freeze canonical carrier/operation schemas and negative fixtures; preserve existing operator/module callers. | P095-012; P080-048; P036-012; P013-PA-001; P026-014; P098-010a |
 | P024-010 | Enforce represented-participant admission | todo | P024-009; P007-LP-002 | Implement the shared verifier and host admission adapter, resolving the actual participant's authority on every read/effect. Prove operator O and distinct participants P/Q, wrong source/audience/purpose, spoofing, expired/revoked generation and module-ceiling refusal. No operator fallback or general signing authority. Evidence uses host fixtures without requiring finished UI or domain workflows. Return a non-forgeable internal `AdmittedParticipant` with verifier-only construction, no unchecked deserialization and bounded purpose/lifetime; current policy is still checked at use. Participant owner methods take this value; operator selection stays in explicit adapters. Add a syntax-aware production call-site allowlist for `operator_participant_required()` and equivalent implicit selectors; a text count alone is insufficient. Completion requires real identities provisioned by P007-LP-002; fixture-only verifier evidence is partial. The validated value has private fields, no Deserialize or Default implementation and no unchecked conversion; construction is confined to the verifier module. Use compile_fail doctests for external construction/decoding/default attempts plus positive compilation controls in a rustdoc-testable owner library, or the existing compiler harness where a binary-only target cannot run doctests. Do not expose authority constructors solely for testing. | P095-012; P080-049; P024-012; P015-010; P026-015; P013-PA-002; P098-004b |
 | P024-011 | Freeze the participant-view Memarium profile | todo | P024-009; P036-012 | Define a versioned successor to `memarium-space-access@v1` and its matching operation request: subject-bound view reference, definition revision, read operations and current membership/policy checks. Freeze schema/registry mappings under P072, recording a no-delta registry decision if existing IDs suffice. Preserve v1 bytes/meaning and forbid fallback to an unscoped v1 read. Profile scope selects a view; it does not itself assign record ownership. Also freeze how the exact view grant is requested, issued, delivered, selected, renewed and revoked: name the existing admitted issuer/delegation policy, consent and custody owners, with bounded validity and typed missing-grant/setup states. A session, membership fact or operator UI signature cannot mint authority. No grant is issued by a list/home GET. | P024-012; P098-010b; P024-013 |
 | P024-012 | Enforce the participant-view Memarium profile | todo | P024-010; P024-011 | Implement profile parsing and authorization through S006, including issuer/subject/scope/expiry/revocation and exact owner-view request matching. Negative fixtures cover substituted views/revisions, widened selection, cross-participant requests and v1 fallback; retain existing v1 caller regressions. Use owner-contract fixtures; actual storage/projection acceptance belongs to P036-013. | P036-013; P098-009; P024-013 |
