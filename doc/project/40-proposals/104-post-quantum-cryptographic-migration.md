@@ -5763,9 +5763,10 @@ by the publisher. The operator retains the local journal and provider
 pin. This procedure works offline after the device grant has expired.
 
 Four checks ran through the CLI in fresh processes. One owner repair
-confirmed participant, nym and routing records in the same head. Ordinary publication confirmed a private record at
-version 5. Once version 6 replaced the last confirmation, asking for
-the version 5 operation returned `revocation-publication-mismatch`.
+confirmed participant, nym and routing records in the same head.
+Ordinary publication confirmed a private record at version 5. Once
+version 6 replaced the last confirmation, asking for the version 5
+operation returned `revocation-publication-mismatch`.
 A different scope or different bytes produced no match. A different
 repair head and a request mixing selectors from both lanes were refused.
 
@@ -8153,6 +8154,14 @@ Cargo's top-level results total 12,290 passed, zero failed and 184 ignored.
 Including 27 nested child results gives 12,317 passes. All 257 daemon
 lifecycle cases, 33 launcher contracts and both Story-005 cases passed.
 These checks leave operational NTS and joint qualification open.
+
+**Temporary files on macOS (2026-12-13).** The six mailbox cases and
+three Agora cases passed under the default `/var` alias. Seed Directory
+replay left a database, its manifest and an unused test federation root
+in the temporary directory. Node `6c8cb421e` moved this test to the
+shared SQLite fixture. All nine cases passed again under the alias and
+the parent directory was empty on exit. The scheduler and workflow
+module passed all 11 tests separately on Rust 1.88.
 
 #### Post-merge Agora and Matrix retake (2026-12-11) {#p104-post-merge-retake-1211}
 
