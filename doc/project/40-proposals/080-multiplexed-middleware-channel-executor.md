@@ -1466,6 +1466,25 @@ boundaries. Channel shape checks alone cannot validate a nested request.
 
 #### Host binding and release
 
+For this profile the logical receiver and signed package ID are both
+`whisper-work-view`. P096 allocates a separate runtime module ID. Bind
+the latter exactly as observed on the admitted channel. Never match an
+allocated label against a package name to establish identity. Keep the
+verified package reference digest in its P096 spelling (`sha256:` and 64
+lowercase hex digits) inside the binding array. The resulting P024 digests
+continue to use canonical unpadded base64url.
+
+Require an explicit host execution grant for this mapping and exact
+signed package revision and digest. Its approval attests support for
+the reference profile. Launch approval alone is insufficient. Recheck
+the current signed registration, process, connection and execution grant
+at dispatch and both returns. Replacing the admission, even with identical
+bytes, invalidates the old connection binding. Independently bind the
+participant's permission generation in the parent and child contract
+descriptor and use it as the child route generation. Issue it only for
+this mapping on the approved connection and existing unlock lease.
+Neither direct full-view permission nor a new lease revives it.
+
 1. From supervisor admission derive the package identity and verified package
    digest, module identity, current admission and process instance incarnations
    and authenticated channel identity (connection incarnation, session ID and
