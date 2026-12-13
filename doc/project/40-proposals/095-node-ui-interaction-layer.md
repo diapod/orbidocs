@@ -759,7 +759,7 @@ prerequisites of this adapter.
 
 | ID | Status | Depends on | Task and completion gate |
 |---|---|---|---|
-| P095-012 | todo | P024-010; P095-013a; P095-014 | Produce the P024-009 admitted context from the verified session through the authenticated UI/host port; preserve participant/operator separation in the daemon client. Bind pending work to identity/session generation and invalidate on logout, expiry, switch or revocation. Prove O/P/Q, forged body/header IDs, bare control credentials and delayed results in browser and supported native transport using a bounded host fixture. No UI-stored domain grants or generic browser signer. Supplies P098-004b/005b/006/009/012/014/015 and P013-DFR-003; those consumers do not gate this task. |
+| P095-012 | todo | P024-010; P095-013a; P095-014 | Cover AS04 and AS11, including stop-all across key lock transitions. Produce the P024-009 admitted context from the verified session through the authenticated UI/host port; preserve participant/operator separation in the daemon client. Bind pending work to identity/session generation and invalidate on logout, expiry, switch or revocation. Prove O/P/Q, forged body/header IDs, bare control credentials and delayed results in browser and supported native transport using a bounded host fixture. No UI-stored domain grants or generic browser signer. Supplies P098-004b/005b/006/009/012/014/015 and P013-DFR-003; those consumers do not gate this task. |
 
 ### Separate daemon clients and the initial local-primary profile
 
@@ -788,6 +788,72 @@ participant or grant a domain operation.
 | P095-013b | todo | P095-013a; P095-014; P007-LP-001; existing Node UI operator/participant guards | Implement the restricted role-aware local-primary adapter and migrate the explicitly enumerated Alpha route set: /app, its private fragments and contact/chat/P097, attention/history and protected local Responsibility destinations, including their readback/actions. No bound handler, middleware, extension or captured state may access the old privileged client. Match session subject to explicit operator role; sole-participant inference is confined to the declared pre-migration model, never missing/corrupt role data. Adding P/Q preserves O; unsupported actors receive typed refusal. Pin route/extractor/transport coverage, preserve existing protected access, and qualify revocation and browser/native regressions. Inventory remaining legacy routes for 013c; they are outside this completion claim. Any new Alpha-bound destination must first satisfy this boundary. Independent actor admission remains P095-012 and the domain owners. |
 | P095-013c | todo | P095-013a; P095-014; P007-LP-001; existing Node UI operator/participant guards | Share the route partition with 013b and migrate the remaining legacy participant routes and their guards/extractors to the restricted state/client boundary, preserving supported behavior and protected access. Until migrated, keep them outside Alpha composition with their existing explicit guards; no broad operator transport may become reachable from an Alpha handler. Record exact route dispositions and regressions. Disabling a supported route merely to close this task is not completion. This can proceed alongside 013b, retains the whole-application separation obligation and does not block delivery of the qualified Alpha route set or the independent session adapter. |
 
+### Alpha surface conformance v1
+
+`alpha-surface@v1` is the P095-014 contract gate. It applies the
+[sensitive-view amendment](#sensitive-view-amendment--accepted-2026-10-18)
+and [panel contract](#panel-link-and-fragment-contract) to new surfaces.
+It does not install a handler. P098-001 inventories **each** method, path
+template, audience, owner, representation, form/action, fragment target,
+allowed transport, authority profile, private fields and applicable case IDs.
+Each route has one owner, one request class and an explicit set of response
+classes per representation. Require positive and negative evidence per
+supported combination, including the actual transport. An unlisted mapping
+or unsupported profile refuses before owner access. Apply the private guard
+before panel or module selection. Keep downloads under their separate
+export contracts. A static asset or test
+fixture cannot qualify a route.
+
+#### Routes and representations
+
+| Request class | Allowed output and owner |
+| --- | --- |
+| Navigation GET/HEAD, including `/app` | `shell` with neutral bundled navigation and explicitly public P091 values only. Keep route authentication even when the bytes are public. No private projection, counter, personalized permission or owner read. HEAD is bodyless. |
+| Non-sensitive full navigation and redacted configuration GET | `full` under the declared audience and existing D1 policy. Public and operator models stay separate. Private readiness, unpublished overrides, custom labels, diagnostics and provenance require their own authorized representation. |
+| Classified private GET/HEAD | Direct navigation returns a data-free shell. A protected content GET may return one `private-fragment` for one registered owner slot. Split identity, availability, Resume, attention and activity. Reject duplicate selectors. HEAD never exposes a private body. |
+| Private local query POST | `private-fragment` or `limited-card` for the authenticated subject under the declared read effect. Keep owner references in the protected body. A query that advances owner time declares that effect. No implicit external observation. |
+| Explicit action POST | `outcome` or `limited-card` after interaction and live owner checks. Result lookup uses a fresh authorized query. Preserve the operation identity after an uncertain response. |
+| Paired detail GET | Authorized full representation or confined `panel` for one declared pair. A sensitive pair still requires private admission. Never turn a selector error into a sensitive full page. |
+| Supervised module response | `passive-fragment` confined to the admitted mount, inside the applicable privacy boundary. Host mediates all module routes. No executable module page or privileged bridge in this class. |
+| Optional observation | Bounded `observation` over the owner-approved P082 read or read-next carrier. Only a declared protected slot consumes it. No acquisition or recording authority follows from viewing. |
+
+Owner DTOs stay separate. Keep typed outcomes, authoritative lookup hints,
+permitted actions and validity on their owner projection. Project only
+fields admitted for the current subject and return context. A global shell,
+client cache or notification cannot become an activity journal. Preserve
+each owner's time, identity and activity bound. Show unknown only for
+already disclosable metadata. Losing a source invalidates that projection,
+while losing the session invalidates all private projections for the session.
+
+#### Conformance cases
+
+Each row names the reusable mechanism and the evidence still owed on the
+target route. The implementation paths below are relative to Node. Existing
+P095 rows retain their recorded scope and status.
+
+| ID | Exercise and required result | Mechanism and evidence owner |
+| --- | --- | --- |
+| AS01 | Direct navigation, HEAD, refresh and no-JS with distinct P/Q and operator canaries. Inspect the document, attributes, embedded state, preload, owner requests and response headers. No private models or reads. | `node-ui/src/private_views.rs`, P095-007 and P098 home owner. |
+| AS02 | Require one `X-Orbiplex-Private-Content: v1` on classified content requests. Document and iframe selection, a forged selector alone or an unbound template cannot reveal content. Sensitive actions without the guarded representation have no effect. | `private_views.rs`, `security.rs`, P095-008 and the registering owner. |
+| AS03 | Vary on representation selectors, retain private no-store and the current presentation context. Seed obsolete HTMX entries. Test browser Back, actual BFCache restoration where available, offline restore and a second window across session change. No stale DOM, snapshots or response reuse. | P095-007, `presentation_context.rs`, `orbiplex-privacy.js` and `orbiplex-private-views.js`. Record unavailable engine evidence explicitly. |
+| AS04 | Delay owner read and DOM update independently. Change subject, role, source, permission, instance or selection. At each boundary discard only the affected late output. Clear on logout, expiry or failed context validation. | P095-011 epochs, P095-012 and 013b/c actor checks, P024 live binding and the final presentation fence. |
+| AS05 | Require single exact `HX-Request: true` and `HX-Target: orb-detail-panel` for a registered panel. Verify full-page href, target, effects, duplicate headers, failed navigation, stale completion and bounded history. | P095-010/011, `node-ui/src/panel.rs` and `orbiplex-panel-state.js`. The first pair establishes no other pair. |
+| AS06 | Reject active content, OOB, target escapes, unexpected headers and native commands in passive fragments. Disconnect or re-admission discards late results. Swaps and remounts neither grant execution nor replay commands. | P095-008, `fragment_admission.rs` and P080-049 for represented calls. |
+| AS07 | Without JS keep navigation and admitted non-sensitive full pages usable. For sensitive material give a safe shell and supported alternative. Verify browser HTTP and each supported native HTTP/custom transport separately, including CSRF, headers, history, unlock and command scope. | P095-007/008/010 and `node-desktop/src/main.rs`. Require managed JS and nonpersistent configuration on native. Refuse unsupported transport. |
+| AS08 | Public settings include only classified public values. Operator diagnostics and participant choices never cross audiences. Render P091-resolved host theme tokens through the host stylesheet under unchanged CSP. Refuse raw CSS, selectors, URLs and active values. Verify unthemed recovery and visible refusals. | P091 composition and P098 theme consumer, P095-008 CSP. P095-015 stays deferred. |
+| AS09 | Exercise a partial publication, pending decision, typed denial and lost reply. Separate transport, admission, consent, first-hand receipt and retention. Return by owner reference. No inferred success, replay, global history or fabricated empty activity. | P098 per-owner adapters, P015 and P035 for Whisper. Use independent owner fixtures for Messaging, notifications and other outcomes. |
+| AS10 | End a dependency or revoke view access during loading. Distinguish locked, loading, unavailable and empty. Check that unavailable, private and suppressed entries expose no unauthorized counts, labels or capability hints. | P098 projection and each disclosure owner, P095-012/013b restricted clients. |
+| AS11 | With a still-authenticated participant and locked key expose only work code, deadlines and stop-all. Recheck session, subject, operation, CSRF and live stop permission. A lock transition alone preserves that form in either direction. A session, subject or grant change rejects it. No filters, label, content, observation or private result. | P095-012 limited representation, P015-011-LOOKUP and P035 stop. Require B25 on independent participants. |
+| AS12 | Exercise `GET /user/responsibility`, `GET /user/responsibility/{case_id}` and `POST /user/responsibility/{case_id}/actions`. Keep protected inspect/appeal reachable when a category disappears. Preserve owner refusal and distinguish approval from receipt. No operator fallback. | P051-019/020, P095-013b/c and P098 protected navigation. Existing operator-backed cases do not qualify P/Q. |
+| AS13 | For admitted Sensorium Web and BrainFlow observation, exercise lease loss, source change, reconnect and view teardown. Reject stale frames, bound cursor and sample work. Never start, resume or acquire on render. Stop of observation cannot imply device cleanup. Deny unsupported profiles. | P082 observation, P084 Web, P096 BrainFlow and their P098 adapters. Require separate acquisition, consent and cleanup evidence. |
+
+P095-012 owns the missing shared current-session and limited-card path.
+P095-013b/c own the restricted adapters and route partitions. A new pair,
+private model, browser or desktop surface must demonstrate its cases before
+consumer closure. A missing shared confinement, history or lifecycle mechanism
+blocks the affected route pending its P095-007/008/010/011 owner fix and
+regression. Record exact route witnesses there. No per-application bypass.
+
 ### Alpha surface conformance and advanced styling tracker — 2026-11-06
 
 Existing P095-007/008/010/011 rows retain their partial statuses. Their accepted
@@ -800,7 +866,7 @@ provenance and activation; these rows do not define another configuration system
 
 | ID | Status | Depends on | Task and completion gate |
 |---|---|---|---|
-| P095-014 | todo | Accepted P095 private-view, fragment, representation and lifecycle contracts | Freeze a versioned Alpha surface conformance profile with exact route/representation classes, owner DTO boundaries and case IDs for public initial shells, private fragments, context/cache/history fences, passive modules, no-JS and browser/native transport. Identify reused accepted outputs and their evidence limits without closing unrelated partial rows. Include public versus operator/participant-private configuration metadata and CSP-compatible host theme delivery. Map each case to its existing mechanism and owner evidence; any missing shared mechanism requires a named P095 runtime prerequisite before consumer closure, not an Alpha-specific replacement. A profile freeze is a contract output; new-route runtime evidence belongs to its consumer. Name cross-owner conformance laws for typed outcome/readback, owner-bounded activity, private availability and authority/source/session invalidation without merging their state machines. Bind route cases for Responsibility protected access and optional P082 Web/BrainFlow observation; unsupported profiles refuse. Shell or fragment lifecycle never implicitly starts acquisition, repeats an effect or grants module execution. |
+| P095-014 | done | Accepted P095 private-view, fragment, representation and lifecycle contracts | [Alpha surface v1](#alpha-surface-conformance-v1) freezes exact route/representation classes, owner DTO boundaries and case IDs for public initial shells, private fragments, context/cache/history fences, passive modules, no-JS and browser/native transport. Identify reused accepted outputs and their evidence limits without closing unrelated partial rows. Include public versus operator/participant-private configuration metadata and CSP-compatible host theme delivery. Map each case to its existing mechanism and owner evidence; any missing shared mechanism requires a named P095 runtime prerequisite before consumer closure, not an Alpha-specific replacement. A profile freeze is a contract output; new-route runtime evidence belongs to its consumer. Name cross-owner conformance laws for typed outcome/readback, owner-bounded activity, private availability and authority/source/session invalidation without merging their state machines. Bind route cases for Responsibility protected access and optional P082 Web/BrainFlow observation; unsupported profiles refuse. Shell or fragment lifecycle never implicitly starts acquisition, repeats an effect or grants module execution. |
 | P095-015 | deferred | P095-014; existing P095 surface-admission contracts | Freeze the admission/isolation profile for a future operator CSS package and synthetic preview: resource/network bounds, privileged-control protection, private-view lifecycle, browser/native behavior, failure refusal and unthemed recovery. Decide the actual permitted style surface; namespaces, signatures and CSS layers alone are not confinement. Record a refusal if no proposed profile preserves these boundaries. P098-013 may implement only an admitted profile; this task supplies no V1 CSS permission. |
 
 ## Next Actions
