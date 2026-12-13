@@ -43,9 +43,26 @@
           "pattern": "^(app|core|host|plugin|proof|role|sensorium|sovereign)/[^\\s]+$"
         },
         "status": { "enum": ["active", "deprecated", "reserved"] },
+        "caller/channel-binding": {
+          "enum": ["bound-module-or-live-session", "live-session", "host-configured-live-session"]
+        },
         "flags": { "$ref": "#/$defs/flags" },
         "docs": { "$ref": "#/$defs/docs" },
         "notes": { "type": "string", "minLength": 1 }
+      },
+      "if": { "required": ["caller/channel-binding"] },
+      "then": {
+        "properties": {
+          "flags": {
+            "properties": {
+              "dispatchable": { "const": true },
+              "host-route": { "const": true },
+              "advertisable": { "const": false },
+              "passport/eligible": { "const": false },
+              "federated-discovery": { "const": false }
+            }
+          }
+        }
       }
     },
     "flags": {
