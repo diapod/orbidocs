@@ -1717,6 +1717,12 @@ A different key retains its own status. This operation leaves the entry
 status unchanged and grants no live authority. A `Retired` entry permits
 R6 and export of an existing signature but refuses new management acts.
 
+In the [hosted older-base repair](104-post-quantum-cryptographic-migration.md#p104-hosted-entry-repair),
+B recovered the nym restriction from a profile cut and the routing
+restriction from a separate signed file. B reproduced both exports
+after enrollment. Neither restriction supplied a successor or a
+correspondent acknowledgement.
+
 ##### Exporting the retained signature
 
 On a stopped, passphrase-protected profile,
