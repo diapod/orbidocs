@@ -874,6 +874,13 @@ a fresh review if any reviewed policy input changed. A failed operation
 creates neither a successful decision nor an expiry notice. Keep history
 and latest projection recoverable from the same commit.
 
+P036-004 closes the contract only. Node `3e3589825` checks both descriptor
+examples and class maps, clamps and the warning bit, bounded and indefinite
+requests, original timestamps, extension, replay and history. The tests
+include ordinary public facts and personal removable links. The P091
+installation, durable capture and notification, expiry, derived views and
+participant erasure still require their own runtime witnesses.
+
 #### Removable authorship decision
 
 P036-004 supplies the decision and horizon function for
@@ -959,7 +966,7 @@ All rows are post-MVP `todo`.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
-| P036-004 | Freeze the fact retention horizon contract | todo | P091; S028 | `memarium-retention-decision.v1` schema; class-keyed default and ceiling descriptors with the asymmetric ceiling rule. Fixtures: clamp with warning, `until-forget` refused under a bounded ceiling, latest decision wins, history retained, clock from `recorded/at`. |
+| P036-004 | Freeze the fact retention horizon contract | done | P091; S028 | `memarium-retention-decision.v1` schema; class-keyed default and ceiling descriptors with the asymmetric ceiling rule. Fixtures: clamp with warning, `until-forget` refused under a bounded ceiling, latest decision wins, history retained, clock from `recorded/at`. [Contract fixtures](#decision-and-policy-binding-v1) at Node `3e3589825` and Orbidocs `acdf0141`. |
 | P036-005 | Expire through the ordinary forget path | todo | P036-004; S020 | An S020 job logically hides expired personal entries and tombstones public ones through the existing forget path; it does not physically erase Agent facts. Community and crisis records are skipped with a typed reason. Restart is idempotent, a sidecar rebuild shows no resurrection, and receipts carry no content. |
 | P036-006 | Cascade forget and expiry to derived artifacts | todo | P036-005 | `derived-from` references on sidecar rows, indexes and Harvester artifacts; forget or expiry purges them. Negative fixture: the matcher cannot see an expired record. A lowered ceiling re-clamps after the grace period with a notice. |
 | P036-007 | Freeze the personal record contract | todo | P036-004; `memarium-blob.v1` | `memarium-personal-record.v1` with attachments, digests, the three content forms and size bounds. Capture validates before the write. A Story 014 record fixture passes, and diagnostics carry no path or content. |
