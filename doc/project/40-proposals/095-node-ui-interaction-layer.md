@@ -759,7 +759,7 @@ prerequisites of this adapter.
 
 | ID | Status | Depends on | Task and completion gate |
 |---|---|---|---|
-| P095-012 | todo | P024-010; P095-013a; P095-014 | Cover AS04 and AS11, including stop-all across key lock transitions. Produce the P024-009 admitted context from the verified session through the authenticated UI/host port; preserve participant/operator separation in the daemon client. Bind pending work to identity/session generation and invalidate on logout, expiry, switch or revocation. Prove O/P/Q, forged body/header IDs, bare control credentials and delayed results in browser and supported native transport using a bounded host fixture. No UI-stored domain grants or generic browser signer. Supplies P098-004b/005b/006/009/012/014/015 and P013-DFR-003; those consumers do not gate this task. |
+| P095-012 | partial | P024-010; P095-013a; P095-014 | Cover AS04 and AS11, including stop-all across key lock transitions. Produce the P024-009 admitted context from the verified session through the authenticated UI/host port; preserve participant/operator separation in the daemon client. Bind pending work to identity/session generation and invalidate on logout, expiry, switch or revocation. Prove O/P/Q, forged body/header IDs, bare control credentials and delayed results in browser and supported native transport using a bounded host fixture. No UI-stored domain grants or generic browser signer. Supplies P098-004b/005b/006/009/012/014/015 and P013-DFR-003; those consumers do not gate this task. Node `47ae5379c` tests limited work projection and stale form refusal across the private port. Browser and native interaction, history and live session wiring remain open. |
 
 ### Separate daemon clients and the initial local-primary profile
 
