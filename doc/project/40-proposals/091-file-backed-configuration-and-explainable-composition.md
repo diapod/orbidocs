@@ -3145,6 +3145,16 @@ follows the asymmetric operator-decision rule: lowering applies at once,
 raising waits for operator confirmation, and modules cannot raise it. Memarium
 records the ceiling `resolution/id` in each retention decision it clamps.
 
+The Alpha descriptor pair includes `whisper-authored-reference` as a
+distinct class in personal space. Supply finite positive durations
+(default 30 days, ceiling 90 days). This class cannot inherit intake
+settings or request indefinite retention. The activated ceiling applies
+immediately to new decisions. P036 owns the [notice interval and existing
+decision bounds](036-memarium.md#removable-authorship-decision).
+The configuration layer exposes the resolution identity without learning
+the target record or participant. Only P013 persists this class's private
+decisions.
+
 ## P013 cooperative interest masking consumer
 
 Planned (2026-10-27). [P013-CIM-004 and P013-CIM-005](013-whisper-social-signal-exchange/cooperative-interest-masking.md#cooperative-interest-masking)

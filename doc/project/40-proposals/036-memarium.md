@@ -821,9 +821,53 @@ outlive the usual horizon.
    and are purged no later than their source.
 8. **Lowered ceiling.** Records whose effective horizon exceeds a new ceiling
    are re-clamped after a grace period, with a notice. The default grace period
-   is an open question.
+   remains open for other classes. The removable authorship class below
+   sets its own interval.
 9. **Limitation.** Erasure in the live store does not erase existing backups or
    archival exports; their own retention applies.
+
+#### Removable authorship decision
+
+P036-004 supplies the decision and horizon function for
+`whisper-authored-reference`. P091 resolves class-keyed durations on the
+node. Factory values are 30 days by default and a 90-day ceiling, independent
+of intake. Use checked arithmetic and durations of 86,400 seconds per day.
+Reject unbounded or nonpositive requests. Show clamps before a human
+decision. The first local receipt fixes `recorded/at`. Reconciliation,
+default changes, replay and extension never change it.
+
+```text
+policy_end    = recorded_at + ceiling
+requested_end = recorded_at + requested_duration
+decision_end  = min(requested_end, policy_end)
+retain_until  = min(decision_end, end) if the present record has an end
+              = decision_end otherwise
+```
+
+All deadlines are exclusive. Only a verified present lifecycle can supply
+the optional end. Uncertainty cannot stand for an unbounded lifecycle.
+Opening and maintenance enforce the same minimum. Only a fresh authorized
+decision on a live link may extend it. No extension survives the end of
+the bound record lifecycle.
+
+A lower ceiling immediately bounds new decisions. For this class the
+P036 notice interval is seven days from policy activation. Queue a private
+notice durably at activation with the effective instant. A delayed notice
+delivery or restart cannot slide that instant. Keep the prior decision
+during notice, limited by its existing expiry and record end. At the
+effective instant re-clamp from the original anchor, including immediate
+expiry if required. Further reductions cannot postpone earlier deadlines.
+An unsuccessful extension cannot shorten the protected term. A higher
+ceiling needs operator confirmation and never lengthens an existing decision.
+
+P013 owns the only stored representation, including all versions of the
+decision. The target is a fresh opaque reference. Exclude public IDs and
+cross-links from general fact streams, sidecars and audit. Within the
+private partition keep decision history only for the life of the link.
+P036-005's ordinary logical hide cannot acknowledge a completed purge.
+P036-006 requires deletion of every derivative by its owner. See the
+[private reference protocol](013-whisper-social-signal-exchange.md#private-authorship-memory).
+This exception leaves the retention of ordinary personal facts unchanged.
 
 ### Personal Records
 
