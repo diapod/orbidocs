@@ -460,6 +460,16 @@ Reconciliation can settle the exact original entry while the new
 catalog awaits publication. The first new preparation uses the
 rotated address only after provider confirmation.
 
+Messaging may retain one bounded diagnostic with a saved preparation.
+It records the first unresolved disclosure result in the same transaction
+as its deferral. It distinguishes an unavailable host call, an invalid
+reply, a different entry and a closed host refusal class. A definitive
+stop before disclosure leaves the slot free. Reconciliation may change
+the latest error or settle the job, but cannot supply or revise that
+observation. It follows the lifetime of the local decision identity.
+Absence is admissible on upgrade and after interruption. Neither presence
+nor absence authorizes a write or establishes provider receipt.
+
 The host-local routes admit the bound Messaging module on loopback HTTP
 or its current supervised channel session. On the channel, the daemon
 binds preparation and submission to the configured Messaging executor
