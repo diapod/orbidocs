@@ -1748,6 +1748,18 @@ the authenticated restriction. The
 retained the same signed record through ordinary publication, older-base
 repair and provider restart.
 
+##### Correspondent adoption of a restriction {#correspondent-adoption}
+
+P104-013 owns controlled delivery and retry for `participant/dh`,
+`nym/dh` and `routing-subject/dh` at their live consumers. The
+[P104 adoption rule](104-post-quantum-cryptographic-migration.md#correspondent-adoption-receipt)
+requires a separate receipt key pinned for this correspondent, relation
+and subject scope. After theft, B confirms it independently of A.
+The correspondent must commit the fact to the history used for new
+writes, including when the fact precedes the binding. Keep local export,
+provider storage and each correspondent's adoption separate. Current
+export and provider checks provide no adoption receipt.
+
 ##### Checking provider storage for one restriction {#revocation-storage-review}
 
 The stopped owner can compare `record/sha256` from a local issuance or
