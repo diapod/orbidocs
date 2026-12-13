@@ -3124,8 +3124,11 @@ canonical `agora-publication-submission.v1` (at most 8192 decoded bytes).
 Keep the binding and both access credentials out of diagnostics and
 forwarded records. Require a separate local owner credential, ordinary
 client authentication, topic write access and the ordinary publisher
-checks. A 401 authorizes refresh only for failed ordinary client authentication
-before ingress. A refused owner or topic does not authorize refresh.
+checks. Only an HTTP 401 with the exact body
+`{"status":"refused","reason":"local-client-authentication-required"}`
+from this pinned service identifies a failed ordinary client authentication
+before ingress. Match the closed JSON fields, independently of object key
+order. A refused owner or topic cannot authorize refresh, even on a 401.
 Apply the admission rate and concurrency limits. Refuse a missing or
 misrouted binding, an incompatible document, a different destination or
 a Matrix backend. Never retry through the ordinary publication route.
