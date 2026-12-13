@@ -424,6 +424,34 @@ per partition, including reserved tombstones and locators. P013 private
 memory has its own class and quota. Expose only the caller's resource
 outcome. Bound and rotate S020 work between owners and isolate failures.
 
+### Participant Vault lease in an explicit installation
+
+The supervisor admits interactive unlock separately from login and from
+each operation permission. Apply P095 interactive attempt controls before
+verification. Recheck the live P024 source, session, activation, directory
+head and independently granted deadline after opening the protected roles.
+The supervisor supplies the resolved participant key unlock lifetime. Use
+the earliest of the session end, unlock permission end and this lifetime
+measured from the start of verification. Check both wall time and elapsed
+time. A lost time basis or rollback invalidates cached unlocks.
+
+Keep one volatile lease per authenticated session inside its owner's quota.
+A second session of the same subject starts locked. Keep the protected root
+inside the custody boundary. Never derive authority from a cached root, an
+opaque handle, an operator selection or a browser lock indicator. Only
+successful explicit unlock replaces the session's lease. A failed attempt
+cannot extend it. Observation, list, return and maintenance never renew it.
+Require the same live lease generation through the effect and protected
+return. Lock and subsequent unlock cannot revive a previous result.
+
+Session lock and logout work without access to the clock or key files.
+Deactivation invalidates all of that subject's leases. Source replacement
+and restart drop the corresponding sessions. Ensure idle keys are evicted
+during scheduled maintenance and check expiry synchronously at every use.
+A lock change alone preserves independently authorized limited pages and
+stop forms. Keep those permissions separate from any unlocked view.
+This private supervisor contract adds no public unlock endpoint.
+
 ### Local operator lookup v1
 
 The host-only `local-operator-role.v1` port returns the declared model,
