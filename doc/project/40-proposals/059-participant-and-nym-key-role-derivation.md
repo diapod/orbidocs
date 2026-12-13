@@ -788,6 +788,9 @@ Paths and proofs stay out of the report. Repeat the inputs for the first
 repair attempt. A changed commitment requires a fresh approval. A staged
 CAS retries its original bytes. Restrictions learned after staging need
 separate publication. A CAS receipt establishes no correspondent delivery.
+The [hosted participant retake](104-post-quantum-cryptographic-migration.md#p104-hosted-repair-inputs)
+verified both signed records after enrollment, with the original cut
+unchanged and live participant activation withheld.
 
 #### Approving and applying a repair {#provider-recovery-owner-repair}
 
