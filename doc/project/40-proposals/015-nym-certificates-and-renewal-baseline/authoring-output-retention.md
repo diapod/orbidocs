@@ -492,7 +492,24 @@ For `targetDigest` hash JCS of the following typed value.
 | `bootstrap` | Exact verified request digest as a JSON string |
 | `send` | `[family, artifactId, artifactDigest]` of the retained prepared envelope |
 | `reply` | `[peer, family, artifactId, artifactDigest]` of the admitted reply offer |
-| `consent` | `[peer, family, artifactId, artifactDigest, offerKey, notificationId]` of the bound offer and INAC notification |
+| `consent` | `[peer, family, artifactId, artifactDigest, offerKey, notificationId, decisionGeneration]` of the bound offer and INAC notification |
+
+The INAC owner supplies the exact current notification and its unsigned
+integer decision generation. Reopening an unused, expired invitation
+increments the generation. Even reuse of the same notification identifier
+requires a new displayed step. The participant session supplies the subject
+and a live authority witness. An operator grant cannot substitute for either.
+
+The issuer records a bounded single-use delegation for this participant,
+peer and artifact before INAC commits the invitation. No issuer call runs
+inside the INAC writer. Compare the complete pending offer again inside
+that writer and recheck the local authority witness immediately before
+commit. Withhold the result on loss of authority. Issuance alone cannot
+accept an offer or create a standing contact. After an interrupted decision
+read the owner's retained outcome. Only a fresh explicit action may finish
+an unchanged pending decision, reusing an existing valid delegation for the
+same decision. Never issue automatically on restart or infer consent from
+the presence of an applicant checkpoint.
 
 For both digests use SHA-256 with unpadded base64url and the `sha256:`
 prefix. Resolve the target again and compare the entire step before the
