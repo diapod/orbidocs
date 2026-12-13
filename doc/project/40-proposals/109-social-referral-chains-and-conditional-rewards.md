@@ -22,13 +22,17 @@ they know without publishing that person's skills or contact details. The
 requester may promise a fixed reward or a share of the agreed fee to the
 people whose introductions lead to completed work under the agreed terms.
 
-**The requester chooses the provider. The provider's first valid, durably
-accepted path determines who gets credit for the introduction.** A shorter
-path arriving later cannot displace it. Forwarding alone earns nothing.
+The [Gift-only referral](#gift-only-referral) profile is an optional alpha
+goal. Three participants can ask for help, introduce a willing volunteer
+and respond through private Messaging. Alpha can ship without this profile.
 
-The first proposed carrier is a typed Messaging attachment. The first
-experiment uses five nodes and test credits. This draft adds no wire format,
-grant, settlement authority or alpha release requirement.
+The separate reward pilot uses five nodes and test credits. **The requester
+chooses the provider. The provider's first valid, durably accepted path
+determines who gets credit for the introduction.** A shorter path arriving
+later cannot displace it. Forwarding alone earns nothing.
+
+Both profiles propose a passive, typed Messaging attachment. This draft
+adds no wire format, grant or settlement authority.
 
 ## Context and Problem Statement
 
@@ -61,13 +65,45 @@ counts as completed work.
 
 ## Proposed Model
 
+### Gift-only referral
+
+Ola (A) asks Adam (B) whether he knows someone who could help restore her
+amplifier. Adam forwards her signed request to Ewa (E) with his own private
+note. Ewa recognizes Ola as an existing contact and offers to help. Ola
+closes the search. Adam learns that it ended. Ola and Ewa keep their
+conversation private.
+
+**Optional alpha scope (P109-013–015).** Both the introduction and the
+help are gifts. Sign the profile choice with the request ID, shareable
+brief, audience, expiry and limits. Allow one intermediary and at most
+three distinct recipients per sender. Apply the shared rules for
+[forwarding](#carrier-and-consent) and [replies](#reaching-the-requester).
+Show **I can help**, **Ask for details**, **Decline** and, only where
+allowed, **Forward to a contact**. Preview the exact disclosure. Declining
+is local. Offering help sends a voluntary reply without committing to work.
+
+Use the shared identity and signed handoff checks below. Keep no ranking
+of paths. A closes the search with a signed decision bound to the profile
+and request digest. Relay it along the existing handoffs subject to consent,
+without identifying a volunteer. Stop new referral actions on known closure
+or at expiry. A checks that the search is open when admitting an offer.
+Late replies remain ordinary messages and cannot reopen the search.
+Closure cannot recall disclosed copies or revoke ordinary Messaging grants.
+
+The two commitments, first-path receipts, work agreements, review and
+settlement below belong to the reward pilot. The gift profile needs none
+of them. A free repair with paid introductions still uses the reward
+pilot. Introducing compensation requires a new request and fresh consent.
+Never convert a gift or its earlier handoffs into a claim.
+
 ### Two commitments
 
-The requester signs a **referral request**. It specifies what may be shared,
-the eligible audience, expiry, forwarding limits, conditions for earning a
-reward, its maximum cost, the allocation rule and how to challenge a decision.
-The requester and the chosen provider later agree on **the work** and its
-acceptance criteria. Either commitment can independently be a gift.
+In the reward pilot the requester signs a **referral request**. It specifies
+what may be shared, the eligible audience, expiry, forwarding limits,
+conditions for earning a reward, its maximum cost, the allocation rule
+and how to challenge a decision. The requester and the chosen provider
+later agree on **the work** and its acceptance criteria. Either commitment
+can independently be a gift.
 
 The pilot permits one selected provider and one completed job per request.
 A search can close without a hire. The requester's decision to hire requires
@@ -76,9 +112,10 @@ anyone to work, spend funds or accept future messages.
 
 ### Carrier and consent
 
-Show a readable summary beside the sender's note. Offer **I can help**,
-**Forward to a contact**, **Ask for details** and **Decline**. Show the
-funder, reward terms, funding status and the sender's potential benefit.
+Show a readable summary beside the sender's note. Offer the same explicit
+actions as for gifts, subject to the applicable limits. For rewarded
+requests also show the funder, terms, funding status and sender's
+potential benefit.
 Let the recipient decline rewarded requests separately and forward without
 taking a share. A community donation needs an explicit choice.
 
@@ -115,7 +152,7 @@ taking a share. A community donation needs an explicit choice.
 
 ### Reaching the requester
 
-**Pilot with existing consent (P109-004).** Provider E resolves requester A
+**Existing consent (P109-004 and gifts).** E resolves requester A
 through an existing verified contact and checks A's binding to the signed
 request. E can volunteer or ask a question through ordinary Messaging with
 A's current receive grant. An A-to-E reply needs its own permission. With
@@ -155,9 +192,10 @@ enable or disable that general policy as a side effect of a search.
 
 ### Evidence and ownership
 
-These are candidate **roles**. Reuse an existing signed record or a local fact
-where it carries the required meaning. Freeze names and schemas only after
-the reuse review.
+These are candidate **roles** for the reward pilot. Reuse an existing signed
+record or a local fact where it carries the required meaning. Freeze names
+and schemas only after the reuse review. For gifts use only the
+[shared subset](#implementing-gift-only-referrals).
 
 | Candidate | Owner and minimum binding |
 | --- | --- |
@@ -456,6 +494,38 @@ share's deadlines and transfer by its stable operation ID. On restart,
 resume only outstanding work. Rebuilding an inbox must never restart an
 appeal window or transfer.
 
+### Implementing Gift-only referrals
+
+Reuse the common parts of P109-001–004 as they become available. Either
+profile can supply the first implementation. Keep one card renderer and
+one set of signature, audience, expiry and forwarding checks.
+
+1. Compare P003 identity, scope and expiry with the private request.
+   Keep its question publication and answer channel out of this flow.
+   Try a small inline `application/json` body in `message-envelope.v1`.
+   Prove the exact signed bytes survive P060/S027 compose, S023 delivery
+   and inbox readback. Verify the signed profile before enabling actions.
+   Refuse mixed terms, missing or unknown profiles and stripped reward
+   terms. Never infer a gift from a zero pool.
+2. Reuse the pilot's route-free scoped bindings and signed handoffs for
+   A → B → E. Verify the original request and each intended recipient.
+   Keep contact selection in S032. Apply P047 disclosure, P076 grant and
+   P060 recording checks again at dispatch. E replies directly to A by
+   ordinary Messaging, correlated to the request digest. Missing authority
+   stops the reply. Never borrow B's route, forward a grant or start
+   P109-009 automatically.
+3. Apply S028 to the [P109 admission key](#first-valid-path-per-provider).
+   Bind the signed digest once. Reject changes under the same key. Show
+   one actionable card across routes while preserving separate messages.
+   Enforce depth on the verified handoff being extended. Reuse the sender's
+   slot and handoff intent, the requester's closure intent and S027 outbox
+   recovery. Recheck closure and expiry on retry. Verify A's signature
+   and binding before applying closure. Preserve an early closure until
+   the card can be checked and keep the decision through expiry. Bound
+   pending records by local retention limits. Store no commitments to
+   a winning path, sealed openings or reward evidence. Add no parallel
+   queue, ledger or public directory.
+
 ### Private facts and their owners
 
 Take the AC01 path with AC05's gift of work. E repairs the amplifier for
@@ -591,6 +661,9 @@ consumer shares the relevant authority, replay and retention rules.
 
 ## Trade-offs
 
+- The gift profile tests whether a friend can connect a request to the
+  right skills among existing contacts. It cannot yet introduce strangers
+  who have no authorized way to reply. That case needs P109-009.
 - A first valid arrival preserves the contribution of a longer route. Choosing
   the shortest route would let a late shortcut displace earlier work. Local
   ordering is reproducible under one owner but trusts that owner.
@@ -631,6 +704,7 @@ and compliance with the applicable surplus policy still need P109-007.
 
 | Failure | Required response |
 | --- | --- |
+| Gift profile unavailable or inconsistent with the signed terms | Keep the card inert. Preserve ordinary Messaging and the independent alpha release path. |
 | Forged, truncated, reordered, cyclic or out-of-scope evidence | Reject before reserving priority. Preserve the ability to accept a later valid path. |
 | Concurrent dispatch, redelivery or crash during admission | Serialize the durable decision. Resume from admitted input or the stored receipt without creating another winner. |
 | Lost reply permission or withdrawn forwarding consent | Stop the affected operation, keep prior commitments visible and require fresh authority to resume. |
@@ -651,6 +725,27 @@ and compliance with the applicable surplus policy still need P109-007.
    and detect backdating without relying solely on A's clock?
 
 ## Next Actions
+
+### Acceptance for Gift-only referrals
+
+Use three independent participant nodes and the participant UI. Start with
+verified contacts and directional permissions for A → B, B → E and E → A.
+Run without invitations, mailbox failover, AI, procurement, balances or
+reviewers. These checks gate only the gift profile. If it is incomplete,
+omit it from alpha and keep ordinary Messaging available.
+
+| Case | Stimulus | Observable pass condition |
+| --- | --- | --- |
+| G01 | A asks B for help with a private note. B previews and forwards to E. E offers help, then A closes the search. | E verifies A's original brief and sees only B's new note. A receives the offer once. The closure reaches B and E without naming a volunteer or quoting the reply. No agreement, award, reputation change or transfer occurs. |
+| G02 | Decline locally. Separately revoke B → E before dispatch, withhold E → A and try forwarding beyond E. | Decline sends nothing. Blocked actions explain the missing permission or depth limit. No invitation, alternate route or extra disclosure occurs. |
+| G03 | Lose acknowledgement and restart B. Redeliver to E, then separately authorize A → E and deliver the same request directly. | One logical forward and one actionable card survive. Each message keeps its own note. Retries reuse the slot. Neither route gains priority. |
+| G04 | Deliver closure to B before queued dispatch. In a separate run let B send, then deliver closure to E before the card. Restart and replay. Try a forged closure, a stale reply and dispatch at expiry. | Only verified closure or expiry stops an otherwise authorized dispatch. Replay never reopens the card. A late message creates no active offer. Ordinary conversation retains its own grants. |
+| G05 | Tamper with the brief, omit the profile, mix in a reward or replay a rewarded card as a gift. Repeat with the feature disabled. | Invalid or unsupported cards stay inert. Ordinary authorized messages still round-trip with the feature absent. |
+
+For G03 also run AC12's four-way slot race at the sender boundary with
+four distinct eligible contacts. Require at most three disclosures across
+restart. Only proven non-dispatch plus durable cancellation frees a slot.
+This check needs no additional live nodes or reward-pilot enrollment.
 
 ### Acceptance for competing paths
 
@@ -711,6 +806,10 @@ multi-node evidence and public readiness distinct.
 The [optional checks R1–R4](109-social-referral-chains-and-conditional-rewards/optional-integrations.md#service-integration-checks)
 apply only to the corresponding branches of P109-008 and P109-010–012.
 
+P109-013–015 form an independent, optional alpha branch. Neither alpha
+release nor P109-006 depends on it. Passing G01–G05 establishes no
+reward-pilot qualification.
+
 | ID | Task | Dependencies | Status | Acceptance |
 | --- | --- | --- | --- | --- |
 | P109-001 | Map owners and freeze the minimal referral profile | P003, P060 | todo | Before Schema Gate map pilot examples to existing operations, private facts or contract gaps. Specify route-free bindings, verifier keys and sealed openings, signed closure, `conflict-by`, `confirm-by`, reviewer enrollment and takeover, pre-signing deadline checks, slot release, retention and refusal vectors. Reserve optional invitation binding. Plan the admission and settlement model traces. P077 is advisory. |
@@ -725,3 +824,6 @@ apply only to the corresponding branches of P109-008 and P109-010–012.
 | P109-010 | Link a real catalog order to a private agreement using test balances | P109-006, P021, S003, S004, S033 | deferred | Pass R1 through ordinary service operations. If a workflow needs external fulfillment, pass the decision part of R2. Document any missing scoped read with the buyer host owner. |
 | P109-011 | Evaluate optional evidence storage and recovery | P109-006, S023, S028, S008 for remote recovery | deferred | Close the [v2 retention gap](109-social-referral-chains-and-conditional-rewards/optional-integrations.md#p109-011-retention-gap) and pass R3. V1 lacks independent claims. Prove coverage beyond the 30-day ceiling where necessary, scoped release and recovery. Check P088-007 and require a recoverable P104 profile for new remote copies. Keep admission independent of remote custody. |
 | P109-012 | Evaluate opt-in public or restricted discovery | P109-006, relevant publication owners | deferred | Pass R4 for the intended audience. Compare a comment or scoped notice with the need for an indexed demand profile. Document a second consumer and missing operations before extending P067. |
+| P109-013 | Define the signed gift profile and passive card | P003, P060, P037, S027 send/readback, S023 | todo | Map shared request fields and proof bindings at Schema Gate. Prove the G01 card round trip and G05 refusals through ordinary Messaging. |
+| P109-014 | Forward gifts and return offers under existing consent | P109-013, S032, P076, S028 | todo | Pass G01–G04 for scoped handoffs, direct replies, slot limits, closure and restart. Reuse carrier recovery and compare any new order-sensitive transitions with the Messaging model traces. |
+| P109-015 | Qualify the optional alpha experience | P109-014 | todo | Pass [G01–G05](#acceptance-for-gift-only-referrals) through the participant UI. Check privacy and the absence of economic effects. Verify ordinary Messaging independently with the profile omitted. |
