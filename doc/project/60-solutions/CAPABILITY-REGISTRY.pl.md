@@ -187,7 +187,7 @@ Obie wersje językowe odświeża `make capability-registry-docs`.
 Katalog obejmuje każdy wpis z powierzchnią `host-local`, niezależnie od statusu
 i `docs.human-registry` (ta flaga wybiera tylko ręczną tabelę powyżej).
 
-Wpisy: **288** host-local / **320** ogółem; grupy właścicieli: **59**.
+Wpisy: **299** host-local / **331** ogółem; grupy właścicieli: **60**.
 
 Grupowanie zachowuje dokładne wartości `owner` z rejestru; wpisy są sortowane po `capability/id`.
 `dispatchable` i `host-route` to niezależne flagi kwalifikacji; ostatnia kolumna
@@ -667,6 +667,22 @@ zgody i polityka domenowa pozostają odrębnymi kontrolami. Nazwy wire nie są U
 | <code>workflow.orchestrate</code> | <code>host/workflow.orchestrate</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 | <code>workflow.step.completed.publish</code> | <code>host/workflow.step.completed.publish</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 | <code>workflow.test.trigger</code> | <code>host/workflow.test.trigger</code> | <code>active</code> | <code>host-local</code> | true | true | — |
+
+### <code>daemon participant applicant and authoring owner</code>
+
+| capability_id | Nazwa wire | Status | Powierzchnie | `dispatchable` | `host-route` | Pozostałe włączone flagi |
+|---|---|---|---|---|---|---|
+| <code>whisper.participant.nym-approve</code> | <code>host/whisper.participant.nym-approve</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-bootstrap</code> | <code>host/whisper.participant.nym-bootstrap</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-certification</code> | <code>host/whisper.participant.nym-certification</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-choices</code> | <code>host/whisper.participant.nym-choices</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-consent</code> | <code>host/whisper.participant.nym-consent</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-prepare</code> | <code>host/whisper.participant.nym-prepare</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-preview</code> | <code>host/whisper.participant.nym-preview</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-reply</code> | <code>host/whisper.participant.nym-reply</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-result</code> | <code>host/whisper.participant.nym-result</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-send</code> | <code>host/whisper.participant.nym-send</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-sign</code> | <code>host/whisper.participant.nym-sign</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon participant authorship owner</code>
 

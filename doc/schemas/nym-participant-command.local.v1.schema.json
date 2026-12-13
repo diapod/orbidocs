@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-participant-command.local:v1",
+  "title": "nym-participant-command.local.v1",
+  "description": "Private participant selectors. The host resolves current authority, custody, exact documents and clocks.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md",
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md"
+  ],
+  "$defs": {
+    "key": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "choices"
+        },
+        "draft/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "candidate-review/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "approval/ref": {
+          "$ref": "#/$defs/key"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "draft/ref",
+        "draft/revision",
+        "candidate-review/digest",
+        "approval/ref"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "prepare"
+        },
+        "draft/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "candidate-review/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "approval/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "certification/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "choice/ref": {
+          "$ref": "#/$defs/key"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "draft/ref",
+        "draft/revision",
+        "candidate-review/digest",
+        "approval/ref",
+        "certification/ref",
+        "choice/ref"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "bootstrap"
+        },
+        "certification/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "phase": {
+          "enum": [
+            "key-request"
+          ]
+        },
+        "step/digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "certification/ref",
+        "phase",
+        "step/digest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "reply"
+        },
+        "certification/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "phase": {
+          "enum": [
+            "key-offer",
+            "decision"
+          ]
+        },
+        "step/digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "certification/ref",
+        "phase",
+        "step/digest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "send"
+        },
+        "certification/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "phase": {
+          "enum": [
+            "key-request",
+            "request"
+          ]
+        },
+        "step/digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "certification/ref",
+        "phase",
+        "step/digest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "consent"
+        },
+        "certification/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "phase": {
+          "enum": [
+            "key-offer",
+            "decision"
+          ]
+        },
+        "step/digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "certification/ref",
+        "phase",
+        "step/digest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "certification"
+        },
+        "certification/ref": {
+          "$ref": "#/$defs/key"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "certification/ref"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "preview"
+        },
+        "draft/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "candidate-review/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "approval/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "operation/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "certification/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "certificate/digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "draft/ref",
+        "draft/revision",
+        "candidate-review/digest",
+        "approval/ref",
+        "operation/ref",
+        "certification/ref",
+        "certificate/digest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "approve"
+        },
+        "operation/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "work/ref": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9_-]{32}$"
+        },
+        "work/revision": {
+          "$ref": "#/$defs/digest"
+        },
+        "review/digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "operation/ref",
+        "work/ref",
+        "work/revision",
+        "review/digest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "sign"
+        },
+        "operation/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "work/ref": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9_-]{32}$"
+        },
+        "work/revision": {
+          "$ref": "#/$defs/digest"
+        },
+        "review/digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "operation/ref",
+        "work/ref",
+        "work/revision",
+        "review/digest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
+          "const": "result"
+        },
+        "operation/ref": {
+          "$ref": "#/$defs/key"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "operation/ref"
+      ]
+    }
+  ]
+}

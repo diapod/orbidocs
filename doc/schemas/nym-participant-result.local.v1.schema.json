@@ -1,0 +1,599 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-participant-result.local:v1",
+  "title": "nym-participant-result.local.v1",
+  "description": "Current private applicant projection or exact retained work. Approvals never grant publication.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md",
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md"
+  ],
+  "$defs": {
+    "key": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "choice/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "choice/until": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 30,
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "profile/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "issuer/peer": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 256,
+          "pattern": "^node:"
+        },
+        "context/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "scope/requested-uses": {
+          "$ref": "nym-issuance-request.v3.schema.json#/properties/scope~1requested-uses"
+        },
+        "selection": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "operation": {
+                  "const": "issue"
+                }
+              },
+              "required": [
+                "operation"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "operation": {
+                  "enum": [
+                    "renew",
+                    "private-reset"
+                  ]
+                },
+                "prior/ref": {
+                  "$ref": "#/$defs/key"
+                },
+                "prior/digest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "nym/id": {
+                  "type": "string",
+                  "maxLength": 180,
+                  "pattern": "^nym:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+                }
+              },
+              "required": [
+                "operation",
+                "prior/ref",
+                "prior/digest",
+                "nym/id"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "operation": {
+                  "const": "existing"
+                },
+                "certification/ref": {
+                  "$ref": "#/$defs/key"
+                },
+                "certificate/digest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "nym/id": {
+                  "type": "string",
+                  "maxLength": 180,
+                  "pattern": "^nym:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+                },
+                "certificate/until": {
+                  "type": "string",
+                  "minLength": 20,
+                  "maxLength": 30,
+                  "format": "date-time",
+                  "pattern": "Z$"
+                }
+              },
+              "required": [
+                "operation",
+                "certification/ref",
+                "certificate/digest",
+                "nym/id",
+                "certificate/until"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "choice/ref",
+        "choice/until",
+        "profile/digest",
+        "issuer/peer",
+        "context/digest",
+        "epoch",
+        "scope/requested-uses",
+        "selection"
+      ]
+    },
+    "step": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "bootstrap"
+            },
+            "phase": {
+              "enum": [
+                "key-request"
+              ]
+            },
+            "step/digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "target/digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "step/until": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 30,
+              "format": "date-time",
+              "pattern": "Z$"
+            }
+          },
+          "required": [
+            "action",
+            "phase",
+            "step/digest",
+            "target/digest",
+            "step/until"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "reply"
+            },
+            "phase": {
+              "enum": [
+                "key-offer",
+                "decision"
+              ]
+            },
+            "step/digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "target/digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "step/until": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 30,
+              "format": "date-time",
+              "pattern": "Z$"
+            }
+          },
+          "required": [
+            "action",
+            "phase",
+            "step/digest",
+            "target/digest",
+            "step/until"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "send"
+            },
+            "phase": {
+              "enum": [
+                "key-request",
+                "request"
+              ]
+            },
+            "step/digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "target/digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "step/until": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 30,
+              "format": "date-time",
+              "pattern": "Z$"
+            }
+          },
+          "required": [
+            "action",
+            "phase",
+            "step/digest",
+            "target/digest",
+            "step/until"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "consent"
+            },
+            "phase": {
+              "enum": [
+                "key-offer",
+                "decision"
+              ]
+            },
+            "step/digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "target/digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "step/until": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 30,
+              "format": "date-time",
+              "pattern": "Z$"
+            }
+          },
+          "required": [
+            "action",
+            "phase",
+            "step/digest",
+            "target/digest",
+            "step/until"
+          ]
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-result.local.v1"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "action": {
+          "const": "choices"
+        },
+        "options": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/choice"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "status",
+        "action",
+        "options"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-result.local.v1"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "action": {
+          "const": "certification"
+        },
+        "certification/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "profile/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "issuer/peer": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 256,
+          "pattern": "^node:"
+        },
+        "context/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "scope/requested-uses": {
+          "$ref": "nym-issuance-request.v3.schema.json#/properties/scope~1requested-uses"
+        },
+        "state": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/state"
+        },
+        "expires/at": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/expires~1at"
+        },
+        "nym/id": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/nym~1id"
+        },
+        "decision": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/decision"
+        },
+        "decision/reason": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/decision~1reason"
+        },
+        "key-request/delivery": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/key-request~1delivery"
+        },
+        "request/delivery": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/request~1delivery"
+        },
+        "certificate/state": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/certificate~1state"
+        },
+        "certificate/eligibility": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/certificate~1eligibility"
+        },
+        "status/collection-freshness": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/status~1collection-freshness"
+        },
+        "status/emission-freshness": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/status~1emission-freshness"
+        },
+        "recovery/current": {
+          "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/recovery~1current"
+        },
+        "steps": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "status",
+        "action",
+        "certification/ref",
+        "profile/digest",
+        "issuer/peer",
+        "context/digest",
+        "epoch",
+        "scope/requested-uses",
+        "state",
+        "expires/at",
+        "nym/id",
+        "decision",
+        "decision/reason",
+        "key-request/delivery",
+        "request/delivery",
+        "certificate/state",
+        "certificate/eligibility",
+        "status/collection-freshness",
+        "status/emission-freshness",
+        "recovery/current",
+        "steps"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-result.local.v1"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "action": {
+          "const": "result"
+        },
+        "operation/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "work/ref": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9_-]{32}$"
+        },
+        "work/revision": {
+          "$ref": "#/$defs/digest"
+        },
+        "authorship": {
+          "allOf": [
+            {
+              "$ref": "nym-authorship-readback.local.v4.schema.json"
+            },
+            {
+              "properties": {
+                "operation/id": {
+                  "$ref": "#/$defs/key"
+                },
+                "certification/id": {
+                  "$ref": "#/$defs/key"
+                },
+                "document": {
+                  "properties": {
+                    "content/schema": {
+                      "const": "whisper-signal.v2"
+                    },
+                    "author/nym-proof": {
+                      "properties": {
+                        "nym/certificate": {
+                          "$ref": "whisper-source-certificate.v4.schema.json"
+                        }
+                      }
+                    }
+                  }
+                },
+                "record": {
+                  "properties": {
+                    "content/schema": {
+                      "const": "whisper-signal.v2"
+                    },
+                    "author/nym-proof": {
+                      "properties": {
+                        "nym/certificate": {
+                          "$ref": "whisper-source-certificate.v4.schema.json"
+                        }
+                      }
+                    }
+                  }
+                },
+                "source/detached-manifest": false
+              }
+            }
+          ]
+        },
+        "approval": {
+          "enum": [
+            "required",
+            "approved",
+            "closed"
+          ]
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "whisper-contribution-review.local.v1.schema.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "status",
+        "action",
+        "operation/ref",
+        "work/ref",
+        "work/revision",
+        "authorship",
+        "approval",
+        "review"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "approval": {
+              "enum": [
+                "required",
+                "approved"
+              ]
+            },
+            "review": {
+              "type": "object"
+            },
+            "authorship": {
+              "properties": {
+                "state": {
+                  "const": "review-required"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "approval": {
+              "const": "closed"
+            },
+            "review": {
+              "type": "null"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-result.local.v1"
+        },
+        "status": {
+          "const": "refused"
+        },
+        "reason": {
+          "enum": [
+            "invalid-request",
+            "limit-exceeded",
+            "not-authorized",
+            "not-available",
+            "vault-locked",
+            "refresh-required",
+            "review-changed",
+            "recovery-required",
+            "status-unavailable",
+            "owner-unavailable",
+            "operation-conflict",
+            "result-unknown",
+            "expired",
+            "policy-denied"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "status",
+        "reason"
+      ]
+    }
+  ]
+}

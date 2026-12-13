@@ -406,6 +406,160 @@ to all future attempts. A missing live operation never authorizes recovery
 of emission. Verify this boundary before and after restart and with a busy
 delivery worker.
 
+#### Participant certification and authorship
+
+P015-009 freezes this private port. P015-010 implements it. The direct
+receiver `nym-authorship` accepts a [participant command](../../../schemas/nym-participant-command.local.v1.schema.json)
+and returns a [participant result](../../../schemas/nym-participant-result.local.v1.schema.json).
+Use strict JSON with unique keys, at most 16 KiB per command and 256 KiB
+per reply in JCS. Reject excess before commitment or disclosure. Reserve
+`host/<operation>` for each P072 row below. Each grant covers one action.
+Require a fresh [P024 presentation](../024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+for this command, response family, purpose, receiver incarnation and
+participant session. The caller cannot set the actor, clock, certificate
+bytes, endpoint, credential, approval state or signing input.
+
+| Action | Exact P072 operation | Purpose | Effect |
+|---|---|---|---|
+| `choices` | `whisper.participant.nym-choices` | `list-own-certifications` | Resolve eligible retained certifications and show issuer options for the approved candidate. |
+| `prepare` | `whisper.participant.nym-prepare` | `prepare-own-certification` | Prepare one explicit issue, renewal or private reset from a displayed option. |
+| `bootstrap` | `whisper.participant.nym-bootstrap` | `prepare-own-key-request` | Prepare the bootstrap artifact for this applicant operation. |
+| `reply` | `whisper.participant.nym-reply` | `bind-own-reply` | Bind one offered reply reference for the displayed phase. |
+| `send` | `whisper.participant.nym-send` | `send-own-request` | Hand off one prepared issuance phase to AD. |
+| `consent` | `whisper.participant.nym-consent` | `accept-own-reply` | Approve receipt of one exact private reply for the displayed phase. |
+| `certification` | `whisper.participant.nym-certification` | `read-own-certification` | Read the current applicant projection and already observed delivery facts. |
+| `preview` | `whisper.participant.nym-preview` | `preview-own-document` | Prepare a finite work item for the approved candidate and selected certification. |
+| `approve` | `whisper.participant.nym-approve` | `approve-own-document` | Save the final decision for the current review. |
+| `sign` | `whisper.participant.nym-sign` | `sign-own-document` | Authorize the single reviewed signature. |
+| `result` | `whisper.participant.nym-result` | `read-own-document` | Recover the retained result. |
+
+All actions require the current participant's unlocked S026 lease.
+Resolve the P007 subject, partition, signing key, applicant journal,
+certification and authoring store under that same verified identity.
+An independent participant owns distinct Vault, capacity, fence, retry
+namespace, source history and application state. Scope delivery correlation
+and private reply lookup to the original partition across restarts. A
+worker must never consult the selected operator to recover an owner.
+Logout, replacement, expiry or revocation invalidates the outstanding
+presentation. Recheck after preparation, immediately before every new
+effect or protected write, and at response release. Retain committed results
+when a late check withholds disclosure. No module, generic operator token,
+public dispatch, wildcard, transport receipt or route suggestion grants
+a participant operation. Keep the existing operator routes and their
+passphrase handling separate. Never fall back to operator custody.
+
+##### Applicant selection and recovery
+
+Resolve the [current candidate](../013-whisper-social-signal-exchange.md#participant-intake-v1)
+by draft reference, revision and first review digest. Require the current
+P013 approval and custody. Use the existing topic and grouping rule to
+derive the context for each admitted v4 profile and current epoch.
+Require the explicit v2 use, issuer policy and exact request policy.
+Bind the supplied `approval/ref` to the current P013 approval generation.
+The participant can select only an owner-projected option. Show the
+issuer, profile, context, epoch, use and operation, including the
+predecessor for renewal or reset and the nym for an existing certification.
+A selector binds the entire option and first basis within the current
+lease for at most ten minutes. Re-evaluate the selection on use. A change
+requires refresh. Never silently narrow a list exceeding 64 options.
+An empty list cannot start issuance.
+
+Use independent random 32-byte owner references (unpadded base64url)
+for each applicant operation and each authorship operation. Reserve one
+before prepare or preview, bound to its subject and purpose for at most
+ten minutes within the current lease. The applicant reference is the
+certification reference. The second reference becomes the original
+authoring operation ID. Use the existing AuthorshipScope with the actual
+participant and selected certification. Keep their association sealed in
+the same checkpoint as the preview. Neither a reference nor a digest is
+authority. Never reuse a retired reference. Index recovery by owner and
+kind, including when a response was lost before the caller learned a work
+reference. The approval reference and each choice reference use the same random
+encoding with distinct owner namespaces. Preserve existing P015 recovery checkpoints before minting,
+after preparation and after the issuance decision. Never export on behalf
+of a participant as a side effect of submitting a draft.
+
+For each next applicant effect present the current phase and exact target
+from the applicant and transport owners. Bind the step by the digest of
+JCS of `["orbiplex.nym-participant-step.v1", certificationRef, revision, action, phase, stepUntil, targetDigest]`.
+Use the sealed applicant checkpoint revision and the exclusive UTC
+step deadline as displayed. The deadline must fit the current lease and
+the artifact, offer or decision window. Never renew a step on replay.
+For `targetDigest` hash JCS of the following typed value.
+
+| Action | Target in the private owner |
+|---|---|
+| `bootstrap` | Exact verified request digest as a JSON string |
+| `send` | `[family, artifactId, artifactDigest]` of the retained prepared envelope |
+| `reply` | `[peer, family, artifactId, artifactDigest]` of the admitted reply offer |
+| `consent` | `[peer, family, artifactId, artifactDigest, offerKey, notificationId]` of the bound offer and INAC notification |
+
+For both digests use SHA-256 with unpadded base64url and the `sha256:`
+prefix. Resolve the target again and compare the entire step before the
+effect. Show the peer, action, phase, deadline and target digest. Reject
+stale or ambiguous targets. Preserve P015-001 reply correlation,
+bootstrap, expiry, replay and consent gates. Only AD retries accepted
+deliveries. Delivery observation cannot request transmission. Project
+the applicant state from the validated
+[v4 profile readback](../../../schemas/nym-issuance-readback.local.v3.schema.json)
+without exposing offers, credentials or certificate bytes in the summary.
+Resolve missing or stale recovery, eligibility or status before emission.
+Old applicant outcomes remain readable within their original horizons
+under current admission even if the draft has expired.
+
+##### Two decisions and one signature
+
+P013 owns [candidate approval](../013-whisper-social-signal-exchange.md#participant-review-of-a-contribution)
+before certification. The preview owner rebuilds that basis, verifies
+current approval and lifetime, checks the selected certificate and
+constructs the exact v2 document. Preserve the existing proof expiry,
+status floor, issuer, scope, epoch and first-emission gates. Show the
+actual nym, entire public document and second review basis. Require an
+explicit final approval before signing. Compare the work reference and
+revision, second review digest and current owner inputs again before both
+actions. Repeating first approval invalidates the old decision even for
+equal bytes. Bind a fresh owner-issued approval generation to the first
+decision. A changed certificate or preview requires fresh final approval.
+Use the existing P013 review transition and S026 restricted signing purpose.
+
+Prepare and preview return the same projections as certification and
+result respectively. The other mutations return their owner's projection.
+An applicant step can only advance its expected predecessor. Reject
+changed input under a consumed operation or step. On reply loss read the
+same owner first. Exact replay can recover a saved effect, never execute
+it again. Require a live reservation for a new effect. If a commitment
+is uncertain, return `result-unknown` and reconcile without new signing.
+The signed checkpoint and locator must be durable under the final fence
+before returning a signature. The original signed result remains readable
+after review expiry under its own lifecycle. Historical readback needs
+fresh authority but no new draft, producer access or signature. Suppress
+review actions once the basis is unavailable. Use the finite
+[authorship result](../../../schemas/nym-authorship-readback.local.v4.schema.json)
+restricted to the v2 document with v4 certification. Return the retained
+work revision for the [separate publication decision](#participant-local-publication-commands).
+A closed approval has no actionable review. For a live one, match
+subject, preview, profile, certification, work and operation references
+to the same checkpoint on both sides of the boundary. The presentation
+owner checks the authorized outcome family and concrete action on return.
+No step here can submit a signal, grant a route or change memory consent.
+
+Malformed input, oversized data, denied authority, stale selections,
+changed reviews, missing recovery, unavailable owners and uncertain
+outcomes have separate refusals. Check authority before resolution.
+Foreign, absent and expired handles share `not-available`. Reacquire
+authority after a denial. Refresh a stale view and repeat the affected
+review after a change. Never retry an effect to resolve missing evidence.
+Test wrong subject, key or partition, changing grants, stale status,
+certificate and preview replacement, loss after commit, expiry and
+operator isolation.
+
+P015-009 closes the contract only. Node 371536042 tests command and
+result boundaries in `schema-gate/tests/participant_nym.rs` and an actual
+v2 preview and signature under a v4 fixture in
+`whisper-authorship/tests/retained_preview.rs`. Node 75f46cac3 registers
+the eleven private operations and checks their exclusions. The participant
+runtime and its qualification remain open under P015-010.
+
 #### Local publication intent
 
 P015-009 separates participant selection from applicant and authoring
