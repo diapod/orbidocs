@@ -3149,6 +3149,43 @@ Before consent, explain that the relay controls onward forwarding after
 local acceptance. Stopping author sends cannot undo it. Local acceptance
 alone says nothing about reach to other recipients.
 
+#### Covered local admission feed
+
+Design dependency of [P013-ARCHIVE-001](013-whisper-social-signal-exchange.md#shared-public-archive).
+A local consumer can prove coverage only for a stated source generation
+and interval. SQLite must supply a bounded, ordered topic inventory at the
+start of every pass. The Alpha contract admits up to 1,024 topics per
+inventory. Stop the query at 1,025 keys and refuse the whole pass with
+`topic-inventory-limit` before advancing any cursor. Unbounded
+`topic_keys()` followed by truncation cannot implement this contract.
+An unavailable inventory or a changed source generation requires a new
+consistent inventory. A deleted topic with outstanding obligations
+must remain discoverable as a coverage gap.
+
+A newly observed topic starts at its declared coverage origin, including
+earlier retained admissions. Capture a stable through-sequence and read
+at most 64 entries per page. A cursor binds source generation, topic and
+last continuously accounted sequence. Convert inclusive `from_sequence`
+to an exclusive resume position with checked arithmetic or verify and
+skip the exact checkpoint. A visible filtered page alone cannot attest
+to gaps. Account for policy exclusions without handing excluded content
+to the consumer. Separate the progress key from the data supplied for
+record binding. The feed carries exact signed author bytes, public
+record identity, relevant policies and verified admission evidence,
+including retained contextual admission where required. Omit local
+author attribution, peer, principal, delivery path and transport metadata.
+
+Persist a cursor only after durable acknowledgement of each eligible
+record and its membership. Retain the required bytes through that point
+within the configured owner quota. Reserve capacity before accepting a
+coverage obligation. A full queue must report backpressure. If retention
+policy forces earlier loss, preserve a gap and refuse completeness. Never
+extend disclosure authority through a hold. On loss of evidence, unknown
+sequence, generation change, conflicting bytes or quota failure, preserve
+the last justified cursor and report `admission-coverage-incomplete` with
+the affected scope. No claim may extend across the missing interval.
+Only revalidated coverage permits progress beyond it.
+
 #### Delivery deadline and bounded exact retries
 
 For Whisper the hard transport deadline D is the earliest of the signed proof

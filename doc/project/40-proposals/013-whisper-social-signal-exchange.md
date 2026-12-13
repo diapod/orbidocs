@@ -633,6 +633,40 @@ Memarium remains replayable for the custodial redelivery flow
 policy; the author's consent and the receiving relay's current
 ingest policy both remain authoritative at each reship.
 
+#### Shared public archive
+
+P013-ARCHIVE-001 owns one host consumer for every eligible public rumor
+admitted by local Agora. It runs without a participant or an author
+session. Subscriptions only wake the consumer. Each periodic S020 pass
+also discovers topics, including those created after startup, through
+the [covered P035 feed](035-agora-topic-addressed-record-relay.md#covered-local-admission-feed).
+Rotate work across topics in bounded batches under the scheduler deadline.
+Resume interrupted pages from the last durable contiguous acknowledgement.
+Report incomplete coverage and the owner refusal if a page cannot progress.
+Never use a targeted network lookup to repair a gap.
+
+Only this consumer writes the [shared P036 collection](036-memarium.md#shared-public-archive-producer).
+For the same public input, policy, clock and state, `public_archive_binding`
+has the same result for own and received records. Keep public signed
+provenance intact. Local origin, private author workflow and the cursor
+do not enter this function. Keep local delivery metadata outside
+shared membership. Preserve every admitted public `agora-record.v1`
+envelope byte for byte, including superseded statements and retractions.
+Exclude drafts, private messages, refusals and pending intake. P013-PA-003 may only read local lifecycle
+observations. It cannot append or repair a missing envelope. Remember,
+decline, absence of a choice and forgetting leave the shared archive unchanged.
+
+B24 requires local v2 on profile v4 and actual v5 on profile v6 received
+from another node via named AD publication to this SQLite relay, including
+publication, correction and retraction. This uses the qualified transport
+as a fixture. Repeat with no local authors, a paused consumer, late topic
+creation, restart and rebuild. Compare all shared traces for the same
+document under both origins. Include withdrawal history and verify that
+the author path cannot write while the consumer is paused. Existing Agora
+receipts may still suggest local origin on a single-participant node.
+Disclose this limit on forgetting. B23 and B24 make no erasure or
+indistinguishability claim about those receipts.
+
 ### Assessment Exposure Profile
 
 **Partial local continuation, 2026-10-24; separate from the existing M4
@@ -1512,7 +1546,7 @@ result readback before certification or publication becomes available.
 |---|---|---|---|---|---|
 | P013-PA-001 | Freeze participant intake and candidate handoff | todo | P024-009; P036-012 | Freeze participant ownership, producer/view bindings and retention/custody across raw input, drafts, candidate revisions, local SQLite and Memarium synchronization. Define legacy exclusion/migration, bounded list/detail/mutation API and exact candidate/provenance/audience/review-digest handoff to P015. Actor comes from admitted context; IDs are not grants. Freeze schema/route/registry mappings and negative fixtures. Public browse does not create an intake, issue a nym or unlock a key. Include bounded participant activity/status and recoverable-draft references with owner revision, retention, permitted continuation and unknown-result semantics; these are domain read projections, not a UI history store. Include external reviewed-producer handoff: exact source/representation and review digests, classification, finite custody/expiry, intended participant owner and producer/receiver contract versions. Accept only owner-admitted references; a finding, draft intent or source receipt transfers no signing/publication authority. Freeze separate draft/review/sign/submission/disclosure outcomes and authoritative lost-response lookup; incompatible versions or expired custody refuse without refetch or effect replay. | P013-PA-002; P015-009; P098-010c |
 | P013-PA-002 | Isolate participant intake and retained stages | todo | P013-PA-001; P024-010; P036-014; P080-049 | Implement participant-bound intake, read/edit guards and stage synchronization/cleanup under module and participant authority. Prove O/P/Q isolation in both SQLite and Memarium, explicit legacy attribution, restart/replay, retention and unavailable-owner refusal. Raw/draft stages stay inside the admitted private redaction boundary and outside generic memory discovery. Use candidate fixtures; this task does not require certification/signing or completed UI. Add an explicit nullable participant-owner column to intake SQLite: existing NULL rows remain legacy/operator-only and are never attributed from current login. Participant paths require a non-NULL owner. Partition operation/idempotency keys and stage cleanup by owner; review migration and rollback without exposing one participant through another namespace. Deliver the bounded activity/status/resume projection from the same owner store, with independent continuation and expired-draft behavior. Intake retention remains required here; splitting producer bindings from explorer reads does not defer cleanup. Revalidate producer/receiver subject, source and custody bindings before accepting an external draft; scope its operation key and result lookup to the participant. Preserve exact prior outcomes on lost replies and keep source/owner outages separate from draft absence. | P013-PA-003; P098-006; P098-014 |
-| P013-ARCHIVE-001 | Shared archive of admitted public rumors | todo | P035; P036-012; P036-014; S020 | One P013 host consumer reads every eligible public rumor admitted by local Agora without local authorship metadata. B24 requires real receipt from another node, topic discovery and recovery of complete shared membership without participant attribution. | P013-PA-003 |
+| P013-ARCHIVE-001 | [Shared archive of admitted public rumors](#shared-public-archive) | todo | P035; P036-012; P036-014; S020 | One P013 host consumer reads every eligible public rumor admitted by local Agora without local authorship metadata. B24 requires real receipt from another node, topic discovery and recovery of complete shared membership without participant attribution. | P013-PA-003 |
 | P013-PA-003 | Compose participant browse and contribution | todo | P013-PA-002; P015-010; P026-015; P013-ARCHIVE-001 | Integrate admitted rumor browsing and private intake through exact v2 review/certification/sign/publication/result readback. Preserve separate effects, source/trace versions and consent; never fall back to the local-primary author or operator viewer. Prove a real owner/module workflow with O/P/Q, changed review, locked key, lost response, cross-participant operation refs and withheld curation fields. Retain local authored-result references for DFR-003. Feed relevant exposure evidence into P013-AE-001/P026-008; broader matrices remain open. Whisper owns contribution orchestration and its authorized result projection; consume P015 cryptographic results without duplicating them. Keep signed, submitted, transport-acknowledged and disclosed states distinct, including uncertainty. | P013-DFR-003; P098-006; P098-014 |
 
 ## Author Disclosure Conditions {#author-disclosure-conditions}

@@ -615,6 +615,43 @@ odtwarzalna dla przepływu ponownego dostarczenia z przechowania (proposal 040)
 zależnie od bieżącej polityki retencji i ujawnienia węzła; zgoda autora i bieżąca
 polityka ingestu odbierającego relaya zachowują moc przy każdym ponownym wysłaniu.
 
+#### Wspólne archiwum publiczne {#shared-public-archive}
+
+P013-ARCHIVE-001 odpowiada za jednego konsumenta wszystkich dopuszczonych
+publicznych pogłosek przyjętych przez lokalną Agorę. Działa bez uczestnika
+i sesji autora. Subskrypcja jedynie budzi konsumenta. W każdym okresowym
+przebiegu S020 konsument wykrywa też tematy utworzone po starcie dzięki
+[portowi P035 z wykazanym pokryciem](035-agora-topic-addressed-record-relay.md#covered-local-admission-feed).
+Pracuje rotacyjnie nad tematami, w ograniczonych porcjach i czasie wyznaczonym
+przez harmonogram. Przerwaną stronę wznawia po ostatnim trwale rozliczonym
+ciągłym fragmencie. Jeśli nie może kontynuować, zgłasza niepełne pokrycie
+i odmowę właściciela. Nie naprawia luki celowanym zapytaniem sieciowym.
+
+Tylko ten konsument zapisuje do [wspólnej kolekcji P036](036-memarium.md#shared-public-archive-producer).
+Przy tych samych publicznych danych, polityce, zegarze i stanie funkcja
+`public_archive_binding` daje ten sam wynik dla rekordów własnych i odebranych.
+Zachowuje podpisane publiczne dane pochodzenia. Nie otrzymuje lokalnego źródła
+przyjęcia, prywatnego przebiegu autorstwa ani kursora. Lokalne dane dostawy
+pozostają poza wspólnym członkostwem. Każdą przyjętą publiczną kopertę
+`agora-record.v1` zachowujemy bajt w bajt, również wcześniejsze wypowiedzi
+i odwołania poparcia. Pomijamy szkice, prywatne wiadomości, odmowy
+i zgłoszenia oczekujące na przyjęcie. P013-PA-003 może jedynie
+odczytywać lokalne obserwacje cyklu życia. Nie dopisuje ani nie naprawia
+brakującej koperty. Zapamiętanie, odmowa, brak wyboru i zapomnienie pozostawiają
+wspólne archiwum bez zmian.
+
+B24 wymaga lokalnej publikacji v2 na profilu v4 i rzeczywistego odbioru v5
+na profilu v6 z drugiego węzła przez nazwaną publikację AD na tym relayu
+SQLite, w tym oryginału, sprostowania i odwołania poparcia. Zakwalifikowany
+transport służy tu jako narzędzie próby. Powtórzyć bez lokalnych autorów,
+przy wstrzymanym konsumencie, późnym utworzeniu tematu, restarcie i odbudowie.
+Porównać całe wspólne ślady dla tego samego dokumentu przy obu pochodzeniach,
+łącznie z historią wycofań. Wykazać, że przy wstrzymanym konsumencie ścieżka
+autora nie zapisuje. Zachowane potwierdzenia Agory mogą nadal sugerować
+lokalne autorstwo na węźle z jednym uczestnikiem. Przy zapominaniu pokazać
+to ograniczenie. B23 i B24 nie dowodzą usunięcia ani nierozróżnialności
+tych potwierdzeń.
+
 ### Profil ekspozycji ocen {#assessment-exposure-profile}
 
 **Częściowa kontynuacja lokalna, 2026-10-24; osobna względem istniejącej
@@ -1436,7 +1473,7 @@ szkicu i odczyt wyniku, zanim dostępne staną się certyfikacja lub publikacja
 |---|---|---|---|---|---|
 | P013-PA-001 | Zamrożenie intake uczestnika i przekazania kandydata | todo | P024-009; P036-012 | Zamrozić własność uczestnika, powiązania producenta/widoku oraz retencję/pieczę nad surowym wejściem, szkicami, rewizjami kandydatów, lokalnym SQLite i synchronizacją Memarium. Zdefiniować wykluczenie/migrację legacy, ograniczone API list/szczegółów/mutacji i dokładne przekazanie kandydata/proweniencji/audytorium/digestu przeglądu do P015. Aktor pochodzi z dopuszczonego kontekstu; ID nie są grantami. Zamrozić mapowania schematów/tras/rejestru i negatywne fixture’y. Publiczne przeglądanie nie tworzy intake, nie wydaje nymu ani nie odblokowuje klucza. Uwzględnić ograniczoną aktywność/status uczestnika i referencje do odzyskiwalnych szkiców z rewizją właściciela, retencją, dozwoloną kontynuacją i semantyką nieznanego wyniku; są to domenowe projekcje odczytu, nie magazyn historii UI. Uwzględnić przekazanie od zewnętrznego, przejrzanego producenta: dokładne digesty źródła/reprezentacji i przeglądu, klasyfikację, skończoną pieczę/wygaśnięcie, zamierzonego uczestnika-właściciela i wersje kontraktów producenta/odbiorcy. Przyjmować tylko referencje dopuszczone przez właściciela; ustalenie, intencja szkicu ani receipt źródła nie przenoszą władzy podpisania/publikacji. Zamrozić osobne wyniki szkicu/przeglądu/podpisu/przedłożenia/ujawnienia i autorytatywne wyszukiwanie po utracie odpowiedzi; niezgodne wersje lub wygasła piecza odmawiają bez ponownego pobrania lub odtwarzania skutku. | P013-PA-002; P015-009; P098-010c |
 | P013-PA-002 | Izolacja intake uczestnika i zachowanych etapów | todo | P013-PA-001; P024-010; P036-014; P080-049 | Wdrożyć intake związany z uczestnikiem, zabezpieczenia odczytu/edycji oraz synchronizację/czyszczenie etapów pod władzą modułu i uczestnika. Dowieść izolacji O/P/Q w SQLite i Memarium, jawnej atrybucji legacy, restartu/replayu, retencji i odmowy przy niedostępności właściciela. Etapy surowe/szkicowe pozostają wewnątrz dopuszczonej prywatnej granicy redakcji i poza ogólnym odkrywaniem pamięci. Użyć fixture’ów kandydatów; zadanie nie wymaga certyfikacji/podpisywania ani ukończonego UI. Dodać jawną, nullable kolumnę właściciela-uczestnika do SQLite intake: istniejące wiersze NULL pozostają wyłącznie legacy/operatorskie i nigdy nie są przypisywane na podstawie bieżącego logowania. Ścieżki uczestnika wymagają właściciela nie-NULL. Podzielić klucze operacji/idempotencji i czyszczenie etapów według właściciela; przejrzeć migrację i rollback bez ujawniania uczestnika przez cudzą przestrzeń nazw. Dostarczyć ograniczoną projekcję aktywności/statusu/wznowienia z tego samego magazynu właściciela, z niezależnym zachowaniem kontynuacji i wygasłego szkicu. Retencja intake nadal jest tu wymagana; oddzielenie powiązań producenta od odczytów eksploratora nie odracza czyszczenia. Ponownie walidować powiązania podmiotu, źródła i pieczy producenta/odbiorcy przed przyjęciem zewnętrznego szkicu; ograniczyć klucz operacji i wyszukiwanie wyniku do uczestnika. Zachować dokładne wcześniejsze wyniki po utracie odpowiedzi i oddzielić awarie źródła/właściciela od braku szkicu. | P013-PA-003; P098-006; P098-014 |
-| P013-ARCHIVE-001 | Wspólne archiwum publicznych pogłosek | todo | P035; P036-012; P036-014; S020 | Jeden konsument P013 w hoście czyta wszystkie dopuszczone publiczne pogłoski z lokalnej Agory bez danych o autorstwie. B24 wymaga odbioru z innego węzła, wykrycia tematów i odtworzenia pełnego członkostwa bez przypisania do uczestnika. | P013-PA-003 |
+| P013-ARCHIVE-001 | [Wspólne archiwum publicznych pogłosek](#shared-public-archive) | todo | P035; P036-012; P036-014; S020 | Jeden konsument P013 w hoście czyta wszystkie dopuszczone publiczne pogłoski z lokalnej Agory bez danych o autorstwie. B24 wymaga odbioru z innego węzła, wykrycia tematów i odtworzenia pełnego członkostwa bez przypisania do uczestnika. | P013-PA-003 |
 | P013-PA-003 | Złożenie przeglądania i wkładu uczestnika | todo | P013-PA-002; P015-010; P026-015; P013-ARCHIVE-001 | Zintegrować dopuszczone przeglądanie pogłosek i prywatny intake przez dokładny przegląd/certyfikację/podpis/publikację/odczyt wyniku v2. Zachować osobne skutki, wersje źródła/śladu i zgodę; nigdy nie wracać do autora local-primary ani widza operatorskiego. Dowieść rzeczywistego workflowu właściciela/modułu z O/P/Q, zmienionym przeglądem, zablokowanym kluczem, utratą odpowiedzi, referencjami operacji innych uczestników i ukrytymi polami kuracji. Zachować lokalne referencje własnych wyników dla DFR-003. Przekazać odpowiednie dowody ekspozycji do P013-AE-001/P026-008; szersze macierze pozostają otwarte. Whisper odpowiada za orkiestrację wkładu i autoryzowaną projekcję wyniku; konsumuje wyniki kryptograficzne P015 bez ich dublowania. Rozróżniać stany podpisany, przedłożony, potwierdzony transportowo i ujawniony, włącznie z niepewnością. | P013-DFR-003; P098-006; P098-014 |
 
 ## Warunki ujawnienia określane przez autora {#author-disclosure-conditions}

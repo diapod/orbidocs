@@ -889,7 +889,39 @@ consumes that seam and its own custody contract; it need not wait for the explor
 |---|---|---|---|---|---|
 | P036-012 | Freeze participant resource bindings and read views | todo | P024-009 | Freeze canonical binding/view/read API contracts over existing entry/fact references: trusted producer/domain owner, participant or explicit shared collection, stable view reference/revision and append-only correction/revocation. Define legacy attribution, owner-journal/private-intake exclusions, current classification/retention predicate, bounded materialization, links/counts and continuation invalidation. New membership must obey the pinned selection rule; widening/reassignment needs fresh admission. Personal-record content forms remain P036-007's contract. Membership assertions and withdrawals are append-only facts with producer, recorded time and referenced binding; absent binding excludes a record. No legacy attribution is required to start. Continuation uses an opaque/authenticated participant/view-revision/filter-digest token with a stable `(recorded_at, record_ref)` keyset position, bounded validity and typed refresh; record references include the kind where needed for uniqueness. Freeze insertion/high-water and tie semantics without claiming snapshot isolation from an offset. | P024-011; P036-013; P013-PA-001; P098-010b; P036-014; P024-013 |
 | P036-013 | Deliver participant memory views at the owner boundary | todo | P036-012; P036-014; P024-013; P036-004; P036-005; P036-006; P036-007 | Consume owner binding facts and provisioned view grants; implement filtered list/detail/attachment/count reads and bounded content/continuation through Memarium host/runtime/sidecar. Intersect current membership, classification, quarantine, forget and retention before selection or metadata disclosure. Prove P/Q isolation, explicit legacy migration/exclusion, policy changes between pages, no resurrection after rebuild and no raw/unscoped fallback. Generic entry/fact reads may be an earlier partial output; completion includes personal records and retention. A participant/view/time sidecar index accelerates selection; the host remains the decision boundary and checks current policy. Rebuild replays binding/withdrawal facts and cannot create membership. | P047-001; P098-009 |
-| P036-014 | Deliver trusted producer bindings and withdrawals | todo | P036-012; P024-010 | Implement the host-owned append-only binding/withdrawal seam independently of participant explorer reads. Authenticate the producer and admitted participant under existing owner write authority, validate record/collection scope and replay idempotency, preserve provenance, and refuse cross-owner attachment or legacy inference. Rebuild derives membership only from accepted facts; writes cannot grant reads. Qualify P/Q and a private-intake producer with owner fixtures, including withdrawal and restart. Domain owners retain their own custody/retention duties. No dependency on the read-view grant, personal-record explorer or P098. | P013-PA-002; P024-013; P036-013 |
+| P036-014 | Deliver trusted producer bindings and withdrawals | todo | P036-012; P024-010 | Implement the host-owned append-only binding/withdrawal seam independently of participant explorer reads. Authenticate the producer and, for participant-bound writes, the admitted participant under existing owner write authority, validate record/collection scope and replay idempotency, preserve provenance, and refuse cross-owner attachment or legacy inference. Rebuild derives membership only from accepted facts; writes cannot grant reads. Qualify P/Q and a private-intake producer with owner fixtures, including withdrawal and restart. Domain owners retain their own custody/retention duties. Qualify the [shared archive producer](#shared-public-archive-producer) separately. No dependency on the read-view grant, personal-record explorer or P098. | P013-ARCHIVE-001; P013-PA-002; P024-013; P036-013 |
+
+#### Shared public archive producer
+
+P036-012 and P036-014 distinguish participant-bound writes from an
+explicitly shared collection. Require the admitted participant and
+producer together for the former. For the latter, verify the host
+producer's live authority for that exact collection, operation and
+record class, independently of any participant session. Missing participant
+information never selects shared mode. For the [public rumor archive](013-whisper-social-signal-exchange.md#shared-public-archive)
+the sole admitted producer is the P013 archive consumer. No author UI
+or recovery callback acquires that grant. Shared membership gives no
+read or disclosure rights and cannot widen the original policy.
+
+Acknowledge storage only when both the exact immutable envelope and its
+unique membership are durable. An interrupted write resumes idempotently,
+including after loss of the acknowledgement. Compare bytes on duplicate
+identity. A mismatch refuses progress. Rebuild uses accepted membership
+facts only. Never encode a participant, authorship flag, local route,
+publication effect, intent, memory choice or a derivative in the shared
+membership, withdrawal, index or archive audit. Signed public provenance
+stays intact.
+
+The owner reports one of four lifecycle observations to an authorized
+local caller. `NotYetStored` requires known absence of the first write.
+`Present` supplies the exact lifecycle reference and an optional deadline.
+An absent deadline denotes a durable envelope with no fixed end.
+`TemporarilyUnavailable` includes lock, dependency loss and uncertainty.
+`Ended` requires authoritative termination of that specific lifecycle.
+A filter or empty query cannot prove termination. Reimport under a new
+lifecycle cannot revive a previous private link. Test producer loss,
+replay and a participant-free pass, as well as an ordinary private intake
+that cannot claim the shared grant.
 
 ## Next Actions
 
