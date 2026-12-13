@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-recovery-line-head-query:v1",
+  "title": "Recovery line head challenge",
+  "description": "Authorized request for the current private line head under a fresh client nonce.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "provider/key/id",
+    "line/id",
+    "authority/generation",
+    "nonce",
+    "proof"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-recovery-line-head-query.v1"
+    },
+    "provider/key/id": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "minLength": 105,
+      "maxLength": 105,
+      "description": "Independently pinned provider audience."
+    },
+    "line/id": {
+      "type": "string",
+      "pattern": "^u[A-Za-z0-9_-]{43}$",
+      "minLength": 44,
+      "maxLength": 44,
+      "description": "Opaque provider-specific line id."
+    },
+    "authority/generation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Authority generation admitted for the read."
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "minLength": 43,
+      "maxLength": 43,
+      "description": "Fresh unpadded base64url challenge containing 32 bytes."
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "key/id",
+        "mldsa87",
+        "ed448"
+      ],
+      "properties": {
+        "suite": {
+          "const": "mldsa87+ed448@v1",
+          "description": "P104 composite signing suite."
+        },
+        "key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "minLength": 105,
+          "maxLength": 105,
+          "description": "Contextual identifier of the independently admitted signing key."
+        },
+        "mldsa87": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 6170,
+          "maxLength": 6170,
+          "description": "Unpadded base64url ML-DSA-87 signature."
+        },
+        "ed448": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 152,
+          "maxLength": 152,
+          "description": "Unpadded base64url Ed448 signature."
+        }
+      },
+      "description": "P104 section 7.2 signature over the canonical record with proof omitted."
+    }
+  }
+}

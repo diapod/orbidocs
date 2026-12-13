@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:artifact-mailbox-epoch:v1",
+  "title": "Signed Matrix mailbox epoch",
+  "description": "S023 timing record signed by the independently expected recipient, naming the exact P104 ad-mailbox binding.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "federation/id",
+    "recipient/node-id",
+    "purpose",
+    "generation",
+    "key/id",
+    "binding/sha256",
+    "epoch/start",
+    "epoch/end",
+    "receive-grace/seconds",
+    "proof"
+  ],
+  "properties": {
+    "schema": {
+      "const": "artifact-mailbox-epoch.v1"
+    },
+    "federation/id": {
+      "$ref": "artifact-mailbox-retirement-query.v1.schema.json#/properties/federation~1id"
+    },
+    "recipient/node-id": {
+      "$ref": "artifact-mailbox-retirement-query.v1.schema.json#/$defs/node-address"
+    },
+    "purpose": {
+      "const": "ad-mailbox"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Generation of the exact bound agreement statement."
+    },
+    "key/id": {
+      "$ref": "artifact-mailbox-retirement-query.v1.schema.json#/$defs/key-id"
+    },
+    "binding/sha256": {
+      "$ref": "artifact-mailbox-retirement-query.v1.schema.json#/$defs/digest",
+      "description": "SHA-256 of the entire canonical signed key-agreement-binding.v1."
+    },
+    "epoch/start": {
+      "$ref": "#/$defs/timestamp",
+      "description": "Inclusive epoch start, matching the binding not-before."
+    },
+    "epoch/end": {
+      "$ref": "#/$defs/timestamp",
+      "description": "Exclusive write cutoff at the epoch boundary."
+    },
+    "receive-grace/seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400,
+      "description": "Receive grace after epoch end. The verifier applies the independently admitted profile bounds."
+    },
+    "proof": {
+      "$ref": "key-agreement-binding.v1.schema.json#/properties/proof"
+    }
+  },
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 20,
+      "maxLength": 20,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "Whole-second UTC RFC 3339 instant."
+    }
+  }
+}

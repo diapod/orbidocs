@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-vault-prepare-recording-result:local:v1",
+  "title": "AgoraVaultPrepareRecordingResult",
+  "description": "Prepared ciphertext, a missing owner agreement key or a size refusal.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "status",
+        "prepared"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-prepare-recording-result.local.v1"
+        },
+        "status": {
+          "const": "prepared"
+        },
+        "prepared": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source/sha256",
+            "decision/ref",
+            "decision/generation",
+            "entry",
+            "entry/base64url",
+            "recipients"
+          ],
+          "properties": {
+            "source/sha256": {
+              "type": "string",
+              "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+              "minLength": 50,
+              "maxLength": 50
+            },
+            "decision/ref": {
+              "type": "string",
+              "pattern": "^agora-vault-decision:u[A-Za-z0-9_-]{43}$",
+              "minLength": 65,
+              "maxLength": 65
+            },
+            "decision/generation": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "entry": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "artifact/id",
+                "version",
+                "entry/sha256"
+              ],
+              "properties": {
+                "artifact/id": {
+                  "type": "string",
+                  "pattern": "^agora-artifact:v2:u[A-Za-z0-9_-]{43}$",
+                  "minLength": 62,
+                  "maxLength": 62
+                },
+                "version": {
+                  "const": 1
+                },
+                "entry/sha256": {
+                  "type": "string",
+                  "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+                  "minLength": 50,
+                  "maxLength": 50
+                }
+              }
+            },
+            "entry/base64url": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "minLength": 1,
+              "maxLength": 240299
+            },
+            "recipients": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "description": "The first outcome is the owner and must be wrapped. Later outcomes are grantees in decision order.",
+              "prefixItems": [{ "const": "wrapped" }],
+              "items": {
+                "enum": [
+                  "wrapped",
+                  "binding-unavailable"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "status"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-prepare-recording-result.local.v1"
+        },
+        "status": {
+          "const": "blocked-owner-key"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "status"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-prepare-recording-result.local.v1"
+        },
+        "status": {
+          "const": "capacity"
+        }
+      }
+    }
+  ]
+}

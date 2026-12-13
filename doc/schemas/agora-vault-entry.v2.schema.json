@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-vault-entry:v2",
+  "title": "Versioned encrypted Agora Vault artifact",
+  "description": "Exact encrypted artifact version with an anchored content block and replaceable per-recipient wraps.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "artifact/id",
+    "artifact/kind",
+    "version",
+    "previous/sha256",
+    "content/sha256",
+    "content",
+    "wraps"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-vault-entry.v2"
+    },
+    "artifact/id": {
+      "$ref": "#/$defs/artifact"
+    },
+    "artifact/kind": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*\\.v[0-9]+$",
+      "maxLength": 128
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "previous/sha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/digest"
+        }
+      ],
+      "description": "Null at version one, otherwise the digest of the exact preceding stored entry."
+    },
+    "content/sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "Digest of the JCS object holding the derived AAD and immutable content block."
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "nonce",
+        "ciphertext"
+      ],
+      "properties": {
+        "profile": {
+          "const": "agora-vault-entry.content-xchacha20-poly1305.v2"
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 32,
+          "maxLength": 32,
+          "description": "Canonical base64url XChaCha20-Poly1305 nonce of 24 bytes."
+        },
+        "ciphertext": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 22,
+          "description": "Canonical base64url ciphertext including the 16-byte AEAD tag."
+        }
+      }
+    },
+    "wraps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/wrap"
+      }
+    }
+  },
+  "$defs": {
+    "artifact": {
+      "type": "string",
+      "pattern": "^agora-artifact:v2:u[A-Za-z0-9_-]{43}$",
+      "minLength": 62,
+      "maxLength": 62,
+      "description": "Opaque v2 artifact identifier with a canonical 32-byte base64url value."
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50,
+      "description": "SHA-256 and an unpadded canonical base64url digest."
+    },
+    "wrap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "recipient/hint",
+        "kem/ciphertext",
+        "nonce",
+        "wrapped-key"
+      ],
+      "properties": {
+        "suite": {
+          "const": "x25519-mlkem768-hkdf-sha256+xchacha20-poly1305@v1"
+        },
+        "recipient/hint": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 22,
+          "maxLength": 22,
+          "description": "Fresh opaque 16-byte recipient hint."
+        },
+        "kem/ciphertext": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 1494,
+          "maxLength": 1494,
+          "description": "Canonical base64url X-Wing ciphertext of 1120 bytes."
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 32,
+          "maxLength": 32,
+          "description": "Canonical base64url XChaCha20-Poly1305 nonce of 24 bytes."
+        },
+        "wrapped-key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 64,
+          "maxLength": 64,
+          "description": "Canonical base64url AEAD ciphertext of the 32-byte content key with tag."
+        }
+      }
+    }
+  }
+}

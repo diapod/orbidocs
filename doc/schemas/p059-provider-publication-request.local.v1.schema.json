@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:p059-provider-publication-request.local:v1",
+  "title": "P059 provider publication request",
+  "description": "An operator either reconciles the last staged operation or prepares a new one against the last locally confirmed operation.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action"],
+      "properties": {
+        "action": { "const": "resume" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "after"],
+      "properties": {
+        "action": { "const": "publish" },
+        "after": {
+          "description": "Last locally confirmed operation, or null before the first publication.",
+          "type": ["string", "null"],
+          "pattern": "^u[A-Za-z0-9_-]{43}$"
+        },
+        "case-keys/policy": {
+          "description": "Apply the existing case key projection policy.",
+          "enum": ["account", "require"]
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "spec": "P108 did:obx method, vectors v1",
-  "status": "provisional until P104-016 freezes the descriptor schema",
+  "status": "v1.0",
   "generator": {
     "script": "vectors-v1.gen.py",
     "openssl": "OpenSSL 3.6.4 25 Aug 2026 (Library: OpenSSL 3.6.4 25 Aug 2026)"

@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-vault-grant-request:v1",
+  "title": "Private Vault grant request",
+  "description": "Signed recording-owner decision about a bounded immutable prefix of one artifact.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "provider/key/id",
+    "line/id",
+    "vault/subject",
+    "proof",
+    "grantee/subject",
+    "artifact/id",
+    "nonce",
+    "request/not-after",
+    "action"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-vault-grant-request.v1"
+    },
+    "provider/key/id": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "minLength": 105,
+      "maxLength": 105,
+      "description": "Independently pinned provider audience."
+    },
+    "line/id": {
+      "type": "string",
+      "pattern": "^u[A-Za-z0-9_-]{43}$",
+      "minLength": 44,
+      "maxLength": 44,
+      "description": "Opaque provider-specific line id."
+    },
+    "vault/subject": {
+      "type": "string",
+      "pattern": "^agora-vault:p059-v1-u[A-Za-z0-9_-]{43}$",
+      "minLength": 64,
+      "maxLength": 64,
+      "description": "Opaque subject of a provider-admitted private partition."
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "key/id",
+        "mldsa87",
+        "ed448"
+      ],
+      "properties": {
+        "suite": {
+          "const": "mldsa87+ed448@v1",
+          "description": "P104 composite signing suite."
+        },
+        "key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "minLength": 105,
+          "maxLength": 105,
+          "description": "Contextual identifier of the independently admitted signing key."
+        },
+        "mldsa87": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 6170,
+          "maxLength": 6170,
+          "description": "Unpadded base64url ML-DSA-87 signature."
+        },
+        "ed448": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 152,
+          "maxLength": 152,
+          "description": "Unpadded base64url Ed448 signature."
+        }
+      },
+      "description": "P104 section 7.2 signature over the canonical record with proof omitted."
+    },
+    "grantee/subject": {
+      "type": "string",
+      "pattern": "^agora-vault:p059-v1-u[A-Za-z0-9_-]{43}$",
+      "minLength": 64,
+      "maxLength": 64,
+      "description": "An independently admitted read-only partition of this provider."
+    },
+    "artifact/id": {
+      "$ref": "#/$defs/artifact"
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "minLength": 43,
+      "maxLength": 43,
+      "description": "Fresh unpadded base64url challenge containing 32 bytes."
+    },
+    "request/not-after": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "action": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/inspect"
+        },
+        {
+          "$ref": "#/$defs/grant"
+        },
+        {
+          "$ref": "#/$defs/revoke"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "artifact": {
+      "type": "string",
+      "pattern": "^agora-artifact:v2:u[A-Za-z0-9_-]{43}$",
+      "minLength": 62,
+      "maxLength": 62,
+      "description": "Opaque v2 artifact identifier with a canonical 32-byte base64url value."
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50,
+      "description": "SHA-256 and an unpadded canonical base64url digest."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "stamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "sha256"
+      ],
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "inspect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "const": "inspect"
+        }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "expected",
+        "through",
+        "not-before",
+        "not-after"
+      ],
+      "properties": {
+        "op": {
+          "const": "grant"
+        },
+        "expected": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/stamp"
+            }
+          ]
+        },
+        "through": {
+          "$ref": "#/$defs/ceiling"
+        },
+        "not-before": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "not-after": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "revoke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "expected"
+      ],
+      "properties": {
+        "op": {
+          "const": "revoke"
+        },
+        "expected": {
+          "$ref": "#/$defs/stamp"
+        }
+      }
+    }
+  }
+}

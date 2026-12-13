@@ -218,6 +218,16 @@ marks the operator-visible active/revoked/expired read model and Seed Directory
 publication/sync path as done; richer Node UI screens remain a product-layer
 iteration, not a solution blocker.
 
+### Private Agora provider scope {#private-agora-provider-scope}
+
+P104-004 adopts the bounded verification split for
+[S008 private provider authority](../008-agora/008-agora.md#private-provider-authority).
+The passport holder proves possession of a provider-specific delegated
+device key. The provider checks the exact grant scope, the delegation's
+generation and durable device cut before granting each operation or
+refresh. Use private provider-local owner references for this profile.
+M1 freezes the wire format and verification inputs with the S008 owner.
+
 ## May Implement
 
 ### Multi-Hop Delegation Chains
@@ -345,3 +355,17 @@ trust on macOS, with a separate verdict for operator-enabled attestation.
 P015-004 still establishes authentic succession. LLR-008 acceptance and current
 case/source observations supply separate results. The proof scope and retained
 offline measurements are at `node:docs/evidence/private-case-continuity/2026-11-22-llr009-portable-succession/README.md`.
+
+
+## Private Agora Vault scope
+
+The [S008 private Vault profile](../008-agora/008-agora.md#private-vault-passport)
+applies the same separation of proof, scope, trust and freshness to an
+opaque provider partition. Its provider-signed passport binds a
+composite device holder and a generation in the provider's own
+authority store. It carries no public participant chain. Provider
+proof alone supplies no right to perform an artifact effect. The
+consumer verifies a holder proof over the exact passport, selected
+operation and current TLS channel. Current provider authority is
+checked separately at the artifact effect.
+This closed profile stays in its private provider audience.

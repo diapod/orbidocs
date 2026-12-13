@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:federation-guardian-enrollment:v1",
+  "title": "Federation Guardian enrollment",
+  "description": "Structural ingress. The identity reader checks the invitation, embedded descriptor CID and both proof components. Enrollment proves control of the key.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "required": [
+    "schema",
+    "federation-id",
+    "genesis-ceremony-id",
+    "invitation-digest",
+    "key/id",
+    "key/descriptor",
+    "key/backend",
+    "participant-id",
+    "display-name",
+    "created-at",
+    "proof"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "federation-guardian-enrollment.v1"
+    },
+    "federation-id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "genesis-ceremony-id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invitation-digest": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+    },
+    "key/id": {
+      "type": "string",
+      "minLength": 105,
+      "maxLength": 105,
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$"
+    },
+    "key/descriptor": {
+      "$ref": "key-descriptor.v1.schema.json"
+    },
+    "key/backend": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "kind": {
+          "enum": [
+            "software",
+            "hardware"
+          ]
+        }
+      }
+    },
+    "participant-id": {
+      "type": "string",
+      "minLength": 13,
+      "pattern": "^participant:"
+    },
+    "display-name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created-at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proof": {
+      "type": "object",
+      "required": [
+        "suite",
+        "key/id",
+        "mldsa87",
+        "slhdsa-sha2-256s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "suite": {
+          "const": "mldsa87+slhdsa-sha2-256s@v1"
+        },
+        "key/id": {
+          "type": "string",
+          "minLength": 105,
+          "maxLength": 105,
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$"
+        },
+        "mldsa87": {
+          "type": "string",
+          "minLength": 6170,
+          "maxLength": 6170,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "slhdsa-sha2-256s": {
+          "type": "string",
+          "minLength": 39723,
+          "maxLength": 39723,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        }
+      }
+    }
+  }
+}

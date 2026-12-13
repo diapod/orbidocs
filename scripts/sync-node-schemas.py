@@ -301,6 +301,47 @@ SCHEMA_WHITELIST = (
     "whisper-release-intent.v3.schema.json",
     "whisper-source-certificate.v2.schema.json",
     "whisper-source-profile.v2.schema.json",
+    "key-agreement-binding.v1.schema.json",
+    "key-agreement-revocation.v1.schema.json",
+    "artifact-mailbox-epoch.v1.schema.json",
+    "artifact-mailbox-fixture-roster.local.v1.schema.json",
+    "artifact-mailbox-retirement-query.v1.schema.json",
+    "artifact-mailbox-retirement-refusal.v1.schema.json",
+    "agora-recovery-line-cas.v1.schema.json",
+    "agora-recovery-line-receipt.v1.schema.json",
+    "agora-recovery-line-head-query.v1.schema.json",
+    "agora-recovery-line-head-attestation.v1.schema.json",
+    "agora-recovery-line-history-query.v1.schema.json",
+    "agora-recovery-line-history-readback.v1.schema.json",
+    "participant-recovery-bundle.v2.schema.json",
+    "p059-provider-publication-request.local.v1.schema.json",
+    "p059-credential-expiry.local.v1.schema.json",
+    "agora-recording-delete.local.v1.schema.json",
+    "agora-recovery-device-cut.v1.schema.json",
+    "agora-recovery-device-cut-response.v1.schema.json",
+    "agora-recovery-device-successor.v1.schema.json",
+    "agora-recovery-device-successor-response.v1.schema.json",
+    "agora-recovery-device-renewal.v1.schema.json",
+    "agora-recovery-device-renewal-receipt.v1.schema.json",
+    "agora-vault-passport-request.v1.schema.json",
+    "agora-vault-passport.v1.schema.json",
+    "agora-vault-operation.v1.schema.json",
+    "agora-vault-entry.v2.schema.json",
+    "agora-vault-operation-result.v1.schema.json",
+    "agora-vault-prepare-recording.local.v1.schema.json",
+    "agora-vault-prepare-recording-result.local.v1.schema.json",
+    "agora-vault-submit-recording.local.v1.schema.json",
+    "agora-vault-submit-recording-result.local.v1.schema.json",
+    "agora-recording-recipient-policy.v1.schema.json",
+    "agora-recording-read-pointer.v1.schema.json",
+    "agora-vault-grant-request.v1.schema.json",
+    "agora-vault-grant-result.v1.schema.json",
+    "agora-vault-retention-request.v1.schema.json",
+    "agora-vault-retention-result.v1.schema.json",
+    "agora-recovery-authority-query.v1.schema.json",
+    "agora-recovery-authority-observation.v1.schema.json",
+    "key-descriptor.v1.schema.json",
+    "federation-guardian-enrollment.v1.schema.json",
     "witness-key-delegation.v1.schema.json",
     "witness-signing-request.local.v1.schema.json",
     "witness-signing-request.local.v2.schema.json",
@@ -2515,6 +2556,14 @@ SEMANTIC_INVALID_EXAMPLE_WHITELIST = (
 )
 
 GOLDEN_WHITELIST = (
+    "p059-provider-recovery-derivation.v1.json",
+    "p059-xwing-purpose-derivation.v1.json",
+    "p059-vault-recovery-capsule.v1.json",
+    "p104-agora-vault-recording.v2.json",
+    "p104-matrix-mailbox-wire.v2.json",
+    "p104-matrix-mailbox-retirement.v1.json",
+    "genesis-ascii-jcs.v1.json",
+    "p104-genesis-signatures.v1.json",
     "nym-certificate-signing.v1.golden.json",
     "nym-succession.v2.golden.json",
     "artifact-acquisition-identity-v1.golden.json",
@@ -2642,6 +2691,9 @@ def mirror_pairs(node_root: Path) -> Iterator[tuple[Path, Path]]:
         (GOLDEN_WHITELIST, GOLDEN_DIR, contracts / "golden", None),
     ):
         yield from file_pairs(files, source, target, names)
+    did_method = ROOT / "doc/project/40-proposals/108-did-obx-method"
+    yield did_method / "vectors-v1.json", contracts / "golden/did-obx-v1-vectors.json"
+    yield did_method / "did-obx-v1.jsonld", contracts / "jsonld/did-obx-v1.jsonld"
     shared = SCHEMAS_DIR / "_shared"
     for source in sorted(shared.rglob("*.json")):
         yield source, contracts / "schemas/_shared" / source.relative_to(shared)
