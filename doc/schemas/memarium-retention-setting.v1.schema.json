@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:memarium-retention-setting:v1",
+  "title": "memarium-retention-setting.v1",
+  "description": "One complete P091 class map. P036 resolves both maps together and checks class order, uniqueness, applicable settings and change authority.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md",
+    "doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "memarium-retention-setting.v1"
+    },
+    "setting": {
+      "enum": [
+        "default",
+        "ceiling"
+      ]
+    },
+    "classes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "space": {
+            "enum": [
+              "personal",
+              "public"
+            ]
+          },
+          "record/kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-z][a-z0-9]*(?:[-./][a-z0-9]+)*$"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              {
+                "enum": [
+                  "unbounded",
+                  "until-forget"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "space",
+          "record/kind",
+          "value"
+        ],
+        "if": {
+          "properties": {
+            "record/kind": {
+              "const": "whisper-authored-reference"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "space": {
+              "const": "personal"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "setting",
+    "classes"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "setting": {
+            "const": "default"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "classes": {
+            "items": {
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "const": "until-forget"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "setting": {
+            "const": "ceiling"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "classes": {
+            "items": {
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "const": "unbounded"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

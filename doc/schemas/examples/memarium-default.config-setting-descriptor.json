@@ -1,0 +1,22 @@
+{
+  "schema": "config-setting-descriptor.v1",
+  "schema/v": 1,
+  "setting/address": {
+    "scope/kind": "node",
+    "scope/ref": "node:local",
+    "owner/ref": "daemon:memarium",
+    "setting/pointer": "/memarium/retention/default",
+    "contract/revision": "memarium-retention:v1"
+  },
+  "value/schema-ref": "schema:memarium-retention-setting:v1",
+  "scopes/supported": [
+    "node"
+  ],
+  "composition/rule": "replace:v1",
+  "validator/ref": "validator:memarium-retention-default:v1",
+  "sensitive": false,
+  "application/mode": "live-reload",
+  "targets/editable": true,
+  "manual/ref": "manual:memarium-retention:v1",
+  "provenance": "distribution-default"
+}

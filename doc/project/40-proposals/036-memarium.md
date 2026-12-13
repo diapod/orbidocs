@@ -803,7 +803,8 @@ outlive the usual horizon.
    effective only under an unbounded ceiling. Every capture writes a decision,
    even when it only confirms the default, so later default changes neither
    shorten nor extend existing records silently. The latest decision for a
-   target wins; earlier decisions remain history.
+   target wins; earlier ordinary decisions remain history. Removable links have the
+   finite private history specified below.
 3. **Clock.** A horizon counts from the record's `recorded/at`, never from a
    claimed `event/at`.
 4. **Warnings.** A clamp is shown inline during manual or assistant-mediated
@@ -825,6 +826,53 @@ outlive the usual horizon.
    sets its own interval.
 9. **Limitation.** Erasure in the live store does not erase existing backups or
    archival exports; their own retention applies.
+
+#### Decision and policy binding v1
+
+P036-004 owns the [decision shape](../../schemas/memarium-retention-decision.v1.schema.json)
+and these semantic checks. Its [P091 settings](091-file-backed-configuration-and-explainable-composition.md#p036-memarium-retention-horizon-consumer)
+supply two settings for one exact pair of space and record kind. Read both
+from one applied P091 snapshot and bind its single `resolution/id`. Use
+canonical UTC with nine fractional digits for both instants. A
+missing class, invalid combination or inactive setting refuses capture.
+Never infer an infinite horizon from a missing value.
+
+Use a target-local stream keyed by space, record kind, target kind and an
+owner-resolved reference. Check the actor, target and write authority under
+the same owner guard. The owner supplies opaque, independently generated
+32-byte references in canonical unpadded base64url. They grant no access.
+Bind the actor to the verified decision context. For a removable link keep
+the reference mapping and actor provenance exclusively inside the sealed
+partition. Neither a public record ID nor a stable public pseudonym may
+serve as that reference. Reject the removable kind outside Personal.
+
+| Input or event | Owner rule |
+| --- | --- |
+| First capture | Commit revision 1 with the record. Use its trusted UTC `recorded/at`. A missing anchor refuses the operation. Omit event time. The reason `default` binds the actual resolved default. |
+| Positive duration | Compute the minimum of requested seconds and the finite ceiling, or the request under an unbounded ceiling. Set `clamped` exactly on reduction. Add the effective seconds to the original instant with checked arithmetic, preserving fractions. Refuse out-of-range time. |
+| `until-forget` | Allow only under `unbounded` for eligible ordinary records. The effective value is identical and the clamp flag is false. No deadline is synthesized. |
+| Clamp | Expose requested and effective values and the warning before manual confirmation. For automatic capture commit the notice obligation with the decision. |
+| Later decision | Require the current head and the same target and anchor. The next revision is exactly prior + 1. Reject gaps, forks and counter exhaustion. An exact repeated decision returns its saved outcome without a write or a clock reset. |
+| Extension | Require fresh owner authority and a live record. Never resurrect an expired decision. A policy increase or a new default alone cannot extend an existing term. |
+| Recall and expiry | Use the latest committed revision at the read boundary, with exclusive deadline. Retain prior ordinary decisions for history. For the removable class use the stricter rule below, including physical deletion. |
+| Unsupported space | Return `community-governance-required` or `crisis-minimum-protected` before writing. Maintenance reports a typed skip and advances without rewriting the protected record. |
+
+A first decision uses `default` or `explicit`. Later decisions are explicit
+reductions, ceiling reductions or extensions. Use the actual effective
+horizon to distinguish increases. Ceiling reductions retain the prior
+requested term and reapply the new bound. Refuse attempts to change
+history, backdate a decision before the anchor or the prior decision,
+or extend after the previous horizon. A finite ordinary horizon cannot
+become indefinite merely because a setting changes.
+
+An authorized replay compares the complete decision, including reference,
+actor, recorded time, revision and the shared resolution identity. A distinct
+decision cannot reuse an earlier decision reference. Reject an unresolved
+identity, a substituted ceiling or a claimed effective value differing from
+the recomputed result. Use the same rule for preflight and commit. Require
+a fresh review if any reviewed policy input changed. A failed operation
+creates neither a successful decision nor an expiry notice. Keep history
+and latest projection recoverable from the same commit.
 
 #### Removable authorship decision
 

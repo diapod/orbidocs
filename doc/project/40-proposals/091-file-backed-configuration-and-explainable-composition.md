@@ -3155,6 +3155,39 @@ The configuration layer exposes the resolution identity without learning
 the target record or participant. Only P013 persists this class's private
 decisions.
 
+The Alpha P036-004 pair uses the existing node descriptor contract with
+`scope/ref = node:local`, `owner/ref = daemon:memarium`,
+`contract/revision = memarium-retention:v1` and the following two pointers.
+
+| Pointer | Descriptor | Factory entry for Personal / whisper-authored-reference |
+| --- | --- | --- |
+| `/memarium/retention/default` | [Default](../../schemas/examples/memarium-default.config-setting-descriptor.json) | 2,592,000 seconds |
+| `/memarium/retention/ceiling` | [Ceiling](../../schemas/examples/memarium-ceiling.config-setting-descriptor.json) | 7,776,000 seconds |
+
+Each [class map](../../schemas/memarium-retention-setting.v1.schema.json)
+is a complete replacement candidate under `replace:v1`. The current node
+owner validates it before application. Require entries in ascending
+(space, kind) byte order with no duplicate pair and identical class sets
+across the two maps. No wildcard, fallback to another space, deletion of
+a required class or implicit unlimited value. Resolve the default and
+ceiling together. Disallow an indefinite default with a finite ceiling.
+Finite defaults above the ceiling remain visible to the clamp rule.
+Any ordinary class needs its own explicit policy before capture.
+
+Use the current applied values as the comparison basis. A changed default
+affects new captures only. A shorter ceiling is active for new decisions
+immediately. A move to `unbounded` is an increase. Never apply an increase
+without a current explicit operator decision bound to the exact proposed
+value and predecessor. Reject module increases. Require separate proposals
+for mixed changes so a pending increase cannot postpone a reduction.
+Apply reductions first and re-resolve the later candidate. Replaying a
+confirmed value cannot raise a newly lowered ceiling. Application mode
+does not bypass these admission checks. The host exposes both settings from
+one applied snapshot to P036 with a single `resolution/id`. Refuse partial
+activation. Each map contains 1 to 256 classes.
+These descriptor examples freeze the consumer contract. They do not install
+the settings at runtime.
+
 ## P013 cooperative interest masking consumer
 
 Planned (2026-10-27). [P013-CIM-004 and P013-CIM-005](013-whisper-social-signal-exchange/cooperative-interest-masking.md#cooperative-interest-masking)
