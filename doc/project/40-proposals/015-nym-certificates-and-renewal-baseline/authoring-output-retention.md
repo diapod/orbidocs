@@ -494,6 +494,17 @@ For `targetDigest` hash JCS of the following typed value.
 | `reply` | `[peer, family, artifactId, artifactDigest]` of the admitted reply offer |
 | `consent` | `[peer, family, artifactId, artifactDigest, offerKey, notificationId, decisionGeneration]` of the bound offer and INAC notification |
 
+For an unbound reply, derive the expected issuer peer, sealed schema and
+artifact identifier from the adopted profile and verified exchange. Resolve
+exactly that coordinate with content type `application/json` through INAC.
+No client or module supplies the digest. Require a single retained offer
+with a current pending notification and no attached passport. A second
+digest for that coordinate makes selection ambiguous, including when its
+decision has already settled. Do not select by recency or arrival order.
+Repeat the lookup on the participant's explicit `reply` command before
+binding the displayed digest. The binding selects immutable bytes only.
+It cannot issue consent, admit a payload or overwrite an earlier binding.
+
 The INAC owner supplies the exact current notification and its unsigned
 integer decision generation. Reopening an unused, expired invitation
 increments the generation. Even reuse of the same notification identifier
