@@ -507,6 +507,24 @@ Resolve missing or stale recovery, eligibility or status before emission.
 Old applicant outcomes remain readable within their original horizons
 under current admission even if the draft has expired.
 
+The private `outbound` field reports the latest prepared phase with an
+observed AD run. Show only `phase` and the [AD transport status](../../../schemas/artifact-delivery-result.v1.schema.json).
+Omission alone cannot authorize transmission. A retained run and a fresh
+`send` opportunity are mutually exclusive. The applicant's delivery fields
+still describe its own checkpoints. An accepted handoff proves neither
+delivery to the issuer nor an issuance decision.
+
+For each prepared phase, derive the outbound identity from the verified
+checkpoint in the admitted partition. Require an adopted profile and peer,
+matching bootstrap descriptor and a current owner witness. Only proven
+absence in complete AD history can expose a send step. Use the original
+request deadline bounded by the current lease and publication window.
+After a separate presentation, verify the displayed step again, recheck
+before putting the retained ciphertext, and check the exact plan and
+current authority at AD commit. Commit the delivery and its initial
+receipt together. A lost result, conflicting plan or uncertain history
+requires owner readback. A certification read cannot initiate a handoff.
+
 ##### Two decisions and one signature
 
 P013 owns [candidate approval](../013-whisper-social-signal-exchange.md#participant-review-of-a-contribution)

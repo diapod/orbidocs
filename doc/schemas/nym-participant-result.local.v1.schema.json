@@ -393,12 +393,35 @@
         "recovery/current": {
           "$ref": "nym-issuance-readback.local.v3.schema.json#/properties/recovery~1current"
         },
+        "outbound": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "phase": {
+              "enum": ["key-request", "request"]
+            },
+            "transport": {
+              "$ref": "artifact-delivery-result.v1.schema.json#/properties/status"
+            }
+          },
+          "required": ["phase", "transport"]
+        },
         "steps": {
           "type": "array",
           "maxItems": 8,
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/step"
+          }
+        }
+      },
+      "if": { "required": ["outbound"] },
+      "then": {
+        "properties": {
+          "steps": {
+            "not": {
+              "contains": { "properties": { "action": { "const": "send" } } }
+            }
           }
         }
       },
