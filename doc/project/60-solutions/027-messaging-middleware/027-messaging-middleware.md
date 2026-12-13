@@ -503,8 +503,16 @@ elapsed V2 jobs of the current restore origin before counting occupied
 slots in the same transaction. A job at its deadline no longer counts.
 A missing owner key occupies a slot until resolution or expiry. The worker
 also excludes expired jobs from selection when the cleanup batch is full
-of older origins. A full live queue or an oversized payload gives a
-terminal recording failure. Message delivery stands in either case.
+of older origins. A full live queue stops the new recording while
+message delivery stands.
+
+The staging transaction charges the encoded preparation against the
+32 MiB budget of active V2 jobs in the same restore origin. An exact fit
+succeeds. Insufficient headroom defers installation. An oversized entry
+can fail terminally only while the job remains unprepared. If another
+worker committed a preparation first, a late size refusal leaves those
+bytes and their retry state intact. A terminal refusal that committed
+first bars late installation.
 
 The host-local V2 caps are 176 KiB for the raw entry and 248 KiB for the
 JSON control body within the default 256 KiB middleware channel.
