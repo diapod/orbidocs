@@ -354,6 +354,31 @@ Show codes and deadlines only. Work references and continuations stay with
 the trusted UI owner. No unlock lease, general work-read or signing power
 follows from these actions. Missing partition continuity requires recovery.
 
+#### Participant full work page
+
+The supervised UI owner uses a distinct host-only action
+`whisper.participant.work-full` with purpose `view-own-work`. It grants
+one kind of operation, a full list. The [P080 child](../080-multiplexed-middleware-channel-executor.md#participant-module-reference-v1)
+is a separate permission. Neither path implies the other. Both reuse the
+full P015 selection and page validation, owner partition and projection.
+No operator credentials, module identity, lease selection or client-supplied
+participant may enter the input. Reject even an empty or null
+`local-passphrase` before binding the request.
+
+The supervisor can grant the direct action only during an existing
+interactive lease for this authenticated session. Bind the independent
+P024 permission generation to that lease. Cap calls at the earliest of
+lease, session, action and challenge deadlines. Recheck before opening
+the partition, after waiting for its writer, at each private opening and
+before release, including empty results. Use the already unlocked root
+only, without refreshing or reopening it. Return only the selected
+`locked=false` page. No implicit limited response.
+
+Lock, lease expiry or replacement ends the full permission. Outstanding
+calls, private results and cursors cannot resume on the next unlock, even
+for the same person. A new grant requires a fresh generation. Limited
+view and stop remain independently available under their own permissions.
+
 #### Revision and stop
 
 Compute `work/revision` as SHA-256 over this JCS array.
