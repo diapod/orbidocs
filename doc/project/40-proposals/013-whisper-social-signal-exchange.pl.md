@@ -1516,6 +1516,133 @@ zamyka się dopiero po złożonym przebiegu Story 014.
 | P013-DFR-005 | Decyzja o koniunkcji w transmisji | todo | P013-DFR-001; P078-011–012 | Porównanie wyłącznie OR ze złożonymi terminami koniunkcyjnymi na korpusie fixture’ów raportuje pełność i precyzję lokalnych dopasowań, bajty na epokę oraz szacowaną liczebność zbioru anonimowości na zapytanie. Decyzję zapisuje się w tej sekcji; do tego czasu domyślne pozostaje wyłącznie OR. |
 | P013-DFR-006 | Przekazanie do pokoju zrzeszenia z udostępnianiem prac | todo | P070; S018; P036-007 | Po opt-in przekazanie do Room oferuje wklejony tekst, powiązany wątek wiadomości i linki zewnętrzne. Udostępnienie załącznika Memarium wymaga jawnego obniżenia klasyfikacji dla każdego udostępnienia i pokazuje audytorium Room; linki zewnętrzne niosą ostrzeżenie o wyjściu poza gwarancje. Dołączenie do pokoju niczego nie udostępnia automatycznie. |
 
+### Prywatny szkic uczestnika v1 {#participant-intake-v1}
+
+P013-PA-001 ustala kontrakt właściciela, P013-PA-002 odpowiada za wykonanie.
+[P024](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+dostarcza uczestnika, generację i dokładne uprawnienie. Odbiorca hosta
+`whisper-intake` przyjmuje jedno [żądanie](../../schemas/whisper-intake-command.local.v1.schema.json)
+i zwraca jeden [wynik](../../schemas/whisper-intake-result.local.v1.schema.json).
+Wymagamy odblokowanego klucza i ważnej dzierżawy uczestnika. Przed rezerwacją
+wiążemy wejście, czynność i rodzinę odpowiedzi. Limit każdego dokumentu
+wynosi 128 KiB w JCS. Odrzucamy duplikaty, obce pola i nieobsługiwane wersje.
+
+| Czynność | Dokładna operacja P072 | Cel | Skutek |
+|---|---|---|---|
+| `list` | `whisper.participant.intake-list` | `list-own-drafts` | Strona dopuszczonych opisów. |
+| `detail` | `whisper.participant.intake-detail` | `read-own-stage` | Tylko bieżący etap wskazanej rewizji. |
+| `result` | `whisper.participant.intake-result` | `recover-own-write` | Tylko pierwotne potwierdzenie. |
+| `create` | `whisper.participant.intake-create` | `create-own-draft` | Tekst ręczny → raw-private. |
+| `receive` | `whisper.participant.intake-receive` | `accept-reviewed-source` | Dopuszczone źródło → raw-private. |
+| `redact` | `whisper.participant.intake-redact` | `edit-own-redaction` | Surowy tekst lub redakcja → redaction-draft. |
+| `candidate` | `whisper.participant.intake-candidate` | `edit-own-candidate` | Redakcja lub kandydat → candidate-ready. |
+| `quarantine` | `whisper.participant.intake-quarantine` | `quarantine-own-draft` | Edytowalny etap → quarantined. |
+| `discard` | `whisper.participant.intake-discard` | `discard-own-draft` | Edytowalny etap → discarded. |
+
+Każdy dokładny cel `host/<operacja>` wymaga prywatnej trasy lokalnej,
+rejestracji i aktywnego uprawnienia. Wykluczamy publiczny dostęp,
+delegowanie, federację, alias operatora, wieloznaczniki i dziedziczenie
+ogólnego grantu `whisper.intake`. P080-049 osobno sprawdza restart i ponowną
+admisję. Nadzorowana projekcja może korzystać wyłącznie z `list` przez
+odrębnie zarejestrowane odwzorowanie P080-048 ze świeżym kontekstem rodzica
+i zawężonym kontekstem potomnym. Kontrakt nie instaluje trasy modułu.
+Bajty etapów pozostają w zaufanej granicy redakcji. Przeglądanie niczego
+nie tworzy, nie odblokowuje klucza, nie certyfikuje i nie publikuje.
+
+#### Piecza i kontynuacje {#custody-and-continuations}
+
+Obowiązuje dotychczasowy słownik stanów. Kwarantanna i porzucenie są
+ostateczne. Każdy tekst prywatny mieści się w 16 384 bajtach UTF-8 i zawiera
+coś poza białymi znakami. Tworzenie nadaje losową 32-bajtową referencję
+w base64url bez dopełnienia oraz rewizję 1. Udana edycja porównuje i zwiększa
+rewizję szkicu. Przy zatwierdzeniu i wydaniu ponownie sprawdzamy uczestnika,
+dzierżawę, uprawnienie, czas życia i rewizję. Dostępne czynności wynikają
+z etapu i aktualnych uprawnień. Przegląd wymaga kandydata.
+[Oba przeglądy](#participant-review-of-a-contribution) używają bieżącej
+rewizji, jej pochodzenia oraz dokładnego tematu i treści. Certyfikacja,
+przegląd, podpis, zgłoszenie i ujawnienie mają osobne wyniki. Zapisany
+podpis odczytujemy przez P015, admisję przez P035.
+
+Migracja SQLite dodaje kolumnę właściciela dopuszczającą NULL. Takie
+wiersze pozostają wyłącznie u operatora. Przypisanie wymaga odrębnej
+zgody migracyjnej i wykazanego pochodzenia. Po wycofaniu wersji stary
+czytnik musi odmówić otwarcia magazynu uczestnika. Materiał, limity, klucze
+operacji, synchronizacja i sprzątanie są odrębne dla każdego uczestnika.
+Pieczętujemy wszystkie etapy. Od utworzenia obowiązuje decyzja P036-004
+ograniczona pieczą. Sprawdzamy ją przy każdym użyciu. Edycja i ponowienie
+nie odnawiają terminu. Dokładne rewizje etapów synchronizujemy przez
+[P036-014](036-memarium.md#participant-resource-selection-v1) w przestrzeni
+Personal wyłącznie dla właściciela. Żaden etap nie trafia do ogólnego
+widoku. Zastąpienie, wygaśnięcie lub porzucenie natychmiast zamyka dostęp
+do poprzednich bajtów, także przez wcześniejsze wyniki. Uzgadniamy zaległe
+wycofania. Prywatne potwierdzenie ma własny termin. Awaria synchronizacji
+nie zmienia właściciela ani nie uprawnia do obejścia tej drogi.
+
+Stronicowanie stosuje [prawo P036](036-memarium.md#participant-resource-selection-v1)
+na indeksie uczestnika według niezmiennego czasu utworzenia i referencji
+szkicu, malejąco. Ustalamy granicę wstawień. Filtr i aktualne uprawnienia
+poprzedzają limit 1–64 widocznych opisów. Kontynuacja wiąże widok, aktora,
+odbiorcę, politykę, filtr i dzierżawę na najwyżej dziesięć minut.
+Zmiana wiązania wymaga odświeżenia. Etapy mogą się zmienić między stronami.
+Pomijamy wygasłe szkice. Nie ujawniamy liczby ani ostatniego ukrytego elementu.
+
+Przed wysłaniem właściciel rezerwuje prywatną losową 32-bajtową referencję
+zmiany na najwyżej dziesięć minut w granicach bieżącej dzierżawy.
+Wywołujący nie nadaje nowych kluczy. Zużyte referencje nie wracają do puli.
+Właściciel wiąże ją z dokładnym JCS żądania i tożsamością producenta,
+jeśli występuje. Zmiana, źródło, retencja, intencja synchronizacji i trwałe
+potwierdzenie powstają atomowo. Zapis i odczyt wyniku zwracają
+`action=result` z pierwotnym etapem, rewizją i czasem. Odczyt ograniczamy
+pierwotnym terminem szkicu i pieczy, również po porzuceniu. Do tego czasu
+zachowujemy nieprzezroczysty znacznik użytego klucza. Dokładne ponowienie
+po świeżej admisji zwraca wyłącznie potwierdzenie. Zmienione wejście powoduje
+konflikt. Po utracie odpowiedzi najpierw sprawdzamy wynik. Brak lub
+wygaśnięcie potwierdzenia daje `result-unknown`. Nie orzekamy braku skutku
+i nie ponawiamy automatycznie. Nowy skutek wymaga żywej rezerwacji.
+Upływ jej okna wyklucza ponowne otwarcie starej operacji.
+
+#### Granica sprawdzonego producenta {#reviewed-producer-boundary}
+
+Dla `receive` rozwiązujemy referencję już dopuszczonego prywatnego
+przekazania. Używamy [szkicu P078](../../schemas/weak-signal-whisper-draft.local.v2.schema.json)
+i sprawdzamy skróty znaleziska i przeglądu w ich oryginalnych kodowaniach.
+Wejściem `handoff/digest` jest JCS poniższej uporządkowanej krotki.
+Stosujemy SHA-256 z prefiksem `sha256:` i base64url bez dopełnienia.
+
+```text
+["orbiplex.whisper-intake-handoff.v1", producerId, producerContract,
+ "whisper-intake", receiverContract, subjectRef, handoffRef,
+ draftV2, reviewedIntentDigest, claims, custodyUntil]
+```
+
+Właściciel dostarcza uczestnika i zweryfikowaną jawną intencję przyjęcia.
+Skrót intencji obejmuje JCS krotki
+`["orbiplex.whisper-intake-consent.v1", subjectRef, handoffRef, producerId, draftId, reviewDigest, "accept-reviewed-source"]`.
+Używamy `draft/id` i `source/review-digest` z draftV2.
+W kolejności ze szkicu wiążemy każde roszczenie z niezmiennym oryginałem
+lub reprezentacją, migawką, klasyfikacją, generacją, skrótem i wyłącznym
+terminem. Wymagamy co najmniej jednego oryginału. Każdy element `claims`
+ma postać `[claimFromDraft, contentDigest, until]`. Dokładne bajty materiału
+skracamy tym samym algorytmem. Obowiązuje najwcześniejszy termin.
+Przed pierwszym zapisem sprawdzamy producenta, odbiorcę, docelowego
+uczestnika, przegląd, klasyfikację i wszystkie terminy. Jedynym wejściem
+tekstowym jest dopuszczone zredagowane streszczenie z chronionym
+pochodzeniem. Odzyskanie potwierdzenia nie wymaga odczytu u producenta.
+Referencja nie upoważnia do pobierania, używania kluczy ani publikacji.
+Szkic P078 nadal wymaga przeglądu publikacji v3. Edycje zachowują to
+pochodzenie. W tej gałęzi nie udostępniamy czynności tworzenia kandydata
+v2. Integrację producenta prowadzą P078-017/018.
+
+Wadliwy dokument daje `invalid-request`. Brak uprawnienia lub dzierżawy
+rozstrzygamy przed wyszukaniem. Obcy, historyczny i nieobecny cel daje to
+samo `not-available`. Nieaktualna uprawniona rewizja daje `refresh-required`,
+podmiana klucza `operation-conflict`, zmiana przeglądu `review-changed`,
+koniec pieczy `custody-expired`. Odróżniamy `source-unavailable` od
+`owner-unavailable`. Odczyty można wznowić po odzyskaniu zależności.
+Przekroczenie budżetu oznacza `limit-exceeded`, bez obcinania wyniku.
+Sprawdzamy odmowy bez skutków przy zmianie uczestnika, wersji,
+producenta, kolejności roszczeń, przeglądu i po terminie.
+
 ### Przegląd wkładu przez uczestnika {#participant-review-of-a-contribution}
 
 P013-PA-001/003 zapisuje dwie jawne decyzje dopuszczonego uczestnika.
@@ -1595,7 +1722,7 @@ szkicu i odczyt wyniku, zanim dostępne staną się certyfikacja lub publikacja
 
 | ID | Pozycja | Status | Zależności | Rezultat i bramka | Konsumenci (nie warunki wstępne) |
 |---|---|---|---|---|---|
-| P013-PA-001 | Zamrożenie intake uczestnika i przekazania kandydata | todo | P024-009; P036-012; P036-004 | Zamrozić własność uczestnika, powiązania producenta/widoku oraz retencję/pieczę nad surowym wejściem, szkicami, rewizjami kandydatów, lokalnym SQLite i synchronizacją Memarium. Zdefiniować wykluczenie/migrację legacy, ograniczone API list/szczegółów/mutacji i dokładne przekazanie kandydata/proweniencji/audytorium/digestu przeglądu do P015. Aktor pochodzi z dopuszczonego kontekstu; ID nie są grantami. Zamrozić mapowania schematów/tras/rejestru i negatywne fixture’y. Publiczne przeglądanie nie tworzy intake, nie wydaje nymu ani nie odblokowuje klucza. Uwzględnić ograniczoną aktywność/status uczestnika i referencje do odzyskiwalnych szkiców z rewizją właściciela, retencją, dozwoloną kontynuacją i semantyką nieznanego wyniku; są to domenowe projekcje odczytu, nie magazyn historii UI. Uwzględnić przekazanie od zewnętrznego, przejrzanego producenta: dokładne digesty źródła/reprezentacji i przeglądu, klasyfikację, skończoną pieczę/wygaśnięcie, zamierzonego uczestnika-właściciela i wersje kontraktów producenta/odbiorcy. Przyjmować tylko referencje dopuszczone przez właściciela; ustalenie, intencja szkicu ani receipt źródła nie przenoszą władzy podpisania/publikacji. Zamrozić osobne wyniki szkicu/przeglądu/podpisu/przedłożenia/ujawnienia i autorytatywne wyszukiwanie po utracie odpowiedzi; niezgodne wersje lub wygasła piecza odmawiają bez ponownego pobrania lub odtwarzania skutku. [Usuwalna referencja](#private-authorship-memory). | P013-PA-002; P015-009; P098-010c |
+| P013-PA-001 | Zamrożenie intake uczestnika i przekazania kandydata | partial | P024-009; P036-012; P036-004 | [API](#participant-intake-v1). Zamrozić własność uczestnika, powiązania producenta/widoku oraz retencję/pieczę nad surowym wejściem, szkicami, rewizjami kandydatów, lokalnym SQLite i synchronizacją Memarium. Zdefiniować wykluczenie/migrację legacy, ograniczone API list/szczegółów/mutacji i dokładne przekazanie kandydata/proweniencji/audytorium/digestu przeglądu do P015. Aktor pochodzi z dopuszczonego kontekstu; ID nie są grantami. Zamrozić mapowania schematów/tras/rejestru i negatywne fixture’y. Publiczne przeglądanie nie tworzy intake, nie wydaje nymu ani nie odblokowuje klucza. Uwzględnić ograniczoną aktywność/status uczestnika i referencje do odzyskiwalnych szkiców z rewizją właściciela, retencją, dozwoloną kontynuacją i semantyką nieznanego wyniku; są to domenowe projekcje odczytu, nie magazyn historii UI. Uwzględnić przekazanie od zewnętrznego, przejrzanego producenta: dokładne digesty źródła/reprezentacji i przeglądu, klasyfikację, skończoną pieczę/wygaśnięcie, zamierzonego uczestnika-właściciela i wersje kontraktów producenta/odbiorcy. Przyjmować tylko referencje dopuszczone przez właściciela; ustalenie, intencja szkicu ani receipt źródła nie przenoszą władzy podpisania/publikacji. Zamrozić osobne wyniki szkicu/przeglądu/podpisu/przedłożenia/ujawnienia i autorytatywne wyszukiwanie po utracie odpowiedzi; niezgodne wersje lub wygasła piecza odmawiają bez ponownego pobrania lub odtwarzania skutku. [Usuwalna referencja](#private-authorship-memory). | P013-PA-002; P015-009; P098-010c |
 | P013-PA-002 | Izolacja intake uczestnika i zachowanych etapów | todo | P013-PA-001; P024-010; P036-014; P080-049 | Wdrożyć intake związany z uczestnikiem, zabezpieczenia odczytu/edycji oraz synchronizację/czyszczenie etapów pod władzą modułu i uczestnika. Dowieść izolacji O/P/Q w SQLite i Memarium, jawnej atrybucji legacy, restartu/replayu, retencji i odmowy przy niedostępności właściciela. Etapy surowe/szkicowe pozostają wewnątrz dopuszczonej prywatnej granicy redakcji i poza ogólnym odkrywaniem pamięci. Użyć fixture’ów kandydatów; zadanie nie wymaga certyfikacji/podpisywania ani ukończonego UI. Dodać jawną, nullable kolumnę właściciela-uczestnika do SQLite intake: istniejące wiersze NULL pozostają wyłącznie legacy/operatorskie i nigdy nie są przypisywane na podstawie bieżącego logowania. Ścieżki uczestnika wymagają właściciela nie-NULL. Podzielić klucze operacji/idempotencji i czyszczenie etapów według właściciela; przejrzeć migrację i rollback bez ujawniania uczestnika przez cudzą przestrzeń nazw. Dostarczyć ograniczoną projekcję aktywności/statusu/wznowienia z tego samego magazynu właściciela, z niezależnym zachowaniem kontynuacji i wygasłego szkicu. Retencja intake nadal jest tu wymagana; oddzielenie powiązań producenta od odczytów eksploratora nie odracza czyszczenia. Ponownie walidować powiązania podmiotu, źródła i pieczy producenta/odbiorcy przed przyjęciem zewnętrznego szkicu; ograniczyć klucz operacji i wyszukiwanie wyniku do uczestnika. Zachować dokładne wcześniejsze wyniki po utracie odpowiedzi i oddzielić awarie źródła/właściciela od braku szkicu. | P013-PA-003; P098-006; P098-014 |
 | P013-ARCHIVE-001 | [Wspólne archiwum publicznych pogłosek](#shared-public-archive) | todo | P035; P036-012; P036-014; S020 | Jeden konsument P013 w hoście czyta wszystkie dopuszczone publiczne pogłoski z lokalnej Agory bez danych o autorstwie. B24 wymaga odbioru z innego węzła, wykrycia tematów i odtworzenia pełnego członkostwa bez przypisania do uczestnika. | P013-PA-003 |
 | P013-PA-003 | Złożenie przeglądania i wkładu uczestnika | todo | P013-PA-002; P015-010; P026-015; P013-ARCHIVE-001; P036-004; P036-006 | Zintegrować dopuszczone przeglądanie pogłosek i prywatny intake przez dokładny przegląd/certyfikację/podpis/publikację/odczyt wyniku v2. Zachować osobne skutki, wersje źródła/śladu i zgodę; nigdy nie wracać do autora local-primary ani widza operatorskiego. Dowieść rzeczywistego workflowu właściciela/modułu z O/P/Q, zmienionym przeglądem, zablokowanym kluczem, utratą odpowiedzi, referencjami operacji innych uczestników i ukrytymi polami kuracji. Zachować lokalne referencje własnych wyników dla DFR-003. Przekazać odpowiednie dowody ekspozycji do P013-AE-001/P026-008; szersze macierze pozostają otwarte. Whisper odpowiada za orkiestrację wkładu i autoryzowaną projekcję wyniku; konsumuje wyniki kryptograficzne P015 bez ich dublowania. Rozróżniać stany podpisany, przedłożony, potwierdzony transportowo i ujawniony, włącznie z niepewnością. [Usuwalna referencja](#private-authorship-memory). [Dwa przeglądy](#participant-review-of-a-contribution). | P013-DFR-003; P098-006; P098-014 |

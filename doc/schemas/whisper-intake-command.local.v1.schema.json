@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-intake-command.local:v1",
+  "title": "whisper-intake-command.local.v1",
+  "description": "One private participant request. Host dispatch supplies the subject and authority. Each mutation has one owner-local retry key.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md"
+  ],
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-command.local.v1"
+        },
+        "action": {
+          "const": "list"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "limit"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-command.local.v1"
+        },
+        "action": {
+          "const": "detail"
+        },
+        "draft/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "draft/ref",
+        "draft/revision"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-command.local.v1"
+        },
+        "action": {
+          "const": "result"
+        },
+        "operation/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "operation/ref"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-command.local.v1"
+        },
+        "action": {
+          "const": "create"
+        },
+        "operation/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "raw/text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "operation/ref",
+        "raw/text"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-command.local.v1"
+        },
+        "action": {
+          "const": "receive"
+        },
+        "operation/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "producer/id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[a-z][a-z0-9]*([.-][a-z0-9]+)*$"
+            },
+            "producer/contract": {
+              "const": "weak-signal-whisper-draft.local.v2"
+            },
+            "receiver/contract": {
+              "const": "whisper-intake-command.local.v1"
+            },
+            "handoff/ref": {
+              "type": "string",
+              "minLength": 43,
+              "maxLength": 43,
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            },
+            "handoff/digest": {
+              "type": "string",
+              "minLength": 50,
+              "maxLength": 50,
+              "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            },
+            "custody/until": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 20,
+              "maxLength": 30,
+              "pattern": "Z$"
+            }
+          },
+          "required": [
+            "producer/id",
+            "producer/contract",
+            "receiver/contract",
+            "handoff/ref",
+            "handoff/digest",
+            "custody/until"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "operation/ref",
+        "source"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-command.local.v1"
+        },
+        "action": {
+          "const": "redact"
+        },
+        "operation/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "redacted/text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "operation/ref",
+        "draft/ref",
+        "draft/revision",
+        "redacted/text"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-command.local.v1"
+        },
+        "action": {
+          "const": "candidate"
+        },
+        "operation/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "topic/key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "content": {
+          "$ref": "whisper-signal-draft.local.v1.schema.json"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "operation/ref",
+        "draft/ref",
+        "draft/revision",
+        "topic/key",
+        "content"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-command.local.v1"
+        },
+        "action": {
+          "const": "quarantine"
+        },
+        "operation/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "reason": {
+          "enum": [
+            "sensitive",
+            "unsafe-source",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "operation/ref",
+        "draft/ref",
+        "draft/revision",
+        "reason"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-command.local.v1"
+        },
+        "action": {
+          "const": "discard"
+        },
+        "operation/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "operation/ref",
+        "draft/ref",
+        "draft/revision"
+      ]
+    }
+  ]
+}

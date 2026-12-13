@@ -1,0 +1,567 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-intake-result.local:v1",
+  "title": "whisper-intake-result.local.v1",
+  "description": "Owner-projected draft state or immutable mutation result. No raw text in a list, saved acknowledgement or refusal.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md"
+  ],
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "draft/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "stage": {
+          "enum": [
+            "raw-private",
+            "redaction-draft",
+            "candidate-ready",
+            "quarantined",
+            "discarded"
+          ]
+        },
+        "recorded/at": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 30,
+          "pattern": "Z$"
+        },
+        "retain/until": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 30,
+          "pattern": "Z$"
+        },
+        "sync": {
+          "enum": [
+            "pending-private-seal",
+            "synced-private",
+            "skipped-local-only",
+            "failed-retryable",
+            "failed-policy-denied"
+          ]
+        },
+        "permitted": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "detail",
+              "redact",
+              "candidate",
+              "quarantine",
+              "discard",
+              "review"
+            ]
+          }
+        }
+      },
+      "required": [
+        "draft/ref",
+        "draft/revision",
+        "stage",
+        "recorded/at",
+        "retain/until",
+        "sync",
+        "permitted"
+      ]
+    },
+    "ack": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "mutation": {
+          "enum": [
+            "create",
+            "receive",
+            "redact",
+            "candidate",
+            "quarantine",
+            "discard"
+          ]
+        },
+        "applied/at": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 30,
+          "pattern": "Z$"
+        },
+        "stage": {
+          "enum": [
+            "raw-private",
+            "redaction-draft",
+            "candidate-ready",
+            "quarantined",
+            "discarded"
+          ]
+        },
+        "lookup/until": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 30,
+          "pattern": "Z$"
+        }
+      },
+      "required": [
+        "operation/ref",
+        "draft/ref",
+        "draft/revision",
+        "mutation",
+        "applied/at",
+        "stage",
+        "lookup/until"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "mutation": {
+              "enum": [
+                "create",
+                "receive"
+              ]
+            },
+            "stage": {
+              "const": "raw-private"
+            }
+          }
+        },
+        {
+          "properties": {
+            "mutation": {
+              "enum": [
+                "redact"
+              ]
+            },
+            "stage": {
+              "const": "redaction-draft"
+            }
+          }
+        },
+        {
+          "properties": {
+            "mutation": {
+              "enum": [
+                "candidate"
+              ]
+            },
+            "stage": {
+              "const": "candidate-ready"
+            }
+          }
+        },
+        {
+          "properties": {
+            "mutation": {
+              "enum": [
+                "quarantine"
+              ]
+            },
+            "stage": {
+              "const": "quarantined"
+            }
+          }
+        },
+        {
+          "properties": {
+            "mutation": {
+              "enum": [
+                "discard"
+              ]
+            },
+            "stage": {
+              "const": "discarded"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-result.local.v1"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "action": {
+          "const": "list"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/summary"
+          }
+        },
+        "next/after": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "schema",
+        "status",
+        "action",
+        "items"
+      ],
+      "if": {
+        "required": [
+          "next/after"
+        ]
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-result.local.v1"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "action": {
+          "const": "detail"
+        },
+        "item": {
+          "$ref": "#/$defs/summary"
+        },
+        "material": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stage": {
+                  "const": "raw-private"
+                },
+                "raw/text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "stage",
+                "raw/text"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stage": {
+                  "const": "redaction-draft"
+                },
+                "redacted/text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "stage",
+                "redacted/text"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stage": {
+                  "const": "candidate-ready"
+                },
+                "topic/key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "content": {
+                  "$ref": "whisper-signal-draft.local.v1.schema.json"
+                },
+                "provenance/digest": {
+                  "type": "string",
+                  "minLength": 50,
+                  "maxLength": 50,
+                  "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+                }
+              },
+              "required": [
+                "stage",
+                "topic/key",
+                "content",
+                "provenance/digest"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stage": {
+                  "const": "quarantined"
+                },
+                "reason": {
+                  "enum": [
+                    "sensitive",
+                    "unsafe-source",
+                    "other"
+                  ]
+                }
+              },
+              "required": [
+                "stage",
+                "reason"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stage": {
+                  "const": "discarded"
+                }
+              },
+              "required": [
+                "stage"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "status",
+        "action",
+        "item",
+        "material"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "properties": {
+                  "stage": {
+                    "const": "raw-private"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "material": {
+                "properties": {
+                  "stage": {
+                    "const": "raw-private"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "properties": {
+                  "stage": {
+                    "const": "redaction-draft"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "material": {
+                "properties": {
+                  "stage": {
+                    "const": "redaction-draft"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "properties": {
+                  "stage": {
+                    "const": "candidate-ready"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "material": {
+                "properties": {
+                  "stage": {
+                    "const": "candidate-ready"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "properties": {
+                  "stage": {
+                    "const": "quarantined"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "material": {
+                "properties": {
+                  "stage": {
+                    "const": "quarantined"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "properties": {
+                  "stage": {
+                    "const": "discarded"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "material": {
+                "properties": {
+                  "stage": {
+                    "const": "discarded"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-result.local.v1"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "action": {
+          "const": "result"
+        },
+        "result": {
+          "$ref": "#/$defs/ack"
+        }
+      },
+      "required": [
+        "schema",
+        "status",
+        "action",
+        "result"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-intake-result.local.v1"
+        },
+        "status": {
+          "const": "refused"
+        },
+        "reason": {
+          "enum": [
+            "invalid-request",
+            "not-authorized",
+            "key-locked",
+            "not-available",
+            "refresh-required",
+            "operation-conflict",
+            "review-changed",
+            "custody-expired",
+            "source-unavailable",
+            "owner-unavailable",
+            "result-unknown",
+            "limit-exceeded"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "status",
+        "reason"
+      ]
+    }
+  ]
+}

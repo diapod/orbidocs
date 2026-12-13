@@ -1586,6 +1586,129 @@ run.
 | P013-DFR-005 | Decide the wire conjunction rule | todo | P013-DFR-001; P078-011–012 | A fixture-corpus comparison of OR-only and pre-composed conjunction terms reports local match recall and precision, bytes per epoch and an estimated anonymity-set size per query. The decision is recorded in this section; OR-only remains the default until then. |
 | P013-DFR-006 | Association-room handoff with work sharing | todo | P070; S018; P036-007 | After opt-in, the Room handoff offers pasted text, a linked message thread and external links. Sharing a Memarium attachment requires explicit per-share declassification and shows the Room audience; external links carry an outside-guarantees warning. Joining a room shares nothing automatically. |
 
+### Participant intake v1
+
+P013-PA-001 freezes the private owner port. P013-PA-002 implements it.
+[P024](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+supplies the participant, generation and exact grant. The direct host receiver
+`whisper-intake` admits one [command](../../schemas/whisper-intake-command.local.v1.schema.json)
+and returns one [result](../../schemas/whisper-intake-result.local.v1.schema.json).
+Require an unlocked participant lease. Bind the input, action and selected
+result family before reserving the operation. Maximum JCS size is 128 KiB
+per document. Reject duplicates, unsupported versions and unknown fields.
+
+| Action | Exact P072 operation | Purpose | Effect |
+|---|---|---|---|
+| `list` | `whisper.participant.intake-list` | `list-own-drafts` | Page of authorized summaries. |
+| `detail` | `whisper.participant.intake-detail` | `read-own-stage` | Current stage only at the requested revision. |
+| `result` | `whisper.participant.intake-result` | `recover-own-write` | Original acknowledgement only. |
+| `create` | `whisper.participant.intake-create` | `create-own-draft` | Manual text → raw-private. |
+| `receive` | `whisper.participant.intake-receive` | `accept-reviewed-source` | Authorized source → raw-private. |
+| `redact` | `whisper.participant.intake-redact` | `edit-own-redaction` | Raw or redaction → redaction-draft. |
+| `candidate` | `whisper.participant.intake-candidate` | `edit-own-candidate` | Redaction or candidate → candidate-ready. |
+| `quarantine` | `whisper.participant.intake-quarantine` | `quarantine-own-draft` | Live editable stage → quarantined. |
+| `discard` | `whisper.participant.intake-discard` | `discard-own-draft` | Live editable stage → discarded. |
+
+Reserve each exact `host/<operation>` as a private host-local route.
+No public dispatch, delegation, federation, operator alias or wildcard.
+Registration and an active permission are prerequisites to execution.
+Never adapt the generic `whisper.intake` grant. P080-049 must test restart
+and readmission separately. A supervised projection may only ask for
+`list` through a separately registered exact P080-048 mapping with fresh
+parent and narrower child contexts. This contract installs no module
+route. Keep stage bytes inside the trusted redaction boundary.
+Browsing creates no draft, session unlock, certification or publication.
+
+#### Custody and continuations
+
+Use the existing intake stages. Quarantine and discard are terminal.
+Limit each private text to 16,384 UTF-8 bytes. Reject blank input.
+Assign an opaque random 32-byte draft reference, base64url without padding,
+and revision one on creation. Each successful edit compares and advances
+that draft revision. Require matching subject, lease, permission, lifetime
+and revision again at commit and at release. Presentation actions are
+the intersection of stage transitions with those live grants. Review
+requires a candidate. The [two reviews](#participant-review-of-a-contribution)
+use the current revision, its original provenance and exact topic and body.
+Certification, review, signing, submission and disclosure remain independent
+owner outcomes. Use P015 for a saved signature and P035 for admission.
+
+Migrate SQLite with a nullable participant owner. Keep NULL rows on the
+existing operator-only path. Explicit reassignment requires separate
+migration authority and verified provenance. Rollback must refuse to open
+a participant store as legacy. Partition material, quotas, operation keys,
+stage synchronization and cleanup by participant. Seal all private stages.
+Keep one P036-004 decision from creation, bounded by custody. Apply it
+on every use. Neither an edit nor a replay renews it. Synchronize exact
+stage revisions under [P036-014](036-memarium.md#participant-resource-selection-v1)
+using Personal owner-only bindings. Exclude every stage from generic views.
+On replacement, expiry or discard withhold stale material immediately,
+invalidate prior results that expose bytes and reconcile outstanding
+withdrawals. Preserve the private receipt until its own deadline. A sync
+failure cannot change ownership or authorize fallback.
+
+Use the [P036 keyset rules](036-memarium.md#participant-resource-selection-v1)
+on the participant index with immutable creation time and draft reference,
+descending. Freeze the insertion boundary. Resolve filters and live
+authority before limiting to 1–64 visible summaries. A continuation binds
+the view, actor, receiver, policy, filter and lease for at most ten minutes.
+A changed continuation requires refresh. Updated stages may change between
+pages. Omit expired drafts. Do not expose a count or the last hidden item.
+
+Before dispatch the owner reserves a random private 32-byte operation
+reference per mutation for at most ten minutes within the current lease.
+A caller cannot supply a new key. Never reuse a retired reference. Bind it under the owner to the exact JCS command and producer
+identity when present. Commit mutation, source binding, retention, sync
+intent and immutable acknowledgement together. Return `action=result`
+for both mutation and lookup. Preserve original stage, revision and time.
+Limit lookup to the original draft and custody horizon, including after
+discard. Hold an opaque spent key until the end of that window. Exact
+retry under fresh admission returns only the saved receipt. Changed input
+conflicts. After a lost reply look up that operation first. Missing or
+expired receipts give `result-unknown`. Never manufacture absence or
+automatically resubmit. An old operation requires a live reservation for
+new effects. It cannot be reopened after its window.
+
+#### Reviewed producer boundary
+
+For `receive`, resolve a private, already admitted handoff by reference.
+Use [P078's draft](../../schemas/weak-signal-whisper-draft.local.v2.schema.json)
+and verify its finding and review digests with their native encodings.
+The input to `handoff/digest` is JCS of the following ordered tuple.
+Use SHA-256 with the `sha256:` prefix and unpadded base64url.
+
+```text
+["orbiplex.whisper-intake-handoff.v1", producerId, producerContract,
+ "whisper-intake", receiverContract, subjectRef, handoffRef,
+ draftV2, reviewedIntentDigest, claims, custodyUntil]
+```
+
+The owner supplies the subject and verified explicit intake intent.
+The intent digest covers JCS of
+`["orbiplex.whisper-intake-consent.v1", subjectRef, handoffRef, producerId, draftId, reviewDigest, "accept-reviewed-source"]`.
+Use `draft/id` and `source/review-digest` from draftV2.
+Bind each claim in draft order to its immutable original or representation,
+snapshot, classification, claim generation, body digest and exclusive
+deadline. Require at least one original. Each claims tuple is
+`[claimFromDraft, contentDigest, until]`. Use the same digest encoding
+for exact content bytes. Custody ends at the earliest applicable horizon.
+Recheck producer, receiver, intended participant, review, classification
+and all lifetimes before first write. Store only the admitted redacted
+summary as private input with protected provenance. Recovery of a committed
+write requires no new producer read. No fetch, key use or publication
+follows from a reference. The P078 draft still requires its v3 publication
+review. Preserve that origin through edits. Withhold the v2 candidate
+action on this branch. P078-017/018 own actual producer integration.
+
+Reject malformed documents with `invalid-request`. Reject absent authority
+or a locked lease before resolution. Hide foreign, legacy and missing
+targets under `not-available`. Return `refresh-required` for stale authorized
+revisions, `operation-conflict` for key substitution and `review-changed`
+or `custody-expired` for a stale source. Distinguish `source-unavailable`
+from `owner-unavailable`. Retry those reads after recovery. Never truncate
+an over-budget projection. Return `limit-exceeded`. Exercise wrong subject,
+version, producer, claim order, review and expiry without owner effects.
+
 ### Participant review of a contribution
 
 P013-PA-001/003 records two explicit decisions by the admitted participant.
@@ -1665,7 +1788,7 @@ result readback before certification or publication becomes available.
 
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
-| P013-PA-001 | Freeze participant intake and candidate handoff | todo | P024-009; P036-012; P036-004 | Freeze participant ownership, producer/view bindings and retention/custody across raw input, drafts, candidate revisions, local SQLite and Memarium synchronization. Define legacy exclusion/migration, bounded list/detail/mutation API and exact candidate/provenance/audience/review-digest handoff to P015. Actor comes from admitted context; IDs are not grants. Freeze schema/route/registry mappings and negative fixtures. Public browse does not create an intake, issue a nym or unlock a key. Include bounded participant activity/status and recoverable-draft references with owner revision, retention, permitted continuation and unknown-result semantics; these are domain read projections, not a UI history store. Include external reviewed-producer handoff: exact source/representation and review digests, classification, finite custody/expiry, intended participant owner and producer/receiver contract versions. Accept only owner-admitted references; a finding, draft intent or source receipt transfers no signing/publication authority. Freeze separate draft/review/sign/submission/disclosure outcomes and authoritative lost-response lookup; incompatible versions or expired custody refuse without refetch or effect replay. [Removable reference](#private-authorship-memory). | P013-PA-002; P015-009; P098-010c |
+| P013-PA-001 | Freeze participant intake and candidate handoff | partial | P024-009; P036-012; P036-004 | [API](#participant-intake-v1). Freeze participant ownership, producer/view bindings and retention/custody across raw input, drafts, candidate revisions, local SQLite and Memarium synchronization. Define legacy exclusion/migration, bounded list/detail/mutation API and exact candidate/provenance/audience/review-digest handoff to P015. Actor comes from admitted context; IDs are not grants. Freeze schema/route/registry mappings and negative fixtures. Public browse does not create an intake, issue a nym or unlock a key. Include bounded participant activity/status and recoverable-draft references with owner revision, retention, permitted continuation and unknown-result semantics; these are domain read projections, not a UI history store. Include external reviewed-producer handoff: exact source/representation and review digests, classification, finite custody/expiry, intended participant owner and producer/receiver contract versions. Accept only owner-admitted references; a finding, draft intent or source receipt transfers no signing/publication authority. Freeze separate draft/review/sign/submission/disclosure outcomes and authoritative lost-response lookup; incompatible versions or expired custody refuse without refetch or effect replay. [Removable reference](#private-authorship-memory). | P013-PA-002; P015-009; P098-010c |
 | P013-PA-002 | Isolate participant intake and retained stages | todo | P013-PA-001; P024-010; P036-014; P080-049 | Implement participant-bound intake, read/edit guards and stage synchronization/cleanup under module and participant authority. Prove O/P/Q isolation in both SQLite and Memarium, explicit legacy attribution, restart/replay, retention and unavailable-owner refusal. Raw/draft stages stay inside the admitted private redaction boundary and outside generic memory discovery. Use candidate fixtures; this task does not require certification/signing or completed UI. Add an explicit nullable participant-owner column to intake SQLite: existing NULL rows remain legacy/operator-only and are never attributed from current login. Participant paths require a non-NULL owner. Partition operation/idempotency keys and stage cleanup by owner; review migration and rollback without exposing one participant through another namespace. Deliver the bounded activity/status/resume projection from the same owner store, with independent continuation and expired-draft behavior. Intake retention remains required here; splitting producer bindings from explorer reads does not defer cleanup. Revalidate producer/receiver subject, source and custody bindings before accepting an external draft; scope its operation key and result lookup to the participant. Preserve exact prior outcomes on lost replies and keep source/owner outages separate from draft absence. | P013-PA-003; P098-006; P098-014 |
 | P013-ARCHIVE-001 | [Shared archive of admitted public rumors](#shared-public-archive) | todo | P035; P036-012; P036-014; S020 | One P013 host consumer reads every eligible public rumor admitted by local Agora without local authorship metadata. B24 requires real receipt from another node, topic discovery and recovery of complete shared membership without participant attribution. | P013-PA-003 |
 | P013-PA-003 | Compose participant browse and contribution | todo | P013-PA-002; P015-010; P026-015; P013-ARCHIVE-001; P036-004; P036-006 | Integrate admitted rumor browsing and private intake through exact v2 review/certification/sign/publication/result readback. Preserve separate effects, source/trace versions and consent; never fall back to the local-primary author or operator viewer. Prove a real owner/module workflow with O/P/Q, changed review, locked key, lost response, cross-participant operation refs and withheld curation fields. Retain local authored-result references for DFR-003. Feed relevant exposure evidence into P013-AE-001/P026-008; broader matrices remain open. Whisper owns contribution orchestration and its authorized result projection; consume P015 cryptographic results without duplicating them. Keep signed, submitted, transport-acknowledged and disclosed states distinct, including uncertainty. [Removable reference](#private-authorship-memory). [Two reviews](#participant-review-of-a-contribution). | P013-DFR-003; P098-006; P098-014 |
