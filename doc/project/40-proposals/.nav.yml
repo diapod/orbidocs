@@ -5,3 +5,4 @@ nav:
   - "PROPOSALS*.md"
   - "[0-9][0-9][0-9]-*.md"
   - Whisper continuations: 013-whisper-social-signal-exchange
+  - "109-social-referral-chains-and-conditional-rewards/*.md"

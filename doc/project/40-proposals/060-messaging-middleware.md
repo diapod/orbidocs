@@ -930,6 +930,16 @@ invariant applies. Ordinary Messaging currently prepares one direct stage.
 The [offline mailbox profile](#offline-mailbox-failover) selects two private
 carriers through the same AD submission.
 
+### Proposed referral attachments
+
+[P109-002](109-social-referral-chains-and-conditional-rewards.md#carrier-and-consent)
+would present a signed referral request as a passive attachment. First test
+a small typed JSON body through the existing compose, outbox, delivery and
+inbox path. Keep the signed request distinct from each sender's private note.
+Forwarding requires a fresh authorized delivery. A mailbox deposit or message
+receipt cannot establish referral priority, acceptance of work or payment.
+A general attachment manifest remains a separate decision.
+
 ### INAC (Solution 017)
 
 INAC is the private/direct transport adapter under AD. The messaging

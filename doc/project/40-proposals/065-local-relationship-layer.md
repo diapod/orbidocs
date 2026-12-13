@@ -57,6 +57,12 @@ behind daemon-internal API (no new public host capability), with vault
 snapshot as recovery source of truth and a per-store SQLite projection per
 Proposal 028 convention.
 
+**Proposed consumer.** [P109](109-social-referral-chains-and-conditional-rewards.md#carrier-and-consent)
+would use [S032](../60-solutions/032-local-relationship-layer/032-local-relationship-layer.md)
+to suggest local contacts for an introduction. Keep relationship labels,
+private notes and pairwise bindings local. A suggested contact provides no
+authority to forward or claim a reward.
+
 ## Context and Problem Statement
 
 The current state has three overlapping models of personal relationship:

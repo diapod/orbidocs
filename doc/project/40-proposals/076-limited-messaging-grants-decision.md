@@ -145,6 +145,19 @@ Before the first release, read contracts and consumers switch together to V2.
 No migration, downgrade adapter or version negotiation is introduced. Separate
 passport types preserve the distinction between two authority proofs.
 
+### Proposed referral replies
+
+[P109-004](109-social-referral-chains-and-conditional-rewards.md#reaching-the-requester)
+uses existing consent for a provider to reply to a requester. The optional
+[P109-009](109-social-referral-chains-and-conditional-rewards.md#implementation-tracker)
+adds a planned [P058 request code](058-contact-catalog.md#recipient-issued-contact-invitations)
+and S027-017 for first contact. Withdrawing the dedicated code closes the
+linked search. Ordinary admission policy and existing grants retain their
+own lifecycles. A forwarded request carries no receive authority. A future
+request-specific reply grant needs a separate scope, issuer, expiry,
+revocation and replay decision before use. This draft consumer leaves the
+accepted templates unchanged.
+
 ## Trade-offs
 
 Delegation permits bounded renewal without continuously exposing the sovereign

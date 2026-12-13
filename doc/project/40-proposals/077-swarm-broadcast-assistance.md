@@ -130,6 +130,16 @@ paid steps, e.g. a Corpus procurement) or as gift work (zero-price offers).
 Providers may position themselves for community work in the offer catalog;
 the concrete offer-field shape lands in the owning contracts when picked up.
 
+### 7. Optional social referrals
+
+A person may ask selected contacts to find a willing collaborator.
+[P109](109-social-referral-chains-and-conditional-rewards.md#two-commitments)
+proposes a separate, optional commitment to reward a successful introduction.
+A volunteer may work for free while the requester rewards intermediaries, or
+a paid provider may be introduced as a gift. Keep the assistance scope and
+crisis boundary intact. Opening a help request never enrolls its recipients
+in a paid forwarding chain.
+
 ## Trade-offs
 
 - Reusing the P003 question-envelope family avoids a new transport, but it
