@@ -754,6 +754,41 @@ private subject IDs and excludes seed or agreement proof material. Archive
 restrictions and signed revocations have separate verification.
 Review performs no write, disclosure grant, or activation.
 
+##### Additional signed revocations {#provider-recovery-revocations}
+
+After selecting a readable base, the stopped owner checks the local
+agreement journal and may supply `agreement/revocations` in both requests.
+This private object accepts only the following fields.
+
+- `files` is an optional array of up to 32 objects. Each contains `scope`
+  and an absolute `file` path to one owner-private regular file, up to
+  16 KiB, holding the exact signed `key-agreement-revocation.v1`. The scope
+  is `participant` or the private ID of an anchored nym or routing entry
+  in the repaired Vault. A correspondent may supply the signed fact
+  through a controlled exchange.
+- `archive` optionally names an absolute cut `directory` and the approved
+  `manifest/sha256` (64 lowercase hexadecimal digits). Verify the complete
+  cut and operator identity before reading the dedicated historical role
+  journal. Recheck member ownership, size and digest when extracting the
+  database and persistent sidecars to private scratch (64 MiB combined).
+  Rebuild SQLite shared memory there. Keep the original cut unchanged.
+
+The expected signer and purpose come from the recovered participant or
+the independently checked entry anchor. Verify every supplied record.
+Reject unavailable declared evidence, wrong scopes, invalid signatures,
+bindings submitted as revocations and unreadable journals. Preserve every
+distinct verified revocation by signed content, including its effective
+time. These inputs confer no authority and cannot fill provider coverage
+gaps. Positive journal bindings, local holds and receipt status stay out
+of this projection. An operator can still use R6 independently.
+
+The private review commits to the counts, exact scoped file set and
+verified restrictions, and to the archive manifest digest when supplied.
+Paths and proofs stay out of the report. Repeat the inputs for the first
+repair attempt. A changed commitment requires a fresh approval. A staged
+CAS retries its original bytes. Restrictions learned after staging need
+separate publication. A CAS receipt establishes no correspondent delivery.
+
 #### Approving and applying a repair {#provider-recovery-owner-repair}
 
 Use the exact `review/sha256` printed by the review. The digest covers
