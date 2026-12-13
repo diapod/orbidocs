@@ -496,11 +496,19 @@ For a current profile, up to 64 active V2 jobs and 32 MiB of staged
 preparation data are retained. The retry deadline is 30 days from the
 first job. Expiry stops retry and releases the local ciphertext copy.
 It preserves the exact identity and unknown-effect diagnostic for any
-possible PUT. An oversized payload is visible as a terminal recording
-failure. These conditions do not undo message delivery. The host-local
-V2 caps are 176 KiB for the raw entry and 248 KiB for the JSON control
-body within the default 256 KiB middleware channel. Negotiated framing
-and the private provider limit still apply.
+possible PUT.
+
+At inbound acceptance or exact outbound confirmation, Messaging expires
+elapsed V2 jobs of the current restore origin before counting occupied
+slots in the same transaction. A job at its deadline no longer counts.
+A missing owner key occupies a slot until resolution or expiry. The worker
+also excludes expired jobs from selection when the cleanup batch is full
+of older origins. A full live queue or an oversized payload gives a
+terminal recording failure. Message delivery stands in either case.
+
+The host-local V2 caps are 176 KiB for the raw entry and 248 KiB for the
+JSON control body within the default 256 KiB middleware channel.
+Negotiated framing and the private provider limit still apply.
 
 The producer and local retry contract are implemented. The daemon has
 the protected [exact preparation and disclosure owner](../008-agora/008-agora.md#exact-recording-disclosure).
