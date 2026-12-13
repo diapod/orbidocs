@@ -324,6 +324,36 @@ Keep retention, signature, transport, admission and consent distinct.
 Return available actions with their destination sets and preconditions.
 Recheck at use even if the client presents a current revision.
 
+#### Participant limited work actions
+
+Use the [private P024 interaction](../024-capability-passports-and-network-ledger-delegation.md#private-session-port)
+for two host-local P072 actions. Reuse the DTO shapes above. The operator
+routes remain separate. Neither action selects a participant from input,
+accepts a control token, grants key access or has a module dispatch surface.
+
+| Action | Purpose | Input → output |
+| --- | --- | --- |
+| `whisper.participant.work-limited` | `view-own-deadlines` | `nym-authorship-work-list.local.v1` with `view=limited` → `nym-authorship-work-page.local.v1` with `locked=true` |
+| `whisper.participant.work-stop` | `stop-own-emissions` | `nym-authorship-work-stop.local.v1` → `nym-authorship-work-stopped.local.v1` |
+
+The trusted installation supervisor may admit each action independently for
+one authenticated session of an active enrollment. Each local permission has
+a fresh route generation and an exclusive deadline bounded by the session.
+Revocation and re-admission replace that generation. Session establishment
+alone supplies neither permission. P095 checks interaction protection before
+the private call. Lock and unlock alone leave both permissions intact.
+
+Bind the entire validated input, receiver `nym-authorship`, installation-local
+receiver incarnation, action, purpose and respective route generation under
+P024. Resolve the partition from current P007 ownership. Verify membership
+under the P015 writer with the private owner tag. Hold current activation
+and session permission across the irreversible effect, check the bound at
+the commit boundary and recheck before release. If a committed result is
+withheld, a fresh authorized stop of the same operation is idempotent.
+Show codes and deadlines only. Work references and continuations stay with
+the trusted UI owner. No unlock lease, general work-read or signing power
+follows from these actions. Missing partition continuity requires recovery.
+
 #### Revision and stop
 
 Compute `work/revision` as SHA-256 over this JCS array.
