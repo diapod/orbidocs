@@ -1552,6 +1552,32 @@ skutku sprawdź aktualność uprawnienia i oba terminy. Po sukcesie nie wolno
 podpisać ponownie. Za odzyskanie wyniku odpowiada P015. Podpis nie uprawnia
 do wyboru trasy, publikacji ani zapamiętania autorstwa.
 
+#### Zgodność kandydata z lokalną publikacją {#candidate-correspondence-for-local-publication}
+
+Dla uczestnika obowiązuje istniejący
+[szkic lokalny](../../schemas/whisper-signal-draft.local.v1.schema.json).
+P015 uzupełnia go do sygnału v2 na profilu v4 z jawnym wyborem użycia.
+Walidator kompletnych sygnałów v1 nadal obsługuje ścieżkę operatora.
+Sprawdzamy limit tematu Agory oraz NFC. Odrzucamy pola hosta,
+rozszerzenia sprawy i zakres `private-correlation`.
+
+Dla każdej podstawy liczymy SHA-256 z JCS i zapisujemy w base64url bez
+dopełnienia z prefiksem `sha256:`. Nazwy i domenę wiąże przegląd.
+
+| Podstawa | Dokładne wejście skrótu |
+|---|---|
+| Kandydat | Cała dopuszczona treść szkicu z zachowaniem obecności lub braku pola schematu. |
+| Pochodzenie | Niepusty, dopuszczony obiekt pochodzenia tej rewizji. Dla ręcznego wpisu `{"origin":"manual"}`. Dowody producenta pozostają prywatne. |
+| Odbiorcy | `[topic/key, disclosure/scope]` |
+| Warunki | `[routing/profile, routing/failure-mode, forwarding/max-hops, relay/acceptable-classes, forwarding/budget]`. Brak opcjonalnego pola kodujemy jako JSON null. |
+
+Przy każdym przeglądzie ostatecznym i przed podpisem odtwarzamy podgląd
+z pierwotnego czasu i nonce’u, bieżącego dopuszczonego szkicu
+i zweryfikowanego certyfikatu. Wymagamy zgodności skrótu całego dokumentu
+P015 wraz z dowodem. Z tego samego dokumentu i certyfikatu wyprowadzamy
+pola drugiego przeglądu. Osobno sprawdzamy aktualnego właściciela,
+rewizję, obie decyzje, status i terminy. Zgodność skrótów nie nadaje uprawnień.
+
 ### Tracker dostępu uczestnika – 2026-11-06 {#participant-access-tracker-2026-11-06}
 
 Te proponowane zadania implementują domenowe warunki wstępne

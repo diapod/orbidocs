@@ -1623,6 +1623,32 @@ Check current authority and both deadlines at the effect boundary.
 No approval can issue another signature after success. P015 owns recovery
 of a saved result. Signing grants no route, publication or memory consent.
 
+#### Candidate correspondence for local publication
+
+For the participant path use the existing
+[local draft](../../schemas/whisper-signal-draft.local.v1.schema.json)
+before P015 derives the signal v2 envelope under the explicit v4 profile.
+The earlier intake validator for complete v1 signals stays on the operator
+path. Validate the topic with the Agora limit and NFC. Reject host fields,
+case extensions and private-correlation at this boundary.
+
+Use unpadded base64url SHA-256 with the `sha256:` prefix over JCS for each
+input below. The outer review already binds their names and domain.
+
+| Input | Exact preimage |
+|---|---|
+| Candidate | Complete admitted draft body, preserving an explicit or omitted schema. |
+| Provenance | Nonempty, authorized provenance object at this revision. Manual input uses `{"origin":"manual"}`. Keep producer evidence private. |
+| Audience | `[topic/key, disclosure/scope]` |
+| Conditions | `[routing/profile, routing/failure-mode, forwarding/max-hops, relay/acceptable-classes, forwarding/budget]`. Encode absent optional fields as JSON null. |
+
+At each final review and before signing, reconstruct the preview with
+the original authored time and nonce, the current admitted draft and
+the verified certificate. Require the exact P015 document digest, including
+the proof. Derive fields for the second review from that same document and
+certificate. Check the current owner, revision, review decisions, status
+and deadlines separately. No digest comparison establishes those rights.
+
 ### Participant access tracker — 2026-11-06
 
 These proposed tasks implement the domain prerequisites of
