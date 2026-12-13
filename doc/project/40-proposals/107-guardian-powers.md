@@ -362,6 +362,16 @@ decision (for provisional acts, the witnessed interim time), then by the
 digest of its specification. Consumers read root fields only through the
 effective root.
 
+Under [P076-046](076-federation-identity-and-network-selector.md#distributed-bootstrap),
+each directory entry covers all its aliases. Apply the same authority
+and validation to the whole group. In the later P076-047 profile this
+includes routes discovered through every permitted network. Changing
+the network table or initial contacts requires a new signed pack.
+Suspension stops new lookups and cached route use on every path. On a
+lift recheck the effective URL set, identity and expiry. A retired alias
+stays unavailable. A [P110 address update](110-dns-independent-federation-bootstrap.md#distributed-endpoint-discovery)
+cannot change or reinstate an entry.
+
 #### 7.3 Continuity rule C5
 
 A lasting intervention on a root field must be folded into the next pack

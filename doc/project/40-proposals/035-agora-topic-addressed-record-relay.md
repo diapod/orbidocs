@@ -675,6 +675,15 @@ The `agora.relay` passport metadata schema is defined in
 endpoint, relay role, relay domain, supported transport set, API version, and
 advertised canonical topic set.
 
+For the proposed [P110 DNS-free read](110-dns-independent-federation-bootstrap.md#dns-independent-bootstrap),
+[P025-012](025-seed-directory-as-capability-catalog.md#service-route-hints)
+supplies signed socket addresses for the verified `scope.endpoint`.
+The relay needs no OpenDHT registration. Use the existing topic read
+(§5.1) with ordinary authorization. Read an explicitly published
+`gossip` record from the [Whisper](013-whisper-social-signal-exchange.md)
+publication path. Verify the record ID, signature and author authority.
+Discovery cannot promote a private signal or grant topic access.
+
 ### 6. Reference Backend: Matrix
 
 The first reference implementation of the topic relay role MUST use a

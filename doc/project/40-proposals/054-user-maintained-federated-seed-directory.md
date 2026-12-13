@@ -121,6 +121,16 @@ It owns:
 Agora MUST NOT learn these domain meanings. Agora verifies envelopes and stores
 records. Seed Directory interprets accepted records as discovery state.
 
+The [P110 bootstrap trial](110-dns-independent-federation-bootstrap.md#dns-independent-bootstrap)
+adds no trust tier. A DHT copy has no vote in corroboration and cannot
+enter trusted replay on its own. For
+[P025-012](025-seed-directory-as-capability-catalog.md#service-route-hints)
+project only admitted service routes tied to the current capability.
+Reject rollback, quarantine equal-sequence conflicts and apply expiry
+and revocation equally on direct reads and supported replay paths.
+Require a signed query attestation in the trial. Ordinary queries keep
+their existing defaults (§5).
+
 ### 2. User-Maintained Directory Tiers
 
 A Seed Directory instance SHOULD declare or be configured under one of three
@@ -257,6 +267,52 @@ directory is filtered out even when another eligible directory still advertises
 it. Revocation feed fetch failures are operator diagnostics; they do not make
 Matrix, Agora, or any directory an authority substitute for passport and
 revocation verification at the consumer boundary.
+
+#### One directory, several routes (proposed) {#directory-source-identity}
+
+Under [P076-046](076-federation-identity-and-network-selector.md#distributed-bootstrap),
+identify the source by its expected node ID within the verified
+federation lineage. The trust tier, weight and enabled state belong to
+that source. Additional URLs, IPs, networks, retries and signatures
+cannot create extra sources. A route lacking the expected node cannot
+participate through an endpoint-only fallback identity.
+
+Keep route selection inside one source attempt. Verify the directory's
+response before accepting its observation. Reject a route with a wrong
+service identity and try the remaining permitted routes. Only the later
+[P110 trial](110-dns-independent-federation-bootstrap.md#directory-failover)
+adds DHT after DNS. Preserve the refusal in diagnostics. A valid empty result
+closes this source. Apply the existing query mode across directories.
+Never shop for a different answer by re-querying an alias.
+
+**Implementation and acceptance (P054-14).** Reuse
+`seed_directory_sources`, `SeedDirectorySource::source_id` and both
+observation merges in `node:seed-directory-client`. Attach the ordered
+routes to one source before scheduling. Validate its weight once.
+Group matching observations by source before computing count and weight.
+Do not select a weight by response order. Preserve revocation dominance.
+Use the same plan for discovery and revocation reads.
+
+At `0380d211a` an embedded source has `node_id: None` and falls back
+to its endpoint for `source_id()`. Before counting votes, bind that
+source to the authenticated local directory node in this lineage.
+Merge it with a matching configured source even at a different URL.
+Do not infer identity from the address or grant extra weight from the
+local default. Without a verified binding it contributes no count or
+weight. Keep any permitted preferred-mode local read separate from
+quorum evidence. A local route cannot bypass suspension or carry an
+official label on its own.
+
+With two aliases for D (weight 2), replay and reorder
+matching results for both capability and subject queries. Expect one
+source, weight 2. Require `min_success = 2` and `min_weight = 3` in
+separate trials. Neither passes until an independent eligible E of
+weight 1 agrees. Repeat on node D with `include_embedded = true`
+and a local URL absent from the pack. Both query families must still
+count D once, weight 2. Repeat with the binding unavailable and with
+inclusion off. Neither case adds a vote. Reject conflicting policy
+inputs before querying. A suspended or unreachable D contributes zero
+even with a local copy. Show one source and its route outcomes.
 
 ### 4. Sovereign Issuer Policy Uses Authority Roots
 
@@ -583,3 +639,4 @@ work derived from this proposal. Status values:
 | P054-11 | Document operational runbook for user-maintained directories | done | Operator docs explain personal mirror, community directory, federation-endorsed directory, multi-directory policy, replay/query failure handling, revocation handling, query attestation, and troubleshooting boundaries. |
 | P054-12 | Adopt Temporal Storage Convention for local accepted facts | done | Embedded Seed Directory writes accepted facts and operator retractions into `seed_directory_transactions` / `seed_directory_events`, keeps HTTP/API tables as projections, filters expiry on read, exposes operator temporal status/events/replay-check, and covers replay equivalence for accepted/retracted local facts. |
 | P054-13 | Reuse P081 signed bounded replication profiles across trusted directories | done | Capability and revocation lanes now reuse the P081 profile/fact core while retaining Seed Directory source trust and multi-directory policy. The direct hard-MVP profile binds `origin/node-id` to the authenticated source, verifies the source batch signature and every domain artifact separately, persists accepted facts through the existing store, and refusal-tests source spoofing, digest mismatch, rollback, restart resume, and revocation dominance. |
+| P054-14 | Preserve [one source per directory](#directory-source-identity) across grouped routes | todo | Use the P076-046 shape and reuse P054-08/09. Check both query families, preferred and empty responses, a local embedded alias with and without a verified node ID, count and weight, inconsistent policy, suspension and monotonic revocation. Use deterministic fixtures without DHT. Supply P110-006 for later live acceptance. |

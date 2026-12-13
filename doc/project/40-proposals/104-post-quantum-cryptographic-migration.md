@@ -87,6 +87,11 @@ generation, so RustCrypto `ml-kem` is the single ML-KEM backend for native
 protocols (section 3).
 This proposal changes no schema, capability or runtime by itself.
 
+[P110](110-dns-independent-federation-bootstrap.md)
+uses the descriptor, composite record and query attestation contracts
+for an optional bootstrap experiment. Its tracker is independent of
+P104-011. The cryptographic migration can close without OpenDHT.
+
 ## Context and Problem Statement
 
 Checked on `2026-11-28` against Node `e68457064`.

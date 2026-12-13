@@ -366,6 +366,184 @@ failure fails the node closed rather than falling back to `orbiplex-main`
 defaults — falling back silently would quietly weaken exactly the isolation
 guarantee an operator configured this file to get.
 
+#### Grouped directory endpoints in revised v1 {#distributed-bootstrap}
+
+**Proposed decision P076-046 (2026-12-13).** Include grouping in the
+single revised `federation-root.v1` before the first production freeze
+under [P105](105-swarm-genesis-founding-ceremony.md) D9/D20. A directory
+can offer several HTTPS routes even if there is never a DHT. Replace
+today's flat `seed_directory_bootstrap[].endpoint` with an ordered,
+nonempty `endpoints[]` per directory, including singletons. WSS keeps
+one `endpoint-url` per peer. Neither `discovery` nor `discovery-networks`
+belongs to this revision. The current closed schema does not yet admit
+the revised shape.
+
+Illustrative revised v1 excerpt with an abbreviated ID:
+
+```json
+{
+  "seed-directory-bootstrap": [{
+    "node-id": "node:did:obx:u...directory",
+    "trust-level": "community",
+    "weight": 2,
+    "enabled": true,
+    "endpoints": [
+      {"endpoint": "https://directory-a.orbiplex.example"},
+      {"endpoint": "https://directory-b.orbiplex.example"}
+    ]
+  }]
+}
+```
+
+**One source.** Keep the required `node-id`, enabled state, passport
+where present, endorsement, tier, weight and policy references on the
+directory. Each route owns its URL and optional TLS pin. Require the
+same authorized scope for every route. Reject repeated directory IDs,
+duplicate URLs, conflicting bindings, flat or mixed forms and per-route
+authority overrides. Apply [P054-14](054-user-maintained-federated-seed-directory.md#directory-source-identity)
+before counting evidence. The example yields at most one matching
+observation of weight two, even on the directory's own host.
+
+**Direct selection.** Try eligible DNS names in signed order, then
+permitted literal IPs. Apply the failure and authority rules below.
+In revised v1 stop there. A DNS name identifies a route for TLS and
+HTTP. Switching between authorized names leaves the service identity
+and trust policy intact. Adding or retiring a URL requires the usual
+root procedure. Recheck cached plans against the effective URL set.
+
+#### Discovery in a later pack version {#distributed-bootstrap-methods}
+
+**P076-047, deferred.** After a positive
+[P110-002 trial](110-dns-independent-federation-bootstrap.md#discovery-tracker),
+review a separate version and migration plan for distributed discovery.
+Keep the v1 grouping and add signed per-route methods for HTTPS and
+per-peer methods for WSS. Never reinterpret a frozen v1 pack.
+
+Illustrative excerpt with abbreviated IDs. Both names serve the same
+directory. Each can use either of two OpenDHT networks. The loopback
+contacts below stand in for isolated test peers only. The WSS peer uses
+OpenDHT alone. This community example makes no official claim. Official
+use also requires verified scope and inline endorsement.
+
+```json
+{
+  "discovery-networks": [
+    {"name": "orbiplex", "network-id": 17,
+     "contacts": [{"ip": "127.0.0.1", "port": 4222}]},
+    {"name": "emergat", "network-id": 23,
+     "contacts": [{"ip": "127.0.0.1", "port": 4223}]}
+  ],
+  "seed-directory-bootstrap": [{
+    "node-id": "node:did:obx:u...directory",
+    "trust-level": "community",
+    "weight": 2,
+    "enabled": true,
+    "endpoints": [
+      {
+        "endpoint": "https://directory-a.orbiplex.example",
+        "discovery": [
+          {"method": "dns"},
+          {"method": "opendht", "network": "orbiplex"},
+          {"method": "opendht", "network": "emergat"}
+        ]
+      },
+      {
+        "endpoint": "https://directory-b.orbiplex.example",
+        "discovery": [
+          {"method": "dns"},
+          {"method": "opendht", "network": "orbiplex"},
+          {"method": "opendht", "network": "emergat"}
+        ]
+      }
+    ]
+  }],
+  "bootstrap-seed-peers": [{
+    "node-id": "node:did:obx:u...peer",
+    "endpoint-url": "wss://seed.orbiplex.example/peer",
+    "discovery": [{"method": "opendht", "network": "orbiplex"}]
+  }]
+}
+```
+
+**First contacts.** The overlay operator supplies its native OpenDHT
+network ID and independently reachable literal IP and port pairs.
+Guardians review them with the signed pack. The federation distributes
+that pack with its continuity evidence. A fresh reader with a trusted
+genesis pin and permission to join needs no local contact list, target
+address, directory or public DNS to reach those peers. Changing the
+binding or contact list requires a signed pack update.
+
+Bind each unique name to a distinct integer `network-id` in the
+inclusive range `1..4294967295`. Reserve zero for the public network
+and reject it in this profile. Require a bounded, nonempty list of
+distinct (literal IP, port) pairs with ports in 1–65535 and at least
+one peer independent of the target. During offline review and loading
+reject invalid IDs, duplicate names or IDs, missing contacts and
+unknown references without consulting an adapter.
+
+Publisher and reader must use the exact signed ID. Reject a conflicting
+local mapping before I/O. If the adapter cannot represent the ID, skip
+that network without truncation or substitution. The ID selects a
+network and grants no authority over records. Disable implicit public
+bootstrap. Local policy may exclude networks or contacts and must
+authorize lookup and publication separately. Skip unavailable networks
+without remapping.
+
+**Methods.** An absent list preserves ordinary DNS or literal IP handling.
+A present list must be nonempty. `dns` requires a hostname and `ip` a
+literal IP. Permit at most one direct method per endpoint, before any
+`opendht` entries. Each `opendht` entry names a signed `network` profile,
+unique within that endpoint. Only this method takes a network. Reject
+unknown methods, extra fields, duplicate method/network pairs and
+incompatible URLs before I/O. Use HTTPS for directories and WSS for peers.
+
+A network list limits which routes the reader can use. It provides
+no confidentiality. Each network receives the whole signed URL set or
+nothing, subject to [publisher consent](110-dns-independent-federation-bootstrap.md#several-networks-one-publication).
+Derive the [P110 key](110-dns-independent-federation-bootstrap.md#distributed-endpoint-discovery)
+once from genesis, role and node ID. A rename updates signed routes at
+the same key. Never store or reissue the derived key in the pack.
+
+#### Directory selection across versions
+
+For each eligible directory apply these phases within one bounded
+operation. Skip disabled or suspended sources before any lookup.
+Step 2 applies only to P076-047.
+
+1. Try all eligible DNS names in signed endpoint order until one returns
+   a verified answer. Try permitted literal IP routes next. Do not start
+   a DHT lookup while a direct route is still eligible in this phase.
+2. On exhaustion, try authorized OpenDHT routes in endpoint order and
+   then list order within each endpoint. Resolve each network at most
+   once for this scope per operation. Verify the complete signed record
+   before projecting the exact URLs authorized for that network by the
+   active pack. Ignore an unknown well-formed URL without losing a
+   shared authorized one. With DNS excluded start at the first remaining
+   phase. Never add implicit DNS.
+3. On missing DNS data, timeout, connection failure, TLS identity or pin
+   mismatch, or failed cryptographic proof of the answering directory,
+   reject that attempt and continue. Discard its unverified result. Use
+   a fresh connection and repeat every check for the next candidate.
+   A verified empty answer ends the search for that directory.
+4. An invalid root stops bootstrap. A disabled source, withdrawn
+   authority or failed required passport or endorsement check excludes
+   that directory for this use. No alternate route can restore authority.
+   Preserve verified revocations and conflicts. On exhaustion let P054
+   apply its policy across eligible directories or report isolation.
+
+**Authority.** Within each route only the socket IP may vary. Keep that
+URL's port, path, TLS name, HTTP authority and pin fixed. A WSS result
+cannot route HTTPS. Changing the base policy requires a new signed pack
+and restart. Honor [P107 effective-root decisions](107-guardian-powers.md#72-effective-root)
+where enabled. A signed IP move under an unchanged policy requires
+neither a pack change nor a Guardian intervention. Configuring a
+discovery method grants no standing consent to dial a self-only WSS
+claim. Apply [P043](043-node-address-attestation-fallback.md) per request.
+
+The profile covers first contact. The [directory catalog](025-seed-directory-as-capability-catalog.md#service-route-hints)
+can supply later service routes. Do not copy all public services into
+the pack or DHT. Leave `presentation.homepage` and trust roots unchanged.
+
 #### Federation presentation metadata (planned)
 
 [P102](102-community-brand-and-naming-layers.md#101-federation-presentation-from-root-configuration)
@@ -1293,6 +1471,8 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-043 | Admit [federation-specific component configuration](#federation-component-extensions) in the revised root | todo | Coordinate with P105-005 before the root format freezes. Verify signed packs with and without `extensions` through the ceremony and loader. With the example component installed, read its exact value after activation. Without it, verify and preserve the same pack and digest. Refuse a foreign prefix, a malformed key, an unknown top-level field and a value changed after signing. Switching to another federation with the same slug must never return the previous pack's value. |
 | P076-044 | Separate successor signing authority from the attestation roster before the D9 freeze | todo | Freeze the two Guardian fields and [detached time receipt](#root-signing-time-receipt) with P105-005. Run the [offline cutoff and quorum fixtures](105-swarm-genesis-founding-ceremony.md#root-signing-time-acceptance) through P105-004/006. Check an independent endorsement roster, a missing or ambiguous policy, rotation and both threshold floors. P107-001 checks that overlays cannot change this authority. |
 | P076-045 | Freeze the [federation mandate for field definitions](#artifact-definition-mandate) for [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047) | todo | Required by [P105-017](105-swarm-genesis-founding-ceremony.md#artifact-schema-mandate-acceptance). Bind own issuance and external endorsement to the verified federation, publisher, field, target family/version and definition digest. Reuse subject and threshold verification. A participant node and a service accept both with no local allowlist entry. Exercise colliding slugs, a service endorsement used for the wrong purpose, and withdrawal or expiry. Missing current evidence withholds federation-wide standing. |
+| P076-046 | Group [directory endpoints](#distributed-bootstrap) in revised v1 | todo | Freeze the shape with P105-005 before D9. Update the loader, schema, mirrors and offline fixtures together. Check one source with several pinned aliases, signed order, singletons, rejected flat inputs and restart. Supply P054-14. No DHT dependency. |
+| P076-047 | Review [distributed bootstrap](#distributed-bootstrap-methods) for a later version | deferred | Requires P076-046 and a positive P110-002. Version the contract and plan migration before activation. Bind network names, native IDs and initial contacts. Check both bounds of `network-id` offline, cold join, independent methods and local narrowing. Supply P110-003 and P110-004 separately. |
 
 ## Implementation Recommendations
 
@@ -1575,6 +1755,39 @@ without a daemon.
 - MVP supports a single active pin per endpoint. Certificate rotation is a new
   signed root pack plus restart; do not implement ad-hoc multi-pin overlap in
   individual consumers.
+
+### P076-046 — one directory with ordered HTTPS routes
+
+Reuse the P076-025 loader and P076-027 pin checks. Freeze endpoint and
+attempt bounds with P105-005. Project a single trust entry and retain
+the expected node even when the optional passport is absent. Require
+verified scope and inline endorsement for official use. Replace the
+development shape in one change with the ceremony tools and fixtures.
+Do not add a dual reader or rewrite signed bytes.
+
+Verify packs with no directories, one URL and two URLs for one node.
+Refuse empty or oversized endpoint lists, duplicate nodes or URLs,
+per-route weights, flat entries and discovery fields. Reordering URLs
+or changing a pin or weight must invalidate the original signatures.
+After restart check the single trust projection and DNS-first order.
+Verify fallback on transport or service identity failure and zero I/O
+for disabled or suspended sources. Exercise P054-14 independently of DHT.
+
+### P076-047 — optional discovery methods and networks
+
+Reuse the selection plan for offline Guardian review and the daemon.
+Bound networks, contacts and total attempts. Without an adapter, accept
+`network-id` values `1` and `4294967295`. Refuse `-1`, `0`, `4294967296`,
+a fraction and a quoted number. Test absent and empty lists separately,
+duplicate methods, ID conflicts, unknown labels, invalid contacts,
+a changed contact under old signatures and a local attempt to remap
+the signed ID. Reject malformed inputs before any I/O.
+Show a cold join using only signed contacts with DNS disabled, then
+exclude an overlay locally and show no implicit substitute. Test
+restart with a verified successor replacing one alias. Reuse the
+[P110 fallback cases](110-dns-independent-federation-bootstrap.md#directory-failover)
+and [P025-012](025-seed-directory-as-capability-catalog.md#service-route-hints)
+for an authorized Agora read. Qualify WSS separately.
 
 ### P076-019 (deferred) — remote co-signing
 

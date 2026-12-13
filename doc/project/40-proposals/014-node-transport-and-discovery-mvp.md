@@ -395,6 +395,18 @@ state it should already exist as a local persistence cache:
 This keeps one coherent transport view per node identity and avoids conflicting
 capability or endpoint state for the same `node-id`.
 
+**Optional experiment beyond MVP.** The
+[P110 route profile](110-dns-independent-federation-bootstrap.md#distributed-endpoint-discovery)
+reuses the advertisement codec, signer and sequence checks for a known
+HTTPS directory and a WSS seed. Keep separate role histories in that
+profile, even on one node. DNS aliases and OpenDHT networks for the same
+role share one signed URL set and sequence history. Leave v1 unchanged.
+A verified directory route can start catalog discovery
+without dialing a peer. For [OD06](110-dns-independent-federation-bootstrap.md#dns-independent-bootstrap)
+apply [P043](043-node-address-attestation-fallback.md) before dialing.
+Supply the selected IP to the socket layer, preserve the WSS URL and
+require a fresh handshake with the expected node after a move.
+
 To prepare the later rotation layer without turning it into a live MVP feature,
 node-id succession should be expressed as a separate proof artifact rather than
 as an inline `node-advertisement.v1` field. Advertisements remain reachability
