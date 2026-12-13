@@ -2636,6 +2636,25 @@ contains no endpoint, signing descriptor, secret or private P059 role.
 A directory may carry the signed advertisement without interpreting the
 hint or granting authority over the key.
 
+On a stopped Linux recipient, `profile-recovery export-mailbox-advertisement`
+takes `--data-dir PROFILE --key-id KEY_ID`. The operator selects the key
+from the original signed binding. The installed owner lease excludes a
+running daemon. The recipient checks its local node identity, roster,
+Matrix route and receive history. With a private issuer feed, its existing
+receive owner commits verified restrictions before projection. A later
+export refusal leaves those facts in force. A conflicting history, missing
+staged key or any retained revocation for the key precludes export.
+
+The operator's node signer signs the configured public peer endpoints,
+federation and this one annotation. Ordinary peer refresh is unchanged.
+The window starts at the earliest possible current time and ends at the
+earlier of the configured advertisement expiry and epoch start. Both the
+initial and release samples must fit the roster and the signed window.
+At release the latest possible time must still precede epoch start by at
+least T. A backwards step past the window start also prevents release.
+Output is one signed advertisement for controlled exchange. The command
+neither contacts a directory nor publishes the paired records.
+
 On a stopped Linux sender, `profile-recovery resolve-mailbox-epoch`
 takes `--data-dir PROFILE` and reads one JSON object from standard input
 (up to 64 KiB, depth limit 16, no duplicate members). Its only fields are
