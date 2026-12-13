@@ -272,6 +272,7 @@ SCHEMA_WHITELIST = (
     "nym-authorship-work-page.local.v1.schema.json",
     "whisper-candidate-review.local.v1.schema.json",
     "whisper-contribution-review.local.v1.schema.json",
+    "participant-module-reference.local.v1.schema.json",
     "participant-operation.local.v1.schema.json",
     "participant-session-assertion.local.v1.schema.json",
     "nym-authorship-work-stop.local.v1.schema.json",
