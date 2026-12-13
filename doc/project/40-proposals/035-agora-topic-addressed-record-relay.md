@@ -3106,6 +3106,49 @@ the existing journal and its minimal list projection. A later AD sweep cannot
 invalidate a saved resolution. Neither trigger contacts a relay or emits a
 publication. Remote observation is always a separate explicit action.
 
+#### Guarded local SQLite publication
+
+P013-PA-003 selects one local SQLite authority for a participant publishing
+`whisper-signal.v2` under profile v4. This separate direct ingest path has
+no AD delivery. Named publication keeps AD retry ownership. The UI issues a
+command to the [author owner](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#local-publication-intent).
+Only that owner can authorize each physical POST. All participant entry
+points use this port, including the HTTP authentication refresh.
+
+A successful effect is one commit of the frozen bytes with the original
+`agora-publication-receipt.local.v1`. Count physical attempts separately.
+Expose a protected local read across the service boundary. The owner
+authorizes the operation and checks the [observation rule](#operation-stop-and-observation).
+Read `publication_receipt(record_id)` and the corresponding admission in a
+single consistent view. Check the signature against the pinned relay clock,
+record ID, exact author bytes, digest and attribution to this started intent.
+Use the retained `accepted/at` for the first admission. Neither HTTP success
+nor a forwarding status proves this event. A pre-existing unrelated commit
+cannot establish a new handoff.
+
+After process restart or loss of the response, check the result first.
+The following decisions apply while the same place and bytes remain bound.
+
+| Evidence | Decision |
+|---|---|
+| Matching commit and receipt (`exact`) | Show the original result. No emission. |
+| Coherent absence of both with continuous coverage | Offer an explicit `retry-local-publication` command, even after a crash between handoff and send. Repeat the check at execution. |
+| Unavailable read or uncertain outcome | Keep `unknown` and offer `observe-admission` within its own authority. |
+| Record or receipt alone, `alternate`, attribution conflict, wrong authority or invalid proof | Refuse reconciliation with a typed reason and withhold retry. |
+| Discontinuous history or possible retirement | An empty lookup cannot authorize another send. |
+| First unambiguous pre-admission 401 from the pinned service for this command | Allow one refresh and guarded resubmission of the original buffer. A second 401 ends automatic attempts. |
+
+A read can overtake a request already in flight. Preserve duplicate
+recognition across the emission window. In either completion order SQLite
+must return the same retained receipt and acceptance time. Test loss before
+send, loss after commit, concurrent arrival, stale command, stop during
+refresh and both 401 outcomes against the owner and the real service.
+
+Show signing, handoff start, local acceptance and uncertainty separately.
+Before consent, explain that the relay controls onward forwarding after
+local acceptance. Stopping author sends cannot undo it. Local acceptance
+alone says nothing about reach to other recipients.
+
 #### Delivery deadline and bounded exact retries
 
 For Whisper the hard transport deadline D is the earliest of the signed proof

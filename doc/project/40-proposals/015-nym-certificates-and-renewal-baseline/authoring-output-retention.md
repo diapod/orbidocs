@@ -351,6 +351,46 @@ to all future attempts. A missing live operation never authorizes recovery
 of emission. Verify this boundary before and after restart and with a busy
 delivery worker.
 
+#### Local publication intent
+
+P015-009 separates participant selection from applicant and authoring
+logic. Keep the operator adapter distinct. For P015-010 the participant
+path selects an explicit profile v4 use for `whisper-signal.v2`, with its
+own reviewed preview adapter. The v3 Harvester preview and witnessed
+admission families keep their existing contracts. Retain the signature
+domains, `ProfileContract`, `AuthorshipScope`, live status, first-emission
+and recovery gates, exact-result replay and the finite horizons above.
+The participant cannot supply a clock, certificate or key as authority
+or request arbitrary signing.
+
+Before any send, freeze the operation, one approved SQLite destination,
+exact signed bytes or an immutable local handle, digest, deadline and
+consent. Persist the P013 memory choice and adopt the effect before the
+first POST. Missing preparation cannot start a send. Generate a random
+`IntentKey` as in named publication. Seal it in the intent. Use a separate
+domain for the opaque effect identity bound to this intent and place.
+The public document, record ID and fence key must be insufficient to
+compute it. Keep it out of the record, receipt and public archive. Reopen
+the same identity for retries. Each distinct intent gets its own key.
+
+Set the durable handoff start once. Each attempt, including a refresh,
+must pass a separate final guard serialized with stop. Check the current
+actor and command, exact intent, bytes, place, consent, open emission window
+and all current admission prerequisites. Stop, withdrawal, lost authority,
+missing bytes or expiry prevent every new attempt. Preserve observation
+under [P035](../035-agora-topic-addressed-record-relay.md#guarded-local-sqlite-publication).
+A previously authorized request can still finish.
+
+Keep the command ID and its refresh debit in the existing journal. Consume
+the one refresh slot durably before any second send. Refuse before starting
+if the journal cannot reserve capacity for recovery, stop and the result.
+Process restart consumes any outstanding automatic retry opportunity.
+Page reload and replay cannot renew it. Apart from the P035 pre-admission
+401 case, require a new explicit human command and fresh coherent evidence
+of absence. Reject stale forms. Keep the exact buffer, signature, intent,
+effect, memory choice, consent and deadline unchanged. This is the sole
+retry owner on this path.
+
 ## Trade-offs and Boundaries
 
 Clear deadlines reveal approximate activity locally, but never author commitments.
