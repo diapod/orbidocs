@@ -1262,6 +1262,13 @@ provider retained its protected bases and original recording while finalizing
 an older line copy and a distinct deleted recording. A separate local
 regression reproduced interrupted publication at the staged-file boundary.
 
+The [joined recovery and carrier trials](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-joined-managed-disposition)
+repeated expiry with two independently enrolled directories. While
+the backend marker was unavailable, both expired copies remained
+charged. Two restarts after its return released their payload bytes
+once. The original recording remained readable. The observations
+cover only the enrolled directories and ordinary process restarts.
+
 #### Capacity and operation results
 
 Each version charges its encoded size and one 4096-byte record
