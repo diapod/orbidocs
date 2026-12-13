@@ -1607,6 +1607,23 @@ still requires the independent [activation ceremony](#activating-the-confirmed-p
 
 #### Revoking a participant agreement after loss of history {#revoking-participant-agreement}
 
+When the offline signer is unavailable, the stopped profile owner may
+first run `provider-device hold-participant-agreement --data-dir PROFILE
+--participant ID --key-id KEY_ID`. The requested key must match a local
+participant slot and verified history. The daemon commits one encrypted,
+authenticated restriction per key. A repeat is idempotent. An unsigned
+hold denies live receipt and new writes even after a same-key renewal.
+It leaves R6 available and grants no authority to another key.
+
+The local receipt reports `agreement-revocation-pending-signature` and the
+slot index. A verified future revocation gives `agreement-revocation-scheduled`
+and the same immediate local protection. An effective one takes precedence
+and reports `agreement-revoked`. None of these receipts acknowledges
+publication. The hold has no release operation and stays out of portable
+signed evidence.
+It survives restart with the journal. Loss of that journal before signing
+can leave other devices unaware of the request.
+
 On a stopped migrated profile, the operator can run
 `provider-device revoke-participant-agreement --data-dir PROFILE
 --participant ID --binding FILE --index INDEX --effective-at RFC3339
