@@ -809,6 +809,14 @@ A new repair requires a fresh cut view, the same provider head and
 selected base, and the same reviewed facts and gaps. A change requires
 a fresh review and explicit approval.
 
+If the CLI stops without a receipt, retry the same approved operation
+promptly. In the current repair generation, the ceremony can renew the
+signed interval for the pending bytes. The provider can return the
+original acceptance after the first interval expires. Check how much
+time remains to recover a hidden recording by consulting
+its [separate deadline](../60-solutions/008-agora/008-agora.md#recording-owner-retention)
+and restore or extend it while the marker is still recoverable.
+
 The approved base supplies content. Any verified later `Retired` on
 the same authenticated provider line narrows that content. A later-only
 retired subject is retained for historical custody. Later active additions

@@ -363,6 +363,14 @@ moves the deadline later. Owner finalization or expiry releases the
 retained entry bytes and keeps the terminal marker to fence reuse of
 the artifact identifier.
 
+The deadline runs from delegated deletion. A device cut, repair of
+the recovery line or renewal of the repair authorization leaves it
+unchanged. Check the marker before waiting on a repair. An owner who
+needs more time can request an extension while the marker is still
+hidden. The [interrupted repair trial](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-interrupted-repair)
+observed successful repair reconciliation with an already finalized
+recording.
+
 The stopped-profile operator uses
 `orbiplex-node-daemon profile-recovery provider-device recording-retention`
 with `--data-dir`, `--participant`, `--request`, `--signed` and
