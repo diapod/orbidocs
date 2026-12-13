@@ -1681,6 +1681,18 @@ historical use with authority withheld. A retry can complete that local
 step after an interrupted journal commit. The ceremony returns the
 signed `key-agreement-revocation.v1` JSON for controlled distribution.
 
+On a stopped, passphrase-protected profile,
+`provider-device export-agreement-revocation` reads one retained
+signature without the mnemonic or a provider session. The operator
+chooses a private scope and exact agreement `key/id`. The migrated
+participant role or an anchored Vault entry supplies the verifier.
+The earliest signed restriction by effective time is exportable even
+before it takes effect. An unsigned local hold carries no such proof.
+The private file preserves the original bytes. An identical retry
+resumes the export and a different existing file is preserved on
+refusal. The local receipt covers file persistence alone.
+See the [restart checks](104-post-quantum-cryptographic-migration.md#p104-private-revocation-export).
+
 The ordinary publisher reads the committed record without reopening the
 mnemonic. The local restriction and its export take effect independently
 of publication. An expired delegation leaves publication pending the
