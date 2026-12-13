@@ -1519,6 +1519,16 @@ Neither direct full-view permission nor a new lease revives it.
    another subject's handle from a missing one. Reacquire by a fresh owner
    lookup only. No fallback to a module's own authority or the operator.
 
+For this first passive representation the host retains the validated page
+until parent completion. Require status 200, exactly the single header
+`content-type: application/json`, and the unpadded base64url encoding of
+the identical JCS owner page in `middleware-module-http-response.v1`.
+Compare the whole response before releasing the host's retained value.
+A well-formed replacement page is insufficient. Verify the page lifetime
+again at both returns. Bound the wait by both the remaining authority
+window and the channel timeout using elapsed time. Discard pending data
+on terminal failure. A new request requires a new admission.
+
 P080-049 must exercise two real owner subjects on the supervised path and
 an independent operator regression. Swap references and channel identities,
 substitute input, schema, purpose and receiver, drop either permission,
@@ -1526,6 +1536,13 @@ race cancellation with the reply, repeat the call and reconnect with the
 same visible session tuple. Repeat after re-admission, restart, restore and
 reinstall. Assert no unintended owner effect or private output. Use a
 separate test for an old client and for successful ordinary V2 negotiation.
+
+The private P080-049 conformance path exercises a supervised Python
+process on V2 with two enrolled subjects, separate P015 stores and an
+injected package decision. It checks refusal after participant revocation
+during the return and after channel replacement. Keep production package
+verification, a restored or reinstalled node and end-to-end operation of
+the participant UI separate from this result.
 
 ### Participant context carriage tracker — 2026-11-06
 
@@ -1538,7 +1555,7 @@ limits. The following tasks do not depend on P098 or on a completed domain UI.
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
 | P080-048 | Freeze [participant context carriage](#participant-module-reference-v1) | done | P024-009; P080-003; P080-045 | Freeze versioned module HTTP/host-call carrier fields or opaque references for the admitted context, bound to receiver, operation and channel/instance generation. Record exact host-route/schema/registry mappings under P072 and compatibility/refusal rules. A module cannot select a participant or upgrade scope to operator; context carriage does not grant host calls. Existing V2 representation negotiation is preserved. Pin non-reuse of the complete channel/instance admission identity across restart, re-admission and restore. Counter storage is an implementation choice; a reset counter alone is insufficient. Coordinate host-issued incarnation/generation values with entry bindings; producer witnesses carry that exact binding. | P080-049; P098-010a |
-| P080-049 | Carry and enforce participant context across modules | todo | P080-048; P024-010; P080-011 | Implement bridge/client/host propagation and real supervised-module acceptance for P/Q, forged source, wrong receiver, context substitution, disconnect/restart/late reply and revoked session. Module host calls require both admitted participant authority and module execution permission. No transparent replay, operator fallback or context reuse across generations; existing operator bridge regressions pass. Use admitted-context fixtures without requiring P095 session UI. Qualify restart/restore/reinstall with stale context and witnesses: no old complete identity may become current again. Fail closed on missing/corrupt/exhausted generation state or use a newly admitted, never-reused incarnation; do not silently reset an identity in place. | P013-PA-002; P098-006 |
+| P080-049 | Carry and enforce participant context across modules | partial | P080-048; P024-010; P080-011 | Implement bridge/client/host propagation and real supervised-module acceptance for P/Q, forged source, wrong receiver, context substitution, disconnect/restart/late reply and revoked session. Module host calls require both admitted participant authority and module execution permission. No transparent replay, operator fallback or context reuse across generations; existing operator bridge regressions pass. Use admitted-context fixtures without requiring P095 session UI. Qualify restart/restore/reinstall with stale context and witnesses: no old complete identity may become current again. Fail closed on missing/corrupt/exhausted generation state or use a newly admitted, never-reused incarnation; do not silently reset an identity in place. | P013-PA-002; P098-006 |
 
 ## Next Actions
 
