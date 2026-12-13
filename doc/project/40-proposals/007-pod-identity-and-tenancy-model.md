@@ -370,6 +370,136 @@ Resolved 2026-07-04:
    `pod-user-id`, without host history. This preserves useful continuity while
    avoiding routine migration or hosting disclosure.
 
+## Local ownership and role selection
+
+P007-LP-001 defines an installation-local identity boundary. The owner is
+Identity with S026 for secret custody. This is the contract gate. Switching a
+host to this model requires P007-LP-002. The original MVP retains its declared
+single-participant model. P034 still owns network operator consent, P024 owns
+session admission and P095 owns presentation. Selecting a local role neither
+binds a participant to the network nor grants a capability.
+
+### Enrollment and life cycle
+
+An admitted local management operation selects create or import. Require
+proof of control of the new signing identity and explicit enrollment of a
+participant credential. Generate through the existing seed owner or import
+through the existing validated seed path. Reject conflicting identities,
+credentials or partition assignments before writing. Retrying the same
+enrollment operation recovers its existing outcome. Never issue another key
+or return a stored mnemonic on retry. Import of an existing identity goes
+through recovery with its own proof. It cannot change an owner or role.
+
+| Local transition | Preconditions and outcome |
+| --- | --- |
+| Provision | Reserve owner capacity, create an opaque random partition and stage protected key custody. Publish an inactive enrollment only after its resources agree. Recover an incomplete attempt under the same reservation or quarantine it. |
+| Activate | Require current enrollment, custody and credential proof. Mint a new activation generation. Only now may P024 admit a session for this subject. |
+| Deactivate | Revoke that subject's generation, leases, pending authorities and sessions. Remove its operator role in the same decision if selected. Keep other subjects current. |
+| Select or clear O | Require an explicit authorized role decision under the installation management authority and current role generation. The target must be active. Revoke the old role witness even when returning to the same person later. The previous operator retains only separately authorized participant access. |
+| Remove | Deactivate first. Refuse while recovery, holds or unresolved dependent work require custody. Respect each owner's retirement policy, keep a non-reusable partition reservation while referenced and never recycle old bindings. |
+
+The manager is independent of the selected O. Preserve the existing admitted
+control boundary for local management. It does not let O act as P or Q.
+Serialize selection, revocation and owner commit checks. A decision invalidates
+dependent work before the new binding becomes observable. Rejection has no
+effect. Reopening or restoring issues fresh live witnesses. Metadata changes
+and enrollment of unrelated subjects preserve current witnesses.
+
+Each participant owns their credential enrollment and session namespace,
+S026 signing and agreement roles, Vault, unlock leases, cache, nym applicant
+and authoring stores with separate fences, recovery and recipient bindings.
+Map the participant to an installation-local random partition of at least
+128 bits. The mapping is private. No partition identifier confers authority.
+One role change cannot transfer operations, past consent, an address, inbox,
+draft, notification, recovery checkpoint or an operator-only legacy row.
+Local resources already bound to O remain with that subject. Rows without
+provable attribution stay restricted to the legacy adapter under the original
+verified binding. A new role holder cannot inherit that binding.
+
+Require a finite installation enrollment quota before provisioning and
+reserve the complete per-owner budget before admitting a new partition.
+Reject over-quota provisioning before creating keys. Charge each participant
+independently for storage, leases, queues and work. P015-011 limits apply
+per partition, including reserved tombstones and locators. P013 private
+memory has its own class and quota. Expose only the caller's resource
+outcome. Bound and rotate S020 work between owners and isolate failures.
+
+### Local operator lookup v1
+
+The host-only `local-operator-role.v1` port returns the declared model,
+the current role selection and a live, opaque equality witness. It never
+exports a directory, participant count, global revision or signing material.
+It uses this closed decision table. A role lookup cannot authenticate a session.
+
+| Authoritative inputs | Lookup | Restricted adapter |
+| --- | --- | --- |
+| Declared legacy model, no activation, exactly one recorded local participant | `legacy-sole` with that subject | Require a live session for that same subject. |
+| Declared legacy model, zero or multiple participants | `unassigned` | No automatic choice. Preserve initial setup separately. |
+| Activated explicit model, current active role | `explicit` with the selected subject | Compare the session subject and recheck both session and role witnesses immediately before use and release. |
+| Activated explicit model, valid decision clearing O | `unassigned` | No fallback, even with one remaining participant. |
+| Unavailable, pending, corrupt or inconsistent activation, role or custody | `role-unavailable` | Withhold dependent capabilities and require owner reconciliation. |
+
+For a different authenticated subject the restricted P095-013b path returns
+`independent-participant-not-supported`. Do not substitute O. The independent
+path has its own P024 admission. A valid role decision persists across
+restart. A session, witness or form from before restart cannot be replayed.
+
+### Activation and recovery
+
+Freeze a single writer over an installation-bound versioned directory with
+an independent monotone activation marker. The marker distinguishes a declared
+legacy installation, a pending transition and a committed explicit head.
+A missing file is never sufficient evidence of legacy status. Bind the head
+to the installation, revision and complete directory digest. Check the same
+head on startup, restore, import, offline signing and background work.
+Participant creation and metadata facts alone cannot reconstruct an explicit
+role.
+
+Before migration, quiesce writes and inventory the identity facts, credential,
+owner stores and custody paths. For a verified sole O, preserve the original
+owner and work in place and obtain explicit confirmation of the initial role.
+For ambiguous attribution stop and require an operator decision. A fresh
+installation may start with no role. Seal the mapping, prepare a pending
+marker, commit the directory and promote the marker before enabling explicit
+access. Recover an exact committed head matching pending. A mismatch or
+missing authority closes dependent access. Never promote a guess.
+
+Rollback before activation requires proof that no explicit owner state became
+visible. After activation refuse a legacy-only reader, replay of an older
+directory or restore missing the independent marker. Reconcile from a
+verified matching owner backup or re-enroll under explicit management without
+transferring history. A simultaneous rollback of all copies and independent
+witnesses is outside local detection. Require external continuity evidence or
+a new installation for such a restore. The one-operator recovery profile must
+refuse explicit installations until it can preserve all owners.
+
+### Selection inventory and downstream owners
+
+This is the migration inventory for Node `7a66135e1`. Paths below are
+relative to `daemon/src` except the identity crate. Re-scan before activation.
+The shared adapters `operator_participant`, `operator_authority_snapshot`,
+`operator_participant_required`, `operator_participant_snapshot` and
+`operator_caller_binding` must consume the same role projection. Callers
+holding a derived binding must invalidate it on role loss.
+
+| Selection or derived binding | Adapter and responsibility |
+| --- | --- |
+| `identity/src/lib.rs`, `identity_host.rs`, `identity_host/local_participant.rs`, `state_checkpoint.rs`, `endpoint_routes/identity.rs`, `sensorium_acceptance/init.rs` | P007 owns projection, create/import, protected bootstrap and replay. Decide initial setup from enrollment state. An unassigned role does not mean an empty store. |
+| `control_host.rs`, `lib.rs`, `identity_host.rs` | P007 and S026 replace directory cardinality in recovery health, both auto-ready paths and `local_binding_participant_ids`. Keep sovereign eligibility in `local_readiness_operator_participant_ids` separate from role selection. |
+| `profile_recovery/archive/restore/identity.rs`, `offline_signing.rs`, `signer_integration.rs`, `envelope_unsealer.rs` | Recovery and S026 verify the model, active owner and key domain before use. Recipient custody follows the intended participant. |
+| `dispatch_gate.rs`, `host_capabilities_host.rs`, `endpoint_routes/{capability,federation_endorsements,membership,middleware_ops,module_capability,responsibility}.rs`, `responsibility_maintenance.rs` and its notices | P024 and responsibility owners refresh caller bindings. The sovereign list, its first entry and module labels cannot select a participant session. |
+| `lib.rs`, `artifact_delivery_bindings.rs`, `endpoint_routes/relationship.rs`, `dator_publication.rs`, `nym_applicant_host/publication.rs` | AD, Relationship and publication owners pin the original subject and partition before queueing. Revalidate it at work time. Selecting the first member of a roster is forbidden. |
+| `identity_host/nym_applicant.rs` and its key-use and reply adapters, `nym_renewal.rs`, `nym_authorship.rs` and its disclosure, source index, publication, room, reissue, fixture, work, detail and reconciliation adapters | P015-009/010 split explicit owner ports from operator compatibility. Cover key, result, readback and worker paths. |
+| `identity_host/{case_audience,case_keys,case_workflow}.rs` and registration, `identity_host/agora_opinion_publication.rs` and readback, `identity_host/assessment_viewer.rs` and source, `assessment_exposure_acceptance.rs` | P013 and P026 preserve explicit audience and viewer scope. Operator fixtures do not grant independent access. |
+| `identity_host/messaging_{issuance,port,preparation,receive,send}.rs`, `endpoint_routes/messaging_archive.rs`, `notifications_host.rs` | P060 and P057 bind recipients and actions to the authenticated owner. No delivery to the current O by default. |
+| `settlement_host.rs`, `model_package_host.rs` | Settlement and package administration retain separate sovereign or administrative checks after selecting O. |
+
+LP-002 acceptance must exercise real owner-created O/P/Q, independent key
+lock, quota exhaustion, later role loss, stale-session rejection, recovery
+and restore. Show that P/Q enrollment preserves O's existing operations, and
+that deactivating O leaves P/Q intact without appointing a successor.
+The contract inventory closes no runtime or independent UI gate.
+
 ## Multiple local participants: prerequisite tracker — 2026-11-06
 
 [P098](098-alpha-ui.md#8-participant-access-contract-memarium-and-whisper)
@@ -383,7 +513,7 @@ MVP retrospectively. P034's node/operator consent remains separate.
 
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
-| P007-LP-001 | Freeze multiple-local-participant ownership and activation | todo | Existing root/participant identity and S026 custody contracts | Define explicit create/import, local activation/deactivation and operator-role selection; uniqueness must no longer imply operator status. Bind each participant to their credential/session enrollment, Vault/key domains, nym and recovery roles, recipient identity and owner references. Freeze legacy sole-participant attribution, migration/rollback, quotas and deletion/retention without silently changing operator consent. Local activation is neither network `participant-bind.v1` nor a grant. Enumerate operator-selection call sites and assign explicit adapters/owners; this contract does not wait for P024's new verifier or P098. Freeze a versioned local-operator-role lookup and migration signal for the restricted local-primary adapter. Before the explicit-role model is activated, the legacy sole-participant rule is confined to the declared legacy model. After activation, only an explicit role binding identifies O; missing/corrupt role state never falls back to cardinality. Additional participants do not revoke O's role or existing allowed participant operations. | P007-LP-002; P024-009; P060-038 P095-013 |
+| P007-LP-001 | Freeze multiple-local-participant ownership and activation | done | Existing root/participant identity and S026 custody contracts | Define explicit create/import, local activation/deactivation and operator-role selection; uniqueness must no longer imply operator status. Bind each participant to their credential/session enrollment, Vault/key domains, nym and recovery roles, recipient identity and owner references. Freeze legacy sole-participant attribution, migration/rollback, quotas and deletion/retention without silently changing operator consent. Local activation is neither network `participant-bind.v1` nor a grant. Enumerate operator-selection call sites and assign explicit adapters/owners; this contract does not wait for P024's new verifier or P098. Freeze a versioned local-operator-role lookup and migration signal for the restricted local-primary adapter. Before the explicit-role model is activated, the legacy sole-participant rule is confined to the declared legacy model. After activation, only an explicit role binding identifies O; missing/corrupt role state never falls back to cardinality. Additional participants do not revoke O's role or existing allowed participant operations. [Contract and selection inventory](#local-ownership-and-role-selection). LP-002 owns runtime activation. | P007-LP-002; P024-009; P060-038 P095-013 |
 | P007-LP-002 | Deliver independently owned local identities and custody | todo | P007-LP-001 | Implement supported provisioning/import and explicit activation of O, P and Q, with separate credentials, Vaults, keys, leases/cache namespaces, nyms, recovery state and recipient ownership. Replace implicit first/sole-participant selection in shared identity/key/recovery paths with owner-explicit selection; domain route/action adapters remain P060/P057/P015 work. Qualify restart, lock/unlock, switching, revocation, restore and cross-participant refusal using actual owner-created identities, not manually inserted fixture IDs. Keep operator management on its existing admitted path; no new unguarded participant endpoint is needed to test the foundation. Preserve explicit operator lookup across adding P/Q, restart and rollback; existing operator adapters consume that lookup even while independent participant domain adapters remain unavailable. Qualify role-port continuity with owner fixtures, without making the P098 screens a prerequisite. Revoking/changing the role invalidates affected context; restore must not silently re-enable legacy cardinality inference. | P024-010; P060-039; P057-020; P098 independent-participant profile |
 
 ## Next Actions
