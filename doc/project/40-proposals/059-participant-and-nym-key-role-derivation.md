@@ -1774,6 +1774,11 @@ a later operation. Neither result establishes a live basis, updates the
 publication journal's confirmed or pending state, or counts towards
 correspondent delivery.
 
+In the [hosted comparison](104-post-quantum-cryptographic-migration.md#p104-hosted-receipt-checks)
+the cut device could still verify its own last confirmation. On the
+replacement the repair used generation 2 even after enrollment at
+generation 3. Both devices completed the checks with Agora stopped.
+
 #### X-Wing role recovery (P104-008)
 
 The participant uses the 64-byte BIP39 root. A nym or routing subject uses
