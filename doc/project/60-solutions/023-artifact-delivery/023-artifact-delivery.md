@@ -2614,6 +2614,53 @@ This is local readback. The operator must compare the exact target and body
 with the issuer's record. Delivery to another correspondent, a portable
 receipt and revocation of the node identity require separate evidence.
 
+#### Discover an advertised mailbox epoch {#mailbox-v2-advertised-epoch}
+
+For the isolated X-Wing profile, a recipient may project one verified
+epoch into the `policy_annotations` of its federation-scoped
+`node-advertisement.v1` before signing. The optional member
+`ad-mailbox/epoch-ref.v1` uses the existing closed epoch reference.
+It exposes the public key identifier and allows observers to correlate
+advertisements for that epoch. Ordinary publication omits it by default.
+
+| Member | Required value |
+| --- | --- |
+| `generation` | Signed binding generation, an integer from 1 through 2⁵³ − 1 |
+| `key/id` | Canonical Orbiplex key identifier of the agreement key |
+| `binding/sha256` | `sha256:` and the unpadded base64url SHA-256 of the entire signed binding |
+| `epoch/sha256` | `sha256:` and the unpadded base64url SHA-256 of the entire signed epoch |
+
+Other annotations keep their own semantics. The recipient supplies
+the two records separately by controlled exchange. The reference
+contains no endpoint, signing descriptor, secret or private P059 role.
+A directory may carry the signed advertisement without interpreting the
+hint or granting authority over the key.
+
+On a stopped Linux sender, `profile-recovery resolve-mailbox-epoch`
+takes `--data-dir PROFILE` and reads one JSON object from standard input
+(up to 64 KiB, depth limit 16, no duplicate members). Its only fields are
+`advertisement` (the signed object), `epoch` and `binding` (exact signed
+record strings). Digests cover the UTF-8 bytes after string decoding,
+including proofs. The resolver performs these checks before returning data.
+
+1. Apply the advertisement ingress schema, identity and signature checks.
+   Require a closed reference. Check the recipient and federation against
+   the independently configured private issuer route and roster. The whole
+   bounded time interval must fit the roster and the advertisement window
+   `[advertised-at, expires-at)`.
+2. Verify the epoch and binding under the roster-selected composite
+   recipient key. Enforce the S023 timing profile, scope and exact pairing.
+   Require equality of all four reference fields.
+3. Return only the exact `epoch` and `binding` strings as a single object.
+   The operator can merge it into the private feed's `epochs` array,
+   preserving pending restrictions. The command performs no fetch, feed
+   update or journal admission. Refusal yields no pair.
+
+A prepublished successor can resolve while the earlier key still governs
+writes. Only [issuer adoption](#mailbox-v2-live-issuer-evidence) can
+advance the local history. Replaying a matching advertisement cannot
+remove an earlier revocation or restore a missing issuer basis.
+
 #### Live issuer evidence {#mailbox-v2-live-issuer-evidence}
 
 The planned live owner admits a successor or revocation in the independently
