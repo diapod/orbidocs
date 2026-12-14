@@ -854,6 +854,13 @@ time remains to recover a hidden recording by consulting
 its [separate deadline](../60-solutions/008-agora/008-agora.md#recording-owner-retention)
 and restore or extend it while the marker is still recoverable.
 
+After the cut, use the [owner history and marker pages](../60-solutions/008-agora/008-agora.md#recording-owner-history)
+for each affected recording partition. Compare PUT times and writing
+devices with the incident window, including versions absent from the
+chosen base. Compare deleting devices and recovery deadlines separately.
+Restoring a recording requires its own signed owner decision. The
+selection of a recovery base gives no such approval.
+
 The approved base supplies content. Any verified later `Retired` on
 the same authenticated provider line narrows that content. A later-only
 retired subject is retained for historical custody. Later active additions

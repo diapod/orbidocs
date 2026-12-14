@@ -429,6 +429,34 @@ repeated all three retention outcomes through ordinary Messaging and the
 independent provider. It also obtained a typed HTTP 403 from the cut A after
 provider restart. This remains a scoped diagnostic, not full M2 admission.
 
+#### Reviewing recording versions after a cut {#recording-owner-history}
+
+Use the same owner command and a fresh operation ID for each page.
+Start with `{"op":"history","after":null,"limit":16}`. The command
+returns the pinned provider's signed `history` result for the exact
+owner request. Copy `next` into `after` until it is null. The cursor
+is the last returned `artifact/id` and `version`. It is exclusive.
+Order is by decoded artifact bytes and then increasing version.
+A continuation requires a full page of 1–16 records.
+
+Compare `accepted/at`, `device/generation` and `device/vault/key/id`
+against the incident window and the delegations under review. Each
+row identifies the exact accepted version by `sha256` and its fixed
+content block by `content/sha256`. These are provider observations.
+They cannot identify the person operating the device. Hidden versions
+and entries missing from the recovered local index are included. The
+request returns no payload. It follows no grantee pointers.
+
+Each page observes the owner's partition in one transaction at
+`observed/at`. The usual provider clock floor advances. Review changes
+no grants, visibility, quotas or deadlines. A sequence of pages can
+span changes. Review promptly after cutting the old delegates and
+before admitting new writes. A row awaiting an expiry sweep can still
+appear here after restoration has closed. Finalization removes its PUT
+metadata along with the ciphertext. The terminal marker retains the
+head reference and deleting device. Consult markers separately for
+deletions, even if the history page is empty.
+
 ### Exact recording preparation and disclosure {#exact-recording-disclosure}
 
 Before returning a preparation, the device seals an opaque decision

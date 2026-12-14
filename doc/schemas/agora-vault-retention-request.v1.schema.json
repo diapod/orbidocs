@@ -106,6 +106,9 @@
         },
         {
           "$ref": "#/$defs/finalize"
+        },
+        {
+          "$ref": "#/$defs/history"
         }
       ]
     }
@@ -234,6 +237,53 @@
           "$ref": "#/$defs/target"
         }
       }
+    },
+    "cursor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact/id",
+        "version"
+      ],
+      "properties": {
+        "artifact/id": {
+          "$ref": "#/$defs/artifact"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        }
+      },
+      "description": "Exclusive cursor ordered by decoded artifact bytes and increasing version."
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "after",
+        "limit"
+      ],
+      "properties": {
+        "op": {
+          "const": "history"
+        },
+        "after": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/cursor"
+            }
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        }
+      },
+      "description": "Owner-only review of stored version metadata, including hidden recordings. No payload or retrieval right."
     }
   }
 }

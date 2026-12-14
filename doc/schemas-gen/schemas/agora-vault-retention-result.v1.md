@@ -28,6 +28,9 @@ Provider-signed result bound to an exact authenticated owner request and provide
 | [`marker`](#def-marker) | object |  |
 | [`page`](#def-page) | object |  |
 | [`applied`](#def-applied) | object |  |
+| [`cursor`](#def-cursor) | object | Exclusive cursor ordered by decoded artifact bytes and increasing version. |
+| [`acceptance`](#def-acceptance) | object | Immutable acceptance and original Vault delegate for one stored version. |
+| [`history`](#def-history) | object | Owner-only review of stored version metadata, including hidden recordings. No payload or retrieval right. |
 ## Field Semantics
 
 <a id="field-schema"></a>
@@ -126,3 +129,24 @@ SHA-256 and an unpadded canonical base64url digest.
 ## `$defs.applied`
 
 - Shape: object
+
+<a id="def-cursor"></a>
+## `$defs.cursor`
+
+- Shape: object
+
+Exclusive cursor ordered by decoded artifact bytes and increasing version.
+
+<a id="def-acceptance"></a>
+## `$defs.acceptance`
+
+- Shape: object
+
+Immutable acceptance and original Vault delegate for one stored version.
+
+<a id="def-history"></a>
+## `$defs.history`
+
+- Shape: object
+
+Owner-only review of stored version metadata, including hidden recordings. No payload or retrieval right.

@@ -95,6 +95,9 @@
         },
         {
           "$ref": "#/$defs/applied"
+        },
+        {
+          "$ref": "#/$defs/history"
         }
       ]
     }
@@ -233,6 +236,100 @@
           "$ref": "#/$defs/marker"
         }
       }
+    },
+    "cursor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact/id",
+        "version"
+      ],
+      "properties": {
+        "artifact/id": {
+          "$ref": "#/$defs/artifact"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        }
+      },
+      "description": "Exclusive cursor ordered by decoded artifact bytes and increasing version."
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact/id",
+        "version",
+        "sha256",
+        "content/sha256",
+        "accepted/at",
+        "device/generation",
+        "device/vault/key/id"
+      ],
+      "properties": {
+        "artifact/id": {
+          "$ref": "#/$defs/artifact"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "content/sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "accepted/at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Provider UTC second of the original PUT."
+        },
+        "device/generation": {
+          "$ref": "#/$defs/version"
+        },
+        "device/vault/key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "minLength": 105,
+          "maxLength": 105,
+          "description": "Composite Vault delegate key pinned for this generation."
+        }
+      },
+      "description": "Immutable acceptance and original Vault delegate for one stored version."
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "entries",
+        "next"
+      ],
+      "properties": {
+        "kind": {
+          "const": "history"
+        },
+        "entries": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/acceptance"
+          },
+          "description": "In ascending cursor order, including hidden entries awaiting disposal."
+        },
+        "next": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/cursor"
+            }
+          ]
+        }
+      },
+      "description": "Owner-only review of stored version metadata, including hidden recordings. No payload or retrieval right."
     }
   }
 }
