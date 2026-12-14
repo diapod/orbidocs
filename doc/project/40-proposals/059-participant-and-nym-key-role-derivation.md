@@ -1084,7 +1084,11 @@ policy a first import reports `imported` for a new, usable case key.
 An exact retry can report `already-present`. If the replacement has
 since erased the key, the result is `erased-locally` and the local
 erasure still governs its use. Older capsules may still contain the
-secret. See the [repair and retry checks](104-post-quantum-cryptographic-migration.md#p104-case-key-repair).
+secret. See the [repair and retry checks](104-post-quantum-cryptographic-migration.md#p104-case-key-repair)
+and the [separate provider and bundle imports](104-post-quantum-cryptographic-migration.md#p104-hosted-case-recovery).
+In those runs each clean profile reported the expected digest and
+`imported`. The harness checked the active public key and included
+the opted-in case in a new export after restart.
 
 The immutable sealed revision reaches local storage before the `latest`
 projection. When publication stops between those writes, repeating the
