@@ -1439,8 +1439,11 @@ trust root in `trust_anchor_der` (unpadded base64url). Match the
 installed response key to the requested provider. Check the installed
 TLS key pair, server name and certificate chain against that root at
 export time. Take the response descriptor, leaf digest and snapshot
-limit from the installation. Export neither requires a line database
-nor opens the listener. Route reachability remains untested. The
+limit from the installation. The reference CLI
+emits UTF-8 JSON with recursively sorted object keys, two-space indentation
+and a final LF. It writes the file to stdout and its SHA-256 to stderr.
+Export requires no line database and leaves the listener closed.
+Route reachability remains untested. The
 operator compares the SHA-256 of the exact candidate through an
 independent channel or designates a separate copy under
 [P059](../../40-proposals/059-participant-and-nym-key-role-derivation.md#device-enrollment-and-explicit-publication).

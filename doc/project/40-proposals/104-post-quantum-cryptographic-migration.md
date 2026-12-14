@@ -8024,6 +8024,16 @@ corresponding row and full campaign.
 
 #### Stopped provider pin export (2026-12-14) {#p104-provider-pin-export}
 
+**Transfer stability (Node `a87326f75`).** The first local test compared
+two exports by the same binary. A comparison with sorted operator bytes
+failed on `20c060574` when the dependency graph enabled JSON insertion
+order. Sorting all object keys at export restored exact agreement.
+All five host tests passed again. Readers still hash the original file.
+The joined reader checks declared exports against the deployed binary,
+the operator digest and all four enrollments. The 130 acceptance-tool
+tests and replay of the preceding pair passed. That pair used the earlier
+fixture producer.
+
 On Node `20c060574` the [stopped Agora](../60-solutions/008-agora/008-agora.md#recovery-provider-host)
 exported the same bytes twice before first admission. Its line database
 remained absent. A separate daemon profile created a participant without
