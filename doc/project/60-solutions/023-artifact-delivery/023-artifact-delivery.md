@@ -2605,6 +2605,15 @@ keeps the following observations separate.
    an authorized signature the request remains pending. The issuer feed
    accepts the existing signed facts. Neither an advisory nor a provider
    receipt changes the issuer history.
+   On a stopped Linux recipient, `profile-recovery mailbox-request-status`
+   reads the private request against the enrolled receive transport. Check
+   the current roster, receive scope, committed revision and verified facts
+   before projecting `artifact-mailbox-request-status.local.v1`. Every
+   reference must match exactly once. The result preserves request order
+   and reports each earliest signed restriction by body digest and effective
+   time. A null restriction leaves revocation unconfirmed. A warning cannot
+   replace the request. This inspection needs no epoch secret, ignores
+   pending input and issues no signature. It cannot confirm sender adoption.
 3. At the stopped Linux correspondent inspect the enrolled sender journal.
    The report binds the route, issuer revision and exact epoch references to
    the digest of each earliest retained signed restriction and its effective
