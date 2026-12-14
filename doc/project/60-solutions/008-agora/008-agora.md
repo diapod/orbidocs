@@ -156,6 +156,11 @@ list/get/delete remains subject-bound, while public lookup by artifact id may
 return ciphertext entries from every non-deleted matching subject without
 revealing those subjects.
 
+The public HTTP lookup above reads the v1 store. In the current
+implementation a [private v2 PUT](#vault-entry-v2) creates no public
+entry. Knowing its opaque artifact address alone gives no authority
+to read another partition. See [private recording grants](#private-vault-grants).
+
 Recovery metadata is not stored in public Agora records. A node that needs to
 recover vault access seals `agora-vault-ref.v1` records into the Pseudonym
 Vault. Those refs bind a recovered participant or nym context to the opaque
@@ -317,6 +322,15 @@ unknown. The signed LIST selector can restrict the page to one
 contains only versions visible under the same partition and scoped
 grant rules as the original LIST. The client also checks the filter
 on every returned selector.
+
+The provider finishes the cursor's artifact before moving to larger
+addresses. It orders by the 32 artifact bytes, then by numeric version.
+A continuation requires at least one further visible version. Prior
+grant revisions can identify a candidate address. Only the newest grant
+determines the readable prefix, including when that grant has expired,
+has been recalled or has yet to take effect. A cursor confers no rights.
+The provider checks the same source and retention facts for a selected
+page and an exact GET inside each operation's authorization transaction.
 
 The recording producer submits immutable ciphertext. Reconciliation
 reads the exact version. Matching bytes preserve the prior acceptance
