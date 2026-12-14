@@ -1431,6 +1431,20 @@ retain its durable cut history across restart and restore. Missing
 or invalid custody or state stops startup
 before recovery can accept requests.
 
+The stopped provider can export a `p059-provider-pin.local.v1` candidate
+under its data-directory lock before line admission. The closed
+`agora-recovery-export-pin.local.v1` request supplies `provider/key/id`,
+the advertised numeric socket `address`, `server_name` and an operator
+trust root in `trust_anchor_der` (unpadded base64url). Match the
+installed response key to the requested provider. Check the installed
+TLS key pair, server name and certificate chain against that root at
+export time. Take the response descriptor, leaf digest and snapshot
+limit from the installation. Export neither requires a line database
+nor opens the listener. Route reachability remains untested. The
+operator compares the SHA-256 of the exact candidate through an
+independent channel or designates a separate copy under
+[P059](../../40-proposals/059-participant-and-nym-key-role-derivation.md#device-enrollment-and-explicit-publication).
+
 The listener uses bounded workers and closes overloaded sockets
 without sending bytes. Complete TLS and read the bounded frame
 before acquiring the store. Recheck the exchange deadline and

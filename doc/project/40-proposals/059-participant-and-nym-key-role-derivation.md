@@ -442,6 +442,13 @@ comparison requires a separate file. Only the operator can establish
 independent provenance, including independence from a lost profile after
 theft.
 
+The stopped [provider](../60-solutions/008-agora/008-agora.md#recovery-provider-host)
+can export the candidate before line admission. Compare the fingerprint
+over the transferred bytes including the final newline. A later export
+cannot replace an enrolled pin through preparation, even with matching
+evidence for the replacement. Provider succession requires its own
+authorization and a separate line.
+
 The closed local pin carries
 `address`, `server_name`, `trust_anchor_der`, `leaf_sha256`,
 `provider_key_id`, `provider_descriptor` and `snapshot_bytes`.
