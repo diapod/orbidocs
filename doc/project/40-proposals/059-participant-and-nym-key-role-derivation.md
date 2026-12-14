@@ -1293,6 +1293,19 @@ or reintroduced rights and rights first observed later require an
 independent owner decision. The owner sees held positives in
 `recordings/writer-review` before approving the exact repair.
 
+The same private report includes `base/vault-subjects`, the distinct
+owner partitions of the selected base's verified writer policies.
+Use these opaque identifiers to [inspect recordings and recovery
+deadlines](../60-solutions/008-agora/008-agora.md#recording-owner-retention)
+before repair. A partition introduced only later cannot enter this list.
+A missing catalog or failed review leaves discovery incomplete. An owner
+may still have an independent reference. The list grants no access and
+does not establish the completeness of the provider's holdings.
+
+The partition list participates in `review/sha256`. Repeat the review
+before submitting a new repair if an earlier client omitted the list.
+Keep the original request for reconciliation of a staged repair.
+
 Verified key revocations survive independently of the roster decision.
 A later binding for a grantee requires reconsideration of that grantee
 before a new wrap. A changed owner binding, unauthenticated or missing

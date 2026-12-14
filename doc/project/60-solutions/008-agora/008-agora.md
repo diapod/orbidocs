@@ -402,6 +402,23 @@ the unchanged `target` from the last applicable marker. Extension
 also takes `recover/until`. The provider checks the exact head digest,
 marker revision and provider time in the transition transaction.
 
+On a stopped replacement profile, obtain `vault/subject` from the
+selected base's private `recordings/writer-review` → `base/vault-subjects`
+or an independent owner reference. Review each partition separately.
+
+Use `review-recording-retention` with the same arguments to show the
+remaining recovery window. Only `list` is accepted. Other operations
+are refused before signing. The local `p104-agora-recording-windows.local.v1`
+view carries the verified page in `provider/receipt`. Use its signed
+`result.next` cursor and a fresh request for the next page. In the
+same order, `windows` gives each `artifact/id`, `state` and
+`remaining/seconds`. A hidden marker has `recover/until` minus the
+provider's `observed/at` in seconds. A finalized marker has zero even
+if the owner finalized early. The outer view is unsigned. Time spent
+in transit or reading the report consumes part of the window. Only
+a separate owner act can change the marker. The original
+`recording-retention` command still returns the exact signed bytes.
+
 The command creates the owner-signed
 [`agora-vault-retention-request.v1`](../../../schemas/agora-vault-retention-request.v1.schema.json)
 in a private file outside the profile before sending it. Keep the
