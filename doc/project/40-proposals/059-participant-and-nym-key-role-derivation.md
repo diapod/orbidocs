@@ -713,6 +713,11 @@ correspondents. Without targets, the review reports `targets-required`.
 A plain loss review refuses this input. The advisory lies outside
 `review/sha256`. It grants no repair authority, changes no historical
 facts and cannot confirm the receipt of a warning or a revocation.
+The [private export](node:daemon/README.md#theft-review-and-isolated-mailbox-handoff)
+checks that all pairs name the same federation and affected recipient,
+each correspondent occurs once and each request matches its warning.
+Only the chosen item leaves the local review. S023 owns comparison with
+the correspondent's committed history.
 
 The [hosted unreadable-head readback](104-post-quantum-cryptographic-migration.md#p104-unreadable-head-and-issued-passport)
 exercised the same fallback with and without a cutoff. It installed

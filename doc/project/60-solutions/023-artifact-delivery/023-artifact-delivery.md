@@ -2598,6 +2598,8 @@ keeps the following observations separate.
 1. Prepare one warning and one revocation request per route. Each names the
    federation, both nodes, `ad-mailbox` and the exact epoch references. Hand
    each item to its intended party through a controlled private channel.
+   The local export checks the entire advisory before releasing one item
+   selected by correspondent and kind. It cannot authenticate the hint.
    Record actual delivery separately. Keep the provider review private.
 2. The recipient authority checks the exact bindings independently. Without
    an authorized signature the request remains pending. The issuer feed
@@ -2609,6 +2611,12 @@ keeps the following observations separate.
    time. A future restriction can already be present. Its effect on selection
    still follows the bounded clock. A file awaiting admission proves nothing
    about adoption. A missing basis, foreign scope or conflict cannot confirm it.
+   With `--warning-stdin`, require the enrolled federation and both node IDs.
+   Match every requested generation, key ID, binding digest and epoch digest
+   together. Refuse an absent or ambiguous match without partial output.
+   The local `artifact-mailbox-warning-status.local.v1` projection reports
+   only those matches in request order. A null restriction leaves adoption
+   unconfirmed. The full route report remains available without the flag.
 
 This is local readback. The operator must compare the exact target and body
 with the issuer's record. Delivery to another correspondent, a portable
