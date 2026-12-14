@@ -1071,11 +1071,21 @@ The ceremony matches the adopted local recovery recipient, verifies the
 retained signed repair and receipt, then requires a fresh signed head
 with the same complete acceptance in the cut generation. It opens the
 exact capsule and rewraps the selected revision for the local operational
-root. Case projections use the existing accounted import policy and
-report their outcomes. It imports the repaired participant observations
-with no current basis before publishing the local Vault. This retains
-known revocations and conflicts alongside existing local evidence. A
-different published local Vault is a conflict.
+root. It imports the repaired participant observations with no current
+basis before publishing the local Vault. This retains known revocations
+and conflicts alongside existing local evidence. A different published
+local Vault is a conflict.
+
+The case owner imports the optional projection from the
+[approved repair base](#provider-recovery-owner-repair) separately.
+The operational Vault contains no recovery projection. Check
+`case-keys/result` alongside `vault-installed`. Under the `account`
+policy a first import reports `imported` for a new, usable case key.
+An exact retry can report `already-present`. If the replacement has
+since erased the key, the result is `erased-locally` and the local
+erasure still governs its use. Older capsules may still contain the
+secret. See the [repair and retry checks](104-post-quantum-cryptographic-migration.md#p104-case-key-repair).
+
 The immutable sealed revision reaches local storage before the `latest`
 projection. When publication stops between those writes, repeating the
 request resumes from the authenticated sealed revision. The response is
