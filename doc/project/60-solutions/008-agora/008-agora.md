@@ -638,6 +638,54 @@ grant revision refuses the update. The component bounds the catalog
 to 64 grantee records and 512 KiB of capsule and reference bytes per
 provider, with at most 4 KiB per reference.
 
+#### Reviewing and approving a new wrap set {#operator-recording-rewrap}
+
+Run both commands from a trusted P059 ceremony with the participant
+owner's profile stopped. The same isolated federation admission, current
+device and participant unlock as for a current owner read are required.
+Supply the mnemonic and unlock passphrase on separate lines through
+standard input. Keep the request and review private.
+
+```text
+orbiplex-node-daemon profile-recovery provider-device review-recording-rewrap \
+  --data-dir PROFILE --participant ID --request REQUEST --credentials-stdin
+orbiplex-node-daemon profile-recovery provider-device rewrap-recording \
+  --data-dir PROFILE --participant ID --request REQUEST \
+  --approve-sha256 DIGEST --credentials-stdin
+```
+
+The closed local request has the following fields.
+
+| Field | Operator source |
+| --- | --- |
+| `schema` | `p104-agora-recording-rewrap.local.v1` |
+| `provider/key/id`, `vault/subject`, `artifact/id` | One participant owner row and its provider from [the private catalog](#operator-recording-catalog). |
+| `grantees` | An explicit array of up to 15 distinct pairs of `role` (`participant` or `nym`) and `signer/key-id` from controlled exchange. Choose only current recipients of this thread. An empty array keeps only the owner in the new version. |
+| `not-after` | An exclusive UTC epoch second chosen by the owner at most 300 seconds ahead. |
+
+Review opens the exact accepted head internally and reads its thread.
+A newer unindexed head prevents approval. The command displays
+`decision` and its JCS SHA-256 as `approval/sha256`. Compare the request,
+thread, content and predecessor digests, next version, device delegation
+generation, roster revision and every selected signer and agreement
+binding. The participant owner is always included. Review neither
+stages a version nor releases the message or its content key.
+
+For approval, pass the reviewed digest and unchanged request. A fresh
+PUT requires the same decision at disclosure. Save the private review
+and the returned `entry` together. The latter supplies the exact version
+and digest for [sharing](#operator-pointer-share). Replacing wraps
+leaves earlier ciphertext accessible under earlier grants. Share a
+new pointer separately to authorize retrieval through the new version.
+
+An identical retry of a retained operation only requests the prepared
+version by scoped GET. Exact bytes allow local indexing even after
+the approval expires. Missing or different bytes leave the operation
+unconfirmed. Keep the original request for reconciliation. A retained
+attempt occupies that successor slot until it expires. Review the
+current head again before any new attempt. A head absent from the
+private owner index requires recovery of that index.
+
 #### Sharing a recording from the stopped owner profile {#operator-pointer-share}
 
 ```sh
@@ -1155,8 +1203,9 @@ time. Reconciliation first reads the exact version. Identical bytes
 settle a prior acceptance, and absent bytes still require current
 approval before disclosure. The component retains up to eight staged
 operations and 768 KiB of encoded rewrap entries per writer scope
-within the local retry window. Messaging outbox integration and
-operator admission remain open.
+within the local retry window. The [stopped owner ceremony](#operator-recording-rewrap)
+uses a separate approval. Automatic rewrap from the Messaging outbox
+remains outside this path.
 
 
 The first PUT has version 1 and a null predecessor. Each new version

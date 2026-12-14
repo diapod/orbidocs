@@ -9664,6 +9664,27 @@ admissions and zero peer writes. The operational NTS gate remains open.
 
 ### P104-006 criteria and diagnostic history {#p104-006-tracker-history}
 
+#### Operator approval for recording history (2026-12-14) {#p104-006-rewrap-review}
+
+Node `1805f5571` connects the [S008 stopped participant ceremony](../60-solutions/008-agora/008-agora.md#operator-recording-rewrap)
+to the existing rewrap and exact readback decisions in
+`identity/lean/RecordingDisclosure.lean`. The operator approves an
+accepted predecessor and a subset of the current thread roster. A
+matching staged operation permits only reconciliation. The original
+content block stays fixed. Grant issuance and pointer delivery remain
+separate. An unindexed later head still prevents a fresh approval.
+
+Before the lock change, one concurrent run missed the expected
+generation refusal and another returned `Custody` on catalog confirmation.
+The old assertion did not report the first error. A separate duplicate
+descriptor test reproduced delayed unlock on ordinary file close.
+It does not establish which process, if any, held a duplicate in those
+runs. The writer now uses `custody-fence::OwnerLock` and the read path
+releases its shared lock explicitly. Rust 1.88 passed 83 scoped tests
+with two ignored in each of a serial and three parallel repeats. The
+test now holds a duplicate through owner drop and requires immediate
+reopening while preserving contention before drop.
+
 #### Recording checks before the bundle retake (2026-12-14) {#p104-pre-bundle-recordings}
 
 [Indexed reads](#p104-recording-catalog-seeks) preserved the authorized
