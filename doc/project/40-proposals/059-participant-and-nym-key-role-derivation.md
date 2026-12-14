@@ -468,6 +468,13 @@ and returns the original keys and decision. Legacy enrollments omit the
 decision. Older strict readers cannot load the extended local metadata.
 The archive still excludes this device-local state.
 
+New preparations also seal the exact input file. A repeated approval
+can fill missing bytes on an earlier enrollment only when both the
+original fingerprint and the parsed pin match. It preserves the device
+keys, delegation and original decision. Re-encoding a parsed candidate
+cannot supply missing bytes. The [local bundle](#vault-recovery-bundle-v2)
+can transfer the candidate to a replacement.
+
 `owners` accepts the phrase on stdin in the stopped-profile ceremony.
 It emits the two owner descriptors and the opaque line for provider-local
 admission. The
@@ -1324,6 +1331,26 @@ canonical export time, zero or one Vault snapshot, and the optional
 Sealer recovery envelope. The clear report is diagnostic. The
 artifact reserves 64 KiB from the 16 MiB local API limit for its
 import wrapper.
+
+The closed inner `participant-recovery-bundle-payload.local.v2`
+has no provider candidate. If the device holds the exact pin bytes,
+export uses `participant-recovery-bundle-payload.local.v3` inside the
+same v2 capsule. This payload requires a closed `provider-pin` object.
+Its `pin/base64url` encodes the exact candidate (at most 32 KiB,
+unpadded base64url). Its optional `observed-generation` is the positive
+generation of the last locally confirmed device delegation. Omit it
+before confirmation. Neither field appears in the clear report. Earlier
+readers reject this inner version. Upgrade before replacing a backup.
+
+On the stopped replacement, `provider-device extract-pin` authenticates
+the selected capsule with its independently recorded digest and the
+phrase, then writes a new private candidate file. The report gives the
+export time and observed generation, or null for an unconfirmed device.
+These observations cannot establish current authority. Extraction and
+ordinary import install no pin, approval, device key or delegation.
+[Preparation](#device-enrollment-and-explicit-publication) still requires
+independent evidence for the exact pin. A bundle without a candidate
+remains usable for historical recovery.
 
 The operator retains `capsule/sha256` separately at export. On B,
 the local import wrapper supplies `expected-capsule/sha256` from
