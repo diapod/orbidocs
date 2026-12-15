@@ -1345,6 +1345,13 @@ over the digest of the exact owner request and the resulting marker
 or catalog page. The client verifies that proof and the matching
 request scope.
 
+In the [retention races](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-retention-races)
+the provider serialized all nine ordered pairs of owner actions and
+three expiry-first cases. A different request against the consumed
+revision conflicted even if its operation matched. After the extended
+deadline the sweep advanced the marker again, so the former extension
+could no longer recover its result.
+
 The [combined protected-theft readback](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-combined-protected-theft)
 observed a delegated tombstone, an owner repair at the ordinary line
 version quota, and an exact owner restore through separate Agora and
