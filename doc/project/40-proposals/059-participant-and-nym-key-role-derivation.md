@@ -1564,6 +1564,8 @@ ceremonial owner and device reference for its partition or artifact
 grant. Archive and recovery bundle exports can carry public references.
 They exclude keys or reusable secret credentials for the device
 delegations. Recovery generates new device keys before delegation.
+The [portable restore tests](104-post-quantum-cryptographic-migration.md#p104-portable-live-devices)
+exercise both scopes while the original device still holds valid leases.
 
 Use the existing participant BIP39 root as the 64-byte IKM for
 the software recovery ceremony. HKDF-SHA-256 extracts with the P059

@@ -1730,6 +1730,11 @@ committed the new pair and its receipt. A populated or migrated archive
 requires a separate model-owner disposition. The old model store remains
 in the cut, and startup uses the already approved runtime and configuration.
 
+The [portable identity checks](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-portable-live-devices)
+loaded every installation member on B. Neither owner nor grantee inherited
+the original device's writer or Vault lease. Preparing a fresh pair still
+required provider confirmation before use.
+
 The [installed B diagnostic](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-s027-installed-empty-model-owner)
 observed an exact repeat and ordinary startup and graceful shutdown on the
 same isolated restored image. The P059 device was prepared while stopped.
