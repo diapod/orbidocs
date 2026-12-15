@@ -3505,6 +3505,14 @@ covers the local directory and retained capsule in that test. Filesystem
 snapshots, system backups and media can retain recoverable wrapping
 records when they have access to the device wrapping root.
 
+The [I5 receiver check](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-i5-retired-event)
+opens one signed event before retirement and presents it again to a
+fresh process at the earlier active time. The durable retirement blocks
+it. A separate restore of both software records without the device
+fence also blocks it before INAC, even with the original wrapping root
+available. Such a copy still counts as recoverable key material when
+assessing physical destruction.
+
 **macOS development diagnostic (2026-12-01).** On macOS 27.2.1, two fresh
 synthetic trials removed the live CryptoKit representation and started
 a new process using only the archived copy. It reconstructed the same
