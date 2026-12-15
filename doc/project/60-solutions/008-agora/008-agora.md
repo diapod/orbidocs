@@ -1269,11 +1269,15 @@ The wrap AEAD AAD is JCS of the closed object with `domain`,
 `wrap`. The `wrap` object contains suite, hint, KEM ciphertext and
 nonce. The detached context and AAD are frozen by the independent
 [Python/libsodium vector](../../../schemas/golden/p104-agora-vault-recording.v2.json).
-The fixture's `successors` map holds three mutually exclusive candidates
-for version two. It is local test data outside the wire entry. Each wrap
-opens under its own context. The
+The fixture's `successors` map holds four candidates for version two.
+It is local test data outside the wire entry. Each wrap opens under
+its own context. The
 [hosted chain check](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-006-recording-chain)
 requires both the exact predecessor and unchanged encrypted content.
+Two candidates meet both conditions. The
+[competing requests](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-recording-write-races)
+check that only one can extend the head and that a concurrent delete
+must still identify the current head.
 
 The reader checks exact recorded first-entry and content digests and
 the authenticated provider head, including every preceding version.
