@@ -258,6 +258,14 @@ A request permits at most 120 seconds, and a passport expires at the
 earlier of that request deadline and the delegate's expiry. Replaying
 the request cannot extend that upper bound.
 
+At the deadline the provider refuses both use of the expired passport
+and the expired issuance request. A fresh request from a still admitted
+device may obtain a new passport in the same generation. It leaves the
+original deadline unchanged. A definitive authorization refusal in
+either transaction uses the [private transport refusal frame](#recovery-private-transport).
+The transaction can still commit the provider clock floor. Storage
+failure or failure to produce a reply leaves the outcome unknown.
+
 The passport copies the provider-admitted operation set and binds
 the exact signed request by digest. `passport/id` uses
 `passport:capability:u` and the base64url SHA-256 of the JCS claims
