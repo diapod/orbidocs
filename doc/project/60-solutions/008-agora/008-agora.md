@@ -1785,6 +1785,28 @@ matching role. Control records have a 16 KiB ceiling. Integer fields
 stay in the exact nonnegative JSON integer range, up to
 `9007199254740991`. Times are UTC Unix seconds.
 
+### Recovery head policy {#recovery-head-policy}
+
+Apply the same decision to the ceremonial owner and the delegated writer.
+The inputs are the outstanding verified query, the independently admitted
+provider descriptors, the required threshold and the complete collection
+of signed answers. V1 admits exactly one descriptor and threshold 1.
+A deployment with another configuration is unsupported. An extra entry
+counts even when it repeats the same key or answer. Never pick an entry
+by order or discard a malformed answer to reach the threshold.
+
+Before sending, bound the control size and match the pin and exact
+signed request bytes to the verified query. The local SHA-256 comparison
+adds no wire field. Require exactly one response under the admitted
+provider key for the query's line, nonce and authority generation. Verify
+the acceptance and observation time as in the
+[line records](#private-recovery-line-records). A verified `accepted: null`
+reports an empty line. Absence of a response supplies no observation.
+Neither result authorizes overwriting a locally confirmed predecessor.
+The caller still owns nonce freshness, expiry, continuity and the final
+operation decision. The provider may have lost state or never received
+a local revocation.
+
 ### Read the recovery catalog and snapshots {#read-recovery-history}
 
 B obtains a fresh authority observation and head proof, then uses

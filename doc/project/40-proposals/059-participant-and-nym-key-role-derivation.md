@@ -1543,6 +1543,15 @@ snapshot supplies private contents and authenticated historical facts.
 The provider supplies evidence of its own durable authority and data
 heads. The consuming family decides whether the evidence satisfies R7.
 
+The owner and delegated writer apply the same
+[one-of-one head rule](../60-solutions/008-agora/008-agora.md#recovery-head-policy).
+Only the independently admitted response key counts. A TLS certificate,
+a service endorsement, a second copy of the snapshot or an earlier
+receipt cannot establish a second authority or replace a missing reply.
+A signed empty line establishes no predecessor. It cannot reset a known
+local head. Without an admissible current observation keep the local
+recovery path available and withhold operations that require that proof.
+
 Derive an opaque line id and a line owner for the pinned provider from
 separate phrase-derived purposes. A distinct provider-specific owner
 controls private Agora Vault access. The keys for both owner roles stay
