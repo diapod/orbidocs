@@ -1397,6 +1397,9 @@ the backend marker was unavailable, both expired copies remained
 charged. Two restarts after its return released their payload bytes
 once. The original recording remained readable. The observations
 cover only the enrolled directories and ordinary process restarts.
+The [replacement matrix replay](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-managed-retention-basis)
+also compared the timer origin with the accepted successor and the
+surviving generation boundary and repair with the owner's cut history.
 
 #### Capacity and operation results
 
