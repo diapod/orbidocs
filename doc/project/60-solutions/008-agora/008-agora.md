@@ -127,6 +127,24 @@ metadata. The reference service filters public lookup entries to that public
 field set even though ingress schema validation already rejects known
 identity/topic metadata keys.
 
+**Public v1 pages.** The optional `limit` is a positive decimal integer
+bounded by the lesser of 10 and the configured query ceiling. Omission
+selects that ceiling. The service orders live entries by descending storage
+time and breaks ties by a descending opaque per-write token. A full page
+includes `next_cursor` only if a further live entry exists. Supply it as
+`cursor` on the same artifact to resume strictly after the last result.
+The last page omits this field, even when full. The cursor carries neither
+a subject nor a timestamp. It is an unpadded base64url encoding of 16 bytes.
+It provides no access to scoped operations.
+
+Each page observes one read transaction. A soft deletion hides the entry
+and preserves its position for continuation across restart. A replacement
+PUT assigns a fresh token. If it replaces the boundary, restart from page
+one. Invalid, stale or cross-artifact cursors, invalid limits, duplicate
+parameters and unknown parameters return HTTP 400. Concurrent updates
+can change the result between pages. Only a stable set permits a claim of
+complete enumeration.
+
 Scoped vault operations are:
 
 - `POST /v1/agora/vaults/{vault_subject}/artifacts`;

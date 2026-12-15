@@ -2311,6 +2311,12 @@ The supervised `agora-service` stores MVP vault entries in
 multiple vault subjects. Public lookup by artifact id may return more than one
 ciphertext entry, but each entry remains subject-opaque.
 
+The [S008 public v1 lookup](../60-solutions/008-agora/008-agora.md)
+returns at most ten entries per page, subject to the configured query
+ceiling. When `next_cursor` is present the caller can continue with
+`cursor` at the same artifact address. Each page observes the current
+live set. This public route reads only the legacy store.
+
 The supervised `agora-service` also registers daemon host capability handlers:
 
 - `agora.vault.put`;
