@@ -21,8 +21,9 @@ consuming P076-BRAND-001's verified root projection. When the logo is visible,
 the welcome screen centers a single column horizontally and vertically in the
 available welcome area. The logo comes first, then the name heading, then the
 optional tagline. The optional description and the `powered by Orbiplex.AI`
-footer sit outside the column. Reuse existing templates, locale fallback and
-public/private-view boundaries; do not make UI an owner of federation identity.
+footer sit outside the column. Reuse existing templates and public/private-view
+boundaries. Apply the federation's own fallback to optional branding fields
+using the proposed UI locale. Federation identity stays with the root owner.
 This is a planned capability, not a claim about the current welcome template.
 
 It does not define:
@@ -55,6 +56,15 @@ Proposed participant experience:
 visual baseline, direct and guided interactions, participant entry-point catalog
 and operator-configurable composition. It builds on existing owners and does not
 change implementation or acceptance status in this solution.
+
+**Planned localization.** [P111](../../40-proposals/111-node-ui-localization.md)
+assigns session language selection and message lookup to Node UI. The
+shared MiniJinja environment for Node UI and Agora is the integration
+point. The proposed English, Polish and Czech catalogs also cover handler
+errors, script messages and accessible controls. Preserve owner codes,
+authored content and signed bytes. The current English templates and proxy
+language headers do not establish this capability. See the
+[delivery tasks](../../40-proposals/111-node-ui-localization.md#tracker).
 
 Related bounded implementation checkpoint (2026-10-18):
 [P095: Node UI Interaction Layer](../../40-proposals/095-node-ui-interaction-layer.md)
@@ -211,6 +221,12 @@ operator surface declarations, examples, and binding notes corresponding to
 runtime `operator_surfaces`. Keeping them separate prevents HTML fragments,
 runtime discovery metadata, and daemon config fragments from collapsing into one
 ambiguous directory.
+
+Under the [P111 package proposal](../../40-proposals/111-node-ui-localization.md#ownership),
+host-mediated views use lookup scoped to their admitted package. For
+`server-html`, the proxy passes only the selected language to modules
+declaring support. Each module renders its own text. Neither path allows it to
+replace host consent, trust or recovery wording.
 
 The rendering modes are:
 

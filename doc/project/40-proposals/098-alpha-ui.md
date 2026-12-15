@@ -369,10 +369,13 @@ claim full WCAG conformance. Review both palettes and zoomed layouts in the deli
 renderer. Screen-reader announcements must avoid repeatedly reading the whole screen
 during background updates.
 
-English and Polish labels above establish initial copy for review, not a new global
-locale policy. Use the host's locale selection and explicit fallback; keep IDs
-language-independent. Custom labels are bounded plain text. Avoid truncating the meaning
-of a choice, particularly its recipient, visibility or cost.
+The English and Polish examples above are initial wording for review.
+[P111: Node UI Localization](111-node-ui-localization.md#selection)
+proposes the missing host language selector and fallback for English,
+Polish and Czech. Use its request-scoped resolver for the shell, guarded
+fragments, accessible names and validation errors. Keep IDs, submitted
+values and owner outcomes language-independent. Preserve recipient,
+visibility and cost together when [a decision needs fallback](111-node-ui-localization.md#messages).
 
 ### 3. Two interaction modes with a shared frame
 
@@ -473,6 +476,12 @@ explicit binding or a visible provider/instance choice, never first-match routin
 Host-built-in functions use the same catalog model without pretending to be middleware.
 The host resolves actual audience eligibility and availability. A package's audience or
 capability declaration is an assertion to check, never a grant.
+
+Resolve [package and operator labels](111-node-ui-localization.md#ownership)
+only after checking the entry binding and the visibility of its metadata.
+Keep the bounded plain-text language maps in §5. A new locale changes
+neither placement nor the set of available functions. Optional package
+catalogs add no prerequisite for built-in entries.
 
 Represent that binding as a value: package identity, admitted-content digest, admission
 occurrence/generation, surface/contract revision and module-instance
@@ -1374,8 +1383,9 @@ use full IDs. The audit must pin the scope-file digest, extraction-rule version,
 revision/content digests and evidence qualifications.
 
 Keep owner tasks independent of P098 delivery records and consumers. P098-002a
-waits only for P095-013a's type boundary and existing accepted contracts. P091-016
-consumption and P095-014 representation join at P098-002b, not 002a. Inventory/graph
+waits only for P095-013a's type boundary and existing accepted contracts.
+P091-016 consumption, P095-014 representation and P111-001 localization
+join at P098-002b. P098-003 reuses the P111-002 renderer. Inventory/graph
 tooling, route migration, independent actor runtime and optional provider gates
 remain separate.
 Optional P098-024–028 have named closures and never become P098-017/023 prerequisites.
@@ -1439,9 +1449,10 @@ different deployments without making taxonomy a domain authorization rule.
    schema versions, continuation and retention limits. P073-PA-001 selects the existing
    delegated-task profile; P066-PA-001 pins inquiry runtime admission. Until delivered,
    missing outputs remain explicit, not inferred.
-4. **Contract freeze:** finalize entry/package/instance identity, numeric catalog/text
-   bounds, locale fallback and admitted setting addresses in P098-002. UI-restart
-   activation and refusal/recovery separation are the chosen V1 direction above.
+4. **Contract freeze:** finalize entry/package/instance identity, numeric
+   catalog/text bounds and admitted setting addresses in P098-002b.
+   Consume the P111-001 language and fallback contract. Layout activation
+   still requires a UI restart. A session language choice does not.
 5. **Legacy attribution and intake custody:** which existing producers can provide
    sufficient evidence to bind old memory/intake to a participant, and what reviewed
    migration/retention applies to local intake SQLite stages? Default to excluded or
@@ -1575,6 +1586,7 @@ records design evolution, not additional completion gates.
 | Integration-seam foundation | Split 002a/002b and P095-013a/013b; reuse P091 consumption, preserve owner outcomes/identity axes and add conformance cases. Name Responsibility, P082, Web, reviewed handoff and BrainFlow owner tasks and optional 024–028 profiles without blocking baseline delivery. |
 | Foundation scope review — 2026-11-07 | Limit 002a to supplied values, two examples and one type-boundary consumer; join P091/P095 contracts at 002b. Separate Alpha route migration from remaining legacy routes, parallelize source-specific freezes and end Web handoff at draft/readback before optional onward contribution. Preserve all runtime, custody and real-device gates. |
 | Visual baseline — 2026-11-11 | Align §2 and §5 defaults with the restyled Node UI: neutral gray page, blue accent, square corners, `1.6` line height, bundled OFL fonts and a `bundled-sans` family value. Recompute contrast; the dark palette remains a proposed target. |
+| Localization — 2026-12-15 | [P111](111-node-ui-localization.md#tracker) supplies the proposed resolver and first working slice. The P098-002a foundation stays independent. |
 
 No amendment establishes runtime completion. Active implementation tasks remain
 `todo`; deferred extensions and historical evidence retain their stated scope.
