@@ -2544,6 +2544,13 @@ refused case aliases of both the epoch and admission directories.
 This checkpoint verifies startup and the cut boundary. The v2 workers
 and their INAC effects still need the composed run.
 
+The [default-root controls](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-default-roster-restore)
+also reintroduced the exact isolated inputs after Identity restore.
+The daemon refused admission under `orbiplex-main` before and after an
+ordinary reopen. A separate, locally pinned roster signed for the default
+root passed AD verification and route selection. The same daemon still
+refused admission. These checks cover startup only.
+
 #### First send and transport repair {#mailbox-v2-first-send}
 
 The isolated daemon may adopt `artifact-mailbox-send.local.v1` from the
