@@ -9702,6 +9702,15 @@ The carrier observation and operational NTS remain separate.
 
 #### Sender settlement after retirement (2026-12-15) {#p104-rollover-settlement}
 
+The [December 3 event replay](node:docs/evidence/federation-cryptography/2026-12-15-rollover.md)
+at Node `949c4ae60` matched all three replacement references to the
+sealed bytes. The homeserver timestamps fell 11.754 to 12.264 seconds
+after the earliest retry. Each replay used the archived server keys.
+After volume migration both ordinary archives matched five of six
+files directly. Reversing three path prefixes in each redacted launcher
+in memory reproduced both original hashes. The separate peer reply
+capture matched all twenty files directly.
+
 The [December 3 runs](#p104-installed-mailbox-retirement-rollover)
 observed sender success on the second recovery call. The earlier harness
 could stop as soon as the receiver returned the bytes. A retryable
