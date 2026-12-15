@@ -161,6 +161,13 @@ implementation a [private v2 PUT](#vault-entry-v2) creates no public
 entry. Knowing its opaque artifact address alone gives no authority
 to read another partition. See [private recording grants](#private-vault-grants).
 
+Two private owner partitions can each store a different first version
+at the same address. Each has its own content anchor, version chain and
+storage charge. A scoped GET for an absent version returns `NotFound`
+even if another partition holds that version. The
+[hosted restart check](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-recording-partitions)
+also covers exact PUT retries and the empty v1 projection.
+
 Recovery metadata is not stored in public Agora records. A node that needs to
 recover vault access seals `agora-vault-ref.v1` records into the Pseudonym
 Vault. Those refs bind a recovered participant or nym context to the opaque
