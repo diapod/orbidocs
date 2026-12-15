@@ -1426,6 +1426,12 @@ The [replacement matrix replay](../../40-proposals/104-post-quantum-cryptographi
 also compared the timer origin with the accepted successor and the
 surviving generation boundary and repair with the owner's cut history.
 
+The [two-filesystem check](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-copy-process-exit)
+reopened the enrolled backend after a test writer exited with a
+synchronized stage. The separate hosted run checked all remaining names
+and exact bytes after the provider stopped and refused another copy
+request. The mounted filesystem kept its identity throughout the run.
+
 #### Capacity and operation results
 
 Each version charges its encoded size and one 4096-byte record
