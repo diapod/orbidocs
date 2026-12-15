@@ -523,8 +523,17 @@ the protected [exact preparation and disclosure owner](../008-agora/008-agora.md
 Preparation and first disclosure require a live isolated profile with a
 separate device-local operator pin for the exact signed federation root.
 The default federation refuses both operations. Profile archives omit the
-pin. Recovery installation of the private grant index and the integrated
-campaign remain P104-006 work.
+pin. In the [replacement deployments](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-replacement-matrix)
+the replacement grantee recovered the original recording and used a
+staged private grant for the current read. This required a controlled
+pointer handoff. Integrated qualification remains open under P104-006.
+
+The [I4 comparison](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-i4-outbound)
+exercised outbound retries from an installed preparation. After an
+ambiguous submission the worker requested reconciliation, even when a
+later response reported a stop before PUT. Only a correlated first
+submission could return to the withheld state. The local host supplied
+the observations. S008 owns actual provider acceptance.
 
 ## Mailbox Resolution
 
