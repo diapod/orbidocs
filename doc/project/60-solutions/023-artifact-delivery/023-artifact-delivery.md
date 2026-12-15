@@ -2745,6 +2745,15 @@ accepted narrowing facts. Loss of the durable issuer basis requires dedicated
 adoption. Receiver startup and prepublication also require the existing local
 key custody coverage. The Matrix carrier provides ciphertext delivery.
 
+The [I3 trace](node:ad-host/lean/README.md#i3-through-two-consecutive-epoch-changes)
+checks the issuer and the durable floor on one sender route. With
+T = 300 seconds, epochs starting at seconds 3600 and 7200 first became
+eligible at reported seconds 3900 and 7500. A return to a previous
+reported second still had a valid signed candidate. The transaction
+refused the regression, even within the same epoch. The
+[observations](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-i3-two-switches)
+cover a local journal with a controlled clock.
+
 Node `aaa8b5852` checked 22 [issuer model traces](
 node:ad-host/lean/mailbox-issuer-traces.txt) in Lean 4.19. The model covers
 updates crossing a prepared send, future and effective revocation, restart,
