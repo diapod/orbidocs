@@ -446,8 +446,19 @@ The stopped [provider](../60-solutions/008-agora/008-agora.md#recovery-provider-
 can export the candidate before line admission. Compare the fingerprint
 over the transferred bytes including the final newline. A later export
 cannot replace an enrolled pin through preparation, even with matching
-evidence for the replacement. Provider succession requires its own
-authorization and a separate line.
+evidence for the replacement. **Changing providers is unsupported in v1.**
+A different provider CID on an enrolled profile yields
+`p059-provider-device-pin-conflict-provider-change-unsupported`.
+This includes a candidate extracted from a bundle and a retry with
+`--restore-recipient`. Other changes to an enrolled pin still yield
+`p059-provider-device-pin-conflict`.
+
+A fresh profile has no enrolled provider to compare. Its operator must
+independently confirm the original pin to recover the existing line.
+Another provider requires fresh admission, a separate line and new grants.
+Data and rights stay with the original provider under its retention and
+expiry rules. [P104-030](104-post-quantum-cryptographic-migration.md#p104-provider-succession)
+owns any transfer.
 
 The closed local pin carries
 `address`, `server_name`, `trust_anchor_der`, `leaf_sha256`,
@@ -1113,6 +1124,7 @@ binding activation and signed revocation ingress have separate authority.
 
 #### Installing a prepared replacement device
 
+Device succession keeps the provider CID fixed.
 For a prepared replacement, the stopped-profile owner runs
 `provider-device succeed --data-dir PROFILE --participant ID --request FILE
 --mnemonic-stdin`. The owner-private request uses
@@ -1588,8 +1600,9 @@ Form each owner as `mldsa87+ed448@v1` using its two seed outputs. The
 ceremony retains the private material while preparing the owner query
 and both cut phases. It hands the provider only the admitted public
 descriptors and scoped proofs. Changing the pinned provider CID
-derives a distinct line and owner pair. A provider succession requires
-the separately authorized migration of existing data and access.
+derives a distinct line and owner pair. The
+[enrollment rules](#device-enrollment-and-explicit-publication) forbid
+using this derivation to move an existing line.
 The [independent vectors](../../schemas/golden/p059-provider-recovery-derivation.v1.json)
 use one public mnemonic with two canonical provider CIDs.
 

@@ -1639,8 +1639,12 @@ and drops the expanded key. Its public surfaces expose the descriptor,
 sealed bytes at provisioning and contextual proofs. Restore the
 same provider with its existing envelope, authenticated wrapping
 key and pin. Missing key material or a failed check leaves readback
-unavailable. Re-provisioning creates a new identity and requires
-the provider succession procedure.
+unavailable. Re-provisioning creates a new identity. V1 cannot move a
+line to it. The [P059 operator](../../40-proposals/059-participant-and-nym-key-role-derivation.md#device-enrollment-and-explicit-publication)
+must arrange separate admission, a fresh line and new grants. Existing
+data and rights stay with the original provider. A device cut applies
+only to its provider and line. [P104-030](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-provider-succession)
+owns the future handover contract.
 
 ### First owner lookup {#recovery-authority-lookup}
 
