@@ -1047,6 +1047,19 @@ stored receipt remains evidence of the original effect. The witness
 expires at the earlier of the query lifetime and the end of the
 delegation.
 
+A verified head can report an observation time slightly ahead of local
+UTC. For the recording writer, first check the signed response against
+the outstanding challenge, the installed delegation interval and the
+local publication for the exact catalog digest. If the interval has yet
+to start, the daemon may wait once for the difference, up to one
+second. It must release the publication lock before waiting.
+The provider pin, line, delegation, writer key and local evidence for the
+same accepted publication must still match on return. Sample UTC again
+and reopen the catalog. An unavailable journal, withdrawn authority,
+another early sample or expiry prevents use. The original observation
+time fixes the deadline, even when waiting. Passport validation and
+authorization at disclosure remain separate requirements.
+
 The initial stopped ceremony can adopt the exact effective owner
 binding under the first enrolled delegation. The adoption stays in
 local device custody. An earlier catalog format is readable and needs
