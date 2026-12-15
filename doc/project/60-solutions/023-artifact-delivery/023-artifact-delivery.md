@@ -2551,6 +2551,15 @@ ordinary reopen. A separate, locally pinned roster signed for the default
 root passed AD verification and route selection. The same daemon still
 refused admission. These checks cover startup only.
 
+The [installed receiver comparison](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-installed-roster-restore)
+repeated the check after full profile activation. The cut excluded the
+pin, roster and their directory. After explicit reimport, the isolated
+node verified the roster with the worker disabled. Under a synthetic
+default root, both matching and foreign inputs stopped at the federation
+check. Failed starts preserved AD and INAC history and left peer storage
+empty. This establishes the startup boundary on macOS. Operational NTS
+and the joined transport qualification remain open.
+
 #### First send and transport repair {#mailbox-v2-first-send}
 
 The isolated daemon may adopt `artifact-mailbox-send.local.v1` from the
