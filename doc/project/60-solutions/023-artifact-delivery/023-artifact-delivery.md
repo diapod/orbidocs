@@ -1944,6 +1944,17 @@ route and coverage of the default `E + W` of 172,800 seconds remain open.
 Operational NTS, epoch-key erasure and fresh isolated AD qualification
 remain open under P104-005.
 
+#### Stock carrier default window {#mailbox-v2-stock-default-window}
+
+On 2026-12-15 UTC the [P104-005 observer](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-stock-default-window)
+started a separate stock Synapse 1.162.0 run with one direct event
+and four chunks. Point GET, paginated history and signed PDU replay
+passed initially. The observer counts from the last PUT acknowledgement
+to the start of the final read. It requires a Synapse restart after
+86,400 monotonic seconds with the same PostgreSQL process and volume.
+The 172,800-second observation remains pending. Even a complete sample
+would leave the deployed route commitment and operational NTS open.
+
 #### Mailbox v2 time profile {#mailbox-v2-time-profile}
 
 The accepted first S023 design profile uses the following integer seconds and
