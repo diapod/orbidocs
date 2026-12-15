@@ -78,7 +78,9 @@ The proposal also changes four contracts beneath the wizard:
    constitution where one applies) and links each pack to its predecessor.
 4. A separately signed document index carries the documents' mutable
    locators, together with those of other normative documents and public
-   contracts.
+   contracts. An [optional profile](#dns-independent-documents) lets a
+   node retrieve the same texts through Agora or Artifact Delivery
+   without public DNS.
 
 Guardian keys use the composite post-quantum suite of P104 from the start.
 The powers a federation may grant its Guardians, and the root fields that
@@ -152,7 +154,7 @@ Guardians agreed to, including the text under which they operate the root.
 - the canonical byte form of assembled packs;
 - the custody continuity rule;
 - the constitution anchor;
-- the document index.
+- the document index and verification of retrieved texts (§8).
 
 **It does not own:**
 
@@ -1008,8 +1010,27 @@ contracts:
       "texts": [
         {
           "lang": "en",
+          "media-type": "text/markdown",
           "digest": "sha256:...",
           "locators": ["https://meadow.example.org/constitution/1.0.0/en.md"]
+        },
+        {
+          "lang": "pl",
+          "media-type": "text/markdown",
+          "digest": "sha256:...",
+          "locators": [
+            "https://meadow.example.org/constitution/1.0.0/pl.md",
+            {
+              "kind": "agora",
+              "node-id": "node:did:obx:u...relay",
+              "record-id": "sha256:...pl"
+            },
+            {
+              "kind": "artifact-delivery",
+              "node-id": "node:did:obx:u...peer",
+              "record-id": "sha256:...pl"
+            }
+          ]
         }
       ]
     }
@@ -1027,12 +1048,19 @@ contracts:
   suspended rule grants no authority to publish an index. A signature
   from a key listed solely under
   `federation-root` contributes nothing to the index threshold.
-- **Ordering.** `index-version` is monotonic.
+- **Ordering.** Persist the highest verified `index-version` and signed
+  payload digest per verified genesis lineage. Identical replay is
+  idempotent. Reject rollback and quarantine conflicting payloads at the
+  same version. A first observation cannot prove that no newer index exists.
 - **Consistency with the root.** Entries for anchored roles must match the
   anchors of the effective root, meaning the active pack with any active
   P107 intervention applied, or the index is refused.
-- **Content authority.** Consumers fetch a locator and verify the digest. A
-  URL locates a text; only the digest says which text it is.
+- **Content authority.** Reconstruct the §8.1 bundle from each entry before
+  following any locator. Map `doc-ref` to `ref`, keep the role, version and
+  complete sorted list of unique language, media type and digest triples.
+  Exclude locators. Require the canonical bundle digest to match the entry
+  and, for an anchored role, the root. Verify the selected language's exact
+  bytes separately. Reading one text leaves other languages unread.
 
 **Why not the alternatives:**
 
@@ -1054,6 +1082,55 @@ contracts:
 
 The P106 updater queries Guardian interventions before every installation, so
 freshness exists where it matters.
+
+#### 8.3 Normative documents without public DNS {#dns-independent-documents}
+
+Start with a verified pack and lineage. Obtain the signed index through
+the endorsed directory's P105-011 org-act channel or an authorized
+transfer under §8.2. Verify it before using its locations. An index cannot
+locate itself. A directory can carry an index without signing for the org.
+
+P105-010 defines two optional object forms alongside HTTPS strings in
+each text's signed `locators[]`. The Polish example above uses abbreviated
+IDs. Each object names a signed Agora record by `record-id` and a serving
+node by `node-id`. List only nodes that agree to be identified as sources.
+The `kind` selects the read.
+
+| Proposed `kind` | Meaning of `node-id` and operation |
+| :--- | :--- |
+| `agora` | Find this official `agora.relay` through the [P025-012 catalog](025-seed-directory-as-capability-catalog.md#service-route-hints). Verify its passport, endorsement, revocation status and signed route. Use the authorized [P035 §5.2](035-agora-topic-addressed-record-relay.md#52-fetch-one-record-by-content-id) read by exact ID. |
+| `artifact-delivery` | Request this exact `artifact/id` from the named, authenticated peer under [P042 §3.2](042-inter-node-artifact-channel.md#32-request). The peer supplies the record via [Artifact Delivery](../60-solutions/023-artifact-delivery/023-artifact-delivery.md) over `inac-direct`. Check read authority and inbound push permission separately. No relay publication is required. |
+
+Use an ordinary online node for retrieval. The cold Guardian ceremony
+stays offline. In DNS-free mode skip hostname resolution and homepage
+fallback. Follow only recognized, signed and locally enabled candidates
+in order. Share limits on attempts, bytes and time across all candidates.
+A locator grants no permission to dial, read, publish or forward. An
+unavailable or invalid copy may yield to another authorized source.
+Exhaustion leaves the text unavailable. An invalid index stops the read.
+
+**Implementation reuse (P105-018).** Define one P035 content profile for
+both routes under P104-023. The proposed fields are
+`record/kind = federation-document` and
+`content/schema = federation-document-text.v1`. Carry the language, media
+type and unpadded base64url of the original bytes. Bind the record ID in
+the index after signing the record. Use that ID as the peer request's
+`artifact/id`. Moving a copy needs at most a new index when the bundle
+stays unchanged.
+
+Reuse the bounded Agora reader behind `agora-record:` with the verified
+service route. For peer delivery reuse [S017](../60-solutions/017-inter-node-artifact-channel/017-inter-node-artifact-channel.md)
+and S023 inbound admission. Wire the exact request and response explicitly.
+`inac-peer-artifact:` only reads a local cache. Keep the AD envelope digest
+over transferred bytes distinct from the record ID and the text digest.
+
+Both routes feed one verifier. Check the [record ID and author proof](104-post-quantum-cryptographic-migration.md#agora-record-canonicalization),
+kind, schema, language and media type. Bound decoding and hash the exact
+decoded bytes before rendering, without newline or Unicode normalization.
+Recheck the effective anchor and accepted index before displaying a
+current text, including on cache hits. Disable automatic external loads.
+Keep index-only documents distinguishable from root-anchored texts.
+Retrieval proves no community adoption.
 
 ### 9. Relationship to existing components {#relations}
 
@@ -1217,6 +1294,7 @@ P104 R5. The D6 mesh exchange and D7–D8 remain proposed.
 | Payload digest prefix ground by an attacker | Tampered draft passes the typed check | Sixteen typed characters (96 bits) instead of eight (48 bits) (D18) |
 | One component of a composite signature stripped or swapped | Weaker or mixed signature accepted | Both components verify over the same payload with the full descriptor CID, suite and family domain in their context |
 | Constitution URL rots or changes content | Readers fetch the wrong text | Check the digest against the root anchor. Update the index under its own custody threshold. |
+| DNS unavailable or a relay evicts a text | The index verifies but a language cannot be read | Try another authorized §8.3 locator within budget. Report the missing language without substituting a translation or changing the anchor. |
 | Stale index after rotation | Index signed by a departed roster | Signers resolved through the active root's `document-index` rule |
 | One person controls several Guardian keys | Threshold capture | Charter rule in `DIA-ROOT-001` §4; not detectable by the wizard; procedural review |
 
@@ -1352,6 +1430,19 @@ federation standing. Stale status leaves current standing unconfirmed and the
 otherwise valid base artifact readable. Reuse the P076-045 verifier and its
 results in the combined P105-016 fixture.
 
+#### P105-018 acceptance for document retrieval {#document-retrieval-acceptance}
+
+Use signed fixtures and controlled carriers before the
+[P110 live runs](110-dns-independent-federation-bootstrap.md#document-retrieval).
+Neither profile gates Genesis or the D9 freeze.
+
+| Case | Expected result |
+| :--- | :--- |
+| DR01 · One text, two routes | Read a charter and, when anchored, a bilingual constitution. Fetch each language independently through each route. Match the same bytes and bundle. Repeat with a charter-only root and a community text listed only in the index. Preserve their different authority. |
+| DR02 · Index first | Reject a changed locator, wrong federation, missing language descriptor, changed media type, stale signer or mismatched anchor before any text request. Reject rollback and detect a conflicting version after restart. A higher signed index may move the copy without changing the pack. |
+| DR03 · Content and authority | Reject the wrong record, invalid author, oversized body, swapped translation and a correctly signed record carrying one changed byte. A delivery receipt alone never satisfies a read. Change the effective anchor during retrieval and repeat from cache. Neither copy passes as current. |
+| DR04 · Independent access | Refuse an unauthorized peer request or push. With the relay unavailable, accept an authorized peer copy. With no usable locator, stop within budget without a DNS attempt, unlisted fetch, automatic publication or change to the trusted pack. |
+
 #### P105-014 acceptance for pack size {#pack-size-acceptance}
 
 Use the P105-005 evidence shapes and the [P104-019 byte budget](104-post-quantum-cryptographic-migration.md#root-pack-byte-budget). In a
@@ -1385,7 +1476,7 @@ applicable circle limits and measured headroom.
 | P105-007 | `federation-genesis-core` and genesis host | todo | P105-001; P105-002; P105-003 | Pure core with shared vectors; offline host with identity, signing, workspace and installation owners only; root admission shared with the loader; no network, launcher service or operator-binding publication |
 | P105-008 | Genesis wizard UI | todo | P105-007; P105-014 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering of the P107 powers summary and [localized Ulysses pact review cases](#ulysses-pact-review). Compare the displayed successor rule, cutoff, witness fingerprint and clock-error bound with the signed fields for packs with and without a founding window. Run the [G4/G5 extension review cases](#extension-review-acceptance) with the P105-005 fixtures. |
 | P105-009 | Backup verification | todo | P105-007; P105-014 | Profile digest manifest; verification from each medium; software recovery-phrase checks and guidance on printed copies and passphrase separation; hardware recovery capability reported for a supported backend; self-revocation signed at G9 and verified from each medium (P107 D30) |
-| P105-010 | Document bundles and document index | todo | P105-005 | Deliver `federation-document-bundle.v1` and `federation-document-index.v1`. Accept an index meeting the effective `document-index` quorum and suite. Refuse an absent or suspended rule, one eligible signer repeated to meet quorum, a root-only signer set, a retired index roster and a locator changed after signing. Check monotonic versions, every anchored role against the effective root and fetched bytes against their digest. Exercise a charter-only root and two communities sharing one root. Verify that even a valid index or a changed anchor leaves each community's adoption to its own act. |
+| P105-010 | Document bundles and document index | todo | P105-005 | Deliver `federation-document-bundle.v1` and `federation-document-index.v1`. Freeze the complete bundle projection and signed HTTPS and [typed locators](#dns-independent-documents) with offline vectors. Accept an index meeting the effective `document-index` quorum and suite. Refuse an absent or suspended rule, one eligible signer repeated to meet quorum, a root-only signer set, a retired index roster and a locator changed after signing. Check monotonic versions, every anchored role against the effective root and fetched bytes against their digest. Exercise a charter-only root and two communities sharing one root. Verify that even a valid index or a changed anchor leaves each community's adoption to its own act. |
 | P105-011 | Index and org-act transport | todo | P105-010; P025 | P025 entry type for signed org acts (index, P107 bundles); homepage and mirror fallback; delivery through AD, INAC and contact attachments; verification independent of the channel (D13) |
 | P105-012 | Coordinator mode | deferred | P105-008; D14 | Invitation authoring, enrollment intake, explicit roster confirmation, draft and manifest generation |
 | P105-014 | Guardian composite suite and signed pack size | in-progress (software custody qualified) | P104-008 (Genesis derivation slice); P104-012; P104-020; P105-005 (pack-size fixtures) | The offline trial in Node `16228fdb1c18` exercises [software custody](#software-custody) through the Python CLI and pinned Rust helper. OpenSSL independently verifies the enrollment, root and C1 signatures, including a fresh signature after phrase recovery into a separate profile. Wrong passphrase, wrong CID, wrong domain and changed envelope material produce no signature. The custody qualification passed 43 Python, 3 standalone Rust and 23 identity regression tests. Node `85f2d18c8750` reuses the proof format and repeats the custody trial with 45 Python and 3 standalone Rust tests. Its separate P104-020 run verifies the assembled enrollment, root and C1 records in both directions. The [2026-11-29 branch review](104-post-quantum-cryptographic-migration.md#fed-crypto-review-20261129) repeated all 45 Python and 3 standalone helper tests at Node `3e8e36bf2920`. Noncanonical input or a family projection that changes the supplied bytes is refused before the helper opens the encrypted profile. Hardware, host wiring and measured pack capacity remain open. Under R5, use a 256-bit test entropy input and its 24-word BIP39 encoding to reproduce the same software Guardian descriptor in the genesis host and Python tool. Exercise create, lock, reopen, sign and phrase recovery with the versioned software key format, reject a wrong unlock secret and a 12-word Guardian phrase, and distinguish a hardware key reference and its recovery terms. Under R2, verify both components of a dual-role Guardian's root authorization and C1 consent in their respective domains. Refuse duplicates within either class and count only the root authorization toward quorum. Measure signing time and deliver the signed [pack-size fixtures](#pack-size-acceptance), counts, lengths and pins to P104-019 for startup and archive restore. |
@@ -1393,3 +1484,4 @@ applicable circle limits and measured headroom.
 | P105-013 | Documentation and charter alignment | todo | P105-004 | Ceremony HOWTO (EN/PL) gains the genesis path, mesh exchange and C1–C4; `DIA-ROOT-001` amendment proposal for §6–7; glossary entry for *Key Guardian* versus *custodian* |
 | P105-016 | Verify the combined custody rules before the D9 freeze | todo | P105-004; P105-005; P105-006; P105-017; P106-002; P107-001 | Run a signed minimal org pack and a signed pack combining every purpose in the [inventory](#custody-purpose-revision), with the Messaging pair, a community gate and root-appointed rebuilders. Check canonical schema and Node mirror through Schema Gate, then compare ceremony verification and daemon loading on the same bytes. With two HTTPS aliases in one directory's `endpoints[]`, verify the signed order and pins in both readers and one trust entry with one weight after restart. Assert each purpose resolves to the expected roster, threshold, mode, suite and purpose-specific fields. Exercise §7 consent and root quorum with distinct rosters. Refuse a duplicate purpose within one policy, a missing feature-required rule in an otherwise correctly signed pack, and a rule changed after signing. Retain the fixtures for the named consumers. |
 | P105-017 | Integrate the federation's schema endorsement mandate into Genesis | todo | P105-005; [P076-045](076-federation-identity-and-network-selector.md#artifact-definition-mandate) | Complete P076-045 and run the [CLI and offline acceptance](#artifact-schema-mandate-acceptance) with its fixtures. Supply both the minimal pack and the pack carrying the mandate to P105-016. |
+| P105-018 | Retrieve normative texts through Agora and Artifact Delivery | deferred | P105-010, P104-023 vectors, P035, P042 / S017, S023 | Specify the shared content profile, bind both readers to one verifier and pass [DR01–04](#document-retrieval-acceptance). P105-011 carries the index. [P110-007](110-dns-independent-federation-bootstrap.md#document-retrieval) covers live DNS-free retrieval. |

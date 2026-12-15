@@ -17,6 +17,8 @@ Can a fresh node reach its official Seed Directory and read a published
 rumor on Agora after the directory changes IP, with public DNS disabled?
 Test OpenDHT as an optional carrier of signed address records. Keep
 the directory as the source of service discovery. Test WSS separately.
+An independent [document read](#document-retrieval) exercises the signed
+P105 index and retrieves normative texts through Agora or Artifact Delivery.
 
 This experiment is outside P104-011, hard MVP and alpha release gates.
 It changes no runtime or schema. Grouping directory URLs in revised v1
@@ -390,6 +392,26 @@ OD07–09 cover the chosen directory and relay, not every service or public
 overlay availability. They do not qualify Matrix replication, certificate
 issuance or initial distribution of the trusted pack.
 
+### Normative documents without public DNS {#document-retrieval}
+
+Reuse the [cold-start isolation and tracing](#dns-independent-bootstrap)
+from OD07. Apply the [P105 §8.3 verifier](105-swarm-genesis-founding-ceremony.md#dns-independent-documents)
+on an ordinary node. Keep the pack and its trust inputs fixed. Start
+without a cached index or texts. Allow no DNS attempts, including during
+verification and rendering. The DHT carries only bootstrap address records.
+Keep document names, digests, index entries and bodies out of DHT queries
+and publications.
+
+| Case | Observable result |
+| --- | --- |
+| OD16 · Directory and Agora | Reach the official directory as in OD07. Obtain the signed index through the proposed P105-011 org-act entry. Verify it before resolving the named relay as in OD08. With no preset relay IP or peer connection, read the charter and one language of the constitution by exact record ID. Match the expected bytes and anchored bundles. A substituted index must cause zero document requests. |
+| OD17 · Artifact Delivery | In a separate run disable the directory, relay and web mirrors. Supply the signed index through authorized AD from a peer on an explicitly established authenticated session over a pinned literal IP. Request the same records from the indexed peer. Observe fresh `inac-direct` delivery and the same verified bytes as OD16. A local cache hit or receipt alone fails. No automatic WSS seed dial. |
+| OD18 · Loss of a source | Keep the directory available and return a relay miss or a corrupt copy. Observe refusal of that copy and successful fallback to the independently authorized peer. Then withdraw peer authority and repeat with empty caches. Report the text unavailable within budget without a DNS query, credential forwarding or a change of trust. |
+
+These runs qualify the two document paths separately from the rumor and
+WSS seed experiments. Apply [DR01–04](105-swarm-genesis-founding-ceremony.md#document-retrieval-acceptance)
+to the shared verifier before live qualification.
+
 ## Implementation Tracker {#discovery-tracker}
 
 | ID | Task | Status | Depends on | Acceptance / owners |
@@ -400,3 +422,4 @@ issuance or initial distribution of the trusted pack.
 | P110-005 | Read a published rumor without public DNS | deferred | P110-004, P025-012, P104-023 | [OD08–09](#dns-independent-bootstrap). Directory and Agora owners prove authorized readback before and after a directory move with the same pack and no relay lookup in the DHT. |
 | P110-006 | Exercise directory failover across names and networks | deferred | P110-004, P054-14 | [OD11–15](#directory-failover). Network and directory owners verify DNS-first order, independent fallback after address or service authentication failure, shared freshness, one vote and stable keys across renames. |
 | P110-003 | Integrate optional WSS seed discovery independently | deferred | P110-002 positive result, P076-047, P104-013, P104-015 | [OD06, OD10](#dns-independent-bootstrap). Daemon and network owners demonstrate no automatic dial on startup or restart, a fresh operator request for each bounded connection, authenticated reconnection after a move and refusals. |
+| P110-007 | Retrieve normative documents without public DNS | deferred | P110-004, P025-012, P104-023, P105-011, P105-018 | [OD16–18](#document-retrieval). Directory, Agora and AD owners demonstrate independent index and text delivery, bounded fallback and refusal through the [P105 verifier](105-swarm-genesis-founding-ceremony.md#dns-independent-documents). The isolated peer case can run before directory integration. |
