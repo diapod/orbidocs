@@ -782,8 +782,13 @@ zapisu P015 nadal szereguje dostęp do partycji i utrwala dolną granicę czasu.
 Strona bada do 16 prywatnych referencji w kolejności uchwytów sesji,
 z wyłącznym, uwierzytelnionym kursorem. Przed zwrotem identyfikatora
 sprawdzić zapamiętany termin, dokładny cykl życia wspólnego rekordu
-i aktualność uprawnienia. Zwrócić tylko uchwyt sesji, identyfikator
-rekordu, pierwotny czas przyjęcia i termin. Podążać za kursorem także
+i aktualność uprawnienia. Zwrócić uchwyt sesji, identyfikator
+rekordu, pierwotny czas przyjęcia i wyłączny termin dostępu. Prywatne
+`retention/notice` dołączyć tylko po automatycznym ograniczeniu wartości
+domyślnej (`default-clamped`) lub skróceniu terminu przez P036
+(`ceiling-reduced` z ustalonym `effective/at`). Powiadomienie przechowywać
+z referencją do dalszego skrócenia terminu lub usunięcia. Odczyt i aktywacja
+nie ujawniają identyfikatora polityki ani liczby wpisów. Podążać za kursorem także
 przy pustej stronie. Strony nie tworzą wspólnej migawki. Uchwyt wskazuje
 jedną zapieczętowaną wersję i nie nadaje uprawnień. Nieaktualny wybór
 wymaga odświeżenia strony. Przed pokazaniem publicznego dokumentu osobno

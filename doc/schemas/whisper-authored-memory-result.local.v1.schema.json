@@ -55,6 +55,42 @@
                 "minLength": 20,
                 "maxLength": 35,
                 "pattern": "Z$"
+              },
+              "retention/notice": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "reason": {
+                        "const": "default-clamped"
+                      }
+                    },
+                    "required": [
+                      "reason"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "reason": {
+                        "const": "ceiling-reduced"
+                      },
+                      "effective/at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "minLength": 20,
+                        "maxLength": 35,
+                        "pattern": "Z$"
+                      }
+                    },
+                    "required": [
+                      "reason",
+                      "effective/at"
+                    ]
+                  }
+                ]
               }
             },
             "required": [

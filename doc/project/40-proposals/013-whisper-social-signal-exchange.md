@@ -788,7 +788,12 @@ still serializes the partition and supplies the durable clock floor.
 A page examines up to 16 private references in session handle order from
 an exclusive authenticated cursor. Recheck the stored deadline, exact
 shared lifecycle and current authority before returning an ID. Return
-only the session handle, record ID, original acceptance time and deadline.
+the session handle, record ID, original acceptance time and effective
+exclusive deadline. Include a private `retention/notice` only for an
+automatic clamp (`default-clamped`) or a shortening under P036
+(`ceiling-reduced` with the fixed `effective/at`). Keep the notice
+with the link until superseded by a stricter cutoff or erased.
+No lookup or activation may disclose a policy identifier or a count.
 Follow the cursor even on an empty page. Pages do not share a snapshot.
 The handle selects one sealed version and cannot authorize an action.
 A stale selection requires a new page. Apply ordinary viewer restrictions
