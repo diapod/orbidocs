@@ -8,7 +8,7 @@
 | `type` | Implementing act (Level 3 of the normative hierarchy) |
 | `version` | 0.1.0-draft |
 | `basis` | Art. VII.4-5, VII.6, VII.8, XI of the DIA Constitution; `REPUTATION-VALIDATION-PROTOCOL.en.md`; `ROOT-IDENTITY-AND-NYMS.en.md`; `doc/normative/30-core-values/en/CORE-VALUES.en.md` section "Reputation as Leverage, Not Power" |
-| `mechanism status` | `[mechanism - hypothesis]` for scoring functions; data model is normative |
+| `mechanism status` | The existing data model is normative. The changes assigning conduct to participants, retaining nodes for infrastructure incidents (§2.1) and counting findings privately (§2.2) await adoption. Scoring functions remain hypotheses. |
 
 ---
 
@@ -47,7 +47,7 @@ each measuring a different dimension of trustworthiness.
 
 Each domain produces a score in `[0.0, 1.0]`, normalized within the federation.
 
-**Only the `procedural` domain qualifies a node for ad-hoc panel selection**
+**Only the `procedural` domain qualifies a participant for ad-hoc panel selection**
 (ENTRENCHMENT-CLAUSE 3.2: "high procedural reputation, not technical"). Other
 domains inform trust routing but do not grant governance leverage.
 
@@ -55,6 +55,71 @@ At the same time, procedural reputation **does not replace identity assurance**.
 For higher-stakes roles, eligibility requires both the reputation threshold and
 the appropriate `IAL` level in accordance with `ROOT-IDENTITY-AND-NYMS.en.md`.
 Here, `IAL` acts as an eligibility gate, not as a score multiplier.
+
+### 2.1. Subject of a Reputation Domain
+
+Every domain MUST identify the accountable subject.
+
+| Domain | Default subject |
+| :--- | :--- |
+| `contract` | `participant-id` |
+| `procedural` | `participant-id` |
+| `community` | `participant-id` |
+| `incident` | `participant-id` for conduct, `node-id` for infrastructure |
+
+The `did:key` profile distinguishes `participant:did:key` and
+`node:did:key` even when both roles use the same key.
+An observation node is evidence of transport only. Its operator and
+hosted participants never inherit one another's scores or sanctions
+merely by sharing infrastructure. In the node profile, check the
+participant serving a role even when the roster is indexed by node.
+
+**Proposed participant nym profile, pending adoption.** Keep nym signals
+local to the nym until each act independently qualifies for a private
+decision. Count each upheld act once for the verified subject in the
+authorized domain and period. Check thresholds privately. A score,
+complaint or suspected recurrence cannot authorize linkage. The private
+executor's limited check under [§2.1 of the unsealing rules](IDENTITY-UNSEALING-BOARD.en.md)
+does not authorize disclosure. Preserve independent challenges to the
+binding and the finding, and recompute dependent effects on correction.
+
+### 2.2. Private counting across acts
+
+Separate the operator responsible for private execution and counting
+from eligibility, issuance, evidence custody and adjudication, including
+administrative and recovery access. Within that operator, separate the
+identity check from the private count. Keep only the facts needed for
+the prescribed rule.
+Represent references to contributing findings solely by keyed digests
+under separate key custody. Exclude raw references, public identifiers
+and underlying case files. Permit matching only for authorized decisions,
+appeals and corrections. No caller may choose arbitrary comparisons.
+
+For each finding, the case owner must attest the full deciding roster
+and its revision. Represent that roster in the private projection only
+by the full authorized set of scoped keyed digests for those people.
+Use a separate key under independent custody for exclusions, distinct
+from the key for finding references. Use these digests solely to check
+a frozen candidate pool
+under [the panel protocol, §3](PANEL-SELECTION-PROTOCOL.en.md).
+The check must remain possible across node changes and loss or
+replacement of a person's key. Never retain a list of names in the
+projection or expose matches between cases.
+A dated pattern of overlapping rosters may identify a case. Withhold
+the measure if the projection operator can reconstruct that link from
+observable timings, sets and published panel records.
+
+Stop counting each finding when its rule window closes. At admission,
+limit retention to that window plus the mandatory appeal period. Erase
+the links at cutoff, including recoverable copies. Delayed notice or a
+pending challenge may preserve necessary evidence only in the individual
+case under a separate, bounded decision. It cannot extend the series index.
+Return only the authorized result and explanation for that decision.
+
+If later confirmation can outlast an input, separately authorize only
+the combined exclusions for the prerequisite decision, without links to
+individual findings. These cannot extend counting. Erase them at the
+last permitted confirmation deadline or on earlier invalidation.
 
 ---
 
@@ -69,7 +134,9 @@ opinion. This follows the Constitution's preference for facts over narrative
 ```yaml
 reputation_signal:
   signal_id: "[unique identifier]"
-  node_id: "[node identifier]"
+  subject_kind: "participant" # participant | node
+  subject_id: "[reputation subject identifier]"
+  observed_via_node_id: "[node-id, if observed via infrastructure]"
   federation_id: "[federation]"
   domain: "contract"         # contract | procedural | incident | community
   signal_type: "[specific type]"
@@ -112,8 +179,7 @@ raise weight multipliers above the defaults.
 
 ### 4.1. Domain Score Calculation `[hypothesis]`
 
-For each domain, the score is computed from the node's signals within the rolling
-window:
+Each domain score uses the subject's signals within the rolling window:
 
 ```
 domain_score = f(sum_positive, sum_negative, signal_count, diversity)
@@ -169,7 +235,7 @@ still in use) retain a minimum decay floor of 0.3 until the benefit ceases.
 
 1. No single signal type may contribute more than 40% of a domain's positive
     score.
-2. No single source node may contribute more than 20% of another node's signals
+2. No single source node may contribute more than 20% of another subject's signals
     in any domain.
 3. Violation of these limits triggers a `concentration_warning` and caps the
     excess.
@@ -177,6 +243,9 @@ still in use) retain a minimum decay floor of 0.3 until the benefit ceases.
 ---
 
 ## 5. Active Node Definition
+
+This test concerns the node. It neither confers personal eligibility
+on its users nor suspends them when the node goes offline.
 
 A node is `active` for reputation purposes if it meets all of the following:
 
@@ -194,7 +263,7 @@ requires meeting the activity threshold for one full `activity_window`.
 
 ## 6. Asymmetric Accountability
 
-Nodes holding public-trust roles (Art. VII.8) are subject to stricter standards:
+Participants holding public-trust roles (Art. VII.8) face stricter standards:
 
 1. The weight of **negative** signals is multiplied by `asymmetry_factor`
     (default: 1.5).
@@ -210,20 +279,21 @@ Nodes holding public-trust roles (Art. VII.8) are subject to stricter standards:
 
 ## 7. Cold Start and Bootstrap
 
-A new node entering a federation faces the cold-start problem: no signals, no
-score, no governance access.
+A new subject enters with no earned score. Apply bootstrap to the
+subject in §2.1. A change of host alone cannot restart it.
 
 ### 7.1. Bootstrap Score
 
-A new node starts with `bootstrap_score` in each domain, equal to the **median of
-the lowest quartile** of active nodes in that domain. This prevents both:
+A new subject starts with `bootstrap_score` in each applicable domain, equal
+to the **median of the lowest quartile** of active subjects of the same kind
+in that domain. This prevents both:
 
 - zero-score entry barriers (which violate M2 health metric),
 - inflated entry scores (which enable bootstrap exploitation).
 
 ### 7.2. Bootstrap Decay
 
-The bootstrap score decays linearly toward the node's actual earned score over
+The bootstrap score decays linearly toward the subject's actual earned score over
 `bootstrap_decay_period` (default: 90 days):
 
 ```
@@ -233,7 +303,7 @@ bootstrap_remaining = 1 - (days_since_join / bootstrap_decay_period)
 
 ### 7.3. Bootstrap Governance Restrictions
 
-A node in the bootstrap period (`bootstrap_remaining > 0`) **cannot**:
+A participant in the bootstrap period (`bootstrap_remaining > 0`) **cannot**:
 
 - be selected for ad-hoc panels,
 - cast weighted votes (equal vote only),
@@ -261,7 +331,7 @@ procedural reputation.
 
 1. A federation MUST NOT multiply a reputation score by the `IAL` level.
 
-2. A federation MAY grant a node with a higher `IAL` a small fixed procedural
+2. A federation MAY grant a participant with a higher `IAL` a small fixed procedural
     bonus (`fixed_power_bonus`), but only when:
 
     - the bonus is explicitly described in federation policy,
@@ -282,6 +352,13 @@ That projection denies or tightly limits high fan-out surfaces such as
 `unsolicited-dm`, `broadcast`, `marketplace`, `governance`,
 `panel-eligibility`, and `public-trust`.
 
+Under the proposed profile, keep lower-risk access, private help and
+appeal available without a uniqueness proof. Missing proof carries no
+negative score. The R015 newcomer limits
+apply only after a surface's eligibility checks. A low rate, sponsorship
+or control of an email address or phone cannot replace the scoped
+uniqueness check required for protected publication.
+
 Sponsorship may accelerate entry into a named surface, but it does not replace
 evidence-backed reputation or IAL gates.
 When a sponsored subject causes evidence-backed harm during the fresh
@@ -300,15 +377,21 @@ the sponsorship act, not merely every later act of the sponsored subject.
 
 ## 8. Portable Evidence Package
 
-Reputation is federation-local, but nodes may move between federations.
+Reputation is federation-local, but subjects may move between federations.
 Portability is achieved through a **portable evidence package**, not a naked
 score.
 
 ### 8.1. Package Contents
 
+Export only evidence authorized for the recipient and purpose. Exclude
+private nym bindings, continuity references, sealed evidence and any
+links or histories that would reconstruct the private series. Consent to
+an appeal view never authorizes export.
+
 ```yaml
 reputation_export_package:
-  node_id: "[node identifier]"
+  subject_kind: "participant" # participant | node
+  subject_id: "[reputation subject identifier]"
   source_federation_id: "[federation that generated the package]"
   exported_at: "[ISO 8601]"
   package_signature: "[cryptographic signature of the source federation]"
@@ -341,7 +424,7 @@ reputation_export_package:
 The receiving federation:
 
 1. **Imports** the signal history as evidence.
-2. **Re-scores** the node using its own parameters (growth function, decay,
+2. **Re-scores** the subject using its own parameters (growth function, decay,
     thresholds).
 3. **Does not** accept the source federation's score as its own.
 4. **May** apply a `foreign_signal_discount` (default: 0.8) to imported signals,
@@ -397,7 +480,8 @@ separate procedural finding.
 
 ```yaml
 reputation_record:
-  node_id: "[node identifier]"
+  subject_kind: "participant" # participant | node
+  subject_id: "[reputation subject identifier]"
   federation_id: "[federation]"
   snapshot_at: "[ISO 8601]"
   status: "active"             # active | inactive | bootstrapping | suspended
@@ -439,8 +523,10 @@ reputation_record:
 
 ## 11. Connection to Health Metrics (M1-M5)
 
-This specification provides the data that `REPUTATION-VALIDATION-PROTOCOL` metrics
-consume:
+Keep the node populations defined by `REPUTATION-VALIDATION-PROTOCOL`
+for M1 and M5. Where a participant score cannot be represented without
+attributing it to a shared host, mark the node metric unavailable.
+Participant measures require separate validation.
 
 | Metric | Data source from this spec |
 | :--- | :--- |
@@ -462,7 +548,8 @@ consume:
 | Bootstrap exploitation | `bootstrap_min_age` restriction; procedural domain requires actual panel service |
 | Decay punishes long-term contributors | `continuing_benefit` exception; `community` domain has slowest decay |
 | Asymmetry weaponized against public-trust holders | Asymmetry applies only to negative signals; appeals process unchanged |
-| Score opacity erodes trust | Every score is decomposable: node can request full signal history and weight breakdown |
+| Score opacity erodes trust | Subjects can inspect the basis and weights of their own scores through protected access |
+| Operator and hosted participant conflated | Separate records by `subject_kind` and `subject_id` |
 | Reputation shopping across federations | Portable evidence package, not portable score; receiving federation re-scores locally |
 
 ---
@@ -529,14 +616,14 @@ consume:
   separately, but for high-stakes roles it works together with the `IAL` level;
   many nyms from one anchor source may not multiply influence without an
   additional procedure.
-- **`PANEL-SELECTION-PROTOCOL.en.md`**: Uses `panel_procedural_threshold` from
-  this specification.
+- **`PANEL-SELECTION-PROTOCOL.en.md`** applies `panel_procedural_threshold`
+  to the participant serving on the panel.
 - **`EXCEPTION-POLICY.en.md`**: Exception-related signals (both creating and
   handling exceptions properly) feed into the `procedural` and `incident` domains.
 - **`FEDERATION-MEMBERSHIP-AND-QUORUM.en.md`**: The `active` status definition
   here is consistent with federation activity criteria.
 - **`AUTONOMY-LEVELS.en.md`**: A3 post-crisis review results feed into the
   `procedural` and `incident` domains.
-- **`ABUSE-DISCLOSURE-PROTOCOL.en.md`**: Disclosure outcomes feed into the
-  `incident` domain.
-- **`NORMATIVE-HIERARCHY.en.md`**: This document is a Level 3 implementing act.
+- **`ABUSE-DISCLOSURE-PROTOCOL.en.md`** assigns substantiated incidents
+  according to §2.1. A disclosure request alone proves no misconduct.
+- **`NORMATIVE-HIERARCHY.en.md`** places this act at Level 3.

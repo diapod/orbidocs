@@ -8,7 +8,7 @@
 | `typ` | Ustawa wykonawcza (Poziom 3 hierarchii normatywnej) |
 | `wersja` | 0.1.0-draft |
 | `podstawa` | Art. VII.1-3, VII.6, XVI.3 Konstytucji DIA; `ENTRENCHMENT-CLAUSE.pl.md` sekcja 3.2; `PROCEDURAL-REPUTATION-SPEC.pl.md`; `ROOT-IDENTITY-AND-NYMS.pl.md` |
-| `status mechanizmów` | `[mechanizm - hipoteza]` dla entropii VRF; reguły kwalifikowalności i procedury mają charakter normatywny |
+| `status mechanizmów` | `[mechanizm - hipoteza]` dla entropii VRF; reguły kwalifikowalności i procedury mają charakter normatywny. Dodatkowe wyłączenia dla środków opartych na kilku ustaleniach (§3) czekają na przyjęcie. |
 
 ---
 
@@ -93,6 +93,38 @@ utrzymuje aktywność, członkostwo federacyjne i zdolność komunikacyjną. Sam
 służbę panelową pełni jednak `participant:did:key` powiązany z tym węzłem.
 Tożsamość infrastrukturalna i tożsamość proceduralna MUSZĄ pozostać rozdzielone
 semantycznie, nawet jeśli w MVP oba identyfikatory są oparte o ten sam klucz.
+
+**Projekt reguły dla środków opartych na kilku ustaleniach.** Przed
+losowaniem składu potwierdzającego należy poufnie wyłączyć każdą osobę,
+która orzekała o bieżącym czynie lub o którymkolwiek z ustaleń składowych
+zgodnie z [pkt 4 protokołu ujawniania nadużyć](ABUSE-DISCLOSURE-PROTOCOL.pl.md).
+Za losowanie i prywatną projekcję muszą odpowiadać niezależne podmioty,
+również przy odzyskiwaniu dostępu. Podmiot prowadzący losowanie zamraża
+pełną uprawnioną pulę, nadaje jej członkom jednorazowe oznaczenia pozycji
+w losowej kolejności i jako jedyny zachowuje przypisanie pozycji do osób.
+Projekcja otrzymuje na tych pozycjach wyłącznie skróty obliczone z kluczem.
+Porównuje je ze skrótami orzekających według
+[pkt 2.2 zasad reputacji](PROCEDURAL-REPUTATION-SPEC.pl.md).
+Nie odpytuje właścicieli spraw ani nie odtwarza odniesień do ustaleń.
+Zwraca tylko maskę uprawnionych pozycji i dowód kompletności sprawdzenia
+związane z danym losowaniem, rewizją i kolejnością puli. Prowadzący
+sprawdza oba wyniki i przed losowaniem przywraca kolejność wymaganą
+w pkt 4.
+
+Wyłączenie dotyczy osoby mimo zmiany węzła, utraty lub wymiany klucza.
+Ponowienia wiąże się z tymi samymi danymi. Te same wyłączenia obowiązują
+obserwatorów, zastępców, rezerwę odwoławczą i każdy tryb awaryjny lub
+losowanie uzupełniające. Każdą nową, prawidłowo zatwierdzoną pulę należy
+zamrozić i sprawdzić przed użyciem. Zabrania się sondowania przez zmiany
+puli. Kontrolę powtarza się przed potwierdzeniem środka. Wstrzymuje się
+losowanie i zastosowanie środka, w tym kwarantanny, jeżeli sprawdzenie
+jest niepełne, skład puli ujawniłby sprawę składową, brak niezależności
+lub wystarczającej rezerwy odwoławczej.
+
+Niezależna weryfikacja losowania według pkt 4.4 korzysta z puli uprawnionej
+do danego zadania. Kandydaci i panele nie poznają spraw składowych ani
+przyczyn wyłączeń. Zapisy z pkt 9 dotyczą tylko wybranego składu. Nawet
+dostęp do audytu losowania nie daje prawa do odtwarzania innych spraw autora.
 
 ### 3.1. Procedura kontroli COI
 

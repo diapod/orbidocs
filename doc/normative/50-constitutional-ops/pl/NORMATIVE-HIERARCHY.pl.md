@@ -92,8 +92,9 @@ zobowiązania. Poza tym zakresem akt może służyć jako wzorzec.
   `weak` / `strong` i maksymalne poziomy `IAL`
 - `IDENTITY-UPGRADE-ANOMALY-SIGNALS.pl.md` - minimalny katalog sygnałów
   anomalii, reakcji i review dla upgrade poświadczenia, zwłaszcza `phone -> strong`
-- `IDENTITY-UNSEALING-BOARD.pl.md` - Federacja Izb Pieczęciowych, progi
-  `nym -> node-id` i `node-id -> root-identity`, quorum oraz split-knowledge
+- `IDENTITY-UNSEALING-BOARD.pl.md` - wykonanie bez ujawnienia, odrębne
+  przesłanki ustalenia tożsamości węzła, ochrona uczestnika, quorum
+  Federacji Izb Pieczęciowych i rozdzielenie pieczy
 - `UNSEAL-CASE-MODEL.pl.md` - wspólny model danych sprawy odpieczętowania
   dla progów `U1-U3`
 - `ROLE-TO-IAL-MATRIX.pl.md` - minimalna mapa klas ról do poziomów `IAL`

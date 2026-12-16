@@ -8,7 +8,7 @@
 | `type` | Implementing act (Level 3 of the normative hierarchy) |
 | `version` | 0.1.0-draft |
 | `basis` | Art. IV.7-10, Art. X.7-13, Art. XVI of the DIA Constitution; `ROOT-IDENTITY-AND-NYMS.en.md`; `ABUSE-DISCLOSURE-PROTOCOL.en.md`; `FIP-MEMBERSHIP-AND-QUORUM.en.md`; `UNSEAL-CASE-MODEL.en.md` |
-| `mechanism status` | the governance and threshold model is normative; split-knowledge technique remains deployment-specific |
+| `mechanism status` | Proposed rules pending adoption. The split-knowledge technique remains deployment-specific. |
 
 ---
 
@@ -17,7 +17,7 @@
 This document defines:
 
 - the Federation of Sealed Chambers as a distributed constitutional IRL organ,
-- thresholds for descending `nym -> node-id`,
+- enforcement without disclosure and exceptional descent `nym -> node-id`,
 - thresholds for unsealing `node-id -> root-identity`,
 - rules of redundancy, quorum, jurisdictional diversification, and split knowledge,
 - the minimum audit trace and appeals track.
@@ -31,22 +31,67 @@ retaliation, or capture.
 
 1. Not every abuse requires knowing `root-identity`.
 
-2. The default enforcement path is:
-
-    - local measures at the `nym` level,
-
-    - infrastructure sanctions at the `node-id` level.
+2. Start with local protection at the `nym` level. If insufficient, seek
+    a bounded effect without disclosing identity. Decide the sanction and
+    any disclosure separately. Each must meet its own threshold.
 
 3. `root-identity` may be discovered only when:
 
     - identification of `node-id` alone is insufficient to protect people, the
      community, or procedural integrity,
 
-    - a legal obligation exists or the harm threshold is of the highest stake,
+    - the grounds and evidence satisfy §4.4,
 
     - the decision passes through the Federation of Sealed Chambers.
 
 4. No single chamber may be the sole holder of full unsealing capability.
+
+### 2.1. Mandate and actual access
+
+Assess legal and organizational independence separately from technical
+access. Identify the controlling operators, jurisdictions and parties
+able to combine records, including through administration and recovery.
+A prohibition on joining records does not make the join impossible.
+A technical ability to join them confers no authority.
+
+The ability to enforce a measure alone MUST confer neither authority
+nor technical means to identify the author of an act. Any necessary
+internal access requires a separate mandate and a limited purpose.
+Enumerate every exception in the trust notice before enrollment.
+An audit MUST test actual access against these declared limits. Any
+undeclared access blocks the affected operation.
+
+The first proposed exception concerns private execution.
+An expressly appointed private executor may need to recognize the
+participant internally to check the original authorization and act on
+the correct entitlement. It receives neither the nym nor information
+identifying the public act. It may not disclose the participant or
+open a separate identity deposit. Collusion or coordinated compulsion
+involving the executor and the evidence custodians could still reveal
+the link. Explain that risk and the actual separation of duties before
+the person decides to proceed. This exception ends with the check.
+Routine replenishment of sealed return addresses must never identify
+the participant to the executor. Explain the three risks before
+enrollment. Storage can link uses of a return pool within an epoch.
+A seed copied during the isolated check could link epochs until the
+enrollment revision changes and the seed rotates. With symmetric
+authentication a copy could also authenticate a substitute address.
+Eligibility briefly knows which locator belongs to which participant.
+Combining this knowledge with the executor's dispatch records could
+reveal who receives notices and when.
+Rotation cannot undo past observations. None of these risks authorizes
+retention or a lookup.
+
+The second exception concerns the eligibility office. It knows the
+participant and, while a measure applies, the affected operation,
+scope and end time. It receives no case reference, grounds, nym,
+finding, score, threshold result, procedural stage or review history.
+The effect and its timing can still suggest a stage. In a sparse
+topic the office may match active handles and the timing of the
+measure to public status changes and infer a slot, nym and act.
+Disclose this risk before enrollment. Batch instructions on the
+same fixed schedule as status releases, within the withdrawal bound.
+The office must have no access to notice contents or appeal activity.
 
 ---
 
@@ -105,25 +150,27 @@ The case remains at the `nym` level. Only local measures are allowed:
 - blocking of a single action,
 - monitoring.
 
-### 4.2. `U1` - procedural descent `nym -> node-id`
+### 4.2. `U1` – enforcement without disclosure
 
-`U1` is the threshold for infrastructure sanctions and does not require knowing
-`root-identity`.
+Require at least `S2`, `E2`, a conflict check and co-signatures from two
+independent case roles. Bind the authority to one case, one verified act,
+a purpose, an authorized executor and an expiry. A complaint or a dispute
+over the truth of a report alone cannot justify opening.
 
-Minimum threshold:
+By default, `requested_scope` and `scope_granted` are `none`. The executor
+receives only the authority needed for the approved effect. Return a
+case-specific receipt. Each role is bound by its own limits in §2.1.
+Execution MUST NOT open the separate identifying deposit.
+Neither the panel nor the complainant receives a reusable subject handle.
+No search for or listing of other nyms or stations is permitted. The
+sanction limits of the
+[abuse protocol](ABUSE-DISCLOSURE-PROTOCOL.en.md) still apply.
 
-- `stake-level >= S2`,
-- `evidence-level >= E2`,
-- co-signature by at least two case roles.
-
-Permitted effects:
-
-- identification of `node-id`,
-- identification of active nyms and stations linked to `node-id`,
-- application of sanctions `I1-I4`,
-- disclosure of `node-id` within internal or federation scope.
-
-`U1` does not authorize access to `root-identity`.
+Only an infrastructure incident can justify a separate request for
+`node_id`. Record why blind enforcement cannot suffice. Disclosure of the
+link requires compliance with Art. X.7, at least `S3` and `E3`, independent
+multi-role review and §9 safeguards. Hosting a participant alone does
+not make the operator responsible for that participant's conduct.
 
 ### 4.3. `U2` - descent `node-id -> custodian_ref`
 
@@ -173,7 +220,18 @@ Additionally required are:
 
 - narrowly bounded disclosure scope,
 
-- readiness for appeal.
+- a demonstrably available independent appeal quorum.
+
+### 4.5. Attribution to a participant
+
+No `U1-U3` decision authorizes disclosure of `participant-id`. The check
+in §2.1 must not reveal who performed the public act. Attribution
+of one act to that identifier requires a separate, explicitly adopted
+mandate, at least `S3` and `E3`, independent multi-role review, conflict
+checks, proof of necessity and the safeguards of §9. Limit the result to
+the named recipient, purpose and term. If the result would also identify
+the custodian or reveal root identity, the corresponding protections of
+`U2` or `U3` apply in addition.
 
 ---
 
@@ -207,8 +265,9 @@ If a chamber is unavailable, intimidated, or under retaliation:
 
 ## 6. Split Knowledge
 
-1. The mapping `node-id -> root-identity` SHOULD NOT be fully available to a
-    single chamber.
+1. No chamber acting alone may recover `node-id -> root-identity`. Verify
+    control over shares, backup copies and recovery paths under §5 of
+    [the quorum rules](FIP-MEMBERSHIP-AND-QUORUM.en.md).
 
 2. The system SHOULD use a split-knowledge model, such as:
 
@@ -238,39 +297,39 @@ If a chamber is unavailable, intimidated, or under retaliation:
 
 ### 7.1. Request
 
-A request for descent `U2` or `U3` MUST contain:
+A `U1-U3` request MUST contain:
 
-- `case-id`,
+- `case_id`,
 - threshold `U`,
 - necessity rationale,
 - `stake-level` and `evidence-level`,
 - COI check result,
-- proposed disclosure scope,
+- requested effect, act reference, purpose, recipient, expiry and scope,
 - indication of less invasive means already used or rejected.
 
 ### 7.2. Formal Review
 
-The intake chamber verifies:
+The competent panel or intake chamber verifies:
 
 - completeness,
 - admissibility of the threshold,
-- whether the case should stop at `U1`,
+- whether local or non-disclosing measures suffice,
 - whether an obvious conflict of interest or lack of basis exists.
 
 ### 7.3. Decision
 
 1. `U1` may be decided within the federation without `FSC`.
 
-2. `U2` may require one chamber as a procedural supervisor if federation policy
-    so provides.
+2. `U2` requires its own `FSC` quorum. A supervising chamber cannot
+    substitute for the quorum.
 
 3. `U3` requires `FSC` quorum.
 
 ### 7.4. Scope of Disclosure
 
-Even after a positive `U3` decision, disclosure MUST be:
+Any authorized disclosure remains subject to §9 and MUST be:
 
-- addressed to a specific recipient or class of recipients,
+- addressed to a specific recipient,
 - limited to the minimum necessary,
 - bounded by `expiry`,
 - subject to trace of downstream use.
@@ -286,7 +345,8 @@ seal_chamber_record:
   chamber_id: "[identifier]"
   jurisdiction: "[jurisdiction]"
   federation_affiliation: "[federation or entity]"
-  status: "active"              # active | suspended | compromised | retired
+  # candidate | active | restricted | suspended | retired
+  status: "active"
   public_key: "[public key]"
   trust_class: "constitutional"
   valid_from: "[ISO 8601]"
@@ -302,8 +362,15 @@ identity_unsealing_request:
   threshold: "U3"              # U1 | U2 | U3
   target_nym: "[nym_id | null]"
   target_node_id: "[node_id | null]"
-  requested_scope: "[custodian_ref | root_identity]"
-  stake_level: "S3"
+  mandate_ref: "[specific authority]"
+  act_ref: "[act]"
+  requested_effect: "[operation and limits]"
+  requested_scope: "[none | node_id | custodian_ref | root_identity]"
+  current_known_scope: "[nym | node_id | custodian_ref]"
+  purpose: "[specific purpose]"
+  recipient_ref: "[authorized recipient]"
+  expiry: "[ISO 8601]"
+  stake_level: "S4"
   evidence_level: "E3"
   less_invasive_means_checked: true
   coi_check: "pass"
@@ -319,8 +386,10 @@ seal_quorum_decision:
   request_id: "[reference]"
   chambers: []
   jurisdictions: []
-  outcome: "approved"          # approved | denied | remand
-  disclosure_scope: "root_identity"
+  outcome: "approved"          # approved | denied | partial | stayed | remand
+  # none | node_id | custodian_ref | root_identity
+  scope_granted: "root_identity"
+  fip_snapshot_id: "[required for U2 and U3 | null]"
   expiry: "[ISO 8601]"
   rationale_ref: "[reference]"
   signatures: []
@@ -330,12 +399,30 @@ seal_quorum_decision:
 
 ## 9. Appeal
 
-1. A `U3` decision MUST be appealable.
+1. Every affected person must have a private route to object and appeal,
+    including after losing a key or permission. Before any irreversible
+    disclosure, deliver the proposed scope, grounds, safe evidence summary
+    and appeal route under §9 of the abuse protocol. Allow at least 14 days
+    from confirmed delivery and withhold disclosure throughout that window.
+    A timely objection stays disclosure until independent review. Failed
+    delivery, silence of the decision body or an unavailable review panel
+    cannot lift the stay. Urgent reversible isolation may proceed under
+    its own authority.
 
-2. The appeal is heard by a new quorum without chambers that participated in the
-    original decision.
+2. A fresh panel hears the appeal. For `U2` and `U3`, form a new quorum
+    excluding all chambers involved in the original decision. Recheck
+    authority, necessity, scope and expiry immediately before release.
 
-3. The appeal may be based on:
+3. Only an independently confirmed, imminent risk of serious harm that
+    reversible protection cannot avert permits release before notice or
+    review. Document necessity and the minimum scope. All evidence, mandate,
+    independence and quorum requirements still apply. Policy MUST set hard
+    limits in advance for deferred notice and independent review. Require
+    both by their deadlines, preserve the full appeal window after delivery,
+    and record a missed deadline as a separate incident. Without those
+    limits and an available reviewer, refuse early release.
+
+4. The appeal may be based on:
 
     - counter-evidence,
 

@@ -578,10 +578,16 @@ conditions of pressure, crisis, success, and degeneration.
     multi-role verification, conflict-of-interest control, and a right to appeal. The
     scope of disclosure MUST be case-related and limited to the minimum necessary to
     protect people, infrastructure, or procedural integrity.
+    Where a measure can provide protection without disclosing identity,
+    the deciding body MUST choose that course. Each wider disclosure
+    requires a separate decision stating necessity, purpose, recipient and scope.
 
-8. <span id="const:art-10.8"></span>Infrastructure sanctions MAY be imposed already after procedural descent from a
-    nym to node identity, without learning root identity, provided that the triggering
-    threshold and disclosure scope are defined by an implementing act.
+8. <span id="const:art-10.8"></span>Authority to enforce a sanction alone MUST NOT authorize identifying
+    the person using a nym or enumerating linked nyms or stations. Where
+    infrastructure protection requires identifying a particular node,
+    the deciding body MAY authorize it under paragraph 7 within the
+    threshold and scope set by an implementing act. This permission
+    excludes participant identity and root identity.
 
 9. <span id="const:art-10.9"></span>Full unsealing of root identity requires a decision by the Federation of
     Sealed Chambers acting in a multi-chamber and cross-jurisdictional mode. A

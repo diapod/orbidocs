@@ -8,7 +8,7 @@
 | `type` | Implementing act (Level 3 of the normative hierarchy) |
 | `version` | 0.1.0-draft |
 | `basis` | Art. VII.1-3, VII.6, XVI.3 of the DIA Constitution; `ENTRENCHMENT-CLAUSE.en.md` section 3.2; `PROCEDURAL-REPUTATION-SPEC.en.md`; `ROOT-IDENTITY-AND-NYMS.en.md` |
-| `mechanism status` | `[mechanism - hypothesis]` for VRF entropy; eligibility and procedural rules are normative |
+| `mechanism status` | `[mechanism - hypothesis]` for VRF entropy; eligibility and procedural rules are normative. The additional exclusions for cumulative measures in §3 await adoption. |
 
 ---
 
@@ -88,6 +88,35 @@ maintains activity, federation membership and communication capability. Panel
 service itself, however, is performed by the `participant:did:key` bound to that
 node. Infrastructure identity and procedural identity MUST remain semantically
 separate, even if both identifiers are based on the same key in the MVP.
+
+**Proposed rule for cumulative measures.** Before the draw for
+confirmation, privately exclude everyone who adjudicated the current
+act or any contributing finding under [the abuse protocol, §4](ABUSE-DISCLOSURE-PROTOCOL.en.md).
+The selector and the private projection must be under independent
+control, including recovery. The selector freezes the full authorized
+pool, assigns fresh opaque positions in random order and alone holds
+the mapping to people. The projection receives only keyed digests at
+these positions. It checks them against the deciding rosters under
+[§2.2 of the reputation rules](PROCEDURAL-REPUTATION-SPEC.en.md)
+without consulting case owners or reversing finding references.
+It returns only an eligibility mask and proof of complete screening
+bound to this draw, revision and ordered pool. The selector verifies
+both and restores the prescribed order for §4 before drawing.
+
+Screen people across node changes and lost or replaced keys. Bind retries
+to the same inputs. Apply the same exclusions to observers, alternates,
+the appeal reserve and each fallback or supplementary draw. Freeze and
+screen any duly authorized new pool before use. Forbid probing through
+variations of the pool. Recheck before confirmation. Withhold the draw
+and the measure, including quarantine, if screening is incomplete, the
+pool would identify a contributing case, independence fails or the
+appeal reserve is inadequate.
+
+Independent verification of the draw under §4.4 uses the authorized
+pool for that assignment. Exclusion checks reveal no contributing
+cases or reasons to candidates or panels. The records in §9 concern
+the selected panel only. Even audit access to a draw gives no right
+to reconstruct an author's other cases.
 
 ### 3.1. COI Check Procedure
 

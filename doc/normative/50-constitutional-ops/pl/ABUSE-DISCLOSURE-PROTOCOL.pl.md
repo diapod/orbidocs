@@ -26,7 +26,7 @@ Dokument konkretyzuje:
 - role i wymóg współpodpisu,
 - zakres dopuszczalnego ujawnienia,
 - klasy sankcji infrastrukturalnych,
-- relację między sankcjami infrastrukturalnymi a progami `nym -> node-id`,
+- rozdzielenie wykonania sankcji, otwarcia dowodu i ujawnienia tożsamości,
 - tryb odwołania,
 - warunki notyfikacji prawnej.
 
@@ -55,6 +55,23 @@ Dokument konkretyzuje:
     dłuższy dopuszczalny horyzont oceny.
 
 ---
+
+### 2.1. Ochrona zgłaszającego
+
+Spór o prawdziwość wypowiedzi, skarga osoby, której wypowiedź dotyczy,
+ani liczba negatywnych ocen same w sobie NIE MOGĄ uzasadniać ustalenia
+tożsamości. Badanie historii sprawy wymaga odrębnej podstawy dla każdego
+powiązania. Nie wolno przeszukiwać innych nymów. Odwet, próba demaskowania
+lub nadużycie trybu ujawniania wymagają odrębnej oceny poza kontrolą
+oskarżonego organu. Niepotwierdzenie zgłoszenia w dobrej wierze nie
+stanowi nadużycia.
+
+Poufne przyjęcie zgłoszenia i prośby o pomoc MUSI być dostępne bez
+dokumentu, telefonu, poręczyciela i certyfikatu publikacyjnego, również
+poza operatorem objętym zgłoszeniem. Przy realnym ryzyku odwetu domyślny
+jest kanał anonimowy bez depozytu tożsamości. Gdy wymaganej ochrony
+brakuje, wstrzymaj wysyłkę i wskaż bezpieczną alternatywę. Ponowna próba
+nie może osłabić ochrony. Odrębna publikacja wymaga świadomej zgody.
 
 ## 3. Progi stawki i dowodów
 
@@ -117,17 +134,35 @@ Dokument konkretyzuje:
 4. Brak dostępnej roli `Legal` nie blokuje sprawy, ale blokuje notyfikację prawną,
     chyba że federacja ma ustawowy obowiązek zawiadomienia.
 
-5. Zejście `nym -> node-id` dla sankcji infrastrukturalnych jest dopuszczalne przy
-    progu `U1` określonym w `IDENTITY-UNSEALING-BOARD.pl.md` i nie stanowi jeszcze
-    odpieczętowania `root-identity`.
+5. Domyślnym skutkiem `U1` jest wykonanie środka w konkretnej sprawie
+    bez ujawnienia tożsamości. Ustalenie `node-id` wymaga osobnego
+    uzasadnienia infrastrukturalnego na zasadach
+    [organu odpieczętowania](IDENTITY-UNSEALING-BOARD.pl.md).
+    Progi środka, otwarcia i ujawnienia ocenia się oddzielnie. Obowiązują
+    wszystkie właściwe minima, w tym dla `I4` i ujawnienia zewnętrznego.
+    Poziom `D0` nie uprawnia do poznania tożsamości przez zespół sprawy.
 
-6. Jeżeli sprawa dotyczy kompromitacji zaufanego anchoru council dla nymów,
-    federacja POWINNA traktować ją jako incydent infrastrukturalny wysokiej stawki:
+6. Naruszenie zaufanego mechanizmu wydawania nymów lub pieczy nad
+    dowodami wymaga niezależnego audytu. Stosuje się [procedurę
+    awaryjną §3.3](EMERGENCY-ACTIVATION-CRITERIA.pl.md) właściwą dla
+    danego profilu. Audyt nie rozszerza uprawnień do otwierania dowodów.
 
-    - możliwe jest natychmiastowe zamrożenie trapdooru lub ścieżki odnowień,
-    - rotacja klucza council staje się środkiem ochronnym, nie zwykłą operacją,
-    - a audyt powinien zostać przekazany do panelu ad-hoc z zachowaniem zasady
-     minimalnego ujawniania.
+7. Ocenę pojedynczego czynu oddziela się od decyzji o środku zależnym
+    od serii. Panel orzekający o czynie widzi czyn i niezbędne dowody
+    bez historii osoby, wyniku sprawdzenia progu ani etapu sankcji.
+    Organ potwierdzający otrzymuje niezbędne podstawy bieżącej sprawy,
+    zweryfikowany wynik sprawdzenia progu i proponowany środek. Seria
+    pozostaje poufna. Potwierdzenie dla osoby pokrzywdzonej nie zdradza
+    wyniku sprawdzenia progu ani etapu sankcji.
+
+8. Gdy środek zależy od kilku ustaleń, z niezależnego potwierdzenia wyłącza
+    się każdego, kto orzekał o którymkolwiek z nich. Konflikty sprawdza się
+    poufnie przed wyborem panelu i ponownie przed potwierdzeniem. Ujawnia
+    się tylko wynik kwalifikacji do tej roli. Bez niezależnego quorum
+    wstrzymuje się potwierdzenie. Upływ terminu ani brak osób do rozpatrzenia
+    sprawy nie uchylają wyłączeń. Przed każdym losowaniem stosuje się
+    [poufne sprawdzenie z pkt 3](PANEL-SELECTION-PROTOCOL.pl.md)
+    do całej puli, również rezerwowej.
 
 ---
 
@@ -225,6 +260,11 @@ Każda sprawa MUSI posiadać minimalny rekord:
 4. Korelaty danych wolno wykorzystywać wyłącznie wtedy, gdy ich związek ze sprawą został
     jawnie opisany w `scope-justification`.
 
+5. Retencja akt sprawy nie przedłuża dostępu do depozytu. Zabezpieczenie
+    konkretnego dowodu wymaga osobnej decyzji przed końcem jego retencji,
+    z określeniem sprawy i ostatecznego terminu. Nie wolno utrzymywać
+    nieuzasadnionego skutku po utracie dowodów potrzebnych do obrony.
+
 ---
 
 ## 9. Tryb odwołania
@@ -235,17 +275,76 @@ Każda sprawa MUSI posiadać minimalny rekord:
      lub integralności sprawy,
     - termin i ścieżkę odwoławczą.
 
-2. Minimalne `appeal-window` wynosi 14 dni, chyba że bezpośrednie zagrożenie wymaga
-    wcześniejszej izolacji.
+2. Minimalne `appeal-window` wynosi 14 dni od potwierdzonego doręczenia.
+    Wcześniejsza izolacja przy bezpośrednim zagrożeniu nie skraca tego
+    terminu. Brak doręczenia nie oznacza rezygnacji z odwołania.
 
 3. Odwołanie rozpoznaje nowy skład, z wyłączeniem osób uczestniczących w decyzji
     pierwotnej.
 
-4. Odwołanie może opierać się wyłącznie na:
-    - kontr-dowodzie,
-    - wykazaniu błędu proceduralnego,
-    - wykazaniu konfliktu interesów w zespole sprawy,
-    - wykazaniu nieproporcjonalności zakresu ujawnienia.
+4. Odwołanie może dotyczyć przypisania czynu, oceny czynu lub skutku.
+    Można je wnieść bez dawnego klucza i bez ujawnienia panelowi stałego
+    identyfikatora. Podstawą może być kontrdowód, błąd proceduralny,
+    błędne powiązanie, konflikt interesów w zespole sprawy lub
+    nieproporcjonalność środka bądź ujawnienia.
+
+5. Przed nieodwracalnym ujawnieniem organ MUSI zapewnić niezależny skład
+    odwoławczy i wstrzymać wykonanie do upływu terminu sprzeciwu, a po
+    jego wniesieniu do rozstrzygnięcia. Wyjątek wymaga udokumentowanej
+    bezpośredniej groźby poważnej szkody, braku wystarczającego środka
+    odwracalnego i wszystkich wymaganych zgód. Z góry wyznacz ostateczne
+    terminy niezależnej kontroli i bezpiecznego zawiadomienia. Odroczenie
+    nie uchyla prawa do odwołania. Wygaśnięcie upoważnienia w czasie
+    wstrzymania wymaga nowej decyzji przed ujawnieniem.
+
+6. Odwołujący się może podważyć jedno ustalenie, przypisanie czynu lub
+    proporcjonalność łącznego środka bez pokazywania serii. Organ odwoławczy
+    otrzymuje sporne ustalenie albo regułę, zweryfikowany wynik sprawdzenia
+    progu i skutek potrzebne do oceny proporcjonalności. Może zażądać
+    ponownego poufnego sprawdzenia i korekty. Odmowa pokazania serii nie
+    obciąża odwołującego się. Skutek bez wystarczającej podstawy musi ustać.
+
+7. Tylko odwołujący się może wybrać wspólne przedstawienie wskazanych
+    ustaleń. Najpierw należy mu pokazać poufny podgląd dokładnie tego, co
+    zobaczą wskazani recenzenci, i wyjaśnić, jakie powiązania mogą
+    wywnioskować. Taki widok wymaga odrębnej, świadomej decyzji i ochrony
+    praw osób trzecich. Wybór ten nie upoważnia do odpieczętowania,
+    dalszego wykorzystania ani publikacji.
+
+8. Przed zaszyfrowaniem zawiadomienia właściciel sprawy musi sprawdzić,
+    czy osoba zatwierdziła ten jednorazowy adres i klucz zwrotny.
+    Samo zapewnienie pośrednika nie wystarcza. Termin na odwołanie
+    biegnie dopiero od potwierdzenia odbioru przez tę osobę.
+    Trasą doręczenia przekazuje się wyłącznie
+    nieprzejrzystą kopertę. Ani doręczenie, ani posiadanie koperty
+    nie dowodzi uprawnienia do odwołania.
+
+9. Rola niezależna od właściciela sprawy, urzędu dopuszczającego
+    i paneli orzekających sprawdza jednorazowy dowód uprawnienia do
+    odwołania związany z daną sprawą. Panel poznaje tylko wynik tej
+    kontroli. Po utracie klucza osoba może ponownie poufnie potwierdzić
+    ciągłość w urzędzie dopuszczającym i uzyskać nowe środki odbioru
+    zawiadomienia i wniesienia odwołania. Każde potwierdzenie ciągłości
+    skutkuje wymianą zapieczętowanej puli w tym samym stałym rytmie.
+    Nowy dowód uprawnienia sprawdza wyłącznie niezależny weryfikator.
+    Osoba objęta obowiązującym środkiem musi móc wystąpić o zawiadomienie
+    nawet bez wcześniejszego doręczenia i bez znajomości numeru sprawy.
+    Urząd nie otrzymuje informacji o sprawie ani sygnału, że chodzi
+    o zawiadomienie lub odwołanie. Odzyskanie dostępu nie daje wglądu
+    w inne sprawy.
+
+### 9.1. Kontrola organów
+
+Niezależny organ bada również odmowy, próby obejścia procedury i brak
+zawiadomienia. Ustalone nadużycie podlega odrębnej procedurze sankcyjnej
+i naprawczej. Osoba pokrzywdzona otrzymuje bezpieczne potwierdzenie
+wyniku i dostępnych środków ochrony. Za stałe okresy publikuj opóźnione
+liczby wniosków, odmów, otwarć według zakresu, odwołań, korekt
+i stwierdzonych nadużyć. Tam, gdzie publikacja jest dozwolona, osobno
+podawaj liczby żądań zewnętrznych otrzymanych, zakwestionowanych
+i wykonanych. Kategorie mogą się pokrywać. Łącz okresy lub pomijaj
+małe grupy oraz sumy, z których można odtworzyć ukryte wartości, także
+przez porównanie wydań.
 
 ---
 
@@ -270,6 +369,25 @@ Każda sprawa MUSI posiadać minimalny rekord:
     - `notified-at`,
     - `notified-by`,
     - `payload-hash`.
+
+### 10.1. Zewnętrzne żądania wydania danych
+
+Otrzymanie żądania nie uprawnia w ramach tego protokołu do otwarcia
+depozytu, łączenia zapisów ani obejścia pkt 9. Niezależnej kontroli
+podlegają pochodzenie żądania, jurysdykcja, podstawa i zakres. W miarę
+możliwości należy dążyć do zawężenia żądania lub je zakwestionować.
+Żądanie, kontrolę i rzeczywistą odpowiedź dokumentuje się oddzielnie
+z ograniczeniem dostępu. Zasady te nie rozstrzygają o mocy prawnej
+zewnętrznego żądania.
+
+Każde wydanie danych pod przymusem stanowi odrębny incydent. Zakres
+faktycznego ujawnienia i dostępne środki naprawcze wymagają niezależnej
+kontroli. Osobę, której to dotyczy, należy poufnie powiadomić, gdy tylko
+będzie to dozwolone. W razie zakazu powiadomienia trzeba zapisać podstawę
+i zakres odroczenia oraz wyznaczyć obowiązkowy termin niezależnej kontroli.
+Kontrolę powtarza się do ustania zakazu. Pełny okres odwołania biegnie od
+doręczenia. Odroczenie nie rozszerza uprawnień do ujawnienia ani nie
+zastępuje trybu pilnego.
 
 ---
 

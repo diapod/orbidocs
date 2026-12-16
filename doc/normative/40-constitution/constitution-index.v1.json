@@ -2998,13 +2998,13 @@
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X. Sygnaliści, publikacja i szkoda wysokiej stawki",
           "line": 579,
-          "text/digest": "sha256:46eea05d3037463616e306a36a4722400a423db11fa6a18e060a28947c890acd"
+          "text/digest": "sha256:125153d45f51f0f6bef9b0a7b017234e6919024f974c185fa20c6a146dcf7932"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X. Whistleblowers, Publication, and High-Stakes Harm",
           "line": 577,
-          "text/digest": "sha256:ffd565d35fec9c04f3b3d717bbef27a4b3e6a2d1b0e986f532ee229bd98eb46f"
+          "text/digest": "sha256:8d02a81e0c223635fee5ea41a681656010c07e49facecd812468ec4440deadca"
         }
       }
     },
@@ -3013,21 +3013,22 @@
       "section": "art-10",
       "paragraph": "8",
       "normative/keywords": [
-        "permission"
+        "permission",
+        "prohibition"
       ],
       "core": false,
       "language/locations": {
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X. Sygnaliści, publikacja i szkoda wysokiej stawki",
-          "line": 584,
-          "text/digest": "sha256:232ebfa052e68642d04481de770651e2b915d0fff23061e303767d8982146fc6"
+          "line": 587,
+          "text/digest": "sha256:f44c35960975d48a9d049115b3167e823dcbbe9d1d33fa1093c22bc64cf00408"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X. Whistleblowers, Publication, and High-Stakes Harm",
-          "line": 582,
-          "text/digest": "sha256:ee8ad4b3e9a1f9cccabe90e0d64f85e901d590ebd81276202b1d8df11ef49101"
+          "line": 585,
+          "text/digest": "sha256:db9ea15bf827cc172575f45e684e385a1e00fd1b6087a3373c41fd87305fa4ed"
         }
       }
     },
@@ -3043,13 +3044,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X. Sygnaliści, publikacja i szkoda wysokiej stawki",
-          "line": 588,
+          "line": 594,
           "text/digest": "sha256:ac3150c968acd6813ea4e8b372a3fdfa95d1e28db309bcd6135062d630e88a63"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X. Whistleblowers, Publication, and High-Stakes Harm",
-          "line": 586,
+          "line": 592,
           "text/digest": "sha256:97f1e8e6c81f961bff4a1bf8dccee132cca9045da402aeba2c6d9dbb3fba64b5"
         }
       }
@@ -3068,13 +3069,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X. Sygnaliści, publikacja i szkoda wysokiej stawki",
-          "line": 594,
+          "line": 600,
           "text/digest": "sha256:89d8dc17fd1d292cb8907cfd1e9a5b016c1647f40153b7afda4d7703d3e47922"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X. Whistleblowers, Publication, and High-Stakes Harm",
-          "line": 590,
+          "line": 596,
           "text/digest": "sha256:45e89ece740e50451d2198c741428b4fdd378f292e759f6ab7d50ee603199dbd"
         }
       }
@@ -3091,13 +3092,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X. Sygnaliści, publikacja i szkoda wysokiej stawki",
-          "line": 614,
+          "line": 620,
           "text/digest": "sha256:9ee4c4c1f49d7ff4f20ecb909b1ae0260bae7544b672763d1af6e31a50f3065f"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X. Whistleblowers, Publication, and High-Stakes Harm",
-          "line": 610,
+          "line": 616,
           "text/digest": "sha256:dc9c65c3a66e3bf793c66c683127164742f8838ad80a218681b2b493130d32dc"
         }
       }
@@ -3112,13 +3113,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X. Sygnaliści, publikacja i szkoda wysokiej stawki",
-          "line": 618,
+          "line": 624,
           "text/digest": "sha256:fc8182c8dfdb2de96fa2eb3f0dbaa5cd10f97340f13c44caa5051945b778562a"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X. Whistleblowers, Publication, and High-Stakes Harm",
-          "line": 615,
+          "line": 621,
           "text/digest": "sha256:cdaacd76eb03e2a3e499b1bab41e91166cca7e86a7cb0faa006ba4a4bb83f0c0"
         }
       }
@@ -3133,13 +3134,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X. Sygnaliści, publikacja i szkoda wysokiej stawki",
-          "line": 622,
+          "line": 628,
           "text/digest": "sha256:007dd4b58309bf4ddce13ac3bcd1ceff70d0d7099988cd847498da8db912cf7d"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X. Whistleblowers, Publication, and High-Stakes Harm",
-          "line": 618,
+          "line": 624,
           "text/digest": "sha256:1e26927153c87df37690c61592ba45c3132c5a2ff640214d0e4476a801a6cfa8"
         }
       }
@@ -3154,13 +3155,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X.A. Tożsamość, poświadczenie i upgrade",
-          "line": 627,
+          "line": 633,
           "text/digest": "sha256:e04f68a3fa865eac65642fa882b154cbe214950f987fe3b44fd8a84271716a92"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X.A. Identity, Attestation, and Upgrade",
-          "line": 623,
+          "line": 629,
           "text/digest": "sha256:5ce51870ebd948bd81f43a46a861e5b2f8ec9160e04f77ae0c3d38b82b2c7161"
         }
       }
@@ -3177,13 +3178,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X.A. Tożsamość, poświadczenie i upgrade",
-          "line": 630,
+          "line": 636,
           "text/digest": "sha256:1efdbe65886cdc18838200d516b69a532ff437d677002240bf711234b561e03c"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X.A. Identity, Attestation, and Upgrade",
-          "line": 626,
+          "line": 632,
           "text/digest": "sha256:5a82f663e986f602e6219b4b15e2bab115f7940be89012afac5ae46b321b8ce7"
         }
       }
@@ -3200,13 +3201,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X.A. Tożsamość, poświadczenie i upgrade",
-          "line": 634,
+          "line": 640,
           "text/digest": "sha256:f1066db3acceb0d6eb897d33612defc7920afc7eef867d552f99b8dd30e6a79a"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X.A. Identity, Attestation, and Upgrade",
-          "line": 630,
+          "line": 636,
           "text/digest": "sha256:66ec99adc2d22948c37261024f3f58424fa8a9b76117af86a49b6bf904bf68ea"
         }
       }
@@ -3221,13 +3222,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X.A. Tożsamość, poświadczenie i upgrade",
-          "line": 637,
+          "line": 643,
           "text/digest": "sha256:76484e645009d7d162682daf91bdb5b60a1fe39fa2ddda2c74331464b633148d"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X.A. Identity, Attestation, and Upgrade",
-          "line": 633,
+          "line": 639,
           "text/digest": "sha256:61f9c659ac1d3c69978662e97c5230a58f9c1f3779b9723d404ae51a0f0399e3"
         }
       }
@@ -3244,13 +3245,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł X.A. Tożsamość, poświadczenie i upgrade",
-          "line": 642,
+          "line": 648,
           "text/digest": "sha256:243a31f629e5af96b3376711add8299ac78408e80a163e5531dbe646829a698f"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article X.A. Identity, Attestation, and Upgrade",
-          "line": 638,
+          "line": 644,
           "text/digest": "sha256:91d19d54bf9a724d27f0dfd8145770085b774087f630f003afe0c518dfa2a065"
         }
       }
@@ -3265,13 +3266,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 648,
+          "line": 654,
           "text/digest": "sha256:5c09fc5d374e5fc24c57f958b205fb5f6be2136af98a2ad0805ff432b4c69043"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 644,
+          "line": 650,
           "text/digest": "sha256:61ec84d84429f32739cfbd756f24e4bb80c69fdf1e21d6fcad655b634703135f"
         }
       }
@@ -3288,13 +3289,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 651,
+          "line": 657,
           "text/digest": "sha256:69830d4f99351c24e83102ea8c0a1e2c44c865f037f951c569ce839b75bfdecf"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 647,
+          "line": 653,
           "text/digest": "sha256:bbb6d8a6fddd52edf50bccea999fb7ca11294bc452e03242b8ea22e50205fd7e"
         }
       }
@@ -3312,13 +3313,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 654,
+          "line": 660,
           "text/digest": "sha256:a52c4cf66361d53ae94b8652cda765a257d308457c32f7fa78bf614ae764c8c3"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 650,
+          "line": 656,
           "text/digest": "sha256:c83cbb421e652b222687e9e1dc3cbfcf6b1aa24180e7d455723fba4c75d574c7"
         }
       }
@@ -3333,13 +3334,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 657,
+          "line": 663,
           "text/digest": "sha256:a0e7e425bf84db4869d1306106e2bb2277b7b6c70d2498465732a4ec785a1c54"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 653,
+          "line": 659,
           "text/digest": "sha256:854b65b34a95a03e4c4dad5a936106dcf54e208bc9511efc3823058c450c4e2f"
         }
       }
@@ -3354,13 +3355,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 660,
+          "line": 666,
           "text/digest": "sha256:b2c4e2fc107875aeb30a79a9b1a9d73beddc33b946daeabfb0d9940d9c9ebb0a"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 656,
+          "line": 662,
           "text/digest": "sha256:c42ad13d2d175f7b3d7dd1f6d1eefcea55028480a7fa417bb2e29537c5106c2d"
         }
       }
@@ -3377,13 +3378,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 663,
+          "line": 669,
           "text/digest": "sha256:afc59853ef5227f01df0e37efdeeb1034778e2c469e92b3213a2c9e69e6553a4"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 659,
+          "line": 665,
           "text/digest": "sha256:3a1e30cb00e78a09a1c52090664aad36aaa34a30296be0965933d9b1c6ee2ca7"
         }
       }
@@ -3400,13 +3401,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 667,
+          "line": 673,
           "text/digest": "sha256:98a348b399abfc4047dd1dff31729cfa8407a3ee5980b3791d37cec6939688f7"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 663,
+          "line": 669,
           "text/digest": "sha256:9a903bbfcae34cfcfe50aefce60c54bfaf668d6d5a4b2c733126e502f412c86c"
         }
       }
@@ -3423,13 +3424,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 670,
+          "line": 676,
           "text/digest": "sha256:c0d7055fb54aa75db6f380b725fb64d82e52f7344a9e724ac66912343002b5ae"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 667,
+          "line": 673,
           "text/digest": "sha256:77d57f5c2a12c5b245792f6346f350ccf674007d5495dcd682ffc9c7e39037ea"
         }
       }
@@ -3444,13 +3445,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 673,
+          "line": 679,
           "text/digest": "sha256:419ce91b034ef6a9ba14382b915d1a9fedd74fcd409952a3e56fba1777c10c63"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 670,
+          "line": 676,
           "text/digest": "sha256:7b97f2935d7a4b9a46433b6a7ce4b49b0ab240867535a13a9115a48441b1df6b"
         }
       }
@@ -3468,13 +3469,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 678,
+          "line": 684,
           "text/digest": "sha256:3b818d5fe49b2eb0b37d062fb550d9e68ec03583932d83774bd9fe89da014f39"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 675,
+          "line": 681,
           "text/digest": "sha256:18b8045c5353384494aed7ebf3cc168a9ac51f5606089a0252f6f7b191275311"
         }
       }
@@ -3492,13 +3493,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XI. Reżim epistemiczny",
-          "line": 683,
+          "line": 689,
           "text/digest": "sha256:b9dbbc928a6b2927742bbb92b2b827cf23b2a6e6b6dbcbdb0ff0452fbb361061"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XI. Epistemic Regime",
-          "line": 680,
+          "line": 686,
           "text/digest": "sha256:d847007ff13ba5fce8eb56bc36ed72909c60c5767d9f46cc2b6b22fd56bcc8b2"
         }
       }
@@ -3513,13 +3514,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 690,
+          "line": 696,
           "text/digest": "sha256:afee4e2e13ab9216393b2e358d517d3b0ad52052204acce613801a58e02db94a"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 687,
+          "line": 693,
           "text/digest": "sha256:f5f326f0d4e2a5a009665b9c72f6f8b6e367de62a0de7b1ad9b85b493ba9f16b"
         }
       }
@@ -3534,13 +3535,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 692,
+          "line": 698,
           "text/digest": "sha256:3b67718238f05994b166b8be6659baa487260bdab8808a7f31e47b55b4b3989b"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 690,
+          "line": 696,
           "text/digest": "sha256:ad3524d823d03ac11ccfdd63b3e5ad60dae715075b79cbe9dd353f99c5f66e16"
         }
       }
@@ -3555,13 +3556,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 695,
+          "line": 701,
           "text/digest": "sha256:c0984e7a922e5d89cb07ea7ec11d49682bdf529f1b0c3ba052e221708ba0f2b4"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 693,
+          "line": 699,
           "text/digest": "sha256:6a7af307f897539fb2e1787a9ae4261b9fa38e471ec1c2a572a3848283bbe753"
         }
       }
@@ -3578,13 +3579,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 698,
+          "line": 704,
           "text/digest": "sha256:6dcbc923815b4d2eb83ba74c06d480731807fa9c46f27f43ec38938500dedf0a"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 696,
+          "line": 702,
           "text/digest": "sha256:b0d5eb94a2db9b6ab53c5394ac67d2f61417c9bac97444f6d2c1c554b3bb6f0b"
         }
       }
@@ -3599,13 +3600,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 701,
+          "line": 707,
           "text/digest": "sha256:58b39fba76531fb303cc3a5d44d0325ba6c1fdc2bbdf06c0fb0cdbb5a8e3da98"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 699,
+          "line": 705,
           "text/digest": "sha256:55b0d36c19ea2abdfd6653b0bcdaf35bc6fc1ddca4d96b7ad5c84b759b16adaa"
         }
       }
@@ -3620,13 +3621,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 704,
+          "line": 710,
           "text/digest": "sha256:0c2566159957284658a0c69164a44029d52218cc456fa1b6fb14daf918b2e868"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 703,
+          "line": 709,
           "text/digest": "sha256:36a8d646e27657cbc430a02f4bc79cef4993fe7b38cafef4b41d5b99cb9968ab"
         }
       }
@@ -3641,13 +3642,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 708,
+          "line": 714,
           "text/digest": "sha256:a1c23e1760622a89a5e2a555f869ea0bc62ad97875ace81aee2e9d4050fa0e15"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 708,
+          "line": 714,
           "text/digest": "sha256:be51c00c5c0a3660e1dcb58abc5746dfd606d96f8e34916b0c3eeb86775fd823"
         }
       }
@@ -3664,13 +3665,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 713,
+          "line": 719,
           "text/digest": "sha256:cef343fd9e027cd576cd6e4f6cb960bef86ba74b148b130c582a2067c565ca62"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 713,
+          "line": 719,
           "text/digest": "sha256:7a17b0d9dd1b1689ad54f745a2a3b3cbf3384d9e0f6d6e71720755d4baa04055"
         }
       }
@@ -3685,13 +3686,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 716,
+          "line": 722,
           "text/digest": "sha256:657eeb23ed34f3e8b633513140dd6d2ed072bd1aee6e5ab9db1f8f92a3b0343f"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 716,
+          "line": 722,
           "text/digest": "sha256:87349cd7b78b17d0120c3f8d8dc53dd5f498223cee99560ca00928d41c60de30"
         }
       }
@@ -3708,13 +3709,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 719,
+          "line": 725,
           "text/digest": "sha256:e1afd26a45a8f4d965a8ea02ea67975c3d7872c83822815864d4d4efade8effb"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 719,
+          "line": 725,
           "text/digest": "sha256:4159bc4d5c317b626405c2cd3dec182ea245034cb62356a57665613c7f0319af"
         }
       }
@@ -3731,13 +3732,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 723,
+          "line": 729,
           "text/digest": "sha256:1db222cbb9ce33638c183df322d60b91e91b035c6ab56a1880d1fe50a7351652"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 723,
+          "line": 729,
           "text/digest": "sha256:56a053226bd50a797941ebdaa93254a739d5b25b04138ddd293a22df72ccaf7f"
         }
       }
@@ -3755,13 +3756,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 727,
+          "line": 733,
           "text/digest": "sha256:b630a92f1b633dd32e757eb67b06c176037a31cd4f50bd99f52a8d3c3f4da74b"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 727,
+          "line": 733,
           "text/digest": "sha256:a358e8e60f201724ae2dfa30d8510a5389b74da0ce2ef6ca434a0215f9128034"
         }
       }
@@ -3778,13 +3779,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 734,
+          "line": 740,
           "text/digest": "sha256:91eef10f8c02e43ee67170b9079a4755379c98a52d240def98c46f5668c3907f"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 734,
+          "line": 740,
           "text/digest": "sha256:dfba9c70fc147cecfcfb7348b22643a312718d443e9c4fac3d48b1179b2b15a0"
         }
       }
@@ -3801,13 +3802,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 739,
+          "line": 745,
           "text/digest": "sha256:c4f50a0513898b74f7e8a6be0717e6d62c8c4c1c7bf8e9072465491879c41c2f"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 739,
+          "line": 745,
           "text/digest": "sha256:45cd834eb2f01f848448046fe37249c680830447c9a54b4ba1dee51989b95adc"
         }
       }
@@ -3824,13 +3825,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 744,
+          "line": 750,
           "text/digest": "sha256:fef9d4f5077dd4e31992dd62ac39e892d4bdb2862ebf90f3a9f15cc5bb887ce9"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 744,
+          "line": 750,
           "text/digest": "sha256:e2747da7079b57a7cdd97f60a351d28ef681db8a79ee3870026885a99d8b72e3"
         }
       }
@@ -3845,13 +3846,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XII. Wspólnota, autorstwo i ekonomia wzajemności",
-          "line": 747,
+          "line": 753,
           "text/digest": "sha256:ea703eacab868e90a913e234ad88e76ea734595fcc99dd467ec7fd3d3de1a54b"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XII. Community, Authorship, and an Economy of Reciprocity",
-          "line": 747,
+          "line": 753,
           "text/digest": "sha256:fdd0dc781f45eb95e20e73a609adf2a950de36ac346573ea339053c1c8d80a8a"
         }
       }
@@ -3866,13 +3867,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 755,
+          "line": 761,
           "text/digest": "sha256:0836d2595819cd20738b482d2130da7062044c4453ff01363a35a3a96f4bb938"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 755,
+          "line": 761,
           "text/digest": "sha256:4d283d54d167d566a3f8238ab9e57c561bd802f774e1ba5d01b470f3de22a67d"
         }
       }
@@ -3887,13 +3888,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 762,
+          "line": 768,
           "text/digest": "sha256:a0325528cefb1ba323f60611169f9c9023bf0087c83f7cfba34af7a51071d585"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 763,
+          "line": 769,
           "text/digest": "sha256:3c69c04d57726b2f51242e7a93e0c0c4355c2a8db00999f829b1f825a80cc551"
         }
       }
@@ -3910,13 +3911,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 765,
+          "line": 771,
           "text/digest": "sha256:97b889c28cdefc5a15f204c18793e7c508877538d7de0fb4cfcd46bf7aa52121"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 766,
+          "line": 772,
           "text/digest": "sha256:6f5b389167831eb75d8c8865338159de8821cba0d7b1438f091e021dd1c4f35f"
         }
       }
@@ -3931,13 +3932,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 769,
+          "line": 775,
           "text/digest": "sha256:39f70760d9a50df9b59af79eee597cd141c346f46ce9a512ebbe6de4cb91acba"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 770,
+          "line": 776,
           "text/digest": "sha256:080707599389a14eacac397dfc4de407ea44f30d7f9639b500e915afaf6cf8f8"
         }
       }
@@ -3954,13 +3955,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 772,
+          "line": 778,
           "text/digest": "sha256:6c2c8a8872f878381e4f87a30b63b74acc69732773ebad5cd7173b2b62086001"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 773,
+          "line": 779,
           "text/digest": "sha256:046b194522430a0dc2ec8440a659ce4f6e640fd5a812eb14d39a566d28c542e7"
         }
       }
@@ -3977,13 +3978,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 775,
+          "line": 781,
           "text/digest": "sha256:d4742f59f1e85b2c5c967fa8e598cdc0e7d416cb46092a1bd1e704ec70adb9c2"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 776,
+          "line": 782,
           "text/digest": "sha256:cbe504f9a4f8a661d353cb4ffbf4c1049231a119428377bf145422e187d263ce"
         }
       }
@@ -4001,13 +4002,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 778,
+          "line": 784,
           "text/digest": "sha256:32192098333f1fa50fdc86c5cc53b378092eecde15e147b4ef47d39121907ed1"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 779,
+          "line": 785,
           "text/digest": "sha256:5494304aaf46f6ae520bdbe2f1b53fd32740d8ef9c78d3763dc1d9e4bb8ec002"
         }
       }
@@ -4022,13 +4023,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 784,
+          "line": 790,
           "text/digest": "sha256:aa4b3e3d813f9c4a8919ab5f4d5e22303d1eb3a3e655b99a2906cac8dfa2be5a"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 785,
+          "line": 791,
           "text/digest": "sha256:04595779890c7f97ae9f30af801b7c6984be77757d29710ab8fc236437a9a9de"
         }
       }
@@ -4043,13 +4044,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 789,
+          "line": 795,
           "text/digest": "sha256:96089cf8e6283605b7cc5e958bf0a55002465e171897847379b5903dbfb5b8c5"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 791,
+          "line": 797,
           "text/digest": "sha256:f3cd3593651c868b73442d1fa201d1aaae3a7a88c760c69576839b60a6ff78ba"
         }
       }
@@ -4066,13 +4067,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 793,
+          "line": 799,
           "text/digest": "sha256:55d2d8009a88bd399d8cbf5917e1c5edfdb915927cfffbf82f96afcab48f222b"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 795,
+          "line": 801,
           "text/digest": "sha256:38aa321ff1991e640698e6015274f5e69bc0adfb46509fb0c56da4c502d9af24"
         }
       }
@@ -4087,13 +4088,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 797,
+          "line": 803,
           "text/digest": "sha256:bfddc6b4d0410d08495273dfd3485c5526c7e80248b4cbcea21f9f524f2ed035"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 799,
+          "line": 805,
           "text/digest": "sha256:f36348ddbce4e9f9d31f7e1d66697089e6499ffe968e71086513f91beaad4bb6"
         }
       }
@@ -4110,13 +4111,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIII. Założyciele, okres założycielski, sukcesja i odporność na kult",
-          "line": 801,
+          "line": 807,
           "text/digest": "sha256:c382447c65310dfaa0bb0da572337f000191ea3d2fbd06ca31aa0062c91511ce"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIII. Founders, Founding Period, Succession, and Resistance to Cult Formation",
-          "line": 803,
+          "line": 809,
           "text/digest": "sha256:80a61d0855d616d993120e015a9fc50051eb72581ecd6e670e9a65108ee8ca36"
         }
       }
@@ -4131,13 +4132,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIV. Konflikty wartości i wyjątki",
-          "line": 808,
+          "line": 814,
           "text/digest": "sha256:6811b8c57673e03eba703f514118e6e5f9e683c62af6e82355fe9ced669af4b2"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIV. Value Conflicts and Exceptions",
-          "line": 810,
+          "line": 816,
           "text/digest": "sha256:8b91845218f7b783c45070fae2efd2432b7748bb8d2f59550fbd56427965f7ee"
         }
       }
@@ -4152,13 +4153,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIV. Konflikty wartości i wyjątki",
-          "line": 816,
+          "line": 822,
           "text/digest": "sha256:368375cf22096bd788d18b8700894b04556ca6b4c9b21f6e92b25cea45fa30a3"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIV. Value Conflicts and Exceptions",
-          "line": 818,
+          "line": 824,
           "text/digest": "sha256:4d9eb57f7a0bd1b13ef7ef59ecbd6f99f747684539d9756ed829283c88bff53d"
         }
       }
@@ -4175,13 +4176,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIV. Konflikty wartości i wyjątki",
-          "line": 819,
+          "line": 825,
           "text/digest": "sha256:201ea95075353fc850f83604861a98095541e9cc161dbf9a9e53e69b312e9212"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIV. Value Conflicts and Exceptions",
-          "line": 821,
+          "line": 827,
           "text/digest": "sha256:7adf8d0dddc66f360089414a5d0e0e233e67d14688447c60b3c1b715664eee36"
         }
       }
@@ -4198,13 +4199,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIV. Konflikty wartości i wyjątki",
-          "line": 825,
+          "line": 831,
           "text/digest": "sha256:23d8989e680a9537e0654558a1c31bbe831291d97cb21c6c8d8bc650321e6ea8"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIV. Value Conflicts and Exceptions",
-          "line": 827,
+          "line": 833,
           "text/digest": "sha256:888b61dda4cf94746f5c0c04586a7af26f9768699a8e9d0222d2f845ecc05bfc"
         }
       }
@@ -4219,13 +4220,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIV. Konflikty wartości i wyjątki",
-          "line": 828,
+          "line": 834,
           "text/digest": "sha256:a5191933026435e504e31d032fe558055055f6e94cba836f4ab13573c31ed957"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIV. Value Conflicts and Exceptions",
-          "line": 830,
+          "line": 836,
           "text/digest": "sha256:1363b93ab2598032c6903c1cd8113016823fa2c68d388679ad5b5a758e224b58"
         }
       }
@@ -4240,13 +4241,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIV. Konflikty wartości i wyjątki",
-          "line": 832,
+          "line": 838,
           "text/digest": "sha256:929a7499be1c397f674119b2fa36a60c8fc03e450953c6bf5a8c4b8543a985de"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIV. Value Conflicts and Exceptions",
-          "line": 834,
+          "line": 840,
           "text/digest": "sha256:0263e16884cc2ec1eba7dbad8899b35aa6842fb82b48d83a978877eb1a34e653"
         }
       }
@@ -4261,13 +4262,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIV. Konflikty wartości i wyjątki",
-          "line": 835,
+          "line": 841,
           "text/digest": "sha256:fe9261b95bb9cf0087a66753eddf58e2a08ee9f4025537a2d0e4eb0f7353189a"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIV. Value Conflicts and Exceptions",
-          "line": 837,
+          "line": 843,
           "text/digest": "sha256:e9c0d276271a67e8c61dcb64474e079e12aef83262d63ff1eac6ee5fff3bc9bc"
         }
       }
@@ -4284,13 +4285,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XIV. Konflikty wartości i wyjątki",
-          "line": 837,
+          "line": 843,
           "text/digest": "sha256:198ca3f006f2f3d84797f328fdda12902e5270f68a9391ac6ef5946a022b63d2"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XIV. Value Conflicts and Exceptions",
-          "line": 840,
+          "line": 846,
           "text/digest": "sha256:157b6916db17ddbb787bd829220a265a9bf59909b9ad810079c55de80c5eb6a1"
         }
       }
@@ -4305,13 +4306,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XV. Obywatelstwo roju: prawa i obowiązki węzła",
-          "line": 846,
+          "line": 852,
           "text/digest": "sha256:71700437bcb4eb4efb08e79458a8b8c7c63c9e22ec245e108afadabd757f3175"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XV. Swarm Citizenship: Rights and Duties of the Node",
-          "line": 848,
+          "line": 854,
           "text/digest": "sha256:48ffd9baf2672c8a63751466e63a37ccad4d687263ecd413317cf7568df03e39"
         }
       }
@@ -4326,13 +4327,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XV. Obywatelstwo roju: prawa i obowiązki węzła",
-          "line": 851,
+          "line": 857,
           "text/digest": "sha256:464898e735fe682a9882b4d8e8fddfdd74e3b7bdc98e3f37c5d8b331aacd9636"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XV. Swarm Citizenship: Rights and Duties of the Node",
-          "line": 853,
+          "line": 859,
           "text/digest": "sha256:f84a5e268ba82ce17e313dfe70ce11250a7773a6207b5ee105eeab7814fafb55"
         }
       }
@@ -4347,13 +4348,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XV. Obywatelstwo roju: prawa i obowiązki węzła",
-          "line": 854,
+          "line": 860,
           "text/digest": "sha256:431e45ebcedd9a753eba5c32b8a0530674401a654142909b7f89669f0103b66b"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XV. Swarm Citizenship: Rights and Duties of the Node",
-          "line": 856,
+          "line": 862,
           "text/digest": "sha256:8b8227719e056baf7b0782200085ce0c2d581ac6a956a329417b686e795abab6"
         }
       }
@@ -4368,13 +4369,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XV. Obywatelstwo roju: prawa i obowiązki węzła",
-          "line": 861,
+          "line": 867,
           "text/digest": "sha256:0c6592fc535fd5eb875772a2c668aec3302c85787664813dd5343e30413f6023"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XV. Swarm Citizenship: Rights and Duties of the Node",
-          "line": 863,
+          "line": 869,
           "text/digest": "sha256:af95be4b20bf117cb99417dd7f9e1ba20103c0735e83915f998aac4cb99bbe4c"
         }
       }
@@ -4391,13 +4392,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XV. Obywatelstwo roju: prawa i obowiązki węzła",
-          "line": 865,
+          "line": 871,
           "text/digest": "sha256:076c7120ec86f4add494c0dd0a3056a64a1702b9ea10e78b30959d1b9f09eb2e"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XV. Swarm Citizenship: Rights and Duties of the Node",
-          "line": 866,
+          "line": 872,
           "text/digest": "sha256:1e84ef27324adbe2383f7056e132fd42dfd72eecb9cab33f2105294d39e7afde"
         }
       }
@@ -4415,13 +4416,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XV. Obywatelstwo roju: prawa i obowiązki węzła",
-          "line": 868,
+          "line": 874,
           "text/digest": "sha256:3642c813a50cbbda67eb838f09fdd7afbfafa46f50fe7281aa08668d8afad3f3"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XV. Swarm Citizenship: Rights and Duties of the Node",
-          "line": 869,
+          "line": 875,
           "text/digest": "sha256:58c471adce76a14a5b78d609d43fba4d4b7f650c5d13bdac50cebf6643e93727"
         }
       }
@@ -4440,13 +4441,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 877,
+          "line": 883,
           "text/digest": "sha256:fae1620d7311dabd596357c5f89adbe97b4d61151296c81bc1ee41dfb15e90d1"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 878,
+          "line": 884,
           "text/digest": "sha256:65cce4893152f33aa9bf66857b8a08c1c19737f8837262fb037ffabfce70b44a"
         }
       }
@@ -4463,13 +4464,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 881,
+          "line": 887,
           "text/digest": "sha256:defe4f33726656f5b93aa26cd5abf16a8e99457d8fc13e3b3f75b921771f4b1b"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 882,
+          "line": 888,
           "text/digest": "sha256:4f7686943f18c3dedc2a59aa304a43e4bfa67bbe733512ae195be6e8a4e43ab3"
         }
       }
@@ -4486,13 +4487,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 885,
+          "line": 891,
           "text/digest": "sha256:42dde89cfcf47011529a86fbb97e02a420658d7a46fb76783b9e0aace7d3c468"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 885,
+          "line": 891,
           "text/digest": "sha256:701aa06b2b357f8355703a97995b22c521c1c62a73be55bdbfeeae13210ed577"
         }
       }
@@ -4507,13 +4508,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 889,
+          "line": 895,
           "text/digest": "sha256:8fe2fddfa07294b768e9dac1e74ccd669506ed1be4100fae1a0223043f954ae4"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 890,
+          "line": 896,
           "text/digest": "sha256:1359d9bc839a33d5e1194839b3598d5c7a829cb40438b32b1f1d138135b57b29"
         }
       }
@@ -4528,13 +4529,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 893,
+          "line": 899,
           "text/digest": "sha256:24635bc37da14e1e2033a20be80a52b9f9c1ce314ad49ae227eef4c85b7c77df"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 893,
+          "line": 899,
           "text/digest": "sha256:a711795a82ed14229a5ddb891badecd726fe699de5ab688e0908a044620c8ad5"
         }
       }
@@ -4551,13 +4552,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 896,
+          "line": 902,
           "text/digest": "sha256:8e7fc9752dca2a1452c88e15ea9545ed98cf80bff630d55d50d645b7b81bfd2a"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 896,
+          "line": 902,
           "text/digest": "sha256:e07625e5752dba242502844cc600fd670b8d7d9666df0ef8c66e91989f03da8d"
         }
       }
@@ -4572,13 +4573,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 902,
+          "line": 908,
           "text/digest": "sha256:77f3d12fc764d138d285ccd761b62511621306ae2b16b187b42705c7f448aef5"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 902,
+          "line": 908,
           "text/digest": "sha256:f88b243fa4cf300214daf97a8d88dfa97a80934e156775967f9c36aa927b55d0"
         }
       }
@@ -4593,13 +4594,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 905,
+          "line": 911,
           "text/digest": "sha256:05f2b383c14bb7eda22f022aa576e0ad95065de97af40fc1a587922d5b384bc0"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 905,
+          "line": 911,
           "text/digest": "sha256:5acf593a4d642fe34ece73f06bc5901a1b4102a7b62525964c656caf15f5e75a"
         }
       }
@@ -4616,13 +4617,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 909,
+          "line": 915,
           "text/digest": "sha256:9ceb362d59b644052b14a0b7ba0d6834fd997a5b328ad908f9259166f0ac6033"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 910,
+          "line": 916,
           "text/digest": "sha256:d6a0e9f7e692dc881a7267612a796e3e9b93d266519760e9cf4cde768b2eef70"
         }
       }
@@ -4639,13 +4640,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 912,
+          "line": 918,
           "text/digest": "sha256:95b2ebb275d872c6edc342d27062b44433ad2bc5dc1fa4e403a87bf164c9f8e8"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 913,
+          "line": 919,
           "text/digest": "sha256:707459142e29cce1d33aae306ad55a971591a594715ec4d6f4c179d7861131de"
         }
       }
@@ -4662,13 +4663,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 916,
+          "line": 922,
           "text/digest": "sha256:99714b639775f5b556b63f059bbda5fd23413d98d52017a72e5c98b2cb50dc17"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 917,
+          "line": 923,
           "text/digest": "sha256:45ef3b0a273bb0e5a889f927ba491b294dd4bf69525d53e662c17ee7b4d7abe7"
         }
       }
@@ -4685,13 +4686,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 921,
+          "line": 927,
           "text/digest": "sha256:a39d11f36feeeb5889cbf053cac98305b64831a19614047162429dba743c5b85"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 922,
+          "line": 928,
           "text/digest": "sha256:c885f577be75d86b99b076bdec7e9b52585716d9f2ee59058415b691b23bc263"
         }
       }
@@ -4706,13 +4707,13 @@
         "pl": {
           "path": "doc/normative/40-constitution/pl/CONSTITUTION.pl.md",
           "heading": "Artykuł XVI. Egzekwowanie, audyt, naprawa i zmiana konstytucji",
-          "line": 925,
+          "line": 931,
           "text/digest": "sha256:f7cdf915af2c4c61c2a8f8888af4058f1fd31cbbbeeeae11c1c2d24798957c1c"
         },
         "en": {
           "path": "doc/normative/40-constitution/en/CONSTITUTION.en.md",
           "heading": "Article XVI. Enforcement, Audit, Repair, and Constitutional Change",
-          "line": 926,
+          "line": 932,
           "text/digest": "sha256:002315d8f928eabef549acca503af5387368b702614ec70149b719df81415bd9"
         }
       }
