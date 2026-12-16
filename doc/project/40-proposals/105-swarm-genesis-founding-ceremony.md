@@ -1491,8 +1491,11 @@ fingerprints cannot prove independence. Require separate operational
 assessment before qualification.
 
 Resolve the [P113 mandate](113-federation-accountability-policies-and-delegated-sanction-authority.md#validation)
-and verify its pinned policy offline. At G4 distinguish who may issue
-rules, decide cases, confirm serious effects and hear appeals. Show
+and verify its pinned policy offline. Reuse the [P113-001 vectors](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline)
+with P076-048. Compare the proposed body approved under J1 with the
+body inside the signed payload. Show separate approval, signature and
+scope failures. At G4 distinguish who may issue rules, decide cases,
+confirm serious effects and hear appeals. Show
 the policy digest, revision, fixed mode, automatic consequences and
 maximum terms. The dedicated signing roster is part of the mandate.
 Do not add it to the root custody inventory or count policy signatures
@@ -1550,4 +1553,4 @@ applicable circle limits and measured headroom.
 | P105-016 | Verify the combined custody rules before the D9 freeze | todo | P105-004; P105-005; P105-006; P105-017; P105-019; P106-002; P107-001 | Run a signed minimal org pack and a signed pack combining every purpose in the [inventory](#custody-purpose-revision), with the Messaging pair, a community gate and root-appointed rebuilders. Check canonical schema and Node mirror through Schema Gate, then compare ceremony verification and daemon loading on the same bytes. With two HTTPS aliases in one directory's `endpoints[]`, verify the signed order and pins in both readers and one trust entry with one weight after restart. Compare CLI and loader decisions for the P105-019 policy sets. Assert each purpose resolves to the expected roster, threshold, mode, suite and purpose-specific fields. Exercise §7 consent and root quorum with distinct rosters. Refuse a duplicate purpose within one policy, a missing feature-required rule in an otherwise correctly signed pack, and a rule changed after signing. Retain the fixtures for the named consumers. |
 | P105-017 | Integrate the federation's schema endorsement mandate into Genesis | todo | P105-005; [P076-045](076-federation-identity-and-network-selector.md#artifact-definition-mandate) | Complete P076-045 and run the [CLI and offline acceptance](#artifact-schema-mandate-acceptance) with its fixtures. Supply both the minimal pack and the pack carrying the mandate to P105-016. |
 | P105-018 | Retrieve normative texts through Agora and Artifact Delivery | deferred | P105-010, P104-023 vectors, P035, P042 / S017, S023 | Specify the shared content profile, bind both readers to one verifier and pass [DR01–04](#document-retrieval-acceptance). P105-011 carries the index. [P110-007](110-dns-independent-federation-bootstrap.md#document-retrieval) covers live DNS-free retrieval. |
-| P105-019 | Review Nymosium and accountability mandates | todo | P105-005, P076-048 | Supply the offline [Nymosium review](#nymosium-review) fixtures and CLI results to P112-003 and P113-003, including the fixed policy chain in AP01–AP02, disclosure refusals and N16 checks of the matrix, exceptions, pool retention, selector and execution control and reserves. P105-008 consumes the same fixtures at G4 and P105-006 verifies the loader projection. |
+| P105-019 | Review Nymosium and accountability mandates | todo | P105-005, P076-048 | Supply the offline [Nymosium review](#nymosium-review) fixtures and CLI results to P112-003 and P113-003, including the [fixed policy chain and refusals](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) in AP01–AP02, disclosure refusals and N16 checks of the matrix, exceptions, pool retention, selector and execution control and reserves. P105-008 consumes the same fixtures at G4 and P105-006 verifies the loader projection. |

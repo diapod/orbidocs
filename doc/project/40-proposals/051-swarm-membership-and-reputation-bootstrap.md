@@ -1061,12 +1061,16 @@ Orbiplex should freeze the shape early, but not pretend that every community
 must share identical social mechanics.
 
 **Required Alpha policy.** [P113](113-federation-accountability-policies-and-delegated-sanction-authority.md#profile)
-binds one such set of rules to the root through P076-048. Responsibility
-validates their meaning and selects the procedure. Count independently
-upheld acts in scope. An alarm, a low score or an opinion cannot
-establish a finding. Reuse the existing mandate, private case and
-effect boundaries with a versioned publication profile. Preserve
-the scope of the earlier local test-subject qualification.
+binds one such set of rules to the root through P076-048.
+Use [P113-001 revision 1](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-1)
+for synthetic jurisdiction J. Complete [P051-022](#alpha-private-execution-tracker)
+before modeling the two proceedings and private correction path.
+
+Responsibility validates the rules and selects the procedure.
+Count independently upheld acts in scope. An alarm, a low score or an
+opinion cannot establish a finding. Reuse the existing mandate,
+private case and effect boundaries with a versioned publication
+profile. Preserve the earlier local test-subject qualification scope.
 
 P113-004 supplies the policy evaluation. P112-007/008 and P113-005/006
 require the applicable P051-006/007 and P051-019/020 paths for confirmation,
@@ -1272,7 +1276,10 @@ if the person has no case reference. X1 checks continuity for
 the replacement dispatch. Only the independent standing verifier
 checks the new appeal proof. Eligibility receives no case reference,
 challenge or appeal signal.
-Preserve party veto rights.
+Preserve party veto rights. In J apply the [verified dispatch rule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#veto).
+Separate the X1 destination check, endpoint acceptance for veto
+and confirmed receipt for appeal. Only a full opportunity can
+expire in waiver. Missing decision votes never authorize a measure.
 Send only separately authorized effects to [P018-15](018-layered-capability-limited-participant-restrictions.md#implementation-status).
 Recompute dependent decisions at their original cutoff on correction.
 Keep source receipts private. Remote case replication (P051-009) and
@@ -1826,7 +1833,15 @@ retention helpers only where needed rather than cloning Story 013's runner.
   quarantine on incomplete sets, proof expiry, loss of the last eligible
   reviewer or correction of a prerequisite. Run the [AP06 comparisons](113-federation-accountability-policies-and-delegated-sanction-authority.md#draw-views)
   against public panel records and substituted position masks. With
-  N13 confirm a day-29 act on day 33 and verify erasure on day 37.
+  N13 confirm a day-29 act on day 33 under the [critical schedule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#schedule)
+  and verify erasure on day 37. Run [AP04](113-federation-accountability-policies-and-delegated-sanction-authority.md#route-vectors)
+  with ordinary urgency on either assessment. Check I2 at the crossing
+  and no I3 referral. A failed critical referral cannot trigger I2.
+- **P113 AP07/AP08.** Apply [J's view limits](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#redress)
+  even with consent. Exercise transfer and refusal after lookup expiry.
+  Run the [late corrections](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#correction)
+  with and without a valid private decision proof. No replay or
+  recheck may recreate an erased projection entry.
 - **P112 N12/N14.** Appeal through a replacement key during issuer
   outage. Correct one finding, read back dependent withdrawals and
   preserve other limits. Check access to reasons after correction and
@@ -2290,4 +2305,5 @@ new panel merits or all systemic-repair work.
 
 | ID | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|
-| P051-021 | todo | P051-002, P112-003, P113-003 | Exercise separate execution control, keyed exclusions at finding commit, bounded measure evidence, independent selection by position mask without owner queries, X1-verified notices, refusal-based recovery before first delivery, single-use standing after key loss, role-specific receipts, neutral closure and independent oversight on synthetic fixtures. Require identical owner, merits and reporter views in the [integration scenarios](#additional-alpha-acceptance-for-private-execution), including AP06 and N02/N07. Test deferred notice of compelled release. | P112-007/008, P113-005/006 |
+| P051-021 | todo | P051-002, P112-003, P113-003 | Exercise separate execution control, keyed exclusions at finding commit, bounded measure evidence, independent selection by position mask without owner queries, X1-verified notices, refusal-based recovery before first delivery, single-use standing after key loss, role-specific receipts, neutral closure and independent oversight on synthetic fixtures. Require identical owner, merits and reporter views in the [integration scenarios](#additional-alpha-acceptance-for-private-execution), including AP06 and N02/N07. Check AP07 view limits, AP08 post-erasure correction and AP14 suppression and delayed notice under [J](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-1). | P112-007/008, P113-005/006 Exercise both veto windows independently of appeal receipt. |
+| P051-022 | todo | P051-002, P112-001 revision 3, P113-001 revision 1 | Joint procedure review by P051, P112 and P113 owners before modeling. Record agreement or a blocking revision for each of the two urgency assessments, S3+ co-signatures on both routes, early rulings, U1 authority for party dispatch, waiver, interim protection, reserve and tier limits, appeal access and the correction witness after erasure. Check AP04, AP06 and AP08 against the draft procedures and matrix. No runtime prerequisite. | P112-002, P113-002 |

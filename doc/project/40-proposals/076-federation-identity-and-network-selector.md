@@ -712,6 +712,14 @@ power or right to decide a case. Validate the entire chain offline.
 The loader selects an admitted Responsibility validator by version.
 An unsupported mandatory rule blocks activation.
 
+Use the [P113-001 AP01–AP02 vectors](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline)
+as inputs to P076-048. At import authenticate the pack before
+trusting any reference. Resolve the mandate and payload by their
+pins. Verify approval of the proposed body and detached signatures
+over the body with its approval proof. Keep the proposed body
+independent of its own proof and enclosing digests. Check the same
+policy decisions at P105 review, loading and consumption.
+
 Alpha requires fixed mode. Changing the policy then requires a valid
 successor pack. Later [delegated revisions](113-federation-accountability-policies-and-delegated-sanction-authority.md#revisions)
 can change only parameters within the pinned mandate. A valid pack
@@ -1545,7 +1553,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-045 | Freeze the [federation mandate for field definitions](#artifact-definition-mandate) for [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047) | todo | Required by [P105-017](105-swarm-genesis-founding-ceremony.md#artifact-schema-mandate-acceptance). Bind own issuance and external endorsement to the verified federation, publisher, field, target family/version and definition digest. Reuse subject and threshold verification. A participant node and a service accept both with no local allowlist entry. Exercise colliding slugs, a service endorsement used for the wrong purpose, and withdrawal or expiry. Missing current evidence withholds federation-wide standing. |
 | P076-046 | Group [directory endpoints](#distributed-bootstrap) in revised v1 | todo | Freeze the shape with P105-005 before D9. Update the loader, schema, mirrors and offline fixtures together. Check one source with several pinned aliases, signed order, singletons, rejected flat inputs and restart. Supply P054-14. No DHT dependency. |
 | P076-047 | Review [distributed bootstrap](#distributed-bootstrap-methods) for a later version | deferred | Requires P076-046 and a positive P110-002. Version the contract and plan migration before activation. Bind network names, native IDs and initial contacts. Check both bounds of `network-id` offline, cold join, independent methods and local narrowing. Supply P110-003 and P110-004 separately. |
-| P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | todo | After P112-001 and P113-001, supply the complete optional set, scope, digest rules, control and recovery evidence, separate execution powers and appeal reserves before D9. Pin the P112-001 revision 3 matrix, exceptions, inference risks and deadlines before D9. Require N16 rejection vectors for execution control, both exclusion and finding digests, selector independence, eligibility effects, pool seed isolation, locator and grant cutoffs, notice routing, standing after recovery and independent rosters. Cover the fixed sanction mandate and separately signed policy. Use the shared root schema, mirrors and loader. Reject partial, mixed-federation or substituted policies. Supply [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-review), P112-003 and P113-003. |
+| P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | todo | After P112-001 and P113-001, supply the complete optional set, scope, digest rules, control and recovery evidence, separate execution powers and appeal reserves before D9. Pin the P112-001 revision 3 matrix, exceptions, inference risks and deadlines before D9. Require N16 rejection vectors for execution control, both exclusion and finding digests, selector independence, eligibility effects, pool seed isolation, locator and grant cutoffs, notice routing, standing after recovery and independent rosters. Use [AP01–AP02](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) for the fixed sanction mandate, adoption and separately signed policy including single-fault refusals and successor history. Use the shared root schema, mirrors and loader. Reject partial, mixed-federation or substituted policies. Supply [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-review), P112-003 and P113-003. |
 
 ## Implementation Recommendations
 

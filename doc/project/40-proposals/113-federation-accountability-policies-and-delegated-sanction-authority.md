@@ -43,6 +43,10 @@ real mandates, signatures, decisions and observed effects. A table of
 rules, simulated votes, a test-subject allowlist or a disabled service
 cannot qualify.
 
+[P113-001 revision 1](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-1)
+defines the synthetic policy and expected outcomes for this gate.
+Use it with P112-001 revision 3. No example widens a matrix cell.
+
 Alpha uses one **fixed**, separately signed policy whose exact content
 is pinned through the root. No live council updates, general-purpose
 voting service or second working profile are required. The scope
@@ -181,7 +185,7 @@ is in [0, 1]. A downward crossing can use a domain floor. An alternative
 is a rising count of upheld incidents within a fixed window. Define
 direction, equality, rounding, event time, evidence minimum, rearming
 and correction for each rule. A newcomer or missing score is no evidence
-of abuse. A corrected finding must recompute every dependent decision.
+of abuse. On correction recheck every dependent decision.
 
 [Scoring functions](../../normative/50-constitutional-ops/en/PROCEDURAL-REPUTATION-SPEC.en.md)
 remain hypotheses. Require the applicable [validation and circuit breaker](../../normative/50-constitutional-ops/en/REPUTATION-VALIDATION-PROTOCOL.en.md)
@@ -297,8 +301,9 @@ automatically obtains access to sealed identity evidence.
 
 ### 4. One working Alpha profile {#profile}
 
-The following is a proposed test jurisdiction. Its numbers define
-reproducible vectors for one profile, not federation-wide defaults.
+Use [test jurisdiction J](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#authority)
+and its [evidence rules](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#evidence)
+for the following vectors. These choices apply only to this fixture.
 Use an authorized P051 procedure and the appropriate independent panel
 for serious cases. A fixed rule needs no dynamic policy publisher or
 P103-011 migration. No vote may be simulated where approval is required.
@@ -306,9 +311,9 @@ P103-011 migration. No vote may be simulated where approval is required.
 | Input in one federation and one public Whisper topic | Required profile behavior |
 | --- | --- |
 | Reports on an object | Test an alarm with three independent eligible reporters after duplicate, conflict and contamination checks. An alarm opens review only. The separate urgent protection path in P112 remains available. |
-| First upheld publication-abuse finding | Issue `notice`, state the remedy and deliver a private appeal route. |
-| Third distinct upheld finding in 30 days, following notice | Apply `restricted` once to new public Whisper submissions on this topic for 24 hours, with appeal. Other topics and protected actions remain available. |
-| An independently substantiated serious act following the restriction decision | Require independent confirmation before `quarantined`. For 48 hours bar the same submissions and withdraw current source influence on this topic under P112. Preserve historical verification. No confirmation means no quarantine. |
+| First upheld publication-abuse finding | Issue `notice`, state the correction duty and deliver a private appeal route. Give each later finding its own notice and remedy. |
+| Third distinct upheld finding in 30 days, following notice | On the I2 route (including ordinary serious cases) apply `restricted` once to new public Whisper submissions on this topic for 24 hours, with appeal. Other topics and protected actions remain available. |
+| Independently substantiated serious act on the I3 route | Require independent confirmation before `quarantined`. At most one quarantine may follow each restriction decision. For 48 hours bar the same submissions and withdraw current source influence on this topic under P112. Preserve historical verification. No confirmation means no quarantine. |
 
 For both effects, the maximum verified P112 withdrawal delay must fit
 strictly inside the effect lifetime, including propagation and clock
@@ -324,6 +329,14 @@ withdrawal path.
 
 #### Serious act and confirmation clocks {#confirmation-clock}
 
+At finding commit T choose [one route](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting)
+in the private projection. I3 requires a serious act, a qualifying
+prior restriction and two critical tracks under [J's schedule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#schedule).
+With both assessments verified, an ordinary result on either sends
+the finding through normal I2 evaluation. Preserve ADP §4 signatures
+on both routes. A failed I3 referral cannot later trigger I2.
+Keep the merits outcome and notice independent of the private route.
+
 Record the prerequisite restriction decision time `R` at commit.
 Pin the 30-day act window and maximum confirmation time `C` in the
 profile. Use **7 days** for C in the Alpha fixture. The upper bounds
@@ -331,7 +344,7 @@ below are exclusive.
 
 | Event | Rule |
 | --- | --- |
-| New serious act at A | Require `R + 24 hours ≤ A < R + 30 days` using independently verified act time. A later report or finding cannot move A. |
+| New serious act at A | Require `R + 24 hours ≤ A < R + 30 days` using [verified publication time](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#evidence). A later report or finding cannot move A. |
 | Confirmation at K | Require a substantiated act and a committed independent confirmation with `A ≤ K < A + C`. The original decision must still be substantiated at K. Never restart C on intake, panel replacement, retry or restart. |
 | Prerequisite exclusions | Keep the [P112 union](112-nymosium.md#exclusions) until `R + 30 days + C` at the latest, subject to earlier invalidation. This outer retention limit cannot extend the deadline for a particular act. |
 | Quarantine | Recheck authority, proof and exclusions at K. Only then can the 48-hour effect start. A late or incomplete decision withholds quarantine. Preserve review, appeal and correction. |
@@ -339,7 +352,8 @@ below are exclusive.
 Reject a profile whose union cutoff falls before `R + 30 days + C`.
 The initial restriction still expires at `R + 24 hours`. A qualifying
 act near day 30 gets the full C. Do not shorten review to fit a limit.
-Use a real confirming panel and a separate appeal panel. Each case
+Use the [two proceedings](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#schedule).
+The merits, confirmation and appeal panels are independent. Each case
 owner retains only its ordinary local record of who judged that act.
 Keep the roster revision, proof of screening, tally and time in the
 separate confirmation record. Never send exclusions back to case
@@ -350,15 +364,17 @@ cross-nym consequence. If the basis is missing, keep protection local.
 Neither the number of reports nor a dispute over truth can substitute
 for it. A complaint by the person discussed alone cannot open a link.
 
-Count original acts once under a verified private subject within the
-authorized context. At finding commit T count eligible finding times
-in (T − 30 days, T]. Resolve ties by the owner's committed order.
-Require the transition from below three to at least three, with a
-previously delivered notice for this series. If delivery is unproven,
-withhold the automatic effect and require review. Duplicate reports,
-redelivery, recomputation, another nym and another participant key
-never restart a clock. Rearm only after leaving the triggering range
-and a new qualifying finding.
+Count original acts once per verified private subject and authorized
+topic under the [crossing rule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting).
+Combine qualifying findings across contexts of that topic only.
+At finding commit T count eligible finding times in (T − 30 days, T].
+Resolve ties by the projection owner's committed order.
+For I2 require a crossing from two to three, with a
+confirmed prior notice for a still-counted finding in this series.
+If delivery is unproven, withhold the automatic effect and require
+review. Duplicate reports, redelivery, recomputation, another nym
+and another participant key never restart a clock. Rearm only after
+leaving the triggering range and a new qualifying finding.
 Use half-open effect intervals from authorized decision time. A late
 application receives only the remaining term.
 
@@ -368,10 +384,11 @@ Bind the result to the rule and cutoff at T. Send the automatic
 instruction privately for execution. Never disclose a threshold hit
 or miss to the merits panel. Reject comparison queries, including
 changes to filters, windows and comparison acts. Ordinary aging changes
-future eligibility. On correction, recompute the decision at its
-original cutoff and every dependent escalation. A filing alone leaves
-these bounded effects on their original clocks wherever
-that treatment is authorized. Honor any required stay. An independent
+future eligibility. On correction, recheck the original basis of
+each decision and every dependent escalation at its own cutoff.
+Use the [private correction proof](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#correction)
+after projection erasure. Apply the [stay and transfer rules](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#redress)
+on appeal or blockage. A stay cannot extend expiry. An independent
 panel must hear the appeal even after expiry. Provide actual notice,
 at least 14 days to file after confirmed notice and any longer applicable
 window. Preserve compensation and correction for past effects.
@@ -424,7 +441,10 @@ Default an appeal to one finding. Permit a separate proportionality
 challenge using the measure, rule and verified predicate alone.
 Require a fresh, independent panel and allow a private challenge to
 the calculation even when the appellant withholds the series. Only
-the appellant can choose to share specific additional findings.
+the appellant can select additional findings. In J disclose only
+the [standardized recheck grounds](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#redress)
+derived from that selection. Never send a recognizable act, nym or
+context to proportionality review, even with consent.
 Preview the exact fields, recipients, linkability and retention
 before filing. Require a separate affirmative choice bound to that
 selection and audience. Reconfirm after changes. Redact third-party
@@ -440,17 +460,21 @@ The policy names the federation, Genesis ceremony, mandate ID and
 revision, stream and policy revision. The mandate pins the initial
 payload digest, and the pack pins the mandate digest. The initial policy
 cannot depend on either enclosing digest. Bind all three digests in
-the later case record. A procedure authorizing policy issuance binds
-the proposed payload before signatures are assembled.
+the later case record. The adoption procedure approves the proposed body
+before the adoption proof is attached. Sign the body and proof
+together. Exclude detached signatures from the pinned payload.
+Use the [AP01 chain](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline).
 
 A proposal for data ownership, with fields abbreviated for readability:
 
 ```text
 mandate     federation, genesis, id, revision, scope, authority, anchor,
             powers, parameter-bounds, protected-actions, review, ratchet
-policy      federation, genesis, mandate/id, mandate/revision, stream,
-            revision, previous-digest?, issued-at, effective-at, expires-at,
-            profile, rules[], adoption-proof, signatures[]
+body        federation, genesis, jurisdiction, mandate/id, mandate/revision,
+            stream, revision, previous-digest?, issued-at, effective-at,
+            expires-at, profile, rules[]
+policy      body, adoption-proof
+envelope    policy, signatures[]
 rule        id, domain, event-type, eligible-sources, window, comparison,
             threshold, stage, operation, scope, duration, procedure-ref
 merits      case/ref, act/ref, grounds, finding, revision, signature
@@ -528,6 +552,11 @@ also prevent a legitimate repair. Make its consequences visible before
 accession. Preserve private review even if public accountability would
 make diagnosis easier.
 
+J [chooses the route once](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting).
+A veto or replacement can exhaust C even when the serious act
+also crossed the I2 threshold. J accepts the loss of escalation
+in that case. The merits remedy and right to challenge remain.
+
 ## Failure Modes and Mitigations
 
 | Failure | Required behavior |
@@ -537,18 +566,41 @@ make diagnosis easier.
 | A restriction is applied but its receipt is lost | Read back the source and revision before retry. Never create a second effect or restart its lifetime. |
 | A mandate expires during correction | Preserve an already accepted exact withdrawal. Require a current mandate for new decisions. Never clear another case. |
 | A node lacks the current policy | Defer new authority-dependent effects. Preserve valid existing limits to their independent deadlines and enforce P112 freshness on protected publication. |
+| The lawful review outlasts C | Withhold quarantine and complete review and repair. Never compress a veto window or renew a hold. |
+| A prior finding expires in the projection | Require scoped proof for recheck. End unsupported effects without restoring the erased series. |
+| The appellant volunteers a recognizable act in proportionality review | Refuse that field. Offer separate single-finding review without losing the filing. |
 
 ## Open Questions
 
-1. Which community instrument grants the first real jurisdiction, and
-   who can hear appeals if the local pool is insufficient? Pin an explicit
-   test jurisdiction and fallback before Alpha.
+1. Which community instrument and external fallback can support a
+   live jurisdiction? The [test mandate](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#authority)
+   covers synthetic cases only.
 2. Which delegated comparison language admits a useful, decidable test
    of combined policy changes? Keep unproven variants disabled.
 3. Which measurements and independent review justify operational scoring
    beyond the case-based Alpha rule? Keep score experiments in shadow.
 
 ## Implementation Recommendations {#reuse}
+
+Treat the [Alpha baseline](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md)
+as shared test data. P051 owns the evidence, review procedure and
+appeal clock. Use its existing hearing and transfer states. Evaluate
+the crossing and single-use prerequisite on a private committed
+snapshot. Pass only the resulting scoped command to P018. Test a
+correction racing confirmation, including after projection erasure.
+Keep short-lived threshold checks out of durable panel records.
+Record both urgency assessments on every serious finding. Verify
+the [party opportunity](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#veto)
+separately from X1 destination proof, votes and appeal receipts.
+Reuse P051 correction delivery and P112 independent key custody.
+Test the [witness design](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#correction)
+before committing to a representation. Reject a design that needs
+the threshold result at the case execution owner.
+
+Use one AP01–AP02 input set across P076-048, P105-019 and the
+Responsibility consumer. Change one authenticated input at a time
+and compare both the reason and the authority left after refusal.
+Keep signing, adoption and effect approval as distinct checks.
 
 | Reuse first | Minimum additional work |
 | --- | --- |
@@ -615,6 +667,32 @@ Pin a controlled clock, policy bytes, applicable procedure and distinct
 operators. Keep unrelated inputs valid for each refusal. Observe the
 effective permission at the final consumer as well as the case journal.
 
+### AP04 route selection at a new crossing {#route-vectors}
+
+Start each run with findings at days −29, −21 and 0, prior notice
+confirmed and a valid R on day 0. Add a finding on day 12 and confirm
+its notice by day 15. Use a new serious act at A on day 16. At T only
+days 0 and 12 remain in the prior count. Keep the merits ruling fixed.
+Vary the independently documented risk of irreversible harm from
+delay before selection and at T. Compare the origin's view with an
+otherwise identical run without a qualifying R. For that control
+assign day −21 privately to another subject. Day 0 then produces
+no R and the new crossing takes I2 even with two critical assessments.
+
+| Merits / assessment at T | T | Expected result |
+| --- | --- | --- |
+| Ordinary / ordinary | Day 22 | Apply one fresh 24-hour I2, just as for ordinary abuse. |
+| Ordinary / critical | Day 22 | Apply I2. No confirmation draw. |
+| Critical / ordinary | Day 18 | Apply I2 even if a fast mixed case could fit C. |
+| Critical / critical | Day 18 | Only I3 referral. Confirm on day 20. Repeat with failed confirmation and observe neither I3 nor fallback I2. |
+| Critical / missing | Day 18 | Withhold escalation and refer for review. No default route. |
+
+For S3+ repeat the ordinary case with one required execution
+co-signature missing. Withhold I2 without a callback or promotion
+to I3. On retry after the risk changes keep the route chosen at T.
+Require identical origin traffic for equal assessments regardless
+of the private route.
+
 ### AP06 comparisons before confirmation {#draw-views}
 
 **Originating owner.** Freeze all local case histories, the
@@ -645,6 +723,22 @@ reused across draws. Do not expose per-finding intersections.
 
 #### Late-act vectors for AP06 and P112 N13 {#late-act-vectors}
 
+Run the [96-hour trace](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#schedule)
+before the boundary cases. Show both panels completed independently
+and respected both parties' rights to object. Repeat with replacement
+and late intake. Test [ordinary and missing assessments](#route-vectors)
+separately. Never recategorize a case to meet C.
+
+Run the [veto clock](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#veto)
+with staggered dispatches. Honor a justified veto one tick before
+cutoff and require a fresh roster check after replacement. At cutoff
+record waiver on party silence only after verified dispatch. An X1
+proof alone, local enqueue, expired address, wrong roster or missing
+endpoint acceptance cannot start that window. Withhold approval on
+a silent panelist. No dispatch starts the appeal clock. Check
+[interim protection](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#interim)
+at hours 2 and 24, including refusal of unauthorized suspension.
+
 Use fresh runs with a controlled clock, positive tick `δ` and valid
 unrelated prerequisites. Times below are elapsed since R.
 
@@ -662,41 +756,48 @@ in a separate run and require immediate withdrawal of the union.
 
 ### Acceptance vectors
 
+For AP01 and AP02 use the [offline inputs](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline).
+For AP03–AP15 apply the same jurisdiction. Keep the P112 role and
+clock checks active throughout.
+
 | ID | Observable requirement |
 | --- | --- |
 | AP01 | Verify one signed policy offline from the root. Compare Genesis review, loader and consumer results. Refuse missing evidence, one signer out of three, wrong purpose, stale mandate, substituted bytes or a council relying solely on an endorsement. |
 | AP02 | Refuse an unknown operation, ambiguous overlap, weakened appeal, unauthorized effect, unreachable quorum or an unimplemented mode. A signed but unpinned replacement cannot activate. An authorized successor must preserve historical case bindings. |
-| AP03 | Compare two independent reports, three independent reports, a hundred coordinated reports, a duplicate, a negative rating and a low score. Only the qualifying report set opens this alarm. None produces guilt, identity opening or a final restriction. |
-| AP04 | Exercise the first finding, delivered notice and second finding. At the third commit, place the oldest finding just inside, exactly at and outside the 30-day cutoff. Only the first variant qualifies. Verify no double count across retries and no automatic escalation on unproven notice. |
-| AP05 | Observe one 24-hour restriction after the qualifying third finding. Try direct and delayed submissions, a fresh nym and a newly bound participant key. From the withdrawal deadline until expiry reject every new covered submission. Retain the weight of an otherwise valid earlier contribution. Another topic and protected operations work. |
-| AP06 | After the limit ends, seek quarantine for a new act. Check [current-act context and expiry](112-nymosium/alpha-baseline.md#revision-3) with N16. Run the [draw comparisons](#draw-views), public panel record test and [late-act vectors](#late-act-vectors) with N13. Exclude every contributing adjudicator after rotation, restart, expiry of the counting window and reserve substitution. Reject expired exclusion evidence. Try a single overlapping panel, a pool that reveals a contributing case, partial screening, a depleted appeal reserve, missing approval, target substitution, a reversed prerequisite and a missed deadline. Reject each without extension or revealing exclusions. Confirm independently and observe the 48-hour bar and withdrawal across two contexts of the same topic after certificate expiry but before epoch end. Preserve an unrelated topic, another author's influence and history. |
-| AP07 | Lose the device before first delivery under an active measure. Start N07 from the [private refusal](051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery) with no case reference. Verify fresh notice, receipt and independent appeal. Eligibility receives no case information. Reject an old proof or a grant from a superseded enrollment. Exercise protected rebind after seed loss. Default to one finding. Challenge proportionality without showing the series. Compare the preview with the received bytes for no selection and an expressly selected subset. Withhold an unapproved field and re-preview a changed audience. Verify actual review or bounded escalation even when the series is withheld. |
-| AP08 | Reverse one contributing finding. Observe receipts for correction of dependent effects across the confirmed keys. Preserve an unrelated restriction, deny stale reapplication and permit fresh eligibility where appropriate. |
+| AP03 | Compare two independent reports, three independent reports, a hundred coordinated reports, a duplicate, a negative rating and a low score. Only the qualifying report set opens this alarm. None produces guilt, identity opening or a final restriction. Compare W1 and W2 reports on different objects. Reject pooling them to reach the alarm. Exercise the separate bounded hold without a finding. |
+| AP04 | Exercise the first finding, delivered notice and second finding. At the third commit, place the oldest finding just inside, exactly at and outside the 30-day cutoff. Only the first variant qualifies. Verify no double count across retries and no automatic escalation on unproven notice. Use W1, W2, W1. Substitute Z for W2 and withhold I2. Exercise ties, an expired notice basis, late delivery and a fresh crossing after aging below three. No automatic effect on a fourth finding while still above threshold. Run the [serious crossing vectors](#route-vectors), including an ordinary serious act receiving I2. |
+| AP05 | Observe one 24-hour restriction after the qualifying third finding. Try direct and delayed submissions, a fresh nym and a newly bound participant key. From the withdrawal deadline until expiry reject every new covered submission. Retain the weight of an otherwise valid earlier contribution. Another topic and protected operations work. Check the [protected floor](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#redress) during both effects and after losing the device. |
+| AP06 | After the limit ends, seek quarantine for a new serious act. Check [current-act context and expiry](112-nymosium/alpha-baseline.md#revision-3) with N16. Run the [draw comparisons](#draw-views), public panel record test and [late-act vectors](#late-act-vectors) with N13. Exclude every contributing adjudicator after rotation, restart, expiry of the counting window and reserve substitution. Reject expired exclusion evidence. Try a single overlapping panel, a pool that reveals a contributing case, partial screening, a depleted appeal reserve, missing approval, target substitution, a reversed prerequisite and a missed deadline. Reject each without extension or revealing exclusions. Confirm independently and observe the 48-hour bar and withdrawal across W1 and W2 after certificate expiry but before epoch end. Preserve Z, another author's influence and history. Race two serious acts against one R. Failure before K leaves R available for a distinct qualifying act. After K commits, exact retry returns that decision and no later act can reuse R. |
+| AP07 | Lose the device before first delivery under an active measure. Start N07 from the [private refusal](051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery) with no case reference. Verify fresh notice, receipt and independent appeal. Eligibility receives no case information. Reject an old proof or a grant from a superseded enrollment. Exercise protected rebind after seed loss. Default to one finding. Challenge proportionality without showing the series. Compare the preview with the received bytes for no selection and an expressly selected subset. Withhold an unapproved field and re-preview a changed audience. Verify actual review or bounded escalation even when the series is withheld. Reject even consented recognizable material in proportionality review. Test stays, blocked transfer, expired recovery reference and independent filing without it. |
+| AP08 | Reverse one contributing finding. Observe receipts for correction of dependent effects across the confirmed keys. Preserve an unrelated restriction, deny stale reapplication and permit fresh eligibility where appropriate. Run the [post-erasure cases](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#correction), including reversal before K, on day 34 and a filing after D. Reject swapped witnesses and stale revisions. Check the owner view and key erasure after restore. |
 | AP09 | Interrupt each owner handoff and lose an application receipt. Resume after restart, replay identical and conflicting commands and compare source revisions, deadlines and observable effects. No duplicate or renewed term. |
 | AP10 | Disable scheduled cleanup. Check immediately before, at and after expiry. Revoke a mandate between decision and application. Refuse a new effect but complete an already admitted exact withdrawal. |
 | AP11 | Inspect public policy delivery, diagnostics, votes and cross-federation reads. No private case, identifying link or personal status grouping leaks. Reuse one public policy on two nodes without sharing the case database. |
 | AP12 | Reproduce the allowed path and refusals on pinned clean candidates. Compare Lean and Rust traces and independently verify the redacted report. Check release assessment separately with the P113 result withheld and with a disabled profile. A P112 verdict cannot satisfy either. |
 | AP13 | Repeat N08 with the same current act and local remedy after zero, one and two earlier findings under different nyms. Reuse the same merits panel and reporter. In a second set of runs, let this panel judge the same two earlier acts in every run. Vary only which findings privately relate to the current subject. Within each set compare their views of the current case, receipt availability, timing class, notifications, errors and retries after restart. With unrelated randomness fixed the views must match. Only the third run of each set triggers the restriction after delivered notice. Check the execution owner and oversight receipts separately. Reverse one prior finding under AP08. The reporter for the unchanged act sees no change. |
-| AP14 | Report an implicated issuer independently. Refuse identification on a truth dispute, downvotes or a complaint alone. Distinguish retaliation from an unsuccessful good-faith report. Exercise sanction and repair. With synthetic demands verify received, challenged and fulfilled counts, a separate compelled-release incident, a notice bar, recheck and safe delivery after lifting. Suppress sparse counts, revealing totals and differences across periods. No live release. |
+| AP14 | Report an implicated issuer independently. Refuse identification on a truth dispute, downvotes or a complaint alone. Distinguish retaliation from an unsuccessful good-faith report. Exercise sanction and repair. With synthetic demands verify received, challenged and fulfilled counts, a separate compelled-release incident, a notice bar, recheck and safe delivery after lifting. Suppress sparse counts, revealing totals and differences across periods. No live release. Use the [fixed release tests](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#oversight) and require independent approval before release. |
 | AP15 | With a controlled clock prove notice, a protected objection and an independent hearing after key loss. Withhold delivery, exclude the last independent reviewer, let authority expire and present a hold as authorization. Each blocks disclosure. Check emergency deadlines and late notice in decision vectors only. No identifying data is released in Alpha. |
 
 ## Next Actions
 
 ### Implementation Tracker {#tracker}
 
-Only the Alpha rows gate release. P113-001 supplies requirements for
-P076-048 before P105-005 freezes the shared representation. No runtime
-or qualification result is a prerequisite for that design step.
+Only the Alpha rows gate release. The P113-001 result covers design
+only. [P051-022](051-swarm-membership-and-reputation-bootstrap.md#alpha-private-execution-tracker)
+reviews the draft procedures before Lean and Schema Gate. P113-001
+supplies inputs for P076-048 before P105-005 freezes the shared
+representation. No runtime or qualification result is a prerequisite
+for that design step.
 
 | ID | Scope | Status | Depends on | Owner and completion gate |
 | --- | --- | --- | --- | --- |
-| P113-001 | Alpha | todo | P112-001, P051 policy owners | Check [P112-001 revision 3](112-nymosium/alpha-baseline.md#revision-3) against the draft implementing rules before Lean and Schema Gate. Freeze the test jurisdiction, stages, evidence, act time, confirmation budget C, union expiry, finding-time exclusion sets, selector independence and mask binding, sealed notice, standing after key loss, appeal preview, protected floor, reserves, external-demand counts and suppression policy before modeling. Give P076-048 the mandate shape, signature boundaries and AP01–AP02 vectors. |
-| P113-002 | Alpha | todo | P113-001, P112-002 | Model the order-sensitive transitions. Assign Rust owners and freeze replayable success and refusal traces for AP06, AP08 and AP09. |
-| P113-003 | Alpha | todo | P113-002, P076-048, P105-019 | Pass Schema Gate for the fixed mandate and signed policy, policy signer consent, versioned case/effect contracts, Node mirrors and mixed-version refusals. Verify offline fixtures for AP01–AP02. |
+| P113-001 | Alpha | done | P112-001, P051-002 | [Design revision 1, 2026-12-16](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-1) fixes J, evidence, act time, panel procedure, reserves, C and exclusions, decision scope, notice, appeals, protected actions, correction after erasure and oversight under [P112-001 revision 3](112-nymosium/alpha-baseline.md#revision-3). Supplies [logical AP01–AP02 inputs](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) to P076-048. Joint review, signed bytes and qualification remain open. |
+| P113-002 | Alpha | todo | P113-001, P112-002, P051-022 | Model routing at T, verified dispatch, waiver, reaching K with two full draws, single consumption of R, loss of a prerequisite after erasure and a correction racing approval. Assign Rust owners and freeze replayable success and refusal traces for AP04, AP06, AP08 and AP09. |
+| P113-003 | Alpha | todo | P113-002, P076-048, P105-019 | Pass Schema Gate for the fixed mandate and signed policy, policy signer consent, versioned case/effect contracts, Node mirrors and mixed-version refusals. Materialize the AP01–AP02 vectors offline. Verify body approval, signed payload, digest chain and bounded correction proof independently. Check witness separation, correction completeness and key erasure under revision 3. |
 | P113-004 | Alpha | todo | P113-003 | Responsibility and the root loader enforce the same policy bounds. Implement report filters, findings, deduplication and deterministic threshold decisions. Demonstrate AP01–AP04. |
-| P113-005 | Alpha | todo | P113-004, P112-006, P112-007 | P051 and P018/S040 execute scoped effects with real confirmation and current status. Demonstrate AP05–AP06, AP10 and AP13 through application with N08 and the AP06 owner, projection and selector comparisons, including the single-service case and N13 cutoff checks. |
-| P113-006 | Alpha | todo | P113-005, P112-008 | Participant and case owners exercise AP07–AP08 with P051-006/007 and P051-019/020, including N02/N07 protected routing, standing, preview, optional selection, independent review and observed correction. Complete AP13 on appeal and pass AP15. |
-| P113-007 | Alpha | todo | P113-006 | Complete AP09, AP11 and AP14 with independent oversight, including a simulated compelled release, notice and suppression. Exercise the full functional path with minimal diagnostics before a fresh formal run. |
+| P113-005 | Alpha | todo | P113-004, P112-006, P112-007 | P051 and P018/S040 execute scoped effects with real confirmation and current status. Demonstrate AP05–AP06, AP10 and AP13 through application with N08 and the AP06 owner, projection and selector comparisons, including the single-service case and N13 cutoff checks. Verify both challenge windows, intervening protection and single use of R after K. |
+| P113-006 | Alpha | todo | P113-005, P112-008 | Participant and case owners exercise AP07–AP08 with P051-006/007 and P051-019/020, including N02/N07 protected routing, standing, preview, bounded optional selection, blocked transfer, late filing and observed correction after erasure. Complete AP13 on appeal and pass AP15. |
+| P113-007 | Alpha | todo | P113-006 | Complete AP09, AP11 and AP14 with independent oversight, including a simulated compelled release, notice and the monthly suppression tests. Exercise the full functional path with minimal diagnostics before a fresh formal run. |
 | P113-008 | Alpha | todo | P113-007 | Release owner independently qualifies AP01–AP15 and records the `federation-accountability-policy` check for `alpha-node`. |
 | P113-009 | Later | deferred | P113-003 | Authorize delegated policy revisions. Accept a bounded council update without a new pack. Refuse self-expansion, stale or revoked authority, early activation, history gaps, rollback and forks across restart. |
 | P113-010 | Later | deferred | P113-003, P103 decision profiles | Verify private council majority, unanimity and Guardian ratification with independent mandates. Test absent members, recusal, quorum failure, silence, substituted target and forbidden disclosure. |
