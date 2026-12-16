@@ -40,6 +40,9 @@ also exercises a public comment and a textless opinion under the same
 admission rule, independent receiving nodes, re-enrollment, a late case,
 an appeal and recovery after restart.
 
+[Batch certification and background refill](#nym-pool) are optional.
+The Alpha gate must pass with on-demand issuance alone.
+
 Run this path with the [P113 fixed policy](113-federation-accountability-policies-and-delegated-sanction-authority.md#profile).
 P112 verifies identity continuity and current authority. P113 verifies
 the grounds and procedure for the resulting effects. Both gates must
@@ -215,7 +218,7 @@ candidates for the common format freeze.
 | Proposed reference | Resolves to |
 | --- | --- |
 | `identity/continuity-policy-ref` | Admitted providers, assurance ceilings, uniqueness scope, re-binding, disputes and key rotation. |
-| `nym/issuance-policy-ref` | Eligibility and issuer keys, status signers, exact surfaces, quotas, epoch, lifetimes and offline freshness bounds. |
+| `nym/issuance-policy-ref` | Eligibility and issuer keys, status signers, exact surfaces, quotas, epoch, lifetimes and offline freshness bounds. For [batch issuance](#nym-pool), include permitted scopes and ceilings on items, bytes, outstanding reservations and issuance per window. |
 | `nym/accountability-policy-ref` | Eligible cases, evidence floor, independent custodians, opening threshold, recipients, authorized X1 destination-proof keys, erasure and hold limits. |
 | `sanction/review-policy-ref` | [P113 mandate](113-federation-accountability-policies-and-delegated-sanction-authority.md#mandate) pinning the initial signed policy, limits of delegation, competent panels, independence, confirmation, appeal, stay, expiry and protected operations. |
 
@@ -385,9 +388,9 @@ available records. Never promise anonymity from an empty cell.
 
 The following is a candidate exchange for independent review. Enforce
 the [control boundaries](#independence) with purpose-specific keys.
-Prepare a bounded batch locally. Each item has a separate
-commitment, ticket, opening, reply key and status slot. Apply quotas to
-the whole subject before making reservations.
+Prepare one item or a [bounded batch](#nym-pool) locally.
+Each item has a separate commitment, ticket, opening, reply key and
+status slot. Apply quotas to the whole subject before making reservations.
 
 1. **Prepare.** Generate a random nym in [S026](../60-solutions/026-pseudonym-vault-and-key-roles/026-pseudonym-vault-and-key-roles.md).
    Review disclosure, opening conditions and deadlines. Commit to the
@@ -476,6 +479,98 @@ office receives the complete binding. Test [indirect inference](#view-exceptions
 separately. P112-003 must verify isolation after live erasure and
 refuse a substituted binding or target. Stop before Schema Gate if
 that proof is missing.
+
+#### Batch certification and the local nym pool {#nym-pool}
+
+One local request can prepare several certified nyms ahead of publication.
+The participant chooses the contexts and quantities. The node generates
+independent keys in S026. Nymosium certifies the public descriptors.
+This inventory belongs to the applicant and stays separate from the
+[return addresses for case notices](#return-pool).
+
+**Choose exact uses first.** A refill plan covers one local participant,
+federation, logical issuer, profile, epoch and policy revision. It lists
+a finite set of approved [use tuples](#surfaces) with individual limits.
+The target applies across that set. An entry matches only its own tuple.
+Keys can be generated before a context is known. Certification must
+wait for the context and the participant's authorization.
+
+For Whisper, the [context includes the similarity key](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#source-profile-and-ordering).
+Three ready entries can cover three known contexts. Preserve
+[one initial issue per binding](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#scope-opening-across-renewal-reset-and-recovery)
+across devices and counters. Enforce this privately using the P112
+entitlement. Never send a participant ID to the issuer. Assignment,
+expiry and local deletion do not reopen that slot. Use the existing
+authoring binding for later publications. Renewal needs its predecessor
+and separate authority. Refill must never trigger a private reset.
+
+**Issue a batch.** Freeze a bounded plan before sending anything. Keep
+the plan ID and item-to-nym map on the node. Apply the stricter
+of the signed [issuance limits](#mandates), P015 limits and local budgets.
+Reject excess work before allocating keys or reserving quota. Apply
+these bounds even when the carrier sends one item at a time.
+
+| Boundary | Batch semantics |
+| --- | --- |
+| Eligibility | For one participant accept a bounded set of independently signed commitments. Validate each exact use and reserve capacity against the same subject across devices and counters. Return a separate ticket or refusal per item. No public nym enters this step. |
+| Nymosium | Redeem tickets separately using the private exchange above. The issuer may process a bounded work queue across applicants in one round. Keep redemption order independent of eligibility order. Never submit a participant's list of nyms, forward an applicant batch label or share a reply key. |
+| Completion | Match each signed decision to the exact request digest, key and use, regardless of arrival order. Delivery alone establishes no issue. Each release needs its own custody receipts and final ticket commit. Keep valid successes on partial failure. Reconcile unknown outcomes under the original operation and reservation. |
+
+**Keep a reserve.** Allow one active local refill plan per tuple.
+Count each item once across manual and scheduled work. Read the clock,
+policy revision and applicable status revisions consistently. The node
+can estimate available capacity locally. Only eligibility can reserve
+the remaining shared allowance across devices.
+
+| Class | Contribution to the plan |
+| --- | --- |
+| `ready` | Unassigned, active certificates with usable keys and verified current coverage. The time until the earliest applicable cutoff must exceed the safety margin after clock uncertainty. |
+| `pending` | Planned items, unresolved reservations and committed items awaiting activation or status. A ticket alone never counts as ready. Reconcile before replacing uncertain work. |
+| `available` | Remaining permitted first issues for approved tuples, excluding occupied and pending slots. Apply shared quotas and storage limits across all plans. An unattainable target can remain underfilled. |
+
+If status alone is missing or nearing expiry, refresh the shared snapshot
+before inferring a shortage. Pause affected work while status is unknown.
+Skip issuance when the epoch or another hard cutoff leaves too little
+time for a usable certificate.
+
+| Local setting | Rule |
+| --- | --- |
+| `pool/target`, `pool/low-water` | Zero target disables stocking. Otherwise require integer counts with `0 <= low-water < target`. The target caps each refill decision. Re-evaluate the threshold next window even after a partial fill. |
+| `pool/min-remaining` | Reserve time for signing and admission. Reject a negative margin or one that no permitted lease can satisfy. Recheck at use. |
+| `pool/refill-interval`, `pool/batch-limit` | Require a positive interval and a positive integer item limit for background work. Cap total key storage, pending work and requests per window across plans. |
+
+Default to on-demand issuance. A manual batch grants no ongoing consent.
+Background refill requires revocable approval for the scope, budget and
+term, ending no later than epoch end. When `ready <= low-water` at a
+scheduled check, reserve at most this many items within the byte budget.
+
+```text
+min(available, batch-limit, max(0, target - ready - pending))
+```
+
+Commit at most one refill per plan and due window with its reservations
+and next check. Skip empty requests.
+Coalesce concurrent or missed runs. Use bounded jitter and backoff.
+Publication never schedules an immediate refill. Recheck consent,
+unlock and authority before each new signature or send. Fence cancelled
+work by revision, including queued retries. Reconcile effects already
+in flight without rearming consent or admitting a late result to stock.
+
+**Use a nym.** Atomically bind one matching entry to one local authoring
+intent before signing. Recheck status, authority and the margin at
+handoff. An exact retry resumes that assignment under current checks.
+Reject reuse of an intent ID for different input. Never
+return an exposed or uncertain assignment to free stock. Preserve
+[one Whisper source](#admission) per context and epoch and any stricter
+activation limit. Never replace a required participant author with a
+pooled nym.
+
+With current local evidence, sign a fresh presentation for the actual
+publication without contacting either office. Require the ordinary
+[admission checks](#admission) at every boundary. Pool consent cannot
+authorize publication. On a miss check for a pending operation or an
+existing binding before offering on-demand issuance. Keep the draft
+pending when current admission cannot be established.
 
 ### 5. Check every new effect {#admission}
 
@@ -766,6 +861,7 @@ A recoverable case link blocks qualification.
 | Clock | What survives and why |
 | --- | --- |
 | Operational lifetime | Erase spent requests and return keys at the published bound. Keep live handle joins only through outstanding use and withdrawal. Bound replay tombstones and source slots separately. |
+| Local nym pool | Remove expired, revoked or superseded entries from selection immediately. Close the local plan at its pinned cutoff. Preserve required predecessor, authorship, correction and custody material under its own deadlines. Erase other unused keys through S026. Keep restored stock unavailable unless independent evidence covers assignments since the backup as well as current authority and status. |
 | Notice and standing | Expire the [sealed return pool](#return-pool) and its locator at the operational cutoff. Limit each sealed grant to the earliest of its own deadline, notice, mandate and original evidence expiry. Bound pending dispatch, acknowledgment and replay records independently. Never reuse consumed or invalidated destinations after restore. Preserve filing when delivery fails. |
 | X1 rebind | Open only the original reference component for an independently authorized comparison within the original opening window. Never copy it to a grant or replay record. Clear both references at T. Missing, expired or disputed evidence requires independent review. |
 | X1 replay | Bind a keyed digest of the one-use address and keys to the audience and dispatch nonce. Seal the proof for exact retries. Exclude batch metadata from the digest. End retries and erase the proof on invalidation or expiry of the dispatch or destination, whichever comes first. Retain only the spent marker until the later of the original dispatch and destination expiry times. No retry extends either cutoff. |
@@ -803,11 +899,18 @@ redeemed reservations, incident suspension and independent review.
 Refuse attribution on a missing chain. This design makes no
 zero-knowledge, traffic anonymity or global erasure claim.
 
+Pre-issuance can separate publication time from certification time.
+Unused credentials still consume quota and custody capacity. Batch size,
+rare scopes, reply timing and adjacent status slots may link nyms. Keep
+these observations in the [combined review](#view-exceptions). Require
+a successor baseline before widening any frozen view.
+
 ## Failure Modes and Mitigations
 
 | Failure | Required outcome |
 | --- | --- |
 | Two counters race or a crash loses the acknowledgment | Recover one frozen decision or block pending reconciliation. Keep a quota reservation while an effect remains possible. |
+| A refill stalls or a batch outlives its authority | Reconcile individual outcomes within the pinned budget. At cutoff stop retries and quarantine unresolved slots for the rest of their scope. No automatic refund, replacement or extension of private retention. |
 | A participant changes keys during a case | Resolve the private entitlement at issuance, apply present restrictions to all confirmed bindings and preserve access to appeal. |
 | An issuer loses its status history or a reader restores an old backup | Require a trusted current checkpoint before protected use. Never reconstruct eligibility from a certificate alone. |
 | An opening is contested, incomplete or expired | Block new execution on an unresolved binding. For a live measure apply the adopted stay rule and end any effect that loses required support. An objection to disclosure stays that release separately. |
@@ -827,7 +930,7 @@ zero-knowledge, traffic anonymity or global erasure claim.
    and supply independent appeals in each adopting jurisdiction?
    Apply the [domain distinction](../../normative/50-constitutional-ops/en/PROCEDURAL-REPUTATION-SPEC.en.md)
    in both languages. Absence of the required mandate blocks the operation.
-3. How short should a pool epoch be? Shorter epochs reduce linkage by
+3. How short should a return pool epoch be? Shorter epochs reduce linkage by
    storage. A copied seed spans the revision. Refresh cadence sets the
    traffic cost separately. At one hour per epoch and five minutes per
    round, each connected participant sends 12 envelopes per hour.
@@ -866,6 +969,34 @@ revocation and recovery, and a separate assessment of metadata leakage.
 If the public proof changes, version it explicitly. No research result
 substitutes for the Alpha trust disclosure.
 
+### Reuse for batch certification {#nym-pool-reuse}
+
+Start with a bounded local operation over the [single-item exchange](#issuance).
+Use the same path for a batch of one. Group eligibility work only
+within an admitted request format. Otherwise send independently sealed
+items under their own grants. A shared wire envelope would need separate
+P076 admission, size limits and review before Schema Gate.
+
+| Existing owner | Adaptation |
+| --- | --- |
+| S026 `node:pseudonym-vault` and `node:daemon/src/nym_applicant_host` | Keep key references in the applicant's protected state. Reuse prepared operations, intent digests and the checkpoint transaction in `store.rs`. Derive counts from item facts. Avoid a second key store or a shared database with either office. |
+| P015 and `node:daemon/src/identity_host/nym_renewal.rs` | Reuse the [stay-ready planning rules](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#renewal-preview-and-first-emission) for consent, frozen times, budgets and revision checks. Require separate authority to issue fresh nyms. Existing renewal approval cannot authorize it. |
+| [S020 Replay Scheduler](../60-solutions/020-scheduler/020-scheduler.md) | Register a bounded applicant job. Reuse due windows, jitter, cancellation and concurrency limits. Keep keys, consent checks and plan revisions with the applicant. The existing time-only authoring sweep cannot issue credentials. No auto-unlock, recovery export or private timer. |
+| P015 issuer, S023 and `node:daemon/src/nym_status_host` | Reuse per-item durable replies, exact retries and scoped status watches. Deliver independently and verify before selection. Keep raw batches, topics, key references and per-item timing out of scheduler history and diagnostics. |
+
+Use one owner transaction to compare revisions and reserve a plan
+or assign a nym. Keep vault and network calls outside the transaction.
+Journal each handoff for recovery. Recheck consent on completion.
+Test against P015's binding rule in `node:nym-issuer-service/src/issuance.rs`.
+Preserve its refusal of a second initial issue without copying the
+legacy participant index. A backup may predate a
+local assignment even if the issuer still confirms the certificate.
+Test a rollback of both the inventory and the authoring journal.
+
+Measure usable hits, wasted expiries, custody bytes, outstanding work
+and issuer calls per publication with synthetic load before choosing
+defaults. Keep measurements aggregate and separate from user activity.
+
 ### Candidate data boundaries
 
 Use the [matrix](#knowledge-matrix) to derive field-level fixtures for
@@ -873,6 +1004,11 @@ these logical records. Field names are illustrative. No generic
 extension bag or shared database is required.
 
 ```text
+refill plan (local)    plan/ref, approved/uses[], policy/revision,
+                       consent/revision, due/window, next/check,
+                       operation/refs, budget, expires/at
+nym inventory (local)  operation/ref, vault/key-ref, certificate/ref,
+                       scope/ref, phase, assigned/intent, expires/at
 enrollment (private)   federation, purpose, subject/ref, participant/id,
                        binding/revision, proof/ref, validity, dispute/state
 ticket (private)       handle, commitment, issuer, use, reply/key,
@@ -1007,6 +1143,22 @@ Under N07 verify that eligibility sees the participant and the active
 operation, scope and term as allowed by the matrix. Repeat N17 with
 that same office's private data and the public reader's observations.
 
+### Optional batch and refill acceptance {#nym-pool-acceptance}
+
+Use the [Alpha clocks](112-nymosium/alpha-baseline.md#clocks) and two
+issuer counters. Enable only explicitly admitted uses. The numbers below
+are synthetic test inputs. Run N01–N18 independently of pool availability.
+
+| ID | Observable requirement |
+| --- | --- |
+| NB01 | Request three distinct approved contexts. Reorder replies, admit one, refuse one and lose the third reply after commit. Restart and retry through the other counter. Recover exactly two valid certificates with separate tickets, keys, status slots and custody receipts. Reject a substituted reply and a delivery receipt alone. No duplicate charge, replacement or refund. Repeat with one item and check the item and byte ceilings before key allocation. |
+| NB02 | Pre-certify two known Whisper contexts. With fresh evidence disconnect both offices and publish in each through Agora to a second node. Observe fresh proofs and zero calls to either office on the publication path. Publish again in the first context using its assigned binding. An unplanned similarity key misses the pool. Reject a swapped context. At the freshness cutoff defer the next effect. |
+| NB03 | Set target 3, low-water 1 and batch limit 2 with ample quota and three approved contexts. Two ready entries trigger no refill. One ready plus one pending permits one new reservation across two workers. With neither, reserve two in the same window even across restart. With one available slot reserve only one. At the safety margin exclude the entry. Refresh stale status without issuing another certificate. Reject invalid settings. |
+| NB04 | Race two intents for the same free entry. Only one acquires it. After a crash resume the exact assignment. Reject changed input under the same ID. Revoke the slot before handoff and require refusal. Separately roll back both local stores to before assignment of a still-valid certificate. Fresh issuer status alone cannot restore it to the free pool. With a clean empty pool and issuer outage preserve a draft in a new context. Reconnect and verify on-demand issuance. |
+| NB05 | A manual batch, renewal consent alone or a locked vault cannot start background issuance. Cancel between planning and sending, then separately after sending. No queued send under withdrawn consent. Reconcile a late reply without adding stock. Miss several windows and exhaust quota. Verify bounded catch-up, no automatic unlock, no publication and no replacement of unresolved items at cutoff. |
+| NB06 | Race two devices at different counters for the same initial Whisper binding. Allow one issue. Assignment, local deletion and certificate expiry permit no second initial issue or automatic reset. Test a valid renewal with its predecessor. Repeat N06, N09 and N11 across stocked contexts. Enforce one source, shared limits and the original withdrawal bound. Refuse superseded, revoked and expired entries. |
+| NB07 | Compare N02 and N17 views for on-demand use, unused batches and bursts of publications. Inspect requests, public artifacts, replies, status, scheduler history and restored stores. No participant batch identifier crosses offices or reaches readers. No per-post refill signal. Report residual timing and grouping risks. Verify unused key erasure and continued correction for assigned nyms. |
+
 ## Next Actions
 
 ### Implementation Tracker {#tracker}
@@ -1033,6 +1185,9 @@ independent. Each row needs its own evidence before closure.
 | P112-008 | Alpha | todo | P112-006, P112-007, P051-019/020, P013-REPORT-001, S010-002-REPORT | P051 intake, steward and UI owners prove protected reporting, notice, appeal, cross-key enforcement, fresh issuance and private readback across restart. Exercise the required P098 accountability views. Complete the N02 and N07 channel checks. Pass N09, N12 and N14–N17 end to end, including disclosure previews and external help without automatic contact. |
 | P112-009 | Alpha | todo | P112-008, P015-013 cutover qualification | Release owner compares model and runtime traces and qualifies N01–N18 on pinned clean candidates. Record scope, refusals, evidence, residual risk and the separate release result. |
 | P112-010 | Later | deferred | P112-009 | Evaluate P104-compatible anonymous credentials under issuer collusion, private group exclusion and optional first-contact or marketplace profiles. Require separate consent, continuity, partition and disclosure evidence per profile. |
+| P112-011 | Optional | todo | P112-003, P112-005 | Applicant, eligibility and P015 owners implement [bounded batch certification](#nym-pool) over the reviewed exchange. Freeze limits, independent outcomes and exact retries. Pass NB01 and the batch isolation checks in NB07. |
+| P112-012 | Optional | todo | P112-011, P112-006 | S026, applicant and publishing owners implement protected inventory, atomic assignment and current admission without an issuer round trip on a hit. Pass NB02, NB04 and the binding race in NB06, including restart and restore. |
+| P112-013 | Optional | todo | P112-012, P112-008 withdrawal and status checks | Applicant and S020 owners implement [consented background refill](#nym-pool-reuse), scheduled budgets, cancellation, reconciliation and erasure. Pass [NB01–NB07](#nym-pool-acceptance) together, including N09 and N17, before enabling the option. |
 
 First complete the entire functional path with minimal diagnostics.
 After all cases pass, repeat on fresh candidates for formal qualification.
