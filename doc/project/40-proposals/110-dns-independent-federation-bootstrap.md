@@ -24,6 +24,8 @@ This experiment is outside P104-011, hard MVP and alpha release gates.
 It changes no runtime or schema. Grouping directory URLs in revised v1
 [P076-046](076-federation-identity-and-network-selector.md#distributed-bootstrap)
 has independent value and proceeds even if the experiment fails.
+The [P105-005 route tests](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
+cover direct HTTPS only. Keep both discovery fields out of revised v1.
 
 ## Context and Problem Statement
 

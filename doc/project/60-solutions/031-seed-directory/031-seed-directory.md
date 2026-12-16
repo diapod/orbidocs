@@ -227,6 +227,13 @@ Status:
 
 ### Seed Directory Bootstrap Capability
 
+**Planned root input.** Under P076-046 and P054-14 consume one verified
+node and weight for 1–8 ordered HTTPS routes. Use the
+[RP08 cases](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
+to check bounded failover and restart, including the embedded source.
+Keep static endpoint-only configuration separate. It cannot supply
+another vote for a grouped source.
+
 Based on:
 
 - `doc/project/40-proposals/025-seed-directory-as-capability-catalog.md`

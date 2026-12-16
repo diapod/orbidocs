@@ -413,6 +413,9 @@ owns the planned typed, localized presentation block; S041 owns its projection
 from the verified active root. The current `federation-root.v1` schema and loader
 reject unknown fields, so these fields must not be appended to existing packs
 before the versioned contract and loader support are implemented.
+Use the [P105-005 presentation cases](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#acceptance)
+to check Polish and Czech after restart. A translated label cannot
+rename the selector or change the profile path.
 
 **Welcome screen.** When the active root supplies a logo visible to the reader,
 show one column in this order, from top to bottom:

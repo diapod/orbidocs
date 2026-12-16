@@ -1037,7 +1037,9 @@ only.
 The current archive restore limit is **1,048,576 bytes**, inclusive.
 P104-019 uses this as the common budget for the revised ceremony, startup
 and restore. The unit is the complete encoded pack. The following sizes use
-the ceremony's compact ASCII JSON, unpadded base64url, the full 105-byte
+compact ASCII examples. Measure the final pack as UTF-8 including any
+[P105 presentation text](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#input).
+The estimates use unpadded base64url, the full 105-byte
 `orbiplex:key:` identifier, the two-field descriptor in §7.6 and the two
 evidence shapes in §7.2. Each object size includes its field names, quotes
 and internal punctuation.
@@ -1123,7 +1125,10 @@ verify the same bytes:
    and its signing domain. Its profile names the serialization, projection
    and fields omitted. P105 enrollment and both pack record classes use
    `orbiplex-canonical-json-jcs-v1` (`JcsV1`) on the
-   [P105 ASCII input domain](105-swarm-genesis-founding-ceremony.md#artifacts).
+   [P105 input domain](105-swarm-genesis-founding-ceremony.md#artifacts).
+   Enrollment remains ASCII. Only the revised pack admits the three
+   [presentation text paths](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#input).
+   Both signature classes cover their exact UTF-8 serialization.
    Enrollment omits `proof`. Both pack classes sign the whole pack with only
    the top-level `signatures` member removed.
    A binary transcript keeps its family's
@@ -2706,7 +2711,9 @@ the contents of backups require separate evidence.
   for the pack digest. Schema Gate checks the parsed shape. For assembly,
   preflight the selected signers under the [byte budget](#root-pack-byte-budget)
   and check the actual final bytes before publishing the file. Apply the P105
-  ASCII input profile before signing or verifying. Dispatch the two closed
+  family-specific input profile before signing or verifying. Replay the
+  [complete signed examples](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#vectors)
+  in addition to the P104-020 preimages. Dispatch the two closed
   pack entry shapes at the root boundary.
   Pass the expected descriptor, domain, suite and `M` to the shared §7.2
   verifier. Keep verified C1 signers separate from the signers eligible for

@@ -7,6 +7,7 @@ nav:
   - Whisper continuations: 013-whisper-social-signal-exchange
   - "051-swarm-membership-and-reputation-bootstrap/*.md"
   - "076-federation-identity-and-network-selector/*.md"
+  - "105-swarm-genesis-founding-ceremony/*.md"
   - "109-social-referral-chains-and-conditional-rewards/*.md"
   - "112-nymosium/*.md"
   - "113-federation-accountability-policies-and-delegated-sanction-authority/*.md"

@@ -289,6 +289,9 @@ Never shop for a different answer by re-querying an alias.
 `seed_directory_sources`, `SeedDirectorySource::source_id` and both
 observation merges in `node:seed-directory-client`. Attach the ordered
 routes to one source before scheduling. Validate its weight once.
+Use [RP08](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
+for the revised root. Try each eligible route once within the existing
+query deadline. Exercise eight routes and reject nine before scheduling.
 Group matching observations by source before computing count and weight.
 Do not select a weight by response order. Preserve revocation dominance.
 Use the same plan for discovery and revocation reads.
@@ -644,4 +647,4 @@ work derived from this proposal. Status values:
 | P054-11 | Document operational runbook for user-maintained directories | done | Operator docs explain personal mirror, community directory, federation-endorsed directory, multi-directory policy, replay/query failure handling, revocation handling, query attestation, and troubleshooting boundaries. |
 | P054-12 | Adopt Temporal Storage Convention for local accepted facts | done | Embedded Seed Directory writes accepted facts and operator retractions into `seed_directory_transactions` / `seed_directory_events`, keeps HTTP/API tables as projections, filters expiry on read, exposes operator temporal status/events/replay-check, and covers replay equivalence for accepted/retracted local facts. |
 | P054-13 | Reuse P081 signed bounded replication profiles across trusted directories | done | Capability and revocation lanes now reuse the P081 profile/fact core while retaining Seed Directory source trust and multi-directory policy. The direct hard-MVP profile binds `origin/node-id` to the authenticated source, verifies the source batch signature and every domain artifact separately, persists accepted facts through the existing store, and refusal-tests source spoofing, digest mismatch, rollback, restart resume, and revocation dominance. |
-| P054-14 | Preserve [one source per directory](#directory-source-identity) across grouped routes | todo | Use the P076-046 shape and reuse P054-08/09. Check both query families, preferred and empty responses, a local embedded alias with and without a verified node ID, count and weight, inconsistent policy, suspension and monotonic revocation. Use deterministic fixtures without DHT. Supply P110-006 for later live acceptance. |
+| P054-14 | Preserve [one source per directory](#directory-source-identity) across grouped routes | todo | Use the P076-046 shape, RP08 and P054-08/09. Check both query families, preferred and empty responses, a local embedded alias with and without a verified node ID, count and weight, inconsistent policy, suspension and monotonic revocation. Use deterministic fixtures without DHT. Supply P110-006 for later live acceptance. |

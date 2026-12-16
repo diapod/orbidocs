@@ -433,8 +433,10 @@ truncate evidence to pass a limit.
    P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 can use the
    contract without waiting for measurements or signed fixtures.
 2. P105-005 supplies the common schema, mirror, raw reader and signed
-   shape fixtures with and without the four references. These prove
-   the pack shape only. P105-004 implements ceremony
+   shape fixtures with and without the four references. Use the
+   [P105 review inputs](../105-swarm-genesis-founding-ceremony/root-pack-baseline.md#vectors)
+   for NR01. Passing the shape and signature checks confers no
+   policy authority. P105-004 implements ceremony
    verification. P105-006 tests continuity with explicit validator
    outcomes, including refusal and recovery across the NR11 commit
    boundary.

@@ -17,7 +17,11 @@ This document defines solution-level responsibilities of the Node UI component.
 
 Planned federation presentation is tracked in
 [P102-006](../../40-proposals/102-community-brand-and-naming-layers.md#102-rollout-and-evidence),
-consuming P076-BRAND-001's verified root projection. When the logo is visible,
+consuming P076-BRAND-001's verified root projection. Replay
+[RP02](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-baseline.md#acceptance)
+through locale selection. Check Polish and Czech as escaped plain
+text after admission, with no change to the selected profile.
+When the logo is visible,
 the welcome screen centers a single column horizontally and vertically in the
 available welcome area. The logo comes first, then the name heading, then the
 optional tagline. The optional description and the `powered by Orbiplex.AI`
