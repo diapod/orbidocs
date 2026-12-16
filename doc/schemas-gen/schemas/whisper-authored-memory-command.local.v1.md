@@ -2,12 +2,13 @@
 
 Source schema: [`doc/schemas/whisper-authored-memory-command.local.v1.schema.json`](../../schemas/whisper-authored-memory-command.local.v1.schema.json)
 
-Private P024 page or forget command for one unlocked participant. Reference handles are scoped to a session and carry no authority.
+Private P024 reference page, forget or reconciliation for one unlocked participant. Only reconciliation takes a P015 work selection.
 
 ## Governing Basis
 
 - [`doc/project/40-proposals/013-whisper-social-signal-exchange.md`](../../project/40-proposals/013-whisper-social-signal-exchange.md)
 - [`doc/project/40-proposals/036-memarium.md`](../../project/40-proposals/036-memarium.md)
+- [`doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md`](../../project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md)
 
 ## Project Lineage
 

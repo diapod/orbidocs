@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **307** host-local / **339** total; **62** owner groups.
+Entries: **308** host-local / **340** total; **62** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -688,6 +688,7 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 |---|---|---|---|---|---|---|
 | <code>whisper.participant.memory-forget</code> | <code>host/whisper.participant.memory-forget</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.participant.memory-list</code> | <code>host/whisper.participant.memory-list</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.memory-reconcile</code> | <code>host/whisper.participant.memory-reconcile</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon participant authorship owner</code>
 

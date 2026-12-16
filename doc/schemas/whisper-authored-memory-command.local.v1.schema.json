@@ -2,12 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:orbiplex:schema:whisper-authored-memory-command.local:v1",
   "title": "whisper-authored-memory-command.local.v1",
-  "description": "Private P024 page or forget command for one unlocked participant. Reference handles are scoped to a session and carry no authority.",
+  "description": "Private P024 reference page, forget or reconciliation for one unlocked participant. Only reconciliation takes a P015 work selection.",
   "x-dia-workflow": "project",
   "x-dia-status": "draft",
   "x-dia-basis": [
     "doc/project/40-proposals/013-whisper-social-signal-exchange.md",
-    "doc/project/40-proposals/036-memarium.md"
+    "doc/project/40-proposals/036-memarium.md",
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md"
   ],
   "type": "object",
   "oneOf": [
@@ -76,6 +77,49 @@
         "schema",
         "action",
         "reference/ref"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "reconcile"
+        },
+        "work/ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{32}$",
+          "minLength": 32,
+          "maxLength": 32
+        },
+        "work/revision": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 50,
+          "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "destination/id": {
+          "type": "string",
+          "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$",
+          "maxLength": 77
+        },
+        "author/bytes-digest": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 50,
+          "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "work/ref",
+        "work/revision",
+        "destination/id",
+        "author/bytes-digest"
       ]
     }
   ]

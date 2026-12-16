@@ -2,12 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:orbiplex:schema:whisper-authored-memory-result.local:v1",
   "title": "whisper-authored-memory-result.local.v1",
-  "description": "Private P013 reference metadata after local lifecycle verification. No content or permission to publish.",
+  "description": "Private P013 reference metadata or settlement of a saved choice. No content or permission to publish.",
   "x-dia-workflow": "project",
   "x-dia-status": "draft",
   "x-dia-basis": [
     "doc/project/40-proposals/013-whisper-social-signal-exchange.md",
-    "doc/project/40-proposals/036-memarium.md"
+    "doc/project/40-proposals/036-memarium.md",
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md"
   ],
   "type": "object",
   "oneOf": [
@@ -111,6 +112,97 @@
         "schema",
         "action",
         "forgotten"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-result.local.v1"
+        },
+        "action": {
+          "const": "reconcile"
+        },
+        "work/ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{32}$",
+          "minLength": 32,
+          "maxLength": 32
+        },
+        "work/revision": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 50,
+          "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "memory": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "enum": [
+                    "no-request",
+                    "awaiting-receipt",
+                    "closed"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "const": "awaiting-archive"
+                },
+                "reconcile/until": {
+                  "type": "string",
+                  "format": "date-time",
+                  "minLength": 20,
+                  "maxLength": 35,
+                  "pattern": "Z$"
+                }
+              },
+              "required": [
+                "status",
+                "reconcile/until"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "const": "remembered"
+                },
+                "retain/until": {
+                  "type": "string",
+                  "format": "date-time",
+                  "minLength": 20,
+                  "maxLength": 35,
+                  "pattern": "Z$"
+                }
+              },
+              "required": [
+                "status",
+                "retain/until"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "work/ref",
+        "work/revision",
+        "memory"
       ]
     }
   ]

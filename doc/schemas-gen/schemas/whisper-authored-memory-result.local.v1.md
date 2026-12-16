@@ -2,12 +2,13 @@
 
 Source schema: [`doc/schemas/whisper-authored-memory-result.local.v1.schema.json`](../../schemas/whisper-authored-memory-result.local.v1.schema.json)
 
-Private P013 reference metadata after local lifecycle verification. No content or permission to publish.
+Private P013 reference metadata or settlement of a saved choice. No content or permission to publish.
 
 ## Governing Basis
 
 - [`doc/project/40-proposals/013-whisper-social-signal-exchange.md`](../../project/40-proposals/013-whisper-social-signal-exchange.md)
 - [`doc/project/40-proposals/036-memarium.md`](../../project/40-proposals/036-memarium.md)
+- [`doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md`](../../project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md)
 
 ## Project Lineage
 

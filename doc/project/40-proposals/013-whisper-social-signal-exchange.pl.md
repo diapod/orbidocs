@@ -725,6 +725,28 @@ Przed udostępnieniem referencji sprawdzić jej zapieczętowany termin,
 nawet gdy sprzątanie jest opóźnione. Otwarcie harmonogramu nie
 uprawnia do odczytu treści ani do nowej decyzji o retencji.
 
+Uzgadnianie wymaga osobnego lokalnego uprawnienia P024
+`whisper.participant.memory-reconcile` z celem `settle-own-local-memory`
+u odbiorcy prywatnej pamięci. Zaufany interfejs uczestnika może zlecić
+`reconcile` po uzyskaniu wyniku publikacji i po powrocie w pierwotnym
+oknie. Stosować rodzinę poleceń i wyników opisaną poniżej dla strony.
+Wiązać uchwyt i rewizję pracy, skrót podpisanych bajtów i miejsce jak
+w [poleceniu lokalnym](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#participant-local-publication-commands).
+Wymagać aktualnej dzierżawy interaktywnej. Tylko nadzorca dostarcza
+zgodny profil, bieżącą politykę i uprawniony lokalny odczyt archiwum.
+Uzgadniać zapisany wybór pod blokadą P015 także po zatrzymaniu wysyłek.
+Nie zmieniać wyboru, nie kontaktować się z relayem, nie zużywać próby
+wysyłki ani nie wywodzić dostępu do pamięci z prawa publikacji lub obserwacji.
+
+Zwrócić wynikową rewizję pracy i jeden prywatny wynik uzgodnienia.
+`awaiting-receipt` wymaga osobnego sprawdzenia przyjęcia. `awaiting-archive`
+zawiera `reconcile/until`, a `remembered` zawiera `retain/until`.
+`no-request` oznacza brak czynnej dyspozycji i powiązania.
+`closed` oznacza blokadę odtworzenia. Żaden z tych stanów nie orzeka
+niepowodzenia publikacji. Utrata dostępu wstrzymuje wydanie wyniku.
+Po utracie odpowiedzi odświeżyć wybór pracy i ponowić uzgodnienie
+na podstawie zachowanego potwierdzenia.
+
 Prywatne trasy P024 `whisper.participant.memory-list` i
 `whisper.participant.memory-forget` wymagają odrębnych aktualnych uprawnień,
 żywej dzierżawy uczestnika i polecenia związanego z sesją. Obowiązują

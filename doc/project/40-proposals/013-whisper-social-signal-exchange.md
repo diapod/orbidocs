@@ -735,6 +735,27 @@ deletion. Check each reference against its sealed deadline before
 release even when maintenance is delayed. Opening a schedule grants
 neither a content read nor a new retention decision.
 
+Use the separate host-only P024 grant `whisper.participant.memory-reconcile`
+with purpose `settle-own-local-memory` on the private memory receiver.
+The trusted participant presenter can request `reconcile` after a local
+publication result and on return during the original window. Use the same
+command and result family as the page below. Bind the work handle and
+revision, signed byte digest and destination as in the
+[local command](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#participant-local-publication-commands).
+Require a current interactive lease. Only the supervisor supplies the
+matching profile, live policy and authorized local archive reader.
+Resolve the saved choice under the P015 writer even after stop.
+Never change that choice, contact the relay, debit a send or derive
+memory access from permission to publish or observe.
+
+Return the resulting work revision and one private memory outcome.
+`awaiting-receipt` requires a separate admission check. `awaiting-archive`
+includes `reconcile/until`. `remembered` includes `retain/until`.
+`no-request` means there is no affirmative instruction or link to act on.
+`closed` means recreation is suppressed. Neither status reports a failed
+publication. Loss of access withholds the result. After a lost reply,
+refresh the work selection and reconcile again using the saved receipt.
+
 The private P024 routes `whisper.participant.memory-list` and
 `whisper.participant.memory-forget` require separate current permissions,
 one live participant lease and a command bound to that session. Use
