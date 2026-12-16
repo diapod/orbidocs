@@ -501,6 +501,23 @@ witnesses is outside local detection. Require external continuity evidence or
 a new installation for such a restore. The one-operator recovery profile must
 refuse explicit installations until it can preserve all owners.
 
+#### Recovery coverage of a participant Vault
+
+Keep the recovery marker with its own enrollment. A positive supervisor
+witness is necessary but insufficient for a stored nym. Require a current
+marker of the supported schema with the same participant ID, Vault ID and
+canonical digest of the installed ciphertext. Check the latest pointer
+against the immutable snapshot under that enrollment. A credential, lease
+or marker from a different owner cannot supply this evidence. A missing
+or stale marker gives no coverage. A malformed store requires owner repair.
+
+Only an independent initial-state witness permits first creation. An
+existing marker contradicts a claim that the Vault has never existed.
+Export and key use remain separate decisions. A verified marker records
+an export outcome. It cannot prove the continued availability of a backup
+or demonstrate a successful restore. A supervisor must pin this generation
+under the single writer and invalidate it on any custody transition.
+
 ### Selection inventory and downstream owners
 
 This is the migration inventory for Node `7a66135e1`. Paths below are
@@ -542,7 +559,7 @@ MVP retrospectively. P034's node/operator consent remains separate.
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
 | P007-LP-001 | Freeze multiple-local-participant ownership and activation | done | Existing root/participant identity and S026 custody contracts | Define explicit create/import, local activation/deactivation and operator-role selection; uniqueness must no longer imply operator status. Bind each participant to their credential/session enrollment, Vault/key domains, nym and recovery roles, recipient identity and owner references. Freeze legacy sole-participant attribution, migration/rollback, quotas and deletion/retention without silently changing operator consent. Local activation is neither network `participant-bind.v1` nor a grant. Enumerate operator-selection call sites and assign explicit adapters/owners; this contract does not wait for P024's new verifier or P098. Freeze a versioned local-operator-role lookup and migration signal for the restricted local-primary adapter. Before the explicit-role model is activated, the legacy sole-participant rule is confined to the declared legacy model. After activation, only an explicit role binding identifies O; missing/corrupt role state never falls back to cardinality. Additional participants do not revoke O's role or existing allowed participant operations. [Contract and selection inventory](#local-ownership-and-role-selection). LP-002 owns runtime activation. | P007-LP-002; P024-009; P060-038 P095-013 |
-| P007-LP-002 | Deliver independently owned local identities and custody | partial | P007-LP-001 | Implement supported provisioning/import and explicit activation of O, P and Q, with separate credentials, Vaults, keys, leases/cache namespaces, nyms, recovery state and recipient ownership. Replace implicit first/sole-participant selection in shared identity/key/recovery paths with owner-explicit selection; domain route/action adapters remain P060/P057/P015 work. Qualify restart, lock/unlock, switching, revocation, restore and cross-participant refusal using actual owner-created identities, not manually inserted fixture IDs. Keep operator management on its existing admitted path; no new unguarded participant endpoint is needed to test the foundation. Preserve explicit operator lookup across adding P/Q, restart and rollback; existing operator adapters consume that lookup even while independent participant domain adapters remain unavailable. Qualify role-port continuity with owner fixtures, without making the P098 screens a prerequisite. Revoking/changing the role invalidates affected context; restore must not silently re-enable legacy cardinality inference. Node `0711c4518` and `170bea160` exercise isolated enrollment, activation and P015 work partitions. Ordinary explicit launch, recovery, migration and the other resource owners still need runtime evidence. | P024-010; P060-039; P057-020; P098 independent-participant profile |
+| P007-LP-002 | Deliver independently owned local identities and custody | partial | P007-LP-001 | Implement supported provisioning/import and explicit activation of O, P and Q, with separate credentials, Vaults, keys, leases/cache namespaces, nyms, recovery state and recipient ownership. Replace implicit first/sole-participant selection in shared identity/key/recovery paths with owner-explicit selection; domain route/action adapters remain P060/P057/P015 work. Qualify restart, lock/unlock, switching, revocation, restore and cross-participant refusal using actual owner-created identities, not manually inserted fixture IDs. Keep operator management on its existing admitted path; no new unguarded participant endpoint is needed to test the foundation. Preserve explicit operator lookup across adding P/Q, restart and rollback; existing operator adapters consume that lookup even while independent participant domain adapters remain unavailable. Qualify role-port continuity with owner fixtures, without making the P098 screens a prerequisite. Revoking/changing the role invalidates affected context; restore must not silently re-enable legacy cardinality inference. Node `0711c4518` and `170bea160` exercise isolated enrollment, activation and P015 work partitions. Node `62b85b94f` checks real recovery marker storage for the enrolled Vault with synthetic export outcomes, including restart, mismatched subject and loss of coverage before use. Ordinary explicit launch, recovery export and restore, migration and the other resource owners still need runtime evidence. | P024-010; P060-039; P057-020; P098 independent-participant profile |
 
 ## Next Actions
 

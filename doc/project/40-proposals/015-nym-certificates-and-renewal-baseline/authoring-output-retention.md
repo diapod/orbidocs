@@ -532,6 +532,14 @@ entry under the same custodian. An orphan reservation without this
 evidence requires reconciliation. A lost final response is recovered by
 reading the same certification reference.
 
+For participant custody, apply [P007 recovery coverage](../007-pod-identity-and-tenancy-model.md#recovery-coverage-of-a-participant-vault)
+before changing an existing Vault, preparing or sending an issuance
+request and signing a contribution. Resolve the same evidence for the
+next-step projection. A stale coverage marker cannot turn a positive
+supervisor signal into authority. Preserve the passive result and
+withhold the next effect. Adoption of an already installed entry only
+repairs the checkpoint. It grants no subsequent signature or send.
+
 After mint or adoption, require fresh recovery coverage of that exact
 Vault before offering or consuming `sign-request`. Bind the enrolled
 participant, request nonce, exchange handle, issuer, profile, nym, epoch
