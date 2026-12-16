@@ -256,7 +256,7 @@ Każda sprawa MUSI posiadać minimalny rekord:
     uczestnika. Korekta systemowa nie zastępuje dowodowego rozstrzygnięcia sprawy,
     ścieżki odwołania ani określenia warunków bezpiecznego powrotu po naprawie.
 
-6. O ile [art. X.10 Konstytucji](../../40-constitution/pl/CONSTITUTION.pl.md#const:art-10.10)
+6. <span id="prior-warning"></span>O ile [art. X.10 Konstytucji](../../40-constitution/pl/CONSTITUTION.pl.md#const:art-10.10)
     nie pozwala pominąć etapu `notice` na podstawie jawnego dowodu
     bezpośredniego zagrożenia, potwierdzenie odbioru ostrzeżenia przez
     osobę MUSI poprzedzać czyn stanowiący podstawę przejścia do etapu

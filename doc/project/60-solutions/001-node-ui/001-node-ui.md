@@ -419,7 +419,10 @@ veto and the service basis on each roster. Show any advocate change
 and new cutoff. Explain that verified endpoint acceptance must be
 recorded before the triggering act for I2. It does not confirm
 personal receipt. Explain the [episode rule](../../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority.md#counting)
-without showing the private count. Let the person challenge
+without showing the private count or marker. Separate the 44-day
+interval between reservations in a continuing episode from the
+24-hour restriction. Explain that an earlier drop below three ends
+the episode. Let the person challenge
 substitution and the roster. Show any rehearing separately. Only the
 person's verified receipt of complete notice starts the filing period.
 Accept a fresh verified reply route at filing after X1 expires.

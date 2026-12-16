@@ -28,7 +28,7 @@ the grounds, appeal and observe the correction.
 
 For example, Ola posts a disputed public signal. A hundred coordinated
 reports cannot suspend her. Once three upheld findings count against
-her, she can face one 24-hour limit on that topic. If all three acts
+her, she can face a 24-hour limit on that topic. If all three acts
 predate the warning, only a new finding for an act after the warning
 can trigger the limit. The count need not first fall below three.
 If one finding is overturned, the system must remove the dependent
@@ -48,8 +48,8 @@ real mandates, signatures, decisions and observed effects. A table of
 rules, simulated votes, a test-subject allowlist or a disabled service
 cannot qualify.
 
-[P113-001 revision 2](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-2)
-defines the synthetic policy and expected outcomes for this gate.
+[P113-001 revision 3](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-3)
+proposes a bounded I2 reservation for the synthetic Alpha profile.
 Use it with P112-001 revision 3 and [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions).
 No example widens a matrix cell.
 
@@ -318,7 +318,7 @@ P103-011 migration. No vote may be simulated where approval is required.
 | --- | --- |
 | Reports on an object | Test an alarm with three independent eligible reporters after duplicate, conflict and contamination checks. An alarm opens review only. The separate urgent protection path in P112 remains available. |
 | First upheld publication-abuse finding | Issue `notice`, state the correction duty and deliver a private appeal route. Give each later finding its own notice and remedy. |
-| First eligible finding in an [episode](#counting) with at least three findings in 30 days and [prior warning](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#notice-acceptance) | On the I2 route (including ordinary serious cases) require a timely R before applying `restricted` once to new public Whisper submissions on this topic for 24 hours, with appeal. Other topics and protected actions remain available. |
+| Fresh eligible finding in an [episode](#counting) with no live reservation marker, at least three findings in 30 days and [prior warning](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#notice-acceptance) | On the I2 route (including ordinary serious cases) require a timely R before applying `restricted` once to new public Whisper submissions on this topic for 24 hours, with appeal. Other topics and protected actions remain available. |
 | Independently substantiated serious act on the I3 route | Require independent confirmation before `quarantined`. At most one quarantine may follow each restriction decision. For 48 hours bar the same submissions and withdraw current source influence on this topic under P112. Preserve historical verification. No confirmation means no quarantine. |
 
 For both effects, the maximum verified P112 withdrawal delay must fit
@@ -373,15 +373,15 @@ cross-nym consequence. If the basis is missing, keep protection local.
 Neither the number of reports nor a dispute over truth can substitute
 for it. A complaint by the person discussed alone cannot open a link.
 
-#### One restriction per episode {#counting}
+#### Counting and bounded I2 reservations {#counting}
 
-Count original acts once per verified private subject and authorized
-topic under the [episode rule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting).
+Count each act once within the same federation, jurisdiction, private
+subject, topic and rule family under the [episode rule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting).
 Combine qualifying findings across contexts of that topic only.
 At each finding commit T count eligible finding times in (T − 30 days, T].
-Resolve ties by the projection owner's committed order. A rise to
-three opens the episode. A drop below three closes it. Process aging
-before a new insertion, even at the same instant.
+A rise to three opens the episode. A drop below three closes it.
+At a shared instant apply expiries first, then process each correction
+and finding in committed order. Never collapse them to a net count.
 
 While the episode's I2 opportunity is open, check each fresh finding
 on the I2 route at its own T. Require [verified endpoint acceptance](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#notice-acceptance)
@@ -392,14 +392,20 @@ personal receipt starts the appeal clock. Missing prior warning
 defers eligibility to a new finding. Review unproven delivery.
 Never re-evaluate an earlier act on delivery.
 
-The first qualifying finding reserves the only I2 opportunity.
+At the first qualifying T atomically reserve one decision. Block
+further reservations until the [earlier of a drop below three
+and T + 44 days](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#reservation-limit).
+Use the reserving finding's original matrix R cutoff. While three
+or more findings remain, issuance, timeout, reversal and later
+findings cannot move it. Erase the marker before processing a
+finding at the cutoff. Erasure alone cannot trigger a decision.
 A pending reservation or term from an earlier episode blocks I2
 for the current finding without consuming the new opportunity.
+
 Require `T ≤ R < T + 24 h` and valid authority and evidence at R.
 Commit against the original three inputs with current corrections.
-The separate 24-hour term runs from R. Issuance, timeout or loss
-of the reserved basis exhausts the opportunity. No later finding,
-reversal, replay or change of key can reopen it in that episode.
+The separate 24-hour term runs from R. No new reservation restores
+a lapsed authorization or renews an old term.
 I3 still requires its own eligible act and a valid prior R.
 
 Use half-open effect intervals from authorized decision time. A late
@@ -516,7 +522,7 @@ merits      case/ref, act/ref, grounds, finding, revision, signature
 projection  scoped/target, finding/keyed-digest, rule/id, eligible/at,
             adjudicators/digests[], roster/revision, key/version,
             count/until, erase/at, notice/commit-at?, validity, revision
-episode     scoped/target, rule/id, reserved?  (live count only)
+threshold   reserved?  (one protected flag per count scope)
 execution   execution/ref, policy/digest, mandate/digest, root/digest,
             rule/id, approvals, effect/source, effective-at, expires-at
 confirm     review/ref, prerequisite/proof, redacted/grounds, measure,
@@ -529,8 +535,12 @@ oversight   period, bucket, count-or-suppressed, release/revision
 
 In J, `notice/commit-at` is the first verified acceptance commit
 for the notice revision (`t_accept`). It never carries an endpoint
-timestamp. Keep `reserved?` with the same private count under the
-[episode rule](#counting). Neither field travels with the policy.
+timestamp. Keep `reserved?` inside the projection for the [same
+count scope](#counting). Schedule its erasure at reservation using
+the finding's original deadline. Do not mark a readable finding
+row or expose an expiry-to-finding index. A reversal can leave the
+flag and its protected expiry in force without retaining a digest
+or a separate episode history. Neither field travels with the policy.
 
 **Fixed mode (Alpha).** Verify the detached policy signature even when
 the digest matches. Make the exact mandate, policy and proofs available
@@ -602,9 +612,10 @@ and right to challenge remain. [Substitute service](113-federation-accountabilit
 preserves access to adjudication when a client never accepts. It can
 consume the remaining time or miss a conflict the person would see.
 An initial series before warning cannot immunize later abuse.
-A missed issuance deadline, however, protects the person against
-another attempt for as long as the count stays at or above three.
-A single bit in the live projection distinguishes those outcomes.
+After a missed deadline the same finding cannot trigger a retry.
+A continuous episode can lead to another restriction only on a fresh
+finding at least 44 days after the previous reservation. This bounds
+both the retained state and the protection after institutional delay.
 Even without exact publication times, the operator may infer bounds
 on A from I2 or I3 decisions. A rare topic may leave one plausible
 public act. Document this risk and run the [sparse-topic test](112-nymosium.md#time-inference).
@@ -645,10 +656,17 @@ as shared test data. P051 owns the evidence, review procedure and
 appeal clock. Use its existing hearing and transfer states. Evaluate
 the episode and single-use prerequisite on a private committed
 snapshot. Serialize expiry, correction, insertion and reservation.
-Commit the episode bit with the original decision inputs and outbox.
-Scope it to the same private count. A rehearing updates the original
-act under its existing time limits. It cannot enter as a fresh act.
-Never infer an unused opportunity from an absent R after restart.
+Commit the marker with the original decision inputs and outbox.
+Reuse the finding's erasure schedule. Never copy the marker to a
+later entry or infer availability from an absent R after restart.
+Fence stale cleanup so it cannot clear a newer reservation. Verify
+[recovery order](#marker-order) without keeping expired inputs.
+Check freshness against the authenticated commit order before
+insertion. A retry keeps its original position even after erasure.
+An absent digest cannot prove freshness. Never retain a list of
+erased findings for replay protection.
+A rehearing updates the original act under its existing time limits.
+It cannot enter as a fresh act.
 Pass only the resulting scoped command to P018. Test a correction
 racing confirmation, including after projection erasure.
 Keep short-lived threshold checks out of durable panel records.
@@ -792,8 +810,62 @@ at a time. Assume no other warnings unless specified.
 | Day-11 decision delayed | Add a second eligible finding at the same timestamp on day 11. Race the commits before R. Restart with the first reservation pending. Reject a second reservation. Commit once just before the cutoff. In a separate run miss it at day 12. Neither day 16 nor replay revives the missed opportunity. |
 | Correction with four counted findings | Reverse day 2 after R. Correct R without substituting day 4. Three remain. Day 16 cannot rearm I2. In a control, reversing only the unused day 4 leaves R supported. |
 | Ordinary aging after the first run | At day 32 three remain. At day 34 expire day 4 before inserting a new finding at that instant. Two remain, so close the episode. For a day-21 act with acceptance of the day-16 notice on day 17, the new rise to three can issue a fresh R. |
-| Continuous count | Instead keep at least three by adding eligible findings every five days after day 16. On day 61 after a restart require one R in total and the spent bit despite erasure of all five original entries. No episode history. |
+| Continuous count | Run the [day-55 boundary](#marker-vectors) with a late first R, a timeout and a reversal. Never retain the day-11 marker on day 61. |
 | Drop during an outstanding reservation | Place the oldest of three findings one tick inside the counting window at T. Age it out before R. Keep the original reservation and deadline. A new rise during that reservation opens a separate episode but queues nothing. Let the old reservation expire, then repeat with timely issuance. Neither outcome spends the new opportunity. Require a fresh eligible finding after any conflict ends. |
+
+#### Reservation expiry in AP04 and N13 {#marker-vectors}
+
+Start with the day-11 reservation. Keep the count at or above
+three by adding findings every five days from day 21 through day 51.
+Use acts six days before their findings. Commit acceptance for
+the day-41 finding on day 42. The day-11 finding stops counting on
+day 41. Its marker expires on **day 55**. The first R may commit
+18 hours after T without moving this boundary.
+
+- In independent runs insert a fresh finding for a day-49 act one
+  tick before, exactly at and one tick after day 55. Only the last
+  two can reserve. Race two eligible commits at equality. Allow
+  only the first in committed order. A delayed cleanup for day 11
+  cannot clear its successor. If authenticated time bounds straddle
+  day 55, withhold I2 without extending retention.
+- With no insertion on day 55, erase the marker and issue nothing.
+  Replay the day-11 finding after erasure and retry the day-51
+  finding. Neither changes the count or reserves I2. A day-56
+  finding for a day-50 act can reserve once. Restart on day 61.
+  Only the day-56 marker remains. Its cutoff is day 100 if the
+  count stays high.
+  In a control without the day-42 warning, refuse the new reservation.
+- Repeat after missing the day-12 issuance deadline and after
+  reversing the day-11 finding while three others remain. No early
+  reservation or revived authority. Restore a pre-cutoff backup
+  across day 55 and repeat [N13](112-nymosium.md#reservation-erasure).
+  Restore it again after the day-56 reservation. Require evidence
+  of intervening commits before permitting another reservation.
+  Compare the earlier day-34 drop separately.
+
+#### Same count after recovery (AP04 and N13) {#marker-order}
+
+Use the [first run](#episode-vectors) through day 32. Days 4, 11 and 16 count.
+Day 4 was outside the three inputs to R. At the same instant on
+day 33 reverse day 4 and insert a finding for a day-27 act.
+Vary only the projection's commit order.
+
+| First commit | Count through both commits | Day-11 marker |
+| --- | --- | --- |
+| Reversal | 3 → 2 → 3 | Erase on the drop. No qualifying warning remains at insertion. |
+| Insertion | 3 → 4 → 3 | Keep until day 55 unless the count drops first. |
+
+Commit acceptance of the new notice one hour later. Restore on
+day 39 from the day-32 checkpoint. Both runs now count days 11,
+16 and 33. At T on day 40 for a day-34 act, only the first run
+can reserve. Commit R there. Add findings on days 45 and 50 for
+acts six days earlier to keep both counts high. At day 55 only
+the second run loses its marker. The first run's new cutoff is
+day 84 if the count stays high.
+
+Repeat with a gap in the ordered updates and no current snapshot.
+Withhold I2. Recovering the missing order cannot turn a finding
+already skipped at T into a new reservation.
 
 #### Urgency and route {#urgency-vectors}
 
@@ -920,10 +992,10 @@ clock checks active throughout.
 | ID | Observable requirement |
 | --- | --- |
 | AP01 | Verify one signed policy offline from the root. Compare Genesis review, loader and consumer results. Refuse missing evidence, one signer out of three, wrong purpose, stale mandate, substituted bytes or a council relying solely on an endorsement. Check the reviewed procedure revision separately from the policy stream revision. |
-| AP02 | Refuse an unknown operation, ambiguous overlap, weakened appeal, unauthorized effect, unreachable quorum or an unimplemented mode. A signed but unpinned replacement cannot activate. An authorized successor must preserve historical case bindings. Reject checking warning only at T, allowing a tie with A, substituting an act not decided at the current T, testing only the rise to three or reopening a spent episode. Reject a widened issuance bound independently of effect duration, a live-opening requirement for filing, publication of a protected ruling or veto renewal on partial redraw. |
+| AP02 | Refuse an unknown operation, ambiguous overlap, weakened appeal, unauthorized effect, unreachable quorum or an unimplemented mode. A signed but unpinned replacement cannot activate. An authorized successor must preserve historical case bindings. Reject checking warning only at T, allowing a tie with A, substituting an act not decided at the current T, testing only the rise to three, early reuse or retention beyond the reserving finding's cutoff. Reject a widened issuance bound independently of effect duration, a live-opening requirement for filing, publication of a protected ruling or veto renewal on partial redraw. |
 | AP03 | Compare two independent reports, three independent reports, a hundred coordinated reports, a duplicate, a negative rating and a low score. Only the qualifying report set opens this alarm. None produces guilt, identity opening or a final restriction. Compare W1 and W2 reports on different objects. Reject pooling them to reach the alarm. Exercise the separate bounded hold without a finding. |
-| AP04 | Exercise the first finding, verified endpoint acceptance and second finding. Use an act strictly after the warning for the counting tests. At the third commit, place the oldest finding just inside, exactly at and outside the 30-day cutoff. Only the first variant qualifies. Verify no double count across retries and no automatic escalation on unproven notice. Use W1, W2, W1. Substitute Z for W2 and withhold I2. Exercise ties, an expired notice basis, late delivery and a fresh crossing after aging below three. Run the [continuing episode](#episode-vectors). The fourth finding may qualify after missing warning but cannot repeat or renew a reserved opportunity. Run the [endpoint and serious crossing vectors](#route-vectors), including an ordinary serious act receiving I2. |
-| AP05 | Observe one 24-hour restriction after the first qualifying finding in the episode. Try direct and delayed submissions, a fresh nym and a newly bound participant key. From the withdrawal deadline until expiry reject every new covered submission. Retain the weight of an otherwise valid earlier contribution. Another topic and protected operations work. Check the [protected floor](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#redress) during both effects and after losing the device. Delay R until just before its own cutoff and verify 24 hours from R. Reject a first R exactly at cutoff. |
+| AP04 | Exercise the first finding, verified endpoint acceptance and second finding. Use an act strictly after the warning for the counting tests. At the third commit, place the oldest finding just inside, exactly at and outside the 30-day cutoff. Only the first variant qualifies. Verify no double count across retries and no automatic escalation on unproven notice. Use W1, W2, W1. Substitute Z for W2 and withhold I2. Exercise ties, an expired notice basis, late delivery and a fresh crossing after aging below three. Run the [continuing episode](#episode-vectors). The fourth finding may qualify after missing warning. Check marker erasure and fresh eligibility at day 55 with N13. Run the [endpoint and serious crossing vectors](#route-vectors), including an ordinary serious act receiving I2. |
+| AP05 | Observe one 24-hour restriction per timely decision. Verify the 44-day separation of reservations while the count stays high. Try direct and delayed submissions, a fresh nym and a newly bound participant key. From the withdrawal deadline until expiry reject every new covered submission. Retain the weight of an otherwise valid earlier contribution. Another topic and protected operations work. Check the [protected floor](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#redress) during both effects and after losing the device. Delay R until just before its own cutoff and verify 24 hours from R. Reject a first R exactly at cutoff. |
 | AP06 | After the limit ends, seek quarantine for a new serious act. Check [current-act context and expiry](112-nymosium/alpha-baseline.md#revision-3) with N16. Run the [draw comparisons](#draw-views), protected publication test and [late-act vectors](#late-act-vectors) with N13. Exclude every contributing adjudicator after rotation, restart, expiry of the counting window and reserve substitution. Reject expired exclusion evidence. Try a single overlapping panel, a pool that reveals a contributing case, partial screening, a depleted appeal reserve, missing approval, target substitution, a reversed prerequisite and a missed deadline. Reject each without extension or revealing exclusions. Confirm independently and observe the 48-hour bar and withdrawal across W1 and W2 after certificate expiry but before epoch end. Preserve Z, another author's influence and history. Race two serious acts against one R. Failure before K leaves a still-valid R available for a distinct qualifying act. After K commits, exact retry returns that decision and no later act can reuse R. Verify both U1 purposes independently, reject mixed views and check the veto budget with the 96, 156 and 216-hour traces. Exercise ordinary and critical substitute service, including the 122-hour trace and K at 135 after replacing the silent advocate. Reject stale U1 authority, premature certification and an extra veto. |
 | AP07 | Lose the device before first delivery under an active measure. Start N07 from the [private refusal](051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery) with no case reference. Verify fresh notice, receipt and independent appeal. Eligibility receives no case information. Reject an old proof or a grant from a superseded enrollment. Exercise protected rebind after seed loss. Default to one finding. Challenge proportionality without showing the series. Compare the preview with the received bytes for no selection and an expressly selected subset. Withhold an unapproved field and re-preview a changed audience. Verify actual review or bounded escalation even when the series is withheld. Reject even consented recognizable material in proportionality review. Test stays, blocked transfer, expired recovery reference and independent filing without it. Test separate appeal floors with combined exclusions, transferred service and [standing after X1](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#continuation). Check the [roster objection](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors), private receipt, independent rehearing and correction without extending C. Repeat with a new ruling on the same act after the count drops below three. Verify a fresh appeal window on personal receipt without a new count, I2 reservation or I3 referral. |
 | AP08 | Reverse one contributing finding. Observe receipts for correction of dependent effects across the confirmed keys. Preserve an unrelated restriction, deny stale reapplication and permit fresh eligibility where appropriate. Run the [post-erasure cases](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#correction), including reversal before K, on day 34 and a filing after D. Reject swapped witnesses and stale revisions. Check the owner view and key erasure after restore. Require a ruling via fresh replies in the [day-4 filing](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) and a separate stay on disputed binding. Invalidate R after the critical referral with the crossing intact. Observe no K and no fallback I2 even at T + 1 h. |
@@ -944,14 +1016,16 @@ only. [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-r
 records the procedure review for Lean and Schema Gate. P113-001
 supplies inputs for P076-048 before P105-005 freezes the shared
 representation. No runtime or qualification result is a prerequisite
-for that design step.
+for that design step. The completed freeze covers revision 2.
+Model the revision 3 proposal separately. Require a recorded design
+decision on its retention rule before freezing revision 3 bytes.
 
 | ID | Scope | Status | Depends on | Owner and completion gate |
 | --- | --- | --- | --- | --- |
-| P113-001 | Alpha | done | P112-001, P051-002 | [Design revision 2, 2026-12-16](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-2) fixes J, evidence, act time, panel procedure, reserves, C and exclusions, decision scope, notice, appeals, protected actions, correction after erasure and oversight under [P112-001 revision 3](112-nymosium/alpha-baseline.md#revision-3). Supplies [logical AP01–AP02 inputs](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) to P076-048. Supersedes revision 1 for J under [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions). Signed bytes and qualification remain open. |
-| P113-002 | Alpha | todo | P113-001, P112-002, P051-022 | Model episode opening, deferral, reservation, timeout, closure and routing at each T, verified dispatch, waiver, reaching K with two full draws, single consumption of R, loss of a prerequisite after erasure and a correction racing approval. Assign Rust owners and freeze replayable success and refusal traces for AP04, AP06, AP08 and AP09. Include the exclusive R limit, veto continuity on redraw and standing after X1 expiry. Model strict warning order against A independently of the count at T and of confirmed receipt, three attempts, advocate timeout and replacement, handover, a single veto and correction of R without rerouting. |
+| P113-001 | Alpha | done | P112-001, P051-002 | [Frozen revision 2](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-2) fixes J, evidence, act time, panel procedure, reserves, C and exclusions, decision scope, notice, appeals, protected actions, correction after erasure and oversight under [P112-001 revision 3](112-nymosium/alpha-baseline.md#revision-3). [Proposed revision 3](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-3) bounds the marker under [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review) and revises the [logical AP01–AP02 inputs](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) to P076-048. Keep the earlier fixture separate. Signed bytes and qualification remain open. |
+| P113-002 | Alpha | todo | P113-001, P112-002, P051-022 | Model episode opening, deferral, reservation, timeout, marker expiry with and without a drop, [same-time commit order](#marker-order), closure and routing at each T, verified dispatch, waiver, reaching K with two full draws, single consumption of R, loss of a prerequisite after erasure and a correction racing approval. Assign Rust owners and freeze replayable success and refusal traces for AP04, AP06, AP08 and AP09. Include the exclusive R limit, veto continuity on redraw and standing after X1 expiry. Model strict warning order against A independently of the count at T and of confirmed receipt, three attempts, advocate timeout and replacement, handover, a single veto and correction of R without rerouting. |
 | P113-003 | Alpha | todo | P113-002, P076-048, P105-019 | Pass Schema Gate for the fixed mandate and signed policy, policy signer consent, versioned case/effect contracts, Node mirrors and mixed-version refusals. Materialize the AP01–AP02 vectors offline. With P112-003 verify the [private comparison](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof) and its correction after erasure. Bind distinct proof purposes for endpoint acceptance, personal receipt and advocate response to the relevant revisions. Verify body approval, signed payload, digest chain, deterministic selection of three inputs and bounded correction proof independently. Check witness separation, correction completeness and key erasure under revision 3. Verify split U1 and protected reply proofs with P112-003. Reject earlier procedure bounds in the new J fixture. Verify the blinded attempt summaries and appointment proof against P112 r3. |
-| P113-004 | Alpha | todo | P113-003 | Responsibility and the root loader enforce the same policy bounds. Implement report filters, findings, deduplication and deterministic threshold decisions. Demonstrate AP01–AP04, including the warning boundary at A, independent endpoint and personal receipt proofs, rolling count, one reservation under contention, rehearing without reinsertion and restoration after a crash. |
+| P113-004 | Alpha | todo | P113-003 | Responsibility and the root loader enforce the same policy bounds. Implement report filters, findings, deduplication and deterministic threshold decisions. Demonstrate AP01–AP04, including the warning boundary at A, independent endpoint and personal receipt proofs, rolling count, one reservation under contention, the [AP04/N13 cutoff](#marker-vectors), rehearing without reinsertion and restoration after a crash. |
 | P113-005 | Alpha | todo | P113-004, P112-006, P112-007 | P051 and P018/S040 execute scoped effects with real confirmation and current status. Demonstrate AP05–AP06, AP10 and AP13 through application with N08 and the AP06 owner, projection and selector comparisons, including the single-service case and N13 cutoff checks. Verify both challenge windows, intervening protection and single use of R after K. Run AP06 with no participant acceptance on either draw and replace a silent advocate without changing C. |
 | P113-006 | Alpha | todo | P113-005, P112-008 | Participant and case owners exercise AP07–AP08 with P051-006/007 and P051-019/020, including N02/N07 protected routing, standing, preview, bounded optional selection, blocked transfer, late filing and observed correction after erasure. Complete AP13 on appeal and pass AP15. Run the [appeal and publication vectors](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) with P051-021. |
 | P113-007 | Alpha | todo | P113-006 | Complete AP09, AP11 and AP14 with independent oversight, including a simulated compelled release, notice and the monthly suppression tests. Exercise the full functional path with minimal diagnostics before a fresh formal run. |

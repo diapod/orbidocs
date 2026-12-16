@@ -1,6 +1,6 @@
 # P113-001 – Alpha accountability baseline
 
-Status: **Design frozen, revision 2, 2026-12-16**. Synthetic jurisdiction only.
+Status: **Proposed revision 3, 2026-12-16**. Synthetic jurisdiction only.
 
 Based on:
 
@@ -12,14 +12,14 @@ Based on:
 
 Use one fixed `accountability-alpha.v1` policy for public Whisper.
 Three independent reports can open review. At three upheld findings
-a new episode begins. The first eligible finding for an act after
-a verified warning can restrict publication once in that episode.
-Topic-wide withdrawal requires a new serious act, critical
-proceedings on both merits and confirmation,
-and independent approval. Every effect has a private challenge,
-a hard end and a correction path.
+a new episode begins. Only a fresh finding for an act after a
+verified warning can trigger I2. While the count stays at or above
+three, reservations must be at least 44 days apart. Topic-wide
+withdrawal requires a new serious act, critical proceedings on
+both merits and confirmation, and independent approval. Every
+effect has a private challenge, a hard end and a correction path.
 
-## Context and scope {#revision-2}
+## Context and scope {#revision-3}
 
 This revision incorporates [P051-022](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) in the
 synthetic inputs for P076-048 and P113-002. It preserves P112-001 r3.
@@ -27,14 +27,24 @@ Only prospective decisions use the amended procedure. Signed fixtures,
 implementation, independent review of proofs, adoption and qualification
 remain separate. No live jurisdiction follows.
 
-### Revision history {#revision-1}
+### Revision 2 {#revision-2}
+
+Orbidocs `45c51b1d` froze revision 2 with one reservation per
+episode. Its marker could outlive every contributing finding.
+Revision 3 proposes a material policy change for J. It ties that
+marker to the [existing retention limit](#reservation-limit) and
+allows another reservation for a later finding in a continuous
+episode. Never apply this change to an earlier act or rebuild an
+old marker under the new rule. Start the synthetic fixture in
+isolation. Never replace an existing S/1 in place.
+
+### Revision 1 {#revision-1}
 
 Revision 1 is preserved at Orbidocs `1f295c66` with its original
-inputs at `efffb956`. Use act-time pins for earlier cases.
-Revision 2 changes I2 issuance, correction, service, veto continuity,
-appeal and publication rules. A design revision is independent of the test
-policy stream. Start the new fixture in isolation. Never replace
-an existing S/1 in place.
+inputs at `efffb956`. Revision 2 changed I2 issuance, correction,
+service, veto continuity, appeal and publication rules.
+
+### Sources for the proposed profile
 
 | Source | What this profile preserves |
 | --- | --- |
@@ -251,8 +261,10 @@ Count once per original act across nyms, keys, contexts and relays in
 the same F, J, private subject, topic and rule family. Do not combine
 topics or federations. Count adjudicated publication abuse, never raw
 Whisper sources. Keep source counts separate by context, audience and
-epoch. Break ties between finding commits by the projection owner's
-committed order. This tie-break never establishes prior warning.
+epoch. At a shared instant process due expiries first, then apply
+corrections and findings in the projection owner's committed order.
+Check for a drop after each change. This order cannot establish
+prior warning.
 
 1. At each qualifying finding commit T, exclude entries outside
    `(T − 30 days, T]` from the count before inserting the new finding.
@@ -275,41 +287,62 @@ committed order. This tie-break never establishes prior warning.
    delivery for review. Delivery, replay and correction cannot trigger
    a decision on an old act.
 
-**One opportunity per episode.** At the first qualifying T atomically
-reserve the episode's only I2 decision. Serialize contenders by
+**Reservation.** At the first qualifying T with no live marker or
+competing term or reservation, reserve one I2 decision and set the
+[marker](#reservation-limit) atomically. Serialize contenders by
 finding commit order. Freeze exactly three inputs for correction
 and exclusions, even with more findings in scope. Use the current
 finding, the prior finding with the earliest qualifying acceptance
 commit and the oldest other prior finding still counted. Break
 selection ties by finding commit order. Keep the choice private.
-No later finding may displace these inputs or start another clock.
+A later finding cannot replace these inputs or restart the issuance
+window.
 
 **I2 issuance.** Require `T ≤ R < T + 24 h` in committed order.
 A shorter authority or evidence deadline controls. At R verify the
 original snapshot, corrections, uninterrupted authority, required
 co-signatures and absence of a competing term atomically. Apply
 `restricted` once for 24 hours from R. Return the original R on
-exact retry without restarting the term. A missed issuance deadline
-exhausts the episode just like issuance. Neither expiry nor reversal
-of a reservation or decision restores the opportunity.
+exact retry without restarting the term. Missing the issuance
+deadline permanently closes that authorization.
 
-**End of episode.** Close on a drop below three, including by
-correction or aging. Process expiries before a same-time insertion,
-including after restart. A fresh rise to three opens a new episode.
-Ordinary aging alone leaves a pending reservation on its original
-snapshot and deadline. It cannot consume the new episode's opportunity.
-While a previous reservation or term is active, skip I2 for that
-finding. Only a fresh eligible finding after the conflict ends can
-reserve the new opportunity. Never queue a second term.
+#### Reservation limit {#reservation-limit}
 
-Keep only a bit for whether the current episode's opportunity has
-been reserved in the private projection's existing Threshold/Stage
-scope. Carry it with the live count under matrix R. Close and erase
-it on the drop. Never extend any finding's retention or keep an
-episode identifier, start time or history. Recover the bit and count
-atomically. Only reservation at T can set the bit. A late outcome
-for an older reservation cannot change the current bit. If continuity
-is uncertain, withhold I2 pending review.
+Use the original erasure deadline of the finding that reserved I2.
+Under [P112 matrix R](../112-nymosium/alpha-baseline.md#clocks) this
+is **T + 44 days**. Here T is the finding commit, not the later
+restriction decision R. Erase the marker at the **earlier** of that
+deadline and the first drop below three. The latter ends the episode.
+A drop by aging or correction counts even if a new finding immediately
+brings the count back to three.
+
+While the count stays at or above three, the marker survives the
+30-day counting cutoff of its finding. Issuance, timeout, reversal,
+retry, a new finding or key rotation cannot clear or renew it.
+The marker only prevents another reservation. It cannot support
+a decision, keep a corrected finding in the count or extend any
+evidence lifetime.
+
+Erasure alone issues nothing. At or after cutoff only a **fresh**
+eligible finding can reserve again, with its own warning check,
+three inputs and deadlines. Never retry a skipped act. Serialize
+contenders even at the exact cutoff.
+
+An earlier drop leaves any otherwise valid pending reservation on
+its original snapshot and deadline. While it or a prior term is active,
+skip I2 for the current finding. Never queue a second term. A late
+outcome cannot change the marker for a later reservation.
+
+Recover the marker and count atomically under [P112](../112-nymosium.md#projection).
+The [same current findings](../113-federation-accountability-policies-and-delegated-sanction-authority.md#marker-order)
+can follow different sequences of drops. Require a verified current
+snapshot or complete ordered updates from a verified checkpoint.
+Apply due erasures before use. If continuity, freshness or the order
+relative to the cutoff is uncertain, withhold I2 pending review.
+Uncertainty cannot extend retention. Keep expiry, appeal and repair
+available.
+
+#### Route selection and correction
 
 **Corrections only reduce authority.** Recheck the premises of the
 route committed at T. Never rerun route selection. Invalidating R
@@ -339,8 +372,8 @@ on its own clock. After K commits, replay returns the same decision
 and no other act can reuse R, even after expiry. Serialize contenders.
 Reject overlapping or queued terms. A finding while a prior term
 or reservation blocks I2 cannot extend it or queue a later effect.
-The I3 route is independent of the episode bit. Never use an I3
-referral as an I2 candidate, even if confirmation fails.
+The I3 route is independent of the I2 reservation marker. Never
+use an I3 referral as an I2 candidate, even if confirmation fails.
 
 Both effects deny new public submissions to W, directly or via delayed
 delivery. I2 preserves existing influence. I3 also withdraws current
@@ -357,7 +390,7 @@ already left its own epoch. Do not use it to prove withdrawal.
 #### Prior notice for I2 {#notice-acceptance}
 
 J explicitly adopts endpoint acceptance under
-[ADP §7.6](../../../normative/50-constitutional-ops/en/ABUSE-DISCLOSURE-PROTOCOL.en.md).
+[ADP §7.6](../../../normative/50-constitutional-ops/en/ABUSE-DISCLOSURE-PROTOCOL.en.md#prior-warning).
 J never skips `notice`. Preserve the separate §9 filing rule.
 
 For every finding the owner signs the complete notice, including the
@@ -687,9 +720,9 @@ its own approvers.
 | --- | --- |
 | Lineage and authority | F, preassigned Genesis identifier G, J, grant J1, mandate M revision 1. Policy organization O has three independent, consenting `sanction-policy` keys P1, P2, P3 in roster 1. Require two distinct eligible keys, outside root custody. |
 | Time | Use UTC origin t0, a 365-day authority interval from t0, adoption at +1 h, `issued-at` and policy signatures at +2 h, pack approval at +3 h, effectiveness at +4 h and verification at +5 h. Expiry is exclusive at t0 + 365 days. Supply authenticated time, roster, withdrawal and control evidence offline. |
-| Proposed body B | F, G, J, M/1, stream S, revision 1, no predecessor, predeclared `issued-at` of t0 + 2 h and effective time t0 + 4 h, expiry t0 + 365 days, profile `accountability-alpha.v1` and P113-001 revision 2 as reviewed in P051-022 revision 1, including its warning-before-act rule, single I2 opportunity per episode, deterministic three inputs, exclusive issuance limit, advocate replacement, veto continuity, appeal, witness, publication and expiry rules. |
+| Proposed body B | F, G, J, M/1, stream S, revision 1, no predecessor, predeclared `issued-at` of t0 + 2 h and effective time t0 + 4 h, expiry t0 + 365 days, profile `accountability-alpha.v1` and P113-001 revision 3 as reviewed in P051-022 revision 2, including its warning-before-act rule, earlier of a count below three and T + 44 days for marker erasure, deterministic three inputs, exclusive issuance limit, advocate replacement, veto continuity, appeal, witness, publication and expiry rules. |
 | Adoption and policy | Both A1 and A2 approve the domain-separated digest of B under J1. The canonical policy payload P is B plus that adoption proof. P1 and P2 sign the exact P under the P104 policy domain. Signatures are detached. |
-| Mandate M/1 | Pin J1, O, roster, purpose, validity and threshold above, fixed mode, S/1 and digest of P. Admit only the listed operations, limits, procedures, oversight and protected floor. Pin revision 3 and the common P112 view digest. No delegation, onward delegation or ratchet. |
+| Mandate M/1 | Pin J1, O, roster, purpose, validity and threshold above, fixed mode, S/1 and digest of P. Admit only the listed operations, limits, procedures, oversight and protected floor. Pin P112-001 revision 3 and the common P112 view digest. No delegation, onward delegation or ratchet. |
 | Pack | Pin the four N01 documents including the digest of M/1 as `sanction/review-policy-ref`. Require independent P076-044 approval. Neither B nor P contains an enclosing mandate or pack digest. Only a later case binds all three digests. |
 
 Run every row through Genesis G4 and CLI, loader and Responsibility
@@ -716,7 +749,7 @@ Keep a still-valid predecessor, filing, expiry and correction available.
 | --- | --- | --- |
 | 0 | Omit all four references | Valid unconfigured mode only outside Alpha. No accountable publication or sanction power. |
 | 1 | Unknown mandatory operation, ambiguous overlap, delegated mode or unsupported ratchet | Reject unsupported or ambiguous policy. |
-| 2 | Permit I4, extend I2 past 24 h, remove the protected corridor, allow R exactly at T + 24 h, create I2 on correction of a referral, treat a rehearing as a new act, treat an unverified R as absent, count a substitute or a queue receipt as earlier notice, compare acceptance only with T, allow equality with A, use an act not decided at the current T, evaluate only the rise to three, renew the opportunity at or above three after issuance or timeout, or let I2 withdraw prior influence | Reject excess power or a different episode rule. |
+| 2 | Permit I4, extend I2 past 24 h, remove the protected corridor, allow R exactly at T + 24 h, create I2 on correction of a referral, treat a rehearing as a new act, treat an unverified R as absent, count a substitute or a queue receipt as earlier notice, compare acceptance only with T, allow equality with A, use an act not decided at the current T, evaluate only the rise to three, clear the marker on timeout or at the 30-day count cutoff while three findings remain, retain it until the episode ends regardless of age, time it from R, renew it on a later finding, ignore an intervening drop at the same timestamp, issue on erasure alone, or let I2 withdraw prior influence | Reject excess power or a different episode rule. |
 | 3 | Permit 13 days to appeal, start on send or endpoint acceptance alone, allow recognizable acts in proportionality review, require a live X1 opening to file, publish a protected draw proof or ruling, retain a readable threshold at the owner or erase a valid union before day 37 | Reject weaker protection or inconsistent clocks. |
 | 4 | Require four of three keys, share the selector with projection, reuse U1 on a new roster, count two attempts as due service, let J represent both parties, treat advocate silence as waiver, permit a second replacement of the advocate for one roster, shorten the replacement window, restore vetoes on a seat replacement, seat two appeal voters or exhaust the independent appeal reserve | Reject unreachable quorum, defective service or failed independence. |
 | 5 | Present an otherwise authorized signed S/2 with M/1 unchanged | Reject an unpinned replacement. Never select by latest timestamp. |
@@ -742,10 +775,13 @@ Endpoint acceptance can support a 24-hour I2 before the person
 reads the warning. Only personal receipt starts the filing period.
 The strict ordering prevents retroactive warnings but sets no
 minimum reading time. A pre-warning series leaves the episode open.
-A later act can qualify without a drop in the count. By contrast,
-if the institution misses the issuance deadline, no later finding
-in that episode can restore its authority. One continuous episode
-can therefore yield at most one I2, even if it lasts for months.
+A later act can qualify without a drop in the count. A missed
+issuance deadline protects the person for the remaining life of
+the marker. Bounding that protection avoids indefinite memory of
+a decision but permits another I2 during continuing abuse. The
+44 days separate reservations in an uninterrupted episode. With R
+18 hours after the first T and immediate issuance at the next T,
+the decisions can be only 43 days and 6 hours apart.
 
 The check does not send A to the projection operator. Outcomes can
 still bound A relative to known warning commits or the I3 act window.

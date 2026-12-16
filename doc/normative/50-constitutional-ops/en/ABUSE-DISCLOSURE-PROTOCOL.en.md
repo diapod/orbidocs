@@ -254,7 +254,7 @@ Every case MUST have a minimum record:
     evidence-based case decision, an appeal path, or the definition of conditions
     for a safe return after repair.
 
-6. Unless [Article X.10](../../40-constitution/en/CONSTITUTION.en.md#const:art-10.10)
+6. <span id="prior-warning"></span>Unless [Article X.10](../../40-constitution/en/CONSTITUTION.en.md#const:art-10.10)
     permits skipping `notice` on explicit evidence of direct danger,
     the person's confirmed receipt of the warning MUST precede the
     act that triggers `restricted`. A policy MAY instead recognize
