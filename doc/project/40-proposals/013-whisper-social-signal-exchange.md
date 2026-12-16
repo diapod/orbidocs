@@ -735,6 +735,28 @@ deletion. Check each reference against its sealed deadline before
 release even when maintenance is delayed. Opening a schedule grants
 neither a content read nor a new retention decision.
 
+The private P024 routes `whisper.participant.memory-list` and
+`whisper.participant.memory-forget` require separate current permissions,
+one live participant lease and a command bound to that session. Use
+`whisper-authored-memory-command.local.v1` and
+`whisper-authored-memory-result.local.v1`. Neither operation requires
+a surviving P015 intent, certificate or relay receipt. The P015 writer
+still serializes the partition and supplies the durable clock floor.
+
+A page examines up to 16 private references in session handle order from
+an exclusive authenticated cursor. Recheck the stored deadline, exact
+shared lifecycle and current authority before returning an ID. Return
+only the session handle, record ID, original acceptance time and deadline.
+Follow the cursor even on an empty page. Pages do not share a snapshot.
+The handle selects one sealed version and cannot authorize an action.
+A stale selection requires a new page. Apply ordinary viewer restrictions
+separately before disclosing the public document.
+
+Forgetting by handle needs no archive access. Keep suppression only
+through the original reconciliation window. After that window remove the
+link without creating a marker. A lost acknowledgement requires a fresh
+read. Neither operation may scan public records for a participant.
+
 Exclude these links and their counts from the explorer, diagnostics,
 exports, events, traces and model inputs. Explain that public records and
 local receipt evidence remain. A single-user node's receipt may suggest

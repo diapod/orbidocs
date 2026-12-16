@@ -725,6 +725,30 @@ Przed udostępnieniem referencji sprawdzić jej zapieczętowany termin,
 nawet gdy sprzątanie jest opóźnione. Otwarcie harmonogramu nie
 uprawnia do odczytu treści ani do nowej decyzji o retencji.
 
+Prywatne trasy P024 `whisper.participant.memory-list` i
+`whisper.participant.memory-forget` wymagają odrębnych aktualnych uprawnień,
+żywej dzierżawy uczestnika i polecenia związanego z sesją. Obowiązują
+`whisper-authored-memory-command.local.v1` i
+`whisper-authored-memory-result.local.v1`. Obie operacje działają po
+wygaśnięciu intencji P015, certyfikatu i potwierdzenia relaya. Właściciel
+zapisu P015 nadal szereguje dostęp do partycji i utrwala dolną granicę czasu.
+
+Strona bada do 16 prywatnych referencji w kolejności uchwytów sesji,
+z wyłącznym, uwierzytelnionym kursorem. Przed zwrotem identyfikatora
+sprawdzić zapamiętany termin, dokładny cykl życia wspólnego rekordu
+i aktualność uprawnienia. Zwrócić tylko uchwyt sesji, identyfikator
+rekordu, pierwotny czas przyjęcia i termin. Podążać za kursorem także
+przy pustej stronie. Strony nie tworzą wspólnej migawki. Uchwyt wskazuje
+jedną zapieczętowaną wersję i nie nadaje uprawnień. Nieaktualny wybór
+wymaga odświeżenia strony. Przed pokazaniem publicznego dokumentu osobno
+zastosować zwykłe ograniczenia widza.
+
+Zapomnienie na podstawie uchwytu działa bez dostępu do archiwum. Znacznik
+zapomnienia zachować tylko do końca pierwotnego okna uzgadniania. Po tym
+terminie usunąć powiązanie bez tworzenia znacznika. Utrata potwierdzenia
+wymaga ponownego odczytu. Żadna operacja nie może przeszukiwać publicznych
+rekordów w poszukiwaniu autora.
+
 Wykluczyć referencje i ich liczbę z eksploratora, diagnostyki, eksportów,
 zdarzeń, śladów i wejść modeli. Wyjaśnić, że publiczne rekordy i lokalne
 potwierdzenia pozostają. Na węźle jednej osoby potwierdzenie może

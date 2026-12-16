@@ -284,6 +284,8 @@ SCHEMA_WHITELIST = (
     "participant-module-reference.local.v1.schema.json",
     "participant-operation.local.v1.schema.json",
     "participant-session-assertion.local.v1.schema.json",
+    "whisper-authored-memory-command.local.v1.schema.json",
+    "whisper-authored-memory-result.local.v1.schema.json",
     "nym-authorship-local-command.local.v1.schema.json",
     "nym-authorship-local-result.local.v1.schema.json",
     "nym-authorship-work-stop.local.v1.schema.json",

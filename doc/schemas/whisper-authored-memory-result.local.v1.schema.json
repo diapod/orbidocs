@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-authored-memory-result.local:v1",
+  "title": "whisper-authored-memory-result.local.v1",
+  "description": "Private P013 reference metadata after local lifecycle verification. No content or permission to publish.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md",
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-result.local.v1"
+        },
+        "action": {
+          "const": "list"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "reference/ref": {
+                "type": "string",
+                "minLength": 43,
+                "maxLength": 43,
+                "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+              },
+              "record/id": {
+                "type": "string",
+                "minLength": 50,
+                "maxLength": 50,
+                "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+              },
+              "recorded/at": {
+                "type": "string",
+                "format": "date-time",
+                "minLength": 20,
+                "maxLength": 35,
+                "pattern": "Z$"
+              },
+              "retain/until": {
+                "type": "string",
+                "format": "date-time",
+                "minLength": 20,
+                "maxLength": 35,
+                "pattern": "Z$"
+              }
+            },
+            "required": [
+              "reference/ref",
+              "record/id",
+              "recorded/at",
+              "retain/until"
+            ]
+          }
+        },
+        "next/after": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "position": {
+              "type": "string",
+              "minLength": 43,
+              "maxLength": 43,
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            },
+            "binding": {
+              "type": "string",
+              "minLength": 43,
+              "maxLength": 43,
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            }
+          },
+          "required": [
+            "position",
+            "binding"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "items"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-result.local.v1"
+        },
+        "action": {
+          "const": "forget"
+        },
+        "forgotten": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "forgotten"
+      ]
+    }
+  ]
+}
