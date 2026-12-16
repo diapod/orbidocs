@@ -288,6 +288,57 @@ current authority before completion; the UI renders its typed result.
 | --- | --- | --- | --- |
 | S039-MEX-001 | Render attended exchange requests through existing actions | todo | Depends on P101-003/004. With no model configured, authorized operators can review the export acknowledgement, copy, import and cancel through one owner path. Foreign-principal, stale, oversized and expired submissions refuse. Packet canaries never enter notifications or previews; model output cannot request the import widget. No programmatic clipboard write precedes explicit consent and click. |
 
+### Protected case notices (proposed Alpha integration) {#protected-case-notices}
+
+[P113 oversight](../../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority.md#oversight)
+requires separate private notices for a person affected and a reporting
+party. For a pooled destination the case owner must verify the
+[P112 X1 proof](../../40-proposals/112-nymosium.md#return-pool)
+for that dispatch before encrypting to the person's one-use key.
+Routing sees only the sealed envelope and
+a one-use address. Expose no participant, nym, case or effect identifier
+to that layer. Reuse the local S039 queue and recipient-bound action for
+a generic prompt at the receiving end. Resolve the protected view at use.
+Keep notice content, links and return material out of previews, durable
+notification bodies, event streams, diagnostics and audit exports.
+
+P051 owns confirmed receipt, objection and appeal clocks, bounded deferral
+and escalation to an independent route. Dispatch, queue insertion, opening
+or dismissing a prompt cannot establish receipt. The appeal window does
+not start without proof of receipt from the intended recipient.
+Keep filing available throughout. [Recovery before first notice](../../40-proposals/051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery)
+uses a protected action outside the notification queue.
+
+Keep the [sealed return pool](../../40-proposals/112-nymosium.md#return-pool)
+outside S039. Eligibility forwards the same scheduled batch on normal
+reconfirmation and recovery. No case-driven request, replacement
+destination or pool locator belongs in a notification or its logs.
+
+For appeal the standing verifier checks a one-use proof against the local
+case. On key loss recheck continuity privately at eligibility without
+revealing the case, the notice or the purpose of appeal. Require fresh
+standing and a new end-to-end exchange to a fresh return key and address.
+The owner issues a new authorized notice. Never forward the original
+content or envelope. Under [P112 N02 and N07](../../40-proposals/112-nymosium.md#acceptance)
+inspect routing and recovery views against the role matrix, including
+after restart. Reject stale, reused and wrong-case proofs.
+
+Treat compelled release as a separate incident. Notify the affected
+person privately as soon as permitted, including after a deferred notice
+survives restart. The case owner tracks any bar to notice and its review.
+No notification action grants disclosure.
+
+Separate acknowledgment of filing and neutral procedural closure from
+a remedy receipt. In the reporting person's protected view show only
+`pending`, `applied` or `corrected` for their own remedy. Consume the case
+owner's confirmed execution and correction receipts. A decision alone,
+an uncertain delivery or a dismissed prompt cannot establish execution.
+Do not emit notices for changes in a private escalation threshold.
+Under P112 N08 and P113 AP13, compare the same report with and without
+earlier findings. Observe identical reporter prompts, release timing and
+receipt state for the same remedy, with no sanction stage, duration or
+history. Exercise wrong-recipient refusal and replay under N12 and AP15.
+
 ## May Implement
 
 ### Native OS Notifications

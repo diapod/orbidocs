@@ -1763,6 +1763,31 @@ refused.
     scoped continuity. Revisit this grammar if P104-013 chooses pairwise or
     scope-specific subjects. Keep both the identifiers and their links out of
     summaries, bundle metadata, directories, advertisements and certificates.
+    For [P112](112-nymosium.md#issuance), review the new profile's public
+    nym descriptor, participant commitment, sealed evidence, redemption
+    proof and status in distinct signing domains. Exclude private role
+    IDs and key digests identifying the participant or another context
+    from public certificates. Qualify those bindings under P112-003.
+    [P112 custody review](112-nymosium.md#reuse) must prove separation
+    of the executor's sealed binding from any identity release key.
+    Reuse the admitted hybrid envelope and purpose-separated descriptors.
+    Verify [P112 notice and standing](112-nymosium.md#notice-and-standing)
+    with independent return keys. Test destination substitution, key
+    loss and replay. Keep the two [digest purposes](112-nymosium.md#exclusions)
+    separate across rotation without a reverse lookup. Use a distinct
+    purpose for the [pool locator](112-nymosium.md#return-pool).
+    Under P112-003 review the participant and X1 derivations against
+    one scoped KDF profile with separate locator and destination
+    authentication labels. Verify the X1 proof against the dispatch
+    nonce before encryption. Test per-issuance envelope binding, seed
+    rotation, erasure, one-use dispatch grants and protected recovery.
+    Neither the pool nor eligibility may receive the seed. Refresh
+    supplies no participant keys to the executor.
+    Record share authentication, independent recovery domains, threshold
+    and erasure tests after backup restore. No commitment or KEM alone
+    proves those properties. Evaluate anonymous issuance under collusion
+    separately in P112-010. Neither a new primitive nor that research
+    profile is required for P104 closure.
 15. **Self-contained artifacts carry full verification material:** root packs
     (each authorized custody key's descriptor), decision bundles, accession
     and enrollment records, and portable, archival or high-stakes artifacts.

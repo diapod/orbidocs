@@ -366,6 +366,11 @@ Pairwise nyms improve decorrelation, but they are not a reputation reset
 mechanism. Abuse, sanctions, and recovery procedures must be able to reason
 through the private mapping under explicit policy thresholds.
 
+[P112](112-nymosium.md#continuity) leaves pairwise contact nyms and
+alias reservations outside the public certificate profile. A lookup,
+alias generation or repeated proof of contact control cannot establish
+continuity of the accountable person.
+
 #### Federation-scoped contact alias {#federation-contact-alias}
 
 **Planned, 2026-11-27 (P058-024).** An active federation member may reserve

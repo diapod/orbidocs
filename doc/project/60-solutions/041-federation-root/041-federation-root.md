@@ -219,6 +219,23 @@ Status:
 
 - `done`
 
+### Accountability profile (proposed Alpha integration)
+
+[P076-048](../../40-proposals/076-federation-identity-and-network-selector.md#nymosium-policies)
+and [P105-019](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-review)
+require a single offline projection for loader, CLI and pre-signing
+review. Resolve the [P112 matrix](../../40-proposals/112-nymosium.md#knowledge-matrix)
+with its exceptions and deadlines for every consumer. Check execution
+and projection access, independent selector control, separate finding
+and adjudicator keys, participant and X1 seed access, expiry of grants
+and coverage of both confirmation clocks by the exclusion cutoff.
+Verify effect visibility at eligibility, fixed rounds and the
+distinct notice routing and standing checks. Check confirmation
+and appeal capacity after private exclusions without case-owner
+lookups. Reject the conflicting N16 cases even with valid pack
+signatures. Evidence of operational independence and the P113
+policy result remain separate qualification requirements.
+
 ### Acceptance Profile Root Seeding
 
 Based on:

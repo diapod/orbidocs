@@ -338,6 +338,24 @@ P081 certificate verification, with explicit bootstrap authority and bounded,
 private request-to-nym metadata. P015 owns acceptor implementation and acceptance;
 the existing local-creation baseline remains unchanged.
 
+### Accountable issuance (proposed Alpha integration)
+
+[P112](../../40-proposals/112-nymosium.md#issuance) reuses the local
+nym key and possession proof. Separate the participant-signed request
+to eligibility from issuer redemption, including reply keys and local
+traces. Keep case custody and authorization outside the vault. A vault
+restore supplies no current status or opening power. Exercise N02,
+N03 and N13 against restored state. Never import earlier applicant
+records into the new profile.
+
+For [N02 and N07](../../40-proposals/112-nymosium.md#notice-and-standing)
+keep the one-use return keys and the random [pool seed](../../40-proposals/112-nymosium.md#return-pool)
+under local custody. Seal the seed afresh to X1 on each issuance.
+Rotate it with enrollment. Restore cannot reactivate a superseded
+seed or exhausted destination or establish standing. After loss,
+verify fresh continuity and require a new notice and challenge.
+Never export those keys or address pools as case evidence.
+
 ### Participant DH Local-Only Role
 
 Based on:

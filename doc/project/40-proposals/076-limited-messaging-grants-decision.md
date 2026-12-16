@@ -1162,6 +1162,11 @@ only change the documentary presentation.
 
 ### Related Whisper authoring bootstrap
 
+The [P112 exchange](112-nymosium.md#issuance) needs separately admitted
+families, single-use invitations and an ephemeral redemption reply.
+The v4 grant below cannot authorize them. Reuse the P015-013 migration
+and keep this bootstrap independent of interpersonal Messaging consent.
+
 `capability-passport.v2` recognizes exactly two additional artifact families
 for `inac-invitation@v1`: `nym-issuance-request-sealed.v4` and
 `nym-issuance-decision-sealed.v4`. Their grants require an independently

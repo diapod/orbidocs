@@ -64,6 +64,23 @@ albo po decyzji dobrowolnego pokoju zrzeszenia o wydaniu publicznego oświadcze
 `association-room-proposal.v1` może więc poprzedzać publiczną pogłoskę, ale nie
 jest jej warunkiem wstępnym.
 
+### Proponowana granica ochrony zgłoszeń w alfie {#protected-reporting}
+
+Zastosuj [P013-REPORT-001](../../40-proposals/013-whisper-social-signal-exchange.pl.md#protected-reporting).
+Za poufne zgłoszenia i pomoc odpowiada podmiot przyjmujący zgłoszenia.
+Zapewnia też niezależną drogę w sprawie dotyczącej operatora. Zgłoszenie
+nie tworzy artefaktu Whisper, depozytu nymu ani źródła. Przy ryzyku odwetu
+[S010-002-REPORT](../010-anon/010-anon.md#privacy-integration-tracker)
+wymaga anonimowego transportu i odrzuca obniżenie poziomu ochrony.
+
+Na zwykłą ścieżkę publikacji P112 trafia dopiero własny publiczny akt
+opiekuna, na który zgłaszający wyraził osobną zgodę. Zwiąż zgodę ze
+sprawdzoną treścią po redakcji i kręgiem odbiorców. Przy publikacji sprawdź
+ponownie uprawnienie opiekuna. Dopuszczone źródło zlicz tylko raz mimo
+przekaźników i ponowień. Wygaśnięcie certyfikatu uniemożliwia jego ponowne
+użycie. Do końca epoki korzystaj ze statusu P015, aby wycofane źródło
+przestało się liczyć bez zmiany historycznych potwierdzeń.
+
 ## Cel {#purpose}
 
 Komponent odpowiada za ścieżkę wykonania na poziomie rozwiązania obejmującą:

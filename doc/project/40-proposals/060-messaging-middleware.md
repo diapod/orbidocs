@@ -548,6 +548,11 @@ If any check fails, the acceptor refuses admission before invoking
 persistence. Refusal classes are first-class operator-visible audit
 events.
 
+[P112](112-nymosium.md#surfaces) preserves this consent boundary.
+Ordinary consented Messaging requires no Nymosium certificate. A future
+recipient policy for unsolicited contact could add a scoped check before
+the prompt. It could never supply consent or block protected appeals.
+
 #### Recipient Mailbox Resolution
 
 After the acceptor has passed AD, passport, scope, and `contacts`

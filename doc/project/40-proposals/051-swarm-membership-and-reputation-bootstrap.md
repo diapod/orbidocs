@@ -389,6 +389,9 @@ A later implementation MAY emit an explicit derived event such as:
   signal Y to author Z".
 
 The threshold policy is local or federation-scoped, not global protocol law.
+For accountable nyms, any such projection stays private and requires
+an independently upheld finding under [section 23](#private-execution).
+Thresholds alone cannot establish authorship.
 
 ### 6. Public Adjudication Must Separate Alarm from Sanction
 
@@ -994,6 +997,49 @@ The more consent-bound and private the context, the stronger the unlinkability d
 This proposal should be implemented in conjunction with the evolving nym and
 root-identity documents, not as an independent identity regime.
 
+#### Private execution for Alpha {#private-execution}
+
+Under [P112](112-nymosium.md#accountability), the merits panel decides
+only the act before it. It sees neither the threshold result nor the
+resulting effect. The same limit applies on review of the merits.
+The private executor maintains the restricted Responsibility projection
+under independent control, separate from eligibility, issuance, custody,
+the ordinary case owner and all panels. Require a separate basis for
+each act. Check the [P113 threshold](113-federation-accountability-policies-and-delegated-sanction-authority.md#profile)
+only on authorized transitions. No caller may submit pairs of acts or
+vary a window to discover a common subject.
+
+For quarantine, a separate confirmation panel privately checks the
+proposed measure against the authorized predicate and redacted grounds.
+The [private projection](#private-case-projections) screens the frozen
+candidate pool against every contributing case and the current act
+before the draw. Keep the contributing list private. Recheck exclusions
+and the predicate at confirmation. Missing independence, evidence,
+quorum or appeal reserves blocks quarantine.
+
+The proposed [U1 procedure](../../normative/50-constitutional-ops/en/IDENTITY-UNSEALING-BOARD.en.md)
+permits private execution with `scope_granted = none`. A separate
+`node_id` decision concerns a specific infrastructure abuse only.
+Stay any irreversible disclosure until confirmed notice, expiry of the
+objection window and resolution of timely objections. Only an independently
+authorized, narrowly necessary response to imminent danger may depart
+from this sequence. Record the grounds and require prompt independent
+review and notice. Alpha exercises disclosure refusals only.
+
+Give the affected person private notice, reasons, appeal status and
+separate challenges to the binding and the merits. Preserve access
+after key replacement, expiry and correction. Verify standing without
+exposing a stable identifier to any panel. Route complaints about
+officials outside the implicated body.
+
+Only the designated case execution owner and authorized oversight may
+receive the actual effect receipt. A reporter can verify only the status
+of a remedy in their own case (`pending`, `applied` or `corrected`).
+Require observed action on that remedy before reporting `applied`.
+When no such remedy applies, issue a separate neutral procedural closure.
+Neither path reveals other findings, threshold crossings, sanction
+selection or a target identifier.
+
 ### 24. Concrete Mechanisms Remain Community-Policy Objects
 
 The following items are intentionally left as policy parameters or later
@@ -1013,6 +1059,20 @@ artifacts:
 
 Orbiplex should freeze the shape early, but not pretend that every community
 must share identical social mechanics.
+
+**Required Alpha policy.** [P113](113-federation-accountability-policies-and-delegated-sanction-authority.md#profile)
+binds one such set of rules to the root through P076-048. Responsibility
+validates their meaning and selects the procedure. Count independently
+upheld acts in scope. An alarm, a low score or an opinion cannot
+establish a finding. Reuse the existing mandate, private case and
+effect boundaries with a versioned publication profile. Preserve
+the scope of the earlier local test-subject qualification.
+
+P113-004 supplies the policy evaluation. P112-007/008 and P113-005/006
+require the applicable P051-006/007 and P051-019/020 paths for confirmation,
+notice, appeal, deadlines and observed correction.
+The optional [council gates](113-federation-accountability-policies-and-delegated-sanction-authority.md#voting)
+cannot replace a required independent panel or authorize opening a nym.
 
 ### 25. Close the Correction Loop Without Creating Another Authority Plane
 
@@ -1167,6 +1227,83 @@ self-adjudication. Neither a missed repair deadline nor a pending outcome review
 renews a protective restriction or establishes a new violation by itself.
 
 ## Reuse and Implementation Recommendations
+
+### Private case projections
+
+At each upheld finding, admit its keyed reference digest together with
+the complete set of scoped keyed digests of everyone who adjudicated it.
+Authenticate completeness against the signed roster and finding revision.
+Use a key purpose distinct from finding references, with custody
+independent of projection storage. Match adjudicators by verified
+continuity within scope, including across key changes. Keep raw
+identities, rosters and findings with their owners.
+
+The independently controlled selector freezes the full candidate pool
+including reserves, assigns fresh positions in random order and keeps
+the sole position-to-person map. Follow [P112 screening](112-nymosium.md#exclusions).
+The projection compares only keyed digests at opaque positions with
+the union of exclusions. Return a mask and proof of complete screening
+bound to this ordered pool, draw and revision. Verify both before
+applying the prescribed draw order. Never reverse a reference or query
+a case owner. Reuse the frozen inputs on retry and for replacements.
+Check continuity across key rotation. Missing coverage, an uncertain
+match or an expired proof blocks quarantine.
+
+Bound the projection by the rule window plus the applicable appeal
+period. When a measure depends on a series, preserve its full exclusion
+set through the [act window plus confirmation time C](113-federation-accountability-policies-and-delegated-sanction-authority.md#confirmation-clock)
+unless invalidated earlier, even after a finding ages out. Retain
+only the resulting screening proof for the frozen draw and appeal
+reserve for bounded review. Neither record can extend counting or
+authorize a new series.
+Expire each index and its recoverable copies at its own cutoff.
+
+Reuse P051-006/007 for independent review and deadlines, P051-019/020
+for protected participant actions and S039 for private notices. Encrypt
+each notice end to end only after the owner verifies the
+[nonce-bound X1 proof](112-nymosium.md#return-pool) for the exact
+one-use destination. Routing sees only the envelope. Keep the local case
+reference inside the ciphertext. Verify a single-use proof of standing
+bound to that local case, action and challenge. After key loss, repeat
+the ordinary private continuity check at eligibility. Replace the
+[sealed pool](112-nymosium.md#return-pool) on the normal schedule
+without certificate renewal. Use [pending notice recovery](#pending-notice-recovery)
+if the person has no case reference. X1 checks continuity for
+the replacement dispatch. Only the independent standing verifier
+checks the new appeal proof. Eligibility receives no case reference,
+challenge or appeal signal.
+Preserve party veto rights.
+Send only separately authorized effects to [P018-15](018-layered-capability-limited-participant-restrictions.md#implementation-status).
+Recompute dependent decisions at their original cutoff on correction.
+Keep source receipts private. Remote case replication (P051-009) and
+qualification of the broader case service remain separate.
+
+#### Recover an undelivered notice {#pending-notice-recovery}
+
+On an authenticated private refusal due to an active measure,
+eligibility returns its opaque `local/update-ref` to the affected
+participant. Offer recovery directly from that refusal, without an
+old nym key, case reference or prior delivery. The participant sends
+the reference through the protected route to effect execution.
+Resolve it against the current local effect source and revision.
+Only the corresponding pending action reaches the case execution
+owner, who issues a one-use challenge. Keep the reference out of
+case records, panels, notices and logs. Never call back to eligibility.
+
+The reference only locates an effect. Require [X1 rebind](112-nymosium.md#return-pool)
+and a fresh verified destination before releasing a new notice.
+Reject mismatches and replay without revealing case existence or
+consuming another person's opportunity to recover. End lookup on
+correction or expiry. Keep independent filing and review available
+even when the reference is unavailable. Neither a refusal nor an
+unconfirmed notice starts a clock or satisfies a notice prerequisite.
+
+Independent oversight reviews attempted misuse, refusals, delayed notice
+and reversals under its own mandate. Record compelled release as a
+separate incident. Notify the affected person as soon as legally permitted.
+Recheck any notice restriction until it lifts. Use fixed reporting periods and
+confidential totals. Suppress small cells and complementary breakdowns
+that would reveal them. Provide no arbitrary filters or case drill-down.
 
 ### Existing Seams and Their Limits
 
@@ -1664,6 +1801,48 @@ is to verify the declared evidence contract, not automate the social truth of a
 judgment. Reuse existing atomic report persistence; extract genuinely shared
 retention helpers only where needed rather than cloning Story 013's runner.
 
+### Additional Alpha acceptance for private execution
+
+- **P112 N02/N07.** Inspect eligibility, routing and standing verification.
+  Eligibility sees the affected participant, operation, scope and term,
+  with no nym or act supplied. Combine this view with public status
+  releases under N17 to check what the office can infer. Routing sees
+  only the envelope and one-use address.
+  Lose the device before delivery. Recover from the private refusal
+  without exposing an appeal to eligibility. Reject a reference alone,
+  replay and proof substitution between two local cases.
+- **P112 N07/N08 and P113 AP13.** After operational erasure, keep the act
+  and report-specific remedy fixed. Vary only the private history to
+  reach one, two or three eligible findings. Require identical merits
+  and reporter views, including notices and retries. Verify the effects
+  privately at the second node. Refuse linkage queries, mixed roles and
+  identity release. With no remedy, verify neutral closure without
+  `applied`. Inspect the stored projection and test its cutoff.
+- **P113 AP06/AP13.** Hold one owner's local history and the total
+  series size fixed. Include zero, one or two of that owner's findings,
+  filling the series from other owners. Require identical views and
+  no callbacks to any owner. Exclude an earlier adjudicator even after
+  counting ends, key rotation, retry and reserve substitution. Withhold
+  quarantine on incomplete sets, proof expiry, loss of the last eligible
+  reviewer or correction of a prerequisite. Run the [AP06 comparisons](113-federation-accountability-policies-and-delegated-sanction-authority.md#draw-views)
+  against public panel records and substituted position masks. With
+  N13 confirm a day-29 act on day 33 and verify erasure on day 37.
+- **P112 N12/N14.** Appeal through a replacement key during issuer
+  outage. Correct one finding, read back dependent withdrawals and
+  preserve other limits. Check access to reasons after correction and
+  verify the appellant's private readback. A correction confined to
+  another case leaves the reporter's view unchanged.
+- **P113 AP14.** Report an abusive request by an official. Verify
+  independent handling and an auditable outcome. Check logs, receipts
+  and successive statistics for links across cases and recovery of
+  suppressed counts. Simulate an external demand and record a compelled
+  release separately. Defer notice while prohibited and deliver it
+  when the bar lifts.
+- **P113 AP15.** Block disclosure during an objection. Check notice,
+  an independent hearing after key loss and emergency deadlines.
+  Use synthetic decision vectors only. Release no identifying data
+  in Alpha.
+
 ## Trade-offs and Failure Modes
 
 - Composition avoids parallel stores, transports and UI engines, but source-aware
@@ -2106,3 +2285,9 @@ new panel merits or all systemic-repair work.
 |---|---|---|---|---|---|
 | P051-019 | todo | P024-009; P051-002; P051-005; accepted P018 protected-operation contract | Freeze independent-participant case list/detail/protected-action/result projections and signing adapter inputs. Pin policy/case/decision/effect revisions, current actor scope, protected-operation classification, bounded continuation, disclosure and authoritative receipt/readback semantics. Preserve owner-local outcome classes and typed desynchronization/unknown/refusal; no generic blocked-participant switch. Fixtures include a restricted subject retaining admitted procedural access, a pending correction and stale case/actor references. Multiple admitted policies need explicit selection or a bounded complete owner projection; never silently pick the first policy. | P051-020; optional P098-024 |
 | P051-020 | todo | P051-019; P024-010; P051-005 | Replace operator-derived participant context/signing for the independent path with verifier-admitted actor input; retain an explicit legacy/local-primary adapter. Deliver bounded own-case/action/readback/activity projections over existing service facts, S039 notices and signed-command authority. Qualify P/Q isolation, protected access, policy/revision change, lost reply, desynchronization and receipt-confirmed correction. No new sanction engine, UI signature authority or automatic retry of coercive effects. | P098-024 |
+
+### Alpha private execution tracker
+
+| ID | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
+|---|---|---|---|---|
+| P051-021 | todo | P051-002, P112-003, P113-003 | Exercise separate execution control, keyed exclusions at finding commit, bounded measure evidence, independent selection by position mask without owner queries, X1-verified notices, refusal-based recovery before first delivery, single-use standing after key loss, role-specific receipts, neutral closure and independent oversight on synthetic fixtures. Require identical owner, merits and reporter views in the [integration scenarios](#additional-alpha-acceptance-for-private-execution), including AP06 and N02/N07. Test deferred notice of compelled release. | P112-007/008, P113-005/006 |

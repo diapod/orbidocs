@@ -645,6 +645,94 @@ case desynchronization or missing authority stays a typed owner refusal. Approve
 correction is not confirmed retraction without the exact host receipt. My activity's
 `cases` key is navigation and never substitutes for a Responsibility case identity.
 
+<span id="accountability-views"></span>
+
+**Accountability views for Alpha.**
+
+The [P112 Alpha gate](112-nymosium.md#alpha-gate) requires usable
+participant-bound inspection, notice, appeal and correction even when
+issuance is denied or the old nym is gone. Explain who can open the
+link and until when before requesting a certificate. Reuse existing
+protected routes. The broader optional Responsibility workspace keeps
+its own delivery scope.
+
+Before enrollment and on material change render the
+[P112 role and knowledge matrix](112-nymosium.md#knowledge-matrix)
+used in the acceptance tests. Identify each operator, what it can see,
+its administrators, jurisdiction, recovery access and retention limits.
+Distinguish the execution and private projection operator from both
+offices and the deposit custodians. Explain what the attester and executor
+learn, which combinations of access could link nyms, and what simultaneous
+revocations could reveal. Distinguish declared control from verified
+independence and show unresolved dependencies before any commitment.
+
+Explain [the limits of separation](112-nymosium.md#view-exceptions)
+before enrollment. Private execution can link authorized findings.
+Storage can link pool uses within an epoch. A seed copied during
+the executor's isolated check could link epochs until enrollment
+rotation and, with symmetric authentication, authorize a substitute
+address. Eligibility and execution together could infer who gets
+a notice and when. Rotation cannot undo earlier observations.
+Explain how published panel records could identify a case and who
+holds the position map.
+
+Eligibility knows which operation is restricted for a participant,
+in what scope and until when. It receives no nym, act, grounds or
+stage. It may infer the stage. In a sparse topic it may even identify
+a nym and act by matching active handles and timing to public status
+changes. Check the explanation against N02, N07 and N17.
+
+Explain confidential intake, required anonymity at risk of retaliation
+and the independent route for a complaint about an operator. Never
+preselect public relay. If anonymous delivery is unavailable, explain that
+this attempt was blocked, preserve any uncertainty about earlier delivery,
+keep the draft local and show independent help. Display
+locally supplied descriptions and plain-text addresses of external
+anonymous reporting channels for manual use. Identify the source of the
+list and say that Orbiplex has not verified the channels or their anonymity.
+Do not probe, prefetch, open or forward any data to them. Test the refusal
+and help view offline under [N15](112-nymosium.md#acceptance).
+
+For the [P113 Alpha profile](113-federation-accountability-policies-and-delegated-sanction-authority.md#acceptance)
+show the participant which finding and policy revision apply, the exact
+topic, effect, expiry and appeal deadline. Show the filing window as
+not yet started until the case owner confirms receipt by the affected
+person. Preserve the ability to file earlier. Distinguish an alarm, a
+pending confirmation, an applied limit and a correction verified by
+readback. Filing an appeal is not proof of correction.
+Show separate challenges to the binding, merits and proposed disclosure.
+Default an [appeal](113-federation-accountability-policies-and-delegated-sanction-authority.md#appeal-views)
+to one finding. Preserve proportionality review without disclosing the
+series. Only the appellant may opt to share specific additional findings.
+Preview the exact panel view, recipients, retention and resulting links
+before filing. Use the owner's authorized projection for preview and
+submission. A change to scope, recipient or revision requires fresh
+review and consent. Never disclose a stable participant identifier.
+
+Use the protected return path in [S039](../60-solutions/039-notifications/039-notifications.md#protected-case-notices).
+Offer [notice recovery](051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery)
+on a private refusal for an active measure. Require no prior notice
+or case reference. Keep the opaque reference out of URLs and logs.
+The standing verifier checks a one-use proof bound to the local case.
+After key loss, obtain a fresh private continuity check without giving
+the eligibility office any case signal. Use the same scheduled pool
+refresh as for routine reconfirmation. Re-establish standing with a
+fresh proof. Show the newly issued notice only after a new end-to-end
+exchange. Never redirect the original message to a replacement key.
+
+Distinguish confirmed private notice from dispatch. For a compelled
+release show the affected person a separate incident notice as soon as
+permitted. Acknowledge filing independently. Close a case without a
+remedy with a neutral procedural notice. Keep the reporter's private
+receipt for a remedy in the reported case to one of
+`pending`, `applied` or `corrected`. Require confirmed execution or
+correction for the latter two. Exclude sanction stage, duration, reasons,
+prior history and target identifiers. Compare the same reported act with
+and without earlier findings under N08/AP13. Crossing an escalation
+threshold must not change the reporter's view, notice content, visibility
+or timing of that case's remedy receipt.
+Exercise N12/N16 and AP14–AP15 after restart and during issuer outage.
+
 **Sensorium Web and Mind.** "Mind" here means P096 BrainFlow/EEG, not a new component.
 P082 owns the authorized observation port: bounded read/read-next, lease, cursor,
 backpressure and revocation. P084/P096 own the source-specific projections. UI never
@@ -1339,7 +1427,7 @@ with an operator or module path.
 | Participant context / 010a, 004b, 006, 009 | [P024-009/010](024-capability-passports-and-network-ledger-delegation.md#participant-access-tracker-2026-11-06), [P080-048/049](080-multiplexed-middleware-channel-executor.md#participant-context-carriage-tracker-2026-11-06), [P095-012](095-node-ui-interaction-layer.md#participant-session-adapter-tracker-2026-11-06), all `todo` | P024-009 and P080-048 freeze semantics/carriage; P024-010, P080-049 and P095-012 deliver verifier, module bridge and session producer. P057-011 recipient binding and P080-011 operator evidence are antecedents, not independent-participant proof. Pod-user session UX remains separate. |
 | Memory membership and scoped reads / 010b, 009 | [P036-012/013/014](036-memarium.md#participant-memory-view-tracker-2026-11-06), [P024-011/012/013](024-capability-passports-and-network-ledger-delegation.md#participant-access-tracker-2026-11-06), [P047-001](047-classification-label-propagation.md#participant-read-surface-tracker-2026-11-06), all `todo` | P036-012 freezes membership before P024-011 freezes read scope and grant provisioning policy. P036-014 delivers producer bindings; P024-012 verifies and P024-013 provisions scoped grants. P036-013 delivers filtered reads/materialization; P047-001 qualifies classification. Neither a membership fact nor a fixture passport supplies the full access path. |
 | Personal records and retention context / 009 | [P036-004–007](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27), all `todo` | Consume the bounded personal-record/attachment representation (007), retention decisions (004), ordinary expiry (005) and derived-artifact invalidation (006). An earlier generic entry/fact browser is a partial slice; it cannot claim this personal-record and retention coverage. UI does not implement a second expiry engine. |
-| Participant Contribute / 010c, 006 | [P013-PA-001–003](013-whisper-social-signal-exchange.md#participant-access-tracker-2026-11-06), [P015-009/010](015-nym-certificates-and-renewal-baseline.md#participant-applicant-and-authorship-tracker-2026-11-06), all `todo` | PA-001 defines intake/candidate custody and handoff; P015-009 freezes participant actor/Vault operations. PA-002 and P015-010 implement their respective paths; PA-003 composes the real workflow. Existing P015-001–003/006 and operator Gates A/B remain bounded antecedents. |
+| Participant Contribute / 010c, 006 | [P013-PA-001–003](013-whisper-social-signal-exchange.md#participant-access-tracker-2026-11-06), [P015-009/010](015-nym-certificates-and-renewal-baseline.md#applicant-authorship-and-exchange-tracker), all `todo` | PA-001 defines intake/candidate custody and handoff; P015-009 freezes participant actor/Vault operations. PA-002 and P015-010 implement their respective paths; PA-003 composes the real workflow. Existing P015-001–003/006 and operator Gates A/B remain bounded antecedents. |
 | Browse and rumor assessment state / 010c, 006 | [P026-014/015](026-resource-opinions-and-discussion-surfaces.md#participant-viewer-tracker-2026-11-06) and P013-PA-003 `todo` | P026-014 freezes actual participant viewer/continuation; P026-015 delivers its projection using the accepted local contracts and P026-006. PA-003 qualifies the real Whisper consumer; its results feed the still-partial P013-AE-001/P026-007/008 matrices. Those aggregate statuses are not reverse dependencies. No raw fallback or sealed-round prerequisite. |
 | My rumors / 006 | [P013-DFR-003](013-whisper-social-signal-exchange.md#dormant-fact-resonance-2026-10-27) and [P036-008](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27) `todo` | DFR-003 now explicitly depends on P036-008, P013-PA-003 and P095-012: both authored references and confirmed record–rumor links, bound to the participant. P036-007/004 remain transitive prerequisites. An authored-only early view does not complete this outcome. |
 | Follow-on attention for record/rumor lifecycle | [P057-015/016](057-user-and-operator-notifications.md#tracking) `todo` | Add resonance and retention notices when those owner events are delivered; reuse their upstream P078/P036 dependencies. These extend the general inbox from 004 and are not prerequisites for that baseline. Their UI availability waits for their owner gates; the current absence of those events does not remove the planned integrations. |
@@ -1388,7 +1476,9 @@ P091-016 consumption, P095-014 representation and P111-001 localization
 join at P098-002b. P098-003 reuses the P111-002 renderer. Inventory/graph
 tooling, route migration, independent actor runtime and optional provider gates
 remain separate.
-Optional P098-024–028 have named closures and never become P098-017/023 prerequisites.
+P098-024–028 have separate profile gates outside P098-017/023. The narrow
+[accountability views](#accountability-views) in P098-024 remain mandatory
+for P112/P113 even if the broader workspace is omitted.
 The initial profile and P098-005a do not wait for independent participant runtime.
 Whisper producer bindings precede read-view provisioning; authoring does not wait
 for the explorer. Coordination records consume actual outputs, while delivery-lane summaries derive status and create no

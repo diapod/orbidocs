@@ -57,6 +57,22 @@ an opt-in association room decides to make a public statement. An
 `association-room-proposal.v1` is therefore a possible precursor to public gossip,
 not a prerequisite.
 
+### Proposed Alpha boundary for protected reports {#protected-reporting}
+
+Follow [P013-REPORT-001](../../40-proposals/013-whisper-social-signal-exchange.md#protected-reporting).
+Leave private reporting and help with the protected intake owner, including
+the independent route for a complaint about the operator. A report creates
+no Whisper artifact, nym deposit or source. When retaliation is a risk,
+[S010-002-REPORT](../010-anon/010-anon.md#privacy-integration-tracker)
+requires anonymous transport and refuses any downgrade.
+
+Only a separately consented public act by the steward enters the normal
+P112 publication path. Bind consent to the reviewed redaction and audience.
+Recheck the steward's eligibility at publication. Count the admitted source
+once across relays and retries. Natural certificate expiry prevents new use
+of that certificate. Reuse P015 status through epoch end to remove a revoked
+source from current counts without rewriting historical receipts.
+
 ## Purpose
 
 The component is responsible for the solution-level execution path of:

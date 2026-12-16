@@ -469,6 +469,12 @@ Across the block:
 The ratchet flag itself cannot be turned off. Cases with no clear direction
 are Open Question 5.
 
+[P113](113-federation-accountability-policies-and-delegated-sanction-authority.md#ratchet)
+proposes a separate commitment for sanction rules. This ratchet does
+not cover those rules. The two commitments must hold independently.
+An intervention, warm-up override or delegated revision cannot widen
+the other mandate.
+
 **Widening without the ratchet.** A pack that widens any power takes effect
 for the widened keys only after the notice period of the previous pack's
 `guardian/widening-notice`, counted from the new pack's issue time. Until
@@ -591,6 +597,18 @@ sealed rather than published.
 row, satisfies no real-world identity requirement.
 
 ### 12. Boundary: identities issued under federation authority {#identities}
+
+[P112](112-nymosium.md#mandates) follows this separation. Guardians
+can review the federation's choice of continuity provider, nym issuer
+and independent reviewers. Root signing and interventions grant none
+of these roles. The Alpha profile can use an independently admitted
+provider without deciding P107-013.
+
+No `guardian/powers` action adjudicates a participant. A future
+[P113 ratification](113-federation-accountability-policies-and-delegated-sanction-authority.md#voting)
+by Guardians needs a separate mandate and a private decision under
+the applicable procedure. A pending vote has no sanction effect.
+The intervention publication and provisional-action rules do not apply.
 
 Guardians assign no IAL to other identities:
 

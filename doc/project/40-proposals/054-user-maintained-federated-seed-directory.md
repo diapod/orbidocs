@@ -468,6 +468,11 @@ routing subject or mailbox/contact surface, not to the root participant. The
 Seed Directory projection may help locate candidate nodes for that routing
 subject; it should not become a public oracle for `nym -> participant`.
 
+For [Nymosium](112-nymosium.md#mandates), discover issuer endpoints
+through service passports. Co-hosting or official status confers no
+issuance, continuity or opening authority. Never project ticket handles,
+private bindings, case files or subject-level restrictions here.
+
 ### Read Path
 
 ```text

@@ -172,6 +172,16 @@ P098-010 has three independently reviewable subgates, initially `todo`:
 
 ### Optional Owner Integrations
 
+The broader integrations remain optional for the P098 baseline. P112
+and P113 independently require the protected views in P098-024 for Alpha.
+
+For P098-024 compare the enrollment explanation with the N02 and N07
+role views during and after a restriction. Test a lost notice and key
+replacement. Observe no filing countdown before confirmed receipt,
+no case signal to eligibility during recovery and no redirection of the
+original notice. Require a fresh encrypted exchange and reject a reused
+or wrong-case standing proof.
+
 These rows preserve planned integrations without enlarging the two baseline profiles.
 They are `todo`, with independent start/closure: absence of one must not disable
 another or hold P098-002a/017/023 open. Existing protected Responsibility routes
@@ -180,7 +190,7 @@ their preservation is not deferred to independent-participant completion.
 
 | ID | Status | Dependencies | Deliverable and gate |
 |---|---|---|---|
-| P098-024 | todo | P098-003; P095-012; P051-020 | Integrate independently admitted Responsibility case inspection/protected actions and optional activity/attention links. Consume exact owner outcomes and protected-operation admission; never infer a subject ban from a generic unavailable flag or hide protected recovery solely through category placement. Test pending/uncertain effect versus confirmed correction, source revision changes, P/Q refusal and private fragments. My activity category is not a Responsibility case schema. No lifecycle V4/V5 or new appeal merits procedure is implied. |
+| P098-024 | todo | P098-003; P095-012; P051-020 | Integrate independently admitted Responsibility case inspection/protected actions and optional activity/attention links. Consume exact owner outcomes and protected-operation admission. Never infer a subject ban from a generic unavailable flag or hide protected recovery solely through category placement. Test pending/uncertain effect versus confirmed correction, source revision changes, P/Q refusal and private fragments. For the mandatory [P112 and P113 views](../098-alpha-ui.md#accountability-views) test the shared enrollment matrix and X1–V3 disclosures against N02/N07/N17, offline external guidance with zero sends, private notice, separate objections, scope preview before independent review and indistinguishable reporter views under N08/N12/N15/N16 and AP13–AP15. My activity category is not a Responsibility case schema. No lifecycle V4/V5 or new appeal merits procedure is implied. |
 | P098-025 | todo | P098-003; P095-012; P082-024; P084-017 | Integrate authorized Web snapshot/status observation through P082, with bounded leases/cursors, exact version/generation, current classification and retained-representation availability. No GET/navigation/return causes refresh, fetch, retain or publication. Operator source management stays separate. Expired original custody does not permit refetch; original-backed review/handoff remains P098-027. |
 | P098-026 | todo | P098-003; P095-012; P082-024; P096-020 | Integrate the named synthetic BrainFlow participant observation/status profile and owner-admitted protected stop through the same P095 boundary. Preserve viewer versus measured-person consent, instance/source/session identities, freshness and cleanup uncertainty. Closing this row proves only its synthetic profile. Real-device enablement additionally requires P096-021 and route-specific evidence for the selected tuple; no physical support is inferred from this row or UI fixtures. |
 | P098-027 | todo | P098-005a; P095-012; P078-018 | Integrate participant-authorized Web finding review and explicit finite-original-backed creation of an unpublished Whisper draft. Reuse the common guided frame, preserve exact source/review/custody/recipient bindings and draft intent, and display the receiver-authorized draft summary/result through idempotent readback. Changed review or expired custody refuses; no fetch, signing or publication authority transfers. Completion ends at the retained draft and its authoritative readback. Offer onward contribution only when P098-005b is available; it is not a prerequisite for draft creation. This optional path waits for neither Whisper publication/crypto/viewer delivery nor My rumors or explorer completion and does not gate ordinary Whisper inputs, observation or baseline delivery. |
@@ -225,8 +235,9 @@ owner tracks. P098-016/017/018/022/023 organize their delivery records; P098-019
 retired in favor of derived report views. P098-023 is the final delivery gate and
 consumes P098-007's integrated acceptance. There is no reverse dependency from
 implementation/owner tasks to these coordination rows. P098-008/013 and P095-015 are
-deferred and outside this closure. P098-024–028 are optional integrations with their
-own profile gates, also outside the baseline closure. Ask or delegate requires both
+deferred and outside this closure. P098-024–028 have their own profile
+gates outside this baseline, including the mandatory accountability
+views for P112/P113. Ask or delegate requires both
 P066 inquiry and one
 bounded P073 task (P098-015); My activity/Resume requires the named owner projections
 and a real recoverable draft (P098-014). Message someone requires P098-012; Find

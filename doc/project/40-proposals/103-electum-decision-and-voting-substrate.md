@@ -881,6 +881,12 @@ shared infrastructure.
     composition revision) and majority evaluation may delegate to it. No forced
     migration.
   - `review-vote.v1` should be reconciled with `electum-ballot.v1` (P103-011).
+- **[P113 council and Guardian approvals](113-federation-accountability-policies-and-delegated-sanction-authority.md#voting).**
+  P113-010 uses a case-bound roster after exclusions and, when required,
+  nested `ratify` over an adopted result. An organization signature
+  cannot substitute for a required vote. Keep the vote and its existence
+  inside the authorized private procedure. The Alpha profile uses P051
+  directly and does not depend on P103-011.
 - **P016.** Multi-approver community-pool disbursement is the natural first
   binding consumer through `council-approval.v1`.
 - **`DIA-FED-001`.** Federation decisions get their first protocol. A

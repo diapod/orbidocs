@@ -400,6 +400,12 @@ performs updates. Conformance (§5) works the same on every platform.
 - **Effect of each floor.** It restricts only the surfaces it names, and only
   from `effective_at` onward.
 
+[P113](113-federation-accountability-policies-and-delegated-sanction-authority.md#revisions)
+reuses this separation of policy issuance, ordering and activation.
+The two families retain distinct signing domains, authorities and
+validators. A conformance or emergency signer gains no mandate over
+participant sanctions.
+
 #### 5.2 What a floor may observe
 
 Observation kinds form a closed set. A new kind needs a schema revision, so

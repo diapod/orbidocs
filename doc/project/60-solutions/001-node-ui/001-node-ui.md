@@ -356,6 +356,52 @@ Status:
   top-ups, and manual settlement actions are visible in Node UI. Broader
   disclosure exploration is still an operator-surface hardening item.
 
+### Private reporting and accountability views (planned for Alpha)
+
+[P098-024](../../40-proposals/098-alpha-ui.md#accountability-views)
+uses the protected participant surface. Render the
+[P112 knowledge matrix](../../40-proposals/112-nymosium.md#knowledge-matrix)
+before enrollment and after material changes. Show actual administrative
+and recovery access, the separate execution and projection operator's
+ability to link authorized findings, the limits of oversight and residual
+risks of collusion. Explain that eligibility sees the participant and,
+for the restriction's lifetime, the operation, scope and deadline.
+The office receives no stage, grounds, nym or act. It may infer the
+stage and, in a sparse topic, identify a nym and act from the timing,
+active handles and public status changes. Show the risk from public
+panel records. Pool storage links uses within an epoch. A seed copied
+at X1 could link epochs until enrollment rotation and could authenticate
+a substitute address under the symmetric profile. Eligibility and
+execution together could infer who gets notices and when. Check these
+[disclosures](../../40-proposals/112-nymosium.md#view-exceptions)
+against N02, N07, N16 and N17.
+
+Keep confidential help and anonymous reporting distinct. Require an
+independent route when reporting an operator. On anonymous route refusal,
+keep the draft local. Offer locally listed external anonymous channels as
+unverified plain text with their provenance. Render no active links, URL
+previews or remote assets. Test with network observation that opening
+the help view and retrying an unsupported route cause no external requests,
+automatic app launch or transfer of draft, identity or case data.
+
+Reuse [S039 private notices](../039-notifications/039-notifications.md#protected-case-notices).
+Start no appeal countdown without owner-confirmed receipt. After key
+loss, offer private continuity recovery without sending the case or any
+appeal context to eligibility. Require a fresh encrypted exchange and
+one-use proof of standing for the local case. Keep recovery available
+without the former nym or a current publishing certificate. Offer
+[P051 recovery](../../40-proposals/051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery)
+directly on a private refusal even before the first notice arrives.
+
+Start with one finding. Preview exactly what the panel will see before
+filing. Share additional findings only by explicit selection and fresh
+preview. Recheck the approved scope and panel at submission. Keep the
+reporter, target, private binding and case narrative out of shared
+navigation and notification previews. Use only the
+reporter's authorized case-specific receipt projection. Compare views
+and timing across escalation with N08/AP13, and test protected access
+and notice separately with N12/N15/N16 and AP14–AP15.
+
 ## May Implement
 
 ### Archivist and Retrieval Views

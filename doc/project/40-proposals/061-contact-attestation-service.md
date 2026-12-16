@@ -21,6 +21,18 @@ contact-catalog admission. Higher influence surfaces still require the relevant
 entry profile, sponsorship, probation, reputation, IAL, and anti-collusion
 checks.
 
+[Nymosium](112-nymosium.md#continuity) may consume contact control at
+that strength. Shared or recycled contact details cannot carry a sanction
+to another holder. Protected re-enrollment requires separate evidence of
+continuity within the admitted uniqueness scope.
+
+[R015](../50-requirements/requirements-015-newcomer-surface-limits.md#protected-access)
+preserves confidential reporting and help without contact attestation.
+In [P112 N15](112-nymosium.md#alpha-gate), verify that a person without
+a phone or email can use protected intake without creating a challenge,
+sending a delivery target or disclosing the report to this service.
+Never use a contact check as a substitute for proof of uniqueness.
+
 ## Role and Discovery
 
 An attestation service is a role advertised through Seed Directory discovery.

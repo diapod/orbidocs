@@ -300,6 +300,12 @@ Defaults:
 
 This closes the "silent openness" footgun.
 
+For the [P112 Alpha profile](112-nymosium.md#admission), intersect every
+mode with current eligibility on protected actions. Even `open`, a
+valid passport or a historical admission receipt cannot waive this
+check. Defer on stale status. Keep historical verification separate
+from the authorization of a new effect.
+
 ### 5. Predicate Grammar for Tiered Access
 
 `layered` ingest modes compose from predicates. The grammar is small

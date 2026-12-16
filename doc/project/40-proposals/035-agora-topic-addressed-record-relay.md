@@ -2747,6 +2747,14 @@ badly signed outer envelope cannot consume a valid presentation nonce. The path 
 disabled by default and fails closed unless trusted council issuers and fresh local
 revocation snapshot metadata are configured.
 
+**Required Alpha integration.** [P112-006](112-nymosium.md#admission)
+adds a mandatory current eligibility check on covered publications.
+Keep the P081 candidate projection above, including the outer signature
+check before nonce consumption. Cover direct participant comments and
+opinions as well as nym-authored Whisper. Recheck on delayed ingest and
+before new influence. Historical storage and replay grant no new right
+to publish. Agora never resolves the underlying participant of a nym.
+
 ## Open Questions
 
 1. Should Agora topics have a lightweight per-topic policy document (for

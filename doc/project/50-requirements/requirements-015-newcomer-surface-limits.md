@@ -120,6 +120,26 @@ projection:
 | `public-trust` | `public-trust` | `deny` |
 | `training-ingestion` | `training-ingestion` | `limited: quarantine-by-default` |
 
+### Protected access and limited comments {#protected-access}
+
+[P112 N15](../40-proposals/112-nymosium.md#alpha-gate) protects the
+ability to seek help and file a confidential report at every entry level.
+Reuse the protected case path even if enrollment or issuance is unavailable.
+Provide independent intake for a complaint about the operator. When
+retaliation is a risk, [S010-002-REPORT](../60-solutions/010-anon/010-anon.md#privacy-integration-tracker)
+requires anonymous transport. Unsafe delivery must stop while local help
+remains available. No reporting step creates an attribution deposit.
+
+The [sample matrix](../../schemas/examples/default.surface-access-policy.json)
+illustrates a low-rate comment limit for a sponsored candidate. Apply that
+limit only after the selected surface admits the action. A federation may
+explicitly admit a separate low-risk discussion scope with sponsorship
+and no strong attestation. Keep its contributions out of independent
+source counts. In the [P112 Alpha profile](../40-proposals/112-nymosium.md#surfaces)
+the protected `public-comment` operation still requires verified uniqueness
+in the admitted domain. Missing evidence cannot trigger a fallback to
+the low-risk scope.
+
 ## Functional Requirements
 
 | ID | Requirement | Type | Source | Status |
@@ -130,7 +150,7 @@ projection:
 | FR-004 | Sponsorship MUST create scoped candidacy only; it MUST NOT directly grant the sponsored subject authority on the target surface. | Fact | P051 + Membership Policy | proposed |
 | FR-005 | A `membership-sponsorship.v1` fact MUST carry sponsor subject, invitee subject, scopes, sponsorship template, issued/expiry timestamps, probation window, structured due-diligence refs, revocability, revocation-tail duration, and evidence policy. | Fact | P051 + Membership Policy | proposed |
 | FR-006 | The default newcomer effective limits MUST deny unsolicited DM, deny broadcast, set marketplace value cap to very low, remove governance eligibility, remove panel eligibility, and deny the `public-trust` surface. | Fact | Membership Policy | proposed |
-| FR-007 | Newcomer public posting SHOULD be low-rate rather than fully denied where community policy allows public comments. | Inference | P051 + Advocacy Policy | proposed |
+| FR-007 | Apply a low rate to admitted newcomer comments where the selected policy permits them. Preserve all independent admission requirements. | Inference | P051 + Advocacy Policy | proposed |
 | FR-008 | Marketplace access for newcomers MUST be constrained by value caps, escrow/procurement contracts, and a ban on unsolicited financial offers. | Fact | Marketplace Anti-Fraud Policy | proposed |
 | FR-009 | Political, ideological, religious, campaign, and commercial persuasion MUST require explicit opt-in surfaces before high fan-out distribution is allowed. | Fact | Advocacy Policy | proposed |
 | FR-010 | Higher-risk surfaces SHOULD require multiple sponsors with diversity or graph-distance constraints. | Fact | Membership Policy | proposed |
@@ -139,6 +159,8 @@ projection:
 | FR-013 | The runtime SHOULD expose or consume `surface-access-policy.v1` as the policy-axis source of truth and project `participant-effective-limits.v1` for enforcement. | Inference | Project architecture | proposed |
 | FR-014 | Newcomer limits MUST preserve protected floors for appeal, minimal communication, UBC claims, and dispute paths where the corresponding constitutional policy requires them. | Fact | Requirements 009 + Node Rights Card | proposed |
 | FR-015 | Anti-collusion MVP baselines SHOULD include abnormal sponsorship velocity, public co-flagging coherence, and marketplace closed-loop receipt detection. | Fact | P051 + Sybil Challenge | proposed |
+| FR-016 | Confidential reporting and help MUST remain available without an identity document, verified contact channel, sponsor or Nymosium certificate. | Inference | P112 N15, P113 protected minimum | proposed |
+| FR-017 | A sponsor or rate limit MUST NOT satisfy a uniqueness requirement. A sponsored low-risk comment MUST NOT count as an independent source. | Inference | P026-017, P112 | proposed |
 
 ## Non-Functional Requirements
 
@@ -173,7 +195,7 @@ projection:
 
 1. Which runtime service should own the first `participant-entry-profile.v1` and `participant-effective-limits.v1` read models?
 2. Should communities publish default `surface-access-policy.v1` artifacts through Agora as signed policy records?
-3. Which protected-floor operations need explicit non-deniable minimum access before the first runtime implementation?
+3. Which additional operations need minimum access beyond FR-014 and FR-016?
 
 ## Next Actions
 
@@ -181,6 +203,10 @@ projection:
 2. Add examples for a sponsored candidate, a probationary newcomer profile, a default effective limits projection, and a high-risk surface requiring sponsor diversity.
 3. Add a first Node read model for local participant entry profile once membership onboarding is implemented.
 4. Reuse existing capability-limit runtime hooks where operation names overlap, but keep entry policy distinct from sanctions.
+5. Test FR-016 with no enrollment and the usual operator implicated. Check
+   independent intake, assistance and zero contact challenges. Repeat with
+   no safe route and observe refusal before transmission. Exercise FR-017
+   through [P026-017](../40-proposals/026-resource-opinions-and-discussion-surfaces.md#comment-entry-tracker).
 
 ## Responsibility preparation boundary — 2026-10-30
 

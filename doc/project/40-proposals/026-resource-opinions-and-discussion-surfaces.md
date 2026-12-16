@@ -507,6 +507,20 @@ into subject reputation.
 If a federation wants node or org opinions to affect reputation, it needs an
 explicit policy and a separate reputation artifact or validation path.
 
+The [P112 Alpha gate](112-nymosium.md#surfaces) covers public comments
+and opinions, including a rating without text. Check the author's current
+eligibility even for direct participant signatures. Keep each kind's
+author rules. A new nym author profile requires explicit admission.
+The rating never triggers an automatic sanction.
+
+Apply [R015 FR-017](../50-requirements/requirements-015-newcomer-surface-limits.md#protected-access)
+before publishing. A separate, explicitly adopted low-risk discussion
+policy may admit sponsored newcomers at a low rate without strong
+attestation. Such comments carry no weight as independent sources.
+Keep that scope distinct from Alpha's protected `public-comment` action.
+Neither sponsorship nor a posting limit proves uniqueness. Reject an
+ineligible action without changing its audience or scope.
+
 ### 5. Discussion Surface Is a Later Attached Layer
 
 Future discussion surfaces may attach to the same resource identity through one
@@ -1654,6 +1668,12 @@ reverse dependency on P026-007/008 completion or on P098.
 | ID | Task | Status | Dependencies | Completion gate |
 |---|---|---|---|---|
 | P026-016 | Register the URL overlay and expose optional aspects | deferred | Existing opinion authoring and exact-subject projection. Participant reads use P026-015. Independent of P026-013a/b and outside the MVP/alpha gate. | Exercise the [profile](#url-opinion-aspects) and [read path](#url-opinion-aspects-implementation) offline. Round-trip a plain opinion and the two-aspect example through signing, relay and projection replay. Check values 1 and 5, omission, refusal of 0, 6, null and strings, and the base rejection of an aspect-only body. A generic reader can still read the base opinion. Check mismatched subject, file and root isolation, and absence of derived overall scores. Changing a withheld peer aspect must leave the viewer's API response and rendered view unchanged. |
+
+### Comment admission tracker {#comment-entry-tracker}
+
+| ID | Task | Status | Dependencies | Completion gate |
+|---|---|---|---|---|
+| P026-017 | Compose newcomer limits with protected admission | todo | R015 FR-017, P112 surface contract | Reuse the effective limits projection. With sponsorship alone, refuse protected comments and textless opinions at publication and intake. In a separate low-risk policy test, admit only the scoped comment within its rate limit. Verify zero independent source weight, no promotion on replay and refusal after withdrawal of sponsorship. |
 
 ## Open Questions
 
