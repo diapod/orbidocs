@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-admission-release.local:v1",
+  "title": "agora-admission-release.local.v1",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "description": "Host-only acknowledgement of a durable exclusive prefix in an enrolled local SQLite admission feed. A successful response repeats the request fields with phase released.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "phase",
+    "source/instance",
+    "source/generation",
+    "consumer/digest",
+    "topic/key",
+    "next/sequence"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-admission-release.local.v1"
+    },
+    "phase": {
+      "enum": [
+        "release",
+        "released"
+      ]
+    },
+    "source/instance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[!-~]+$"
+    },
+    "source/generation": {
+      "$ref": "#/$defs/digest"
+    },
+    "consumer/digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "topic/key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "description": "The owner also checks the Agora topic grammar and UTF-8 byte limit."
+    },
+    "next/sequence": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,18}$",
+      "description": "First sequence outside the acknowledged prefix, in canonical decimal, at most 9223372036854775807."
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+      "minLength": 50,
+      "maxLength": 50
+    }
+  }
+}

@@ -3244,6 +3244,31 @@ the last justified cursor and report `admission-coverage-incomplete` with
 the affected scope. No claim may extend across the missing interval.
 Only revalidated coverage permits progress beyond it.
 
+The installation owner enrolls a single consumer for the adopted SQLite
+source generation before enabling archival duties. Enrollment and capacity
+changes are outside the release operation. Resolve the admitted Agora
+component and use only its authenticated host channel. The internal POST
+`/internal/agora/admission/release` carries
+[`agora-admission-release.local.v1`](../../schemas/agora-admission-release.local.v1.schema.json).
+No product listener, participant, author, UI proxy or remote relay receives
+this authority.
+
+The consumer may release only a fenced contiguous prefix after durable
+storage and membership or verified exclusion of every slot. Scope the
+request to the source instance, generation, consumer digest, topic and
+positive exclusive end. Preserve the integer exactly as canonical decimal
+within SQLite's signed 64-bit range. Cap each decoded body at 4 KiB.
+The request has phase `release`. Recheck installation, live invocation and
+deadline at the writer boundary. A successful reply has phase `released`
+and repeats every other field exactly. This means the release covers at
+least the requested prefix. A replay grants no additional capacity.
+
+A missing, late or mismatched reply cannot confirm release. Reconcile
+against the next covered inventory before another attempt. The consumer
+may retry an unreleased durable prefix without appending again. If the
+relay has released beyond the consumer checkpoint, stop and report
+incomplete coverage. The service never infers progress from a timeout.
+
 #### Delivery deadline and bounded exact retries
 
 For Whisper the hard transport deadline D is the earliest of the signed proof
