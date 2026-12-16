@@ -756,6 +756,27 @@ includes `reconcile/until`. `remembered` includes `retain/until`.
 publication. Loss of access withholds the result. After a lost reply,
 refresh the work selection and reconcile again using the saved receipt.
 
+For a saved affirmative choice, mark its existing private reservation
+only after verifying the exact signed local receipt, under the partition
+writer and before acknowledging the observation. This records admission
+for expiry only. An interruption before the P015 receipt write still
+requires ordinary observation recovery for that journal. Replaying a
+verified receipt preserves the deadline. Never infer confirmation from
+a reservation created by an older writer. Creation, suppression and
+closure consume the same slot. At closure only an outstanding confirmed
+slot yields a failure notice. Discard its tag. A delayed cleanup uses
+the original close time, even while the participant is locked.
+
+Coalesce concurrent failures into one private indication while at least
+one unacknowledged failure is younger than 24 hours. Return no count,
+record, time or work handle. Under a live unlocked lease,
+`whisper.participant.memory-notice` reads this indication via `notice`
+without archive access. Only a positive reply includes an opaque
+`notice/binding` for the current session and generation.
+`whisper.participant.memory-acknowledge` authorizes `acknowledge` of that
+generation alone. On a stale binding or lost reply read again. Neither
+command needs the original journal or permits any change to a link.
+
 The private P024 routes `whisper.participant.memory-list` and
 `whisper.participant.memory-forget` require separate current permissions,
 one live participant lease and a command bound to that session. Use

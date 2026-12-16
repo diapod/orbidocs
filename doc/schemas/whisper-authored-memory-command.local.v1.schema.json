@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:orbiplex:schema:whisper-authored-memory-command.local:v1",
   "title": "whisper-authored-memory-command.local.v1",
-  "description": "Private P024 reference page, forget or reconciliation for one unlocked participant. Only reconciliation takes a P015 work selection.",
+  "description": "Private P024 reference page, forget or reconciliation for one unlocked participant. Only reconciliation takes a P015 work selection. Private failure notices carry no record or work identifiers.",
   "x-dia-workflow": "project",
   "x-dia-status": "draft",
   "x-dia-basis": [
@@ -120,6 +120,45 @@
         "work/revision",
         "destination/id",
         "author/bytes-digest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "notice"
+        }
+      },
+      "required": [
+        "schema",
+        "action"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "acknowledge"
+        },
+        "notice/binding": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "notice/binding"
       ]
     }
   ]

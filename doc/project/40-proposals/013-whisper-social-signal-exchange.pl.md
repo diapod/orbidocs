@@ -747,6 +747,30 @@ niepowodzenia publikacji. Utrata dostępu wstrzymuje wydanie wyniku.
 Po utracie odpowiedzi odświeżyć wybór pracy i ponowić uzgodnienie
 na podstawie zachowanego potwierdzenia.
 
+Dla zapisanej dyspozycji pamiętania oznaczyć istniejącą rezerwację
+prywatną dopiero po weryfikacji dokładnego podpisanego potwierdzenia
+lokalnego, pod blokadą partycji i przed zwróceniem wyniku obserwacji.
+Oznaczenie służy wyłącznie rozliczeniu terminu. Przerwanie przed zapisem
+potwierdzenia w P015 nadal wymaga zwykłego odzyskania obserwacji dla tego
+dziennika. Ponowienie zachowuje termin. Sama rezerwacja sprzed aktualizacji
+nie potwierdza przyjęcia. Utworzenie referencji, blokada odtworzenia
+i zamknięcie okna zużywają ten sam slot. W chwili zamknięcia tylko
+nierozliczona rezerwacja z potwierdzeniem powoduje powiadomienie
+o niepowodzeniu. Usunąć jej znacznik. Opóźnione sprzątanie liczy czas
+od pierwotnego końca okna także przy zablokowanym kluczu uczestnika.
+
+Łączyć niepowodzenia w jeden prywatny komunikat, dopóki choć jedno
+niepotwierdzone przez uczestnika zdarzenie ma mniej niż 24 godziny.
+Nie zwracać liczby, rekordu, czasu ani uchwytu pracy. Przy aktywnej
+dzierżawie odblokowanego uczestnika `whisper.participant.memory-notice`
+pozwala odczytać komunikat przez `notice` bez dostępu do archiwum.
+Tylko odpowiedź dodatnia zawiera nieprzezroczyste `notice/binding`
+bieżącej sesji i generacji. `whisper.participant.memory-acknowledge`
+uprawnia do potwierdzenia przez `acknowledge` wyłącznie tej generacji.
+Po utracie odpowiedzi lub dezaktualizacji wiązania powtórzyć odczyt.
+Żadne z poleceń nie wymaga pierwotnego dziennika ani nie pozwala
+zmieniać referencji.
+
 Prywatne trasy P024 `whisper.participant.memory-list` i
 `whisper.participant.memory-forget` wymagają odrębnych aktualnych uprawnień,
 żywej dzierżawy uczestnika i polecenia związanego z sesją. Obowiązują

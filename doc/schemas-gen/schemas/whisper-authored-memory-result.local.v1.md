@@ -2,7 +2,7 @@
 
 Source schema: [`doc/schemas/whisper-authored-memory-result.local.v1.schema.json`](../../schemas/whisper-authored-memory-result.local.v1.schema.json)
 
-Private P013 reference metadata or settlement of a saved choice. No content or permission to publish.
+Private P013 reference metadata or settlement of a saved choice. No content or permission to publish. Private failure notices carry no record or work identifiers.
 
 ## Governing Basis
 

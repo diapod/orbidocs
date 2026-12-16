@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:orbiplex:schema:whisper-authored-memory-result.local:v1",
   "title": "whisper-authored-memory-result.local.v1",
-  "description": "Private P013 reference metadata or settlement of a saved choice. No content or permission to publish.",
+  "description": "Private P013 reference metadata or settlement of a saved choice. No content or permission to publish. Private failure notices carry no record or work identifiers.",
   "x-dia-workflow": "project",
   "x-dia-status": "draft",
   "x-dia-basis": [
@@ -203,6 +203,73 @@
         "work/ref",
         "work/revision",
         "memory"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-result.local.v1"
+        },
+        "action": {
+          "const": "notice"
+        },
+        "missed": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "missed"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-result.local.v1"
+        },
+        "action": {
+          "const": "notice"
+        },
+        "missed": {
+          "const": true
+        },
+        "notice/binding": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "missed",
+        "notice/binding"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-result.local.v1"
+        },
+        "action": {
+          "const": "acknowledge"
+        },
+        "acknowledged": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "acknowledged"
       ]
     }
   ]
