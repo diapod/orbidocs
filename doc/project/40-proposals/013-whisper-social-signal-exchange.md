@@ -1786,6 +1786,39 @@ Check current authority and both deadlines at the effect boundary.
 No approval can issue another signature after success. P015 owns recovery
 of a saved result. Signing grants no route, publication or memory consent.
 
+#### Private candidate decisions
+
+P013 owns [candidate commands](../../schemas/whisper-candidate-command.local.v1.schema.json)
+and [results](../../schemas/whisper-candidate-result.local.v1.schema.json).
+Require separate host-local P024 permissions under `whisper-intake`.
+Neither permission authorizes an edit, issuance, document approval or signature.
+
+| Action | Exact operation | Purpose | Effect |
+|---|---|---|---|
+| `review` | `whisper.participant.intake-review` | `review-own-candidate` | Read the exact current candidate, basis and current approval reference, or null before approval. |
+| `approve-candidate` | `whisper.participant.intake-approve` | `approve-own-candidate` | Compare the displayed basis and previous approval. Save one fresh decision and return only its coordinates. |
+
+Require an admitted participant, live lease, matching Personal membership
+and current manual candidate. Use the draft deadline for the basis.
+Check authority, policy, custody and time again at commit and release.
+The owner reserves the operation reference as for intake writes. That
+random value becomes the new `approval/ref`. Require an explicit
+`previous/approval`, null only for the first decision of this revision.
+Compare the exact stage and previous decision at commit. A stale
+comparison requires a fresh review. Every new approval supersedes the
+previous generation even for identical content.
+
+Keep at most one protected decision per draft, alongside its sealed
+stage and under its deadline. Leave the draft revision, material,
+membership and stage receipts unchanged. Edits invalidate the decision
+in the same transaction. Expiry withholds it and cleanup removes it
+with the draft. After reply loss use `review` under fresh admission and
+compare the returned reference with the reserved operation. Exact replay
+of the current decision may return its acknowledgement. Never reapply
+a displaced approval or infer one from a digest. A missing decision
+confers no rights. P015 must require the current generation through
+the authorized effect. This local contract adds no public route.
+
 #### Candidate correspondence for local publication
 
 For the participant path use the existing

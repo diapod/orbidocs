@@ -276,6 +276,8 @@ SCHEMA_WHITELIST = (
     "nym-participant-result.local.v1.schema.json",
     "whisper-intake-command.local.v1.schema.json",
     "whisper-intake-result.local.v1.schema.json",
+    "whisper-candidate-command.local.v1.schema.json",
+    "whisper-candidate-result.local.v1.schema.json",
     "whisper-candidate-review.local.v1.schema.json",
     "whisper-contribution-review.local.v1.schema.json",
     "participant-module-reference.local.v1.schema.json",

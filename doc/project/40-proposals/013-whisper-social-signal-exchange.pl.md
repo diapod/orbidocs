@@ -1686,6 +1686,41 @@ skutku sprawdź aktualność uprawnienia i oba terminy. Po sukcesie nie wolno
 podpisać ponownie. Za odzyskanie wyniku odpowiada P015. Podpis nie uprawnia
 do wyboru trasy, publikacji ani zapamiętania autorstwa.
 
+#### Prywatne decyzje o kandydacie {#private-candidate-decisions}
+
+P013 odpowiada za [polecenia](../../schemas/whisper-candidate-command.local.v1.schema.json)
+i [wyniki](../../schemas/whisper-candidate-result.local.v1.schema.json).
+Właściciel `whisper-intake` wymaga osobnych lokalnych uprawnień P024.
+Żadne z nich nie pozwala edytować szkicu, wystawiać certyfikatu,
+zatwierdzać dokumentu ani go podpisywać.
+
+| Akcja | Dokładna operacja | Cel | Skutek |
+|---|---|---|---|
+| `review` | `whisper.participant.intake-review` | `review-own-candidate` | Odczyt aktualnego kandydata, podstawy i referencji bieżącej decyzji lub null przed zatwierdzeniem. |
+| `approve-candidate` | `whisper.participant.intake-approve` | `approve-own-candidate` | Porównanie okazanej podstawy i poprzedniej decyzji. Zapis świeżej decyzji i zwrot tylko jej identyfikatorów. |
+
+Wymagaj dopuszczonego uczestnika, aktywnej dzierżawy, zgodnego
+członkostwa Personal i aktualnego kandydata utworzonego ręcznie.
+Podstawę ogranicza termin szkicu. Sprawdzaj uprawnienie, politykę,
+pieczę i czas ponownie przy zatwierdzeniu zapisu i przed wydaniem
+wyniku. Właściciel rezerwuje losową referencję operacji jak dla zapisu
+szkicu. Staje się ona nową `approval/ref`. Wymagaj jawnej
+`previous/approval` z null wyłącznie przy pierwszej decyzji dla tej
+rewizji. Przy zapisie porównuj dokładny etap i poprzednią decyzję.
+Rozbieżność wymaga nowego przeglądu. Kolejne zatwierdzenie zastępuje
+poprzednią generację również przy identycznej treści.
+
+Zachowuj najwyżej jedną chronioną decyzję obok zapieczętowanego etapu
+i do tego samego terminu. Zachowaj rewizję szkicu, materiał,
+członkostwo i potwierdzenia etapów. Edycja unieważnia decyzję w tej
+samej transakcji. Po upływie terminu odmów dostępu i usuń decyzję
+razem ze szkicem przy sprzątaniu. Po utracie odpowiedzi wykonaj
+`review` z nowym uprawnieniem i porównaj zwróconą referencję z rezerwacją.
+Dokładne ponowienie aktualnej decyzji może zwrócić jej potwierdzenie.
+Nie przywracaj zastąpionego zatwierdzenia ani nie wyprowadzaj go ze
+skrótu. Brak decyzji nie daje uprawnień. P015 wymaga aktualnej generacji
+aż do wykonania skutku. Kontrakt pozostaje lokalny.
+
 #### Zgodność kandydata z lokalną publikacją {#candidate-correspondence-for-local-publication}
 
 Dla uczestnika obowiązuje istniejący

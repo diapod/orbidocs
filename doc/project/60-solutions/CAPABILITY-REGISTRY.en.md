@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **303** host-local / **335** total; **61** owner groups.
+Entries: **305** host-local / **337** total; **61** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -697,6 +697,7 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 
 | capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
 |---|---|---|---|---|---|---|
+| <code>whisper.participant.intake-approve</code> | <code>host/whisper.participant.intake-approve</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.participant.intake-candidate</code> | <code>host/whisper.participant.intake-candidate</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.participant.intake-create</code> | <code>host/whisper.participant.intake-create</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.participant.intake-detail</code> | <code>host/whisper.participant.intake-detail</code> | <code>active</code> | <code>host-local</code> | false | true | — |
@@ -706,6 +707,7 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 | <code>whisper.participant.intake-receive</code> | <code>host/whisper.participant.intake-receive</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.participant.intake-redact</code> | <code>host/whisper.participant.intake-redact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.participant.intake-result</code> | <code>host/whisper.participant.intake-result</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-review</code> | <code>host/whisper.participant.intake-review</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon participant viewer with Agora assessment owner</code>
 

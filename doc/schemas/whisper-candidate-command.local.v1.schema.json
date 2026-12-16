@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-candidate-command.local:v1",
+  "title": "whisper-candidate-command.local.v1",
+  "description": "Private P013 candidate command. The active approval is separate from stage edits and the P015 document decision.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md"
+  ],
+  "$defs": {
+    "key": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-candidate-command.local.v1"
+        },
+        "action": {
+          "const": "review"
+        },
+        "draft/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "draft/ref",
+        "draft/revision"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-candidate-command.local.v1"
+        },
+        "action": {
+          "const": "approve-candidate"
+        },
+        "draft/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "draft/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "review/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "previous/approval": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/key"
+            }
+          ]
+        },
+        "operation/ref": {
+          "$ref": "#/$defs/key"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "draft/ref",
+        "draft/revision",
+        "review/digest",
+        "previous/approval",
+        "operation/ref"
+      ]
+    }
+  ]
+}
