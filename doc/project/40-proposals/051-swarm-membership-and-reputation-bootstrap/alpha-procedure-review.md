@@ -8,7 +8,7 @@ Based on:
 - [Challenge 002](../../10-challenges/002-sybil.md)
 - [P051 private execution](../051-swarm-membership-and-reputation-bootstrap.md#private-execution)
 - [P112-001 revision 3](../112-nymosium/alpha-baseline.md#revision-3)
-- [Proposed P113-001 revision 4](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4)
+- [P113-001 revision 4](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4)
 
 ## Executive summary
 
@@ -22,7 +22,7 @@ and the right to see evidence.
 
 Revision 1 at Orbidocs `45c51b1d` reviewed P113-001 r2 against
 the drafts based on `1f295c66`. Revision 2 at `15ece729` reviewed
-P113-001 r3. Revision 3 revisits F-06 for the proposed fixed
+P113-001 r3. Revision 3 revisits F-06 for the fixed
 interval in P113-001 r4 under the same P112-001 r3 limits.
 Keep the earlier policy for earlier acts. Do not mix revisions on
 replay. A change to a P112 role, plaintext field, exception, derived
@@ -32,7 +32,7 @@ matrix review before use.
 P051 owns procedure and redress, P112 owns protected access, and
 P113 owns the rule and its consequences. This is a joint comparison
 of those contracts. The seven dispositions agree for modeling J
-under the proposed P113 r4. Keep the older fixtures separate.
+under P113-001 r4. Keep the older fixtures separate.
 This record attests no personal signatures, adoption, Schema Gate
 result or measured acceptance.
 

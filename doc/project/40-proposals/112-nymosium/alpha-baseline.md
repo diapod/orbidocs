@@ -25,9 +25,9 @@ source of truth. No other document or acceptance example adds access.
 Review changes with the affected owners. Update the cells, exception
 rows and paired tests in the same revision. A paragraph alone cannot
 widen a view. Keep the prior revision available for act-time review.
-For J compare [proposed P113-001 revision 4](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4)
+For J compare [P113-001 revision 4](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4)
 with the [F-06 retention review](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review).
-The proposed I2 marker expires at the reserving finding's existing
+The I2 marker expires at the reserving finding's existing
 R cutoff even after a drop to zero. This uses more of that interval
 than early erasure. P112 revision 3 cells, exceptions and deadlines
 stay unchanged.

@@ -50,7 +50,7 @@ rules, simulated votes, a test-subject allowlist or a disabled service
 cannot qualify.
 
 [P113-001 revision 4](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4)
-proposes a fixed I2 interval for the synthetic Alpha profile.
+fixes the I2 reservation interval for the synthetic Alpha profile.
 Use it with P112-001 revision 3 and [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions).
 No example widens a matrix cell.
 
@@ -1068,13 +1068,13 @@ only. [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-r
 records the procedure review for Lean and Schema Gate. P113-001
 supplies inputs for P076-048 before P105-005 freezes the shared
 representation. No runtime or qualification result is a prerequisite
-for that design step. The completed freeze covers revision 2.
-Model the revision 4 proposal separately. Require a recorded design
-decision on its fixed interval before freezing revision 4 bytes.
+for that design step. Model revision 4 in P113-002. Keep earlier
+fixtures separate for historical verification. Reopen the affected
+design if the model requires wider access or a longer deadline.
 
 | ID | Scope | Status | Depends on | Owner and completion gate |
 | --- | --- | --- | --- | --- |
-| P113-001 | Alpha | done | P112-001, P051-002 | [Frozen revision 2](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-2) fixes J, evidence, act time, panel procedure, reserves, C and exclusions, decision scope, notice, appeals, protected actions, correction after erasure and oversight under [P112-001 revision 3](112-nymosium/alpha-baseline.md#revision-3). [Proposed revision 4](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4) fixes the reservation interval under [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review) and revises the [logical AP01–AP02 inputs](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) to P076-048. Keep the earlier fixture separate. Signed bytes and qualification remain open. |
+| P113-001 | Alpha | done | P112-001, P051-002 | [Frozen revision 4](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4) fixes J, evidence, act time, panel procedure, reserves, C and exclusions, decision scope, notice, appeals, protected actions, correction after erasure and oversight under [P112-001 revision 3](112-nymosium/alpha-baseline.md#revision-3). It fixes the [reservation interval and disjoint inputs](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#reservation-limit) under [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review) and revises the [logical AP01–AP02 inputs](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) to P076-048. Keep the earlier fixture separate. Signed bytes and qualification remain open. |
 | P113-002 | Alpha | todo | P113-001, P112-002, P051-022 | Model warning, deferral, reservation, timeout, [fixed spacing](#cadence), [disjoint inputs](#disjoint-inputs) across policy changes, [marker recovery](#marker-order), expiry and routing at each T, verified dispatch, waiver, reaching K with two full draws, single consumption of R, loss of a prerequisite after erasure and a correction racing approval. Assign Rust owners and freeze replayable success and refusal traces for AP04, AP06, AP08 and AP09. Include the exclusive R limit, veto continuity on redraw and standing after X1 expiry. Model strict warning order against A independently of the count at T and of confirmed receipt, three attempts, advocate timeout and replacement, handover, a single veto and correction of R without rerouting. |
 | P113-003 | Alpha | todo | P113-002, P076-048, P105-019 | Pass Schema Gate for the fixed mandate and signed policy, policy signer consent, versioned case/effect contracts, Node mirrors and mixed-version refusals. Materialize the AP01–AP02 vectors offline. With P112-003 verify the [private comparison](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof) and its correction after erasure. Bind distinct proof purposes for endpoint acceptance, personal receipt and advocate response to the relevant revisions. Verify body approval, signed payload, digest chain, deterministic selection of three inputs and bounded correction proof independently. Check witness separation, correction completeness and key erasure under P112-001 revision 3. Verify split U1 and protected reply proofs with P112-003. Reject earlier procedure bounds in the new J fixture. Verify the blinded attempt summaries and appointment proof against P112 r3. |
 | P113-004 | Alpha | todo | P113-003 | Responsibility and the root loader enforce the same policy bounds. Implement report filters, findings, deduplication and deterministic threshold decisions. Demonstrate AP01–AP04, including the warning boundary at A, independent endpoint and personal receipt proofs, rolling count, one reservation under contention, the [AP04/N13 cutoff](#marker-vectors), rehearing without reinsertion and restoration after a crash. |

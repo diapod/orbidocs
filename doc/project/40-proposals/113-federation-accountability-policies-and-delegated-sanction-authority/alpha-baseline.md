@@ -1,6 +1,6 @@
 # P113-001 – Alpha accountability baseline
 
-Status: **Proposed revision 4, 2026-12-16**. Synthetic jurisdiction only.
+Status: **Design frozen, revision 4, 2026-12-16**. Synthetic jurisdiction only.
 
 Based on:
 
@@ -21,20 +21,24 @@ effect has a private challenge, a hard end and a correction path.
 
 ## Context and scope {#revision-4}
 
-This revision incorporates [P051-022](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) in the
-synthetic inputs for P076-048 and P113-002. It preserves P112-001 r3.
-Only prospective decisions use the amended procedure. Signed fixtures,
-implementation, independent review of proofs, adoption and qualification
-remain separate. No live jurisdiction follows.
+**Design decision, 2026-12-16.** Freeze the [fixed interval](#reservation-limit)
+and disjoint I2 inputs proposed in Orbidocs `cadd5141` for J.
+Use this revision with [P051-022 revision 3](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review)
+and P112-001 revision 3 for P076-048 and P113-002. It supersedes
+revision 2 for new synthetic runs. Keep earlier fixtures isolated.
+Never reinterpret an earlier act, rebuild an expired marker or
+replace an existing S/1 in place.
+
+This decision fixes the procedure and logical acceptance vectors.
+Signed bytes, independent review of proofs, implementation, adoption
+and qualification remain open. No live jurisdiction follows.
 
 ### Revision 3 {#revision-3}
 
 Orbidocs `15ece729` proposed erasure on a drop below three or
 after 44 days, whichever came first. That made [less frequent
 findings](../113-federation-accountability-policies-and-delegated-sanction-authority.md#cadence) eligible for more restrictions.
-Revision 4 proposes a [fixed reservation interval](#reservation-limit)
-for J. Keep older fixtures isolated. Never reinterpret an earlier
-act, rebuild an expired marker or replace an existing S/1 in place.
+[Revision 4](#revision-4) drops early erasure.
 
 ### Revision 2 {#revision-2}
 
@@ -47,7 +51,7 @@ Revision 1 is preserved at Orbidocs `1f295c66` with its original
 inputs at `efffb956`. Revision 2 changed I2 issuance, correction,
 service, veto continuity, appeal and publication rules.
 
-### Sources for the proposed profile
+### Sources for the test profile {#sources-for-the-proposed-profile}
 
 | Source | What this profile preserves |
 | --- | --- |
