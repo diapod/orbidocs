@@ -2346,6 +2346,11 @@ checked continuation of the original admission after a stop, conservative
 recovery after an unobserved invocation, and exact settlement after a
 committed invocation lost its response. The operational time gate and
 independent no-effect evidence after invocation remain open.
+The [dated sender traces](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-legacy-sender-recovery)
+exercise the journal and adapter with a simulated carrier. A partial
+observation or a failed commit of the complete receipt leaves the attempt
+pending. A later complete observation can settle the original batch once
+its receipt is durable.
 
 AD's dated inbound composition subscribes to the admitted room and
 legacy event type. It checks the fence before retaining each fragment,
