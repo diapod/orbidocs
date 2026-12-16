@@ -627,6 +627,18 @@ draft changes with selection and preparation. Keep the final checks under
 the applicant writer nonblocking and recheck both permissions before
 returning. If release fails after commit, recover by reserved reference.
 
+For preview, reserve the operation reference in the bound session under
+the active grant and Vault lease. Make it available before execution.
+The participant can then recover the result without the work reference
+even after losing the first response. The locator and first checkpoint
+become visible together. An operation reference alone confers no authority.
+
+Rebuild an actionable review only with independent P013 read permission
+and current approval. Apply the same certificate, status and time checks
+as for signing. Recheck the live decision before committing approval and
+before releasing the result. A passive read returns the preserved document
+with no actionable review and cannot advance the operation.
+
 Prepare and preview return the same projections as certification and
 result respectively. The other mutations return their owner's projection.
 An applicant step can only advance its expected predecessor. Reject
