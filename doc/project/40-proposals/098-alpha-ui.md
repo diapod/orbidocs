@@ -697,6 +697,11 @@ stage. It may infer the stage. In a sparse topic it may even identify
 a nym and act by matching active handles and timing to public status
 changes. Check the explanation against N02, N07 and N17.
 
+Before enrollment explain that even without the exact publication
+time, the projection operator may infer a time range from a decision.
+In a sparse topic this can identify a public act. Compare the
+explanation with [N02/N08](112-nymosium.md#time-inference).
+
 Explain confidential intake, required anonymity at risk of retaliation
 and the independent route for a complaint about an operator. Never
 preselect public relay. If anonymous delivery is unavailable, explain that
@@ -718,7 +723,9 @@ readback. Filing an appeal is not proof of correction.
 Show separate challenges to the binding, merits and proposed disclosure.
 Default an [appeal](113-federation-accountability-policies-and-delegated-sanction-authority.md#appeal-views)
 to one finding. Preserve proportionality review without disclosing the
-series. Only the appellant may opt to share specific additional findings.
+series. In J selecting additional findings authorizes only the
+standardized grounds for private recheck. Show no recognizable act
+in that review, even with consent.
 Preview the exact panel view, recipients, retention and resulting links
 before filing. Use the owner's authorized projection for preview and
 submission. A change to scope, recipient or revision requires fresh
@@ -734,6 +741,24 @@ the eligibility office any case signal. Use the same scheduled pool
 refresh as for routine reconfirmation. Re-establish standing with a
 fresh proof. Show the newly issued notice only after a new end-to-end
 exchange. Never redirect the original message to a replacement key.
+
+Display the current roster, mandate, remaining veto and deadline.
+After replacement distinguish a spent veto from a fresh opportunity.
+In the protected view explain that the endpoint can accept a warning
+before the person reads it. For I2 the verified acceptance must be
+recorded before the act that triggers the restriction. Explain that
+a later finding can qualify while three or more findings count, but
+only one I2 can issue until the count drops below three. Keep roster
+service separate.
+After [substitute service](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#due-service)
+show the grounds, any advocate timeout and replacement, the current
+response window, the response and the right to contest the
+roster and service. Show the remaining veto on timely return. Only the
+person's confirmed receipt of complete notice starts the appeal clock.
+Support [verified replies](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#continuation) after X1 expires.
+If proof is unavailable preserve filing time, offer independent review
+and withhold private evidence. Test AP06–AP08 after key loss and
+partial redraw. Never expose a protected ruling in a public feed.
 
 Distinguish confirmed private notice from dispatch. For a compelled
 release show the affected person a separate incident notice as soon as

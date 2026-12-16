@@ -308,6 +308,17 @@ or dismissing a prompt cannot establish receipt. The appeal window does
 not start without proof of receipt from the intended recipient.
 Keep filing available throughout. [Recovery before first notice](../../40-proposals/051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery)
 uses a protected action outside the notification queue.
+Use the same boundary for [protected replies](../../40-proposals/051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#continuation)
+after the initial route expires. P051 verifies standing and the new
+destination. No key or proof enters S039. A roster prompt cannot start
+a veto window. Require verified endpoint acceptance outside the queue.
+For [substitute service](../../40-proposals/051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#service-checks)
+P051 verifies appointment and acceptance separately. A replacement
+advocate needs new service. P051 also verifies [earlier warning](../../40-proposals/051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof)
+for I2. Acceptance by the person's endpoint must be verified and
+recorded before the triggering act. Neither an advocate nor S039
+can supply that proof. Never forward the person's notice to the
+advocate or infer any receipt from silence.
 
 Keep the [sealed return pool](../../40-proposals/112-nymosium.md#return-pool)
 outside S039. Eligibility forwards the same scheduled batch on normal

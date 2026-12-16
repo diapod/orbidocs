@@ -9,6 +9,7 @@
 | `wersja` | 0.1.0-draft |
 | `podstawa` | Art. VII.1-3, VII.6, XVI.3 Konstytucji DIA; `ENTRENCHMENT-CLAUSE.pl.md` sekcja 3.2; `PROCEDURAL-REPUTATION-SPEC.pl.md`; `ROOT-IDENTITY-AND-NYMS.pl.md` |
 | `status mechanizmów` | `[mechanizm - hipoteza]` dla entropii VRF; reguły kwalifikowalności i procedury mają charakter normatywny. Dodatkowe wyłączenia dla środków opartych na kilku ustaleniach (§3) czekają na przyjęcie. |
+| `przegląd procedury` | Proponowane zmiany z 2026-12-16 dla spraw chronionych, oczekujące na przyjęcie. |
 
 ---
 
@@ -285,8 +286,18 @@ Gdzie:
 Stała długość nonce czyni konkatenację jednoznaczną, a kolejność ujawnień w
 czasie nie wpływa na ziarno.
 
-Dowód VRF jest publikowany wraz z ziarnem, tak aby każdy węzeł mógł zweryfikować
-poprawność jego wyprowadzenia.
+Przy jawnym losowaniu publikuje się dowód VRF wraz z ziarnem,
+aby każdy węzeł mógł sprawdzić poprawność jego wyprowadzenia.
+
+W [sprawach chronionych](#protected-publication) stosuje się zaślepiony
+skrót zgłoszenia właściwy dla danego losowania. Deklaracje i ziarno
+wiąże się z tym samym uprawnionym losowaniem. Przy ponowieniu operacji
+zachowuje się to wiązanie, a przy nowym losowaniu tworzy nowe.
+Nie wolno używać skrótu czynu ani wspólnego identyfikatora sprawy.
+Zapis przebiegu, ziarno, dowód i weryfikację z §4.4 ogranicza się
+do uprawnionych widoków z §9.1. Niezależny audyt musi nadal pozwalać
+na odtworzenie losowania. Publiczna informacja nie może zdradzać,
+że losowanie się odbyło.
 
 ### 4.4. Selekcja z puli
 
@@ -339,8 +350,10 @@ Każda strona sporu może zgłosić **jedno veto** wobec wylosowanego panelisty.
 
 ### 6.2. Procedura veta
 
-1. Po ogłoszeniu składu panelu każda strona ma `veto_window` (domyślnie: 48
-    godzin; 12 godzin dla spraw `critical`) na użycie veta albo rezygnację z niego.
+1. Każda strona ma `veto_window` (domyślnie 48 godzin, w sprawach
+    `critical` 12 godzin) na użycie veta albo rezygnację z niego.
+    Okno biegnie od ogłoszenia składu, z wyjątkiem spraw chronionych,
+    w których jego początek określa [§6.4](#veto-budget).
 
 2. Veto MUSI zawierać pisemne uzasadnienie. Uzasadnienie jest rejestrowane, ale
     samo prawo ma charakter bezwarunkowy: strona nie musi udowadniać stronniczości.
@@ -354,12 +367,82 @@ Każda strona sporu może zgłosić **jedno veto** wobec wylosowanego panelisty.
 
 ### 6.3. Ograniczenia
 
-- Maksymalnie jedno veto na stronę dla danego składu panelu.
+- Maksymalnie jedno veto na stronę dla powołanego panelu (§6.4).
 - Veto nie może zostać użyte wobec rezerwowego, dopóki rezerwowy nie zastąpi
   członka podstawowego.
 - Powtarzalne nadużywanie veta w celu opóźniania postępowania może zostać
   oznaczone jako sygnał proceduralny, ale wymaga to odrębnego rozstrzygnięcia
   przez sam panel.
+
+### 6.4. Strony chronione i zastępstwa {#veto-budget}
+
+W sprawach chronionych wezwanie dotyczące danej rewizji składu musi
+przyjąć uprawniony punkt odbioru każdej strony lub, w trybie §6.5,
+wyznaczonego zastępcy. Pełne wspólne okno biegnie od ostatniego
+zweryfikowanego przyjęcia. Samo nadanie nie wystarcza. Brak doręczenia
+blokuje powołanie składu. Po doręczeniu bezpośrednim upływ okna oznacza
+zrzeczenie się niewykorzystanego veta tylko wobec tego składu.
+Zrzeczenie się veta nie zastępuje głosu ani potwierdzenia odbioru
+orzeczenia.
+
+Gdy doręczenie bezpośrednie nie powiedzie się i brak mandatu z §6.5,
+odnotowuje się blokadę powołania składu, zachowuje zgłoszenie
+i przekazuje sprawę niezależnemu nadzorowi. Samo przekazanie sprawy
+nie zastępuje doręczenia.
+
+Po wymianie członka panelu lub losowaniu uzupełniającym ponawia się
+doręczenie wszystkim stronom i daje pełne okno na niewykorzystane veto.
+Wykorzystane veta i zarzuty konfliktu interesów pozostają w mocy
+mimo zmiany składu.
+Tylko rozwiązanie panelu i pełne ponowne losowanie zgodnie z §10.4
+odnawiają prawo veta każdej strony w danym postępowaniu. Przy odwołaniu
+reguły te stosuje się odrębnie.
+
+### 6.5. Należyte doręczenie wezwania w sprawie składu {#due-service}
+
+Wyraźny mandat może dopuścić zastępstwo osoby, której dotyczy sprawa,
+przy rozpoznaniu czynu i potwierdzaniu środka, także w trybie krytycznym.
+Dla danego składu wymaga się trzech zweryfikowanych nieskutecznych prób
+w osobnych rundach, każdej ze świeżym upoważnieniem. Między rozpoczęciem
+pierwszej i ostatniej próby musi upłynąć co najmniej pełne okno veta.
+Niezależna osoba musi poświadczyć nieosiągalność strony dla tego składu.
+Wyklucza się awarie, niepewny przebieg prób oraz wady upoważnienia lub
+dowodu. Po zmianie składu powtarza się procedurę. Powtórzenie tej samej
+wysyłki liczy się jako jedna próba.
+
+Wyznacza się niezależnego zastępcę bez konfliktu interesów. Funkcji tej
+nie może pełnić osoba poświadczająca ani przedstawiciel innej strony.
+Zastępca otrzymuje tylko skład pod pseudonimami i proceduralne podstawy
+sprzeciwu. Obowiązuje weryfikacja przyjęcia i pełne okno zgodnie z §6.4.
+Zastępca musi skorzystać z dostępnego veta albo jawnie się go zrzec,
+chyba że przed upływem terminu strona sama przejmie to uprawnienie.
+Obojgu przysługuje łącznie jedno veto. Brak wymaganej odpowiedzi zastępcy
+blokuje powołanie składu.
+
+Na zweryfikowane przyjęcie wezwania zastępca ma od wyznaczenia
+tyle czasu, ile wynosi właściwe okno veta. Po doręczeniu wezwania
+musi udzielić wymaganej odpowiedzi przed końcem okna veta. Po bezskutecznym
+upływie któregokolwiek terminu odnotowuje się bezczynność, wygasza
+umocowanie i odrzuca spóźnione odpowiedzi. Jest to odrębny tryb
+od wymiany członka panelu z §10.1.
+
+W granicach skończonego limitu wymian określonego w mandacie sprawdza
+się ponownie umocowanie i nieosiągalność strony, wyklucza konflikty
+interesów i wyznacza nowego niezależnego zastępcę. Wymaga się nowego
+zweryfikowanego przyjęcia wezwania. Jeśli wspólne okno jeszcze się
+nie rozpoczęło, stosuje się §6.4. W przeciwnym razie od przyjęcia
+wezwania reprezentowanej stronie przysługuje pełne nowe okno.
+Zachowuje się wykorzystane veta, zamknięte okna pozostałych stron
+i wszystkie terminy graniczne. Gdy wymiana jest niemożliwa lub limit
+został wyczerpany, utrzymuje się blokadę powołania składu, zachowuje
+zgłoszenie i przekazuje sprawę niezależnemu nadzorowi. Milczenie
+zastępcy nie oznacza zrzeczenia się veta.
+
+Przed orzeczeniem pod nieobecność strony trzeba rozważyć dostępne
+stanowiska i zapewnić niezależną ocenę argumentów przeciwnych.
+Nieobecność nie świadczy o winie. Zastępstwo nie potwierdza odbioru
+ustalenia, nie daje dostępu do akt i nie oznacza zrzeczenia się
+[odwołania i ponownego rozpoznania](ABUSE-DISCLOSURE-PROTOCOL.pl.md#roster-challenge).
 
 ---
 
@@ -374,11 +457,19 @@ Każda strona sporu może zgłosić **jedno veto** wobec wylosowanego panelisty.
 | **Cała selekcja** | **~5 dni** | **~1 dzień** | Od przyjęcia sprawy do osadzenia panelu |
 | Deliberacja panelu | 30 dni | 7 dni | Od osadzenia do orzeczenia |
 | Środek tymczasowy | -- | 48h | Od wniosku do decyzji (2/3 panelistów) |
-| Wniesienie apelacji | 14 dni | 7 dni | Od publikacji orzeczenia |
+| Wniesienie apelacji | 14 dni | 7 dni | Od publikacji orzeczenia. W sprawach chronionych obowiązuje reguła poniżej. |
 
 Wszystkie harmonogramy są parametrami federacyjnymi. Obowiązuje reguła
 "ostrożniej tak, luźniej nie": federacje mogą wydłużać terminy, ale nie mogą
 ich skracać poniżej wartości domyślnych.
+
+Cały okres narady musi być dostępny. Po wcześniejszym zakończeniu
+wysłuchania stron i rozpatrzeniu sprawy można wydać uzasadnione
+orzeczenie. Termin nie pozwala skracać okien stron, doboru składu
+ani zastępstw. W chronionych sprawach nadużyć
+[§9](ABUSE-DISCLOSURE-PROTOCOL.pl.md#protected-appeal) gwarantuje
+na odwołanie co najmniej 14 dni od potwierdzonego prywatnego doręczenia,
+także w trybie krytycznym.
 
 ---
 
@@ -386,6 +477,11 @@ ich skracać poniżej wartości domyślnych.
 
 Gdy kwalifikowalna pula jest zbyt mała, by przeprowadzić uczciwe losowanie,
 uruchamiane są kolejno następujące poziomy:
+
+Każdy poziom sprawdza się w kolejności. Odnotowuje się niedostępność
+poziomu z powodu wiążącego minimum, braku mandatu lub granic ujawnienia.
+Do przyjęcia sprawy przez uprawniony organ zachowuje się zgłoszenie
+i wstrzymuje zatwierdzenie.
 
 ### Poziom 1: Złagodzenie progu
 
@@ -469,6 +565,18 @@ Zawartość:
 - hash rekordu składu panelu,
 - orzeczenie i uzasadnienie (przypisane panelowi jako ciału, nie jednostkom).
 
+#### Postępowania chronione {#protected-publication}
+
+Wyjątek dotyczy chronionych spraw nadużyć i nie obejmuje kontroli
+konstytucyjności. Zamiast powyższej listy publikuje się procedurę
+i jedynie opóźnione zestawienia zbiorcze sprawdzone łącznie z poprzednimi
+publikacjami i ich terminami. Pomija się małe grupy oraz różnice
+zdradzające chronione dane. Nie publikuje się składu, pseudonimu, skrótu,
+daty, orzeczenia ani uzasadnienia jednostkowej sprawy. Nie sygnalizuje się
+istnienia poufnego postępowania. Uzasadnienia i sprawdzalne dowody do
+audytu udostępnia się prywatnie w granicach właściwych mandatów. §9.4
+nie pozwala upublicznić chronionych materiałów sprawy.
+
 ### 9.4. Nadpisanie poziomu ujawnienia
 
 W sprawach dotyczących Art. X.4-X.8 (warunkowa jawność odpowiedzialności za
@@ -540,6 +648,18 @@ protokołem, z jednym dodatkowym ograniczeniem:
 Wszystkie pozostałe reguły (kwalifikowalność, COI, veto, eskalacja, ujawnianie)
 stosuje się identycznie.
 
+### Liczebność i wyłączenia przy chronionych odwołaniach {#review-size}
+
+Dla każdej zaskarżonej decyzji liczba głosujących w panelu odwoławczym
+musi co najmniej dorównywać liczbie głosujących w organie, który ją
+wydał. Minimum wynosi trzy osoby, także przy skutkach automatycznych.
+Obowiązują wyższe minima, jeśli je ustanowiono. Każdą decyzję ocenia się
+osobno. Nie sumuje się liczebności paneli składowych. Przy ocenie środka
+łącznego wyłącza się także wszystkich orzekających o jego przesłankach,
+również po zmianie kluczy. Rezerwę sprawdza się z wyprzedzeniem i ponownie
+przy jej użyciu. Przy braku uprawnionego quorum stosuje się §8 bez
+obniżania minimum i odtwarzania usuniętych powiązań spraw.
+
 ---
 
 ## 12. Tryby awarii i środki zaradcze
@@ -552,7 +672,7 @@ stosuje się identycznie.
 | Przejęcie małej federacji | Awaryjna pula międzyfederacyjna (poziom 2-3); lokalny obserwator dla kontekstu bez prawa głosu |
 | Zamilknięcie panelisty | Limit bezczynności z automatyczną podmianą; wydłużenie harmonogramu dla zapoznania się zastępcy |
 | Zmowa panelistów | Sygnały monitoringu; dowód zmowy wyzwala wymianę i sankcję `procedural` |
-| Manipulacja koordynatorem losowania | Dowód VRF jest publicznie weryfikowalny; koordynator jest rolą rotacyjną; wejście do VRF używa jawnych separatorów domen i deterministycznego CBOR |
+| Manipulacja koordynatorem losowania | Dowód losowania weryfikuje się publicznie, a w sprawach chronionych w ograniczonym audycie. Stosuje się rotację koordynatora, jawne separatory domen i deterministyczny CBOR. |
 | Globalnie zbyt mało kwalifikowalnych węzłów | Eskalacja do poziomu 4; rejestracja jako sygnał luki governance |
 
 ---

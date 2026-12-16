@@ -9,6 +9,7 @@
 | `version` | 0.1.0-draft |
 | `basis` | Art. VII.4-5, VII.6, VII.8, XI of the DIA Constitution; `REPUTATION-VALIDATION-PROTOCOL.en.md`; `ROOT-IDENTITY-AND-NYMS.en.md`; `doc/normative/30-core-values/en/CORE-VALUES.en.md` section "Reputation as Leverage, Not Power" |
 | `mechanism status` | The existing data model is normative. The changes assigning conduct to participants, retaining nodes for infrastructure incidents (§2.1) and counting findings privately (§2.2) await adoption. Scoring functions remain hypotheses. |
+| `procedure review` | Proposed amendments of 2026-12-16 for protected cases, pending adoption. |
 
 ---
 
@@ -116,10 +117,30 @@ pending challenge may preserve necessary evidence only in the individual
 case under a separate, bounded decision. It cannot extend the series index.
 Return only the authorized result and explanation for that decision.
 
-If later confirmation can outlast an input, separately authorize only
-the combined exclusions for the prerequisite decision, without links to
-individual findings. These cannot extend counting. Erase them at the
-last permitted confirmation deadline or on earlier invalidation.
+If later confirmation can outlast an input, a separate screening
+mandate may cover only the combined exclusions for the prerequisite
+decision, without links to individual findings. These cannot extend
+counting. Erase them at the last permitted confirmation deadline
+or on earlier invalidation.
+
+### Correcting a protected decision {#decision-witness}
+
+A separate mandate may preserve an opaque validity witness for one
+decision revision solely to verify continued support and process
+authenticated corrections of its original premises. Isolate keys
+per revision under independent custody. Only effect execution may
+see the transient validity result. The witness contains no readable
+threshold, act, contributor list, reversible reference or means of
+searching for cases. It cannot replace the exclusion set or extend
+the private count.
+
+Erase the witness, keys and recoverable copies at purpose end or the
+original decision evidence deadline, whichever comes first. Missing
+proof blocks escalation and ends unsupported measures. Preserve the
+right to independent review and repair.
+A correction can withdraw the basis for a referral or measure. It
+cannot change the selected route to impose a new sanction for the
+same finding.
 
 ---
 

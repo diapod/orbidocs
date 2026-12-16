@@ -8,6 +8,7 @@
 | `type` | Implementing act / data model |
 | `version` | 0.1.0-draft |
 | `date` | 2026-03-12 |
+| `procedure review` | Proposed amendments of 2026-12-16 for protected cases, pending adoption. |
 
 ---
 
@@ -96,12 +97,12 @@ The `unseal_case` model covers:
 
     - enforcement effects.
 
-5. Each change of effect, recipient or scope, including `none` to `node_id`,
-    requires a new request and decision in the same case. Preserve the
-    earlier records. A separate mandate under §4.5 of the unsealing rules
-    may be referenced privately. No `U1-U3` scope grants disclosure of
-    `participant-id`. The internal check in §2.1 of the unsealing rules
-    must leave no identity in the case record.
+5. Each change of purpose, effect, recipient or scope, including
+    `none` to `node_id`, requires a new request and decision in the same
+    case. Preserve the earlier records. A separate mandate under §4.5
+    of the unsealing rules may be referenced privately. No `U1-U3` scope
+    grants disclosure of `participant-id`. The internal check in §2.1 of
+    the unsealing rules must leave no identity in the case record.
 
 6. Record the expiry of each authority and a private notice receipt. The
     appeal window runs from confirmed delivery. Before release, record
@@ -123,6 +124,15 @@ The `unseal_case` model covers:
     §10.1 of that protocol. Keep the actual release distinct from the
     scope granted. Track any notice deferral, review and delivery there.
     Do not retroactively mark a refused request as approved.
+
+### Completeness in protected cases {#case-views}
+
+For protected U1 the minimum model describes one logical case.
+Keep `case_id` and the stable history with the responsible owner.
+Use local references and the [request checks](IDENTITY-UNSEALING-BOARD.en.md#request-views)
+for each audience, including during audit and replay. Verify all
+required fields across views. Never export the full record, a common
+key or a reusable digest to prove completeness.
 
 ---
 

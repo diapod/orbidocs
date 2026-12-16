@@ -392,6 +392,11 @@ enrollment, on material change and before batch or refill consent.
 Check [N17](../../40-proposals/112-nymosium/alpha-baseline.md#reservation-views)
 and, if enabled, NB07.
 
+Include [N02/N08](../../40-proposals/112-nymosium.md#time-inference)
+in the enrollment explanation. A decision can narrow the range of
+publication times enough for the projection operator to identify
+a public act in a sparse topic.
+
 Keep confidential help and anonymous reporting distinct. Require an
 independent route when reporting an operator. On anonymous route refusal,
 keep the draft local. Offer locally listed external anonymous channels as
@@ -409,9 +414,23 @@ without the former nym or a current publishing certificate. Offer
 [P051 recovery](../../40-proposals/051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery)
 directly on a private refusal even before the first notice arrives.
 
+For [P051-022](../../40-proposals/051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) show the remaining
+veto and the service basis on each roster. Show any advocate change
+and new cutoff. Explain that verified endpoint acceptance must be
+recorded before the triggering act for I2. It does not confirm
+personal receipt. Explain the [episode rule](../../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority.md#counting)
+without showing the private count. Let the person challenge
+substitution and the roster. Show any rehearing separately. Only the
+person's verified receipt of complete notice starts the filing period.
+Accept a fresh verified reply route at filing after X1 expires.
+Without standing proof preserve the filing and offer independent
+review without showing protected evidence. Test AP06–AP08
+independently of notification state.
+
 Start with one finding. Preview exactly what the panel will see before
-filing. Share additional findings only by explicit selection and fresh
-preview. Recheck the approved scope and panel at submission. Keep the
+filing. In J show only standardized grounds from additional selections
+in proportionality review. Require consent after preview. Recheck the
+approved scope and panel at submission. Keep the
 reporter, target, private binding and case narrative out of shared
 navigation and notification previews. Use only the
 reporter's authorized case-specific receipt projection. Compare views

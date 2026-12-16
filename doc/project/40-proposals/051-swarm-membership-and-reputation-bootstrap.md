@@ -757,12 +757,20 @@ group whose members:
 - and are numerous enough to avoid being weaker than the original decision
   surface.
 
-The bootstrap minimum is:
+#### Size and exclusions {#appeal-size}
 
-- the appeal group is at least as large as the group whose decision or combined
-  judgments produced the original reputation event, within the governing panel
-  protocol's size limits. The admitted first-instance policy must make this
-  compatible in advance; flaggers and advisory reviewers are not panel members.
+For each challenged decision require at least as many voting reviewers
+as the body that made it. For a protected appeal require at least three,
+even for an automatic decision. Apply any higher minimum. Validate
+capacity in advance. Flaggers and advisers have no vote.
+
+For a cumulative measure, take the union of exclusions across all
+contributing decisions without adding their panel sizes. Apply
+[Panel Selection §11](../../normative/50-constitutional-ops/en/PANEL-SELECTION-PROTOCOL.en.md#review-size)
+across changes of keys, including alternates and reserves. In J three
+findings and a confirmation, each by three people, still require
+at least three independent appeal reviewers. A smaller pool triggers
+escalation. Never reconstruct erased links to seat a replacement.
 
 The purpose is procedural symmetry. A participant should not need to overturn a
 group decision before a smaller or less independent body than the one that
@@ -1062,9 +1070,11 @@ must share identical social mechanics.
 
 **Required Alpha policy.** [P113](113-federation-accountability-policies-and-delegated-sanction-authority.md#profile)
 binds one such set of rules to the root through P076-048.
-Use [P113-001 revision 1](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-1)
-for synthetic jurisdiction J. Complete [P051-022](#alpha-private-execution-tracker)
-before modeling the two proceedings and private correction path.
+Use [P113-001 revision 2](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-2)
+for synthetic jurisdiction J. Apply the [P051-022 decisions](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions)
+when modeling the two proceedings and private correction path. Keep
+the exclusive deadline for issuance (T + 24 hours) separate from the
+24-hour duration after R. Never renew a decision by retry.
 
 Responsibility validates the rules and selects the procedure.
 Count independently upheld acts in scope. An alarm, a low score or an
@@ -1104,12 +1114,12 @@ missing route as blocked. Local autonomy does not waive the rights floor.
 | [Node Rights Card](../../normative/50-constitutional-ops/en/NODE-RIGHTS-CARD.en.md), rights and graduated enforcement | Preserve inspection, appeal, subsidiarity and the rights floor against an operator. This slice binds each sanction to its author, basis, deadline and route back, without granting the operator adjudicative power. |
 
 The 14-day local floor is an explicit profile decision, not a claim that every
-normative track has the same deadline: Panel Selection section 7 lists 14 days for
-normal and 7 for critical appeals, while Abuse Disclosure section 9 requires at
-least 14 days with an earlier-isolation clause. P051-002 must pin the applicable
-track and window-start/notice rule; neither a queued notice nor a failed delivery
-alone proves that a participant had the required appeal opportunity. Longer
-applicable protections remain in force.
+normative track has the same deadline. Panel Selection §7 lists 14 days
+for normal and 7 for critical appeals. Its protected abuse exception
+applies the 14-day minimum of Abuse Disclosure §9 on both tracks,
+including after earlier isolation. P051-002 must pin the applicable
+track and start event. Queuing or failed delivery cannot establish
+receipt. Longer applicable protections remain in force.
 
 The smallest useful implementation is one community-local public-object case:
 
@@ -1264,7 +1274,7 @@ Expire each index and its recoverable copies at its own cutoff.
 
 Reuse P051-006/007 for independent review and deadlines, P051-019/020
 for protected participant actions and S039 for private notices. Encrypt
-each notice end to end only after the owner verifies the
+each initial notice end to end only after the owner verifies the
 [nonce-bound X1 proof](112-nymosium.md#return-pool) for the exact
 one-use destination. Routing sees only the envelope. Keep the local case
 reference inside the ciphertext. Verify a single-use proof of standing
@@ -1276,12 +1286,56 @@ if the person has no case reference. X1 checks continuity for
 the replacement dispatch. Only the independent standing verifier
 checks the new appeal proof. Eligibility receives no case reference,
 challenge or appeal signal.
+
+For a protected appeal let the appellant supply a fresh one-use
+[reply destination](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#continuation) with independent proof of
+standing. Verify it before encryption. After X1 expires, neither
+reopen the binding nor require a live measure. Accept a filing even
+when proof is lost. Withhold access pending independent review.
+Check the [complete U1 request](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#authority) in separate views
+before each authorized use. Reject mixed purposes and shared keys
+that could link the views.
+
+For every finding in J, check [endpoint acceptance](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof)
+of the complete notice separately from personal receipt. Only a
+verified acceptance for an earlier counted finding, committed
+strictly before the act decided at the current T, qualifies as prior
+warning for I2. No substitute can supply it. Only confirmed personal
+receipt starts the appeal period.
+
+Use [one I2 opportunity per episode](113-federation-accountability-policies-and-delegated-sanction-authority.md#counting).
+At three or more findings, missing prior warning defers the decision
+to a fresh finding on the I2 route. The first eligible one reserves
+the opportunity. Use its three fixed inputs for correction and
+exclusions. Timeout, reversal and replay leave the opportunity spent.
+A drop below three closes it. Keep the live bit inside the private
+projection and preserve the original erasure deadlines.
+
 Preserve party veto rights. In J apply the [verified dispatch rule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#veto).
-Separate the X1 destination check, endpoint acceptance for veto
-and confirmed receipt for appeal. Only a full opportunity can
-expire in waiver. Missing decision votes never authorize a measure.
+Separate X1 proof, direct or [substitute service](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#service-checks)
+for veto, and confirmed receipt for appeal. Authorize one procedural
+U1 dispatch per attempt and roster. Require three verified failures
+spanning a full window, independent certification and a separate
+advocate with the person's remaining veto. Give that advocate a
+full window. On inactivity [replace the advocate](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#advocate-replacement)
+and verify acceptance again. Allow the full window within the original
+deadlines. Without a mandate or on failed replacement, record blocked
+seating, preserve the complaint and refer to independent oversight.
+Neither absence nor substitute service starts the filing clock.
+Upholding a service or roster objection requires rehearing and
+correction. A rehearing preserves the original act and its counting
+cutoff. Give the new ruling a fresh appeal opportunity without a
+second insertion or a new sanction clock. Missing decision votes
+never authorize a measure.
+After a panel change serve all parties again. Preserve exercised vetoes
+until lawful full reconstitution. Keep rulings and individualized
+reasons private. Apply [the protected publication rule](../../normative/50-constitutional-ops/en/PANEL-SELECTION-PROTOCOL.en.md#protected-publication)
+to timing, panel records and cumulative releases together.
 Send only separately authorized effects to [P018-15](018-layered-capability-limited-participant-restrictions.md#implementation-status).
-Recompute dependent decisions at their original cutoff on correction.
+Check dependencies at the original cutoff on correction. After erasure
+use only the authorized [decision witness](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#correction). End an
+unsupported measure without reconstructing the private series.
+A correction cannot select a new route or create a restriction.
 Keep source receipts private. Remote case replication (P051-009) and
 qualification of the broader case service remain separate.
 
@@ -1302,8 +1356,10 @@ and a fresh verified destination before releasing a new notice.
 Reject mismatches and replay without revealing case existence or
 consuming another person's opportunity to recover. End lookup on
 correction or expiry. Keep independent filing and review available
-even when the reference is unavailable. Neither a refusal nor an
-unconfirmed notice starts a clock or satisfies a notice prerequisite.
+even when the reference is unavailable. A refusal or reissue alone
+meets no notice prerequisite. Verified endpoint acceptance can
+count only for a new finding whose act occurred strictly after
+the acceptance commit. It cannot start the filing period.
 
 Independent oversight reviews attempted misuse, refusals, delayed notice
 and reversals under its own mandate. Record compelled release as a
@@ -1810,6 +1866,12 @@ retention helpers only where needed rather than cloning Story 013's runner.
 
 ### Additional Alpha acceptance for private execution
 
+Run the [joint procedure vectors](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) under P051-021.
+Include a mixed U1 request, an expired X1 route with a live appeal,
+substitute service, veto reuse across partial and full redraws,
+the exclusive I2 deadline, correction without rerouting,
+a correction after erasure and combined public releases.
+
 - **P112 N02/N07.** Inspect eligibility, routing and standing verification.
   Eligibility sees the affected participant, operation, scope and term,
   with no nym or act supplied. Combine this view with public status
@@ -1835,8 +1897,11 @@ retention helpers only where needed rather than cloning Story 013's runner.
   against public panel records and substituted position masks. With
   N13 confirm a day-29 act on day 33 under the [critical schedule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#schedule)
   and verify erasure on day 37. Run [AP04](113-federation-accountability-policies-and-delegated-sanction-authority.md#route-vectors)
-  with ordinary urgency on either assessment. Check I2 at the crossing
-  and no I3 referral. A failed critical referral cannot trigger I2.
+  with ordinary urgency on either assessment. Require a warning
+  committed before A for I2. Check both sides of A and equality.
+  No I3 referral. A failed critical referral cannot trigger I2
+  for that finding. Exercise the [continuing episode](113-federation-accountability-policies-and-delegated-sanction-authority.md#episode-vectors)
+  and the [sparse-topic checks](112-nymosium.md#time-inference).
 - **P113 AP07/AP08.** Apply [J's view limits](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#redress)
   even with consent. Exercise transfer and refusal after lookup expiry.
   Run the [late corrections](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#correction)
@@ -2305,5 +2370,5 @@ new panel merits or all systemic-repair work.
 
 | ID | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|
-| P051-021 | todo | P051-002, P112-003, P113-003 | Exercise separate execution control, keyed exclusions at finding commit, bounded measure evidence, independent selection by position mask without owner queries, X1-verified notices, refusal-based recovery before first delivery, single-use standing after key loss, role-specific receipts, neutral closure and independent oversight on synthetic fixtures. Require identical owner, merits and reporter views in the [integration scenarios](#additional-alpha-acceptance-for-private-execution), including AP06 and N02/N07. Check AP07 view limits, AP08 post-erasure correction and AP14 suppression and delayed notice under [J](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-1). | P112-007/008, P113-005/006 Exercise both veto windows independently of appeal receipt. |
-| P051-022 | todo | P051-002, P112-001 revision 3, P113-001 revision 1 | Joint procedure review by P051, P112 and P113 owners before modeling. Record agreement or a blocking revision for each of the two urgency assessments, S3+ co-signatures on both routes, early rulings, U1 authority for party dispatch, waiver, interim protection, reserve and tier limits, appeal access and the correction witness after erasure. Check AP04, AP06 and AP08 against the draft procedures and matrix. No runtime prerequisite. | P112-002, P113-002 |
+| P051-021 | todo | P051-002, P051-022, P112-003, P113-003 | Exercise separate execution control, keyed exclusions at finding commit, bounded measure evidence, independent selection by position mask without owner queries, X1-verified notices, refusal-based recovery before first delivery, single-use standing after key loss, role-specific receipts, neutral closure and independent oversight on synthetic fixtures. Require identical owner, merits and reporter views in the [integration scenarios](#additional-alpha-acceptance-for-private-execution), including AP06 and N02/N07. Check AP07 view limits, AP08 post-erasure correction and AP14 suppression and delayed notice under [J](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-2). Exercise both veto windows independently of appeal receipt. Run the [joint vectors](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors), including AP04 warning before the act decided at the current T, continuing episodes and one reservation despite retry or correction, three attempts, substitute veto, advocate replacement, rehearing and correction without rerouting. | P112-007/008, P113-005/006 |
+| P051-022 | done | P051-002, P112-001 revision 3, P113-001 revision 2 | [Joint design review, 2026-12-16](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) resolves F-01–F-07 for J. Revision 2 replaces the original P113 procedure for modeling. Check [urgency, approvals, interim protection, appeals and publication](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#hearings) and [AP04, AP06, AP08 and linked vectors](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors). No formal adoption or runtime claim. | P112-002, P113-002 |

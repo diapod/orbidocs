@@ -1013,7 +1013,7 @@ S026 for local keys, S023 for sealed delivery and
 [S039](../60-solutions/039-notifications/039-notifications.md) for a
 generic local prompt. Keep three decisions separate.
 
-1. **Address the person.** Use the [sealed pool](#return-pool).
+1. **Initial service.** Use the [sealed pool](#return-pool).
    Require a previously authorized target. Sending notice cannot
    open evidence or resolve a nym. Before encryption the owner verifies
    X1's signature on `destination/proof` against the authorized X1 key,
@@ -1032,6 +1032,12 @@ generic local prompt. Keep three decisions separate.
    a fresh receipt challenge inside the ciphertext. Separate receipt
    from appeal authorization. Missing or exhausted routes require
    independent escalation and keep filing open.
+   For J, authenticate [endpoint acceptance](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof)
+   of a complete finding notice under a distinct proof purpose.
+   For I2 require its verified commit before the act decided at
+   the current T.
+   It cannot answer the encrypted receipt challenge or establish
+   standing or access.
 3. **Verify standing.** A P051 verifier independent of eligibility,
    case owners and deciding panels checks a one-use proof of possession
    against the attested destination and a fresh challenge bound to
@@ -1042,9 +1048,33 @@ generic local prompt. Keep three decisions separate.
    Envelope possession, a delivery receipt or a renewed key alone
    cannot authorize an appeal.
 
+For U1 verify [one logical request in separate views](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#authority).
+A procedural dispatch has its own mandate. Neither a later merits
+vote nor the obligation to notify can authorize it retroactively.
+For roster challenges bind a fresh U1 approval to each new attempt
+and roster revision. An exact replay adds no attempt. The [P051
+service procedure](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#service-checks) permits independent review
+of failures without reusing a descriptor or extending X1. No actor
+takes the person's place for a finding receipt or appeal. Keep
+issuance and scheduled return pool refresh independent of service.
+
+**Replies after initial service.** While control of the authorized
+destination can still be checked, provide a separate standing exchange
+with the first delivery. Never make the person file immediately.
+Use [P051's continuation procedure](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#continuation). The verifier
+attests control of a fresh case-only key held by the appellant in S026.
+Bind that proof to this decision and audience within D. Verify it
+on a fresh challenge at filing. For each reply require independent
+proof of control of a new single-use destination before encryption.
+Only the sender gets that dispatch proof. Give the panel only the
+standing result. Clear the verifier's view on return. No server
+directory or persistent link between proceedings. Do not retain X1
+proofs, require a live sanction or reopen a binding for these replies.
+
 After key loss invalidate old return material. Use the same scheduled
 refresh as any other continuity check and [rebind](#return-pool)
-pending delivery. Require a fresh destination, notice and challenge.
+pending delivery only under still-live authority. Require a fresh
+destination, notice and challenge.
 Never forward or re-encrypt an old envelope for a new key.
 Reissue cannot shorten an existing deadline. On uncertain
 continuity preserve filing and independent review without release.
@@ -1098,6 +1128,28 @@ counting window or repopulate the projection. Require a private proof
 for correction of every dependent measure, including after erasure.
 End a measure whose basis can no longer be defended.
 
+For J test [prior warning](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof)
+against the act decided at the current T only. While three or more
+findings count, the next fresh I2 candidate can qualify after an
+earlier one lacked warning. Apply [J's episode rule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting)
+and keep only the reservation bit in the live Threshold/Stage view.
+A timeout or reversal leaves it spent. Erase it on a drop below
+three. Never carry an expired entry or a stable episode reference
+forward with the bit.
+
+P112-003 must show that an isolated comparison can use A transiently
+without directly revealing its value to the projection operator,
+storing it or permitting probes with other times. Apply the same
+limits on correction, replay and restore. The outcome can still
+[reveal an interval](#time-inference).
+
+For J authorize the [decision witness](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#correction)
+separately under [the proposed correction rule](../../normative/50-constitutional-ops/en/PROCEDURAL-REPUTATION-SPEC.en.md#decision-witness).
+It carries no matrix field. Consume the scoped finding digest only
+inside the isolated check. Keep neither that digest nor the threshold
+result in the witness. Effect execution alone checks validity transiently.
+A matching service for arbitrary callers is inadmissible.
+
 #### Exclude prior adjudicators without consulting case owners {#exclusions}
 
 At each qualifying finding, including the current act, the case owner
@@ -1150,7 +1202,7 @@ A recoverable case link blocks qualification.
 | Whisper use/context | Erase precise timing with the request. Keep only the minimum scoped joins for active reservations, uniqueness and withdrawal under [L](112-nymosium/alpha-baseline.md#clocks). No participant history of intended matters. |
 | Operational lifetime | Erase spent requests and return keys at the published bound. Keep live handle joins only through outstanding use and withdrawal. Bound replay tombstones and source slots separately. |
 | Local nym pool | Remove expired, revoked or superseded entries from selection immediately. Close the local plan at its pinned cutoff. Preserve required predecessor, authorship, correction and custody material under its own deadlines. Erase other unused keys through S026. Keep restored stock unavailable unless independent evidence covers assignments since the backup as well as current authority and status. |
-| Notice and standing | Expire the [sealed return pool](#return-pool) and its locator at the operational cutoff. Limit each sealed grant to the earliest of its own deadline, notice, mandate and original evidence expiry. Bound pending dispatch, acknowledgment and replay records independently. Never reuse consumed or invalidated destinations after restore. Preserve filing when delivery fails. |
+| Notice and standing | Expire the [sealed return pool](#return-pool) and its locator at the operational cutoff. Limit each sealed grant to the earliest of its own deadline, notice, mandate and original evidence expiry. Bound pending dispatch, acknowledgment and replay records independently. Never reuse consumed or invalidated destinations after restore. Preserve filing when delivery fails. Bound the appellant's proof, revocation and opaque replay markers by the original decision D or earlier purpose end. The verifier retains no cleartext case reference beyond T. |
 | X1 rebind | Open only the original reference component for an independently authorized comparison within the original opening window. Never copy it to a grant or replay record. Clear both references at T. Missing, expired or disputed evidence requires independent review. |
 | X1 replay | Bind a keyed digest of the one-use address and keys to the audience and dispatch nonce. Seal the proof for exact retries. Exclude batch metadata from the digest. End retries and erase the proof on invalidation or expiry of the dispatch or destination, whichever comes first. Retain only the spent marker until the later of the original dispatch and destination expiry times. No retry extends either cutoff. |
 | Complaint and opening window | Keep the sealed execution chain, private proof and protected locator only to a declared cutoff after last possible use. Any separately permitted identifying deposit has its own cutoff. An authorized hold committed before cutoff may preserve that case alone up to a fixed outer limit. |
@@ -1186,6 +1238,15 @@ certificates. Require auditable reconciliation of issued slots against
 redeemed reservations, incident suspension and independent review.
 Refuse attribution on a missing chain. This design makes no
 zero-knowledge, traffic anonymity or global erasure claim.
+
+J accepts residual timing inference. Given known warning commits,
+an I2 result may bound the current act's publication time A. A
+successful I3 check implies `R + 24 h ≤ A < R + 30 days`. In a
+sparse topic those bounds can single out a public act. Failure
+alone need not identify which condition failed. Review actual
+combined observations under [N02/N08](#time-inference). This
+risk creates no permission to look up acts, obtain timestamps
+or weaken the separate panel publication safeguards.
 
 Pre-issuance can separate publication time from certification time.
 Unused credentials still consume quota and custody capacity. Batch size,
@@ -1438,18 +1499,18 @@ readback paths. Hold unrelated prerequisites valid in each refusal.
 | ID | Observable requirement |
 | --- | --- |
 | N01 | Load the four policies offline. Check all [mandate conflicts](112-nymosium/alpha-baseline.md#jurisdiction) as well as the positive case. Compare ceremony and runtime roles. Refuse missing, mixed, altered, expired or rolled-back authority and a self-appointed issuer even with an official service endorsement. |
-| N02 | A fresh participant obtains a ticket, redeems it, signs a public rumor and reaches Agora and a second node. Exercise the protected return and standing paths on a test notice. Inspect both offices, the sealed pool, executor, routing, pickup, standing check, logs and public readback against the matrix. Only opaque delivery material reaches routing. No common identifier, case-bearing refresh, public participant marker or shared batch field. Check Use/context access and erasure. Refuse mismatched inner and outer commitments, a substituted use and any clear context or searchable use digest at X1. |
+| N02 | A fresh participant obtains a ticket, redeems it, signs a public rumor and reaches Agora and a second node. Exercise the protected return and standing paths on a test notice. Inspect both offices, the sealed pool, executor, routing, pickup, standing check, logs and public readback against the matrix. Only opaque delivery material reaches routing. No common identifier, case-bearing refresh, public participant marker or shared batch field. Check Use/context access and erasure. Refuse mismatched inner and outer commitments, a substituted use and any clear context or searchable use digest at X1. Verify the [U1 views](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#authority) before dispatch and after restart. Reject individually signed inputs for different acts or recipients, missing checks, correlated references and use of dispatch authority for recording. Inspect officer and advocate views for prohibited fields and links after retry and restore. |
 | N03 | Present a substituted nym, issuer, use, deposit or reply key, a missing participant signature and a missing nym proof. Each fails before a usable result. An issuer alone cannot attribute a compliant nym. |
 | N04 | Race the same ticket at both counters, cut connectivity and interrupt each durable handoff. An exact retry returns at most one original result, a conflicting retry fails, reservations remain bounded and a durable withdrawal wins over later release. |
 | N05 | Publish a comment and a rating without text. Compare authorized, restricted, missing-proof and direct participant paths at producer, relay and recipient. Repeat via AD retry and each enabled alternate ingress. No unauthorized publication, indexing or influence. |
 | N06 | Change nym, device, issuer endpoint and participant key in one context. Renew, reset and restart at epoch boundaries. Count one source and one quota. No old/new overlap or cross-context linkage. |
-| N07 | After live erasure, execute for one timely reported act. Check each plaintext and its cutoff against the matrix. Only the isolated executor check opens the signed enrollment proof transiently. Eligibility applies the exact effect across keys and drops it on expiry or correction. Verify what it learns and what it can infer. Test the protected notice and standing checks below. Reject insufficient, conflicted, expired, wrong-case or mismatched evidence and attempts to name the author or list nyms. |
-| N08 | Exercise severe harm, duplicate reports and a poor rating. Leave an unqualified event local. Compare the same act and remedy alone and after one or two qualifying findings under other nyms. Require identical merits and reporter views under AP13 despite different private effects. Reject arbitrary joins. Reverse one finding, withdraw dependent effects and preserve an unrelated tenant and operation. |
+| N07 | After live erasure, execute for one timely reported act. Check each plaintext and its cutoff against the matrix. Only the isolated executor check opens the signed enrollment proof transiently. Eligibility applies the exact effect across keys and drops it on expiry or correction. Verify what it learns and what it can infer. Test the protected notice and standing checks below. Reject insufficient, conflicted, expired, wrong-case or mismatched evidence and attempts to name the author or list nyms. Run [continued service](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) after opening and hold expiry. Check challenge consumption, substitution, stale proof, no further X1 access and independent filing without release on total key loss. |
+| N08 | Exercise severe harm, duplicate reports and a poor rating. Leave an unqualified event local. Compare the same act and remedy alone and after one or two qualifying findings under other nyms. Require identical merits and reporter views under AP13 despite different private effects. Reject arbitrary joins. Reverse one finding, withdraw dependent effects and preserve an unrelated tenant and operation. Check AP13 against combined private and public procedure outputs. Run [N02/N08 timing inference](#time-inference) with AP04 and AP06. Refuse a recognizable ruling even without an explicit case key. |
 | N09 | Restrict an author with several certificates and unused tickets. Try direct publication, renewal, both counters and a new participant key with the same attested subject. All covered routes respect the bound. Revoke a source after certificate expiry but before epoch end. It stops counting without changing historical facts. |
 | N10 | Use a shared mailbox, recycled number, unrelated issuer and contested binding. Transfer no guilt. Require continuity for protected re-entry, preserve correction, and isolate the same person in another federation. Rotate the private index without losing an active restriction. |
 | N11 | Withdraw or expire attestation before redemption and after issuance. Disconnect the verifier. Check just before, at and after lease expiry, skew, partial status, replay, fork and restart. Historical evidence remains readable. No stale first emission. Measure worst withdrawal delay against the signed bound. |
 | N12 | Withhold confirmation and let an urgent hold expire. Appeal without the old key or a usable certificate. Check single-finding and proportionality review with and without optional disclosure under AP07. Observe private notice, receipts, restored access with fresh evidence and an unrelated limit surviving restart. |
-| N13 | Hold only act A under a certificate shared with B. Test before, at and after cutoff and restore backups. A fresh decision for B cannot reopen it. Run the [late-act vectors](113-federation-accountability-policies-and-delegated-sanction-authority.md#late-act-vectors) including days 29, 33 and 37. Test separate counting, roster and union cutoffs, key rotation, refusal of arbitrary digest queries and case-only correction during appeal. Invalidate a union on correction. No case-owner lookup. No expired projection rejoins after restore. |
+| N13 | Hold only act A under a certificate shared with B. Test before, at and after cutoff and restore backups. A fresh decision for B cannot reopen it. Run the [late-act vectors](113-federation-accountability-policies-and-delegated-sanction-authority.md#late-act-vectors) including days 29, 33 and 37. Test separate counting, roster and union cutoffs, key rotation, refusal of arbitrary digest queries and case-only correction during appeal. Invalidate a union on correction. No case-owner lookup. No expired projection rejoins after restore. Run AP08 with expired X1, an erased finding and live D evidence. Check correction without an owner lookup, then key and witness erasure at the original D, including on restore. |
 | N14 | During restriction and issuer outage exercise allowed reading, filing, protected communication, withdrawal of consent and the applicable minimum. A certificate never overrides a denial. No personal mapping, case evidence or denial reason leaks through public exports or diagnostics. |
 | N15 | Without documents, phone, sponsor or certificate, report an operator confidentially and request help. Obtain an independent receipt. At retaliation risk remove the anonymity provider. Show external anonymous options without contacting them. Observe zero transmission, no escrow, public entry or source vote. Check a separately consented steward act and refusal without consent. |
 | N16 | Compare the pinned matrix at enrollment, Genesis and runtime. Exercise the [current-act boundary](112-nymosium/alpha-baseline.md#revision-3) under AP06. Reject a missing cell, shared controller behind distinct keys, execution under the issuer or a custodian, common digest key control, seed access or derivation outside the participant and authorized X1, a reusable dispatch grant, a hidden eligibility effect, case-visible routing, common control of selector and projection even through recovery, a standing verifier controlled by an originating owner, a recoverable quorum in one jurisdiction and insufficient independent review capacity. With synthetic records demonstrate what the two offices together and custody plus execution could link. Combine eligibility and dispatch records to reproduce V1. |
@@ -1482,11 +1543,34 @@ Verify standing separately. Inspect traffic and stores after restart.
 | N02/N07, rebind | Eligibility pairs A's entitlement with B's valid continuity proof, seed envelope and successful possession check. Keep authority, federation and purpose equal. X1 refuses the mismatched `subject/ref` before seed replacement or notice release. Repeat with the original component missing or expired. A fresh key for A with the same attested reference succeeds. No participant identifier is reopened. |
 | N02/N07, X1 replay | Lose the reply after commit and retry after restart. Return the identical proof once authorized, without a second reservation. Race another nonce for the same destination and substitute a destination for the original dispatch. Refuse both. Reserve at minute 4 with destination expiry at minute 5 and dispatch expiry at minute 9. Erase the proof at minute 5. At minute 6 refuse the same nonce before reserving another destination. Erase the marker at minute 9. When the dispatch expires first, refuse a fresh nonce for the spent destination until it expires. Repeat both cases after restore. |
 | N07, loss before first delivery | With an active measure, lose the device, old key and all case references. Start from the private refusal alone. Follow [P051 recovery](051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery) through a fresh verified destination, notice, receipt and independent appeal. Try the reference alone, another subject, a corrected or expired measure and replay. No disclosure, consumption of the legitimate challenge or eligibility callback on refusal. |
-| N07, wrong locator | The participant deliberately supplies an incorrect locator. As with an unreachable pool, escalate privately. No confirmed notice, running appeal clock or automatic escalation based on that notice. Repeat with an exhausted pool, lost delivery and restored backup. |
+| N07, prior warning | Run [AP04](113-federation-accountability-policies-and-delegated-sanction-authority.md#route-vectors) with a complete envelope accepted by the intended endpoint and no personal confirmation. Require the acceptance commit strictly before the crossing act. Observe the qualified warning without a filing clock. Repeat with a tie and a commit between publication and adjudication. Withhold I2 in both runs. Swap endpoint, roster, personal receipt and standing proofs. Reject each substitution. Compare the origin view with and without escalation. |
+| N07, wrong locator | The participant deliberately supplies an incorrect locator. As with an unreachable pool, escalate privately. No confirmed notice, running appeal clock or automatic escalation based on that notice. Repeat with an exhausted pool, lost delivery and restored backup. Distinguish verified unavailability at a healthy service from an outage. Only the former can support a roster substitute under [P051](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#service-checks). Neither proves a finding was received. |
 
 Under N07 verify that eligibility sees the participant and the active
 operation, scope and term as allowed by the matrix. Repeat N17 with
 that same office's private data and the public reader's observations.
+
+### N02/N08 inference in a sparse topic {#time-inference}
+
+Run [AP04](113-federation-accountability-policies-and-delegated-sanction-authority.md#episode-vectors)
+and AP06 with synthetic public acts. Compare a sparse topic and a
+busy control. For each run give the reviewer exactly the projection
+operator's permitted observations plus public records. Record which
+public acts remain plausible before and after the observable result.
+Keep the candidate sets in the test harness only.
+
+| Fixed other inputs | Required observation |
+| --- | --- |
+| I2, one earlier warning commit and two public acts on opposite sides of it | In separate runs decide each act at the same T. An observable reservation can single out the later act. Include equality and a fourth finding in an open episode. |
+| I3, one prior R, acts before, inside and after the permitted window | Include both boundaries. Only the inclusive lower bound and times strictly inside can qualify. Use a sparse run with exactly one compatible public act. |
+| Busy control and an independent reason for refusal | Retain multiple candidates where the observations permit them. Do not treat every refusal as a failed time check. |
+
+Detect the singleton in the positive controls. Record residual
+narrowing for privacy review. Reject plaintext A in a projection
+input visible to the operator, stored times of acts, per-notice
+results, arbitrary comparison queries or a fresh signal to origin.
+Repeat after restart and correction. Preserve the AP13 equivalence
+of merits and reporter views. No new matrix access follows.
 
 ### Optional batch and refill acceptance {#nym-pool-acceptance}
 
@@ -1679,13 +1763,13 @@ independent. Each row needs its own evidence before closure.
 
 | ID | Scope | Status | Depends on | Owner and completion gate |
 | --- | --- | --- | --- | --- |
-| P112-001 | Alpha | done | P015, P051 policy owners | [Design revision 3, 2026-12-16](112-nymosium/alpha-baseline.md#revision-3) freezes the operation and role matrices including Use/context for the current act at confirmation, X1–V4, clock boundaries, continuity, reporting routes, exclusion and notice views, independence evidence requirements and three N01 mandate conflicts. Include transient X1 seed and reference access, bounded replay records, one-use delivery and the AP06/N13 confirmation clocks. Joint review, signed vectors and qualification remain separate. |
-| P112-002 | Alpha | todo | P112-001, P113-001, [P051-022](051-swarm-membership-and-reputation-bootstrap.md#alpha-private-execution-tracker) | Model the three order-sensitive transitions in Lean. Freeze replayable positive and negative traces for N04, N06 and N12 and assign Rust consumers. |
-| P112-003 | Alpha | todo | P112-002, P076-048, P105-019, P015-013 format and identity freeze | Obtain independent cryptographic and privacy review. Prove execution isolation, separate key custody, participant-authenticated descriptors, nonce-bound X1 proofs, durable single use, continuity-authority reference matching at rebind, participant and X1 locator agreement, isolated grant use, rotation and epoch erasure, standing after key loss, anti-framing, quorum control, key destruction and refusal to identify before freezing exchange, signature, mandate, status and sealed-evidence bytes. Pass Schema Gate, mirrors, mixed-version refusals and offline vectors. Supply N01 and N03. |
+| P112-001 | Alpha | done | P015, P051 policy owners | [Design revision 3, 2026-12-16](112-nymosium/alpha-baseline.md#revision-3) freezes the operation and role matrices including Use/context for the current act at confirmation, X1–V4, clock boundaries, continuity, reporting routes, exclusion and notice views, independence evidence requirements and three N01 mandate conflicts. Include transient X1 seed and reference access, bounded replay records, one-use delivery and the AP06/N13 confirmation clocks. [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) checks the procedure without changing this matrix. Signed vectors and qualification remain separate. |
+| P112-002 | Alpha | todo | P112-001, P113-001, [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) | Model the three order-sensitive transitions in Lean. Freeze replayable positive and negative traces for N04, N06 and N12 and assign Rust consumers. Include the P051-022 traces for split authority and post-expiry standing. |
+| P112-003 | Alpha | todo | P112-002, P076-048, P105-019, P015-013 format and identity freeze | Obtain independent cryptographic and privacy review. Prove execution isolation, separate key custody, participant-authenticated descriptors, nonce-bound X1 proofs, durable single use, continuity-authority reference matching at rebind, participant and X1 locator agreement, isolated grant use, rotation and epoch erasure, standing after key loss, anti-framing, quorum control, key destruction and refusal to identify before freezing exchange, signature, mandate, status and sealed-evidence bytes. Pass Schema Gate, mirrors, mixed-version refusals and offline vectors. Supply N01 and N03. Verify [procedure proofs](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) with P113-003, including case-only key rotation, revocation, opaque replay state and isolated correction. Reopen r3 before any new access. Check blinded proof of due service and the [private warning comparison](#projection) with AP04, AP08 and AP13 within the existing matrix and deadlines. Reject direct disclosure of act times or a reusable comparison service. Measure [residual timing inference](#time-inference) and verify erasure of the episode bit without extending matrix R. |
 | P112-004 | Alpha | todo | P112-003 | Attestation and membership owners implement private enrollment, scheduled sealed pool refresh, continuity dispute, quota, key rotation and separation across tenants. Pass N10 and the enrollment checks in N09 and N16. |
 | P112-005 | Alpha | todo | P112-004, P015-009/010 participant certification, P015-014 issuer vectors | P015 issuer and custody owners implement reservation, deposit, single redemption, prepared replies, status and erasure. Exercise N02 through issuance and return provisioning, N03, N04, N06 and the issuer checks in N17. |
 | P112-006 | Alpha | todo | P112-005, P081-022, P026-017 | P013, P026, P035 and P041 enforce live admission at both ends. Pass the publication leg of N02, N05, N11, sender/receiver isolation in N14 and the reader checks in N17. |
-| P112-007 | Alpha | todo | P112-005, P051-006/007 review and deadline slices, P051-021, P018-15, P113-004 | P051 and P018 owners exercise private execution, confirmation, restriction, expiry and correction. Pass N07 including wrong locators and recovery from a refusal before first delivery, N08, N13 and N18 with observed receipts, paired role views and digest retention checks. Supply the private exclusion sets and bound position masks for AP06 without owner callbacks. Supply comparison fixtures to AP13. |
+| P112-007 | Alpha | todo | P112-005, P051-006/007 review and deadline slices, P051-021, P018-15, P113-004 | P051 and P018 owners exercise private execution, confirmation, restriction, expiry and correction. Pass N07 including wrong locators and recovery from a refusal before first delivery, N08, N13 and N18 with observed receipts, paired role views and digest retention checks. Supply the private exclusion sets and bound position masks for AP06 without owner callbacks. Supply comparison fixtures to AP13. Require N07 and N13 after both ordinary and extended opening cutoffs. |
 | P112-008 | Alpha | todo | P112-006, P112-007, P051-019/020, P013-REPORT-001, S010-002-REPORT | P051 intake, steward and UI owners prove protected reporting, notice, appeal, cross-key enforcement, fresh issuance and private readback across restart. Exercise the required P098 accountability views. Complete the N02 and N07 channel checks. Pass N09, N12 and N14–N17 end to end, including disclosure previews and external help without automatic contact. |
 | P112-009 | Alpha | todo | P112-008, P015-013 cutover qualification | Release owner compares model and runtime traces and qualifies N01–N18 on pinned clean candidates. Record scope, refusals, evidence, residual risk and the separate release result. |
 | P112-010 | Later | deferred | P112-009 | P013, P015, P081 and P104 owners evaluate [late Whisper binding](#late-context-binding) under issuer collusion. Prefer [private MPC counting](#private-influence-counting) with offline authors. Verify [X1 binding for quarantine](#private-match-tests) and test [holder withdrawal](#reset-cases) without a successor. Compare Alpha, MPC and [leases](#holder-lease) under P113. Check renewal linkage, [LV5 and LV6](#influence-views), per-epoch key erasure and output leakage against both limits. Follow the [reuse plan](#late-context-reuse) for epoch recovery, topic-wide withdrawal and both P104 properties. Record [LC01–LC08](#late-context-acceptance) or the reason to reject the candidate. Evaluate private group exclusion and optional first-contact or marketplace profiles separately. Require consent, continuity, partition and disclosure evidence per profile. |

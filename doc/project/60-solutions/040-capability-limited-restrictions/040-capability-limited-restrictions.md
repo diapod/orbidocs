@@ -291,6 +291,12 @@ against public status changes under N07/N17. Count time in the queue
 toward the withdrawal bound.
 Keep P051's encrypted notice and single-use appeal proof outside the
 restriction source and eligibility readback.
+P051 and P113 check the [issuance limit](../../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting)
+and verify prior warning for the act decided at the current T.
+They own episode reservation and correction upstream. Keep the
+episode bit out of S040. Enforce the original effect expiry even
+on retry. Do not copy counting inputs, vetoes, reply
+keys or witnesses into the restriction store. Exercise AP05 and AP09.
 For [recovery before delivery](../../40-proposals/051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery),
 resolve `local/update-ref` only against the current effect source.
 Never export it as a case identifier or treat it as authority.

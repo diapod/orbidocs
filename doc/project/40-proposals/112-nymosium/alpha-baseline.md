@@ -25,9 +25,11 @@ source of truth. No other document or acceptance example adds access.
 Review changes with the affected owners. Update the cells, exception
 rows and paired tests in the same revision. A paragraph alone cannot
 widen a view. Keep the prior revision available for act-time review.
-P113-001 and joint review of the proposed implementing rules remain
-prerequisites for modeling. P112-003 owns the byte format and
-independent review. Qualification and adoption remain open.
+Use [P113-001 revision 2](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-2)
+and the [joint procedure review](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) for modeling.
+The review leaves all revision 3 cells, exceptions and deadlines
+unchanged. P112-003 owns the byte format and independent review.
+Qualification and adoption remain open.
 
 ### Revision 3 design change (2026-12-16) {#revision-3}
 

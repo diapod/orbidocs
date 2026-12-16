@@ -9,6 +9,7 @@
 | `version` | 0.1.0-draft |
 | `basis` | Art. IV.7-10, Art. X.7-13, Art. XVI of the DIA Constitution; `ROOT-IDENTITY-AND-NYMS.en.md`; `ABUSE-DISCLOSURE-PROTOCOL.en.md`; `FIP-MEMBERSHIP-AND-QUORUM.en.md`; `UNSEAL-CASE-MODEL.en.md` |
 | `mechanism status` | Proposed rules pending adoption. The split-knowledge technique remains deployment-specific. |
+| `procedure review` | Proposed amendments of 2026-12-16 for protected cases, pending adoption. |
 
 ---
 
@@ -317,6 +318,29 @@ A `U1-U3` request MUST contain:
 - COI check result,
 - requested effect, act reference, purpose, recipient, expiry and scope,
 - indication of less invasive means already used or rejected.
+
+#### Protected U1 requests {#request-views}
+
+Check completeness across authenticated views of one request. Bind
+the act, authority, requested effect, purpose, recipient, expiry
+and decision to the same evidence with audience-specific proofs.
+Keep the case identifier local. Origin and reviewers check the grounds,
+custody checks the authorized act and the executor checks the scoped
+instruction without seeing that act. Each co-signer verifies the
+mandate applicable to their view. Reject missing or mixed approvals.
+No common identifier, shared digest or complete plaintext file may
+link the views.
+
+Before a ruling, service of a party challenge requires its own finding
+of necessity, S2/E2 or higher, conflict checks and two independent
+approvals. It grants no authority to record misconduct or apply a
+measure. Repeat the checks for each new purpose. A duty to notify
+alone never permits opening.
+
+Bind a procedural U1 approval to one roster revision and dispatch.
+A new attempt or a changed roster needs fresh approval even before
+expiry. An exact retry under the same authorization cannot count as
+another attempt. No substitution extends an opening right.
 
 ### 7.2. Formal Review
 

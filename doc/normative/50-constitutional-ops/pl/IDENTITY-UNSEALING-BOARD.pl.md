@@ -9,6 +9,7 @@
 | `wersja` | 0.1.0-draft |
 | `podstawa` | Art. IV.7-10, Art. X.7-13, Art. XVI Konstytucji DIA; `ROOT-IDENTITY-AND-NYMS.pl.md`; `ABUSE-DISCLOSURE-PROTOCOL.pl.md`; `FIP-MEMBERSHIP-AND-QUORUM.pl.md`; `UNSEAL-CASE-MODEL.pl.md` |
 | `status mechanizmów` | Projekt zasad do przyjęcia. Technikę podziału wiedzy dobiera się przy wdrożeniu. |
+| `przegląd procedury` | Proponowane zmiany z 2026-12-16 dla spraw chronionych, oczekujące na przyjęcie. |
 
 ---
 
@@ -329,6 +330,29 @@ Wniosek `U1-U3` MUSI zawierać:
 - wynik kontroli COI,
 - żądany skutek, odniesienie do czynu, cel, odbiorcę, termin i zakres,
 - wskazanie mniej inwazyjnych środków już użytych albo odrzuconych.
+
+#### Chronione wnioski U1 {#request-views}
+
+Kompletność wniosku sprawdza się łącznie w uwierzytelnionych widokach.
+Dowody dla poszczególnych odbiorców muszą wiązać czyn, mandat, żądany
+skutek, cel, odbiorcę, termin i decyzję z tym samym materiałem.
+Identyfikator sprawy pozostaje lokalny. Organ prowadzący i recenzenci
+sprawdzają podstawy, depozytariusze sprawdzają objęty zgodą czyn,
+a wykonawca sprawdza zakres polecenia bez dostępu do czynu. Każdy
+współpodpisujący sprawdza mandat we własnym widoku. Brak zgód lub
+połączenie zgód z różnych wniosków skutkuje odmową. Widoków nie wolno
+łączyć wspólnym identyfikatorem, skrótem ani pełnymi jawnymi aktami.
+
+Przed orzeczeniem doręczenie składu do zgłoszenia sprzeciwu wymaga
+osobnego ustalenia konieczności, co najmniej S2/E2, kontroli konfliktów
+i dwóch niezależnych zgód. Nie uprawnia do zapisania przewinienia ani
+zastosowania środka. Każdy nowy cel wymaga ponownej kontroli. Sam
+obowiązek zawiadomienia nie uprawnia do otwarcia.
+
+Proceduralna zgoda U1 obejmuje jedną rewizję składu i jedną wysyłkę.
+Nowa próba lub zmiana składu wymaga nowej zgody, nawet gdy poprzednia
+jeszcze nie wygasła. Ponowienie tej samej wysyłki nie stanowi odrębnej
+próby. Zastępstwo nie przedłuża prawa do otwarcia.
 
 ### 7.2. Kontrola formalna
 

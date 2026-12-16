@@ -9,6 +9,7 @@
 | `wersja` | 0.1.0-draft |
 | `podstawa` | Art. III.9, Art. X.4-10, Art. XVI.1-3 Konstytucji DIA |
 | `data` | 2026-03-12 |
+| `przegląd procedury` | Proponowane zmiany z 2026-12-16 dla spraw chronionych, oczekujące na przyjęcie. |
 
 ---
 
@@ -164,9 +165,23 @@ nie może osłabić ochrony. Odrębna publikacja wymaga świadomej zgody.
     [poufne sprawdzenie z pkt 3](PANEL-SELECTION-PROTOCOL.pl.md)
     do całej puli, również rezerwowej.
 
+9. W sprawach chronionych każdy środek S3+ wymaga osobnych
+    współpodpisów. Zawiadomienie o pojedynczym ustaleniu podpisuje
+    organ prowadzący sprawę niezależnie od historii. Polecenie dotyczące
+    środka łącznego podpisuje się w uprawnionym widoku wykonania.
+    Jeżeli potrzebne jest niezależne potwierdzenie, role osób
+    współpodpisujących przydziela się przed głosowaniem. Wymaga się
+    zarówno wyniku głosowania, jak i tych zgód. Nie wolno zastępować
+    brakującej zgody przydziałem roli po głosowaniu ani wcześniejszym
+    podpisem.
+
 ---
 
 ## 5. Model danych sprawy
+
+W chronionym U1 rekord logiczny sprawdza się w
+[osobnych widokach](UNSEAL-CASE-MODEL.pl.md#case-views).
+`case-id` pozostaje u podmiotu prowadzącego sprawę.
 
 Każda sprawa MUSI posiadać minimalny rekord:
 
@@ -241,6 +256,17 @@ Każda sprawa MUSI posiadać minimalny rekord:
     uczestnika. Korekta systemowa nie zastępuje dowodowego rozstrzygnięcia sprawy,
     ścieżki odwołania ani określenia warunków bezpiecznego powrotu po naprawie.
 
+6. O ile [art. X.10 Konstytucji](../../40-constitution/pl/CONSTITUTION.pl.md#const:art-10.10)
+    nie pozwala pominąć etapu `notice` na podstawie jawnego dowodu
+    bezpośredniego zagrożenia, potwierdzenie odbioru ostrzeżenia przez
+    osobę MUSI poprzedzać czyn stanowiący podstawę przejścia do etapu
+    `restricted`.
+    Polityka MOŻE zamiast tego uznać zweryfikowane przyjęcie pełnego
+    zawiadomienia o wcześniejszym ustaleniu przez punkt odbioru tej
+    osoby. Wówczas zapis zweryfikowanego przyjęcia MUSI być ściśle
+    wcześniejszy niż czyn. Późniejsze orzeczenie nie nadaje ostrzeżeniu
+    mocy wstecznej.
+
 ---
 
 ## 8. Retencja i dane
@@ -275,7 +301,11 @@ Każda sprawa MUSI posiadać minimalny rekord:
      lub integralności sprawy,
     - termin i ścieżkę odwoławczą.
 
-2. Minimalne `appeal-window` wynosi 14 dni od potwierdzonego doręczenia.
+2. Termin odwołania (`appeal-window`) wynosi co najmniej 14 dni od
+    potwierdzenia przez osobę odbioru pełnego zawiadomienia. Samo
+    przyjęcie zawiadomienia przez punkt odbioru nie rozpoczyna biegu
+    tego terminu. Zastępca nie może przyjąć ostrzeżenia ani potwierdzić
+    odbioru w imieniu tej osoby.
     Wcześniejsza izolacja przy bezpośrednim zagrożeniu nie skraca tego
     terminu. Brak doręczenia nie oznacza rezygnacji z odwołania.
 
@@ -332,6 +362,36 @@ Każda sprawa MUSI posiadać minimalny rekord:
     Urząd nie otrzymuje informacji o sprawie ani sygnału, że chodzi
     o zawiadomienie lub odwołanie. Odzyskanie dostępu nie daje wglądu
     w inne sprawy.
+
+#### Kontynuacja odwołania w sprawie chronionej {#protected-appeal}
+
+Przy zweryfikowanej wymianie umożliwia się osobie uzyskanie niezależnego
+dowodu uprawnienia do odwołania dotyczącego tylko danej decyzji. Przy
+wnoszeniu odwołania i przed każdą odpowiedzią sprawdza się świeży dowód
+kontroli oraz jednorazowy adres dla dozwolonej czynności. Nadawca
+otrzymuje dowód ograniczony do tej wysyłki, a panel tylko wynik kontroli
+uprawnienia. Wygaśnięcie pierwotnej drogi doręczenia lub środka nie
+zamyka drogi odwoławczej. W tym celu nie wolno ponownie otwierać
+wygasłego powiązania ani przedłużać retencji.
+
+Po utracie dowodu niezależny organ przyjmuje odwołanie i zachowuje datę
+wniesienia. Do czasu weryfikacji wstrzymuje udostępnianie chronionego
+materiału. Bada brak dowodów, wstrzymuje wykonanie przy kwestionowanym
+powiązaniu, kończy środki bez podstaw i zapewnia naprawę. Utrata dostępu
+nie oznacza zrzeczenia się prawa.
+
+#### Zarzut po doręczeniu zastępcy {#roster-challenge}
+
+Po [doręczeniu zastępcy](PANEL-SELECTION-PROTOCOL.pl.md#due-service)
+przekazuje się stronie poufnie orzeczenie, skład, podstawy zastępstwa,
+odpowiedź zastępcy i pouczenie o prawie zakwestionowania doręczenia
+lub składu. Termin z §9 biegnie dopiero od potwierdzonego odbioru
+pełnego zawiadomienia przez stronę. Zarzut można wnieść wcześniej.
+Uwzględnienie go przez niezależny panel powoduje uchylenie orzeczenia,
+korektę zależnych środków i ponowne rozpoznanie w nowym składzie.
+Zachowuje się pierwotne ograniczenia mandatu, dowodów i sankcji.
+Po upływie retencji zapewnia się niezależny przegląd i naprawę bez
+przywracania dostępu.
 
 ### 9.1. Kontrola organów
 

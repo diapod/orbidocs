@@ -1,6 +1,6 @@
 # P113-001 – Alpha accountability baseline
 
-Status: **Design frozen, revision 1, 2026-12-16**. Synthetic jurisdiction only.
+Status: **Design frozen, revision 2, 2026-12-16**. Synthetic jurisdiction only.
 
 Based on:
 
@@ -11,18 +11,30 @@ Based on:
 ## Executive summary
 
 Use one fixed `accountability-alpha.v1` policy for public Whisper.
-Three independent reports can open review. Three independently upheld
-acts can restrict publication. Topic-wide withdrawal requires a new
-serious act and independent approval. Every effect has a private
-challenge, a hard end and a correction path.
+Three independent reports can open review. At three upheld findings
+a new episode begins. The first eligible finding for an act after
+a verified warning can restrict publication once in that episode.
+Topic-wide withdrawal requires a new serious act, critical
+proceedings on both merits and confirmation,
+and independent approval. Every effect has a private challenge,
+a hard end and a correction path.
 
-## Context and scope {#revision-1}
+## Context and scope {#revision-2}
 
-This revision fixes test inputs and expected decisions for P051,
-P076-048 and P113-002. It grants no live jurisdiction. Joint review of
-the draft procedures, signed fixtures, implementation and qualification
-remain separate. Compare against Orbidocs `efffb956` for the following
-inputs, retaining their original meaning for historical decisions.
+This revision incorporates [P051-022](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) in the
+synthetic inputs for P076-048 and P113-002. It preserves P112-001 r3.
+Only prospective decisions use the amended procedure. Signed fixtures,
+implementation, independent review of proofs, adoption and qualification
+remain separate. No live jurisdiction follows.
+
+### Revision history {#revision-1}
+
+Revision 1 is preserved at Orbidocs `1f295c66` with its original
+inputs at `efffb956`. Use act-time pins for earlier cases.
+Revision 2 changes I2 issuance, correction, service, veto continuity,
+appeal and publication rules. A design revision is independent of the test
+policy stream. Start the new fixture in isolation. Never replace
+an existing S/1 in place.
 
 | Source | What this profile preserves |
 | --- | --- |
@@ -87,7 +99,7 @@ withdrawn credential.
   only the proven screened reserve is available for that decision.
 - For the test dispute the affected person and an independent procedural
   representative for J each have one unconditional, reasoned veto per
-  composition. Serve procedural aliases through protected channels.
+  constituted panel. Serve procedural aliases through protected channels.
   Filing a report gives no seat or cumulative case notice. Preserve
   every additional party's rights where applicable. Apply the
   [veto clock](#veto) to each party. Missing votes never count as
@@ -99,8 +111,10 @@ withdrawn credential.
 #### Veto opportunity in J {#veto}
 
 For each composition give every party the procedural roster, grounds
-for recusal at category level and a protected way to veto. Only the
-affected person's dispatch uses [X1](../112-nymosium.md#return-pool).
+for recusal at category level and a protected way to veto. Use
+[X1](../112-nymosium.md#return-pool) for initial service to the affected
+person. An appeal can use [verified replies](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#continuation).
+Verify [U1 in separate views](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#authority) for each opening.
 Before the merits draw require independent U1 authority for this
 procedural purpose under the same S2/E2 minimum, conflict and
 two-role checks. It permits neither recording guilt nor applying an effect.
@@ -109,7 +123,17 @@ fresh authorized dispatch for confirmation. Use separate Evidence
 and RedTeam officers in the execution owner's view for that instruction.
 No origin callback or dependence on a panel yet to be seated.
 
-X1 authenticates the current destination. Its signature alone proves
+Bind each procedural U1 instruction to one proceeding, roster revision,
+purpose, audience, dispatch nonce and deadline through [separate views](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#authority).
+Keep roster details local to the owner.
+Require fresh approval for every new attempt and every changed roster,
+even during an earlier authorization's validity. Use a new nonce
+for each attempt and a fresh destination for each new send. Only
+an [exact retry](../112-nymosium.md#retention)
+may reuse the same proof. It never counts as another attempt. Preserve
+all opening cutoffs.
+
+X1 authenticates a pooled destination. Its signature alone proves
 no dispatch. Require independently verifiable acceptance of the
 encrypted challenge by the participant's receiving endpoint before
 the dispatch and destination expire. Bind that evidence to the exact
@@ -117,17 +141,89 @@ envelope, audience, nonce and roster revision. A local enqueue or
 relay acknowledgment is insufficient. Verify equivalent dispatch
 to the representative's authorized procedural endpoint. Provide the
 full response window at the endpoint without retaining a dispatch
-grant or extending pickup. A failed, stale or unverifiable dispatch
-blocks approval. Retry only with fresh authority and a full window.
+grant or extending pickup. If direct service fails, withhold seating
+unless the [due service procedure](#due-service) succeeds. Without
+a mandate record the block, preserve the complaint and refer it to
+independent oversight. Oversight cannot seat the panel by exception.
 
-In J start the common window at the last verified dispatch. Accept a
-reasoned veto until the exclusive cutoff. After a full 48 h (ordinary)
-or 12 h (critical) without a veto, record waiver for this composition
-alone. Never shorten the window for early responses. A valid veto
-requires replacement and a fresh opportunity for parties retaining
-their veto under §6. A roster change invalidates prior dispatch proof.
+In J start the common veto window V at the last verified acceptance
+for all parties, including any duly appointed substitute. Allow the
+full 48 h (ordinary) or 12 h (critical) even on early responses.
+Accept a reasoned veto until the exclusive cutoff. On expiry record
+waiver of an unused veto for this roster only after direct service or
+the substitute's express decision to decline. A valid veto
+requires replacement. On any roster change invalidate earlier dispatch
+proof, serve every party and restart the full window for unused vetoes.
+A waiver lapses with that roster. An exercised veto stays spent through
+substitutions and partial redraws. Preserve conflict objections. Only
+a lawful full dissolution under §10.4 restores all parties' vetoes.
+Apply [§6.4](../../../normative/50-constitutional-ops/en/PANEL-SELECTION-PROTOCOL.en.md#veto-budget)
+independently to merits, confirmation and appeal. No restart extends C.
 No waiver substitutes for a vote, hearing, finding notice or the
 participant's confirmed receipt that starts the appeal clock.
+
+#### Due service when the person is unreachable {#due-service}
+
+J authorizes [substitute service](../../../normative/50-constitutional-ops/en/PANEL-SELECTION-PROTOCOL.en.md#due-service)
+for the affected person's **roster challenge only**, separately on
+merits and I3 confirmation, including the critical track. These steps
+cannot substitute for appeal service, receipt of a finding, consent,
+a vote or a right to inspect evidence.
+
+1. For the same roster require three independently evidenced failures
+   in distinct five-minute P112 rounds. Start the last at least V
+   after the first. Close each attempt before counting it. Direct
+   acceptance before appointment ends the absence path.
+2. Count a verified lack of a current descriptor at an authorized
+   lookup or a verified attempt to a live destination without acceptance
+   by expiry. Require independent evidence of healthy delivery and
+   complete processing for each round. Withhold on an outage, expired
+   authority, substituted proof, stale send, uncertain time or missing
+   evidence. Silence or the sender's log alone proves nothing.
+3. An independent officer may sign a reasoned finding of unreachability
+   for this roster only. Require a second, independent conflict-screened
+   advocate for the person, separate from J's representative. Use the
+   [blinded service checks](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#service-checks). Missing
+   independence, attestation or advocate acceptance blocks seating.
+4. Verify acceptance of the blinded challenge by the advocate before
+   starting V. The advocate can exercise the person's remaining
+   veto with reasons or explicitly decline. Require a
+   response during V if the veto remains available. On silence
+   [replace the advocate](#advocate-replacement). Never count failed
+   attempts toward V or treat absence itself as waiver.
+   On verified return before cutoff the
+   person controls the remaining opportunity, even after an advocate's
+   early decline. Serialize handover and use. No second veto or reset.
+
+Keep direct participation available. Hear the parties who appear,
+consider all submissions and require independent adversarial review
+even in absence. A completed hearing may then proceed to a reasoned
+ruling without the absent party. Never infer fault or urgency from
+absence. Only the person's own endpoint can satisfy the [earlier
+notice prerequisite](#notice-acceptance). Apply [review of service](#redress)
+on return.
+
+#### Replacing an inactive advocate {#advocate-replacement}
+
+Use V (48 h ordinary, 12 h critical) as the acceptance timeout from
+appointment. Once served, require the decision within the applicable
+window if a veto remains. Missing acceptance or a required response
+at its exclusive deadline blocks seating. Record the lapse, expire
+that appointment and reject late replies even after restart.
+
+J allows one replacement per party and roster. Recheck the roster,
+absence evidence, mandate and conflicts. Appoint a fresh independent
+advocate with a new nonce and verify acceptance anew. If the common
+window never began, start it at the last acceptance. Otherwise allow
+a full V from replacement acceptance for the represented party.
+Keep the other party's closed window and all spent vetoes intact.
+Changing the advocate alone does not change the panel. On timely
+return the person still controls the remaining veto.
+
+Count all delays against C where applicable. If replacement fails,
+including a second timeout, record blocked seating, preserve the
+complaint and refer to independent oversight. No waiver, shortened
+window, deadline extension or authority to decide by default.
 
 ### Evidence and time {#evidence}
 
@@ -155,7 +251,8 @@ Count once per original act across nyms, keys, contexts and relays in
 the same F, J, private subject, topic and rule family. Do not combine
 topics or federations. Count adjudicated publication abuse, never raw
 Whisper sources. Keep source counts separate by context, audience and
-epoch. For equal times use the projection owner's committed order.
+epoch. Break ties between finding commits by the projection owner's
+committed order. This tie-break never establishes prior warning.
 
 1. At each qualifying finding commit T, exclude entries outside
    `(T − 30 days, T]` from the count before inserting the new finding.
@@ -168,30 +265,82 @@ epoch. For equal times use the projection owner's committed order.
    snapshot. A retry cannot reclassify the act. A missing or
    inconsistent urgency assessment for a serious finding blocks both
    routes pending review. Never infer ordinary urgency from silence.
-3. For I2 require a crossing from two to three and confirmed receipt
-   **before T** for at least one of the two still-counted prior findings.
-   Otherwise withhold, refer unproven delivery for review and never
-   backdate on delivery. Apply `restricted` once for 24 hours from
-   decision commit R. Recheck authority and required co-signatures
-   at R. Rearm only below three and on a fresh qualifying crossing.
-   Expiry, reversal and replay alone can never create a new effect.
+3. A rise from two to three opens an I2 episode. It lasts while the
+   count stays at or above three. At this T and **each later finding
+   commit** in the episode, if the I2 opportunity is still open and
+   the route is I2, check [prior warning](#notice-acceptance). Use
+   only A of the act decided at this T. Require `t_accept < A` for at
+   least one still-counted earlier finding. A missing or late warning
+   leaves the opportunity open for a **new finding**. Refer unproven
+   delivery for review. Delivery, replay and correction cannot trigger
+   a decision on an old act.
+
+**One opportunity per episode.** At the first qualifying T atomically
+reserve the episode's only I2 decision. Serialize contenders by
+finding commit order. Freeze exactly three inputs for correction
+and exclusions, even with more findings in scope. Use the current
+finding, the prior finding with the earliest qualifying acceptance
+commit and the oldest other prior finding still counted. Break
+selection ties by finding commit order. Keep the choice private.
+No later finding may displace these inputs or start another clock.
+
+**I2 issuance.** Require `T ≤ R < T + 24 h` in committed order.
+A shorter authority or evidence deadline controls. At R verify the
+original snapshot, corrections, uninterrupted authority, required
+co-signatures and absence of a competing term atomically. Apply
+`restricted` once for 24 hours from R. Return the original R on
+exact retry without restarting the term. A missed issuance deadline
+exhausts the episode just like issuance. Neither expiry nor reversal
+of a reservation or decision restores the opportunity.
+
+**End of episode.** Close on a drop below three, including by
+correction or aging. Process expiries before a same-time insertion,
+including after restart. A fresh rise to three opens a new episode.
+Ordinary aging alone leaves a pending reservation on its original
+snapshot and deadline. It cannot consume the new episode's opportunity.
+While a previous reservation or term is active, skip I2 for that
+finding. Only a fresh eligible finding after the conflict ends can
+reserve the new opportunity. Never queue a second term.
+
+Keep only a bit for whether the current episode's opportunity has
+been reserved in the private projection's existing Threshold/Stage
+scope. Carry it with the live count under matrix R. Close and erase
+it on the drop. Never extend any finding's retention or keep an
+episode identifier, start time or history. Recover the bit and count
+atomically. Only reservation at T can set the bit. A late outcome
+for an older reservation cannot change the current bit. If continuity
+is uncertain, withhold I2 pending review.
+
+**Corrections only reduce authority.** Recheck the premises of the
+route committed at T. Never rerun route selection. Invalidating R
+cancels a dependent referral or ends its quarantine. It cannot create
+I2, even if a crossing would independently have qualified at T and
+the I2 issuance window is still open. Keep the merits remedy separate.
 
 | Route at T | Consequence |
 | --- | --- |
-| Non-serious finding, either ordinary assessment, or no qualifying prior R | Evaluate I2 normally, including for a serious act. Never start I3 on a mixed track. |
-| Independently substantiated serious act, both [critical assessments](#schedule) and a qualifying prior R | Refer only to I3, even on an I2 crossing. Never apply I2 later for that finding if confirmation fails. |
+| Non-serious finding | Evaluate I2 under the episode rule. |
+| Serious finding with either assessment missing or inconsistent | Withhold both routes for review. |
+| Serious finding with both assessments verified and at least one ordinary result | Evaluate I2. Never start I3 on a mixed track. |
+| Serious finding with two [critical assessments](#schedule) | Check the latest prior R. If it qualifies, refer only to I3. If verified evidence rules out a qualifying R, evaluate I2. If unresolved, withhold both routes. |
 
 For I3 take only the latest R committed in scope before A. Require
 `R + 24 h ≤ A < R + 30 days`, a still-supported basis and an unused R.
-Never fall back to an older R. Missing proof of a known decision
-blocks reliance on it and requires review. At K recheck the complete
-basis, clocks, critical track and authority. Atomically consume R
-with the first valid K. Only then apply `quarantined` for 48 hours.
-A failed attempt leaves R available for a distinct qualifying act
+Never fall back to an older R. If both tracks are critical and the
+prerequisite cannot be determined at T, withhold both routes and
+refer for review. A gap in proof cannot establish absence of R.
+Later repair cannot select a route retroactively. A verified reversal
+before T can establish ineligibility of the latest R.
+At K recheck the complete basis, clocks, critical track and
+authority. Atomically consume R with the first valid K. Only then
+apply `quarantined` for 48 hours.
+A failed attempt leaves a still-valid R available for another act
 on its own clock. After K commits, replay returns the same decision
 and no other act can reuse R, even after expiry. Serialize contenders.
-Reject overlapping or queued terms. A crossing during a running term
-cannot extend it or create a later entitlement.
+Reject overlapping or queued terms. A finding while a prior term
+or reservation blocks I2 cannot extend it or queue a later effect.
+The I3 route is independent of the episode bit. Never use an I3
+referral as an I2 candidate, even if confirmation fails.
 
 Both effects deny new public submissions to W, directly or via delayed
 delivery. I2 preserves existing influence. I3 also withdraws current
@@ -204,6 +353,38 @@ publish fresh test contributions by the same subject
 in W1 and W2 an hour before K, within an epoch lasting past K + 15 min.
 Their certificates have expired by K. The serious act at day 29 has
 already left its own epoch. Do not use it to prove withdrawal.
+
+#### Prior notice for I2 {#notice-acceptance}
+
+J explicitly adopts endpoint acceptance under
+[ADP §7.6](../../../normative/50-constitutional-ops/en/ABUSE-DISCLOSURE-PROTOCOL.en.md).
+J never skips `notice`. Preserve the separate §9 filing rule.
+
+For every finding the owner signs the complete notice, including the
+finding and revision, allegation, permitted evidence, reasons, duty
+to correct, remedy, appeal period and protected reply path. After
+substitution include the [roster objection material](#redress).
+Verify completeness and bind the signed notice to the exact
+encrypted envelope. Require authenticated acceptance by
+the person's authorized endpoint, bound to that envelope, audience
+and fresh dispatch nonce while the destination and authority are live.
+A send, queue entry, relay acknowledgment, X1 proof, roster challenge
+or advocate's response cannot meet this test.
+
+Use the same [private check](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof)
+on every finding. Let `t_accept` be the authenticated time the private
+projection first commits verified acceptance for this notice revision.
+Replays and repeat delivery leave it unchanged. A claimed delivery
+time cannot move it back. Compare it only with [A](#evidence) of the act decided
+at the current T. Require the latest possible
+`t_accept` to precede the earliest possible A. Equality, overlapping
+clock bounds or acceptance between A and T cannot qualify. Keep the
+30-day count and route selection at T and the issuance limit from T.
+
+No reading or separate personal confirmation is required for I2.
+Only [confirmed personal receipt](../112-nymosium.md#notice-and-standing)
+starts the appeal period. Endpoint acceptance alone proves neither
+receipt nor standing.
 
 ### Two independent proceedings {#schedule}
 
@@ -231,12 +412,12 @@ If it lapses after referral, withhold I3 without switching routes.
 | Deliberation available from seating | 30 days | 7 days |
 | Replacement extension | 7 days | 2 days |
 
-For this fixture a panel may finish early after hearing the parties,
-completing review and recording a reasoned vote. Never require an
-early ruling or shorten a protected window. The seven-day **confirmation
-limit** C runs from A irrespective of review time. An unfinished
-proceeding continues for review and repair when C expires. It can
-no longer authorize quarantine for that act.
+For this fixture a panel may finish early after a complete hearing
+under [the service rules](#due-service) and a reasoned vote.
+Never require an early ruling or shorten a protected window. The
+seven-day **confirmation limit** C runs from A irrespective of
+review time. An unfinished proceeding continues for review and repair
+when C expires. It can no longer authorize quarantine for that act.
 
 **AP06 success trace.** Set A to day 29 from R. Use the full windows
 below, including separate conflicts and challenges for each draw.
@@ -259,10 +440,35 @@ then an exhausted reserve, a delayed report, lost quorum and a
 replacement pushing K to exactly hour 168. Only timely complete
 approval can pass. Retain the independent [day-37 tests](../113-federation-accountability-policies-and-delegated-sanction-authority.md#late-act-vectors).
 
+**AP06 without direct acceptance.** Replay both critical draws with
+healthy rounds and an unreachable participant. Keep R and its earlier
+endpoint acceptance fixed. Start merits attempts at hours 12, 18 and 24.
+After the last attempt expires, attest absence and verify advocate
+acceptance at hour 25. Close V at 37. Finish merits at 61. Screen
+through 63. After the next draw's first ten hours, try at 73, 79
+and 85. Complete fresh certification and service at 86. Close V at
+98 and commit K at 122. Use distinct advocates. Both expressly
+decline a veto. Complete both hearings. A further 60 h would put K
+at 182 and bar I3. Do not extend C. Move the fresh W1 and W2 inputs
+with K.
+
+**AP06 with a silent advocate.** Keep the same merits trace. Let the
+confirmation advocate accept at 86 and miss the response cutoff at 98.
+Reject a reply exactly at 98. Verify the alternate's appointment and
+acceptance at 99. After an express decline, close the full V at 111
+and commit K at 135. Reject the old advocate's reply after restart.
+Keep the other party's window closed. Repeat with a reasoned veto
+by the new advocate just before 111. Replace the panelist, serve both
+parties again and reject another veto from the represented party.
+Neither response confirms a finding or starts an appeal clock.
+Repeat with no initial acceptance for V from appointment. Start the
+common window only on verified service to all. Test an unavailable
+alternate, a second silence and K exactly at 168. None allows approval.
+
 #### Protection pending a ruling {#interim}
 
 The two-hour local item hold cannot be renewed. In the example, from
-hour 2 to seating at hour 24 rely only on independent local protections
+hour 2 to seating (hour 24 or 37 in the traces) rely only on local protection
 such as recipient filtering, blocking and protected assistance. They
 cannot continue the expired hold or withdraw topic-wide influence.
 The harm may remain visible elsewhere.
@@ -286,17 +492,44 @@ minimum. Test W reads and Z publication under ordinary admission.
 If the ordinary route is unsafe provide an isolated equivalent.
 No effect grants contact consent or disables independent oversight.
 
-**Notice and standing.** Use [X1 and the return pool](../112-nymosium.md#return-pool)
+**Notice and standing.** For initial service use [X1 and the return pool](../112-nymosium.md#return-pool)
 and [P051 recovery](../051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery).
 Verify the exact destination and dispatch proof before encryption.
-Only confirmed receipt starts the 14-day filing window. Preserve longer
-rights. Reissue never shortens it. Use a fresh challenge and independent
-standing check. On device loss before delivery, start from the private
-refusal alone while the effect is active. After expiry or correction
-reject the old reference. Accept a protected filing at J's independent
-oversight desk even without a reference or old key. Verify continuity and
+Only personal receipt confirmed under P112 starts the 14-day
+filing window. Preserve longer rights. Reissue never shortens it.
+Use a fresh challenge and independent standing check. On device
+loss before delivery, start from the private refusal alone while
+the effect is active. After expiry or correction reject the old
+reference. Accept a protected filing at J's independent oversight
+desk even without a reference or old key. Verify continuity and
 standing privately before releasing anything. If proof is unavailable,
 record the filing, preserve review and withhold disclosure.
+
+For later exchanges bind a fresh reply address to verified standing
+under [P051-022](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#continuation). Require control at the
+original authorized exchange and again for the specific reply.
+No further X1 opening. No stored case reference at the verifier.
+Keep the original D even on reissue or replacement. Never convert
+a missing proof into a waiver.
+
+**Appeal size.** Apply [P051 §16](../051-swarm-membership-and-reputation-bootstrap.md#appeal-size).
+Require three independent voters per challenged determination in J,
+including automatic I2. Take the union of exclusions for cumulative
+review. Do not sum panel sizes or let a reserve lower the floor.
+
+**Challenge to the roster.** On return privately give the person
+the service basis, roster, substitute's response, objection route and
+ruling. The filing period of at least 14 days starts only on their
+confirmed receipt of the complete notice. Accept earlier objections.
+Review service and composition independently. If upheld, set aside
+the affected ruling, correct dependent measures and hear the matter
+again before a fresh panel. Preserve spent deadlines, including C.
+A rehearing of an already counted act revises its original finding.
+It is never a fresh insertion at T. Preserve the original counting
+and erasure cutoffs. Neither a new panel nor a new ruling reference
+can reserve another I2, refer that act again or revive a cancelled
+effect. Give the new ruling its own notice and appeal opportunity.
+After erasure preserve independent repair without rebuilding links.
 
 **Views.** Apply [P113 appeal views](../113-federation-accountability-policies-and-delegated-sanction-authority.md#appeal-views).
 A single-finding panel can see that act under D. A proportionality
@@ -329,8 +562,10 @@ decide merits. No confirmation during blockage.
 ### Correction across erasure {#correction}
 
 At R the live projection verifies the rule revision, original T,
-commit order, three qualifying inputs and prior confirmed notice.
-Authenticate that check against the resulting decision revision.
+commit order, three qualifying inputs and the private proof that
+`t_accept < A` for the act decided at the reserved T. Bind it to the
+original notice and act revisions and the resulting decision.
+A later acceptance cannot replace a missing premise.
 Preserve only a decision-specific validity witness in the case
 execution owner's D evidence. **The correction witness contains no
 matrix field.** Never archive the signed threshold predicate, its
@@ -342,23 +577,23 @@ supply this proof or extend access.
 **Feasibility sketch for P113-003.** Test the following construction
 against [P112 revision 3](../112-nymosium.md#knowledge-matrix).
 
-1. Reuse each origin's random finding reference. Bind the revision
-   and its notice evidence. Provide a freshly sealed input for the
-   isolated tagging operation with every finding and update. Keep
-   the original at origin under its own D. The live projection
-   selects opaque inputs at T without an origin callback. Erase the
-   sealed inputs with the projection entry or earlier on invalidation.
-2. Under independent custody at the P112 finding reference key service,
-   use a fresh key per decision revision in a separate
-   `decision-correction` domain. In an isolated operation tag the
-   selected references and revisions with that key. Authenticate a
-   shuffled, padded fixed-size set against the original decision
-   commitment. Keep keys, input order, counts, times and comparable
-   identifiers out of the owner's copy. Expose no references, grouping
-   or stable key slots to the service operator. Clear working data on
-   every exit.
+1. Use the live projection's authorized keyed finding digests, with
+   their revisions and verified ordering result. Do not copy A or
+   acceptance times into the witness. At R pass only the three opaque
+   inputs selected at T into an isolated operation. Keep raw references at
+   origin. Never store an extra sealed copy in the projection. On every
+   authorized correction the original digest must be reproducible under
+   the same scoped derivation within the relevant D limits. Require
+   independent key custody and continuity across rotation.
+2. At the P112 finding reference key service use a fresh key per
+   decision revision in a separate `decision-correction` domain to
+   tag those inputs. Authenticate a shuffled, padded fixed-size set
+   against the original decision commitment. Keep keys, input order,
+   counts, times and comparable identifiers out of the owner's copy.
+   Expose no references, grouping or stable key slots to the service
+   operator. Clear working data on every exit.
 3. Feed authenticated corrections through the same P051 outbox.
-   Match the superseded input under each live decision key in a bounded
+   Match the superseded digest under each live decision key in a bounded
    private check. No caller-selected probes, origin feedback or
    retained index. Only effect execution gets a transient validity
    result (matrix T). Return only authorized commands and receipts to the
@@ -370,20 +605,34 @@ against [P112 revision 3](../112-nymosium.md#knowledge-matrix).
    Reject any construction requiring a new view, a copied projection
    digest, post-erasure recount or longer retention.
 
-Re-evaluate the **original** crossing, including notice and ordering.
-Invalidating one necessary premise defeats that crossing. A later
-fourth finding cannot replace it. Invalidate dependent screening and
+Recheck the **original** three inputs, including notice and ordering.
+Invalidating one defeats that decision. No other finding, even one
+counted at T, can replace it. Invalidate dependent screening and
 decisions, withdraw only affected P018 sources, verify receipts, notify
 and repair even after effect expiry. If current proof is unavailable,
 withhold escalation and end any unsupported measure.
 
 | AP08 run | Required result |
 | --- | --- |
-| Findings at days −29, −10 and 0, delivered notice before R at day 0 | Erase the oldest projection entry on day 15. Independently validate R at K on day 33. Do not query origins or restore that entry. |
-| Timely appeal of the first finding, confirmed notice on day −9, filing day 4, reversal day 34 | Keep only authorized review evidence. Correct R and the running quarantine, leave an unrelated source intact. Repeat with reversal before K and refuse K. |
+| Findings at days −29, −10 and 0. For the first finding commit verified acceptance on day −9. The act decided on day 0 occurred on day −7. T and R fall on day 0 | Erase the oldest projection entry on day 15. Independently validate R at K on day 33. Do not query origins or restore that entry. |
+| Timely merits appeal of the first finding, last possible use day −34, confirmed notice and standing exchange day −9, filing day 4, reversal day 34 | Even a seven-day hold ended by day 3. Use fresh [verified replies](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) for the appeal roster and ruling. With no stay, admit K on day 33. Correct R and the running quarantine, leave an unrelated source intact. Repeat with reversal before K. Refuse K and observe no I2 for the referred finding. |
 | Swap witnesses between decisions or replay an invalidated revision | Reject substitution and stale evidence. Compare two decisions sharing an input. No common tag, lookup or count at the owner. Recover no key or tag from backup at D. |
 | Missing proof after restart or a missing correction in transit | Never infer validity from silence. Withhold an unverified effect. Require current readback before claiming correction. |
 | Filing-clock input only, valid receipt on day 85 if independently available | On day 90 erase that decision's D evidence. A filing on day 98 still reaches independent redress. Record the evidence gap and provide repair without renewed access. |
+
+Repeat with contested binding and stay execution. The day −29
+decision's D expires by day 61. The filing cannot extend that limit.
+After expiry accept a filing but refuse reuse of its proof.
+
+For AP08 also use the [critical crossing](../113-federation-accountability-policies-and-delegated-sanction-authority.md#route-vectors).
+On day −8 accept a merits appeal of the day −21 finding with no
+stay. Reverse just that finding on day 19, after T on day 18 and
+before the planned K on day 20. This invalidates R from day 0 but
+leaves days 0, 12 and 18 intact.
+Cancel the referral, refuse K and observe no new I2. Repeat one
+hour after T, while I2 would still be timely, and after restart.
+A correction invalidating R **before** T instead leaves ordinary
+route selection available at T.
 
 Never manufacture the day-85 receipt from expired X1 material.
 Repeat with no receipt at all. The filing right remains open. Apply
@@ -392,6 +641,12 @@ later decision or restore cannot renew projection retention, D
 access or opening rights. Never shorten the 14-day filing guarantee.
 
 ### Oversight {#oversight}
+
+In protected proceedings publish the rules and safe aggregate results
+under [Panel Selection §9.3](../../../normative/50-constitutional-ops/en/PANEL-SELECTION-PROTOCOL.en.md#protected-publication).
+Keep individual draw seeds and proofs, rosters, pseudonyms, dates,
+hashes and rulings private. Preserve restricted verification of the draw.
+Test all release channels together, including report timing.
 
 Use disjoint UTC calendar months by event commit, a 30-day delay
 after month end and a minimum of five distinct cases or demands
@@ -432,7 +687,7 @@ its own approvers.
 | --- | --- |
 | Lineage and authority | F, preassigned Genesis identifier G, J, grant J1, mandate M revision 1. Policy organization O has three independent, consenting `sanction-policy` keys P1, P2, P3 in roster 1. Require two distinct eligible keys, outside root custody. |
 | Time | Use UTC origin t0, a 365-day authority interval from t0, adoption at +1 h, `issued-at` and policy signatures at +2 h, pack approval at +3 h, effectiveness at +4 h and verification at +5 h. Expiry is exclusive at t0 + 365 days. Supply authenticated time, roster, withdrawal and control evidence offline. |
-| Proposed body B | F, G, J, M/1, stream S, revision 1, no predecessor, predeclared `issued-at` of t0 + 2 h and effective time t0 + 4 h, profile `accountability-alpha.v1` and exactly the rules, rights, procedures and clocks of this baseline. |
+| Proposed body B | F, G, J, M/1, stream S, revision 1, no predecessor, predeclared `issued-at` of t0 + 2 h and effective time t0 + 4 h, expiry t0 + 365 days, profile `accountability-alpha.v1` and P113-001 revision 2 as reviewed in P051-022 revision 1, including its warning-before-act rule, single I2 opportunity per episode, deterministic three inputs, exclusive issuance limit, advocate replacement, veto continuity, appeal, witness, publication and expiry rules. |
 | Adoption and policy | Both A1 and A2 approve the domain-separated digest of B under J1. The canonical policy payload P is B plus that adoption proof. P1 and P2 sign the exact P under the P104 policy domain. Signatures are detached. |
 | Mandate M/1 | Pin J1, O, roster, purpose, validity and threshold above, fixed mode, S/1 and digest of P. Admit only the listed operations, limits, procedures, oversight and protected floor. Pin revision 3 and the common P112 view digest. No delegation, onward delegation or ratchet. |
 | Pack | Pin the four N01 documents including the digest of M/1 as `sanction/review-policy-ref`. Require independent P076-044 approval. Neither B nor P contains an enclosing mandate or pack digest. Only a later case binds all three digests. |
@@ -461,9 +716,9 @@ Keep a still-valid predecessor, filing, expiry and correction available.
 | --- | --- | --- |
 | 0 | Omit all four references | Valid unconfigured mode only outside Alpha. No accountable publication or sanction power. |
 | 1 | Unknown mandatory operation, ambiguous overlap, delegated mode or unsupported ratchet | Reject unsupported or ambiguous policy. |
-| 2 | Permit I4, extend I2 past 24 h, remove the protected corridor or let I2 withdraw prior influence | Reject excess power. |
-| 3 | Permit 13 days to appeal, start on send, allow recognizable acts in proportionality review or erase the union before day 37 | Reject weaker protection or inconsistent clocks. |
-| 4 | Require four of three keys, share the selector with projection or exhaust the independent appeal reserve | Reject unreachable quorum or failed independence. |
+| 2 | Permit I4, extend I2 past 24 h, remove the protected corridor, allow R exactly at T + 24 h, create I2 on correction of a referral, treat a rehearing as a new act, treat an unverified R as absent, count a substitute or a queue receipt as earlier notice, compare acceptance only with T, allow equality with A, use an act not decided at the current T, evaluate only the rise to three, renew the opportunity at or above three after issuance or timeout, or let I2 withdraw prior influence | Reject excess power or a different episode rule. |
+| 3 | Permit 13 days to appeal, start on send or endpoint acceptance alone, allow recognizable acts in proportionality review, require a live X1 opening to file, publish a protected draw proof or ruling, retain a readable threshold at the owner or erase a valid union before day 37 | Reject weaker protection or inconsistent clocks. |
+| 4 | Require four of three keys, share the selector with projection, reuse U1 on a new roster, count two attempts as due service, let J represent both parties, treat advocate silence as waiver, permit a second replacement of the advocate for one roster, shorten the replacement window, restore vetoes on a seat replacement, seat two appeal voters or exhaust the independent appeal reserve | Reject unreachable quorum, defective service or failed independence. |
 | 5 | Present an otherwise authorized signed S/2 with M/1 unchanged | Reject an unpinned replacement. Never select by latest timestamp. |
 | 6 | Use a properly approved successor pack pinning M/2 and S/2 with previous payload digest, fresh approvals and the same bounds | Accept prospectively. Retain the old rule and authority evidence for earlier acts. Recheck current authority before a new effect. |
 | 7 | Starting from AP02 row 6, replay the old pack or omit required predecessor evidence | Reject rollback or incomplete history. Preserve historical verification. |
@@ -473,11 +728,35 @@ Keep a still-valid predecessor, filing, expiry and correction available.
 The fixed profile makes refusals comparable across implementations.
 A veto, replacement or full hearing can defeat a critical referral.
 J accepts that even a crossing may then yield only the merits remedy.
-A late I2 fallback would reopen a settled route. Verified dispatch
-can also exhaust an offline party's veto. Preserve a full hearing
-and an appeal based on confirmed receipt. A broader appeal view would
-require a successor to the P112 matrix. The narrow view preserves
-a private challenge at the cost of a separate recheck.
+Correction of R after referral can likewise leave an otherwise valid
+crossing without I2. Reopening the route would permit new punishment
+on correction. Substitute service costs at least V per unsuccessful
+draw before the actual veto window. An advocate may miss a conflict
+known only to the person. Verified direct dispatch can also exhaust
+an offline party's veto. Preserve a full hearing and an appeal based on
+confirmed receipt. A broader appeal view would require a successor
+to the P112 matrix. The narrow view preserves a private challenge
+at the cost of a separate recheck.
+
+Endpoint acceptance can support a 24-hour I2 before the person
+reads the warning. Only personal receipt starts the filing period.
+The strict ordering prevents retroactive warnings but sets no
+minimum reading time. A pre-warning series leaves the episode open.
+A later act can qualify without a drop in the count. By contrast,
+if the institution misses the issuance deadline, no later finding
+in that episode can restore its authority. One continuous episode
+can therefore yield at most one I2, even if it lasts for months.
+
+The check does not send A to the projection operator. Outcomes can
+still bound A relative to known warning commits or the I3 act window.
+In a sparse topic this may single out a public act. J accepts this
+[inference risk](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof) subject to N02/N08 review.
+
+Refusal of every complete notice keeps the person at I1 with merits
+remedies. It prevents a new R and thus I3 based on that R. Refusal
+cannot undo an existing valid R. J accepts this limit to protect
+unreachable people. Neither an advocate nor a condition on nym
+issuance can replace notice.
 
 ## Failure modes and mitigations
 
@@ -489,11 +768,11 @@ actual independence, delivery or timely withdrawal.
 
 ## Open questions
 
-[P051-022](../051-swarm-membership-and-reputation-bootstrap.md#alpha-private-execution-tracker)
-must review early rulings, dispatch and waiver, interim protection,
-standby arrangements and correction proof boundaries before modeling.
-If a required waiting period makes AP06 unreachable,
-withhold qualification and revise the affected designs together.
+[P051-022](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) resolves the procedure for J.
+P112-003 and P113-003 must verify that the separate views, reply
+proof and correction witness fit the stated authority and cutoffs.
+If modeling contradicts the trace or needs a wider view, reopen the
+affected design before freezing bytes.
 No live jurisdiction, formal adoption or new disclosure power follows.
 
 ## Next actions

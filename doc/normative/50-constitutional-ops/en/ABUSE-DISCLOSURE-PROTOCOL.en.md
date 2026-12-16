@@ -9,6 +9,7 @@
 | `version` | 0.1.0-draft |
 | `basis` | Art. III.9, Art. X.4-10, Art. XVI.1-3 of the DIA Constitution |
 | `date` | 2026-03-12 |
+| `procedure review` | Proposed amendments of 2026-12-16 for protected cases, pending adoption. |
 
 ---
 
@@ -162,9 +163,21 @@ publication requires informed consent.
     [screening procedure in §3](PANEL-SELECTION-PROTOCOL.en.md)
     to the full pool, including reserves, before any draw.
 
+9. In protected proceedings require the applicable co-signatures
+    separately on every S3+ measure. Sign an individual notice at
+    origin regardless of history. Sign a cumulative instruction in
+    the authorized execution view. Where independent confirmation
+    is required, assign co-signing roles before voting. Require both
+    the vote and those approvals. Neither a retrospective assignment
+    nor an earlier signature can replace missing authority.
+
 ---
 
 ## 5. Case Data Model
+
+For protected U1 verify the logical record in
+[separate views](UNSEAL-CASE-MODEL.en.md#case-views).
+Keep `case-id` local to the responsible owner.
 
 Every case MUST have a minimum record:
 
@@ -241,6 +254,15 @@ Every case MUST have a minimum record:
     evidence-based case decision, an appeal path, or the definition of conditions
     for a safe return after repair.
 
+6. Unless [Article X.10](../../40-constitution/en/CONSTITUTION.en.md#const:art-10.10)
+    permits skipping `notice` on explicit evidence of direct danger,
+    the person's confirmed receipt of the warning MUST precede the
+    act that triggers `restricted`. A policy MAY instead recognize
+    verified acceptance of a complete earlier finding notice by the
+    person's own endpoint. In that case the verified acceptance MUST
+    be recorded strictly before the act. A later ruling cannot make
+    a late warning timely.
+
 ---
 
 ## 8. Retention and Data
@@ -276,7 +298,10 @@ Every case MUST have a minimum record:
      victim, whistleblower, or integrity of the case,
     - deadline and appeal path.
 
-2. The minimum `appeal-window` is 14 days from confirmed notice.
+2. Allow at least 14 days (`appeal-window`) from the person's confirmed
+    receipt of the complete notice. Endpoint acceptance alone cannot
+    start this period. No advocate may accept a warning or confirm
+    receipt on the person's behalf.
     Earlier isolation for a direct threat leaves this period intact.
     Failed delivery cannot waive appeal.
 
@@ -329,6 +354,34 @@ Every case MUST have a minimum record:
     without prior delivery or a case reference. The office receives no
     case information or indication that a notice or appeal is involved.
     Recovery grants no access to other cases.
+
+#### Continuing a protected appeal {#protected-appeal}
+
+At a verified exchange allow the person to establish independent
+proof of standing limited to that decision. On filing and for each
+reply, verify fresh proof of control and a one-use destination for
+the authorized action. The sender receives proof limited to that
+dispatch. The panel receives only the standing result. Neither an
+expired initial route nor the end of a measure bars filing. Never
+reopen an expired binding or extend a record's retention for this
+purpose.
+
+If proof is lost, accept the filing independently and preserve its
+time. Withhold protected evidence pending verification. Review any
+evidence gap, stay enforcement on disputed binding, end unsupported
+measures and provide repair. Loss of access never constitutes waiver.
+
+#### Objection after substitute service {#roster-challenge}
+
+After [substitute service](PANEL-SELECTION-PROTOCOL.en.md#due-service)
+give the person private notice of the ruling, roster, service grounds,
+advocate's response and right to challenge service or composition.
+Only the person's confirmed receipt of the complete notice starts
+the §9 filing window. Accept an earlier objection. If an independent
+panel upholds it, set aside the ruling, correct dependent measures
+and rehear before a fresh panel. Preserve existing limits on authority,
+evidence and sanctions. If evidence has expired, provide independent
+review and repair without restoring access.
 
 ### 9.1. Oversight of decision makers
 

@@ -8,6 +8,7 @@
 | `typ` | Ustawa wykonawcza / model danych |
 | `wersja` | 0.1.0-draft |
 | `data` | 2026-03-12 |
+| `przegląd procedury` | Proponowane zmiany z 2026-12-16 dla spraw chronionych, oczekujące na przyjęcie. |
 
 ---
 
@@ -97,10 +98,10 @@ Model `unseal_case` obejmuje:
 
     - skutki wykonawcze.
 
-5. Każda zmiana skutku, odbiorcy lub zakresu, także z `none` na `node_id`,
-    wymaga nowego wniosku i decyzji w tej samej sprawie. Wcześniejsze rekordy
-    pozostają zachowane. Można prywatnie odnotować odniesienie do osobnego
-    mandatu z pkt 4.5 zasad odpieczętowania. Żaden zakres `U1-U3` nie
+5. Każda zmiana celu, skutku, odbiorcy lub zakresu, także z `none`
+    na `node_id`, wymaga nowego wniosku i decyzji w tej samej sprawie.
+    Zachowuje się wcześniejsze rekordy. Można prywatnie wskazać osobny
+    mandat z pkt 4.5 zasad odpieczętowania. Żaden zakres `U1-U3` nie
     upoważnia do ujawnienia `participant-id`. Weryfikacja wewnętrzna
     z pkt 2.1 tych zasad nie może pozostawić tożsamości w aktach sprawy.
 
@@ -126,6 +127,17 @@ Model `unseal_case` obejmuje:
     przyznanego zakresu. W incydencie odnotowuje się odroczenie powiadomienia,
     kontrolę i doręczenie. Nie wolno wstecznie oznaczyć odrzuconego wniosku
     jako zatwierdzonego.
+
+### Kompletność w sprawach chronionych {#case-views}
+
+W chronionym U1 model minimalny opisuje jedną logiczną sprawę.
+`case_id` i trwała historia pozostają u podmiotu prowadzącego sprawę.
+Dla każdego odbiorcy stosuje się lokalne odniesienia i
+[kontrolę wniosku](IDENTITY-UNSEALING-BOARD.pl.md#request-views),
+także przy audycie i odtwarzaniu decyzji. Sprawdza się wszystkie
+wymagane pola w obrębie właściwych widoków. Dla wykazania kompletności
+nie wolno przekazywać całości akt, wspólnego klucza ani skrótu
+umożliwiającego ponowne powiązanie.
 
 ---
 

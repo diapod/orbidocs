@@ -9,6 +9,7 @@
 | `wersja` | 0.1.0-draft |
 | `podstawa` | Art. VII.4-5, VII.6, VII.8, XI Konstytucji DIA; `REPUTATION-VALIDATION-PROTOCOL.pl.md`; `ROOT-IDENTITY-AND-NYMS.pl.md`; `doc/normative/30-core-values/pl/CORE-VALUES.pl.md` sekcja "Reputacja jako dźwignia, nie władza" |
 | `status mechanizmów` | Dotychczasowy model danych ma charakter normatywny. Na przyjęcie czekają zmiany dotyczące przypisania czynów uczestnikom, zachowania odpowiedzialności węzłów za incydenty infrastruktury (§2.1) i prywatnego zliczania ustaleń (§2.2). Funkcje obliczania wyniku pozostają hipotezami. |
+| `przegląd procedury` | Proponowane zmiany z 2026-12-16 dla spraw chronionych, oczekujące na przyjęcie. |
 
 ---
 
@@ -123,11 +124,30 @@ to retencji indeksu serii. Odbiorcy przekazuje się wyłącznie dozwolony
 wynik i uzasadnienie dotyczące danej decyzji.
 
 Jeżeli potwierdzenie może nastąpić po usunięciu danych składowych,
-osobne upoważnienie może objąć tylko łączny zbiór wyłączeń dla decyzji
-będącej warunkiem zastosowania środka, bez powiązań z poszczególnymi
-ustaleniami. Nie przedłuża to okresu zliczania. Zbiór usuwa się
-z upływem ostatecznego terminu potwierdzenia lub w razie wcześniejszego
-unieważnienia.
+do sprawdzenia składu wolno osobno dopuścić tylko łączny zbiór
+wyłączeń dla decyzji będącej warunkiem zastosowania środka, bez
+powiązań z poszczególnymi ustaleniami. Nie przedłuża to okresu
+zliczania. Zbiór usuwa się z upływem ostatecznego terminu
+potwierdzenia lub w razie wcześniejszego unieważnienia.
+
+### Korekta chronionej decyzji {#decision-witness}
+
+Osobny mandat może zezwolić na zachowanie nieprzejrzystego dowodu dla
+jednej rewizji decyzji wyłącznie w celu sprawdzenia, czy jej podstawa
+nadal istnieje, i obsługi uwierzytelnionych korekt pierwotnych przesłanek.
+Klucze każdej rewizji podlegają osobnej, niezależnej pieczy. Chwilowy
+wynik kontroli widzi tylko wykonawca środka. Dowód nie zawiera czytelnego
+wyniku progu, czynu, listy osób, odwracalnego odniesienia ani sposobu
+wyszukiwania spraw. Nie zastępuje zbioru wyłączeń i nie przedłuża
+prywatnego zliczania.
+
+Dowód, klucze i odtwarzalne kopie usuwa się z chwilą ustania celu lub
+upływu pierwotnego terminu retencji dowodów decyzji, zależnie od tego,
+co nastąpi wcześniej. Brak dowodu blokuje eskalację i kończy środki bez
+podstaw. Zachowuje się prawo do niezależnego przeglądu i naprawy.
+Korekta może usunąć podstawę skierowania sprawy do potwierdzenia lub
+zastosowania środka. Nie pozwala zmienić wybranej ścieżki w celu
+nałożenia nowej sankcji za to samo ustalenie.
 
 ---
 
