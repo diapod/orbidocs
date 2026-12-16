@@ -171,8 +171,8 @@ Related schemas:
 Responsibilities:
 
 - accept scoped endorsement attach for an existing capability registration;
-- project `official` status only from verified active
-  `federation-service-endorsement.v1` artifacts;
+- on the current v1 path, project `official` status only from verified
+  active `federation-service-endorsement.v1` artifacts;
 - expose endorsement revocations through the shared revocation feed shape;
 - support metadata-only proof presentation facts for peer-delivered
   endorsement/passport refresh;
@@ -236,6 +236,17 @@ another vote for a grouped source. The direct-route fixtures grant
 no official status. Recheck the
 [P076-049 evidence](../../40-proposals/076-federation-identity-and-network-selector.md#service-evidence-cutover)
 for the same node and scope across aliases in the combined profile.
+
+**Planned, [P025-013](../../40-proposals/025-seed-directory-as-capability-catalog.md#service-feed).**
+Register the verified S007 advertisement and S006 scope on the same
+entry. Validate any official claim separately. Keep full signed
+withdrawals in the shared feed and retain verified facts across
+cursor retries and restore. Pass the same evidence to S041.
+A stale view blocks official use. Recompute after a mandate change,
+suspension or lift. Run SE05–SE08 with one embedded source and two
+external aliases. For signed queries check the P104-022 proof against
+the directory descriptor in the admitted passport. A valid service
+claim cannot replace a missing response signature.
 
 Based on:
 

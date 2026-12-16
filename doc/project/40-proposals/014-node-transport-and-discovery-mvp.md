@@ -707,6 +707,15 @@ already expose the smallest peer-state transition traces:
 Without those, an operator cannot tell whether the node is isolated, flapping,
 or gradually building a live peer set.
 
+**Planned service migration (P104-013).** Supply P025-013 with a
+versioned composite successor to `capability-advertisement.v1`.
+Carry the signing descriptor and verify the node CID, signature,
+lineage, capability and [P024-014 passport digest](024-capability-passports-and-network-ledger-delegation.md#service-scope).
+Check freshness and replacement order before projection. A node cannot
+assert federation status through its advertisement. Test substituted
+nodes, stale sequences and mixed profiles with [P076-049](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
+Keep live exchange out of offline root validation.
+
 The capability advertisement should not try to describe the whole implementation.
 It should publish passport-form capability assertions plus one small
 wire-visible projection for fast matching.

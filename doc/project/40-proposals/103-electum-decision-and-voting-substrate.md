@@ -846,7 +846,7 @@ shared infrastructure.
   open ones. Instances announce them with `capability-passport.v1` in the Seed
   Directory (P054). The passport scope lists supported profiles, methods and
   secrecy modes.
-- **Official status.** It comes only from `federation-service-endorsement.v1`
+- **Official status.** The v1 path requires `federation-service-endorsement.v1`
   (P076 §6) binding `capability_id = electum-decision`. For an org endorser,
   P076 verifies its `federation-root` custody rule. A participant endorser
   signs with its own key. The endorsement grants no snapshot-signing authority.
@@ -898,6 +898,22 @@ shared infrastructure.
 - **P107.** Guardian powers compile to Electum specifications through the
   threshold shorthand (§8.1); Guardian decisions travel as `full` or `interim`
   bundles (§10.1); community gates on interventions are Electum gates.
+
+#### Service decisions at the root cutover
+
+For [P107-014](107-guardian-powers.md#service-powers) compile the
+federation's effective per-action rule through §8.1. Bind the exact
+service act or brake in the target. Compare the compiled specification
+with the one actually voted on. Use final `full` bundles for approvals
+and lifts. Interim bundles may only start provisional brakes.
+Check participation, adoption, community gates and disclosure separately.
+Exercise final decisions arriving before and after the interim proof.
+Exercise [SE04](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance)
+offline. Electum proves a decision. P076 verifies the separate service
+signatures and mandate. The initial P024-014 vocabulary excludes
+`electum-decision`. A composite official listing for it needs a later
+profile extension. A vote never depends on endorsement of its hosting
+service or on that service resolving its own directory entry.
 
 ### 14. Scenario: member vote with a founding council's veto {#scenario}
 
@@ -1139,6 +1155,6 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P103-013 | Eligibility criterion adapters | todo | P103-003; signed attestation and procedural-reputation evidence | `membership`, `ial-min`, `role` first; then `reputation-min`, `contribution-fact`, `activity-status`, `tenure-min`; `signed-fact` vs `host-asserted` enforcement; economic sources refused; `electorate/base-count`, reputation-gate rationale, exclusion ratio and circuit-break voiding |
 | P103-014 | Weight functions | deferred | P103-013 | `ial-fixed-bonus` from federation policy only; `reputation-domain` concave rational tables with cap; attributable secrecy only; COI declaration for reputation leverage; breaker equalization; refusal in `dia-*` profiles |
 | P103-015 | Non-transitive delegation | deferred | P103-006; P103-013 | Proxy passport and grant admission until `delegation-closes-at`, witnessed delegation closure, cap reversion in reverse admission order, override by any admitted direct ballot or commitment, base-weight-only transfer, reversion and S039 notices; refusal in `dia-*`, panel and council profiles |
-| P103-016 | Threshold shorthand | todo | P103-003 | §8.1 compiler from `voting/type` and `voting/quorum` to `method` and `quorum`; `min-yes`; refusal of `null`, `0`, `false` and decimal fractions; equivalence golden vectors |
-| P103-017 | Decision bundles and location-independent verification | todo | P103-004 | `electum-decision-bundle.v1` in `full` and `certified` forms; verification as of closure; witnessed times; disclosure deadline; `decision/target` compare-and-swap with deterministic tie-break; `compromised-since` handling; idempotent acceptance with provenance |
-| P103-018 | Interim bundles and early certainty | todo | P103-017 | `interim` form for `open-live` with `revote: forbidden`; early closure when the outcome cannot change; witnessed; vectors for P107 brakes and lifts |
+| P103-016 | Threshold shorthand | todo | P103-003 | §8.1 compiler from `voting/type` and `voting/quorum` to `method` and `quorum`; `min-yes`; refusal of `null`, `0`, `false` and decimal fractions; equivalence golden vectors Supply the five-seat quorum and abstention cases of P107-014 / SE04. |
+| P103-017 | Decision bundles and location-independent verification | todo | P103-004 | `electum-decision-bundle.v1` in `full` and `certified` forms; verification as of closure; witnessed times; disclosure deadline; `decision/target` compare-and-swap with deterministic tie-break; `compromised-since` handling; idempotent acceptance with provenance Exercise SE04 target binding and final approval independently of service custody. |
+| P103-018 | Interim bundles and early certainty | todo | P103-017 | `interim` form for `open-live` with `revote: forbidden`; early closure when the outcome cannot change; witnessed; vectors for P107 brakes and lifts Use SE04–SE05 to distinguish an interim brake from final service approval. |

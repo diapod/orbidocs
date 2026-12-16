@@ -89,12 +89,24 @@ P105-016 covers the later combined purposes and P105-019 measures
 the offline Nymosium inputs.
 
 **Planned service evidence.** Require the same P104 `node:did:obx` ID
-on every revised peer and directory route. The common shape omits
-official service claims.
-[P076-049](../../40-proposals/076-federation-identity-and-network-selector.md#service-evidence-cutover)
-must supply matching endorsement and revocation contracts before
-cutover. Check both aliases against the same source at admission and
-on restore. Keep historical proofs under their original contract.
+on every revised peer and directory route for that node. The common
+shape omits official claims. At [P076-051](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#lifecycle)
+join S006 verification, S031 withdrawal facts and checked P107-014
+decisions. Evaluate the signed mandate, v3 scope, v2 endorsement
+and withdrawals before exposing an official directory in a successor.
+The verified predecessor authorizes new evidence. Check each vote and
+service signature separately from the outer pack signatures.
+
+Reject malformed candidates atomically. Replay each signed inclusion
+under its original base and the pack's declared interval checks.
+Local withdrawal facts and the reader's clock govern present use.
+Recheck on restart and restore. An expired or withdrawn grant cannot
+block replay through the successor that removed it. One source has
+one weight across all aliases. A service brake covers replacements
+and alternate routes.
+Never infer current authorization from historical proof. Run
+[SE01–SE10](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance)
+with P105-016, including offline verification with no network fallback.
 
 **Planned successor signing.** [P076-044](../../40-proposals/076-federation-identity-and-network-selector.md#guardian-root-signing-policy)
 gives pack succession an explicit Guardian policy, independent of the attestation
@@ -142,9 +154,9 @@ defines:
 - route/network selector defaults;
 - revocation and ceremony metadata.
 
-Official service status is carried by `federation-service-endorsement.v1`, not
-by capability passports alone. Consumers must verify endorsements against the
-active federation root before treating a service as official.
+The current path uses `federation-service-endorsement.v1`.
+Consumers must verify scope and endorsement against the active
+root. P076-051 replaces the evidence together at cutover.
 
 **Planned consumer, P058-024.** For [alias allocation](../025-contact-catalog/025-contact-catalog.md#alias-allocation-authority),
 the active federation configuration must authenticate the selected allocation
@@ -158,7 +170,7 @@ Root activation is restart-only. Runtime reload may validate candidate config,
 but changing the active root fingerprint requires daemon restart so a federation
 identity switch cannot happen as an incidental hot reload.
 
-Acceptance profile seeders must exercise the same authority model as runtime:
+Current v1 acceptance seeders exercise the same authority as runtime:
 local testnet roots are explicit signed `federation-root.v1` files, and any
 bootstrap Seed Directory claimed as `federation-endorsed` carries an inline
 signed `federation-service-endorsement.v1`. These seeders are intentionally
@@ -203,8 +215,7 @@ Related schemas:
 
 Responsibilities:
 
-- make `federation-service-endorsement.v1` the sole proof of official-service
-  status;
+- require `federation-service-endorsement.v1` on the v1 path;
 - verify endorsement signatures, validity windows, signer authority, node id,
   and capability id against the active root;
 - apply endorsement revocations before projecting official status;
@@ -231,15 +242,16 @@ Related schemas:
 Responsibilities:
 
 - project enabled Seed Directory bootstrap entries from the active root;
-- downgrade bootstrap entries without verified official endorsement to
-  community/advisory status;
+- limit community downgrade to the current v1 path. In the combined
+  profile reject an invalid official claim and require explicit
+  authority for independent community use;
 - apply one strict multi-directory policy across host queries, AD/capability
   routing, subject lookup, and Contact Catalog provider discovery;
 - expose safe trusted-directory diagnostics and replay status.
 
 Status:
 
-- `done`
+- `done` for v1. P076-051 owns the combined profile.
 
 ### Accountability profile (proposed Alpha integration)
 

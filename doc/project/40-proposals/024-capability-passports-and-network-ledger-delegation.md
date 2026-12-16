@@ -175,7 +175,7 @@ trust still comes from passport verification and local policy.
 Every capability passport is signed by a participant issuer, but not every
 passport profile has the same authority rule.
 
-For high-impact infrastructure profiles such as `network-ledger`,
+For v1 high-impact infrastructure profiles such as `network-ledger`,
 `seed-directory`, `escrow`, or `oracle`, only a participant whose derived
 assurance level is `sovereign-operator` may issue a valid capability passport.
 This does not mean that `IAL5` replaces ordinary identity proofing. It means
@@ -197,6 +197,40 @@ If the issuer does not satisfy the profile-specific policy, the passport MUST be
 rejected even if the signature is cryptographically valid. For `network-ledger`
 and the other critical infrastructure profiles listed above, that policy is
 still sovereign-operator issuance.
+
+#### Service scope at the P104 identity cutover {#service-scope}
+
+**Proposed, P024-014.** The [P076-049 service profile](076-federation-identity-and-network-selector/service-evidence-baseline.md#scope)
+needs a passport for a composite node. Keep v1 authority rules and
+the v2 limited-grant reader separate. Use `capability-passport.v3`
+only for the registered service capabilities admitted by this profile.
+The initial profile admits exactly `seed-directory` and `agora.relay`.
+Adding another ID requires the same profile revision at all readers.
+A local capability registration cannot widen the set. Require a direct
+participant operator signature and the named node's acceptance.
+Neither can substitute for the other. The pair grants only the stated
+service scope. Apply local operator policy independently. Keep ledger,
+grant and privileged infrastructure delegation on their own profiles.
+
+- Bind the schema, federation ID and verified Genesis digest, fresh
+  passport ID, participant and node IDs, their P104-016 signing
+  descriptors, exact capability, allowed operations and callers,
+  `issued-at` and finite `expires-at`. Check each derived ID,
+  role and key. Require `issued-at <= now < expires-at` at use.
+- Both sign the same closed ASCII JcsV1 object omitting only
+  `issuer-proof` and `node-proof`. Use one bare P104 §7.2 record per
+  role with domains `capability-passport.v3/issuer` and
+  `capability-passport.v3/node`. No proxy or v1 framing. Compute
+  `passport-digest` over the complete canonical object using the
+  [service digest encoding](076-federation-identity-and-network-selector/service-evidence-baseline.md#bytes).
+  A retry must reuse those bytes. Refuse different digests for the
+  same lineage, operator and passport ID. Renew under a new ID.
+- Either original signer may withdraw this scope. For
+  `capability-passport-revocation.v3` sign the JcsV1 object omitting
+  only `proof`, using that schema literal as domain. Bind the lineage,
+  exact passport ID and digest, role and withdrawal time. Verify
+  against the original signed passport. Withhold reliance while target
+  evidence is unresolved. A service endorsement cannot revive scope.
 
 ### 2a. Publisher-Signed Capability Templates for Built-In Modules
 
@@ -685,6 +719,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P024-006 | Define multi-sig/custody issuance bundle for infrastructure passports | deferred | Resolved direction: separate endorsement/custody bundle attached to the passport, not multiple unrelated signatures on the passport payload itself. |
 | P024-007 | Reuse Capability Passport for exact-resource Sensorium Interface peer admission | done | P082 defines and Node implements `sensorium-interface@v1` scope over exact interface ids, remote node ids, read/subscribe operation, classification ceiling, batch/lease caps, and revocation freshness. |
 | P024-008 | Bind capability-schema consumers to shared acquisition | todo | Depends on P028-001/002. Peer AD/INAC and admitted pull resolve an exact schema ref through one verifier/cache path; wrong digest/family, oversized/transitive fetch and unknown publisher policy fixtures refuse. A hostile schema cannot grant capabilities or alter active validators; offline and restart/replay fixtures pass. |
+| P024-014 | Define and verify [composite service scope](#service-scope) | todo | P076-049 design and P104-016/020. Deliver closed passport and withdrawal schemas, mirrors and signed Rust/Python fixtures to P076-050 and P025-013. Exercise SE01, SE05 and SE09–SE10 with swapped roles, changed scope, issuer and node withdrawals, mismatched CIDs and expiry. No proxy, implied official status or live transport dependency. |
 
 ### Participant access tracker — 2026-11-06
 

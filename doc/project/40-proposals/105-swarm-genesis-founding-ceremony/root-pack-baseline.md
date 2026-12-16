@@ -154,7 +154,8 @@ WSS retains one `endpoint-url` per peer. Exclude both P110 discovery
 fields. Use the same P104 node identity on both surfaces.
 
 The common slice admits `personal` and `community`. It refuses
-`federation-endorsed`, inline `endorsement` and top-level
+`federation-endorsed`, inline `scope-proof` and `endorsement`,
+top-level `service-mandates` and
 `federation-service-endorsement-revocations` until the
 [P076-049 handoff](../076-federation-identity-and-network-selector.md#service-evidence-cutover).
 The historical v1 artifacts require a `node:did:key` subject and
@@ -303,8 +304,11 @@ the owners. The three examples are a starting corpus.
    P104-019 own measured pack capacity. P112-003 and P113-003 supply
    the real policy targets after the shape handoff. P105-019 owns
    [separate offline measurements](../105-swarm-genesis-founding-ceremony.md#nymosium-measurements).
-4. Before coordinated replacement require P076-049 service evidence,
-   revocations and official directory fixtures in P105-016.
+4. Before coordinated replacement require P076-051 to supply the
+   [P076-049 SE01–SE10 results](../076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
+   P105-016 repeats them on the joined schema. Keep the three common
+   fixtures unchanged. Use a separate signed successor for official
+   directories, their mandates, decisions and withdrawal history.
    P076-045 with P105-017, P106-002 and P107-001 extend the same
    schema under the [purpose inventory](../105-swarm-genesis-founding-ceremony.md#custody-purpose-revision).
    Keep their additional shapes closed until each owner supplies its

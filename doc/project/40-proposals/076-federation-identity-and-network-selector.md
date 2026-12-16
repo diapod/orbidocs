@@ -950,6 +950,12 @@ verification.
 
 ### 6. Sovereign Operator Identity and Official-Service Endorsement
 
+**Scope of the examples.** The snake-case contracts here describe
+the deployed v1 family. For the proposed composite cutover use
+[P076-049](#service-evidence-cutover). Preserve v1 verification for
+historical evidence. Listing a subject alone grants no v2 service
+mandate.
+
 Infrastructure capability profiles (`network-ledger`, `seed-directory`,
 `offer-catalog`) carried a *sovereign operator* notion that was previously
 deployment-local and vague (Proposal 025 §2/§4/§6). This proposal grounds that
@@ -1218,32 +1224,36 @@ no new admission under a v2 root rule.
 
 #### Service evidence at the identity cutover (P076-049) {#service-evidence-cutover}
 
-The deployed v1 [endorsement](../../schemas/federation-service-endorsement.v1.schema.json)
-and [revocation](../../schemas/federation-service-endorsement-revocation.v1.schema.json)
-both require `node:did:key` and Ed25519. The
-[P104 cutover](104-post-quantum-cryptographic-migration.md#73-keys-and-identifiers)
-requires `node:did:obx`. Preserve the old evidence under its original
-verifier. Never transplant its signature, translate its subject or use
-a URL to connect the two identities. The keyless org ID remains separate.
+**Design candidate 1, 2026-12-16.** The
+[service evidence baseline](076-federation-identity-and-network-selector/service-evidence-baseline.md)
+defines F-01–F-07 and
+[SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
+Keep the [P105-005 common shape](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
+unchanged. Add the following only at the combined D9 handoff.
 
-The [P105-005 common slice](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
-tests direct routes before the service family joins the schema. P076-049
-must deliver compatible, versioned endorsement and revocation artifacts
-together before deployment. Reuse P076-016/021 for subject, scope and
-withdrawal checks and P104-020 for the two distinct service signing
-domains. Require the node ID, federation, capability and sovereign
-subject to match. Verify a participant against its descriptor or an org
-against its own ordinary `federation-root` quorum. The pack-signing
-designation, founding threshold and C1 receipts grant no service vote.
-
-At P105-016 admit the new inline `endorsement` on its directory and
-`federation-service-endorsement-revocations` on the pack. With a matching
-passport and current mandate, verify one official source under two URL
-aliases. Exercise both subject kinds. Revoke it and verify loss of
-official status on both routes after restart and restore. Reject legacy
-inline bytes, changes of subject, node or scope, and cross-domain reuse.
-References or a passport alone never suffice. A community route can
-stand on its own. Never silently downgrade an invalid signed pack.
+- [P024-014](024-capability-passports-and-network-ledger-delegation.md#service-scope)
+  supplies `capability-passport.v3` for the new node and its scope.
+  The service v2 proofs use separate P104 domains and exact
+  `node:did:obx` identities. A matching URL cannot bridge identities.
+- [Service mandates](076-federation-identity-and-network-selector/service-evidence-baseline.md#mandates)
+  select eligible attestors per capability. Choose direct or
+  Guardian-approved issuance and withdrawal separately. A vote under
+  [P107](107-guardian-powers.md#service-powers) and the subject's
+  signatures prove different things. A power to change attestation
+  roots cannot substitute for either. `purposes` stays informational.
+- Require the participant's own descriptor and signature or the
+  endorsing org's ordinary `federation-root` threshold. Withdrawal
+  uses the same subject and the configured single-key or threshold
+  rule. Only suspension is provisional. Neither C1 nor the pack's
+  founding threshold supplies a vote or reduces custody.
+- For official bootstrap include `scope-proof` and `endorsement`
+  on the directory. Carry `federation-service-endorsement-revocations`
+  at pack level. Admit the claim once per directory and re-evaluate
+  current use through S041, including withdrawal and suspension across
+  all aliases. Never downgrade a malformed pack. Apply the
+  [SE08 replay rule](076-federation-identity-and-network-selector/service-evidence-baseline.md#lifecycle)
+  so expiry and detached withdrawal cannot strand a new reader at
+  an older head. Pack withdrawals remain part of the signed history.
 
 #### `federation-service-endorsement.v1` (the single endorsement artifact)
 
@@ -1356,9 +1366,10 @@ the subject-kind default through a local `endorsement-multiplicity` policy:
   regardless of subject kind;
 - `explicit-N` — require at least `N` distinct sovereign co-signers.
 
-Policy raises, never lowers, the bar. An "official" service whose available
+Policy raises, never lowers, the bar. On the v1 path a service whose available
 endorsement does not meet the effective requirement downgrades to an unendorsed
-community pointer; it never fails open to "official".
+community pointer. The [combined path](#service-evidence-cutover)
+requires separate authorization for a community query.
 
 Multiplicity counts **signers within the named `endorser_subject_ref`**, not
 distinct sovereign subjects: a participant subject always yields exactly one
@@ -1621,7 +1632,9 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-046 | Group [directory endpoints](#distributed-bootstrap) in revised v1 | todo | Supply the bounded route shape to P105-005 before D9. Run RP08 including eight and nine routes. Update the loader, schema, mirrors and offline fixtures together. Check one source with several pinned aliases, signed order, singletons, rejected flat inputs and restart. Supply P054-14. No DHT dependency. |
 | P076-047 | Review [distributed bootstrap](#distributed-bootstrap-methods) for a later version | deferred | Requires P076-046 and a positive P110-002. Version the contract and plan migration before activation. Bind network names, native IDs and initial contacts. Check both bounds of `network-id` offline, cold join, independent methods and local narrowing. Supply P110-003 and P110-004 separately. |
 | P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | done | [Design frozen, revision 1, 2026-12-16](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1). The four references, authority chain, independent view check, evidence limits, handover and [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) use P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 takes the reference contract. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements) measures complete offline bundles for P105-016 before D9. Schema Gate and runtime qualification follow the [delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). |
-| P076-049 | Carry [service evidence](#service-evidence-cutover) across the P104 identity cutover | todo | Use P105-005 common inputs and P104-020. Deliver both service schemas, matching scope evidence, verifier and signed combined pack fixtures to P105-016 before D9. Pass the participant, org, alias, revocation and legacy refusal cases above in the ceremony and S041 loader. |
+| P076-049 | Review the [service evidence contract](#service-evidence-cutover) | in-progress (design candidate 1) | Review F-01–F-07, service voting and custody, P024-014 scope, domains, lifecycle, budgets and [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) against P105-005 and P104-020. Design acceptance supplies P076-050 and P107-001 without requiring their implementation. |
+| P076-050 | Implement v2 service evidence and the combined schema additions | todo | P076-049 design, P105-005 common inputs, P024-014, P104-016/020. Deliver both canonical service schemas and Node mirrors, strict readers and producers, offline signer checks, activation projections and cross-language fixtures. Verify direct SE01–SE03, SE05, SE09 and SE10 byte cases. Take checked decision inputs from P107, refuse missing authority. |
+| P076-051 | Integrate official services before P105-016 | todo | P076-050, P025-013, P107-014, P105-004/006, P054-14. Run SE01–SE10 on signed joined fixtures in the ceremony and S041 with fresh start, offline recovery and per-use rechecks. Publish bounded manifest results and supply the composition for P105-014 and P104-019 measurements. P105-016 repeats against the complete pack. Compare fresh replay of expired intermediate claims with restart. Include the SE06 signed-query fixtures separately from live transport. |
 
 ## Implementation Recommendations
 
@@ -1637,6 +1650,17 @@ entanglement surprises. Registration-surface details live in Proposal 025
 (P025-002/003/004), and peer-presentation delivery over WSS/Artifact
 Delivery/INAC lives in Proposal 025 §Implementation Recommendations
 (P025-010); this section covers the node-side chain.
+
+### P076-049–051 — service evidence {#service-implementation}
+
+Follow the [owner sequence](076-federation-identity-and-network-selector/service-evidence-baseline.md#handoff).
+Reuse P076-016/021 for subject resolution and per-use status.
+Keep P076-018 collection, P076-022 operator approval and P076-023
+caching as adapters to the same verifier. Preserve the non-own service
+check on the operator path. Replace copying ID strings into a denylist
+with projection from verified, scoped withdrawal facts. Keep transport
+metadata out of signed bytes. Check authoritative decision bundles
+offline before showing a service as official.
 
 ### Layering map for the endorsement chain
 
