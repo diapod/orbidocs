@@ -747,11 +747,12 @@ After replacement distinguish a spent veto from a fresh opportunity.
 In the protected view explain that the endpoint can accept a warning
 before the person reads it. For I2 the verified acceptance must be
 recorded before the act that triggers the restriction. Explain that
-a later finding can qualify after a missing warning. While three
-or more findings keep counting, reservations are at least 44 days
-apart. A drop below three clears the marker sooner. Explain the
-rule without exposing the private count or marker. Expiry alone
-cannot impose a new restriction. Keep roster service separate.
+a later finding can qualify after a missing warning. At least
+44 days must separate reservations for the same person and topic,
+even after a break. Distinguish this from the 24-hour restriction.
+Explain the rule without exposing the private count or marker.
+Expiry alone cannot impose a new restriction. Keep roster service
+separate.
 After [substitute service](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#due-service)
 show the grounds, any advocate timeout and replacement, the current
 response window, the response and the right to contest the

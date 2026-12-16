@@ -1505,12 +1505,15 @@ Show the advocate timeout, replacement limit and full new window.
 For I2 show that verified endpoint acceptance of a complete notice
 must be committed before the act decided at the current T. Show
 the marker rule without any live case data. The marker expires
-44 days after the finding that reserved I2, or sooner if the count
-drops below three. Require a fresh eligible finding
-to reserve again. Reject an indefinite or rolling marker, timing it
-from issuance, skipping an intervening drop, checking only the rise
-to three, rearming on timeout, a tie with A or a check only at
-adjudication.
+44 days after the finding that reserved I2, even if the count
+falls to zero. Require a fresh eligible finding to reserve again.
+Reject resetting on a drop, timing from issuance, a rolling or
+indefinite marker, checking only the rise to three, rearming on
+timeout, a tie with A or a check only at adjudication. Reject
+using the I2 marker to block independent I3 review.
+At G4 and reload compare the prior and successor limits in AP02.
+Reject any policy that permits overlapping I2 input windows
+or changes a live marker's deadline on handover.
 Reject conflation with personal receipt for appeal,
 a weaker attempt rule or representation of both parties.
 Reject an extra veto on replacement, a shortened appeal floor or
@@ -1571,4 +1574,4 @@ applicable circle limits and measured headroom.
 | P105-016 | Verify the combined custody rules before the D9 freeze | todo | P105-004; P105-005; P105-006; P105-017; P105-019; P106-002; P107-001 | Run a signed minimal org pack and a signed pack combining every purpose in the [inventory](#custody-purpose-revision), with the Messaging pair, a community gate and root-appointed rebuilders. Check canonical schema and Node mirror through Schema Gate, then compare ceremony verification and daemon loading on the same bytes. With two HTTPS aliases in one directory's `endpoints[]`, verify the signed order and pins in both readers and one trust entry with one weight after restart. Compare CLI and loader decisions for the P105-019 policy sets. Assert each purpose resolves to the expected roster, threshold, mode, suite and purpose-specific fields. Exercise §7 consent and root quorum with distinct rosters. Refuse a duplicate purpose within one policy, a missing feature-required rule in an otherwise correctly signed pack, and a rule changed after signing. Retain the fixtures for the named consumers. |
 | P105-017 | Integrate the federation's schema endorsement mandate into Genesis | todo | P105-005; [P076-045](076-federation-identity-and-network-selector.md#artifact-definition-mandate) | Complete P076-045 and run the [CLI and offline acceptance](#artifact-schema-mandate-acceptance) with its fixtures. Supply both the minimal pack and the pack carrying the mandate to P105-016. |
 | P105-018 | Retrieve normative texts through Agora and Artifact Delivery | deferred | P105-010, P104-023 vectors, P035, P042 / S017, S023 | Specify the shared content profile, bind both readers to one verifier and pass [DR01–04](#document-retrieval-acceptance). P105-011 carries the index. [P110-007](110-dns-independent-federation-bootstrap.md#document-retrieval) covers live DNS-free retrieval. |
-| P105-019 | Review Nymosium and accountability mandates | todo | P105-005, P076-048 | Supply the offline [Nymosium review](#nymosium-review) fixtures and CLI results to P112-003 and P113-003, including the [fixed policy chain and refusals](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) in AP01–AP02, disclosure refusals and N16 checks of the matrix, exceptions, pool retention, selector and execution control and reserves. P105-008 consumes the same fixtures at G4 and P105-006 verifies the loader projection. Check the proposed P113-001 r3 procedure, marker cutoff and separate clocks against P076-048 at G4 and reload. |
+| P105-019 | Review Nymosium and accountability mandates | todo | P105-005, P076-048 | Supply the offline [Nymosium review](#nymosium-review) fixtures and CLI results to P112-003 and P113-003, including the [fixed policy chain and refusals](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) in AP01–AP02, disclosure refusals and N16 checks of the matrix, exceptions, pool retention, selector and execution control and reserves. P105-008 consumes the same fixtures at G4 and P105-006 verifies the loader projection. Check the proposed P113-001 r4 procedure, marker cutoff and separate clocks against P076-048 at G4 and reload. |

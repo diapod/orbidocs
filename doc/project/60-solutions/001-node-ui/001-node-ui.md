@@ -418,13 +418,13 @@ For [P051-022](../../40-proposals/051-swarm-membership-and-reputation-bootstrap/
 veto and the service basis on each roster. Show any advocate change
 and new cutoff. Explain that verified endpoint acceptance must be
 recorded before the triggering act for I2. It does not confirm
-personal receipt. Explain the [episode rule](../../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority.md#counting)
-without showing the private count or marker. Separate the 44-day
-interval between reservations in a continuing episode from the
-24-hour restriction. Explain that an earlier drop below three ends
-the episode. Let the person challenge
-substitution and the roster. Show any rehearing separately. Only the
-person's verified receipt of complete notice starts the filing period.
+personal receipt. Explain the [I2 rule](../../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority.md#counting)
+without showing the private count or marker. Explain that the
+minimum 44-day interval between reservations survives a break in
+the series. The restriction itself lasts 24 hours. Let the person
+challenge substitution and the roster. Show any rehearing separately.
+Only the person's verified receipt of complete notice starts the
+filing period.
 Accept a fresh verified reply route at filing after X1 expires.
 Without standing proof preserve the filing and offer independent
 review without showing protected evidence. Test AP06–AP08

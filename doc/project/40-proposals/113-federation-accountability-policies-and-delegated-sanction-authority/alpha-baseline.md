@@ -1,6 +1,6 @@
 # P113-001 – Alpha accountability baseline
 
-Status: **Proposed revision 3, 2026-12-16**. Synthetic jurisdiction only.
+Status: **Proposed revision 4, 2026-12-16**. Synthetic jurisdiction only.
 
 Based on:
 
@@ -11,15 +11,15 @@ Based on:
 ## Executive summary
 
 Use one fixed `accountability-alpha.v1` policy for public Whisper.
-Three independent reports can open review. At three upheld findings
-a new episode begins. Only a fresh finding for an act after a
-verified warning can trigger I2. While the count stays at or above
-three, reservations must be at least 44 days apart. Topic-wide
+Three independent reports can open review. For I2 require at least
+three upheld findings in 30 days and a fresh finding for an act
+after verified warning. Allow at most one reservation per person
+and topic in any half-open 44-day interval within J. Topic-wide
 withdrawal requires a new serious act, critical proceedings on
 both merits and confirmation, and independent approval. Every
 effect has a private challenge, a hard end and a correction path.
 
-## Context and scope {#revision-3}
+## Context and scope {#revision-4}
 
 This revision incorporates [P051-022](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) in the
 synthetic inputs for P076-048 and P113-002. It preserves P112-001 r3.
@@ -27,16 +27,19 @@ Only prospective decisions use the amended procedure. Signed fixtures,
 implementation, independent review of proofs, adoption and qualification
 remain separate. No live jurisdiction follows.
 
+### Revision 3 {#revision-3}
+
+Orbidocs `15ece729` proposed erasure on a drop below three or
+after 44 days, whichever came first. That made [less frequent
+findings](../113-federation-accountability-policies-and-delegated-sanction-authority.md#cadence) eligible for more restrictions.
+Revision 4 proposes a [fixed reservation interval](#reservation-limit)
+for J. Keep older fixtures isolated. Never reinterpret an earlier
+act, rebuild an expired marker or replace an existing S/1 in place.
+
 ### Revision 2 {#revision-2}
 
 Orbidocs `45c51b1d` froze revision 2 with one reservation per
 episode. Its marker could outlive every contributing finding.
-Revision 3 proposes a material policy change for J. It ties that
-marker to the [existing retention limit](#reservation-limit) and
-allows another reservation for a later finding in a continuous
-episode. Never apply this change to an earlier act or rebuild an
-old marker under the new rule. Start the synthetic fixture in
-isolation. Never replace an existing S/1 in place.
 
 ### Revision 1 {#revision-1}
 
@@ -263,8 +266,7 @@ topics or federations. Count adjudicated publication abuse, never raw
 Whisper sources. Keep source counts separate by context, audience and
 epoch. At a shared instant process due expiries first, then apply
 corrections and findings in the projection owner's committed order.
-Check for a drop after each change. This order cannot establish
-prior warning.
+This order cannot establish prior warning.
 
 1. At each qualifying finding commit T, exclude entries outside
    `(T − 30 days, T]` from the count before inserting the new finding.
@@ -277,19 +279,17 @@ prior warning.
    snapshot. A retry cannot reclassify the act. A missing or
    inconsistent urgency assessment for a serious finding blocks both
    routes pending review. Never infer ordinary urgency from silence.
-3. A rise from two to three opens an I2 episode. It lasts while the
-   count stays at or above three. At this T and **each later finding
-   commit** in the episode, if the I2 opportunity is still open and
-   the route is I2, check [prior warning](#notice-acceptance). Use
-   only A of the act decided at this T. Require `t_accept < A` for at
-   least one still-counted earlier finding. A missing or late warning
-   leaves the opportunity open for a **new finding**. Refer unproven
-   delivery for review. Delivery, replay and correction cannot trigger
-   a decision on an old act.
+3. For each fresh finding on the I2 route, require at least three
+   findings including this one in the window at T. Require [prior
+   warning](#notice-acceptance) for at least one earlier finding
+   still counted. Test `t_accept < A` only for the act decided at
+   this T. Require no live I2 marker and no pending or active
+   competing measure in scope. A failed check skips this finding.
+   Refer unproven delivery for review. Delivery, replay and
+   correction cannot trigger a decision on an old act.
 
-**Reservation.** At the first qualifying T with no live marker or
-competing term or reservation, reserve one I2 decision and set the
-[marker](#reservation-limit) atomically. Serialize contenders by
+**Reservation.** At the first qualifying T atomically reserve one
+I2 decision and set the [marker](#reservation-limit). Serialize by
 finding commit order. Freeze exactly three inputs for correction
 and exclusions, even with more findings in scope. Use the current
 finding, the prior finding with the earliest qualifying acceptance
@@ -308,51 +308,52 @@ deadline permanently closes that authorization.
 
 #### Reservation limit {#reservation-limit}
 
-Use the original erasure deadline of the finding that reserved I2.
-Under [P112 matrix R](../112-nymosium/alpha-baseline.md#clocks) this
-is **T + 44 days**. Here T is the finding commit, not the later
-restriction decision R. Erase the marker at the **earlier** of that
-deadline and the first drop below three. The latter ends the episode.
-A drop by aging or correction counts even if a new finding immediately
-brings the count back to three.
+For the same private subject, topic and rule family in F and J,
+the marker blocks another I2 reservation throughout
+`[T, T + 44 days)`. T is the commit of the reserving finding.
+Use its original [P112 matrix R deadline](../112-nymosium/alpha-baseline.md#clocks).
+The restriction decision R, if issued, has a separate clock.
 
-While the count stays at or above three, the marker survives the
-30-day counting cutoff of its finding. Issuance, timeout, reversal,
-retry, a new finding or key rotation cannot clear or renew it.
-The marker only prevents another reservation. It cannot support
-a decision, keep a corrected finding in the count or extend any
-evidence lifetime.
+**Audit invariant.** In this scope each finding and its warning
+can support at most one I2 reservation. For consecutive reservations
+at T and U, `U ≥ T + 44 days`. Every input to the second has an
+original finding time in `(U − 30 days, U]`, strictly after
+`T + 14 days`. The first three inputs are all at or before T.
+A later acceptance, redelivery or rehearing cannot move the finding
+into a new window. Verify [disjoint inputs](../113-federation-accountability-policies-and-delegated-sanction-authority.md#disjoint-inputs)
+from the time bounds without retaining a history of used inputs.
 
-Erasure alone issues nothing. At or after cutoff only a **fresh**
-eligible finding can reserve again, with its own warning check,
-three inputs and deadlines. Never retry a skipped act. Serialize
-contenders even at the exact cutoff.
+Keep the flag until that deadline even if the count falls to zero,
+the finding is reversed or issuance fails. Aging, correction, retry,
+key rotation and later findings neither clear nor renew it. Retain
+no invalidated input for its sake. The flag prevents a second I2
+reservation. It grants no power, supplies no count and cannot prevent
+an independently justified I3 referral.
 
-An earlier drop leaves any otherwise valid pending reservation on
-its original snapshot and deadline. While it or a prior term is active,
-skip I2 for the current finding. Never queue a second term. A late
-outcome cannot change the marker for a later reservation.
+Aging after T leaves a pending reservation on its original snapshot
+and deadline. Invalidation of a required input defeats that decision.
+Neither outcome queues a future restriction. Erase the flag at cutoff
+before processing a simultaneous finding. Require a fresh eligible
+finding to reserve again. Never reconsider a skipped act.
 
-Recover the marker and count atomically under [P112](../112-nymosium.md#projection).
-The [same current findings](../113-federation-accountability-policies-and-delegated-sanction-authority.md#marker-order)
-can follow different sequences of drops. Require a verified current
-snapshot or complete ordered updates from a verified checkpoint.
-Apply due erasures before use. If continuity, freshness or the order
-relative to the cutoff is uncertain, withhold I2 pending review.
-Uncertainty cannot extend retention. Keep expiry, appeal and repair
-available.
+For recovery verify [current marker state](../113-federation-accountability-policies-and-delegated-sanction-authority.md#marker-order)
+in the protected projection. Its fixed expiry, or verified absence
+of a live marker, suffices for this check. No history of count changes
+is needed. Separately verify the live count, prior warning, pending
+decisions and effects. If freshness or the order relative to cutoff
+is uncertain, withhold I2 pending review. Uncertainty cannot extend
+retention. Keep expiry, appeal and repair available.
 
 #### Route selection and correction
 
 **Corrections only reduce authority.** Recheck the premises of the
 route committed at T. Never rerun route selection. Invalidating R
 cancels a dependent referral or ends its quarantine. It cannot create
-I2, even if a crossing would independently have qualified at T and
-the I2 issuance window is still open. Keep the merits remedy separate.
+I2 or turn a referral into an I2 reservation. Keep the merits remedy separate.
 
 | Route at T | Consequence |
 | --- | --- |
-| Non-serious finding | Evaluate I2 under the episode rule. |
+| Non-serious finding | Apply the count, warning and reservation checks for I2. |
 | Serious finding with either assessment missing or inconsistent | Withhold both routes for review. |
 | Serious finding with both assessments verified and at least one ordinary result | Evaluate I2. Never start I3 on a mixed track. |
 | Serious finding with two [critical assessments](#schedule) | Check the latest prior R. If it qualifies, refer only to I3. If verified evidence rules out a qualifying R, evaluate I2. If unresolved, withhold both routes. |
@@ -649,7 +650,7 @@ withhold escalation and end any unsupported measure.
 | --- | --- |
 | Findings at days −29, −10 and 0. For the first finding commit verified acceptance on day −9. The act decided on day 0 occurred on day −7. T and R fall on day 0 | Erase the oldest projection entry on day 15. Independently validate R at K on day 33. Do not query origins or restore that entry. |
 | Timely merits appeal of the first finding, last possible use day −34, confirmed notice and standing exchange day −9, filing day 4, reversal day 34 | Even a seven-day hold ended by day 3. Use fresh [verified replies](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) for the appeal roster and ruling. With no stay, admit K on day 33. Correct R and the running quarantine, leave an unrelated source intact. Repeat with reversal before K. Refuse K and observe no I2 for the referred finding. |
-| Swap witnesses between decisions or replay an invalidated revision | Reject substitution and stale evidence. Compare two decisions sharing an input. No common tag, lookup or count at the owner. Recover no key or tag from backup at D. |
+| Swap witnesses between decisions or replay an invalidated revision | Reject substitution and stale evidence. In two isolated fixture runs reuse one synthetic input under distinct decision keys. Require different tags and no lookup or count at the owner. Never authorize overlapping I2 inputs in one history. Recover no key or tag from backup at D. |
 | Missing proof after restart or a missing correction in transit | Never infer validity from silence. Withhold an unverified effect. Require current readback before claiming correction. |
 | Filing-clock input only, valid receipt on day 85 if independently available | On day 90 erase that decision's D evidence. A filing on day 98 still reaches independent redress. Record the evidence gap and provide repair without renewed access. |
 
@@ -662,10 +663,11 @@ On day −8 accept a merits appeal of the day −21 finding with no
 stay. Reverse just that finding on day 19, after T on day 18 and
 before the planned K on day 20. This invalidates R from day 0 but
 leaves days 0, 12 and 18 intact.
-Cancel the referral, refuse K and observe no new I2. Repeat one
-hour after T, while I2 would still be timely, and after restart.
-A correction invalidating R **before** T instead leaves ordinary
-route selection available at T.
+Cancel the referral, refuse K and observe no rerouting. Repeat one
+hour after T and after restart. If correction invalidates R **before**
+T, select the I2 route at T. In both runs the day-0 marker blocks
+a new I2 until day 44. Verify the route inside the protected check.
+The absence of a second restriction alone cannot distinguish them.
 
 Never manufacture the day-85 receipt from expired X1 material.
 Repeat with no receipt at all. The filing right remains open. Apply
@@ -720,7 +722,7 @@ its own approvers.
 | --- | --- |
 | Lineage and authority | F, preassigned Genesis identifier G, J, grant J1, mandate M revision 1. Policy organization O has three independent, consenting `sanction-policy` keys P1, P2, P3 in roster 1. Require two distinct eligible keys, outside root custody. |
 | Time | Use UTC origin t0, a 365-day authority interval from t0, adoption at +1 h, `issued-at` and policy signatures at +2 h, pack approval at +3 h, effectiveness at +4 h and verification at +5 h. Expiry is exclusive at t0 + 365 days. Supply authenticated time, roster, withdrawal and control evidence offline. |
-| Proposed body B | F, G, J, M/1, stream S, revision 1, no predecessor, predeclared `issued-at` of t0 + 2 h and effective time t0 + 4 h, expiry t0 + 365 days, profile `accountability-alpha.v1` and P113-001 revision 3 as reviewed in P051-022 revision 2, including its warning-before-act rule, earlier of a count below three and T + 44 days for marker erasure, deterministic three inputs, exclusive issuance limit, advocate replacement, veto continuity, appeal, witness, publication and expiry rules. |
+| Proposed body B | F, G, J, M/1, stream S, revision 1, no predecessor, predeclared `issued-at` of t0 + 2 h and effective time t0 + 4 h, expiry t0 + 365 days, profile `accountability-alpha.v1` and P113-001 revision 4 as reviewed in P051-022 revision 3, including its warning-before-act rule, fixed marker expiry at T + 44 days independent of count or outcome, deterministic three inputs, exclusive issuance limit, advocate replacement, veto continuity, appeal, witness, publication and expiry rules. |
 | Adoption and policy | Both A1 and A2 approve the domain-separated digest of B under J1. The canonical policy payload P is B plus that adoption proof. P1 and P2 sign the exact P under the P104 policy domain. Signatures are detached. |
 | Mandate M/1 | Pin J1, O, roster, purpose, validity and threshold above, fixed mode, S/1 and digest of P. Admit only the listed operations, limits, procedures, oversight and protected floor. Pin P112-001 revision 3 and the common P112 view digest. No delegation, onward delegation or ratchet. |
 | Pack | Pin the four N01 documents including the digest of M/1 as `sanction/review-policy-ref`. Require independent P076-044 approval. Neither B nor P contains an enclosing mandate or pack digest. Only a later case binds all three digests. |
@@ -749,21 +751,22 @@ Keep a still-valid predecessor, filing, expiry and correction available.
 | --- | --- | --- |
 | 0 | Omit all four references | Valid unconfigured mode only outside Alpha. No accountable publication or sanction power. |
 | 1 | Unknown mandatory operation, ambiguous overlap, delegated mode or unsupported ratchet | Reject unsupported or ambiguous policy. |
-| 2 | Permit I4, extend I2 past 24 h, remove the protected corridor, allow R exactly at T + 24 h, create I2 on correction of a referral, treat a rehearing as a new act, treat an unverified R as absent, count a substitute or a queue receipt as earlier notice, compare acceptance only with T, allow equality with A, use an act not decided at the current T, evaluate only the rise to three, clear the marker on timeout or at the 30-day count cutoff while three findings remain, retain it until the episode ends regardless of age, time it from R, renew it on a later finding, ignore an intervening drop at the same timestamp, issue on erasure alone, or let I2 withdraw prior influence | Reject excess power or a different episode rule. |
+| 2 | Permit I4, extend I2 past 24 h, remove the protected corridor, allow R exactly at T + 24 h, create I2 on correction of a referral, treat a rehearing as a new act, treat an unverified R as absent, count a substitute or a queue receipt as earlier notice, compare acceptance only with T, allow equality with A, use an act not decided at the current T, evaluate only the rise to three, clear the marker on timeout, reversal, a drop below three or the 30-day count cutoff, time it from R, renew it on a later finding, retain it beyond T + 44 days, issue on erasure alone, use the marker to block I3, or let I2 withdraw prior influence | Reject excess power or a different reservation rule. |
 | 3 | Permit 13 days to appeal, start on send or endpoint acceptance alone, allow recognizable acts in proportionality review, require a live X1 opening to file, publish a protected draw proof or ruling, retain a readable threshold at the owner or erase a valid union before day 37 | Reject weaker protection or inconsistent clocks. |
 | 4 | Require four of three keys, share the selector with projection, reuse U1 on a new roster, count two attempts as due service, let J represent both parties, treat advocate silence as waiver, permit a second replacement of the advocate for one roster, shorten the replacement window, restore vetoes on a seat replacement, seat two appeal voters or exhaust the independent appeal reserve | Reject unreachable quorum, defective service or failed independence. |
 | 5 | Present an otherwise authorized signed S/2 with M/1 unchanged | Reject an unpinned replacement. Never select by latest timestamp. |
 | 6 | Use a properly approved successor pack pinning M/2 and S/2 with previous payload digest, fresh approvals and the same bounds | Accept prospectively. Retain the old rule and authority evidence for earlier acts. Recheck current authority before a new effect. |
 | 7 | Starting from AP02 row 6, replay the old pack or omit required predecessor evidence | Reject rollback or incomplete history. Preserve historical verification. |
+| 8 | Starting from row 6, shorten the reservation interval to 30 days minus one tick. Separately widen the counting window to 44 days plus one tick. | Reject either overlap even with fresh approvals. An interval equal to the window would avoid overlap but still fail J's fixed 44-day and 30-day bounds. |
+| 9 | Starting from row 6, allow a new policy revision to reset a live marker, restart its clock or count an earlier finding from its notice or rehearing time. | Reject the changed time basis. The same scope must preserve the original deadlines across the transition. |
 
 ## Trade-offs
 
 The fixed profile makes refusals comparable across implementations.
 A veto, replacement or full hearing can defeat a critical referral.
-J accepts that even a crossing may then yield only the merits remedy.
-Correction of R after referral can likewise leave an otherwise valid
-crossing without I2. Reopening the route would permit new punishment
-on correction. Substitute service costs at least V per unsuccessful
+J accepts that even a serious act may then yield only the merits
+remedy. Correction cannot turn the referral into a new punishment.
+Substitute service costs at least V per unsuccessful
 draw before the actual veto window. An advocate may miss a conflict
 known only to the person. Verified direct dispatch can also exhaust
 an offline party's veto. Preserve a full hearing and an appeal based on
@@ -774,14 +777,19 @@ at the cost of a separate recheck.
 Endpoint acceptance can support a 24-hour I2 before the person
 reads the warning. Only personal receipt starts the filing period.
 The strict ordering prevents retroactive warnings but sets no
-minimum reading time. A pre-warning series leaves the episode open.
-A later act can qualify without a drop in the count. A missed
-issuance deadline protects the person for the remaining life of
-the marker. Bounding that protection avoids indefinite memory of
-a decision but permits another I2 during continuing abuse. The
-44 days separate reservations in an uninterrupted episode. With R
-18 hours after the first T and immediate issuance at the next T,
-the decisions can be only 43 days and 6 hours apart.
+minimum reading time. A later act can qualify without a new
+threshold crossing. Early erasure on a drop below three would
+allow restrictions every 11 days for one pattern of abuse while
+a denser pattern would have to wait at least 44 days. A fixed
+interval removes that incentive and avoids recording past drops.
+
+A person who stops and returns within the interval keeps protection
+against a second I2. The same applies after a missed issuance deadline
+or reversal. The private flag can therefore outlast all live findings
+within the original retention limit. Merits remedies and the separate
+I3 procedure remain available. The 44 days separate reservations.
+With R 18 hours after the first T and immediate issuance at the next
+eligible T, the decisions can be only 43 days and 6 hours apart.
 
 The check does not send A to the projection operator. Outcomes can
 still bound A relative to known warning commits or the I3 act window.

@@ -1070,7 +1070,7 @@ must share identical social mechanics.
 
 **Required Alpha policy.** [P113](113-federation-accountability-policies-and-delegated-sanction-authority.md#profile)
 binds one such set of rules to the root through P076-048.
-Use [proposed P113-001 revision 3](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-3)
+Use [proposed P113-001 revision 4](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4)
 for synthetic jurisdiction J. Apply the [P051-022 decisions](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions)
 when modeling the two proceedings and private correction path. Keep
 the exclusive deadline for issuance (T + 24 hours) separate from the
@@ -1303,15 +1303,15 @@ strictly before the act decided at the current T, qualifies as prior
 warning for I2. No substitute can supply it. Only confirmed personal
 receipt starts the appeal period.
 
-Use [bounded I2 reservations](113-federation-accountability-policies-and-delegated-sanction-authority.md#counting).
-At three or more findings, missing prior warning defers the decision
-to a fresh finding on the I2 route. The first eligible one reserves
-the opportunity. Use its three fixed inputs for correction and
-exclusions. Erase the [private marker](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review)
-at the earlier of a drop below three and T + 44 days. While three
-or more findings remain, timeout, reversal and replay cannot move
-that cutoff. Only a fresh finding can reserve again. Never renew
-a marker on a continuing count.
+Apply the [fixed I2 interval](113-federation-accountability-policies-and-delegated-sanction-authority.md#counting).
+At three or more findings require a fresh eligible finding on
+the I2 route, prior warning, no live marker and no pending or
+active competing measure in scope. Reserve once at T and use the
+three fixed inputs for correction and exclusions. Erase the
+[private marker](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review)
+at T + 44 days. A drop in the count, timeout, reversal or replay
+cannot move that cutoff. Only a fresh finding can reserve again.
+The marker never blocks an independent I3 review.
 
 Preserve party veto rights. In J apply the [verified dispatch rule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#veto).
 Separate X1 proof, direct or [substitute service](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#service-checks)
@@ -1902,8 +1902,8 @@ a correction after erasure and combined public releases.
   with ordinary urgency on either assessment. Require a warning
   committed before A for I2. Check both sides of A and equality.
   No I3 referral. A failed critical referral cannot trigger I2
-  for that finding. Exercise the [continuing episode](113-federation-accountability-policies-and-delegated-sanction-authority.md#episode-vectors)
-  with [ordered recovery](113-federation-accountability-policies-and-delegated-sanction-authority.md#marker-order)
+  for that finding. Exercise [fresh findings](113-federation-accountability-policies-and-delegated-sanction-authority.md#episode-vectors)
+  with [recovery after a zero count](113-federation-accountability-policies-and-delegated-sanction-authority.md#marker-order)
   and the [sparse-topic checks](112-nymosium.md#time-inference).
 - **P113 AP07/AP08.** Apply [J's view limits](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#redress)
   even with consent. Exercise transfer and refusal after lookup expiry.
@@ -2373,5 +2373,5 @@ new panel merits or all systemic-repair work.
 
 | ID | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|
-| P051-021 | todo | P051-002, P051-022, P112-003, P113-003 | Exercise separate execution control, keyed exclusions at finding commit, bounded measure evidence, independent selection by position mask without owner queries, X1-verified notices, refusal-based recovery before first delivery, single-use standing after key loss, role-specific receipts, neutral closure and independent oversight on synthetic fixtures. Require identical owner, merits and reporter views in the [integration scenarios](#additional-alpha-acceptance-for-private-execution), including AP06 and N02/N07. Check AP07 view limits, AP08 post-erasure correction and AP14 suppression and delayed notice under [J](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-3). Exercise both veto windows independently of appeal receipt. Run the [joint vectors](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors), including AP04 warning before the act decided at the current T, marker expiry at 44 days or an earlier drop, no renewal on retry or correction, three attempts, substitute veto, advocate replacement, rehearing and correction without rerouting. | P112-007/008, P113-005/006 |
-| P051-022 | done | P051-002, P112-001 revision 3, P113-001 | [Joint design review, 2026-12-16](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) resolves F-01–F-07 for J. Review revision 2 checks [F-06 retention](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review) for proposed P113-001 r3 against P112 r3. Check [urgency, approvals, interim protection, appeals and publication](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#hearings) and [AP04, AP06, AP08 and linked vectors](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors). No formal adoption or runtime claim. | P112-002, P113-002 |
+| P051-021 | todo | P051-002, P051-022, P112-003, P113-003 | Exercise separate execution control, keyed exclusions at finding commit, bounded measure evidence, independent selection by position mask without owner queries, X1-verified notices, refusal-based recovery before first delivery, single-use standing after key loss, role-specific receipts, neutral closure and independent oversight on synthetic fixtures. Require identical owner, merits and reporter views in the [integration scenarios](#additional-alpha-acceptance-for-private-execution), including AP06 and N02/N07. Check AP07 view limits, AP08 post-erasure correction and AP14 suppression and delayed notice under [J](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-3). Exercise both veto windows independently of appeal receipt. Run the [joint vectors](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors), including AP04 warning before the act decided at the current T, fixed 44-day marker expiry even after a drop, no renewal on retry or correction, three attempts, substitute veto, advocate replacement, rehearing and correction without rerouting. | P112-007/008, P113-005/006 |
+| P051-022 | done | P051-002, P112-001 revision 3, P113-001 | [Joint design review, 2026-12-16](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) resolves F-01–F-07 for J. Review revision 3 checks [F-06 retention](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review) for proposed P113-001 r4 against P112 r3. Check [urgency, approvals, interim protection, appeals and publication](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#hearings) and [AP04, AP06, AP08 and linked vectors](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors). No formal adoption or runtime claim. | P112-002, P113-002 |

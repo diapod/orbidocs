@@ -1129,18 +1129,16 @@ for correction of every dependent measure, including after erasure.
 End a measure whose basis can no longer be defended.
 
 For J test [prior warning](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof)
-against the act decided at the current T only. While three or more
-findings count, the next fresh I2 candidate can qualify after an
-earlier one lacked warning. Apply [J's episode rule](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting)
+against the act decided at the current T only. At three or more
+findings apply [J's I2 checks](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting)
 under the [F-06 review](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review).
 The warning commit expires with the warned finding. The protected
 Threshold/Stage marker uses the original erasure schedule of the
-finding that reserved I2. Clear it on the first drop below three
-or at T + 44 days, whichever comes first. Never move it to a newer
-entry. Keep the flag private to the count scope. No separate history,
-readable finding link or clock starting at issuance. Invalidation
-removes unsupported inputs independently. The marker can only
-prevent reuse.
+finding that reserved I2. Erase it at T + 44 days. Even at zero
+count keep the flag and protected expiry for that scope until
+then. Retain no invalidated inputs, readable finding link or
+history of count changes for this purpose. Never renew the marker.
+It can only prevent a second I2 reservation.
 
 P112-003 must show that an isolated comparison can use A transiently
 without directly revealing its value to the projection operator,
@@ -1515,7 +1513,7 @@ readback paths. Hold unrelated prerequisites valid in each refusal.
 | N10 | Use a shared mailbox, recycled number, unrelated issuer and contested binding. Transfer no guilt. Require continuity for protected re-entry, preserve correction, and isolate the same person in another federation. Rotate the private index without losing an active restriction. |
 | N11 | Withdraw or expire attestation before redemption and after issuance. Disconnect the verifier. Check just before, at and after lease expiry, skew, partial status, replay, fork and restart. Historical evidence remains readable. No stale first emission. Measure worst withdrawal delay against the signed bound. |
 | N12 | Withhold confirmation and let an urgent hold expire. Appeal without the old key or a usable certificate. Check single-finding and proportionality review with and without optional disclosure under AP07. Observe private notice, receipts, restored access with fresh evidence and an unrelated limit surviving restart. |
-| N13 | Hold only act A under a certificate shared with B. Test before, at and after cutoff and restore backups. A fresh decision for B cannot reopen it. Run the [late-act vectors](113-federation-accountability-policies-and-delegated-sanction-authority.md#late-act-vectors) including days 29, 33 and 37. Test separate counting, roster and union cutoffs, key rotation, refusal of arbitrary digest queries and case-only correction during appeal. Invalidate a union on correction. No case-owner lookup. No expired projection rejoins after restore. Run AP08 with expired X1, an erased finding and live D evidence. Check correction without an owner lookup, then key and witness erasure at the original D, including on restore.  Run the [reservation erasure cases](#reservation-erasure). |
+| N13 | Hold only act A under a certificate shared with B. Test before, at and after cutoff and restore backups. A fresh decision for B cannot reopen it. Run the [late-act vectors](113-federation-accountability-policies-and-delegated-sanction-authority.md#late-act-vectors) including days 29, 33 and 37. Test separate counting, roster and union cutoffs, key rotation, refusal of arbitrary digest queries and case-only correction during appeal. Invalidate a union on correction. No case-owner lookup. No expired projection rejoins after restore. Run AP08 with expired X1, an erased finding and live D evidence. Check correction without an owner lookup, then key and witness erasure at the original D, including on restore. Run the [reservation erasure cases](#reservation-erasure). |
 | N14 | During restriction and issuer outage exercise allowed reading, filing, protected communication, withdrawal of consent and the applicable minimum. A certificate never overrides a denial. No personal mapping, case evidence or denial reason leaks through public exports or diagnostics. |
 | N15 | Without documents, phone, sponsor or certificate, report an operator confidentially and request help. Obtain an independent receipt. At retaliation risk remove the anonymity provider. Show external anonymous options without contacting them. Observe zero transmission, no escrow, public entry or source vote. Check a separately consented steward act and refusal without consent. |
 | N16 | Compare the pinned matrix at enrollment, Genesis and runtime. Exercise the [current-act boundary](112-nymosium/alpha-baseline.md#revision-3) under AP06. Reject a missing cell, shared controller behind distinct keys, execution under the issuer or a custodian, common digest key control, seed access or derivation outside the participant and authorized X1, a reusable dispatch grant, a hidden eligibility effect, case-visible routing, common control of selector and projection even through recovery, a standing verifier controlled by an originating owner, a recoverable quorum in one jurisdiction and insufficient independent review capacity. With synthetic records demonstrate what the two offices together and custody plus execution could link. Combine eligibility and dispatch records to reproduce V1. |
@@ -1566,7 +1564,7 @@ Keep the candidate sets in the test harness only.
 
 | Fixed other inputs | Required observation |
 | --- | --- |
-| I2, one earlier warning commit and two public acts on opposite sides of it | In separate runs decide each act at the same T. An observable reservation can single out the later act. Include equality and a fourth finding in an open episode. |
+| I2, one earlier warning commit and two public acts on opposite sides of it | In separate runs decide each act at the same T. An observable reservation can single out the later act. Include equality and a fourth finding after the first three failed the warning check. |
 | I3, one prior R, acts before, inside and after the permitted window | Include both boundaries. Only the inclusive lower bound and times strictly inside can qualify. Use a sparse run with exactly one compatible public act. |
 | Busy control and an independent reason for refusal | Retain multiple candidates where the observations permit them. Do not treat every refusal as a failed time check. |
 
@@ -1582,18 +1580,17 @@ of merits and reporter views. No new matrix access follows.
 Run [AP04](113-federation-accountability-policies-and-delegated-sanction-authority.md#marker-vectors)
 under the [R deadline](112-nymosium/alpha-baseline.md#clocks).
 Check the two entries independently. The day-0 warning commit
-on day 1 expires by day 44. The day-11 reservation marker survives
-day 41 only to block reuse. Erase it by day 55, or on day 34 in
-the early-drop run. Reversing day 11 while three remain must
-neither restore the finding nor reset the marker's deadline.
+on day 1 expires by day 44. Keep the day-11 marker until day 55
+whether the count stays high, drops below three on day 34 or
+reaches zero. A reversal can invalidate the finding and its effects
+without removing or extending the marker.
 
 Check the live projection, logs, backups and recovery one tick before,
 at and after expiry. Reject a renewed marker, a newly exposed link
 to the reserving entry, an inherited deadline on a new reservation or
-reconstruction from a decision witness. A restart must enforce the
-original cutoff before admission. Run the [equal-count recovery test](113-federation-accountability-policies-and-delegated-sanction-authority.md#marker-order).
-Recover the correct flag without reconstructing erased inputs.
-Withhold I2 if only the final count is known.
+reconstruction from a decision witness. Run the [zero-count recovery test](113-federation-accountability-policies-and-delegated-sanction-authority.md#marker-order).
+Verify current state without reconstructing the path of the count.
+Refuse I2 when the marker's presence or absence cannot be verified.
 
 Under N02/N08 compare cleanup timing with the operator's permitted
 view. A visible deadline minus 44 days can identify the reserving
