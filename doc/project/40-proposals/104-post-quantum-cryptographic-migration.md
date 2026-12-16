@@ -1785,9 +1785,7 @@ refused.
     supplies no participant keys to the executor.
     Record share authentication, independent recovery domains, threshold
     and erasure tests after backup restore. No commitment or KEM alone
-    proves those properties. Evaluate anonymous issuance under collusion
-    separately in P112-010. Neither a new primitive nor that research
-    profile is required for P104 closure.
+    proves those properties.
 15. **Self-contained artifacts carry full verification material:** root packs
     (each authorized custody key's descriptor), decision bundles, accession
     and enrollment records, and portable, archival or high-stakes artifacts.
@@ -1796,6 +1794,25 @@ refused.
     [P032 shared verification contract](032-key-delegation-passports.md#shared-verification-operations):
     bounded exact evidence, no silent lookup, and carried material never
     supplies its own expected authority.
+
+**Post-Alpha research.** [P112-010](112-nymosium.md#late-context-binding)
+evaluates anonymous issuance and local Whisper context binding.
+Require two independent post-quantum assessments under collusion
+of both offices. Record assumptions, proof sizes, verification
+budgets and [conformance vectors](112-nymosium.md#late-context-acceptance)
+for each. Neither Alpha nor P104 closure depends on this research.
+
+- **Unforgeability and soundness.** Assess credential issuance,
+  holder possession, scoped derivation, revocation and execution
+  binding. Reject forged eligibility or extra effective sources.
+- **Long-term unlinkability.** Assume an observer archives public
+  nullifiers, presentations and custody ciphertexts for later
+  quantum analysis. Assess cross-context linkage and identification
+  separately from forgery. For an encrypted binding reference use
+  the admitted hybrid ML-KEM envelope with fresh randomness per
+  act. Independently prove consistency with the credential and
+  confinement to the authorized opening. A KEM alone proves
+  neither property.
 
 **Versioning.** Three things change independently:
 

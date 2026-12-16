@@ -315,7 +315,12 @@ strictly inside the effect lifetime, including propagation and clock
 uncertainty. Reject a profile that cannot meet that bound. The 24-hour
 rule covers admission of new submissions only. The 48-hour rule also
 requires independent status for existing contributions whose influence
-outlasts their certificates.
+outlasts their certificates. It covers every current context in
+the affected topic. [P112-010](112-nymosium.md#influence-lease)
+must demonstrate this separately for late binding. A profile that
+only blocks new submissions cannot claim this quarantine. A weaker
+rule would need a separate policy decision. Alpha keeps its existing
+withdrawal path.
 
 #### Serious act and confirmation clocks {#confirmation-clock}
 
@@ -386,7 +391,8 @@ Eligibility learns the operation, scope and term it must enforce for
 a participant. No reason, case reference or formal stage travels with
 that instruction. Deliver on the status cadence under [P112](112-nymosium.md#admission).
 Disclose what the office can infer from public slots, including the
-nym and act in a sparse topic.
+nym and act in a sparse topic. Separately disclose the [V4 risk](112-nymosium.md#view-exceptions)
+from source reservations even without a measure.
 
 The reporter sees only `pending`, `applied` or `corrected` for a remedy
 in their own case. Confirm application or correction by readback.
@@ -407,7 +413,8 @@ confirmation.
 Without an eligible panel and reserve, withhold quarantine.
 Confirmation sees the proposed measure, redacted grounds for the
 new serious act and a signed proof that the prerequisites hold.
-This reveals a prerequisite without disclosing the underlying series.
+Omit the exact Whisper context. Confirmation reveals a prerequisite
+without disclosing the underlying series.
 
 Default an appeal to one finding. Permit a separate proportionality
 challenge using the measure, rule and verified predicate alone.
@@ -658,7 +665,7 @@ in a separate run and require immediate withdrawal of the union.
 | AP03 | Compare two independent reports, three independent reports, a hundred coordinated reports, a duplicate, a negative rating and a low score. Only the qualifying report set opens this alarm. None produces guilt, identity opening or a final restriction. |
 | AP04 | Exercise the first finding, delivered notice and second finding. At the third commit, place the oldest finding just inside, exactly at and outside the 30-day cutoff. Only the first variant qualifies. Verify no double count across retries and no automatic escalation on unproven notice. |
 | AP05 | Observe one 24-hour restriction after the qualifying third finding. Try direct and delayed submissions, a fresh nym and a newly bound participant key. From the withdrawal deadline until expiry reject every new covered submission. Retain the weight of an otherwise valid earlier contribution. Another topic and protected operations work. |
-| AP06 | After the limit ends, seek quarantine for a new act. Run the [draw comparisons](#draw-views), public panel record test and [late-act vectors](#late-act-vectors) with N13. Exclude every contributing adjudicator after rotation, restart, expiry of the counting window and reserve substitution. Reject expired exclusion evidence. Try a single overlapping panel, a pool that reveals a contributing case, partial screening, a depleted appeal reserve, missing approval, target substitution, a reversed prerequisite and a missed deadline. Reject each without extension or revealing exclusions. Confirm independently and observe the 48-hour bar and withdrawal of an otherwise valid source after certificate expiry but before epoch end. Preserve history. |
+| AP06 | After the limit ends, seek quarantine for a new act. Run the [draw comparisons](#draw-views), public panel record test and [late-act vectors](#late-act-vectors) with N13. Exclude every contributing adjudicator after rotation, restart, expiry of the counting window and reserve substitution. Reject expired exclusion evidence. Try a single overlapping panel, a pool that reveals a contributing case, partial screening, a depleted appeal reserve, missing approval, target substitution, a reversed prerequisite and a missed deadline. Reject each without extension or revealing exclusions. Confirm independently and observe the 48-hour bar and withdrawal across two contexts of the same topic after certificate expiry but before epoch end. Preserve an unrelated topic, another author's influence and history. |
 | AP07 | Lose the device before first delivery under an active measure. Start N07 from the [private refusal](051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery) with no case reference. Verify fresh notice, receipt and independent appeal. Eligibility receives no case information. Reject an old proof or a grant from a superseded enrollment. Exercise protected rebind after seed loss. Default to one finding. Challenge proportionality without showing the series. Compare the preview with the received bytes for no selection and an expressly selected subset. Withhold an unapproved field and re-preview a changed audience. Verify actual review or bounded escalation even when the series is withheld. |
 | AP08 | Reverse one contributing finding. Observe receipts for correction of dependent effects across the confirmed keys. Preserve an unrelated restriction, deny stale reapplication and permit fresh eligibility where appropriate. |
 | AP09 | Interrupt each owner handoff and lose an application receipt. Resume after restart, replay identical and conflicting commands and compare source revisions, deadlines and observable effects. No duplicate or renewed term. |
@@ -679,7 +686,7 @@ or qualification result is a prerequisite for that design step.
 
 | ID | Scope | Status | Depends on | Owner and completion gate |
 | --- | --- | --- | --- | --- |
-| P113-001 | Alpha | todo | P112-001, P051 policy owners | Check [P112-001 revision 1](112-nymosium/alpha-baseline.md) against the draft implementing rules before Lean and Schema Gate. Freeze the test jurisdiction, stages, evidence, act time, confirmation budget C, union expiry, finding-time exclusion sets, selector independence and mask binding, sealed notice, standing after key loss, appeal preview, protected floor, reserves, external-demand counts and suppression policy before modeling. Give P076-048 the mandate shape, signature boundaries and AP01–AP02 vectors. |
+| P113-001 | Alpha | todo | P112-001, P051 policy owners | Check [P112-001 revision 2](112-nymosium/alpha-baseline.md) against the draft implementing rules before Lean and Schema Gate. Freeze the test jurisdiction, stages, evidence, act time, confirmation budget C, union expiry, finding-time exclusion sets, selector independence and mask binding, sealed notice, standing after key loss, appeal preview, protected floor, reserves, external-demand counts and suppression policy before modeling. Give P076-048 the mandate shape, signature boundaries and AP01–AP02 vectors. |
 | P113-002 | Alpha | todo | P113-001, P112-002 | Model the order-sensitive transitions. Assign Rust owners and freeze replayable success and refusal traces for AP06, AP08 and AP09. |
 | P113-003 | Alpha | todo | P113-002, P076-048, P105-019 | Pass Schema Gate for the fixed mandate and signed policy, policy signer consent, versioned case/effect contracts, Node mirrors and mixed-version refusals. Verify offline fixtures for AP01–AP02. |
 | P113-004 | Alpha | todo | P113-003 | Responsibility and the root loader enforce the same policy bounds. Implement report filters, findings, deduplication and deterministic threshold decisions. Demonstrate AP01–AP04. |

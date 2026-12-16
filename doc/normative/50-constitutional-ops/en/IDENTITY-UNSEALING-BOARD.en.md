@@ -93,6 +93,17 @@ Disclose this risk before enrollment. Batch instructions on the
 same fixed schedule as status releases, within the withdrawal bound.
 The office must have no access to notice contents or appeal activity.
 
+Disclose the separate risk of Whisper reservations before enrollment,
+on material change and before consent to batch issuance or refill. The
+eligibility office sees the participant, context, epoch and reservation
+time. The issuer sees the nym, context, epoch and timing. A known
+descriptor can reveal the matter through the public certificate.
+Even without a case, eligibility may infer authorship when only one
+person reserved that context in the epoch. A batch reveals intended
+matters together in advance, including those never published. A
+reservation alone proves no publication. This risk confers no right
+to identify authors, search for links or extend retention.
+
 ---
 
 ## 3. Constitutional Model

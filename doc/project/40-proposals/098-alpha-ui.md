@@ -676,6 +676,15 @@ a notice and when. Rotation cannot undo earlier observations.
 Explain how published panel records could identify a case and who
 holds the position map.
 
+Show V4 before enrollment, before approving a batch or refill and on
+material change. Eligibility sees who reserves a Whisper source, the
+context, epoch and time. The issuer sees nym, context, epoch and timing.
+A known descriptor can identify the matter from a public certificate.
+Even without a sanction, eligibility may identify an author when only
+one person reserved that context in the epoch. A batch reveals several
+intended matters together in advance, even if some are never published.
+A reservation alone proves no publication. Check N17 and NB07 when enabled.
+
 Eligibility knows which operation is restricted for a participant,
 in what scope and until when. It receives no nym, act, grounds or
 stage. It may infer the stage. In a sparse topic it may even identify

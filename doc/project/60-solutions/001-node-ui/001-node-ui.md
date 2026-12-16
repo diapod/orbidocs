@@ -376,6 +376,17 @@ execution together could infer who gets notices and when. Check these
 [disclosures](../../40-proposals/112-nymosium.md#view-exceptions)
 against N02, N07, N16 and N17.
 
+Include V4 even when there is no restriction. Eligibility sees the
+participant, Whisper context, epoch and reservation time. The issuer
+sees nym, context, epoch and timing. Public certificates can reveal
+the matter through a known descriptor. If only one person reserved
+that context in the epoch, eligibility may infer authorship. A batch
+reveals intended matters together before publication, including unused
+reservations. Reservation alone proves no publication. Show this at
+enrollment, on material change and before batch or refill consent.
+Check [N17](../../40-proposals/112-nymosium/alpha-baseline.md#reservation-views)
+and, if enabled, NB07.
+
 Keep confidential help and anonymous reporting distinct. Require an
 independent route when reporting an operator. On anonymous route refusal,
 keep the draft local. Offer locally listed external anonymous channels as

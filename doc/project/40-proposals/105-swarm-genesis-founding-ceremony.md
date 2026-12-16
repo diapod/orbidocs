@@ -1460,6 +1460,10 @@ references and adjudicator digests. Explain [private screening](112-nymosium.md#
 by opaque position, who alone holds the position map and how to
 check independent control of selection and projection. Display the
 [exceptions and combined risks](112-nymosium.md#view-exceptions).
+Check revision 2 and V4 against N01 and N17. Show how eligibility
+can infer authorship from a public certificate when only one person
+reserved that context in the epoch. A batch reveals intended matters
+together in advance. A reservation alone proves no publication.
 Eligibility knows the participant, operation, scope and term. The
 office may infer a stage or even recognize a nym and act from public
 status changes. Show the common schedule and separate lifetimes of

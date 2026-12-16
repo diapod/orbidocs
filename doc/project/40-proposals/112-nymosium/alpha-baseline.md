@@ -1,6 +1,6 @@
 # P112-001 – Alpha privacy baseline
 
-Status: **Design frozen, revision 1, 2026-12-16**. Synthetic inputs only.
+Status: **Design frozen, revision 2, 2026-12-16**. Synthetic inputs only.
 
 Based on:
 
@@ -11,7 +11,7 @@ Based on:
 
 ## What changes together
 
-The [21 roles and 12 fields](../112-nymosium.md#knowledge-matrix),
+The [21 roles and 13 fields](../112-nymosium.md#knowledge-matrix),
 [exceptions and combined observations](../112-nymosium.md#view-exceptions)
 and [deadlines](#clocks) form one contract. The tables in P112 are the
 source of truth. No other document or acceptance example adds access.
@@ -28,6 +28,24 @@ widen a view. Keep the prior revision available for act-time review.
 P113-001 and joint review of the proposed implementing rules remain
 prerequisites for modeling. P112-003 owns the byte format and
 independent review. Qualification and adoption remain open.
+
+### Revision 2 design changes (2026-12-16) {#revision-2}
+
+Revision 2 supersedes the revision 1 matrix and disclosure list for
+new use. For act-time review the previous tables and clocks remain in
+Orbidocs commit `a6a17e7a`. Retain the other twelve columns, X1–X2,
+V1–V3 and the existing deadlines. No new opening authority follows.
+
+Revision 1 omitted **Use/context**. Relying on the empty Act cell hid
+a link that eligibility can infer without an opening. Declare V4 and
+the access already needed for issuance (both offices, L), checking the
+ticket and act (custody, T), public verification (T) and authorized
+act review (the Act cell's D cutoff for the merits panel, originating
+owner and single-finding appeal). Redacted confirmation receives no
+exact context. Keep all other roles closed.
+Bind the exact use inside the randomized commitment so that X1 can
+check the signature without seeing the public context. Compare both
+office views at enrollment, in Genesis and after a material change.
 
 ### Revision 1 design choices (2026-12-16)
 
@@ -48,7 +66,7 @@ for U1 execution alone. Refuse all identifying releases.
 | Boundary | Positive input and expected limit |
 | --- | --- |
 | Continuity | One admitted provider, two participant keys for one confirmed subject and a different subject on the same node. Require scoped proof of control. Exercise disputed continuity separately under [§2](../112-nymosium.md#continuity). |
-| Issuance | One eligibility office and one separately controlled P015 issuer with two counters. Exercise all [surfaces](../112-nymosium.md#surfaces), including one public Whisper topic on Agora. Keep one effective source per admitted context and epoch. Preserve both [protected routes](../112-nymosium.md#protected-reporting). |
+| Issuance | One eligibility office and one separately controlled P015 issuer with two counters. Exercise all [surfaces](../112-nymosium.md#surfaces), including two contexts of the test Whisper topic on Agora and a separate control topic. Keep one effective source per admitted context and epoch. Preserve both [protected routes](../112-nymosium.md#protected-reporting). |
 | Accountability | Separate execution and independent key custody under [§3](../112-nymosium.md#independence). For the fixture use three custodians in three control and recovery jurisdictions, two required. Check administrator, backup and emergency access by recovery drill. No civil or participant identity release path. |
 | Review | One P051 case service, a separate execution owner and independent selector, confirmation, appeal and standing checks. Supply sufficient reserves after all exclusions. Apply the fixed P113 rule only to the test topic. Exercise the [AP06 comparisons](../113-federation-accountability-policies-and-delegated-sanction-authority.md#draw-views). |
 
@@ -60,9 +78,26 @@ filing and correction.
 | --- | --- |
 | A | The review mandate delegates selector recovery to the projection operator despite distinct signing keys. Reject common control under N16. |
 | B | Issuance authorizes revealing `participant-id` to the pool on replenishment. Reject the wider cell even with a valid signature and an otherwise matching matrix reference. |
+| C | Review pins revision 1 while accountability pins revision 2. Repeat with the Use/context column or V4 missing at enrollment. Refuse the mismatch before the affected operation. |
 
 These are inputs for future offline vectors. No signature, operational
 independence or measured result is asserted here.
+
+## N17 reservation views {#reservation-views}
+
+Hold the topic and epoch fixed. Use two known descriptors. In the first
+context one participant reserves a source and publishes. In the second,
+two participants reserve and only one publishes. Give eligibility its
+own records and public certificates alone. Derive the public contexts
+from the descriptors. Record candidate counts and any timing inference.
+The singleton must expose the V4 risk without a case, status change or
+issuer collusion. A reservation alone cannot establish publication.
+
+Repeat with an unused reservation and after the L cutoffs, including a
+restore. Check the issuer separately. It sees nym and use without a
+participant identifier. For optional NB07 also prepare both contexts
+in one batch. Show which intentions eligibility sees together before
+any redemption. Compare the observed risks to the enrollment notice.
 
 ## Field deadlines for the fixture {#clocks}
 
@@ -76,6 +111,7 @@ approval and the applicable procedural minima.
 | T | One invocation. Clear on return, refusal or crash. No retry inherits plaintext. |
 | E | Verified enrollment through the final authorized use of that binding plus 30 days for complaints. A new binding cannot prolong the old one. Separately scoped continuity for a live effect or review follows its own D limit. |
 | L, issuance | Ticket and certificate leases at most 5 minutes from issue. Erase spent requests and redemption material by lease end. Retain only required withdrawal joins until final covered use, including a source slot until its epoch ends (24 hours in this fixture). |
+| L, Use/context | Start at reservation or redemption respectively. Erase exact request times and unused request details at the applicable lease cutoff. Keep only the scoped reservation and withdrawal joins needed through final influence or the one-issue fence, at most to epoch end. Never prolong them by refill or restore. |
 | L, return pool | One hour per locator epoch. Replace the batch every 5 minutes for connected participants. Expire each batch at the next round or earlier replacement. Erase the locator and remaining pool at the epoch boundary. A missed round cannot extend a batch. Bound retries and pickup to the dispatch expiry, at most 5 minutes. |
 | L, X1 replay | At proof commit bind the keyed destination digest to the audience, dispatch nonce and sealed proof. Erase the proof at the first dispatch or destination expiry or invalidation. Retain only the spent marker until the later of the original dispatch and destination expiry times, at most 5 minutes after reservation. Check both cutoffs under [N02/N07](../112-nymosium.md#acceptance). |
 | T, X1 rebind | Compare the two references within one authorized invocation. The original reference component stays sealed under the original opening cutoff. No participant identifier, reference copy or extended opening right for recovery. |

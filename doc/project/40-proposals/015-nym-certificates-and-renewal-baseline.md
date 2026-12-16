@@ -590,6 +590,17 @@ suite rejects nullifiers because this certificate profile cannot prove their dom
 separation. Stronger unlinkable suites and richer verifier-local non-revocation remain
 post-MVP work under P081 rather than hidden extensions of this certificate baseline.
 
+[P112-010](112-nymosium.md#late-context-binding) explores a separate
+post-Alpha profile. A node would obtain a private credential in advance
+and prove the exact Whisper context at publication without contacting
+either issuance office. Require [one effective source per scope](112-nymosium.md#late-context-acceptance)
+across credentials, renewal and recovery. Evaluate [epoch secret loss](112-nymosium.md#epoch-secret)
+and [influence leases](112-nymosium.md#influence-lease) separately.
+Suspending weight when a holder goes offline requires a new counting
+profile agreed with P013. Alpha keeps the existing source lifetime.
+Both on-demand and batch certification still require the exact context
+at issuance. An absent context never acts as a wildcard.
+
 ## Optional Confidential Affiliation Attestation {#confidential-affiliation-attestation}
 
 Proposed post-MVP direction (2026-11-04); no runtime or new credential-suite

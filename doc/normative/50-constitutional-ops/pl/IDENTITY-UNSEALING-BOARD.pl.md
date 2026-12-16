@@ -100,6 +100,20 @@ publikacji statusów, z zachowaniem terminu wycofania uprawnienia.
 Urząd nie może mieć dostępu do treści zawiadomień ani informacji
 o korzystaniu z odwołania.
 
+Przed zapisem, po istotnej zmianie i przed zgodą na wydawanie partiami
+lub uzupełnianie puli trzeba wyjaśnić także ryzyko związane z rezerwacją
+źródeł Whisper. Urząd dopuszczający zna uczestnika, kontekst, epokę
+i czas rezerwacji. Wystawca zna nym, kontekst, epokę i czas wydania.
+Znając deskryptor, można ustalić na podstawie publicznego certyfikatu,
+jakiej sprawy dotyczy pogłoska. Gdy w danej epoce tylko jedna osoba
+zarezerwowała źródło w tym kontekście, urząd dopuszczający może
+rozpoznać autora nawet bez wszczęcia postępowania. Gdy uczestnik zamawia
+partię poświadczeń, urząd dowiaduje się z wyprzedzeniem, w jakich
+sprawach zamierza on zabrać głos, nawet jeśli ostatecznie niczego nie
+opublikuje. Sama rezerwacja nie dowodzi publikacji. Ryzyko to nie
+upoważnia do identyfikowania autorów, wyszukiwania powiązań ani
+przedłużania okresu retencji.
+
 ---
 
 ## 3. Model ustrojowy
