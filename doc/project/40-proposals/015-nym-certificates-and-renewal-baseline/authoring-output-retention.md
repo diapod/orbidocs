@@ -616,6 +616,17 @@ equal bytes. Bind a fresh owner-issued approval generation to the first
 decision. A changed certificate or preview requires fresh final approval.
 Use the existing P013 review transition and S026 restricted signing purpose.
 
+For both choices and preparation require independent, current permission
+to review this participant’s draft and to execute the requested applicant
+step. Reopen the first decision through P013, including the current stage
+and its Personal membership. The display binds the review permission and
+policy generations alongside the selection permission and decision.
+Replacing any one invalidates the displayed choices. A reference or
+digest supplied by the presentation cannot establish approval. Serialize
+draft changes with selection and preparation. Keep the final checks under
+the applicant writer nonblocking and recheck both permissions before
+returning. If release fails after commit, recover by reserved reference.
+
 Prepare and preview return the same projections as certification and
 result respectively. The other mutations return their owner's projection.
 An applicant step can only advance its expected predecessor. Reject
