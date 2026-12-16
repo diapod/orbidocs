@@ -1537,12 +1537,23 @@ same visible session tuple. Repeat after re-admission, restart, restore and
 reinstall. Assert no unintended owner effect or private output. Use a
 separate test for an old client and for successful ordinary V2 negotiation.
 
-The private P080-049 conformance path exercises a supervised Python
-process on V2 with two enrolled subjects, separate P015 stores and an
-injected package decision. It checks refusal after participant revocation
-during the return and after channel replacement. Keep production package
-verification, a restored or reinstalled node and end-to-end operation of
-the participant UI separate from this result.
+The private P080-049 conformance path launches a signed Python package
+on V2 with two enrolled subjects and separate P015 stores. It uses
+the host's signed-package materialization and current launch checks
+with a test signer. Removing package approval blocks a prepared call.
+Revoking either live grant while the page is queued withholds the
+child response. Reconnect and process restart require fresh grants.
+Holding the package fixed, the test also rejects old contexts after
+reopening the directory, restoring its sealed snapshot under the
+surviving witness and enrolling a fresh installation.
+
+The B02 daemon test restarts the component under the same signed
+registration. A fresh P015 list grant confers no intake authority.
+The participant recovers the draft and the original receipt through
+the P013 owner port. The other enrolled participant has an independent
+intake grant and cannot read that draft. Whole-node restore, deployment
+and end-to-end operation of the participant UI remain separate
+qualification targets.
 
 ### Participant context carriage tracker — 2026-11-06
 
