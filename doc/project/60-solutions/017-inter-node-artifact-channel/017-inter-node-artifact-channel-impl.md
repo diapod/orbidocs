@@ -280,9 +280,12 @@ portable schema. It requires `signature.key/public` so verification does not
 infer a signing key from `author/participant-id`; delegated blob signatures are
 future work. It also requires a non-plaintext encryption descriptor object and
 rejects both `blob/encryption = "none"` and descriptors with
-`algorithm = "none"`. Accepted custody envelopes are recorded as local
-Memarium facts in the public space for the MVP; configurable target spaces and
-sealed/private custody storage remain future work.
+`algorithm = "none"`. The daemon selects an allowed local space using
+`artifact_delivery_acceptors.memarium_blob_custody` in
+[S023](../023-artifact-delivery/023-artifact-delivery.md). Space selection
+alone supplies no owner binding, read authority or erasure policy. Test
+these separately in [P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel.md#f2f-tracker)
+before using this path for peer deposits.
 
 ### Open-kind handlers
 

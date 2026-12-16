@@ -712,6 +712,13 @@ with `.orbiplex-projection`; a MUA may rename files or set Maildir flags there
 without mutating canonical messaging state. Outbox bodies are native Orbiplex
 EML profile v1 files and can be used for outbox recovery during `reindex`.
 
+## Proposed direct-copy card
+
+For [P060](../../40-proposals/060-messaging-middleware.md#f2f-card)
+exercise F2F05 with a forwarder and F2F06 with a sealed deposit. Reuse an
+existing authorized conversation and a local reference. No message is
+sent or stored by the card. Hiding the source must hide its preview.
+
 ## Implementation Tracker
 
 Completed rows retain their measured scope. S027-009 is a separate continuation

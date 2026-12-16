@@ -1613,6 +1613,18 @@ podpisem i przekazaniem do wysyłki. Autorstwo świadome widza i wycofanie
 opinii bez następnika wymagają osobnych decyzji. Publikacja i odczyt
 korzystają z [kontraktu intencji i wyniku P035](035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback).
 
+### Bezpośrednie kopie w widokach uczestnika {#f2f-views}
+
+W [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance)
+zastosuj ścieżkę `admit -> expose -> render` danego odbiorcy do obserwacji
+lokalnych i obserwacji z Agory. Przed scaleniem według `record/id` zweryfikuj
+podpisany rekord. Zachowaj powiązania komentarzy z wpisami nadrzędnymi,
+`record/about[0]` opinii i reguły jej rewizji. Ocena bez tekstu nie wymaga
+dopisywania komentarza. Stosuj tę samą politykę ekspozycji do kolejności,
+liczników, podglądów i odsyłaczy w każdym widoku. W F2F05–F2F07 ukrycie
+rekordu usuwa również te wskazówki. Utrata jednej drogi pozostawia dostęp
+na podstawie niezależnych uprawnień.
+
 ## Tracker implementacji {#implementation-tracker}
 
 Ten tracker obejmuje kontynuację konsumentów, nie retrospektywny inwentarz

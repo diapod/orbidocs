@@ -245,6 +245,74 @@ Multiple-custody is explicit:
   divergence — multiple custodians converge on the same authoritative
   bytes.
 
+#### Direct copies under a receiver's policy {#f2f-custody}
+
+**Proposed, 2026-12-16.** For [P042 direct copies](042-inter-node-artifact-channel.md#f2f-publications)
+the participant decides what to accept and the operator bounds node resources.
+A readable local copy and a sealed deposit serve different purposes. Keep
+the following decisions independent. Refuse any use without its own basis.
+
+| Decision | Required evidence | Permitted effect |
+| --- | --- | --- |
+| Receive | Current peer and operation authority plus receiver admission | Verify the offered transfer within budget. |
+| Retain | Explicit local retention basis or bounded receiver-issued custody grant | Hold the authorized representation until its deadline. |
+| Read and display | Authorized reader, disclosure and domain exposure policy | Show only the permitted local view. A deposit supplies no key. |
+| Redistribute | Author permission, holder policy, fresh destination consent and admission | Offer the exact record to that destination. A read grants no forwarding. |
+
+**Implementation recommendations.** Start with [P065 local policy](065-local-relationship-layer.md#f2f-policy),
+the existing `memarium.custody` capability and `memarium-custody@v1` scope.
+Reuse peer, schema, content type, artifact bounds, `max_bytes`, `max_records`,
+`duration_seconds`, expiry and revocation checks. Keep owner, target space,
+aggregate budgets and viewer preferences in local policy. Test existing
+scope data and exact artifact grants before proposing any wire change.
+A transport limit alone cannot establish durable retention or authorize
+inspection of an encrypted inner kind. For sealed custody limit the outer
+class or require verifiable evidence of the allowed class. Never trust a
+sender label or decrypt to classify.
+
+For this profile, realize the Transfer step through AD and INAC
+`push` under the scoped grant. No additional listener is needed.
+Use [Memarium](036-memarium.md#f2f-storage) for the actual hold. Reuse
+the encrypted `memarium-blob.v1` path for opaque custody where supported.
+The daemon's default target space is `public`. Require evidence of owner
+isolation and exclusion from public views and replication in the selected
+space before acceptance. Never fall back to the default on failure.
+A receiver that should not read the record receives **only** the sealed
+representation, with no readable fallback, shared public index or key.
+For a sealed deposit bind the offer, grant, receipt and retry to the
+outer `blob/id` and transfer digest. Use fresh encryption per independent
+deposit and reuse the exact envelope on retry. Keep the inner ID, digest,
+topic and author proofs inside the ciphertext. Never use them as lookup
+keys, tags or diagnostics at the custodian. Check that the visible blob
+signer, size, timing and required metadata fit the disclosure policy.
+Refuse an incompatible carrier. The original holder retains the means to
+decrypt and verifies recovered bytes, ID and signature before use.
+
+Report a durable hold only on receiver evidence of committed storage
+and its deadline. A successful push or the sender's own indefinite
+self-custody supplies no such evidence.
+
+- Admit within the intersection of sender terms, current passport and
+  local policy. Bound bytes, records and lifetime per peer and in total.
+  Reserve capacity atomically against concurrent arrivals. Commit a hold
+  only with durable storage. Reconcile interrupted writes on restart.
+  Freeing storage does not refund the passport's consumed `max_records`.
+- Anchor the deadline at first acceptance, bounded by the signed expiry,
+  stated duration and local ceiling. Retries reuse the original result.
+  Renew only through fresh consent. Revocation stops new use immediately
+  on observation and ends the affected grant. Release its claim without
+  erasing independently authorized holds. Remove unneeded bytes, indexes
+  and derived previews under the applicable erasure policy. Recheck on
+  restore before use. Do not promise recall from an offline peer.
+- Apply [relay readback](#2-tombstones-on-readback) independently per
+  destination. Local custody can survive relay removal while its own basis
+  remains valid. Never automatically repost policy removals or expired
+  records. Loss or an unknown record permits a bounded retry only for a
+  still-intended destination with current authority. A timeout is unknown.
+  A later 404 cannot undo an observed policy removal or expiry.
+  Respect supersession, author withdrawal and restrictions on current use
+  even if historical bytes remain lawfully held.
+
 ### 4. Default: Indefinite Self-Custody
 
 A node's default Memarium policy for its own participant's own
@@ -447,6 +515,18 @@ Tradeoffs:
   the custodian is itself offline?
 
 ## Follow-Up
+
+### Direct-copy custody tracker {#f2f-tracker}
+
+Use the shared [F2F acceptance fixtures](042-inter-node-artifact-channel.md#f2f-acceptance).
+
+| ID | Task | Status | Depends on | Completion gate |
+| --- | --- | --- | --- | --- |
+| P040-F2F-001 | Freeze independent permissions | todo | P042-F2F-001 | Map receive, retain, read and forward decisions to existing grants and policy. Refuse missing scope. Permit authorized sealed custody without a read key and refuse access to the contents. |
+| P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036 | F2F03, F2F06 and F2F09 at the storage boundary. Verify restart, quota races, exact retry, independent expiry and recovery by the authorized holder. |
+| P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F07 and F2F09 evidence at the custody boundary. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
+
+### Other follow-up
 
 If adopted, the next artifacts should be:
 

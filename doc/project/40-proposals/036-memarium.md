@@ -715,6 +715,21 @@ node/
    the neutral `MemariumObservation` value and never depends on daemon-private
    peer-message types.
 
+## Local custody of direct publication copies {#f2f-storage}
+
+Proposed for [P040-F2F-002](040-custodial-redelivery-and-tombstones.md#f2f-tracker)
+and [P042-F2F-002](042-inter-node-artifact-channel.md#f2f-tracker).
+Reuse the existing content store and owner-scoped facts. Keep the verified
+record or opaque deposit separate from observations of sender, path,
+time, authority and retention. Bind each claim to the admitted local
+owner and space. Never infer ownership from a node or add a friend copy
+to a public collection. Shared storage cannot reveal another owner's
+hold or extend access. Rebuild only authorized views on restart.
+
+Use existing bounded hold and erasure mechanisms where their contract
+fits. A single authorized deposit needs no dataset replication, public
+index or relay service. Test F2F03, F2F06 and F2F09 against those limits.
+
 ## Federated Replication Through AD/INAC
 
 Planned post-MVP continuation (2026-10-11), owned jointly with

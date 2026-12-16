@@ -346,6 +346,13 @@ selection and quorum proofs beside the derived record, and local policy can
 decide whether a single authority, a community-trusted quorum, or a stricter
 authority class is required for a given UI or moderation consequence.
 
+## Proposed public rumor copies
+
+[P013](../../40-proposals/013-whisper-social-signal-exchange.md#f2f-whisper)
+keeps recipient-bound private delivery separate. For F2F08 and F2F10
+check disclosure before the offer and reuse contextual counting after
+admission. Receiving another copy never restores withdrawn influence.
+
 ## May Implement
 
 ### Aggregate Topic Notices

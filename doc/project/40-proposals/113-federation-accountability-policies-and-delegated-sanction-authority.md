@@ -288,6 +288,12 @@ governs, preserve its draw, conflicts, party challenges, replacement and
 quorum. A council approval can add a condition to execution. It cannot
 replace that panel. Keep appeal independent of the first decision.
 
+For [P042 F2F08](042-inter-node-artifact-channel.md#f2f-acceptance),
+exercise the same withdrawal deadline across direct and relay copies.
+Count no additional finding per delivery. A retained copy or a delayed
+peer observation cannot reverse an effective measure. This application
+does not change the frozen Alpha decision rules.
+
 #### Voting by a council or Guardians {#voting}
 
 Use P103's `council-ordinary.v1` or `council-approval.v1` where

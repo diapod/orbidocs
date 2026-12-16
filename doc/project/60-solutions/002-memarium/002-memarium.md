@@ -445,6 +445,15 @@ Responsibilities:
 Status:
 - `done` — the crisis space enforces its policies like the other three spaces, and the daemon now applies the reviewed constitutional seed synchronously during startup after storage and the Node AEAD key are ready. Proposal 039 deliberately defines v1 as an unsigned compiled bundle: trust comes from the reviewed Node binary, while the pinned digest detects same-version drift; detached signature verification is reserved for a future file-loaded seed. Autonomous detector facts, `memarium.crisis_status`, and `memarium.crisis_resolve` provide the first operator-facing crisis management loop.
 
+## Proposed direct-copy custody
+
+[P036](../../40-proposals/036-memarium.md#f2f-storage) and
+[P040-F2F-002](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-tracker)
+require owner-scoped holds and separate provenance for local copies.
+Exercise existing storage and erasure with F2F03, F2F06 and F2F09.
+A sealed deposit remains outside participant read projections. Keep
+readable records distinct from opaque custody and relay replication.
+
 ## May Implement
 
 ### Context Enrichment (PreInput)

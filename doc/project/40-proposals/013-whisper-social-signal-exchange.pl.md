@@ -513,6 +513,22 @@ Wymiana bezpośrednia jest odpowiednia, gdy:
 - pogłoska jest wczesną sondą wzorca i nie przekroczyła jeszcze progu
   uzasadniającego trwałą obecność publiczną.
 
+### Bezpośrednie kopie publicznych pogłosek {#f2f-whisper}
+
+W [P042-F2F-003/004](042-inter-node-artifact-channel.md#f2f-tracker)
+użyj rekordu dopuszczonego do ujawnienia wraz z dowodami potrzebnymi do
+weryfikacji. Zachowaj rozróżnienie między publicznym sygnałem a jawną
+publikacją `public-gossip`. Nie upubliczniaj w tym celu prywatnego sygnału.
+Jeszcze przed zaoferowaniem kopii sprawdź krąg odbiorców, zgodę autora
+i wymogi anonimowości. Bezpośrednie doręczenie może ujawnić związek
+węzła z nymem.
+
+W [F2F08 i F2F10](042-inter-node-artifact-channel.md#f2f-acceptance)
+usuń duplikaty przed zastosowaniem reguły liczenia źródeł w kontekście.
+Kolejna droga dostarczenia nie dodaje źródła. Nie sumuj wyników z różnych
+kręgów odbiorców ani epok. Ponowne dostarczenie nie przywraca wycofanego
+wpływu. Zachowaj odrębną ścieżkę prywatnej wymiany PEX.
+
 ### Odkrywanie zainteresowań i ograniczone prywatne rozpowszechnianie {#interest-discovery-and-bounded-private-dissemination}
 
 Dla pogłosek `private-correlation` zainteresowanie tematem odkryte przez Agorę

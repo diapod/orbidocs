@@ -1535,6 +1535,24 @@ Whisper producer bindings precede read-view provisioning; authoring does not wai
 for the explorer. Coordination records consume actual outputs, while delivery-lane summaries derive status and create no
 additional mutable task or execution gate.
 
+### Optional direct-copy views {#f2f-views}
+
+[P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance) is
+outside the Alpha release gate. Offer separate controls for relay
+publication and direct sharing. Preview the selected peers and explain
+possible sender linkage before approval. Let recipients edit
+[P065 standing permission](065-local-relationship-layer.md#f2f-policy),
+space limits and display preferences separately.
+
+For F2F05–F2F07 show one entry in the appropriate thread, opinions or
+rumor view. Show "Received directly" only while that observation remains
+visible to the viewer. Track each selected Agora separately.
+Distinguish "Not yet observed", "Unavailable",
+"Observed" and an evidenced removal with its permitted reason.
+A timeout or missing listing cannot prove deletion. Show a
+[conversation card](060-messaging-middleware.md#f2f-card) only when
+authorized. Recheck access on opening, refresh and withdrawal.
+
 ## Trade-offs
 
 | Option | Benefit | Cost / decision |

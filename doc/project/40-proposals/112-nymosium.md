@@ -133,6 +133,12 @@ refuse direct authorship. Local plugins, delegated actions, gateways,
 retries, delayed delivery and relay imports cannot lower the requirement.
 A `private-nym` cannot perform an accountable act.
 
+For [P042 direct copies](042-inter-node-artifact-channel.md#f2f-views)
+apply this same boundary to F2F08 and F2F10. A local read of authorized
+history grants no current public influence. Never attach a private
+participant binding to a copy or equate the forwarding peer with the
+author. No change to the frozen Alpha knowledge matrix.
+
 #### Protected reporting and help {#protected-reporting}
 
 Keep [R015 access](../50-requirements/requirements-015-newcomer-surface-limits.md#protected-access)

@@ -1492,6 +1492,24 @@ groups like `friends` as illustrative names, the actual class semantics
 live in Solution 032; this document references them but does not own
 them.
 
+### Proposed direct-copy consumer {#f2f-delivery}
+
+[P042-F2F-001/003](../../40-proposals/042-inter-node-artifact-channel.md#f2f-reuse)
+uses the current AD interface. In F2F01 compare a named route with inline
+group and node selectors for the same classification, payload and approved
+audience. Check recipient and grant collisions before node deduplication.
+Reuse `expand_plan`, `resolve_targets`, outbound checks and the runtime's
+`execute_stage` with its shared artifact and ordered target outcomes. Keep
+the stage aggregate separate from publication readback. An INAC target
+requires classification even when its inner record is public.
+
+Use separate requests up front for incompatible grants, deadlines,
+carriers or retry guarantees. Exercise unresolved groups before dispatch,
+then partial failure and lost acknowledgement. Prove safe target recovery
+before using a shared stage with retries. Supply the smallest failing input
+before proposing any AD extension. Keep relationship and kind semantics
+in the resolver and domain owners. No new transport or per-kind send API.
+
 ## Must Implement
 
 ### Host-Owned Artifact Delivery Runtime

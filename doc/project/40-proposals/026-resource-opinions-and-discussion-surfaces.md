@@ -1547,6 +1547,17 @@ before signing or delivery. Viewer-aware authoring and withdrawal without a
 successor require separate decisions. Publication and readback reuse the
 [P035 intent and outcome contract](035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback).
 
+### Direct copies in participant views {#f2f-views}
+
+For [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance)
+reuse the viewer's `admit -> expose -> render` path for local and relay
+observations. Verify the signed record before merging by `record/id`.
+Retain comment parent edges and the opinion's `record/about[0]` and
+revision rules. A textless rating needs no synthetic comment. Apply the
+same exposure policy to ordering, counts, previews and links in every
+view. In F2F05–F2F07, hiding a record removes those clues too. Losing
+one route leaves independently admitted views intact.
+
 ## Implementation Tracker
 
 This tracker covers the consumer continuation, not a retrospective inventory of

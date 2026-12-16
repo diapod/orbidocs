@@ -147,9 +147,9 @@ verified as a Memarium blob envelope and stored through Memarium as an accepted
 custody fact. The baseline acceptor requires an explicit
 `signature.key/public`, rejects delegated blob signatures for now, and accepts
 only encrypted/opaque custody envelopes. Plaintext/private blob custody remains
-fail-closed unless a future explicit policy enables it. MVP custody facts are
-written to the local public Memarium space; configurable target spaces are a
-later custody-policy layer.
+fail-closed unless a future explicit policy enables it. The daemon selects
+a permitted space via `artifact_delivery_acceptors.memarium_blob_custody`
+as described in [S023](../023-artifact-delivery/023-artifact-delivery.md).
 
 For streamed payloads, the receiver writes chunks to
 `<data-dir>/storage/artifact-delivery/streams/`, verifies declared size,
@@ -180,6 +180,16 @@ admission. The receiver-issued invitation passport TTL is daemon policy
 (`inac_peer_transport.invitation_passport_ttl_seconds`,
 default 3600 seconds). Repeating `Accept` after the offer is already accepted
 is idempotent and does not issue a replacement passport.
+
+## Proposed direct publication copies {#f2f-copies}
+
+[P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel.md#f2f-tracker)
+keeps the existing WSS offer, push and AD admission path. Prove the
+receiver supports the approved local-copy purpose before transfer.
+Neither a session nor a general peer allowlist grants custody. Preserve
+ordinary relay admission and reject ambiguous dispatch. F2F03 must show
+local retention without a relay and no relay side effect with one.
+F2F06 exercises encrypted custody independently.
 
 ## Planned Messaging Admission Reconciliation {#messaging-admission-reconciliation}
 

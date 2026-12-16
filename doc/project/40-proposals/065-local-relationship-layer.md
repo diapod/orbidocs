@@ -709,6 +709,52 @@ custody is not automatically a "friend" for crisis or for address
 fallback. Scopes do not compose; each predicate is a single tightly
 bounded grant.
 
+#### Standing permission for direct copies {#f2f-policy}
+
+**Proposed, 2026-12-16.** Use two independent decisions for
+[P042 distribution](042-inter-node-artifact-channel.md#f2f-publications).
+A selects a local audience. B decides which transfers to accept in B's
+own participant space within the operator's resource limits. A's choice
+of `friends` says nothing about B's choice. Keep both lists local.
+
+**Implementation recommendations.** Exercise P065-M6 with local policy data
+before adding a resolver or policy hook.
+
+- At A, reuse AD `group` and `resolve_group` for candidate selection.
+  Bind the group to the selecting participant. A same-named configured
+  group cannot stand in for an unavailable local relationship group.
+  Freeze the approved recipients, target nodes, purpose, grants and
+  deadline. Account for unroutable members separately. Membership changes
+  can narrow a retry. Adding a person or changing the destination requires
+  fresh approval. Recheck the resolved set at dispatch. If group expansion
+  cannot preserve these bindings, use explicit node selectors with
+  per-target `inac/authorization`.
+- Check collisions before AD deduplicates by `inac:node:<node-id>`.
+  Collapse only equivalent deliveries. Two participants on one node
+  or different grants for that node require independent, unambiguous
+  requests with distinct idempotency keys. Otherwise refuse those targets.
+  Selector priority cannot choose a recipient or combine permissions.
+  Enforce the original budgets across all requests.
+- At B, default unattended receipt and retention to off. Allow a standing,
+  revocable local rule for named classes or a custom group. Set permitted
+  kinds, operation, maximum lifetime, per-peer and aggregate limits and
+  whether to prompt. Reuse existing membership, subject-to-node evidence,
+  predicates, grant allowlists and [P040](040-custodial-redelivery-and-tombstones.md#f2f-custody)
+  passports. A provider node shared by two people proves no friendship
+  with either. Refuse ambiguous sender or local recipient bindings.
+- The seeded `friends` class allows `ad.direct-target`. Only `trusted`
+  includes `memarium.custody-accept` among the stock allowlists. To allow
+  short deposits by friends, explicitly permit that action in local class
+  policy and bind the predicate `artifact.custody.accept` to
+  `artifact.custody:short-ttl`. Neither the allowlist nor a positive
+  predicate mints a passport. Keep the defaults unchanged.
+- Enforce current blocks, class, grant, freshness, classification and
+  quota before acceptance and on retry. Revoking unattended permission
+  stops automatic acceptance. Apply existing hold terms separately.
+  Return a bounded decision without disclosing group membership. The
+  sender gains no Messaging permission, topic subscription, visibility
+  or redistribution rights from the rule.
+
 #### Middleware Trust Requirements Declaration
 
 Middleware packages declare *trust requirements*, not trust decisions.
@@ -1091,3 +1137,10 @@ track.
 | P065-D5 | Relationship retention profile inheritance | `false` | done | `relationship-class.v1` now treats absent `retention/profile-ref` as inheritance of the explicit `local-relationship/default` profile and validates any present ref as a narrow host-owned profile pointer. `local-relationship-core` rejects inline `retention/*` lifecycle policy fields, daemon class writes and vault replay fail closed for unknown profile refs, reserved class overrides are disabled by default, store status reports `all-profiles-resolved` only when every ref is known, Node UI displays inherited/explicit retention refs, and tests cover inheritance, replay refusal, unknown-profile refusal, reserved override refusal, and known custom profile admission. |
 | P065-D6 | Richer multi-operator UX layer | `false` | deferred | Post-MVP operator layer for filters, comparison views, owner-scope explanations, and safer bulk review. Current UI remains sufficient for hard-MVP class, membership, predicate, package trust queue, and decision audit workflows. |
 | P065-D7 | Relationship cardinality performance profile | `false` | deferred | Post-MVP profiling under realistic relationship cardinalities, including projection rebuild time, HMAC index lookup behavior, pairwise nym history growth, and group expansion cost. Current hard-MVP tests prove correctness and fail-closed behavior, not production-scale envelopes. |
+
+### Direct-copy policy tracker {#f2f-tracker}
+
+| ID | Task | Status | Depends on | Completion gate |
+| --- | --- | --- | --- | --- |
+| P065-F2F-001 | Bind selection and receiving policy independently | todo | P065-M6, P040-F2F-001 | Compare group expansion and explicit targets. Demonstrate default denial, opt-in, asymmetric membership, ambiguous identity and owner isolation. Record any missing input before extending the evaluator. |
+| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-001, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, group changes and a second local participant. No rights via friendship alone. |

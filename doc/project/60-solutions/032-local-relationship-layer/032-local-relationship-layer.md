@@ -475,6 +475,15 @@ participant-participant relationship  (local relationship layer)
 `effect/scope` is mandatory and unique per action-kind family. Scopes do
 not compose; "friend" for custody is not "friend" for crisis.
 
+### Proposed standing permission for copies
+
+[P065-F2F-001/002](../../40-proposals/065-local-relationship-layer.md#f2f-policy)
+uses separate local owners for audience selection and receiver policy.
+Exercise seeded classes, an explicit bounded opt-in and withdrawal
+through the existing predicate evaluator. The `friends` example above
+requires matching local grant policy. Preserve the seed defaults and
+test that contact or class membership alone never authorizes deposits.
+
 ### Middleware trust requirements declaration
 
 Middleware declares requirements, not decisions. Package manifest:

@@ -958,6 +958,17 @@ invariant applies. Ordinary Messaging currently prepares one direct stage.
 The [offline mailbox profile](#offline-mailbox-failover) selects two private
 carriers through the same AD submission.
 
+### Optional conversation card for a direct copy {#f2f-card}
+
+In [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance),
+F2F05 may project a local reference into an existing authorized conversation
+with the verified sender. Require an opted-in viewer and current display
+permission. Label the sender separately from the signed author. Open the
+domain's authorized view. Store no duplicate body in chat history. Receipt
+creates no conversation, message grant, unread message or read receipt.
+Suppress even previews and links for custody-only or hidden material.
+Reuse the local view boundary without a new Messaging attachment format.
+
 ### Proposed referral attachments
 
 [P109-002](109-social-referral-chains-and-conditional-rewards.md#carrier-and-consent)

@@ -520,6 +520,21 @@ Direct exchange is appropriate when:
 - the whisper is an early pattern probe that has not yet crossed any
   threshold that would justify durable public presence.
 
+### Direct copies of public rumors {#f2f-whisper}
+
+For [P042-F2F-003/004](042-inter-node-artifact-channel.md#f2f-tracker),
+reuse the released record and its required verification material. Preserve
+the distinction between a public signal and an explicit `public-gossip`
+publication. Never promote a private signal for this purpose. Check the
+audience, author approval and anonymity posture before even offering a
+copy. Direct delivery can expose the association between a peer and a nym.
+
+In [F2F08 and F2F10](042-inter-node-artifact-channel.md#f2f-acceptance),
+deduplicate exact copies before applying the existing contextual source
+rule. No extra source per path, no pooling across audiences or epochs
+and no revival of withdrawn influence by replay. Keep private PEX
+delivery separate.
+
 ### Interest discovery and bounded private dissemination
 
 For `private-correlation` whispers, Agora-discovered topic interest is

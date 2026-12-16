@@ -451,6 +451,14 @@ reporter's authorized case-specific receipt projection. Compare views
 and timing across escalation with N08/AP13, and test protected access
 and notice separately with N12/N15/N16 and AP14–AP15.
 
+## Proposed direct-copy views
+
+[P098](../../40-proposals/098-alpha-ui.md#f2f-views) owns F2F05–F2F07
+presentation. Reuse authorized domain views, relationship controls and
+per-destination observations. Distinguish the forwarding contact from
+the author. Never infer relay removal from an unobserved record or
+expose a sealed deposit through search or conversation previews.
+
 ## May Implement
 
 ### Archivist and Retrieval Views
