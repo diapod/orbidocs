@@ -1794,6 +1794,12 @@ refused.
     [P032 shared verification contract](032-key-delegation-passports.md#shared-verification-operations):
     bounded exact evidence, no silent lookup, and carried material never
     supplies its own expected authority.
+    [P076-048](076-federation-identity-and-network-selector/nymosium-policy-references.md#authority)
+    separates pack verification from evaluation of the pinned mandates.
+    Carry the latter evidence in a bounded offline bundle. Verify prior
+    adoption and detached `sanction-policy` signatures independently.
+    P113-003 owns these policy bytes. A P104-020 pack fixture alone
+    cannot qualify them.
 
 **Post-Alpha research.** [P112-010](112-nymosium.md#late-context-binding)
 evaluates anonymous issuance and local Whisper context binding.

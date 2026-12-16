@@ -647,16 +647,21 @@ with the compatibility path described above.
 
 #### Nymosium policy references (proposed) {#nymosium-policies}
 
-P076-048 supplies the [P112 mandates](112-nymosium.md#mandates) for
-review under P105 D9. Reserve four signed top-level references as a set:
-`identity/continuity-policy-ref`, `nym/issuance-policy-ref`,
+[P076-048 revision 1](076-federation-identity-and-network-selector/nymosium-policy-references.md#references)
+proposes a closed set of four top-level references for P105 D9.
+Reserve `identity/continuity-policy-ref`, `nym/issuance-policy-ref`,
 `nym/accountability-policy-ref` and `sanction/review-policy-ref`.
-Pin versioned policy bytes by digest and bind each to its purpose and
-federation. Supply the verified material offline. Keep all personal
-bindings, case evidence and status slots out of the root.
+The key fixes the purpose. Each value carries only `schema`, `id`,
+`revision` and `digest`. Authenticate the continuity, issuance and
+accountability configurations and the P113 review mandate through
+the [signed pack](076-federation-identity-and-network-selector/nymosium-policy-references.md#authority).
+Keep the targets and proofs in the offline verification material.
+No participant bindings, case evidence or status slots enter the root.
 
-An unconfigured federation can omit the whole set. Reject partial
-configuration. Unresolved policy cannot enable accountable publication.
+Outside Alpha an unconfigured federation can omit the whole set.
+[Retirement](076-federation-identity-and-network-selector/nymosium-policy-references.md#transitions)
+requires a separate authorized transition. Reject partial configuration.
+Unresolved policy cannot enable accountable publication.
 The [Alpha profile](112-nymosium.md#alpha-gate) requires all four.
 No directory listing, endorsement, Guardian intervention or generic
 extension can substitute for a mandate. The review policy states how
@@ -667,7 +672,9 @@ grant a disclosure power the governing procedure has not authorized.
 Require the policies to resolve the [P112 control boundaries](112-nymosium.md#independence).
 Bind the [role matrix](112-nymosium.md#knowledge-matrix), exceptions
 and cutoffs together in the accountability policy. Check the same
-revision and digest in the review mandate.
+revision and digest in the review mandate. Compare both against the
+[independently admitted view](076-federation-identity-and-network-selector/nymosium-policy-references.md#view).
+Even two matching pins cannot authorize a different r3 matrix.
 Pin the X1 destination-proof verification key and purpose in the
 accountability policy. Neither eligibility nor storage can appoint it.
 Require explicit operators for eligibility, issuance, threshold custody
@@ -690,8 +697,10 @@ Reject mismatched mandates and incomplete disclosures under N01.
 Verify that recovery supplies no case data to eligibility and no
 participant ID to case owners. Use role and policy references only.
 
-Reject shared control between these roles, including execution under
-a custodian or issuer. Check every recovery and emergency configuration.
+Separate controllers for the four principal roles. The execution
+operator runs the executor and projection on separate access paths.
+Enforce the additional P112 exclusions, including selector independence.
+Check every recovery and emergency configuration.
 Reject a jurisdiction able to recover a quorum or a roster that cannot
 supply independent confirmation and appeal after all exclusions.
 Recheck on changes. Offline validation covers the declarations and
@@ -701,7 +710,8 @@ Distinguish authority to execute a remedy from any authority to disclose
 identity. Pin the protected intake routes, fallback reviewer, status
 schedule, maximum delay, notice deadlines and oversight safeguards.
 Do not place subject or case identifiers in the pack. An unconfigured
-identity release path stays unavailable, including in Alpha.
+identity release path stays unavailable. Alpha permits no identifying
+deposit or release. The transient X1 check remains subject to r3.
 
 The fourth digest authenticates the [P113 mandate](113-federation-accountability-policies-and-delegated-sanction-authority.md#mandate).
 That document pins the first policy digest and a purpose-specific
@@ -1568,7 +1578,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-045 | Freeze the [federation mandate for field definitions](#artifact-definition-mandate) for [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047) | todo | Required by [P105-017](105-swarm-genesis-founding-ceremony.md#artifact-schema-mandate-acceptance). Bind own issuance and external endorsement to the verified federation, publisher, field, target family/version and definition digest. Reuse subject and threshold verification. A participant node and a service accept both with no local allowlist entry. Exercise colliding slugs, a service endorsement used for the wrong purpose, and withdrawal or expiry. Missing current evidence withholds federation-wide standing. |
 | P076-046 | Group [directory endpoints](#distributed-bootstrap) in revised v1 | todo | Freeze the shape with P105-005 before D9. Update the loader, schema, mirrors and offline fixtures together. Check one source with several pinned aliases, signed order, singletons, rejected flat inputs and restart. Supply P054-14. No DHT dependency. |
 | P076-047 | Review [distributed bootstrap](#distributed-bootstrap-methods) for a later version | deferred | Requires P076-046 and a positive P110-002. Version the contract and plan migration before activation. Bind network names, native IDs and initial contacts. Check both bounds of `network-id` offline, cold join, independent methods and local narrowing. Supply P110-003 and P110-004 separately. |
-| P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | todo | After P112-001 and P113-001, supply the complete optional set, scope, digest rules, control and recovery evidence, separate execution powers and appeal reserves before D9. Pin the P112-001 revision 3 matrix, exceptions, inference risks and deadlines before D9. Require N16 rejection vectors for execution control, both exclusion and finding digests, selector independence, eligibility effects, pool seed isolation, locator and grant cutoffs, notice routing, standing after recovery and independent rosters. Use [AP01–AP02](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) for the fixed sanction mandate, adoption and separately signed policy including single-fault refusals and successor history. Use the shared root schema, mirrors and loader. Reject partial, mixed-federation or substituted policies. Supply [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-review), P112-003 and P113-003. Compare P113-001 r4 limits in AP01–AP02, including disjoint inputs across successors, fixed erasure at T + 44 days even after a drop, refusal of a first R at T + 24 h and refusal of a replacement granting an extra veto. |
+| P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | partial | [Proposed revision 1](076-federation-identity-and-network-selector/nymosium-policy-references.md), 2026-12-16. Review the four pins, prior authority, evidence bounds, r3 view and r4 policy with P112-001, P113-001 and P051-022 owners. Trace [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) to N01/N16 and AP01–AP02, including the independent view check, handover and authority left after refusal. Freeze the design for P105-005 on approval. [Delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff) separates Schema Gate, signed fixtures and P105-019 from this design decision. |
 
 ## Implementation Recommendations
 
@@ -1884,6 +1894,20 @@ restart with a verified successor replacing one alias. Reuse the
 [P110 fallback cases](110-dns-independent-federation-bootstrap.md#directory-failover)
 and [P025-012](025-seed-directory-as-capability-catalog.md#service-route-hints)
 for an authorized Agora read. Qualify WSS separately.
+
+### P076-048 — Nymosium policy references
+
+Reuse the P105 raw reader, schema mirror, canonical bytes and
+P076-024 restart boundary. Supply authenticated offline inputs to
+[one evaluation](076-federation-identity-and-network-selector/nymosium-policy-references.md#validation)
+shared by CLI, G4, loader and consumers. Delegate target validation
+to the owning components. Exercise the same refusal and surviving
+authority on restore. Preserve the active predecessor on candidate
+refusal. After acceptance, missing evidence cannot lower the accepted
+version or restore old powers. Exercise NR11 on both sides of that
+commit. Use the [handoff](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff)
+for P105-006, P112-003, P113-003, P105-019 and P113-004. Do not
+treat successful shape tests as authority to enable the profile.
 
 ### P076-019 (deferred) — remote co-signing
 

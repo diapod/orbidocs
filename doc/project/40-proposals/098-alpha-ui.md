@@ -656,6 +656,14 @@ link and until when before requesting a certificate. Reuse existing
 protected routes. The broader optional Responsibility workspace keeps
 its own delivery scope.
 
+Use the admitted [P076-048 result](076-federation-identity-and-network-selector/nymosium-policy-references.md#validation)
+for the participant's scope. Identify the active policy separately
+from a proposal awaiting approval, restart or its effective time.
+Explain unavailable or stale authority without inferring a personal
+sanction. Preserve protected filing and correction. In NR04 withhold
+enrollment under an unapproved view even when both pins agree.
+In NR10 compare the permitted disclosures after restart.
+
 Before enrollment and on material change render the
 [P112 role and knowledge matrix](112-nymosium.md#knowledge-matrix)
 used in the acceptance tests. Identify each operator, what it can see,

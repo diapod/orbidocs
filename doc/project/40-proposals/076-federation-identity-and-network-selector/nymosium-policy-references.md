@@ -1,0 +1,412 @@
+# P076-048 – Nymosium policy references
+
+**Proposed revision 1, 2026-12-16.** Design review for
+[P076](../076-federation-identity-and-network-selector.md#nymosium-policies)
+and P105 D9. This is a contract for the revised v1 pack. It records
+neither adoption by a federation nor a working validator.
+
+## Executive summary
+
+A Guardian should be able to answer two questions before signing.
+Who may act for this federation, and what can that role learn?
+Four references select one coherent profile. The pack authenticates
+three configurations and one mandate. The mandate names the separately
+approved and signed policy. Review all of them offline.
+
+## Context and problem statement
+
+[Resistance to multiple identities](../../10-challenges/002-sybil.md)
+must preserve the separation between enforcement and identification.
+Two consistent documents could both grant too much access. Verify
+the profile independently of the proposed pack.
+
+Based on:
+
+- [P112-001 r3](../112-nymosium/alpha-baseline.md#revision-3)
+- [P113-001 r4](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4)
+- [P051-022 r3](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review)
+
+Use synthetic federation F, preassigned Genesis ceremony G and
+jurisdiction J. The design revisions are independent of pack, roster,
+document and policy stream counters. Symbols such as M stand for
+fixture values. For example, M can have the ID `review-j`.
+
+## Proposed contract
+
+### 1. Four closed references {#references}
+
+Reserve these exact top-level keys in the shared pack schema. Outside
+Alpha the entire set may be absent subject to [continuity](#transitions).
+Require each key exactly once when configured. Take the required
+profile from the independently admitted installation or ceremony
+context. A candidate cannot opt out of Alpha by omitting the set.
+Never infer a missing key from an extension, a cache or a directory.
+
+| Key and sole purpose | Required target schema | Owner of the contents |
+| --- | --- | --- |
+| `identity/continuity-policy-ref` | `identity-continuity-policy.v1` | P112 continuity, assurance, disputes and rebind authority |
+| `nym/issuance-policy-ref` | `nym-issuance-policy.v1` | P112 eligibility, issuer, surfaces, quotas, status and freshness |
+| `nym/accountability-policy-ref` | `nym-accountability-policy.v1` | P112 U1, custody, execution, X1 destination proof, protected notices, standing and view limits |
+| `sanction/review-policy-ref` | `sanction-review-mandate.v1` | P113 fixed mandate M, policy anchor, powers, safeguards and review |
+
+Each value is an object containing exactly these four members. This
+shape example uses the digest of `{}`. It must fail target validation.
+
+```json
+{
+  "schema": "nym-issuance-policy.v1",
+  "id": "emergat-public-issuance",
+  "revision": 1,
+  "digest": "sha256:RBNvo1WzZ4oRRq0W9-hknpT7T8If536DEMBg9hyq_4o"
+}
+```
+
+- Require the schema paired with this key, a stable local `id` of 1–64
+  ASCII characters matching `[a-z0-9]+(?:-[a-z0-9]+)*` in full and a
+  positive integer `revision` at most `9007199254740991`. Reject null,
+  wildcards, extra members, embedded documents, paths and URLs.
+- Apply [P105 raw input checks and JcsV1](../105-swarm-genesis-founding-ceremony.md#artifacts)
+  before a map can lose duplicate names. Hash the entire canonical
+  target object as UTF-8 with SHA-256. Require `sha256:` followed by
+  exactly 43 unpadded base64url characters encoding 32 bytes. Decode
+  and re-encode for equality. Reject alternate spellings. Object order
+  and insignificant whitespace in the authoring input do not change
+  the digest. Preserve array order. At verification reject supplied
+  target bytes that differ from their canonical encoding, even if
+  re-encoding would produce the expected digest.
+- Resolve by digest from the supplied local set only. Compare the
+  target's schema, identifier and revision with the reference and its
+  federation, Genesis identifier, jurisdiction and purpose with the
+  expected scope. In M use `mandate/id` and `mandate/revision`.
+  Check compatibility of all four targets. For each required use the
+  effective interval starts at the latest applicable start and ends
+  at the earliest applicable expiry. Reject an empty intersection.
+  No shared numeric revision or equal digest across purposes is implied.
+  Compare time on the same authenticated clock, inclusive at entry and
+  exclusive at expiry. Keep enclosing digests out of their inputs.
+
+### 2. Source of authority {#authority}
+
+At import first verify the signed pack and its lineage under
+[P076-044](../076-federation-identity-and-network-selector.md#guardian-root-signing-policy).
+At Genesis require all appointed Guardians and an independently
+trusted founding digest at admission. For ordinary succession apply
+the trusted predecessor's signing rule. Apply P105 C1–C4 on every
+path, including D12 alternatives for C2. A node-local exception cannot
+appoint an authority in J. At G4 check the proposed content
+prospectively, without assuming pack approval.
+
+Root signatures cover all four references. Each of the first three
+pins authorizes the exact configuration for its purpose. No extra
+signature over the entire configuration is required. Verify any
+required prior adoption, control evidence, roster consent, withdrawals
+and service signatures separately. A configuration cannot establish
+its own amendment authority.
+
+For the fourth pin follow [AP01](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline)
+in dependency order when assembling the pack.
+
+1. Establish J1 independently. A1 and A2 jointly approve the
+   domain-separated digest of proposed body B, including `issued-at`.
+2. Form canonical payload P of `federation-accountability-policy.v1`
+   from B and its adoption proof. Verify the detached signatures of
+   distinct eligible keys of O over P in the P104 policy domain.
+   In J require two of three, with purpose `sanction-policy`.
+3. M/1 pins the digest of P without its detached signatures, stream
+   S/1, authority, bounds and view. The fourth reference pins M/1.
+   B names the mandate by identifier and revision only. Neither B nor
+   P can depend on the digest of M or the pack. Bind all three digests
+   only in the later private decision.
+4. Approve the pack under P076-044. Verify that the authority and
+   roster in the authenticated M cover the signing time. Only an
+   effective policy can authorize use. Reuse organization threshold
+   verification in M.
+   This adds no purpose to `custody_policies[]`. Root signing,
+   `attestation_roots[]`, service endorsement, policy approval,
+   policy signing and deciding a case confer no rights on each other.
+   No Guardian overlay may change a pin or an effective rule.
+
+### 3. One independent view check {#view}
+
+P112-003 must supply one canonical data artifact for the
+[r3 matrix](../112-nymosium.md#knowledge-matrix).
+In accountability use `nym/view-policy-ref` and in M use
+`sanction/view-policy-ref`. Both are closed objects with the same
+`schema` (`nym-role-view.v1`), `revision` (3) and `digest` using the
+target digest rule above. The view is offline evidence. Its digest
+covers the complete object including the schema and revision. Exclude
+signatures, self-digests and enclosing references.
+
+| Required data | Canonical meaning |
+| --- | --- |
+| `fields` and `roles` | Maps keyed by 13 field IDs and 21 role IDs, with their scope and allowed operations. Use the fixed IDs below. |
+| `cells` | Role ID to field ID to one of `none`, `T`, `E`, `L`, `R`, `D`. Require all 273 entries, including every explicit prohibition. |
+| `classes` and `clocks` | Bind each allowed cell to its permitted uses and applicable [start, cutoff, invalidation and erasure rules](../112-nymosium/alpha-baseline.md#clocks), including any shorter purpose limit. Record durations in whole seconds and identify the starting event, boundary and combination rule. |
+| `exceptions` and `inferences` | Encode [X1, X2 and V1–V4](../112-nymosium.md#view-exceptions) by ID with actors, authorized observations, prohibited joins, residual inferences and required disclosures. A V entry grants no access. |
+| `procedures` | Bind screening, exclusions, protected routes, reply, preview, publication and oversight constraints to the pertinent roles and cutoffs. Include the r3 current-act limit on confirmation. |
+
+Use the following IDs in r3 table order for the initial mapping only.
+The wire maps use the IDs. Never derive them from headings at runtime.
+
+```text
+fields
+participant subject-ref nym commitment handle act case threshold stage
+effect pool-locator pool-seed use-context
+
+roles
+eligibility issuer execution-custody-quorum binding-check-inside-executor
+return-descriptor-pool private-projection finding-reference-key-service
+adjudicator-digest-service effect-execution merits-panel
+originating-case-owner case-execution-owner notice-routing
+appeal-standing-verifier confirmation-draw independent-confirmation
+single-finding-appeal proportionality-review reporter-remedy-receipt
+authorized-execution-auditor public-verifier
+```
+
+Use closed codes and ID maps for unordered sets. Exclude Markdown,
+locale, display text and table order. P112-003 must publish a reviewed
+encoding and expected digest independently of the pack before use.
+The admitted validator compares both pins and the supplied artifact
+to that trusted profile. Check every target's effective permissions
+against it too. Matching pins alone cannot authorize a wider view.
+Reject missing, unknown or ambiguous entries. A new view requires
+separate matrix review and validator support.
+
+### 4. Material for offline verification {#evidence}
+
+Use the [P032 verification operations](../032-key-delegation-passports.md#shared-verification-operations)
+with family-owned profiles. Acquire documents separately before
+verification, for example via authorized [Artifact Delivery](../042-inter-node-artifact-channel.md).
+A local manifest lists each object's family, purpose, digest, byte
+length and required dependency digests. It is an index, never a trust
+anchor. Start at the pack pins and independently trusted authorities.
+Derive the required set from the admitted profiles. An index
+entry cannot waive a dependency or name a new validator. No
+participant or case evidence is needed. Use authenticated capacity
+statements for private rosters.
+
+| Supply offline | Check against the expected authority |
+| --- | --- |
+| Candidate, trusted founding basis or predecessor chain, pack approval at import, current time and withdrawal evidence | P105 lineage, P076-044 quorum, any required time receipt, validity at each authorization and current fitness for use |
+| Four targets, r3 view and P with detached signatures | Exact pins and scopes, policy bounds, independent J1 proof, adoption, consent, eligible keys and status at each step |
+| Control and recovery evidence bound to each roster revision | Controller and jurisdiction, administration, hosting, logs, backups, emergency paths, operator changes and authenticated withdrawals |
+| Procedural authority and capacity evidence for J | U1 only, due service, distinct decision roles, protected filing and redress, disjoint reserves after exclusions and the independent standby pool |
+
+The pinned targets fix the authorized roles, keys, controllers,
+recovery boundaries, roster revisions and freshness rules. Bind each
+attestation to that scope and revision. Verify its issuer and purpose
+against prior authority. A newer observation can refresh the same
+facts. It cannot change appointments or control through a side file.
+A changed binding requires a successor. Check every permitted
+[recovery configuration](../112-nymosium.md#independence).
+Test declared capacity with the synthetic [J rosters](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#authority).
+Keep live exclusions, position maps and individual files in the
+protected services. Require the actual checks again at the draw.
+
+Distinguish two time checks under [P032](../032-key-delegation-passports.md#shared-verification-operations).
+
+- Establish authority at adoption, signing and each historical
+  transition from authenticated time and status evidence for that
+  event. A claimed `issued-at` alone is insufficient. Later expiry
+  alone does not invalidate a historical proof.
+- For present use require fresh evidence within the admitted limits.
+  Recheck on expiry or a control change. Respect independently known
+  withdrawals even if an older snapshot is still within its lifetime.
+  Refuse conflicting evidence. Never retry a failed supplied proof
+  against a more favorable cached copy. A refresh cannot undo a
+  withdrawal.
+
+Only the references enter the pack. Keep restricted evidence under
+its owner's access and retention rules. No subject bindings, case
+facts, live markers or private rosters in the pack, manifest or
+public diagnostics. Do not copy restricted evidence into a public
+ceremony export. Verify protected statements locally. Signatures
+cannot demonstrate actual control or a successful recovery drill.
+
+**Proposed bounds for the J fixture.** Count the four references
+inside [P104's pack budget](../104-post-quantum-cryptographic-migration.md#root-pack-byte-budget).
+Separately bound the uncompressed local policy material including
+its manifest to 16 MiB, 256 objects, 256 KiB for each root target,
+16 dependency edges per path, 32 nested JSON containers and 256
+signature checks. Count one check per component signature attempted.
+Charge each object once per purpose and authority context, including
+unsuccessful checks. Charge input bytes before deduplication.
+Reject duplicate manifest entries, cycles, unsupported encodings
+and excess work before use.
+Verify the pack chain under its own limits. No network fetch,
+executable policy or dynamic installation during verification.
+
+### 5. Activation and handover {#transitions}
+
+Use the existing [restart-only loader](../076-federation-identity-and-network-selector.md#p076-024-restart-only-federation-root-activation)
+and [P105 continuity checks](../105-swarm-genesis-founding-ceremony.md#continuity).
+Keep staging separate from admission. A future or refused candidate
+cannot advance the accepted version or replace the active set.
+At startup recheck the actual predecessor and commit the pack, its
+four pins or authorized absence, and the accepted version and digest
+together. After interruption recover a complete decision only.
+
+| Prior state and proposal | Decision |
+| --- | --- |
+| Genesis or verified history without a profile, no keys | Unconfigured only outside Alpha. No accountable publication, opening or sanction powers. |
+| Any partial set, including one lost on restore | Refuse the candidate. Missing local target files are missing evidence, never evidence of an absent profile. |
+| First complete set | Verify all four initial revisions at 1 with no predecessor digests in the targets, common F/G/J, adoption and live evidence. On an existing installation require a valid pack transition. |
+| Same pins on a valid new pack | Verify again. Keep the existing identity, validity limits, withdrawals and clocks. Exact replay of the current pack is idempotent. |
+| Changed target | Preserve the scoped ID. Advance that revision by one and bind its predecessor digest in the target. Supply intervening authenticated transitions. Unchanged targets retain their pins. Check amendment authority under the predecessor as well as acceptance under the successor. |
+| Changed policy P | In fixed mode require M/2 and S/2 for the first change, with the previous payload digest, fresh adoption and signatures and an approved successor pack. Apply the same rule to later changes. No latest-by-time selection. |
+| Rollback, equal revision with other bytes, competing successors, foreign lineage or unverified history | Withhold new authority. Preserve the last unambiguous still-valid state. A D11 continuity warning cannot enable this profile. |
+| Control, roster or recovery changes | Recheck affected appointments, withdrawals, independent controllers, all quorums, exclusion capacity and notices. Suspend affected new uses while evidence is unresolved, including for a previously active profile. |
+| Complete set to no keys | Forbidden in J. Elsewhere require an authorized successor and independent proof of retirement under the prior amendment procedure, bound to that predecessor and the proposed removal. Require a protected continuity plan for existing remedies. Without that procedure refuse removal. |
+
+In fixed mode changing M also requires a fresh B naming the new
+mandate revision, even if the rules are identical. Rebuild adoption,
+P and signatures. Refuse S/1 under M/2 because B still names M/1.
+
+On first import of a later pack, replay the authenticated chain
+from the trusted founding digest to the candidate. Apply initial
+revision checks only at the first configured transition.
+Verify intervening steps at their own times. Recheck present authority
+only for the selected state. Never run old effects during replay.
+
+After activation a missing file, old backup or lapse of evidence
+cannot reinstate the predecessor. Check accepted version, digest,
+withdrawals and retirement against trusted history independent of
+the restored snapshot. If continuity cannot be established, withhold
+new authority until reconciliation. Re-enabling a retired profile
+must continue its history. A new local name cannot reset an old scope.
+
+Never revive withdrawn credentials. Keep the basis for earlier acts and
+recheck current authority before a new effect. Preserve timely filing,
+review, correction, erasure and expiry even after retirement. Existing
+valid limits run only to their own deadlines unless ended earlier.
+
+For J, compare the [reservation limit](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#reservation-limit)
+in old and proposed rules at review. Check actual marker continuity
+privately at execution. Keep the original T + 44 day cutoff through
+a drop, correction, timeout, restart or policy change. Never overlap
+the 30-day input windows. A handover cannot create a reservation
+or extend a pending authorization. The I2 marker imposes no condition
+on independent I3 review.
+
+### 6. Shared decision and implementation {#validation}
+
+Give one pure evaluator the stage, profile requirement, candidate,
+trusted history, admitted validators, evidence and evaluation time.
+Return the candidate verdict, reason, verified pins, scope and
+interval, plus the surviving authority and its own cutoff. Keep
+the active verdict separate. Use stable reason codes in CLI,
+ceremony, loader, restore, enrollment and service tests. Present
+localized text from these results. Never expose a case-specific
+decision or a private roster in this projection.
+
+| Stage | Expected result and permitted use |
+| --- | --- |
+| G4 or CLI preflight | `reviewable` only for a valid proposed set at its proposed effective time, or `unconfigured` where permitted. Show evidence times and outstanding pack approval. No activation. |
+| G5 | Recheck time, status and the exact reviewed inputs before signing. Changed inputs or failed checks stop signing. Return to G4. Signing confers no runtime authority. |
+| Signed import | Require pack authorization and validated history. Stage a valid successor as `pending` until an eligible startup, even if already effective. Retain the eligible predecessor. No hot switch. |
+| Startup or restore | Recompute with current trusted time and evidence. Only a complete, effective, verified set is `active`. A future set remains `pending`. Allow `unconfigured` only under the transition rules. Never trust a cached verdict. |
+| Consumer | Use only the admitted active projection. Recheck freshness, applicable policy at the act and present authority at use. `stale` withholds dependent new operations. Refreshing evidence cannot change active pins. |
+| Candidate failure | `refused` concerns only the proposal. Leave accepted history intact. Reassess the active profile against its own expiry, withdrawals and control evidence before any continued use. |
+
+Use the same prospective review for Genesis and successors. Only
+Genesis runs the wizard. For a successor supply the predecessor
+to CLI review. At G4 retain a private review record binding the
+payload digest, profile, trusted basis and exact evidence digests
+for G5. An unchanged payload cannot excuse expired evidence. Keep
+this record local to the ceremony. Require fresh review on resume
+without it. The assembled pack and any required founding time
+receipt are checked later at import.
+
+Check the bounded input and reference shape first, then pack authority
+where required, lineage, target binding, adoption, policy signatures,
+view and role constraints, policy limits and time of use. Report
+the first failure in that order. Distinguish at least these reasons
+in the shared result. Within a group use the reference order above
+and then the order below.
+
+`over-budget`, `malformed`, `incomplete-set`, `unsupported`,
+`pack-approval`, `lineage`, `missing-proof`, `digest-mismatch`,
+`scope-mismatch`, `adoption`, `policy-signature`, `view-conflict`,
+`common-control`, `capacity`, `policy-bounds`, `time-uncertain`,
+`not-effective`, `expired` and `stale-evidence`.
+
+Report missing or invalid evidence at the check that needs it.
+A pending import before the start carries `not-effective`. Uncertain
+time across a boundary withholds new authority. Compare like stages
+with like inputs. A prospective G4 result cannot stand in for import.
+
+Share the P105 pack reader and canonicalizer. P112 owns the view,
+issuance, status and identity checks. Responsibility owns the
+[P113 mandate validator](../113-federation-accountability-policies-and-delegated-sanction-authority.md#validation).
+P018 checks the operation vocabulary. The loader composes their
+results and enforces continuity. Keep case state and enforcement
+out of the root reader. No second rule engine in the UI or CLI.
+
+## Trade-offs
+
+Pinning configurations simplifies offline review. A change to a
+configuration needs another pack even when a single service changes.
+A service can refresh evidence within its mandate. Letting a directory
+or a council select the latest policy would also let it change the
+terms Guardians reviewed. J keeps the exact payload fixed.
+
+## Failure modes and acceptance {#acceptance}
+
+Run each check at the layer that owns it. NR01 covers the raw reader.
+NR02–NR09 separate admission from live effects. NR11 tests recovery.
+P105-019 checks the rule, never the contents of a private projection.
+P113-004 and the relevant service owners exercise runtime behavior.
+NR10 compares only shared outputs across these boundaries.
+For AP02 successors use the G4 review function in predecessor mode
+through the CLI. Never present a successor as a new Genesis.
+
+Use one named set across N01, N16 and [AP01–AP02](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline).
+For a semantic mutation rebuild unrelated proofs, including pack
+signatures at import. For a byte substitution keep the original pin.
+Vary one condition per run. Compare the reason and the authority left
+after refusal, including on restart and restore.
+
+| ID | Input and required observation |
+| --- | --- |
+| NR01 | Parse raw packs with zero, one, two, three and four keys. Check both profiles. Repeat with duplicate names, wrong schema per key, null, extra member, a URL, wrong digest length, padded or noncanonical base64url, fractional revision, 0, 1, the integer maximum and maximum plus one. Only zero or four well-formed references pass parsing. Zero then fails Alpha admission. Check the integer maximum at parsing independently of revision continuity. |
+| NR02 | Replay AP01 rows 0–6. Show J1 approval at +1 h, signatures at +2 h and prospective G4 before pack approval at +3 h. Import just before +4 h is pending. Exercise separate startups at +4 h and +5 h. Both activate. Repeat with one target expiring earlier and with disjoint intervals. End authority at the earlier cutoff and refuse an empty intersection. At t0 + 365 days the policy is expired. Withhold on uncertain time at a boundary. |
+| NR03 | Remove each proof in turn. Substitute noncanonical target bytes. Try a control change through a refreshed attestation with unchanged pins. Exchange purpose, F, G or J. Substitute a correctly signed but unpinned policy. Try an endorsement, an attestation key or a Guardian intervention as authority. Refuse each, including after reload. |
+| NR04 | Run N01 A–C and the common substitution D. Give both pins the digest of the same altered r3 view. Change only case execution owner's Threshold from `none` to `D`. Refuse against the independent profile. Repeat with an altered cutoff or missing V4. Reordering object members before canonicalization or translating the UI has no effect. |
+| NR05 | Exercise N16 in ordinary, emergency and backup configurations. Include common recovery despite distinct keys, a jurisdiction with two of three shares, compromised separation of digest custody, selector or execution control and a depleted appeal reserve. Reject before use. Verify declarations and actual drills separately. |
+| NR06 | Run AP02 rows 0–5, including unsupported delegation, expired authority, weaker protected access, defective due service, excessive powers and removal of every pin on a configured successor. No implicit retirement. Outside Alpha test authorized retirement, protected remedies and refusal to restart at revision 1. |
+| NR07 | Run AP02 rows 6–9, then pair M/2 with S/1, replay an old pack, omit a predecessor, fork a target revision and change a controller without fresh evidence. Check both a valid and an expired predecessor. Refusal cannot extend either. On fresh import verify the chain from Genesis through an expired M/1 to an effective M/2 approved on time. Never activate M/1 during replay. |
+| NR08 | At handover preserve marker expiry and historical authority. At the same scope test one tick before T + 44 days and at the cutoff. Erasure alone cannot create a reservation. Reject reset, overlapping inputs, `R = T + 24 h` or a second veto after partial redraw. With private state unavailable withhold I2. No live marker or case is needed to review the pack. |
+| NR09 | Disconnect. Test each material bound at the limit and one over, a cycle and missing material. Only the within-budget complete input passes. Change an attachment or let evidence expire between G4 and G5. Withhold signing. Replay a still-fresh statement after known withdrawal. Refuse use without fetching a substitute. |
+| NR10 | Compare the permitted role, clock and disclosure projections, including X1–V4, at CLI, G4, loader, enrollment and consumption. Compare only shared fields. Exercise protected filing and expiry during a refusal. Inspect exports for restricted material. |
+| NR11 | Stage a valid future successor. Before activation retain the authorized predecessor and its version. Interrupt startup on either side of activation. After commitment lose the successor evidence, then separately restore a pre-activation backup. Never fall back to the old powers. Without trustworthy recovery evidence suspend new use and preserve redress. Revalidate the accepted set on recovery. |
+
+## Open questions
+
+Do full signed bundles including recovery variants fit the proposed
+local limits? Measure them before D9. Record any required revision
+explicitly. Do not truncate evidence to pass a limit.
+
+## Next actions and delivery order {#handoff}
+
+1. P076-048 reviews this design, the logical vectors and ownership
+   against the frozen inputs. Approval hands the reference contract
+   to P105-005. It requires no implementation result from that task.
+2. P105-005 supplies the common schema, mirror, raw reader and signed
+   shape fixtures with and without the four references. These prove
+   the pack shape only. P105-004 implements ceremony
+   verification. P105-006 tests continuity with explicit validator
+   outcomes, including refusal and recovery across the NR11 commit
+   boundary.
+3. After P105-005 and their respective prerequisites, P112-003 and
+   P113-003 jointly materialize the shared offline fixtures. P112-003
+   supplies the first three targets, view, independent pin and N01/N16
+   evidence. P113-003 supplies M, B, P, adoption, signatures and
+   AP01–AP02. Each owns its validator and supplies test inputs to the
+   other without waiting for the other's final acceptance.
+4. [P105-019](../105-swarm-genesis-founding-ceremony.md#nymosium-review)
+   uses P105-004 to assemble and sign complete test packs.
+   Compare offline CLI, G4 review data, loader and restore with the
+   actual validators. P105-008 renders that review. P105-016 exercises
+   the combined pack before D9. P113-004 verifies service consumption.
+   Operational independence, live decisions and Alpha qualification
+   remain separate evidence.

@@ -358,6 +358,13 @@ Status:
 
 ### Private reporting and accountability views (planned for Alpha)
 
+Consume the [P076-048 decision](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#validation)
+from the owner. Show which authority survives a refused successor.
+Keep prospective G4 review separate from current authority. In NR11
+show the loss of current evidence without presenting a superseded
+policy as active. Check NR04 and NR10 after restore. A missing or stale
+mandate must not appear as a sanction or prevent protected filing.
+
 [P098-024](../../40-proposals/098-alpha-ui.md#accountability-views)
 uses the protected participant surface. Render the
 [P112 knowledge matrix](../../40-proposals/112-nymosium.md#knowledge-matrix)

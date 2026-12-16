@@ -239,9 +239,12 @@ attestation roots, the presentation block, and the custody rules for
 **Reserved:** `federation-id`, `genesis-ceremony-id`, `previous-pack-digest`,
 pack version, issue time, signatures and digests, the `federation-root` and
 `electorate` custody rules, `rebuilders-custody?` (P106), every
-`guardian/*` field and every `provisional/*` field. Reserved fields change
-only by a new pack under C1–C4, subject to the ratchet for `guardian/*` and
-`provisional/*`.
+`guardian/*` field, every `provisional/*` field and all four
+[P076-048 policy references](076-federation-identity-and-network-selector/nymosium-policy-references.md#references).
+Neither suspension nor substitution is allowed, including through a
+provisional rule, a namespaced alias or an indirect target override.
+Reserved fields change only by a new pack under C1–C4, subject to
+the ratchet for `guardian/*` and `provisional/*`.
 
 **`min-yes`.** Every rule reduces to the minimum number of yes votes that can
 adopt it in the worst case (P103 §8.1). Validators compare class minima,
@@ -988,6 +991,9 @@ and loader. Apply the following cases at the layer that owns the constraint.
   or the signing cutoff via a lasting power, a provisional power and general
   `guardian/warm-up` overrides. Refuse all three routes. A change to the
   attestation roster leaves the successor signing roster and quorum intact.
+- For each P076-048 key refuse an intervention to add, suspend,
+  replace or remove it. Repeat under a provisional rule. Compare
+  the unchanged policy set against [NR03](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance).
 - The power-map validator refuses `root.custody/electorate` as reserved and
   accepts `root.custody/service-identity` only under the constitutive
   constraints in §4. P107-008 and P107-012 exercise the respective signed
@@ -995,7 +1001,7 @@ and loader. Apply the following cases at the layer that owns the constraint.
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
-| P107-001 | Guardian fields and custody rules in the shared root revision | todo | P076-BRAND-001; P105-005 | Deliver the root acceptance cases above for `electorate`, `service-identity` and `custody/suite`. Validate `guardian/*` and `provisional/*` against golden vectors for class minima as `min-yes`, reserved fields, the allowlist, ratchet steps, widening notice, IAL method ceilings and `guardian/ial-procedure`. |
+| P107-001 | Guardian fields and custody rules in the shared root revision | todo | P076-BRAND-001; P105-005 | Deliver the root acceptance cases above for `electorate`, `service-identity` and `custody/suite`. Validate `guardian/*` and `provisional/*` against golden vectors for class minima as `min-yes`, reserved fields including all four P076-048 references, the allowlist, ratchet steps, widening notice, IAL method ceilings and `guardian/ial-procedure`. |
 | P107-002 | `guardian-powers-core` | todo | P107-001; P103-016 | Pure library: `min-yes`, class checks, ratchet comparison, warm-up overrides, compilation of power specs to Electum specs, accession summary rendering; cross-language vectors |
 | P107-003 | Interventions and effective root | todo | P107-002; P103-017 | `guardian-intervention.v1`; overlay evaluation order; compare-and-swap for steering effects and composition of brakes; expiry, lifts and cooldowns; disclosure receipts from the log or outside witnesses; C5 folding of final interventions only, with gate symmetry and basis citation |
 | P107-004 | Bundle acceptance pipeline | todo | P107-003 | Strict parsing, size limits, prefilter, as-of key verification, disclosure check, idempotent fact log with provenance, one notification per bundle; carriers AD, INAC, contact attachments, updater, Seed Directory, Sensorium Web envelope; opt-in forwarding |

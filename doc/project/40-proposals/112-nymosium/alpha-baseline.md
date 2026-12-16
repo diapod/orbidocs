@@ -86,8 +86,9 @@ office views at enrollment, in Genesis and after a material change.
 
 Use one synthetic federation F and a single case jurisdiction J. Load
 the four [mandates](../112-nymosium.md#mandates) in fixed mode with
-matching authority, validity, revision and digest. Supply test authority
-for U1 execution alone. Refuse all identifying releases.
+authority and validity checked per purpose. Match each target to its
+own revision and digest. Supply test authority for U1 execution alone.
+Refuse all identifying releases.
 
 | Boundary | Positive input and expected limit |
 | --- | --- |
@@ -105,6 +106,12 @@ filing and correction.
 | A | The review mandate delegates selector recovery to the projection operator despite distinct signing keys. Reject common control under N16. |
 | B | Issuance authorizes revealing `participant-id` to the pool on replenishment. Reject the wider cell even with a valid signature and an otherwise matching matrix reference. |
 | C | Review pins revision 2 while accountability pins revision 3. Repeat with a stale confirmation cell, a missing Use/context column or an omitted V3 or V4 disclosure at enrollment. Refuse each mismatch before the affected operation. |
+
+**P076-048 integration D.** Extend the test set without changing r3.
+In [NR04](../076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance)
+both mandates pin the same altered matrix. Require N01 and N16 to
+reject against the independently admitted r3 digest even when both
+references agree and every enclosing signature is valid.
 
 These are inputs for future offline vectors. No signature, operational
 independence or measured result is asserted here.

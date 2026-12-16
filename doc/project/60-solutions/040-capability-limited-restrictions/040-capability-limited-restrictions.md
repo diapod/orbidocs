@@ -298,6 +298,14 @@ They own I2 reservation and correction upstream. Keep the private
 out of S040. Enforce the original effect expiry even on retry.
 Do not copy counting inputs, vetoes, reply keys or witnesses into
 the restriction store. Exercise AP05 and AP09.
+
+At [P076-048 handover](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#transitions)
+use only the admitted scope and a currently authorized instruction.
+A refused successor cannot cancel a valid effect. Missing current
+authority withholds new effects. Preserve independent expiry, filing
+and correction. Test NR07–NR08 without importing the count or private
+I2 marker into the restriction store.
+
 For [recovery before delivery](../../40-proposals/051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery),
 resolve `local/update-ref` only against the current effect source.
 Never export it as a case identifier or treat it as authority.

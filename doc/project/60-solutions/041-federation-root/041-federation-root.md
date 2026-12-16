@@ -236,6 +236,24 @@ lookups. Reject the conflicting N16 cases even with valid pack
 signatures. Evidence of operational independence and the P113
 policy result remain separate qualification requirements.
 
+**Planned loader contract.** Compose the [offline evidence](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#evidence)
+and family validators under [one decision](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#validation).
+Authenticate the pack first at import. Check the first three
+configurations by their signed pins. For the fourth verify M, its
+pinned policy, prior adoption and detached signatures. Verify the
+common view against the independently admitted P112-001 r3 digest.
+Keep the P113-001 r4 decision rules with Responsibility. Never load
+a case file to review the pack.
+
+Exercise the loader cases in [NR01–NR11](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance)
+with P105-006 and P105-019. Commit the accepted pack, policy pins
+and version together at startup. A staged pack leaves the accepted
+version unchanged. On refusal recheck the predecessor independently.
+After activation never revert to it on evidence loss. Verify restore
+against history independent of the backup, including withdrawals.
+Withhold new uses on unresolved continuity. Keep protected remedies
+and expiry available.
+
 ### Acceptance Profile Root Seeding
 
 Based on:

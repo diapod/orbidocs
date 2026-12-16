@@ -444,8 +444,8 @@ nothing, and a ceremony spread over several days resumes where it stopped.
 | G1 Profile | Federation id, derived slug, data-dir path, org id (after P076-040), invitation digest to confirm | Slug rules, marker match or absent directory |
 | G2 Identity | Passphrase, recovery phrase shown once | Passphrase confirmation, three randomly chosen phrase words re-entered |
 | G3 Enrollment | Enrollment file to send to the coordinator, own key fingerprint for a second channel | Proof verifies |
-| G4 Review | Federation parameters and federation-specific component fields in a fixed-height scrollable panel, raw canonical JSON on demand, and the payload digest | Federation id, ceremony id and invitation digest match; own key in roster; manifest roster equals draft roster; org id recomputes; genesis form (§7) |
-| G5 Sign | Unlock the key and approve root authorization. If the same Guardian takes new non-root assignments, show a second approval listing all those orgs and purposes. Export the file for each approved act. | Guardian types the first sixteen characters (96 bits) of the payload digest received through a second channel (D18). Both operations bind that draft. |
+| G4 Review | Federation parameters and federation-specific component fields in a fixed-height scrollable panel, raw canonical JSON on demand, and the payload digest | Federation id, ceremony id and invitation digest match; own key in roster; manifest roster equals draft roster; org id recomputes; genesis form (§7); [P105-019 prospective policy review](#nymosium-review) |
+| G5 Sign | Unlock the key and approve root authorization. If the same Guardian takes new non-root assignments, show a second approval listing all those orgs and purposes. Export the file for each approved act. | Guardian types the first sixteen characters (96 bits) of the payload digest received through a second channel (D18). Both operations bind that draft. Return to G4 on any change to the reviewed policy material. |
 | G6 Collect | Checklists for root authorizations and C1 consents, with signer fingerprints and a ⊖ control to remove a mistaken entry | At genesis require every root roster key's authorization and one consent per key newly appointed to any non-root purpose. Enable **Continue** when both checklists pass [§7](#custody-consent). |
 | G7 Compare | Pack digest, large and grouped, with the payload digest below | Guardian confirms that every Guardian read the same pack digest |
 | G8 Install | Target path | Root admission by the shared L1 core, then an atomic write |
@@ -463,6 +463,8 @@ the key identifier after restoration if the backend supports recovery.
 - every custody rule: purpose, mode, threshold and roster, with display names;
 - the family/version scope of the [schema endorsement mandate](#artifact-schema-mandate-acceptance),
   or its absence, using the same review data as the ceremony CLI;
+- the [Nymosium profile](#nymosium-review) or its permitted absence,
+  including the four pins, effective interval and control boundaries,
 - the attestation roster for endorsements;
 - the [successor signing policy](076-federation-identity-and-network-selector.md#guardian-root-signing-policy):
   its reference, resolved circle, ordinary quorum and, if present, the founding
@@ -1324,9 +1326,10 @@ D14, 5 by D19, 6 and 11 by D10, 7 by D15, 8 by D16, 9 by D17, 10 by D18.
 3. Build `federation-genesis-core` and the genesis host, then the wizard.
 4. Deliver the common root fields and the Agora and document-index rules
    under P105-005. Complete P076-045 and exercise its signed fixtures in
-   P105-017. Integrate that result with P106-002 and P107-001 in P105-016
-   before the first production pack. P105-006 adds loader
-   continuity and the fresh-installation chain check.
+   P105-017. Run P105-019 on the assembled Nymosium inputs. Integrate
+   both results with P106-002 and P107-001 in P105-016 before the
+   first production pack. P105-006 adds loader continuity and the
+   fresh-installation chain check.
 5. Propose the continuity rule as a `DIA-ROOT-001` amendment through its §10.
 6. Freeze the document index artifact and verify it against the P105-005
    anchor and custody rule (P105-010).
@@ -1344,6 +1347,13 @@ forms, duplicate nodes, per-route weights and both future discovery
 fields. Changing a pin or route order must invalidate the original
 signatures. Include the two-alias fixture in P105-016. Neither P076-047
 nor a DHT client gates this freeze.
+
+**Nymosium (P105-005).** Take the [P076-048 design](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff)
+as the input for the four fields. In NR01 check the raw reference
+shape in both readers. Separately verify canonical pack bytes and
+signatures with synthetic pins. Hand the reader and fixtures to
+the target owners before [P105-019](#nymosium-review).
+Reserve full profile acceptance for the assembled evidence.
 
 P105-005 supplies the signed fixtures for the two rules it adds. In the
 document-index fixture, use different root and index rosters and an index
@@ -1445,10 +1455,24 @@ Neither profile gates Genesis or the D9 freeze.
 
 #### P105-019 acceptance for Nymosium {#nymosium-review}
 
-Use the [P076-048 policy set](076-federation-identity-and-network-selector.md#nymosium-policies)
-in the P105-005 fixtures. In offline CLI verification and G4 before
-signing, show Guardians who may attest continuity, issue certificates,
-publish status, authorize opening, confirm sanctions and hear appeals.
+Use the [P076-048 reference set](076-federation-identity-and-network-selector/nymosium-policy-references.md#references)
+from P105-005 and the [shared evidence](076-federation-identity-and-network-selector/nymosium-policy-references.md#evidence)
+from P112-003 and P113-003. Use [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance)
+for the applicable offline checks. The wizard reviews Genesis only.
+For successors reuse the G4 projection in CLI predecessor mode.
+At G5 recheck the payload, evidence, status and time against the
+[review record](076-federation-identity-and-network-selector/nymosium-policy-references.md#validation).
+Changed or expired evidence requires fresh review, even for an
+unchanged draft. At G8 verify the assembled pack and required
+offline material. Installation alone cannot activate a future policy.
+Compare CLI and loader on identical inputs at the same stage and
+time. Test both sides of activation under NR11. Count the four
+references within the signed pack size limit. Charge their
+targets and proofs separately.
+
+In the offline CLI and at G4 before signing, show Guardians who
+may attest continuity, issue certificates, publish status, authorize
+opening, confirm sanctions and hear appeals.
 Show the affected operations, thresholds, freshness and erasure bounds.
 Do not disclose individual subjects or cases.
 
@@ -1483,8 +1507,10 @@ control with the issuer or a custody quorum can identify an author
 even without an identifying deposit. Show that the merits panel
 receives no threshold result and the reporter sees only a local remedy.
 
-Compare the pinned matrix and its projections offline. Reject a missing
-cell, a widened view, shared control including administrative recovery,
+Compare both view pins and the resolved artifact with the independent
+P112-003 digest. In NR04 reject two matching pins on an unapproved
+view even after fresh signatures. Reject a missing cell, a widened
+view, shared control including administrative recovery,
 shares recoverable in one jurisdiction and insufficient confirmation
 or appeal reserves after exclusions. Repeat in emergency mode. Key
 fingerprints cannot prove independence. Require separate operational
@@ -1511,7 +1537,8 @@ Reject resetting on a drop, timing from issuance, a rolling or
 indefinite marker, checking only the rise to three, rearming on
 timeout, a tie with A or a check only at adjudication. Reject
 using the I2 marker to block independent I3 review.
-At G4 and reload compare the prior and successor limits in AP02.
+For AP02 compare prior and successor limits in the shared G4
+projection, at signed import and after restart.
 Reject any policy that permits overlapping I2 input windows
 or changes a live marker's deadline on handover.
 Reject conflation with personal receipt for appeal,
@@ -1560,8 +1587,8 @@ applicable circle limits and measured headroom.
 | P105-002 | Profile slug and workspace contract | todo | — | Slug derivation with vectors (whitespace, refused characters, length, reserved names, non-injective cases); marker-based resume; refusal of nested and foreign directories; workspace layout |
 | P105-003 | Canonical assembled-pack bytes in the tool | in-progress (ASCII preimages) | — | The ASCII-profile checkpoint in Node `fedf4ee2ff0f` reads the same [fixture](../../schemas/golden/genesis-ascii-jcs.v1.json) in Rust and Python. It passed 116 Rust and 42 Python tests. `assemble` writes identical bytes from permuted detached inputs under the §6 order (P104 R2). Include a pair of valid CIDs whose ASCII and binary orders differ, and one CID in both classes. `verify` reports the payload and pack digests. Compare exact unsigned bytes, signed-pack bytes and both digests in the Python CLI and Rust loader on one shared fixture. Cover reordered members, escaped ASCII and U+007F in an admitted string. Exercise duplicate names, non-ASCII keys or values, floats and out-of-range integers at raw input in both readers. Preserve historical packs and the digest-pinned fixture. |
 | P105-004 | Continuity rule in tooling | todo | P105-003; P105-005 | Sign and export C1 for the displayed assignments. Run the [C1 and quorum fixtures](#custody-consent-acceptance) through strict assembly and verification in genesis and predecessor modes. Enforce C4 in `root-draft-from-roster` for org roots. Exercise planned rotation, emergency removal and unreachable thresholds. |
-| P105-005 | Common root fields, C1 consent, `document-index` and `agora-authority` in revised v1 | todo | P076-BRAND-001; P076-044 (signing contract); [P076-046](076-federation-identity-and-network-selector.md#distributed-bootstrap) (directory shape); [P076-048](076-federation-identity-and-network-selector.md#nymosium-policies) (Nymosium policy set); P104-020 (signed fixture) | Require nonempty `endpoints[]` on each directory, including singletons. Reject flat and mixed entries. Deliver `genesis-ceremony-id`, typed `documents`, `previous-pack-digest`, slug-form `federation-id`, the [org rule collection](#custody-purpose-revision) and the [two evidence shapes and fixtures](#custody-consent-acceptance) under D9/D20. Encode the §3 D9 integer bounds in the revised schema and its mirror. On standalone pack parsing in the CLI and the loader, accept pack version `9007199254740991` and refuse `9007199254740992`. Include the detached [time-receipt vectors](#root-signing-time-acceptance), its canonical signing bytes and pinned witness descriptor for P105-004 and P105-006. Reuse the P076-043 packs with and without extensions for [Guardian review](#extension-review-acceptance). Exercise the index fixtures, a root-only org, root plus Agora and root plus Agora plus the Messaging pair. Exercise both [Agora modes](#agora-custody-rule). Refuse a duplicate or unknown purpose, an unpaired Messaging rule, an empty namespace scope, a nonpositive TTL or an unreachable threshold. Changing only a namespace or TTL invalidates the original pack signatures. Include packs with and without the four Nymosium references for P105-019. Supply the signed fixtures to P105-010, P106-002, P107-001, P104-024 and P076-042. |
-| P105-006 | Loader continuity enforcement | todo | P105-005 | Before implementing admission, model in Lean the retention of the last accepted root after an invalid successor and the reachability of a valid successor. Compare both traces with the production Rust transition. Retain the authenticated predecessor, verify the link and run the [C1/C2/C3 fixtures](#custody-consent-acceptance) through startup and restore under their existing pin and version checks. Refuse a link-less pack on a bound data-dir. Exercise D12 signature and operator proofs, and `decision-bundle` with P107-009. On fresh installation check the chain to pinned genesis, or report D11 unverified continuity and re-evaluate the assignment difference when the chain arrives. |
+| P105-005 | Common root fields, C1 consent, `document-index` and `agora-authority` in revised v1 | todo | P076-BRAND-001; P076-044 (signing contract); [P076-046](076-federation-identity-and-network-selector.md#distributed-bootstrap) (directory shape); [P076-048](076-federation-identity-and-network-selector.md#nymosium-policies) (Nymosium policy set); P104-020 (signed fixture) | Require nonempty `endpoints[]` on each directory, including singletons. Reject flat and mixed entries. Deliver `genesis-ceremony-id`, typed `documents`, `previous-pack-digest`, slug-form `federation-id`, the [org rule collection](#custody-purpose-revision) and the [two evidence shapes and fixtures](#custody-consent-acceptance) under D9/D20. Encode the §3 D9 integer bounds in the revised schema and its mirror. On standalone pack parsing in the CLI and the loader, accept pack version `9007199254740991` and refuse `9007199254740992`. Include the detached [time-receipt vectors](#root-signing-time-acceptance), its canonical signing bytes and pinned witness descriptor for P105-004 and P105-006. Reuse the P076-043 packs with and without extensions for [Guardian review](#extension-review-acceptance). Exercise the index fixtures, a root-only org, root plus Agora and root plus Agora plus the Messaging pair. Exercise both [Agora modes](#agora-custody-rule). Refuse a duplicate or unknown purpose, an unpaired Messaging rule, an empty namespace scope, a nonpositive TTL or an unreachable threshold. Changing only a namespace or TTL invalidates the original pack signatures. Encode the [four closed references](076-federation-identity-and-network-selector/nymosium-policy-references.md#references) in both schemas. Exercise NR01 in both readers and supply signed shape fixtures with and without the set for P112-003, P113-003 and P105-019. These fixtures alone confer no policy authority. Supply the signed fixtures to P105-010, P106-002, P107-001, P104-024 and P076-042. |
+| P105-006 | Loader continuity enforcement | todo | P105-005 | Before implementing admission, model in Lean the retention of the last accepted root after an invalid successor and the reachability of a valid successor. Compare both traces with the production Rust transition. Retain the authenticated predecessor, verify the link and run the [C1/C2/C3 fixtures](#custody-consent-acceptance) through startup and restore under their existing pin and version checks. Refuse a link-less pack on a bound data-dir. Exercise D12 signature and operator proofs, and `decision-bundle` with P107-009. On fresh installation check the chain to pinned genesis, or report D11 unverified continuity and re-evaluate the assignment difference when the chain arrives. Model the [P076-048 handover](076-federation-identity-and-network-selector/nymosium-policy-references.md#transitions) with explicit validator outcomes. Exercise interruption, missing evidence and older backups in NR11. P105-019 reruns startup and restore with the actual validators. |
 | P105-007 | `federation-genesis-core` and genesis host | todo | P105-001; P105-002; P105-003 | Pure core with shared vectors; offline host with identity, signing, workspace and installation owners only; root admission shared with the loader; no network, launcher service or operator-binding publication |
 | P105-008 | Genesis wizard UI | todo | P105-007; P105-014; P105-019 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering of the P107 powers summary and [localized Ulysses pact review cases](#ulysses-pact-review). Compare the displayed successor rule, cutoff, witness fingerprint and clock-error bound with the signed fields for packs with and without a founding window. Run the [Nymosium review](#nymosium-review) with P105-019 fixtures. Run the [G4/G5 extension review cases](#extension-review-acceptance) with the P105-005 fixtures. |
 | P105-009 | Backup verification | todo | P105-007; P105-014 | Profile digest manifest; verification from each medium; software recovery-phrase checks and guidance on printed copies and passphrase separation; hardware recovery capability reported for a supported backend; self-revocation signed at G9 and verified from each medium (P107 D30) |
@@ -1571,7 +1598,7 @@ applicable circle limits and measured headroom.
 | P105-014 | Guardian composite suite and signed pack size | in-progress (software custody qualified) | P104-008 (Genesis derivation slice); P104-012; P104-020; P105-005 (pack-size fixtures) | The offline trial in Node `16228fdb1c18` exercises [software custody](#software-custody) through the Python CLI and pinned Rust helper. OpenSSL independently verifies the enrollment, root and C1 signatures, including a fresh signature after phrase recovery into a separate profile. Wrong passphrase, wrong CID, wrong domain and changed envelope material produce no signature. The custody qualification passed 43 Python, 3 standalone Rust and 23 identity regression tests. Node `85f2d18c8750` reuses the proof format and repeats the custody trial with 45 Python and 3 standalone Rust tests. Its separate P104-020 run verifies the assembled enrollment, root and C1 records in both directions. The [2026-11-29 branch review](104-post-quantum-cryptographic-migration.md#fed-crypto-review-20261129) repeated all 45 Python and 3 standalone helper tests at Node `3e8e36bf2920`. Noncanonical input or a family projection that changes the supplied bytes is refused before the helper opens the encrypted profile. Hardware, host wiring and measured pack capacity remain open. Under R5, use a 256-bit test entropy input and its 24-word BIP39 encoding to reproduce the same software Guardian descriptor in the genesis host and Python tool. Exercise create, lock, reopen, sign and phrase recovery with the versioned software key format, reject a wrong unlock secret and a 12-word Guardian phrase, and distinguish a hardware key reference and its recovery terms. Under R2, verify both components of a dual-role Guardian's root authorization and C1 consent in their respective domains. Refuse duplicates within either class and count only the root authorization toward quorum. Measure signing time and deliver the signed [pack-size fixtures](#pack-size-acceptance), counts, lengths and pins to P104-019 for startup and archive restore. |
 | P105-015 | Coordinator presets for Guardian powers | todo | P107-002 | `--powers technical|intervention|<file>` in `root-draft-from-roster`; refusal below P107 class minima; vectors |
 | P105-013 | Documentation and charter alignment | todo | P105-004 | Ceremony HOWTO (EN/PL) gains the genesis path, mesh exchange and C1–C4; `DIA-ROOT-001` amendment proposal for §6–7; glossary entry for *Key Guardian* versus *custodian* |
-| P105-016 | Verify the combined custody rules before the D9 freeze | todo | P105-004; P105-005; P105-006; P105-017; P105-019; P106-002; P107-001 | Run a signed minimal org pack and a signed pack combining every purpose in the [inventory](#custody-purpose-revision), with the Messaging pair, a community gate and root-appointed rebuilders. Check canonical schema and Node mirror through Schema Gate, then compare ceremony verification and daemon loading on the same bytes. With two HTTPS aliases in one directory's `endpoints[]`, verify the signed order and pins in both readers and one trust entry with one weight after restart. Compare CLI and loader decisions for the P105-019 policy sets. Assert each purpose resolves to the expected roster, threshold, mode, suite and purpose-specific fields. Exercise §7 consent and root quorum with distinct rosters. Refuse a duplicate purpose within one policy, a missing feature-required rule in an otherwise correctly signed pack, and a rule changed after signing. Retain the fixtures for the named consumers. |
+| P105-016 | Verify the combined custody rules before the D9 freeze | todo | P105-004; P105-005; P105-006; P105-017; P105-019; P106-002; P107-001 | Run a signed minimal org pack and a signed pack combining every purpose in the [inventory](#custody-purpose-revision), with the Messaging pair, a community gate and root-appointed rebuilders. Check canonical schema and Node mirror through Schema Gate, then compare ceremony verification and daemon loading on the same bytes. With two HTTPS aliases in one directory's `endpoints[]`, verify the signed order and pins in both readers and one trust entry with one weight after restart. Compare CLI and loader decisions for the P105-019 policy sets. Measure full pack and offline bundle bounds separately. Assert each purpose resolves to the expected roster, threshold, mode, suite and purpose-specific fields. Exercise §7 consent and root quorum with distinct rosters. Refuse a duplicate purpose within one policy, a missing feature-required rule in an otherwise correctly signed pack, and a rule changed after signing. Retain the fixtures for the named consumers. |
 | P105-017 | Integrate the federation's schema endorsement mandate into Genesis | todo | P105-005; [P076-045](076-federation-identity-and-network-selector.md#artifact-definition-mandate) | Complete P076-045 and run the [CLI and offline acceptance](#artifact-schema-mandate-acceptance) with its fixtures. Supply both the minimal pack and the pack carrying the mandate to P105-016. |
 | P105-018 | Retrieve normative texts through Agora and Artifact Delivery | deferred | P105-010, P104-023 vectors, P035, P042 / S017, S023 | Specify the shared content profile, bind both readers to one verifier and pass [DR01–04](#document-retrieval-acceptance). P105-011 carries the index. [P110-007](110-dns-independent-federation-bootstrap.md#document-retrieval) covers live DNS-free retrieval. |
-| P105-019 | Review Nymosium and accountability mandates | todo | P105-005, P076-048 | Supply the offline [Nymosium review](#nymosium-review) fixtures and CLI results to P112-003 and P113-003, including the [fixed policy chain and refusals](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) in AP01–AP02, disclosure refusals and N16 checks of the matrix, exceptions, pool retention, selector and execution control and reserves. P105-008 consumes the same fixtures at G4 and P105-006 verifies the loader projection. Check the P113-001 r4 procedure, disjoint inputs across successors, marker cutoff and separate clocks against P076-048 at G4 and reload. |
+| P105-019 | Review Nymosium and accountability mandates | todo | P076-048, P105-004, P105-005, P105-006, P112-003, P113-003 | Assemble signed test packs from the [shared inputs](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). Run [offline review](#nymosium-review) and the applicable NR01–NR11 checks with N01/N16 and AP01–AP02. Compare stage-specific decisions, reason and remaining authority in CLI, G4 projection, loader and restore. Use predecessor mode outside the Genesis wizard. Verify the independent r3 view and r4 marker continuity, clocks and disjoint inputs across successors. Supply the same fixtures and projection to P105-008, P105-016 and P113-004. |
