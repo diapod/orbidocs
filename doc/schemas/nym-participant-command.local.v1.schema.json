@@ -108,6 +108,38 @@
           "const": "nym-participant-command.local.v1"
         },
         "action": {
+          "const": "prepare"
+        },
+        "certification/ref": {
+          "$ref": "#/$defs/key"
+        },
+        "phase": {
+          "enum": [
+            "mint",
+            "adopt-mint"
+          ]
+        },
+        "step/digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "certification/ref",
+        "phase",
+        "step/digest"
+      ]
+    },
+
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "nym-participant-command.local.v1"
+        },
+        "action": {
           "const": "bootstrap"
         },
         "certification/ref": {

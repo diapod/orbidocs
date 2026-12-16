@@ -500,10 +500,36 @@ For `targetDigest` hash JCS of the following typed value.
 
 | Action | Target in the private owner |
 |---|---|
+| `prepare` with `mint` or `adopt-mint` | `[intentDigest, custodian, observedVaultDigestOrNull]` from the sealed application and the supervised participant partition |
 | `bootstrap` | Exact verified request digest as a JSON string |
 | `send` | `[family, artifactId, artifactDigest]` of the retained prepared envelope |
 | `reply` | `[peer, family, artifactId, artifactDigest]` of the admitted reply offer |
 | `consent` | `[peer, family, artifactId, artifactDigest, offerKey, notificationId, decisionGeneration]` of the bound offer and INAC notification |
+
+The first preparing checkpoint indexes its own random exchange handle.
+A legacy checkpoint without an indexed handle remains read-only. Read the
+next step with the certification grant and an active prepare permission.
+A fresh prepare decision over that step is mandatory for each effect.
+The first choice alone must never mint. Bind the input to the same
+enrollment, applicant revision, lease, custodian and exact Vault head.
+Only an independently witnessed initial Vault may use a null digest.
+An unreadable or lost Vault cannot establish that condition. Otherwise
+use the SHA-256 digest of the canonical sealed head observed at step
+selection. For adoption this is the already installed head. Check the
+same head against its immutable snapshot. Recheck the live participant
+authority on the reserved revision before generating a key and through
+installation, then on the saved revision before releasing a result.
+
+For `mint`, require current recovery coverage, reserve the mint in the
+sealed applicant journal before creating key material, then seal and
+sync the new Vault snapshot and latest pointer before saving the nym ID.
+Require fresh recovery coverage after the Vault changes. This step does
+not sign a request, export recovery material or make a submission.
+Once reserved, never mint again for that operation. With a matching
+durable snapshot and latest copy, `adopt-mint` can recover the same active
+entry under the same custodian. An orphan reservation without this
+evidence requires reconciliation. A lost final response is recovered by
+reading the same certification reference.
 
 For an unbound reply, derive the expected issuer peer, sealed schema and
 artifact identifier from the adopted profile and verified exchange. Resolve

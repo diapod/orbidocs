@@ -154,6 +154,42 @@
           "additionalProperties": false,
           "properties": {
             "action": {
+              "const": "prepare"
+            },
+            "phase": {
+              "enum": [
+                "mint",
+                "adopt-mint"
+              ]
+            },
+            "step/digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "target/digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "step/until": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 30,
+              "format": "date-time",
+              "pattern": "Z$"
+            }
+          },
+          "required": [
+            "action",
+            "phase",
+            "step/digest",
+            "target/digest",
+            "step/until"
+          ]
+        },
+
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
               "const": "bootstrap"
             },
             "phase": {
