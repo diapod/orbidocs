@@ -639,6 +639,19 @@ as for signing. Recheck the live decision before committing approval and
 before releasing the result. A passive read returns the preserved document
 with no actionable review and cannot advance the operation.
 
+For a participant signature, require the persisted approval of this
+exact preview and the same live candidate decision. Check the applicant
+checkpoint in the participant partition. The supervisor must pin the
+custodian and a current recovery witness for the subject and the exact
+sealed Vault digest. Its checks at commit must be local and nonblocking.
+S026 consumes the approved preview under the existing per-certification
+clock and the live participant lease. Do not advance issuance or export
+the key. Release the signature only after the authorship checkpoint and
+its final fence. After response loss, verify the stored signed record
+against the preserved preview and certificate. Passive recovery requires
+the authorized session and access to the retained result, but no further
+use of the nym signing key.
+
 Prepare and preview return the same projections as certification and
 result respectively. The other mutations return their owner's projection.
 An applicant step can only advance its expected predecessor. Reject
