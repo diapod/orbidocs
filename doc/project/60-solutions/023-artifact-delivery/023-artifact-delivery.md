@@ -422,9 +422,9 @@ The daemon-level knobs are intentionally small:
   limit. The referenced component must exist in the daemon middleware config at
   startup;
 - `artifact_delivery_acceptors.in_process` declares host-composed acceptors
-  built by `ad-host`; the daemon supplies only effect shims. The MVP supports
-  `invoke = "inac.push"`, `invoke = "agora-record.ingest"`,
-  `invoke = "memarium-blob.accept"`, and `invoke = "contact-request.receive"`.
+  built by `ad-host`. The daemon supplies effect shims. Supported examples
+  include `invoke = "inac.push"`, `invoke = "agora.record.ingest"`,
+  `invoke = "memarium.inac.accept"` and `invoke = "contact.request"`.
 - `artifact_delivery_acceptors.json_e_flow` declares pure JSON-e Flow inbound
   acceptors. These flows are compiled once at daemon startup, must contain a
   `respond` step that yields an `InboundAdmissionResult`, and cannot declare host
@@ -1509,6 +1509,34 @@ then partial failure and lost acknowledgement. Prove safe target recovery
 before using a shared stage with retries. Supply the smallest failing input
 before proposing any AD extension. Keep relationship and kind semantics
 in the resolver and domain owners. No new transport or per-kind send API.
+
+### Proposed receiver composition {#f2f-intake}
+
+[P042-F2F-005](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition)
+keeps one acceptor per dispatch key. Reuse the pure evaluator within
+that owner when configured. The existing `json_e_flow` acceptor returns
+an admission result directly. It cannot perform a storage write.
+Configuring `memarium.inac.accept` and
+`artifact_delivery_acceptors.memarium_blob_custody` selects a space for
+encrypted blob facts only. It supplies no direct-copy policy for
+`agora-record.v1`.
+Do not register a second acceptor to run after it. Compare a static
+choice and a Flow choice through one validated effect path in F2F03.
+
+Verify the native record or blob identity separately from the AD
+transfer ID. Compare retained bytes to the original transfer digest.
+A resolver returning the whole canonical Memarium fact cannot replace
+the original payload. For F2F09 try existing AD custody claim and hold
+operations under their actual lifetime and size bounds. Record unmet
+[P040 requirements](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits)
+before extending a port. Keep quota ownership with the receiving store.
+
+In `node:artifact-delivery/src/lib.rs`, standard `admit` can return a
+final ledger entry without invoking the acceptor. Its generic identity
+does not independently bind the local recipient, purpose or grant.
+Verify those bindings before replay and test a cached success after
+rotation. Reconcile a committed storage decision after a lost AD result
+by its original attempt. Never run a second replacement to repair it.
 
 ## Must Implement
 

@@ -459,6 +459,13 @@ per-destination observations. Distinguish the forwarding contact from
 the author. Never infer relay removal from an unobserved record or
 expose a sealed deposit through search or conversation previews.
 
+For [receiver limits](../../40-proposals/065-local-relationship-layer.md#f2f-overrides)
+show the owner the effective count, bytes, lifetime and limiting rule
+per kind. Distinguish overrides from inherited values. Explain which
+future copies may rotate before enabling it. Show sizes and counts
+without revealing hidden content. F2F09 must show that changing an
+allowance cannot enable unattended intake or remove a live promise.
+
 ## May Implement
 
 ### Archivist and Retrieval Views

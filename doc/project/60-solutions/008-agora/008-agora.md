@@ -2401,6 +2401,12 @@ the verified author record across paths. A direct observation belongs
 to the local viewer and cannot supply relay readback, create a public
 thread entry or trigger synchronization.
 
+In F2F03 reuse envelope and family validation before the receiver's
+[local decision](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition).
+Keep `agora.record.ingest` on the relay path. In F2F09 rotate a local
+comment or opinion and verify that an independent relay observation,
+thread position and revision chain survive.
+
 ## May Implement
 
 ### Agora Relay Capability Passport

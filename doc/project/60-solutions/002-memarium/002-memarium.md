@@ -454,6 +454,26 @@ Exercise existing storage and erasure with F2F03, F2F06 and F2F09.
 A sealed deposit remains outside participant read projections. Keep
 readable records distinct from opaque custody and relay replication.
 
+### Proposed direct-copy inventory {#f2f-inventory}
+
+For [P040-F2F-004](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits)
+start with a private allocation owned by the receiving participant in
+Personal. Use one exact byte store with separate claims and provenance.
+A configured alternative must pass the same owner checks. Keep hidden
+copies out of general search, export, backup and replication unless
+separately authorized. Avoid a new top-level space per family.
+
+Reuse bounded reservation, hold and retirement operations through owner
+ports. Test actual reclamation before enabling rotation. Cache eviction,
+logical forget and a new fact appended to mixed history cannot provide
+that evidence. Do not copy the body into an unbounded fact stream.
+Exercise [F2F09](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-rotation-tests)
+with shared bytes and a full target. Check logical usage and physical
+allocation separately across restart. Refuse when either is unbounded.
+A target switch must participate in the same owner and node limits.
+If the store cannot reserve across targets or recover a replacement
+without sacrificing a prior live claim, refuse that operation.
+
 ## May Implement
 
 ### Context Enrichment (PreInput)

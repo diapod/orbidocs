@@ -755,6 +755,77 @@ before adding a resolver or policy hook.
   sender gains no Messaging permission, topic subscription, visibility
   or redistribution rights from the rule.
 
+##### Contact and group limits {#f2f-overrides}
+
+**Proposed, 2026-12-17.** Start with a finite receiver default. Allow
+optional overrides for a local group or a single verified contact. Keep
+the rules in receiver policy, keyed by stable local references. Reuse
+membership and policy references. Leave relationship retention profiles,
+reserved class definitions and remote passports unchanged. A group here
+sets a per-member allowance. It neither pools nor multiplies capacity.
+
+Example receiver data for the comment allowance within one contact.
+The references stand for local policy subjects. These are illustrative
+inputs to [P040 accounting](040-custodial-redelivery-and-tombstones.md#f2f-limits),
+outside the current relationship schema.
+
+```json
+{
+  "kind": "comment",
+  "overflow": "refuse",
+  "default": {"records": 3, "bytes": 1048576, "max-seconds": 604800},
+  "groups": {
+    "trusted": {"records": 6, "bytes": 2097152},
+    "example.org/neighbors": {"records": 4, "max-seconds": 86400}
+  },
+  "contacts": {
+    "local-contact:ola": {"records": 8}
+  }
+}
+```
+
+1. Resolve the forwarding contact within the receiving participant's
+   scope. Verify the current device binding and group memberships locally.
+   Refuse an ambiguous identity or stale required evidence. Never take
+   the author's nym, transport address or A's group selector as the key.
+   Bind overrides to the owner's canonical contact reference and class
+   IDs. Do not transfer an override to a new contact reusing a display
+   name. Reconcile outstanding charges on a verified rebind before
+   enabling new allocations.
+2. Resolve **each numeric limit** for the verified kind. Use an
+   explicit contact value first, otherwise the minimum of all matching
+   group values present for that field, otherwise the finite default.
+   Reject unknown references at configuration time. A missing override
+   inherits. Require positive finite integers. Use a separate denial for
+   blocking a contact. No allowance can override a denial.
+   Keep `overflow` separate from these numeric overrides. Switching a
+   kind to `rotate-oldest` requires receiver opt-in and applies only
+   to eligible copies under [P040](040-custodial-redelivery-and-tombstones.md#f2f-limits).
+3. Intersect with operator and owner ceilings, contact-wide and kind-wide
+   budgets, sender terms, grant and the
+   [disposition](042-inter-node-artifact-channel.md#f2f-disposition).
+   Limits can narrow an authorized operation. Raising a default grants
+   no new permission to receive, retain, rotate or display. Do not send
+   local references, resolved limits or membership reasons to the peer.
+4. Recompute at admission, commit and retry against the same live
+   inventory, including reservations. Replacing a device, grant or
+   membership cannot reset usage. When an inventory cap falls below
+   current usage, suspend new allocations there until usage fits.
+   A shorter lifetime ceiling applies to new claims. Preserve existing
+   terms and handle revocation separately.
+
+**F2F04 and F2F09.** With both groups, a contact without an override
+gets 4 records, 2 MiB and one day in either group order. Ola gets 8
+records with the same bytes and time. Set the operator ceiling to 5
+records and observe at most 5 for Ola. Remove her override with 5 live
+copies and check that all survive while new allocations stop. Remove
+both memberships and verify the default for an independently authorized
+contact. Repeat with no grant, a current block and an unresolved binding.
+All three refuse even with the larger allowance. Rebind Ola's device
+and verify the same usage. Reuse her display name on an unrelated
+contact and verify no inherited override. Changing comment limits
+leaves opinion, rumor and opaque deposit rules unchanged.
+
 #### Middleware Trust Requirements Declaration
 
 Middleware packages declare *trust requirements*, not trust decisions.
@@ -1142,5 +1213,5 @@ track.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P065-F2F-001 | Bind selection and receiving policy independently | todo | P065-M6, P040-F2F-001 | Compare group expansion and explicit targets. Demonstrate default denial, opt-in, asymmetric membership, ambiguous identity and owner isolation. Record any missing input before extending the evaluator. |
-| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-001, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, group changes and a second local participant. No rights via friendship alone. |
+| P065-F2F-001 | Bind selection and receiving policy independently | todo | P065-M6, P040-F2F-001 | Compare group expansion and explicit targets. Demonstrate default denial, opt-in, asymmetric membership, ambiguous identity and owner isolation. Resolve [finite allowances](#f2f-overrides) by contact, group and kind. Record any missing input before extending the evaluator. |
+| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-001, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. No rights via friendship alone. |

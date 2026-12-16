@@ -719,6 +719,10 @@ exercise F2F05 with a forwarder and F2F06 with a sealed deposit. Reuse an
 existing authorized conversation and a local reference. No message is
 sent or stored by the card. Hiding the source must hide its preview.
 
+In F2F09 release the last direct claim through rotation and reopen the
+conversation after restart. No stale card or cached preview survives.
+The contact's independent Messaging permission remains unchanged.
+
 ## Implementation Tracker
 
 Completed rows retain their measured scope. S027-009 is a separate continuation

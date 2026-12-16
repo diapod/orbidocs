@@ -353,6 +353,12 @@ keeps recipient-bound private delivery separate. For F2F08 and F2F10
 check disclosure before the offer and reuse contextual counting after
 admission. Receiving another copy never restores withdrawn influence.
 
+For F2F01 supply the required egress classification before adding INAC
+targets to an Agora plan. A route change alone cannot supply it.
+In F2F09 use a separate [public rumor allowance](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits).
+Rotating a local copy cannot undo a withdrawal, reset source counting
+or consume the private signal budget.
+
 ## May Implement
 
 ### Aggregate Topic Notices

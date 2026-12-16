@@ -241,9 +241,9 @@ Multiple-custody is explicit:
   overlapping scopes,
 - each custodian acts independently; there is no coordination requirement
   between them,
-- content-addressing (`record/id`) ensures that overlap produces no
-  divergence — multiple custodians converge on the same authoritative
-  bytes.
+- `record/id` identifies the logical record. For byte-exact custody
+  verify the transfer digest and signature too. Independent sealed
+  deposits of the same record can have different outer bytes.
 
 #### Direct copies under a receiver's policy {#f2f-custody}
 
@@ -262,9 +262,10 @@ the following decisions independent. Refuse any use without its own basis.
 **Implementation recommendations.** Start with [P065 local policy](065-local-relationship-layer.md#f2f-policy),
 the existing `memarium.custody` capability and `memarium-custody@v1` scope.
 Reuse peer, schema, content type, artifact bounds, `max_bytes`, `max_records`,
-`duration_seconds`, expiry and revocation checks. Keep owner, target space,
-aggregate budgets and viewer preferences in local policy. Test existing
-scope data and exact artifact grants before proposing any wire change.
+expiry and revocation checks. Apply any `duration_seconds` at the storage
+owner. Keep target space, aggregate budgets and viewer preferences in
+local policy. Test existing scope data and exact artifact grants before
+proposing any wire change.
 A transport limit alone cannot establish durable retention or authorize
 inspection of an encrypted inner kind. For sealed custody limit the outer
 class or require verifiable evidence of the allowed class. Never trust a
@@ -272,11 +273,12 @@ sender label or decrypt to classify.
 
 For this profile, realize the Transfer step through AD and INAC
 `push` under the scoped grant. No additional listener is needed.
-Use [Memarium](036-memarium.md#f2f-storage) for the actual hold. Reuse
-the encrypted `memarium-blob.v1` path for opaque custody where supported.
-The daemon's default target space is `public`. Require evidence of owner
-isolation and exclusion from public views and replication in the selected
-space before acceptance. Never fall back to the default on failure.
+Use [Memarium](036-memarium.md#f2f-storage) by default or an equivalent
+receiver-configured target. Reuse the encrypted `memarium-blob.v1` path
+for opaque custody where supported. The current blob acceptor's target
+space defaults to `public`. Require evidence of owner isolation and
+exclusion from public views and replication in the selected space before
+acceptance. Never fall back to the blob default on failure.
 A receiver that should not read the record receives **only** the sealed
 representation, with no readable fallback, shared public index or key.
 For a sealed deposit bind the offer, grant, receipt and retry to the
@@ -298,7 +300,8 @@ self-custody supplies no such evidence.
   only with durable storage. Reconcile interrupted writes on restart.
   Freeing storage does not refund the passport's consumed `max_records`.
 - Anchor the deadline at first acceptance, bounded by the signed expiry,
-  stated duration and local ceiling. Retries reuse the original result.
+  stated duration and local ceiling. On retry distinguish the original
+  outcome from current availability.
   Renew only through fresh consent. Revocation stops new use immediately
   on observation and ends the affected grant. Release its claim without
   erasing independently authorized holds. Remove unneeded bytes, indexes
@@ -312,6 +315,86 @@ self-custody supplies no such evidence.
   A later 404 cannot undo an observed policy removal or expiry.
   Respect supersession, author withdrawal and restrictions on current use
   even if historical bytes remain lawfully held.
+
+##### Storage limits and rotation {#f2f-limits}
+
+**Proposed, 2026-12-17.** Resolve one local
+[disposition](042-inter-node-artifact-channel.md#f2f-disposition).
+`committed` reserves space through the promised deadline, subject to the
+grant's release rules. `best-effort` permits a disposable copy until a
+maximum age. Report the latter as a local copy with no guarantee of future
+availability. Never count it toward a promised replica set. If terms
+require custody, refuse when only disposable storage is available.
+
+**Reuse the following controls at their existing boundaries.**
+
+| Existing control | What it bounds | Remaining check |
+| --- | --- | --- |
+| [INAC](../60-solutions/017-inter-node-artifact-channel/017-inter-node-artifact-channel.md#f2f-copies) inbound budgets | First matching transfer size and request rate rule | Also cap pending offers and concurrent reservations. A node ID is not a contact budget. |
+| Custody passport | Expiry, optional `max_bytes` per transfer and `max_records` consumed before domain admission | Enforce the retention deadline separately. A failed store can still consume a transfer. Removing an item never refunds one. |
+| [AD custody](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#f2f-intake) | Local claims, holds, bytes, lifetimes and parallel writes | Reuse prepare, hold, release and recovery where applicable. A local AD claim alone proves no peer promise. |
+| [Memarium](../60-solutions/002-memarium/002-memarium.md#f2f-inventory) | Transient cache expiry and oldest-entry eviction | Verify durable reclamation separately. Hiding an entry cannot free a journal allocation. |
+
+**Admission and accounting.** Use finite record and byte ceilings for
+the node, receiving owner, contact across all kinds, kind across contacts
+and contact within kind. Enforce all simultaneously. Separate comments,
+opinions, public rumors and sealed deposits. Charge the authenticated
+forwarding contact using [P065](065-local-relationship-layer.md#f2f-overrides).
+Classify from verified family evidence. Charge opaque deposits to the
+outer class only. Refuse an unverified class. Bound provisional work
+before parsing and check actual encoded length before admission.
+
+1. Charge each independent claim one record and the full admitted
+   representation size, even if bytes are shared. Deduplicate only exact
+   retries in the same scope before checking free space. Include pending
+   allocations across all targets. Separately bound physical storage
+   including staging, indexes, logs and pending reclamation. Leave
+   headroom for recovery and unrelated local data.
+2. Release expired claims first. Default overflow is `refuse`. An explicit
+   `rotate-oldest` rule for best-effort intake must still be active at
+   commit. Replace only disposable claims admitted as rotatable for
+   this owner, contact, kind and purpose on the same target.
+   Order by first local acceptance then durable local sequence. Ignore
+   author time, reads and retries. Skip pinned, protected and promised
+   material. Never displace self-custody, evidence, another owner's data
+   or a different contact's copies.
+3. Plan the smallest prefix of eligible claims that covers both the
+   count and byte deficits. Refuse an oversized item, insufficient
+   candidates or inadequate physical staging space without eviction.
+   Serialize reservations across targets sharing a limit. Reserve
+   replacement claims exclusively and charge only the positive net
+   increase per logical limit. No competing write may spend a pending
+   release. Reserve the full physical staging cost until commit or
+   rollback. Bound abandoned reservations and release them on recovery.
+4. Recheck authority, limits and each selected claim at commit. A new
+   pin or expired reservation invalidates the plan. Commit replacement
+   and releases as one recoverable decision. On failure before commit
+   preserve all prior live claims. After commit recover exactly once.
+   Credit physical bytes only after proven reclamation.
+5. Remove the released claim's views and conversation preview. Preserve
+   independent holds and authorized relay views. Bind a finite retry
+   deadline to each approved attempt. Retain minimal replay evidence
+   through that deadline. Afterwards require a fresh authorized attempt.
+   A retry cannot recreate a rotated copy, refresh its age or claim it
+   is still held. Refuse unverifiable retries after recovery.
+
+##### F2F09 storage vectors {#f2f-rotation-tests}
+
+Run with a controlled clock, receiver B and two distinct sending contacts.
+Each row starts fresh. Use synthetic lengths at the accounting port.
+For end-to-end runs use real encoded sizes and adjust the byte caps
+to reproduce the same fit and eviction boundaries. Keep unrelated
+limits loose except where the vector changes them.
+
+| Case | Input | Required result |
+| --- | --- | --- |
+| Limits | In one contact's comment bucket allow 3 records and 10 KiB. Admit 3, 4 and 2 KiB in order. Offer 6 KiB. | Default refusal preserves all three. With rotation enabled throughout, release 3 then 4. Retain 2 and 6 KiB. Reverse author times and tie local timestamps to exercise the sequence. |
+| Isolation | Repeat with only the 2 KiB claim disposable, then with an 11 KiB arrival. Fill the owner limit using another contact's opinions. | Each infeasible request leaves all live claims intact. A sealed deposit cannot claim the opinion allowance. |
+| Race | Race two targets for the last owner slot with rotation off. Then race two replacements for the same oldest claim. Pin it or revoke one grant before commit. Crash before and after commit in separate runs. | At most one allocation uses the slot or the selected claim. No eviction under a stale plan. Restart yields the old set or the committed replacement, without double debit or leaked reservation. |
+| Retry | Retry at full capacity and after rotation. Reuse an attempt key with a different recipient, grant, purpose or digest. Fail storage after passport consumption. | No eviction on exact retry. No current hold after rotation. Reject changed bindings before cached success. A pre-admission debit survives a failed write without creating a hold. |
+| Lifetime | With seven days allowed locally, use a one-hour passport duration and a later signed expiry. Retry at 59 minutes. Restart at one hour. | No extension. The claim is unavailable at the original deadline. Refuse a two-hour promise under the same limits. |
+| Reclamation | Retain a second independent claim on shared bytes. Retry a rotated transfer. Simulate an append-only target with no staging space. | No false physical credit, renewed term, resurrection or collateral deletion. Refuse before displacing anything on the full target. |
+| Overrides | Run [contact and group cases](065-local-relationship-layer.md#f2f-overrides) with both static and Flow decisions. | The same claims fit in both runs. No extra quota through multiple memberships, devices, passports, restarts or target changes. |
 
 ### 4. Default: Indefinite Self-Custody
 
@@ -523,8 +606,9 @@ Use the shared [F2F acceptance fixtures](042-inter-node-artifact-channel.md#f2f-
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P040-F2F-001 | Freeze independent permissions | todo | P042-F2F-001 | Map receive, retain, read and forward decisions to existing grants and policy. Refuse missing scope. Permit authorized sealed custody without a read key and refuse access to the contents. |
-| P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036 | F2F03, F2F06 and F2F09 at the storage boundary. Verify restart, quota races, exact retry, independent expiry and recovery by the authorized holder. |
+| P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036 | Exercise basic holds from F2F03, F2F06 and F2F09 with fixed limits and rotation off. Verify restart, quota races, exact retry, independent expiry and recovery by the authorized holder. |
 | P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F07 and F2F09 evidence at the custody boundary. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
+| P040-F2F-004 | Bound inventory and exercise opt-in rotation | todo | P040-F2F-002, P042-F2F-005 | Run [F2F09 storage vectors](#f2f-rotation-tests) against the owner port with resolved dispositions. P042-F2F-003 covers transport. Prove concurrent reservations, stable ordering, physical headroom and restart. Preserve promises and refuse unsafe replacement. |
 
 ### Other follow-up
 

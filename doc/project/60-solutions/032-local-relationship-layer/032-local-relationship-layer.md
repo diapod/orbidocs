@@ -484,6 +484,13 @@ through the existing predicate evaluator. The `friends` example above
 requires matching local grant policy. Preserve the seed defaults and
 test that contact or class membership alone never authorizes deposits.
 
+Compute [contact and group allowances](../../40-proposals/065-local-relationship-layer.md#f2f-overrides)
+inside the host after verifying the relationship binding. Resolve
+numeric fields separately from predicates. Retain the same contact
+budget across routes and devices. Test overlapping groups in both
+orders and a contact override above the operator cap. A Flow sees
+only the bounded decision it needs. Keep group and contact data local.
+
 ### Middleware trust requirements declaration
 
 Middleware declares requirements, not decisions. Package manifest:

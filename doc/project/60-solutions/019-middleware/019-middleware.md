@@ -465,6 +465,17 @@ The executor class is not the authority boundary by itself. Authority comes
 from host-owned grants: module authtok, capability passport, local config,
 dispatch gate, schema validation, timeout, size limits, and audit policy.
 
+### Proposed direct-copy decisions {#f2f-flow}
+
+For [P042-F2F-005](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition)
+reuse a registered JSON-e Flow instance with an explicit input projection,
+bounded render and respond steps and empty `allowed_calls`. Its local
+output has the same contract as the static choice. Validate both in
+the domain acceptor. Keep owner resolution, grant checks, quota, writes
+and release in host services. In F2F03 compare both choices and reject
+a missing instance, forbidden call or invalid response before any write.
+This profile adds no general storage capability to AD admission.
+
 ### Multiplexed Channel Direction
 
 P080's active channel uses V2 hello, acceptance, frame and host-capability-call

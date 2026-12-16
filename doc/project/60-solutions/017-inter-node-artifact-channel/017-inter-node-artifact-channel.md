@@ -191,6 +191,15 @@ ordinary relay admission and reject ambiguous dispatch. F2F03 must show
 local retention without a relay and no relay side effect with one.
 F2F06 exercises encrypted custody independently.
 
+Reuse `inac_peer_transport.inbound_budgets` for early size and rate
+checks. Exercise both an invitation and a passport push without an
+offer. Both require the [receiver disposition](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition)
+and inventory check at admission. In F2F09 verify that two device
+routes for one contact share the same local allowance. Preserve
+passport consumption independently of storage release. A transfer
+debit may precede domain refusal. It proves neither admission nor a
+live hold. Check the duration at the storage owner.
+
 ## Planned Messaging Admission Reconciliation {#messaging-admission-reconciliation}
 
 The [S027-009 tracker](../027-messaging-middleware/027-messaging-middleware.md#consent-loss-recovery-tracker)
