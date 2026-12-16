@@ -232,7 +232,10 @@ node and weight for 1–8 ordered HTTPS routes. Use the
 [RP08 cases](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
 to check bounded failover and restart, including the embedded source.
 Keep static endpoint-only configuration separate. It cannot supply
-another vote for a grouped source.
+another vote for a grouped source. The direct-route fixtures grant
+no official status. Recheck the
+[P076-049 evidence](../../40-proposals/076-federation-identity-and-network-selector.md#service-evidence-cutover)
+for the same node and scope across aliases in the combined profile.
 
 Based on:
 

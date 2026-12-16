@@ -1,5 +1,30 @@
 {
   "profile": "P105-005 design inputs only",
+  "expected": {
+    "genesis": {
+      "new-root-seats": ["A", "B", "C"],
+      "new-other-seats": {},
+      "c2": null,
+      "c3": {"eligible-signers": ["A", "B", "C"], "required": 3}
+    },
+    "founding": {
+      "new-root-seats": [],
+      "new-other-seats": {
+        "agora-authority": ["A"],
+        "document-index": ["X", "Y", "Z"],
+        "capability-issuance": ["X", "Y"],
+        "capability-revocation": ["X", "Y"]
+      },
+      "c2": {"eligible-signers": ["A", "B"], "required": 2},
+      "c3": {"eligible-signers": ["A", "B"], "required": 2}
+    },
+    "rotation": {
+      "new-root-seats": [],
+      "new-other-seats": {},
+      "c2": {"eligible-signers": ["A", "B", "C"], "required": 3},
+      "c3": {"eligible-signers": ["A", "B"], "required": 2}
+    }
+  },
   "key-ids": {
     "A": "orbiplex:key:uAVUTQO06gTjxjdoMqWKu8dDlDf1obnGwyVFfAuxqrchKqu7Z3Ocnh_8WdUcoRJ_1EfJhbtstIIgI_E8QoTdLy-KDR6U",
     "B": "orbiplex:key:uAVUTQBvOeII27-admyqnD6PfienfbsU3fTNJOBpySvQG5tI6kkFd6ol2ewpp_xhqlGOHEZdUTnsjwFZh91H7_ol9PPE",

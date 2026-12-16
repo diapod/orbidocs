@@ -1315,7 +1315,11 @@ only X-Wing receives `kem-policy-unsatisfied` (§7.4).
   `mldsa87+ed448@v1` descriptor (§7.6). Every consumer of
   `node:did:key:z6Mk...` identifiers (P014, P034, Seed Directory, AD, INAC,
   fixtures) moves to it in one cut-over; historical artifacts keep their
-  `did:key` meaning.
+  `did:key` meaning. In particular the
+  [P105-005 common pack](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
+  uses the new ID for both peers and directories.
+  [P076-049](076-federation-identity-and-network-selector.md#service-evidence-cutover)
+  owns the corresponding service proofs and withdrawals before D9.
 
 #### 7.4 Key-agreement policy
 

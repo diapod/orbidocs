@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "P105-005 common signed root shape, design candidate 1",
+  "title": "P105-005 common signed root shape, design candidate 2",
   "$comment": "Review only. Not a registered reader or trust decision. Apply the raw checks and semantics in root-pack-baseline.md. The TimeReceipt definition is detached.",
   "type": "object",
   "additionalProperties": false,
@@ -23,7 +23,8 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 64,
-      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "not": {"pattern": "[^a-z0-9-]"}
     },
     "pack-version": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
     "issued-at": {"$ref": "#/$defs/Time"},
@@ -54,11 +55,6 @@
     },
     "bootstrap-seed-peers": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/Peer"}},
     "seed-directory-bootstrap": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/Directory"}},
-    "federation-service-endorsement-revocations": {
-      "type": "array",
-      "minItems": 0,
-      "items": {"$ref": "#/$defs/FederationServiceEndorsementRevocation"}
-    },
     "endorsement-refs": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/Text"}},
     "presentation": {"$ref": "#/$defs/Presentation"},
     "extensions": {"$ref": "#/$defs/Extensions"},
@@ -132,7 +128,12 @@
     ]
   },
   "$defs": {
-    "Text": {"type": "string", "minLength": 1},
+    "Text": {"type": "string", "minLength": 1, "not": {"pattern": "[^\\x00-\\x7f]"}},
+    "DisplayText": {
+      "type": "string",
+      "minLength": 1,
+      "not": {"pattern": "[\\x00-\\x1f\\x7f]"}
+    },
     "Slug": {
       "type": "string",
       "minLength": 1,
@@ -149,21 +150,23 @@
     },
     "KeyId": {
       "type": "string",
-      "minLength": 1,
+      "minLength": 105,
       "maxLength": 105,
-      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$"
+      "pattern": "^orbiplex:key:uAVUTQ[A-Za-z0-9_-]{85}[AEIMQUYcgkosw048]$"
     },
     "Time": {"type": "string", "minLength": 1, "pattern": "Z$", "format": "date-time"},
     "Positive": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
     "Org": {
       "type": "string",
       "minLength": 1,
-      "pattern": "^org:did:key:z[1-9A-HJ-NP-Za-km-z]+$"
+      "pattern": "^org:did:key:z[1-9A-HJ-NP-Za-km-z]+$",
+      "not": {"pattern": "[^A-Za-z0-9:]"}
     },
     "Node": {
       "type": "string",
-      "minLength": 1,
-      "pattern": "^node:did:(obx:u[A-Za-z0-9_-]{91}|key:z[1-9A-HJ-NP-Za-km-z]+)$"
+      "minLength": 105,
+      "maxLength": 105,
+      "pattern": "^node:did:obx:uAVUTQ[A-Za-z0-9_-]{85}[AEIMQUYcgkosw048]$"
     },
     "Key": {
       "type": "object",
@@ -183,6 +186,7 @@
                   "type": "string",
                   "minLength": 3542,
                   "maxLength": 3542,
+                  "pattern": "[AQgw]$",
                   "not": {"pattern": "[^A-Za-z0-9_-]"}
                 }
               }
@@ -205,6 +209,16 @@
         }
       }
     },
+    "StrongKey": {
+      "properties": {
+        "key/descriptor": {"properties": {"suite": {"const": "mldsa87+slhdsa-sha2-256s@v1"}}}
+      }
+    },
+    "UserKey": {
+      "properties": {
+        "key/descriptor": {"properties": {"suite": {"const": "mldsa87+ed448@v1"}}}
+      }
+    },
     "RootAuthorization": {
       "type": "object",
       "additionalProperties": false,
@@ -216,12 +230,14 @@
           "type": "string",
           "minLength": 6170,
           "maxLength": 6170,
+          "pattern": "[AQgw]$",
           "not": {"pattern": "[^A-Za-z0-9_-]"}
         },
         "slhdsa-sha2-256s": {
           "type": "string",
           "minLength": 39723,
           "maxLength": 39723,
+          "pattern": "[AEIMQUYcgkosw048]$",
           "not": {"pattern": "[^A-Za-z0-9_-]"}
         }
       }
@@ -240,6 +256,7 @@
               "type": "string",
               "minLength": 6170,
               "maxLength": 6170,
+              "pattern": "[AQgw]$",
               "not": {"pattern": "[^A-Za-z0-9_-]"}
             },
             "ed448": {
@@ -270,7 +287,7 @@
           "properties": {
             "kind": {"const": "org"},
             "id": {"$ref": "#/$defs/Org"},
-            "custody-mode": {"enum": ["threshold", "any-authorized"]},
+            "custody-mode": {"const": "threshold"},
             "custody-policy-ref": {"$ref": "#/$defs/Text"},
             "valid-from": {"$ref": "#/$defs/Time"},
             "valid-until": {"$ref": "#/$defs/Time"},
@@ -290,8 +307,9 @@
             "kind": {"const": "participant"},
             "id": {
               "type": "string",
-              "minLength": 1,
-              "pattern": "^participant:did:obx:u[A-Za-z0-9_-]{91}$"
+              "minLength": 112,
+              "maxLength": 112,
+              "pattern": "^participant:did:obx:uAVUTQ[A-Za-z0-9_-]{85}[AEIMQUYcgkosw048]$"
             },
             "valid-from": {"$ref": "#/$defs/Time"},
             "valid-until": {"$ref": "#/$defs/Time"},
@@ -383,6 +401,11 @@
             "required": ["purpose"]
           },
           "then": {"properties": {"mode": {"const": "any-authorized"}}}
+        },
+        {
+          "if": {"properties": {"custody/suite": {"const": "mldsa87+ed448@v1"}}},
+          "then": {"properties": {"authorized/keys": {"items": {"$ref": "#/$defs/UserKey"}}}},
+          "else": {"properties": {"authorized/keys": {"items": {"$ref": "#/$defs/StrongKey"}}}}
         }
       ]
     },
@@ -517,7 +540,8 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 35,
-      "pattern": "^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$"
+      "pattern": "^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$",
+      "not": {"pattern": "[^A-Za-z0-9-]"}
     },
     "Https": {
       "type": "string",
@@ -531,7 +555,7 @@
       "additionalProperties": false,
       "required": ["name"],
       "properties": {
-        "name": {"type": "string", "minLength": 1, "maxLength": 128},
+        "name": {"$ref": "#/$defs/DisplayText", "maxLength": 128},
         "visibility": {"enum": ["public", "restricted"]},
         "homepage": {"$ref": "#/$defs/Https"},
         "default-locale": {"$ref": "#/$defs/Locale"},
@@ -559,97 +583,14 @@
             "additionalProperties": false,
             "required": [],
             "properties": {
-              "tagline": {"type": "string", "minLength": 1, "maxLength": 256},
-              "description": {"type": "string", "minLength": 1, "maxLength": 2048}
+              "tagline": {"$ref": "#/$defs/DisplayText", "maxLength": 256},
+              "description": {"$ref": "#/$defs/DisplayText", "maxLength": 2048}
             },
             "minProperties": 1
           }
         }
       },
       "dependentRequired": {"default-locale": ["locales"], "locales": ["default-locale"]}
-    },
-    "FederationServiceEndorsementSignature": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["alg", "key_public", "value"],
-      "properties": {
-        "alg": {"const": "ed25519"},
-        "key_public": {"type": "string", "pattern": "^z[1-9A-HJ-NP-Za-km-z]+$"},
-        "value": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9_-]+$"}
-      }
-    },
-    "FederationServiceEndorsement": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "schema",
-        "endorsement_id",
-        "federation_id",
-        "node_id",
-        "capability_id",
-        "endorser_subject_ref",
-        "issued_at",
-        "expires_at",
-        "signatures"
-      ],
-      "properties": {
-        "schema": {"const": "federation-service-endorsement.v1"},
-        "endorsement_id": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^federation-service-endorsement:"
-        },
-        "federation_id": {"type": "string", "minLength": 1},
-        "node_id": {"type": "string", "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"},
-        "capability_id": {"type": "string", "minLength": 1},
-        "endorser_subject_ref": {
-          "type": "string",
-          "pattern": "^(participant|org):did:key:z[1-9A-HJ-NP-Za-km-z]+$"
-        },
-        "issued_at": {"type": "string", "format": "date-time"},
-        "expires_at": {"type": "string", "format": "date-time"},
-        "policy_ref": {"type": "string", "minLength": 1},
-        "revocation_ref": {"type": "string", "minLength": 1},
-        "signatures": {
-          "type": "array",
-          "minItems": 1,
-          "items": {"$ref": "#/$defs/FederationServiceEndorsementSignature"}
-        }
-      }
-    },
-    "FederationServiceEndorsementRevocation": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "schema",
-        "revocation_id",
-        "endorsement_id",
-        "federation_id",
-        "node_id",
-        "capability_id",
-        "revoker_subject_ref",
-        "revoked_at",
-        "signatures"
-      ],
-      "properties": {
-        "schema": {"const": "federation-service-endorsement-revocation.v1"},
-        "revocation_id": {"type": "string", "minLength": 1},
-        "endorsement_id": {"type": "string", "minLength": 1},
-        "federation_id": {"type": "string", "minLength": 1},
-        "node_id": {"type": "string", "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$"},
-        "capability_id": {"type": "string", "minLength": 1},
-        "revoker_subject_ref": {
-          "type": "string",
-          "pattern": "^(participant|org):did:key:z[1-9A-HJ-NP-Za-km-z]+$"
-        },
-        "revoked_at": {"type": "string", "format": "date-time"},
-        "reason": {"type": "string", "minLength": 1},
-        "signatures": {
-          "type": "array",
-          "minItems": 1,
-          "items": {"$ref": "#/$defs/FederationServiceEndorsementSignature"}
-        }
-      }
     },
     "Route": {
       "type": "object",
@@ -667,7 +608,7 @@
       "properties": {
         "node-id": {"$ref": "#/$defs/Node"},
         "enabled": {"type": "boolean"},
-        "trust-level": {"enum": ["personal", "community", "federation-endorsed"]},
+        "trust-level": {"enum": ["personal", "community"]},
         "weight": {"type": "integer", "minimum": 1, "maximum": 4294967295},
         "endpoints": {
           "type": "array",
@@ -680,8 +621,7 @@
         "passport-ref": {"type": "string", "minLength": 1, "pattern": "^passport:capability:"},
         "policy-ref": {"$ref": "#/$defs/Text"},
         "endorsement-refs": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/Text"}},
-        "reputation-ref": {"$ref": "#/$defs/Text"},
-        "endorsement": {"$ref": "#/$defs/FederationServiceEndorsement"}
+        "reputation-ref": {"$ref": "#/$defs/Text"}
       }
     },
     "Peer": {
@@ -713,7 +653,8 @@
           "propertyNames": {
             "type": "string",
             "minLength": 1,
-            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$"
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "not": {"pattern": "[^a-z0-9/-]"}
           },
           "additionalProperties": {"$ref": "#/$defs/Value"}
         }

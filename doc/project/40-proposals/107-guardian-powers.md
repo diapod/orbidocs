@@ -237,6 +237,7 @@ attestation roots, the presentation block, and the custody rules for
 `document-index`, `rebuilders` and `service-identity`.
 
 **Reserved:** `federation-id`, `genesis-ceremony-id`, `previous-pack-digest`,
+the [signed `continuity` selector](105-swarm-genesis-founding-ceremony.md#continuity),
 pack version, issue time, signatures and digests, the `federation-root` and
 `electorate` custody rules, `rebuilders-custody?` (P106), every
 `guardian/*` field, every `provisional/*` field and all four

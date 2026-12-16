@@ -375,10 +375,9 @@ can offer several HTTPS routes even if there is never a DHT. Replace
 today's flat `seed_directory_bootstrap[].endpoint` with an ordered,
 `endpoints[]` of 1–8 distinct routes per directory, including singletons.
 Apply the [common URL and attempt bounds](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes).
-WSS keeps
-one `endpoint-url` per peer. Neither `discovery` nor `discovery-networks`
-belongs to this revision. The current closed schema does not yet admit
-the revised shape.
+WSS keeps one `endpoint-url` per peer. Neither `discovery` nor
+`discovery-networks` belongs to this revision. The current closed schema
+does not yet admit the revised shape.
 
 Illustrative revised v1 excerpt with an abbreviated ID:
 
@@ -403,7 +402,10 @@ directory. Each route owns its URL and optional TLS pin. Require the
 same authorized scope for every route. Reject repeated directory IDs,
 duplicate URLs, conflicting bindings, flat or mixed forms and per-route
 authority overrides. Apply [P054-14](054-user-maintained-federated-seed-directory.md#directory-source-identity)
-before counting evidence. The example yields at most one matching
+before counting evidence. The
+[service evidence cutover](#service-evidence-cutover)
+owns official status under the revised identity profile.
+The example yields at most one matching
 observation of weight two, even on the directory's own host.
 
 **Direct selection.** Try eligible DNS names in signed order, then
@@ -797,8 +799,9 @@ window for the unchanged signing rule, narrow it or omit it. It cannot reopen
 or extend it, lower its threshold or transfer it to a replacement rule.
 Carrying the window forward preserves its witness and clock-error bound.
 
-The attestation roster continues to authorize official-service endorsements
-under their existing rules. Listing or removing a sovereign subject creates
+The attestation roster continues to authorize official-service endorsements.
+[P076-049](#service-evidence-cutover) carries this authority into the new
+identity profile. Listing or removing a sovereign subject creates
 no pack-signing seat, signature requirement or veto. Appointing a Guardian
 confers no personal right to endorse. A federation may explicitly use the
 same organization in both roles. The founding threshold applies only to pack
@@ -964,8 +967,9 @@ The subject-not-key distinction is what keeps threshold custody intact:
 - a **participant** sovereign subject can vouch with its single key;
 - an **org** sovereign subject inherits its `custody_mode`/`custody_policy_ref`,
   so vouching "as the org" MUST satisfy the same `federation-root` custody
-  threshold. A single custodian key is a fraction of org authority, never a
-  sovereign operator on its own (consistent with Open Questions §Resolved 2:
+  threshold. The revised `custody-mode` therefore equals `threshold`
+  for an org attestor. Holding a seat grants no personal sovereign
+  authority (consistent with Open Questions §Resolved 2:
   threshold is M-of-N unique keys, not M-of-N people).
 
 Custodian keys may attest or authorize a separate operator identity through an
@@ -1131,10 +1135,10 @@ org_id = "org:did:key:" || multibase_base58btc(0xed01 || encode(P))
   while the invariant below holds, because no custody rule lists the embedded
   key ([P104](104-post-quantum-cryptographic-migration.md)).
 - **Recorded outside the pack for now.** `federation-root.v1` is closed and has
-  no field for derivation inputs. Until a later root version adds one, the
-  genesis manifest and the public ceremony transcript carry `federation_id`
-  and `genesis_ceremony_id`, and the production profile recomputes the
-  identifier from them (P076-040).
+  no ceremony ID field. The genesis manifest and public transcript supply
+  the derivation inputs today. Under P105-005 the pack signs both
+  `federation-id` and `genesis-ceremony-id`. Require equality with the
+  ceremony inputs before derivation. P076-040 owns the production check.
 
 **Target invariant: the key embedded in a federation-root org identifier is
 never authority.** Org authority comes only from the custody rule for the act's
@@ -1211,6 +1215,35 @@ Keep historical v1 decisions on their original policy and byte contracts.
 Verify the record target and quorum signatures with their deployed NFC
 projections under the applicable historical authority. A v1 replay grants
 no new admission under a v2 root rule.
+
+#### Service evidence at the identity cutover (P076-049) {#service-evidence-cutover}
+
+The deployed v1 [endorsement](../../schemas/federation-service-endorsement.v1.schema.json)
+and [revocation](../../schemas/federation-service-endorsement-revocation.v1.schema.json)
+both require `node:did:key` and Ed25519. The
+[P104 cutover](104-post-quantum-cryptographic-migration.md#73-keys-and-identifiers)
+requires `node:did:obx`. Preserve the old evidence under its original
+verifier. Never transplant its signature, translate its subject or use
+a URL to connect the two identities. The keyless org ID remains separate.
+
+The [P105-005 common slice](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
+tests direct routes before the service family joins the schema. P076-049
+must deliver compatible, versioned endorsement and revocation artifacts
+together before deployment. Reuse P076-016/021 for subject, scope and
+withdrawal checks and P104-020 for the two distinct service signing
+domains. Require the node ID, federation, capability and sovereign
+subject to match. Verify a participant against its descriptor or an org
+against its own ordinary `federation-root` quorum. The pack-signing
+designation, founding threshold and C1 receipts grant no service vote.
+
+At P105-016 admit the new inline `endorsement` on its directory and
+`federation-service-endorsement-revocations` on the pack. With a matching
+passport and current mandate, verify one official source under two URL
+aliases. Exercise both subject kinds. Revoke it and verify loss of
+official status on both routes after restart and restore. Reject legacy
+inline bytes, changes of subject, node or scope, and cross-domain reuse.
+References or a passport alone never suffice. A community route can
+stand on its own. Never silently downgrade an invalid signed pack.
 
 #### `federation-service-endorsement.v1` (the single endorsement artifact)
 
@@ -1579,7 +1612,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-024 | Keep federation-root activation restart-only | done | Resolved daemon config now carries the active root activation fingerprint (`federation_id`, `pack_version`, digest). Runtime reload validates candidate config but refuses to continue when that fingerprint differs from the currently running daemon, logging a specific first-activation/removal/change restart-required event and keeping the existing runtime. Operators may still validate candidate packs through config checks, but applying a different `federation-root.v1` requires restart against the selected `data-dir`. |
 | P076-025 | Require explicit `seed_directory_bootstrap[].enabled` | done | `federation-root.v1` schema now requires `enabled` on every `seed_directory_bootstrap[]` entry, the root-loader struct has no default for that field, and negative fixtures/tests reject omitted `enabled`. Generic layered daemon config may still keep its own compatibility defaults outside the root-pack import boundary. |
 | P076-026 | Freeze the production `orbiplex-main` ceremony shape | done | Implemented 2026-07-03 in the node ceremony tooling as an explicit `--production-orbiplex-main` profile for manifest, assemble, and verify commands. The profile requires `federation_id = orbiplex-main`, exactly one org-kind threshold attestation root, optional attestation-root `purposes[]` to include `federation-root` when present, a self-contained `federation-root` custody policy, at least a 2-of-3 unique signer-key threshold with duplicate signer refs rejected, top-level `policy_ref` using the `policy:dia-root-001@...` charter-version convention, manifest digest/threshold parity, strict deterministic assembly, threshold satisfaction before writing, and hard failure on unauthorized or invalid signatures. `federation-root.v1` has no dedicated rotation-overlap field yet, so the checker records that as `not-representable-in-federation-root.v1` rather than inventing an unofficial field. Concrete roster/keys remain governance-authored. |
-| P076-040 | Derive keyless (NUMS) identifiers for federation-root orgs | todo | Ceremony tooling gains `org-id-derive`, implementing RFC 9380 `edwards25519_XMD:SHA-512_ELL2_RO_` with the DST and message encoding from §6 "Keyless identifiers for federation-root orgs", using only the Python standard library like the rest of the tool. It passes the RFC 9380 test vectors for that suite plus project vectors for the message encoding. The ceremony manifest records `genesis_ceremony_id`. `--production-orbiplex-main` recomputes the org identifier from manifest inputs and rejects a mismatch. `root-draft-from-roster`, `assemble --strict` and `verify` reject any custody rule that lists the key embedded in its own `org/id`, in every profile. `smoke-test.sh` and `test_production_profile.py` stop reusing one key as both org identifier and custodian; where a case such as 4-of-4 depends on that key, add a custodian key rather than lowering the threshold. The HOWTO and the `DIA-ROOT-001` activation use the derived identifier. |
+| P076-040 | Derive keyless (NUMS) identifiers for federation-root orgs | todo | Ceremony tooling gains `org-id-derive`, implementing RFC 9380 `edwards25519_XMD:SHA-512_ELL2_RO_` with the DST and message encoding from §6 "Keyless identifiers for federation-root orgs", using only the Python standard library like the rest of the tool. It passes the RFC 9380 test vectors for that suite plus project vectors for the message encoding. The ceremony manifest records the ceremony ID. Under P105-005 compare the exact selector and ceremony ID against the signed pack and refuse either mismatch. `--production-orbiplex-main` recomputes the org identifier from manifest inputs and rejects a mismatch. `root-draft-from-roster`, `assemble --strict` and `verify` reject any custody rule that lists the key embedded in its own `org/id`, in every profile. `smoke-test.sh` and `test_production_profile.py` stop reusing one key as both org identifier and custodian; where a case such as 4-of-4 depends on that key, add a custodian key rather than lowering the threshold. The HOWTO and the `DIA-ROOT-001` activation use the derived identifier. |
 | P076-041 | Reject stranger and self-listed org signers in the federation-root loader | done | Implemented 2026-11-28 in the daemon loader (`daemon/src/config.rs`). `validate_federation_root_signers` runs after every attestation root validates and rejects a cryptographically valid signature whose key is neither a participant root's own key nor authorized by the `federation-root` rule of an org root in the same pack, matching ceremony `--strict`; a key authorized only for `capability-issuance` or `capability-revocation` counts as a stranger on the root. `validate_federation_root_custody_policies` rejects any custody rule, for any purpose, that lists the key embedded in its own `org/id`, in bare-key or participant-id form. The raw-digest-pinned bundled-fixture bypass is unchanged; the fixture's only signer is its participant root. Unit tests cover a stranger beside a met org threshold, an unrelated signature beside a participant self-signature, a root signature by an issuance-only custodian, the embedded key in a `federation-root` rule, as a participant id, and in a revocation rule, plus an accepted pack mixing a participant self-signature with org custodians. Runtime endorsement and alliance-half verification already reject unauthorized signers through the shared `accepted_signer_keys` (`UnauthorizedSigner`), so they had no stranger gap. The upgrade note lives in the Federation Bootstrap and Trust HOWTO §4. Agora `org-custody-policy.v1` alignment is P076-042; ceremony tooling checks stay with P076-040. |
 | P076-042 | Resolve Agora org authority from root custody rules | todo | Consume the signed root fixtures from P105-005, the coexistence fixture from P106-002, and the [P104-024](104-post-quantum-cryptographic-migration.md#agora-custody-decision) decision schema and vectors. Project the referenced org rule into one effective policy for `agora-service` and `agora.record.admit`. On both paths admit an in-scope `any-authorized` record with valid delegation and a P104-023 record with a tool-assembled v2 threshold decision. Refuse root-backed authority when the rule is absent, the topic is outside scope or the configured delegation TTL is exceeded. Accept a valid delegation exactly at the TTL limit in each mode. Match the ceremony's v2 SHA-512 target before and after all three relay stamps. Refuse a v1 SHA-256 target in a v2 decision, a substituted rule or target and the key embedded in the org's own `org/id` (P076-041). Exercise startup rejection of conflicting local custody, including a local grant absent from the root. Ship ceremony digest, sign, assemble and verify commands and verify archived v1 under its historical authority. Decide whether the local registry continues for orgs outside the active root under the embedded-key rule or is retired with a migration note. [§6](#agora-root-custody-decision) |
 | P076-043 | Admit [federation-specific component configuration](#federation-component-extensions) in the revised root | todo | Supply the extension shape to P105-005 and reuse RP04 for component admission. Verify signed packs with and without `extensions` through the ceremony and loader. With the example component installed, read its exact value after activation. Without it, verify and preserve the same pack and digest. Refuse a foreign prefix, a malformed key, an unknown top-level field and a value changed after signing. Switching to another federation with the same slug must never return the previous pack's value. |
@@ -1588,6 +1621,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-046 | Group [directory endpoints](#distributed-bootstrap) in revised v1 | todo | Supply the bounded route shape to P105-005 before D9. Run RP08 including eight and nine routes. Update the loader, schema, mirrors and offline fixtures together. Check one source with several pinned aliases, signed order, singletons, rejected flat inputs and restart. Supply P054-14. No DHT dependency. |
 | P076-047 | Review [distributed bootstrap](#distributed-bootstrap-methods) for a later version | deferred | Requires P076-046 and a positive P110-002. Version the contract and plan migration before activation. Bind network names, native IDs and initial contacts. Check both bounds of `network-id` offline, cold join, independent methods and local narrowing. Supply P110-003 and P110-004 separately. |
 | P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | done | [Design frozen, revision 1, 2026-12-16](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1). The four references, authority chain, independent view check, evidence limits, handover and [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) use P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 takes the reference contract. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements) measures complete offline bundles for P105-016 before D9. Schema Gate and runtime qualification follow the [delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). |
+| P076-049 | Carry [service evidence](#service-evidence-cutover) across the P104 identity cutover | todo | Use P105-005 common inputs and P104-020. Deliver both service schemas, matching scope evidence, verifier and signed combined pack fixtures to P105-016 before D9. Pass the participant, org, alias, revocation and legacy refusal cases above in the ceremony and S041 loader. |
 
 ## Implementation Recommendations
 
@@ -1874,10 +1908,11 @@ without a daemon.
 ### P076-046 — one directory with ordered HTTPS routes
 
 Reuse the P076-025 loader and P076-027 pin checks. Use RP08, with one attempt per
-eligible route and at most eight in the same directory query. Project a single trust entry and retain
-the expected node even when the optional passport is absent. Require
-verified scope and inline endorsement for official use. Replace the
-development shape in one change with the ceremony tools and fixtures.
+eligible route and at most eight in the same directory query. Project a
+single trust entry and retain the expected node even when the optional
+passport is absent. Require verified scope and P076-049 evidence for
+official use. Replace the development shape together with the ceremony
+tools and fixtures.
 Do not add a dual reader or rewrite signed bytes.
 
 Verify packs with no directories, one URL and two URLs for one node.

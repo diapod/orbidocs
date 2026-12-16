@@ -78,7 +78,8 @@ the Status section still apply. This naming does not extend to other federations
 [design candidate](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-baseline.md#inventory)
 and signed review inputs describe one coordinated replacement before
 D9. Keep the existing loader authoritative until Schema Gate, its Node
-mirror and both readers agree on [RP01–RP10](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-baseline.md#acceptance).
+mirror and both readers agree on the common checks in
+[RP01–RP10](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-baseline.md#acceptance).
 Reuse bounded raw admission and distinct payload and installed-file
 digests. Admit the exact selector before opening a profile. Preserve
 UTF-8 at the three display leaves. Project one source per directory.
@@ -86,6 +87,14 @@ Report shape, signature, continuity and policy activation separately.
 Synthetic policy pins can pass only the first two checks on their own.
 P105-016 covers the later combined purposes and P105-019 measures
 the offline Nymosium inputs.
+
+**Planned service evidence.** Require the same P104 `node:did:obx` ID
+on every revised peer and directory route. The common shape omits
+official service claims.
+[P076-049](../../40-proposals/076-federation-identity-and-network-selector.md#service-evidence-cutover)
+must supply matching endorsement and revocation contracts before
+cutover. Check both aliases against the same source at admission and
+on restore. Keep historical proofs under their original contract.
 
 **Planned successor signing.** [P076-044](../../40-proposals/076-federation-identity-and-network-selector.md#guardian-root-signing-policy)
 gives pack succession an explicit Guardian policy, independent of the attestation
