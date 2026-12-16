@@ -1,9 +1,10 @@
 # P076-048 – Nymosium policy references
 
-**Proposed revision 1, 2026-12-16.** Design review for
-[P076](../076-federation-identity-and-network-selector.md#nymosium-policies)
-and P105 D9. This is a contract for the revised v1 pack. It records
-neither adoption by a federation nor a working validator.
+Status: **Design frozen, revision 1, 2026-12-16**. This completes
+[P076-048](../076-federation-identity-and-network-selector.md#nymosium-policies)
+at the project level and supplies the four references to P105-005.
+Schema Gate, signed fixtures, the production freeze at P105 D9,
+federation adoption and runtime qualification remain separate.
 
 ## Executive summary
 
@@ -31,7 +32,16 @@ jurisdiction J. The design revisions are independent of pack, roster,
 document and policy stream counters. Symbols such as M stand for
 fixture values. For example, M can have the ID `review-j`.
 
-## Proposed contract
+## Reference contract {#proposed-contract}
+
+### Revision 1 {#revision-1}
+
+The freeze covers the four reference shapes, authority and digest
+rules, the independent r3 view check, offline evidence requirements,
+transitions, stage-specific decisions and [NR01–NR11](#acceptance).
+The J limits are fixed test inputs. [P105-019](../105-swarm-genesis-founding-ceremony.md#nymosium-measurements)
+must measure whether the signed material fits before D9. A change to
+the contract or its limits requires an explicit design revision.
 
 ### 1. Four closed references {#references}
 
@@ -223,7 +233,7 @@ public diagnostics. Do not copy restricted evidence into a public
 ceremony export. Verify protected statements locally. Signatures
 cannot demonstrate actual control or a successful recovery drill.
 
-**Proposed bounds for the J fixture.** Count the four references
+**Revision 1 bounds for the J fixture.** Count the four references
 inside [P104's pack budget](../104-post-quantum-cryptographic-migration.md#root-pack-byte-budget).
 Separately bound the uncompressed local policy material including
 its manifest to 16 MiB, 256 objects, 256 KiB for each root target,
@@ -382,15 +392,16 @@ after refusal, including on restart and restore.
 
 ## Open questions
 
-Do full signed bundles including recovery variants fit the proposed
-local limits? Measure them before D9. Record any required revision
-explicitly. Do not truncate evidence to pass a limit.
+Do complete signed bundles, including recovery variants, fit the
+[J limits](#evidence)? P105-019 owns this measurement. P105-016
+checks its report before D9. An overrun requires review. Never
+truncate evidence to pass a limit.
 
 ## Next actions and delivery order {#handoff}
 
-1. P076-048 reviews this design, the logical vectors and ownership
-   against the frozen inputs. Approval hands the reference contract
-   to P105-005. It requires no implementation result from that task.
+1. P076-048 is complete for [revision 1](#revision-1) against
+   P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 can use the
+   contract without waiting for measurements or signed fixtures.
 2. P105-005 supplies the common schema, mirror, raw reader and signed
    shape fixtures with and without the four references. These prove
    the pack shape only. P105-004 implements ceremony
@@ -406,7 +417,8 @@ explicitly. Do not truncate evidence to pass a limit.
 4. [P105-019](../105-swarm-genesis-founding-ceremony.md#nymosium-review)
    uses P105-004 to assemble and sign complete test packs.
    Compare offline CLI, G4 review data, loader and restore with the
-   actual validators. P105-008 renders that review. P105-016 exercises
+   actual validators. Record the [offline measurements](../105-swarm-genesis-founding-ceremony.md#nymosium-measurements).
+   P105-008 renders the review. P105-016 checks the report and tests
    the combined pack before D9. P113-004 verifies service consumption.
    Operational independence, live decisions and Alpha qualification
    remain separate evidence.

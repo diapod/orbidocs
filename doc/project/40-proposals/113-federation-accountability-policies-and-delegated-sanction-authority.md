@@ -74,13 +74,14 @@ restrict `EffectSpec` to six procurement and response operations.
 P112 addresses private execution and eligibility across keys. Neither defines
 how a federation delegates policy changes or selects the procedure for
 each effect. The [current root schema](../../schemas/federation-root.v1.schema.json)
-does not yet accept the proposed P076-048 block.
+does not yet accept the four references frozen in [P076-048 r1](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1).
 
 ## Proposed Model and Decisions
 
 ### 1. Separate mandate, rules and case {#mandate}
 
-**Decision, 2026-12-15 (proposed).** Keep the four P076-048 references.
+**Root reference design, frozen 2026-12-16.** P076-048 revision 1
+retains the four references proposed on 2026-12-15.
 The signed `sanction/review-policy-ref` pins a versioned **mandate** by
 digest. The mandate binds the exact initial policy and determines whether
 successors are allowed. Its contents have root-level protection. This
@@ -1078,10 +1079,11 @@ clock checks active throughout.
 
 Only the Alpha rows gate release. The P113-001 result covers design
 only. [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions)
-records the procedure review for Lean and Schema Gate. P113-001
-supplies inputs for P076-048 before P105-005 freezes the shared
-representation. No runtime or qualification result is a prerequisite
-for that design step. Model revision 4 in P113-002. Keep earlier
+records the procedure review for Lean and Schema Gate. P076-048 r1
+uses the P113-001 r4 vectors and supplies the design to P105-005.
+[P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements)
+measures the assembled offline evidence after P113-003 supplies
+signed policy inputs. Model revision 4 in P113-002. Keep earlier
 fixtures separate for historical verification. Reopen the affected
 design if the model requires wider access or a longer deadline.
 
@@ -1089,7 +1091,7 @@ design if the model requires wider access or a longer deadline.
 | --- | --- | --- | --- | --- |
 | P113-001 | Alpha | done | P112-001, P051-002 | [Frozen revision 4](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4) fixes J, evidence, act time, panel procedure, reserves, C and exclusions, decision scope, notice, appeals, protected actions, correction after erasure and oversight under [P112-001 revision 3](112-nymosium/alpha-baseline.md#revision-3). It fixes the [reservation interval and disjoint inputs](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#reservation-limit) under [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review) and revises the [logical AP01–AP02 inputs](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline) to P076-048. Keep the earlier fixture separate. Signed bytes and qualification remain open. |
 | P113-002 | Alpha | todo | P113-001, P112-002, P051-022 | Model warning, deferral, reservation, timeout, [fixed spacing](#cadence), [disjoint inputs](#disjoint-inputs) across policy changes, [marker recovery](#marker-order), expiry and routing at each T, verified dispatch, waiver, reaching K with two full draws, single consumption of R, loss of a prerequisite after erasure and a correction racing approval. Assign Rust owners and freeze replayable success and refusal traces for AP04, AP06, AP08 and AP09. Include the exclusive R limit, veto continuity on redraw and standing after X1 expiry. Model strict warning order against A independently of the count at T and of confirmed receipt, three attempts, advocate timeout and replacement, handover, a single veto and correction of R without rerouting. |
-| P113-003 | Alpha | todo | P113-002, P076-048, P105-005 | Pass Schema Gate for the fixed mandate and signed policy, policy signer consent, versioned case/effect contracts, Node mirrors and mixed-version refusals. Supply the fixed-mode validator and materialize M, B, P, independent J1 approvals, policy signatures and AP01–AP02 inputs for [P105-019](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). With P112-003 verify the [private comparison](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof) and its correction after erasure. Bind distinct proof purposes for endpoint acceptance, personal receipt and advocate response to the relevant revisions. Verify body approval, signed payload, digest chain, deterministic selection of three inputs and bounded correction proof independently. Check witness separation, correction completeness and key erasure under P112-001 revision 3. Verify split U1 and protected reply proofs with P112-003. Reject earlier procedure bounds in the new J fixture. Verify the blinded attempt summaries and appointment proof against P112 r3. |
+| P113-003 | Alpha | todo | P113-002, [P076-048 r1](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1), P105-005 | Pass Schema Gate for the fixed mandate and signed policy, policy signer consent, versioned case/effect contracts, Node mirrors and mixed-version refusals. Supply the fixed-mode validator and materialize M, B, P, independent J1 approvals, policy signatures and AP01–AP02 inputs for [P105-019](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). With P112-003 verify the [private comparison](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#notice-proof) and its correction after erasure. Bind distinct proof purposes for endpoint acceptance, personal receipt and advocate response to the relevant revisions. Verify body approval, signed payload, digest chain, deterministic selection of three inputs and bounded correction proof independently. Check witness separation, correction completeness and key erasure under P112-001 revision 3. Verify split U1 and protected reply proofs with P112-003. Reject earlier procedure bounds in the new J fixture. Verify the blinded attempt summaries and appointment proof against P112 r3. |
 | P113-004 | Alpha | todo | P113-003, P105-019 | Responsibility and the root loader enforce the same policy bounds. Check the admitted outcomes of NR02–NR11 at consumption, including surviving authority, expiry and recovery without rollback. Implement report filters, findings, deduplication and deterministic threshold decisions. Demonstrate AP01–AP04, including the warning boundary at A, independent endpoint and personal receipt proofs, rolling count, one reservation under contention, the [AP04/N13 cutoff](#marker-vectors), rehearing without reinsertion and restoration after a crash. |
 | P113-005 | Alpha | todo | P113-004, P112-006, P112-007 | P051 and P018/S040 execute scoped effects with real confirmation and current status. Demonstrate AP05–AP06, AP10 and AP13 through application with N08 and the AP06 owner, projection and selector comparisons, including the single-service case and N13 cutoff checks. Verify both challenge windows, intervening protection and single use of R after K. Run AP06 with no participant acceptance on either draw and replace a silent advocate without changing C. |
 | P113-006 | Alpha | todo | P113-005, P112-008 | Participant and case owners exercise AP07–AP08 with P051-006/007 and P051-019/020, including N02/N07 protected routing, standing, preview, bounded optional selection, blocked transfer, late filing and observed correction after erasure. Complete AP13 on appeal and pass AP15. Run the [appeal and publication vectors](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) with P051-021. |

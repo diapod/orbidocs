@@ -645,10 +645,12 @@ history unchanged and are no longer admitted; the bundled fixture is replaced
 under a new pinned digest. After the freeze, any change needs a new version
 with the compatibility path described above.
 
-#### Nymosium policy references (proposed) {#nymosium-policies}
+#### Nymosium policy references (design frozen) {#nymosium-policies}
 
-[P076-048 revision 1](076-federation-identity-and-network-selector/nymosium-policy-references.md#references)
-proposes a closed set of four top-level references for P105 D9.
+[P076-048 revision 1](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1)
+freezes the design of [four top-level references](076-federation-identity-and-network-selector/nymosium-policy-references.md#references)
+for P105-005. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements)
+owns the offline measurements before D9.
 Reserve `identity/continuity-policy-ref`, `nym/issuance-policy-ref`,
 `nym/accountability-policy-ref` and `sanction/review-policy-ref`.
 The key fixes the purpose. Each value carries only `schema`, `id`,
@@ -1578,7 +1580,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-045 | Freeze the [federation mandate for field definitions](#artifact-definition-mandate) for [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047) | todo | Required by [P105-017](105-swarm-genesis-founding-ceremony.md#artifact-schema-mandate-acceptance). Bind own issuance and external endorsement to the verified federation, publisher, field, target family/version and definition digest. Reuse subject and threshold verification. A participant node and a service accept both with no local allowlist entry. Exercise colliding slugs, a service endorsement used for the wrong purpose, and withdrawal or expiry. Missing current evidence withholds federation-wide standing. |
 | P076-046 | Group [directory endpoints](#distributed-bootstrap) in revised v1 | todo | Freeze the shape with P105-005 before D9. Update the loader, schema, mirrors and offline fixtures together. Check one source with several pinned aliases, signed order, singletons, rejected flat inputs and restart. Supply P054-14. No DHT dependency. |
 | P076-047 | Review [distributed bootstrap](#distributed-bootstrap-methods) for a later version | deferred | Requires P076-046 and a positive P110-002. Version the contract and plan migration before activation. Bind network names, native IDs and initial contacts. Check both bounds of `network-id` offline, cold join, independent methods and local narrowing. Supply P110-003 and P110-004 separately. |
-| P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | partial | [Proposed revision 1](076-federation-identity-and-network-selector/nymosium-policy-references.md), 2026-12-16. Review the four pins, prior authority, evidence bounds, r3 view and r4 policy with P112-001, P113-001 and P051-022 owners. Trace [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) to N01/N16 and AP01–AP02, including the independent view check, handover and authority left after refusal. Freeze the design for P105-005 on approval. [Delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff) separates Schema Gate, signed fixtures and P105-019 from this design decision. |
+| P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | done | [Design frozen, revision 1, 2026-12-16](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1). The four references, authority chain, independent view check, evidence limits, handover and [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) use P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 takes the reference contract. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements) measures complete offline bundles for P105-016 before D9. Schema Gate and runtime qualification follow the [delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). |
 
 ## Implementation Recommendations
 
