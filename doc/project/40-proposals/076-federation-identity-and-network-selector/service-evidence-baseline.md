@@ -1,15 +1,15 @@
 # P076-049 – Official service evidence
 
-Status: **Design candidate 1, 2026-12-16.** For review before P105 D9.
+Status: **Design frozen, revision 1, 2026-12-17**. This completes
+[P076-049](../076-federation-identity-and-network-selector.md#service-evidence-cutover)
+at the project level. Schema Gate, signed fixtures, the combined
+P105 D9 freeze, federation adoption and runtime qualification remain
+separate.
+
 Based on: [P076 service cutover](../076-federation-identity-and-network-selector.md#service-evidence-cutover)
 and [predictable operator configuration](../../10-challenges/091-predictable-operator-configuration.md).
 
 The existing v1 family and the P105-005 review corpus stay as published.
-SE01–SE10 below are required results, not reports of passing runs.
-
-**Review of candidate 1.** Separate chain replay from live service
-status. Require final authority for a lift, verifiable service votes
-and a withdrawal path independent of the target's availability.
 
 ## Executive summary
 
@@ -30,10 +30,26 @@ The latter serves limited grants. The deployed service
 and [withdrawal](../../../schemas/federation-service-endorsement-revocation.v1.schema.json)
 use Ed25519 and the old IDs. A signature on those bytes cannot authorize
 a new identity. [P104 §7.2](../104-post-quantum-cryptographic-migration.md#72-composite-records)
-defines how to verify components. P076 must still define the message,
-expected signers, scope and lifetime.
+defines how to verify components. P076 defines the message, expected
+signers, scope and lifetime.
 
-## Proposed decisions {#contract}
+## Service evidence contract {#contract}
+
+### Revision 1 {#revision-1}
+
+The freeze covers F-01–F-07 and the expected results of
+[SE01–SE10](#acceptance). It includes the service scope required of
+P024-014 and the [P107 D32 rules](../107-guardian-powers.md#service-powers)
+for resolving and verifying Guardian decisions. Changing these
+requirements calls for an explicit design revision.
+
+The 2026-12-16 review separated chain replay from live service status,
+required final approval to lift a suspension and made withdrawal
+independent of the target's availability.
+
+P076-051 owns the signed integration results and detached evidence limits.
+P105-014 and P104-019 measure pack capacity. P105-016 repeats the
+checks on the complete composition before D9.
 
 ### F-01. Who decides and who signs {#mandates}
 
@@ -99,7 +115,7 @@ supply the other. An organization need not be the pack signer.
 ### F-02. Scope and service consent {#scope}
 
 [P024-014](../024-capability-passports-and-network-ledger-delegation.md#service-scope)
-owns the proposed `capability-passport.v3` service profile. The operator
+owns the `capability-passport.v3` service profile. The operator
 signs the exact offer and the target node accepts it. Check the issuer,
 node, capability, allowed operations, time and passport withdrawal under
 that profile. An endorsement adds no operation or caller. A valid
@@ -402,9 +418,9 @@ the combined gate. No production capacity is claimed here.
 
 ## Next actions and implementation recommendations {#handoff}
 
-1. Review F-01–F-07 and SE01–SE10 under P076-049 with P024, P025,
-   P103, P104, P105 and P107. Freeze the design separately from schema
-   adoption. Keep the common shape unchanged until integration.
+1. Use [revision 1](#revision-1) for the P024-014 service passports
+   and P107-001 root fields. Keep the P105-005 common shape unchanged.
+   Prepare separate fixtures for the combined profile.
 2. P076-050 uses P024-014, P104-016/020 and P105-005 inputs. Extend
    `capability-binding` with one pure, version-specific decision over
    supplied facts. Return verified coordinates, signer sets, status

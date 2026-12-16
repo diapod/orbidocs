@@ -156,8 +156,9 @@ fields. Use the same P104 node identity on both surfaces.
 The common slice admits `personal` and `community`. It refuses
 `federation-endorsed`, inline `scope-proof` and `endorsement`,
 top-level `service-mandates` and
-`federation-service-endorsement-revocations` until the
-[P076-049 handoff](../076-federation-identity-and-network-selector.md#service-evidence-cutover).
+`federation-service-endorsement-revocations`. Only the combined
+profile adds these [P076-049 r1 fields](../076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-1)
+through P076-050 and P076-051.
 The historical v1 artifacts require a `node:did:key` subject and
 Ed25519 signatures. A new node identifier cannot match those bytes.
 Never rewrite a signed claim, infer a mapping or strip evidence to
@@ -305,7 +306,7 @@ the owners. The three examples are a starting corpus.
    the real policy targets after the shape handoff. P105-019 owns
    [separate offline measurements](../105-swarm-genesis-founding-ceremony.md#nymosium-measurements).
 4. Before coordinated replacement require P076-051 to supply the
-   [P076-049 SE01–SE10 results](../076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
+   [P076-049 r1 SE01–SE10 results](../076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
    P105-016 repeats them on the joined schema. Keep the three common
    fixtures unchanged. Use a separate signed successor for official
    directories, their mandates, decisions and withdrawal history.

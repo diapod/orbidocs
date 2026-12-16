@@ -1,7 +1,8 @@
 # Proposal 107: Guardian Powers
 
 Status: **Proposed (Draft)**. Date: **2026-11-29**.
-**2026-12-16.** Proposed [service powers](#service-powers) for P076-049.
+**2026-12-17.** P076-049 revision 1 freezes the [service powers](#service-powers)
+design in D32. P107-001 and P107-014 remain open.
 
 Based on:
 
@@ -1018,8 +1019,11 @@ Status: accepted for this draft. Date: 2026-11-29. Context: the problem
 statement above and the design discussion of 2026-11-28/29. D1–D23 were
 decided by the project owner. D24–D31 were proposed by this draft and accepted
 by the project owner on 2026-11-29, D24 in its broader variant.
-D32 is a proposal for review with P076-049, dated 2026-12-16. It applies
-D2 after resolving any explicit service default and exact override.
+D32 was proposed on 2026-12-16 and frozen for
+[P076-049 revision 1](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-1)
+on 2026-12-17. It applies D2 after resolving any explicit service
+default and exact override. Each federation chooses its own rules
+within that contract.
 
 | ID | Decision | Options considered | Consequences |
 |---|---|---|---|
@@ -1166,17 +1170,17 @@ Apply the following cases at the layer that owns the constraint.
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
-| P107-001 | Guardian fields and custody rules in the shared root revision | todo | [P105-005 common schema](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#handoff) including the P076-BRAND-001 shape | Deliver the root acceptance cases above for `electorate`, `service-identity` and `custody/suite`. Validate `guardian/*` and `provisional/*` against golden vectors for class minima as `min-yes`, reserved fields including all four P076-048 references, the allowlist, ratchet steps, widening notice, IAL method ceilings and `guardian/ial-procedure`. With P076-049 include service keys, reserved mandates and withdrawals, missing gates, exact overrides and both warm-up phases in the combined pack inputs. |
+| P107-001 | Guardian fields and custody rules in the shared root revision | todo | [P105-005 common schema](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#handoff) including the P076-BRAND-001 shape. The combined profile also requires P076-049 r1. | Deliver the root acceptance cases above for `electorate`, `service-identity` and `custody/suite`. Validate `guardian/*` and `provisional/*` against golden vectors for class minima as `min-yes`, reserved fields including all four P076-048 references, the allowlist, ratchet steps, widening notice, IAL method ceilings and `guardian/ial-procedure`. Include service keys, reserved mandates and withdrawals, missing gates, exact overrides and both warm-up phases in the combined pack inputs. |
 | P107-002 | `guardian-powers-core` | todo | P107-001; P103-016 | Pure library: `min-yes`, class checks, ratchet comparison, warm-up overrides, compilation of power specs to Electum specs, accession summary rendering; cross-language vectors |
 | P107-003 | Interventions and effective root | todo | P107-002; P103-017 | `guardian-intervention.v1`; overlay evaluation order; compare-and-swap for steering effects and composition of brakes; expiry, lifts and cooldowns; disclosure receipts from the log or outside witnesses; C5 folding of final interventions only, with gate symmetry and basis citation |
 | P107-004 | Bundle acceptance pipeline | todo | P107-003 | Strict parsing, size limits, prefilter, as-of key verification, disclosure check, idempotent fact log with provenance, one notification per bundle; carriers AD, INAC, contact attachments, updater, Seed Directory, Sensorium Web envelope; opt-in forwarding |
 | P107-005 | Pre-installation intervention query | todo | P107-004; P106-004 | Connect the P107-004 intervention pipeline to the P106-004 updater's final check for both fetched and offline-imported releases. Exercise late and expired bundles through installation. Refuse a target under an active freeze, veto or revocation and honour rollback instructions above active floors. |
 | P107-006 | Guardian key revocation | todo | P107-004 | Self-revocation prepared at genesis and kept with the offline backup; revocation by pack; effect from the witnessed time; reach-back only after circle confirmation, voiding only decisions whose outcome depends on the revoked ballots; priority propagation; tests for backdated revocations and forgeries |
-| P107-007 | Accession | todo | P107-002 | `federation-accession.v1`, summary format, withdrawal, re-accession or exit window on widening without the ratchet; Node UI flow Resolve P076-049 service gates against the actual mandates in the signed summary. Test a quorum-only change and a disabled exact override. |
+| P107-007 | Accession | todo | P107-002 | `federation-accession.v1`, summary format, withdrawal, re-accession or exit window on widening without the ratchet; Node UI flow. Resolve P076-049 r1 service gates against the actual mandates in the signed summary. Test a quorum-only change and a disabled exact override. |
 | P107-008 | Electorate purpose, stage 1 | todo | P107-001; P103-001; P107-007 (accession and withdrawal contract) | For a member decision about the circle, derive eligibility from accessions and verify the decision-bound `electorate-snapshot.v1` against the federation's `electorate` rule. Exclude a membership withdrawn before the snapshot cutoff. Accept a snapshot meeting its threshold and suite. Refuse an under-threshold snapshot or one signed solely by keys authorized for a different purpose. |
 | P107-009 | Community rotation C2′ | deferred | P107-008; P103-017 | Rotation profile with seniority cutoff, activation delay, no brakes against rotation, holdover and continuity proof by decision bundle in the loader. Refuse activation without `electorate`. |
 | P107-010 | Community and nominated selection | deferred | P107-008 | Exercise both `"community"` and `"nominated-confirmed"` selection procedures with a valid `electorate` rule and refuse each setting without it. |
 | P107-011 | Normative alignment | todo | review of this proposal | Amendment drafts for `const:def.16`, Test 8, reserve powers, location independence, the *Key Guardian* matrix row; `DIA-ROOT-001` §10 path for the `orbiplex-main` map |
 | P107-012 | Technical identities | deferred | P107-001 | Verify a scoped `federation-service-credential.v1` carrying the §12 operator, expiry and revocation path under the issuing federation's `service-identity` rule. Refuse issuance without that rule, signatures confined to another purpose, and use after expiry or revocation. Show that even a valid credential confers no vote, quorum unit or IAL-gated role. |
 | P107-013 | Resolve federation-run IAL provider authority (§12) | deferred | P076 §6, D20 and attestation mapping | P107 and P076 document how a verifier establishes the provider's authority and method ceiling. If a new org custody purpose is needed, assign its artifact consumer and open a versioned root-schema task with signed acceptance and refusal vectors before admitting it. Until then the schema grants no IAL-issuing authority through `electorate` or `service-identity`. |
-| P107-014 | Resolve [service powers](#service-powers) and verify decisions | todo | P076-049 design, P107-001/002/003/004, P103-016/017/018, P107-008 for member gates | Deliver effective decisions and brakes to P076-051. Run [SE03–SE07](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) including missing quorum, changed target, stale override, null masking, ratchet, cooldown and aliased sources. Reject unsupported modes at admission. Bind the compiled spec and both target digests. Exercise interim-to-full progression, a gate spanning the cutoff and a lift short of participation quorum. |
+| P107-014 | Resolve [service powers](#service-powers) and verify decisions | todo | P076-049 r1, P107-001/002/003/004, P103-016/017/018, P107-008 for member gates | Deliver effective decisions and brakes to P076-051. Run [SE03–SE07](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) including missing quorum, changed target, stale override, null masking, ratchet, cooldown and aliased sources. Reject unsupported modes at admission. Bind the compiled spec and both target digests. Exercise interim-to-full progression, a gate spanning the cutoff and a lift short of participation quorum. |

@@ -1224,12 +1224,13 @@ no new admission under a v2 root rule.
 
 #### Service evidence at the identity cutover (P076-049) {#service-evidence-cutover}
 
-**Design candidate 1, 2026-12-16.** The
-[service evidence baseline](076-federation-identity-and-network-selector/service-evidence-baseline.md)
+**Design frozen, revision 1, 2026-12-17.** The
+[service evidence baseline](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-1)
 defines F-01–F-07 and
 [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
 Keep the [P105-005 common shape](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
-unchanged. Add the following only at the combined D9 handoff.
+unchanged. P076-051 integrates the following additions for P105-016
+to verify before D9.
 
 - [P024-014](024-capability-passports-and-network-ledger-delegation.md#service-scope)
   supplies `capability-passport.v3` for the new node and its scope.
@@ -1632,9 +1633,9 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-046 | Group [directory endpoints](#distributed-bootstrap) in revised v1 | todo | Supply the bounded route shape to P105-005 before D9. Run RP08 including eight and nine routes. Update the loader, schema, mirrors and offline fixtures together. Check one source with several pinned aliases, signed order, singletons, rejected flat inputs and restart. Supply P054-14. No DHT dependency. |
 | P076-047 | Review [distributed bootstrap](#distributed-bootstrap-methods) for a later version | deferred | Requires P076-046 and a positive P110-002. Version the contract and plan migration before activation. Bind network names, native IDs and initial contacts. Check both bounds of `network-id` offline, cold join, independent methods and local narrowing. Supply P110-003 and P110-004 separately. |
 | P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | done | [Design frozen, revision 1, 2026-12-16](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1). The four references, authority chain, independent view check, evidence limits, handover and [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) use P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 takes the reference contract. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements) measures complete offline bundles for P105-016 before D9. Schema Gate and runtime qualification follow the [delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). |
-| P076-049 | Review the [service evidence contract](#service-evidence-cutover) | in-progress (design candidate 1) | Review F-01–F-07, service voting and custody, P024-014 scope, domains, lifecycle, budgets and [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) against P105-005 and P104-020. Design acceptance supplies P076-050 and P107-001 without requiring their implementation. |
-| P076-050 | Implement v2 service evidence and the combined schema additions | todo | P076-049 design, P105-005 common inputs, P024-014, P104-016/020. Deliver both canonical service schemas and Node mirrors, strict readers and producers, offline signer checks, activation projections and cross-language fixtures. Verify direct SE01–SE03, SE05, SE09 and SE10 byte cases. Take checked decision inputs from P107, refuse missing authority. |
-| P076-051 | Integrate official services before P105-016 | todo | P076-050, P025-013, P107-014, P105-004/006, P054-14. Run SE01–SE10 on signed joined fixtures in the ceremony and S041 with fresh start, offline recovery and per-use rechecks. Publish bounded manifest results and supply the composition for P105-014 and P104-019 measurements. P105-016 repeats against the complete pack. Compare fresh replay of expired intermediate claims with restart. Include the SE06 signed-query fixtures separately from live transport. |
+| P076-049 | Freeze the [service evidence contract](#service-evidence-cutover) | done | [Design frozen, revision 1, 2026-12-17](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-1). F-01–F-07 cover P024-014 scope, P107 D32 voting, custody, domains, lifecycle and budgets against P105-005 and P104-020. P076-050 implements the verifier. P076-051 supplies [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) results for P105-016. |
+| P076-050 | Implement v2 service evidence and the combined schema additions | todo | P076-049 r1, P105-005 common inputs, P024-014, P104-016/020. Deliver both canonical service schemas and Node mirrors, strict readers and producers, offline signer checks, activation projections and cross-language fixtures. Verify direct SE01–SE03, SE05, SE09 and SE10 byte cases. Take checked decision inputs from P107, refuse missing authority. |
+| P076-051 | Integrate official services before P105-016 | todo | P076-050, P025-013, P107-014, P105-004/006, P054-14. Run P076-049 r1 SE01–SE10 on signed joined fixtures in the ceremony and S041 with fresh start, offline recovery and per-use rechecks. Publish bounded manifest results and supply the composition for P105-014 and P104-019 measurements. P105-016 repeats against the complete pack. Compare fresh replay of expired intermediate claims with restart. Include the SE06 signed-query fixtures separately from live transport. |
 
 ## Implementation Recommendations
 
