@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:orbiplex:schema:whisper-authored-memory-command.local:v1",
   "title": "whisper-authored-memory-command.local.v1",
-  "description": "Private P024 reference page, forget or reconciliation for one unlocked participant. Only reconciliation takes a P015 work selection. Private failure notices carry no record or work identifiers.",
+  "description": "Private P024 reference page, forget or reconciliation for one unlocked participant. Only reconciliation takes a P015 work selection. Private failure notices carry no record or work identifiers. Review and confirm a bounded extension for one live link with separate participant grants.",
   "x-dia-workflow": "project",
   "x-dia-status": "draft",
   "x-dia-basis": [
@@ -159,6 +159,79 @@
         "schema",
         "action",
         "notice/binding"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "review-extension"
+        },
+        "reference/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "requested/seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "reference/ref",
+        "requested/seconds"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "extend"
+        },
+        "reference/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "requested/seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "review/until": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 35,
+          "pattern": "Z$"
+        },
+        "review/binding": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "reference/ref",
+        "requested/seconds",
+        "review/until",
+        "review/binding"
       ]
     }
   ]

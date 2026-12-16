@@ -2,7 +2,7 @@
 
 Source schema: [`doc/schemas/whisper-authored-memory-command.local.v1.schema.json`](../../schemas/whisper-authored-memory-command.local.v1.schema.json)
 
-Private P024 reference page, forget or reconciliation for one unlocked participant. Only reconciliation takes a P015 work selection. Private failure notices carry no record or work identifiers.
+Private P024 reference page, forget or reconciliation for one unlocked participant. Only reconciliation takes a P015 work selection. Private failure notices carry no record or work identifiers. Review and confirm a bounded extension for one live link with separate participant grants.
 
 ## Governing Basis
 

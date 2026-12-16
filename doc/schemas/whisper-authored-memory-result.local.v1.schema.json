@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:orbiplex:schema:whisper-authored-memory-result.local:v1",
   "title": "whisper-authored-memory-result.local.v1",
-  "description": "Private P013 reference metadata or settlement of a saved choice. No content or permission to publish. Private failure notices carry no record or work identifiers.",
+  "description": "Private P013 reference metadata or settlement of a saved choice. No content or permission to publish. Private failure notices carry no record or work identifiers. Review and confirm a bounded extension for one live link with separate participant grants.",
   "x-dia-workflow": "project",
   "x-dia-status": "draft",
   "x-dia-basis": [
@@ -306,6 +306,112 @@
         "schema",
         "action",
         "acknowledged"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-result.local.v1"
+        },
+        "action": {
+          "const": "review-extension"
+        },
+        "reference/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "requested/seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "review/until": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 35,
+          "pattern": "Z$"
+        },
+        "review/binding": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "recorded/at": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 35,
+          "pattern": "Z$"
+        },
+        "previous/until": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 35,
+          "pattern": "Z$"
+        },
+        "retain/until": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 35,
+          "pattern": "Z$"
+        },
+        "effective/seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "clamped": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "reference/ref",
+        "requested/seconds",
+        "review/until",
+        "review/binding",
+        "recorded/at",
+        "previous/until",
+        "retain/until",
+        "effective/seconds",
+        "clamped"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-result.local.v1"
+        },
+        "action": {
+          "const": "extend"
+        },
+        "retain/until": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 35,
+          "pattern": "Z$"
+        },
+        "extended": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "retain/until",
+        "extended"
       ]
     }
   ]

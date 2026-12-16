@@ -777,6 +777,25 @@ without archive access. Only a positive reply includes an opaque
 generation alone. On a stale binding or lost reply read again. Neither
 command needs the original journal or permits any change to a link.
 
+Use separate P024 grants `whisper.participant.memory-review-extension`
+and `whisper.participant.memory-extend` for `review-extension` and
+`extend`. Both require an unlocked participant and a verified live
+archive lifecycle. The request names a session handle and a positive
+total duration in seconds from the original receipt. Show the previous
+deadline, requested and effective durations, any clamp and the new
+exclusive deadline. Refuse an unchanged or shorter term. A review
+does not write a decision. Its binding covers that session, envelope,
+lifecycle, active policy, terms and an exclusive review deadline of
+at most five minutes or the existing link deadline, whichever comes first.
+
+Confirmation must echo that binding, review deadline, handle and request.
+Reconstruct history against its original admitted resolutions and recheck
+all preconditions under the participant writer at commit. Append one
+fresh private decision, replace the envelope and timer together, and
+clear the previous warning. A lost response requires another page.
+The old handle cannot append twice. Neither action can publish, recover
+an expired link or write to the archive.
+
 The private P024 routes `whisper.participant.memory-list` and
 `whisper.participant.memory-forget` require separate current permissions,
 one live participant lease and a command bound to that session. Use

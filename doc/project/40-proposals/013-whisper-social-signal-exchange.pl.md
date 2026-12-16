@@ -771,6 +771,27 @@ Po utracie odpowiedzi lub dezaktualizacji wiązania powtórzyć odczyt.
 Żadne z poleceń nie wymaga pierwotnego dziennika ani nie pozwala
 zmieniać referencji.
 
+Polecenia `review-extension` i `extend` wymagają odrębnych uprawnień
+P024 `whisper.participant.memory-review-extension` i
+`whisper.participant.memory-extend`, odblokowanego klucza uczestnika
+i potwierdzenia, że rekord w archiwum nadal istnieje w tym samym cyklu
+życia. Żądanie wskazuje uchwyt sesyjny i dodatni łączny okres w sekundach
+od pierwotnego przyjęcia. Pokazać dotychczasowy termin, żądany i skuteczny
+okres, ewentualne ograniczenie i nowy termin wyłączny. Odmówić, jeśli
+termin nie rośnie. Przegląd nie zapisuje decyzji. Wiąże sesję, kopertę,
+cykl życia, aktywną politykę, warunki oraz wyłączny termin przeglądu.
+Wygasa najpóźniej po pięciu minutach lub z końcem referencji, zależnie
+od tego, co nastąpi wcześniej.
+
+Potwierdzenie powtarza wiązanie, termin przeglądu, uchwyt i żądanie.
+Odtworzyć historię według pierwotnych dopuszczonych wersji polityki
+i sprawdzić warunki ponownie przy zapisie pod blokadą partycji.
+Dopisać jedną prywatną decyzję, razem zastąpić kopertę i termin oraz
+usunąć poprzednie ostrzeżenie. Po utracie odpowiedzi ponownie pobrać
+stronę. Stary uchwyt nie pozwala dopisać drugiej decyzji. Żadne z tych
+poleceń nie pozwala publikować, przywracać wygasłej referencji ani
+zapisywać w archiwum.
+
 Prywatne trasy P024 `whisper.participant.memory-list` i
 `whisper.participant.memory-forget` wymagają odrębnych aktualnych uprawnień,
 żywej dzierżawy uczestnika i polecenia związanego z sesją. Obowiązują
