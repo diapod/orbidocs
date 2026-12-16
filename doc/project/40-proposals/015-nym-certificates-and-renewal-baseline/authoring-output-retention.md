@@ -479,6 +479,17 @@ encoding with distinct owner namespaces. Preserve existing P015 recovery checkpo
 after preparation and after the issuance decision. Never export on behalf
 of a participant as a side effect of submitting a draft.
 
+Initialize an empty applicant journal at participant enrollment. If it
+is missing, refuse selection. A lookup must never create a new history.
+Keep the candidate approval generation, session, lease and choices
+permission current. Losing and restoring a permission requires a fresh
+selection. Withhold new issuance options for the scope of a pending live
+application. Do not infer initial issuance from a missing status or an
+ambiguous latest certificate. Record the preparing checkpoint under the
+reserved reference before any mint. After response loss, read that
+checkpoint by the same reference. If approval expires before commit,
+roll back the new entry.
+
 For each next applicant effect present the current phase and exact target
 from the applicant and transport owners. Bind the step by the digest of
 JCS of `["orbiplex.nym-participant-step.v1", certificationRef, revision, action, phase, stepUntil, targetDigest]`.
