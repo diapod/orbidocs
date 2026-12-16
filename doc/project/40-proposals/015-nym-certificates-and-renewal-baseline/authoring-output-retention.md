@@ -501,6 +501,7 @@ For `targetDigest` hash JCS of the following typed value.
 | Action | Target in the private owner |
 |---|---|
 | `prepare` with `mint` or `adopt-mint` | `[intentDigest, custodian, observedVaultDigestOrNull]` from the sealed application and the supervised participant partition |
+| `prepare` with `sign-request` | `[intentDigest, custodian, observedVaultDigest, participant, applicantStateDigest]` with the SHA-256 digest of the complete canonical pre-signing state |
 | `bootstrap` | Exact verified request digest as a JSON string |
 | `send` | `[family, artifactId, artifactDigest]` of the retained prepared envelope |
 | `reply` | `[peer, family, artifactId, artifactDigest]` of the admitted reply offer |
@@ -530,6 +531,29 @@ durable snapshot and latest copy, `adopt-mint` can recover the same active
 entry under the same custodian. An orphan reservation without this
 evidence requires reconciliation. A lost final response is recovered by
 reading the same certification reference.
+
+After mint or adoption, require fresh recovery coverage of that exact
+Vault before offering or consuming `sign-request`. Bind the enrolled
+participant, request nonce, exchange handle, issuer, profile, nym, epoch
+and original preview deadline through the private step. A separate
+prepare decision authorizes this step only. Use the enrolled signing
+role through S026 for the selected request domain, scoped to this
+live session. Never resolve a node operator for a participant request.
+Recheck authority at key use, commit and release. Seal the verified
+request and bootstrap document together in the applicant checkpoint.
+After reply loss read the same reference. A retained request cannot
+be signed again. Before commit the signature is withheld. A fresh
+decision can reconstruct the same bytes from the unchanged inputs.
+Neither displaying this step nor saving it grants delivery, bootstrap,
+recovery export or contribution signing.
+
+Bound the preparation step by the profile publication window as well as
+the request, grant and lease deadlines. At display and at execution of
+bootstrap, resolve the exchange against the installed AD owner under the
+adopted profile, issuer and descriptor. If evidence is unavailable, stop
+for reconciliation. Only proven absence allows a fresh envelope. Use
+retained bytes exactly when available. A separate send decision is
+required before a first handoff.
 
 For an unbound reply, derive the expected issuer peer, sealed schema and
 artifact identifier from the adopted profile and verified exchange. Resolve
