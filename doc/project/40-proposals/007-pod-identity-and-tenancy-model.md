@@ -537,6 +537,12 @@ an export outcome. It cannot prove the continued availability of a backup
 or demonstrate a successful restore. A supervisor must pin this generation
 under the single writer and invalidate it on any custody transition.
 
+The private supervisor may observe the digest and coverage of an existing
+head under the same live session and unlock window. Check both stored
+copies and open the Vault for that enrollment. Recheck the window before
+returning the observation. Keep it outside participant command data.
+Absence and a failed observation confer no initial-state authority.
+
 An enrolled nym checkpoint requires its own live supervisor permission,
 a bound session and an unchanged Vault lease. Pin the exact subject, Vault
 head and private destination. Require the recovery factor to open the
