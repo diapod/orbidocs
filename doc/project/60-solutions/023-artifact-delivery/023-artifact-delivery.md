@@ -2350,7 +2350,9 @@ The [dated sender traces](../../40-proposals/104-post-quantum-cryptographic-migr
 exercise the journal and adapter with a simulated carrier. A partial
 observation or a failed commit of the complete receipt leaves the attempt
 pending. A later complete observation can settle the original batch once
-its receipt is durable.
+its receipt is durable. In two [installed trials](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-legacy-prefix)
+the receiver retained the first of five fragments after cutover.
+The original job remained pending as an independent v2 job completed.
 
 AD's dated inbound composition subscribes to the admitted room and
 legacy event type. It checks the fence before retaining each fragment,
