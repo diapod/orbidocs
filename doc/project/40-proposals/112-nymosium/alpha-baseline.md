@@ -54,6 +54,11 @@ fixed. Neither their contexts nor evidence identifying them may reach
 the panel. Reject a wider view. At the Act cutoff remove both the act
 and context from the panel's view, including after backup restore.
 
+**2026-12-16 – [P076-048 r1](../076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1)**
+clarifies per-purpose revisions and digests and adds
+[integration D](#jurisdiction) without changing any cell, exception
+or deadline.
+
 ### Revision 2 design changes (2026-12-16) {#revision-2}
 
 Revision 2 superseded revision 1 and was itself superseded by

@@ -43,6 +43,10 @@ The J limits are fixed test inputs. [P105-019](../105-swarm-genesis-founding-cer
 must measure whether the signed material fits before D9. A change to
 the contract or its limits requires an explicit design revision.
 
+**2026-12-16 – Revision 1 accounting clarification.** The 256-check
+limit applies to the [verification plan](#signature-budget) even when
+verification stops early. NR09 and NR10 test the existing refusal order.
+
 ### 1. Four closed references {#references}
 
 Reserve these exact top-level keys in the shared pack schema. Outside
@@ -97,7 +101,8 @@ shape example uses the digest of `{}`. It must fail target validation.
 
 ### 2. Source of authority {#authority}
 
-At import first verify the signed pack and its lineage under
+After [bounded preflight](#signature-budget) at import, verify the
+signed pack and its lineage under
 [P076-044](../076-federation-identity-and-network-selector.md#guardian-root-signing-policy).
 At Genesis require all appointed Guardians and an independently
 trusted founding digest at admission. For ordinary succession apply
@@ -238,13 +243,29 @@ inside [P104's pack budget](../104-post-quantum-cryptographic-migration.md#root-
 Separately bound the uncompressed local policy material including
 its manifest to 16 MiB, 256 objects, 256 KiB for each root target,
 16 dependency edges per path, 32 nested JSON containers and 256
-signature checks. Count one check per component signature attempted.
-Charge each object once per purpose and authority context, including
-unsuccessful checks. Charge input bytes before deduplication.
+component signature checks. Charge input bytes before deduplication.
+Charge each object once per purpose and authority context.
 Reject duplicate manifest entries, cycles, unsupported encodings
 and excess work before use.
 Verify the pack chain under its own limits. No network fetch,
 executable policy or dynamic installation during verification.
+
+#### Signature budget {#signature-budget}
+
+Before any signature verification, including pack approval, derive
+the policy checks for this stage from the admitted profiles and the
+bounded dependency graph. Treat supplied claims as unverified. Count
+each required component of each signature in every charged object.
+A dual signature costs two checks. Multiple paths to the same object
+in the same purpose and authority context add no work. A different
+purpose or authority context incurs the full charge again.
+
+Count the full plan regardless of cache hits, quorum shortcuts or
+failed signatures. Return `over-budget` as soon as the plan requires
+a 257th check. Report missing evidence at the step that requires it.
+Never execute an unplanned check. Count attempts, including failures,
+only to assert that execution stays within the plan. The runtime
+counter cannot change the refusal code.
 
 ### 5. Activation and handover {#transitions}
 
@@ -386,9 +407,18 @@ after refusal, including on restart and restore.
 | NR06 | Run AP02 rows 0–5, including unsupported delegation, expired authority, weaker protected access, defective due service, excessive powers and removal of every pin on a configured successor. No implicit retirement. Outside Alpha test authorized retirement, protected remedies and refusal to restart at revision 1. |
 | NR07 | Run AP02 rows 6–9, then pair M/2 with S/1, replay an old pack, omit a predecessor, fork a target revision and change a controller without fresh evidence. Check both a valid and an expired predecessor. Refusal cannot extend either. On fresh import verify the chain from Genesis through an expired M/1 to an effective M/2 approved on time. Never activate M/1 during replay. |
 | NR08 | At handover preserve marker expiry and historical authority. At the same scope test one tick before T + 44 days and at the cutoff. Erasure alone cannot create a reservation. Reject reset, overlapping inputs, `R = T + 24 h` or a second veto after partial redraw. With private state unavailable withhold I2. No live marker or case is needed to review the pack. |
-| NR09 | Disconnect. Test each material bound at the limit and one over, a cycle and missing material. Only the within-budget complete input passes. Change an attachment or let evidence expire between G4 and G5. Withhold signing. Replay a still-fresh statement after known withdrawal. Refuse use without fetching a substitute. |
-| NR10 | Compare the permitted role, clock and disclosure projections, including X1–V4, at CLI, G4, loader, enrollment and consumption. Compare only shared fields. Exercise protected filing and expiry during a refusal. Inspect exports for restricted material. |
+| NR09 | Disconnect. Test each material bound at the limit and one over, a cycle and missing material. Check a shared dependency twice in one context and again under another authority. Charge it once per context. Only the within-budget complete input passes. Change an attachment or let evidence expire between G4 and G5. Withhold signing. Replay a still-fresh statement after known withdrawal. Refuse use without fetching a substitute. |
+| NR10 | Compare the permitted role, clock and disclosure projections, including X1–V4, at CLI, G4, loader, enrollment and consumption. Compare only shared fields. Exercise protected filing and expiry during a refusal. Inspect exports for restricted material. Run the combined budget and approval failure below. |
 | NR11 | Stage a valid future successor. Before activation retain the authorized predecessor and its version. Interrupt startup on either side of activation. After commitment lose the successor evidence, then separately restore a pre-activation backup. Never fall back to the old powers. Without trustworthy recovery evidence suspend new use and preserve redress. Revalidate the accepted set on recovery. |
+
+**NR09/NR10 – Refusal order.** At signed import give CLI and loader
+the same well-formed pack with an invalid approval signature. With
+256 planned policy checks expect `pack-approval`. A plan requiring
+a 257th check must give `over-budget` before any signature verification.
+With paired components use 128 and 129 pairs and test 257 directly
+as in [P105-019](../105-swarm-genesis-founding-ceremony.md#nymosium-measurements).
+Repeat with a warm cache and reversed dependency traversal. Preserve
+the active authority.
 
 ## Open questions
 

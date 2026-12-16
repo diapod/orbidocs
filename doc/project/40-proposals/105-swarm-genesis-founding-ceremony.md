@@ -1572,7 +1572,11 @@ the observed value, limit and remaining margin for each dimension.
 - Count uncompressed bytes including the manifest before deduplication,
   charged objects and bytes per root target.
 - Record the longest dependency path, maximum JSON nesting and
-  attempted component signature checks, including failed checks.
+  [planned component signature checks](076-federation-identity-and-network-selector/nymosium-policy-references.md#signature-budget).
+  Compute the margin from the plan. Count attempts, including failures,
+  only to assert that execution stays within it. Compare NR09/NR10
+  refusal codes with invalid pack approval at 256 checks and on
+  the first plan exceeding that limit.
 - Test each limit at the bound and one unit over, holding the others
   within bounds. Compare both readers' accounting and decisions.
   The budget check must allow equality and refuse excess before use.
