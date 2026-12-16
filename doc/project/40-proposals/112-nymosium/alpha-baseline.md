@@ -1,6 +1,6 @@
 # P112-001 – Alpha privacy baseline
 
-Status: **Design frozen, revision 2, 2026-12-16**. Synthetic inputs only.
+Status: **Design frozen, revision 3, 2026-12-16**. Synthetic inputs only.
 
 Based on:
 
@@ -29,10 +29,30 @@ P113-001 and joint review of the proposed implementing rules remain
 prerequisites for modeling. P112-003 owns the byte format and
 independent review. Qualification and adoption remain open.
 
+### Revision 3 design change (2026-12-16) {#revision-3}
+
+Revision 3 supersedes revision 2 for new use. Retain the previous
+matrix and V3 in Orbidocs commit `01779301` for act-time review.
+Only **Independent confirmation × Use/context** changes from **–**
+to **D**. The panel may assess the current serious act in context.
+Removing the context field alone leaves a recognizable act. V3 now
+covers identification from the digest or searchable text on Agora.
+Keep the existing Act deadline and all other cells. No new opening
+or history query is authorized.
+
+Under N16 and [AP06](../113-federation-accountability-policies-and-delegated-sanction-authority.md#acceptance)
+match a synthetic public act first by digest, then by a distinctive
+excerpt without the digest. Verify that both can reveal the same
+context and public nym. Supply no nym directly. Vary the prerequisite
+acts while holding the current act, measure and predicate outcome
+fixed. Neither their contexts nor evidence identifying them may reach
+the panel. Reject a wider view. At the Act cutoff remove both the act
+and context from the panel's view, including after backup restore.
+
 ### Revision 2 design changes (2026-12-16) {#revision-2}
 
-Revision 2 supersedes the revision 1 matrix and disclosure list for
-new use. For act-time review the previous tables and clocks remain in
+Revision 2 superseded revision 1 and was itself superseded by
+[revision 3](#revision-3). For review of revision 1 see the tables in
 Orbidocs commit `a6a17e7a`. Retain the other twelve columns, X1–X2,
 V1–V3 and the existing deadlines. No new opening authority follows.
 
@@ -41,8 +61,9 @@ a link that eligibility can infer without an opening. Declare V4 and
 the access already needed for issuance (both offices, L), checking the
 ticket and act (custody, T), public verification (T) and authorized
 act review (the Act cell's D cutoff for the merits panel, originating
-owner and single-finding appeal). Redacted confirmation receives no
-exact context. Keep all other roles closed.
+owner and single-finding appeal). Revision 2 assumed redaction kept
+the exact context from independent confirmation. Revision 3 corrects
+that assumption.
 Bind the exact use inside the randomized commitment so that X1 can
 check the signature without seeing the public context. Compare both
 office views at enrollment, in Genesis and after a material change.
@@ -78,7 +99,7 @@ filing and correction.
 | --- | --- |
 | A | The review mandate delegates selector recovery to the projection operator despite distinct signing keys. Reject common control under N16. |
 | B | Issuance authorizes revealing `participant-id` to the pool on replenishment. Reject the wider cell even with a valid signature and an otherwise matching matrix reference. |
-| C | Review pins revision 1 while accountability pins revision 2. Repeat with the Use/context column or V4 missing at enrollment. Refuse the mismatch before the affected operation. |
+| C | Review pins revision 2 while accountability pins revision 3. Repeat with a stale confirmation cell, a missing Use/context column or an omitted V3 or V4 disclosure at enrollment. Refuse each mismatch before the affected operation. |
 
 These are inputs for future offline vectors. No signature, operational
 independence or measured result is asserted here.

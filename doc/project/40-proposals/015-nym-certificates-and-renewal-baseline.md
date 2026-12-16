@@ -594,8 +594,12 @@ post-MVP work under P081 rather than hidden extensions of this certificate basel
 post-Alpha profile. A node would obtain a private credential in advance
 and prove the exact Whisper context at publication without contacting
 either issuance office. Require [one effective source per scope](112-nymosium.md#late-context-acceptance)
-across credentials, renewal and recovery. Evaluate [epoch secret loss](112-nymosium.md#epoch-secret)
-and [influence leases](112-nymosium.md#influence-lease) separately.
+across credentials, renewal and recovery. The [late-binding reset](112-nymosium.md#epoch-secret)
+revokes publication credentials and withdraws the binding's existing
+source weight at the holder's request, including after compromise.
+[LC02](112-nymosium.md#reset-cases) tests this without a sanction.
+Only the research profile defers replacement to a later epoch.
+Compare [influence leases](112-nymosium.md#holder-lease) with private counting.
 Suspending weight when a holder goes offline requires a new counting
 profile agreed with P013. Alpha keeps the existing source lifetime.
 Both on-demand and batch certification still require the exact context

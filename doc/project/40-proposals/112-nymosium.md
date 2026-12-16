@@ -293,7 +293,7 @@ Disjoint controllers can still combine their views.
 
 #### Role and data matrix {#knowledge-matrix}
 
-[P112-001 revision 2](112-nymosium/alpha-baseline.md) freezes the
+[P112-001 revision 3](112-nymosium/alpha-baseline.md#revision-3) freezes the
 maximum plaintext for each role in an Alpha nym-authored act. Read
 rows as separate views, including lookups, logs, exports and recovery.
 The participant column means `participant-id` or an identifying key.
@@ -307,8 +307,11 @@ slot invalidation alone does not disclose that instruction.
 context digest and epoch. The issuing offices also observe request
 timing. The topic of an effect alone does not identify this tuple.
 A role reading a signed act may see its embedded context only within
-the act's existing scope and deadline. Redacted grounds for independent
-confirmation omit the tuple. No role gains a separate query.
+the act's existing scope and deadline. No role gains a separate query.
+For independent confirmation, the Act and Use/context cells cover
+only the current serious act and share one D deadline. Withhold all
+prerequisite acts and their contexts. A recognizable act can reveal
+its context even in redacted grounds.
 The pool locator indexes a sealed return pool within one epoch.
 The participant keeps the pool seed locally for one enrollment
 revision. The table limits plaintext access by receiving roles.
@@ -336,7 +339,7 @@ no matrix field.
 | Notice routing | – | – | – | – | – | – | – | – | – | – | – | – | – |
 | Appeal standing verifier | – | – | – | – | – | – | T | – | – | – | – | – | – |
 | Confirmation draw | – | – | – | – | – | – | D | – | – | – | – | – | – |
-| Independent confirmation | – | – | – | – | – | D | D | T | D | D | – | – | – |
+| Independent confirmation | – | – | – | – | – | D | D | T | D | D | – | – | D |
 | Single-finding appeal | – | – | D | – | – | D | D | – | – | – | – | – | D |
 | Proportionality review | – | – | – | – | – | – | D | T | D | D | – | – | – |
 | Reporter, remedy receipt | – | – | – | – | – | – | D | – | – | – | – | – | – |
@@ -384,7 +387,7 @@ telemetry and restore access.
 | X2 | Eligibility, active effect | The office knows the person, operation, scope, term and local update reference. It sees no recovery request. It receives no case or grounds. The effect may imply the stage. In a rare topic, matching timing and active handles to public status changes may identify a slot, nym and act. N07, N17. |
 | V1 | Return pool | Storage links uses within an epoch. A copied seed could link locators across epochs of that revision until rotation and authenticate substitute destinations. The candidate design trusts X1. Eligibility briefly sees participant and locator together. The executor sees locator and dispatches. Together they can infer who receives notices and when. Rotation cannot undo observations. Test both views and their combination under N02, N07 and N16. |
 | V2 | Panel selection | A dated combination of adjudicators can identify a case, its authoring nym and the related series. Test the projection operator against public panel records even without the selector. N16, AP06. |
-| V3 | Decision and review | Confirmation implies a prerequisite. Public storage can independently expose the act and nym. A private notice goes to the affected person. Additional appeal disclosure is limited to the [previewed selection](113-federation-accountability-policies-and-delegated-sanction-authority.md#appeal-views). N08, AP07, AP13. |
+| V3 | Decision and review | Confirmation implies a prerequisite. A recognizable digest or excerpt can locate the current act on Agora and reveal its signed context, subject matter and public nym. No nym is supplied directly to confirmation. D limits the panel's copy. It cannot undo public observations. A private notice goes to the affected person. Additional appeal disclosure is limited to the [previewed selection](113-federation-accountability-policies-and-delegated-sanction-authority.md#appeal-views). N08, N16, AP06, AP07, AP13. |
 | V4 | Whisper reservation | Eligibility sees participant, context, epoch and reservation time. The issuer sees nym, context, epoch and redemption time. Public certificates expose the context digest. A known descriptor can identify the matter. Even alone, eligibility may identify an author if only one person reserved a source in that context and epoch. Batch requests reveal intended matters together before publication, including unused entries. Reservations alone prove no publication. N02, N17, optional NB07. |
 
 Only X1 and X2 permit internal recognition for execution under the [unsealing
@@ -655,8 +658,9 @@ acts. Only the verified scoped value determines source distinctness.
 
 Public contexts are enumerable. An office able to reconstruct the
 holder's secret could compute that person's sources across all of them.
-The two offices together must be unable to reconstruct the secret or
-test a known person's membership in a public set of sources.
+Even together the offices must be unable to reconstruct the secret
+or test membership from credential material. Assess inference from
+permitted outcomes separately under [LC08](#mpc-acceptance).
 Reject any rate limit that exposes the secret on excess use.
 
 Evaluate blind certification of one holder-generated secret per
@@ -665,18 +669,154 @@ devices and re-enrollment, with proof that every credential uses it.
 Keep nym keys independent. Test transfer of the same secret through
 S026 sealed vault synchronization. Restore requires current authority.
 If all copies are lost, defer new Whisper publications under this
-profile to the next epoch. Do not reset the secret mid-epoch.
-Show the remaining wait from the pinned epoch, up to seven days under
+profile to the next epoch. Loss alone is no revocation and must not
+remove an otherwise eligible MPC contribution. Show the remaining
+wait from the pinned epoch, up to seven days under
 the [P015 production profile](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#source-profile-and-ordering).
 Preserve private notice, appeal and correction throughout.
 
-##### Topic-wide withdrawal (research candidate) {#influence-lease}
+**Holder reset (research decision, 2026-12-16).** Ordinary renewal
+keeps the epoch secret and source. After compromise a publication
+block alone would leave the thief's contributions in the count.
+Allow the holder to revoke the entire affected epoch binding without
+a P113 finding. Require fresh participant authorization independent
+of the exposed secret and nym, with verified [continuity](#continuity).
+Preview every covered topic and the wait for replacement. Explain
+that honest contributions under the same binding lose weight too.
+Bind approval to the exact binding, scope, epoch and request nonce.
+Refuse selective withdrawals by context.
+
+On commit revoke publication credentials, cancel pending issuance
+and withdraw existing influence for that binding in every covered
+topic. Feed the signed reset through the same protected status rounds
+as other withdrawals. Stop counting under MPC and invalidate influence
+leases within the [withdrawal bound](#admission), even across outages.
+Preserve admission history and completed releases. No reputation
+penalty or opening follows. Refuse renewal and replacement across
+devices, counters, restore and re-enrollment for the rest of the epoch.
+
+Admit a fresh binding only in a later epoch after prior collection
+leases have drained, allowing for clock uncertainty. Recheck current
+eligibility and restrictions. Never carry a count into the new epoch.
+The [P015 replacement rule](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#scope-opening-across-renewal-reset-and-recovery)
+continues to govern Alpha.
+
+##### Topic-wide withdrawal and influence leases {#influence-lease}
 
 [P113 quarantine](113-federation-accountability-policies-and-delegated-sanction-authority.md#profile)
 must end current influence in **every** context of the topic. Alpha
-uses a private withdrawal index. Late binding removes that index.
+uses a private withdrawal index. MPC distributes the matching function
+across operators. Its protected inputs still represent a link.
 Opening one act cannot authorize finding other acts. Blocking only
 new submissions fails this profile.
+
+**Research decision, 2026-12-16.** Prefer secure multiparty computation
+(MPC) for private counting. Use holder-renewed influence leases for
+comparison. Disconnecting after admission must leave an otherwise
+eligible contribution in the count through the end of its epoch.
+MPC moves the availability requirement to the counting infrastructure.
+Neither design changes Alpha or authorizes a new suite.
+
+###### Private influence counting (preferred) {#private-influence-counting}
+
+**Research hypothesis.** Derive `influence/ref` inside MPC. A table at
+eligibility mapping people to these references would make archived
+acts identifiable with the help of a decryption quorum. Test whether
+the following contract can work without such a plaintext table.
+
+**One private match per topic and epoch.** Eligibility supplies the
+protected, authenticated entitlement at issuance and at a holder's
+authorized reset. It knows the participant and the entitlement.
+Quarantine also requires independent evidence from X1. The computing
+parties jointly evaluate a pseudorandom function (PRF) with an
+independent shared key for epoch `e`. Its inputs are a purpose label,
+federation, topic, `e` and the private entitlement. Require canonical
+inputs and a proof that each belongs to the authorized issuance or
+update. Hold the result as shares inside MPC. No office, holder or
+individual operator receives the clear reference or a means to query it.
+
+Keep the input stable across counters, devices, renewal and verified
+re-enrollment. Within one topic it must cover all affected contexts
+and counting audiences. Keep `source/ref` scoped to its audience and
+context for distinctness. Keep the holder's epoch secret and one-act
+custody evidence independent of both MPC keys.
+
+**Quarantine input (candidate).** During the original authorized
+[one-act check](#issuance), X1 resolves the entitlement from
+`sealed/binding`. Test a fresh, signed commitment to that entitlement
+bound to the instruction's opaque one-use reference. X1 sees no
+public act or context. Seal the commitment and its opening for MPC
+inside the scoped execution target. The commitment alone grants no
+power to impose a measure.
+
+Effect execution must bind the current P113 decision, revision, scope
+and expiry to that same target. Before applying the PRF, verify both
+authorities and check inside MPC that eligibility's protected input
+matches the X1 commitment. Missing or inconsistent proof blocks the
+update and defers any count requiring it. Expose no equality query.
+Keep the proof private to that effect. Invalidate it on correction
+or expiry. A later round cannot reuse the execution instruction.
+
+| Boundary | Candidate contract |
+| --- | --- |
+| Advance issuance | The joint computation returns a randomized encryption of `influence/ref` under the epoch threshold key to the holder. Bind it privately to the credential for that topic and epoch. Require no context. |
+| Publication | Locally rerandomize the ciphertext for each signed act. Prove equality to the value in the private credential. Bind the proof to this scope, nym, source and candidate. Hide the original ciphertext and any stable influence tag. No call to the offices or computing parties. |
+| Status | In fixed rounds include protected updates and unchanged cohorts. Require the X1 match and current P113 authority for quarantine or the separate [holder authorization](#epoch-secret) for reset. Recompute the same private reference inside MPC for each affected topic and epoch. For a continuing quarantine use the still-authorized target with a fresh proof each epoch. Never reopen the act, transfer an epoch reference or query a context. |
+| Joint calculation | Check the P013 owner's complete committed inventory and current status. Decrypt only into shares, compare inside MPC and exclude withdrawn influence before counting distinct sources by the [P013 rule](013-whisper-social-signal-exchange/author-disclosure-conditions.md#counting-rule). Never output individual matches, an author index or excluded nyms. No custody opening. |
+| Authorized result | Give the designated counting authority only the verified threshold outcome and the evidence needed to bind it to this decision. Preserve the [P013 private attestation](013-whisper-social-signal-exchange/author-disclosure-conditions.md#attestation-and-verification) boundary. No public counts, per-source verdicts or arbitrary subset queries. A positive result alone never authorizes release. |
+
+The P013 v1 owner retains exact counts privately. A threshold-only
+result needs a separately reviewed evidence and audit profile. Preserve
+the owner's responsibility for a complete inventory, consent, ordering
+and release. The computing parties acquire no case or signing mandate.
+
+Decide only in fixed rounds. Group changes into cohorts and run
+unchanged rounds on the same schedule. At commit require current
+coverage of the authorized inventory and effect state. Bind the
+result to the condition, audience, context, epoch, policy, inventory
+commitment, status revision and deadline. Invalidate it on a relevant
+change. Missing inputs, an unavailable quorum or stale evidence
+defer a new decision. Never treat them as zero sources, infer
+misconduct or switch to leases or plaintext.
+Keep this first experiment limited to P013 threshold decisions.
+It supplies no general interface for checking an individual source.
+
+###### MPC keys and successor disclosures {#influence-views}
+
+Create independent threshold encryption and PRF keys per epoch.
+Before issuance pin three limits for epoch `e`. Close new decisions
+by epoch end. Bound collection drain including clock uncertainty.
+Start a finite review and appeal period when both steps finish.
+For each step use the earlier of completion and its deadline, even
+if a worker stalls. At the end of review destroy both sets of shares,
+including recovery and backup copies.
+No retained master may regenerate them. No retry, restore or later
+condition can extend the cutoff.
+
+[P013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#counting-rule)
+proposes up to 13 epochs for a condition. Influence ends at the end
+of each epoch. Drain and review cannot authorize a new count for `e`.
+No later epoch's decision needs its private inputs. Count new sources
+independently under the later-epoch N + 1 rule. Replay a committed
+release from its receipt and journal without recounting.
+
+Within review an authorized correction may recompute an existing
+decision for `e` from the same committed inventory. It admits no new
+source. After the destruction cutoff a correction restores the effect
+record, supports compensation and applies to later epochs. It cannot
+recompute `e`, so an outcome suppressed there stays lost. Disclose
+this limit with LV6. Never extend key retention to keep it open.
+
+Reserve the LV prefix for late-binding research. Include these risks
+in the successor matrix and pre-enrollment disclosure. They grant
+no access and leave Alpha revision 3 unchanged.
+
+| Proposed row | Combined observations to test in [LC08](#mpc-acceptance) |
+| --- | --- |
+| LV5, threshold compromise | A quorum with enough decryption shares could group archived acts across contexts in one topic and epoch. With eligibility and sufficient PRF shares it could name the participant. A known act may also identify a group. Destruction cannot protect shares or matches already copied. |
+| LV6, authorized results | A change near threshold after a known quarantine or reset can suggest participation in a second context. Sparse cohorts, timing, retries and successive outcomes can sharpen the inference. Fixed rounds do not eliminate it. |
+
+###### Holder-renewed influence lease (comparison) {#holder-lease}
 
 Evaluate a short **influence lease** per scoped source. The holder
 periodically presents the counting service with a fresh proof of
@@ -685,9 +825,17 @@ entitlement, nullifier, counting scope and signed status round.
 Use shared status updates without an office query per context.
 Require current authority for continued influence independently of
 the expired right to submit. A submission-only restriction must still
-allow renewal of influence. Quarantine must prevent renewal for
-the subject and topic across all credentials, including restored copies.
+allow renewal of influence. Quarantine and holder reset prevent
+renewal for every affected credential, including restored copies.
+Invalidate current leases under the same deadline.
 Neither the proof nor the update may enumerate the subject's sources.
+
+Schedule each source's renewal independently at a random time inside
+its safe window. Reserve time for delivery, verification and clock
+uncertainty. Use a distinct authorized ephemeral route per renewal,
+including retries. Never batch sources or synchronize retries after
+reconnection. If time or routes run out, let the lease expire.
+Separate routes can still share observable network paths.
 
 At every count require a current lease. Cap expiry at epoch end and at
 the underlying status cutoff. A cached count expires no later than its
@@ -700,10 +848,11 @@ repeat a first emission or silently revive a withdrawn contribution.
 
 An offline holder can lose weight without a sanction. Distinguish stale
 evidence from misconduct. Measure renewal load, availability and whether
-correlated lapses reveal authorship. This changes P013/P015 liveness
-semantics and needs explicit approval under a new profile before use.
-If LC05 fails, keep late binding disabled. Alpha retains its issuance
-index and current counting rules.
+renewal timing, shared paths or correlated lapses reveal authorship.
+This change to P013/P015 liveness requires explicit approval of a
+new profile before use.
+Keep late binding disabled if the preferred candidate fails review.
+The comparison grants no fallback authority.
 
 ### 5. Check every new effect {#admission}
 
@@ -780,14 +929,16 @@ across those boundaries or derive it from the continuity reference.
 Renewal within a binding preserves one source across counters.
 Only the issuer checks the prior certificate on renewal or reset.
 Eligibility receives no public nym, certificate or source digest.
-Apply the stricter of P112 and P015 limits. Preserve reset revocation
-and collection-lease drain before a replacement activates. A contribution
-can outlive certificate expiry. Retain the private entitlement-to-source
-withdrawal path through the last possible influence in that epoch.
+Apply the stricter of P112 and P015 limits. Alpha requires reset
+revocation and collection-lease drain before replacement. The
+[research profile](#epoch-secret) admits no same-epoch successor.
+A contribution can outlive certificate expiry. In Alpha retain the
+private entitlement-to-source withdrawal path through the last
+possible influence in that epoch.
 Keep submission status separate from source status. A bar on new
 submissions alone leaves an otherwise valid contribution in the count.
 In Alpha only an authorized withdrawal ends that contribution early.
-The [lease experiment](#influence-lease) is outside this profile.
+Both [late-binding experiments](#influence-lease) are outside this profile.
 Preserve historical receipts and retraction paths without repeating
 a first emission.
 
@@ -1115,16 +1266,45 @@ and trust disclosure in a successor profile before adoption.
   Evaluate fresh, verifiably encrypted references to custody per act.
   Prove the sealed reference matches the credential without a stable
   public handle. Keep the decryption decision scoped to that act.
-- Pin one source profile per counting domain and epoch. Preserve P015
-  renewal, reset and collection drain. Never combine early and late
-  source sets for one count or retry through a weaker suite.
+- Pin one source profile per counting domain and epoch. Reuse P015
+  renewal and collection drain. Model the [late-binding reset](#epoch-secret)
+  as terminal for that epoch. Adapt P015's prior binding check to
+  the protected issuance record. Verify continuity and fresh holder
+  consent even after device loss. Serialize withdrawal against renewal,
+  issuance and restored stock. Never combine early and late source
+  sets for one count or retry through a weaker suite.
 - Reserve issuance quota across devices at qualification. Model concurrent
   first binding, lost replies and total loss of the [epoch secret](#epoch-secret).
   Local assignment cannot enforce single use across disconnected copies.
   Defer any effect requiring a shared spend decision until verifiable.
-- Reuse the P013 counting projection and P015 status checks. Model the
-  [lease](#influence-lease) separately from admission. Compare renewed
-  and disconnected holders under P113 with the same withdrawal deadline.
+- Reuse the P013 projection, grouping and decision journal, the P015
+  status verifier and P113's authorized effect revisions. Start from
+  a synthetic reference count. Replay the same events under Alpha,
+  [MPC](#private-influence-counting) and the [lease comparison](#holder-lease).
+  Keep reference inputs and truth labels out of the measured views.
+- Before evaluating a suite, trace one entitlement through issuance,
+  two local presentations, a protected update and a change of epoch.
+  Review X1's commitment, the protected equality check and ciphertext
+  rerandomization together. Pin a separate X1 signing purpose under
+  the successor mandate. Reject a design that trusts eligibility alone
+  to associate a quarantine with an entitlement.
+- Separate computing operators from both offices, the counting owner
+  and execution custody. Pin the tolerated coalition, reconstruction
+  thresholds for each key, input owners and a bounded abort procedure.
+  Give no operator a decryption interface. Extend the successor matrix
+  with [LV5 and LV6](#influence-views), protected inputs, shares, transcripts,
+  logs, backups and erasure. Assess [MPC](https://csrc.nist.gov/projects/pec/pec-tools)
+  under malicious inputs. Require P104 review of public ciphertexts,
+  later compromise, cross-epoch linkage and key destruction evidence.
+- Bind each run to one authorized P013 condition and complete snapshot.
+  Reject caller-selected subsets, thresholds and status deltas. Reuse
+  the decision identifier for exact retries. Bound observations across
+  overlapping conditions and successive rounds. A threshold change in
+  a sparse context can reveal participation even with private inputs.
+- Check status at commit under P013's 300-second limit and the stricter
+  applicable P112 cutoff. Charge rounds, cohort delay, computation,
+  propagation, caches and clock uncertainty to the original withdrawal
+  deadline. No retry extends it. Preserve a committed release on replay.
 - Demonstrate [bounded withdrawal](#admission) for unused credentials
   and for contributions that outlive them. Require proof of the holder's
   authorization for the chosen context without disclosing it at issuance.
@@ -1272,7 +1452,7 @@ readback paths. Hold unrelated prerequisites valid in each refusal.
 | N13 | Hold only act A under a certificate shared with B. Test before, at and after cutoff and restore backups. A fresh decision for B cannot reopen it. Run the [late-act vectors](113-federation-accountability-policies-and-delegated-sanction-authority.md#late-act-vectors) including days 29, 33 and 37. Test separate counting, roster and union cutoffs, key rotation, refusal of arbitrary digest queries and case-only correction during appeal. Invalidate a union on correction. No case-owner lookup. No expired projection rejoins after restore. |
 | N14 | During restriction and issuer outage exercise allowed reading, filing, protected communication, withdrawal of consent and the applicable minimum. A certificate never overrides a denial. No personal mapping, case evidence or denial reason leaks through public exports or diagnostics. |
 | N15 | Without documents, phone, sponsor or certificate, report an operator confidentially and request help. Obtain an independent receipt. At retaliation risk remove the anonymity provider. Show external anonymous options without contacting them. Observe zero transmission, no escrow, public entry or source vote. Check a separately consented steward act and refusal without consent. |
-| N16 | Compare the pinned matrix at enrollment, Genesis and runtime. Reject a missing cell, shared controller behind distinct keys, execution under the issuer or a custodian, common digest key control, seed access or derivation outside the participant and authorized X1, a reusable dispatch grant, a hidden eligibility effect, case-visible routing, common control of selector and projection even through recovery, a standing verifier controlled by an originating owner, a recoverable quorum in one jurisdiction and insufficient independent review capacity. With synthetic records demonstrate what the two offices together and custody plus execution could link. Combine eligibility and dispatch records to reproduce V1. |
+| N16 | Compare the pinned matrix at enrollment, Genesis and runtime. Exercise the [current-act boundary](112-nymosium/alpha-baseline.md#revision-3) under AP06. Reject a missing cell, shared controller behind distinct keys, execution under the issuer or a custodian, common digest key control, seed access or derivation outside the participant and authorized X1, a reusable dispatch grant, a hidden eligibility effect, case-visible routing, common control of selector and projection even through recovery, a standing verifier controlled by an originating owner, a recoverable quorum in one jurisdiction and insufficient independent review capacity. With synthetic records demonstrate what the two offices together and custody plus execution could link. Combine eligibility and dispatch records to reproduce V1. |
 | N17 | Run the [issuance comparisons](112-nymosium/alpha-baseline.md#reservation-views) even without a sanction. Compare normal non-renewal with urgent withdrawal in sparse and busy topics. Combine N07 participant, topic, active handles and effect timing with public slots, certificates and acts. Measure narrowing to a unique nym or act. Require X2 disclosure, fixed rounds including no change and suspension on insufficient time. Reject unreported linkage, shared tags, grouped changes by owner and missed bounds. Repeat N09 after certificate expiry. |
 | N18 | Use the same certificate for two acts. Authorize only the first. After restart an exact retry returns the receipt once more. Reject reuse for the second act, substitution of another valid binding and replay after correction. Require a fresh decision for the second act. No participant, node, custodian or root identity reaches a panel. |
 
@@ -1333,27 +1513,155 @@ checks alone cannot activate a new profile.
 | ID | Observable requirement |
 | --- | --- |
 | LC01 | Prepare credentials before a new contest is announced. Cache fresh signed status and disconnect both offices. Decline the grouping descriptor and observe no publication. Approve it, bind locally and publish. Agora and an independent receiver verify the same context and source. Observe zero office requests, including implicit resolution or refill. |
-| LC02 | Race two counters for one epoch binding. Check one committed result after a lost reply. A copied pool cannot multiply issuance quota or authorize an unverified global spend. Use two nyms of one entitlement across devices, renewal, restart and re-enrollment. Count one source, then two with an independent participant. Reject a new secret on reset, a holder-selected source or a second profile for the same count. Restore the same secret through S026. Lose all copies and check deferral until the next epoch without bypassing restrictions. |
-| LC03 | Change contest edition, counting audience and epoch independently. Require distinct references. Never combine audiences or epochs. Give both offices together their issuance, recovery, status and log records and all synthetic public contexts. Check that they cannot reproduce a known participant's nullifiers or test membership. A deliberately exposed test secret must make the control fail. Reject secret disclosure on excess use, repeated nym keys and linkable serials or slots. Report residual metadata inference. |
+| LC02 | Race two counters for one epoch binding. Check one committed result after a lost reply. A copied pool cannot multiply issuance quota or authorize an unverified global spend. Use two nyms of one entitlement across devices, renewal, restart and re-enrollment. Count one source, then two with an independent participant. Reject a holder-selected source or a second profile for the same count. Restore the same secret through S026. Lose all copies and check deferral without a withdrawal. Separately run the [reset cases](#reset-cases). |
+| LC03 | Change contest edition, counting audience and epoch independently. Require distinct `source/ref` values. Never combine audiences or epochs. Give both offices together their issuance, recovery, status and log records and all synthetic public contexts. With identical authorized outcomes check that they cannot reproduce a known participant's nullifiers or directly test membership. Evaluate outcome inference under LC08. A deliberately exposed test secret must make the control fail. Reject secret disclosure on excess use, repeated nym keys and linkable serials or slots. Report residual metadata inference. |
 | LC04 | Substitute the grouping fields, context digest, issuer, profile, epoch, operation, audience, nym, candidate or nonce independently. Reject mismatches and replay before new influence. The current P081 adapter rejects a nullifier. An unknown profile cannot fall back to a wildcard certificate or trigger on-demand issuance. |
-| LC05 | Run the [withdrawal comparisons](#withdrawal-comparisons) with N09 and N11, including partition, clock skew and restored stock. |
+| LC05 | Run the [withdrawal comparisons](#withdrawal-comparisons) with N09 and N11. Require uninterrupted eligibility of an offline author's otherwise valid contributions under MPC. Measure renewal linkage without sanctions and loss of weight under leases. Include partition, clock skew and restored stock. |
 | LC06 | Withhold the custody receipt or substitute another holder's binding. Refuse release or admission at the first affected boundary. Repeat N07 and N18 for two valid acts. Authorize only one, verify notice, appeal and correction, and preserve the other act without revealing the participant or sibling nyms to the panel. |
+| LC07 | Check [private matching](#private-match-tests). Compare MPC with the synthetic P013 reference just below, at and above threshold. Exercise copies, two nyms sharing a source, original-epoch author exclusion and later-epoch N + 1 separately. Reject a substituted influence reference, omitted input, altered threshold, foreign audience, partial status or stale result at commit. A later withdrawal cannot undo an accepted release. |
+| LC08 | Exercise [operator and output privacy](#mpc-acceptance) and compare availability, exposure and cost with leases. Require an explicit verdict on each property and record any reason to reject the candidate. |
+
+#### LC02 reset cases {#reset-cases}
+
+Simulate theft of the epoch secret. It alone authorizes neither a
+publication nor a reset. Separately admit a contribution using stolen
+valid credentials and signing material. Include honest contributions
+under the same binding and a control outside it. Recover through
+verified continuity without the device. Reject a changed scope or a
+different holder. Require consent to withdraw all
+affected contributions.
+
+Race the authorized reset with renewal and a pending issue at another
+counter. Commit once without a P113 sanction. By the withdrawal bound
+exclude both stolen and honest contributions under that binding from
+new decisions in MPC and the lease comparison. Leave the control,
+earlier releases, evidence and reputation intact. Replay the reset.
+Reject lease renewal, delayed replies, restored stock and re-enrollment
+as paths to renewed influence or a successor in that epoch.
+
+Check immediately before, at and after both epoch end and the last
+safe collection cutoff. Neither condition alone suffices. Require
+fresh eligibility for one new binding and retain active restrictions.
+Repeat a late reset with the clock tolerance applied. Never reopen the
+old binding or silently carry its sources forward.
 
 #### LC05 withdrawal comparisons {#withdrawal-comparisons}
 
 Publish in contexts A and B of one topic and C of another. Include
-another author in B. Let the publication credentials expire while
-the sources still count. Have all holders attempt renewal. Supply all
-P113 prerequisites and confirmation independently of publication.
-Repeat with a disconnected verifier. At the withdrawal deadline a stale
-count must be unavailable even if the withdrawal update never arrives.
+another author in B. For each context use a protected signal from an
+independent author so that P013 counts the tested source among others.
+Use fixed conditions at threshold and compare to the synthetic count.
+Supply P113 prerequisites and confirmation independently of publication.
+
+For MPC disconnect the author immediately after admission through epoch
+end. Observe zero author traffic through credential expiry, restriction,
+quarantine and recount. Keep the counting parties online. Check new
+submissions in a separate run with valid advance stock. For leases run
+once with timely renewals to isolate withdrawal and again with the
+author disconnected to isolate lease expiry. Keep controls eligible.
 
 | Change | Required result |
 | --- | --- |
-| Apply P113 `restricted` after advance issuance and before another local binding | With current status refuse new covered submissions. Existing A and B retain weight on renewal. C stays available. |
-| Confirm `quarantined` based on an act in A just after a fresh proof | A and B both stop counting by the original withdrawal deadline. C and the other author's B still count. Check just before, at and after the bound, including stale caches, replay and restart. Preserve history. |
-| Compare matched runs where the affected person or a control contributed to B. Keep public activity before quarantine comparable. | Neither office alone or in combination can link the affected participant to B. Inspect transcripts, public status and timing, including simultaneous lapses. Repeat with sparse activity. No second opening, list of sources or context-specific callback. A recoverable link fails the candidate. |
-| Disconnect an unsanctioned holder | Weight lapses at lease expiry without a finding. Reconnect and verify lawful resumption without double counting. Show the availability cost. |
+| No sanction, publication credentials expire | With fresh infrastructure status MPC still counts A, B and C without the author. A disconnected lease holder loses weight at lease expiry without a finding. Reconnect and verify lawful resumption without double counting. |
+| Renew A and B repeatedly without a sanction | Compare matched same-holder and different-holder runs from the counting service and network observer views, separately and combined. Report true and false matches from timing, routes and retries before any expiry. Detect a synchronized same-route control. Repeat after reconnect, missed rounds and exhausted route budgets. Check for correlated lapses separately. |
+| Apply P113 `restricted` on the first topic | Existing A and B retain weight under MPC and under renewed leases. C stays available. In the submission run, current status blocks a new covered act. |
+| Confirm `quarantined` based on an act in A just after a fresh status round | Under MPC and the renewing control, A and B fall below threshold by the original withdrawal deadline. C still meets its threshold. Verify the other author's continued weight in B against the reference in a separate preauthorized control. Check just before, at and after the bound, including stale caches, replay and restart. Preserve history. Lease expiry alone cannot pass this test. |
+| Compare matched runs where the affected person or a control contributed to B. Keep public activity before quarantine comparable. | Reject a second opening, explicit match, source list or context-specific callback. Compare each office and both together under [LC08](#mpc-acceptance). Include public status, timing, simultaneous lapses and sparse activity. Score inference from allowed results separately. |
+| Disconnect a verifier or withhold a required status round | Even if the withdrawal never arrives, refuse a fresh decision at the freshness cutoff and no later than the withdrawal deadline. Resume only on current evidence. |
+
+#### LC07 private matching {#private-match-tests}
+
+Issue twice for one entitlement across devices and re-enrollment.
+Require different public ciphertexts even for two acts from the same
+credential. Verify one authorized topic withdrawal reaches both in
+separate contexts and audiences without combining their counts.
+Keep another topic and another participant eligible. Reject substituted
+entitlement inputs at issuance and status update, a proof replayed
+against another act and an old ciphertext presented in a new epoch.
+
+Keep a valid P113 quarantine and substitute another participant's
+valid eligibility input. Repeat without X1 evidence, with another
+instruction's commitment and with a superseded decision. Also try
+a valid X1 commitment without P113 authority. Reject each update
+before matching. Never withdraw the substitute's weight or issue
+a decision on incomplete status. Verify that issuance and an
+authorized holder reset need no X1 opening.
+
+Carry a quarantine across the epoch boundary. Apply it to the new
+epoch without reopening the binding or contacting the holder.
+Reject reuse of the old reference or a proof for a corrected effect.
+Try advance credentials for the next epoch and verify that the
+continuing effect still blocks submission. A reset in the previous
+epoch alone cannot bar an eligible holder in this one.
+
+#### LC08 operator and output privacy {#mpc-acceptance}
+
+**LV5, protected inputs.** Compare transcripts for equal permitted
+outputs and public facts. Combine both offices with computing parties
+up to the declared fault bound. Inspect inputs, traffic, aborts, logs
+and backups. Reject any recovered reference, individual match or
+identity map within that bound regardless of the Alpha comparison.
+Require a deliberately linkable control to fail.
+
+Use synthetic acts in A and B, another topic and a later epoch. Test
+one share below and at each reconstruction threshold. With sufficient
+decryption shares demonstrate grouping inside one topic and epoch.
+Add eligibility to that coalition, first without and then with
+sufficient PRF shares. Check identification separately, including
+with a known act. Record which links require additional knowledge.
+Reject cross-epoch matching from one epoch's keys alone. Record the
+consequences of excess collusion before assessing deployment.
+
+Use a 13-epoch condition below threshold in the first epoch. Drain
+its collections and finish review while the condition remains active.
+Require erasure of the first epoch's shares at that cutoff. Reach
+N + 1 in a later epoch with its own keys. Repeat with a stalled
+drain and with no other eligible sources in the first epoch. Neither
+may postpone destruction. Separately replay a committed receipt
+after erasure without recounting.
+
+Quarantine a contributor to B so that the first epoch stays below
+threshold. Reverse the quarantine within review and recompute that
+decision once from the committed inventory. Repeat with the reversal
+after erasure. Keep the original outcome for that epoch, restore the
+effect record and verify later epochs. No key recovery or recount.
+
+Archive the public records. Before, at and after the destruction cutoff
+check each operator, replica and recovery path. After erasure give a
+later quorum the surviving state, including restored backups. Reject
+any recovery of expired keys or references. Repeat with deliberately
+retained test shares to show the limit of erasure. Require independent
+P104 review of the evidence and of future analysis of public bytes.
+
+**LV6, permitted outputs.** Replay LC05 under Alpha and the candidate
+with the same admissions, status events, thresholds and observers.
+Include unchanged cohorts, a single change that flips the result
+and a matched change that does not. Run the candidate on fixed rounds.
+Observe the outcome only where authorized, including indirect effects
+such as release timing. Require the exact reference outcome at each
+decision. Grouping must never delay withdrawal beyond its bound.
+
+Before the run pin observers, cohort sizes, trials, confidence rule
+and maximum acceptable inference per view. In balanced trials predict
+whether the affected person contributed to B. Use the absolute
+difference between true and false positive rates as the inference
+score. Report both rates and the score per view. Separate sparse
+cohorts. Compare authorized outputs alone and the full observable
+view. Reject a score above either the matched Alpha score or the
+declared ceiling. Inconclusive evidence cannot qualify a profile.
+Disclose residual inference even when both checks pass.
+
+**Decision controls and costs**
+
+- Refuse single-source probes, unauthorized subsets, overlaps and
+  policy changes designed to repeat a decision. Exact retries disclose
+  no extra result. Bound inference across legitimate successive rounds.
+- Interrupt a round, lose quorum and restore an older snapshot. Require
+  explicit unavailability, bounded retry and fresh verification on
+  recovery. No fallback, second emission or stale threshold decision.
+- At matched load compare author wakeups, messages, bytes, verification
+  work, retained state, deferred decisions and worst withdrawal latency.
+  Report operator assumptions and residual leakage alongside costs.
 
 ## Next Actions
 
@@ -1371,7 +1679,7 @@ independent. Each row needs its own evidence before closure.
 
 | ID | Scope | Status | Depends on | Owner and completion gate |
 | --- | --- | --- | --- | --- |
-| P112-001 | Alpha | done | P015, P051 policy owners | [Design revision 2, 2026-12-16](112-nymosium/alpha-baseline.md) freezes the operation and role matrices including Use/context, X1–V4, clock boundaries, continuity, reporting routes, exclusion and notice views, independence evidence requirements and three N01 mandate conflicts. Include transient X1 seed and reference access, bounded replay records, one-use delivery and the AP06/N13 confirmation clocks. Joint review, signed vectors and qualification remain separate. |
+| P112-001 | Alpha | done | P015, P051 policy owners | [Design revision 3, 2026-12-16](112-nymosium/alpha-baseline.md#revision-3) freezes the operation and role matrices including Use/context for the current act at confirmation, X1–V4, clock boundaries, continuity, reporting routes, exclusion and notice views, independence evidence requirements and three N01 mandate conflicts. Include transient X1 seed and reference access, bounded replay records, one-use delivery and the AP06/N13 confirmation clocks. Joint review, signed vectors and qualification remain separate. |
 | P112-002 | Alpha | todo | P112-001, P113-001, joint review of draft implementing rules | Model the three order-sensitive transitions in Lean. Freeze replayable positive and negative traces for N04, N06 and N12 and assign Rust consumers. |
 | P112-003 | Alpha | todo | P112-002, P076-048, P105-019, P015-013 format and identity freeze | Obtain independent cryptographic and privacy review. Prove execution isolation, separate key custody, participant-authenticated descriptors, nonce-bound X1 proofs, durable single use, continuity-authority reference matching at rebind, participant and X1 locator agreement, isolated grant use, rotation and epoch erasure, standing after key loss, anti-framing, quorum control, key destruction and refusal to identify before freezing exchange, signature, mandate, status and sealed-evidence bytes. Pass Schema Gate, mirrors, mixed-version refusals and offline vectors. Supply N01 and N03. |
 | P112-004 | Alpha | todo | P112-003 | Attestation and membership owners implement private enrollment, scheduled sealed pool refresh, continuity dispute, quota, key rotation and separation across tenants. Pass N10 and the enrollment checks in N09 and N16. |
@@ -1380,7 +1688,7 @@ independent. Each row needs its own evidence before closure.
 | P112-007 | Alpha | todo | P112-005, P051-006/007 review and deadline slices, P051-021, P018-15, P113-004 | P051 and P018 owners exercise private execution, confirmation, restriction, expiry and correction. Pass N07 including wrong locators and recovery from a refusal before first delivery, N08, N13 and N18 with observed receipts, paired role views and digest retention checks. Supply the private exclusion sets and bound position masks for AP06 without owner callbacks. Supply comparison fixtures to AP13. |
 | P112-008 | Alpha | todo | P112-006, P112-007, P051-019/020, P013-REPORT-001, S010-002-REPORT | P051 intake, steward and UI owners prove protected reporting, notice, appeal, cross-key enforcement, fresh issuance and private readback across restart. Exercise the required P098 accountability views. Complete the N02 and N07 channel checks. Pass N09, N12 and N14–N17 end to end, including disclosure previews and external help without automatic contact. |
 | P112-009 | Alpha | todo | P112-008, P015-013 cutover qualification | Release owner compares model and runtime traces and qualifies N01–N18 on pinned clean candidates. Record scope, refusals, evidence, residual risk and the separate release result. |
-| P112-010 | Later | deferred | P112-009 | P015, P081 and P104 owners evaluate [late Whisper context binding](#late-context-binding) and anonymous credentials under issuer collusion. Review epoch recovery, topic-wide withdrawal and both P104 properties under the [reuse plan](#late-context-reuse). Record [LC01–LC06](#late-context-acceptance) or the reason to reject the candidate. Evaluate private group exclusion and optional first-contact or marketplace profiles separately. Require consent, continuity, partition and disclosure evidence per profile. |
+| P112-010 | Later | deferred | P112-009 | P013, P015, P081 and P104 owners evaluate [late Whisper binding](#late-context-binding) under issuer collusion. Prefer [private MPC counting](#private-influence-counting) with offline authors. Verify [X1 binding for quarantine](#private-match-tests) and test [holder withdrawal](#reset-cases) without a successor. Compare Alpha, MPC and [leases](#holder-lease) under P113. Check renewal linkage, [LV5 and LV6](#influence-views), per-epoch key erasure and output leakage against both limits. Follow the [reuse plan](#late-context-reuse) for epoch recovery, topic-wide withdrawal and both P104 properties. Record [LC01–LC08](#late-context-acceptance) or the reason to reject the candidate. Evaluate private group exclusion and optional first-contact or marketplace profiles separately. Require consent, continuity, partition and disclosure evidence per profile. |
 | P112-011 | Optional | todo | P112-003, P112-005 | Applicant, eligibility and P015 owners implement [bounded batch certification](#nym-pool) over the reviewed exchange. Freeze limits, independent outcomes and exact retries. Pass NB01 and the batch isolation checks in NB07. |
 | P112-012 | Optional | todo | P112-011, P112-006 | S026, applicant and publishing owners implement protected inventory, atomic assignment and current admission without an issuer round trip on a hit. Pass NB02, NB04 and the binding race in NB06, including restart and restore. |
 | P112-013 | Optional | todo | P112-012, P112-008 withdrawal and status checks | Applicant and S020 owners implement [consented background refill](#nym-pool-reuse), scheduled budgets, cancellation, reconciliation and erasure. Pass [NB01–NB07](#nym-pool-acceptance) together, including N09 and N17, before enabling the option. |

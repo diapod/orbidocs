@@ -376,6 +376,11 @@ execution together could infer who gets notices and when. Check these
 [disclosures](../../40-proposals/112-nymosium.md#view-exceptions)
 against N02, N07, N16 and N17.
 
+For V3 show the panel's access to the current serious act and its
+context under the same deadline. Explain that a recognizable digest
+or excerpt can expose the public nym on Agora. Supply no earlier acts
+or contexts to independent confirmation. Check AP06 with N16.
+
 Include V4 even when there is no restriction. Eligibility sees the
 participant, Whisper context, epoch and reservation time. The issuer
 sees nym, context, epoch and timing. Public certificates can reveal

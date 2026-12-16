@@ -1814,6 +1814,16 @@ for each. Neither Alpha nor P104 closure depends on this research.
   confinement to the authorized opening. A KEM alone proves
   neither property.
 
+For [private influence counting](112-nymosium.md#private-influence-counting)
+review the shared PRF, threshold keys, local ciphertext rerandomization
+and proof of consistent issuance and withdrawal inputs as one candidate.
+Assess archived public ciphertexts in signed acts, proofs, transcripts
+and retained shares against later quantum analysis and later quorum
+compromise. Check [epoch isolation and erasure](112-nymosium.md#influence-views)
+across backups and recovery paths under [LC08](112-nymosium.md#mpc-acceptance).
+Report the limits of destruction evidence, including copies made before
+erasure. Approval of a custody envelope cannot qualify this construction.
+
 **Versioning.** Three things change independently:
 
 | What | Where | Changes when |

@@ -676,6 +676,12 @@ a notice and when. Rotation cannot undo earlier observations.
 Explain how published panel records could identify a case and who
 holds the position map.
 
+For V3 explain that independent confirmation sees the current serious
+act and may see its context until the same deadline. The panel
+receives no nym directly. A digest or excerpt can still identify the
+public nym on Agora. Show no prerequisite acts or contexts. Check
+N16 and AP06.
+
 Show V4 before enrollment, before approving a batch or refill and on
 material change. Eligibility sees who reserves a Whisper source, the
 context, epoch and time. The issuer sees nym, context, epoch and timing.

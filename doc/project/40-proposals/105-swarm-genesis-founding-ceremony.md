@@ -1460,7 +1460,10 @@ references and adjudicator digests. Explain [private screening](112-nymosium.md#
 by opaque position, who alone holds the position map and how to
 check independent control of selection and projection. Display the
 [exceptions and combined risks](112-nymosium.md#view-exceptions).
-Check revision 2 and V4 against N01 and N17. Show how eligibility
+Check revision 3 and V3 against N01 and N16. Explain why independent
+confirmation may see only the current act's context until its Act
+cutoff and how the public record can also reveal the nym.
+Check V4 against N01 and N17. Show how eligibility
 can infer authorship from a public certificate when only one person
 reserved that context in the epoch. A batch reveals intended matters
 together in advance. A reservation alone proves no publication.
