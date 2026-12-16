@@ -759,7 +759,9 @@ one hour from establishment start. A shorter local lifetime is allowed.
 Cancel abandoned logins. Invalidate before switching. Clock or custody loss
 must not prevent local cancellation or logout. Neither the session limit nor
 login verification grants an unlock lease or replaces P095's interactive
-attempt controls. Test one owner at capacity alongside a successful second
+[attempt controls](095-node-ui-interaction-layer.md#limited-participant-login).
+A queued return may compare session identity but cannot prolong the session.
+Test one owner at capacity alongside a successful second
 owner, credential failure, time regression, deactivation and reconnection.
 Measure these local limits separately from the per-call challenge budget.
 

@@ -757,9 +757,32 @@ routes still require their own migration and runtime evidence. The existing
 private-view and confinement rules still apply. P098 and domain UI completion are consumers, not
 prerequisites of this adapter.
 
+#### Limited participant login
+
+The verified supervisor selects one enrollment, a read deadline and an
+optional independently approved stop deadline no later than the read
+deadline. Start the [P024 login window](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+when issuing that one-use approval. Display the 30-second ceiling and
+explain how to request a new sign-in. Keep the manager out of the
+limited request handler. A failed proof consumes the approval without
+issuing a session or identifying the cause to the browser.
+
+Count failed interactive custody proofs per enrollment across login,
+explicit Vault unlock and UI reconnections on the running host. Five
+failures within ten minutes start a full five-minute cooldown. A blocked
+request cannot extend it. Clear the count after successful verification.
+This local Alpha policy is volatile across daemon restarts. The legacy UI
+applies the same timing rule to its separate unlock history.
+
+Abandoning the last handle retires a pending login or bound session at
+the next owner observation. Queued module results cannot keep a session
+alive. A single HTTP connection closing does not mean logout. Require
+explicit revocation when switching and release the final holder on
+supervised shutdown. Other active sessions remain independent.
+
 | ID | Status | Depends on | Task and completion gate |
 |---|---|---|---|
-| P095-012 | partial | P024-010; P095-013a; P095-014 | Cover AS04 and AS11, including stop-all across key lock transitions. Produce the P024-009 admitted context from the verified session through the authenticated UI/host port; preserve participant/operator separation in the daemon client. Bind pending work to identity/session generation and invalidate on logout, expiry, switch or revocation. Prove O/P/Q, forged body/header IDs, bare control credentials and delayed results in browser and supported native transport using a bounded host fixture. No UI-stored domain grants or generic browser signer. Supplies P098-004b/005b/006/009/012/014/015 and P013-DFR-003; those consumers do not gate this task. Node `47ae5379c` tests limited work projection and stale form refusal across the private port. Node `317d62055` exercises two enrolled sessions on a running daemon through the limited channel and P095 screen. It covers session mismatch before reservation, a delayed page after reselection, grant replacement, stop across both key transitions and release after logout or shutdown. Node `15c2be545` also checks the explicit request proof, renders the limited form and returns through browser history to a fresh selection in Chromium. HTMX reaches the installed owner across both key transitions. Logout rejects a stale form and clears the view. Node `4a4192307` binds the limited presentation to the verified read and optional stop generations. The UI checks them before and after rendering and on HEAD without opening work. Chromium exercises the probe on scripted blur and focus across both key transitions and gets a refusal after logout. Node `9fa5547e5` adds actual loopback HTTP login, CSRF and browser isolation for two enrolled participants. The limited session checks the credential on the installed owner. Q sees an empty list and loses the view when its permission is replaced. P retains both stop actions across key transitions. A busy probe returns 503 without a presentation reference. A later successful check can reveal the same document. Supervised launch, enrollment, grants and lifecycle commands are test controls. Managed login and disconnect, other AS04 cases and native transport remain open. No BFCache hit is claimed. |
+| P095-012 | partial | P024-010; P095-013a; P095-014 | Cover AS04 and AS11, including stop-all across key lock transitions. Produce the P024-009 admitted context from the verified session through the authenticated UI/host port; preserve participant/operator separation in the daemon client. Bind pending work to identity/session generation and invalidate on logout, expiry, switch or revocation. Prove O/P/Q, forged body/header IDs, bare control credentials and delayed results in browser and supported native transport using a bounded host fixture. No UI-stored domain grants or generic browser signer. Supplies P098-004b/005b/006/009/012/014/015 and P013-DFR-003; those consumers do not gate this task. Node `47ae5379c` tests limited work projection and stale form refusal across the private port. Node `317d62055` exercises two enrolled sessions on a running daemon through the limited channel and P095 screen. It covers session mismatch before reservation, a delayed page after reselection, grant replacement, stop across both key transitions and release after logout or shutdown. Node `15c2be545` also checks the explicit request proof, renders the limited form and returns through browser history to a fresh selection in Chromium. HTMX reaches the installed owner across both key transitions. Logout rejects a stale form and clears the view. Node `4a4192307` binds the limited presentation to the verified read and optional stop generations. The UI checks them before and after rendering and on HEAD without opening work. Chromium exercises the probe on scripted blur and focus across both key transitions and gets a refusal after logout. Node `9fa5547e5` adds actual loopback HTTP login, CSRF and browser isolation for two enrolled participants. The limited session checks the credential on the installed owner. Q sees an empty list and loses the view when its permission is replaced. P retains both stop actions across key transitions. A busy probe returns 503 without a presentation reference. A later successful check can reveal the same document. Supervised launch, enrollment, grants and lifecycle commands are test controls. Node `4321f150d` moves the one-use approval and shared login/unlock budget to the installed owner. Tests cover read-only launch, stale UI replacement, held output across a new login and listener shutdown without explicit logout. Chromium exercises keyboard interaction, viewport changes and focus loss between staging and DOM commit. Managed deployment, remaining AS04 cases and native transport stay open. No BFCache hit is claimed. |
 
 ### Separate daemon clients and the initial local-primary profile
 
