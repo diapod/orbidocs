@@ -764,6 +764,12 @@ attempt occupies that successor slot until it expires. Review the
 current head again before any new attempt. A head absent from the
 private owner index requires recovery of that index.
 
+The [middle-version trial](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-middle-version)
+started with an owner-only recording. The owner added a recipient in
+version 2 and omitted that recipient in version 3. A later pointer for
+version 2 let the recipient open exactly that version after restart.
+The owner opened version 3. Both retrieved the same signed message.
+
 #### Sharing a recording from the stopped owner profile {#operator-pointer-share}
 
 ```sh

@@ -8050,6 +8050,33 @@ corresponding row and full campaign.
 
 ### P104-004 criteria and diagnostic history {#p104-004-tracker-history}
 
+#### Recovery in twelve fresh federations (2026-12-16) {#p104-recovery-series}
+
+The [combined series](node:docs/evidence/federation-cryptography/2026-12-16-joined-matrix.md)
+at Node `2644ac95a` and Orbidocs `396f48fa` ran all twelve diagnostic
+deployments before the first fresh one. Both phases used the same
+optimized Linux arm64 daemon and services. The reader counted 24
+federations, 24 directories and 48 separate service issuers.
+
+Every fresh deployment cut both old devices at generation 2. At
+generation 3 B could use all four Vault methods and C2 could list and
+read. The old owner's DELETE returned HTTP 403. The ordinary append
+returned HTTP 503 at capacity. B chose base 2 against head 6 and
+committed repair 7. Exact retry consumed no additional reserve. B
+activated index 2. C2 retained historical access only.
+
+Reader `14787f407` checked each default pack against its activation,
+including two root signatures. The default profile returned HTTP 403
+on preparation and withheld submission without changing the row count.
+The [recording measurements](#p104-recording-series) and
+[mailbox observations](#p104-mailbox-series) use those same deployments.
+The separate [lost head](#p104-same-build-head-loss) and
+[interrupted repair](#p104-interrupted-successor) trials exercised
+different outcomes. The [provider change](#p104-provider-succession)
+remains unsupported in v1.
+
+#### Earlier comparisons
+
 [I1](#p104-i1-pending-read) matched 25 decisions through a provider restart. The
 [default profile](#p104-default-recording-replay) withheld B's entry across
 restart. The provider refused [both old devices](#p104-vault-windows) across
@@ -8060,7 +8087,8 @@ activating P059 on C2.
 
 [All 21 binding traces](#p104-binding-writer) reached the recording writer.
 Owner and writer share [one head decision](#p104-head-policy).
-[Head loss](#p104-catalog-observations) preserved R6 and blocked the replacement
+[Head loss](#p104-catalog-observations) and the [repeat on the joined
+build](#p104-same-build-head-loss) preserved R6 and blocked the replacement
 writer. B used the [base partition](#p104-owner-window-review) for
 [owner history](#p104-joined-recording-history) in
 [66d/f](#p104-joined-owner-window) and followed
@@ -8072,6 +8100,81 @@ and [direct](#p104-joined-provider-export) pin adoption,
 [private handoff](#p104-joined-warning) and
 [receiver review](#p104-request-status) have separate results.
 [69d/f](#p104-joined-request) matched B’s export to the receiver history.
+
+#### Interrupted repair with a successor (2026-12-16) {#p104-interrupted-successor}
+
+In [two complete-history runs](node:docs/evidence/federation-cryptography/2026-12-16-interrupted-successor.md)
+B stopped without a receipt after Agora committed version 7. After
+restart and expiry of the first 300-second authorization, B renewed
+the same operation. OpenSSL verified both signed requests and the
+provider receipt. The acceptance time and reserve charge stayed fixed.
+
+B refused activation until enrollment. At generation 3 it activated
+key index 2 and stored one new recording. B and the replacement
+grantee recovered the original 1,140 bytes. B also recovered the
+new 1,158 bytes. [Known revocations](#p104-interrupted-repair) and
+[missing history](#p104-same-build-head-loss) still block activation.
+
+#### Ordinary byte limit on the joined build (2026-12-16) {#p104-same-build-byte-limit}
+
+The [two deployments](node:docs/evidence/federation-cryptography/2026-12-16-joined-byte-limit.md)
+repeated the [December 2 case](#p104-combined-protected-theft) with
+four ordinary version slots still free. In the fresh run A's 61,917
+bytes exceeded the remaining 23,744. The ordinary head stayed at 6.
+After the cut B repaired from base 2 using 74,080 reserved bytes.
+Exact replay preserved head 7 and its charge. B and the replacement
+grantee recovered the original 1,140 bytes. After activation and a
+separate increase in ordinary capacity B stored and recovered another
+1,158 bytes. The [missing head](#p104-same-build-head-loss) and the
+timing series use separate deployments.
+
+#### Loss of the latest snapshot on the joined build (2026-12-16) {#p104-same-build-head-loss}
+
+In both [storage-loss deployments](node:docs/evidence/federation-cryptography/2026-12-16-joined-head-loss.md)
+the provider retained the acceptance for 6 after losing its ciphertext.
+B selected base 2 and committed repair 7 against 6, preserving the
+revocation from 5. The incomplete review blocked participant activation
+and writer installation. After restart the provider refused A's DELETE.
+After B restored the marker, both B and C2 recovered all 1,140 bytes
+via R6. Both store observations showed one unchanged entry and the
+same charge per deployment. The intact-history timing series runs
+separately.
+
+#### In-window refusals at the joined provider (2026-12-16) {#p104-joined-passports}
+
+The [hosted tests](node:docs/evidence/federation-cryptography/2026-12-16-joined-passports.md)
+ran twice on the Agora binary from Node `2644ac95a` with Orbidocs
+`396f48fa`. Each trial started with independent storage. The owner
+and grantee each used a passport before the cut. The provider then
+refused both old devices after the cut, after restart and after
+succession. The shortest remaining validity after any batch was 98 s.
+Entry counts, tombstone counts and charged bytes stayed unchanged.
+[Expiry without a cut](#p104-passport-expiry) and the
+[two-provider case](#p104-provider-scope) also passed. The service
+tests ran separately from the replacement measurements.
+
+#### P104-004 observations before the combined repeat (2026-12-16)
+
+Both [N100/J100 repeats](#p104-provider-repeat) repaired a full line.
+[Writer observations](#p104-catalog-authority) matched the delegations
+before and after each cut. [Two providers](#p104-provider-scope) kept
+separate lines across a cut.
+
+Provider change is unsupported in v1
+([P104-030](#p104-provider-succession)).
+[An omitted nym](#p104-entry-continuity) remained ineligible after repair.
+[Process exit](#p104-copy-process-exit) preserved the pending charge.
+
+[Protected heads](#p104-managed-retention-basis) matched the owner history
+in 24 runs. [S027](#p104-portable-live-devices) withheld both local leases
+on B for owner and grantee. [I1](#p104-i1-pending-read) matched 25 provider
+decisions across restart.
+
+[Passport expiry](#p104-passport-expiry) preserved the delegation.
+[I2](#p104-i2-final-authority) matched 11 decisions.
+[R6 after the cut](#p104-i2-post-cut-r6) preserved three live refusals.
+
+P104-013 owns [correspondent adoption](#correspondent-adoption-receipt).
 
 #### Joined N100/J100 repeat (2026-12-16) {#p104-provider-repeat}
 
@@ -9325,6 +9428,22 @@ records this M1 diagnostic. The joined gate remains open.
 
 ### P104-028 criteria and diagnostic history {#p104-028-tracker-history}
 
+#### P104-028 observations before the combined repeat (2026-12-16)
+
+[Nine nym cells](#p104-joined-nyms) met both Linux budgets after
+replacement. [Three joined participant depths](#p104-joined-io) passed
+timing and I/O after succession. All 12 cells met both budgets on the
+December 10 pins.
+
+The [bounded guest retake](#p104-native-guest-clock) passed 12/12 after one
+guest clock step. The [joined C2 retake](#p104-joined-c2) confirms one
+participant series after succession. The
+[December 13 retake](#p104-native-receive-retake) verified 108 exact reads
+and passed I/O in all cells but missed three warm limits.
+
+[First-read](#p104-passport-wait-attribution) and
+[warm waits](#p104-scheduled-passport-waits) were measured separately.
+
 #### Scheduled warm passport waits (2026-12-13) {#p104-scheduled-passport-waits}
 
 A fresh N1/J1 diagnostic on Node `02950203c` and Orbidocs `9d772d00`
@@ -9703,6 +9822,68 @@ requires the comparable native storage setup.
 **Current independent nym grantee (2026-12-01, Node `45a3f3feb`).** The ordinary daemon minted two private nyms and exported one encrypted recovery bundle. The synthetic provisioning helper emitted only the selected binding and public descriptors. The normal writer wrapped one recording to the owner and selected nym. A distinct read-only device admitted the owner-signed encrypted pointer and listed the exact artifact. Selecting the other active nym refused without creating a current index. Exact staging replay preserved the device-sealed bytes. After an independent provider restart the intended nym opened the original 1140 bytes using the ordinary passphrase, with the mnemonic file moved out of the profile. After grant expiry the same attempt produced no output with the device delegation still valid. The private acceptance archive retains `fed-crypto/p104-agora-current-nym/evidence/current-nym-manifest.json`, SHA-256 `38166a2524acc950573aa462bf9d3b37b9a2a4d7a2bbaa5439cbb40f028ec8f2`. The fixture selects an already known artifact and role. At this 2026-12-01 checkpoint, optimized first-family latency and journal I/O remained open; the 2026-12-02 diagnostic subsequently met that local cost budget under its recorded pins. Fresh integrated qualification and production admission remain open. Node custody and first family owners
 
 ### P104-005 criteria and diagnostic history {#p104-005-tracker-history}
+
+#### Mailbox on the shared build (2026-12-16) {#p104-mailbox-series}
+
+Each of the twelve fresh [federations](#p104-recovery-series) used
+a separate stock Synapse room. The reader verified 84 signed PDUs
+against server keys observed before sending. Both direct and fragmented
+reads after restart returned the original bytes, 26 and 12,288 per
+room. Revocation and the restart control gave 24 refusals with zero
+INAC admissions and zero peer cache entries. The separate diagnostic
+series verified another 84 PDUs. All used fixture time. The
+[stock room observation](#p104-stock-default-window) and operational
+NTS remain separate gates.
+
+#### Signed reply and replacement event (2026-12-16) {#p104-peer-route}
+
+A [second read of the December 3 capture](#p104-installed-verified-peer-reply)
+matched the signed reply to the replacement event. Both addresses,
+the transfer and the generation-two recipient key agreed. The exact
+inner payload matched A's replacement reference. The reader also checked
+both signed epochs and the roster at the recorded publication time.
+
+The export supplied the server key. The diagnostic reports one accepted
+event and 35 bytes. The [December 15 pair](#p104-rollover-settlement)
+separately covers the preflight key and exact restart reads. Neither
+observation supplies operational NTS. The replay procedure and limits
+are in `node:docs/evidence/federation-cryptography/2026-12-16-peer-route.md`.
+
+#### P104-005 observations before the combined repeat (2026-12-16)
+
+[Dated recovery](#p104-legacy-sender-recovery) matched 19 traces and the
+[partial batch](#p104-legacy-prefix) stayed pending twice per deployment.
+[Ordinary delivery](#p104-ordinary-settlement) matched ten signed PDUs to
+four confirmed jobs across restarts. The
+[N100/J100 repeat](#p104-provider-repeat) verified fourteen PDUs.
+
+Both [rollover trials](#p104-rollover-settlement) settled on call two with
+one event and an idle restart each.
+[Matrix replay](#p104-joined-matrix-outcomes) separated 48 restart reads and
+48 refusals. [I5](#p104-i5-retired-event) refused the same event after
+retirement and two partial restores.
+
+[I3](#p104-i3-two-switches) matched 14 consecutive selections across two
+epoch changes. [Stock room](#p104-stock-default-window) passed the short
+control and started the default window. [Nym deployments](#p104-joined-nyms)
+verified 126 PDUs and both restart reads on the fixture clock.
+
+[Six joined deployments](#p104-joined-io) verified 42 PDUs on the fixture
+clock. [75d2/f](#p104-joined-catalog) verified fourteen PDUs and exact
+restart reads. [Installed restore](#p104-installed-roster-restore) repeated
+the [identity controls](#p104-default-roster-restore) with no new AD, INAC
+or peer data.
+
+[69d/f](#p104-joined-request) joined the
+[68d/f receiver review](#p104-request-status) to
+[66d/f](#p104-joined-owner-window) with the exact request. The
+[64d/f pair](#p104-joined-recording-history),
+[direct](#p104-joined-provider-export) and
+[bundle](#p104-joined-bundle-candidate) tests supplement
+[ordered replay](#p104-joined-event-order),
+[signed rosters](#p104-joined-signer-roster) and
+[issuer handoff](#p104-joined-warning). Operational S023 time and joined
+runtime qualification remain open.
 
 #### Interrupted legacy fragments on Synapse (2026-12-16) {#p104-legacy-prefix}
 
@@ -10306,6 +10487,108 @@ admissions and zero peer writes. The operational NTS gate remains open.
 **Installed fragment deadlines (2026-12-03).** The [fresh two-daemon retake](#p104-installed-mailbox-deadline) retained exact direct and four-fragment readback while both elapsed and beyond-retention fragment deadlines joined six earlier terminal refusals with zero additional INAC/cache effects. All 13 signed PDUs passed exporter checks. The synthetic-clock diagnostic resolves the installed deadline disposition only; late receive, operational time, erasure, production mapping and fresh qualification remain open. Where P104-018 selects time-dependent secret retirement, model the order of delivery and retirement before Rust implementation and compare the same traces. Wire P104-018 into both daemon-installed Matrix paths. Freeze authenticated header, KDF context and nonce handling with a cross-reader vector. Run the §3.2 local-recipient check after direct delivery and after chunk reassembly. Exercise two nodes through send → Matrix event/chunks → open → INAC → peer artifact readback. Cover sender/recipient mismatch, `sender-unauthenticated`, unknown suite, retired key, revocation during send, and retry after room repair. Cryptographic refusal causes zero INAC admissions or peer artifact writes. Measure complete encoded events and exercise the existing bounded chunk store, dated v1 read, pending delivery at cutover, retirement and operator recovery per §4. Expire v1 items where AD controls retention. S023, AD host and daemon signer integration owners
 
 ### P104-006 criteria and diagnostic history {#p104-006-tracker-history}
+
+#### Recording on the shared build (2026-12-16) {#p104-recording-series}
+
+In all twelve fresh [deployments](#p104-recovery-series) B restored
+the deleted recording before the review window closed. B and C2
+recovered the same 1,140 bytes. After activation B stored and recovered
+one new 1,158-byte recording. The [measurement table and replay](node:docs/evidence/federation-cryptography/2026-12-16-joined-matrix.md)
+cover the participant, one, ten and one hundred nym entries, each at
+three journal depths. All 48 local timings and all 48 separate I/O
+observations met the limits. Maxima were 54.039498 ms cold and
+22.111585 ms warm. Earlier native measurements retain their own scope.
+
+The [middle version](#p104-middle-version) and the
+[grant review after repair](#p104-grant-succession) ran separately.
+Replaying the series checks the isolated profiles only. It adds no
+evidence for a historical v1 wrap or production admission.
+
+#### Later grants with a working replacement writer (2026-12-16) {#p104-grant-succession}
+
+In [two complete-history runs](node:docs/evidence/federation-cryptography/2026-12-16-grants-after-repair.md)
+B selected base 2 at head 6. The owner had removed the original
+recipient, added another, then listed both. B required fresh approval
+for both and activated the successor after repair and enrollment.
+The new recording had one wrap and the owner recovered all 1,158
+bytes. Both recipients' binding and grant intervals still covered
+the new catalog acceptance. The original recipient's replacement
+recovered the 1,140 earlier bytes. The [missing head](#p104-same-build-head-loss)
+blocked the writer in a separate trial.
+
+#### Recipient on version 2 only (2026-12-16) {#p104-middle-version}
+
+In the [two accepted deployments](node:docs/evidence/federation-cryptography/2026-12-16-middle-version.md),
+Messaging stored one owner wrap before the first grant. The owner
+approved one additional recipient for version 2 and none for version 3.
+After restart both retries reconciled without a fourth version. The
+read grant issued after version 3 covered through version 2. The
+recipient opened version 2 and the owner opened version 3. Both R6
+files matched all 1,140 signed bytes. The [December 14 trial](#p104-006-rewrap-review)
+had also included the recipient in version 1. The new deployments
+check the grant ceiling. Version 3 lay outside the recipient's grant.
+
+#### Address rotation during a pending job (2026-12-16) {#p104-recording-rotation}
+
+In the [diagnostic and fresh trials](node:docs/evidence/federation-cryptography/2026-12-16-recording-rotation.md),
+Agora accepted the first entry before Messaging deferred the job.
+Repeating rotation returned generation two both times. The durable
+preparation retained its exact bytes. After restart the worker
+confirmed that job by GET without repeating the PUT. A second
+message used the new address. The owner and grantee each recovered
+45,122 original bytes. The owner recovered 1,135 bytes from the new
+message. Each provider held two entries for the two jobs.
+
+The [provider checks](#p104-joined-passports) covered all sixteen
+wrap counts in each deployment. After restart, 136 recipient reads
+per deployment matched the original payloads. Competing deletion and
+extension produced both durable outcomes across the two trials.
+
+#### P104-006 observations before the combined repeat (2026-12-16)
+
+Both [N100/J100 repeats](#p104-provider-repeat) preserved R6 and added one
+recording each. [All 78 catalog decisions](#p104-catalog-authority) matched
+their exact deadlines. [Two providers](#p104-provider-scope) returned
+distinct version-one bytes at the same address.
+
+[Competing writes](#p104-recording-write-races) preserved the accepted wrap
+or deletion across restart. [Retention](#p104-retention-races) matched all
+12 Lean cases. [Public v1 pages](#p104-public-vault-pages) continued after
+deletion and restart.
+
+[Two partitions](#p104-recording-partitions) retained independent versions
+at one address. [Two filesystems](#p104-copy-process-exit) preserved the
+retained pair. [Managed copies](#p104-managed-retention-basis) released both
+expired payloads once.
+
+[I4](#p104-i4-outbound) matched 25 outbound worker decisions across store
+reopens. [I1](#p104-i1-pending-read) matched 25 decisions through a provider
+restart. The [default profile](#p104-default-recording-replay) withheld B's
+entry across restart.
+
+The provider separately refused [both old devices](#p104-vault-windows) and
+[expired passports](#p104-passport-expiry). The
+[combined replay](#p104-replacement-matrix) checked independence across all
+24 deployments. [Service identities](#p104-joined-identities) were distinct
+across 24 deployments.
+
+[C2 nym reads](#p104-joined-nyms) passed across 18 deployments.
+[C2 participant reads](#p104-joined-io) passed at J1, J10 and J100.
+[75d2/f](#p104-joined-catalog) separated four initial PUTs from B’s
+preparation.
+
+[69d/f](#p104-joined-request) repeated owner and grantee R6 after repair.
+[67d2/f](#p104-owner-pages) verified selective restore and separate version
+rights after [66d/f](#p104-joined-owner-window) checked
+[owner review](#p104-owner-window-review) across repair and expiry.
+[Original PUT history](#p104-joined-recording-history),
+[distinct devices](#p104-recording-owner-history),
+[bundle transfer](#p104-joined-bundle-candidate) and
+[approved rewrap](#p104-006-rewrap-review) have separate evidence.
+
+[Three observed PUTs](#p104-catalog-observations) left
+[older submissions](#p104-recording-catalog-start) unresolved. Keep
+[warm waits](#p104-scheduled-passport-waits) separate.
 
 #### Recoverable recordings under competing writes (2026-12-15) {#p104-recording-write-races}
 
@@ -12055,14 +12338,14 @@ Closing an implementation row requires its stated evidence.
 | P104-017 | `did:obx` method specification and resolver | done (2026-11-29, offline resolver) | P104-016; P108-003 | [P108](108-did-obx-method.md) holds the local v1.0 snapshot. Node `d4537b62aa73` supplies the Rust and ceremony CLI implementations. The fresh run includes V1–V4, match and refusal ordering, metadata, both pinned contexts, fragment handling and S1 against the checked key on both readers. The [branch review](#fed-crypto-review-20261129) exercised resolution and dereferencing failures in both readers against the dated DID Resolution result model. The [follow-up](#fed-crypto-followup-20261129) checked all three dereferencing diagnostics through the CLI. Live callers and cut-over remain owned by P104-013. Implement its parser and deterministic DID document generation. Reproduce the public descriptor, resolver and signature vectors from P108 in Rust and Python, including the SLH-DSA and ML-KEM public keys and signature S1 through the production readers. Test a supplied descriptor, a wrong CID, a key-agreement descriptor (`NOT_A_SIGNING_KEY`) and each refusal vector; a signing verification method requires all components. The public parser accepts a canonical CID without fetching or claiming live authority. Freeze syntax for P104-013; registration is P104-021. Identity owner |
 | P104-021 | `did:obx` registration | todo | P104-017; P108-002; P108-003 | Open a pull request to `w3c/did-extensions` with P108's `registry-entry.json`, pointing at the publicly retrievable v1.0 snapshot after integration to main and with the authorized registrant's attestation, and record its link and outcome here. Attempted on its own timeline; it blocks no other row. Identity owner |
 | P104-020 | Composite signed record profile | done (2026-11-29, Genesis fixture scope) | P104-012; P104-016 | Node `85f2d18c8750` publishes [the signed corpus](../../schemas/golden/p104-genesis-signatures.v1.json) and verifies enrollment at Schema Gate ingress. Rust 1.88 verifies fresh OpenSSL 3.6.4 enrollment, root and C1 records. The ordinary Python CLI verifies fresh Rust records using OpenSSL. The run pins both corpora, the toolchain and the tested tree. It checks exact preimages, binary CID context, same-CID dual roles, a user-suite C1 consent, wrong invitation or signer, class substitution, changed payload, missing components, duplicates and ASCII order under permutation. Root authorizers and C1 consents are reported separately. The [branch review](#fed-crypto-review-20261129) repeated the two-way exchange and checked the canonical family preimage before Guardian unlock. The P105 owner retains enrollment eligibility, roster and quorum. P105-005 and P105-014 own production pack and size evidence. |
-| P104-004 | Key agreement and provider-backed recovery authority | in-progress (2026-12-16, qualification open) | P104-003; P104-016; P104-020 | Both [N100/J100 repeats](#p104-provider-repeat) repaired a full line. [Writer observations](#p104-catalog-authority) matched the delegations before and after each cut. [Two providers](#p104-provider-scope) kept separate lines across a cut. Provider change is unsupported in v1 ([P104-030](#p104-provider-succession)). [An omitted nym](#p104-entry-continuity) remained ineligible after repair. [Process exit](#p104-copy-process-exit) preserved the pending charge. [Protected heads](#p104-managed-retention-basis) matched the owner history in 24 runs. [S027](#p104-portable-live-devices) withheld both local leases on B for owner and grantee. [I1](#p104-i1-pending-read) matched 25 provider decisions across restart. [Passport expiry](#p104-passport-expiry) preserved the delegation. [I2](#p104-i2-final-authority) matched 11 decisions. [R6 after the cut](#p104-i2-post-cut-r6) preserved three live refusals. P104-013 owns [correspondent adoption](#correspondent-adoption-receipt). [Criteria and diagnostic history](#p104-004-tracker-history). P037 and identity owners. |
+| P104-004 | Key agreement and provider-backed recovery authority | in-progress (2026-12-16, isolated recovery repeated) | P104-003; P104-016; P104-020 | All twelve [fresh deployments](#p104-recovery-series) cut both devices, repaired at capacity and activated index 2. Changing providers remains unsupported in v1 ([P104-030](#p104-provider-succession)). P037 and identity owners retain the [criteria and history](#p104-004-tracker-history). |
 | P104-029 | Recovery provider quorum and reconfiguration | todo | P104-004 | Revisit when a second independent trust domain or higher availability is required. Specify authorized membership, threshold and transition between sets before allowing more than one provider. Model conflicting heads, replay across membership epochs, loss during handover and the overlap needed to preserve cuts and revocations. Qualify through both P059 readers with independent providers. P059 and S008 owners. |
 | P104-030 | Recovery provider succession | todo | P104-004, P104-029 (shared transition model) | [Provider loss or retirement](#p104-provider-succession) triggers this work. Specify an owner-authorized move of one line, including an unavailable or untrusted old provider. Define the copied base, cutover, old line disposition, reissued delegations and grants, preserved cuts and revocations. Model interrupted handover in Lean before Rust. Qualify through both P059 readers with a stopped old provider and a fresh B. P059 and S008 owners. |
 | P104-018 | Mailbox v2 security design | done (2026-12-02, isolated v2 design; runtime gates under P104-005) | — | **Software epoch custody (2026-12-01, Node `6c6007d0d`).** The S023 software backend persists a separately wrapped random X-Wing seed and flushes the terminal fence before deleting its wrapping authority. Four processes opened, retired, restarted and refused the retained capsule in a clean restored directory. An interrupted deletion resumed without the clock. A linked wrapping record refused deletion and kept retirement in force. Local wrapping records were observed absent at 15:14:10.533640 UTC on macOS and 15:14:17.132901010 UTC on Linux. The decisions used synthetic epoch time. These observations cover local records and do not establish physical, offline or backup erasure. Homebrew rustc 1.98 passed 93 AD plus 10 custody-fence tests on macOS, with a successful fresh process repeat. Rust 1.94.1 passed 11 custody tests on Linux. Lean checked 28 epoch and 25 retry traces. The acceptance workspace holds `fed-crypto/p104-mailbox-m3-software-keys/software-epoch-test-manifest.json` (SHA-256 `f8f49e92af3ca711963b43a134c7bb4849f368a75238aab03d57b4631a7b79f9`). Device provisioning, daemon worker integration, the deployed time source and deadline-backed erasure remain open. **Bounded Linux clock (2026-12-01, Node `5c946c38a`).** The [S023 adapter](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-v2-bounded-linux-clock) separates the privileged chrony observer from the unprivileged reader. It checks upstream authentication status, reference freshness, boot identity and the combined UTC error budget. On macOS Homebrew rustc 1.98 passed 87 library tests. On Linux rustc 1.94.1 passed the same 87 tests. Both opt-in Linux cases passed separately with real processes and a synthetic chronyc report. An unauthenticated update published no replacement, and the same reader refused the remaining sample after expiry. Four Python parser tests and 28 Lean epoch traces passed. The acceptance workspace holds `fed-crypto/p104-mailbox-m3-clock/clock-test-manifest.json` (SHA-256 `0286edb117b8d9c76de8d042849201c3e0a2521a272e7340edf4dc713052615e`). Operational NTS time-source qualification, daemon worker composition and physical key erasure remain open. **Local receive fence (2026-12-01, Node `7b4813d39`).** The [S023 custody store](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-v2-local-receive-fence) checks the exact signed pair, serializes key effects with a durable fence update, and retries authenticated retirement after restart. A second time sample can withhold opening after the write. A retired slot can resume erasure without a clock sample. Homebrew rustc 1.98 passed 84 AD host and 10 custody-fence tests on macOS. The daemon test made and restored a real portable profile cut without the device-local custody tree. Its first attempt inherited a separate model store from the shell. The same binary passed after that variable was removed. Lean checked 28 epoch and 25 retry traces, including four commit cases that also ran through the Rust filesystem boundary. The acceptance workspace holds `fed-crypto/p104-mailbox-m3-custody/receive-custody-test-manifest.json` (SHA-256 `7edde02e1975540f95fea1ba1d6eb15377d36e2d526a4888fb3b37bdaeaececd`). Device key backend, independently bounded runtime clock, erasure and worker integration remain open. **Bounded-time decision (2026-12-01, Node `f96e0ff38`).** The [S023 timing check](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-v2-time-profile) selects using the lower bound and measures the original absolute work deadline from the upper bound. A receiver fence from a different signed epoch cannot authorize opening even when the CID and generation match. The receiver proposes a fence update before key use and refuses a missing or regressed live fence. Homebrew rustc 1.98 passed 79 AD host tests on macOS and repeated eight epoch cases on the clean revision. Lean checked 24 epoch and 25 retry traces, including 11 bounded-clock cases shared with Rust. The acceptance workspace holds `fed-crypto/p104-mailbox-m3-timing/timing-test-manifest.json` (SHA-256 `ab233740551c515b5e689e6300883f47dcde31b586b5c16a1121b69c51dd2ca4`). The runtime clock, serialized fence commit and worker effects remain open. **Signed epoch pair (2026-12-01, Node `3e54db34c`).** [S023](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#signed-mailbox-epoch-record) now defines the closed signed epoch and binds its exact agreement record, recipient, generation, timing and both retirement digests. The verifier reuses P104 readers and accepts immediate succession only across the exact boundary with fresh ML-KEM and X25519 components. On Rust 1.88, 420 library tests passed with three opt-in tests ignored. Both earlier wire vectors and a repeat of all five epoch cases passed. Lean reran 22 epoch and 25 retry traces. The runtime clock, key custody qualification and worker effects remain open. **Daemon admission (2026-12-01, Node `ad948b2bd`).** [S023](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#isolated-mailbox-signer-admission) has an explicit startup request bound to an active non-default root, a protected artifact pin and an already provisioned local node. Three trials through startup or its loader passed twice. A real portable cut excluded the valid source pin and roster. Restored bytes refused the requested admission, and the archive verifier rejected case aliases. Rust 1.88 passed 54 profile recovery tests, two opt-in probes stayed ignored, and all six shared fixture and identity custody regressions passed. The bounded clock source, epoch backend qualification and live v2 carrier and INAC checks remain open. **Isolated signer admission (2026-12-01, Node `d6285db5b`).** [S023](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#isolated-mailbox-signer-admission) defines the closed root-authorized roster, independent local byte pin, exact directed federation route and bounded window. The reader checks the designated sovereign subject and its existing threshold before selecting both P108 signing descriptors. Rust 1.88 passed 71 AD host tests and 208 Schema Gate tests, with four roster cases repeated. That run covered the AD library boundary. **Epoch custody (2026-12-01, Node `23203e0cc`).** [S023](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-epoch-custody-and-restore) records portable profile exclusion and two fresh macOS development trials. A retained CryptoKit representation reopened the original capsule on the same device. The permanently tagged key fixture could not be created in the development signing context. All 54 ordinary profile recovery tests passed on Rust 1.88 and two opt-in probes stayed ignored. A focused repeat confirmed the real cut, restore and case-alias refusal. The release-like persistent backend and timed erasure with the host shut down remain unqualified. **Signed retirement (2026-12-01, Node `84493173b`).** [S023's retry contract](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-retirement-and-bounded-retry) separates a retired key from durable evidence about INAC. Two closed schemas and a recipient-signed vector bind the existing attempt, fresh challenge and exact current successor. All 25 Lean traces passed. Node reserves both mailbox domains. The WSS control and ordinary worker, clock authority, physical erasure and design acceptance remain open. **Wire profile (2026-12-01, Node `7c6f9ff16`).** The [S023 draft](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-v2-wire-profile) defines one authenticated byte string for the direct and fragmented forms. The OpenSSL writer and Rust reader agreed on the candidate transcript. Both shapes preserved its exact bytes on pinned Synapse. Admission of the runtime reader and signed refusal, the clock source and erasure remain open. **Timing and live carrier (2026-12-01, Node `a341e88a8`).** [S023](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-v2-time-profile) records the first candidate bounds, 22 shared Lean traces and the runtime comparison of stock Synapse with an explicit expiry policy. The runtime source of bounded time, backend erasure and S023 design acceptance remain open. **Epoch model (2026-12-01, Node `2d6074c99`).** [The S023 model](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-epoch-model) passed 13 shared traces for the future-effective write boundary, sender retry horizon, read grace, interrupted deletion, clock rollback and stale restore. An inverted expected result was rejected. The copy model keeps application refusal independent of cryptographic erasure. Production timings, the signed wire profile and qualified backend behaviour remain open. **Carrier baseline (2026-12-01).** The [S023 probe](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-v2-carrier-baseline) confirms the 65,536-byte full canonical PDU cap of the pinned Synapse image and disabled event retention in the generated fixture configuration. The AD content limit and local retention have separate owners. The parser preflight preceded the separate live carrier probe. **Design acceptance (2026-12-02).** The [S023 decision](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-v2-design-decision) adopts random recipient epoch keys, E/W/T/R timing, a transferable composite sender proof over recipient and complete INAC-frame digest, exact direct/fragment bytes, bounded retirement retry and a device-local fence. It maps the signer, AD sealer/reader, custody, backup exclusion and INAC owners. The recipient-compromise exposure bound is conditional on destruction of every recoverable key copy; software custody promises best effort and reports observed deletion, not bounded forward secrecy. The Lean epoch model applies under its stated clock, storage and erasure assumptions. Operational time authority, a supported homeserver delivery minimum, deadline-backed physical/offline erasure, production node identity mapping and fresh two-daemon qualification remain P104-005/P104-013 gates. S023 and Node crypto owners |
 | P104-019 | Capacity budget for composite-signed artifacts | todo | P104-020; P105-014 (signed fixtures); P105-006 (root admission) | Reconcile the [byte calculation](#root-pack-byte-budget) with P105-014's measured pack lengths for root-only, dual-role and mixed rosters. Qualify the [P105 boundary fixtures](105-swarm-genesis-founding-ceremony.md#pack-size-acceptance) through strict assembly and verification, non-bundled daemon startup, public archive recovery and startup of the restored profile. Require identical bytes and raw pin through acceptance, a size-specific refusal one byte over the limit, and preservation of the prior pack, version floor and recovery head. Retain separate depth and duplicate-member refusals. Check Schema Gate and any P025/AD carrier used, including reference resolution. Record supported composition and field bounds in P105/P107 under D24. Genesis and daemon owners. |
-| P104-028 | Online P059 custody and per-message cost | done (2026-12-10, isolated ordinary Agora custody and cost) | P104-008; P104-004 (private P059 custody tranche) | [Nine nym cells](#p104-joined-nyms) met both Linux budgets after replacement. [Three joined participant depths](#p104-joined-io) passed timing and I/O after succession. All 12 cells met both budgets on the December 10 pins. The [bounded guest retake](#p104-native-guest-clock) passed 12/12 after one guest clock step. The [joined C2 retake](#p104-joined-c2) confirms one participant series after succession. The [December 13 retake](#p104-native-receive-retake) verified 108 exact reads and passed I/O in all cells but missed three warm limits. [First-read](#p104-passport-wait-attribution) and [warm waits](#p104-scheduled-passport-waits) were measured separately. [Acceptance criteria and diagnostic history](#p104-028-tracker-history). Node custody and first family owners. |
-| P104-005 | AD Matrix mailbox v2 | in-progress (2026-12-16, joined delivery repeated, operational NTS open) | P104-003; P104-004; P104-018; P104-028 | [Dated recovery](#p104-legacy-sender-recovery) matched 19 traces and the [partial batch](#p104-legacy-prefix) stayed pending twice per deployment. [Ordinary delivery](#p104-ordinary-settlement) matched ten signed PDUs to four confirmed jobs across restarts. The [N100/J100 repeat](#p104-provider-repeat) verified fourteen PDUs. Both [rollover trials](#p104-rollover-settlement) settled on call two with one event and an idle restart each. [Matrix replay](#p104-joined-matrix-outcomes) separated 48 restart reads and 48 refusals. [I5](#p104-i5-retired-event) refused the same event after retirement and two partial restores. [I3](#p104-i3-two-switches) matched 14 consecutive selections across two epoch changes. [Stock room](#p104-stock-default-window) passed the short control and started the default window. [Nym deployments](#p104-joined-nyms) verified 126 PDUs and both restart reads on the fixture clock. [Six joined deployments](#p104-joined-io) verified 42 PDUs on the fixture clock. [75d2/f](#p104-joined-catalog) verified fourteen PDUs and exact restart reads. [Installed restore](#p104-installed-roster-restore) repeated the [identity controls](#p104-default-roster-restore) with no new AD, INAC or peer data. [69d/f](#p104-joined-request) joined the [68d/f receiver review](#p104-request-status) to [66d/f](#p104-joined-owner-window) with the exact request. The [64d/f pair](#p104-joined-recording-history), [direct](#p104-joined-provider-export) and [bundle](#p104-joined-bundle-candidate) tests supplement [ordered replay](#p104-joined-event-order), [signed rosters](#p104-joined-signer-roster) and [issuer handoff](#p104-joined-warning). Operational S023 time and joined runtime qualification remain open. [Acceptance criteria and diagnostic history](#p104-005-tracker-history). S023, AD host and daemon signer integration owners. |
-| P104-006 | Agora vault key wrap v2 | in-progress (2026-12-16, N100/J100 repeated, qualification open) | P104-003; P104-004; P104-028 | Both [N100/J100 repeats](#p104-provider-repeat) preserved R6 and added one recording each. [All 78 catalog decisions](#p104-catalog-authority) matched their exact deadlines. [Two providers](#p104-provider-scope) returned distinct version-one bytes at the same address. [Competing writes](#p104-recording-write-races) preserved the accepted wrap or deletion across restart. [Retention](#p104-retention-races) matched all 12 Lean cases. [Public v1 pages](#p104-public-vault-pages) continued after deletion and restart. [Two partitions](#p104-recording-partitions) retained independent versions at one address. [Two filesystems](#p104-copy-process-exit) preserved the retained pair. [Managed copies](#p104-managed-retention-basis) released both expired payloads once. [I4](#p104-i4-outbound) matched 25 outbound worker decisions across store reopens. [I1](#p104-i1-pending-read) matched 25 decisions through a provider restart. The [default profile](#p104-default-recording-replay) withheld B's entry across restart. The provider separately refused [both old devices](#p104-vault-windows) and [expired passports](#p104-passport-expiry). The [combined replay](#p104-replacement-matrix) checked independence across all 24 deployments. [Service identities](#p104-joined-identities) were distinct across 24 deployments. [C2 nym reads](#p104-joined-nyms) passed across 18 deployments. [C2 participant reads](#p104-joined-io) passed at J1, J10 and J100. [75d2/f](#p104-joined-catalog) separated four initial PUTs from B’s preparation. [69d/f](#p104-joined-request) repeated owner and grantee R6 after repair. [67d2/f](#p104-owner-pages) verified selective restore and separate version rights after [66d/f](#p104-joined-owner-window) checked [owner review](#p104-owner-window-review) across repair and expiry. [Original PUT history](#p104-joined-recording-history), [distinct devices](#p104-recording-owner-history), [bundle transfer](#p104-joined-bundle-candidate) and [approved rewrap](#p104-006-rewrap-review) have separate evidence. [Three observed PUTs](#p104-catalog-observations) left [older submissions](#p104-recording-catalog-start) unresolved. Keep [warm waits](#p104-scheduled-passport-waits) separate. [Criteria and history](#p104-006-tracker-history). S027/Messaging producer, S008 store and recipient custody owners. |
+| P104-028 | Online P059 custody and per-message cost | done (2026-12-10, isolated ordinary Agora custody and cost) | P104-008; P104-004 (private P059 custody tranche) | The [December 16 Linux series](#p104-recording-series) met both budgets. The [December 13 native retake](#p104-native-receive-retake) missed three warm limits. Node custody and first family owners retain the [criteria and history](#p104-028-tracker-history). |
+| P104-005 | AD Matrix mailbox v2 | in-progress (2026-12-16, isolated delivery repeated, operational NTS open) | P104-003; P104-004; P104-018; P104-028 | [Twelve fresh rooms](#p104-mailbox-series) supplied 84 signed PDUs and 24 exact restart reads. [Stock retention](#p104-stock-default-window) and operational NTS remain open. S023, AD host and daemon signer owners retain the [criteria and history](#p104-005-tracker-history). |
+| P104-006 | Agora vault key wrap v2 | in-progress (2026-12-16, isolated recording repeated) | P104-003; P104-004; P104-028 | The [twelve fresh deployments](#p104-recording-series) met both local budgets and restored the original recording for both readers. S027, S008 and recipient custody owners retain the [criteria and history](#p104-006-tracker-history). |
 | P104-007 | Baseline peer session v2 (3DH X25519 and ML-KEM-768) | todo | P104-003; P104-004 | Start with a P014 schedule review covering static and ephemeral roles, ML-KEM direction, transcript, key confirmation and protection after later long-term key compromise. Qualify the reviewed baseline under P014. For any required static descriptor, publish an independent Rust/Python fixture and add the reviewed suite to P108 v1.x. Vector its derivation, public bytes and CID through generation and backup restore. Use a matching-CID equal-layout cross-family control when layouts coincide. Refuse envelope-key substitution, a reused static component at import, and a binding for another purpose. Freeze the signed hello/ack, selected profile and static suite, binding selection, ML-KEM direction and key confirmation after review of the 3DH/ML-KEM schedule. Update `protocol`, Schema Gate, `network` and the signer adapter together. Publish independently checked vectors for both peers covering the three ordered DH terms, ML-KEM contribution, signed transcript and confirmation, session ID and tx/rx keys. Exercise signed offers, observed direct-carrier groups and modified transcripts through the normal peer entries. Round-trip an encrypted session frame in both directions, cover a probe-only path and preserve v1 within its dated window. P104-013 owns the first composite-signed peer-message after identity cut-over. `network/tests/network_boundary.rs` and ordinary daemon/peer-runtime paths are acceptance entry points. P014, protocol, crypto and peer-runtime owners |
 | P104-008 | PQ participant, nym and routing role keys | done (2026-11-29, historical role recovery) | P104-004 (private P059 custody tranche); P104-012 | **2026-11-30 [historical qualification](#p104-008-historical-review).** File recovery and live receipt use a harness-supplied decoder and an explicitly authorized test caller. The first live family owns operator ingress and a closed decoder registry. P104-028 gates production activation. **2026-11-29 qualification.** Node `fab950e03fc3` passed the [historical recovery campaign](#xwing-role-recovery-qualification). **2026-11-29 scoped derivation and renewal.** Node `796223f67` reproduces the three X-Wing descriptors against independent role vectors, checks same-key renewal and models terminal revocation and loss of history in Lean. The crypto and identity library run passed 77 tests with three external-peer skips. **2026-11-29 owner decision.** Test activation after restart with preserved durable history. On a clean profile, require a successful local read using the independently delivered original binding, refusal of live operations and refusal to issue or renew. P104-004 owns post-loss activation with the first live family. **2026-11-29 participant derivation.** Node `f878546c047b` reproduced the P059 packed seed, full X-Wing public descriptor block and CID for the historical 12-word fixture. The independent generator uses Python BIP39/HKDF and the pinned BoringSSL peer. The identity library passed 27 tests, with one unrelated peer test skipped. This checkpoint covers derivation. Signer authorization and opening a retained ciphertext after daemon restart require separate evidence. The Genesis derivation slice is qualified in Node `257028450743`. Rust 1.88 and Python agree on the full 32-, 57- and 96-byte expansions from synthetic BIP39 material. The Guardian path generates 24 words, restores the same public key and refuses the historical 12-word participant phrase. The 12-word participant still restores its original identifier. The fresh scoped run passed 88 Rust and 41 Python tests. Retain the pre-backup binding as the independent expected key. The operator-local read leaves an unknown handle recovery-only and remains available after a known revocation, with a trace annotation. Network receive and new writes check current authority separately. Pin §7.3 sources, salt, full versioned labels and output lengths. Reproduce P059's 32-byte packed participant X-Wing seed in Rust and an independent implementation. Restore the phrase and each applicable backed-up role through its ordinary reader. After restart verify the original public key, descriptor CID and successful opening of a pre-backup fixture. Refuse a wrong seed or missing material and an all-zero X25519 result on the restored signer path. Record the [role recovery evidence](#xwing-freeze) alongside P104-003's interoperability results before suite freeze. Preserve legacy derivation vectors, the 12-word participant import, 24-word Guardian derivation from 256 bits shared with P105-014 (R5), and refusal of 12 words for a Guardian. Exercise nym/routing vault export and import with bindings signed by the respective scope's identity. A restored participant, nym or routing role has its X-Wing binding only. Exercise node identity through profile archive restore. P059, vault and profile recovery owners |
 | P104-013 | Identifier cut-over | todo | P104-007; P104-008; P104-016; P104-017; P104-020 | Cut the live consumers over together. Extend `participant-id-core`, scoped identity constructors, stored identities and versioned readers. Trace today’s `network::sign_signal_marker_envelope_v1`, peer-message and advertisement sign/verify pairs. Exercise their composite profiles over a real v2 peer session through the first authorized application message at the remote consumer. Keep v1 fixtures on their own wire profiles. Check carried descriptors in root packs and in contract fixtures for decision bundles, accession and enrollment. The receiving owners demonstrate their live readers at P104-011. Exercise mixed-suite `node-succession.v2` under R4 through the P014 prepare, operator import and accept paths, including persisted v1 decisions, expiry, cutoff and separate endpoint evidence/pins. Exercise P025 retrieval of immutable descriptors and the R7 family defaults for missing, conflicting, older and revoked status, including replay after restart. Keep P059 nym and routing identifiers in separate distribution scopes. Qualify controlled delivery, offline retry and [correspondent adoption of P059 revocations](#correspondent-adoption-receipt) through live write selection after restart. With the cut-over identifiers and independently admitted provider and peers, rerun the [joined Agora owner and grantee recovery](#p104-optimized-stock-recovery) and the [installed Matrix cutoff and restart cases](#p104-mailbox-installed-before-first-put). Run the [offline carrier replay](#p104-mailbox-offline-pdu-replay) against the new event set and retain exact artifact readback and the zero-effect refusals. Repeat the [profile comparison](#p104-profile-comparison) with the [same-build checker](node:tools/acceptance/fed-crypto/profile_comparison.py) using the independently pinned candidate daemon digest and `--joined-root-digest` for the [shared pack and directory](#p104-joined-federation). Repeat the [full replacement matrix](#p104-replacement-matrix) on new pins. Repeat the [paired replay](#p104-paired-replay) over the new diagnostic and fresh collections with the candidate build and new signature profile. Recheck the [four sends and their order](#p104-joined-event-order) in each isolated room. P014, P034, P025 and identity owners |
