@@ -1298,11 +1298,12 @@ F-01–F-07 labels are independent of the frozen policy decision numbers.
 P065-F2F-002 owns integration and preference recovery. None of these
 tasks changes the Alpha gate.
 
-For P065-F2F-002 compare the recorded P065-F2F-003 dispatches with
-[FW06](042-inter-node-artifact-channel/f2f-wire-probes.md#fw06) on the
-actual adapter. Keep the owner and group mapping local. Compare each
-authorized peer's attempt and recipient binding in both selector
-orders. The isolated policy run needs no WSS connection.
+For P065-F2F-002 repeat [FW06](042-inter-node-artifact-channel/f2f-wire-probes.md#fw06)
+from the frozen [P042-F2F-006 wire probe plan, revision 1](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1).
+Compare the recorded P065-F2F-003 dispatches with the actual adapter.
+Keep the owner and group mapping local. Check each authorized peer's
+attempt and recipient binding in both selector orders. The isolated
+policy run needs no WSS connection.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |

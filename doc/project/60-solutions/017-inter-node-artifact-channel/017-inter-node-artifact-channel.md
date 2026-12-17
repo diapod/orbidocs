@@ -210,6 +210,8 @@ issued grant on the subsequent offer. Check the exact challenge and
 purpose even on a reused connection. Expire proof references on session
 loss. A verified peer node cannot stand in for its participant.
 
+The [P042-F2F-006 wire probe plan, revision 1](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1)
+is frozen. Node results for the authenticated exchange remain open.
 At the [FW03 negotiation boundary](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw03)
 check the prompt, grant-bound readiness and push separately. Repeat
 [FW05](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw05)

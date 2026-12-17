@@ -725,8 +725,8 @@ in a new delivery requires its own authority.
 
 ##### Personal proof at identifier cutover {#f2f-proof}
 
-**Successor checks proposed 2026-12-17.** Preserve the
-[revision 1 grammar](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar)
+Under [wire probe plan revision 1](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1)
+preserve the [revision 1 grammar](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar)
 and refusal controls. P042-F2F-006 must check the
 [P024-F2F-002 profile](024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
 separately before enabling it. Check the AD target, grant discriminator,
@@ -1067,9 +1067,13 @@ Repeat the relevant observations in each live F2F run below.
 
 ### Direct publication copies {#f2f-tracker}
 
-P042-F2F-006 consumes the frozen [admission](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+The [P042-F2F-006 wire probe plan, revision 1](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1)
+is frozen. It uses the [admission](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
 and [permission](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1)
-designs, both at revision 1. Schema Gate remains open.
+designs, both at revision 1. P042-F2F-006 remains `todo` pending
+[reproducible Node results](042-inter-node-artifact-channel/f2f-wire-probes.md#completion)
+for both profiles. Schema Gate remains open.
+
 [P065-F2F-001 revision 1](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
 freezes the policy input to P042-F2F-005. Live admission at P042-F2F-002
 requires [Node results](065-local-relationship-layer/f2f-policy-probes.md#completion)
@@ -1081,9 +1085,9 @@ P042-F2F-004 requires separate four-node evidence.
 separately from the frozen V1 cases. P042-F2F-006 can run the original
 fixtures independently. After cutover keep them as isolated controls.
 Use the [P024-F2F-002 probe plan, revision 1](024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1)
-for successor fixtures in P042-F2F-006. The frozen plan permits fixture
-preparation while Node trials are pending. Before live successor
-admission require their results, carrier parity and P104-013.
+for successor fixtures in P042-F2F-006. Prepare fixtures while the
+issuer trials are pending. Before live successor admission require
+P024-F2F-002 results, P042-F2F-006 carrier parity and P104-013.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
@@ -1092,7 +1096,7 @@ admission require their results, carrier parity and P104-013.
 | P042-F2F-003 | Compose peer and relay delivery | todo | P042-F2F-002, P065-F2F-002 | Compare both correlation layers and attempt keys per destination in [FW06](042-inter-node-artifact-channel/f2f-wire-probes.md#fw06). Prove target isolation across an interrupted shared stage or use independent calls under the [frozen plan rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans). Exercise F2F01, F2F02, F2F04, F2F09 and F2F10 through existing publishers and AD with the three approved plans, isolated target retries, session continuity, current grants and authorized readback after restart. |
 | P042-F2F-004 | Qualify all three families | todo | P042-F2F-003, P040-F2F-003, P040-F2F-005, P036-013 | Run [F2F01–F2F10](#f2f-acceptance) with the [permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance), [policy vectors](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), live ordinary issuance, exact return, joined views, optional Messaging presentation and withdrawal. Include the [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover) and [F2F09 owner warning](098-alpha-ui.md#f2f-limit-warning). Record evidence by family and identity profile. A carrier smoke alone cannot close this task. |
 | P042-F2F-005 | Bind one receiver disposition to one host effect | todo | P042-F2F-001, P065-F2F-001 | Prove [static and Flow parity](#f2f-disposition) against a recording storage port using F2F03 inputs and recorded [P065 decisions](065-local-relationship-layer/f2f-policy-baseline.md#rules). P042-F2F-002 tests real storage. Pin the verified input, target binding, prompt approval and replay scope before cached readback. Reject unauthorized effects, stale decisions and premature acknowledgement. |
-| P042-F2F-006 | Align AD and INAC at Schema Gate | todo | P042-F2F-001, P040-F2F-001 | Record [FW01–FW08 evidence](042-inter-node-artifact-channel/f2f-wire-probes.md#completion) separately for each identity profile. Prove [grammar parity](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar) in both trees, Rust, daemon and WSS. Encode the frozen transfer classes, location-free offers, inline-only pushes, session binding, distinct prepare and readback operations, bounded frames, attempt keys and refusal vectors. Check the [P040 matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions) separately from shape, including missing and overlapping profiles and nested references. Use recorded inputs for pending IDs until P024-F2F-001 proves live issuance. For the successor use P024-F2F-002 fixtures and the [personal proof checks](#f2f-proof). Measure control frames with maximum adapter metadata. Test F2F01–F2F04, F2F06 and F2F09 at the contract boundary. Keep ordinary paths and Messaging compatible. |
+| P042-F2F-006 | Align AD and INAC at Schema Gate | todo | P042-F2F-001, P040-F2F-001 | [Probe plan frozen, revision 1, 2026-12-17](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1). Collect [FW01–FW08 evidence](042-inter-node-artifact-channel/f2f-wire-probes.md#completion) in Node separately for each identity profile. Prove [grammar parity](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar) in both trees, Rust, daemon and WSS. Encode the frozen transfer classes, location-free offers, inline-only pushes, session binding, distinct prepare and readback operations, bounded frames, attempt keys and refusal vectors. Check the [P040 matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions) separately from shape, including missing and overlapping profiles and nested references. Use recorded inputs for pending IDs until P024-F2F-001 proves live issuance. For the successor use P024-F2F-002 fixtures and the [personal proof checks](#f2f-proof). Measure control frames with maximum adapter metadata. Test F2F01–F2F04, F2F06 and F2F09 at the contract boundary. Keep ordinary paths and Messaging compatible. |
 
 ### Channel follow-up
 

@@ -940,7 +940,9 @@ and parity. Keep the unregistered-ID refusal as a control.
 
 The [P024-F2F-002 probe plan, revision 1](#f2f-probes-r1) is frozen.
 Reuse P024-F2F-001's issuer checks under the active profile. Keep V1
-runs isolated after cutover. P042-F2F-006 checks carrier parity.
+runs isolated after cutover. The
+[P042-F2F-006 wire probe plan, revision 1](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1)
+is frozen. Carrier parity still requires separate Node results.
 P042-F2F-002 repeats the checks live after P104-013. Neither live
 routing nor four-node qualification is required for the isolated
 trials. The optional profile adds no prerequisite to Alpha.

@@ -700,9 +700,10 @@ Its Node results are pending. Repeat the authority checks with real AD
 and INAC handoffs in the [F2F06 transition](#f2f-cutover). An isolated
 authorization result cannot prove delivery of the original bytes.
 
-Use [FW07](042-inter-node-artifact-channel/f2f-wire-probes.md#fw07) as
-the carrier control for P040-F2F-005. Compare the historical outcome,
-current availability and the two recovery exchanges independently.
+For P040-F2F-005 use [FW07](042-inter-node-artifact-channel/f2f-wire-probes.md#fw07)
+from the frozen [P042-F2F-006 wire probe plan, revision 1](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1).
+Compare the historical outcome, current availability and the two
+recovery exchanges independently.
 Replace the recording port with the real storage owner. Verify the
 exact returned buffer after restart and check the debit count even
 when a reply was lost.

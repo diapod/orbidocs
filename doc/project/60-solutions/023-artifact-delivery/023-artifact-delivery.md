@@ -1541,6 +1541,8 @@ a fresh approval. Keep the relay intent independent. Repeat both
 directions of [F2F06](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-cutover)
 without reserializing the stored deposit.
 
+Record [P042-F2F-006 wire probe plan revision 1](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1)
+with each adapter result. Keep the two identity profiles separate.
 For [FW01–FW02](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw01)
 check `inac_offer_frame` and `inac_push_frame` in
 `node:ad-host/src/transport.rs` at Node `16e6cbe7e`. A standard offer

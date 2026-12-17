@@ -10,12 +10,21 @@ Based on:
 
 ## Executive summary {#scope}
 
-**Proposed 2026-12-17.** [P042-F2F-006](../042-inter-node-artifact-channel.md#f2f-tracker)
-is `todo`. Exercise the same direct copy from an AD target to the
-authenticated INAC exchange and the receiving owner's input. Identify
-the first boundary that changes the decision or loses a binding.
-FW01–FW08 specify observations required at Schema Gate. No new wire
-field, passport version or change to the Alpha gate is approved here.
+**Probe plan frozen, revision 1, 2026-12-17.**
+[P042-F2F-006](../042-inter-node-artifact-channel.md#f2f-tracker)
+remains `todo` until Node reproduces the required results.
+
+Trace the same direct copy from an AD target through the authenticated
+INAC exchange to the receiving owner's input. Identify the first
+boundary that changes the decision or loses a binding.
+
+### Probe plan revision 1 {#revision-1}
+
+The freeze covers the [controls](#controls) for both identity profiles,
+the [FW01–FW08 probes](#acceptance), their expected observations and
+the [completion criteria](#completion). Changing any of these requires
+a new plan revision. Schema Gate remains open. This freeze approves
+no new wire field, passport version or change to the Alpha gate.
 
 Keep the [P042 admission rules](f2f-admission-baseline.md#revision-1),
 [P040 permissions](../040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1)
@@ -58,7 +67,7 @@ the old caller proof as a refusal control. If no test signer can answer
 the new challenge, record the missing positive. Never make a verifier
 accept a recorded challenge to complete an exchange.
 
-## Proposed model and implementation recommendations {#reuse}
+## Probe method and implementation recommendations {#reuse}
 
 Use one collection of **local test data**. Expand the [six grammar pairs](f2f-admission-baseline.md#grammar)
 and [four permission rows](../040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
@@ -442,12 +451,12 @@ the smallest measured counterexample before proposing an extension.
 
 ## Evidence and next actions {#completion}
 
-For each FW case retain the plan revision or draft commit, Node and
-fixture revisions, schema and registry versions, identity profile,
-clock, reproducible command, single variation and expected versus
-observed result per boundary. Record sizes, the first refusal, calls
-made and forbidden calls absent. Use synthetic identities. Keep raw
-comparisons local and redact exported evidence.
+For each FW case record P042-F2F-006 plan revision 1, the Node and
+fixture revisions tested, schema and registry versions, identity
+profile, clock, reproducible command, single variation and expected
+versus observed result per boundary. Record sizes, the first refusal,
+calls made and forbidden calls absent. Use synthetic identities.
+Keep raw comparisons local and redact exported evidence.
 
 1. Prepare the V1 controls and the successor cases independently.
    Reuse recorded inputs while upstream issuance is pending. Mark
