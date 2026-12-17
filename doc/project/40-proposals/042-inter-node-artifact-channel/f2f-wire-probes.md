@@ -276,6 +276,12 @@ the result. Keep the first rejection and the largest accepted input.
 | Inline artifact | Use the smaller approved inline limit. The current INAC default is 64 KiB of decoded payload. Reject oversize before emission without switching to streams or pointers. |
 | WSS | At the reviewed Node revision check the 256 KiB incoming frame limit separately from the 1 MiB message limit in `network/src/lib.rs`. Test a single frame and a fragmented message within per-frame bounds. Verify both directions. |
 
+**Implementation note, 2026-12-17.** JSON Schema `maxLength` counts
+Unicode code points. Each INAC frame reader must independently enforce
+the 512-byte UTF-8 limit on each decoded `meta` string value. In Python
+use `len(value.encode("utf-8"))`. Apply the same FW04 boundary vectors
+across languages.
+
 Measure request and reply separately. Include the encoded push at
 the smaller inline ceiling even when negotiation alone fits. If the
 full exchange needs a lower payload limit, require the negotiated
