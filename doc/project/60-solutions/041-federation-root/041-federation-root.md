@@ -90,7 +90,7 @@ the offline Nymosium inputs.
 
 **Planned service evidence.** Require the same P104 `node:did:obx` ID
 on every revised peer and directory route for that node. The common
-shape omits official claims. At [P076-051](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#lifecycle)
+shape omits official claims. At [P076-051](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#handoff)
 join S006 verification, S031 withdrawal facts and checked P107-014
 decisions. Evaluate the signed mandate, v3 scope, v2 endorsement
 and withdrawals before exposing an official directory in a successor.
@@ -114,7 +114,19 @@ one weight across all aliases. A service brake covers replacements
 and alternate routes.
 Never infer current authorization from historical proof. Run
 [SE01–SE10](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance)
-with P105-016, including offline verification with no network fallback.
+through [SJ01–SJ10](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance)
+before P105-016 repeats them on the complete profile. Keep offline
+verification free of network fallback.
+
+At [SJ08 recovery](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#recovery)
+retain the verified head together with its replay evidence. Reconcile
+S031's withdrawal history and time floor with P107's separate status
+evidence before exposing current official weight. An older archive
+cannot lower a retained floor. A failed candidate cannot erase
+independently verified withdrawals. Keep the prior accepted head
+on refusal. Preserve pending heads and gaps across interruption.
+If retained state is lost, require an independent recovery anchor
+and fresh coverage. Never restore an official label as fact.
 
 **Planned successor signing.** [P076-044](../../40-proposals/076-federation-identity-and-network-selector.md#guardian-root-signing-policy)
 gives pack succession an explicit Guardian policy, independent of the attestation
@@ -164,7 +176,8 @@ defines:
 
 The current path uses `federation-service-endorsement.v1`.
 Consumers must verify scope and endorsement against the active
-root. P076-051 replaces the evidence together at cutover.
+root. P076-051 tests the revised evidence before P105-016 checks
+the combined profile at cutover.
 
 **Planned consumer, P058-024.** For [alias allocation](../025-contact-catalog/025-contact-catalog.md#alias-allocation-authority),
 the active federation configuration must authenticate the selected allocation

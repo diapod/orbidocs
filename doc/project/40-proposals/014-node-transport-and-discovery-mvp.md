@@ -714,7 +714,10 @@ lineage, capability and [P024-014 passport digest](024-capability-passports-and-
 Check freshness and replacement order before projection. A node cannot
 assert federation status through its advertisement. Test substituted
 nodes, stale sequences and mixed profiles with [P076-049](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
-Keep live exchange out of offline root validation.
+Supply signed advertisement fixtures for
+[SJ01](076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance) before live exchange.
+Check them at registration. Keep live exchange out of offline root
+validation.
 
 The capability advertisement should not try to describe the whole implementation.
 It should publish passport-form capability assertions plus one small

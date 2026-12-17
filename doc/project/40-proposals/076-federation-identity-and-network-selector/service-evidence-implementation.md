@@ -184,7 +184,11 @@ rule or lost signer support gives `refused`. Keep historical authority
 checks at their own stage. Use `projection/authority-lost` only for
 later loss of authority. A service brake blocks official use. A
 directory suspension blocks every route. Neither permits automatic
-fallback to community trust.
+fallback to community trust. At integration apply the
+[two freshness checks](service-evidence-integration.md#freshness)
+and [recheck before counting](service-evidence-integration.md#use).
+The adapter supplies one coherent input per evaluation, including
+when a request spans an appointment boundary.
 
 ### F-05. Withdrawal and reuse of prior checks {#cache}
 
@@ -396,7 +400,11 @@ for the isolated checks. No production capacity follows from them.
    owners, combined root additions, strict readers and producers,
    SI01–SI10 evidence including SI04 and no regression of the
    common examples. Repeat SI04 on restart and restore in P076-051.
-   P076-051 owns actual integration with P025-013 and P107-014,
+   [P076-051 SJ01–SJ10](service-evidence-integration.md#acceptance)
+   owns actual integration with P025-013 and P107-014,
    SE06 routing, live loader restart and restore, and the complete
    SE01–SE10 evidence for P105-016. P104-013 and P104-022 own live
    identity and signed-query qualification respectively.
+   Export the SI inputs and expected results separately from the
+   isolated substitutes. The [integration report](service-evidence-integration.md#handoff)
+   must identify the verified owner evidence replacing each substitute.

@@ -269,6 +269,12 @@ different key or a missing component. [TUF specification §§4.2.1–4.2.2](http
    carries the decision bundles known at its export, and the updater shows
    their age before installing.
 
+For [P107 disclosure](107-guardian-powers.md#service-powers) the same
+log can witness publication of an intervention. An inclusion proof
+covers that entry alone. [P076-051](076-federation-identity-and-network-selector/service-evidence-integration.md#freshness)
+separately verifies the coverage and age of the sources used for
+official service decisions. Keep the update policy above independent.
+
 **Rebuilders (D14).** The root flag `rebuilders-custody?` selects how
 rebuilders are appointed:
 

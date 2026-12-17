@@ -268,8 +268,14 @@ Verify the participant descriptor or distinct org signers under P104.
 Compare [SI01–SI10](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance)
 in both languages. Include the same ID with insufficient signatures,
 expiry after valid inclusion and a withdrawal before the grant.
-Repeat with real decision bundles and feeds in P076-051.
-Require identical SE01–SE05 and SE09 outcomes in every caller.
+Repeat with [verified owner evidence](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#handoff)
+in P076-051. Require identical SE01–SE05 and SE09 outcomes in every
+caller given the same inputs. Evaluate current use with independent
+withdrawal and intervention views, including for direct grants.
+Missing freshness gives `unverified` when no stronger refusal applies.
+Keep a verified target withdrawal effective on partial refresh.
+The caller owns [rechecking before count](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#use)
+and discarding decisions based on changed facts.
 
 ## May Implement
 

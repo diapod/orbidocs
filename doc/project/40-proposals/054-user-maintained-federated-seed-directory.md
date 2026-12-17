@@ -272,13 +272,13 @@ as a vote unless the operator explicitly opts in with `include_embedded = true`
 or represents it as an explicit trusted source. This avoids accidental
 self-voting in multi-directory policy.
 
-All modes consult the bounded revocation feed from eligible sources before
-returning merged capability observations. A verified revocation for a passport
-id is monotonic for that query: a capability passport revoked by one eligible
-directory is filtered out even when another eligible directory still advertises
-it. Revocation feed fetch failures are operator diagnostics; they do not make
-Matrix, Agora, or any directory an authority substitute for passport and
-revocation verification at the consumer boundary.
+On the v1 path all modes consult the bounded revocation feed from
+eligible sources before returning merged capability observations.
+A verified revocation for a passport ID is monotonic for that query.
+Filter out a capability passport revoked by one eligible directory
+even when another still advertises it. Report feed fetch failures
+to the operator. Matrix, Agora and the directories cannot replace
+passport and revocation verification at the consumer boundary.
 
 #### One directory, several routes (proposed) {#directory-source-identity}
 
@@ -328,6 +328,21 @@ count D once, weight 2. Repeat with the binding unavailable and with
 inclusion off. Neither case adds a vote. Reject conflicting policy
 inputs before querying. A suspended or unreachable D contributes zero
 even with a local copy. Show one source and its route outcomes.
+
+For the combined profile follow [SJ05](076-federation-identity-and-network-selector/service-evidence-integration.md#offers)
+before applying any quorum. Keep ID-only merging and suppression
+on the v1 path. Group verified v3 offers by lineage, issuer, passport ID
+and complete digest. A source contributes at most once to each offer.
+A withdrawal by the node still targets the original issuer's offer.
+
+Use [SJ06](076-federation-identity-and-network-selector/service-evidence-integration.md#routes)
+for the signed path. Recheck all contributing observations before
+counting, including a reply held while waiting for another source.
+The original deadline and attempt limits survive re-evaluation.
+An official result requires [both current views](076-federation-identity-and-network-selector/service-evidence-integration.md#freshness)
+even if the underlying query allows unsigned answers.
+Test the signed service path with `cap-query`. The P054-14 subject
+lookup tests source grouping without extending P024-014 scope.
 
 ### 4. Sovereign Issuer Policy Uses Authority Roots
 
@@ -659,4 +674,4 @@ work derived from this proposal. Status values:
 | P054-11 | Document operational runbook for user-maintained directories | done | Operator docs explain personal mirror, community directory, federation-endorsed directory, multi-directory policy, replay/query failure handling, revocation handling, query attestation, and troubleshooting boundaries. |
 | P054-12 | Adopt Temporal Storage Convention for local accepted facts | done | Embedded Seed Directory writes accepted facts and operator retractions into `seed_directory_transactions` / `seed_directory_events`, keeps HTTP/API tables as projections, filters expiry on read, exposes operator temporal status/events/replay-check, and covers replay equivalence for accepted/retracted local facts. |
 | P054-13 | Reuse P081 signed bounded replication profiles across trusted directories | done | Capability and revocation lanes now reuse the P081 profile/fact core while retaining Seed Directory source trust and multi-directory policy. The direct hard-MVP profile binds `origin/node-id` to the authenticated source, verifies the source batch signature and every domain artifact separately, persists accepted facts through the existing store, and refusal-tests source spoofing, digest mismatch, rollback, restart resume, and revocation dominance. |
-| P054-14 | Preserve [one source per directory](#directory-source-identity) across grouped routes | todo | Use the P076-046 shape, RP08 and P054-08/09. Check both query families, preferred and empty responses, a local embedded alias with and without a verified node ID, count and weight, inconsistent policy, suspension and monotonic revocation. Use deterministic fixtures without DHT. Supply P110-006 for later live acceptance. Use SI04, SI08 and SE06–SE08 inputs with P076-051 for the combined profile. Cross the appointment boundary between attempts and require zero official weight from that grant. Check blocked or withdrawn official scope across aliases and restore without adding a source or weight. Keep the common RP08 check independent. Supply fixed v2 query proofs for the SE06 signed-answer variant. P104-022 owns the corresponding live test. |
+| P054-14 | Preserve [one source per directory](#directory-source-identity) across grouped routes | todo | Use the P076-046 shape, RP08 and P054-08/09. Check both query families, preferred and empty responses, a local embedded alias with and without a verified node ID, count and weight, inconsistent policy, suspension and monotonic revocation. Use deterministic fixtures without DHT. Supply P110-006 for later live acceptance. Use SI04, SI08 and SE06–SE08 inputs with P076-051 for the combined profile. Cross the appointment boundary between attempts and require zero official weight from that grant. Check blocked or withdrawn official scope across aliases and restore without adding a source or weight. Keep the common RP08 check independent. Supply fixed v2 query proofs for the SE06 signed-answer variant. P104-022 owns the corresponding live test. Supply the independent route and source fixtures first. Run SJ05–SJ07 with P076-051 for offer isolation, expiry during a query and stale coverage. |

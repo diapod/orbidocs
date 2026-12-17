@@ -166,6 +166,10 @@ Preserve the complete signed passport on retry. Check
 [SI01](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance)
 with a renewed passport and a route-only change. Only the former
 requires a new endorsement.
+Supply [SJ01](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance)
+with the original signed input, replacement and mismatched or stale
+variants. Exercise registration through S031 without making live
+P104-013 exchange a prerequisite of the offline run.
 
 ### Custom Capabilities
 

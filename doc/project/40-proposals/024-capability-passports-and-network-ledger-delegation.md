@@ -293,6 +293,9 @@ old proof, repeated identical bytes, a second digest at the same ID
 and a renewal. Run [SI01, SI05 and SI09–SI10](076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance)
 with P076-050. Supply the positive and negative passport fixtures
 independently so P024-014 can finish before that joint run.
+Supply two issuers using the same ID and a conflicting pair from
+one issuer for [SJ05](076-federation-identity-and-network-selector/service-evidence-integration.md#offers).
+Only matching verified offers can accumulate directory weight.
 
 ### 2a. Publisher-Signed Capability Templates for Built-In Modules
 
@@ -782,7 +785,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P024-006 | Define multi-sig/custody issuance bundle for infrastructure passports | deferred | Resolved direction: separate endorsement/custody bundle attached to the passport, not multiple unrelated signatures on the passport payload itself. |
 | P024-007 | Reuse Capability Passport for exact-resource Sensorium Interface peer admission | done | P082 defines and Node implements `sensorium-interface@v1` scope over exact interface ids, remote node ids, read/subscribe operation, classification ceiling, batch/lease caps, and revocation freshness. |
 | P024-008 | Bind capability-schema consumers to shared acquisition | todo | Depends on P028-001/002. Peer AD/INAC and admitted pull resolve an exact schema ref through one verifier/cache path; wrong digest/family, oversized/transitive fetch and unknown publisher policy fixtures refuse. A hostile schema cannot grant capabilities or alter active validators; offline and restart/replay fixtures pass. |
-| P024-014 | Implement the [v3 service passport and withdrawal](#service-wire) | todo | P076-049 r2 and P104-016/020. Deliver closed passport and withdrawal schemas, mirrors and signed Rust/Python fixtures to P076-050 and P025-013. Supply standalone inputs for P076-050 SI01, SI05 and SI09–SI10 with swapped roles, changed scope, issuer and node withdrawals, mismatched CIDs and expiry. No proxy, implied official status or live transport dependency. |
+| P024-014 | Implement the [v3 service passport and withdrawal](#service-wire) | todo | P076-049 r2 and P104-016/020. Deliver closed passport and withdrawal schemas, mirrors and signed Rust/Python fixtures to P076-050 and P025-013. Supply standalone inputs for P076-050 SI01, SI05 and SI09–SI10 with swapped roles, changed scope, issuer and node withdrawals, mismatched CIDs and expiry. No proxy, implied official status or live transport dependency. Supply the SJ05 collision inputs independently of the directory run. |
 
 ### Participant access tracker — 2026-11-06
 

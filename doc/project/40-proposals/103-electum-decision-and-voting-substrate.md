@@ -911,6 +911,10 @@ Exercise final decisions arriving before and after the interim proof.
 Exercise [SE04](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance)
 offline. Supply the verified outcome and witnessed times to P107-014
 for the [P076-050 decision input](076-federation-identity-and-network-selector/service-evidence-implementation.md#decision).
+For [SJ03 and SJ04](076-federation-identity-and-network-selector/service-evidence-integration.md#votes)
+supply the signed inputs for independent replay, including the
+community vote and evidence of finality. Electum does not certify
+that a reader has received every intervention.
 P076 verifies the separate service signatures and mandate. The initial
 P024-014 vocabulary excludes `electum-decision`. A composite official
 listing for it needs a later profile extension. A vote never depends
@@ -1158,5 +1162,5 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P103-014 | Weight functions | deferred | P103-013 | `ial-fixed-bonus` from federation policy only; `reputation-domain` concave rational tables with cap; attributable secrecy only; COI declaration for reputation leverage; breaker equalization; refusal in `dia-*` profiles |
 | P103-015 | Non-transitive delegation | deferred | P103-006; P103-013 | Proxy passport and grant admission until `delegation-closes-at`, witnessed delegation closure, cap reversion in reverse admission order, override by any admitted direct ballot or commitment, base-weight-only transfer, reversion and S039 notices; refusal in `dia-*`, panel and council profiles |
 | P103-016 | Threshold shorthand | todo | P103-003 | §8.1 compiler from `voting/type` and `voting/quorum` to `method` and `quorum`; `min-yes`; refusal of `null`, `0`, `false` and decimal fractions; equivalence golden vectors Supply the five-seat quorum and abstention cases of P107-014 / SE04. |
-| P103-017 | Decision bundles and location-independent verification | todo | P103-004 | `electum-decision-bundle.v1` in `full` and `certified` forms; verification as of closure; witnessed times; disclosure deadline; `decision/target` compare-and-swap with deterministic tie-break; `compromised-since` handling; idempotent acceptance with provenance Exercise SE04 target binding and final approval independently of service custody. |
+| P103-017 | Decision bundles and location-independent verification | todo | P103-004 | `electum-decision-bundle.v1` in `full` and `certified` forms; verification as of closure; witnessed times; disclosure deadline; `decision/target` compare-and-swap with deterministic tie-break; `compromised-since` handling; idempotent acceptance with provenance. Exercise SE04 target binding and final approval independently of service custody. Supply verifiable closure and member decision fixtures for P107-014 and SJ03. |
 | P103-018 | Interim bundles and early certainty | todo | P103-017 | `interim` form for `open-live` with `revote: forbidden`; early closure when the outcome cannot change; witnessed; vectors for P107 brakes and lifts Use SE04–SE05 to distinguish an interim brake from final service approval. |

@@ -305,7 +305,9 @@ the owners. The three examples are a starting corpus.
    P104-019 own measured pack capacity. P112-003 and P113-003 supply
    the real policy targets after the shape handoff. P105-019 owns
    [separate offline measurements](../105-swarm-genesis-founding-ceremony.md#nymosium-measurements).
-4. Before coordinated replacement require P076-051 to supply the
+4. Before coordinated replacement require the
+   [P076-051 SJ01–SJ10 report](../076-federation-identity-and-network-selector/service-evidence-integration.md#handoff)
+   with measured detached limits and
    [P076-049 r2 SE01–SE10 results](../076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
    P105-016 repeats them on the joined schema. Keep the three common
    fixtures unchanged. Reuse the [P076-050 lineage](../076-federation-identity-and-network-selector/service-evidence-implementation.md#corpus)

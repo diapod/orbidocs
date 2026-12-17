@@ -259,6 +259,23 @@ sources. For signed queries check the P104-022 proof against the
 directory descriptor in the admitted passport. A valid service claim
 cannot replace a missing response signature.
 
+For [P076-051 SJ05–SJ08](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#identity)
+separate the source node in this lineage from the offer it reports.
+Group v3 offers by Genesis, issuer, passport ID and signed digest
+after checking ID conflicts. Never merge by bare passport ID.
+Recheck every contributing source before committing the count,
+including responses waiting on a different directory.
+
+Persist authenticated withdrawal checkpoints and the signed facts
+they cover. A page may add a verified withdrawal even if the refresh
+never completes. Record a newer authenticated head before reading
+pages. Keep unresolved gaps and conflicts across restart. A failed
+page cannot advance coverage. Supply S041 with retained evidence,
+including the compaction floor, during
+[recovery](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#recovery).
+The P107 intervention view has its own freshness check. Neither
+view can establish the currency of the other.
+
 Based on:
 
 - `doc/project/40-proposals/025-seed-directory-as-capability-catalog.md`

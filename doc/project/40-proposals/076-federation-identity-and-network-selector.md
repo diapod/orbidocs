@@ -1256,7 +1256,10 @@ to verify before D9.
   so expiry and detached withdrawal cannot strand a new reader at
   an older head. Pack withdrawals remain part of the signed history.
 
-[P076-050](076-federation-identity-and-network-selector/service-evidence-implementation.md) defines the implementation handoff.
+[P076-050](076-federation-identity-and-network-selector/service-evidence-implementation.md) defines the verifier.
+[P076-051](076-federation-identity-and-network-selector/service-evidence-integration.md#handoff) joins it to the
+ceremony, recovery and directory owners. It requires independently
+verified evidence of both withdrawals and Guardian interventions.
 Apply the [r2 attestor window](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
 `[valid-from, valid-until)` to the individual service attestor.
 Verify each act at its signed time and each inclusion with continuous
@@ -1644,7 +1647,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | done | [Design frozen, revision 1, 2026-12-16](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1). The four references, authority chain, independent view check, evidence limits, handover and [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) use P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 takes the reference contract. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements) measures complete offline bundles for P105-016 before D9. Schema Gate and runtime qualification follow the [delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). |
 | P076-049 | Freeze the [service evidence contract](#service-evidence-cutover) | done | [Design frozen, revision 2, 2026-12-17](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-2). F-01–F-07 cover P024-014 scope, P107 D32 voting, custody, domains, lifecycle and budgets against P105-005 and P104-020. F-06 includes the individual appointment window and continuity across handoffs. P076-050 implements the verifier. P076-051 supplies [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) results for P105-016. |
 | P076-050 | Implement [v2 service evidence and the combined schema additions](076-federation-identity-and-network-selector/service-evidence-implementation.md) | todo | P076-049 r2, P105-005 common inputs, P024-014, P104-016/020 and the P107-001 field contract. Implement [SI04](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases) for participant and org attestors, including expiry without a pack change. Deliver v2 schemas, mirrors, strict readers and producers, verified scope and decision inputs, independent results and withdrawal projection. Publish [SI01–SI10](076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance) from both languages, including direct SE01–SE03, SE05, SE09, SE10 byte cases and fixed SE07–SE08 projections. Use isolated decision fixtures before P107-014. |
-| P076-051 | Integrate official services before P105-016 | todo | P076-050, P025-013, P107-014, P105-004/006, P054-14. Replace [P076-050 test inputs](076-federation-identity-and-network-selector/service-evidence-implementation.md#decision) with verified P107-014 decisions and P025-013 checkpoints. Run P076-049 r2 SE01–SE10 on signed joined fixtures in the ceremony and S041 with fresh start, offline recovery and per-use rechecks. Publish bounded manifest results and supply the composition for P105-014 and P104-019 measurements. P105-016 repeats against the complete pack. Compare cold replay, restart and restore for expired intermediate claims, continuous renewal, a gap and a retained withdrawal (SI04, SI08). Include the SE06 signed-query fixtures separately from live transport. |
+| P076-051 | [Integrate official services](076-federation-identity-and-network-selector/service-evidence-integration.md) before P105-016 | todo | P076-049 r2, P076-050, P025-013, P107-014, P105-004/006 and P054-14. Require [SJ01–SJ10](076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance) covering every SE01–SE10 case with real decisions, independently verified status views, SI04 and SI08 in both readers, startup and recovery. Recheck all contributing sources at count time. Verify signed P014 and P104-022 inputs offline. Publish the [owner report](076-federation-identity-and-network-selector/service-evidence-integration.md#handoff) and measured detached limits. Supply the signed SE10 composition to P105-014 and P104-019. P105-016 repeats on the complete profile before D9. Live qualification remains with P104-013/022. |
 
 ## Implementation Recommendations
 
@@ -1677,6 +1680,13 @@ check on the operator path. Replace copying ID strings into a denylist
 with projection from verified, scoped withdrawal facts. Keep transport
 metadata out of signed bytes. Check authoritative decision bundles
 offline before showing a service as official.
+
+For [P076-051](076-federation-identity-and-network-selector/service-evidence-integration.md#next-actions)
+start with one direct directory in a successor and replay its withdrawal
+from an older backup. Verify both status views before counting a reply.
+Repeat with a real Electum decision and distinct org custody. Keep
+the three P105-005 examples intact. Pass the signed cases and owner
+results to P105-016 without waiting for the combined gate.
 
 ### Layering map for the endorsement chain
 
