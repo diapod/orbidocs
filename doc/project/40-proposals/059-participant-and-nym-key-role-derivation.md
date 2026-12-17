@@ -511,9 +511,9 @@ generation and the accepted Vault head. The
 [S008 renewal](../60-solutions/008-agora/008-agora.md#recovery-device-renewal)
 commits the next generation for both delegates. The operation also
 works for an expired pair after fresh owner observation when the
-publication journal is settled. It uses
-the original intent to recover an unknown result and an independent
-current observation before adopting the new credentials locally.
+publication journal has settled. It uses the original intent to
+recover an unknown result and an independent current observation
+before adopting the new credentials locally.
 
 The stopped operator uses `provider-device review-renewal` with
 `--data-dir`, `--participant` and `--mnemonic-stdin`. The report shows
@@ -550,14 +550,32 @@ generation available for another owner-approved renewal. The publication
 journal can then read a confirmed old receipt as a historical predecessor.
 It refuses to send any pending CAS from an earlier generation.
 
-If a delegated append has an unknown outcome, use `resume` while the
-original delegation is still valid. At its exclusive deadline the device
-can no longer resend the request. Even if the provider shows that exact
-head, the writer observation leaves the journal unresolved. The stopped
-renewal then reports `p059-provider-device-renewal-publication-unsettled`.
-Preserve the journal and the original request. A new snapshot cannot
-resolve this outcome. [P104-004](104-post-quantum-cryptographic-migration.md#p104-expired-publication)
-tracks the remaining owner recovery decision.
+For an unknown delegated append, use `resume` to obtain the original
+receipt while the delegation is valid. An early observation leaves it
+pending even if the head still names the predecessor. The CAS might
+still commit. At the exclusive deadline the writer loses retry authority.
+
+Only stopped same-device renewal may settle the pending CAS by observation.
+Match the pinned provider, line, registered pair, generation and previous
+interval. Challenge the provider as the line owner. Require the exact
+approved head and signed provider time `observed_at >= valid_until`.
+The provider commits its clock floor before replying. This rules out a
+later commit under that grant even across restart. Neither the local
+clock nor a writer observation satisfies this rule.
+
+| Signed head at or after expiry | Journal and operator outcome |
+|---|---|
+| Exact acceptance of the possibly sent CAS before expiry | Keep the intent and separate owner proof. On reopen, `resume` reports `settled` with `confirmation: owner-head-attestation`. |
+| Exact predecessor, including the empty line | Preserve any earlier acceptance. Record terminal no effect with the signed proof. `resume` reports `p059-provider-publication-expired-unaccepted`. Never resend that CAS. |
+| Any other head | Keep the unresolved intent. Return `p059-provider-device-renewal-head-conflict` and use cut and succession. |
+
+Keep the owner query and answer in the authenticated journal. Verify
+the two signatures, nonce, scope, generation, time and decision again
+when reading the proof. A prior refusal before effect keeps its own
+reason. Observation never creates a provider receipt, satisfies a
+receipt-only revocation review or grants live authority. Renewal still
+requires the provider to compare its current head with the approved
+head when committing. See the [P104-004 checks](104-post-quantum-cryptographic-migration.md#p104-expired-publication).
 
 Same-device renewal stages private nym and routing activation only for
 entries anchored to the exact approved predecessor. The stage closes
