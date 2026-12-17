@@ -842,10 +842,10 @@ is frozen at revision 1. P024-F2F-001 still requires P024-010,
 registration and evidence of issuance by ordinary participants.
 Reuse [P065's crossed owner pairs](065-local-relationship-layer/f2f-policy-probes.md#peer)
 and [four permission cases](065-local-relationship-layer/f2f-policy-probes.md#consent).
-P065-F2F-003 supplies verified inputs in isolation. Repeat with real
-issuers here, including the standing readable best-effort positive
-case only after registration and parity. Keep the unregistered-ID
-refusal as a control.
+The [P065-F2F-003 probe plan, revision 1](065-local-relationship-layer/f2f-policy-probes.md#revision-1)
+uses recorded verified inputs. Repeat with real issuers here. Run the
+standing readable best-effort positive case only after registration
+and parity. Keep the unregistered-ID refusal as a control.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |

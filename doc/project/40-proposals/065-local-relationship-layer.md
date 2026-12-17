@@ -1267,14 +1267,15 @@ track.
 Apply the frozen [P042-F2F-001 audience rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
 and [P040-F2F-001 permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions),
 both at revision 1. P065-F2F-001 closes the design gate only.
-P065-F2F-003 owns the [isolated probes](065-local-relationship-layer/f2f-policy-probes.md#scope)
-before live admission. Its review findings F-01–F-07 are local to
-that task. The frozen policy decisions retain their original numbers.
+P065-F2F-003 remains `todo` until runs in Node satisfy the
+[completion criteria](065-local-relationship-layer/f2f-policy-probes.md#completion).
+Live admission requires these results. The plan's
+F-01–F-07 labels are independent of the frozen policy decision numbers.
 P065-F2F-002 owns integration and preference recovery. None of these
 tasks changes the Alpha gate.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P065-F2F-001 | Freeze independent selection and receiver policy | done | P065-M6, P042-F2F-001, P040-F2F-001 | [Design frozen, revision 1, 2026-12-17](065-local-relationship-layer/f2f-policy-baseline.md#revision-1). F-01–F-07 fix owner and peer evidence, group outcomes, attempt bindings, decision precedence, limits, preference recovery and [F2F01–F2F10 expectations](065-local-relationship-layer/f2f-policy-baseline.md#acceptance). Execution evidence remains open. |
-| P065-F2F-003 | Exercise resolver and receiver policy in isolation | todo | P065-F2F-001 | Run [F-01–F-07](065-local-relationship-layer/f2f-policy-probes.md#owner) with two owners per side. Compare three plans before deduplication. Capture grants and keys at dispatch. Exercise group outcomes, crossed identities, blocks, prompts, all P040 rows including the unregistered ID refusal, expiry, limits in both orders and incomplete recovery. Record missing inputs before extending any port. Require [reproducible results](065-local-relationship-layer/f2f-policy-probes.md#completion) for both success and refusal. |
+| P065-F2F-003 | Exercise resolver and receiver policy in isolation | todo | P065-F2F-001 | [Probe plan frozen, revision 1, 2026-12-17](065-local-relationship-layer/f2f-policy-probes.md#revision-1). Run [F-01–F-07](065-local-relationship-layer/f2f-policy-probes.md#owner) in Node with two owners per side. Compare three plans before deduplication. Capture grants and keys at dispatch. Exercise group outcomes, crossed identities, blocks, prompts, all P040 rows including the unregistered ID refusal, expiry, limits in both orders and incomplete recovery. Record missing inputs before extending any port. Require [reproducible results](065-local-relationship-layer/f2f-policy-probes.md#completion) for both success and refusal. |
 | P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-003, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. Run [F2F09 recovery](065-local-relationship-layer/f2f-policy-baseline.md#restore) through both backup paths. After registration and parity repeat the standing readable best-effort case with live issuance. Refuse a mismatched recipient before cached results. Exercise repeated prompts with automatic contact creation enabled. No implicit contact changes. Disable intake without releasing a live promise. Withdraw a view and a grant independently. |

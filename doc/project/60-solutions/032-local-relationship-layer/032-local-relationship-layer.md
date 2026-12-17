@@ -540,9 +540,9 @@ P065-F2F-002 still needs export and import evidence for both paths.
 
 #### Isolated host checks for P065-F2F-003 {#f2f-probes}
 
-Apply the [review findings and controls](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#controls)
-to the two transformations above. These are implementation
-recommendations from the 2026-12-17 review of Node `16e6cbe7e`.
+Apply the [frozen controls](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#controls)
+to the two transformations above. The implementation recommendations
+below follow the 2026-12-17 review of Node `16e6cbe7e`.
 Start with existing host calls. Keep the fixture local and synthetic.
 
 1. **Selection (F-01/02).** Reuse `resolve_group_candidates` in
@@ -818,7 +818,7 @@ for status. The completed M6 checks below cover a narrower path.
 | Task | Design status or required evidence |
 | --- | --- |
 | P065-F2F-001 | Design frozen, revision 1, 2026-12-17. The [policy cases](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#acceptance) fix the expected outcomes against P042 and P040 revision 1. |
-| P065-F2F-003 | Pending. Run the [isolated host checks](#f2f-probes) with Story-010 controls. Match each approval to dispatch. Verify crossed owner pairs, all permission rows, evidence expiry, allowances and incomplete recovery. Retain the [F-01–F-07 results](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#completion) before live admission. |
+| P065-F2F-003 | [Probe plan frozen, revision 1, 2026-12-17](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#revision-1). Node execution remains `todo`. Run the [isolated host checks](#f2f-probes) with Story-010 controls. Match each approval to dispatch. Verify crossed owner pairs, all permission rows, evidence expiry, allowances and incomplete recovery. Retain the [F-01–F-07 results](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#completion) before live admission. |
 | P065-F2F-002 | Repeat with live P042 admission, current P024 evidence, grant withdrawal, restart, duplicate prompts and P040 accounting. Exercise both preference recovery paths, including missing and stale cuts. Verify that only authorized effects occur. |
 
 ### MVP Milestones

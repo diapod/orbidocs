@@ -1012,8 +1012,9 @@ and [permission](040-custodial-redelivery-and-tombstones/f2f-permissions-baselin
 designs, both at revision 1. Schema Gate remains open.
 [P065-F2F-001 revision 1](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
 freezes the policy input to P042-F2F-005. Live admission at P042-F2F-002
-also requires the [P065-F2F-003 results](065-local-relationship-layer/f2f-policy-probes.md#completion).
-P042-F2F-005 can use the frozen examples independently of those runs.
+requires [Node results](065-local-relationship-layer/f2f-policy-probes.md#completion)
+from the [P065-F2F-003 probe plan, revision 1](065-local-relationship-layer/f2f-policy-probes.md#revision-1).
+P042-F2F-005 can use the frozen examples while those runs are pending.
 P042-F2F-004 requires separate four-node evidence.
 
 | ID | Task | Status | Depends on | Completion gate |

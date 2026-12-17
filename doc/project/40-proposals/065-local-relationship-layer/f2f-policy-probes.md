@@ -9,15 +9,24 @@ Based on:
 
 ## Executive summary {#scope}
 
-**2026-12-17. Execution pending.** [P065-F2F-003](../065-local-relationship-layer.md#f2f-tracker)
-tests the two [S032 host decisions](../../60-solutions/032-local-relationship-layer/032-local-relationship-layer.md#f2f-policy)
+**Probe plan frozen, revision 1, 2026-12-17.**
+[P065-F2F-003](../065-local-relationship-layer.md#f2f-tracker)
+remains `todo` pending reproducible results from Node.
+
+Test the two [S032 host decisions](../../60-solutions/032-local-relationship-layer/032-local-relationship-layer.md#f2f-policy)
 in isolation. Demonstrate who A approved, what AD actually hands to
 each transport and what B independently permits. The host must preserve
 the same decisions across equivalent ways of specifying an audience.
 
-F-01–F-07 below identify findings from review of Node `16e6cbe7e`
-for P065-F2F-003. The [revision 1 decisions](f2f-policy-baseline.md#revision-1)
-and expected outcomes remain frozen. Execution evidence is still open.
+### Probe plan revision 1 {#revision-1}
+
+This design freeze covers the [controls](#controls), the isolated
+F-01–F-07 checks, their expected observations and the
+[completion criteria](#completion). Changing any of these requires a
+new plan revision.
+The [policy decisions](f2f-policy-baseline.md#revision-1) remain at
+revision 1. The findings describe the review of Node `16e6cbe7e`.
+Record the revision actually tested with each run.
 
 ## Context and controls {#controls}
 
@@ -270,9 +279,9 @@ results above. Record negative effects explicitly, including zero calls
 when a check must precede a lookup or prompt.
 
 For [F2F01–F2F10](../042-inter-node-artifact-channel.md#f2f-acceptance)
-retain the case ID, variation, Node revision, reproducible command,
-fixture revision, clock, expected and observed decisions, calls and
-omissions. Keep synthetic comparisons local. Redact exported results.
+retain the case ID, variation, plan revision, Node revision, fixture
+revision, reproducible command, clock, expected and observed decisions,
+calls and omissions. Keep comparisons local and redact exported results.
 Inspect both success and refusal traces. For each refusal identify the
 first failed check and show a passing control with just that input
 repaired. For an unregistered capability use the registry snapshot
