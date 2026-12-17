@@ -1226,8 +1226,8 @@ no new admission under a v2 root rule.
 
 #### Service evidence at the identity cutover (P076-049) {#service-evidence-cutover}
 
-**Design frozen, revision 2, 2026-12-17.** The
-[service evidence baseline](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-2)
+**Revision 3 candidate, 2026-12-17.** Revision 2 remains frozen.
+The [proposed service evidence baseline](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3)
 defines F-01–F-07 and
 [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
 Keep the [P105-005 common shape](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
@@ -1239,11 +1239,11 @@ to verify before D9.
   The service v2 proofs use separate P104 domains and exact
   `node:did:obx` identities. A matching URL cannot bridge identities.
 - [Service mandates](076-federation-identity-and-network-selector/service-evidence-baseline.md#mandates)
-  select eligible attestors per capability. Choose direct or
-  Guardian-approved issuance and withdrawal separately. A vote under
-  [P107](107-guardian-powers.md#service-powers) and the subject's
-  signatures prove different things. A power to change attestation
-  roots cannot substitute for either. `purposes` stays informational.
+  select eligible attestors per capability. For each action resolve
+  the [Guardian requirement](107-guardian-powers.md#service-powers)
+  and any [organization vote](#org-service-decisions) independently.
+  Neither supplies service signatures. A power to change attestation
+  roots cannot substitute for any of them. `purposes` stays informational.
 - Require the participant's own descriptor and signature or the
   endorsing org's ordinary `federation-root` threshold. Withdrawal
   uses the same subject and the configured single-key or threshold
@@ -1269,6 +1269,24 @@ authority across handoffs. Recheck present use at trusted `now`.
 An expired appointment cannot invalidate a previously verified
 withdrawal or undo historical admission. This design revision leaves
 the deployed v1 reader unchanged.
+
+#### Organization votes on services (P076-052) {#org-service-decisions}
+
+The [revision 3 proposal](076-federation-identity-and-network-selector/organization-service-decisions.md#rules)
+lets an org in `attestation-roots` require a member or council ballot
+for a specific service and action. The federation signs those rules in
+`organization/powers`. A `direct` mandate needs no Guardian ballot.
+It still requires the org ballot if configured. Keep the signer rule
+separate. Fifteen members can vote and two representatives can sign.
+Require both approvals if the mandate also selects `guardian`.
+
+P103-019 verifies each decision-bound electorate and tally against
+the pack's roster, instance, witness and timing rules. P076-052
+binds the org decision to the exact act. P107-014 owns the separate
+Guardian intervention. Each approval has its own entry in the signed
+`decision-refs` object. Use [OA01–OA10](076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance)
+for the combined path. Registry-based membership stays deferred.
+The historical family below has no such extension.
 
 #### `federation-service-endorsement.v1` (the single endorsement artifact)
 
@@ -1648,9 +1666,10 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-046 | Group [directory endpoints](#distributed-bootstrap) in revised v1 | todo | Supply the bounded route shape to P105-005 before D9. Run RP08 including eight and nine routes. Update the loader, schema, mirrors and offline fixtures together. Check one source with several pinned aliases, signed order, singletons, rejected flat inputs and restart. Supply P054-14. No DHT dependency. |
 | P076-047 | Review [distributed bootstrap](#distributed-bootstrap-methods) for a later version | deferred | Requires P076-046 and a positive P110-002. Version the contract and plan migration before activation. Bind network names, native IDs and initial contacts. Check both bounds of `network-id` offline, cold join, independent methods and local narrowing. Supply P110-003 and P110-004 separately. |
 | P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | done | [Design frozen, revision 1, 2026-12-16](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1). The four references, authority chain, independent view check, evidence limits, handover and [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) use P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 takes the reference contract. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements) measures complete offline bundles for P105-016 before D9. Schema Gate and runtime qualification follow the [delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). |
-| P076-049 | Freeze the [service evidence contract](#service-evidence-cutover) | done | [Design frozen, revision 2, 2026-12-17](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-2). F-01–F-07 cover P024-014 scope, P107 D32 voting, custody, domains, lifecycle and budgets against P105-005 and P104-020. F-06 includes the individual appointment window and continuity across handoffs. P076-050 implements the verifier. P076-051 supplies [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) results for P105-016. |
-| P076-050 | Implement [v2 service evidence and the combined schema additions](076-federation-identity-and-network-selector/service-evidence-implementation.md) | todo | P076-049 r2, P105-005 common inputs, P024-014, P104-016/020 and the P107-001 field contract. Implement [SI04](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases) for participant and org attestors, including expiry without a pack change. Deliver v2 schemas, mirrors, strict readers and producers, verified scope and decision inputs, independent results and withdrawal projection. Publish [SI01–SI10](076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance) from both languages, including direct SE01–SE03, SE05, SE09, SE10 byte cases and fixed SE07–SE08 projections. Use isolated decision fixtures before P107-014. |
-| P076-051 | [Integrate official services](076-federation-identity-and-network-selector/service-evidence-integration.md) before P105-016 | todo | P076-049 r2, P076-050, P025-013, P107-014, P105-004/006 and P054-14. Require [SJ01–SJ10](076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance) covering every SE01–SE10 case with real decisions, independently verified status views, SI04 and SI08 in both readers, startup and recovery. Recheck all contributing sources at count time. Verify signed P014 and P104-022 inputs offline. Publish the [owner report](076-federation-identity-and-network-selector/service-evidence-integration.md#handoff) and measured detached limits. Supply the signed SE10 composition to P105-014 and P104-019. Supply the signed inputs and measured limits to the [P105-016 combined run](105-swarm-genesis-founding-ceremony/root-pack-integration.md#handoff) before D9. Live qualification remains with P104-013/022. |
+| P076-049 | Freeze the [service evidence contract](#service-evidence-cutover) | in-progress | [Revision 2 frozen on 2026-12-17](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-2). Review [r3](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3) for exact role sets, roster and witness authority, dual approval, signed bytes and OA01–OA10 expectations before refreezing. Implementation is separate. F-01–F-07 cover P024-014 scope, P107 D32 voting, custody, domains, lifecycle and budgets against P105-005 and P104-020. F-06 includes the individual appointment window and continuity across handoffs. P076-050 implements the verifier. P076-051 supplies [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) results for P105-016. |
+| P076-050 | Implement [v2 service evidence and the combined schema additions](076-federation-identity-and-network-selector/service-evidence-implementation.md) | todo | P076-049 r3, P105-005 common inputs, P024-014, P104-016/020 and the P107-001 field contract. Implement [SI04](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases) for participant and org attestors, including expiry without a pack change. Deliver v2 schemas, mirrors, strict readers and producers, verified scope and decision inputs, independent results and withdrawal projection. Publish [SI01–SI10](076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance) from both languages, including direct SE01–SE03, SE05, SE09, SE10 byte cases and fixed SE07–SE08 projections. Implement `organization/powers` and `decision-refs` with isolated SI07 fixtures before P076-052 and P107-014. |
+| P076-051 | [Integrate official services](076-federation-identity-and-network-selector/service-evidence-integration.md) before P105-016 | todo | P076-049 r3, P076-050, P076-052, P025-013, P107-014, P105-004/006 and P054-14. Require [SJ01–SJ10](076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance) covering SE01–SE10 and OA01–OA10 with real decisions, independently verified status views, SI04 and SI08 in both readers, startup and recovery. Recheck all contributing sources at count time. Verify signed P014 and P104-022 inputs offline. Publish the [owner report](076-federation-identity-and-network-selector/service-evidence-integration.md#handoff) and measured detached limits. Supply the signed SE10 composition to P105-014 and P104-019. Supply the signed inputs and measured limits to the [P105-016 combined run](105-swarm-genesis-founding-ceremony/root-pack-integration.md#handoff) before D9. Live qualification remains with P104-013/022. |
+| P076-052 | Verify [organization decisions](#org-service-decisions) on service acts | todo | P076-049 r3, P076-050, P103-019 and P107-014. Resolve the exact org and action, verify the pinned electorate, Electum authority, timing and detached approvals. Check custody independently and replay every handoff. Deliver [OA01–OA10](076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance) with signed dual-role fixtures, offline replay, limits and negative cases to P076-051 and P105-016. Exclude deferred P103-020. |
 
 ## Implementation Recommendations
 
@@ -1667,12 +1686,14 @@ entanglement surprises. Registration-surface details live in Proposal 025
 Delivery/INAC lives in Proposal 025 §Implementation Recommendations
 (P025-010); this section covers the node-side chain.
 
-### P076-049–051 — service evidence {#service-implementation}
+### P076-049–052 – service evidence {#service-implementation}
 
 Follow the [owner sequence](076-federation-identity-and-network-selector/service-evidence-baseline.md#handoff).
 Start with [SI01](076-federation-identity-and-network-selector/service-evidence-implementation.md#corpus) on a separate signed lineage.
 Keep the common examples intact. Pass S006 the verified base, typed
-P107 facts, signed handoffs, evidence view and an explicit time.
+Guardian and org decisions, signed handoffs, evidence and explicit time.
+Follow the [P076-052 handoff](076-federation-identity-and-network-selector/organization-service-decisions.md#handoff).
+Reuse the P103 compiler and verifier for both electorates.
 Compare historical admission and current use independently in both
 readers. Invalidate cached official status when an appointment ends
 even if the pack, grant and feed have not changed.

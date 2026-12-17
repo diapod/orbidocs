@@ -276,8 +276,12 @@ extend the shared verifier. Supply the trusted base, verified decision
 facts, effective mandate, operation, caller, clock and withdrawal view
 as data. Return separate scope, history, admission and use results
 with stable stages and reasons. S041 commits the head. P107 supplies
-verified decisions. S031 owns feed evidence. Never infer a voting
-quorum from custody or reuse a positive result by act ID alone.
+Guardian decisions and brakes. [P076-052](../../40-proposals/076-federation-identity-and-network-selector/organization-service-decisions.md#proofs)
+supplies org decisions. Match the exact set in `decision-refs`
+against the trusted mandate and org rules. Check both ballots
+independently of custody. Check approval continuity at every handoff.
+S031 owns feed evidence. Never infer a voting quorum from custody or
+reuse a positive result by act ID alone.
 
 Apply [P076-049 r2](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
 to the named participant or org. Check the original base and each

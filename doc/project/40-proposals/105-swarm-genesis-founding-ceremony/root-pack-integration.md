@@ -4,7 +4,8 @@ Status: **Integration contract candidate 1, 2026-12-17.**
 
 Based on: [predictable operator configuration](../../10-challenges/091-predictable-operator-configuration.md),
 [P105-005](root-pack-baseline.md#decisions),
-[P076-049 r2](../076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-2),
+[P076-049 r3](../076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3),
+[P076-052](../076-federation-identity-and-network-selector/organization-service-decisions.md#rules),
 [P076-050](../076-federation-identity-and-network-selector/service-evidence-implementation.md#result)
 and [P076-051](../076-federation-identity-and-network-selector/service-evidence-integration.md#handoff).
 The [tracker](../105-swarm-genesis-founding-ceremony.md#implementation-tracker)
@@ -41,7 +42,7 @@ the objects differ. Resolve every role before counting signatures.
 
 | Purpose | Selection and cardinality in the combined profile |
 | --- | --- |
-| `federation-root` | Exactly one ordinary rule per policy. Only `guardian/root-signing-policy-ref` selects the circle for pack signing. For a service act require its `subject-ref` in the exact capability row's `subjects` in `service-mandates`. Resolve it once in `attestation-roots` and check the appointment at each [r2 instant](../076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time). A listed org uses its own ordinary rule for endorsement and the configured revocation mode for withdrawal. A permitted participant signs alone. Apply the vote requirement independently for each action. |
+| `federation-root` | Exactly one ordinary rule per policy. Only `guardian/root-signing-policy-ref` selects the circle for pack signing. For a service act require its `subject-ref` in the exact capability row's `subjects` in `service-mandates`. Resolve it once in `attestation-roots` and check the appointment at each [r2 instant](../076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time). A listed org uses its own ordinary rule for endorsement and the configured revocation mode for withdrawal. A permitted participant signs alone. Resolve the Guardian and org approvals separately for each subject and action. |
 | `capability-issuance` and `capability-revocation` | Both or neither per issuing org. Resolve the pair in that org. Keep threshold issuance and single-authorized-key withdrawal separate. |
 | `agora-authority` | At most one per named org. Resolve the act's org, namespace, mode and TTL under [P105 §6](../105-swarm-genesis-founding-ceremony.md#agora-custody-rule). |
 | `artifact-schema-endorsement` | At most one per named org. Require the exact definition, version, subject and mandate under [P076-045](../076-federation-identity-and-network-selector.md#artifact-definition-mandate). |
@@ -55,7 +56,9 @@ For a pack-wide role refuse a second rule even in another org with
 identical keys. No array order breaks ties. Missing optional authority
 grants nothing. Fail a required missing rule even in a signed pack.
 The four [Nymosium references](../076-federation-identity-and-network-selector/nymosium-policy-references.md#references)
-add no custody purpose. Compare the selected org and policy, sorted
+and fixed P076-052 electorates add no custody purpose. Ordinary org
+custody authenticates its decision-bound snapshot in that domain.
+Voters acquire no signing seat. Compare the selected org and policy, sorted
 descriptor CIDs, suite, mode, threshold and owner constraints per role.
 Never pool signatures across orgs, purposes or proof domains.
 
@@ -139,6 +142,14 @@ verify against the same preimage.
 | D, day 24 | Under C issue a withdrawal on day 23 using `revoke` set to `direct` and `org-revocation` set to `threshold`. Include it, remove both inline proofs and explicitly restore community trust. Advance only the issuance policy pin to revision 2 under the required amendment authority. Keep the other three pins and their clocks. |
 | E, day 45 | Approve a fresh body under D with a new nonce, ballot on days 25–32, ratification by day 39 and issue on day 40 with expiry on day 80. Bind the same passport and the new base D. Include the new grant and retain the withdrawal of the first ID. Change a document-index seat with fresh C1. Neither the replacement nor the custody change clears a service brake. |
 
+Keep this Guardian-only control. For RC04 also replay the
+[SJ03 dual vote](../076-federation-identity-and-network-selector/service-evidence-integration.md#votes)
+on a separate G to B chain. Verify roster, instance, clock, grace
+and witness pins at G4 and admission. Refuse a missing descriptor or
+a substituted witness policy. Compare both final approvals and the
+service signatures. For RC05 attempt to substitute each ballot for
+the required root decision. Include the dual withdrawal in RC10.
+
 Use days from t0. Install each accepted pack before its first use.
 For every successor verify the exact previous raw digest. For G verify
 the independent founding pin before admitting the first service act.
@@ -215,8 +226,8 @@ For an existing fold verify each link against its actual target base.
 An authenticated final decision covering the exact change can satisfy
 both checks. Require independent historical coverage for the relevant
 powers, even for an empty result. A supplied bundle alone cannot prove
-completeness. Keep live brakes separate. A service vote via
-`decision-ref` and a root change decision cannot replace one another.
+completeness. Keep live brakes separate. Neither service approval referenced by
+`decision-refs` can replace a root change decision or vice versa.
 
 **RC05 controls.** Use separate variants of G and B. In each, issue the
 service evidence on day 16 before voting on the exact directory change.
@@ -287,7 +298,7 @@ independently verified withdrawals. Never truncate a proof to fit.
 | Input needed before D9 | Producer and boundary |
 | --- | --- |
 | Common and family fixtures | P105-005 supplies RP inputs first. P105-017 with P076-045, P106-002 and P107-001 extend them independently. P105-004 and P105-006 verify the assembled result. |
-| Service and C5 evidence | P076-050 supplies the SI corpus. P076-051 replaces isolated results with owner evidence, including P054-14 for routes and P107-014 with P107-008 for member gates. P107-003/004 also supply C5 targets, coverage and bounded verification. |
+| Service and C5 evidence | P076-050 supplies SI and P076-052 supplies OA. P076-051 replaces isolated results with owner evidence, including P054-14 for routes and P107-014 with P107-008 for member gates. P107-003/004 also supply C5 targets, coverage and bounded verification. |
 | Four policy references | P105-019 uses the P112-003 and P113-003 validators. Deliver the projection and measurements before the full wizard. |
 | Capacity | Supply the composition to P105-014 and P104-019 before closing RC10. Only the root measurements of those tasks gate D9. |
 
@@ -323,13 +334,13 @@ Use independent profiles for siblings at the same version.
 | RC01 | RP01–RP04, RP10, SJ09 | Run the canonical schema and Node mirror through Schema Gate. Strictly verify both signed controls in Python and Rust in both directions. Compare raw pins, canonical payloads, domains, nested signatures, extensions, Unicode, selector, roles and route order. Reject a draft at signed ingress and an old development pack under the new reader. |
 | RC02 | RP05, SJ02 | Compare all twelve resolved roles against an independent expected table. Fit all twelve in one policy in a shape test. Refuse an unknown purpose, two rules for the same purpose in one policy or an unresolved reference. Run signed split and shared rosters. Reject a duplicate singleton across orgs, an unpaired Messaging rule, bad Agora bounds, a missing electorate and either rebuilder mismatch. Repeat the P105-017 optional mandate and withdrawal checks. |
 | RC03 | RP06–RP07, SJ02 | Verify C1 bare, wrapped, both and promotion. Remove each proof separately. Exercise a timely predecessor witness, equality at `until` and an absent receipt with reduced and ordinary signatures. Founding 2-of-3 does not satisfy ordinary 3-of-3 service custody. Test both supported D12 paths, a wrong selector and D11. Reject disabled C2′ even with a service vote. |
-| RC04 | SJ01, SJ03, RP04 | Run G to B. Compare G4 and CLI resolution of three vs four participants, three yes with and without abstention, ratification and both org signatures. Omit then mask an exact service override. Exercise both warm-up phases, a dangling mandate, an expired appointment, an altered nested proof and a ratchet violation. Change only a custody rule in a valid pack and require failure under the original signatures. |
+| RC04 | SJ01, SJ03, RP04 | Run the single and dual G to B controls. Reject a missing org vote, swapped roles and a changed roster under the original pin. Compare G4 and CLI resolution of three vs four participants, three yes with and without abstention, ratification and both org signatures. Omit then mask an exact service override. Exercise both warm-up phases, a dangling mandate, an expired appointment, an altered nested proof and a ratchet violation. Change only a custody rule in a valid pack and require failure under the original signatures. |
 | RC05 | SJ03–SJ04, RP07 | Run the [C5 controls](#c5). Remove or swap the two approvals and change only one alias. Reject a pending fold, missing historical coverage, an unrelated lift and a changed document without its basis. Omit a final change by copying the predecessor entry. Require refusal even with an empty field diff. Replay two successive changes and a losing competing decision in either arrival order. Accept the final winning state or a valid lift. A brake survives changed keys, routes and grant IDs. |
 | RC06 | RP08, SJ01, SJ05–SJ06 | Run the signed two-alias directory through admission and restart. For a verified answer require one trust entry, one observation and total weight two even with the same authenticated embedded node on another route. An unbound local copy adds nothing. Test independent directories and conflicting offers. A stale alias, wrong peer or invalid query answer adds no weight. Repeat the P054-14 attempt bound. |
 | RC07 | SJ04, SJ07–SJ08 | Compare B through E, the delayed C startup and the gap. Replay the original SI08 chain after expiry. Drop each status view separately. Expect `use=unverified` with `projection/stale-view` on otherwise eligible requests. With a verified withdrawal expect `withdrawn` even during an incomplete refresh. Reject omission of the unexpired withdrawal. |
 | RC08 | RP09, NR01–NR08, NR10 | Run G and D with actual validators and AP01–AP02. Compare G4, G5, signed import, loader and consumer at shared stages. Synthetic pins fail activation. A substituted view, unauthorized revision or missing evidence blocks the proposed set despite valid service proof. Recheck changes between review and signing. Compare only permitted disclosures. In Responsibility reserve a synthetic marker on day 18. Across D and E keep the original deadline. Check one tick before day 62 and erase at that cutoff. |
 | RC09 | RP06, SJ07–SJ08, NR11 | Re-sign D with one corrupted signature component on its withdrawal. Separately supply the issuance target with changed canonical bytes under D's unchanged pin. Expect S006 `signatures/invalid-signature` or J `digest-mismatch` respectively. Each leaves C and its pins intact. Independently deliver the valid withdrawal against C and require zero official weight. Admit the corrected D. Interrupt valid startup before and after commitment. Compare replay, restart and older-backup recovery against a continuous reader, including accepted floor, pins, status progress, remedies and no fallback after evidence loss. |
-| RC10 | RP01, RP10, SJ09–SJ10, NR09–NR10 | Measure the joint chain, withdrawal reserve and each offline boundary at the limit and one beyond. Repeat cold, warm and in permuted input order. With bad pack approval and 128 planned signature pairs in J expect `pack-approval`. With 129 pairs expect `over-budget` before signature work. Exercise 257 directly on the same counter. Exceed both J and service plans and report J first. With J within bounds expose the service excess at `dependencies/over-budget`. Reject an oversized recovery with a correct raw pin and preserve the previous output and head. |
+| RC10 | RP01, RP10, SJ09–SJ10, NR09–NR10 | Measure the joint chain, both full ballots, withdrawal reserve and each offline boundary at the limit and one beyond. Repeat cold, warm and in permuted input order. With bad pack approval and 128 planned signature pairs in J expect `pack-approval`. With 129 pairs expect `over-budget` before signature work. Exercise 257 directly on the same counter. Exceed both J and service plans and report J first. With J within bounds expose the service excess at `dependencies/over-budget`. Reject an oversized recovery with a correct raw pin and preserve the previous output and head. |
 
 ## Open questions
 
@@ -347,8 +358,9 @@ back to its owner before repeating the run.
    supply the remaining schema cases. P107-003/004 supply C5 inputs.
    These deliveries can proceed before the RC report.
 2. Start with G and B. Reuse S041 for admission, S006 for decisions,
-   S031 for observations, P107-014 for votes and P105-019 for the
-   policy projection. Then run the complete chain and negative cases.
+   S031 for observations, P107-014 for Guardian votes, P076-052
+   for org votes and P105-019 for the policy projection. Then run the
+   complete chain and negative cases.
    Do not add a combined verifier that duplicates the owners. Supply
    the same G4 projection to P105-008. Defer the full wizard run to
    its owner. No live network is needed for offline review.
@@ -367,6 +379,7 @@ back to its owner before repeating the run.
    surviving authority, recovery state, weight and owner evidence.
    Keep restricted evidence with its owner. Export no keys with
    signing capability, private rosters, case state or live markers.
+   Use only public synthetic role identities for OA fixtures.
 5. Require a reviewed pass for every case and the coordinated D9
    change to canonical schema, Node mirror, readers, bundled pack
    and independent pin. Keep old bytes and pins in historical tests.

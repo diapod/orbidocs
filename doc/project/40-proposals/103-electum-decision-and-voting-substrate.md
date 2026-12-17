@@ -2,6 +2,7 @@
 
 Status: **Proposed (Draft)**. Date: **2026-11-28**. Revised: **2026-11-29**
 (threshold shorthand, decision bundles, location independence).
+Proposed 2026-12-17: [organization service decisions](#org-service).
 
 Based on:
 
@@ -196,6 +197,8 @@ defines its scope (community gates, rotation and selection). P105-005 and
 P107-001 carry the rule in the revised root. P107-008 applies it to the
 P103-001 snapshot. Other domains select their own authority under §10.
 Inter-federation decisions require a separate designation (Open Question 1).
+For [service votes by an org](#org-service) check both its root-pinned
+roster and the decision-bound snapshot signed by its representatives.
 
 ```json
 {
@@ -921,6 +924,37 @@ listing for it needs a later profile extension. A vote never depends
 on endorsement of its hosting service or on that service resolving
 its own directory entry.
 
+#### Organization service decisions (P103-019) {#org-service}
+
+[P076-052](076-federation-identity-and-network-selector/organization-service-decisions.md#electorate)
+selects two existing §11 profiles. The organization supplies the
+electorate for this domain. Even when the same people also serve as
+Guardians, the federation's member electorate and its quorum are
+irrelevant to the org tally. Keep separate decision IDs and snapshots.
+
+- Take the roster and [verification pins](076-federation-identity-and-network-selector/organization-service-decisions.md#verification),
+  profile, resolved rule and expected target from the trusted base.
+  Match the instance, clock, grace and witness policy before checking
+  receipts. Enforce the full ballot window. Reuse P103-001 snapshot
+  validation, P103-016 exact threshold compilation and P103-004/017
+  independent verification. Require binding, decision-bound,
+  unit-weight, nondelegable `open-live` voting and a final `full`
+  bundle. Recompute the roster from carried descriptors. Reject a
+  bundle that appoints its own electorate. A council's k approvals
+  and the org custody threshold are independent.
+- Return the checked specification digest, target, resolved quorum,
+  tally, closure and finality evidence. Compare competing decisions
+  within the same role, target and base, including rejections.
+  Report contested closure separately. A Guardian approval on the same
+  act cannot win or lose the organization's ballot. P076 verifies
+  that the signed references cover every required role.
+- Run [OA02–OA06](076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance)
+  through the compiler and verifier. Check nine vs ten participants,
+  a majority tie with an abstention and an unauthorized change to the
+  snapshot. Replace the witnesses or lower their threshold in a
+  signed bundle. Refuse both, including after offline exchange.
+  Changing the signer threshold alone cannot change the tally.
+
 ### 14. Scenario: member vote with a founding council's veto {#scenario}
 
 A federation council opens a binding `org-member-vote.v1` with delegation and
@@ -1091,7 +1125,7 @@ Notes on D3:
 | Circuit break during a vote | Leverage without legitimacy | Breaker state at opening and closure; equal weights or `void` |
 | Official publication point deleted | Result denied | Self-sufficient bundles; any channel; fact log with provenance |
 | Certificate held back and revealed later | Retroactive effect | Disclosure deadline with witness receipt; effects from the bundle's times |
-| Bundles arrive in different orders | Consumers diverge | Compare-and-swap on the target base; closing time; bundle digest |
+| Bundles arrive in different orders | Consumers diverge | Compare the same target and base by witnessed closure, then the lower specification digest |
 | Stolen key used after revocation, backdated | Forged decision | Witnessed times; revocation with `compromised-since` |
 | Certifiers collude in a `certified` bundle | False tally applied | Profile must admit the form; recomputation by anyone voids the effect |
 | Host-asserted criteria used for binding votes | Unverifiable electorate | Binding profiles accept only `signed-fact` criteria |
@@ -1164,3 +1198,5 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P103-016 | Threshold shorthand | todo | P103-003 | §8.1 compiler from `voting/type` and `voting/quorum` to `method` and `quorum`; `min-yes`; refusal of `null`, `0`, `false` and decimal fractions; equivalence golden vectors Supply the five-seat quorum and abstention cases of P107-014 / SE04. |
 | P103-017 | Decision bundles and location-independent verification | todo | P103-004 | `electum-decision-bundle.v1` in `full` and `certified` forms; verification as of closure; witnessed times; disclosure deadline; `decision/target` compare-and-swap with deterministic tie-break; `compromised-since` handling; idempotent acceptance with provenance. Exercise SE04 target binding and final approval independently of service custody. Supply verifiable closure and member decision fixtures for P107-014 and SJ03. |
 | P103-018 | Interim bundles and early certainty | todo | P103-017 | `interim` form for `open-live` with `revote: forbidden`; early closure when the outcome cannot change; witnessed; vectors for P107 brakes and lifts Use SE04–SE05 to distinguish an interim brake from final service approval. |
+| P103-019 | Supply [organization service ballots](#org-service) | todo | P103-001/002/004/016/017, P076-049 r3 design | Reuse both §11 profiles and the same compiler as P107. Deliver signed decision-bound fixtures, full bundles and OA02–OA06 results to P076-052, including refusal of a self-appointed electorate, instance or witnesses. No service listing prerequisite. |
+| P103-020 | Review [dynamic org electorates](076-federation-identity-and-network-selector/organization-service-decisions.md#registry) | deferred | P103-019, P076-052 | Specify registry authority, offline continuity, conflicts and recovery. Reject stale, split or rolled-back membership histories. Freeze a decision's snapshot through membership changes. Outside the initial D9 gate. |

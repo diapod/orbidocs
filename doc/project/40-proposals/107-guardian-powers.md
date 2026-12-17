@@ -3,6 +3,8 @@
 Status: **Proposed (Draft)**. Date: **2026-11-29**.
 **2026-12-17.** [P076-049 revision 2](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-2)
 retains the [service powers](#service-powers) frozen in D32.
+[Revision 3](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3)
+proposes a separate organization decision alongside D32.
 P107-001 and P107-014 remain open.
 
 Based on:
@@ -131,7 +133,8 @@ signature is a hidden sovereign. The powers must therefore be:
 
 **It does not own:**
 
-- the threshold vocabulary and decision bundles (P103 §8.1 and §10.1);
+- the threshold vocabulary and decision bundles (P103 §8.1 and §10.1)
+  and the organization service rules (P076-052);
 - signature suites and key derivation (P104);
 - the root schema and loader (P076, P105-005);
 - the release repository and conformance policy (P106);
@@ -275,12 +278,19 @@ exception requires four participants. Three yes alone would pass
 the default and fail the exception. One more abstention satisfies
 the exception. A federation can instead require unanimity,
 a count or another admitted §5 rule within §4 minima. A `direct`
-mandate needs no approval bundle. A `guardian` mandate requires a
+mandate needs no Guardian approval. A `guardian` mandate requires a
 supported non-null approval rule. Reject a pack that leaves a required
 rule unavailable, including after a warm-up ends. Suspension is an
 independent option on either kind of mandate. Without a matching
 mandate row a service power has no target. Existing brakes and
 withdrawals retain their effect if the row is later restored.
+
+[P076-052](076-federation-identity-and-network-selector/organization-service-decisions.md#rules)
+can require a separate org decision in either case. Reuse P103 §8.1
+for both, with independent electorates and class rules. Never resolve
+an absent org rule through Guardian defaults or apply an org override
+to this map. The org cannot suspend a service by ballot. Only an
+explicit P107 brake can do that under these powers.
 
 Compile with P103 §8.1. Bind the verified base pack, effective mandate
 digest, resolved power key, action and target in the §7 intervention.
@@ -309,7 +319,9 @@ Only a final adopted `full` bundle can approve issue or withdrawal.
 A service approval permits the named subject to sign the particular
 act. It does not publish an endorsement or perform a withdrawal.
 Keep the approval outside the pack, verified offline via the signed
-`decision-ref`. Require a separate service signature set even if
+`guardian` entry of `decision-refs`. The `organization` entry, if
+required, resolves a distinct P103 decision outside the intervention
+log. Require a separate service signature set even if
 every voter is also a custodian. A suspension acts directly as a
 §6 brake. An `interim` bundle can start only that brake. Recheck all
 conditions on lift. Never reverse a committed withdrawal by lifting
@@ -358,7 +370,8 @@ attestation roots, the presentation block, and the custody rules for
 `software-release`, `conformance-policy`, `conformance-emergency`,
 `document-index`, `rebuilders` and `service-identity`.
 
-**Reserved:** `service-mandates`, `federation-service-endorsement-revocations`,
+**Reserved:** `service-mandates`, `organization/powers`,
+`federation-service-endorsement-revocations`,
 `federation-id`, `genesis-ceremony-id`, `previous-pack-digest`,
 the [signed `continuity` selector](105-swarm-genesis-founding-ceremony.md#continuity),
 pack version, issue time, signatures and digests, the `federation-root` and
@@ -563,6 +576,7 @@ arrival:
    address one act. Match the exact power, `target/ref` and
    `target/base` before comparing competing approvals by rule 2.
    Different service acts under the same mandate do not compete.
+   An org vote and a Guardian intervention never compete either.
    A withdrawal of the target endorsement always defeats its use.
 2. Of two valid steering interventions on the same base, the one whose
    decision has the earlier witnessed closure wins; equal times fall to the
@@ -635,7 +649,9 @@ as incomparable. Do not compare raw vote counts from different sizes.
 Deleting a specific restriction can expose a weaker default. Treat
 that as widening, even when removing a map key. Adding a gated
 capability to a previously idle default also grants influence.
-Switching a gated act to `direct` removes a check on the attestor.
+Switching a Guardian-gated act to `direct` removes a Guardian check.
+An org vote cannot compensate for this change in the comparison.
+The Guardian ratchet does not freeze internal org rules.
 If members held a gate, require their prior approval under that gate
 for the switch itself. Under the ratchet refuse the loss of that
 right. Compare by capability and action even when the subject changes.
@@ -692,9 +708,9 @@ who may withdraw their accession.
 - `guardian-powers-core` renders each power in plain words with its
   voting method, participation quorum, `min-yes`, gate, lifetime and
   class. Resolve the service mandates against `guardian/*`, including
-  disabled overrides and the post-warm-up rules. Show which subjects
-  sign directly and which require a vote. A member signs the digest
-  of the exact summary shown.
+  disabled overrides and the post-warm-up rules. Show Guardian
+  approval separately from any org vote and service signatures.
+  A member signs the digest of the exact summary shown.
 - Under the ratchet, an accession stays valid through later packs, because no
   later pack can worsen the member's position. Without the ratchet, a
   widening waits out `guardian/widening-notice` (above); members who stay
@@ -1062,6 +1078,7 @@ D32 was proposed on 2026-12-16 and frozen for
 on 2026-12-17. Revision 2 preserves D32. It applies D2 after
 resolving any explicit service default and exact override. Each
 federation chooses its own rules within that contract.
+D33 is proposed on 2026-12-17 for P076-049 revision 3.
 
 | ID | Decision | Options considered | Consequences |
 |---|---|---|---|
@@ -1097,6 +1114,7 @@ federation chooses its own rules within that contract.
 | D30 | Self-revocation of Guardian keys; reach-back only with circle confirmation and only for decisions that depend on the revoked ballots | any revocation reaches back to its declared date | a thief cannot void past decisions; a holder can cut off a lost key at once |
 | D31 | Without the ratchet, widened powers wait out `guardian/widening-notice` | re-accession of every member | members get notice and an exit window that nodes can enforce |
 | D32 | [Per-service powers](#service-powers), independent approval, suspension and signing | infer a vote from a custody threshold or from changing the attestor list | federations choose participation and adoption per operation. Supported mandates require separate verification in P076-049. |
+| D33 | Reserve `organization/powers` to signed packs. Resolve only the Guardian part of the approval set in P107. | Merge electorates or reuse the intervention log for internal decisions | A second ballot cannot waive a community gate, supply custody or change C5. |
 
 **Note on D6.** The decision admitted `true` in "classes whose minimum is
 `single`". Once brakes need a majority to become lasting (§4), only the
@@ -1215,17 +1233,17 @@ Apply the following cases at the layer that owns the constraint.
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
-| P107-001 | Guardian fields and custody rules in the shared root revision | todo | [P105-005 common schema](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#handoff) including the P076-BRAND-001 shape. The combined profile also requires P076-049 r2. | Deliver the root acceptance cases above for `electorate`, `service-identity` and `custody/suite`. Validate `guardian/*` and `provisional/*` against golden vectors for class minima as `min-yes`, reserved fields including all four P076-048 references, the allowlist, ratchet steps, widening notice, IAL method ceilings and `guardian/ial-procedure`. Include service keys, reserved mandates and withdrawals, missing gates, exact overrides and both warm-up phases in the combined pack inputs. Supply the singleton and null cases to RC02 and RC04. |
+| P107-001 | Guardian fields and custody rules in the shared root revision | todo | [P105-005 common schema](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#handoff) including the P076-BRAND-001 shape. The combined profile also requires P076-049 r3. | Deliver the root acceptance cases above for `electorate`, `service-identity` and `custody/suite`. Validate `guardian/*` and `provisional/*` against golden vectors for class minima as `min-yes`, reserved fields including all four P076-048 references, the allowlist, ratchet steps, widening notice, IAL method ceilings and `guardian/ial-procedure`. Include service keys, reserved mandates, org rules and withdrawals, missing gates, exact overrides and both warm-up phases in the combined pack inputs. Supply the singleton and null cases to RC02 and RC04. |
 | P107-002 | `guardian-powers-core` | todo | P107-001; P103-016 | Pure library: `min-yes`, class checks, ratchet comparison, warm-up overrides, compilation of power specs to Electum specs, accession summary rendering; cross-language vectors |
 | P107-003 | Interventions and effective root | todo | P107-002; P103-017 | `guardian-intervention.v1`; overlay evaluation order; compare-and-swap for steering effects and composition of brakes; expiry, lifts and cooldowns; disclosure receipts from the log or outside witnesses; C5 folding of final interventions only, with gate symmetry and basis citation. Deliver typed target and lift fixtures for [RC05](#c5) before D9. |
 | P107-004 | Bundle acceptance pipeline | todo | P107-003 | Strict parsing, size limits, prefilter, as-of key verification, disclosure check, idempotent fact log with provenance, one notification per bundle; carriers AD, INAC, contact attachments, updater, Seed Directory, Sensorium Web envelope; opt-in forwarding. Supply authenticated coverage per required intervention source for SJ07. Preserve final evidence and cooldowns on restore. Supply historical C5 coverage and measured offline bundle bounds to RC05 and RC10. |
 | P107-005 | Pre-installation intervention query | todo | P107-004; P106-004 | Connect the P107-004 intervention pipeline to the P106-004 updater's final check for both fetched and offline-imported releases. Exercise late and expired bundles through installation. Refuse a target under an active freeze, veto or revocation and honour rollback instructions above active floors. |
 | P107-006 | Guardian key revocation | todo | P107-004 | Self-revocation prepared at genesis and kept with the offline backup; revocation by pack; effect from the witnessed time; reach-back only after circle confirmation, voiding only decisions whose outcome depends on the revoked ballots; priority propagation; tests for backdated revocations and forgeries |
-| P107-007 | Accession | todo | P107-002 | `federation-accession.v1`, summary format, withdrawal, re-accession or exit window on widening without the ratchet; Node UI flow. Resolve P076-049 r2 service gates against the actual mandates in the signed summary. Test a quorum-only change and a disabled exact override. |
+| P107-007 | Accession | todo | P107-002 | `federation-accession.v1`, summary format, withdrawal, re-accession or exit window on widening without the ratchet; Node UI flow. Resolve P076-049 r3 service gates against the actual mandates in the signed summary. Test a quorum-only change and a disabled exact override. |
 | P107-008 | Electorate purpose, stage 1 | todo | P107-001; P103-001; P107-007 (accession and withdrawal contract) | For a member decision about the circle, derive eligibility from accessions and verify the decision-bound `electorate-snapshot.v1` against the federation's `electorate` rule. Exclude a membership withdrawn before the snapshot cutoff. Accept a snapshot meeting its threshold and suite. Refuse an under-threshold snapshot or one signed solely by keys authorized for a different purpose. |
 | P107-009 | Community rotation C2′ | deferred | P107-008; P103-017 | Rotation profile with seniority cutoff, activation delay, no brakes against rotation, holdover and continuity proof by decision bundle in the loader. Refuse activation without `electorate`. Own the positive D12 decision path. RC03 requires refusal while disabled. |
 | P107-010 | Community and nominated selection | deferred | P107-008 | Exercise both `"community"` and `"nominated-confirmed"` selection procedures with a valid `electorate` rule and refuse each setting without it. |
 | P107-011 | Normative alignment | todo | review of this proposal | Amendment drafts for `const:def.16`, Test 8, reserve powers, location independence, the *Key Guardian* matrix row; `DIA-ROOT-001` §10 path for the `orbiplex-main` map |
 | P107-012 | Technical identities | deferred | P107-001 | Verify a scoped `federation-service-credential.v1` carrying the §12 operator, expiry and revocation path under the issuing federation's `service-identity` rule. Refuse issuance without that rule, signatures confined to another purpose, and use after expiry or revocation. Show that even a valid credential confers no vote, quorum unit or IAL-gated role. |
 | P107-013 | Resolve federation-run IAL provider authority (§12) | deferred | P076 §6, D20 and attestation mapping | P107 and P076 document how a verifier establishes the provider's authority and method ceiling. If a new org custody purpose is needed, assign its artifact consumer and open a versioned root-schema task with signed acceptance and refusal vectors before admitting it. Until then the schema grants no IAL-issuing authority through `electorate` or `service-identity`. |
-| P107-014 | Resolve [service powers](#service-powers) and verify decisions | todo | P076-049 r2, P107-001/002/003/004, P103-016/017/018, P107-008 for member gates | Deliver [verified decision facts](076-federation-identity-and-network-selector/service-evidence-implementation.md#decision) and brakes to P076-051. Repeat SI07 with real bundles. Pair a timely approval with a service act at the exclusive appointment end and require refusal under SI04. Run [SE03–SE07](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) including missing quorum, changed target, stale override, null masking, ratchet, cooldown and aliased sources. Reject unsupported modes at admission. Bind the compiled spec and both target digests. Exercise interim-to-full progression, a gate spanning the cutoff and a lift short of participation quorum. Supply SJ03–SJ04 and SJ07–SJ08 with real bundles, member gates and independent intervention checkpoints. |
+| P107-014 | Resolve [service powers](#service-powers) and verify decisions | todo | P076-049 r3, P107-001/002/003/004, P103-016/017/018, P107-008 for member gates | Deliver [verified decision facts](076-federation-identity-and-network-selector/service-evidence-implementation.md#decision) and brakes to P076-051. Repeat SI07 with real bundles. Pair a timely approval with a service act at the exclusive appointment end and require refusal under SI04. Run [SE03–SE07](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) including missing quorum, changed target, stale override, null masking, ratchet, cooldown and aliased sources. Reject unsupported modes at admission. Bind the compiled spec and both target digests. Exercise interim-to-full progression, a gate spanning the cutoff and a lift short of participation quorum. Supply SJ03–SJ04 and SJ07–SJ08 with real bundles, member gates and independent intervention checkpoints. Supply Guardian-only and dual approval fixtures to P076-052. OA05 and OA08 must reject cross-role substitution, intervention on org rules and ratchet bypass. |

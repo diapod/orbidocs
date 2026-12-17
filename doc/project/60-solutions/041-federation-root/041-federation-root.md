@@ -97,8 +97,12 @@ inputs separately from service history and signed pack bytes.
 **Planned service evidence.** Require the same P104 `node:did:obx` ID
 on every revised peer and directory route for that node. The common
 shape omits official claims. At [P076-051](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#handoff)
-join S006 verification, S031 withdrawal facts and checked P107-014
-decisions. Evaluate the signed mandate, v3 scope, v2 endorsement
+join S006 verification, S031 withdrawal facts, P107-014 Guardian
+decisions and [P076-052](../../40-proposals/076-federation-identity-and-network-selector/organization-service-decisions.md#rules)
+organization approvals. Check fixed roster and verifier pins offline
+at admission. Preserve the last roster revision across removal.
+Require all signed role references and their detached proofs offline.
+Evaluate the signed mandate, v3 scope, v2 endorsement
 and withdrawals before exposing an official directory in a successor.
 The verified predecessor authorizes new evidence. Check each vote and
 service signature separately from the outer pack signatures.

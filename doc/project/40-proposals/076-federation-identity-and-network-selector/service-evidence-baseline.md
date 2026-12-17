@@ -1,8 +1,9 @@
 # P076-049 – Official service evidence
 
-Status: **Design frozen, revision 2, 2026-12-17**. This completes
-[P076-049](../076-federation-identity-and-network-selector.md#service-evidence-cutover)
-at the project level. Schema Gate, signed fixtures, the combined
+Status: **Revision 3 candidate, 2026-12-17** for
+[P076-049](../076-federation-identity-and-network-selector.md#service-evidence-cutover).
+Revision 2 remains the last frozen design. The sections below specify
+the proposed combined target. Schema Gate, signed fixtures, the combined
 P105 D9 freeze, federation adoption and runtime qualification remain
 separate.
 
@@ -48,21 +49,40 @@ still pending in that revision.
 
 ### Revision 2 {#revision-2}
 
-**Accepted and frozen at project level on 2026-12-17.** Apply F-01–F-07
-and [SE01–SE10](#acceptance) including the [attestor time rule](#attestor-time)
-in F-06 and its [boundary cases](#attestor-time-cases). Checking only
+**Accepted and frozen at project level on 2026-12-17.** The r2 text
+at `0310b3a8` covered F-01–F-07 and SE01–SE10. Keep its
+[attestor time rule](#attestor-time) in F-06 and the associated
+[boundary cases](#attestor-time-cases) in r3. Checking only
 the grant and passport would allow reliance after the appointment
 ends. Checking only today's appointment would invalidate earlier
 decisions or hide a gap in authority.
 
-The P024-014 scope, [P107 D32 voting rules](../107-guardian-powers.md#service-powers),
-signed layouts, domains and digest inputs are unchanged. This revision
-uses existing attestor fields. It adds no wire version. Further changes
-to these requirements need an explicit design revision.
+Revision 2 preserved the P024-014 scope, [P107 D32](../107-guardian-powers.md#service-powers),
+signed layouts, domains and digest inputs from r1. It used existing
+attestor fields and added no wire version.
 
 P076-051 owns the signed integration results and detached evidence limits.
 P105-014 and P104-019 measure pack capacity. P105-016 repeats the
 checks on the complete composition before D9.
+
+### Revision 3 {#revision-3}
+
+**Proposed 2026-12-17.** [P076-052](organization-service-decisions.md#decision)
+adds optional organization votes to the combined root and replaces
+the single `decision-ref` in the pre-release v2 design with
+a signed `decision-refs` map. Revision 2 allowed
+only Guardian approval, with one digest or none. Preserve those
+decision cases under the new layout. Reject the old scalar shape.
+Keep the family names for the single pre-release cutover. The v3
+passport, v2 body, act ID, signing domains, service custody and r2
+appointment clocks stay unchanged.
+
+A root can require both ballots. An internal vote without an
+enforceable rule would leave a verifier unable to tell whether it
+took place. Making org voters Guardians would confer unrelated power.
+Resolve one optional rule per org, capability and action. Require
+[OA01–OA10](organization-service-decisions.md#acceptance) alongside
+SE01–SE10 before the combined cutover.
 
 ### F-01. Who decides and who signs {#mandates}
 
@@ -83,9 +103,10 @@ default subject. Each row has:
   A P107 suspension makes the listed subject temporarily unavailable.
   A removal in the next pack must also update or remove the row.
 - `endorse` and `revoke`, each either `direct` or `guardian`.
-  Direct means the named subject can perform that act under its custody
-  rule. Guardian approval adds a mandatory vote to that rule for
-  **every** listed subject. The two acts are configured independently.
+  `direct` waives only the Guardian vote. `guardian` requires that vote
+  for **every** listed subject. Independently resolve any additional
+  [organization vote](organization-service-decisions.md#rules) for
+  the exact subject and action. Neither replaces custody.
 - `org-revocation`, required exactly when an org is listed. Choose
   `any-authorized` or `threshold` as defined in [F-03](#withdrawal).
 
@@ -113,7 +134,7 @@ with the actual keyless org ID. The same org may have different duties.
 }
 ```
 
-Resolve each requested vote through
+Resolve each requested Guardian vote through
 [P107 service powers](../107-guardian-powers.md#service-powers).
 Reject a dangling gate at pack admission. An optional suspension power
 can stop official reliance even on a direct mandate. A missing power
@@ -210,17 +231,17 @@ schema and use that literal as its P104 signing domain.
    Signature permutations, receipt collection and signing again cannot
    turn the same body into a fresh grant. Index withdrawals by lineage
    and target ID. Accept a valid withdrawal before the matching grant.
-3. For a required vote bind that act ID to the P107 intervention target
-   under the base pack, with the exact power and operation. Verify the
-   independently supplied intervention and Electum bundle. Put its
-   `decision/spec-digest` in `decision-ref`. Omit this field for
-   direct acts. The vote never covers its own result or the later
-   service signatures. Freeze the proposed effective time (`issued-at`
-   or `revoked-at`) before voting. Require witnessed final approval,
-   including any community gate, by that instant. If the gate closes
-   later, reschedule with a new body and a new vote. Never edit a
-   voted body. Reject a missing, substituted or unverified bundle.
-4. Sign JcsV1 of the outer object `{schema, body, decision-ref?,
+3. Derive the [required roles](organization-service-decisions.md#rules)
+   from the trusted base. Omit `decision-refs` only for the empty set.
+   Otherwise require a closed nonempty object mapping exactly those
+   roles to distinct `decision/spec-digest` values. Bind the act ID
+   to the P107 intervention for `guardian` and to the
+   [organization target](organization-service-decisions.md#proofs)
+   for `organization`. Freeze `issued-at` or `revoked-at` before
+   voting. Verify every detached final Electum decision and required
+   gate by that instant. A late gate requires a fresh body and all
+   its votes. Reject missing, substituted and unverified approvals.
+4. Sign JcsV1 of the outer object `{schema, body, decision-refs?,
    subject-key?, signatures}` removing only `signatures`. Here `?` marks
    optionality. Insert the domain once in P104 `ctx`. No v1 framing.
    Require a nonempty array of bare P104-020 records in strict ASCII
@@ -229,7 +250,8 @@ schema and use that literal as its P104 signing domain.
 5. The outer pack signs these **complete** objects, including their
    inner signatures. Its digest still covers the exact installed bytes.
    Use the same verification core on a detached copy from any source.
-   Keep the vote proof detached and available offline by `decision-ref`.
+   Keep every vote proof detached and available offline by role and
+   specification digest.
    Verify the full dependency set before changing accepted state.
 
 ### F-05. Expected keys {#keys}
@@ -284,7 +306,7 @@ inclusion and use. Never resolve an offline dependency over the network.
    Recompute the target ID from `target-body`. Require a verified
    target base at or before the withdrawal base, matching coordinates
    and `target.issued-at <= revoked-at`. Do not require the target
-   grant, its vote, a live passport or an available directory to
+   grant, its votes, a live passport or an available directory to
    suppress that exact ID. This negative fact cannot establish a grant.
 
    The optional `federation-service-endorsement-revocations` pack array
@@ -296,14 +318,14 @@ inclusion and use. Never resolve an offline dependency over the network.
 4. **Project current use.** Require the same scope proof, trusted
    lineage, valid time `issued-at <= now < expires-at`, current passport,
    fresh withdrawal view and current authorization on every use.
-   Refuse future standalone acts. A required vote must have cleared
-   its gate. Recheck the signer set against the effective subject and
-   roster, the current voting requirement and any active brake.
+   Refuse future standalone acts. All required votes must have cleared
+   their gates. Recheck the signer set against the effective subject
+   and roster, current voting requirements and any active brake.
    A removed subject, lost signing quorum or changed approval rule
-   requires new evidence. For a gated act compare the resolved power
-   and rule with the voted ones. A disabled or missing gate cannot
-   turn the act into a direct grant. Temporary suspension only blocks
-   use. Recompute on lift. Never turn history into a fresh vote.
+   requires new evidence. Check [both roles and pins](organization-service-decisions.md#proofs)
+   at every handoff for inline and detached grants. Restoring a prior
+   approval rule cannot revive a grant invalidated in the meantime.
+   Temporary suspension only blocks use. Recompute on lift.
 
    Require standalone grants to fit inside the passport interval
    too. Never downgrade a failed official request to community.
@@ -392,8 +414,9 @@ composition before signing. Preserve prior state and apply valid
 detached withdrawals even if a proposed pack cannot fit. Never
 truncate history to fit.
 Bound detached evidence separately before materialization or signature
-work. P107-004 owns bundle limits. P076-051 must publish and test a
-finite offline manifest budget including historical inputs, full bytes,
+work. P107-004 owns Guardian bundle limits. Include the org roster and
+full decision separately in the P076-051 manifest. Publish and test
+a finite offline budget including historical inputs, full bytes,
 object count, dependency depth and static component checks before D9.
 Do not charge that material to P076-048's policy budget or treat the
 pack limit as a bound on external evidence.
@@ -438,6 +461,9 @@ project current status. Report the first failing stage and stable
 owner reason. Within a stage visit node IDs and act IDs in ASCII
 order for diagnostics without changing the order of signed arrays.
 
+For r3 extend SE02–SE05 with OA01–OA06, SE07–SE08 with OA07–OA09
+and SE09–SE10 with the scalar rejection and OA10. Include independent
+organization and Guardian decisions in the withdrawal reserve.
 The [r2 time cases](#attestor-time-cases) are part of SE01, SE05,
 SE07 and SE08. Keep the existing case IDs for cross-reader reports.
 
@@ -500,11 +526,11 @@ the combined gate. No production capacity is claimed here.
 
 [P076-050](service-evidence-implementation.md) tracks the implementation
 review and SI01–SI10. Include the same [time cases](#attestor-time-cases)
-in the isolated and integrated runs. Expected outcomes are frozen.
-Measured results remain open.
+in the isolated and integrated runs. Preserve frozen r2 outcomes
+for unchanged policies. The r3 additions and measurements remain open.
 
-1. Use [revision 2](#revision-2) for the P024-014 service passports
-   and P107-001 root fields. Keep the P105-005 common shape unchanged.
+1. Use [revision 3](#revision-3) for the combined fields. Keep the
+   P024-014 service passports and P105-005 common shape unchanged.
    Prepare separate fixtures for the combined profile.
 2. P076-050 uses P024-014, P104-016/020 and P105-005 inputs. Extend
    `capability-binding` with one pure, version-specific decision over
@@ -512,7 +538,8 @@ Measured results remain open.
    and refusal reason. Keep database access, clocks and network I/O in
    the callers. Reuse P076-018 detached collection, P076-022 operator
    issuance and P076-023 refresh. No new signing engine or directory.
-3. P107-014 supplies checked decisions and brakes. P025-013 verifies
+3. P107-014 supplies Guardian decisions and brakes. P076-052 supplies
+   the org checks and signed OA cases using P103-019. P025-013 verifies
    registration, withdrawal and per-use projections through the same
    core. P104-013 owns live identity and advertisement migration.
    Do not wait for live transport to produce offline test inputs.

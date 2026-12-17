@@ -266,6 +266,13 @@ after checking ID conflicts. Never merge by bare passport ID.
 Recheck every contributing source before committing the count,
 including responses waiting on a different directory.
 
+For [P076-052 OA06](../../40-proposals/076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance)
+carry competing org votes and contest evidence in the versioned feed.
+Group by role, target and base. Supply the original evidence to the
+shared verifier. In SJ07 retain the verified earlier rejection across
+restart and refuse official weight even with a fresh withdrawal view.
+Keep Guardian decisions in the independent P107 view.
+
 Persist authenticated withdrawal checkpoints and the signed facts
 they cover. A page may add a verified withdrawal even if the refresh
 never completes. Record a newer authenticated head before reading

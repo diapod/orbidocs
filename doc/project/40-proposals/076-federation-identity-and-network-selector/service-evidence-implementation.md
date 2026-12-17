@@ -2,7 +2,7 @@
 
 Status: **Implementation contract candidate 1, 2026-12-17.**
 
-Based on: [P076-049 revision 2](service-evidence-baseline.md#revision-2)
+Based on: [P076-049 r3 candidate](service-evidence-baseline.md#revision-3)
 and [predictable operator configuration](../../10-challenges/091-predictable-operator-configuration.md).
 
 The [owner tracker](../076-federation-identity-and-network-selector.md#service-implementation)
@@ -63,10 +63,10 @@ mirror checks. Do not edit generated schema pages.
 | P076-050 | `federation-service-endorsement-revocation.v2` | Same projection under its own domain. Recompute the target ID from the original schema and `target-body`. |
 | P076-050 with P105-005 and P107-001 | Combined `federation-root.v1` | The pack signs every nested proof. Only the outer pack's `signatures` are omitted. |
 
-Keep the [r2 field sets](service-evidence-baseline.md#bytes) closed.
+Keep the [r3 field sets](service-evidence-baseline.md#bytes) closed.
 Use the exact schema literal for each v2 domain, once in P104 `ctx`.
 The act ID hashes only JcsV1 of `{schema, body}`. The service signature
-also covers any required `subject-key` and `decision-ref`. Verify every
+also covers any required `subject-key` and `decision-refs`. Verify every
 bare record in ASCII `key/id` order against the [expected keys](service-evidence-baseline.md#keys).
 Do not count pack signatures, C1 wrappers or ballots as service proofs.
 
@@ -75,9 +75,10 @@ Keep the common review corpus and its shape unchanged. Never select
 a legacy reader after a failed revised read. Check the following.
 
 - Admit only the [mandate rows](service-evidence-baseline.md#mandates)
-  and signed withdrawal history specified in r2. P107-001 validates
-  the required powers in both phases. With no mandate, refuse the
-  service act. Listing an attestor alone grants no service power.
+  and signed withdrawal history, plus the [org rules](organization-service-decisions.md#rules)
+  specified in r3. Validate roster and Electum authority pins offline.
+  P107-001 validates the required powers in both phases. With no
+  mandate, refuse the act. Listing an attestor alone grants no power.
 - An official directory requires exactly one v3 `scope-proof` and
   one v2 `endorsement` on the directory. Require `seed-directory`,
   the same node and lineage and the complete passport digest. Forbid
@@ -214,7 +215,7 @@ Verify an endorsement withdrawal at its own base and time. Require
 the same subject, matching target coordinates, earlier or equal target
 base and the correct withdrawal rule. A valid negative fact can arrive
 before the grant, without the target's vote, live passport or directory.
-It proves no positive claim. Verify its **own** vote when required.
+It proves no positive claim. Verify all of its **own** required votes.
 In contrast, passport withdrawal needs the original signed passport.
 Keep unresolved scope unavailable until that evidence arrives.
 Never let local issuance multiplicity prevent a valid withdrawal.
@@ -235,33 +236,46 @@ withdrawal. Never index a claim on the strength of an ID alone.
 
 ### F-06. Verified decision input {#decision}
 
-[P107-014](../107-guardian-powers.md#service-powers) owns effective
-rule selection, Electum verification, witnessed times, community
-gates and the set of active brakes. Pass its checked result through
-an internal interface. Never accept an externally asserted boolean,
-serialized verdict or unsigned replacement for the detached evidence.
+[P107-014](../107-guardian-powers.md#service-powers) owns Guardian
+rules, decisions, community gates and brakes. [P076-052](organization-service-decisions.md#proofs)
+owns the org rule and supplies the P103-019 result. Derive required
+roles from the verified base. Compare each result through the same
+internal interface in ASCII role order. Never accept an externally
+asserted boolean, serialized verdict or unsigned replacement for
+the detached evidence.
 Keep independently verifiable bundles available offline.
 
 | Input from the owner | Comparison by the service verifier |
 | --- | --- |
 | Authority | Match federation, Genesis, base pack digest, subject, capability and action to the requested check. |
-| Effective rule | Compare the exact mandate row, resolved power key, spec with defaults and `target/base` against the effective rule supplied independently of the vote. Preserve the method, participation quorum, adoption threshold, deadline and gates. |
-| Target | Match `target/ref` to the recomputed act ID. Compare P103 `decision/target` with that target and base, P103 `subject` with the intervention payload digest and `decision/spec-digest` with the signed `decision-ref`. |
+| Effective rule | Independently compare the mandate row, power key, resolved rule and role-specific target base. Include the org roster and verification pins where applicable. Preserve the method, participation quorum, adoption threshold, deadline and gates. |
+| Target | Require the act ID and exact P103 `decision/target`. Rebuild the Guardian intervention or the org base and subject digests by role. Match `decision/spec-digest` against that role in the signed `decision-refs`. |
 | Approval | Require final adopted `full`, verified closure and completion of every required gate by `issued-at` or `revoked-at`. Check the authorized phase at closure, approval and admission. |
 | Current restrictions | Require a complete view for the decision time. Match service brakes by Genesis, node and capability across subjects and aliases. Keep directory and attestor suspension distinct. |
 
-For a `direct` act forbid `decision-ref` (`authority/rule-mismatch`).
-A direct grant still needs the current brake view for use. A gated
-act without a reference fails `authority/decision-required`. A
-reference without its external bundle yields `unverified` at
+Reject scalar `decision-ref`, empty maps or unknown roles at
+`shape/invalid-shape`. An unexpected recognized role fails
+`authority/rule-mismatch`. A missing required role fails
+`authority/decision-required`. Omit the map for zero approvals.
+Every grant still needs the current brake view for use.
+A present expected reference without its bundle yields `unverified` at
 `dependencies/missing-proof`. A supplied, well-formed bundle for
 another target fails `authority/decision-invalid`. An interim
 decision can only start a brake.
-A different effective rule requires new authority. Neither lifting a
-brake nor re-evaluating the current rule reopens a withdrawn grant.
+Check [approval continuity](organization-service-decisions.md#proofs)
+along the entire verified chain. An intervening change of a required
+rule or pin fails carry at `authority/rule-mismatch` and ends current
+use of a previously admitted grant at `projection/authority-lost`.
+Bind cached comparisons to the verified path and decision evidence,
+including known contests. No positive survives a gap or a later
+conflicting result that defeats its approval. For a known earlier
+winner defeating an admitted grant, deny use at
+`projection/authority-lost`. For a verified unresolved contest
+report `unverified` at `authority/decision-invalid`. A verified
+withdrawal still stands.
 
 Use fixed owner inputs in isolated tests only. P076-051 replaces them
-with verified P107-014 results. Neither a test constructor nor a local
+with verified P107-014 and P076-052 results. No test constructor or
 configuration switch may manufacture a checked decision in production.
 
 ## Trade-offs
@@ -328,10 +342,10 @@ with a verified withdrawal and an incomplete refresh still return
 | SI03 · SE03 | With the same circle in both roles accept timely founding 2-of-3 for succession. Require ordinary 3-of-3 for endorsement. Neither a vote nor pack approval supplies the third proof. |
 | SI04 · SE01/05/07/08 | Run the [r2 boundary cases](service-evidence-baseline.md#attestor-time-cases) for M and an org. Compare [results and reasons](#time) in both readers. At 20 compare use under B with admission of each successor. At 21 a backdated replacement cannot repair the lapse. Repeat with warm caches and a cold chain replay. |
 | SI05 · SE05 | Verify a direct withdrawal before its grant under the current base. Deliver it twice and replay after rotation with retained admission. Suppress that ID only. Reject a different revoker, a target body inconsistent with its ID and a one-key withdrawal under a threshold rule. Exercise both withdrawal families below. |
-| SI06 · SE02/07 | Cache a valid 2-of-3 proof. Resubmit the same body and ID with just one valid signer. Require `signatures/insufficient-signers` with cold and warm caches. Change the roster, active brakes, feed age and passport digest separately. No stale positive survives. |
-| SI07 · SE03–SE05 | With fixed decision inputs accept the matching final result plus service proofs. Refuse missing authority, substituted target, weaker default, wrong base, interim approval, late gate and a founding override expiring before final approval. Lifting one of two active brakes leaves the other in force. |
+| SI06 · SE02/07 | Cache a valid 2-of-3 proof. Resubmit the same body and ID with just one valid signer. Require `signatures/insufficient-signers` with cold and warm caches. Change the roster, witness pin, approval winner, active brakes, feed age and passport digest separately. Restore the original rule after an intervening change as in SJ08. No stale positive survives. |
+| SI07 · SE03–SE05 | With fixed decision inputs accept the matching final result plus service proofs. Refuse missing authority, substituted target, weaker default, wrong base, interim approval, late gate and a founding override expiring before final approval. Lifting one of two active brakes leaves the other in force. Exercise the four OA01 role sets on both actions, including a direct org ballot, swapped digests and missing approval vs missing proof. |
 | SI08 · SE08 | Evaluate G/B/C from the same supplied history at 21 and 30. Reach C with zero official sources. At 30 B alone after G remains admissible but expired. At 19 a detached withdrawal at 18 suppresses use without changing B. First inclusion at 30 fails. A contradictory successor preserves the prior head. |
-| SI09 · SE09 | Refuse duplicate decoded members, nulls, unknown members, renamed v1 bytes, limited-grant v2 passports, legacy framing, swapped domains, missing components and stripped inner signatures. Never retry a historical reader. |
+| SI09 · SE09 | Refuse duplicate decoded members, nulls, unknown members, renamed v1 bytes, limited-grant v2 passports, legacy framing, swapped domains, missing components and stripped inner signatures. Reject the old scalar vote reference even next to a valid map. Never retry a historical reader. |
 | SI10 · SE10 | Exchange both directions. Compare signed preimages, contexts, IDs, canonical output from identical detached inputs, ordered reasons and proposed state changes. Sign a well-formed record under the wrong domain and supply a wrong mandate. Fail at authority first. Repeat with shuffled arrival and warm caches. Require typed signing and refuse generic signing for all five domains, including under wildcard permission. |
 
 **SI01, caller and operation.** At 15 change the caller alone.
@@ -361,7 +375,11 @@ Then omit the signed reference too and sign again. Expect
 decision for a different target under the same base and rule. Use
 that decision's actual reference and re-sign the unchanged act body
 with it. The dependency resolves but does not approve this act.
-Expect `authority/decision-invalid`.
+Expect `authority/decision-invalid`. Repeat for each role in a dual
+act with the other approval intact. For an omitted reference remove
+its sidecar too, keeping the dependency graph exact. When removing
+the last reference omit the map. Reject a duplicated digest in two
+slots at `shape/invalid-shape`.
 
 Re-sign unaffected outer layers for semantic mutations. Test malformed
 wire bytes at raw ingress. For threshold tests supply a nonempty
@@ -401,7 +419,7 @@ for the isolated checks. No production capacity follows from them.
    SI01–SI10 evidence including SI04 and no regression of the
    common examples. Repeat SI04 on restart and restore in P076-051.
    [P076-051 SJ01–SJ10](service-evidence-integration.md#acceptance)
-   owns actual integration with P025-013 and P107-014,
+   owns actual integration with P025-013, P076-052 and P107-014,
    SE06 routing, live loader restart and restore, and the complete
    SE01–SE10 evidence for [P105-016](../105-swarm-genesis-founding-ceremony/root-pack-integration.md#acceptance).
    Keep the SI clocks alongside the joint chain. P104-013 and P104-022 own live

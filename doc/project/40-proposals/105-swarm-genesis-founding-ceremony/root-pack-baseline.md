@@ -156,10 +156,10 @@ fields. Use the same P104 node identity on both surfaces.
 
 The common slice admits `personal` and `community`. It refuses
 `federation-endorsed`, inline `scope-proof` and `endorsement`,
-top-level `service-mandates` and
+top-level `service-mandates`, `organization/powers` and
 `federation-service-endorsement-revocations`. Only the combined
-profile adds these [P076-049 r2 fields](../076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-2)
-through P076-050 and P076-051.
+profile adds these [P076-049 r3 fields](../076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3)
+through P076-050, P076-052 and P076-051.
 The historical v1 artifacts require a `node:did:key` subject and
 Ed25519 signatures. A new node identifier cannot match those bytes.
 Never rewrite a signed claim, infer a mapping or strip evidence to
@@ -309,7 +309,7 @@ the owners. The three examples are a starting corpus.
 4. Before coordinated replacement require the
    [P076-051 SJ01–SJ10 report](../076-federation-identity-and-network-selector/service-evidence-integration.md#handoff)
    with measured detached limits and
-   [P076-049 r2 SE01–SE10 results](../076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
+   [P076-049 r3 SE01–SE10 results](../076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
    [RC01–RC10](root-pack-integration.md#acceptance) repeat them on the joined
    schema. Keep the three common fixtures unchanged. Reuse the
    [P076-050 lineage](../076-federation-identity-and-network-selector/service-evidence-implementation.md#corpus)
