@@ -510,7 +510,8 @@ requires both ceremonial owners to approve their exact existing
 generation and the accepted Vault head. The
 [S008 renewal](../60-solutions/008-agora/008-agora.md#recovery-device-renewal)
 commits the next generation for both delegates. The operation also
-works for an expired pair after fresh owner observation. It uses
+works for an expired pair after fresh owner observation when the
+publication journal is settled. It uses
 the original intent to recover an unknown result and an independent
 current observation before adopting the new credentials locally.
 
@@ -548,6 +549,15 @@ Ordinary loads enforce the expiration. This leaves the registered
 generation available for another owner-approved renewal. The publication
 journal can then read a confirmed old receipt as a historical predecessor.
 It refuses to send any pending CAS from an earlier generation.
+
+If a delegated append has an unknown outcome, use `resume` while the
+original delegation is still valid. At its exclusive deadline the device
+can no longer resend the request. Even if the provider shows that exact
+head, the writer observation leaves the journal unresolved. The stopped
+renewal then reports `p059-provider-device-renewal-publication-unsettled`.
+Preserve the journal and the original request. A new snapshot cannot
+resolve this outcome. [P104-004](104-post-quantum-cryptographic-migration.md#p104-expired-publication)
+tracks the remaining owner recovery decision.
 
 Same-device renewal stages private nym and routing activation only for
 entries anchored to the exact approved predecessor. The stage closes
