@@ -1939,9 +1939,8 @@ checksum readback at
 (SHA-256 `88f13587599f8082fac465149b6024d826c879481a0882af64c3050090a28988`).
 It preserves the checksummed observations, both signed exports and source
 pins. This observed carrier lower bound covers the minimum pilot `E + W`
-in the sampled room. The operator-supported minimum for a named deployed
-route and coverage of the default `E + W` of 172,800 seconds remain open.
-Operational NTS, epoch-key erasure and fresh isolated AD qualification
+in the sampled room. The default window has a separate observation below.
+Operational NTS and a retention commitment for a named deployed route
 remain open under P104-005.
 
 #### Stock carrier default window {#mailbox-v2-stock-default-window}
@@ -1952,8 +1951,13 @@ and four chunks. Point GET, paginated history and signed PDU replay
 passed initially. The observer counts from the last PUT acknowledgement
 to the start of the final read. It requires a Synapse restart after
 86,400 monotonic seconds with the same PostgreSQL process and volume.
-The 172,800-second observation remains pending. Even a complete sample
-would leave the deployed route commitment and operational NTS open.
+The restart began after 86,400.126 seconds. On 2026-12-17 UTC the final
+read started after 172,800.101 seconds. All three observations returned
+all five events with exact contents by both paths. The two signed
+exports verified with the preflight keys. The [readback](node:docs/evidence/federation-cryptography/2026-12-15-stock-window.md)
+covers the default `E + W` in this room. Availability between samples,
+deployed retention, operational NTS and key erasure require separate
+evidence.
 
 #### Mailbox v2 time profile {#mailbox-v2-time-profile}
 
