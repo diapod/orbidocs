@@ -509,7 +509,7 @@ lift recheck the effective URL set, identity and expiry. A retired alias
 stays unavailable. A [P110 address update](110-dns-independent-federation-bootstrap.md#distributed-endpoint-discovery)
 cannot change or reinstate an entry.
 
-#### 7.3 Continuity rule C5
+#### 7.3 Continuity rule C5 {#c5}
 
 A lasting intervention on a root field must be folded into the next pack
 once it is final, meaning its community gate, if any, has concluded. That
@@ -518,7 +518,7 @@ intervention. A pack never folds an intervention whose gate is still open.
 Folding never replaces the gates of the folded power:
 
 - **Gate symmetry.** A pack that changes a field covered by a power key
-  carries a decision bundle that satisfies that key whenever the key has a
+  requires a decision bundle that satisfies that key whenever the key has a
   community gate or its `min-yes` exceeds the effective pack threshold
   under the predecessor's signing rule (C2), including any applicable
   P076-044 founding threshold. Otherwise a pack signed by a bare majority could
@@ -529,6 +529,21 @@ Folding never replaces the gates of the folded power:
 
 Fields outside the map stay under the ordinary custody procedure of the
 charter (C1–C4).
+
+For [P105-016 RC05](105-swarm-genesis-founding-ceremony/root-pack-integration.md#c5)
+supply the bundle as detached historical evidence. P107-003 binds the
+exact change to the authenticated predecessor, field, target, previous
+value and effect through §7.1. Derive the required changes from both
+signed packs. Also replay §7.4 independently of the diff. Reject an
+unchanged field that omits an outstanding final change. Match each
+citation by its signed coordinates. Bind a lift to the decision it
+ends. No final pack digest enters its own approval.
+P107-004 bounds and verifies the evidence, including coverage through
+the handoff. Preserve it for replay separately from current status.
+Use the ordinary C2 threshold when its quorum is met. Apply the lower
+threshold only on a successor relying on the verified founding receipt.
+The presence of an optional receipt cannot change the gate for a pack
+that already meets ordinary quorum.
 
 For a directory change, check P076-049 before exposing official
 status. No intervention on the directory or attestor can alter the
@@ -1159,10 +1174,15 @@ class gets its single-key speed from the provisional stage instead.
 All rows are planned. Documentary adoption is not runtime completion.
 
 **P107-001 root acceptance.** Extend the common P105-005 inputs in
-separate combined fixtures for P105-016. Include both purposes in
-the canonical schema, Node mirror, ceremony verifier and loader.
+separate [combined fixtures](105-swarm-genesis-founding-ceremony/root-pack-integration.md#nulls).
+Include both purposes in the canonical schema, Node mirror, ceremony
+verifier and loader.
 Apply the following cases at the layer that owns the constraint.
 
+- Reject a second `electorate` or `service-identity` rule anywhere
+  in the pack. Preserve explicit null in fields that permit it. Compare
+  an omitted exact service key with a null mask in both phases. Never
+  serialize resolved defaults back into the signed content.
 - A pack with no community gate, rotation or community selection may omit
   both purposes. Adding a `ratify` or `veto` gate requires an `electorate`
   rule in that pack. A pack with the rule passes this check. Substituting
@@ -1195,15 +1215,15 @@ Apply the following cases at the layer that owns the constraint.
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
-| P107-001 | Guardian fields and custody rules in the shared root revision | todo | [P105-005 common schema](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#handoff) including the P076-BRAND-001 shape. The combined profile also requires P076-049 r2. | Deliver the root acceptance cases above for `electorate`, `service-identity` and `custody/suite`. Validate `guardian/*` and `provisional/*` against golden vectors for class minima as `min-yes`, reserved fields including all four P076-048 references, the allowlist, ratchet steps, widening notice, IAL method ceilings and `guardian/ial-procedure`. Include service keys, reserved mandates and withdrawals, missing gates, exact overrides and both warm-up phases in the combined pack inputs. |
+| P107-001 | Guardian fields and custody rules in the shared root revision | todo | [P105-005 common schema](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#handoff) including the P076-BRAND-001 shape. The combined profile also requires P076-049 r2. | Deliver the root acceptance cases above for `electorate`, `service-identity` and `custody/suite`. Validate `guardian/*` and `provisional/*` against golden vectors for class minima as `min-yes`, reserved fields including all four P076-048 references, the allowlist, ratchet steps, widening notice, IAL method ceilings and `guardian/ial-procedure`. Include service keys, reserved mandates and withdrawals, missing gates, exact overrides and both warm-up phases in the combined pack inputs. Supply the singleton and null cases to RC02 and RC04. |
 | P107-002 | `guardian-powers-core` | todo | P107-001; P103-016 | Pure library: `min-yes`, class checks, ratchet comparison, warm-up overrides, compilation of power specs to Electum specs, accession summary rendering; cross-language vectors |
-| P107-003 | Interventions and effective root | todo | P107-002; P103-017 | `guardian-intervention.v1`; overlay evaluation order; compare-and-swap for steering effects and composition of brakes; expiry, lifts and cooldowns; disclosure receipts from the log or outside witnesses; C5 folding of final interventions only, with gate symmetry and basis citation |
-| P107-004 | Bundle acceptance pipeline | todo | P107-003 | Strict parsing, size limits, prefilter, as-of key verification, disclosure check, idempotent fact log with provenance, one notification per bundle; carriers AD, INAC, contact attachments, updater, Seed Directory, Sensorium Web envelope; opt-in forwarding. Supply authenticated coverage per required intervention source for SJ07. Preserve final evidence and cooldowns on restore. |
+| P107-003 | Interventions and effective root | todo | P107-002; P103-017 | `guardian-intervention.v1`; overlay evaluation order; compare-and-swap for steering effects and composition of brakes; expiry, lifts and cooldowns; disclosure receipts from the log or outside witnesses; C5 folding of final interventions only, with gate symmetry and basis citation. Deliver typed target and lift fixtures for [RC05](#c5) before D9. |
+| P107-004 | Bundle acceptance pipeline | todo | P107-003 | Strict parsing, size limits, prefilter, as-of key verification, disclosure check, idempotent fact log with provenance, one notification per bundle; carriers AD, INAC, contact attachments, updater, Seed Directory, Sensorium Web envelope; opt-in forwarding. Supply authenticated coverage per required intervention source for SJ07. Preserve final evidence and cooldowns on restore. Supply historical C5 coverage and measured offline bundle bounds to RC05 and RC10. |
 | P107-005 | Pre-installation intervention query | todo | P107-004; P106-004 | Connect the P107-004 intervention pipeline to the P106-004 updater's final check for both fetched and offline-imported releases. Exercise late and expired bundles through installation. Refuse a target under an active freeze, veto or revocation and honour rollback instructions above active floors. |
 | P107-006 | Guardian key revocation | todo | P107-004 | Self-revocation prepared at genesis and kept with the offline backup; revocation by pack; effect from the witnessed time; reach-back only after circle confirmation, voiding only decisions whose outcome depends on the revoked ballots; priority propagation; tests for backdated revocations and forgeries |
 | P107-007 | Accession | todo | P107-002 | `federation-accession.v1`, summary format, withdrawal, re-accession or exit window on widening without the ratchet; Node UI flow. Resolve P076-049 r2 service gates against the actual mandates in the signed summary. Test a quorum-only change and a disabled exact override. |
 | P107-008 | Electorate purpose, stage 1 | todo | P107-001; P103-001; P107-007 (accession and withdrawal contract) | For a member decision about the circle, derive eligibility from accessions and verify the decision-bound `electorate-snapshot.v1` against the federation's `electorate` rule. Exclude a membership withdrawn before the snapshot cutoff. Accept a snapshot meeting its threshold and suite. Refuse an under-threshold snapshot or one signed solely by keys authorized for a different purpose. |
-| P107-009 | Community rotation C2′ | deferred | P107-008; P103-017 | Rotation profile with seniority cutoff, activation delay, no brakes against rotation, holdover and continuity proof by decision bundle in the loader. Refuse activation without `electorate`. |
+| P107-009 | Community rotation C2′ | deferred | P107-008; P103-017 | Rotation profile with seniority cutoff, activation delay, no brakes against rotation, holdover and continuity proof by decision bundle in the loader. Refuse activation without `electorate`. Own the positive D12 decision path. RC03 requires refusal while disabled. |
 | P107-010 | Community and nominated selection | deferred | P107-008 | Exercise both `"community"` and `"nominated-confirmed"` selection procedures with a valid `electorate` rule and refuse each setting without it. |
 | P107-011 | Normative alignment | todo | review of this proposal | Amendment drafts for `const:def.16`, Test 8, reserve powers, location independence, the *Key Guardian* matrix row; `DIA-ROOT-001` §10 path for the `orbiplex-main` map |
 | P107-012 | Technical identities | deferred | P107-001 | Verify a scoped `federation-service-credential.v1` carrying the §12 operator, expiry and revocation path under the issuing federation's `service-identity` rule. Refuse issuance without that rule, signatures confined to another purpose, and use after expiry or revocation. Show that even a valid credential confers no vote, quorum unit or IAL-gated role. |

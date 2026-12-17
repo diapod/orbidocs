@@ -289,6 +289,11 @@ in P076-051. Require identical SE01–SE05 and SE09 outcomes in every
 caller given the same inputs. Evaluate current use with independent
 withdrawal and intervention views, including for direct grants.
 Missing freshness gives `unverified` when no stronger refusal applies.
+
+Supply the same four results and first failure per check for
+[RC04–RC09](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#outcomes).
+A valid service inclusion remains an input to S041. S041 alone
+commits the combined head after checking the other families.
 Keep a verified target withdrawal effective on partial refresh.
 The caller owns [rechecking before count](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#use)
 and discarding decisions based on changed facts.

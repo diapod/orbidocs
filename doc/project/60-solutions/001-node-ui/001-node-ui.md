@@ -369,6 +369,11 @@ show the loss of current evidence without presenting a superseded
 policy as active. Check NR04 and NR10 after restore. A missing or stale
 mandate must not appear as a sanction or prevent protected filing.
 
+For [RC04 and RC08](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#outcomes)
+show the selected rule, disabled actions and outstanding proofs from
+the shared G4 projection. Distinguish a future set from the active one.
+Leave successor review to the CLI. Keep case state out of the export.
+
 [P098-024](../../40-proposals/098-alpha-ui.md#accountability-views)
 uses the protected participant surface. Render the
 [P112 knowledge matrix](../../40-proposals/112-nymosium.md#knowledge-matrix)

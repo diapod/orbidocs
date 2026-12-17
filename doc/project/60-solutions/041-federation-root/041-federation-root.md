@@ -85,8 +85,14 @@ digests. Admit the exact selector before opening a profile. Preserve
 UTF-8 at the three display leaves. Project one source per directory.
 Report shape, signature, continuity and policy activation separately.
 Synthetic policy pins can pass only the first two checks on their own.
-P105-016 covers the later combined purposes and P105-019 measures
-the offline Nymosium inputs.
+For [P105-016](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#outcomes)
+resolve org-scoped and federation-wide rules on one signed input.
+Check C5 historical coverage independently of service approval.
+Stage only a complete successor. Recheck on startup and commit the
+accepted head, floor, policy pins and replay material together.
+Exercise the joint chain at RC07–RC09, including interruption on
+both sides of commitment. P105-019 measures the offline Nymosium
+inputs separately from service history and signed pack bytes.
 
 **Planned service evidence.** Require the same P104 `node:did:obx` ID
 on every revised peer and directory route for that node. The common

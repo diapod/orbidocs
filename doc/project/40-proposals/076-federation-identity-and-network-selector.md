@@ -1083,7 +1083,9 @@ endorsements (above), while `capability-issuance` and `capability-revocation`
 cover limited Messaging grants (P076-033). No purpose substitutes for another.
 A new class of org act requires an explicit schema revision. P105-005,
 P076-045, P106-002 and P107-001 contribute to the same pre-production revision.
-P105-016 checks their combined fixtures. P107 assigns `electorate` to
+[P105-016](105-swarm-genesis-founding-ceremony/root-pack-integration.md#resolution)
+distinguishes org-scoped purposes from a single federation-wide rule
+and checks both in the same signed pack. P107 assigns `electorate` to
 community gates on Guardian acts, circle rotation and selection. P103-002
 tracks the separate designation of an inter-federation snapshot issuer.
 See the [purpose inventory and tracker owners](105-swarm-genesis-founding-ceremony.md#custody-purpose-revision).
@@ -1601,7 +1603,8 @@ referenced org policy's optional `artifact-schema-endorsement` rule for the
 declared family/version scope. Count distinct eligible signing keys under
 that rule. Supply the verified offline decisions and signed packs with and
 without the rule to [P105-017](105-swarm-genesis-founding-ceremony.md#artifact-schema-mandate-acceptance).
-P105-016 requires that integration before the D9 freeze.
+[RC02](105-swarm-genesis-founding-ceremony/root-pack-integration.md#acceptance)
+requires both P105-017 variants before the D9 freeze.
 
 ## Implementation Tracker
 
@@ -1647,7 +1650,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | done | [Design frozen, revision 1, 2026-12-16](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1). The four references, authority chain, independent view check, evidence limits, handover and [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) use P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 takes the reference contract. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements) measures complete offline bundles for P105-016 before D9. Schema Gate and runtime qualification follow the [delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). |
 | P076-049 | Freeze the [service evidence contract](#service-evidence-cutover) | done | [Design frozen, revision 2, 2026-12-17](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-2). F-01–F-07 cover P024-014 scope, P107 D32 voting, custody, domains, lifecycle and budgets against P105-005 and P104-020. F-06 includes the individual appointment window and continuity across handoffs. P076-050 implements the verifier. P076-051 supplies [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) results for P105-016. |
 | P076-050 | Implement [v2 service evidence and the combined schema additions](076-federation-identity-and-network-selector/service-evidence-implementation.md) | todo | P076-049 r2, P105-005 common inputs, P024-014, P104-016/020 and the P107-001 field contract. Implement [SI04](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases) for participant and org attestors, including expiry without a pack change. Deliver v2 schemas, mirrors, strict readers and producers, verified scope and decision inputs, independent results and withdrawal projection. Publish [SI01–SI10](076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance) from both languages, including direct SE01–SE03, SE05, SE09, SE10 byte cases and fixed SE07–SE08 projections. Use isolated decision fixtures before P107-014. |
-| P076-051 | [Integrate official services](076-federation-identity-and-network-selector/service-evidence-integration.md) before P105-016 | todo | P076-049 r2, P076-050, P025-013, P107-014, P105-004/006 and P054-14. Require [SJ01–SJ10](076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance) covering every SE01–SE10 case with real decisions, independently verified status views, SI04 and SI08 in both readers, startup and recovery. Recheck all contributing sources at count time. Verify signed P014 and P104-022 inputs offline. Publish the [owner report](076-federation-identity-and-network-selector/service-evidence-integration.md#handoff) and measured detached limits. Supply the signed SE10 composition to P105-014 and P104-019. P105-016 repeats on the complete profile before D9. Live qualification remains with P104-013/022. |
+| P076-051 | [Integrate official services](076-federation-identity-and-network-selector/service-evidence-integration.md) before P105-016 | todo | P076-049 r2, P076-050, P025-013, P107-014, P105-004/006 and P054-14. Require [SJ01–SJ10](076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance) covering every SE01–SE10 case with real decisions, independently verified status views, SI04 and SI08 in both readers, startup and recovery. Recheck all contributing sources at count time. Verify signed P014 and P104-022 inputs offline. Publish the [owner report](076-federation-identity-and-network-selector/service-evidence-integration.md#handoff) and measured detached limits. Supply the signed SE10 composition to P105-014 and P104-019. Supply the signed inputs and measured limits to the [P105-016 combined run](105-swarm-genesis-founding-ceremony/root-pack-integration.md#handoff) before D9. Live qualification remains with P104-013/022. |
 
 ## Implementation Recommendations
 

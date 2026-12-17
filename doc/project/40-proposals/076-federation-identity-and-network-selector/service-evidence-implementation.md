@@ -403,7 +403,8 @@ for the isolated checks. No production capacity follows from them.
    [P076-051 SJ01–SJ10](service-evidence-integration.md#acceptance)
    owns actual integration with P025-013 and P107-014,
    SE06 routing, live loader restart and restore, and the complete
-   SE01–SE10 evidence for P105-016. P104-013 and P104-022 own live
+   SE01–SE10 evidence for [P105-016](../105-swarm-genesis-founding-ceremony/root-pack-integration.md#acceptance).
+   Keep the SI clocks alongside the joint chain. P104-013 and P104-022 own live
    identity and signed-query qualification respectively.
    Export the SI inputs and expected results separately from the
    isolated substitutes. The [integration report](service-evidence-integration.md#handoff)

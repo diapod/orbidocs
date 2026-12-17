@@ -6,7 +6,7 @@ uses the earlier v1. This review supplies a [candidate shape](root-pack-shape.sc
 and [signed test inputs](root-pack-vectors.json). Neither is registered
 for deployment. P105-005 stays open until both readers and the canonical
 schema pass the [common checks in RP01–RP10](#acceptance).
-P105-016 owns the combined D9 check.
+[P105-016](root-pack-integration.md#handoff) owns the combined D9 check.
 
 **Review of candidate 1.** The previous shape mixed historical service
 evidence with new node IDs. This revision separates that handoff,
@@ -75,8 +75,9 @@ independent of names, UI language, individual services and their addresses.
 ### Inventory for the common slice {#inventory}
 
 Every object is closed except a declared map. Require each mandatory
-member once. Omission differs from null. Only an extension value may
-be null. Use the candidate JSON Schema for member types and the checks
+member once. Omission differs from null. In this common slice only an
+extension value may be null. The [combined P107 fields](root-pack-integration.md#nulls)
+have their own exceptions. Use the candidate schema for types and the checks
 below for cross-field, raw-byte and authority rules. Only the common
 purposes are enabled in this snapshot. Assert the `date-time` and
 `uri` formats explicitly even if the validator treats them as annotations.
@@ -276,7 +277,7 @@ their own owners. P105-016 requires the combined results before deployment.
 | RP03 | Accept `a-b` and a 64-byte selector. Refuse `a--b`, `a-b-`, `prod-`, `prod`, `dev`, uppercase, whitespace and 65 bytes before opening a profile. No path or marker changes on refusal. |
 | RP04 | Resolve charter alone and both roles. Refuse missing charter, duplicated or unsorted roles, bad digests, unknown fields and an extension whose nested `signatures` member was removed from the payload. Exercise extensions with installed and absent components. Reject a foreign prefix at namespace comparison even if the key passes shape. |
 | RP05 | Exercise a root-only org, a separate index roster, paired Messaging, both Agora modes, unpaired purposes, duplicate keys and rules, unreachable quorum, empty namespace, zero TTL, mismatched roster suite, org mode disagreement and two index rules in distinct policies. Changing a roster, TTL or namespace invalidates the signed bytes. |
-| RP06 | Replay all three packs and the [C1 comparisons](../105-swarm-genesis-founding-ceremony.md#custody-consent-acceptance). Refuse a missing required class, repeated signer in one class, class substitution, swapped order, unauthorized extra signature, stale consent and candidate self-approval. Test each D12 path with the selected evidence missing. No alternative proof repairs it. D11 never activates J. A participant endorsement alone supplies no Guardian vote or veto. |
+| RP06 | Replay all three packs and the [C1 comparisons](../105-swarm-genesis-founding-ceremony.md#custody-consent-acceptance). Refuse a missing required class, repeated signer in one class, class substitution, swapped order, unauthorized extra signature, stale consent and candidate self-approval. Test each D12 path with the selected evidence missing. Refuse disabled C2′ even with a bundle. Its positive path belongs to P107-009. No alternative proof repairs it. D11 never activates J. A participant endorsement alone supplies no Guardian vote or veto. |
 | RP07 | Verify the separate witness descriptor, canonical receipt preimage and both components. Exercise every [cutoff case](../105-swarm-genesis-founding-ceremony.md#root-signing-time-acceptance), including equality and ordinary quorum without a receipt. |
 | RP08 | Test absent directories, singleton, two DNS aliases with weight two, mixed DNS/IP and eight routes. Refuse empty, nine, duplicate, flat or mixed fields, per-route weight, bad pins and DHT methods. Refuse a legacy peer or directory ID, malformed CID prefix, nonzero padding bits and historical inline service evidence. Preserve signed order. After restart compare one trust entry. Exercise the attempt bound and embedded alias with P054-14. |
 | RP09 | Run [NR01](../076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) in both raw readers. Change a single pin after signing. Refuse partial sets, extra members and mismatched target schemas. Zero pins pass shape. Require all four for Alpha admission, including at Genesis. With synthetic pins require refusal of activation. Never infer a fifth reference. |
@@ -309,8 +310,9 @@ the owners. The three examples are a starting corpus.
    [P076-051 SJ01–SJ10 report](../076-federation-identity-and-network-selector/service-evidence-integration.md#handoff)
    with measured detached limits and
    [P076-049 r2 SE01–SE10 results](../076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
-   P105-016 repeats them on the joined schema. Keep the three common
-   fixtures unchanged. Reuse the [P076-050 lineage](../076-federation-identity-and-network-selector/service-evidence-implementation.md#corpus)
+   [RC01–RC10](root-pack-integration.md#acceptance) repeat them on the joined
+   schema. Keep the three common fixtures unchanged. Reuse the
+   [P076-050 lineage](../076-federation-identity-and-network-selector/service-evidence-implementation.md#corpus)
    with verified decisions, the original granting base and signed
    withdrawal history. Compare admission and use independently.
    Run the [attestor time cases](../076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases)

@@ -276,6 +276,12 @@ including the compaction floor, during
 The P107 intervention view has its own freshness check. Neither
 view can establish the currency of the other.
 
+In [RC06–RC09](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#acceptance)
+repeat the embedded alias and restore cases on the combined schema.
+Report one source of weight two when eligible. Preserve independently
+verified withdrawals even if S041 rejects a proposed head. A community
+route may remain available without contributing official weight.
+
 Based on:
 
 - `doc/project/40-proposals/025-seed-directory-as-capability-catalog.md`

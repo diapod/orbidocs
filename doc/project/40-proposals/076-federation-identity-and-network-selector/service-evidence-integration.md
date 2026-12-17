@@ -286,7 +286,7 @@ truncate a history or raise an admission limit to make a run pass.
 | --- | --- |
 | [P076-050](service-evidence-implementation.md#acceptance) | SI01–SI10, both readers, producers, schemas and mirrors. Fixed decision inputs are permitted only in isolation. |
 | P076-051 | Execute every [SE01–SE10](service-evidence-baseline.md#acceptance) requirement through SJ01–SJ10. Supply signed cases, verified feeds and decisions, ceremony and loader results, recovery traces and measured detached limits. |
-| [P105-016](../105-swarm-genesis-founding-ceremony/root-pack-baseline.md#handoff) | Repeat on the complete combined schema with other purposes, G4 review and the measured SE10 composition before D9. |
+| [P105-016](../105-swarm-genesis-founding-ceremony/root-pack-integration.md#handoff) | Repeat on the complete combined schema with other purposes, G4 review and the measured SE10 composition before D9. |
 | P104-013 and [P104-022](../104-post-quantum-cryptographic-migration.md#query-attestation-digests) | Qualify live registration, peer identity and signed queries separately. Supply signed advertisement and query fixtures to the integration owners ahead of live qualification. |
 
 For every run record revisions, build and schema pins, reproducible
@@ -475,5 +475,6 @@ of the SJ report.
 3. Close P076-051 only with passing SJ01–SJ10, a trace for every r2
    subcase, measured detached limits and the [owner report](#handoff).
    Hand the composition to P105-014 and P104-019 for their measurements.
-   P105-016 consumes both reports before D9. Neither the combined gate
+   [RC10](../105-swarm-genesis-founding-ceremony/root-pack-integration.md#budgets)
+   consumes both reports before D9. Neither the combined gate
    nor live transport qualification is a prerequisite for this run.
