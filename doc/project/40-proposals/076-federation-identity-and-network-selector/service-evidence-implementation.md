@@ -2,7 +2,7 @@
 
 Status: **Implementation contract candidate 1, 2026-12-17.**
 
-Based on: [P076-049 revision 1](service-evidence-baseline.md#revision-1)
+Based on: [P076-049 revision 2](service-evidence-baseline.md#revision-2)
 and [predictable operator configuration](../../10-challenges/091-predictable-operator-configuration.md).
 
 The [owner tracker](../076-federation-identity-and-network-selector.md#service-implementation)
@@ -63,7 +63,7 @@ mirror checks. Do not edit generated schema pages.
 | P076-050 | `federation-service-endorsement-revocation.v2` | Same projection under its own domain. Recompute the target ID from the original schema and `target-body`. |
 | P076-050 with P105-005 and P107-001 | Combined `federation-root.v1` | The pack signs every nested proof. Only the outer pack's `signatures` are omitted. |
 
-Keep the [r1 field sets](service-evidence-baseline.md#bytes) closed.
+Keep the [r2 field sets](service-evidence-baseline.md#bytes) closed.
 Use the exact schema literal for each v2 domain, once in P104 `ctx`.
 The act ID hashes only JcsV1 of `{schema, body}`. The service signature
 also covers any required `subject-key` and `decision-ref`. Verify every
@@ -75,7 +75,7 @@ Keep the common review corpus and its shape unchanged. Never select
 a legacy reader after a failed revised read. Check the following.
 
 - Admit only the [mandate rows](service-evidence-baseline.md#mandates)
-  and signed withdrawal history specified in r1. P107-001 validates
+  and signed withdrawal history specified in r2. P107-001 validates
   the required powers in both phases. With no mandate, refuse the
   service act. Listing an attestor alone grants no service power.
 - An official directory requires exactly one v3 `scope-proof` and
@@ -96,19 +96,24 @@ a legacy reader after a failed revised read. Check the following.
 
 ### F-03. Attestor time {#time}
 
-Use the [proposed mandate window](service-evidence-baseline.md#attestor-time)
-for the boundary cases below. Resolve this proposal explicitly before
-closing P076-050. Until then keep the cases identified as proposed.
-Do not import v1's 30-second future-issue tolerance.
+Implement the [P076-049 r2 appointment rule](service-evidence-baseline.md#attestor-time)
+once in S006 for participant and org attestors. Resolve the exact
+subject in each supplied authority snapshot. Pass parsed UTC instants
+and preserve signed strings. Do not import v1's 30-second tolerance.
 
-Pass parsed UTC instants to the verifier, preserving signed strings.
-Use the caller's single trusted `now` for current use. For history
-use each signed event's own instant and authority. Check appointment
-continuity on every handoff, even during cold replay. An act or
-inclusion outside its authority window fails `authority/outside-window`.
-Later expiry affects current use only. The time of a vote still needs
-its independent witness. An act's date cannot prove that a vote
-closed on time.
+| Check | Input and expected result |
+| --- | --- |
+| Resolve | Require a unique attestor row. Missing or duplicate references fail closed. Reject null, empty and reversed windows. Do not use the appointment as a filter to select a row. |
+| Issue or withdraw | Compare `issued-at` or `revoked-at` with the selected appointment in the act's verified base. Outside it return `authority/outside-window`. An act predating its base or a withdrawal predating its target fails earlier at `target/invalid-interval`. |
+| Admit or replay | Supply the verified handoffs from the original base. The predecessor covers up to the handoff and the successor covers the handoff itself. A lapse gives `authority/outside-window`. A missing chain gives `continuity/history-gap`. Preserve the prior head. |
+| Use | Check the effective appointment at the caller's single trusted `now` on every request. With the grant and passport still valid, later loss of authority gives `refused` with `projection/authority-lost`. Preserve verified history and admission. |
+
+A required vote still needs its independent witness. An act's date
+cannot prove timely approval. A valid withdrawal remains decisive
+after its signer's appointment ends. In [SI04](service-evidence-baseline.md#attestor-time-cases)
+exercise both a grant that loses authority and a withdrawal that
+survives that same boundary. Do not cache either conclusion by time
+of verification alone.
 
 ### F-04. One decision over supplied facts {#result}
 
@@ -144,7 +149,7 @@ scope can remain valid when the endorsement alone has been withdrawn.
 `absent` means no claim on a permitted non-official path.
 A malformed claim never becomes absent.
 
-Use the [r1 order](service-evidence-baseline.md#acceptance) for each
+Use the [r2 order](service-evidence-baseline.md#acceptance) for each
 requested check. The first failing stage wins. Within a stage order
 objects by node and act ID in ASCII order. Use the canonical input
 path to break ties. For detached inputs use the manifest key, never
@@ -191,10 +196,10 @@ Keep two separate kinds of state in the owning adapters.
   signed proof and authority needed for replay, including the verified
   admission of older detached facts. An ID set is only a projection.
   Preserve earlier proofs on partial refresh.
-  Apply the [r1 retention floor](service-evidence-baseline.md#capacity).
+  Apply the [r2 retention floor](service-evidence-baseline.md#capacity).
   P025-013 owns durable feed checkpoints and recovery.
 - **Derived results.** Prefer reusing primitive signature checks with
-  the exact r1 comparison tuple. If caching verified history, bind the
+  the exact r2 comparison tuple. If caching verified history, bind the
   complete canonical signed object, verified base, passport and all
   relied-on evidence and policy inputs. Never cache approval by act ID
   alone. Recompute current use for every request with the current
@@ -282,7 +287,7 @@ a passport covering `cap-query` and `revocations` with `public` as
 the sole caller for each. Endorse it under G. Introduce the complete
 proof on a two-route directory in successor B.
 In C withdraw the act under B and remove the inline claim. Use the
-[r1 SE08 times](service-evidence-baseline.md#acceptance) as seconds
+[r2 SE08 times](service-evidence-baseline.md#acceptance) as seconds
 from Genesis at `2026-01-01T00:00:00Z`. Supply fresh external facts
 unless a case varies them. Add separate org and Guardian cases.
 Keep the same signed records for byte comparisons.
@@ -307,7 +312,7 @@ alone for an inline claim finds none.
 | G, B | 30 | verified / verified | accept | expired | B | 0 |
 
 Keep the withdrawal proof available through 30 for this comparison.
-Test lawful compaction separately under the r1 time floor. At 15
+Test lawful compaction separately under the r2 time floor. At 15
 with stale feeds return `unverified` for use and retain B. At 19
 with a verified withdrawal and an incomplete refresh still return
 `withdrawn`. Never reuse the fresh 15 result for either check.
@@ -317,7 +322,7 @@ with a verified withdrawal and an incomplete refresh still return
 | SI01 · SE01 | Verify both v3 roles and M in B. At 15 accept B with one official source. Change only a signed route in a successor and keep the grant. Reject a swapped descriptor, role, lineage, inconsistent directory reference or renewed passport under the same claim. Exercise the caller cases below. |
 | SI02 · SE02 | With a distinct 2-of-3 org verify two bare service proofs. Its wrapped C1 consents count zero for C2/C3 and service signing. Reject duplicates, mixed subjects and unauthorized extra keys. |
 | SI03 · SE03 | With the same circle in both roles accept timely founding 2-of-3 for succession. Require ordinary 3-of-3 for endorsement. Neither a vote nor pack approval supplies the third proof. |
-| SI04 · SE01/07 | Run the proposed [time cases](service-evidence-baseline.md#attestor-time) for M and an org. Compare historical admission with current use at both boundaries. Reject reversed or empty windows. |
+| SI04 · SE01/05/07/08 | Run the [r2 boundary cases](service-evidence-baseline.md#attestor-time-cases) for M and an org. Compare [results and reasons](#time) in both readers. At 20 compare use under B with admission of each successor. At 21 a backdated replacement cannot repair the lapse. Repeat with warm caches and a cold chain replay. |
 | SI05 · SE05 | Verify a direct withdrawal before its grant under the current base. Deliver it twice and replay after rotation with retained admission. Suppress that ID only. Reject a different revoker, a target body inconsistent with its ID and a one-key withdrawal under a threshold rule. Exercise both withdrawal families below. |
 | SI06 · SE02/07 | Cache a valid 2-of-3 proof. Resubmit the same body and ID with just one valid signer. Require `signatures/insufficient-signers` with cold and warm caches. Change the roster, active brakes, feed age and passport digest separately. No stale positive survives. |
 | SI07 · SE03–SE05 | With fixed decision inputs accept the matching final result plus service proofs. Refuse missing authority, substituted target, weaker default, wrong base, interim approval, late gate and a founding override expiring before final approval. Lifting one of two active brakes leaves the other in force. |
@@ -368,7 +373,7 @@ actual results with the owner report.
 
 ## Open questions
 
-Record the decision on the proposed time rule before closing this task.
+Which measured limits fit the largest supported offline lineage?
 P076-051 owns the measured detached limits. P105-014 and P104-019 own
 pack capacity and withdrawal reserve. Use explicit finite test budgets
 for the isolated checks. No production capacity follows from them.
@@ -389,7 +394,8 @@ for the isolated checks. No production capacity follows from them.
    Feed the same corpus to Schema Gate, both readers and producer tests.
 4. Close P076-050 only with the four schemas and mirrors across both
    owners, combined root additions, strict readers and producers,
-   SI01–SI10 evidence and no regression of the common examples.
+   SI01–SI10 evidence including SI04 and no regression of the
+   common examples. Repeat SI04 on restart and restore in P076-051.
    P076-051 owns actual integration with P025-013 and P107-014,
    SE06 routing, live loader restart and restore, and the complete
    SE01–SE10 evidence for P105-016. P104-013 and P104-022 own live

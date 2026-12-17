@@ -250,10 +250,14 @@ within this lineage and family. Test the two arrival orders, the
 same ID under another issuer and a warm-cache replacement with one
 missing signer (SI05–SI06).
 A stale view blocks official use. Recompute after a mandate change,
-suspension or lift. Run SE05–SE08 with one embedded source and two
-external aliases. For signed queries check the P104-022 proof against
-the directory descriptor in the admitted passport. A valid service
-claim cannot replace a missing response signature.
+suspension or lift. In [SI04](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases)
+keep the feed fresh and the pack unchanged. At appointment expiry
+require zero official weight under that grant across both aliases
+and the embedded source. In the separate withdrawal case retain
+the verified withdrawal on replay. Run SE05–SE08 with the same
+sources. For signed queries check the P104-022 proof against the
+directory descriptor in the admitted passport. A valid service claim
+cannot replace a missing response signature.
 
 Based on:
 

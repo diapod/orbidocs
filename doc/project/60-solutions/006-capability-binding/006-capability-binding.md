@@ -257,6 +257,13 @@ with stable stages and reasons. S041 commits the head. P107 supplies
 verified decisions. S031 owns feed evidence. Never infer a voting
 quorum from custody or reuse a positive result by act ID alone.
 
+Apply [P076-049 r2](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
+to the named participant or org. Check the original base and each
+signed handoff on admission. Use the caller's trusted time only for
+current reliance. In SI04 return `authority-lost` at expiry while
+preserving verified history. Check an earlier withdrawal at its own
+base even if its signer is no longer appointed.
+
 Verify the participant descriptor or distinct org signers under P104.
 Compare [SI01–SI10](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance)
 in both languages. Include the same ID with insufficient signatures,

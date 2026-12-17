@@ -157,7 +157,7 @@ The common slice admits `personal` and `community`. It refuses
 `federation-endorsed`, inline `scope-proof` and `endorsement`,
 top-level `service-mandates` and
 `federation-service-endorsement-revocations`. Only the combined
-profile adds these [P076-049 r1 fields](../076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-1)
+profile adds these [P076-049 r2 fields](../076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-2)
 through P076-050 and P076-051.
 The historical v1 artifacts require a `node:did:key` subject and
 Ed25519 signatures. A new node identifier cannot match those bytes.
@@ -306,11 +306,14 @@ the owners. The three examples are a starting corpus.
    the real policy targets after the shape handoff. P105-019 owns
    [separate offline measurements](../105-swarm-genesis-founding-ceremony.md#nymosium-measurements).
 4. Before coordinated replacement require P076-051 to supply the
-   [P076-049 r1 SE01–SE10 results](../076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
+   [P076-049 r2 SE01–SE10 results](../076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
    P105-016 repeats them on the joined schema. Keep the three common
    fixtures unchanged. Reuse the [P076-050 lineage](../076-federation-identity-and-network-selector/service-evidence-implementation.md#corpus)
    with verified decisions, the original granting base and signed
    withdrawal history. Compare admission and use independently.
+   Run the [attestor time cases](../076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases)
+   on the combined profile with the existing `valid-from` and
+   `valid-until` fields. Leave the common schema unchanged.
    P076-045 with P105-017, P106-002 and P107-001 extend the same
    schema under the [purpose inventory](../105-swarm-genesis-founding-ceremony.md#custody-purpose-revision).
    Keep their additional shapes closed until each owner supplies its
