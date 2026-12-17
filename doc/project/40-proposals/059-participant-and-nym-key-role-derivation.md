@@ -422,6 +422,9 @@ the previous receipt as a new confirmation. The local publication
 endpoint returns `503` with `status: refused` and
 `reason: p059-provider-publication-refused`. An unknown outcome uses
 `status: outcome-unknown` and `retry: resume`.
+After stopped renewal proves that an expired operation never took
+effect, `resume` returns HTTP 503 with `status: no-effect` and reason
+`p059-provider-publication-expired-unaccepted`. It must not retry.
 
 A newly authorized publication can name the last confirmed operation
 as its predecessor. Reusing the confirmed catalog for a live recording
@@ -575,7 +578,7 @@ clock nor a writer observation satisfies this rule.
 | Signed head at or after expiry | Journal and operator outcome |
 |---|---|
 | Exact acceptance of the possibly sent CAS before expiry | Keep the intent and separate owner proof. On reopen, `resume` reports `settled` with `confirmation: owner-head-attestation`. |
-| Exact predecessor, including the empty line | Preserve any earlier acceptance. Record terminal no effect with the signed proof. `resume` reports `p059-provider-publication-expired-unaccepted`. Never resend that CAS. |
+| Exact predecessor, including the empty line | Preserve any earlier acceptance. Record terminal no effect with the signed proof. `resume` reports `no-effect` with `p059-provider-publication-expired-unaccepted`. Never resend that CAS. |
 | Any other head | Keep the unresolved intent. Return `p059-provider-device-renewal-head-conflict` and use cut and succession. |
 
 Keep the owner query and answer in the authenticated journal. Verify
@@ -1272,6 +1275,13 @@ loopback. The current local operator binding must match the Vault
 participant. The
 [closed request](../../schemas/p059-provider-publication-request.local.v1.schema.json)
 selects `publish` with the last confirmed operation or `resume`.
+**Local response revision, 2026-12-17.** The previous local mapping
+(Orbidocs `368ca2db`, Node `88114570d`) grouped expiry without effect
+with a provider refusal. Preserve HTTP 503 and the reason while
+distinguishing these outcomes in the status field.
+The [closed response](../../schemas/p059-provider-publication-response.local.v1.schema.json)
+distinguishes a receipt, owner settlement, refusal and expiry without
+effect. General request and host errors keep their identity API shape.
 Publication requires the local operational Vault unlock. It reuses
 the case-key projection policy of the local bundle and seals the
 current cumulative Vault under the enrolled public recovery recipient.

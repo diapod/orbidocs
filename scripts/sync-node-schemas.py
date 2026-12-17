@@ -315,6 +315,7 @@ SCHEMA_WHITELIST = (
     "agora-recovery-line-history-readback.v1.schema.json",
     "participant-recovery-bundle.v2.schema.json",
     "p059-provider-publication-request.local.v1.schema.json",
+    "p059-provider-publication-response.local.v1.schema.json",
     "p059-credential-expiry.local.v1.schema.json",
     "agora-recording-delete.local.v1.schema.json",
     "agora-recovery-device-cut.v1.schema.json",

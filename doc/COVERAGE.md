@@ -757,6 +757,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`organization-subject.v1.schema.json`](schemas-gen/schemas/organization-subject.v1.md) | `13` | `12` | `yes` | `yes` | `1` | `1` |
 | [`p059-credential-expiry.local.v1.schema.json`](schemas-gen/schemas/p059-credential-expiry.local.v1.md) | `5` | `1` | `no` | `yes` | `0` | `0` |
 | [`p059-provider-publication-request.local.v1.schema.json`](schemas-gen/schemas/p059-provider-publication-request.local.v1.md) | `0` | `0` | `no` | `yes` | `0` | `0` |
+| [`p059-provider-publication-response.local.v1.schema.json`](schemas-gen/schemas/p059-provider-publication-response.local.v1.md) | `0` | `0` | `no` | `yes` | `0` | `0` |
 | [`package-capability-contract.v1.schema.json`](schemas-gen/schemas/package-capability-contract.v1.md) | `6` | `3` | `yes` | `yes` | `1` | `1` |
 | [`package-capability-declaration.v1.schema.json`](schemas-gen/schemas/package-capability-declaration.v1.md) | `11` | `7` | `yes` | `yes` | `1` | `3` |
 | [`package-capability-diagnostic.v1.schema.json`](schemas-gen/schemas/package-capability-diagnostic.v1.md) | `5` | `0` | `yes` | `yes` | `1` | `1` |
@@ -1866,6 +1867,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`organization-subject.v1.schema.json`](schemas-gen/schemas/organization-subject.v1.md) | [`requirements-008-org-subject-rollout.md`](project/50-requirements/requirements-008-org-subject-rollout.md) | [`story-001-swarm-node-onboarding.md`](project/30-stories/story-001-swarm-node-onboarding.md), [`story-004-pod-client-onboarding.md`](project/30-stories/story-004-pod-client-onboarding.md) |
 | [`p059-credential-expiry.local.v1.schema.json`](schemas-gen/schemas/p059-credential-expiry.local.v1.md) |  |  |
 | [`p059-provider-publication-request.local.v1.schema.json`](schemas-gen/schemas/p059-provider-publication-request.local.v1.md) |  |  |
+| [`p059-provider-publication-response.local.v1.schema.json`](schemas-gen/schemas/p059-provider-publication-response.local.v1.md) |  |  |
 | [`package-capability-contract.v1.schema.json`](schemas-gen/schemas/package-capability-contract.v1.md) |  |  |
 | [`package-capability-declaration.v1.schema.json`](schemas-gen/schemas/package-capability-declaration.v1.md) |  |  |
 | [`package-capability-diagnostic.v1.schema.json`](schemas-gen/schemas/package-capability-diagnostic.v1.md) |  |  |
@@ -2433,7 +2435,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`doc/project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md`](project/40-proposals/090-inference-execution-provenance-and-non-local-disclosure.md) | [`middleware-channel-accepted.v2.schema.json`](schemas-gen/schemas/middleware-channel-accepted.v2.md), [`middleware-channel-frame.v2.schema.json`](schemas-gen/schemas/middleware-channel-frame.v2.md), [`middleware-channel-hello.v2.schema.json`](schemas-gen/schemas/middleware-channel-hello.v2.md), [`middleware-channel-host-capability-call.v2.schema.json`](schemas-gen/schemas/middleware-channel-host-capability-call.v2.md) |
 | [`doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md`](project/40-proposals/091-file-backed-configuration-and-explainable-composition.md) | [`capability-guidance.v1.schema.json`](schemas-gen/schemas/capability-guidance.v1.md) |
 
-- Canonical schemas: `1104`
-- Generated schema docs: `1105`
+- Canonical schemas: `1105`
+- Generated schema docs: `1106`
 - Positive examples: `893`
 - Negative examples: `892`
