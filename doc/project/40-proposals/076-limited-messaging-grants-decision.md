@@ -150,7 +150,8 @@ passport types preserve the distinction between two authority proofs.
 [P040-F2F-001 revision 1](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#issuer)
 defines participant consent for the owner's private allocation.
 [P024-F2F-001](024-capability-passports-and-network-ledger-delegation.md#f2f-consent)
-owns its implementation.
+owns ordinary issuance. [P024-F2F-002](024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
+owns the private successor after identifier cutover.
 Keep the delegated templates closed. In F2F04 reject a Messaging
 invitation, receipt or receive grant as authority for a direct copy,
 custody or recovery. Never retry a refused delegation as a V1 consent.

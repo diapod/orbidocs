@@ -108,6 +108,11 @@ Keep the [P065-F2F-003 refusal](065-local-relationship-layer/f2f-policy-probes.m
 as a regression case with a snapshot that lacks the ID.
 Exercise the registered branch separately with P024-F2F-001.
 
+Repeat both branches for [P024-F2F-002](024-capability-passports-and-network-ledger-delegation.md#f2f-cutover).
+Keep the same capability meanings. A successor passport needs its
+own verified profile. Registration alone cannot upgrade a V1 grant
+or extend the official service profile.
+
 ## Status
 
 `promoted`

@@ -877,6 +877,30 @@ and verify the same usage. Reuse her display name on an unrelated
 contact and verify no inherited override. Changing comment limits
 leaves opinion, rumor and opaque deposit rules unchanged.
 
+##### Showing a contact exception {#f2f-limit-preview}
+
+**Additional F2F09 check, 2026-12-17.** Preserve the
+[frozen per-field precedence](065-local-relationship-layer/f2f-policy-baseline.md#limits).
+A group supplies an inherited preference. A hard ceiling remains
+binding even when the owner selects a larger value for one contact.
+
+Reuse the same resolver for preview and admission. For each field
+compare the explicit contact value with the value inherited without
+that field. Apply the same local ceilings to both. Show the owner the
+source, both values and the capped results. Report usage and reservations
+separately. Actual admission also checks the transfer and its grant.
+Warn when a matching group supplies the inherited value and the
+exception exceeds it, even if a ceiling masks the difference.
+Recompute all fields on contact, membership, group or ceiling changes.
+Keep each exception until the owner explicitly removes that field.
+
+P065-F2F-002 supplies these comparisons only to the
+[P098 owner view](098-alpha-ui.md#f2f-limit-warning). Check the owner
+and the revisions of the preferences, memberships and applicable limits
+at save. On drift discard the stale edit and require review of the new
+preview. Unresolved policy cannot supply a permissive preview or enable
+intake.
+
 #### Middleware Trust Requirements Declaration
 
 Middleware packages declare *trust requirements*, not trust decisions.
@@ -1278,4 +1302,4 @@ tasks changes the Alpha gate.
 | --- | --- | --- | --- | --- |
 | P065-F2F-001 | Freeze independent selection and receiver policy | done | P065-M6, P042-F2F-001, P040-F2F-001 | [Design frozen, revision 1, 2026-12-17](065-local-relationship-layer/f2f-policy-baseline.md#revision-1). F-01–F-07 fix owner and peer evidence, group outcomes, attempt bindings, decision precedence, limits, preference recovery and [F2F01–F2F10 expectations](065-local-relationship-layer/f2f-policy-baseline.md#acceptance). Execution evidence remains open. |
 | P065-F2F-003 | Exercise resolver and receiver policy in isolation | todo | P065-F2F-001 | [Probe plan frozen, revision 1, 2026-12-17](065-local-relationship-layer/f2f-policy-probes.md#revision-1). Run [F-01–F-07](065-local-relationship-layer/f2f-policy-probes.md#owner) in Node with two owners per side. Compare three plans before deduplication. Capture grants and keys at dispatch. Exercise group outcomes, crossed identities, blocks, prompts, all P040 rows including the unregistered ID refusal, expiry, limits in both orders and incomplete recovery. Record missing inputs before extending any port. Require [reproducible results](065-local-relationship-layer/f2f-policy-probes.md#completion) for both success and refusal. |
-| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-003, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. Run [F2F09 recovery](065-local-relationship-layer/f2f-policy-baseline.md#restore) through both backup paths. After registration and parity repeat the standing readable best-effort case with live issuance. Refuse a mismatched recipient before cached results. Exercise repeated prompts with automatic contact creation enabled. No implicit contact changes. Disable intake without releasing a live promise. Withdraw a view and a grant independently. |
+| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-003, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. Supply the [F2F09 owner comparison](#f2f-limit-preview) across changes in membership, limits and caps. Run [F2F09 recovery](065-local-relationship-layer/f2f-policy-baseline.md#restore) through both backup paths. After registration and parity repeat the standing readable best-effort case with live issuance. Refuse a mismatched recipient before cached results. Exercise repeated prompts with automatic contact creation enabled. No implicit contact changes. Disable intake without releasing a live promise. Withdraw a view and a grant independently. |

@@ -723,6 +723,45 @@ and caller-supplied targets. A route or group change
 cannot expand a previously approved audience. Reusing the same record
 in a new delivery requires its own authority.
 
+##### Personal proof at identifier cutover {#f2f-proof}
+
+**Successor checks proposed 2026-12-17.** Preserve the
+[revision 1 grammar](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar)
+and refusal controls. P042-F2F-006 must check the
+[P024-F2F-002 profile](024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
+separately before enabling it. Check the AD target, grant discriminator,
+INAC mode, peer and recipient bindings together. Include the
+`agora-destination` selector on the independent relay leg. Reject
+mixed live credentials and unrecognized combinations without fallback.
+Check payload compatibility separately. The [V1 blob](../../schemas/memarium-blob.v1.schema.json)
+uses a `did:key` signer. Return that exact historical buffer only on
+the authorized recovery path. Never treat its signature as live consent.
+Keep new sealed deposits off after cutover until P036 and P042-F2F-006
+verify a compatible signed envelope. Check readable records against
+their own current family profile, including P104-023 for Agora.
+
+Reuse the correlated WSS exchange. The P104 participant signature alone
+uses 4,627 + 114 raw bytes. A single 512-byte `meta` value cannot carry
+it. Exercise a typed, bounded proof during negotiation. Reuse an existing
+authenticated field if it fits. Otherwise record the failing frame and
+review the smallest versioned extension. Never fragment a signature
+across metadata entries. A digest or short-lived reference may select
+an already verified proof for the exact challenge and signed inputs
+on the same session. A reference alone proves nothing. Refuse a missing
+or substituted proof before any protected effect. Never widen the
+general metadata budget.
+
+Run both schema trees, typed AD and INAC readers, daemon and WSS on
+identical fixtures. Measure the complete encoded frame with the grant,
+descriptors, proof and maximum adapter metadata. Test the negotiated
+limit and one byte over. On one session swap the challenge, use a
+prompt proof for readiness and reuse an outcome proof for availability.
+Reject each substitution. Require a new proof on retry or reconnect.
+No failure may release the payload. Repeat
+F2F04 and both [F2F06 recovery legs](040-custodial-redelivery-and-tombstones.md#f2f-cutover)
+through the real adapters at live integration. A recorded AD handoff
+cannot prove these checks.
+
 #### Receiver disposition {#f2f-disposition}
 
 **Local contract proposed for P042-F2F-005.** A chooses destinations. B chooses
@@ -885,6 +924,12 @@ case with actual readback. For F2F04 change the sender without
 changing the authenticated caller node. Permit both senders on their
 own attempts so a block cannot mask acceptance of the wrong proof.
 
+**Additional acceptance, 2026-12-17.** Retain the V1-only F2F06 row
+below for the original profile. Run [post-cutover recovery](040-custodial-redelivery-and-tombstones.md#f2f-cutover)
+separately under current authority. For F2F09 pair the storage run with
+the [local override warning](098-alpha-ui.md#f2f-limit-warning).
+Report these results separately from revision 1.
+
 | ID | Exercise | Required result |
 | --- | --- | --- |
 | F2F01 | A selects D, B and C. Compare inline group, explicit targets and named route in fresh runs. Reject a route with inline stages and a caller target outside host policy. Repeat with a destination-bound submission and an unclassified peer leg. | One AD call per compatible plan with the same resolved targets. Separate calls for distinct carriers. Missing classification stops peer egress. Identical author bytes, digest, signature and ID at each handoff. No relay proof or recipient list at peers. Direct sharing off sends no peer offer. |
@@ -1017,14 +1062,20 @@ from the [P065-F2F-003 probe plan, revision 1](065-local-relationship-layer/f2f-
 P042-F2F-005 can use the frozen examples while those runs are pending.
 P042-F2F-004 requires separate four-node evidence.
 
+**Additional checks, 2026-12-17.** Track [successor parity](#f2f-proof)
+separately from the frozen V1 cases. P042-F2F-006 can run the original
+fixtures independently. After cutover keep them as isolated controls.
+Use P024-F2F-002 for the successor branch of P042-F2F-006 and require
+both that branch and P104-013 before live successor admission.
+
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P042-F2F-001 | Freeze direct-copy intent and admission | done | P035-001, S023, S017 | [Design frozen, revision 1, 2026-12-17](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1). F-01–F-07 fix the six grammar pairs, dispatch, plan selection, attempt identity, evidence, audience and [F2F01–F2F10 expectations](042-inter-node-artifact-channel/f2f-admission-baseline.md#fixtures). Schema Gate and qualification remain open. |
-| P042-F2F-002 | Admit a copy without a local relay | todo | P042-F2F-005, P042-F2F-006, P040-F2F-004, P024-F2F-001, P065-F2F-003 | Require a session-bound offer and exact peer class before payload. Reserve before debit, isolate prompts and reconcile owner outcomes before replay. Reuse AD admission and the configured storage owner. Verify F2F03 and the F2F06 deposit with and without a relay, including unsupported purpose and failed storage. P040-F2F-005 owns the return. |
+| P042-F2F-002 | Admit a copy without a local relay | todo | P042-F2F-005, P042-F2F-006, P040-F2F-004, P024-F2F-001, P065-F2F-003 | After P104-013 also require P024-F2F-002 and [successor wire parity](#f2f-proof). Require a session-bound offer and exact peer class before payload. Reserve before debit, isolate prompts and reconcile owner outcomes before replay. Reuse AD admission and the configured storage owner. Verify F2F03 and the F2F06 deposit with and without a relay, including unsupported purpose and failed storage. P040-F2F-005 owns the return. |
 | P042-F2F-003 | Compose peer and relay delivery | todo | P042-F2F-002, P065-F2F-002 | Prove target isolation across an interrupted shared stage or use independent calls under the [frozen plan rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans). Exercise F2F01, F2F02, F2F04, F2F09 and F2F10 through existing publishers and AD with the three approved plans, isolated target retries, session continuity, current grants and authorized readback after restart. |
-| P042-F2F-004 | Qualify all three families | todo | P042-F2F-003, P040-F2F-003, P040-F2F-005, P036-013 | Run [F2F01–F2F10](#f2f-acceptance) with the [permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance), [policy vectors](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), live ordinary issuance, exact return, joined views, optional Messaging presentation and withdrawal. Record evidence by family. A carrier smoke alone cannot close this task. |
+| P042-F2F-004 | Qualify all three families | todo | P042-F2F-003, P040-F2F-003, P040-F2F-005, P036-013 | Run [F2F01–F2F10](#f2f-acceptance) with the [permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance), [policy vectors](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), live ordinary issuance, exact return, joined views, optional Messaging presentation and withdrawal. Include the [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover) and [F2F09 owner warning](098-alpha-ui.md#f2f-limit-warning). Record evidence by family and identity profile. A carrier smoke alone cannot close this task. |
 | P042-F2F-005 | Bind one receiver disposition to one host effect | todo | P042-F2F-001, P065-F2F-001 | Prove [static and Flow parity](#f2f-disposition) against a recording storage port using F2F03 inputs and recorded [P065 decisions](065-local-relationship-layer/f2f-policy-baseline.md#rules). P042-F2F-002 tests real storage. Pin the verified input, target binding, prompt approval and replay scope before cached readback. Reject unauthorized effects, stale decisions and premature acknowledgement. |
-| P042-F2F-006 | Align AD and INAC at Schema Gate | todo | P042-F2F-001, P040-F2F-001 | Prove [grammar parity](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar) in both trees, Rust, daemon and WSS. Encode the frozen transfer classes, location-free offers, inline-only pushes, session binding, distinct prepare and readback operations, bounded frames, attempt keys and refusal vectors. Check the [P040 matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions) separately from shape, including missing and overlapping profiles and nested references. Use recorded inputs for pending IDs until P024-F2F-001 proves live issuance. Measure control frames with maximum adapter metadata. Test F2F01–F2F04, F2F06 and F2F09 at the contract boundary. Keep ordinary paths and Messaging compatible. |
+| P042-F2F-006 | Align AD and INAC at Schema Gate | todo | P042-F2F-001, P040-F2F-001 | Prove [grammar parity](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar) in both trees, Rust, daemon and WSS. Encode the frozen transfer classes, location-free offers, inline-only pushes, session binding, distinct prepare and readback operations, bounded frames, attempt keys and refusal vectors. Check the [P040 matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions) separately from shape, including missing and overlapping profiles and nested references. Use recorded inputs for pending IDs until P024-F2F-001 proves live issuance. For the successor use P024-F2F-002 fixtures and the [personal proof checks](#f2f-proof). Measure control frames with maximum adapter metadata. Test F2F01–F2F04, F2F06 and F2F09 at the contract boundary. Keep ordinary paths and Messaging compatible. |
 
 ### Channel follow-up
 

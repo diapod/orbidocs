@@ -339,6 +339,53 @@ outcome through the attempt deadline even if the bytes rotate sooner.
   Respect supersession, author withdrawal and restrictions on current use
   even if historical bytes remain lawfully held.
 
+##### F2F06 across identifier cutover {#f2f-cutover}
+
+**Additional transition case, 2026-12-17.** Preserve the frozen
+[V1 recovery control](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return).
+P040-F2F-005 owns this separate run with [P024-F2F-002](024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
+and the actual AD and INAC handoffs. Before promising a return across
+a known cutoff, verify support for the successor or decline that promise.
+
+1. In a controlled pre-cutover run use the [sealed fixture](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions).
+   A saves the original tuple and decryption material before sending.
+   Lose the reply after B commits at 10 s. A has no claim reference.
+   Let the 300 s attempt expire.
+   Switch both nodes at 600 s and restart. With a 3600 s hold and no
+   tighter bound, the deadline stays at 3610 s. Preserve the private
+   receipt, exact ciphertext, original digest, owner, accounting
+   reference, debit and withdrawal state. Migration alone neither
+   renews nor revokes a hold.
+2. Verify both participants' continuity independently of node succession.
+   Each owner approves the replacement binding and route. Retire the
+   old routes. B renews only the live-query permission for the verified
+   depositor under the recovery agreement. This requires neither the
+   claim reference nor a successful lookup. Keep the deposit immutable.
+3. At 900 s B verifies the current query permission and personal proof
+   before lookup. Use A's original tuple solely to select the live claim.
+   Before disclosure and each later use check the continuing issuer's
+   current status against the original ID, digest and withdrawal history.
+   Only successful availability returns the opaque claim reference.
+   The unavailable result must not distinguish missing from denied.
+4. Run the request and return with separate new single-use invitations,
+   distinct attempt keys and fresh session proofs. B authorizes the
+   request bytes and A the exact original ciphertext. Reuse the recovery
+   handler. Authenticate each leg under the current profile. Verify the
+   outer signature as historical evidence. A decrypts locally, verifies
+   the original author's historical proof and matches the original bytes.
+   Concurrent retries produce one reverse attempt and no new deposit.
+5. Starting from the successful run, vary one input at a time. Refuse
+   live V1 authority, a substituted owner or route, missing continuity
+   and an unavailable successor. Try the old snapshot alone and a
+   conflicting status. At 902 s compare successor proofs observed at
+   901 s and 601 s. Only the former meets the 300 s freshness bound.
+   Disclose no claim in any of these query failures.
+   Separately revoke return authority after a successful query and
+   before dispatch. Send no bytes. Preserve the independently valid hold.
+   Withdraw the underlying grant or reach 3610 s in separate runs.
+   Release only that claim under the usual erasure rules. Reconcile
+   uncertain old attempts before creating any new effect.
+
 ##### Storage limits and rotation {#f2f-limits}
 
 **Proposed, 2026-12-17.** Resolve one local
@@ -654,7 +701,7 @@ four-node qualification remain open.
 | P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036-014 | With rotation off run F2F03/06/09 on exact buffers. Use a recording return boundary. Check sealed storage without a key, host and owner limits, crashes after debit and after commit before the receipt, cleanup, competing writes, exact retry, expiry and restart. Compare AD and Memarium owner guarantees before adding storage. |
 | P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F02, F2F07 and F2F09 evidence at the custody boundary. Separate historical admission, promised hold and current readback after expiry and rotation. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
 | P040-F2F-004 | Bound inventory and exercise opt-in rotation | todo | P040-F2F-002, P042-F2F-005 | Run [F2F09 storage vectors](#f2f-rotation-tests) against the owner port with resolved dispositions and [P065 limits](065-local-relationship-layer/f2f-policy-baseline.md#limits). P042-F2F-003 covers transport. Prove concurrent reservations, stable ordering, physical headroom and restart. Preserve promises and refuse unsafe replacement. |
-| P040-F2F-005 | Recover a deposit through AD | todo | P040-F2F-002, P042-F2F-002 | Run the [F2F06 return sequence](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return) with two ordinary participants. Check authority after the attempt cutoff, refusal on expiry and route substitution, rebind, exact recovery and uncertain replies. Record any missing carrier binding before extending it. Include a lost deposit receipt and concurrent retries of one request. A submitted request cannot close this task. |
+| P040-F2F-005 | Recover a deposit through AD | todo | P040-F2F-002, P042-F2F-002, P024-F2F-002 | Run the [F2F06 return sequence](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return) with two ordinary participants. Check authority after the attempt cutoff, refusal on expiry and route substitution, rebind, exact recovery and uncertain replies. Record any missing carrier binding before extending it. Include a lost deposit receipt and concurrent retries of one request. Repeat [across cutover](#f2f-cutover) with a V1 hold and fresh successor authority. A submitted request cannot close this task. |
 
 ### Other follow-up
 

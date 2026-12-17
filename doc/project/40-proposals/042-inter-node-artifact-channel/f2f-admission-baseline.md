@@ -402,6 +402,20 @@ Repeat the sealed run with `max_records` set to one and
 capacity by reading the original result. A fresh deposit needs
 independent authority and room.
 
+**Fixture interpretation, 2026-12-17.** Apply the
+[P040 revision 1 permission matrix](../040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+to the runs above. `inac/push` names the operation. The first positive
+run is prompted readable best effort with single-use `inac.invitation`.
+The pre-issued readable best-effort run must refuse until `inac.direct-copy` is
+registered and parity is proven. Its positive run requires explicit
+repeatable consent. Keep a negative registry snapshot thereafter.
+Never substitute host-local `inac.push` or fall back to a prompt.
+For a positive standing control use committed readable
+`memarium.custody` with its own terms, as in the
+[P065 isolated probes](../065-local-relationship-layer/f2f-policy-probes.md#consent).
+The [successor wire checks](../042-inter-node-artifact-channel.md#f2f-proof)
+are separate from this V1 fixture.
+
 **Clock control for F2F02, F2F03 and F2F09.** At second 0 approve a
 300-second attempt. Negotiate at 5 with readiness expiring at 20.
 At 20 refuse the stale reservation. In another run replace the session

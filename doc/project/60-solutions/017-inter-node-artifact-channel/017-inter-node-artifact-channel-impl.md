@@ -305,6 +305,14 @@ even on a trusted session. Pass a verified binding to the AD owner
 before terminal replay. The ordinary invitation and Messaging paths
 keep their existing semantics.
 
+Exercise the [successor frames](../../40-proposals/042-inter-node-artifact-channel.md#f2f-proof)
+at the WSS decoder and hand the typed proof to S006. Record the
+encoded sizes of the complete offer, answer, push and readback
+with the actual descriptor and composite evidence. At the bound
+and one byte over, distinguish size refusal from an invalid proof.
+Reject cross-session references even on the same worker. Preserve
+ordinary metadata limits and the original V1 controls.
+
 Reuse the peer worker for both legs of negotiation. At
 `node:daemon/src/peer_runtime_host.rs` the established-session path
 avoids dialing but still selects by node. Pin the worker generation

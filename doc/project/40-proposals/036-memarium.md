@@ -749,6 +749,15 @@ Check the returned original against the transfer digest after restart.
 A parsed envelope, archived fact or queued retrieval cannot establish
 that result.
 
+In the [F2F06 cutover run](040-custodial-redelivery-and-tombstones.md#f2f-cutover)
+reopen the existing claim in the same private space. Retain its exact
+bytes, debit and deadline. Accept a new recovery binding only from
+the verified owner path. Never derive it from a replacement node ID.
+For new sealed deposits supply P042-F2F-006 with a current blob fixture
+and a historical return control. If the existing envelope cannot carry
+the current signer, record the missing binding and require a reviewed
+successor before enabling new writes.
+
 ## Federated Replication Through AD/INAC
 
 Planned post-MVP continuation (2026-10-11), owned jointly with

@@ -84,6 +84,11 @@ disclosing the grant or sending bytes.
 Keep the P104 cutover independent. No conversion to a service passport,
 Messaging delegation, sovereign status or a signing proxy.
 
+**Applicability, 2026-12-17.** Revision 1 covers pre-cutover V1.
+After P104-013 refuse live F2F without the [P024-F2F-002 successor](../024-capability-passports-and-network-ledger-delegation.md#f2f-cutover).
+Keep existing holds under their original terms. See the separate
+[transition case](../040-custodial-redelivery-and-tombstones.md#f2f-cutover).
+
 Keep the issuer's private decision authoritative for withdrawals.
 Reuse P024's append-only revocation fact. Apply the tighter of the
 local and profile freshness bounds through S006. Bind the decision

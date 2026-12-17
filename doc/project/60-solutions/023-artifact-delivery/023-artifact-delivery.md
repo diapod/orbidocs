@@ -1531,6 +1531,16 @@ class or grant from fixture data. Check call counts as well as targets.
 The [INAC frame checks](../017-inter-node-artifact-channel/017-inter-node-artifact-channel.md#f2f-copies)
 require separate observations after the real adapter builds the frames.
 
+For [P024-F2F-002](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
+reuse per-target authorization and the recording adapter. Compare
+the chosen profile, owner, grant digest and attempt with the actual
+[INAC frames](../../40-proposals/042-inter-node-artifact-channel.md#f2f-proof).
+Exercise an old queued peer leg after restart. Never substitute a
+new ID or grant on the old attempt. Reconcile uncertain work before
+a fresh approval. Keep the relay intent independent. Repeat both
+directions of [F2F06](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-cutover)
+without reserializing the stored deposit.
+
 Follow the [P042 handoff table](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
 Resolve a frozen audience before node deduplication. Use the approved
 target binding to project a reserved descriptor on the peer leg only.

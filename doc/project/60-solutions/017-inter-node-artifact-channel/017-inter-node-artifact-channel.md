@@ -203,6 +203,13 @@ the adapter performed the offer. Even with a supplied authorization,
 require a fresh bound challenge before payload. Leave ordinary
 traffic unchanged.
 
+For [P042 successor negotiation](../../40-proposals/042-inter-node-artifact-channel.md#f2f-proof)
+verify the personal proof under P024-F2F-002 on the authenticated
+session before prompting or consulting a previous outcome. Bind the
+issued grant on the subsequent offer. Check the exact challenge and
+purpose even on a reused connection. Expire proof references on session
+loss. A verified peer node cannot stand in for its participant.
+
 At Node `16e6cbe7e`, `node:ad-host/src/transport.rs` can use an
 opaque request key as the legacy artifact ID and derive standard
 push keys from delivery and stage IDs. At P042-F2F-006 check the
@@ -218,8 +225,10 @@ to both prompted invitations and pre-issued grants. Reuse
 A passport push without a verified offer is a negative F2F03 control.
 Test stale replies, plain accepts and a missing reservation. No bytes
 or fetch handle leave A on unsupported paths. Keep F2F prompts
-independent of `contact_creation_after_accept`. Both positive paths
-require the [receiver disposition](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition)
+independent of `contact_creation_after_accept`. Use committed readable
+custody as the standing positive control. Refuse pre-issued readable
+best effort until [registration and parity](../../40-proposals/072-capability-registry.md#f2f-consent).
+Every admission requires the [receiver disposition](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition)
 and inventory check at admission. In F2F09 verify that two device
 routes for one contact share the same local allowance. Preserve
 passport consumption independently of storage release. A transfer

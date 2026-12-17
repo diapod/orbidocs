@@ -483,6 +483,13 @@ per kind. Distinguish overrides from inherited values. Explain which
 future copies may rotate before enabling it. Show sizes and counts
 without revealing hidden content. F2F09 must show that changing an
 allowance cannot enable unattended intake or remove a live promise.
+
+Use the [F2F09 contact warning](../../40-proposals/098-alpha-ui.md#f2f-limit-warning)
+for both membership and preference edits. Render S032's owner-scoped
+comparison with localized values. Keep the configured exception
+distinct from the capped result. Remove only the chosen field when
+restoring inheritance. Cancel leaves the settings unchanged. Refresh
+on stale input and clear the preview on owner change.
 After [profile recovery](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#restore),
 mark unverified settings as inactive. Show which limits require
 owner review and whether usage reconciliation still blocks intake.

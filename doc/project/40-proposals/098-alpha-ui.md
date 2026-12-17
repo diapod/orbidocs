@@ -1566,6 +1566,36 @@ Separate acceptance, current availability and verified return in the
 depositor's view. A queued request cannot be shown as recovery.
 Exercise F2F03/05/06 with a second owner on the receiving node.
 
+#### F2F09 contact exception warning {#f2f-limit-warning}
+
+For [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-tracker)
+exercise the [P065 preview](065-local-relationship-layer.md#f2f-limit-preview)
+in S001. Use the comment example with Ola's explicit eight records.
+With only `trusted` active the inherited count is six. Add her to
+the four-record group after setting the exception. Before saving show
+that the count stays at eight, bytes stay at 2 MiB and the inherited
+lifetime falls from seven days to one. Repeat by lowering an existing
+group limit and by editing the contact last. Keep the warning visible
+in the receiving owner's settings after changes made elsewhere.
+
+> Your limit for comments from Ola is 8. Removing her exception
+> restores the group limit of 4.
+
+Offer "Keep 8" and "Use group limit (4)". With an operator cap of five,
+show that keeping eight permits at most five. With a cap of three,
+show three for either choice and keep the exception visible. In a
+separate run at cap five, restore inheritance with five live copies.
+Keep all five, refuse another and leave bytes, lifetime, other kinds
+and consent unchanged. Repeat for byte and time exceptions separately.
+At or below the group value show the source without an excess warning.
+
+Add an independent 1.5 MiB exception for Ola. While "Use group limit (4)"
+is open, lower the group count to two elsewhere. Reject the stale save.
+After review, restore count inheritance and verify two records, 1.5 MiB
+and one day. Repeat with a changed operator ceiling. Switch owner during
+preview. Hide Ola's settings and refuse the stale edit. No warning,
+membership or limit reaches the sender.
+
 ## Trade-offs
 
 | Option | Benefit | Cost / decision |

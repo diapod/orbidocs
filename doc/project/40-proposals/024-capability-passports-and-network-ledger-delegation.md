@@ -228,6 +228,74 @@ For one copy bind the digest and enforce a single use independently.
 A profile without a use counter requires explicit repeatable consent.
 Refuse unsupported suites or carriers. Do not silently downgrade.
 
+##### Private consent after identifier cutover {#f2f-cutover}
+
+**Proposed, 2026-12-17.** P024-F2F-002 owns the successor to the private
+V1 profile. At [P104-013](104-post-quantum-cryptographic-migration.md#73-keys-and-identifiers)
+disable live F2F on any path without a qualified current profile.
+Preserve independent Agora publication. Keep the frozen V1 combinations
+as pre-cutover controls. Never rewrite signed IDs or infer consent
+from succession, a V3 service grant or a Messaging delegation.
+
+**Reuse and boundaries.** Use P024-010 for the local participant mandate,
+P024-F2F-001 for constrained issuance and [S006](../60-solutions/006-capability-binding/006-capability-binding.md#f2f-consent)
+for verification. Preserve the [four permission rows](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions),
+including single use, explicit repeatability, limits and withdrawal.
+Reuse the [P072 registration check](072-capability-registry.md#f2f-consent)
+from P024-F2F-001. At Schema Gate compare existing scope readers and
+freeze a distinct version discriminator and exact projections. No version
+is allocated here.
+
+1. **Grant.** B directly signs a fresh grant for B's current allocation.
+   Bind the federation, issuer and issuing node, target node, sole
+   caller node, capability, exact profile and terms, fresh ID and finite
+   validity. Verify the `participant:did:obx` and `node:did:obx` bindings
+   against P104-016 descriptors and the approved local and peer evidence.
+   Pin ID and full signed digest in the private decision. Recheck status
+   before readiness, emission and commit. Bind a signed withdrawal to
+   the exact grant and issuer. Refuse stale, conflicting or unknown status.
+   For a surviving V1 hold, reconcile the original private decision
+   and withdrawal history first. Only the proven continuing issuer
+   may attest current status or withdraw that hold under a new key.
+   Sign the original ID and digest, decision revision, status and
+   observation time. Refuse future observations, revision rollback
+   and disagreement with the current private decision. Enforce the
+   original freshness limit or a shorter one. A positive proof cannot
+   clear a withdrawal or authorize another transfer. Test a new key
+   without continuity and a still-fresh positive replayed after
+   withdrawal and restart.
+2. **Personal caller.** When consent is personal, A proves possession
+   of the signing key independently bound to B's approved contact or
+   invitation. Cover the federation, both nodes, the opaque recipient
+   binding, direction, operation, attempt, descriptor and terms digests,
+   deadline and a fresh challenge from the verifier on the pinned
+   session. Bind the grant ID and full signed digest when present.
+   A pre-grant proof can request a prompt only. Repeat with the issued
+   grant before readiness. Challenge push, outcome, availability,
+   request and return independently. For a live query bind the original
+   deposit tuple and current query permission. Never require the lost
+   receipt or let a spent grant authorize the query.
+   Never disclose a global participant ID where the approved binding
+   requires a pairwise key.
+3. **Verification.** Reuse P104-020 composite records and
+   `mldsa87+ed448@v1` for grant, status, withdrawal and caller proofs.
+   Pin distinct signing domains, exact `JcsV1` preimages and expected
+   keys per role. Require both components. Compare preimages and key
+   IDs across Rust and Python, then cross-verify both sets of signatures.
+   Independent signatures may differ. Retry with the original signed
+   grant bytes. A valid session proves only its node.
+   Fail closed on missing personal evidence, including after reconnect.
+
+**Acceptance.** Exercise prompted, standing, committed and sealed cases
+with two ordinary participants per node. Swap participants while keeping
+the node fixed and both controls allowed. Substitute a service passport,
+old ID, mixed suite, wrong domain, grant, session or expired challenge.
+Reject before prompt, lookup, debit or payload as applicable. Test
+withdrawal through restart. Keep the unregistered-ID refusal in both
+profiles. Hand fixtures to [P042-F2F-006](042-inter-node-artifact-channel.md#f2f-proof)
+and current authority to the [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover).
+A fixture pass alone cannot authorize live traffic.
+
 #### Service scope at the P104 identity cutover {#service-scope}
 
 **P024-014, implementation pending.** The [P076-049 r3 service profile](076-federation-identity-and-network-selector/service-evidence-baseline.md#scope)
@@ -847,9 +915,16 @@ uses recorded verified inputs. Repeat with real issuers here. Run the
 standing readable best-effort positive case only after registration
 and parity. Keep the unregistered-ID refusal as a control.
 
+P024-F2F-002 qualifies the issuer and verifier with controlled successor
+identities independently of live routing. Reuse P024-F2F-001's issuer
+checks under the active profile. Keep V1 runs isolated after cutover.
+P042-F2F-006 checks carrier parity. P042-F2F-002 repeats the checks live
+after P104-013. The optional profile adds no prerequisite to Alpha.
+
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P024-F2F-001 | Issue and verify [private consent](#f2f-consent) | todo | P040-F2F-001, P024-010 | Exercise the F2F01/03/04/06 grant checks with real ordinary issuers and scoped revocation at the issuer boundary. Prove constrained signing, owner isolation, exact caller and target, the [P065 shared-node substitutions](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), single-use return invitations and the [P072 registration gate](072-capability-registry.md#f2f-consent). Preserve all general issuer, service and delegation refusals. |
+| P024-F2F-002 | Qualify [composite private consent and peer evidence](#f2f-cutover) | todo | P024-010, P040-F2F-001, P065-F2F-001, P104-016, P104-020 | Pin versioned projections, role domains and withdrawal. Reuse P024-F2F-001 controls with ordinary issuers and controlled successor identities. Verify both components and the four rows, including the registration gate. Record F2F04 substitutions and F2F06 request and return evidence at S006. Supply fixtures for P042-F2F-006 before live admission. |
 
 ## Post-MVP Todo
 

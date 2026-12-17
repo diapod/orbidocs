@@ -107,6 +107,11 @@ Keep `inac.push` host-local and preserve both existing invitation and
 custody classifiers. Include negative advertisement and dispatch tests
 and regenerate registry projections with the actual registration.
 
+Run the same registration controls with the
+[P024-F2F-002 successor](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#f2f-cutover).
+Verify the exact grant profile and version at the consumer. Leave
+the service capability list unchanged.
+
 ## Planned Local Capability Guidance
 
 [P072's local guidance continuation](../../40-proposals/072-capability-registry.md#planned-local-capability-guidance-and-controller-discovery)

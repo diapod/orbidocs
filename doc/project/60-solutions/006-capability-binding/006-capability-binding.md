@@ -266,6 +266,18 @@ control while `inac.direct-copy` is unregistered. Expire required
 evidence before the predicate TTL and refuse at that boundary.
 P024-F2F-001 must repeat with actual issuance.
 
+For [P024-F2F-002](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
+reuse the same scope evaluation after verifying the selected profile.
+Check grant, status, withdrawal and personal proof under separate
+domains and expected keys. Match one complete row before use.
+Keep verification of historical V1 signatures separate from live
+authorization. Test F2F04 with a warm cache across the switch and
+F2F06 with a valid old receipt but no new recovery authority.
+Neither may authorize a live request. Test the lost-receipt case with
+fresh query permission before lookup. Reject a query proof used to
+request a return. Recheck current withdrawal evidence for the old hold
+separately from the new invitations.
+
 F2F04 reverses two matching profiles with different ceilings and
 substitutes another local issuer under the same caller. Refuse both
 orders and the substituted issuer. Keep the general OR rule for other

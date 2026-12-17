@@ -475,6 +475,12 @@ Require exact reverse delivery without ordinary ingest or export.
 Check rebind, expiry and withdrawal at emission. Neither a submitted
 request nor a response reference proves recovery.
 
+At [identifier cutover](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-cutover)
+compare the pre-restart claim with the reopened one. Check one debit,
+unchanged expiry and identical bytes after a lost reply. Resolve fresh
+return authority outside the store. A new route cannot move the hold
+to another owner or resurrect a withdrawn claim.
+
 ### Proposed direct-copy inventory {#f2f-inventory}
 
 For [P040-F2F-004](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits)
