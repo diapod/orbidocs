@@ -8050,6 +8050,15 @@ corresponding row and full campaign.
 
 ### P104-004 criteria and diagnostic history {#p104-004-tracker-history}
 
+#### Exact retries in four stores (2026-12-17) {#p104-exact-retry}
+
+Node `309909ca9` ran the [same five submissions](node:docs/evidence/federation-cryptography/2026-12-17-exact-retry.md)
+through local P059 publication, provider CAS, private Vault PUT and
+Messaging preparation. All twenty reads returned the first bytes.
+Publication invoked its callback once. Reopening the line preserved
+the original receipt and head even after a conflicting request.
+The stores retain separate transactions and authority checks.
+
 #### Recovery in twelve fresh federations (2026-12-16) {#p104-recovery-series}
 
 The [combined series](node:docs/evidence/federation-cryptography/2026-12-16-joined-matrix.md)
@@ -10495,6 +10504,15 @@ admissions and zero peer writes. The operational NTS gate remains open.
 **Installed fragment deadlines (2026-12-03).** The [fresh two-daemon retake](#p104-installed-mailbox-deadline) retained exact direct and four-fragment readback while both elapsed and beyond-retention fragment deadlines joined six earlier terminal refusals with zero additional INAC/cache effects. All 13 signed PDUs passed exporter checks. The synthetic-clock diagnostic resolves the installed deadline disposition only; late receive, operational time, erasure, production mapping and fresh qualification remain open. Where P104-018 selects time-dependent secret retirement, model the order of delivery and retirement before Rust implementation and compare the same traces. Wire P104-018 into both daemon-installed Matrix paths. Freeze authenticated header, KDF context and nonce handling with a cross-reader vector. Run the §3.2 local-recipient check after direct delivery and after chunk reassembly. Exercise two nodes through send → Matrix event/chunks → open → INAC → peer artifact readback. Cover sender/recipient mismatch, `sender-unauthenticated`, unknown suite, retired key, revocation during send, and retry after room repair. Cryptographic refusal causes zero INAC admissions or peer artifact writes. Measure complete encoded events and exercise the existing bounded chunk store, dated v1 read, pending delivery at cutover, retirement and operator recovery per §4. Expire v1 items where AD controls retention. S023, AD host and daemon signer integration owners
 
 ### P104-006 criteria and diagnostic history {#p104-006-tracker-history}
+
+#### Recording retries (2026-12-17) {#p104-recording-exact-retry}
+
+In the [shared local tests](#p104-exact-retry), changing a recipient hint
+and recomputing the digest at the same artifact version produced a PUT
+conflict. The first acceptance time and single charge survived both
+retries. Messaging returned the installed preparation to the competing
+worker after reopen. The external effect is covered separately by the
+[deployment series](#p104-recording-series).
 
 #### Recording on the shared build (2026-12-16) {#p104-recording-series}
 
