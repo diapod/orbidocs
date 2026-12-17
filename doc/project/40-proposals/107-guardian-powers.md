@@ -1,10 +1,9 @@
 # Proposal 107: Guardian Powers
 
 Status: **Proposed (Draft)**. Date: **2026-11-29**.
-**2026-12-17.** [P076-049 revision 2](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-2)
-retains the [service powers](#service-powers) frozen in D32.
-[Revision 3](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3)
-proposes a separate organization decision alongside D32.
+**2026-12-17.** [P076-049 revision 3](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3)
+retains the [service powers](#service-powers) frozen in D32 and
+freezes the separate organization approval rule in D33.
 P107-001 and P107-014 remain open.
 
 Based on:
@@ -1078,7 +1077,9 @@ D32 was proposed on 2026-12-16 and frozen for
 on 2026-12-17. Revision 2 preserves D32. It applies D2 after
 resolving any explicit service default and exact override. Each
 federation chooses its own rules within that contract.
-D33 is proposed on 2026-12-17 for P076-049 revision 3.
+D33 was frozen on 2026-12-17 with P076-049 revision 3. Only a
+signed successor pack can change the [organization voting rules](076-federation-identity-and-network-selector/organization-service-decisions.md#rules).
+D32 remains unchanged.
 
 | ID | Decision | Options considered | Consequences |
 |---|---|---|---|

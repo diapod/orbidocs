@@ -1,11 +1,10 @@
 # P076-049 – Official service evidence
 
-Status: **Revision 3 candidate, 2026-12-17** for
-[P076-049](../076-federation-identity-and-network-selector.md#service-evidence-cutover).
-Revision 2 remains the last frozen design. The sections below specify
-the proposed combined target. Schema Gate, signed fixtures, the combined
-P105 D9 freeze, federation adoption and runtime qualification remain
-separate.
+Status: **Design frozen at project level, revision 3, 2026-12-17.**
+[P076-049](../076-federation-identity-and-network-selector.md#service-evidence-cutover)
+closes on the service contract and its acceptance criteria. Schema
+Gate, signed fixtures, capacity measurements, the combined P105 D9
+freeze, federation adoption and runtime qualification remain separate.
 
 Based on: [P076 service cutover](../076-federation-identity-and-network-selector.md#service-evidence-cutover)
 and [predictable operator configuration](../../10-challenges/091-predictable-operator-configuration.md).
@@ -49,8 +48,8 @@ still pending in that revision.
 
 ### Revision 2 {#revision-2}
 
-**Accepted and frozen at project level on 2026-12-17.** The r2 text
-at `0310b3a8` covered F-01–F-07 and SE01–SE10. Keep its
+Frozen on 2026-12-17 and superseded by [revision 3](#revision-3).
+The r2 text at `0310b3a8` covered F-01–F-07 and SE01–SE10. Keep its
 [attestor time rule](#attestor-time) in F-06 and the associated
 [boundary cases](#attestor-time-cases) in r3. Checking only
 the grant and passport would allow reliance after the appointment
@@ -67,11 +66,17 @@ checks on the complete composition before D9.
 
 ### Revision 3 {#revision-3}
 
-**Proposed 2026-12-17.** [P076-052](organization-service-decisions.md#decision)
-adds optional organization votes to the combined root and replaces
-the single `decision-ref` in the pre-release v2 design with
-a signed `decision-refs` map. Revision 2 allowed
-only Guardian approval, with one digest or none. Preserve those
+**Accepted and frozen at project level on 2026-12-17.** The reviewed
+design at `ee3d04dc` covers F-01–F-07, SE01–SE10 and the fixed
+[P076-052 electorate and decision rules](organization-service-decisions.md#decision)
+with OA01–OA10. [P107 D33](../107-guardian-powers.md#decision-record)
+keeps organization votes separate from Guardian powers. Dynamic
+membership remains deferred to P103-020.
+
+Revision 3 lets the combined root require organization votes.
+It replaces the single `decision-ref` in the pre-release v2 design
+with a signed `decision-refs` map. Revision 2 allowed only Guardian
+approval, with one digest or none. Preserve those
 decision cases under the new layout. Reject the old scalar shape.
 Keep the family names for the single pre-release cutover. The v3
 passport, v2 body, act ID, signing domains, service custody and r2
@@ -527,7 +532,8 @@ the combined gate. No production capacity is claimed here.
 [P076-050](service-evidence-implementation.md) tracks the implementation
 review and SI01–SI10. Include the same [time cases](#attestor-time-cases)
 in the isolated and integrated runs. Preserve frozen r2 outcomes
-for unchanged policies. The r3 additions and measurements remain open.
+for unchanged policies. Implementation, signed test results and
+measurements for r3 remain open.
 
 1. Use [revision 3](#revision-3) for the combined fields. Keep the
    P024-014 service passports and P105-005 common shape unchanged.

@@ -2,7 +2,9 @@
 
 Status: **Proposed (Draft)**. Date: **2026-11-28**. Revised: **2026-11-29**
 (threshold shorthand, decision bundles, location independence).
-Proposed 2026-12-17: [organization service decisions](#org-service).
+On 2026-12-17 [P076-049 revision 3](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3)
+froze the [organization service decision rules](#org-service).
+P103-019 remains open for implementation and signed fixtures.
 
 Based on:
 

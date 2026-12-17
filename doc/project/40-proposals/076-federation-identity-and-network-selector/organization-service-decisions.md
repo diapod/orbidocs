@@ -1,8 +1,11 @@
 # P076-052 – Organization votes on service endorsements
 
-Status: **Design candidate, 2026-12-17.** This is the organization
-part of [P076-049 revision 3](service-evidence-baseline.md#revision-3).
-Implementation, measured limits and D9 approval remain open.
+Status: **Design frozen at project level, 2026-12-17.**
+[P076-049 revision 3](service-evidence-baseline.md#revision-3) covers
+the fixed electorate, decision rules and OA01–OA10 criteria.
+[P076-052](../076-federation-identity-and-network-selector.md#org-service-decisions)
+remains open for implementation and signed results. Measurements
+and D9 approval follow separately.
 
 Based on: [P076 service authority](../076-federation-identity-and-network-selector.md#service-evidence-cutover),
 [Electum](../103-electum-decision-and-voting-substrate.md#profiles)
@@ -24,7 +27,7 @@ require proof of it. Giving the association Guardian seats changes who
 can authorize the next pack. Inferring votes from signatures confuses
 the members with the people entrusted to sign for them.
 
-## Decision proposed for revision 3 {#decision}
+## Revision 3 decision {#decision}
 
 Keep the [mandate](service-evidence-baseline.md#mandates) as the sole
 source of appointment for this capability. Add an optional signed

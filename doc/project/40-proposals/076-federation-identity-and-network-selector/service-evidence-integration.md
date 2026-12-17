@@ -3,7 +3,7 @@
 Status: **Integration contract candidate 1, 2026-12-17.**
 
 Based on: [predictable operator configuration](../../10-challenges/091-predictable-operator-configuration.md),
-[P076-049 r3 candidate](service-evidence-baseline.md#revision-3),
+[P076-049 frozen revision 3](service-evidence-baseline.md#revision-3),
 [P076-052](organization-service-decisions.md#decision) and
 [P076-050](service-evidence-implementation.md#result).
 The [owner tracker](../076-federation-identity-and-network-selector.md#service-implementation)
