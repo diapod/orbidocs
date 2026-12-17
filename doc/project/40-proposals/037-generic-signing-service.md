@@ -443,6 +443,9 @@ For [SI06 and SI09](076-federation-identity-and-network-selector/service-evidenc
 sign two projections of the same body under different approval
 references. The collector must reject mixed partial signatures.
 Adding a compatible receipt alone leaves the signing bytes intact.
+Repeat [SJ09](076-federation-identity-and-network-selector/service-evidence-integration.md#exchange)
+with the real approvals in both producer directions. Keep approval
+verification and the collection key with the caller.
 The family prepares the projection and verifies authority. The signing
 primitive supplies neither a service mandate nor a Guardian vote.
 

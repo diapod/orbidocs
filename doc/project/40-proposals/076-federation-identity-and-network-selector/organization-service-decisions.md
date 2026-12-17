@@ -315,6 +315,9 @@ decision about who can independently verify it.
    Include both branches in the existing manifest and static budget.
    Retain rosters, verification inputs, snapshots, votes and signatures
    with the [replay evidence](service-evidence-integration.md#handoff).
+   Hand off OA05 partials and OA06 dispute inputs for
+   [SJ09 collection](service-evidence-integration.md#exchange) and
+   [SJ07 replay](service-evidence-integration.md#split) respectively.
    Close P076-052 on the signed OA owner tests. The joint SJ and RC
    results belong to their consumers.
 

@@ -557,7 +557,7 @@ measurements for r3 remain open.
    registration, withdrawal and per-use projections through the same
    core. P104-013 owns live identity and advertisement migration.
    Do not wait for live transport to produce offline test inputs.
-4. [P076-051](service-evidence-integration.md#handoff) joins these
+4. [P076-051 candidate 2](service-evidence-integration.md#handoff) joins these
    results with P105-004/006 and P054-14 through
    [SJ01–SJ10](service-evidence-integration.md#acceptance). Hand
    signed combined fixtures and owner reports to P105-016. The latter

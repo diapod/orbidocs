@@ -168,8 +168,11 @@ with a renewed passport and a route-only change. Only the former
 requires a new endorsement.
 Supply [SJ01](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance)
 with the original signed input, replacement and mismatched or stale
-variants. Exercise registration through S031 without making live
-P104-013 exchange a prerequisite of the offline run.
+variants. In [SJ05](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#offers)
+keep the original signed offers available across the mid-query
+withdrawal. S031 rechecks use independently of advertisement
+freshness. Exercise registration without making live P104-013
+exchange a prerequisite of the offline run.
 
 ### Custom Capabilities
 

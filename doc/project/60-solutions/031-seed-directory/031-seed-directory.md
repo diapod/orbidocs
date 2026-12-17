@@ -263,8 +263,10 @@ For [P076-051 SJ05–SJ08](../../40-proposals/076-federation-identity-and-networ
 separate the source node in this lineage from the offer it reports.
 Group v3 offers by Genesis, issuer, passport ID and signed digest
 after checking ID conflicts. Never merge by bare passport ID.
-Recheck every contributing source before committing the count,
-including responses waiting on a different directory.
+Recheck every contributing source and offer before committing
+the count, including replies waiting on another directory. Fence
+against off-feed evidence changes as well as both checkpoints.
+Exercise the SJ05 and SJ06 races in both readers.
 
 For [P076-052 OA06](../../40-proposals/076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance)
 carry competing org votes and contest evidence in the versioned feed.
@@ -276,12 +278,22 @@ rejection across restart and refuse official weight even with a fresh
 withdrawal view. In SJ08 restore a verified withdrawal independently
 of later disputes. A contested first submission alone supplies none.
 Keep Guardian decisions in the independent P107 view.
+Supply receipts proving omissions and evidence of resolution or voiding in
+[SJ07](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#contests).
+Supply [signed withdrawal ranges](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#status-proof)
+for the offline trial. Check the prefix and head independently
+of offer validity.
 
 Persist authenticated withdrawal checkpoints and the signed facts
-they cover. A page may add a verified withdrawal even if the refresh
-never completes. Record a newer authenticated head before reading
-pages. Keep unresolved gaps and conflicts across restart. A failed
-page cannot advance coverage. Supply S041 with retained evidence,
+they cover. Apply a direct withdrawal independently. Stage a gated
+withdrawal until its [required ranges](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#evaluation)
+are complete. Preserve outstanding sources across restart, including
+a delayed second header. Commit the withdrawal with its [admission record](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#admission-proof)
+under the checked S041 head and P107 revision. Replay from the
+anchored owner journal, never from a cursor. Record a newer
+authenticated head before reading pages. Keep unresolved gaps and
+conflicts across restart. A failed page cannot advance coverage.
+Supply S041 with retained evidence,
 including the compaction floor, during
 [recovery](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#recovery).
 The P107 intervention view has its own freshness check. Neither

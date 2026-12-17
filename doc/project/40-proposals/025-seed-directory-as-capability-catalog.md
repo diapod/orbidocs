@@ -1132,7 +1132,7 @@ rule and decides whether the evidence authorizes a new action under
 | P025-010 | Add peer-presentation delivery for capability proof refresh | done | Direct peer sessions can already present capability proofs through the node-signed `capability-advertisement.v1` exchange, and Artifact Delivery now has default in-process acceptors for `federation-service-endorsement.v1` delivery, `capability-passport-present.v1` refresh, and `capability-proof-presentation-batch.v1` mixed-batch proof refresh. The endorsement acceptor schema-gates the artifact, delegates local authority/revocation checks to the daemon-owned install sink, and records source/idempotency metadata in the same local installation store used by operator config-install. The passport-present acceptor schema-gates the wrapper, verifies the contained passport against local sovereign policy, updates the host passport cache, and appends metadata-only `presentation/received`, `presentation/verified`, `presentation/refused`, and `cache/updated` facts. The batch acceptor processes each `capability-passport-present.v1` and `federation-service-endorsement.v1` item independently and idempotently, stores valid artifacts, records refusal facts for invalid items, and exposes the presentation fact read model through `GET /v1/operator/capability-proof-presentations`. Daemon config rejects outbound allows for `capability-proof-presentation-batch.v1` unless they set explicit `max/bytes` capped at 256 KiB. |
 | P025-011 | Adopt P081 bounded replication for capability and revocation facts | done | `seed-directory` implements separate `seed-directory.capabilities.v1` and `seed-directory.revocations.v1` profiles over the shared summary/delta/apply contracts. It emits schema-gated bounded batches, signs source batches, recomputes batch and artifact digests, independently schema/signature-verifies every fact, rejects untrusted sources, source/origin mismatch, rollback, loops, limits, and retention gaps, preserves revocation dominance, and resumes from the accepted opaque cursor after target restart. |
 | P025-012 | Carry [signed HTTPS service routes](#service-route-hints) in the catalog | deferred | Reuse P110-001 and P104-022 with P054 and P035. Prove registration, query, replacement and restart for one relay without a DHT client on it. Refuse a stale, conflicting or mismatched route, verify revocation and retain ordinary reads without the extension. Supplies P110-005 independently of WSS. |
-| P025-013 | Verify [composite service registrations and withdrawals](#service-feed) | todo | P024-014, P076-050 and verified P076-052 and P107-014 inputs where required. Include OA06 conflicts and SI07/SI10 receipt variants in SJ07. Replay SI05 withdrawal precedence in SJ08. Supply SE01 and SE05–SE10 to P076-051 using fixed P014 advertisements before live transport. Qualify live publication and replay with P104-013. Cover pagination, partial refresh, alias failover, rotation, stale or absent evidence and restore. Repeat SI04–SI08 with durable checkpoints. Expire the service appointment with no feed change and keep the verified withdrawal after rotation. Reject a conflicting passport digest and a weaker proof under a cached act ID. Supply authenticated checkpoints, paged withdrawals and retained state to SJ01 and SJ05–SJ08. Keep live qualification separate. |
+| P025-013 | Verify [composite service registrations and withdrawals](#service-feed) | todo | P024-014, P076-050 and verified P076-052 and P107-014 inputs where required. Include OA06 conflicts and SI07/SI10 receipt variants in SJ07. Replay SI05 withdrawal precedence in SJ08. Supply SE01 and SE05–SE10 to P076-051 using fixed P014 advertisements before live transport. Qualify live publication and replay with P104-013. Cover pagination, partial refresh, alias failover, rotation, stale or absent evidence and restore. Repeat SI04–SI08 with durable checkpoints. Expire the service appointment with no feed change and keep the verified withdrawal after rotation. Reject a conflicting passport digest and a weaker proof under a cached act ID. Supply signed SJ ranges, paged withdrawals, disputes and anchored standalone records to SJ01 and SJ05–SJ08. Run the cross-page and off-feed cases in both arrival orders. Keep live qualification separate. |
 
 ## Implementation Recommendations
 
@@ -1181,6 +1181,13 @@ and version. Do not tunnel these records in closed v1 envelopes.
    Advance freshness only after verifying all required sources through
    their advertised heads, including all bounded pages. Retain the
    prior checkpoint on failure and apply verified withdrawals at once.
+   For a gated withdrawal [one check](076-federation-identity-and-network-selector/service-evidence-integration.md#evaluation)
+   spans its required decision ranges. Include verified off-feed
+   evidence before commit. Preserve staged inputs and outstanding
+   sources across restart. A fresh older checkpoint cannot replace
+   a delayed response in the same joint refresh.
+   Reuse the [owner record](076-federation-identity-and-network-selector/service-evidence-integration.md#admission-proof)
+   to distinguish an earlier commit from a first contested attempt.
    A missing policy, stale checkpoint, gap, rollback or unresolved
    required proof cannot establish current official status. Polling
    cannot prove that a source disclosed every withdrawal.
@@ -1190,8 +1197,9 @@ and version. Do not tunnel these records in closed v1 envelopes.
    the directory whose status is under review. Keep scope withdrawal,
    loss of official status and suspension of the route distinct.
 5. For [SJ07](076-federation-identity-and-network-selector/service-evidence-integration.md#freshness)
-   authenticate source, lineage, scope, position, digest and evidence
-   time at the advertised head. Verify the covered range even for
+   supply [signed withdrawal ranges](076-federation-identity-and-network-selector/service-evidence-integration.md#status-proof)
+   and the ordered entries to both offline readers. Check the trusted
+   prefix even on a higher signed head. Verify the covered range even for
    an empty update. Bind the complete ordered range by length and
    digest in the signed offline snapshot. A cursor alone cannot
    refresh trust. Persist a newer authenticated head before reading
@@ -1199,10 +1207,14 @@ and version. Do not tunnel these records in closed v1 envelopes.
    blocks reliance on the older checkpoint even after restart.
    Reject conflicting heads. Do not rely on the candidate directory
    for its own status. Keep the P107 checkpoint independent.
+   Include receipt-backed omissions, resolutions and void outcomes
+   from P103-019. Run [SJ07](076-federation-identity-and-network-selector/service-evidence-integration.md#split)
+   split and whole before SJ08 recovery.
 6. Pass the [verified offer keys](076-federation-identity-and-network-selector/service-evidence-integration.md#identity)
    to P054-14 before grouping observations. Run SJ05 across two
-   issuers with one ID. Repeat SJ08 after interruption between
-   recording a withdrawal and advancing the feed cursor.
+   issuers with one ID. Withdraw the exact passport between replies
+   without removing its reporting directories. In SJ08 interrupt
+   after storing a withdrawal and before advancing its feed cursor.
 
 ### P025-012 — reuse the capability entry and query
 

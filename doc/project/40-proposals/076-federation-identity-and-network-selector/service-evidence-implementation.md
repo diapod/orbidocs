@@ -308,7 +308,10 @@ the contest block use. An unsupported objection or an invalid service
 signature cannot suspend a grant. Keep the first failure for the
 withdrawal itself. Never let a bad copy erase a retained contest
 or a valid proof. Keep feed completeness separate. A failed page
-still cannot advance coverage.
+still cannot advance coverage. The adapters enforce this
+[input boundary across pages](service-evidence-integration.md#evaluation)
+and retain [admission evidence](service-evidence-integration.md#admission-proof)
+for replay. S006 takes one consistent set and no page cursor.
 
 ### F-04. Evidence, cache and handoffs {#cache}
 
@@ -766,7 +769,11 @@ for the isolated checks. No production capacity follows from them.
    owners, combined root additions, strict readers and producers,
    a [two-reader report](#case-manifest) passing every SI01–SI10
    variant including SI04 and no regression of the common examples.
-   Repeat SI04 on restart and restore in P076-051.
+   Repeat SI04 on restart and restore in P076-051. Hand off the
+   competing SI06/SI09 projections and partials to
+   [SJ09](service-evidence-integration.md#exchange). Supply the
+   same-set and later-dispute controls to
+   [SJ07](service-evidence-integration.md#split).
    [P076-051 SJ01–SJ10](service-evidence-integration.md#acceptance)
    owns actual integration with P025-013, P076-052 and P107-014,
    SE06 routing, live loader restart and restore, and the complete

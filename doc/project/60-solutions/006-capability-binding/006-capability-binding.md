@@ -328,8 +328,14 @@ commits the combined head after checking the other families.
 Preserve [withdrawal precedence](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#withdrawal-precedence)
 on partial refresh or later dispute. Report the dispute independently.
 A first contested attempt establishes no verified withdrawal.
+Consume [one evidence set](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#evaluation)
+per check. Preserve role-specific contest, resolution and void
+outcomes from Electum. Reuse the same projection in
+[SJ09](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#collection)
+to compare signature inputs and reject mixed partials. S006 owns
+neither persistence nor the decision to seal an owner record.
 The caller owns [rechecking before count](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#use)
-and discarding decisions based on changed facts.
+and discarding decisions based on changed source or offer facts.
 
 ## May Implement
 

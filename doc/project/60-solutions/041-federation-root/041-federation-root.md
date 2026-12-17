@@ -136,11 +136,16 @@ before P105-016 repeats them on the complete profile. Keep offline
 verification free of network fallback.
 
 At [SJ08 recovery](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#recovery)
-retain the verified head together with its replay evidence. Reconcile
-S031's withdrawal history and time floor with P107's separate status
-evidence before exposing current official weight. An older archive
-cannot lower a retained floor. Neither a failed candidate nor a
-later dispute can erase independently verified withdrawals.
+retain the verified head together with its replay evidence.
+Order S031's [standalone commits](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#admission-proof)
+against head advances. Check the authenticated journal prefix and
+its replay inputs before relying on an earlier admission. Compare
+empty history with lost history, an unanchored export and an older
+valid prefix under the same pack. Reconcile S031's withdrawal history
+and time floor with P107's separate status evidence before exposing
+current official weight. An older archive cannot lower a retained
+floor. Neither a failed candidate nor a later dispute can erase
+independently verified withdrawals.
 Keep the prior accepted head on refusal. Preserve pending heads
 and gaps across interruption.
 If retained state is lost, require an independent recovery anchor
