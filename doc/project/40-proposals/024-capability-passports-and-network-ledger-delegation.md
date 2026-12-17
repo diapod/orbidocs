@@ -198,6 +198,29 @@ rejected even if the signature is cryptographically valid. For `network-ledger`
 and the other critical infrastructure profiles listed above, that policy is
 still sovereign-operator issuance.
 
+#### Private consent for direct copies {#f2f-consent}
+
+**Proposed, 2026-12-17.** For [P040-F2F-001](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#issuer)
+let an authenticated participant issue a direct V1 consent solely for
+that participant's allocation at the receiving node. Check the trusted
+owner binding, explicit decision, signing purpose and operator ceilings
+before signing. Require the exact target node, issuer, authorized caller,
+profile, class and finite validity from the [permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions).
+Resolve the signed grant against the current private decision at use.
+Reject ambiguous recipients, other allocations, stale bindings and
+withdrawn grants. A node signature or successful signature check alone
+cannot establish the participant's mandate.
+
+Reuse the ordinary signing and revocation primitives behind a constrained
+issuer. Never expose a general signing operation, relax the existing
+sovereign issuer check or publish private consent as a service.
+Keep [limited Messaging grants](076-limited-messaging-grants-decision.md#decision)
+and P024-014 separate. For recovery, restrict each single-use invitation
+to its bound request or exact return under [F-02](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return).
+For one copy bind the digest and enforce a single use independently.
+A profile without a use counter requires explicit repeatable consent.
+Refuse unsupported suites or carriers. Do not silently downgrade.
+
 #### Service scope at the P104 identity cutover {#service-scope}
 
 **P024-014, implementation pending.** The [P076-049 r2 service profile](076-federation-identity-and-network-selector/service-evidence-baseline.md#scope)
@@ -804,6 +827,12 @@ none of these tasks waits for P098 completion. All rows are unimplemented `todo`
 | P024-011 | Freeze the participant-view Memarium profile | todo | P024-009; P036-012 | Define a versioned successor to `memarium-space-access@v1` and its matching operation request: subject-bound view reference, definition revision, read operations and current membership/policy checks. Freeze schema/registry mappings under P072, recording a no-delta registry decision if existing IDs suffice. Preserve v1 bytes/meaning and forbid fallback to an unscoped v1 read. Profile scope selects a view; it does not itself assign record ownership. Also freeze how the exact view grant is requested, issued, delivered, selected, renewed and revoked: name the existing admitted issuer/delegation policy, consent and custody owners, with bounded validity and typed missing-grant/setup states. A session, membership fact or operator UI signature cannot mint authority. No grant is issued by a list/home GET. | P024-012; P098-010b; P024-013 |
 | P024-012 | Enforce the participant-view Memarium profile | todo | P024-010; P024-011 | Implement profile parsing and authorization through S006, including issuer/subject/scope/expiry/revocation and exact owner-view request matching. Negative fixtures cover substituted views/revisions, widened selection, cross-participant requests and v1 fallback; retain existing v1 caller regressions. Use owner-contract fixtures; actual storage/projection acceptance belongs to P036-013. | P036-013; P098-009; P024-013 |
 | P024-013 | Provision participant memory-view grants | todo | P024-011; P024-012; P036-014 | Deliver the explicit request/issuance/delivery/lookup/renewal/revocation path frozen in 011 through the existing admitted issuer and custody owners. S006 only verifies supplied authority; it is not the issuer. Record the concrete owner ports and issuer-policy profile before closure; no UI self-issuance, new authority root or automatic broad Personal grant. Prove real P/Q can obtain and use distinct scoped grants, wrong issuer/subject/view refusal, unavailable issuer, expiry, renewal and revocation, without shared UI credentials. Use owner view fixtures; filtered storage/read acceptance remains P036-013. | P036-013; P098-009 |
+
+### Direct-copy consent tracker {#f2f-tracker}
+
+| ID | Task | Status | Depends on | Completion gate |
+| --- | --- | --- | --- | --- |
+| P024-F2F-001 | Issue and verify [private consent](#f2f-consent) | todo | P040-F2F-001, P024-010 | Exercise the F2F01/03/04/06 grant checks with real ordinary issuers and scoped revocation at the issuer boundary. Prove constrained signing, owner isolation, exact caller and target, single-use return invitations and the [P072 registration gate](072-capability-registry.md#f2f-consent). Preserve all general issuer, service and delegation refusals. |
 
 ## Post-MVP Todo
 

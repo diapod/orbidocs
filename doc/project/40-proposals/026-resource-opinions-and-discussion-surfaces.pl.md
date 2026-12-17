@@ -1628,6 +1628,9 @@ dopisywania komentarza. Stosuj tę samą politykę ekspozycji do kolejności,
 liczników, podglądów i odsyłaczy w każdym widoku. W F2F05–F2F07 ukrycie
 rekordu usuwa również te wskazówki. Utrata jednej drogi pozostawia dostęp
 na podstawie niezależnych uprawnień.
+W F2F05 [sprawdź osobno odczyt, wyświetlenie i przekazanie](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+komentarzy i ocen bez tekstu. Sama weryfikacja przez węzeł i prywatne
+pokwitowanie nie udostępniają wpisu w żadnym widoku użytkownika.
 
 ## Tracker implementacji {#implementation-tracker}
 

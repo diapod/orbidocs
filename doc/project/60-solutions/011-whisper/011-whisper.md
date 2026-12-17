@@ -362,6 +362,9 @@ Keep a destination-bound journal separate in both runs.
 Use an ordinary released public signal for the positive case.
 Keep reserved `whisper-release` submissions on their ADC path.
 In F2F10 reject relabeling one as an ordinary direct copy.
+For [F2F08](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance)
+require distinct authority for forwarding to the new audience. Charge
+the forwarding contact. The author and source count stay unchanged.
 In F2F09 use a separate [public rumor allowance](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits).
 Rotating a local copy cannot undo a withdrawal, reset source counting
 or consume the private signal budget.

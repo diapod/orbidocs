@@ -145,6 +145,14 @@ Before the first release, read contracts and consumers switch together to V2.
 No migration, downgrade adapter or version negotiation is introduced. Separate
 passport types preserve the distinction between two authority proofs.
 
+### Private direct-copy consent boundary
+
+[P024-F2F-001](024-capability-passports-and-network-ledger-delegation.md#f2f-consent)
+proposes participant consent for the owner's private allocation.
+Keep the delegated templates closed. In F2F04 reject a Messaging
+invitation, receipt or receive grant as authority for a direct copy,
+custody or recovery. Never retry a refused delegation as a V1 consent.
+
 ### Proposed referral replies
 
 [P109-004](109-social-referral-chains-and-conditional-rewards.md#reaching-the-requester)

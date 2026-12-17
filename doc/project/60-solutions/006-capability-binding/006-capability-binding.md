@@ -246,6 +246,22 @@ Status:
   failures remain non-opaque operator diagnostics, unknown profiles are
   non-authorizing, and malformed recognized profiles fail closed.
 
+### Private direct-copy consent (planned) {#f2f-consent}
+
+For [P024-F2F-001](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#f2f-tracker)
+reuse caller binding, signature, expiry, revocation and typed profile
+evaluation. Apply the [P040 grant matrix](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+before generic profile selection and cache hits. Require a current
+binding from the actual receiving participant to the local decision
+and allocation. Recheck it on use. A positive cryptographic cache
+entry can be reused only within its verified scope and lifetime.
+
+F2F04 reverses two matching profiles with different ceilings and
+substitutes another local issuer under the same caller. Refuse both
+orders and the substituted issuer. Keep the general OR rule for other
+passports. Exercise a non-sovereign signer for this narrow purpose
+and verify the same signer still cannot issue infrastructure grants.
+
 ### Composite service evidence (planned)
 
 [P024-014](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#service-scope)

@@ -454,6 +454,27 @@ Exercise existing storage and erasure with F2F03, F2F06 and F2F09.
 A sealed deposit remains outside participant read projections. Keep
 readable records distinct from opaque custody and relay replication.
 
+**Implementation checks.** Use the [P040 byte contract](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#sealed)
+before selecting a store. `MemariumCustodySinkHost` currently writes
+a parsed envelope into a fact. Keep the original buffer separately
+erasable and a bounded private reference in the journal. Compare
+exact bytes after restart, including noncanonical JSON whitespace
+where the signed format permits it. Use one allocation per independent
+claim for quotas even when a physical object is shared. Check the
+owner binding before exposing any fact or evidence.
+
+In [P040-F2F-005](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+start with the archival request builder's private recovery fields and
+proof reference. In `daemon/src/memarium_archival.rs`,
+`retrieval_request_payload` generates a new `requested-at` and
+`retrieval_delivery_envelope` supplies no INAC authorization. Save
+the request bytes once and test the bound invitation on the AD target.
+Test a deposit without an archive package and lose its first receipt.
+After the attempt cutoff resolve the live claim under fresh authority.
+Require exact reverse delivery without ordinary ingest or export.
+Check rebind, expiry and withdrawal at emission. Neither a submitted
+request nor a response reference proves recovery.
+
 ### Proposed direct-copy inventory {#f2f-inventory}
 
 For [P040-F2F-004](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits)

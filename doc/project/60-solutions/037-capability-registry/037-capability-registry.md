@@ -95,6 +95,16 @@ The host operator owner must admit current grants and resolve the actual S039
 recipient; absent recipient stays pending. Acknowledgment supplies no authority.
 M4/M5/Q qualification and full P051-010 alignment remain open.
 
+## Proposed private direct-copy consent
+
+[P072](../../40-proposals/072-capability-registry.md#f2f-consent) reserves
+no live entry at this stage. P024-F2F-001 must check the proposed
+`inac.direct-copy` ID against the canonical registry and consumers.
+Test refusal before registration and passport-only use after registration.
+Keep `inac.push` host-local and preserve both existing invitation and
+custody classifiers. Include negative advertisement and dispatch tests
+and regenerate registry projections with the actual registration.
+
 ## Planned Local Capability Guidance
 
 [P072's local guidance continuation](../../40-proposals/072-capability-registry.md#planned-local-capability-guidance-and-controller-discovery)

@@ -22,9 +22,9 @@ Agora records are byte-identical, content-addressed, and self-verifying
 036) is the local organ that preserves what should not disappear, including
 the participant's own published artifacts in their original envelope form.
 Together they make a simple redelivery pattern possible: if a remote Agora
-loses a record, any custodian that still holds the byte-identical envelope
-can re-ship it without re-signing, and a content-addressed dedup drops it
-into place under the same `record/id`.
+loses a record, a custodian with current redistribution authority can
+re-ship the identical envelope without re-signing. Content-addressed
+deduplication preserves the same `record/id`.
 
 What is missing is the **contract** around that pattern:
 
@@ -247,6 +247,14 @@ Multiple-custody is explicit:
 
 #### Direct copies under a receiver's policy {#f2f-custody}
 
+**[Permission baseline, revision 1 candidate](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1), 2026-12-17.**
+For these transfers apply the [class and grant matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+and [return rules](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return) in place of
+the general author request, ingest and lookup defaults above.
+An authorized forwarder need not be the author. Keep the receiver's
+decision private. The descriptor's `artifact/id` covers the entire
+transferred buffer.
+
 **Proposed, 2026-12-16.** For [P042 direct copies](042-inter-node-artifact-channel.md#f2f-publications)
 the participant decides what to accept and the operator bounds node resources.
 A readable local copy and a sealed deposit serve different purposes. Keep
@@ -255,8 +263,11 @@ the following decisions independent. Refuse any use without its own basis.
 | Decision | Required evidence | Permitted effect |
 | --- | --- | --- |
 | Receive | Current peer and operation authority plus receiver admission | Verify the offered transfer within budget. |
-| Retain | Explicit local retention basis or bounded receiver-issued custody grant | Hold the authorized representation until its deadline. |
-| Read and display | Authorized reader, disclosure and domain exposure policy | Show only the permitted local view. A deposit supplies no key. |
+| Retain | Explicit owner disposition within limits, plus a custody grant for every promise or sealed deposit | Keep an authorized disposable copy or commit until the agreed deadline. |
+| Read | Current participant view, disclosure, retention and family authorization | Read that observation. A deposit supplies no key. |
+| Display | Read plus independent presentation permission | Show only authorized surfaces, including indirect clues. |
+| Check outcome or availability | Scoped outcome policy or separate current authority over the claim | Return authorized metadata for the selected purpose only. |
+| Return | Current recovery authority, live sealed claim and authorized reverse delivery | Return the exact ciphertext to the proven depositor. |
 | Redistribute | Author permission, holder policy, fresh destination consent and admission | Offer the exact record to that destination. A read grants no forwarding. |
 
 **Implementation recommendations.** Start with [P065 local policy](065-local-relationship-layer.md#f2f-policy),
@@ -280,14 +291,16 @@ metadata-only `offer` followed by a bound `push` under the scoped grant.
 No additional listener is needed.
 Use [Memarium](036-memarium.md#f2f-storage) by default or an equivalent
 receiver-configured target. Reuse the encrypted `memarium-blob.v1` path
-for opaque custody where supported. The current blob acceptor's target
-space defaults to `public`. Require evidence of owner isolation and
-exclusion from public views and replication in the selected space before
-acceptance. Never fall back to the blob default on failure.
+for opaque custody where supported. The daemon defaults to `public`
+while the standalone AD host defaults to `personal`. Require owner
+isolation and exclusion from public views and replication in the
+selected space before acceptance. Never fall back to the blob
+default on failure.
 A receiver that should not read the record receives **only** the sealed
 representation, with no readable fallback, shared public index or key.
 For a sealed deposit bind the offer, grant, receipt and retry to the
-outer `blob/id` and transfer digest. Use fresh encryption per independent
+outer `blob/id` and transfer digest. Require [inline ciphertext](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#sealed)
+inside the inline transfer. Use fresh encryption per independent
 deposit and reuse the exact envelope on retry. Keep the inner ID, digest,
 topic and author proofs inside the ciphertext. Never use them as lookup
 keys, tags or diagnostics at the custodian. Check that the visible blob
@@ -596,9 +609,9 @@ Tradeoffs:
 
 ## Open Questions
 
-- Should the custody passport's `scope` grammar be frozen here, or
-  delegated to a separate custody-scope proposal alongside other
-  capability scopes?
+- For custody outside F2F, which uses require additional scope axes?
+  The [F2F candidate](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+  reuses typed P024 profiles with stricter local checks.
 - Should `agora-author-proof.v1` be generalized to a reusable
   "short-lived self-proof" artifact family, since the same pattern
   appears in several probes (sondage, recovery, attestation)?
@@ -618,15 +631,17 @@ Tradeoffs:
 
 Use [P042-F2F-001 revision 1](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
 and the shared [F2F acceptance fixtures](042-inter-node-artifact-channel.md#f2f-acceptance).
-The admission design is frozen. P040-F2F-001 still owns the mapping
-from each permission to existing grants and local policy.
+The admission design is frozen. Review the [permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance)
+as additions to all ten cases. The candidate leaves implementation,
+Schema Gate and four-node qualification open.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P040-F2F-001 | Freeze independent permissions | todo | P042-F2F-001 | Map receive, retain, read and forward decisions to existing grants and policy. Pin debit coverage, the class and grant matrix for P042-F2F-006. Refuse missing scope, mode substitution and implicit custody. Permit authorized sealed custody without a read key and refuse access to the contents. |
-| P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036 | Exercise basic holds from F2F03, F2F06 and F2F09 with fixed limits and rotation off. Verify crash after debit, cleanup, restart, quota races, exact retry, independent expiry and recovery by the authorized holder. |
-| P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F07 and F2F09 evidence at the custody boundary. Separate historical admission, promised hold and current readback after expiry and rotation. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
+| P040-F2F-001 | Freeze independent permissions | in-progress | P042-F2F-001 | Review [revision 1 candidate](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1), F-01–F-07 and the F2F01–F2F10 decisions. Pin local issuance, class and grant combinations, independent use and return rights, debit coverage, exact bytes, deadlines and owner isolation. Record a dated design freeze separately from runtime evidence. |
+| P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036-014 | With rotation off run F2F03/06/09 on exact buffers. Use a recording return boundary. Check sealed storage without a key, host and owner limits, crashes after debit and after commit before the receipt, cleanup, competing writes, exact retry, expiry and restart. Compare AD and Memarium owner guarantees before adding storage. |
+| P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F02, F2F07 and F2F09 evidence at the custody boundary. Separate historical admission, promised hold and current readback after expiry and rotation. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
 | P040-F2F-004 | Bound inventory and exercise opt-in rotation | todo | P040-F2F-002, P042-F2F-005 | Run [F2F09 storage vectors](#f2f-rotation-tests) against the owner port with resolved dispositions. P042-F2F-003 covers transport. Prove concurrent reservations, stable ordering, physical headroom and restart. Preserve promises and refuse unsafe replacement. |
+| P040-F2F-005 | Recover a deposit through AD | todo | P040-F2F-002, P042-F2F-002 | Run the [F2F06 return sequence](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return) with two ordinary participants. Check authority after the attempt cutoff, refusal on expiry and route substitution, rebind, exact recovery and uncertain replies. Record any missing carrier binding before extending it. Include a lost deposit receipt and concurrent retries of one request. A submitted request cannot close this task. |
 
 ### Other follow-up
 

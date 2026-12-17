@@ -1556,6 +1556,13 @@ A timeout or missing listing cannot prove deletion. Show a
 [conversation card](060-messaging-middleware.md#f2f-card) only when
 authorized. Recheck access on opening, refresh and withdrawal.
 
+Apply the [P040 permissions](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions).
+Before consent show who learns the issuer identity, whether the node
+can inspect the copy, the agreed lifetime and any recovery limits.
+Separate acceptance, current availability and verified return in the
+depositor's view. A queued request cannot be shown as recovery.
+Exercise F2F03/05/06 with a second owner on the receiving node.
+
 ## Trade-offs
 
 | Option | Benefit | Cost / decision |

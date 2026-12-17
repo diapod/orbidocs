@@ -287,6 +287,15 @@ alone supplies no owner binding, read authority or erasure policy. Test
 these separately in [P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel.md#f2f-tracker)
 before using this path for peer deposits.
 
+In F2F04/09 check the [permission and debit rules](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#debit)
+on both the invitation and metered custody paths. In
+`node:inac-host/src/lib.rs`, `authorize_push_for_policy` can consume a
+custody record before the later inbound reservation. A raw transfer
+key cannot supply the owner binding. Reuse the ledger under the
+durable attempt and serialize the count and insertion. Try cleanup
+while a grant is live. Protect its usage or refuse before readiness.
+An exact lost-reply readback consumes neither grant again.
+
 For [P042-F2F-006](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar)
 run both contract copies through the AD and INAC validation paths.
 Test the [reserved classes](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)

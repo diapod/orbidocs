@@ -755,6 +755,14 @@ replay creates a contact, reactivates a blocked one or changes classes.
   policy and bind the predicate `artifact.custody.accept` to
   `artifact.custody:short-ttl`. Neither the allowlist nor a positive
   predicate mints a passport. Keep the defaults unchanged.
+- Resolve [P040 permissions](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+  independently. A contact rule can authorize automatic intake under
+  a current grant. It cannot sign a grant, enable a view, grant return
+  or extend author permission. Bind each decision to the represented
+  participant and the forwarding contact across device changes.
+  At B require current evidence for the sender on this attempt.
+  A second participant using the same node cannot reuse that proof.
+  Check this separately on pushes, readback and recovery.
 - Enforce current blocks, class, grant, freshness, classification and
   quota before acceptance and on retry. Revoking unattended permission
   stops automatic acceptance. Apply existing hold terms separately.
@@ -1224,5 +1232,5 @@ still requires evidence from the resolver and receiving policy.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P065-F2F-001 | Bind selection and receiving policy independently | todo | P065-M6, P040-F2F-001 | Compare named, group and explicit targets before node deduplication. Exercise empty, shadowed, partially resolved and changed groups. Pin grants through dispatch. Demonstrate default denial, opt-in, asymmetric membership, ambiguous identity and owner isolation. Resolve [finite allowances](#f2f-overrides) by contact, group and kind. Record any missing input before extending the evaluator. |
-| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-001, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. Refuse a mismatched recipient before cached results. Exercise repeated prompts with automatic contact creation enabled. No implicit contact changes. |
+| P065-F2F-001 | Bind selection and receiving policy independently | todo | P065-M6, P040-F2F-001 | Compare named, group and explicit targets before node deduplication. Exercise empty, shadowed, partially resolved and changed groups. Pin grants through dispatch. Demonstrate default denial, opt-in, asymmetric membership, ambiguous identity and owner isolation. Resolve [finite allowances](#f2f-overrides) by contact, group and kind. Check the [permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions) with two local owners and a non-sovereign contact. Record any missing input before extending the evaluator. |
+| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-001, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. Refuse a mismatched recipient before cached results. Exercise repeated prompts with automatic contact creation enabled. No implicit contact changes. Disable intake without releasing a live promise. Withdraw a view and a grant independently. |

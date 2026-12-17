@@ -1560,6 +1560,9 @@ revision rules. A textless rating needs no synthetic comment. Apply the
 same exposure policy to ordering, counts, previews and links in every
 view. In F2F05–F2F07, hiding a record removes those clues too. Losing
 one route leaves independently admitted views intact.
+In F2F05 [check read, display and forwarding](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+independently for comments and textless ratings. Verify that machine
+validation and a private receipt alone leave every human view empty.
 
 ## Implementation Tracker
 

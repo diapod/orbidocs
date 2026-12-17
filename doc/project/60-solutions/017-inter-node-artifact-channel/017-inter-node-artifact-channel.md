@@ -212,6 +212,17 @@ without pushing again. Reject missing operation selectors before
 invitation handling. Reuse correlation and ledger patterns below.
 The Messaging status operation remains exclusive to Messaging.
 
+For [P040 grant accounting](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#debit)
+reserve durably before invoking any consuming check for these classes.
+One admission owner verifies the grant and the authenticated recipient
+even on trusted connections. The [return path](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+requires fresh reverse authority. The ordinary AD-backed INAC
+`request` handler currently refuses lookup. For each recovery push
+verify the signed invitation and private request binding before
+generic admission. The retrieval payload alone proves no authority.
+Test concurrent retries and loss of either reply. Never let a status
+query fetch bytes.
+
 ## Planned Messaging Admission Reconciliation {#messaging-admission-reconciliation}
 
 The [S027-009 tracker](../027-messaging-middleware/027-messaging-middleware.md#consent-loss-recovery-tracker)

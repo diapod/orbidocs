@@ -3472,7 +3472,10 @@ Report absence or removal only to the extent that relay attests it.
 Use the [P042 decision table](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
 Keep one destination-bound submission per SQLite destination or
 physical Matrix room. A lost peer reply must never replay it. In
-F2F02 compare the journal before and after peer recovery.
+F2F02 compare the journal before and after peer recovery. For F2F06
+and F2F07 an [authorized return](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+restores only the depositor's bytes. Recheck author authority and the
+intended destination independently before any later relay submission.
 
 ### Delivery Integration Tracker
 

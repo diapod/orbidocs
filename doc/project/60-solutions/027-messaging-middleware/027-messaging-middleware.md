@@ -724,7 +724,10 @@ conversation after restart. No stale card or cached preview survives.
 The contact's independent Messaging permission remains unchanged.
 For [P042 recovery](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence)
 assert zero Messaging status queries, new message grants or deliveries
-when the sender reconciles an uncertain direct copy.
+when the sender reconciles an uncertain direct copy. Repeat during
+[sealed recovery](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return).
+No card, reply permission or delegated Messaging grant follows from
+a return request, ciphertext or recovery receipt.
 
 ## Implementation Tracker
 

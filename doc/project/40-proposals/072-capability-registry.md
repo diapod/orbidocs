@@ -87,6 +87,22 @@ request/readback schemas are projected offline. Scheduled renewal is a separate,
 still unimplemented composition, and the owner reports `execution/state=not-enabled`.
 
 
+### Proposed direct-copy consent identifier {#f2f-consent}
+
+[P024-F2F-001](024-capability-passports-and-network-ledger-delegation.md#f2f-tracker)
+proposes `inac.direct-copy` for pre-issued readable best-effort delivery
+using the existing `inac-push@v1` profile. The reviewed registry has no
+dedicated passport ID for this purpose. `inac.push` is host-local,
+`inac.invitation` selects invitation checks and `memarium.custody`
+selects custody checks. Do not reuse Messaging authority.
+
+This name is unregistered. Require canonical registration and parity
+before enabling that [P040 row](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions).
+Use a passport-only entry owned by the capability/passport domain,
+without host dispatch, discovery, advertisement or a signing domain.
+Leave current IDs, flags and published catalogues unchanged at design
+review. A registration confers no right to issue or accept a copy.
+
 ## Status
 
 `promoted`

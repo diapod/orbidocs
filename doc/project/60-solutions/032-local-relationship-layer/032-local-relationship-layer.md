@@ -483,6 +483,11 @@ Exercise seeded classes, an explicit bounded opt-in and withdrawal
 through the existing predicate evaluator. The `friends` example above
 requires matching local grant policy. Preserve the seed defaults and
 test that contact or class membership alone never authorizes deposits.
+Use [P040's operation boundaries](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+for F2F04/07/09. With two participants on one node apply each rule
+only to its owner. Disable automatic receipt while preserving existing
+terms. Test separate withdrawal of a grant and a view. Rebinding
+recovery to another device requires fresh independent authorization.
 Use the [pre-resolution vectors](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
 to compare both selector orders. Keep unresolved members visible to
 the sender. An empty participant group must never resolve to a

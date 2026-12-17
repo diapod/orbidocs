@@ -522,6 +522,10 @@ publikacją `public-gossip`. Nie upubliczniaj w tym celu prywatnego sygnału.
 Jeszcze przed zaoferowaniem kopii sprawdź krąg odbiorców, zgodę autora
 i wymogi anonimowości. Bezpośrednie doręczenie może ujawnić związek
 węzła z nymem.
+W F2F08 i F2F10 sprawdź [zgodę na przekazanie](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+każdemu nowemu kręgowi odbiorców. Obciąż limit uwierzytelnionego
+kontaktu przekazującego kopię. Zwrot deponentowi nie daje nowej
+zgody na ujawnienie ani nie tworzy nowego źródła.
 Przed dodaniem INAC zastosuj [reguły wyboru planu P042](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
 W F2F01 odrzuć wysyłkę do znajomego bez klasyfikacji. W F2F10 zakaz
 ujawnienia wyklucza nawet zapytanie o obsługę takiej kopii.

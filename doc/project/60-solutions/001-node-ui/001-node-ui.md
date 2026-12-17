@@ -461,6 +461,11 @@ expose a sealed deposit through search or conversation previews.
 In F2F02 and F2F09 verify the [evidence distinctions](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).
 Keep a historical result visible only to an authorized viewer.
 A rotated copy must never appear available on an old receipt.
+For [F2F06 recovery](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+show a request as pending until the depositor verifies the returned
+bytes. Distinguish an unavailable route from confirmed loss and require
+explicit approval to bind a replacement. Check issuer disclosure before
+consent and isolate every observation across a change of participant.
 
 For [receiver limits](../../40-proposals/065-local-relationship-layer.md#f2f-overrides)
 show the owner the effective count, bytes, lifetime and limiting rule

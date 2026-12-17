@@ -528,6 +528,9 @@ the distinction between a public signal and an explicit `public-gossip`
 publication. Never promote a private signal for this purpose. Check the
 audience, author approval and anonymity posture before even offering a
 copy. Direct delivery can expose the association between a peer and a nym.
+For F2F08 and F2F10 require [forwarding permission](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+for each new audience. Charge the authenticated forwarding contact.
+A return to the depositor grants no new release or source.
 Apply the [P042 plan selection](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans)
 before adding INAC. In F2F01 refuse an unclassified peer leg. In
 F2F10 suppress even a support probe when disclosure is forbidden.

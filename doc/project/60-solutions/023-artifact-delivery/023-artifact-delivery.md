@@ -1543,6 +1543,17 @@ operations under their actual lifetime and size bounds. Record unmet
 [P040 requirements](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits)
 before extending a port. Keep quota ownership with the receiving store.
 
+In [P040-F2F-002](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#lifetime)
+compare `retain_inline` and `retain_transfer` against the actual owner
+commit. The AD reservation or capture time may precede acceptance.
+Exercise `retained_result`, `read` and `release` separately. Report
+the granted deadline and refuse an incompatible store before promising
+custody. In F2F06 disallow nested reference payloads. Exercise one
+private [return](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+through the existing request and reverse delivery machinery. Verify
+direction, authorized destination, live claim and exact bytes. Keep
+the return isolated from generic blob, relay and deposit handlers.
+
 Require the [verified attempt](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#attempt)
 before cached replay. Route the exact reserved pair to one host
 owner. Refuse a missing owner, an unknown profile or a wildcard
