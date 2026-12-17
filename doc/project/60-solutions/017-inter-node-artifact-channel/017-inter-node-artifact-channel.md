@@ -210,6 +210,14 @@ issued grant on the subsequent offer. Check the exact challenge and
 purpose even on a reused connection. Expire proof references on session
 loss. A verified peer node cannot stand in for its participant.
 
+At the [FW03 negotiation boundary](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw03)
+check the prompt, grant-bound readiness and push separately. Repeat
+[FW05](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw05)
+on a replacement connection. Carry only the verified binding into AD.
+For [FW07](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw07)
+apply caller, operation and owner checks before any cached answer.
+Returning a historical result must never invoke an ingest handler.
+
 At Node `16e6cbe7e`, `node:ad-host/src/transport.rs` can use an
 opaque request key as the legacy artifact ID and derive standard
 push keys from delivery and stage IDs. At P042-F2F-006 check the

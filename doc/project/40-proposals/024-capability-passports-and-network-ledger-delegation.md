@@ -945,10 +945,19 @@ P042-F2F-002 repeats the checks live after P104-013. Neither live
 routing nor four-node qualification is required for the isolated
 trials. The optional profile adds no prerequisite to Alpha.
 
+For [P042-F2F-006](042-inter-node-artifact-channel/f2f-wire-probes.md#controls)
+supply reproducible signed controls, verifier inputs, pinned registry
+and status snapshots and the expected decisions. Use FW01 and FW03
+to compare permission and challenge bindings, FW04 for encoded sizes
+and FW07 for the two queries and both recovery legs. Keep grant signing
+at the issuer. For WSS have the test caller answer fresh challenges
+with the bound key. A recorded proof is a replay control on a new
+session. A carrier result cannot qualify issuance.
+
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P024-F2F-001 | Issue and verify [private consent](#f2f-consent) | todo | P040-F2F-001, P024-010 | Exercise the F2F01/03/04/06 grant checks with real ordinary issuers and scoped revocation at the issuer boundary. Prove constrained signing, owner isolation, exact caller and target, the [P065 shared-node substitutions](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), single-use return invitations and the [P072 registration gate](072-capability-registry.md#f2f-consent). Preserve all general issuer, service and delegation refusals. |
-| P024-F2F-002 | Qualify [composite private consent and peer evidence](#f2f-cutover) | todo | P024-010, P040-F2F-001, P065-F2F-001, P104-016, P104-020 | Run the [frozen probe plan, revision 1](#f2f-probes-r1) in Node. Pin versioned projections, role domains and withdrawal. Require both signature components. Reproduce approvals and refusals for all four permission rows, including the registration gate. Record F2F04 substitutions and separate F2F06 availability, request and return results at S006. Supply fixtures for P042-F2F-006 before live admission. |
+| P024-F2F-002 | Qualify [composite private consent and peer evidence](#f2f-cutover) | todo | P024-010, P040-F2F-001, P065-F2F-001, P104-016, P104-020 | Run the [frozen probe plan, revision 1](#f2f-probes-r1) in Node. Pin versioned projections, role domains and withdrawal. Require both signature components. Reproduce approvals and refusals for all four permission rows, including the registration gate. Record F2F04 substitutions and separate F2F06 availability, request and return results at S006. Supply fixtures for [P042-F2F-006](042-inter-node-artifact-channel/f2f-wire-probes.md#controls) before live admission. |
 
 ## Post-MVP Todo
 

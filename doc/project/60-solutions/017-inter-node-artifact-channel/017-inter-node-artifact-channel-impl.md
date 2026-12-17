@@ -321,6 +321,17 @@ generation before copying payload to a replacement worker. Exercise
 F2F03 with a reconnect to the same node. Bind the inbound reservation
 to the session that issued it as well.
 
+For [FW05](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw05)
+follow the outer correlation and authenticated session through
+`admit_inac_control`. At Node `16e6cbe7e`, `peer-runtime/src/lib.rs`
+passes the remote node ID and payload to that hook. The daemon bridge
+supplies the literal `inac-control`. On the sender side,
+`send_peer_inac_frame` decodes the returned payload. Verify both
+correlations against the request where each envelope is available.
+Reuse the reply checks in `ad-host/src/transport.rs` without extending
+Messaging's status query. Measure [FW04](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw04)
+at both the encoded message and frame limits.
+
 ### Open-kind handlers
 
 Open artifact kinds are registered as Artifact Delivery inbound acceptors.

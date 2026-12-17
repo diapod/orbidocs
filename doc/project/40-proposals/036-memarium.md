@@ -758,6 +758,11 @@ and a historical return control. If the existing envelope cannot carry
 the current signer, record the missing binding and require a reviewed
 successor before enabling new writes.
 
+Supply [FW02](042-inter-node-artifact-channel/f2f-wire-probes.md#fw02)
+with matching inline and nested-reference controls. Keep the saved
+ciphertext for [FW07](042-inter-node-artifact-channel/f2f-wire-probes.md#fw07).
+Check that returning it through recovery leaves the deposit unchanged.
+
 ## Federated Replication Through AD/INAC
 
 Planned post-MVP continuation (2026-10-11), owned jointly with

@@ -1541,6 +1541,17 @@ a fresh approval. Keep the relay intent independent. Repeat both
 directions of [F2F06](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-cutover)
 without reserializing the stored deposit.
 
+For [FW01–FW02](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw01)
+check `inac_offer_frame` and `inac_push_frame` in
+`node:ad-host/src/transport.rs` at Node `16e6cbe7e`. A standard offer
+can synthesize a reference from the digest. A malformed grant can be
+dropped while building a push. Neither behavior is valid on a reserved
+leg. Trace [FW06](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw06)
+through `legacy_inac_artifact_id`, `next_inac_delivery_correlation_id`
+and `inac_response_to_target_outcome`. Check what reaches each peer
+and what reply metadata survives in diagnostics. Preserve ordinary
+transport behavior in the compatibility run.
+
 Follow the [P042 handoff table](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
 Resolve a frozen audience before node deduplication. Use the approved
 target binding to project a reserved descriptor on the peer leg only.

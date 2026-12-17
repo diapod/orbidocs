@@ -114,6 +114,12 @@ Keep the same capability meanings. A successor passport needs its
 own verified profile. Registration alone cannot upgrade a V1 grant
 or extend the official service profile.
 
+Pass both registry snapshots to
+[FW01](042-inter-node-artifact-channel/f2f-wire-probes.md#fw01).
+Compare the same standing readable best-effort grant under each.
+Label a test registration explicitly. Keep live issuance disabled
+until the ID is registered and the issuer checks pass.
+
 ## Status
 
 `promoted`

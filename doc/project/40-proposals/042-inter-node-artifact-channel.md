@@ -762,6 +762,15 @@ F2F04 and both [F2F06 recovery legs](040-custodial-redelivery-and-tombstones.md#
 through the real adapters at live integration. A recorded AD handoff
 cannot prove these checks.
 
+For P042-F2F-006 prepare [one corpus of wire probes](042-inter-node-artifact-channel/f2f-wire-probes.md#reuse).
+Vary a single input against a known positive. Compare the AD target,
+the actual INAC exchange and the receiving owner's verified input.
+Record the first loss of a binding, including a change on the return
+path. Reuse signed grants within their scope and lifetime. Obtain new
+caller proofs on the actual session. Preserve the existing transport
+where it carries all required evidence.
+Require a measured counterexample before extending a control frame.
+
 #### Receiver disposition {#f2f-disposition}
 
 **Local contract proposed for P042-F2F-005.** A chooses destinations. B chooses
@@ -930,6 +939,12 @@ separately under current authority. For F2F09 pair the storage run with
 the [local override warning](098-alpha-ui.md#f2f-limit-warning).
 Report these results separately from revision 1.
 
+Run [FW01–FW08](042-inter-node-artifact-channel/f2f-wire-probes.md#acceptance)
+at the contract boundary. FW01–FW05 cover permission, placement, proof,
+size and session checks. FW06 compares destinations, FW07 checks lookup
+and recovery, and FW08 protects ordinary traffic and relay independence.
+Repeat the relevant observations in each live F2F run below.
+
 | ID | Exercise | Required result |
 | --- | --- | --- |
 | F2F01 | A selects D, B and C. Compare inline group, explicit targets and named route in fresh runs. Reject a route with inline stages and a caller target outside host policy. Repeat with a destination-bound submission and an unclassified peer leg. | One AD call per compatible plan with the same resolved targets. Separate calls for distinct carriers. Missing classification stops peer egress. Identical author bytes, digest, signature and ID at each handoff. No relay proof or recipient list at peers. Direct sharing off sends no peer offer. |
@@ -1073,11 +1088,11 @@ admission require their results, carrier parity and P104-013.
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P042-F2F-001 | Freeze direct-copy intent and admission | done | P035-001, S023, S017 | [Design frozen, revision 1, 2026-12-17](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1). F-01–F-07 fix the six grammar pairs, dispatch, plan selection, attempt identity, evidence, audience and [F2F01–F2F10 expectations](042-inter-node-artifact-channel/f2f-admission-baseline.md#fixtures). Schema Gate and qualification remain open. |
-| P042-F2F-002 | Admit a copy without a local relay | todo | P042-F2F-005, P042-F2F-006, P040-F2F-004, P024-F2F-001, P065-F2F-003 | After P104-013 also require P024-F2F-002 and [successor wire parity](#f2f-proof). Require a session-bound offer and exact peer class before payload. Reserve before debit, isolate prompts and reconcile owner outcomes before replay. Reuse AD admission and the configured storage owner. Verify F2F03 and the F2F06 deposit with and without a relay, including unsupported purpose and failed storage. P040-F2F-005 owns the return. |
-| P042-F2F-003 | Compose peer and relay delivery | todo | P042-F2F-002, P065-F2F-002 | Prove target isolation across an interrupted shared stage or use independent calls under the [frozen plan rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans). Exercise F2F01, F2F02, F2F04, F2F09 and F2F10 through existing publishers and AD with the three approved plans, isolated target retries, session continuity, current grants and authorized readback after restart. |
+| P042-F2F-002 | Admit a copy without a local relay | todo | P042-F2F-005, P042-F2F-006, P040-F2F-004, P024-F2F-001, P065-F2F-003 | After P104-013 also require P024-F2F-002 and [successor wire parity](#f2f-proof). Repeat [FW03](042-inter-node-artifact-channel/f2f-wire-probes.md#fw03), FW05 and FW07 with live authority. Require a session-bound offer and exact peer class before payload. Reserve before debit, isolate prompts and reconcile owner outcomes before replay. Reuse AD admission and the configured storage owner. Verify F2F03 and the F2F06 deposit with and without a relay, including unsupported purpose and failed storage. P040-F2F-005 owns the return. |
+| P042-F2F-003 | Compose peer and relay delivery | todo | P042-F2F-002, P065-F2F-002 | Compare both correlation layers and attempt keys per destination in [FW06](042-inter-node-artifact-channel/f2f-wire-probes.md#fw06). Prove target isolation across an interrupted shared stage or use independent calls under the [frozen plan rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans). Exercise F2F01, F2F02, F2F04, F2F09 and F2F10 through existing publishers and AD with the three approved plans, isolated target retries, session continuity, current grants and authorized readback after restart. |
 | P042-F2F-004 | Qualify all three families | todo | P042-F2F-003, P040-F2F-003, P040-F2F-005, P036-013 | Run [F2F01–F2F10](#f2f-acceptance) with the [permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance), [policy vectors](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), live ordinary issuance, exact return, joined views, optional Messaging presentation and withdrawal. Include the [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover) and [F2F09 owner warning](098-alpha-ui.md#f2f-limit-warning). Record evidence by family and identity profile. A carrier smoke alone cannot close this task. |
 | P042-F2F-005 | Bind one receiver disposition to one host effect | todo | P042-F2F-001, P065-F2F-001 | Prove [static and Flow parity](#f2f-disposition) against a recording storage port using F2F03 inputs and recorded [P065 decisions](065-local-relationship-layer/f2f-policy-baseline.md#rules). P042-F2F-002 tests real storage. Pin the verified input, target binding, prompt approval and replay scope before cached readback. Reject unauthorized effects, stale decisions and premature acknowledgement. |
-| P042-F2F-006 | Align AD and INAC at Schema Gate | todo | P042-F2F-001, P040-F2F-001 | Prove [grammar parity](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar) in both trees, Rust, daemon and WSS. Encode the frozen transfer classes, location-free offers, inline-only pushes, session binding, distinct prepare and readback operations, bounded frames, attempt keys and refusal vectors. Check the [P040 matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions) separately from shape, including missing and overlapping profiles and nested references. Use recorded inputs for pending IDs until P024-F2F-001 proves live issuance. For the successor use P024-F2F-002 fixtures and the [personal proof checks](#f2f-proof). Measure control frames with maximum adapter metadata. Test F2F01–F2F04, F2F06 and F2F09 at the contract boundary. Keep ordinary paths and Messaging compatible. |
+| P042-F2F-006 | Align AD and INAC at Schema Gate | todo | P042-F2F-001, P040-F2F-001 | Record [FW01–FW08 evidence](042-inter-node-artifact-channel/f2f-wire-probes.md#completion) separately for each identity profile. Prove [grammar parity](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar) in both trees, Rust, daemon and WSS. Encode the frozen transfer classes, location-free offers, inline-only pushes, session binding, distinct prepare and readback operations, bounded frames, attempt keys and refusal vectors. Check the [P040 matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions) separately from shape, including missing and overlapping profiles and nested references. Use recorded inputs for pending IDs until P024-F2F-001 proves live issuance. For the successor use P024-F2F-002 fixtures and the [personal proof checks](#f2f-proof). Measure control frames with maximum adapter metadata. Test F2F01–F2F04, F2F06 and F2F09 at the contract boundary. Keep ordinary paths and Messaging compatible. |
 
 ### Channel follow-up
 

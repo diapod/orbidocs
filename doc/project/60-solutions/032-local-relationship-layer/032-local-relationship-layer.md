@@ -520,6 +520,13 @@ to compare both selector orders. Keep unresolved members visible to
 the sender. An empty participant group must never resolve to a
 same-named daemon group. Check the pinned bindings again at dispatch.
 
+For [FW06](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw06)
+keep the approved mapping at the sender. Compare the opaque attempts
+at the recording adapter and on the live peer legs. Keep group names
+and the other recipients out of each exchange. Report any missing
+binding at its first boundary. A recorded target alone proves only
+the local selection.
+
 Compute [contact and group allowances](../../40-proposals/065-local-relationship-layer.md#f2f-overrides)
 inside the host after verifying the relationship binding. Resolve
 numeric fields separately from predicates over all active memberships.

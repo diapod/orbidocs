@@ -1353,6 +1353,13 @@ bytes separately. Check the
 before claiming recovery across the switch. An unavailable F2F profile
 stays disabled and does not delay the common identifier cutover.
 
+For the private carrier use
+[FW04](042-inter-node-artifact-channel/f2f-wire-probes.md#fw04) to
+measure the complete encoded exchange, including the composite caller
+proof. Repeat [FW08](042-inter-node-artifact-channel/f2f-wire-probes.md#fw08)
+with current peer and Agora selectors. Record support for each signed
+payload family separately from support for the transport identity.
+
 #### 7.4 Key-agreement policy
 
 P104-007 and P104-026 review the session column before standardizing the
