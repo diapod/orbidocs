@@ -8,8 +8,11 @@ Based on: [predictable operator configuration](../../10-challenges/091-predictab
 [P076-050](service-evidence-implementation.md#result).
 The [owner tracker](../076-federation-identity-and-network-selector.md#service-implementation)
 remains open. Candidate 2 supersedes candidate 1 at `af20179c`.
-It preserves the r3 authority rules and the expected results of
-[SI candidate 2](service-evidence-implementation.md#case-manifest).
+F-01–F-07 follow the review that led to candidate 2. Cite the named
+anchors across versions. F-06 covered [offline limits](#manifest) in
+candidate 1 and covers [rechecking before counting](#use) here.
+This candidate preserves the r3 authority rules and the
+[expected SI results](service-evidence-implementation.md#case-manifest).
 No run or measured limit is claimed.
 
 ## Executive summary
@@ -363,6 +366,26 @@ history gives `unverified` at `continuity/history-gap`. Keep zero
 weight until recovery. A newly supplied valid standalone act at the
 current base may still be checked in its own right.
 
+#### Operator guidance for a pack change {#operator-handoff}
+
+Check which readers need to verify the service for the first time.
+A detached grant distributed through [P025](../025-seed-directory-as-capability-catalog.md#service-feed)
+does not carry another reader's admission history.
+
+- For an official bootstrap directory, include the passport and
+  endorsement in the immediate successor of the grant's base. A
+  reader can then replay the signed inclusion. If that successor
+  omits the grant, first inclusion in a later pack needs a new grant
+  based on that pack's immediate predecessor. A reader's local record
+  cannot substitute for inclusion in the signed chain.
+- [Other services](service-evidence-baseline.md#capacity), including
+  `agora.relay`, stay outside the pack. To reach new readers after a
+  handoff, arrange a fresh grant under the current head. Repeat each
+  required vote on the new body, collect fresh service signatures and
+  publish through P025. The same valid passport can still supply scope.
+  Each reader keeps its own admission evidence. A feed refresh
+  alone cannot repair a gap in that history.
+
 #### F-04. Electum contests {#contests}
 
 Use [P103 receipts and closure](../103-electum-decision-and-voting-substrate.md#ballots)
@@ -538,10 +561,11 @@ Compare two runs with complete evidence and fresh status views.
    for day 32. The act ID changes. Refuse the old approval for that ID
    even with fresh service signatures. Accept with a fresh vote on
    days 17–24, finality by day 31 and signatures over the new reference.
-2. **After admission.** Admit the original grant under G on day 16.
-   Retain verified admission evidence. Apply the same route edit in
-   a successor issued and activated on day 17. Recheck the handoff.
-   The original grant remains official without a repeat vote.
+2. **After local admission.** Admit the original grant under G on
+   day 16. Retain verified admission evidence. Apply the same route
+   edit in H, issued and activated on day 17. Recheck the handoff.
+   This reader can still rely on the grant without a repeat vote.
+   Compare a [reader joining after H](#restore).
 
 In the dual directory case also insert H on day 4. For this branch
 keep the appointment and passport valid through day 33 from the
@@ -661,6 +685,11 @@ sensitive local paths.
   during the gap prevents the first page from deciding a dispute.
   A completed withdrawal survives a genuinely later contest, so two
   nodes with different committed histories may still differ.
+- **2026-12-17.** Even an unrelated route edit can leave two readers
+  at the same head with different official views of a detached grant.
+  By advancing the head, pack signers can prevent new readers from
+  accepting a grant that earlier readers can still use. [SJ08](#restore)
+  distinguishes first admission from a lost record of earlier admission.
 - More retained evidence increases recovery cost. A node unable to
   reconstruct it must report what is missing and withhold reliance.
 
@@ -684,7 +713,7 @@ mutations. A failure at an unrelated stage does not pass.
 | SJ05 | SE01, SE05–SE06, SI01, SI05 | Run the [offer collision](#offers) through registration, withdrawal, merge and restart. Require both arrival orders and both issuer and node withdrawals. |
 | SJ06 | SE06–SE07, SI04, SI06 | Run the [route and time checks](#routes) with two aliases and an embedded source. Compare quorum, weight and preferred mode. Refuse a wrong node, altered request, v1, partial or missing proof on the signed path. |
 | SJ07 | SE05–SE08, SI04–SI08, SI10, OA06 | Vary [freshness](#status-cases) one view at a time. Missing coverage cannot authorize use. Check [split evidence](#split), omission and expiry of the resolution window. Preserve admission and previously verified withdrawals. |
-| SJ08 | SE07–SE08, SI02, SI04–SI08, OA07–OA09 | Run the [recovery sequence](#restore) for participant and org. Compare cold replay, restart and restore with the reader following each transition. |
+| SJ08 | SE07–SE08, SI02, SI04–SI08, OA07–OA09 | Run the [recovery sequence](#restore) for participant and org. Compare a new reader after H, cold replay, restart and restore with the reader following each transition. Distinguish local admission from first inline inclusion. |
 | SJ09 | SE09–SE10, SI06, SI09–SI10, OA05 | [Exchange exact signed inputs](#exchange) both ways between Rust and Python. Compare CLI, loader and Schema Gate at their respective boundaries. Keep v1 on historical readers. Reject a weaker proof under a cached ID, swapped domains, duplicate members and stripped nested proofs. |
 | SJ10 | SE10, SI10, OA10 | Measure the [manifest](#manifest) and run the [boundary cases](#limits). Hand off signed packs, counts and pins for the separate whole-pack measurements. |
 
@@ -873,15 +902,32 @@ same signed day-16 grant under G. Compare three independent histories.
 
 | Evidence at H | Expected result |
 | --- | --- |
-| Anchored commit before H and complete replay | Continued use with fresh views |
-| Proven empty history, first submission at H | `refused`, `continuity/unverified-base` |
-| Known earlier state but required prefix lost | `unverified`, `continuity/history-gap` |
+| Anchored local commit under G and complete replay | `use=official` with fresh views |
+| Proven empty local history, first submission at H | `refused` at `continuity/unverified-base`, zero official weight |
+| Known earlier state but required prefix lost | `unverified` at `continuity/history-gap`, zero official weight until recovery |
 
-Supply a copied record without its anchor, change the object under
-the same ID and roll back just the off-feed revision
-in separate recovery attempts. None proves admission. Repeat for
-a standalone withdrawal under G. Only the anchored first row proves
-a prior withdrawal. Keep the target at zero weight on a history gap.
+Run the first two rows side by side. One reader admitted the detached
+Agora grant on day 16. A new node joins after H on day 17 and verifies
+G through H before receiving the grant. Give both the same passport,
+grant, winning vote, current views and trusted time. The first retains
+official use. The newcomer refuses first admission. Replaying G or
+copying the first reader's receipt cannot change that result. Keep H
+accepted on both nodes. With H still current, freeze a new body and
+take a fresh org snapshot after H activates. Vote on days 17–24,
+verify finality by day 31 and sign the new grant on day 32. With
+fresh views require official use of the new ID on both nodes. Keep
+the passport and appointment valid throughout.
+
+In the third row try a copied record without its anchor, a changed
+object under the same ID and a rollback of the off-feed revision in
+separate recovery attempts. None proves admission. Recover the
+reader's own anchored prefix. Require the first row's result after
+complete replay with fresh views.
+
+Vary the same evidence for a standalone withdrawal under G. With
+an anchored commit and complete replay require `use=withdrawn`.
+Refuse first submission of the old withdrawal at H. A history gap
+leaves the target at zero weight pending recovery.
 Replay [SJ07](#split) on either side of the owner commit, with
 the old archived cursor in both cases.
 
@@ -891,6 +937,15 @@ authentic prefix ending at the grant against the retained position
 and digest covering the withdrawal. Even before H, with fresh views,
 require zero weight and `continuity/history-gap` until replay restores
 `withdrawn`.
+
+For a bootstrap directory replay the [dual grant](#dual) introduced
+in B directly after G. A new reader verifies the signed inclusion
+without an earlier local commit. In a separate run keep the directory
+at `community` in B and omit both inline proofs. In C on day 18 switch
+to `federation-endorsed` with the original passport and G grant.
+Supply all other valid proofs. Require `admission=refuse` at
+`continuity/unverified-base` and keep B, even on a reader that
+accepted the detached grant under G.
 
 In a separate SJ03 branch admit the dual grant under G on day 16
 as a detached fact. Keep it out of the signed packs. Carry the rule

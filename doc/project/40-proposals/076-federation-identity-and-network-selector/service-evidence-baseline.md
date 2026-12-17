@@ -438,12 +438,23 @@ let the first failing signature or a warm cache alter budget admission.
 - A common threshold for every act would be simpler. Explicit voting
   gates let a federation separate routine and emergency decisions.
   Gated service changes depend on available decision evidence.
-- [First admission](#lifecycle) pins one exact base. This avoids
-  inferring authority to issue a new act from continuity of an older
-  grant. Even an unrelated pack change during a ballot forces a new
-  body and fresh votes. Repeated changes can delay a grant or a
-  withdrawal indefinitely. Compare the two timelines in
-  [SJ03](service-evidence-integration.md#base-change).
+- **2026-12-17.** [First admission](#lifecycle) pins one exact base.
+  This avoids inferring authority to issue a new act from continuity
+  of an older grant. Even an unrelated pack change during a ballot
+  forces a new body and fresh votes. Repeated changes can delay a
+  grant or an endorsement withdrawal indefinitely. Compare the two
+  timelines in [SJ03](service-evidence-integration.md#base-change).
+  Meanwhile either original signer can [withdraw the passport](../024-capability-passports-and-network-ledger-delegation.md#service-scope).
+  Where enabled, a [P107 suspension](../107-guardian-powers.md#service-powers)
+  stops official use across grants for that node and capability in
+  the lineage. Starting it requires authority under the verified
+  base. An active brake survives a pack change
+  until it ends under [P107 §6](../107-guardian-powers.md#provisional).
+- **2026-12-17.** A detached grant can survive a handoff for a reader
+  with proof of its own prior admission while a new reader refuses
+  the same bytes. Only bootstrap directories can carry inline claims.
+  See [operator guidance](service-evidence-integration.md#operator-handoff)
+  and the [SJ08 comparison](service-evidence-integration.md#restore).
 - A digest of the complete passport makes renewal more expensive.
   It avoids granting official status to a broader replacement scope.
 - Binding to a verified Genesis prevents a copied selector or founding

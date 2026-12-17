@@ -245,12 +245,15 @@ evidence for the result and refuse an uncertain cutoff.
 
 ## Trade-offs
 
-Even with `direct` for Guardians, pack signers can delay the effect
-of an org vote by repeatedly changing an unrelated route before
-[first admission](service-evidence-baseline.md#lifecycle). Signing a
-pack gives them no seat in the org electorate. In
-[SJ03](service-evidence-integration.md#base-change) the same route
-edit after admission preserves the grant.
+**2026-12-17.** Even with `direct` for Guardians, pack signers can
+delay the effect of an org vote by repeatedly changing an unrelated
+route before [first admission](service-evidence-baseline.md#lifecycle).
+Signing a pack gives them no seat in the org electorate. In
+[SJ03](service-evidence-integration.md#base-change) the same edit
+preserves the detached Agora grant only for readers that can prove
+their own admission under G. A [new reader at H](service-evidence-integration.md#restore)
+needs a new grant under H and a fresh org vote. Replaying the winning
+vote under G cannot supply the reader's missing admission.
 
 The pack commits to who votes. Public offline verification of a full
 bundle can reveal membership and individual votes. A digest alone

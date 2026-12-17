@@ -1165,6 +1165,9 @@ and version. Do not tunnel these records in closed v1 envelopes.
    expiry ends official reliance without withdrawing the passport.
    Never accept a cached flag or silently store a failed official
    registration as community.
+   Follow the [pack change guidance](076-federation-identity-and-network-selector/service-evidence-integration.md#operator-handoff)
+   when publishing for new readers. A directory's prior acceptance
+   of a detached grant cannot prove prior admission on their nodes.
 2. Apply the [P076-050 evidence rules](076-federation-identity-and-network-selector/service-evidence-implementation.md#cache).
    Carry the original signed passport for a scope withdrawal.
    An endorsement withdrawal carries its own target body. Verify it
