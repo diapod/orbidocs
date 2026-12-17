@@ -40,9 +40,13 @@ owns shared observation-port cases. Pending mappings cannot advertise live suppo
 Two examples test whether the common projection preserves different owner meanings;
 they do not freeze every owner's payload or qualify a domain workflow.
 
-P098-002b joins the small core with inventory, P091-016 consumption and P095-014
-representation contracts, then supplies real configuration consumption, admitted
-manifests/defaults and themes. P098-002 records both parts. P095-013b migrates exactly
+P098-002b joins the small core with inventory, P091-016 consumption,
+P095-014 representation and [P111-001 localization](../111-node-ui-localization.md#tracker).
+It supplies real configuration consumption, admitted manifests, defaults
+and themes. P098-002 records both parts.
+P098-003 consumes the first working renderer from P111-002. The wider
+migration, optional catalog sources and native-only startup pages remain
+separate. P095-013b migrates exactly
 the routes used by Alpha; P095-013c retains the remaining legacy migration obligation.
 The foundation needs neither migration, the inventory/graph tools, nor independent
 participant or optional provider runtime. It proves no browser/native, physical-device,
@@ -123,7 +127,7 @@ work must link its own ledger and evidence when scheduled.
 |---|---|---|---|
 | P098-001 | todo | Owning solutions | Deliver a reproducible Node inventory command over registered Node UI routes, package/admission entry declarations and notification kinds/actions. Emit deterministic JSON pinned to Node/Orbidocs commit plus relevant content digests (or reject dirty sources), with coverage/refusal diagnostics for unparsed dynamic registration. Use the same sanitized artifact as catalog golden fixtures and a Node `make check-ui-inventory`/CI drift check; compare source-input digests and semantic inventory rather than volatile report timestamps or a self-containing artifact commit; never include live private participant data or treat inventory as permission. Record actual functions, owner gaps and each acceptance profile. Include existing /user/responsibility routes, operator Harvester review, Sensorium discovery/status and configuration surfaces with exact authority/representation classes. Inventory records compatibility or refusal; it never relabels an operator entry as participant access or silently drops existing protected routes. |
 | P098-002 | todo | P098-002a; P098-002b | Complete the integration-contract foundation and the full catalog/configuration/theme delivery below. Keep 002a evidence distinct from active configuration, package admission and runtime qualification; this aggregate closes only when both subgates pass. |
-| P098-003 | todo | P098-002; P095-014 | Deliver responsive home/style tokens with guarded participant fragments and independent ordinary shell. Validate default and overridden palettes, derived states, density/type/radius bounds, keyboard, zoom/reflow, locale expansion, no-JS, context invalidation and native delivery. Use host-owned CSP-compatible style emission and keep passive modules unchanged. Exercise the frozen P095 conformance cases on new Alpha routes; inherited operator-route evidence does not close this gate. |
+| P098-003 | todo | P098-002; P095-014; P111-002 | Deliver responsive home/style tokens with guarded participant fragments and independent ordinary shell. Apply [P111 L04–06 and L09](../111-node-ui-localization.md#acceptance) to the English, Polish and Czech home, including late fragments and accessible labels. Validate default and overridden palettes, derived states, density/type/radius bounds, keyboard, zoom/reflow, locale expansion, no-JS, context invalidation and native delivery. Use host-owned CSP-compatible style emission and keep passive modules unchanged. Exercise the frozen P095 conformance cases on new Alpha routes; inherited operator-route evidence does not close this gate. |
 | P098-004 | todo | P098-004a; P098-004b | Complete home and attention integration for both named profiles. Preserve separate handled/domain outcomes and P026/P057 exclusions; completion of 004a alone leaves this aggregate open. Follow-on P057-015/016 domain notices remain separate. Full cross-owner activity/resume is P098-014. |
 | P098-005 | todo | P098-005a; P098-005b | Complete both guided profiles while retaining their independent evidence. P098-005a qualifies common mechanics early on P097; P098-005b qualifies independent Whisper review. The aggregate remains open until both pass. |
 | P098-006 | todo | P098-002; P098-003; P098-010a; P098-010c; P080-049; P095-012; P013-PA-003; P013-DFR-003 | Integrate Browse, Contribute through authorized result readback, and My rumors through §8 owner methods and package entries. Preserve distinct operation gates and P095 rendering; test participant isolation, P026 withholding and operator regressions. All three outcomes are required. P036-008 and the local exposure outputs are transitive owner prerequisites, not duplicate UI implementations. |
@@ -142,7 +146,7 @@ P098-002 is split into a small engineering foundation and the full composition d
 | Subgate | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|
 | P098-002a | todo | P095-013a; accepted source-pinned composition and owner contracts | Deliver the three artifacts in First Engineering Slice: bounded projection values, pure catalog/participant functions, one authority-separated test consumer and two executable examples (Contacts availability and Whisper pending/unknown reference). Apply the shared negative matrix; keep other owner cases pending in the compatibility map. No live owner/configuration I/O, P091 adapter, manifest/theme delivery, generic effect runner or UI-issued admission. Use existing test/CI infrastructure. Future owner mappings remain unsupported until their own gates pass; inventory, graph tooling, route migration and domain runtime are not prerequisites. | P098-002b; P098-016 |
-| P098-002b | todo | P098-002a; P098-001; P091-016; P095-014; accepted S019 package contracts | Freeze and deliver the full bounded navigation/configuration contract, Node UI P091 descriptors and preset provenance, node-ui-appearance.v1 inputs, versioned closed participant manifest, default JSON and activation/refusal rules. Adapt existing P091 consumption/resolution with saved-but-unapplied and refusal cases; complete the three pure transformations and integrate owner-supported mappings without redefining their schemas. Include numeric/text/work bounds, sparse inheritance/reset, layered move/hide and reinstall fixtures, non-reused complete admission identity across restart/restore, generation-matched witnesses and unknown-on-missing. Pin theme derivation/rounding and hex CSS emission with the preset; identify editable contributing tokens in diagnostics. Domain profile admission consumes its exact owner contract/runtime gate independently; generic delivery waits for no optional provider. | P098-002; P098-003 |
+| P098-002b | todo | P098-002a; P098-001; P091-016; P095-014; P111-001; accepted S019 package contracts | Freeze and deliver the full bounded navigation/configuration contract, Node UI P091 descriptors and preset provenance, node-ui-appearance.v1 inputs, versioned closed participant manifest, default JSON and activation/refusal rules. Resolve admitted label maps through P111-001. Verify exact, base and English fallback without changing entry IDs, placement, visibility or authority. Adapt existing P091 consumption/resolution with saved-but-unapplied and refusal cases; complete the three pure transformations and integrate owner-supported mappings without redefining their schemas. Include numeric/text/work bounds, sparse inheritance/reset, layered move/hide and reinstall fixtures, non-reused complete admission identity across restart/restore, generation-matched witnesses and unknown-on-missing. Pin theme derivation/rounding and hex CSS emission with the preset; identify editable contributing tokens in diagnostics. Domain profile admission consumes its exact owner contract/runtime gate independently; generic delivery waits for no optional provider. | P098-002; P098-003 |
 
 P098-004 is split into independently tracked delivery slices, both initially `todo`:
 
@@ -168,6 +172,16 @@ P098-010 has three independently reviewable subgates, initially `todo`:
 
 ### Optional Owner Integrations
 
+The broader integrations remain optional for the P098 baseline. P112
+and P113 independently require the protected views in P098-024 for Alpha.
+
+For P098-024 compare the enrollment explanation with the N02 and N07
+role views during and after a restriction. Test a lost notice and key
+replacement. Observe no filing countdown before confirmed receipt,
+no case signal to eligibility during recovery and no redirection of the
+original notice. Require a fresh encrypted exchange and reject a reused
+or wrong-case standing proof.
+
 These rows preserve planned integrations without enlarging the two baseline profiles.
 They are `todo`, with independent start/closure: absence of one must not disable
 another or hold P098-002a/017/023 open. Existing protected Responsibility routes
@@ -176,7 +190,7 @@ their preservation is not deferred to independent-participant completion.
 
 | ID | Status | Dependencies | Deliverable and gate |
 |---|---|---|---|
-| P098-024 | todo | P098-003; P095-012; P051-020 | Integrate independently admitted Responsibility case inspection/protected actions and optional activity/attention links. Consume exact owner outcomes and protected-operation admission; never infer a subject ban from a generic unavailable flag or hide protected recovery solely through category placement. Test pending/uncertain effect versus confirmed correction, source revision changes, P/Q refusal and private fragments. My activity category is not a Responsibility case schema. No lifecycle V4/V5 or new appeal merits procedure is implied. |
+| P098-024 | todo | P098-003; P095-012; P051-020 | Integrate independently admitted Responsibility case inspection/protected actions and optional activity/attention links. Consume exact owner outcomes and protected-operation admission. Never infer a subject ban from a generic unavailable flag or hide protected recovery solely through category placement. Compare [NR04, NR10 and NR11](../076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) with the admitted view and surviving authority after restart. Test pending/uncertain effect versus confirmed correction, source revision changes, P/Q refusal and private fragments. For the mandatory [P112 and P113 views](../098-alpha-ui.md#accountability-views) test the revision 3 enrollment matrix and X1–V4 disclosures against N02/N07/N16/N17, AP06 for current-act context and, when batching is enabled, NB07. Test offline external guidance with zero sends, private notice, separate objections, scope preview before independent review and indistinguishable reporter views under N08/N12/N15/N16 and AP13–AP15. My activity category is not a Responsibility case schema. No lifecycle V4/V5 or new appeal merits procedure is implied. Run [P051-022](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) for roster replacement, distinct clocks, verified replies after expiry and filing without proof. Show independent substitute service and an objection leading to rehearing in AP07. Compare AP04 acceptance recorded before the act and after the act but before the ruling. Check the fixed 44-day reservation limit across a drop to zero and N02/N08 timing disclosure without showing the private marker. Test AP06 advocate timeout with fresh appointment. None of these events starts the appeal countdown. |
 | P098-025 | todo | P098-003; P095-012; P082-024; P084-017 | Integrate authorized Web snapshot/status observation through P082, with bounded leases/cursors, exact version/generation, current classification and retained-representation availability. No GET/navigation/return causes refresh, fetch, retain or publication. Operator source management stays separate. Expired original custody does not permit refetch; original-backed review/handoff remains P098-027. |
 | P098-026 | todo | P098-003; P095-012; P082-024; P096-020 | Integrate the named synthetic BrainFlow participant observation/status profile and owner-admitted protected stop through the same P095 boundary. Preserve viewer versus measured-person consent, instance/source/session identities, freshness and cleanup uncertainty. Closing this row proves only its synthetic profile. Real-device enablement additionally requires P096-021 and route-specific evidence for the selected tuple; no physical support is inferred from this row or UI fixtures. |
 | P098-027 | todo | P098-005a; P095-012; P078-018 | Integrate participant-authorized Web finding review and explicit finite-original-backed creation of an unpublished Whisper draft. Reuse the common guided frame, preserve exact source/review/custody/recipient bindings and draft intent, and display the receiver-authorized draft summary/result through idempotent readback. Changed review or expired custody refuses; no fetch, signing or publication authority transfers. Completion ends at the retained draft and its authoritative readback. Offer onward contribution only when P098-005b is available; it is not a prerequisite for draft creation. This optional path waits for neither Whisper publication/crypto/viewer delivery nor My rumors or explorer completion and does not gate ordinary Whisper inputs, observation or baseline delivery. |
@@ -221,8 +235,9 @@ owner tracks. P098-016/017/018/022/023 organize their delivery records; P098-019
 retired in favor of derived report views. P098-023 is the final delivery gate and
 consumes P098-007's integrated acceptance. There is no reverse dependency from
 implementation/owner tasks to these coordination rows. P098-008/013 and P095-015 are
-deferred and outside this closure. P098-024–028 are optional integrations with their
-own profile gates, also outside the baseline closure. Ask or delegate requires both
+deferred and outside this closure. P098-024–028 have their own profile
+gates outside this baseline, including the mandatory accountability
+views for P112/P113. Ask or delegate requires both
 P066 inquiry and one
 bounded P073 task (P098-015); My activity/Resume requires the named owner projections
 and a real recoverable draft (P098-014). Message someone requires P098-012; Find

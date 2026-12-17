@@ -147,9 +147,9 @@ verified as a Memarium blob envelope and stored through Memarium as an accepted
 custody fact. The baseline acceptor requires an explicit
 `signature.key/public`, rejects delegated blob signatures for now, and accepts
 only encrypted/opaque custody envelopes. Plaintext/private blob custody remains
-fail-closed unless a future explicit policy enables it. MVP custody facts are
-written to the local public Memarium space; configurable target spaces are a
-later custody-policy layer.
+fail-closed unless a future explicit policy enables it. The daemon selects
+a permitted space via `artifact_delivery_acceptors.memarium_blob_custody`
+as described in [S023](../023-artifact-delivery/023-artifact-delivery.md).
 
 For streamed payloads, the receiver writes chunks to
 `<data-dir>/storage/artifact-delivery/streams/`, verifies declared size,
@@ -180,6 +180,88 @@ admission. The receiver-issued invitation passport TTL is daemon policy
 (`inac_peer_transport.invitation_passport_ttl_seconds`,
 default 3600 seconds). Repeating `Accept` after the offer is already accepted
 is idempotent and does not issue a replacement passport.
+
+## Proposed direct publication copies {#f2f-copies}
+
+[P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel.md#f2f-tracker)
+keeps the existing WSS offer, push and AD admission path. Prove the
+receiver supports the approved local-copy purpose before transfer.
+Neither a session nor a general peer allowlist grants custody. Preserve
+ordinary relay admission and reject ambiguous dispatch. F2F03 must show
+local retention without a relay and no relay side effect with one.
+F2F06 exercises encrypted custody independently.
+
+Apply the [P065 peer checks](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#peer)
+on the authenticated operation. An operator binding alone cannot
+identify a sender on a shared node. In F2F04 change the sender while
+keeping the caller node and offer descriptor fixed. Refuse before
+returning readiness or an earlier result. Keep contact decisions
+and class lists at the host.
+Repeat the [P065-F2F-003 substitutions](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#peer)
+on real sessions at P042-F2F-002. A recorded AD handoff cannot prove
+the adapter performed the offer. Even with a supplied authorization,
+require a fresh bound challenge before payload. Leave ordinary
+traffic unchanged.
+
+For [P042 successor negotiation](../../40-proposals/042-inter-node-artifact-channel.md#f2f-proof)
+verify the personal proof under P024-F2F-002 on the authenticated
+session before prompting or consulting a previous outcome. Bind the
+issued grant on the subsequent offer. Check the exact challenge and
+purpose even on a reused connection. Expire proof references on session
+loss. A verified peer node cannot stand in for its participant.
+
+The [P042-F2F-006 wire probe plan, revision 1](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1)
+is frozen. Node results for the authenticated exchange remain open.
+At the [FW03 negotiation boundary](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw03)
+check the prompt, grant-bound readiness and push separately. Repeat
+[FW05](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw05)
+on a replacement connection. Carry only the verified binding into AD.
+For [FW07](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw07)
+apply caller, operation and owner checks before any cached answer.
+Returning a historical result must never invoke an ingest handler.
+
+At Node `16e6cbe7e`, `node:ad-host/src/transport.rs` can use an
+opaque request key as the legacy artifact ID and derive standard
+push keys from delivery and stage IDs. At P042-F2F-006 check the
+[F2F identity rules](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#attempt)
+on the frames themselves. Repeat at live integration. For identical
+readable bytes sent to B and C expect the same transfer digest as
+`artifact/id` and distinct opaque attempt keys, stable on retry.
+Never infer this from a successful AD handoff.
+
+Apply the [P042 class and support rules](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)
+to both prompted invitations and pre-issued grants. Reuse
+`inac_peer_transport.inbound_budgets` for early size and rate checks.
+A passport push without a verified offer is a negative F2F03 control.
+Test stale replies, plain accepts and a missing reservation. No bytes
+or fetch handle leave A on unsupported paths. Keep F2F prompts
+independent of `contact_creation_after_accept`. Use committed readable
+custody as the standing positive control. Refuse pre-issued readable
+best effort until [registration and parity](../../40-proposals/072-capability-registry.md#f2f-consent).
+Every admission requires the [receiver disposition](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition)
+and inventory check at admission. In F2F09 verify that two device
+routes for one contact share the same local allowance. Preserve
+passport consumption independently of storage release. A transfer
+debit may precede domain refusal. It proves neither admission nor a
+live hold. Bind a durable attempt before any debit. Check that ledger
+cleanup cannot free a use under a still-valid grant. Check the hold
+duration at the storage owner independently.
+
+For F2F02 reconcile by [authorized readback](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence)
+without pushing again. Reject missing operation selectors before
+invitation handling. Reuse correlation and ledger patterns below.
+The Messaging status operation remains exclusive to Messaging.
+
+For [P040 grant accounting](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#debit)
+reserve durably before invoking any consuming check for these classes.
+One admission owner verifies the grant and the authenticated recipient
+even on trusted connections. The [return path](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+requires fresh reverse authority. The ordinary AD-backed INAC
+`request` handler currently refuses lookup. For each recovery push
+verify the signed invitation and private request binding before
+generic admission. The retrieval payload alone proves no authority.
+Test concurrent retries and loss of either reply. Never let a status
+query fetch bytes.
 
 ## Planned Messaging Admission Reconciliation {#messaging-admission-reconciliation}
 

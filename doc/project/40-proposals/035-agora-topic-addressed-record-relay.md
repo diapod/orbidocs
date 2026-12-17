@@ -675,6 +675,15 @@ The `agora.relay` passport metadata schema is defined in
 endpoint, relay role, relay domain, supported transport set, API version, and
 advertised canonical topic set.
 
+For the proposed [P110 DNS-free read](110-dns-independent-federation-bootstrap.md#dns-independent-bootstrap),
+[P025-012](025-seed-directory-as-capability-catalog.md#service-route-hints)
+supplies signed socket addresses for the verified `scope.endpoint`.
+The relay needs no OpenDHT registration. Use the existing topic read
+(§5.1) with ordinary authorization. Read an explicitly published
+`gossip` record from the [Whisper](013-whisper-social-signal-exchange.md)
+publication path. Verify the record ID, signature and author authority.
+Discovery cannot promote a private signal or grant topic access.
+
 ### 6. Reference Backend: Matrix
 
 The first reference implementation of the topic relay role MUST use a
@@ -2744,6 +2753,14 @@ badly signed outer envelope cannot consume a valid presentation nonce. The path 
 disabled by default and fails closed unless trusted council issuers and fresh local
 revocation snapshot metadata are configured.
 
+**Required Alpha integration.** [P112-006](112-nymosium.md#admission)
+adds a mandatory current eligibility check on covered publications.
+Keep the P081 candidate projection above, including the outer signature
+check before nonce consumption. Cover direct participant comments and
+opinions as well as nym-authored Whisper. Recheck on delayed ingest and
+before new influence. Historical storage and replay grant no new right
+to publish. Agora never resolves the underlying participant of a nym.
+
 ## Open Questions
 
 1. Should Agora topics have a lightweight per-topic policy document (for
@@ -3444,6 +3461,27 @@ Matrix A1b and the v6 SQLite deferred path may retain private attempt facts
 only for the holder, with explicit admission budgets and retention. Bindings
 and one-time challenges expire, and an unavailable or incomplete read never
 authorizes republishing different bytes automatically.
+
+### Optional direct distribution {#f2f-delivery}
+
+[P042-F2F-001 revision 1](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+defines the optional producer handoff without changing P035-001–003.
+[P042-F2F-003](042-inter-node-artifact-channel.md#f2f-tracker) owns its implementation.
+Prefer a configured AD route or inline parallel targets for an ordinary
+shared buffer when all admission constraints match. For destination-bound
+publication, reuse the retained author bytes and keep each relay or room
+submission intact.
+A peer receives no submission authority. Its receipt never counts as a
+relay observation. Reuse the readback evidence per selected relay for
+[F2F01, F2F02 and F2F07](042-inter-node-artifact-channel.md#f2f-acceptance).
+Report absence or removal only to the extent that relay attests it.
+Use the [P042 decision table](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
+Keep one destination-bound submission per SQLite destination or
+physical Matrix room. A lost peer reply must never replay it. In
+F2F02 compare the journal before and after peer recovery. For F2F06
+and F2F07 an [authorized return](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+restores only the depositor's bytes. Recheck author authority and the
+intended destination independently before any later relay submission.
 
 ### Delivery Integration Tracker
 

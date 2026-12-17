@@ -171,8 +171,8 @@ Related schemas:
 Responsibilities:
 
 - accept scoped endorsement attach for an existing capability registration;
-- project `official` status only from verified active
-  `federation-service-endorsement.v1` artifacts;
+- on the current v1 path, project `official` status only from verified
+  active `federation-service-endorsement.v1` artifacts;
 - expose endorsement revocations through the shared revocation feed shape;
 - support metadata-only proof presentation facts for peer-delivered
   endorsement/passport refresh;
@@ -226,6 +226,84 @@ Status:
   capability observations across multi-directory query policy.
 
 ### Seed Directory Bootstrap Capability
+
+**Planned root input.** Under P076-046 and P054-14 consume one verified
+node and weight for 1–8 ordered HTTPS routes. Use the
+[RP08 cases](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
+to check bounded failover and restart, including the embedded source.
+Keep static endpoint-only configuration separate. It cannot supply
+another vote for a grouped source. The direct-route fixtures grant
+no official status. Recheck the
+[P076-049 evidence](../../40-proposals/076-federation-identity-and-network-selector.md#service-evidence-cutover)
+for the same node and scope across aliases in the combined profile.
+
+**Planned, [P025-013](../../40-proposals/025-seed-directory-as-capability-catalog.md#service-feed).**
+Register the verified S007 advertisement and S006 scope on the same
+entry. Validate any official claim separately. Keep full signed
+withdrawals in the shared feed and retain verified facts across
+cursor retries and restore. Pass the same evidence to S041.
+Follow the [P076-050 withdrawal rules](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#cache).
+Check an endorsement withdrawal from the carried target body even
+before registration. A scope withdrawal needs the original signed
+passport. Key the withdrawal by its verified issuer, ID and digest
+within this lineage and family. Test the two arrival orders, the
+same ID under another issuer and a warm-cache replacement with one
+missing signer (SI05–SI06).
+A stale view blocks official use. Recompute after a mandate change,
+suspension or lift. In [SI04](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases)
+keep the feed fresh and the pack unchanged. At appointment expiry
+require zero official weight under that grant across both aliases
+and the embedded source. In the separate withdrawal case retain
+the verified withdrawal on replay. Run SE05–SE08 with the same
+sources. For signed queries check the P104-022 proof against the
+directory descriptor in the admitted passport. A valid service claim
+cannot replace a missing response signature.
+
+For [P076-051 SJ05–SJ08](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#identity)
+separate the source node in this lineage from the offer it reports.
+Group v3 offers by Genesis, issuer, passport ID and signed digest
+after checking ID conflicts. Never merge by bare passport ID.
+Recheck every contributing source and offer before committing
+the count, including replies waiting on another directory. Fence
+against off-feed evidence changes as well as both checkpoints.
+Exercise the SJ05 and SJ06 races in both readers.
+
+For [P076-052 OA06](../../40-proposals/076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance)
+carry competing org votes and contest evidence in the versioned feed.
+Use the [P076-050 evidence index](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#evidence-index).
+Preserve exact bytes and provenance for each receipt variant. Supply
+competitors by role, target and base even when their specifications
+are absent from the grant. In SJ07 retain the verified earlier
+rejection across restart and refuse official weight even with a fresh
+withdrawal view. In SJ08 restore a verified withdrawal independently
+of later disputes. A contested first submission alone supplies none.
+Keep Guardian decisions in the independent P107 view.
+Supply receipts proving omissions and evidence of resolution or voiding in
+[SJ07](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#contests).
+Supply [signed withdrawal ranges](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#status-proof)
+for the offline trial. Check the prefix and head independently
+of offer validity.
+
+Persist authenticated withdrawal checkpoints and the signed facts
+they cover. Apply a direct withdrawal independently. Stage a gated
+withdrawal until its [required ranges](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#evaluation)
+are complete. Preserve outstanding sources across restart, including
+a delayed second header. Commit the withdrawal with its [admission record](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#admission-proof)
+under the checked S041 head and P107 revision. Replay from the
+anchored owner journal, never from a cursor. Record a newer
+authenticated head before reading pages. Keep unresolved gaps and
+conflicts across restart. A failed page cannot advance coverage.
+Supply S041 with retained evidence,
+including the compaction floor, during
+[recovery](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#recovery).
+The P107 intervention view has its own freshness check. Neither
+view can establish the currency of the other.
+
+In [RC06–RC09](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#acceptance)
+repeat the embedded alias and restore cases on the combined schema.
+Report one source of weight two when eligible. Preserve independently
+verified withdrawals even if S041 rejects a proposed head. A community
+route may remain available without contributing official weight.
 
 Based on:
 

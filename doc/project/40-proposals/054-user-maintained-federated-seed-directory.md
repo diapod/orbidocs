@@ -121,6 +121,16 @@ It owns:
 Agora MUST NOT learn these domain meanings. Agora verifies envelopes and stores
 records. Seed Directory interprets accepted records as discovery state.
 
+The [P110 bootstrap trial](110-dns-independent-federation-bootstrap.md#dns-independent-bootstrap)
+adds no trust tier. A DHT copy has no vote in corroboration and cannot
+enter trusted replay on its own. For
+[P025-012](025-seed-directory-as-capability-catalog.md#service-route-hints)
+project only admitted service routes tied to the current capability.
+Reject rollback, quarantine equal-sequence conflicts and apply expiry
+and revocation equally on direct reads and supported replay paths.
+Require a signed query attestation in the trial. Ordinary queries keep
+their existing defaults (§5).
+
 ### 2. User-Maintained Directory Tiers
 
 A Seed Directory instance SHOULD declare or be configured under one of three
@@ -162,10 +172,22 @@ That trust is local and revocable.
 
 A federation-endorsed directory is the highest trust tier in the open model.
 
-The directory is still operated by a user, organization, or community, but it
-has a public passport for capability `seed-directory`, a federation endorsement,
-or another verifiable proof that its operator satisfies the federation's
-requirements.
+The directory can still be operated by a user, organization or community.
+Require both verified `seed-directory` scope and federation approval.
+The [P076-049 combined profile](076-federation-identity-and-network-selector/service-evidence-baseline.md#scope)
+requires the v3 passport and v2 endorsement for the same node.
+An alias, pin or trust label cannot establish official status.
+Recheck withdrawals, suspensions and the [attestor window](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
+before counting a response. If the appointment ends during failover,
+neither alias can supply official weight under that grant.
+Require [current official use](076-federation-identity-and-network-selector/service-evidence-implementation.md#result)
+for that operation and caller. A historically valid grant or accepted
+pack alone cannot contribute official weight.
+For a signed answer in the combined profile, use
+[P104-022](104-post-quantum-cryptographic-migration.md#query-attestation-digests)
+to verify the request, result, freshness and directory key against the
+admitted passport. Neither an endorsement nor a TLS pin signs an answer.
+Keep the existing optional proof policy for ordinary queries.
 
 A federation-endorsed directory may be a default bootstrap endpoint for clients,
 but it MUST NOT be a monopoly. Clients should be able to query multiple
@@ -250,13 +272,81 @@ as a vote unless the operator explicitly opts in with `include_embedded = true`
 or represents it as an explicit trusted source. This avoids accidental
 self-voting in multi-directory policy.
 
-All modes consult the bounded revocation feed from eligible sources before
-returning merged capability observations. A verified revocation for a passport
-id is monotonic for that query: a capability passport revoked by one eligible
-directory is filtered out even when another eligible directory still advertises
-it. Revocation feed fetch failures are operator diagnostics; they do not make
-Matrix, Agora, or any directory an authority substitute for passport and
-revocation verification at the consumer boundary.
+On the v1 path all modes consult the bounded revocation feed from
+eligible sources before returning merged capability observations.
+A verified revocation for a passport ID is monotonic for that query.
+Filter out a capability passport revoked by one eligible directory
+even when another still advertises it. Report feed fetch failures
+to the operator. Matrix, Agora and the directories cannot replace
+passport and revocation verification at the consumer boundary.
+
+#### One directory, several routes (proposed) {#directory-source-identity}
+
+Under [P076-046](076-federation-identity-and-network-selector.md#distributed-bootstrap),
+identify the source by its expected node ID within the verified
+federation lineage. The trust tier, weight and enabled state belong to
+that source. Additional URLs, IPs, networks, retries and signatures
+cannot create extra sources. A route lacking the expected node cannot
+participate through an endpoint-only fallback identity.
+
+Keep route selection inside one source attempt. Verify the directory's
+response before accepting its observation. Reject a route with a wrong
+service identity and try the remaining permitted routes. Only the later
+[P110 trial](110-dns-independent-federation-bootstrap.md#directory-failover)
+adds DHT after DNS. Preserve the refusal in diagnostics. A valid empty result
+closes this source. Apply the existing query mode across directories.
+Never shop for a different answer by re-querying an alias.
+
+**Implementation and acceptance (P054-14).** Reuse
+`seed_directory_sources`, `SeedDirectorySource::source_id` and both
+observation merges in `node:seed-directory-client`. Attach the ordered
+routes to one source before scheduling. Validate its weight once.
+Use [RP08](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
+for the revised root. Try each eligible route once within the existing
+query deadline. Exercise eight routes and reject nine before scheduling.
+Group matching observations by source before computing count and weight.
+Do not select a weight by response order. Preserve revocation dominance.
+Use the same plan for discovery and revocation reads.
+
+At `0380d211a` an embedded source has `node_id: None` and falls back
+to its endpoint for `source_id()`. Before counting votes, bind that
+source to the authenticated local directory node in this lineage.
+Merge it with a matching configured source even at a different URL.
+Do not infer identity from the address or grant extra weight from the
+local default. Without a verified binding it contributes no count or
+weight. Keep any permitted preferred-mode local read separate from
+quorum evidence. A local route cannot bypass suspension or carry an
+official label on its own.
+
+With two aliases for D (weight 2), replay and reorder
+matching results for both capability and subject queries. Expect one
+source, weight 2. Require `min_success = 2` and `min_weight = 3` in
+separate trials. Neither passes until an independent eligible E of
+weight 1 agrees. Repeat on node D with `include_embedded = true`
+and a local URL absent from the pack. Both query families must still
+count D once, weight 2. Repeat with the binding unavailable and with
+inclusion off. Neither case adds a vote. Reject conflicting policy
+inputs before querying. A suspended or unreachable D contributes zero
+even with a local copy. Show one source and its route outcomes.
+
+For the combined profile follow [SJ05](076-federation-identity-and-network-selector/service-evidence-integration.md#offers)
+before applying any quorum. Keep ID-only merging and suppression
+on the v1 path. Group verified v3 offers by lineage, issuer, passport ID
+and complete digest. A source contributes at most once to each offer.
+A withdrawal by the node still targets the original issuer's offer.
+
+Use [SJ06](076-federation-identity-and-network-selector/service-evidence-integration.md#routes)
+for the signed path. Recheck all contributing observations before
+counting, including a reply held while waiting for another source.
+Recheck each offer too. An exact passport withdrawal removes that
+offer everywhere. A verified off-feed rejection of one directory's
+sole approval removes that directory's weight even at unchanged
+checkpoints. Commit against the same owner revisions used to check
+both facts. The original deadline and attempt limits still apply.
+An official result requires [both current views](076-federation-identity-and-network-selector/service-evidence-integration.md#freshness)
+even if the underlying query allows unsigned answers.
+Test the signed service path with `cap-query`. The P054-14 subject
+lookup tests source grouping without extending P024-014 scope.
 
 ### 4. Sovereign Issuer Policy Uses Authority Roots
 
@@ -411,6 +501,11 @@ post may carry a contact reference, but that reference should resolve to a
 routing subject or mailbox/contact surface, not to the root participant. The
 Seed Directory projection may help locate candidate nodes for that routing
 subject; it should not become a public oracle for `nym -> participant`.
+
+For [Nymosium](112-nymosium.md#mandates), discover issuer endpoints
+through service passports. Co-hosting or official status confers no
+issuance, continuity or opening authority. Never project ticket handles,
+private bindings, case files or subject-level restrictions here.
 
 ### Read Path
 
@@ -583,3 +678,4 @@ work derived from this proposal. Status values:
 | P054-11 | Document operational runbook for user-maintained directories | done | Operator docs explain personal mirror, community directory, federation-endorsed directory, multi-directory policy, replay/query failure handling, revocation handling, query attestation, and troubleshooting boundaries. |
 | P054-12 | Adopt Temporal Storage Convention for local accepted facts | done | Embedded Seed Directory writes accepted facts and operator retractions into `seed_directory_transactions` / `seed_directory_events`, keeps HTTP/API tables as projections, filters expiry on read, exposes operator temporal status/events/replay-check, and covers replay equivalence for accepted/retracted local facts. |
 | P054-13 | Reuse P081 signed bounded replication profiles across trusted directories | done | Capability and revocation lanes now reuse the P081 profile/fact core while retaining Seed Directory source trust and multi-directory policy. The direct hard-MVP profile binds `origin/node-id` to the authenticated source, verifies the source batch signature and every domain artifact separately, persists accepted facts through the existing store, and refusal-tests source spoofing, digest mismatch, rollback, restart resume, and revocation dominance. |
+| P054-14 | Preserve [one source per directory](#directory-source-identity) across grouped routes | todo | Use the P076-046 shape, RP08 and P054-08/09. Check both query families, preferred and empty responses, a local embedded alias with and without a verified node ID, count and weight, inconsistent policy, suspension and monotonic revocation. Use deterministic fixtures without DHT. Supply P110-006 for later live acceptance. Use SI04, SI08 and SE06–SE08 inputs with P076-051 for the combined profile. Cross the appointment boundary between attempts and require zero official weight from that grant. Check blocked or withdrawn official scope across aliases and restore without adding a source or weight. Keep the common RP08 check independent. Supply fixed v2 query proofs for the SE06 signed-answer variant. P104-022 owns the corresponding live test. Supply the independent route and source fixtures first. Run SJ05–SJ07 with P076-051 for withdrawal of an offer between replies, off-feed loss of one directory, expiry during a query and stale coverage. Reuse the two-alias and embedded controls in [RC06](105-swarm-genesis-founding-ceremony/root-pack-integration.md#acceptance) after restart. |

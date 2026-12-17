@@ -369,10 +369,13 @@ claim full WCAG conformance. Review both palettes and zoomed layouts in the deli
 renderer. Screen-reader announcements must avoid repeatedly reading the whole screen
 during background updates.
 
-English and Polish labels above establish initial copy for review, not a new global
-locale policy. Use the host's locale selection and explicit fallback; keep IDs
-language-independent. Custom labels are bounded plain text. Avoid truncating the meaning
-of a choice, particularly its recipient, visibility or cost.
+The English and Polish examples above are initial wording for review.
+[P111: Node UI Localization](111-node-ui-localization.md#selection)
+proposes the missing host language selector and fallback for English,
+Polish and Czech. Use its request-scoped resolver for the shell, guarded
+fragments, accessible names and validation errors. Keep IDs, submitted
+values and owner outcomes language-independent. Preserve recipient,
+visibility and cost together when [a decision needs fallback](111-node-ui-localization.md#messages).
 
 ### 3. Two interaction modes with a shared frame
 
@@ -473,6 +476,12 @@ explicit binding or a visible provider/instance choice, never first-match routin
 Host-built-in functions use the same catalog model without pretending to be middleware.
 The host resolves actual audience eligibility and availability. A package's audience or
 capability declaration is an assertion to check, never a grant.
+
+Resolve [package and operator labels](111-node-ui-localization.md#ownership)
+only after checking the entry binding and the visibility of its metadata.
+Keep the bounded plain-text language maps in §5. A new locale changes
+neither placement nor the set of available functions. Optional package
+catalogs add no prerequisite for built-in entries.
 
 Represent that binding as a value: package identity, admitted-content digest, admission
 occurrence/generation, surface/contract revision and module-instance
@@ -635,6 +644,145 @@ path; keep an authorized route through protected recovery/All functions. Actual
 case desynchronization or missing authority stays a typed owner refusal. Approved
 correction is not confirmed retraction without the exact host receipt. My activity's
 `cases` key is navigation and never substitutes for a Responsibility case identity.
+
+<span id="accountability-views"></span>
+
+**Accountability views for Alpha.**
+
+The [P112 Alpha gate](112-nymosium.md#alpha-gate) requires usable
+participant-bound inspection, notice, appeal and correction even when
+issuance is denied or the old nym is gone. Explain who can open the
+link and until when before requesting a certificate. Reuse existing
+protected routes. The broader optional Responsibility workspace keeps
+its own delivery scope.
+
+Use the admitted [P076-048 result](076-federation-identity-and-network-selector/nymosium-policy-references.md#validation)
+for the participant's scope. Identify the active policy separately
+from a proposal awaiting approval, restart or its effective time.
+Explain unavailable or stale authority without inferring a personal
+sanction. Preserve protected filing and correction. In NR04 withhold
+enrollment under an unapproved view even when both pins agree.
+In NR10 compare the permitted disclosures after restart.
+
+Before enrollment and on material change render the
+[P112 role and knowledge matrix](112-nymosium.md#knowledge-matrix)
+used in the acceptance tests. Identify each operator, what it can see,
+its administrators, jurisdiction, recovery access and retention limits.
+Distinguish the execution and private projection operator from both
+offices and the deposit custodians. Explain what the attester and executor
+learn, which combinations of access could link nyms, and what simultaneous
+revocations could reveal. Distinguish declared control from verified
+independence and show unresolved dependencies before any commitment.
+
+Explain [the limits of separation](112-nymosium.md#view-exceptions)
+before enrollment. Private execution can link authorized findings.
+Storage can link pool uses within an epoch. A seed copied during
+the executor's isolated check could link epochs until enrollment
+rotation and, with symmetric authentication, authorize a substitute
+address. Eligibility and execution together could infer who gets
+a notice and when. Rotation cannot undo earlier observations.
+Explain how published panel records could identify a case and who
+holds the position map.
+
+For V3 explain that independent confirmation sees the current serious
+act and may see its context until the same deadline. The panel
+receives no nym directly. A digest or excerpt can still identify the
+public nym on Agora. Show no prerequisite acts or contexts. Check
+N16 and AP06.
+
+Show V4 before enrollment, before approving a batch or refill and on
+material change. Eligibility sees who reserves a Whisper source, the
+context, epoch and time. The issuer sees nym, context, epoch and timing.
+A known descriptor can identify the matter from a public certificate.
+Even without a sanction, eligibility may identify an author when only
+one person reserved that context in the epoch. A batch reveals several
+intended matters together in advance, even if some are never published.
+A reservation alone proves no publication. Check N17 and NB07 when enabled.
+
+Eligibility knows which operation is restricted for a participant,
+in what scope and until when. It receives no nym, act, grounds or
+stage. It may infer the stage. In a sparse topic it may even identify
+a nym and act by matching active handles and timing to public status
+changes. Check the explanation against N02, N07 and N17.
+
+Before enrollment explain that even without the exact publication
+time, the projection operator may infer a time range from a decision.
+In a sparse topic this can identify a public act. Compare the
+explanation with [N02/N08](112-nymosium.md#time-inference).
+
+Explain confidential intake, required anonymity at risk of retaliation
+and the independent route for a complaint about an operator. Never
+preselect public relay. If anonymous delivery is unavailable, explain that
+this attempt was blocked, preserve any uncertainty about earlier delivery,
+keep the draft local and show independent help. Display
+locally supplied descriptions and plain-text addresses of external
+anonymous reporting channels for manual use. Identify the source of the
+list and say that Orbiplex has not verified the channels or their anonymity.
+Do not probe, prefetch, open or forward any data to them. Test the refusal
+and help view offline under [N15](112-nymosium.md#acceptance).
+
+For the [P113 Alpha profile](113-federation-accountability-policies-and-delegated-sanction-authority.md#acceptance)
+show the participant which finding and policy revision apply, the exact
+topic, effect, expiry and appeal deadline. Show the filing window as
+not yet started until the case owner confirms receipt by the affected
+person. Preserve the ability to file earlier. Distinguish an alarm, a
+pending confirmation, an applied limit and a correction verified by
+readback. Filing an appeal is not proof of correction.
+Show separate challenges to the binding, merits and proposed disclosure.
+Default an [appeal](113-federation-accountability-policies-and-delegated-sanction-authority.md#appeal-views)
+to one finding. Preserve proportionality review without disclosing the
+series. In J selecting additional findings authorizes only the
+standardized grounds for private recheck. Show no recognizable act
+in that review, even with consent.
+Preview the exact panel view, recipients, retention and resulting links
+before filing. Use the owner's authorized projection for preview and
+submission. A change to scope, recipient or revision requires fresh
+review and consent. Never disclose a stable participant identifier.
+
+Use the protected return path in [S039](../60-solutions/039-notifications/039-notifications.md#protected-case-notices).
+Offer [notice recovery](051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery)
+on a private refusal for an active measure. Require no prior notice
+or case reference. Keep the opaque reference out of URLs and logs.
+The standing verifier checks a one-use proof bound to the local case.
+After key loss, obtain a fresh private continuity check without giving
+the eligibility office any case signal. Use the same scheduled pool
+refresh as for routine reconfirmation. Re-establish standing with a
+fresh proof. Show the newly issued notice only after a new end-to-end
+exchange. Never redirect the original message to a replacement key.
+
+Display the current roster, mandate, remaining veto and deadline.
+After replacement distinguish a spent veto from a fresh opportunity.
+In the protected view explain that the endpoint can accept a warning
+before the person reads it. For I2 the verified acceptance must be
+recorded before the act that triggers the restriction. Explain that
+a later finding can qualify after a missing warning. At least
+44 days must separate reservations for the same person and topic,
+even after a break. Distinguish this from the 24-hour restriction.
+Explain the rule without exposing the private count or marker.
+Expiry alone cannot impose a new restriction. Keep roster service
+separate.
+After [substitute service](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#due-service)
+show the grounds, any advocate timeout and replacement, the current
+response window, the response and the right to contest the
+roster and service. Show the remaining veto on timely return. Only the
+person's confirmed receipt of complete notice starts the appeal clock.
+Support [verified replies](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#continuation) after X1 expires.
+If proof is unavailable preserve filing time, offer independent review
+and withhold private evidence. Test AP06–AP08 after key loss and
+partial redraw. Never expose a protected ruling in a public feed.
+
+Distinguish confirmed private notice from dispatch. For a compelled
+release show the affected person a separate incident notice as soon as
+permitted. Acknowledge filing independently. Close a case without a
+remedy with a neutral procedural notice. Keep the reporter's private
+receipt for a remedy in the reported case to one of
+`pending`, `applied` or `corrected`. Require confirmed execution or
+correction for the latter two. Exclude sanction stage, duration, reasons,
+prior history and target identifiers. Compare the same reported act with
+and without earlier findings under N08/AP13. Crossing an escalation
+threshold must not change the reporter's view, notice content, visibility
+or timing of that case's remedy receipt.
+Exercise N12/N16 and AP14–AP15 after restart and during issuer outage.
 
 **Sensorium Web and Mind.** "Mind" here means P096 BrainFlow/EEG, not a new component.
 P082 owns the authorized observation port: bounded read/read-next, lease, cursor,
@@ -1330,7 +1478,7 @@ with an operator or module path.
 | Participant context / 010a, 004b, 006, 009 | [P024-009/010](024-capability-passports-and-network-ledger-delegation.md#participant-access-tracker-2026-11-06), [P080-048/049](080-multiplexed-middleware-channel-executor.md#participant-context-carriage-tracker-2026-11-06), [P095-012](095-node-ui-interaction-layer.md#participant-session-adapter-tracker-2026-11-06), all `todo` | P024-009 and P080-048 freeze semantics/carriage; P024-010, P080-049 and P095-012 deliver verifier, module bridge and session producer. P057-011 recipient binding and P080-011 operator evidence are antecedents, not independent-participant proof. Pod-user session UX remains separate. |
 | Memory membership and scoped reads / 010b, 009 | [P036-012/013/014](036-memarium.md#participant-memory-view-tracker-2026-11-06), [P024-011/012/013](024-capability-passports-and-network-ledger-delegation.md#participant-access-tracker-2026-11-06), [P047-001](047-classification-label-propagation.md#participant-read-surface-tracker-2026-11-06), all `todo` | P036-012 freezes membership before P024-011 freezes read scope and grant provisioning policy. P036-014 delivers producer bindings; P024-012 verifies and P024-013 provisions scoped grants. P036-013 delivers filtered reads/materialization; P047-001 qualifies classification. Neither a membership fact nor a fixture passport supplies the full access path. |
 | Personal records and retention context / 009 | [P036-004–007](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27), all `todo` | Consume the bounded personal-record/attachment representation (007), retention decisions (004), ordinary expiry (005) and derived-artifact invalidation (006). An earlier generic entry/fact browser is a partial slice; it cannot claim this personal-record and retention coverage. UI does not implement a second expiry engine. |
-| Participant Contribute / 010c, 006 | [P013-PA-001–003](013-whisper-social-signal-exchange.md#participant-access-tracker-2026-11-06), [P015-009/010](015-nym-certificates-and-renewal-baseline.md#participant-applicant-and-authorship-tracker-2026-11-06), all `todo` | PA-001 defines intake/candidate custody and handoff; P015-009 freezes participant actor/Vault operations. PA-002 and P015-010 implement their respective paths; PA-003 composes the real workflow. Existing P015-001–003/006 and operator Gates A/B remain bounded antecedents. |
+| Participant Contribute / 010c, 006 | [P013-PA-001–003](013-whisper-social-signal-exchange.md#participant-access-tracker-2026-11-06), [P015-009/010](015-nym-certificates-and-renewal-baseline.md#applicant-authorship-and-exchange-tracker), all `todo` | PA-001 defines intake/candidate custody and handoff; P015-009 freezes participant actor/Vault operations. PA-002 and P015-010 implement their respective paths; PA-003 composes the real workflow. Existing P015-001–003/006 and operator Gates A/B remain bounded antecedents. |
 | Browse and rumor assessment state / 010c, 006 | [P026-014/015](026-resource-opinions-and-discussion-surfaces.md#participant-viewer-tracker-2026-11-06) and P013-PA-003 `todo` | P026-014 freezes actual participant viewer/continuation; P026-015 delivers its projection using the accepted local contracts and P026-006. PA-003 qualifies the real Whisper consumer; its results feed the still-partial P013-AE-001/P026-007/008 matrices. Those aggregate statuses are not reverse dependencies. No raw fallback or sealed-round prerequisite. |
 | My rumors / 006 | [P013-DFR-003](013-whisper-social-signal-exchange.md#dormant-fact-resonance-2026-10-27) and [P036-008](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27) `todo` | DFR-003 now explicitly depends on P036-008, P013-PA-003 and P095-012: both authored references and confirmed record–rumor links, bound to the participant. P036-007/004 remain transitive prerequisites. An authored-only early view does not complete this outcome. |
 | Follow-on attention for record/rumor lifecycle | [P057-015/016](057-user-and-operator-notifications.md#tracking) `todo` | Add resonance and retention notices when those owner events are delivered; reuse their upstream P078/P036 dependencies. These extend the general inbox from 004 and are not prerequisites for that baseline. Their UI availability waits for their owner gates; the current absence of those events does not remove the planned integrations. |
@@ -1374,15 +1522,79 @@ use full IDs. The audit must pin the scope-file digest, extraction-rule version,
 revision/content digests and evidence qualifications.
 
 Keep owner tasks independent of P098 delivery records and consumers. P098-002a
-waits only for P095-013a's type boundary and existing accepted contracts. P091-016
-consumption and P095-014 representation join at P098-002b, not 002a. Inventory/graph
+waits only for P095-013a's type boundary and existing accepted contracts.
+P091-016 consumption, P095-014 representation and P111-001 localization
+join at P098-002b. P098-003 reuses the P111-002 renderer. Inventory/graph
 tooling, route migration, independent actor runtime and optional provider gates
 remain separate.
-Optional P098-024–028 have named closures and never become P098-017/023 prerequisites.
+P098-024–028 have separate profile gates outside P098-017/023. The narrow
+[accountability views](#accountability-views) in P098-024 remain mandatory
+for P112/P113 even if the broader workspace is omitted.
 The initial profile and P098-005a do not wait for independent participant runtime.
 Whisper producer bindings precede read-view provisioning; authoring does not wait
 for the explorer. Coordination records consume actual outputs, while delivery-lane summaries derive status and create no
 additional mutable task or execution gate.
+
+### Optional direct-copy views {#f2f-views}
+
+[P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance) is
+outside the Alpha release gate. Offer separate controls for relay
+publication and direct sharing. Preview the selected peers and explain
+possible sender linkage before approval. In F2F04 show the selecting
+participant the [group result](065-local-relationship-layer/f2f-policy-baseline.md#groups)
+and omissions. Never substitute a namesake or silently add new peers.
+Changing the active owner invalidates the preview. Let recipients edit
+[P065 standing permission](065-local-relationship-layer.md#f2f-policy),
+space limits and display preferences separately. For F2F02 and F2F09
+show the [evidence for each target](042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).
+A recorded delivery, a promise through a date and a recent availability
+check answer separate questions. Show uncertainty after a lost reply.
+
+For F2F05–F2F07 show one entry in the appropriate thread, opinions or
+rumor view. Show "Received directly" only while that observation remains
+visible to the viewer. Track each selected Agora separately.
+Distinguish "Not yet observed", "Unavailable",
+"Observed" and an evidenced removal with its permitted reason.
+A timeout or missing listing cannot prove deletion. Show a
+[conversation card](060-messaging-middleware.md#f2f-card) only when
+authorized. Recheck access on opening, refresh and withdrawal.
+
+Apply the [P040 permissions](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions).
+Before consent show who learns the issuer identity, whether the node
+can inspect the copy, the agreed lifetime and any recovery limits.
+Separate acceptance, current availability and verified return in the
+depositor's view. A queued request cannot be shown as recovery.
+Exercise F2F03/05/06 with a second owner on the receiving node.
+
+#### F2F09 contact exception warning {#f2f-limit-warning}
+
+For [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-tracker)
+exercise the [P065 preview](065-local-relationship-layer.md#f2f-limit-preview)
+in S001. Use the comment example with Ola's explicit eight records.
+With only `trusted` active the inherited count is six. Add her to
+the four-record group after setting the exception. Before saving show
+that the count stays at eight, bytes stay at 2 MiB and the inherited
+lifetime falls from seven days to one. Repeat by lowering an existing
+group limit and by editing the contact last. Keep the warning visible
+in the receiving owner's settings after changes made elsewhere.
+
+> Your limit for comments from Ola is 8. Removing her exception
+> restores the group limit of 4.
+
+Offer "Keep 8" and "Use group limit (4)". With an operator cap of five,
+show that keeping eight permits at most five. With a cap of three,
+show three for either choice and keep the exception visible. In a
+separate run at cap five, restore inheritance with five live copies.
+Keep all five, refuse another and leave bytes, lifetime, other kinds
+and consent unchanged. Repeat for byte and time exceptions separately.
+At or below the group value show the source without an excess warning.
+
+Add an independent 1.5 MiB exception for Ola. While "Use group limit (4)"
+is open, lower the group count to two elsewhere. Reject the stale save.
+After review, restore count inheritance and verify two records, 1.5 MiB
+and one day. Repeat with a changed operator ceiling. Switch owner during
+preview. Hide Ola's settings and refuse the stale edit. No warning,
+membership or limit reaches the sender.
 
 ## Trade-offs
 
@@ -1439,9 +1651,10 @@ different deployments without making taxonomy a domain authorization rule.
    schema versions, continuation and retention limits. P073-PA-001 selects the existing
    delegated-task profile; P066-PA-001 pins inquiry runtime admission. Until delivered,
    missing outputs remain explicit, not inferred.
-4. **Contract freeze:** finalize entry/package/instance identity, numeric catalog/text
-   bounds, locale fallback and admitted setting addresses in P098-002. UI-restart
-   activation and refusal/recovery separation are the chosen V1 direction above.
+4. **Contract freeze:** finalize entry/package/instance identity, numeric
+   catalog/text bounds and admitted setting addresses in P098-002b.
+   Consume the P111-001 language and fallback contract. Layout activation
+   still requires a UI restart. A session language choice does not.
 5. **Legacy attribution and intake custody:** which existing producers can provide
    sufficient evidence to bind old memory/intake to a participant, and what reviewed
    migration/retention applies to local intake SQLite stages? Default to excluded or
@@ -1575,6 +1788,7 @@ records design evolution, not additional completion gates.
 | Integration-seam foundation | Split 002a/002b and P095-013a/013b; reuse P091 consumption, preserve owner outcomes/identity axes and add conformance cases. Name Responsibility, P082, Web, reviewed handoff and BrainFlow owner tasks and optional 024–028 profiles without blocking baseline delivery. |
 | Foundation scope review — 2026-11-07 | Limit 002a to supplied values, two examples and one type-boundary consumer; join P091/P095 contracts at 002b. Separate Alpha route migration from remaining legacy routes, parallelize source-specific freezes and end Web handoff at draft/readback before optional onward contribution. Preserve all runtime, custody and real-device gates. |
 | Visual baseline — 2026-11-11 | Align §2 and §5 defaults with the restyled Node UI: neutral gray page, blue accent, square corners, `1.6` line height, bundled OFL fonts and a `bundled-sans` family value. Recompute contrast; the dark palette remains a proposed target. |
+| Localization — 2026-12-15 | [P111](111-node-ui-localization.md#tracker) supplies the proposed resolver and first working slice. The P098-002a foundation stays independent. |
 
 No amendment establishes runtime completion. Active implementation tasks remain
 `todo`; deferred extensions and historical evidence retain their stated scope.

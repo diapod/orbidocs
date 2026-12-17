@@ -74,6 +74,83 @@ Its technical selector remains `orbiplex-main`. A public name or domain supplies
 neither root authority nor evidence of production activation; the gates in
 the Status section still apply. This naming does not extend to other federations.
 
+**Planned common root (P105-005).** The
+[design candidate](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-baseline.md#inventory)
+and signed review inputs describe one coordinated replacement before
+D9. Keep the existing loader authoritative until Schema Gate, its Node
+mirror and both readers agree on the common checks in
+[RP01–RP10](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-baseline.md#acceptance).
+Reuse bounded raw admission and distinct payload and installed-file
+digests. Admit the exact selector before opening a profile. Preserve
+UTF-8 at the three display leaves. Project one source per directory.
+Report shape, signature, continuity and policy activation separately.
+Synthetic policy pins can pass only the first two checks on their own.
+For [P105-016](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#outcomes)
+resolve org-scoped and federation-wide rules on one signed input.
+Check C5 historical coverage independently of service approval.
+Stage only a complete successor. Recheck on startup and commit the
+accepted head, floor, policy pins and replay material together.
+Exercise the joint chain at RC07–RC09, including interruption on
+both sides of commitment. P105-019 measures the offline Nymosium
+inputs separately from service history and signed pack bytes.
+
+**Planned service evidence.** Require the same P104 `node:did:obx` ID
+on every revised peer and directory route for that node. The common
+shape omits official claims. At [P076-051](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#handoff)
+join S006 verification, S031 withdrawal facts, P107-014 Guardian
+decisions and [P076-052](../../40-proposals/076-federation-identity-and-network-selector/organization-service-decisions.md#rules)
+organization approvals. Check fixed roster and verifier pins offline
+at admission even before any ballot. Supply the
+[last accepted roster pin](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#continuity)
+for each org in this lineage, including after removal. Keep proven
+absence distinct from a missing handoff. Compare membership at
+the previous revision in S006. During replay supply the pin at each
+predecessor. Commit the resulting pins with the accepted head.
+Exercise rollback, renumbering and rejected advances in SI02/SI06
+and SJ08.
+Require all signed role references and their detached proofs offline.
+Evaluate the signed mandate, v3 scope, v2 endorsement
+and withdrawals before exposing an official directory in a successor.
+The verified predecessor authorizes new evidence. Check each vote and
+service signature separately from the outer pack signatures.
+
+Reject malformed candidates atomically. Replay each signed inclusion
+under its original base and the pack's declared interval checks.
+Pass the [P076-050 inputs](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#result)
+to S006. Require acceptance of each inclusion and omission before
+updating the head. Project official use separately from that update.
+Use the caller's trusted clock and verified local withdrawal facts.
+Repeat SI08 and the [SI04 appointment cases](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases)
+with the ceremony reader. Supply the verified handoffs to S006.
+Accept continuous renewal at the exclusive end. Refuse carry after a
+gap even under a backdated replacement. Preserve the prior head on
+refusal. Check expiry of one attestor while another remains eligible.
+Recheck on restart and restore. An expired or withdrawn grant cannot
+block replay through the successor that removed it. One source has
+one weight across all aliases. A service brake covers replacements
+and alternate routes.
+Never infer current authorization from historical proof. Run
+[SE01–SE10](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance)
+through [SJ01–SJ10](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance)
+before P105-016 repeats them on the complete profile. Keep offline
+verification free of network fallback.
+
+At [SJ08 recovery](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#recovery)
+retain the verified head together with its replay evidence.
+Order S031's [standalone commits](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#admission-proof)
+against head advances. Check the authenticated journal prefix and
+its replay inputs before relying on an earlier admission. Compare
+empty history with lost history, an unanchored export and an older
+valid prefix under the same pack. Reconcile S031's withdrawal history
+and time floor with P107's separate status evidence before exposing
+current official weight. An older archive cannot lower a retained
+floor. Neither a failed candidate nor a later dispute can erase
+independently verified withdrawals.
+Keep the prior accepted head on refusal. Preserve pending heads
+and gaps across interruption.
+If retained state is lost, require an independent recovery anchor
+and fresh coverage. Never restore an official label as fact.
+
 **Planned successor signing.** [P076-044](../../40-proposals/076-federation-identity-and-network-selector.md#guardian-root-signing-policy)
 gives pack succession an explicit Guardian policy, independent of the attestation
 roster used for endorsements. P105-004/006 track strict ceremony verification
@@ -120,9 +197,10 @@ defines:
 - route/network selector defaults;
 - revocation and ceremony metadata.
 
-Official service status is carried by `federation-service-endorsement.v1`, not
-by capability passports alone. Consumers must verify endorsements against the
-active federation root before treating a service as official.
+The current path uses `federation-service-endorsement.v1`.
+Consumers must verify scope and endorsement against the active
+root. P076-051 tests the revised evidence before P105-016 checks
+the combined profile at cutover.
 
 **Planned consumer, P058-024.** For [alias allocation](../025-contact-catalog/025-contact-catalog.md#alias-allocation-authority),
 the active federation configuration must authenticate the selected allocation
@@ -136,7 +214,7 @@ Root activation is restart-only. Runtime reload may validate candidate config,
 but changing the active root fingerprint requires daemon restart so a federation
 identity switch cannot happen as an incidental hot reload.
 
-Acceptance profile seeders must exercise the same authority model as runtime:
+Current v1 acceptance seeders exercise the same authority as runtime:
 local testnet roots are explicit signed `federation-root.v1` files, and any
 bootstrap Seed Directory claimed as `federation-endorsed` carries an inline
 signed `federation-service-endorsement.v1`. These seeders are intentionally
@@ -181,8 +259,7 @@ Related schemas:
 
 Responsibilities:
 
-- make `federation-service-endorsement.v1` the sole proof of official-service
-  status;
+- require `federation-service-endorsement.v1` on the v1 path;
 - verify endorsement signatures, validity windows, signer authority, node id,
   and capability id against the active root;
 - apply endorsement revocations before projecting official status;
@@ -209,15 +286,51 @@ Related schemas:
 Responsibilities:
 
 - project enabled Seed Directory bootstrap entries from the active root;
-- downgrade bootstrap entries without verified official endorsement to
-  community/advisory status;
+- limit community downgrade to the current v1 path. In the combined
+  profile reject an invalid official claim and require explicit
+  authority for independent community use;
 - apply one strict multi-directory policy across host queries, AD/capability
   routing, subject lookup, and Contact Catalog provider discovery;
 - expose safe trusted-directory diagnostics and replay status.
 
 Status:
 
-- `done`
+- `done` for v1. P076-051 owns the combined profile.
+
+### Accountability profile (proposed Alpha integration)
+
+[P076-048](../../40-proposals/076-federation-identity-and-network-selector.md#nymosium-policies)
+and [P105-019](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-review)
+require a single offline projection for loader, CLI and pre-signing
+review. Resolve the [P112 matrix](../../40-proposals/112-nymosium.md#knowledge-matrix)
+with its exceptions and deadlines for every consumer. Check execution
+and projection access, independent selector control, separate finding
+and adjudicator keys, participant and X1 seed access, expiry of grants
+and coverage of both confirmation clocks by the exclusion cutoff.
+Verify effect visibility at eligibility, fixed rounds and the
+distinct notice routing and standing checks. Check confirmation
+and appeal capacity after private exclusions without case-owner
+lookups. Reject the conflicting N16 cases even with valid pack
+signatures. Evidence of operational independence and the P113
+policy result remain separate qualification requirements.
+
+**Planned loader contract.** Compose the [offline evidence](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#evidence)
+and family validators under [one decision](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#validation).
+Authenticate the pack first at import. Check the first three
+configurations by their signed pins. For the fourth verify M, its
+pinned policy, prior adoption and detached signatures. Verify the
+common view against the independently admitted P112-001 r3 digest.
+Keep the P113-001 r4 decision rules with Responsibility. Never load
+a case file to review the pack.
+
+Exercise the loader cases in [NR01–NR11](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance)
+with P105-006 and P105-019. Commit the accepted pack, policy pins
+and version together at startup. A staged pack leaves the accepted
+version unchanged. On refusal recheck the predecessor independently.
+After activation never revert to it on evidence loss. Verify restore
+against history independent of the backup, including withdrawals.
+Withhold new uses on unresolved continuity. Keep protected remedies
+and expiry available.
 
 ### Acceptance Profile Root Seeding
 

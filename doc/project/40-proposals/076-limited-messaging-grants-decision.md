@@ -145,6 +145,30 @@ Before the first release, read contracts and consumers switch together to V2.
 No migration, downgrade adapter or version negotiation is introduced. Separate
 passport types preserve the distinction between two authority proofs.
 
+### Private direct-copy consent boundary
+
+[P040-F2F-001 revision 1](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#issuer)
+defines participant consent for the owner's private allocation.
+[P024-F2F-001](024-capability-passports-and-network-ledger-delegation.md#f2f-consent)
+owns ordinary issuance. [P024-F2F-002](024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
+owns the private successor after identifier cutover.
+Keep the delegated templates closed. In F2F04 reject a Messaging
+invitation, receipt or receive grant as authority for a direct copy,
+custody or recovery. Never retry a refused delegation as a V1 consent.
+
+### Proposed referral replies
+
+[P109-004](109-social-referral-chains-and-conditional-rewards.md#reaching-the-requester)
+uses existing consent for a provider to reply to a requester. The optional
+[P109-009](109-social-referral-chains-and-conditional-rewards.md#implementation-tracker)
+adds a planned [P058 request code](058-contact-catalog.md#recipient-issued-contact-invitations)
+and S027-017 for first contact. Withdrawing the dedicated code closes the
+linked search. Ordinary admission policy and existing grants retain their
+own lifecycles. A forwarded request carries no receive authority. A future
+request-specific reply grant needs a separate scope, issuer, expiry,
+revocation and replay decision before use. This draft consumer leaves the
+accepted templates unchanged.
+
 ## Trade-offs
 
 Delegation permits bounded renewal without continuously exposing the sovereign
@@ -1148,6 +1172,11 @@ Original evidence bytes, signatures and digests remain unchanged; these labels
 only change the documentary presentation.
 
 ### Related Whisper authoring bootstrap
+
+The [P112 exchange](112-nymosium.md#issuance) needs separately admitted
+families, single-use invitations and an ephemeral redemption reply.
+The v4 grant below cannot authorize them. Reuse the P015-013 migration
+and keep this bootstrap independent of interpersonal Messaging consent.
 
 `capability-passport.v2` recognizes exactly two additional artifact families
 for `inac-invitation@v1`: `nym-issuance-request-sealed.v4` and

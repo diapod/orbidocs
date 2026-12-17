@@ -175,7 +175,7 @@ trust still comes from passport verification and local policy.
 Every capability passport is signed by a participant issuer, but not every
 passport profile has the same authority rule.
 
-For high-impact infrastructure profiles such as `network-ledger`,
+For v1 high-impact infrastructure profiles such as `network-ledger`,
 `seed-directory`, `escrow`, or `oracle`, only a participant whose derived
 assurance level is `sovereign-operator` may issue a valid capability passport.
 This does not mean that `IAL5` replaces ordinary identity proofing. It means
@@ -197,6 +197,226 @@ If the issuer does not satisfy the profile-specific policy, the passport MUST be
 rejected even if the signature is cryptographically valid. For `network-ledger`
 and the other critical infrastructure profiles listed above, that policy is
 still sovereign-operator issuance.
+
+#### Private consent for direct copies {#f2f-consent}
+
+Under [P040-F2F-001 revision 1](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#issuer)
+an authenticated participant may issue a direct V1 consent solely for
+that participant's allocation at the receiving node. Check the trusted
+owner binding, explicit decision, signing purpose and operator ceilings
+before signing. Require the exact target node, issuer, authorized caller,
+profile, class and finite validity from the [permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions).
+Resolve the signed grant against the current private decision at use.
+Reject ambiguous recipients, other allocations, stale bindings and
+withdrawn grants. A node signature or successful signature check alone
+cannot establish the participant's mandate.
+
+For [P065 personal consent](065-local-relationship-layer/f2f-policy-baseline.md#peer)
+keep local representation and remote caller proof distinct. Verify
+the sender against the approved contact or invitation, operation,
+receiving owner, attempt and fresh session challenge. A second sender
+on the same node must fail even when the caller node ID matches.
+Exercise both directions with two owners sharing each node.
+
+Reuse the ordinary signing and revocation primitives behind a constrained
+issuer. Never expose a general signing operation, relax the existing
+sovereign issuer check or publish private consent as a service.
+Keep [limited Messaging grants](076-limited-messaging-grants-decision.md#decision)
+and P024-014 separate. For recovery, restrict each single-use invitation
+to its bound request or exact return under [F-02](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return).
+For one copy bind the digest and enforce a single use independently.
+A profile without a use counter requires explicit repeatable consent.
+Refuse unsupported suites or carriers. Do not silently downgrade.
+
+##### Private consent after identifier cutover {#f2f-cutover}
+
+[P024-F2F-002](#f2f-tracker) owns the successor to the private V1
+profile. At [P104-013](104-post-quantum-cryptographic-migration.md#73-keys-and-identifiers)
+disable live F2F on any path without a qualified current profile.
+Preserve independent Agora publication. Keep the frozen V1 combinations
+as pre-cutover controls. Never rewrite signed IDs or infer consent
+from succession, a V3 service grant or a Messaging delegation.
+
+**Reuse and boundaries.** Use P024-010 for the local participant mandate,
+P024-F2F-001 for constrained issuance and [S006](../60-solutions/006-capability-binding/006-capability-binding.md#f2f-consent)
+for verification. Preserve the [four permission rows](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions),
+including single use, explicit repeatability, limits and withdrawal.
+Reuse the [P072 registration check](072-capability-registry.md#f2f-consent)
+from P024-F2F-001. At Schema Gate compare existing scope readers and
+freeze a distinct version discriminator and exact projections. No version
+is allocated here.
+
+###### Probe plan revision 1 {#f2f-probes-r1}
+
+**Probe plan frozen, revision 1, 2026-12-17.** P024-F2F-002 remains
+`todo` until Node reproduces the issuer and verifier results below.
+The freeze covers the three checks, their controls, expected outcomes
+and completion evidence. Changing them requires a new plan revision.
+Schema Gate, carrier checks and live recovery remain separate.
+
+1. **Grant.** B directly signs a fresh grant for B's current allocation.
+   Bind the federation, issuer and issuing node, target node, sole
+   caller node, capability, exact profile and terms, fresh ID and finite
+   validity. Verify the `participant:did:obx` and `node:did:obx` bindings
+   against P104-016 descriptors and the approved local and peer evidence.
+   Pin ID and full signed digest in the private decision. Recheck status
+   before readiness, emission and commit. Bind a signed withdrawal to
+   the exact grant and issuer. Refuse stale, conflicting or unknown status.
+   For a surviving V1 hold, reconcile the original private decision
+   and withdrawal history first. Only the proven continuing issuer
+   may attest current status or withdraw that hold under a new key.
+   Sign the original ID and digest, decision revision, status and
+   observation time. Refuse future observations, revision rollback
+   and disagreement with the current private decision. Enforce the
+   original freshness limit or a shorter one. A positive proof cannot
+   clear a withdrawal or authorize another transfer. Test a new key
+   without continuity and a still-fresh positive replayed after
+   withdrawal and restart.
+2. **Personal caller.** When consent is personal, A proves possession
+   of the signing key independently bound to B's approved contact or
+   invitation. Cover the federation, both nodes, the opaque recipient
+   binding, direction, operation, attempt, descriptor and terms digests,
+   deadline and a fresh challenge from the verifier on the pinned
+   session. Bind the grant ID and full signed digest when present.
+   A pre-grant proof can request a prompt only. Repeat with the issued
+   grant before readiness. Challenge push, outcome, availability,
+   request and return independently. For a live query bind the original
+   deposit tuple and current query permission. Never require the lost
+   receipt or let a spent grant authorize the query.
+   Never disclose a global participant ID where the approved binding
+   requires a pairwise key.
+3. **Verification.** Reuse P104-020 composite records and
+   `mldsa87+ed448@v1` for grant, status, withdrawal and caller proofs.
+   Pin distinct signing domains, exact `JcsV1` preimages and expected
+   keys per role. Require both components. Compare preimages and key
+   IDs across Rust and Python, then cross-verify both sets of signatures.
+   Independent signatures may differ. Retry with the original signed
+   grant bytes. A valid session proves only its node.
+   Fail closed on missing personal evidence, including after reconnect.
+
+**Acceptance.** Exercise prompted, standing, committed and sealed cases
+with two ordinary participants per node. Swap participants while keeping
+the node fixed and both controls allowed. Substitute a service passport,
+old ID, mixed suite, wrong domain, grant, session or expired challenge.
+Reject before prompt, lookup, debit or payload as applicable. Test
+withdrawal through restart. Keep the unregistered-ID refusal in both
+profiles. Run the pre-issued readable best-effort positive only after
+registration and registry parity. Record both outcomes separately.
+
+**Completion evidence.** Run the ordinary issuer and S006 in Node with
+controlled successor identities. Pair each refusal with an allowed
+control and vary one input at a time. Invalidate each signature
+component separately and require refusal in both cases. For F2F04
+record which caller and recipient passed. For F2F06 distinguish
+availability, request and return decisions, including the lost-receipt
+case. Observe which protected operations the verifier prevented.
+
+For each variation retain the plan, Node, registry and fixture revisions,
+reproducible command, clock, expected and observed decisions, refusal
+point and calls made or omitted. Keep comparisons local and redact
+exported evidence. Missing positive or negative results leave the task
+open. Supply verified fixtures to [P042-F2F-006](042-inter-node-artifact-channel.md#f2f-proof)
+and repeat the authority checks during the [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover).
+A fixture pass alone cannot authorize live traffic.
+
+#### Service scope at the P104 identity cutover {#service-scope}
+
+**P024-014, implementation pending.** The [P076-049 r3 service profile](076-federation-identity-and-network-selector/service-evidence-baseline.md#scope)
+needs a passport for a composite node. Keep v1 authority rules and
+the v2 limited-grant reader separate. Use `capability-passport.v3`
+only for the registered service capabilities admitted by this profile.
+The initial profile admits exactly `seed-directory` and `agora.relay`.
+Adding another ID requires the same profile revision at all readers.
+A local capability registration cannot widen the set. Require a direct
+participant operator signature and the named node's acceptance.
+Neither can substitute for the other. The pair grants only the stated
+service scope. Apply local operator policy independently. Keep ledger,
+grant and privileged infrastructure delegation on their own profiles.
+
+- Bind the schema, federation ID and verified Genesis digest, fresh
+  passport ID, participant and node IDs, their P104-016 signing
+  descriptors, exact capability, allowed operations and callers,
+  `issued-at` and finite `expires-at`. Check each derived ID,
+  role and key. Require `issued-at <= now < expires-at` at use.
+- Both sign the same closed ASCII JcsV1 object omitting only
+  `issuer-proof` and `node-proof`. Use one bare P104 §7.2 record per
+  role with domains `capability-passport.v3/issuer` and
+  `capability-passport.v3/node`. No proxy or v1 framing. Compute
+  `passport-digest` over the complete canonical object using the
+  [service digest encoding](076-federation-identity-and-network-selector/service-evidence-baseline.md#bytes).
+  A retry must reuse those bytes. Refuse different digests for the
+  same lineage, operator and passport ID. Renew under a new ID.
+- Either original signer may withdraw this scope. For
+  `capability-passport-revocation.v3` sign the JcsV1 object omitting
+  only `proof`, using that schema literal as domain. Bind the lineage,
+  exact passport ID and digest, role and withdrawal time. Verify
+  against the original signed passport. Withhold reliance while target
+  evidence is unresolved. A service endorsement cannot revive scope.
+
+##### Service passport fields (P024-014) {#service-wire}
+
+**Implementation candidate, 2026-12-17.** Supply these inputs to
+[P076-050 F-01](076-federation-identity-and-network-selector/service-evidence-implementation.md#passport).
+Use closed ASCII objects and the strict raw input, UTC, JcsV1 and
+digest rules of [P076-049](076-federation-identity-and-network-selector/service-evidence-baseline.md#bytes).
+Every listed member is required. Reject duplicates before map
+construction, nulls and additional members.
+
+| Object | Members |
+| --- | --- |
+| Passport | `schema` = `capability-passport.v3`, `federation-id`, `genesis-digest`, `passport-id`, `issuer-id`, `issuer-key`, `node-id`, `node-key`, `capability-id`, `scope`, `issued-at`, `expires-at`, `issuer-proof`, `node-proof` |
+| Scope row | `operation`, `callers` |
+| Withdrawal | `schema` = `capability-passport-revocation.v3`, `federation-id`, `genesis-digest`, `passport-id`, `passport-digest`, `role`, `revoked-at`, `proof` |
+
+- Bind the selector and raw Genesis pin of the same verified lineage.
+  Append the canonical unpadded base64url encoding of 32 fresh random
+  bytes to `passport:capability:` for the ID. Require a positive
+  interval. Recompute the `participant:did:obx` issuer and `node:did:obx`
+  recipient from their respective P104-016 signing descriptors
+  (`suite`, `public-key`). Use `mldsa87+ed448@v1` for both. Select the
+  expected signer by role before checking either bare P104-020 proof.
+- Use a nonempty `scope` array in strictly increasing ASCII operation
+  order. Each row has its own nonempty `callers` array of strictly
+  increasing exact `node:did:obx` IDs or exactly `["public"]`.
+  Never combine callers across operations. `public` adds no caller
+  restriction at this layer. It cannot grant anonymous access, relax
+  topic policy or override any service admission check. Resolve a named
+  caller from the authenticated peer, never from request text.
+  A public passport exposes any named callers. Show that list before
+  signing and keep private access lists out of public evidence.
+- For `seed-directory` use the [query modes](../../schemas/seed-directory-query-attestation.v1.schema.json)
+  `adv-get`, `adv-list`, `cap-node`, `cap-query` and `revocations`.
+  For `agora.relay` use the [query modes](../../schemas/agora-query-attestation.v1.schema.json)
+  `topic-records` and `subject-records`, plus `ingest` for a submission
+  subject to [P035 admission](035-agora-topic-addressed-record-relay.md).
+  These are operation names only. A v1 response proof does not qualify
+  on the revised path. Reject unknown operations, wrong capabilities,
+  prefixes and wildcard matching. P025 discovery reads stay open.
+  A caller outside the scope can still discover the offer. That caller
+  cannot rely on its official status for the excluded operation.
+- For withdrawal resolve `role` (`issuer` or `node`) to the corresponding
+  original descriptor. Match the exact lineage, ID and complete digest.
+  Reject a withdrawal predating issuance. A future withdrawal cannot
+  count as current proof. A valid withdrawal removes the whole scope.
+  It cannot be reversed by a fresh endorsement of the same passport.
+  Use the issuer from the verified original even when the node signs
+  the withdrawal. Another issuer can choose the same passport ID.
+  Apply the [target and conflict rules](076-federation-identity-and-network-selector/service-evidence-implementation.md#cache)
+  before projecting an ID into a local view.
+
+**Acceptance.** Exchange both v3 records between Rust and Python.
+Use one passport with `cap-node` limited to a specified node followed
+by `cap-query` open to both nodes. A different node may use only the
+latter under that scope. Reject a mixed public and named caller list.
+Test both authorized withdrawal roles, a swapped role, an
+unknown operation, an absent second proof, a changed offer with one
+old proof, repeated identical bytes, a second digest at the same ID
+and a renewal. Run [SI01, SI05 and SI09–SI10](076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance)
+with P076-050. Supply the positive and negative passport fixtures
+independently so P024-014 can finish before that joint run.
+Supply two issuers using the same ID and a conflicting pair from
+one issuer for [SJ05](076-federation-identity-and-network-selector/service-evidence-integration.md#offers).
+Only matching verified offers can accumulate directory weight.
 
 ### 2a. Publisher-Signed Capability Templates for Built-In Modules
 
@@ -587,9 +807,10 @@ Receivers MAY additionally reject passports by local policy, such as:
   diagnostic surface for operators before startup or deployment.
 - The canonical JSON encoder should live in a small auditable crate rather than
   inside the daemon.
-- Passport signing should use the participant signing key, not the Node
-  infrastructure signing key, because the delegating authority belongs to the
-  sovereign participant role.
+- Use the participant signing key for the issuer's delegation.
+  For [service v3](#service-wire) require the node's separate acceptance
+  over the same offer. Reuse P104 record checks and reserve both role
+  domains and the withdrawal domain for typed signing.
 - `RemoteNetworkLedgerAdapter` connects to the target Node's peer listener
   over WSS and exchanges typed ledger message pairs on the established session.
   The `RemoteLedgerClient` trait MUST be async to support the correlation-ID
@@ -685,6 +906,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P024-006 | Define multi-sig/custody issuance bundle for infrastructure passports | deferred | Resolved direction: separate endorsement/custody bundle attached to the passport, not multiple unrelated signatures on the passport payload itself. |
 | P024-007 | Reuse Capability Passport for exact-resource Sensorium Interface peer admission | done | P082 defines and Node implements `sensorium-interface@v1` scope over exact interface ids, remote node ids, read/subscribe operation, classification ceiling, batch/lease caps, and revocation freshness. |
 | P024-008 | Bind capability-schema consumers to shared acquisition | todo | Depends on P028-001/002. Peer AD/INAC and admitted pull resolve an exact schema ref through one verifier/cache path; wrong digest/family, oversized/transitive fetch and unknown publisher policy fixtures refuse. A hostile schema cannot grant capabilities or alter active validators; offline and restart/replay fixtures pass. |
+| P024-014 | Implement the [v3 service passport and withdrawal](#service-wire) | todo | P076-049 r3 and P104-016/020. Deliver closed passport and withdrawal schemas, mirrors and signed Rust/Python fixtures to P076-050 and P025-013. Supply standalone inputs for P076-050 SI01, SI05 and SI09–SI10 with swapped roles, changed scope, issuer and node withdrawals, mismatched CIDs and expiry. No proxy, implied official status or live transport dependency. Supply the SJ05 collision inputs independently of the directory run. |
 
 ### Participant access tracker — 2026-11-06
 
@@ -703,6 +925,41 @@ none of these tasks waits for P098 completion. All rows are unimplemented `todo`
 | P024-011 | Freeze the participant-view Memarium profile | todo | P024-009; P036-012 | Define a versioned successor to `memarium-space-access@v1` and its matching operation request: subject-bound view reference, definition revision, read operations and current membership/policy checks. Freeze schema/registry mappings under P072, recording a no-delta registry decision if existing IDs suffice. Preserve v1 bytes/meaning and forbid fallback to an unscoped v1 read. Profile scope selects a view; it does not itself assign record ownership. Also freeze how the exact view grant is requested, issued, delivered, selected, renewed and revoked: name the existing admitted issuer/delegation policy, consent and custody owners, with bounded validity and typed missing-grant/setup states. A session, membership fact or operator UI signature cannot mint authority. No grant is issued by a list/home GET. | P024-012; P098-010b; P024-013 |
 | P024-012 | Enforce the participant-view Memarium profile | todo | P024-010; P024-011 | Implement profile parsing and authorization through S006, including issuer/subject/scope/expiry/revocation and exact owner-view request matching. Negative fixtures cover substituted views/revisions, widened selection, cross-participant requests and v1 fallback; retain existing v1 caller regressions. Use owner-contract fixtures; actual storage/projection acceptance belongs to P036-013. | P036-013; P098-009; P024-013 |
 | P024-013 | Provision participant memory-view grants | todo | P024-011; P024-012; P036-014 | Deliver the explicit request/issuance/delivery/lookup/renewal/revocation path frozen in 011 through the existing admitted issuer and custody owners. S006 only verifies supplied authority; it is not the issuer. Record the concrete owner ports and issuer-policy profile before closure; no UI self-issuance, new authority root or automatic broad Personal grant. Prove real P/Q can obtain and use distinct scoped grants, wrong issuer/subject/view refusal, unavailable issuer, expiry, renewal and revocation, without shared UI credentials. Use owner view fixtures; filtered storage/read acceptance remains P036-013. | P036-013; P098-009 |
+
+### Direct-copy consent tracker {#f2f-tracker}
+
+The [permission design](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1)
+is frozen at revision 1. P024-F2F-001 still requires P024-010,
+registration and evidence of issuance by ordinary participants.
+Reuse [P065's crossed owner pairs](065-local-relationship-layer/f2f-policy-probes.md#peer)
+and [four permission cases](065-local-relationship-layer/f2f-policy-probes.md#consent).
+The [P065-F2F-003 probe plan, revision 1](065-local-relationship-layer/f2f-policy-probes.md#revision-1)
+uses recorded verified inputs. Repeat with real issuers here. Run the
+standing readable best-effort positive case only after registration
+and parity. Keep the unregistered-ID refusal as a control.
+
+The [P024-F2F-002 probe plan, revision 1](#f2f-probes-r1) is frozen.
+Reuse P024-F2F-001's issuer checks under the active profile. Keep V1
+runs isolated after cutover. The
+[P042-F2F-006 wire probe plan, revision 1](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1)
+is frozen. Carrier parity still requires separate Node results.
+P042-F2F-002 repeats the checks live after P104-013. Neither live
+routing nor four-node qualification is required for the isolated
+trials. The optional profile adds no prerequisite to Alpha.
+
+For [P042-F2F-006](042-inter-node-artifact-channel/f2f-wire-probes.md#controls)
+supply reproducible signed controls, verifier inputs, pinned registry
+and status snapshots and the expected decisions. Use FW01 and FW03
+to compare permission and challenge bindings, FW04 for encoded sizes
+and FW07 for the two queries and both recovery legs. Keep grant signing
+at the issuer. For WSS have the test caller answer fresh challenges
+with the bound key. A recorded proof is a replay control on a new
+session. A carrier result cannot qualify issuance.
+
+| ID | Task | Status | Depends on | Completion gate |
+| --- | --- | --- | --- | --- |
+| P024-F2F-001 | Issue and verify [private consent](#f2f-consent) | todo | P040-F2F-001, P024-010 | Exercise the F2F01/03/04/06 grant checks with real ordinary issuers and scoped revocation at the issuer boundary. Prove constrained signing, owner isolation, exact caller and target, the [P065 shared-node substitutions](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), single-use return invitations and the [P072 registration gate](072-capability-registry.md#f2f-consent). Preserve all general issuer, service and delegation refusals. |
+| P024-F2F-002 | Qualify [composite private consent and peer evidence](#f2f-cutover) | todo | P024-010, P040-F2F-001, P065-F2F-001, P104-016, P104-020 | Run the [frozen probe plan, revision 1](#f2f-probes-r1) in Node. Pin versioned projections, role domains and withdrawal. Require both signature components. Reproduce approvals and refusals for all four permission rows, including the registration gate. Record F2F04 substitutions and separate F2F06 availability, request and return results at S006. Supply fixtures for [P042-F2F-006](042-inter-node-artifact-channel/f2f-wire-probes.md#controls) before live admission. |
 
 ## Post-MVP Todo
 

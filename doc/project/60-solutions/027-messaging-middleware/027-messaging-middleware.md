@@ -737,6 +737,30 @@ with `.orbiplex-projection`; a MUA may rename files or set Maildir flags there
 without mutating canonical messaging state. Outbox bodies are native Orbiplex
 EML profile v1 files and can be used for outbox recovery during `reindex`.
 
+## Proposed direct-copy card
+
+For [P060](../../40-proposals/060-messaging-middleware.md#f2f-card)
+exercise F2F05 with a forwarder and F2F06 with a sealed deposit. Reuse an
+existing authorized conversation and a local reference. No message is
+sent or stored by the card. Hiding the source must hide its preview.
+In [F2F04](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#acceptance)
+repeat a prompt with automatic contact creation enabled. Neither
+the first acceptance nor replay may add a contact, unblock one or
+write a Messaging membership or consent.
+
+In F2F09 release the last direct claim through rotation and reopen the
+conversation after restart. No stale card or cached preview survives.
+The contact's independent Messaging permission remains unchanged.
+Test [restoring F2F limits](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#restore)
+separately. Recovering a contact preference never authorizes fresh
+Messaging reception or bypasses the new consent epoch.
+For [P042 recovery](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence)
+assert zero Messaging status queries, new message grants or deliveries
+when the sender reconciles an uncertain direct copy. Repeat during
+[sealed recovery](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return).
+No card, reply permission or delegated Messaging grant follows from
+a return request, ciphertext or recovery receipt.
+
 ## Implementation Tracker
 
 Completed rows retain their measured scope. S027-009 is a separate continuation

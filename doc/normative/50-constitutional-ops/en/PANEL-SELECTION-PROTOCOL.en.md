@@ -8,7 +8,8 @@
 | `type` | Implementing act (Level 3 of the normative hierarchy) |
 | `version` | 0.1.0-draft |
 | `basis` | Art. VII.1-3, VII.6, XVI.3 of the DIA Constitution; `ENTRENCHMENT-CLAUSE.en.md` section 3.2; `PROCEDURAL-REPUTATION-SPEC.en.md`; `ROOT-IDENTITY-AND-NYMS.en.md` |
-| `mechanism status` | `[mechanism - hypothesis]` for VRF entropy; eligibility and procedural rules are normative |
+| `mechanism status` | `[mechanism - hypothesis]` for VRF entropy; eligibility and procedural rules are normative. The additional exclusions for cumulative measures in §3 await adoption. |
+| `procedure review` | Proposed amendments of 2026-12-16 for protected cases, pending adoption. |
 
 ---
 
@@ -88,6 +89,35 @@ maintains activity, federation membership and communication capability. Panel
 service itself, however, is performed by the `participant:did:key` bound to that
 node. Infrastructure identity and procedural identity MUST remain semantically
 separate, even if both identifiers are based on the same key in the MVP.
+
+**Proposed rule for cumulative measures.** Before the draw for
+confirmation, privately exclude everyone who adjudicated the current
+act or any contributing finding under [the abuse protocol, §4](ABUSE-DISCLOSURE-PROTOCOL.en.md).
+The selector and the private projection must be under independent
+control, including recovery. The selector freezes the full authorized
+pool, assigns fresh opaque positions in random order and alone holds
+the mapping to people. The projection receives only keyed digests at
+these positions. It checks them against the deciding rosters under
+[§2.2 of the reputation rules](PROCEDURAL-REPUTATION-SPEC.en.md)
+without consulting case owners or reversing finding references.
+It returns only an eligibility mask and proof of complete screening
+bound to this draw, revision and ordered pool. The selector verifies
+both and restores the prescribed order for §4 before drawing.
+
+Screen people across node changes and lost or replaced keys. Bind retries
+to the same inputs. Apply the same exclusions to observers, alternates,
+the appeal reserve and each fallback or supplementary draw. Freeze and
+screen any duly authorized new pool before use. Forbid probing through
+variations of the pool. Recheck before confirmation. Withhold the draw
+and the measure, including quarantine, if screening is incomplete, the
+pool would identify a contributing case, independence fails or the
+appeal reserve is inadequate.
+
+Independent verification of the draw under §4.4 uses the authorized
+pool for that assignment. Exclusion checks reveal no contributing
+cases or reasons to candidates or panels. The records in §9 concern
+the selected panel only. Even audit access to a draw gives no right
+to reconstruct an author's other cases.
 
 ### 3.1. COI Check Procedure
 
@@ -241,8 +271,16 @@ Where:
 The fixed nonce length makes the concatenation unambiguous, and the time order
 of reveals does not affect the seed.
 
-The VRF proof is published alongside the seed, allowing any node to verify that
-the seed was correctly derived.
+For public draws publish the VRF proof alongside the seed so any node
+can verify its derivation.
+
+For [protected proceedings](#protected-publication), use a blinded
+challenge hash specific to the draw. Bind the declarations and seed
+to the same authorized draw. Keep this binding fixed on retry and
+use a fresh one on redraw. Never reuse an act hash or a common case
+identifier. Restrict the transcript, seed, proof and §4.4 verification
+to authorized views under §9.1. Independent audit must still reproduce
+the draw. No public release may signal that the draw occurred.
 
 ### 4.4. Selection from the Pool
 
@@ -292,9 +330,10 @@ Each party to the dispute may raise **one veto** against a drawn panelist.
 
 ### 6.2. Veto Process
 
-1. After the panel composition is announced, each party has `veto_window`
-    (default: 48 hours; 12 hours for `critical` cases) to exercise or waive
-    their veto.
+1. Each party has `veto_window` (default 48 hours, 12 hours for
+    `critical` cases) to exercise or waive its veto. The window starts
+    at announcement of the roster, except in protected cases where
+    [§6.4](#veto-budget) governs the start.
 
 2. A veto MUST include a written justification. The justification is recorded
     but the right itself is unconditional: a party does not need to prove bias.
@@ -307,12 +346,72 @@ Each party to the dispute may raise **one veto** against a drawn panelist.
 
 ### 6.3. Limits
 
-- Maximum one veto per party per panel composition.
+- Maximum one veto per party per constituted panel (§6.4).
 - A veto may not be used against an alternate until that alternate replaces a
   primary member.
 - Repeated veto abuse (pattern of vetoing to delay proceedings) may be flagged
   as a procedural signal, but this requires a separate determination by the
   panel itself.
+
+### 6.4. Protected parties and replacements {#veto-budget}
+
+For protected cases require verified acceptance of this roster's
+challenge by each party's authorized endpoint or, where §6.5 applies,
+by the duly appointed advocate. Start the full common window at the
+last acceptance. Sending alone is insufficient. Missing service blocks
+seating. After direct service, expiry waives an unused veto for this
+roster only. No waiver supplies a vote or confirmed receipt of a ruling.
+
+If direct service fails without a §6.5 mandate, record blocked
+seating, preserve the complaint and refer the failure to independent
+oversight. Referral cannot replace service.
+
+On panelist replacement or partial redraw serve every party again.
+Allow the full window for any unused veto. Preserve exercised vetoes
+and conflict objections across roster changes. Only dissolution
+and full redraw under §10.4 renew the veto for every party in that
+proceeding.
+Apply the same rules separately on appeal.
+
+### 6.5. Due service for a protected roster challenge {#due-service}
+
+An explicit mandate may allow substitution for the affected party
+during merits and confirmation, including critical proceedings.
+For each roster require three verified failed attempts under fresh
+authority in separate rounds. The first and last starts must span at
+least the full applicable veto window. An independent officer must
+certify unreachability for this roster. Exclude outages, doubtful
+processing and defects in authority or proof. Repeat on any change
+of roster. An exact retry is one attempt.
+
+Appoint a separate, independent and conflict-free advocate. Neither
+the certifier nor another party's representative may act for the
+absent person. Give the advocate only the blinded roster and procedural
+grounds for objection. Require verified acceptance and the full window
+under §6.4. The advocate must exercise or expressly decline any remaining
+veto unless the person resumes control before cutoff. Both share one
+veto. No reply by a required advocate blocks seating.
+
+Allow one applicable veto window from appointment for verified
+acceptance. Once served, the advocate must respond when required
+before the veto window closes. On either timeout, record inactivity,
+end the appointment and reject late replies. This replacement rule
+is separate from panelist replacement under §10.1.
+
+Within the mandate's finite replacement limit, verify continued
+authority and absence, screen a new independent advocate and require
+fresh appointment and verified acceptance. If the common window has
+yet to start, apply §6.4. Otherwise give the represented party a full
+new window from that acceptance. Preserve spent vetoes, other parties'
+closed windows and all outer deadlines. If replacement is unavailable
+or the limit is exhausted, keep seating blocked, retain the complaint
+and refer to independent oversight. An advocate's silence never
+waives a veto.
+
+Consider available submissions and require adversarial review before
+ruling in absence. No inference of fault follows. Substitution cannot
+establish receipt of a finding, authorize access or waive an appeal.
+Preserve [independent challenge and rehearing](ABUSE-DISCLOSURE-PROTOCOL.en.md#roster-challenge).
 
 ---
 
@@ -327,11 +426,18 @@ Each party to the dispute may raise **one veto** against a drawn panelist.
 | **Total selection** | **~5 days** | **~1 day** | From challenge acceptance to seated panel |
 | Panel deliberation | 30 days | 7 days | From seating to ruling |
 | Interim measure | -- | 48h | From request to decision (2/3 panelists) |
-| Appeal filing | 14 days | 7 days | From ruling publication |
+| Appeal filing | 14 days | 7 days | From ruling publication. Protected cases follow the rule below. |
 
 All timelines are federation parameters. The rule "more cautious yes, more
 permissive no" applies: federations may extend timelines but may not shorten
 them below the defaults.
+
+The deliberation period must be available in full. A reasoned ruling
+may follow an earlier completed hearing and review. Never compress
+party, selection or replacement windows to meet a deadline. In
+protected abuse cases [§9](ABUSE-DISCLOSURE-PROTOCOL.en.md#protected-appeal)
+requires at least 14 days to file from confirmed private notice,
+including on the critical track.
 
 ---
 
@@ -339,6 +445,10 @@ them below the defaults.
 
 When the eligible pool is too small for a fair draw, the following tiers
 activate in sequence:
+
+Check each tier in order. Record any tier barred by a binding floor,
+absent mandate or disclosure limit as unavailable. Until an authorized
+body accepts transfer, preserve the filing and withhold approval.
 
 ### Tier 1: Threshold Relaxation
 
@@ -421,6 +531,17 @@ Contents:
 - hash of the panel composition record,
 - ruling and rationale (attributed to the panel as a body, not individuals).
 
+#### Protected proceedings {#protected-publication}
+
+For protected abuse cases this exception supersedes the public list
+above. It does not govern constitutional challenges.
+Publish the procedure and only delayed aggregates checked together
+with earlier releases and timing. Suppress revealing differences and
+small groups. Publish no individual roster, alias, hash, date, ruling
+or rationale, nor any signal confirming a hidden proceeding. Give
+reasons and verifiable audit evidence privately within each mandate.
+Section 9.4 cannot make protected case material public.
+
 ### 9.4. Disclosure Override
 
 In cases involving Art. X.4-X.8 (conditional disclosure of accountability for
@@ -488,6 +609,17 @@ with one additional constraint:
 All other rules (eligibility, COI, veto, escalation, disclosure) apply
 identically.
 
+### Size and exclusions in protected appeals {#review-size}
+
+For each challenged decision seat at least as many voting reviewers
+as the body that made that decision, with a minimum of three, also
+for automatic effects. Respect any higher floor. Assess separate
+decisions separately. Never add the sizes of contributing panels.
+For cumulative review exclude all contributing adjudicators as well
+as original decision makers, across keys. Screen reserves in advance
+and recheck eligibility at use. If no eligible quorum exists, apply
+§8 without reducing the floor or reconstructing erased case links.
+
 ---
 
 ## 12. Failure Modes and Mitigations
@@ -500,7 +632,7 @@ identically.
 | Small federation capture | Inter-federation pool fallback (Tier 2-3); local observer for context without vote |
 | Panelist goes silent | Inactivity timeout with automatic replacement; timeline extension for replacement review |
 | Collusion between panelists | Monitoring signals; collusion evidence triggers replacement and `procedural` sanction |
-| Draw coordinator manipulation | VRF proof is publicly verifiable; coordinator is a rotating role; VRF input uses explicit domain separators and deterministic CBOR |
+| Draw coordinator manipulation | Verify the draw proof publicly or under restricted audit for protected cases. Rotate the coordinator and use explicit domain separators and deterministic CBOR. |
 | Insufficient eligible nodes globally | Tier 4 governance escalation; recorded as governance gap |
 
 ---

@@ -258,7 +258,7 @@ as described in proposal 042 §5.
 | Attestation-gate crate (shared with Agora) | ❌ not started |
 | `PassportResolutionCache` (shared with Agora) | ❌ not started |
 | General-capability-passport verifier path | ✅ implemented for receiver-side WSS `push` through `capability-binding::authorize`; generic pushes use `OperationRequest::InacPush` and the built-in `inac-push@v1` evaluator, while message delivery uses the same passport path with `OperationRequest::MessagingReceive` and the `messaging-receive@v1` profile extracted from the signed message envelope |
-| Custody-passport verifier path (enforces `max_bytes`, `max_records`, `duration` from scope) | ✅ implemented for receiver-side WSS `push` through `capability-binding::authorize`, the built-in `memarium-custody@v1` evaluator, byte-limit enforcement, and durable `max_records` consumption in the INAC ledger |
+| Custody-passport verifier path | ✅ Receiver-side WSS `push` uses `capability-binding::authorize`, `memarium-custody@v1`, per-transfer `max_bytes` and durable `max_records` consumption when configured. The profile carries optional `duration_seconds`. Enforcing the [storage deadline](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits) remains a separate owner task. |
 | Invitation-passport verifier path (expiry, revocation freshness, single-use consumption log, scope match) | ✅ implemented for receiver-side WSS `push` before Artifact Delivery admission; missing revocation source is a fail-closed `not-authorized` condition |
 | Attestation-only fallback (for `offer` and for per-kind policies that allow unsolicited accept) | ❌ not started |
 | Per-peer/per-kind budgets (for `offer` vs `push`, schema, content type, size, and per-minute rate) | ✅ implemented as receiver-side `inac_peer_transport.inbound_budgets`; budget refusals are recorded before AD admission and before invitation notifications; `max_per_minute = 0` is an explicit `policy-denied` deny rule, not a transient quota state |
@@ -280,9 +280,57 @@ portable schema. It requires `signature.key/public` so verification does not
 infer a signing key from `author/participant-id`; delegated blob signatures are
 future work. It also requires a non-plaintext encryption descriptor object and
 rejects both `blob/encryption = "none"` and descriptors with
-`algorithm = "none"`. Accepted custody envelopes are recorded as local
-Memarium facts in the public space for the MVP; configurable target spaces and
-sealed/private custody storage remain future work.
+`algorithm = "none"`. The daemon selects an allowed local space using
+`artifact_delivery_acceptors.memarium_blob_custody` in
+[S023](../023-artifact-delivery/023-artifact-delivery.md). Space selection
+alone supplies no owner binding, read authority or erasure policy. Test
+these separately in [P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel.md#f2f-tracker)
+before using this path for peer deposits.
+
+In F2F04/09 check the [permission and debit rules](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#debit)
+on both the invitation and metered custody paths. In
+`node:inac-host/src/lib.rs`, `authorize_push_for_policy` can consume a
+custody record before the later inbound reservation. A raw transfer
+key cannot supply the owner binding. Reuse the ledger under the
+durable attempt and serialize the count and insertion. Try cleanup
+while a grant is live. Protect its usage or refuse before readiness.
+An exact lost-reply readback consumes neither grant again.
+
+For [P042-F2F-006](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar)
+run both contract copies through the AD and INAC validation paths.
+Test the [reserved classes](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)
+before the V1 peer allowlist and automatic admission branches in
+`authorize_push_for_policy`. Require the grant matching the operation
+even on a trusted session. Pass a verified binding to the AD owner
+before terminal replay. The ordinary invitation and Messaging paths
+keep their existing semantics.
+
+Exercise the [successor frames](../../40-proposals/042-inter-node-artifact-channel.md#f2f-proof)
+at the WSS decoder and hand the typed proof to S006. Record the
+encoded sizes of the complete offer, answer, push and readback
+with the actual descriptor and composite evidence. At the bound
+and one byte over, distinguish size refusal from an invalid proof.
+Reject cross-session references even on the same worker. Preserve
+ordinary metadata limits and the original V1 controls.
+
+Reuse the peer worker for both legs of negotiation. At
+`node:daemon/src/peer_runtime_host.rs` the established-session path
+avoids dialing but still selects by node. Pin the worker generation
+from the verified reply through enqueue and send. Refuse a stale
+generation before copying payload to a replacement worker. Exercise
+F2F03 with a reconnect to the same node. Bind the inbound reservation
+to the session that issued it as well.
+
+For [FW05](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw05)
+follow the outer correlation and authenticated session through
+`admit_inac_control`. At Node `16e6cbe7e`, `peer-runtime/src/lib.rs`
+passes the remote node ID and payload to that hook. The daemon bridge
+supplies the literal `inac-control`. On the sender side,
+`send_peer_inac_frame` decodes the returned payload. Verify both
+correlations against the request where each envelope is available.
+Reuse the reply checks in `ad-host/src/transport.rs` without extending
+Messaging's status query. Measure [FW04](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw04)
+at both the encoded message and frame limits.
 
 ### Open-kind handlers
 

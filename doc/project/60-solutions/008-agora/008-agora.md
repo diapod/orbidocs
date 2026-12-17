@@ -2616,6 +2616,24 @@ status and domain query endpoints under `/v1/agora/projections/*`; operational
 diagnostics include counters for malformed/skipped/rejected/deferred records,
 cursor pruning, cursor state, last error, and last successful replay age.
 
+## Proposed direct distribution
+
+[P035](../../40-proposals/035-agora-topic-addressed-record-relay.md#f2f-delivery)
+retains the original relay handoff. For F2F01, F2F05 and F2F07 compare
+the verified author record across paths. A direct observation belongs
+to the local viewer and cannot supply relay readback, create a public
+thread entry or trigger synchronization.
+Test [both handoffs](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#plans)
+on a combined peer and relay node. Route a reserved local copy to its
+exact owner before any generic ingest handler. Compare relay indexes
+and P035 submission counts across direct retries.
+
+In F2F03 reuse envelope and family validation before the receiver's
+[local decision](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition).
+Keep `agora.record.ingest` on the relay path. In F2F09 rotate a local
+comment or opinion and verify that an independent relay observation,
+thread position and revision chain survive.
+
 ## May Implement
 
 ### Agora Relay Capability Passport

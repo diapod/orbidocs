@@ -413,6 +413,9 @@ owns the planned typed, localized presentation block; S041 owns its projection
 from the verified active root. The current `federation-root.v1` schema and loader
 reject unknown fields, so these fields must not be appended to existing packs
 before the versioned contract and loader support are implemented.
+Use the [P105-005 presentation cases](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#acceptance)
+to check Polish and Czech after restart. A translated label cannot
+rename the selector or change the profile path.
 
 **Welcome screen.** When the active root supplies a logo visible to the reader,
 show one column in this order, from top to bottom:
@@ -472,6 +475,17 @@ proof of official-service status. Reuse the existing
 `seed_directory_bootstrap[]` locates the catalogues. Do not add a parallel
 `service-root` field or derive service authority from a DNS name. `primus` names
 a bootstrap peer, not a privileged trust root or mandatory central node.
+
+The [P110 trial](110-dns-independent-federation-bootstrap.md#directory-failover)
+uses isolated test services. Keep the two planned directories distinct.
+Under [P076-046](076-federation-identity-and-network-selector.md#distributed-bootstrap)
+each may have several DNS aliases. The separate
+[P076-047 option](076-federation-identity-and-network-selector.md#distributed-bootstrap-methods)
+adds named OpenDHT networks only in a later pack version.
+All names for one node share [one weight](054-user-maintained-federated-seed-directory.md#directory-source-identity).
+Changing names preserves the directory's identity and derived key.
+The example network labels neither designate live infrastructure nor
+authorize publication of Emergat addresses. No launch dependency follows.
 
 Before activation, determine the API/WSS paths and any non-default ports, bind
 each endpoint to its real `node_id`, provision TLS, and set the directory's

@@ -560,6 +560,18 @@ This means:
 - and federation-scale multi-supervisor split-brain handling is deferred to
   post-MVP work.
 
+## Proposed referral settlement
+
+[P109-005 and P109-007](109-social-referral-chains-and-conditional-rewards.md#implementation-tracker)
+separate a test allocation from live settlement. A V1 hold binds one payee
+and one procurement contract. A pool for intermediaries whose identities are
+initially unknown needs its own funding decision. Reuse the ledger owner's
+release, freeze, refund and reconciliation boundaries. A committed automatic
+release under `self-confirmed` qualifies on the same terms as an accepted
+job. Verify the release against the terminal receipt before evaluating the
+award. A provider payment cannot double as proof that the intermediaries
+received their shares.
+
 ## Separation from Reputation
 
 Settlement facts and reputation facts should remain distinct artifacts.

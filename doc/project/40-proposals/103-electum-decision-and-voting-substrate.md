@@ -2,6 +2,9 @@
 
 Status: **Proposed (Draft)**. Date: **2026-11-28**. Revised: **2026-11-29**
 (threshold shorthand, decision bundles, location independence).
+On 2026-12-17 [P076-049 revision 3](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3)
+froze the [organization service decision rules](#org-service).
+P103-019 remains open for implementation and signed fixtures.
 
 Based on:
 
@@ -196,6 +199,8 @@ defines its scope (community gates, rotation and selection). P105-005 and
 P107-001 carry the rule in the revised root. P107-008 applies it to the
 P103-001 snapshot. Other domains select their own authority under §10.
 Inter-federation decisions require a separate designation (Open Question 1).
+For [service votes by an org](#org-service) check both its root-pinned
+roster and the decision-bound snapshot signed by its representatives.
 
 ```json
 {
@@ -846,7 +851,7 @@ shared infrastructure.
   open ones. Instances announce them with `capability-passport.v1` in the Seed
   Directory (P054). The passport scope lists supported profiles, methods and
   secrecy modes.
-- **Official status.** It comes only from `federation-service-endorsement.v1`
+- **Official status.** The v1 path requires `federation-service-endorsement.v1`
   (P076 §6) binding `capability_id = electum-decision`. For an org endorser,
   P076 verifies its `federation-root` custody rule. A participant endorser
   signs with its own key. The endorsement grants no snapshot-signing authority.
@@ -881,6 +886,12 @@ shared infrastructure.
     composition revision) and majority evaluation may delegate to it. No forced
     migration.
   - `review-vote.v1` should be reconciled with `electum-ballot.v1` (P103-011).
+- **[P113 council and Guardian approvals](113-federation-accountability-policies-and-delegated-sanction-authority.md#voting).**
+  P113-010 uses a case-bound roster after exclusions and, when required,
+  nested `ratify` over an adopted result. An organization signature
+  cannot substitute for a required vote. Keep the vote and its existence
+  inside the authorized private procedure. The Alpha profile uses P051
+  directly and does not depend on P103-011.
 - **P016.** Multi-approver community-pool disbursement is the natural first
   binding consumer through `council-approval.v1`.
 - **`DIA-FED-001`.** Federation decisions get their first protocol. A
@@ -892,6 +903,80 @@ shared infrastructure.
 - **P107.** Guardian powers compile to Electum specifications through the
   threshold shorthand (§8.1); Guardian decisions travel as `full` or `interim`
   bundles (§10.1); community gates on interventions are Electum gates.
+
+#### Service decisions at the root cutover
+
+Supply P076-050 with an early specification preimage and digest
+example from P103-001 and receipt variants from P103-017. Keep the
+[service evidence index](076-federation-identity-and-network-selector/service-evidence-implementation.md#evidence-index)
+outside the specification. Return each checked specification digest
+with its supporting bundle digests, witnessed times, contest status
+and winner. Extra receipts can change the evidence bytes without
+changing the specification. A conflicting closure of one decision
+must go through §6 before §10.1 can settle competing specifications.
+SI07 and SI10 use fixed examples until the signed owner runs.
+For [SJ07](076-federation-identity-and-network-selector/service-evidence-integration.md#contests)
+return the receipt and closure proving an omitted entry, the
+authorized resolution or evidence of expiry under the pinned
+clock. Exercise `contested`, resolved closure and `void` separately.
+A compatible extra receipt for an included entry supplies the
+[SJ09](076-federation-identity-and-network-selector/service-evidence-integration.md#exchange)
+control without changing the decision.
+
+For [P107-014](107-guardian-powers.md#service-powers) compile the
+federation's effective per-action rule through §8.1. Bind the exact
+service act or brake in the target. Compare the compiled specification
+with the one actually voted on. Use final `full` bundles for approvals
+and lifts. Interim bundles may only start provisional brakes.
+Check participation, adoption, community gates and disclosure separately.
+Exercise final decisions arriving before and after the interim proof.
+Exercise [SE04](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance)
+offline. Supply the verified outcome and witnessed times to P107-014
+for the [P076-050 decision input](076-federation-identity-and-network-selector/service-evidence-implementation.md#decision).
+For [SJ03 and SJ04](076-federation-identity-and-network-selector/service-evidence-integration.md#votes)
+supply the signed inputs for independent replay, including the
+[nested member vote](076-federation-identity-and-network-selector/service-evidence-integration.md#ratification)
+and evidence of finality. Check the exact parent tally, electorate
+authority and gate expiry. Electum does not certify that a reader
+has received every intervention.
+P076 verifies the separate service signatures and mandate. The initial
+P024-014 vocabulary excludes `electum-decision`. A composite official
+listing for it needs a later profile extension. A vote never depends
+on endorsement of its hosting service or on that service resolving
+its own directory entry.
+
+#### Organization service decisions (P103-019) {#org-service}
+
+[P076-052](076-federation-identity-and-network-selector/organization-service-decisions.md#electorate)
+selects two existing §11 profiles. The organization supplies the
+electorate for this domain. Even when the same people also serve as
+Guardians, the federation's member electorate and its quorum are
+irrelevant to the org tally. Keep separate decision IDs and snapshots.
+
+- Take the roster and [verification pins](076-federation-identity-and-network-selector/organization-service-decisions.md#verification),
+  profile, resolved rule and expected target from the trusted base.
+  Match the instance, clock, grace and witness policy before checking
+  receipts. Enforce the full ballot window. Reuse P103-001 snapshot
+  validation, P103-016 exact threshold compilation and P103-004/017
+  independent verification. Require binding, decision-bound,
+  unit-weight, nondelegable `open-live` voting and a final `full`
+  bundle. Recompute the roster from carried descriptors. Reject a
+  bundle that appoints its own electorate. A council's k approvals
+  and the org custody threshold are independent.
+- Return the checked specification digest, target, resolved quorum,
+  tally, snapshot creation, opening and closing times, witnessed
+  closure, finality and the verified clock and witness pins. Compare
+  competing decisions within the same role, target and base,
+  including rejections.
+  Report contested closure separately. A Guardian approval on the same
+  act cannot win or lose the organization's ballot. P076 verifies
+  that the signed references cover every required role.
+- Run [OA02–OA06](076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance)
+  through the compiler and verifier. Check nine vs ten participants,
+  a majority tie with an abstention and an unauthorized change to the
+  snapshot. Replace the witnesses or lower their threshold in a
+  signed bundle. Refuse both, including after offline exchange.
+  Changing the signer threshold alone cannot change the tally.
 
 ### 14. Scenario: member vote with a founding council's veto {#scenario}
 
@@ -1063,7 +1148,7 @@ Notes on D3:
 | Circuit break during a vote | Leverage without legitimacy | Breaker state at opening and closure; equal weights or `void` |
 | Official publication point deleted | Result denied | Self-sufficient bundles; any channel; fact log with provenance |
 | Certificate held back and revealed later | Retroactive effect | Disclosure deadline with witness receipt; effects from the bundle's times |
-| Bundles arrive in different orders | Consumers diverge | Compare-and-swap on the target base; closing time; bundle digest |
+| Bundles arrive in different orders | Consumers diverge | Compare the same target and base by witnessed closure, then the lower specification digest |
 | Stolen key used after revocation, backdated | Forged decision | Witnessed times; revocation with `compromised-since` |
 | Certifiers collude in a `certified` bundle | False tally applied | Profile must admit the form; recomputation by anyone voids the effect |
 | Host-asserted criteria used for binding votes | Unverifiable electorate | Binding profiles accept only `signed-fact` criteria |
@@ -1118,7 +1203,7 @@ All rows are planned. Documentary adoption is not runtime completion.
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
-| P103-001 | Freeze Electum artifact contracts | todo | P026 §shared commitment; P076 §6 | `electorate-snapshot.v1`, `electum-decision-spec.v1`, `electum-ballot.v1`, `electum-ballot-receipt.v1`, `electum-closure.v1` (`delegations`, `ballots`, `commitments`), `electum-tally.v1`, `electum-gate-outcome.v1`, `electum-decision-certificate.v1`, `electum-poll-result.v1`, `electum-proxy-passport.v1`, `electum-vote-delegation.v1`; windows, clock policy, criterion, weight-input and delegation extension points; JCS signing domains, typed refusals, capability ids. Snapshot vectors accept the decision-bound snapshot under the domain's expected authority and refuse it under an unrelated authority or for another decision. P107-008 supplies the Guardian-circle vectors. |
+| P103-001 | Freeze Electum artifact contracts | todo | P026 §shared commitment; P076 §6 | `electorate-snapshot.v1`, `electum-decision-spec.v1`, `electum-ballot.v1`, `electum-ballot-receipt.v1`, `electum-closure.v1` (`delegations`, `ballots`, `commitments`), `electum-tally.v1`, `electum-gate-outcome.v1`, `electum-decision-certificate.v1`, `electum-poll-result.v1`, `electum-proxy-passport.v1`, `electum-vote-delegation.v1`; windows, clock policy, criterion, weight-input and delegation extension points; JCS signing domains, typed refusals, capability ids. Snapshot vectors accept the decision-bound snapshot under the domain's expected authority and refuse it under an unrelated authority or for another decision. P107-008 supplies the Guardian-circle vectors. Publish the exact specification digest preimage and comparison vectors for SI07 before the full owner run. |
 | P103-002 | Freeze the profile catalogue from normative acts | todo | P103-001 | §11 profiles as versioned data with normative or charter refs; golden vectors per profile; meaningless axis combinations refused, including weights or delegation in `dia-*` and `proxy-secret` in `dia-*`. For inter-federation profiles, record the status of Open Question 1. Refuse a binding result while the issuer lacks a normative designation. Once designated, accept its in-scope snapshot and refuse one backed only by a federation's local `electorate` rule. |
 | P103-003 | Pure `decision-core` library | todo | P103-001; P103-002 | Spec and ballot validation, represented-unit quorum and weighted thresholds, gate composition including nested semantics; `yes-no-threshold.v1`, `plurality.v1`, `approval.v1`, `schulze.v1` with exact arithmetic, transcripts and cross-language vectors |
 | P103-004 | Independent verifier | todo | P103-003 | Offline recomputation of eligibility, weights, effective proxy weights and tally from published artifacts; detects omission, equivocation, transcript mismatch, invalid gates; usable by consumers and third parties |
@@ -1133,6 +1218,8 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P103-013 | Eligibility criterion adapters | todo | P103-003; signed attestation and procedural-reputation evidence | `membership`, `ial-min`, `role` first; then `reputation-min`, `contribution-fact`, `activity-status`, `tenure-min`; `signed-fact` vs `host-asserted` enforcement; economic sources refused; `electorate/base-count`, reputation-gate rationale, exclusion ratio and circuit-break voiding |
 | P103-014 | Weight functions | deferred | P103-013 | `ial-fixed-bonus` from federation policy only; `reputation-domain` concave rational tables with cap; attributable secrecy only; COI declaration for reputation leverage; breaker equalization; refusal in `dia-*` profiles |
 | P103-015 | Non-transitive delegation | deferred | P103-006; P103-013 | Proxy passport and grant admission until `delegation-closes-at`, witnessed delegation closure, cap reversion in reverse admission order, override by any admitted direct ballot or commitment, base-weight-only transfer, reversion and S039 notices; refusal in `dia-*`, panel and council profiles |
-| P103-016 | Threshold shorthand | todo | P103-003 | §8.1 compiler from `voting/type` and `voting/quorum` to `method` and `quorum`; `min-yes`; refusal of `null`, `0`, `false` and decimal fractions; equivalence golden vectors |
-| P103-017 | Decision bundles and location-independent verification | todo | P103-004 | `electum-decision-bundle.v1` in `full` and `certified` forms; verification as of closure; witnessed times; disclosure deadline; `decision/target` compare-and-swap with deterministic tie-break; `compromised-since` handling; idempotent acceptance with provenance |
-| P103-018 | Interim bundles and early certainty | todo | P103-017 | `interim` form for `open-live` with `revote: forbidden`; early closure when the outcome cannot change; witnessed; vectors for P107 brakes and lifts |
+| P103-016 | Threshold shorthand | todo | P103-003 | §8.1 compiler from `voting/type` and `voting/quorum` to `method` and `quorum`; `min-yes`; refusal of `null`, `0`, `false` and decimal fractions; equivalence golden vectors Supply the five-seat quorum and abstention cases of P107-014 / SE04. |
+| P103-017 | Decision bundles and location-independent verification | todo | P103-004 | `electum-decision-bundle.v1` in `full` and `certified` forms; verification as of closure; witnessed times; disclosure deadline; `decision/target` compare-and-swap with deterministic tie-break; `compromised-since` handling; idempotent acceptance with provenance. Exercise SE04 target binding and final approval independently of service custody. Supply early receipt and conflict examples for SI07/SI10 and verifiable nested member decisions for SJ03 and omission, resolution and expiry proofs for SJ07 through P107-014. |
+| P103-018 | Interim bundles and early certainty | todo | P103-017 | `interim` form for `open-live` with `revote: forbidden`; early closure when the outcome cannot change; witnessed; vectors for P107 brakes and lifts Use SE04–SE05 to distinguish an interim brake from final service approval. |
+| P103-019 | Supply [organization service ballots](#org-service) | todo | P103-001/002/004/016/017, P076-049 r3 design | Reuse both §11 profiles and the same compiler as P107. Deliver signed decision-bound fixtures, full bundles and OA02–OA06 results to P076-052, including refusal of a self-appointed electorate, instance or witnesses. Return verified timing and per-role winner evidence for the [SI controls](076-federation-identity-and-network-selector/service-evidence-implementation.md#controls) in SJ03 and SJ07. Supply omitted-ballot and void proofs for the org role and both valid specification variants for SJ09. No service listing prerequisite. |
+| P103-020 | Review [dynamic org electorates](076-federation-identity-and-network-selector/organization-service-decisions.md#registry) | deferred | P103-019, P076-052 | Specify registry authority, offline continuity, conflicts and recovery. Reject stale, split or rolled-back membership histories. Freeze a decision's snapshot through membership changes. Outside the initial D9 gate. |

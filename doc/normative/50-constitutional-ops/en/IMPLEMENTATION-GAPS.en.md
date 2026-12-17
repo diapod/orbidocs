@@ -140,6 +140,13 @@ Closed on `2026-03-12` by document `DIA-SEAL-BOARD-001`, which defines:
 - split knowledge for mapping `node-id -> root-identity`,
 - appeal from full-unsealing decisions.
 
+**Draft revision of 2026-12-16.** Enforcement without disclosure replaces
+any presumed descent from nym to node. Identifying a node needs separate
+grounds. Disclosure of `participant-id` remains outside `U1-U3`.
+P112 (N01–N18) and P113 (AP01–AP15) require distinct evidence of
+enforcement, protected reporting and independent oversight. Adoption
+and qualification remain open.
+
 ### `UNSEAL-CASE-MODEL.en.md`
 
 Closed on `2026-03-12` by document `DIA-UNSEAL-CASE-001`, which defines:

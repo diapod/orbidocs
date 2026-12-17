@@ -28,6 +28,9 @@ Accepted
 
 This proposal records rationale and decision history. The canonical
 implementation guidance now lives in the promoted solution document.
+The optional [direct-copy policy](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
+is frozen at design revision 1. The [F2F tracker](#f2f-tracker) records
+the remaining implementation and qualification work.
 
 ## Executive Summary
 
@@ -56,6 +59,12 @@ The first iteration introduces the layer as a local host-owned component
 behind daemon-internal API (no new public host capability), with vault
 snapshot as recovery source of truth and a per-store SQLite projection per
 Proposal 028 convention.
+
+**Proposed consumer.** [P109](109-social-referral-chains-and-conditional-rewards.md#carrier-and-consent)
+would use [S032](../60-solutions/032-local-relationship-layer/032-local-relationship-layer.md)
+to suggest local contacts for an introduction. Keep relationship labels,
+private notes and pairwise bindings local. A suggested contact provides no
+authority to forward or claim a reward.
 
 ## Context and Problem Statement
 
@@ -368,6 +377,12 @@ relationship-policy-predicate.v1
 *specific bounded effect*, never with general authority. "Friends may
 accept custody" is incomplete; "friends may accept custody under scope
 `artifact.custody:short-ttl`" is a complete predicate.
+
+For [direct copies](#f2f-policy) require the verified owner explicitly.
+No primary-operator default or operator binding can select the sender
+or recipient on a shared node. If the predicate cannot represent the
+verified pair, refuse and record the missing evidence at
+[P065-F2F-003](065-local-relationship-layer/f2f-policy-probes.md#peer).
 
 #### `relationship-policy-candidate.v1` (new — host-internal read model)
 
@@ -703,6 +718,189 @@ custody is not automatically a "friend" for crisis or for address
 fallback. Scopes do not compose; each predicate is a single tightly
 bounded grant.
 
+#### Standing permission for direct copies {#f2f-policy}
+
+**Design frozen, revision 1, 2026-12-17.** The [policy baseline](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
+specifies the local inputs and [acceptance cases](065-local-relationship-layer/f2f-policy-baseline.md#acceptance)
+for two independent decisions in
+[P042 distribution](042-inter-node-artifact-channel.md#f2f-publications).
+A selects a local audience. B decides which transfers to accept in B's
+own participant space within the operator's resource limits. A's choice
+of `friends` says nothing about B's choice. Keep both lists local.
+
+**Implementation recommendations.** Run the [P065-F2F-003 checks](065-local-relationship-layer/f2f-policy-probes.md#controls)
+with the [S032 host](../60-solutions/032-local-relationship-layer/032-local-relationship-layer.md#f2f-probes)
+before adding a resolver or policy hook. Reuse P065-M6 as a control.
+First compare the existing group adapter with an explicit request
+derived from the same participant's approved selection. A recording
+adapter observes the actual handoff. A recorded policy decision
+can test a consumer but cannot qualify the decision itself.
+Use the [P042 snapshot](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
+for inline and configured plans. Resolve once per approval in the
+[selecting participant's space](065-local-relationship-layer/f2f-policy-baseline.md#selection).
+Check [group states](065-local-relationship-layer/f2f-policy-baseline.md#groups)
+before producing selectors. The current adapter uses the first operator
+and can fall through to a namesake for an empty custom class. Bind
+each opaque peer attempt to the approved recipient. Revalidate
+against current evidence without replacing the snapshot. Group
+membership never substitutes for a scoped grant or proof of support.
+An invitation prompt covers only that copy. Neither acceptance nor
+replay creates a contact, reactivates a blocked one or changes classes.
+
+- At A, reuse AD `group` and `resolve_group` for candidate selection.
+  Bind the group to the selecting participant. A same-named configured
+  group cannot stand in for an unavailable local relationship group.
+  Freeze the approved recipients, target nodes, purpose, grants and
+  deadline. Account for unroutable members separately. Membership changes
+  can narrow a retry. Adding a person or changing the destination requires
+  fresh approval. Recheck the resolved set at dispatch. If group expansion
+  cannot preserve these bindings, use explicit node selectors with
+  per-target `inac/authorization`. An expanded node retains the group's
+  conditions. Keep a duplicate leg after removal only if independently
+  selected and still permitted.
+- Check collisions before AD deduplicates by `inac:node:<node-id>`.
+  Collapse only equivalent deliveries. Two participants on one node
+  or different grants for that node require independent, unambiguous
+  requests with distinct idempotency keys. Otherwise refuse those targets.
+  Selector priority cannot choose a recipient or combine permissions.
+  Enforce the original budgets across all requests.
+- At B, default unattended receipt and retention to off. Allow a standing,
+  revocable local rule for named classes or a custom group. Set permitted
+  kinds, operation, maximum lifetime, per-peer and aggregate limits and
+  whether to prompt. Reuse existing membership, subject-to-node evidence,
+  predicates, grant allowlists and [P040](040-custodial-redelivery-and-tombstones.md#f2f-custody)
+  passports. A provider node shared by two people proves no friendship
+  with either. Refuse ambiguous sender or local recipient bindings.
+- The seeded `friends` class allows `ad.direct-target`. Only `trusted`
+  includes `memarium.custody-accept` among the stock allowlists. To allow
+  short deposits by friends, use the [local F2F permit](065-local-relationship-layer/f2f-policy-baseline.md#rules)
+  scoped by the operator to B and the action, B's independent rule and
+  an approved `artifact.custody.accept` predicate scoped to
+  `artifact.custody:short-ttl`. Require one matching class across all
+  three. Keep seeded definitions unchanged. A match issues no passport.
+  A configured one-copy prompt can admit a verified nonmember. An
+  active `untrusted` membership still requires the separate per-contact
+  operator grant for that action, even alongside a positive class.
+- Resolve [P040 permissions](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+  independently. A contact rule can authorize automatic intake under
+  a current grant. It cannot sign a grant, enable a view, grant return
+  or extend author permission. Bind each decision to the represented
+  participant and the forwarding contact across device changes.
+  At B require [current personal evidence](065-local-relationship-layer/f2f-policy-baseline.md#peer)
+  for the sender on this attempt. Check current blocks in B's scope
+  across verified contact aliases before accepting a positive match.
+  A second participant using the same node cannot reuse that proof.
+  Check this separately on pushes, readback and recovery.
+- Enforce current blocks, class, grant, freshness, classification and
+  quota before acceptance and on retry. Revoking unattended permission
+  stops automatic acceptance. Apply existing hold terms separately.
+  Return a bounded decision without disclosing group membership. The
+  sender gains no Messaging permission, topic subscription, visibility
+  or redistribution rights from the rule.
+
+##### Contact and group limits {#f2f-overrides}
+
+Apply the [revision 1 limits](065-local-relationship-layer/f2f-policy-baseline.md#limits)
+to a finite receiver default with optional overrides for a group or
+a single verified contact. Key the rules by stable local references. Reuse
+membership and policy references. Leave relationship retention profiles,
+reserved class definitions and remote passports unchanged. A group here
+sets a per-member allowance. It neither pools nor multiplies capacity.
+
+Include the numeric defaults and overrides in the owner's private
+contact settings. [F2F09 recovery](065-local-relationship-layer/f2f-policy-baseline.md#restore)
+must restore those values without reviving consent, losing usage or
+falling back to a higher allowance when a binding is missing.
+
+Example receiver data for the comment allowance within one contact.
+The references stand for local policy subjects. These are illustrative
+inputs to [P040 accounting](040-custodial-redelivery-and-tombstones.md#f2f-limits),
+outside the current relationship schema.
+
+```json
+{
+  "kind": "comment",
+  "overflow": "refuse",
+  "default": {"records": 3, "bytes": 1048576, "max-seconds": 604800},
+  "groups": {
+    "trusted": {"records": 6, "bytes": 2097152},
+    "example.org/neighbors": {"records": 4, "max-seconds": 86400}
+  },
+  "contacts": {
+    "local-contact:ola": {"records": 8}
+  }
+}
+```
+
+1. Resolve the forwarding contact within the receiving participant's
+   scope. Verify the current device binding and group memberships locally.
+   Refuse an ambiguous identity or stale required evidence. Never take
+   the author's nym, transport address or A's group selector as the key.
+   Bind overrides to the owner's canonical contact reference and class
+   IDs. Do not transfer an override to a new contact reusing a display
+   name. Reconcile outstanding charges on a verified rebind before
+   enabling new allocations.
+2. Resolve **each numeric limit** for the verified kind. Use an
+   explicit contact value first, otherwise the minimum of all matching
+   group values present for that field, otherwise the finite default.
+   Use every matching group even when a predicate returned only one.
+   A sender hint cannot choose a kind. Bound provisional work before
+   verification. Charge sealed transfers only as sealed deposits.
+   Reject unknown references at configuration time. A missing override
+   inherits. Require positive finite integers. Use a separate denial for
+   blocking a contact. No allowance can override a denial.
+   Keep `overflow` separate from these numeric overrides. Switching a
+   kind to `rotate-oldest` requires receiver opt-in and applies only
+   to eligible copies under [P040](040-custodial-redelivery-and-tombstones.md#f2f-limits).
+3. Intersect with operator and owner ceilings, contact-wide and kind-wide
+   budgets, sender terms, grant and the
+   [disposition](042-inter-node-artifact-channel.md#f2f-disposition).
+   Limits can narrow an authorized operation. Raising a default grants
+   no new permission to receive, retain, rotate or display. Do not send
+   local references, resolved limits or membership reasons to the peer.
+4. Recompute at admission, commit and retry against the same live
+   inventory, including reservations. Replacing a device, grant or
+   membership cannot reset usage. When an inventory cap falls below
+   current usage, suspend new allocations there until usage fits.
+   A shorter lifetime ceiling applies to new claims. Preserve existing
+   terms and handle revocation separately.
+
+**F2F04 and F2F09.** With both groups, a contact without an override
+gets 4 records, 2 MiB and one day in either group order. Ola gets 8
+records with the same bytes and time. Set the operator ceiling to 5
+records and observe at most 5 for Ola. Remove her override with 5 live
+copies and check that all survive while new allocations stop. Remove
+both memberships and verify the default for an independently authorized
+contact. Repeat with no grant, a current block and an unresolved binding.
+All three refuse even with the larger allowance. Rebind Ola's device
+and verify the same usage. Reuse her display name on an unrelated
+contact and verify no inherited override. Changing comment limits
+leaves opinion, rumor and opaque deposit rules unchanged.
+
+##### Showing a contact exception {#f2f-limit-preview}
+
+**Additional F2F09 check, 2026-12-17.** Preserve the
+[frozen per-field precedence](065-local-relationship-layer/f2f-policy-baseline.md#limits).
+A group supplies an inherited preference. A hard ceiling remains
+binding even when the owner selects a larger value for one contact.
+
+Reuse the same resolver for preview and admission. For each field
+compare the explicit contact value with the value inherited without
+that field. Apply the same local ceilings to both. Show the owner the
+source, both values and the capped results. Report usage and reservations
+separately. Actual admission also checks the transfer and its grant.
+Warn when a matching group supplies the inherited value and the
+exception exceeds it, even if a ceiling masks the difference.
+Recompute all fields on contact, membership, group or ceiling changes.
+Keep each exception until the owner explicitly removes that field.
+
+P065-F2F-002 supplies these comparisons only to the
+[P098 owner view](098-alpha-ui.md#f2f-limit-warning). Check the owner
+and the revisions of the preferences, memberships and applicable limits
+at save. On drift discard the stale edit and require review of the new
+preview. Unresolved policy cannot supply a permissive preview or enable
+intake.
+
 #### Middleware Trust Requirements Declaration
 
 Middleware packages declare *trust requirements*, not trust decisions.
@@ -879,11 +1077,12 @@ ResolvedRelationshipCandidate {
 }
 ```
 
-AD's `selector/kind = "group"` resolver calls `resolve_group(group_id)`
-and gets a typed candidate list. The `group_id` may be a reserved class
-id (`friends`) or a namespaced group reference. AD then performs its own
-passport/capability checks against each candidate before delivery —
-`ResolvedRelationshipCandidate` is *selection metadata*, never authority.
+The host resolves AD's `selector/kind = "group"` in an owner context.
+For [direct copies](#f2f-policy) retain the typed candidates through
+local approval before converting to AD selectors. Use a reserved class
+ID (`friends`) or a namespaced group reference as the `group_id`.
+AD still checks each candidate's authority before delivery.
+`ResolvedRelationshipCandidate` supplies selection metadata only.
 
 ### Pre-Release Migration Decision
 
@@ -949,8 +1148,9 @@ There is no `contacts_membership` compatibility cache and no
   Relationship Layer → consumer policy.
 - **026 Pseudonym Vault** — Local Relationship Layer state lives as
   sealed inner entries of kind `local-relationship`. Recovery bundle
-  (P026) automatically includes relationship state. Schema additively
-  extends `pseudonym-vault.v1`.
+  ([S026](../60-solutions/026-pseudonym-vault-and-key-roles/026-pseudonym-vault-and-key-roles.md))
+  includes this sealed state through the additive `pseudonym-vault.v1`
+  extension.
 - **027 Messaging Middleware** — Messaging becomes a consumer:
   - reads active `contacts` class membership for inbound/outbound policy;
   - on `contact-request.accept`, triggers relationship membership append;
@@ -1085,3 +1285,28 @@ track.
 | P065-D5 | Relationship retention profile inheritance | `false` | done | `relationship-class.v1` now treats absent `retention/profile-ref` as inheritance of the explicit `local-relationship/default` profile and validates any present ref as a narrow host-owned profile pointer. `local-relationship-core` rejects inline `retention/*` lifecycle policy fields, daemon class writes and vault replay fail closed for unknown profile refs, reserved class overrides are disabled by default, store status reports `all-profiles-resolved` only when every ref is known, Node UI displays inherited/explicit retention refs, and tests cover inheritance, replay refusal, unknown-profile refusal, reserved override refusal, and known custom profile admission. |
 | P065-D6 | Richer multi-operator UX layer | `false` | deferred | Post-MVP operator layer for filters, comparison views, owner-scope explanations, and safer bulk review. Current UI remains sufficient for hard-MVP class, membership, predicate, package trust queue, and decision audit workflows. |
 | P065-D7 | Relationship cardinality performance profile | `false` | deferred | Post-MVP profiling under realistic relationship cardinalities, including projection rebuild time, HMAC index lookup behavior, pairwise nym history growth, and group expansion cost. Current hard-MVP tests prove correctness and fail-closed behavior, not production-scale envelopes. |
+
+### Direct-copy policy tracker {#f2f-tracker}
+
+Apply the frozen [P042-F2F-001 audience rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
+and [P040-F2F-001 permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions),
+both at revision 1. P065-F2F-001 closes the design gate only.
+P065-F2F-003 remains `todo` until runs in Node satisfy the
+[completion criteria](065-local-relationship-layer/f2f-policy-probes.md#completion).
+Live admission requires these results. The plan's
+F-01–F-07 labels are independent of the frozen policy decision numbers.
+P065-F2F-002 owns integration and preference recovery. None of these
+tasks changes the Alpha gate.
+
+For P065-F2F-002 repeat [FW06](042-inter-node-artifact-channel/f2f-wire-probes.md#fw06)
+from the frozen [P042-F2F-006 wire probe plan, revision 1](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1).
+Compare the recorded P065-F2F-003 dispatches with the actual adapter.
+Keep the owner and group mapping local. Check each authorized peer's
+attempt and recipient binding in both selector orders. The isolated
+policy run needs no WSS connection.
+
+| ID | Task | Status | Depends on | Completion gate |
+| --- | --- | --- | --- | --- |
+| P065-F2F-001 | Freeze independent selection and receiver policy | done | P065-M6, P042-F2F-001, P040-F2F-001 | [Design frozen, revision 1, 2026-12-17](065-local-relationship-layer/f2f-policy-baseline.md#revision-1). F-01–F-07 fix owner and peer evidence, group outcomes, attempt bindings, decision precedence, limits, preference recovery and [F2F01–F2F10 expectations](065-local-relationship-layer/f2f-policy-baseline.md#acceptance). Execution evidence remains open. |
+| P065-F2F-003 | Exercise resolver and receiver policy in isolation | todo | P065-F2F-001 | [Probe plan frozen, revision 1, 2026-12-17](065-local-relationship-layer/f2f-policy-probes.md#revision-1). Run [F-01–F-07](065-local-relationship-layer/f2f-policy-probes.md#owner) in Node with two owners per side. Compare three plans before deduplication. Capture grants and keys at dispatch. Exercise group outcomes, crossed identities, blocks, prompts, all P040 rows including the unregistered ID refusal, expiry, limits in both orders and incomplete recovery. Record missing inputs before extending any port. Require [reproducible results](065-local-relationship-layer/f2f-policy-probes.md#completion) for both success and refusal. |
+| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-003, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. Supply the [F2F09 owner comparison](#f2f-limit-preview) across changes in membership, limits and caps. Run [F2F09 recovery](065-local-relationship-layer/f2f-policy-baseline.md#restore) through both backup paths. After registration and parity repeat the standing readable best-effort case with live issuance. Compare [FW06](042-inter-node-artifact-channel/f2f-wire-probes.md#fw06) with the recorded dispatches. Refuse a mismatched recipient before cached results. Exercise repeated prompts with automatic contact creation enabled. No implicit contact changes. Disable intake without releasing a live promise. Withdraw a view and a grant independently. |

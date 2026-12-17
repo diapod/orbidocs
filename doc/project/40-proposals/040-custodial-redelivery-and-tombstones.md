@@ -22,9 +22,9 @@ Agora records are byte-identical, content-addressed, and self-verifying
 036) is the local organ that preserves what should not disappear, including
 the participant's own published artifacts in their original envelope form.
 Together they make a simple redelivery pattern possible: if a remote Agora
-loses a record, any custodian that still holds the byte-identical envelope
-can re-ship it without re-signing, and a content-addressed dedup drops it
-into place under the same `record/id`.
+loses a record, a custodian with current redistribution authority can
+re-ship the identical envelope without re-signing. Content-addressed
+deduplication preserves the same `record/id`.
 
 What is missing is the **contract** around that pattern:
 
@@ -241,9 +241,239 @@ Multiple-custody is explicit:
   overlapping scopes,
 - each custodian acts independently; there is no coordination requirement
   between them,
-- content-addressing (`record/id`) ensures that overlap produces no
-  divergence — multiple custodians converge on the same authoritative
-  bytes.
+- `record/id` identifies the logical record. For byte-exact custody
+  verify the transfer digest and signature too. Independent sealed
+  deposits of the same record can have different outer bytes.
+
+#### Direct copies under a receiver's policy {#f2f-custody}
+
+**[Permission design frozen, revision 1](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1), 2026-12-17.**
+For these transfers apply the [class and grant matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+and [return rules](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return) in place of
+the general author request, ingest and lookup defaults above.
+An authorized forwarder need not be the author. Keep the receiver's
+decision private. The descriptor's `artifact/id` covers the entire
+transferred buffer.
+
+For [P042 direct copies](042-inter-node-artifact-channel.md#f2f-publications)
+the participant decides what to accept and the operator bounds node resources.
+A readable local copy and a sealed deposit serve different purposes. Keep
+the following decisions independent. Refuse any use without its own basis.
+
+| Decision | Required evidence | Permitted effect |
+| --- | --- | --- |
+| Receive | Current peer and operation authority plus receiver admission | Verify the offered transfer within budget. |
+| Retain | Explicit owner disposition within limits, plus a custody grant for every promise or sealed deposit | Keep an authorized disposable copy or commit until the agreed deadline. |
+| Read | Current participant view, disclosure, retention and family authorization | Read that observation. A deposit supplies no key. |
+| Display | Read plus independent presentation permission | Show only authorized surfaces, including indirect clues. |
+| Check outcome or availability | Scoped outcome policy or separate current authority over the claim | Return authorized metadata for the selected purpose only. |
+| Return | Current recovery authority, live sealed claim and authorized reverse delivery | Return the exact ciphertext to the proven depositor. |
+| Redistribute | Author permission, holder policy, fresh destination consent and admission | Offer the exact record to that destination. A read grants no forwarding. |
+
+**Implementation recommendations.** Start with [P065 local policy](065-local-relationship-layer/f2f-policy-baseline.md#rules),
+the existing `memarium.custody` capability and `memarium-custody@v1` scope.
+Reuse peer, schema, content type, artifact bounds, `max_bytes`, `max_records`,
+expiry and revocation checks. Apply any `duration_seconds` at the storage
+owner. Keep target space, aggregate budgets and viewer preferences in
+local policy. Test existing scope data and exact artifact grants before
+proposing any wire change. The [P042 admission contract](042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)
+binds the scoped grant to a reserved transfer class. An invitation
+can lead to best-effort local retention under B's own policy. A
+commitment or a sealed deposit always needs a scoped custody grant.
+The admission owner checks it even on a trusted connection.
+A transport limit alone cannot establish durable retention or authorize
+inspection of an encrypted inner kind. For sealed custody limit the outer
+class or require verifiable evidence of the allowed class. Never trust a
+sender label or decrypt to classify.
+
+For this profile, realize the Transfer step through AD and INAC
+metadata-only `offer` followed by a bound `push` under the scoped grant.
+No additional listener is needed.
+Use [Memarium](036-memarium.md#f2f-storage) by default or an equivalent
+receiver-configured target. Reuse the encrypted `memarium-blob.v1` path
+for opaque custody where supported. The daemon defaults to `public`
+while the standalone AD host defaults to `personal`. Require owner
+isolation and exclusion from public views and replication in the
+selected space before acceptance. Never fall back to the blob
+default on failure.
+A receiver that should not read the record receives **only** the sealed
+representation, with no readable fallback, shared public index or key.
+For a sealed deposit bind the offer, grant, receipt and retry to the
+outer `blob/id` and transfer digest. Require [inline ciphertext](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#sealed)
+inside the inline transfer. Use fresh encryption per independent
+deposit and reuse the exact envelope on retry. Keep the inner ID, digest,
+topic and author proofs inside the ciphertext. Never use them as lookup
+keys, tags or diagnostics at the custodian. Check that the visible blob
+signer, size, timing and required metadata fit the disclosure policy.
+Refuse an incompatible carrier. The original holder retains the means to
+decrypt and verifies recovered bytes, ID and signature before use.
+
+Report a durable hold only on receiver evidence of committed storage
+and its deadline. A successful push or the sender's own indefinite
+self-custody supplies no such evidence. Use the
+[P042 readback contract](042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence)
+after a lost reply. Verify the current reader before replay. A
+consumed grant alone confers no readback right. Preserve a minimal
+outcome through the attempt deadline even if the bytes rotate sooner.
+
+- Admit within the intersection of sender terms, current passport and
+  local policy. Bound bytes, records and lifetime per peer and in total.
+  Reserve capacity atomically against concurrent arrivals. Commit a hold
+  only with durable storage. Reconcile interrupted writes on restart.
+  Freeing storage does not refund the passport's consumed `max_records`.
+- Anchor the hold at the first durable acceptance, bounded by the
+  signed expiry, stated duration and local ceiling. Neither an offer
+  nor a debit starts a hold. On retry distinguish the original
+  outcome from current availability.
+  Renew only through fresh consent. Revocation stops new use immediately
+  on observation and ends the affected grant. Release its claim without
+  erasing independently authorized holds. Remove unneeded bytes, indexes
+  and derived previews under the applicable erasure policy. Recheck on
+  restore before use. Do not promise recall from an offline peer.
+- Apply [relay readback](#2-tombstones-on-readback) independently per
+  destination. Local custody can survive relay removal while its own basis
+  remains valid. Never automatically repost policy removals or expired
+  records. Loss or an unknown record permits a bounded retry only for a
+  still-intended destination with current authority. A timeout is unknown.
+  A later 404 cannot undo an observed policy removal or expiry.
+  Respect supersession, author withdrawal and restrictions on current use
+  even if historical bytes remain lawfully held.
+
+##### F2F06 across identifier cutover {#f2f-cutover}
+
+**Additional transition case, 2026-12-17.** Preserve the frozen
+[V1 recovery control](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return).
+P040-F2F-005 owns this separate run with [P024-F2F-002](024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
+and the actual AD and INAC handoffs. Before promising a return across
+a known cutoff, verify support for the successor or decline that promise.
+
+1. In a controlled pre-cutover run use the [sealed fixture](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions).
+   A saves the original tuple and decryption material before sending.
+   Lose the reply after B commits at 10 s. A has no claim reference.
+   Let the 300 s attempt expire.
+   Switch both nodes at 600 s and restart. With a 3600 s hold and no
+   tighter bound, the deadline stays at 3610 s. Preserve the private
+   receipt, exact ciphertext, original digest, owner, accounting
+   reference, debit and withdrawal state. Migration alone neither
+   renews nor revokes a hold.
+2. Verify both participants' continuity independently of node succession.
+   Each owner approves the replacement binding and route. Retire the
+   old routes. B renews only the live-query permission for the verified
+   depositor under the recovery agreement. This requires neither the
+   claim reference nor a successful lookup. Keep the deposit immutable.
+3. At 900 s B verifies the current query permission and personal proof
+   before lookup. Use A's original tuple solely to select the live claim.
+   Before disclosure and each later use check the continuing issuer's
+   current status against the original ID, digest and withdrawal history.
+   Only successful availability returns the opaque claim reference.
+   The unavailable result must not distinguish missing from denied.
+4. Run the request and return with separate new single-use invitations,
+   distinct attempt keys and fresh session proofs. B authorizes the
+   request bytes and A the exact original ciphertext. Reuse the recovery
+   handler. Authenticate each leg under the current profile. Verify the
+   outer signature as historical evidence. A decrypts locally, verifies
+   the original author's historical proof and matches the original bytes.
+   Concurrent retries produce one reverse attempt and no new deposit.
+5. Starting from the successful run, vary one input at a time. Refuse
+   live V1 authority, a substituted owner or route, missing continuity
+   and an unavailable successor. Try the old snapshot alone and a
+   conflicting status. At 902 s compare successor proofs observed at
+   901 s and 601 s. Only the former meets the 300 s freshness bound.
+   Disclose no claim in any of these query failures.
+   Separately revoke return authority after a successful query and
+   before dispatch. Send no bytes. Preserve the independently valid hold.
+   Withdraw the underlying grant or reach 3610 s in separate runs.
+   Release only that claim under the usual erasure rules. Reconcile
+   uncertain old attempts before creating any new effect.
+
+##### Storage limits and rotation {#f2f-limits}
+
+**Proposed, 2026-12-17.** Resolve one local
+[disposition](042-inter-node-artifact-channel.md#f2f-disposition).
+`committed` reserves space through the promised deadline, subject to the
+grant's release rules. `best-effort` permits a disposable copy until a
+maximum age. Report the latter as a local copy with no guarantee of future
+availability. Never count it toward a promised replica set. If terms
+require custody, refuse when only disposable storage is available.
+
+**Reuse the following controls at their existing boundaries.**
+
+| Existing control | What it bounds | Remaining check |
+| --- | --- | --- |
+| [INAC](../60-solutions/017-inter-node-artifact-channel/017-inter-node-artifact-channel.md#f2f-copies) inbound budgets | First matching transfer size and request rate rule | Also cap pending offers and concurrent reservations. A node ID is not a contact budget. |
+| Custody passport | Expiry, optional `max_bytes` per transfer and `max_records` consumed before domain admission | Enforce the retention deadline separately. A failed store can still consume a transfer. Removing an item never refunds one. |
+| [AD custody](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#f2f-intake) | Local claims, holds, bytes, lifetimes and parallel writes | Reuse prepare, hold, release and recovery where applicable. A local AD claim alone proves no peer promise. |
+| [Memarium](../60-solutions/002-memarium/002-memarium.md#f2f-inventory) | Transient cache expiry and oldest-entry eviction | Verify durable reclamation separately. Hiding an entry cannot free a journal allocation. |
+
+**Admission and accounting.** Use finite record and byte ceilings for
+the node, receiving owner, contact across all kinds, kind across contacts
+and contact within kind. Enforce all simultaneously. Separate comments,
+opinions, public rumors and sealed deposits. Charge the authenticated
+forwarding contact using [P065](065-local-relationship-layer.md#f2f-overrides).
+Resolve [all matching groups](065-local-relationship-layer/f2f-policy-baseline.md#limits)
+before computing the limits. Check a current withdrawal or block
+before a new reservation. Verify owner and operation before returning
+a cached result. Classify from verified family evidence.
+Charge opaque deposits to the outer class only. Refuse an unverified
+class. Bound provisional work before parsing and check actual encoded
+length before admission.
+
+1. Charge each independent claim one record and the full admitted
+   representation size, even if bytes are shared. Deduplicate only exact
+   retries in the same scope before checking free space. Include pending
+   allocations across all targets. Separately bound physical storage
+   including staging, indexes, logs and pending reclamation. Leave
+   headroom for recovery and unrelated local data.
+2. Release expired claims first. Default overflow is `refuse`. An explicit
+   `rotate-oldest` rule for best-effort intake must still be active at
+   commit. Replace only disposable claims admitted as rotatable for
+   this owner, contact, kind and purpose on the same target.
+   Order by first local acceptance then durable local sequence. Ignore
+   author time, reads and retries. Skip pinned, protected and promised
+   material. Never displace self-custody, evidence, another owner's data
+   or a different contact's copies.
+3. Plan the smallest prefix of eligible claims that covers both the
+   count and byte deficits. Refuse an oversized item, insufficient
+   candidates or inadequate physical staging space without eviction.
+   Serialize reservations across targets sharing a limit. Reserve
+   replacement claims exclusively and charge only the positive net
+   increase per logical limit. No competing write may spend a pending
+   release. Reserve the full physical staging cost until commit or
+   rollback. Bound abandoned reservations and release them on recovery.
+4. Recheck authority, limits and each selected claim at commit. A new
+   pin or expired reservation invalidates the plan. Commit replacement
+   and releases as one recoverable decision. On failure before commit
+   preserve all prior live claims. After commit recover exactly once.
+   Credit physical bytes only after proven reclamation.
+5. Remove the released claim's views and conversation preview. Preserve
+   independent holds and authorized relay views. Bind a finite retry
+   deadline to each approved attempt. Retain minimal replay evidence
+   through that deadline. Afterwards require a fresh authorized attempt.
+   A retry cannot recreate a rotated copy, refresh its age or claim it
+   is still held. Refuse unverifiable retries after recovery.
+   A transfer debit has its own lifetime. Retain the minimal consumption
+   record through the grant's last permitted use. Reject terms that
+   outlive proven accounting coverage. Expiring attempt evidence cannot
+   reset the passport budget.
+
+##### F2F09 storage vectors {#f2f-rotation-tests}
+
+Run with a controlled clock, receiver B and two distinct sending contacts.
+Each row starts fresh. Use synthetic lengths at the accounting port.
+For end-to-end runs use real encoded sizes and adjust the byte caps
+to reproduce the same fit and eviction boundaries. Keep unrelated
+limits loose except where the vector changes them.
+
+| Case | Input | Required result |
+| --- | --- | --- |
+| Limits | In one contact's comment bucket allow 3 records and 10 KiB. Admit 3, 4 and 2 KiB in order. Offer 6 KiB. | Default refusal preserves all three. With rotation enabled throughout, release 3 then 4. Retain 2 and 6 KiB. Reverse author times and tie local timestamps to exercise the sequence. |
+| Isolation | Repeat with only the 2 KiB claim disposable, then with an 11 KiB arrival. Fill the owner limit using another contact's opinions. | Each infeasible request leaves all live claims intact. A sealed deposit cannot claim the opinion allowance. |
+| Race | Race two targets for the last owner slot with rotation off. Then race two replacements for the same oldest claim. Pin it or revoke one grant before commit. Crash before and after commit in separate runs. | At most one allocation uses the slot or the selected claim. No eviction under a stale plan. Restart yields the old set or the committed replacement, without double debit or leaked reservation. |
+| Retry | Retry at full capacity and after rotation. Reuse an attempt key with a different recipient, grant, purpose or digest. Fail storage after passport consumption. | No eviction on exact retry. No current hold after rotation. Reject changed bindings before cached success. A pre-admission debit survives a failed write without creating a hold. |
+| Debit lifetime | With `max_records = 1`, interrupt after debit. Restart and cross the attempt deadline and the ledger cleanup boundary while the grant would still be valid. | Refuse an unsupported lifetime before readiness or preserve the debit across cleanup. No new use, repeated rotation or claim from a debit alone. |
+| Lifetime | With seven days allowed locally, use a one-hour passport duration and a later signed expiry. Retry at 59 minutes. Restart at one hour. | No extension. The claim is unavailable at the original deadline. Refuse a two-hour promise under the same limits. |
+| Reclamation | Retain a second independent claim on shared bytes. Retry a rotated transfer. Simulate an append-only target with no staging space. | No false physical credit, renewed term, resurrection or collateral deletion. Refuse before displacing anything on the full target. |
+| Overrides | Run [contact and group cases](065-local-relationship-layer.md#f2f-overrides) with both static and Flow decisions. Reverse class order, change a device and try a cheaper kind hint. | The same claims fit in both runs. No extra quota through multiple memberships, devices, passports, restarts or target changes. No bucket selection by hint. |
 
 ### 4. Default: Indefinite Self-Custody
 
@@ -430,23 +660,63 @@ Tradeoffs:
 
 ## Open Questions
 
-- Should the custody passport's `scope` grammar be frozen here, or
-  delegated to a separate custody-scope proposal alongside other
-  capability scopes?
+- For custody outside F2F, which uses require additional scope axes?
+  The [frozen F2F permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+  reuses typed P024 profiles with stricter local checks.
 - Should `agora-author-proof.v1` be generalized to a reusable
   "short-lived self-proof" artifact family, since the same pattern
   appears in several probes (sondage, recovery, attestation)?
 - Should `digest` cover `authored/at`-range windows by default, for
   efficient incremental reconciliation, or should range-digest be a
   later addition?
-- Should custody acceptance be allowed to be anonymous (a passport
-  bearing only a custodian pseudonym), or must the custodian's node
+- Outside the F2F profile, should custody acceptance allow a passport
+  bearing only a custodian pseudonym, or must the custodian's node
   identity always be resolvable?
 - How should custodian-held copies be evicted on author-initiated
   right-to-forget without violating the author-sovereign intent when
   the custodian is itself offline?
 
 ## Follow-Up
+
+### Direct-copy custody tracker {#f2f-tracker}
+
+Use [P042-F2F-001 revision 1](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+and the shared [F2F acceptance fixtures](042-inter-node-artifact-channel.md#f2f-acceptance).
+Apply the [frozen permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance)
+to all ten cases. For P040-F2F-004 take effective limits from
+[P065-F2F-001 revision 1](065-local-relationship-layer/f2f-policy-baseline.md#limits).
+Share the [permission](065-local-relationship-layer/f2f-policy-probes.md#consent)
+and [allowance inputs](065-local-relationship-layer/f2f-policy-probes.md#limits)
+with the [P065-F2F-003 probe plan, revision 1](065-local-relationship-layer/f2f-policy-probes.md#revision-1).
+The isolated probes supply usage as data. Here exercise real
+reservations and debits with the same limits. In F2F09 remove
+Ola's override at five live copies and test a second device. Preserve
+all five claims and refuse another allocation above the reduced cap.
+All three designs are frozen. Implementation, Schema Gate and
+four-node qualification remain open.
+
+For P040-F2F-005 reuse the [P024-F2F-002 probe plan, revision 1](024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1).
+Its Node results are pending. Repeat the authority checks with real AD
+and INAC handoffs in the [F2F06 transition](#f2f-cutover). An isolated
+authorization result cannot prove delivery of the original bytes.
+
+For P040-F2F-005 use [FW07](042-inter-node-artifact-channel/f2f-wire-probes.md#fw07)
+from the frozen [P042-F2F-006 wire probe plan, revision 1](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1).
+Compare the historical outcome, current availability and the two
+recovery exchanges independently.
+Replace the recording port with the real storage owner. Verify the
+exact returned buffer after restart and check the debit count even
+when a reply was lost.
+
+| ID | Task | Status | Depends on | Completion gate |
+| --- | --- | --- | --- | --- |
+| P040-F2F-001 | Freeze independent permissions | done | P042-F2F-001 | [Design frozen, revision 1, 2026-12-17](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1). F-01–F-07 fix local issuer authority, the class and grant matrix, independent use and return rights, debit coverage, exact bytes, deadlines and owner isolation. [F2F01–F2F10](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance) define the expected results. P040-F2F-002–005 own the storage and recovery checks. |
+| P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036-014 | With rotation off run F2F03/06/09 on exact buffers. Use a recording return boundary. Check sealed storage without a key, host and owner limits, crashes after debit and after commit before the receipt, cleanup, competing writes, exact retry, expiry and restart. Compare AD and Memarium owner guarantees before adding storage. |
+| P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F02, F2F07 and F2F09 evidence at the custody boundary. Separate historical admission, promised hold and current readback after expiry and rotation. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
+| P040-F2F-004 | Bound inventory and exercise opt-in rotation | todo | P040-F2F-002, P042-F2F-005 | Run [F2F09 storage vectors](#f2f-rotation-tests) against the owner port with resolved dispositions and [P065 limits](065-local-relationship-layer/f2f-policy-baseline.md#limits). P042-F2F-003 covers transport. Prove concurrent reservations, stable ordering, physical headroom and restart. Preserve promises and refuse unsafe replacement. |
+| P040-F2F-005 | Recover a deposit through AD | todo | P040-F2F-002, P042-F2F-002, P024-F2F-002 | Run the [F2F06 return sequence](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return) with two ordinary participants. Repeat [FW07](042-inter-node-artifact-channel/f2f-wire-probes.md#fw07) with real storage. Check authority after the attempt cutoff, refusal on expiry and route substitution, rebind, exact recovery and uncertain replies. Record any missing carrier binding before extending it. Include a lost deposit receipt and concurrent retries of one request. Repeat [across cutover](#f2f-cutover) with a V1 hold and fresh successor authority. A submitted request cannot close this task. |
+
+### Other follow-up
 
 If adopted, the next artifacts should be:
 

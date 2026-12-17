@@ -810,6 +810,10 @@ This proposal extends Proposal 024's signing model. The
 compact inline proof. Verification logic gains the proof → proxy-key branch.
 All existing direct-signed passports continue to work without modification.
 
+That branch belongs to v1. [P024-014](024-capability-passports-and-network-ledger-delegation.md#service-scope)
+requires direct operator and node signatures on the proposed v3
+service passport. A proxy needs a separately approved service profile.
+
 ### Proposal 025 (Seed Directory as Capability Catalog)
 
 The Seed Directory gains a new `/key` endpoint alongside `/cap` and

@@ -715,6 +715,54 @@ node/
    the neutral `MemariumObservation` value and never depends on daemon-private
    peer-message types.
 
+## Local custody of direct publication copies {#f2f-storage}
+
+Proposed for [P040-F2F-002](040-custodial-redelivery-and-tombstones.md#f2f-tracker)
+and [P042-F2F-002](042-inter-node-artifact-channel.md#f2f-tracker).
+Use the [P042 evidence levels](042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).
+Bind a private claim to one verified attempt. Read its committed outcome
+and its current availability separately, including after rotation.
+Reuse the existing content store and owner-scoped facts. Keep the verified
+record or opaque deposit separate from observations of sender, path,
+time, authority and retention. Bind each claim to the admitted local
+owner and space. Carry [P065 accounting references](065-local-relationship-layer/f2f-policy-baseline.md#limits)
+from the verified host decision into P040 reservation and commit.
+Reconcile the same forwarding contact's usage across device changes.
+Never infer ownership from a node or add a friend's copy to a public
+collection. Shared storage cannot reveal another owner's hold or
+extend access. Rebuild only authorized views on restart.
+
+Apply [P040 owner isolation](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#isolation)
+at write, recovery and read. Reuse P036-014 producer bindings and
+withdrawals. P036-012/013 and P024-011–013 govern human views. A sealed
+deposit never enters those views. Scope the private receipt independently
+of the admitted bytes. Exclude both from ordinary export and backup
+unless a separate basis covers the specific operation.
+
+Use existing bounded hold and erasure mechanisms where their contract
+fits. A single authorized deposit needs no dataset replication, public
+index or relay service. Test F2F03, F2F06 and F2F09 against those limits.
+Compare the [deadline and claim](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#lifetime)
+with the actual durable commit. For [P040-F2F-005](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+exercise the archival request builder and the reverse AD delivery.
+Check the returned original against the transfer digest after restart.
+A parsed envelope, archived fact or queued retrieval cannot establish
+that result.
+
+In the [F2F06 cutover run](040-custodial-redelivery-and-tombstones.md#f2f-cutover)
+reopen the existing claim in the same private space. Retain its exact
+bytes, debit and deadline. Accept a new recovery binding only from
+the verified owner path. Never derive it from a replacement node ID.
+For new sealed deposits supply P042-F2F-006 with a current blob fixture
+and a historical return control. If the existing envelope cannot carry
+the current signer, record the missing binding and require a reviewed
+successor before enabling new writes.
+
+Supply [FW02](042-inter-node-artifact-channel/f2f-wire-probes.md#fw02)
+with matching inline and nested-reference controls. Keep the saved
+ciphertext for [FW07](042-inter-node-artifact-channel/f2f-wire-probes.md#fw07).
+Check that returning it through recovery leaves the deposit unchanged.
+
 ## Federated Replication Through AD/INAC
 
 Planned post-MVP continuation (2026-10-11), owned jointly with
@@ -890,6 +938,11 @@ consumes that seam and its own custody contract; it need not wait for the explor
 | P036-012 | Freeze participant resource bindings and read views | todo | P024-009 | Freeze canonical binding/view/read API contracts over existing entry/fact references: trusted producer/domain owner, participant or explicit shared collection, stable view reference/revision and append-only correction/revocation. Define legacy attribution, owner-journal/private-intake exclusions, current classification/retention predicate, bounded materialization, links/counts and continuation invalidation. New membership must obey the pinned selection rule; widening/reassignment needs fresh admission. Personal-record content forms remain P036-007's contract. Membership assertions and withdrawals are append-only facts with producer, recorded time and referenced binding; absent binding excludes a record. No legacy attribution is required to start. Continuation uses an opaque/authenticated participant/view-revision/filter-digest token with a stable `(recorded_at, record_ref)` keyset position, bounded validity and typed refresh; record references include the kind where needed for uniqueness. Freeze insertion/high-water and tie semantics without claiming snapshot isolation from an offset. | P024-011; P036-013; P013-PA-001; P098-010b; P036-014; P024-013 |
 | P036-013 | Deliver participant memory views at the owner boundary | todo | P036-012; P036-014; P024-013; P036-004; P036-005; P036-006; P036-007 | Consume owner binding facts and provisioned view grants; implement filtered list/detail/attachment/count reads and bounded content/continuation through Memarium host/runtime/sidecar. Intersect current membership, classification, quarantine, forget and retention before selection or metadata disclosure. Prove P/Q isolation, explicit legacy migration/exclusion, policy changes between pages, no resurrection after rebuild and no raw/unscoped fallback. Generic entry/fact reads may be an earlier partial output; completion includes personal records and retention. A participant/view/time sidecar index accelerates selection; the host remains the decision boundary and checks current policy. Rebuild replays binding/withdrawal facts and cannot create membership. | P047-001; P098-009 |
 | P036-014 | Deliver trusted producer bindings and withdrawals | todo | P036-012; P024-010 | Implement the host-owned append-only binding/withdrawal seam independently of participant explorer reads. Authenticate the producer and admitted participant under existing owner write authority, validate record/collection scope and replay idempotency, preserve provenance, and refuse cross-owner attachment or legacy inference. Rebuild derives membership only from accepted facts; writes cannot grant reads. Qualify P/Q and a private-intake producer with owner fixtures, including withdrawal and restart. Domain owners retain their own custody/retention duties. No dependency on the read-view grant, personal-record explorer or P098. | P013-PA-002; P024-013; P036-013 |
+
+For [optional direct copies](#f2f-storage), exercise P036-014 with
+two local owners and the same bytes. In P036-013 show only the
+currently authorized readable observation. Include a negative
+F2F05/06 control for a hidden or sealed claim and its metadata.
 
 ## Next Actions
 

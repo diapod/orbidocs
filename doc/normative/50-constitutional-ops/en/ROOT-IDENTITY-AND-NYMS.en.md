@@ -9,7 +9,7 @@
 | `version` | 0.2.0-draft |
 | `date` | 2026-03-31 |
 | `basis` | Art. III.1-9, VII.4-8, XV, XVI of the DIA Constitution; `PROCEDURAL-REPUTATION-SPEC.en.md`; `FEDERATION-MEMBERSHIP-AND-QUORUM.en.md`; `IDENTITY-ATTESTATION-AND-RECOVERY.en.md` |
-| `mechanism status` | the data model and assurance levels are normative; concrete eID integrations remain deployment parameters |
+| `mechanism status` | The data model and assurance levels are normative. The participant nym and disclosure amendments are proposals pending adoption. Concrete eID integrations remain deployment parameters. |
 | `changes` | Added `IAL5` (software-anchored sovereign): a governance-level trust anchor distinct from the attestation-based chain; added strength class `sovereign`. |
 
 ---
@@ -28,6 +28,7 @@ What is still missing is a shared model that separates:
 - the **root identity** of a person or entity,
 - the **main derived identity** anchored in root identity,
 - the **durable node identity** as a public pseudonym of accountability,
+- the **participant identity** responsible for personal conduct,
 - the **cryptographic pseudonyms** used in communication and governance,
 - the **identity-assurance level** from which admissible influence is derived.
 
@@ -46,7 +47,8 @@ This document defines that model.
 
 2. Root identity is used for **anchoring, attesting, and, if necessary, controlled unsealing** of derived identities, not for continuous exposure in the protocol.
 
-3. **The greater the influence over others, sensitive data, reputation, or governance decisions, the higher the required identity-assurance level and the broader the required procedural disclosure.**
+3. Greater influence requires stronger assurance and accountability.
+   Each disclosure still requires a separate showing of necessity.
 
 4. Multiple `node-id` values or nyms derived from one root identity **must not, by themselves, multiply influence**. Anti-Sybil logic counts the anchor source, not the number of masks.
 
@@ -66,12 +68,15 @@ This document defines that model.
 | :--- | :--- | :--- |
 | `root-identity` | Root identity of a person or entity | private / procedurally disclosable only |
 | `anchor-identity` | Main derived identity: stable cryptographic fingerprint anchored in `root-identity` | private / selectively disclosable |
-| `node-id` | Durable, public node identity and main pseudonym of accountability | public |
-| `nym` | Ephemeral or contextual cryptographic pseudonym used by a `node-id` | public or federation-scoped |
+| `node-id` | Durable node identity for infrastructure accountability | public |
+| `participant-id` | Identity responsible for a participant's own acts | visible where the role requires it, privately bound for qualified nyms |
+| `nym` | Ephemeral or contextual pseudonym in a node or participant profile | scoped to its audience |
 | `station-id` | Concrete device / host acting under delegation from a nym or node | public or selectively disclosed |
 | `agent-id` | Process or runtime instance acting within station permissions | local / technical |
 
 ### 3.2. Relations
+
+The node profile retains this delegation chain.
 
 ```text
 root-identity
@@ -87,9 +92,17 @@ station-id
   -> may run one or many agent-id
 ```
 
+In the proposed participant profile, a participant creates an independent
+nym key. An authorized issuer certifies eligibility for a specific use.
+The relationship is established by private evidence. Operating the node
+that carries the act confers no authority over the participant's nyms.
+
 ### 3.3. Source-of-Influence Rule
 
-Reputational influence, role eligibility, and anti-Sybil limits default to the **`node-id` anchored in `anchor-identity`**, not to the raw number of nyms, stations, or processes.
+Use the accountable subject for the domain under
+[Procedural Reputation §2.1](PROCEDURAL-REPUTATION-SPEC.en.md).
+Count a confirmed common source once within the relevant scope.
+Sharing a node proves neither common control nor shared responsibility.
 
 ---
 
@@ -114,7 +127,7 @@ It may be attested through:
 - a qualified signature,
 - a trusted profile / ePUAP,
 - the mObywatel application and a QR-based or equivalent official channel,
-- controlled multisig attestations by nodes with non-zero procedural reputation,
+- controlled multisig attestations by nodes whose attesters have non-zero procedural reputation,
 - another federation-accepted method, provided it ensures auditability and revocability.
 
 `root-identity` is not public by default. Its role is to:
@@ -147,9 +160,9 @@ The detailed method of first attestation, recovery-phrase use, the role of
 
 ### 5.2. Node Identity (`node-id`)
 
-`node-id` is the durable, public node identity and the main pseudonym of accountability in the swarm. It is the `node-id` that:
+The durable, public `node-id` represents infrastructure. It:
 
-- accumulates the primary procedural and operational reputation,
+- bears responsibility for infrastructure incidents,
 - serves as the basic unit of trust routing and anti-Sybil control,
 - may delegate stations and issue contextual nyms,
 - has a **custodian**, identified procedurally by a persistent nym, an anchor record, or, when the stakes are high, through the unsealing track to `root-identity`.
@@ -164,45 +177,51 @@ when the stakes are highest, to `root-identity`.
 
 ### 5.3. Nyms
 
-A `nym` is an ephemeral or contextual cryptographic pseudonym delegated by a `node-id` for communication, transactions, payments, disputes, actions, or other purposes. The nym:
+A `nym` is a contextual or ephemeral cryptographic pseudonym. It:
 
 - signs communication or points to the signing key,
 - may accumulate local or time-bounded reputation,
 - holds contextual roles,
 - is subject to procedural sanctions,
-- is visible to other participants.
+- is visible to its intended audience.
 
-The cryptographic issuer of a nym is the `node-id`, while the accountability
-issuer is the custodian of that `node-id`. This means the protocol sees the nym
-as a mask issued by `node-id`, while the audit track may, if the stakes require
-it, link that act of issuance to `custodian_ref`, and exceptionally also to
-`root-identity`.
-
-By default, a `nym` is not the main unit of influence in the system. Durable influence, anti-Sybil logic, and primary accountability remain attached to `node-id` and, indirectly, to the common anchor source.
+In the node profile, the node issues the nym and its custodian answers
+for issuance. In the participant profile, the issuer answers for
+certification and the participant for their own conduct. Hosting,
+certification and transport alone transfer no liability for that conduct.
+Panel service, conflict declarations and procedural eligibility require
+a stable participant identity. A case pseudonym can shield that role.
 
 ### 5.4. Types of Nyms
 
 | Type | Use | Property |
 | :--- | :--- | :--- |
-| `persistent_nym` | longer communication or operational relationship | long-lived, but secondary to `node-id` |
+| `persistent_nym` | longer communication or operational relationship | long-lived within its scope |
 | `federation_nym` | activity within a particular federation | limited by federation context |
-| `role_nym` | a role with special weight (e.g. panel, oracle) | limited to the role |
-| `case_nym` | case, report, ad-hoc panel | one-off / short-lived |
+| `role_nym` | communication outside panel service and governance | limited to the role |
+| `case_nym` | report or exchange outside panel and constitutional proceedings | one-off / short-lived |
 | `transaction_nym` | transaction, payment, short exchange act | ephemeral |
 
 ### 5.5. Rules
 
 1. A `node-id` MUST have a visible provenance record: whether it is derived from `anchor-identity`, attested by a federation, or delegated from another accountable subject.
 
-2. A nym MUST have a visible provenance record: whether it is issued by a `node-id`, delegated from another nym, or attested by a federation.
+2. A verifier MUST be able to check the required provenance and scope.
+   For a qualified participant nym, present the issuer's proof without
+   the participant, hosting node, anchor or continuity reference.
 
 3. A federation MAY limit the number of active `node-id` values or nyms from one anchor source in particular role classes.
 
 4. A `node-id` used for higher-stakes roles MUST have the assurance level appropriate to that role (section 7).
 
-5. A nym used for a higher-stakes role MUST be delegated from a `node-id` that satisfies the `IAL` threshold appropriate to that role.
+5. Higher-stakes communication requires the applicable `IAL` of the
+   delegating node or the qualified participant, according to profile.
 
-6. Resetting a nym does not automatically reset the history of accountability if there are grounds to infer a common anchor source or sanction evasion.
+6. A nym alone MUST NOT qualify anyone for a high-stakes procedural role.
+   Use a separate procedural pseudonym per case for panel privacy.
+
+7. Resetting a nym preserves applicable restrictions only across verified
+   continuity. An unresolved link warrants review without transfer of guilt.
 
 ---
 
@@ -349,7 +368,7 @@ the higher MUST be:
 
 - the identity-assurance level,
 - the requirement to maintain current anchoring,
-- the possibility of procedural unsealing,
+- the safeguards for any authorized unsealing,
 - the quality of action traces.
 
 ### 8.2. Minimum Matrix
@@ -384,7 +403,7 @@ The system distinguishes two profiles:
 A pseudonym reaches `IAL2` when:
 
 - it has been attested by at least `k` out of `n` nodes,
-- the attesting nodes have non-zero procedural reputation,
+- the participants attesting through those nodes have non-zero procedural reputation,
 - the attestations leave a trace, validity period, and scope,
 - the attesters are not in an obvious conflict of interest or one tightly controlled cluster.
 
@@ -416,6 +435,15 @@ Root identity may be disclosed only:
 - at high stakes,
 - through a defined multi-role procedure,
 - to the minimum extent necessary.
+
+Under the proposed [unsealing rules](IDENTITY-UNSEALING-BOARD.en.md)
+§§4.2 and 4.5, U1 normally enforces one decision without disclosure
+(`scope_granted = none`). Only a separately justified infrastructure
+case may identify `node_id` when private enforcement is insufficient.
+Disclosing the link between one act and `participant-id` requires a
+separate mandate with a higher threshold than private enforcement.
+No U1–U3 decision grants it. No step authorizes enumeration of other
+nyms or stations.
 
 ### 10.1. Rules
 
@@ -478,6 +506,11 @@ node_record:
 
 ### 11.4. Nym
 
+This private `nym_record` illustrates the node profile. Never publish
+it as a certificate. A qualified participant nym requires no `node_ref`.
+Keep its evidence separated by role and retention period. Do not
+assemble a standing directory of nyms and participants.
+
 ```yaml
 nym_record:
   nym_id: "[public identifier]"
@@ -527,13 +560,16 @@ station_delegation:
 
 - **Constitution Art. III.1-9**: this document concretizes privacy protection, minimal disclosure, and the conditions for procedural unsealing.
 - **Constitution Art. VII.4-8**: this document specifies how identity-assurance level limits admissible influence and high-stakes roles.
-- **`PROCEDURAL-REPUTATION-SPEC.en.md`**: reputation is assigned primarily to `node-id`, and locally also to nyms; anti-Sybil may aggregate influence to the level of a common anchor source.
+- **`PROCEDURAL-REPUTATION-SPEC.en.md`** assigns contractual, procedural,
+  community and behavioral accountability to participants and
+  infrastructure incidents to nodes. Nyms may retain local signals.
 - **`FEDERATION-MEMBERSHIP-AND-QUORUM.en.md`**: shared federation control is analogous to a common anchor source behind many nyms; both mechanisms limit influence multiplication through formal splitting.
-- **`PANEL-SELECTION-PROTOCOL.en.md`**: panel eligibility for higher-stakes roles SHOULD be based on the `IAL` level appropriate to the panel.
+- **`PANEL-SELECTION-PROTOCOL.en.md`** checks the serving participant's
+  eligibility and the assurance level appropriate to the panel.
 - **`ABUSE-DISCLOSURE-PROTOCOL.en.md`**: disclosure and unsealing of root identity must follow its thresholds and the principle of minimal disclosure.
 - **`IDENTITY-ATTESTATION-AND-RECOVERY.en.md`**: this document defines first
   attestation, memory of prior attestation, the recovery phrase, and rules for
   reconstructing `anchor-identity`.
-- **`IDENTITY-UNSEALING-BOARD.en.md`**: this document defines the Federation of
-  Sealed Chambers, thresholds `nym -> node-id` and `node-id -> root-identity`,
-  and the multi-chamber quorum for full unsealing.
+- **`IDENTITY-UNSEALING-BOARD.en.md`** defines private enforcement,
+  exceptional disclosure thresholds and the multi-chamber quorum
+  for full unsealing.

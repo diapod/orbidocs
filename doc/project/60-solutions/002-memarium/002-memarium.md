@@ -445,6 +445,73 @@ Responsibilities:
 Status:
 - `done` — the crisis space enforces its policies like the other three spaces, and the daemon now applies the reviewed constitutional seed synchronously during startup after storage and the Node AEAD key are ready. Proposal 039 deliberately defines v1 as an unsigned compiled bundle: trust comes from the reviewed Node binary, while the pinned digest detects same-version drift; detached signature verification is reserved for a future file-loaded seed. Autonomous detector facts, `memarium.crisis_status`, and `memarium.crisis_resolve` provide the first operator-facing crisis management loop.
 
+## Proposed direct-copy custody
+
+[P036](../../40-proposals/036-memarium.md#f2f-storage) and
+[P040-F2F-002](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-tracker)
+require owner-scoped holds and separate provenance for local copies.
+Exercise existing storage and erasure with F2F03, F2F06 and F2F09.
+A sealed deposit remains outside participant read projections. Keep
+readable records distinct from opaque custody and relay replication.
+
+**Implementation checks.** Use the [P040 byte contract](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#sealed)
+before selecting a store. `MemariumCustodySinkHost` currently writes
+a parsed envelope into a fact. Keep the original buffer separately
+erasable and a bounded private reference in the journal. Compare
+exact bytes after restart, including noncanonical JSON whitespace
+where the signed format permits it. Use one allocation per independent
+claim for quotas even when a physical object is shared. Check the
+owner binding before exposing any fact or evidence.
+
+In [P040-F2F-005](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+start with the archival request builder's private recovery fields and
+proof reference. In `daemon/src/memarium_archival.rs`,
+`retrieval_request_payload` generates a new `requested-at` and
+`retrieval_delivery_envelope` supplies no INAC authorization. Save
+the request bytes once and test the bound invitation on the AD target.
+Test a deposit without an archive package and lose its first receipt.
+After the attempt cutoff resolve the live claim under fresh authority.
+Require exact reverse delivery without ordinary ingest or export.
+Check rebind, expiry and withdrawal at emission. Neither a submitted
+request nor a response reference proves recovery.
+
+At [identifier cutover](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-cutover)
+compare the pre-restart claim with the reopened one. Check one debit,
+unchanged expiry and identical bytes after a lost reply. Resolve fresh
+return authority outside the store. A new route cannot move the hold
+to another owner or resurrect a withdrawn claim.
+
+### Proposed direct-copy inventory {#f2f-inventory}
+
+For [P040-F2F-004](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits)
+start with a private allocation owned by the receiving participant in
+Personal. Use one exact byte store with separate claims and provenance.
+A configured alternative must pass the same owner checks. Keep hidden
+copies out of general search, export, backup and replication unless
+separately authorized. Avoid a new top-level space per family.
+
+Reuse bounded reservation, hold and retirement operations through owner
+ports. Test actual reclamation before enabling rotation. Cache eviction,
+logical forget and a new fact appended to mixed history cannot provide
+that evidence. Do not copy the body into an unbounded fact stream.
+Exercise [F2F09](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-rotation-tests)
+with shared bytes and a full target. Check logical usage and physical
+allocation separately across restart. Refuse when either is unbounded.
+Read back the [original admission and current hold](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence)
+separately. A replay after replacement must leave inventory, charges
+and the replacement order unchanged.
+A target switch must participate in the same owner and node limits.
+Take [P065 accounting references](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#limits)
+from the host. One forwarding contact keeps the same budget across
+devices. A second owner on the same node has a separate allocation.
+The node ceiling covers both.
+Reuse the [P065-F2F-003 allowance cases](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#limits)
+with actual live claims and reservations for F2F09. A smaller limit
+blocks a new allocation above it. Restoring preferences or changing
+devices must neither discard an outstanding charge nor trigger eviction.
+If the store cannot reserve across targets or recover a replacement
+without sacrificing a prior live claim, refuse that operation.
+
 ## May Implement
 
 ### Context Enrichment (PreInput)

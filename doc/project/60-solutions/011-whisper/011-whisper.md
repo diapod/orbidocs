@@ -57,6 +57,22 @@ an opt-in association room decides to make a public statement. An
 `association-room-proposal.v1` is therefore a possible precursor to public gossip,
 not a prerequisite.
 
+### Proposed Alpha boundary for protected reports {#protected-reporting}
+
+Follow [P013-REPORT-001](../../40-proposals/013-whisper-social-signal-exchange.md#protected-reporting).
+Leave private reporting and help with the protected intake owner, including
+the independent route for a complaint about the operator. A report creates
+no Whisper artifact, nym deposit or source. When retaliation is a risk,
+[S010-002-REPORT](../010-anon/010-anon.md#privacy-integration-tracker)
+requires anonymous transport and refuses any downgrade.
+
+Only a separately consented public act by the steward enters the normal
+P112 publication path. Bind consent to the reviewed redaction and audience.
+Recheck the steward's eligibility at publication. Count the admitted source
+once across relays and retries. Natural certificate expiry prevents new use
+of that certificate. Reuse P015 status through epoch end to remove a revoked
+source from current counts without rewriting historical receipts.
+
 ## Purpose
 
 The component is responsible for the solution-level execution path of:
@@ -329,6 +345,29 @@ Whisper schemas. A static committee or reputation-selected committee can provide
 selection and quorum proofs beside the derived record, and local policy can
 decide whether a single authority, a community-trusted quorum, or a stricter
 authority class is required for a given UI or moderation consequence.
+
+## Proposed public rumor copies
+
+[P013](../../40-proposals/013-whisper-social-signal-exchange.md#f2f-whisper)
+keeps recipient-bound private delivery separate. For F2F08 and F2F10
+check disclosure before the offer and reuse contextual counting after
+admission. Receiving another copy never restores withdrawn influence.
+
+For F2F01 supply the required egress classification before adding INAC
+targets to an Agora plan. A route change alone cannot supply it.
+Use the [classification control](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#plans)
+with the existing unclassified relay request, then the authorized
+producer classification. Confirm the former stops before a peer offer.
+Keep a destination-bound journal separate in both runs.
+Use an ordinary released public signal for the positive case.
+Keep reserved `whisper-release` submissions on their ADC path.
+In F2F10 reject relabeling one as an ordinary direct copy.
+For [F2F08](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance)
+require distinct authority for forwarding to the new audience. Charge
+the forwarding contact. The author and source count stay unchanged.
+In F2F09 use a separate [public rumor allowance](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits).
+Rotating a local copy cannot undo a withdrawal, reset source counting
+or consume the private signal budget.
 
 ## May Implement
 

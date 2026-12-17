@@ -152,6 +152,13 @@ For node-to-node WSS/HTTP communication, the default SHOULD be:
 The endpoint certificate is therefore not the node identity. It is a transport
 key for one reachable endpoint.
 
+For the proposed [P110 WSS trial](110-dns-independent-federation-bootstrap.md#dns-independent-bootstrap),
+select only the socket IP through discovery. Retain the
+[P076 URL](076-federation-identity-and-network-selector.md#distributed-bootstrap)
+for certificate verification, SNI where applicable and the WebSocket
+request. Check any configured pin at the handshake. A new address never
+relaxes the TLS floor or substitutes for the expected peer identity.
+
 Generated node-local CA and listener certificates SHOULD have bounded validity
 so stale endpoint trust material naturally lapses. The reference node
 implementation uses a 365-day validity window and backdates by 5 minutes for
@@ -300,6 +307,24 @@ This prevents a circular trust loop:
 ```text
 trust Seed Directory because it says its own certificate is trusted
 ```
+
+For [P110 OD07–10](110-dns-independent-federation-bootstrap.md#dns-independent-bootstrap)
+keep the HTTPS URL in the pack or service passport as the reference
+for certificate checks, SNI where applicable, HTTP authority and port.
+Use the verified IP only for the socket. Check pins during TLS, before
+any HTTP request, including revocation and relay reads. Never substitute
+a DHT-supplied certificate or follow a redirect outside this policy.
+Prove the checks with locally available trust material and DNS disabled.
+
+For [P110 OD11–15](110-dns-independent-federation-bootstrap.md#directory-failover)
+a certificate or pin mismatch disqualifies that connection before any
+HTTP request. A mismatch in the signed directory reply invalidates the
+reply even when TLS succeeded. Record the failure and continue the
+[P076 plan](076-federation-identity-and-network-selector.md#distributed-bootstrap)
+with fresh verification. Keep the expected node fixed. Select the TLS
+name and pin of the next authorized URL. Never carry a failed connection,
+a pin exception or credentials across origins. A hostname change requires
+valid certificate coverage for the new name and leaves the node key intact.
 
 ### 5. Local/Dev Trust
 

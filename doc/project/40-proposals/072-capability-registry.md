@@ -87,6 +87,39 @@ request/readback schemas are projected offline. Scheduled renewal is a separate,
 still unimplemented composition, and the owner reports `execution/state=not-enabled`.
 
 
+### Proposed direct-copy consent identifier {#f2f-consent}
+
+[P040-F2F-001 revision 1](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1)
+selects `inac.direct-copy` for pre-issued readable best-effort delivery
+using the existing `inac-push@v1` profile. Registration remains with
+[P024-F2F-001](024-capability-passports-and-network-ledger-delegation.md#f2f-tracker).
+The reviewed registry has no dedicated passport ID for this purpose.
+`inac.push` is host-local. `inac.invitation` selects invitation checks
+and `memarium.custody` selects custody checks. Do not reuse Messaging
+authority.
+
+This name is unregistered. Require canonical registration and parity
+before enabling that [P040 row](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions).
+Use a passport-only entry owned by the capability/passport domain,
+without host dispatch, discovery, advertisement or a signing domain.
+Leave current IDs, flags and published catalogues unchanged at design
+review. A registration confers no right to issue or accept a copy.
+Keep the [P065-F2F-003 refusal](065-local-relationship-layer/f2f-policy-probes.md#consent)
+as a regression case with a snapshot that lacks the ID.
+Exercise the registered branch separately with P024-F2F-001.
+
+Run both branches under the [P024-F2F-002 probe plan, revision 1](024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1).
+Record the registry revision used for each result.
+Keep the same capability meanings. A successor passport needs its
+own verified profile. Registration alone cannot upgrade a V1 grant
+or extend the official service profile.
+
+Pass both registry snapshots to
+[FW01](042-inter-node-artifact-channel/f2f-wire-probes.md#fw01).
+Compare the same standing readable best-effort grant under each.
+Label a test registration explicitly. Keep live issuance disabled
+until the ID is registered and the issuer checks pass.
+
 ## Status
 
 `promoted`

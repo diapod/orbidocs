@@ -475,6 +475,142 @@ participant-participant relationship  (local relationship layer)
 `effect/scope` is mandatory and unique per action-kind family. Scopes do
 not compose; "friend" for custody is not "friend" for crisis.
 
+### Standing permission for direct copies {#f2f-policy}
+
+[P065-F2F-001 revision 1](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
+freezes the optional design. Keep both transformations in the host.
+Their local results are separate from transport and storage effects.
+
+```text
+resolve-approved-audience(selection, relationships, evidence)
+    -> approved bindings and private omissions
+
+evaluate-direct-copy(policy, relationships, evidence, offer)
+    -> bounded decision and effective limits
+```
+
+Use A's authority for selection and B's for intake. The AD group hook
+from M6 serves the primary operator. Reuse the underlying projection
+with the actual owner's reference before adapting to AD. Read class
+state with membership facts. Distinguish the [group outcomes](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#groups)
+before an empty result loses its meaning. Preserve evidence through
+the [dispatch comparison](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#snapshot).
+
+On receipt verify the [personal binding](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#peer).
+Check blocks for this owner across aliases before evaluating positive
+rules. An operator predicate alone cannot establish the sender.
+Use the [local permit and owner opt-in](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#rules)
+for standing intake. Reuse `evaluate_predicate` for the supported
+membership check. Prove a common qualifying class across the rule,
+permit and predicate. A first match cannot prove that intersection.
+Check the separate per-contact grant for `untrusted` across aliases
+on both paths. A one-use prompt can admit a verified nonmember
+without any membership change. Reconcile invitation and contact usage
+under the same local accounting reference.
+Keep permissions outside the class metadata upsert and preserve
+the four factory seeds. An operator's package approval cannot express
+the receiving participant's consent.
+Use [P040's operation boundaries](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+for F2F04/07/09. With two participants on one node apply each rule
+only to its owner. Disable automatic receipt while preserving existing
+terms. Test separate withdrawal of a grant and a view. Rebinding
+recovery to another device requires fresh independent authorization.
+Use the [pre-resolution vectors](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
+to compare both selector orders. Keep unresolved members visible to
+the sender. An empty participant group must never resolve to a
+same-named daemon group. Check the pinned bindings again at dispatch.
+
+For [FW06](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw06)
+keep the approved mapping at the sender. Compare the opaque attempts
+at the recording adapter and on the live peer legs. Keep group names
+and the other recipients out of each exchange. Report any missing
+binding at its first boundary. A recorded target alone proves only
+the local selection.
+
+Compute [contact and group allowances](../../40-proposals/065-local-relationship-layer.md#f2f-overrides)
+inside the host after verifying the relationship binding. Resolve
+numeric fields separately from predicates over all active memberships.
+Use the per-field contact override, otherwise the smallest applicable
+group limit, otherwise the default. P040 enforces physical and logical
+capacity. Retain the same contact budget across routes and devices.
+Test overlapping groups in both orders and a contact override above
+the operator cap. A Flow sees only the bounded decision it needs.
+Keep group and contact data local.
+
+For [P065-F2F-002](../../40-proposals/065-local-relationship-layer.md#f2f-limit-preview)
+return the inherited, explicit and capped values from the same
+verified inputs. Reuse the per-field calculation with just the
+selected exception omitted. Supply the explanation only to S001 for
+the current owner. Check F2F09 in both edit orders and after a group
+limit change. Reuse the revision checks at save, including memberships
+and operator ceilings. Reject stale edits even if the contact record
+itself is unchanged. An edit cannot reset usage, drop other exceptions
+or send an explanation to Flow, AD or a remote peer.
+
+For [F2F09 recovery](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#restore)
+include the owner's numeric defaults, group and contact overrides
+and removals in the sealed relationship events and snapshots. Rebuild
+the projection for the verified owner. Keep unresolved preferences
+inactive. If freshness is unknown, require explicit owner review.
+Reconcile current limits and live claims before intake.
+P065-F2F-002 still needs export and import evidence for both paths.
+
+#### Isolated host checks for P065-F2F-003 {#f2f-probes}
+
+Apply the [frozen controls](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#controls)
+to the two transformations above. The implementation recommendations
+below follow the 2026-12-17 review of Node `16e6cbe7e`.
+Start with existing host calls. Keep the fixture local and synthetic.
+
+1. **Selection (F-01/02).** Reuse `resolve_group_candidates` in
+   `node:daemon/src/local_relationship_store.rs`. Read the class
+   state and A's membership facts together or revalidate their
+   revisions. A candidate's transaction identifies a fact. It cannot
+   establish completeness of a set, especially an empty one.
+   Compare `ArtifactDeliveryLocalRelationshipGroupLookup` in
+   `node:daemon/src/artifact_delivery_bindings.rs` with that result.
+   Hold the represented owner fixed while reversing operator order.
+   Exercise the actual adapter with a same-named configured group.
+   Keep both per-member omissions and independent selection bases.
+2. **Dispatch (F-03).** Record the decision immediately before
+   `resolve_targets`. At [S023](../023-artifact-delivery/023-artifact-delivery.md#f2f-delivery)
+   use a recording `DeliveryTransportAdapter` to capture each
+   `TransportDeliveryRequest`. Compare the target authorization by ID
+   and digest and the attempt key with the approved leg. Change a
+   membership between these observations. Exclude new targets.
+   A removed member needs an independent, still valid basis from
+   the original approval. Check that a block defeats both bases.
+3. **Personal evidence (F-04).** In
+   `node:daemon/src/endpoint_routes/relationship.rs` keep
+   `verify_relationship_policy_evidence` for operator facts. Supply
+   [S006 peer proof](../006-capability-binding/006-capability-binding.md#f2f-consent)
+   separately. Reject a predicate owner conflicting with B before
+   evaluation. The store's `first_blocked_membership_for_candidates`
+   has no owner parameter. Check B's current and independent blocks
+   across aliases in B's scope before a positive membership or
+   cached read. Repeat with the same block belonging only to B2.
+   Test proof substitution with both senders permitted so a block
+   cannot mask a missing personal check.
+4. **Receiver (F-05/06).** Reuse `evaluate_predicate` in
+   `node:local-relationship-core/src/lib.rs` for the supported check.
+   Verify a common membership without rewriting the approved predicate.
+   If it reports `friends` first but only `trusted` qualifies, prove
+   the `trusted` match under the same predicate before granting custody.
+   Compute numeric bounds over the full applicable set. Neither the
+   display view nor a truncated list proves completeness. With a 60 s
+   decision and evidence valid for 5 s, recheck at 5 s before producing
+   a new effect.
+   Supply recovered preferences, revisions and outstanding usage as
+   separate inputs to the [limit cases](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#limits).
+5. **Evidence (F-07).** Reuse the Story-010 owner and group setup.
+   Record calls to prior-outcome lookup, prompt, negotiation, transport
+   and the owner effect port, including refusals before each. Compare the
+   bounded output given to the disposition with the private decision.
+   Expose no relationship facts to Flow or peers. Follow the
+   [evidence checklist](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#evidence)
+   before claiming isolation. Document the smallest unsupported input
+   before adding a host projection read or extending the evaluator.
+
 ### Middleware trust requirements declaration
 
 Middleware declares requirements, not decisions. Package manifest:
@@ -543,7 +679,10 @@ remote-action arrives
   -> if deny: terminate with reason/code
 ```
 
-None of the stages alone is sufficient; all must pass.
+All stages must pass. For [direct copies](#f2f-policy) also verify
+the sending participant and receiving owner before evaluating the
+rule. Do not infer either from the operator or use generic quarantine
+to retain an unapproved payload.
 
 ## Pre-Release Migration Decision
 
@@ -687,6 +826,17 @@ Decisions inherited from Proposal 065:
 11. Replay equivalence tests + privacy regression tests per Solution 028.
 
 ## Tracking
+
+### Optional direct-copy policy
+
+Follow the [P065 tracker](../../40-proposals/065-local-relationship-layer.md#f2f-tracker)
+for status. The completed M6 checks below cover a narrower path.
+
+| Task | Design status or required evidence |
+| --- | --- |
+| P065-F2F-001 | Design frozen, revision 1, 2026-12-17. The [policy cases](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#acceptance) fix the expected outcomes against P042 and P040 revision 1. |
+| P065-F2F-003 | [Probe plan frozen, revision 1, 2026-12-17](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#revision-1). Node execution remains `todo`. Run the [isolated host checks](#f2f-probes) with Story-010 controls. Match each approval to dispatch. Verify crossed owner pairs, all permission rows, evidence expiry, allowances and incomplete recovery. Retain the [F-01–F-07 results](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#completion) before live admission. |
+| P065-F2F-002 | Repeat with live P042 admission, current P024 evidence, grant withdrawal, restart, duplicate prompts and P040 accounting. Check [exception previews](../../40-proposals/065-local-relationship-layer.md#f2f-limit-preview) against the admission resolver. Exercise both preference recovery paths, including missing and stale cuts. Verify that only authorized effects occur. |
 
 ### MVP Milestones
 

@@ -245,6 +245,16 @@ Gdy Whisper korzysta ze ścieżki nymu, bazowy `participant-id` powinien pozosta
 po lokalnej lub wystawiającej stronie granicy, zamiast być ujawniany w samym
 artefakcie sieciowym `whisper-signal`.
 
+[Profil alfy z P112](112-nymosium.md#admission) wymaga dla publicznych
+sygnałów nymu klasy `accountable-nym`. Sprawdź uprawnienie do publikacji
+przed jej dokonaniem, a status źródła przy wyznaczaniu progu. Samo
+wygaśnięcie certyfikatu lub zakaz nowych publikacji pozostawia w rachunku
+źródło spełniające pozostałe warunki. Do końca epoki uwzględniaj decyzję
+o wycofaniu wpływu źródła, także po wygaśnięciu certyfikatu.
+W tym samym kontekście i epoce P015 zachowaj jedno źródło mimo odnowienia
+certyfikatu lub zmiany klucza uczestnika. Prywatne dowody sprawy pozostają
+poza sygnałem. Sam ślad nie zwiększa liczby źródeł.
+
 ### 2.1. Pochodzenie webowe zachowane przy publikacji {#web-origin-publication}
 
 Przyjęte rozszerzenie projektu, 2026-11-04; P013-WEB-001/002 mają status `todo`.
@@ -502,6 +512,29 @@ Wymiana bezpośrednia jest odpowiednia, gdy:
 - routing wymaga anonimowości z `hard-fail`, a żaden relay Agory jej nie gwarantuje,
 - pogłoska jest wczesną sondą wzorca i nie przekroczyła jeszcze progu
   uzasadniającego trwałą obecność publiczną.
+
+### Bezpośrednie kopie publicznych pogłosek {#f2f-whisper}
+
+W [P042-F2F-003/004](042-inter-node-artifact-channel.md#f2f-tracker)
+użyj rekordu dopuszczonego do ujawnienia wraz z dowodami potrzebnymi do
+weryfikacji. Zachowaj rozróżnienie między publicznym sygnałem a jawną
+publikacją `public-gossip`. Nie upubliczniaj w tym celu prywatnego sygnału.
+Jeszcze przed zaoferowaniem kopii sprawdź krąg odbiorców, zgodę autora
+i wymogi anonimowości. Bezpośrednie doręczenie może ujawnić związek
+węzła z nymem.
+W F2F08 i F2F10 sprawdź [zgodę na przekazanie](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+każdemu nowemu kręgowi odbiorców. Obciąż limit uwierzytelnionego
+kontaktu przekazującego kopię. Zwrot deponentowi nie daje nowej
+zgody na ujawnienie ani nie tworzy nowego źródła.
+Przed dodaniem INAC zastosuj [reguły wyboru planu P042](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
+W F2F01 odrzuć wysyłkę do znajomego bez klasyfikacji. W F2F10 zakaz
+ujawnienia wyklucza nawet zapytanie o obsługę takiej kopii.
+
+W [F2F08 i F2F10](042-inter-node-artifact-channel.md#f2f-acceptance)
+usuń duplikaty przed zastosowaniem reguły liczenia źródeł w kontekście.
+Kolejna droga dostarczenia nie dodaje źródła. Nie sumuj wyników z różnych
+kręgów odbiorców ani epok. Ponowne dostarczenie nie przywraca wycofanego
+wpływu. Zachowaj odrębną ścieżkę prywatnej wymiany PEX.
 
 ### Odkrywanie zainteresowań i ograniczone prywatne rozpowszechnianie {#interest-discovery-and-bounded-private-dissemination}
 
@@ -779,6 +812,31 @@ dołączać ludzi. Nie wolno też traktować go jako `public-gossip.v1`; jest wy
 rekordem koordynacji, dopóki nie istnieje osobna decyzja publikacji. Publiczna
 pogłoska nadal może być publikowana niezależnie na publicznej ścieżce słabych
 sygnałów; cykl życia propozycji nie jest obowiązkowym warunkiem wstępnym.
+
+## Poufne zgłoszenie i autorstwo publicznej pogłoski {#protected-reporting}
+
+Zgodnie z [P112 N15](112-nymosium.md#alpha-gate) można poprosić o pomoc
+i poufnie zgłosić nadużycie bez dokumentu tożsamości, telefonu, poręczenia
+ani certyfikatu Nymosium. Podmiot przyjmujący zgłoszenia zapewnia niezależną
+drogę, gdy sprawa dotyczy operatora. Zgłoszenie pozostaje poza publikacją
+Whisper, zliczaniem źródeł i depozytem do ustalenia autorstwa. Przy ryzyku
+odwetu wymagaj anonimowości także przy odpowiedziach i ponowieniach.
+[S010](../60-solutions/010-anon/010-anon.md#privacy-integration-tracker)
+musi odmówić niebezpiecznej wysyłki. Pomoc lokalna pozostaje dostępna.
+
+Zgłaszający może osobno upoważnić wskazanego opiekuna do opublikowania
+konkretnej treści po redakcji w określonym kręgu odbiorców jako własnego
+sygnału opiekuna. Sprawdź tę zgodę ponownie tuż przed publikacją.
+Wykorzystaj kontrolę zgody w Whisper, nym opiekuna klasy `accountable-nym`
+i reguły zliczania źródeł z P015. Pomiń odsyłacze do sprawy oraz szczegóły
+identyfikujące zgłaszającego. Zgłoszenie ani jego przekazanie dalej nie dają
+niezależnego potwierdzenia. Sam spór o fakty lub skarga osoby, której dotyczy
+zgłoszenie, nie uzasadnia identyfikacji zgłaszającego. Próby jego
+zdemaskowania kieruj do niezależnego rozpatrzenia.
+
+| ID | Zadanie | Status | Zależności | Kryteria akceptacji |
+|---|---|---|---|---|
+| P013-REPORT-001 | Oddzielić poufne zgłoszenie od publikacji | todo | Kontrakt przyjęcia z P112 N15, S010-002-REPORT, P015 | Przy braku zgody albo zmianie treści lub odbiorców nie powstaje publiczny sygnał, ślad ani źródło. Po uzyskaniu nowej zgody opublikować jako opiekun i powtórzyć przez dwa przekaźniki. Zliczyć najwyżej jedno źródło bez ujawniania związku ze zgłoszeniem. |
 
 ## Granica transportu z capabilities prywatności wyjścia {#transport-boundary-with-outbound-privacy-capabilities}
 

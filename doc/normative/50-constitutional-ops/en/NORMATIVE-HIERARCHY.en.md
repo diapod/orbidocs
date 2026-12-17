@@ -94,8 +94,9 @@ have expressly undertaken. Outside that scope an act can serve as a model.
   `strong` classes and maximum `IAL` levels
 - `IDENTITY-UPGRADE-ANOMALY-SIGNALS.en.md` - minimum catalog of anomaly
   signals, responses, and review for attestation upgrade, especially `phone -> strong`
-- `IDENTITY-UNSEALING-BOARD.en.md` - Federation of Sealed Chambers, thresholds
-  `nym -> node-id` and `node-id -> root-identity`, quorum, and split knowledge
+- `IDENTITY-UNSEALING-BOARD.en.md` - enforcement without disclosure,
+  separate grounds for identifying a node, participant safeguards,
+  Federation of Sealed Chambers quorum and split custody
 - `UNSEAL-CASE-MODEL.en.md` - the shared data model of an unsealing case for
   thresholds `U1-U3`
 - `ROLE-TO-IAL-MATRIX.en.md` - the minimum map of role classes to `IAL`

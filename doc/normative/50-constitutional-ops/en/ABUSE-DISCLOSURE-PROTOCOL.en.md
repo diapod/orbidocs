@@ -9,6 +9,7 @@
 | `version` | 0.1.0-draft |
 | `basis` | Art. III.9, Art. X.4-10, Art. XVI.1-3 of the DIA Constitution |
 | `date` | 2026-03-12 |
+| `procedure review` | Proposed amendments of 2026-12-16 for protected cases, pending adoption. |
 
 ---
 
@@ -26,7 +27,7 @@ The document specifies:
 - roles and co-signing requirement,
 - scope of permissible disclosure,
 - classes of infrastructure sanctions,
-- the relation between infrastructure sanctions and `nym -> node-id` thresholds,
+- separate authority for enforcement, opening evidence and disclosure,
 - mode of appeal,
 - conditions for legal notification.
 
@@ -54,6 +55,24 @@ The document specifies:
     and the longer the permissible assessment horizon.
 
 ---
+
+### 2.1. Protecting a reporter
+
+A dispute over truth, a complaint by the subject of a statement or
+negative ratings in any number MUST NOT by themselves justify identifying
+a speaker. Reviewing case history requires separate grounds for each
+link. Searching other nyms is prohibited. Retaliation, attempted
+exposure and abuse of disclosure proceedings require separate review
+outside the accused body's control. An unsubstantiated good-faith
+report is no offense.
+
+Confidential reporting and requests for help MUST remain accessible
+without documents, a phone, a sponsor or a publishing certificate,
+including a route independent of a reported operator. Where retaliation
+is a real risk, default to an anonymous channel without identity escrow.
+If required protection is unavailable, withhold transmission and offer
+a safe alternative. Retries must preserve that protection. Separate
+publication requires informed consent.
 
 ## 3. Stakes and Evidence Thresholds
 
@@ -116,13 +135,49 @@ The document specifies:
 4. Absence of the `Legal` role does not block the case, but it does block legal
     notification, unless the federation is under a statutory duty to notify.
 
-5. Descent `nym -> node-id` for infrastructure sanctions is permitted at the
-    `U1` threshold defined in `IDENTITY-UNSEALING-BOARD.en.md` and does not yet
-    constitute unsealing of `root-identity`.
+5. `U1` defaults to enforcement in one case without disclosing identity.
+    Identifying `node-id` requires separate infrastructure grounds under
+    the [unsealing rules](IDENTITY-UNSEALING-BOARD.en.md).
+    Assess the thresholds for a measure, opening and disclosure separately.
+    All applicable minima apply, including those for `I4` and external
+    disclosure. `D0` gives the case team no right to learn an identity.
+
+6. Compromise of trusted issuance or evidence custody requires
+    independent audit. Apply the profile-specific [emergency procedure
+    §3.3](EMERGENCY-ACTIVATION-CRITERIA.en.md). Audit cannot expand
+    authority to open evidence.
+
+7. Separate the assessment of one act from the decision on a cumulative
+    measure. The merits panel sees the act and necessary evidence without
+    the person's history, threshold result or sanction stage. The confirming
+    body receives the minimum grounds for the current case, the verified
+    threshold result and the proposed measure. Keep the underlying series
+    private. A remedy receipt discloses neither the threshold nor the stage.
+
+8. When a measure depends on several findings, exclude everyone who
+    adjudicated any contributing finding from independent confirmation.
+    Check conflicts privately before selecting the panel and again before
+    confirmation. Reveal only eligibility for this assignment. If no
+    independent quorum remains, withhold confirmation. No deadline or
+    shortage of reviewers relaxes these exclusions. Apply the private
+    [screening procedure in §3](PANEL-SELECTION-PROTOCOL.en.md)
+    to the full pool, including reserves, before any draw.
+
+9. In protected proceedings require the applicable co-signatures
+    separately on every S3+ measure. Sign an individual notice at
+    origin regardless of history. Sign a cumulative instruction in
+    the authorized execution view. Where independent confirmation
+    is required, assign co-signing roles before voting. Require both
+    the vote and those approvals. Neither a retrospective assignment
+    nor an earlier signature can replace missing authority.
 
 ---
 
 ## 5. Case Data Model
+
+For protected U1 verify the logical record in
+[separate views](UNSEAL-CASE-MODEL.en.md#case-views).
+Keep `case-id` local to the responsible owner.
 
 Every case MUST have a minimum record:
 
@@ -199,6 +254,15 @@ Every case MUST have a minimum record:
     evidence-based case decision, an appeal path, or the definition of conditions
     for a safe return after repair.
 
+6. <span id="prior-warning"></span>Unless [Article X.10](../../40-constitution/en/CONSTITUTION.en.md#const:art-10.10)
+    permits skipping `notice` on explicit evidence of direct danger,
+    the person's confirmed receipt of the warning MUST precede the
+    act that triggers `restricted`. A policy MAY instead recognize
+    verified acceptance of a complete earlier finding notice by the
+    person's own endpoint. In that case the verified acceptance MUST
+    be recorded strictly before the act. A later ruling cannot make
+    a late warning timely.
+
 ---
 
 ## 8. Retention and Data
@@ -219,6 +283,11 @@ Every case MUST have a minimum record:
 4. Data correlates may be used only when their relation to the case is explicitly
     described in `scope-justification`.
 
+5. Case retention never extends deposit access. Preserving specific
+    evidence requires a separate decision before cutoff naming the case
+    and a final deadline. End unsupported effects if evidence required
+    for defense is lost.
+
 ---
 
 ## 9. Appeal Mode
@@ -229,17 +298,102 @@ Every case MUST have a minimum record:
      victim, whistleblower, or integrity of the case,
     - deadline and appeal path.
 
-2. Minimum `appeal-window` is 14 days, unless a direct threat requires earlier
-    isolation.
+2. Allow at least 14 days (`appeal-window`) from the person's confirmed
+    receipt of the complete notice. Endpoint acceptance alone cannot
+    start this period. No advocate may accept a warning or confirm
+    receipt on the person's behalf.
+    Earlier isolation for a direct threat leaves this period intact.
+    Failed delivery cannot waive appeal.
 
 3. The appeal is heard by a new composition, excluding people who participated in the
     original decision.
 
-4. An appeal may be based only on:
-    - counter-evidence,
-    - demonstration of procedural error,
-    - demonstration of conflict of interest in the case team,
-    - demonstration of disproportionality of disclosure scope.
+4. An appeal may challenge attribution, merits or effect without the
+    former key or a persistent identifier visible to the panel.
+    Grounds include counter-evidence, procedural error, mistaken binding,
+    a conflict of interest in the case team and disproportionate action
+    or disclosure.
+
+5. Before irreversible disclosure the deciding body MUST ensure an
+    independent appeal panel is available and stay execution through
+    the objection window and resolution of any timely objection.
+    An exception requires a documented imminent threat of serious harm,
+    no adequate reversible protection and all required approvals.
+    Set hard deadlines in advance for independent review and safe notice.
+    Delay preserves the right of appeal. If authority expires during a
+    stay, a new decision is required before disclosure.
+
+6. An appellant may challenge one finding, its binding or the
+    proportionality of a combined measure without showing the series.
+    The review body receives the contested item or the rule, verified
+    threshold result and effect needed to assess proportionality. It
+    may require a private recheck and correction. Withholding the series
+    carries no adverse inference. An unsupported effect must end.
+
+7. Only the appellant may choose to present selected items together.
+    First show the appellant a private preview of exactly what the named
+    reviewers would see, including links they could infer. Require a
+    separate, informed choice for that view. Preserve third-party rights.
+    This choice cannot authorize unsealing, further use or publication.
+
+8. Before encrypting, the case owner must verify that the person
+    authorized this one-time destination. An intermediary's assertion
+    alone is insufficient. Require proof of receipt from the person
+    before starting the appeal clock. The delivery route carries only
+    an opaque envelope. Neither delivery nor possession of that
+    envelope proves standing to appeal.
+
+9. A role independent of the case owner, eligibility office and deciding
+    panels verifies a one-time proof of standing bound to the case. The
+    panel receives only the result of that check. After key loss, the
+    person can privately re-establish continuity at the eligibility office
+    and obtain fresh return and appeal material. Every reconfirmation
+    replaces the sealed return pool on the same regular schedule.
+    Only the independent verifier checks the new proof of standing.
+    A person subject to an active measure must be able to request notice
+    without prior delivery or a case reference. The office receives no
+    case information or indication that a notice or appeal is involved.
+    Recovery grants no access to other cases.
+
+#### Continuing a protected appeal {#protected-appeal}
+
+At a verified exchange allow the person to establish independent
+proof of standing limited to that decision. On filing and for each
+reply, verify fresh proof of control and a one-use destination for
+the authorized action. The sender receives proof limited to that
+dispatch. The panel receives only the standing result. Neither an
+expired initial route nor the end of a measure bars filing. Never
+reopen an expired binding or extend a record's retention for this
+purpose.
+
+If proof is lost, accept the filing independently and preserve its
+time. Withhold protected evidence pending verification. Review any
+evidence gap, stay enforcement on disputed binding, end unsupported
+measures and provide repair. Loss of access never constitutes waiver.
+
+#### Objection after substitute service {#roster-challenge}
+
+After [substitute service](PANEL-SELECTION-PROTOCOL.en.md#due-service)
+give the person private notice of the ruling, roster, service grounds,
+advocate's response and right to challenge service or composition.
+Only the person's confirmed receipt of the complete notice starts
+the §9 filing window. Accept an earlier objection. If an independent
+panel upholds it, set aside the ruling, correct dependent measures
+and rehear before a fresh panel. Preserve existing limits on authority,
+evidence and sanctions. If evidence has expired, provide independent
+review and repair without restoring access.
+
+### 9.1. Oversight of decision makers
+
+An independent body also reviews refusals, attempted circumvention and
+missing notice. A finding of abuse triggers separate proceedings for
+sanctions and repair. The harmed person receives safe confirmation of
+the outcome and available protection. Publish delayed counts for fixed
+periods covering requests, refusals, openings by scope, appeals,
+corrections and upheld abuses. Count external demands received, challenged
+and fulfilled separately, where publication is permitted. These categories
+may overlap. Pool periods or suppress small groups and totals that could
+reconstruct hidden values, including across releases.
 
 ---
 
@@ -264,6 +418,23 @@ Every case MUST have a minimum record:
     - `notified-at`,
     - `notified-by`,
     - `payload-hash`.
+
+### 10.1. External demands for data
+
+An incoming demand grants no authority under this protocol to open a
+deposit, combine records or bypass §9. Arrange independent review of its
+origin, jurisdiction, basis and scope. Seek narrowing or challenge where
+available. Record the request, review and actual response separately
+under restricted access. These rules do not determine the legal force
+of an external demand.
+
+Treat any release under compulsion as a separate incident. Require
+independent oversight of what was actually exposed and available remedies.
+Notify the affected person privately as soon as permitted. If notice is
+prohibited, record the basis and scope of the delay and set a mandatory
+independent review date. Recheck until the bar ends. Preserve the full
+appeal period from delivery. A delay grants no additional disclosure
+authority and cannot substitute for the urgent procedure.
 
 ---
 

@@ -247,6 +247,15 @@ When Whisper uses the nym path, the backing `participant-id` should remain on th
 local or issuing side of the boundary rather than being disclosed in the
 wire-level `whisper-signal` artifact itself.
 
+The [P112 Alpha profile](112-nymosium.md#admission) requires an
+accountable nym for public signals. Check submission rights at publication
+and source status at aggregation. Certificate expiry or a bar on new
+submissions alone leaves an otherwise eligible source in the count.
+Honor a withdrawal of influence even after certificate expiry through
+epoch end. Preserve the single P015 source across renewed
+certificates and participant keys in the same context and epoch. Keep
+private case evidence out of the signal. A trace never adds a source.
+
 ### 2.1. Web-derived origin through publication {#web-origin-publication}
 
 Adopted design extension, 2026-11-04; P013-WEB-001/002 are `in-progress`, not a claim
@@ -510,6 +519,27 @@ Direct exchange is appropriate when:
   guarantee it,
 - the whisper is an early pattern probe that has not yet crossed any
   threshold that would justify durable public presence.
+
+### Direct copies of public rumors {#f2f-whisper}
+
+For [P042-F2F-003/004](042-inter-node-artifact-channel.md#f2f-tracker),
+reuse the released record and its required verification material. Preserve
+the distinction between a public signal and an explicit `public-gossip`
+publication. Never promote a private signal for this purpose. Check the
+audience, author approval and anonymity posture before even offering a
+copy. Direct delivery can expose the association between a peer and a nym.
+For F2F08 and F2F10 require [forwarding permission](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+for each new audience. Charge the authenticated forwarding contact.
+A return to the depositor grants no new release or source.
+Apply the [P042 plan selection](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans)
+before adding INAC. In F2F01 refuse an unclassified peer leg. In
+F2F10 suppress even a support probe when disclosure is forbidden.
+
+In [F2F08 and F2F10](042-inter-node-artifact-channel.md#f2f-acceptance),
+deduplicate exact copies before applying the existing contextual source
+rule. No extra source per path, no pooling across audiences or epochs
+and no revival of withdrawn influence by replay. Keep private PEX
+delivery separate.
 
 ### Interest discovery and bounded private dissemination
 
@@ -803,6 +833,30 @@ It also must not be treated as `public-gossip.v1`; it is only a coordination
 record until a separate publication decision exists. Public gossip can still be
 published independently on the public weak-signal path; the proposal lifecycle is
 not a mandatory prerequisite.
+
+## Confidential reporting and public authorship {#protected-reporting}
+
+Under [P112 N15](112-nymosium.md#alpha-gate), a person can seek help
+and report abuse confidentially without an identity document, phone,
+sponsor or Nymosium certificate. The protected intake owner provides an
+independent route when the report concerns the operator. Keep the report
+outside Whisper publication, source counting and the attribution deposit.
+Where retaliation is a risk, require anonymity even on replies and retries.
+[S010](../60-solutions/010-anon/010-anon.md#privacy-integration-tracker)
+must refuse unsafe transmission. Keep local help available.
+
+The reporter may separately authorize a named steward to publish a
+specific redacted text to a specified audience as the steward's own
+public signal. Recheck that consent just before publication. Reuse
+Whisper's consent check, the steward's `accountable-nym` and the P015
+source rules. Omit case references and identifying details. Neither the
+report nor a relay of it supplies independent corroboration. A factual
+dispute or a complaint by the subject alone cannot justify identifying the
+reporter. Route attempts to expose the reporter for independent review.
+
+| ID | Task | Status | Dependencies | Acceptance |
+|---|---|---|---|---|
+| P013-REPORT-001 | Keep protected intake separate from publication | todo | P112 N15 intake contract, S010-002-REPORT, P015 | Withhold consent or change the text or audience. Observe no public signal, trace or source. With fresh consent, publish as the steward and replay through two relays. Count at most one source and expose no link to the report. |
 
 ## Transport Boundary with Outbound Privacy Capabilities
 

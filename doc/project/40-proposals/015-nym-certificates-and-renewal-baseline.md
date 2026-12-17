@@ -269,6 +269,20 @@ policy, or private group pseudonymity. It only keeps enough room for them by
 keeping `nym` above transport and by avoiding routine disclosure of the root
 participant identity.
 
+[P112: Nymosium](112-nymosium.md#issuance) makes a separate
+`accountable-nym` profile mandatory for Alpha. Reuse this issuer's
+proof, renewal, reset and erasure boundaries. Split private eligibility
+from redemption. Require durable execution evidence before release.
+Use a fresh private binding per certificate and a distinct instruction
+per authorized act. Keep participant proofs sealed from custodians,
+case panels and public presentation. No identifying release in Alpha.
+Eligibility enforces the [scoped effect](112-nymosium.md#admission)
+across participant keys. Issuance receives slot invalidations only
+for that purpose. Keep [notice and appeal](112-nymosium.md#notice-and-standing)
+independent of certificate redemption and issuer availability.
+P015-013 applies before the new exchange. Keep Phase 1 retention and
+qualification intact. Never repurpose its requests for late attribution.
+
 Private-group removal has a separate unresolved requirement: a group may need to
 exclude not only the current nym, but also future nyms controlled by the same
 hidden subject, without learning the root participant identity. A later proposal
@@ -576,6 +590,21 @@ suite rejects nullifiers because this certificate profile cannot prove their dom
 separation. Stronger unlinkable suites and richer verifier-local non-revocation remain
 post-MVP work under P081 rather than hidden extensions of this certificate baseline.
 
+[P112-010](112-nymosium.md#late-context-binding) explores a separate
+post-Alpha profile. A node would obtain a private credential in advance
+and prove the exact Whisper context at publication without contacting
+either issuance office. Require [one effective source per scope](112-nymosium.md#late-context-acceptance)
+across credentials, renewal and recovery. The [late-binding reset](112-nymosium.md#epoch-secret)
+revokes publication credentials and withdraws the binding's existing
+source weight at the holder's request, including after compromise.
+[LC02](112-nymosium.md#reset-cases) tests this without a sanction.
+Only the research profile defers replacement to a later epoch.
+Compare [influence leases](112-nymosium.md#holder-lease) with private counting.
+Suspending weight when a holder goes offline requires a new counting
+profile agreed with P013. Alpha keeps the existing source lifetime.
+Both on-demand and batch certification still require the exact context
+at issuance. An absent context never acts as a wildcard.
+
 ## Optional Confidential Affiliation Attestation {#confidential-affiliation-attestation}
 
 Proposed post-MVP direction (2026-11-04); no runtime or new credential-suite
@@ -840,6 +869,7 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-010 | Deliver participant-bound applicant and authorship paths | todo | P015-009; P024-010; P015-002; P015-003; P015-006; P013-LLR-006 | Implement actor-bound certification, Vault/review/signing, retained cryptographic result and authorized operation readback. Preserve the existing authorized publication handoff; P013-PA-003 owns integrated contribution orchestration/result projection, not a second cryptographic operation store. Participant methods take verifier-created `AdmittedParticipant`; implicit operator selection is confined to the explicit operator adapter. Prove O/P/Q separation, locked/wrong key, stale status, changed review, cross-participant operation/certificate references and lost-reply recovery without repeating effects. Preserve independent certification/signing/transport/disclosure states and operator regressions. Use typed candidate fixtures; do not depend on P013's integrated intake/UI runtime. ADC/LLR succession stays under its own gates. | P013-PA-003; P098-006 |
 | P015-012 | Context identity across publication windows | todo | P015-003; P015-005 | Prove a locally admitted context survives independent per-epoch publication grants while preserving existing signed contexts. Qualify later-epoch relations and the reachable counting window against the [joining contract](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#profile-and-carrier-migration). | P013-DFR-004; P013-ADC-004 |
 | P015-013 | Separate private exchange format from authority and identity before release | todo | P015-003; P013-PEX-001 | The next inner revision or PEX offer triggers this migration before adding another wrapper. Adopt a versioned shape, explicit stable grant family, artifact identity and replay namespace, and purpose-bound signature domains with the version in the signed preimage. Coordinate the cutover with the [AD identity namespace enablement gate](013-whisper-social-signal-exchange/author-disclosure-conditions.md#executor-and-accountable-abandonment), preserve historical readers and require a separately adopted bootstrap policy. Requalify ordinary issuance, joining Gate B and the four ADC release cells together before release. | P013-DFR-004; P013-ADC-005; P013-ADC-006 |
+| P015-014 | Limit status correlation in the accountable profile | todo | P112-003, P015-013 format freeze | Supply issuer vectors for short leases, renewal only on current clearance, scheduled effect and status batches, urgent withdrawal within the original bound, sparse topics and restarts. Keep source withdrawal available until final influence. P112-005 checks issuance and P112-008 qualifies N09/N17 end to end. |
 
 ## Next Actions
 

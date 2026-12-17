@@ -548,6 +548,11 @@ If any check fails, the acceptor refuses admission before invoking
 persistence. Refusal classes are first-class operator-visible audit
 events.
 
+[P112](112-nymosium.md#surfaces) preserves this consent boundary.
+Ordinary consented Messaging requires no Nymosium certificate. A future
+recipient policy for unsolicited contact could add a scoped check before
+the prompt. It could never supply consent or block protected appeals.
+
 #### Recipient Mailbox Resolution
 
 After the acceptor has passed AD, passport, scope, and `contacts`
@@ -952,6 +957,30 @@ a middleware-side direct catalog lookup. The `privacy = private-direct`
 invariant applies. Ordinary Messaging currently prepares one direct stage.
 The [offline mailbox profile](#offline-mailbox-failover) selects two private
 carriers through the same AD submission.
+
+### Optional conversation card for a direct copy {#f2f-card}
+
+In [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance),
+F2F05 may project a local reference into an existing authorized conversation
+with the verified sender. Require an opted-in viewer and current display
+permission. Label the sender separately from the signed author. Open the
+domain's authorized view. Store no duplicate body in chat history. Receipt
+creates no conversation, message grant, unread message or read receipt.
+Apply [P065's owner and sender checks](065-local-relationship-layer/f2f-policy-baseline.md#peer)
+to the local observation. In F2F04 repeat the copy prompt with contact
+creation enabled. Neither acceptance nor replay may add a contact.
+Suppress even previews and links for custody-only or hidden material.
+Reuse the local view boundary without a new Messaging attachment format.
+
+### Proposed referral attachments
+
+[P109-002](109-social-referral-chains-and-conditional-rewards.md#carrier-and-consent)
+would present a signed referral request as a passive attachment. First test
+a small typed JSON body through the existing compose, outbox, delivery and
+inbox path. Keep the signed request distinct from each sender's private note.
+Forwarding requires a fresh authorized delivery. A mailbox deposit or message
+receipt cannot establish referral priority, acceptance of work or payment.
+A general attachment manifest remains a separate decision.
 
 ### INAC (Solution 017)
 

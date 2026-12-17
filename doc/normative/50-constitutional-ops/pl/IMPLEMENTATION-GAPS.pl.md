@@ -138,6 +138,13 @@ Domknięto dnia `2026-03-12` przez dokument `DIA-SEAL-BOARD-001`, który definiu
 - split-knowledge dla mapowania `node-id -> root-identity`,
 - odwołanie od decyzji pełnego odpieczętowania.
 
+**Projekt zmiany z 2026-12-16.** Zamiast domniemanego przejścia od
+nymu do węzła przewidziano wykonanie środka bez ujawnienia. Zidentyfikowanie
+węzła wymaga odrębnego uzasadnienia. Ujawnienie `participant-id` pozostaje
+poza `U1-U3`. P112 (N01–N18) i P113 (AP01–AP15)
+wymagają osobnych dowodów wykonania, ochrony zgłoszeń i niezależnej kontroli.
+Przyjęcie zasad i kwalifikacja pozostają otwarte.
+
 ### `UNSEAL-CASE-MODEL.pl.md`
 
 Domknięto dnia `2026-03-12` przez dokument `DIA-UNSEAL-CASE-001`, który definiuje:

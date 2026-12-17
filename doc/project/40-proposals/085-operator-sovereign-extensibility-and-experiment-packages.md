@@ -2095,6 +2095,23 @@ contributions and P093-GUIDE-001 for private-package visibility and revocation.
 Do not duplicate these tasks here. The first local list/describe/controller
 slice excludes private package ids; package-scope support is a later delivery.
 
+## UI catalog package boundary {#ui-catalogs}
+
+[P111](111-node-ui-localization.md#ownership) proposes optional language
+resources for admitted middleware. S019 owns package content and integrity.
+P111-004 owns catalog admission and rendering. An experiment using such a
+package inherits these checks. Catalogs remain inert data. They grant no
+hook, execution mode, participant visibility or approval. Keep package
+identity and the consequences of activation in host-owned wording even
+when the operator reads an experiment description in another language.
+
+Reuse the installed package and the exact activation binding. Changing a
+catalog changes package content. A prior approval cannot follow new bytes.
+An unsupported locale uses the same owner's fallback. Removal or suspension
+withdraws the affected contribution without making its labels available to
+another instance. Keep these UI resources separate from [signed artifact
+extensions](#signed-artifact-extensions) and their federation endorsements.
+
 ## Implementation Tracker
 
 Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
@@ -2546,6 +2563,12 @@ as publisher or alter the author of the value.
 | ID | Work item | Status | Done criteria |
 | :--- | :--- | :--- | :--- |
 | `P085-047` | Freeze and verify [signed extension definitions](#signed-artifact-extensions) for opt-in content families | `todo` | Freeze the namespace and entry encoding, digest/signature inputs, bounds and failure outcomes. Through the [host Schema Gate](014-node-transport-and-discovery-mvp.md#schema-gate-boundary), verify a publisher definition offline without its middleware. Exercise absent definitions, wrong signer, digest substitution, wrong family, invalid value and over-budget input. Demonstrate the [Whisper consumer](013-whisper-social-signal-exchange.md#p013-ext-001). Official federation attribution additionally depends on P076-045. |
+
+### Experiment packages with localized UI
+
+| ID | Work item | Status | Depends on | Done criteria |
+| :--- | :--- | :--- | :--- | :--- |
+| `P085-048` | Verify [catalog isolation](#ui-catalogs) during experiment activation | `todo` | P111-004 | Reuse [L07](111-node-ui-localization.md#acceptance) with an admitted experiment. Switching language preserves the reviewed plan, policy, permissions and refusal codes. Reject catalog substitution under the original digest and attempted replacement of host approval text. Disable and reinstall the package. Old bindings must stay unusable. |
 
 ## Next Actions
 

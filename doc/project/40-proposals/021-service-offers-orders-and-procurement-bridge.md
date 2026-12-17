@@ -412,6 +412,15 @@ The same assumption applies to catalog and escrow runtime placement:
 - gateway may remain a separate trusted local process reached through one host
   adapter surface.
 
+## Proposed referral use
+
+[P109](109-social-referral-chains-and-conditional-rewards.md#rewards-and-settlement)
+can introduce a provider who has no published offer. Use this bridge only
+when [buying an existing service](109-social-referral-chains-and-conditional-rewards/optional-integrations.md#buying-an-existing-service)
+through an actual order against an eligible offer. A service voucher also
+needs the provider's authorization for the exact revision, units and expiry.
+Forwarding an offer reserves no Dator capacity and creates no order.
+
 ## Trade-offs
 
 ### Benefits

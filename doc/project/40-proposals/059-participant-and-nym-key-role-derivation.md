@@ -80,6 +80,15 @@ MVP implementation decisions:
 6. `participant/recovery-wrap` is implemented as a local sealed recovery-bundle
    wrapping purpose. It is not social recovery, escrow, or hardware custody.
 
+[P112](112-nymosium.md#issuance) reuses the independent nym seed.
+The participant signs a concealed commitment to its public descriptor
+and exact use. Keep the signature on the private eligibility leg. Vault
+restoration supplies no new eligibility or authority to open case evidence.
+Keep [P112 notice destinations](112-nymosium.md#notice-and-standing)
+independent of nym keys, redemption reply keys and identity recovery.
+Use distinct one-use keys for notice encryption and proof of standing.
+Verify new authority before replacing lost return material.
+
 ## Context and Problem Statement
 
 Orbiplex currently freezes the following relevant pieces:

@@ -246,6 +246,97 @@ Status:
   failures remain non-opaque operator diagnostics, unknown profiles are
   non-authorizing, and malformed recognized profiles fail closed.
 
+### Private direct-copy consent (planned) {#f2f-consent}
+
+For [P024-F2F-001](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#f2f-tracker)
+reuse caller binding, signature, expiry, revocation and typed profile
+evaluation. Apply the [P040 grant matrix](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+before generic profile selection and cache hits. Require a current
+binding from the actual receiving participant to the local decision
+and allocation. Recheck it on use. A positive cryptographic cache
+entry can be reused only within its verified scope and lifetime.
+
+For [P065-F2F-003](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#peer)
+supply verified peer evidence separately from the capability result.
+Test the right caller node with the wrong participant, operation,
+recipient, attempt or session challenge. None may read a cached result
+or authorize a write. Compare the [four P040 cases](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#consent)
+with prepared inputs. Use committed readable custody as the standing
+control while `inac.direct-copy` is unregistered. Expire required
+evidence before the predicate TTL and refuse at that boundary.
+P024-F2F-001 must repeat with actual issuance.
+
+The [P024-F2F-002 probe plan, revision 1](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1)
+is frozen. Execution remains `todo`. Record the plan revision with
+each issuer and verifier result. Reuse the same scope evaluation
+after verifying the selected profile.
+Check grant, status, withdrawal and personal proof under separate
+domains and expected keys. Match one complete row before use.
+Keep verification of historical V1 signatures separate from live
+authorization. Test F2F04 with a warm cache across the switch and
+F2F06 with a valid old receipt but no new recovery authority.
+Neither may authorize a live request. Test the lost-receipt case with
+fresh query permission before lookup. Reject a query proof used to
+request a return. Recheck current withdrawal evidence for the old hold
+separately from the new invitations.
+
+F2F04 reverses two matching profiles with different ceilings and
+substitutes another local issuer under the same caller. Refuse both
+orders and the substituted issuer. Keep the general OR rule for other
+passports. Exercise a non-sovereign signer for this narrow purpose
+and verify the same signer still cannot issue infrastructure grants.
+
+### Composite service evidence (planned)
+
+[P024-014](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#service-scope)
+and [P076-050](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#result)
+extend the shared verifier. Supply the trusted base, verified decision
+facts, effective mandate, operation, caller, clock and withdrawal view
+as data. Return separate scope, history, admission and use results
+with stable stages and reasons. S041 commits the head. P107 supplies
+Guardian decisions and brakes. [P076-052](../../40-proposals/076-federation-identity-and-network-selector/organization-service-decisions.md#proofs)
+supplies org decisions. Derive the [requirements](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#requirements)
+from the verified base and body for the CLI, G4 and loader. Compare
+both checked targets and winners against those requirements and the
+signed `decision-refs`. Keep custody independent. Reuse the same
+roster comparison before the first ballot. Return proposed pin changes
+for S041. Recheck effective endorsement rules at every handoff.
+S031 owns feed evidence. Never infer a voting quorum from custody or
+reuse a positive result by act ID alone.
+
+Apply the [P076-049 appointment rule](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
+to the named participant or org. Check the original base and each
+signed handoff on admission. Use the caller's trusted time only for
+current reliance. In SI04 return `authority-lost` at expiry while
+preserving verified history. Check an earlier withdrawal at its own
+base even if its signer is no longer appointed.
+
+Verify the participant descriptor or distinct org signers under P104.
+Compare [SI01–SI10](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance)
+in both languages. Include the same ID with insufficient signatures,
+expiry after valid inclusion and a withdrawal before the grant.
+Repeat with [verified owner evidence](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#handoff)
+in P076-051. Require identical SE01–SE05 and SE09 outcomes in every
+caller given the same inputs. Evaluate current use with independent
+withdrawal and intervention views, including for direct grants.
+Missing freshness gives `unverified` when no stronger refusal applies.
+
+Supply the same four results and first failure per check for
+[RC04–RC09](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#outcomes).
+A valid service inclusion remains an input to S041. S041 alone
+commits the combined head after checking the other families.
+Preserve [withdrawal precedence](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#withdrawal-precedence)
+on partial refresh or later dispute. Report the dispute independently.
+A first contested attempt establishes no verified withdrawal.
+Consume [one evidence set](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#evaluation)
+per check. Preserve role-specific contest, resolution and void
+outcomes from Electum. Reuse the same projection in
+[SJ09](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#collection)
+to compare signature inputs and reject mixed partials. S006 owns
+neither persistence nor the decision to seal an owner record.
+The caller owns [rechecking before count](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#use)
+and discarding decisions based on changed source or offer facts.
+
 ## May Implement
 
 ### Binding Cache

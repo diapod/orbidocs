@@ -165,6 +165,16 @@ nym-authored:
   rather than replacing participant accountability inside the settlement and audit
   boundary.
 
+### Proposed referral evidence
+
+[P109-004](109-social-referral-chains-and-conditional-rewards.md#first-valid-path-per-provider)
+would bind the selected provider's first valid referral path to the work
+agreement. Arrival order ranks paths to that provider only. Preserve the
+selection policy for providers. Reuse a terminal, qualifying procurement
+receipt, including one backed by a confirmed automatic release under
+`self-confirmed`. A claim or a delivered answer alone earns no referral
+reward.
+
 ## Identity and Participation Compatibility
 
 The lifecycle must work across participation profiles.

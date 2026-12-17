@@ -209,6 +209,20 @@ require:
 Self-advertisement alone proves only that a key holder signed an
 endpoint claim. It does not prove the endpoint is safe to probe.
 
+In the [P110 trial](110-dns-independent-federation-bootstrap.md#dns-independent-bootstrap)
+replicas across OpenDHT networks still count as one `self-only` claim.
+Extra aliases do not multiply probe budgets or corroboration. Only
+an explicit operator request may initiate a bounded WSS connection to
+the selected seed under the shared budget and collision rules below.
+Configuring the method and opting into lookup grants no standing dial
+consent. Startup may cache the claim. Each WSS operation using that
+self-only evidence needs a fresh request, including after restart.
+Do not replay consent or change the ordinary static seed path.
+The HTTPS directory request requires its own
+[P076 authorization](076-federation-identity-and-network-selector.md#distributed-bootstrap-methods)
+and egress limits. It never authorizes a peer probe. An HTTPS response
+cannot confirm a WSS endpoint by association.
+
 ### 4. Anti-Reflection Rules
 
 The core threat is reflected or amplification DDoS. An attacker can

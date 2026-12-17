@@ -496,6 +496,20 @@ Konsumenci NIE MOGĄ po cichu przekładać ocen zasobu na reputację podmiotu.
 Jeżeli federacja chce, by opinie o węźle lub organizacji wpływały na reputację,
 potrzebuje jawnej polityki i osobnego artefaktu reputacyjnego lub ścieżki walidacji.
 
+[Warunek alfy z P112](112-nymosium.md#surfaces) obejmuje publiczne
+komentarze i opinie, w tym ocenę bez tekstu. Sprawdź bieżące uprawnienie
+autora również przy bezpośrednim podpisie uczestnika. Zachowaj reguły
+autorstwa danego rodzaju wpisu. Nowy profil autorstwa nymowego wymaga
+jawnego dopuszczenia. Sama ocena nie uruchamia automatycznej sankcji.
+
+Przed publikacją zastosuj [R015 FR-017](../50-requirements/requirements-015-newcomer-surface-limits.md#protected-access).
+Odrębna, jawnie przyjęta polityka dyskusji niskiego ryzyka może dopuścić
+nowe osoby z poręczeniem bez silnej atestacji, z niskim limitem częstości
+wpisów. Takie komentarze nie liczą się jako niezależne źródła. Oddziel ten
+zakres od chronionej w alfie operacji `public-comment`. Ani poręczenie,
+ani limit wpisów nie dowodzą unikalności. Odrzuć niedopuszczoną operację
+bez zmiany jej zakresu ani kręgu odbiorców.
+
 ### 5. Powierzchnia dyskusji jest późniejszą warstwą dołączaną {#5-discussion-surface-is-a-later-attached-layer}
 
 Przyszłe powierzchnie dyskusji mogą wiązać się z tą samą tożsamością zasobu
@@ -1599,6 +1613,25 @@ podpisem i przekazaniem do wysyłki. Autorstwo świadome widza i wycofanie
 opinii bez następnika wymagają osobnych decyzji. Publikacja i odczyt
 korzystają z [kontraktu intencji i wyniku P035](035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback).
 
+### Bezpośrednie kopie w widokach uczestnika {#f2f-views}
+
+W [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance)
+zastosuj ścieżkę `admit -> expose -> render` danego odbiorcy do obserwacji
+lokalnych i obserwacji z Agory. Przed scaleniem według `record/id` zweryfikuj
+podpisany rekord. Sprawdź skrót każdego
+[przekazu](042-inter-node-artifact-channel/f2f-admission-baseline.md#attempt)
+osobno. Różne klucze prób doręczenia dwiema drogami dają jeden wpis.
+Nowy skrót przekazu nie naprawia błędnego podpisu.
+Zachowaj powiązania komentarzy z wpisami nadrzędnymi,
+`record/about[0]` opinii i reguły jej rewizji. Ocena bez tekstu nie wymaga
+dopisywania komentarza. Stosuj tę samą politykę ekspozycji do kolejności,
+liczników, podglądów i odsyłaczy w każdym widoku. W F2F05–F2F07 ukrycie
+rekordu usuwa również te wskazówki. Utrata jednej drogi pozostawia dostęp
+na podstawie niezależnych uprawnień.
+W F2F05 [sprawdź osobno odczyt, wyświetlenie i przekazanie](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+komentarzy i ocen bez tekstu. Sama weryfikacja przez węzeł i prywatne
+pokwitowanie nie udostępniają wpisu w żadnym widoku użytkownika.
+
 ## Tracker implementacji {#implementation-tracker}
 
 Ten tracker obejmuje kontynuację konsumentów, nie retrospektywny inwentarz
@@ -1728,6 +1761,12 @@ jest odwrotną zależnością od ukończenia P026-007/008 ani P098.
 | ID | Zadanie | Status | Zależności | Bramka ukończenia |
 |---|---|---|---|---|
 | P026-016 | Rejestracja overlayu URL i udostępnienie opcjonalnych aspektów | deferred | Istniejąca ścieżka tworzenia opinii i projekcja dla dokładnego przedmiotu. Odczyty uczestnika korzystają z P026-015. Zadanie niezależne od P026-013a/b, poza bramką MVP/alfy. | Sprawdzić offline [profil](#url-opinion-aspects) i [ścieżkę odczytu](#url-opinion-aspects-implementation). Przeprowadzić zwykłą opinię i przykład z dwoma aspektami przez podpis, relay i odtworzenie projekcji. Sprawdzić wartości 1 i 5, pominięcie pola, odmowę dla 0, 6, null i ciągów znaków oraz odrzucenie treści z samymi aspektami przez schemat bazowy. Czytnik ogólny nadal odczytuje opinię bazową. Sprawdzić niezgodność przedmiotu, rozdzielenie pliku i głównego URL-a oraz brak wyliczonej oceny ogólnej. Zmiana ukrytej oceny aspektu przez innego autora musi pozostawić odpowiedź API i widok tego widza bez zmian. |
+
+### Tracker dopuszczania komentarzy {#comment-entry-tracker}
+
+| ID | Zadanie | Status | Zależności | Bramka ukończenia |
+|---|---|---|---|---|
+| P026-017 | Połączyć limity nowych uczestników z kontrolą chronionych operacji | todo | R015 FR-017, kontrakt powierzchni z P112 | Użyć istniejącej projekcji limitów. Przy samym poręczeniu odmówić publikacji i przyjęcia chronionego komentarza oraz opinii bez tekstu. W osobnym teście polityki niskiego ryzyka dopuścić tylko komentarz w dozwolonym zakresie i limicie. Sprawdzić brak niezależnego źródła, brak podwyższenia uprawnień przy ponowieniu i odmowę po wycofaniu poręczenia. |
 
 ## Otwarte pytania {#open-questions}
 

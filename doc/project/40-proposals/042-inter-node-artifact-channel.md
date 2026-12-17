@@ -236,10 +236,13 @@ Response is one of:
   `encryption-mismatch`, `other`),
 - `defer` — try again later with a `retry-after-secs` hint.
 
-`offer` is the least privileged operation: it reveals *existence* and
-*size* only, never payload. It MAY be throttled but SHOULD NOT require
+`offer` carries metadata without the payload. Its identifier may reveal
+which public record is involved. Apply the [copy disclosure checks](#f2f-views)
+before sending it. It MAY be throttled but SHOULD NOT require
 full authentication; the attestation-gate applies with an `offer` budget
-distinct from the `push` budget.
+distinct from the `push` budget. The proposed
+[direct-copy profile](#f2f-publications) requires authenticated offers
+and separate evidence of receiver support.
 
 #### 3.2 `request`
 
@@ -271,7 +274,10 @@ Response is one of:
 MAY `request` by `artifact/id` without further capability. Any other
 requester MUST present a capability passport (proposal 024) whose
 scope covers the requested artefact. Custody-passport-bearing
-requesters MAY pull within their custody scope.
+requesters MAY pull within their custody scope. For §9 the
+[direct-copy return contract](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+requires independent authority even for the author. A custody push
+passport cannot authorize a pull.
 
 #### 3.3 `push`
 
@@ -429,9 +435,9 @@ Model:
    because the blob envelope is itself the contract. Plaintext/private
    custody still requires explicit policy and is fail-closed by the baseline
    handler, including `blob/encryption = "none"` and descriptors with
-   `algorithm = "none"`. The current baseline writes accepted custody facts to
-   the local public Memarium space; configurable target spaces are future
-   custody-policy work.)
+   `algorithm = "none"`. The daemon selects a permitted local space
+   under [S023](../60-solutions/023-artifact-delivery/023-artifact-delivery.md).
+   This blob policy grants no right to ingest or read an Agora record.)
 
 This design makes Artifact Delivery the shared extensible surface for
 component-facing artifact send/admit declarations. INAC remains one
@@ -500,11 +506,10 @@ INAC is **not** a publication surface. Consequently:
 
 - no per-topic digest and no per-author digest on the channel (those
   are Agora concerns, proposals 035 and 040),
-- direct/private artefacts that reuse `agora-record.v1` MUST use a
-  `topic/key` beginning with `private/` while they remain on INAC;
-  proposal 046 requires Agora relays to reject `private/...` topics
-  fail-closed, so this prefix is both a marker of intent and a guard
-  against accidental publication,
+- direct-only `agora-record.v1` topics MUST use `private/` under
+  [P046](046-agora-topic-key-namespace-conventions.md). Agora rejects
+  that namespace. A [direct copy](#f2f-publications) of an authorized
+  public record keeps its signed public topic unchanged,
 - no public enumeration endpoints,
 - the fact that an artefact passed between two nodes is only
   observable to those two nodes (plus any lawful intercept mandated
@@ -561,6 +566,397 @@ catalog with enumeration and listing semantics, INAC hands a passport
 the passport's scope is narrow, the relationship is pre-existing, or
 the holder does not want the passport to appear in any public catalog
 before it has been used.
+
+### 9. Direct copies of public records {#f2f-publications}
+
+**Design frozen, revision 1, 2026-12-17.** The optional profile allows
+a person to send a signed comment, opinion or public rumor to consenting
+peers alongside publication on Agora. A friend can receive an independently
+releasable copy even when the relay is unreachable. The accepted INAC
+baseline is unchanged. This work adds no Alpha release dependency.
+
+The [P042-F2F-001 admission baseline](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+defines the admission rules and records the AD and INAC validation gaps.
+The [tracker](#f2f-tracker) separates Schema Gate, implementation
+and four-node qualification.
+
+For the two reserved classes the profile narrows the generic rules
+in §§3–5. Use location-free offers, authenticated inline pushes, exact
+admission and owner-bound replay. Refuse oversize transfers before
+sending bytes. Neither `already-present` by native ID nor an attestation
+alone satisfies this profile.
+
+The [P040-F2F-001 revision 1 matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+narrows the usable grant combinations under that grammar. Require
+inline ciphertext inside an inline sealed envelope. A generic V2 shape
+pass grants no reserved-class authority. Keep independently authorized
+[returns](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return) outside deposit
+admission, generic blob storage and Messaging status queries.
+
+**One author record, independently authorized destinations.** The
+producer retains the exact approved bytes, digest, signature and `record/id`.
+Direct sharing defaults off. Show the audience, purpose, disclosure risk
+and time limit before approval. An outage never enables sharing. Preserve
+topic, subject, parent and revision edges. A peer can be a forwarder.
+Never infer authorship from the transport or publish the relationship.
+The attestation-only route in §8 cannot establish direct-copy consent.
+
+#### Implementation recommendations {#f2f-reuse}
+
+For each task try configuration, then an existing request shape, then
+composition of existing requests. Retain the smallest working fixture.
+If these fail, record the input, expected effect, observed refusal or
+missing guarantee and the owner of the gap. Extend only that boundary.
+A working configuration closes the corresponding implementation need.
+Do not add per-kind routing, another grant format or a new send API.
+
+1. **Multiplex in [Artifact Delivery](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#f2f-delivery)
+   first.** For compatible targets change an authorized `route/ref` or the
+   inline `delivery/plan` of `artifact.delivery.send`. Exercise both with
+   the same author buffer. A parallel stage requests both deliveries.
+   Fallback would send the second copy only on failure. Keep the approved
+   audience fixed even when a named route or group changes.
+2. **Check compatibility before sending.** A single request needs the
+   same payload bytes, schema, content type and compatible classification,
+   release conditions, deadlines and retry constraints. If release requires
+   prior relay observation, wait for that evidence before offering the
+   copy. Require independent target grants, explicit support for local
+   copies and isolation of failures. Check the
+   [recipient bindings](065-local-relationship-layer/f2f-policy-baseline.md#snapshot)
+   before AD deduplicates targets. Run the [P065 dispatch comparison](065-local-relationship-layer/f2f-policy-probes.md#dispatch)
+   for matching terms, then with a prompt at B and a custody commitment
+   at C. If one unresolved peer would block publication or retries
+   cannot be isolated, submit separately authorized AD requests from
+   the outset. Preserve the overall limits across calls.
+   Never strip a required grant or weaken an egress rule to fit one call.
+3. **Preserve [P035 publication intent](035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback).**
+   A named relay submission or room carrier binds its own destination.
+   Keep that handoff and send the same inner author bytes separately to
+   peers. Never forward the submission proof, intent key, private journal
+   or recipient list. Reuse `FrozenAgoraPublication::public_author` only
+   for supported ordinary records. Require family evidence for witnessed
+   records or refuse. Never reconstruct author bytes from a projection.
+4. **Reuse AD outcomes and recovery.** Keep independent results per target
+   and purpose. A stage result, including `any` or `quorum`, cannot prove
+   relay admission. A peer never counts toward relay coverage. Split a
+   failed plan only with proof that nothing was emitted. Otherwise use
+   retained AD outcomes and destination readback. Never resubmit the
+   whole plan on partial failure. Reconcile an uncertain target
+   through [readback](042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).
+   If a debit or write remains unresolved, report it as unknown.
+   Bind retries to the original intent, digest, recipient, target and
+   purpose. Recheck authority before emission. No second scheduler,
+   transport or signing service.
+5. **Use one admission owner.** Reuse
+   [INAC](../60-solutions/017-inter-node-artifact-channel/017-inter-node-artifact-channel.md#f2f-copies)
+   offers, invitations and scoped passports. Bind copy purpose, recipient,
+   transfer digest and limits to verified authority. Require positive support
+   at both ends before transfer. A sender hint, allowlist or content type
+   alone cannot authorize storage. Keep one authoritative AD acceptor per
+   schema and content type. The [reserved peer classes](042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)
+   separate local receipt from relay submission. Require a verified
+   metadata-only offer even with a passport. A legacy accept, generic
+   wildcard or missing class must stop the peer leg before payload.
+   Require the same authenticated session through emission. A change
+   before emission requires a new offer. Never fall back to a local
+   shortcut, stream or indirect delivery.
+6. **Keep the copy local.** Use [P065](065-local-relationship-layer.md#f2f-policy)
+   for selection and consent, [P040](040-custodial-redelivery-and-tombstones.md#f2f-custody)
+   for custody and [P036](036-memarium.md#f2f-storage) for storage. Never
+   call relay ingest on this branch, even on a node running Agora. The
+   ordinary ingest path still fails without a relay. Verify readable
+   records locally. Custody-only transfers use sealed bytes and their own
+   descriptor, so they require separate AD submission.
+
+The following [plan fragment](../../schemas/artifact-delivery-envelope.v1.schema.json)
+tests multiplexing with a compatible ordinary relay and authorized peers.
+It supplies neither the outer classification nor authority. The group
+selector alone cannot carry individual custody passports. Bind
+`agora-default` to D in the fixture. The named variant loads the same
+stages from approved configuration and passes only `route/ref` inside
+`delivery/plan`. A caller cannot supply both forms. Only use the group
+variant when its resolved set matches the approved recipients.
+
+```json
+{
+  "delivery/plan": {
+    "stages": [{
+      "stage/id": "distribute",
+      "mode": "parallel",
+      "targets": [
+        {"selector/kind": "agora-default"},
+        {"selector/kind": "group", "group/id": "friends"}
+      ],
+      "success/policy": "all"
+    }]
+  }
+}
+```
+
+Alternatively configure the same stages under the example route
+`f2f-distribute` and replace only the plan in that request.
+
+```json
+{"delivery/plan": {"route/ref": "f2f-distribute"}}
+```
+
+The caller can also supply the recipient list directly. For a fixture
+where `friends` resolves to B and C, replace the inline stage's targets
+with the following selectors. Substitute real node IDs and attach any
+required `inac/authorization` to each node selector before submission.
+
+```json
+{
+  "targets": [
+    {"selector/kind": "agora-default"},
+    {"selector/kind": "node", "node/id": "node:B"},
+    {"selector/kind": "node", "node/id": "node:C"}
+  ]
+}
+```
+
+Compare all three resolved plans before any send. Preserve the
+[approved bindings](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
+through dispatch. Use explicit targets when a dynamic resolver cannot
+pin a group or attach each grant. Host policy bounds both configured
+and caller-supplied targets. A route or group change
+cannot expand a previously approved audience. Reusing the same record
+in a new delivery requires its own authority.
+
+##### Personal proof at identifier cutover {#f2f-proof}
+
+Under [wire probe plan revision 1](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1)
+preserve the [revision 1 grammar](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar)
+and refusal controls. P042-F2F-006 must check the
+[P024-F2F-002 profile](024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
+separately before enabling it. Check the AD target, grant discriminator,
+INAC mode, peer and recipient bindings together. Include the
+`agora-destination` selector on the independent relay leg. Reject
+mixed live credentials and unrecognized combinations without fallback.
+Check payload compatibility separately. The [V1 blob](../../schemas/memarium-blob.v1.schema.json)
+uses a `did:key` signer. Return that exact historical buffer only on
+the authorized recovery path. Never treat its signature as live consent.
+Keep new sealed deposits off after cutover until P036 and P042-F2F-006
+verify a compatible signed envelope. Check readable records against
+their own current family profile, including P104-023 for Agora.
+
+Reuse the correlated WSS exchange. The P104 participant signature alone
+uses 4,627 + 114 raw bytes. A single 512-byte `meta` value cannot carry
+it. Exercise a typed, bounded proof during negotiation. Reuse an existing
+authenticated field if it fits. Otherwise record the failing frame and
+review the smallest versioned extension. Never fragment a signature
+across metadata entries. A digest or short-lived reference may select
+an already verified proof for the exact challenge and signed inputs
+on the same session. A reference alone proves nothing. Refuse a missing
+or substituted proof before any protected effect. Never widen the
+general metadata budget.
+
+Run both schema trees, typed AD and INAC readers, daemon and WSS on
+identical fixtures. Measure the complete encoded frame with the grant,
+descriptors, proof and maximum adapter metadata. Test the negotiated
+limit and one byte over. On one session swap the challenge, use a
+prompt proof for readiness and reuse an outcome proof for availability.
+Reject each substitution. Require a new proof on retry or reconnect.
+No failure may release the payload. Repeat
+F2F04 and both [F2F06 recovery legs](040-custodial-redelivery-and-tombstones.md#f2f-cutover)
+through the real adapters at live integration. A recorded AD handoff
+cannot prove these checks.
+
+For P042-F2F-006 prepare [one corpus of wire probes](042-inter-node-artifact-channel/f2f-wire-probes.md#reuse).
+Vary a single input against a known positive. Compare the AD target,
+the actual INAC exchange and the receiving owner's verified input.
+Record the first loss of a binding, including a change on the return
+path. Reuse signed grants within their scope and lifetime. Obtain new
+caller proofs on the actual session. Preserve the existing transport
+where it carries all required evidence.
+Require a measured counterexample before extending a control frame.
+
+#### Receiver disposition {#f2f-disposition}
+
+**Local contract proposed for P042-F2F-005.** A chooses destinations. B chooses
+what happens to an admitted copy. Ship a declarative receiver profile for
+all three families. Its default target after explicit opt-in is a private,
+owner-scoped area of Personal Memarium for direct copies. Unattended
+receipt, retention, display and rotation each start off. An operator can
+map a local target name to another approved store with the same isolation,
+exact readback, quota, recovery and release guarantees. A sender selects
+neither the target nor a Flow. Refuse an unavailable target, including an
+unsafe Personal space. Never substitute Public, a relay or another store.
+
+Keep the private Memarium receipt fact (§6) and receiver retention
+policy (§7) even when a different target holds the bytes. Bound the
+fact separately and store only a local reference and minimal evidence.
+Indefinite self-custody applies to the receiver's own publications.
+A friend's authorship or `own-artifact` claim cannot activate it here.
+
+**Decision data.** First try a constant disposition in effective local
+configuration. When a decision depends on verified attributes, let a
+bounded, pure [JSON-e Flow](../60-solutions/019-middleware/019-middleware.md#f2f-flow)
+return the same value inside the selected acceptor. These are example
+local data and an equivalent Flow fragment for an authorized readable
+copy. They are design fixtures, outside today's daemon and wire schemas.
+
+```json
+{
+  "targets": {
+    "friend-copies": {
+      "store": "memarium",
+      "space": "personal",
+      "area": "direct-copies"
+    }
+  },
+  "disposition": {
+    "decision": "accept",
+    "target/ref": "friend-copies",
+    "retention": "best-effort",
+    "max-seconds": 604800
+  }
+}
+```
+
+```json
+{
+  "allowed_calls": [],
+  "steps": [
+    {"kind": "render", "id": "choose", "as": "choice", "template": {
+      "decision": "accept",
+      "target/ref": "friend-copies",
+      "retention": "best-effort",
+      "max-seconds": 604800
+    }},
+    {"kind": "respond", "id": "return", "input": "$.choice"}
+  ]
+}
+```
+
+- Apply the [owner rule](065-local-relationship-layer/f2f-policy-baseline.md#rules)
+  and [peer binding](065-local-relationship-layer/f2f-policy-baseline.md#peer)
+  before choosing a storage disposition. A host denial stops the
+  operation. A Flow cannot convert it to acceptance or a prompt.
+- Select one source of the decision in receiver configuration. Prefer
+  the constant for the example above. Give a Flow only the verified
+  purpose, permitted outer kind, length and bounded local policy outcomes
+  it needs. Keep bytes, credentials, peer lists and raw identifiers out of
+  templates and traces. Reuse host validation, execution limits and the
+  pure evaluator. No host calls or admission chains.
+- `refuse` ends the attempt. `prompt` requests a decision on the bounded
+  offer before transfer. At this point any unverified kind is a hint.
+  A prompt proposes the same storage terms as `accept`. Only explicit
+  approval permits one attempt without creating or reactivating a
+  contact. Bind that decision to the exact terms, sender, recipient,
+  purpose, digest, size and kind. Recheck the bytes
+  and scope before storage. Refuse a push that bypasses a required
+  prompt or changes the approved terms.
+- `accept` requests one configured target, a positive lifetime ceiling and
+  `best-effort` or `committed` retention under
+  [P040](040-custodial-redelivery-and-tombstones.md#f2f-limits).
+  Apply the shortest lifetime ceiling. If it cannot meet a required
+  commitment, refuse. Invalid data, excess authority, unknown references,
+  a missing configured Flow or timeout fail closed. No retry through a
+  different rule. Display, forwarding and replies require separate
+  decisions.
+- **Host effect.** Bind the choice to the verified operation, recipient,
+  sender, grant, transfer digest, resolved target and policy revision.
+  Enforce [P065 limits](065-local-relationship-layer.md#f2f-overrides)
+  and reserve capacity. At commit recheck authority and configuration,
+  including the Flow and target binding. A stale choice cannot redirect
+  a pending write. Require fresh approval for changed terms. Only the
+  storage owner commits the bytes, bounded claim and private provenance.
+  Return success only after durable admission.
+- **Retries.** Reserve the verified attempt durably before any debit.
+  Check its immutable bindings and current readback permission before
+  returning a cached outcome. The same key with changed scope or
+  bytes must fail. Replay a final outcome without another allocation,
+  even at capacity. For a retryable failure reconcile any pending or
+  committed write before retrying. If its fate is unknown, stop.
+  Never expose another owner's `already-present` result. Historical
+  success cannot attest current custody. Require current authority
+  and owner readback for that claim.
+
+**Implementation boundary.** Today's AD Flow acceptor returns an
+`InboundAdmissionResult` without storage effects. Preflight can refuse
+but cannot admit. Reuse one domain acceptor and the same host effect
+for both input forms. Add only the missing verified context, decision
+validation and effect binding demonstrated by the fixtures. Keep them
+outside the author record, AD send API and generic Flow capabilities.
+
+#### Visibility and failure boundaries {#f2f-views}
+
+Check the authorized length and digest of each transfer. Verify readable
+records independently, including signature, `record/id` and family proofs.
+The ID excludes the signature and relay fields. It cannot prove exact
+author bytes or transfer a grant between observations. Compare approved
+bytes at both handoffs, before relay stamps. Keep evidence separate.
+Apply [P026](026-resource-opinions-and-discussion-surfaces.md#f2f-views) and
+[P013](013-whisper-social-signal-exchange.md#f2f-whisper) per viewer and
+observation before joining visible entries by verified record identity.
+Show an optional [conversation card](060-messaging-middleware.md#f2f-card)
+and [provenance](098-alpha-ui.md#f2f-views) only to permitted viewers.
+Faster access costs extra bandwidth and can link a nym to the sending
+peer. Suppress incompatible offers before disclosing even a topic hint.
+
+A private exchange remains possible under its own audience and consent.
+Changing signed disclosure requires a fresh author decision and record.
+Never route private originals, embargoed material or protected reports
+through this public-copy profile. Require release evidence for the intended
+audience, including relay observation if the release rule requires it.
+Apply [P112](112-nymosium.md#surfaces) and [P113](113-federation-accountability-policies-and-delegated-sanction-authority.md#powers)
+across routes. Local possession alone confers no public influence.
+
+#### Acceptance {#f2f-acceptance}
+
+Use four independent nodes. A authors the record, B and C are candidate
+recipients and D is the selected Agora. B runs no relay unless specified.
+Use ordinary participant and operator surfaces, fixed grants and a controlled
+clock. Retain redacted per-target outcomes, authorized readbacks and checks
+for absent effects. Run common cases with a threaded comment, a textless
+opinion and a public rumor. Use an ordinary, independently releasable
+record for multiplexing. Where a family requires a different carrier or
+release proof, verify the separate path or refusal instead.
+Apply the [shared inputs and failure probes](042-inter-node-artifact-channel/f2f-admission-baseline.md#fixtures)
+to the following cases. Pair each row with its
+[P040 permission and accounting checks](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance)
+and [P065 selection and policy cases](065-local-relationship-layer/f2f-policy-baseline.md#acceptance).
+For F2F01 and F2F04 compare each binding before AD deduplication
+and at dispatch. Include an empty `trusted` group shadowed by a
+configured route group, and two senders on one authenticated node.
+Record observations per attempt and owner. Include real issuance by
+ordinary participants as well as deterministic pre-issued fixtures.
+
+Use the [P065-F2F-003 observations](065-local-relationship-layer/f2f-policy-probes.md#evidence)
+as controls when repeating these cases live. Compare each authorized
+handoff with its actual session and owner outcome. An isolated AD
+request proves neither offer verification nor storage. In F2F01
+compare the [actual INAC frames](../60-solutions/017-inter-node-artifact-channel/017-inter-node-artifact-channel.md#f2f-copies)
+with the approved per-peer attempts. For F2F02 repeat the lost-reply
+case with actual readback. For F2F04 change the sender without
+changing the authenticated caller node. Permit both senders on their
+own attempts so a block cannot mask acceptance of the wrong proof.
+
+**Additional acceptance, 2026-12-17.** Retain the V1-only F2F06 row
+below for the original profile. Run [post-cutover recovery](040-custodial-redelivery-and-tombstones.md#f2f-cutover)
+separately under current authority. For F2F09 pair the storage run with
+the [local override warning](098-alpha-ui.md#f2f-limit-warning).
+Report these results separately from revision 1.
+
+Run [FW01–FW08](042-inter-node-artifact-channel/f2f-wire-probes.md#acceptance)
+at the contract boundary. FW01–FW05 cover permission, placement, proof,
+size and session checks. FW06 compares destinations, FW07 checks lookup
+and recovery, and FW08 protects ordinary traffic and relay independence.
+Repeat the relevant observations in each live F2F run below.
+
+| ID | Exercise | Required result |
+| --- | --- | --- |
+| F2F01 | A selects D, B and C. Compare inline group, explicit targets and named route in fresh runs. Reject a route with inline stages and a caller target outside host policy. Repeat with a destination-bound submission and an unclassified peer leg. | One AD call per compatible plan with the same resolved targets. Separate calls for distinct carriers. Missing classification stops peer egress. Identical author bytes, digest, signature and ID at each handoff. No relay proof or recipient list at peers. Direct sharing off sends no peer offer. |
+| F2F02 | Make D unreachable, then have D refuse. Vary the release rule. Repeat with only B unavailable or unresolved. Lose B's acknowledgement after admission and restart A after D succeeded. Read back with the invitation spent. Strip the operation selector, withdraw readback authority and change the grant under the same attempt key in separate runs. | B receives an independently releasable copy without waiting for D. A relay prerequisite blocks even the offer until proven. D stays unknown or refused respectively. B's outage leaves publication intact. No second publication, charge or duplicate hold. No readback prompts or issues grants. A mismatched attempt discloses no cached result. Report unknown when B's outcome cannot be established or safely retried. |
+| F2F03 | At B compare static and pure Flow [dispositions](#f2f-disposition) on fresh stores. Restart and read back. Remap the target, add a local relay, then try a legacy receiver. Try a wildcard, plain accept, stripped support, expired reservation, wrong session and a passport push without an offer. Replace the connection after readiness. Test a local target, a file-backed body, the inline ceiling and one byte over. Bypass a prompt, change its approved digest and remap a target during staging. Test invalid output, host call, timeout, sender override, unavailable store and a failed commit. | Same verified bytes, claim, deadline and hidden initial view in both successful runs. Only the configured target changes. A prompt alone stores no payload. Changed terms cannot redirect a write. Failures grant no acceptance or fallback. No relay ingest, public index or sync. No bytes or fetch token before verified support. Require fresh negotiation after reconnect. No streaming, indirect upload or local bypass. B refuses unsolicited pushes even from an allowlisted node. Ordinary ingest without a relay still fails. |
+| F2F04 | Check receiver [overrides](065-local-relationship-layer.md#f2f-overrides) independently of A. C declines while B accepts and D publishes. Duplicate B, try empty, shadowed and partially resolvable groups, change group or route before first send and retry, then reverse two selectors sharing a node with different recipients or grants. Repeat invitation acceptance with automatic contact creation enabled. | No contact changes or new rights from a larger allowance. One logical delivery for equivalent selectors. No payload at C or a new destination. No configured namesake fallback. Conflicting bindings remain isolated or fail in both orders. Report skipped members to A without exposing the list to peers. |
+| F2F05 | Receive directly and via D in both orders. Try changed bytes under the same ID and original transfer digest. Change just the signature and repeat with a recomputed digest and fresh transfer authority. Restart, hide the direct observation, then hide both. | Verify both the transfer and author proof before merging. Refuse the altered signature. One visible entry preserves thread and revision semantics. The optional card distinguishes sender and author. Hiding the direct path removes its badge and card while relay access survives. Hiding both leaves no preview or count. |
+| F2F06 | B grants sealed custody only. Run the V1 custody path, then V2 custody, swapped modes, plaintext and a readable descriptor. Try to claim a cheaper kind or best-effort retention for a promised deposit. Try a nested payload reference and a changed envelope with the same native ID. Inspect offers, receipts, logs and local views, including another participant's. Retry with the record budget exhausted, make an independently authorized deposit and recover with separate return authority. | V1 only, no reclassification or downgrade. Only ciphertext and permitted outer metadata at B. Stable envelope on retry, distinct outer IDs across deposits. No inner identifier, digest, preview, notification content, listing, unauthorized export or automatic forwarding. A verifies the exact returned ciphertext and recovered original after the attempt cutoff. Recover after a lost deposit receipt under live authority. Concurrent retries yield one reverse attempt. No return to a substituted route. |
+| F2F07 | D reports policy removal, retention expiry, storage loss, unknown record or timeout in separate runs. Follow removal with a 404 and a successful peer readback. Then issue an author correction. | Apply P040 per relay. The peer observation changes no relay result. Keep a permitted independent copy. Never automatically repost a policy removal or expired record. Neither unknown nor timeout establishes removal. Respect correction and current withdrawal. |
+| F2F08 | Receive a rumor from two friends and D with distinct attempt keys. Start with peer receipts alone, supply all required source evidence, withdraw influence and replay an old copy. | Zero weight from transfer, admission or custody receipts alone, exactly one eligible source after admission in the same context, audience and epoch, zero by the withdrawal deadline and after replay. |
+| F2F09 | Run the [storage and rotation vectors](040-custodial-redelivery-and-tombstones.md#f2f-rotation-tests). Exhaust per-contact, per-kind and aggregate limits concurrently, revoke between offer and push and before retry, crash between debit and storage, cross the retry cutoff, read back a rotated attempt, then expire one of two independent holds. | No cross-contact eviction or overrun, renewed lifetime or duplicate charge. Distinguish historical admission, commitment and current availability. Readback neither renews nor restores a claim. Deny new use after withdrawal. Release only the affected hold without resetting passport consumption. Erase the last unneeded copy on schedule. |
+| F2F10 | Try a private signal and an unreleased original. Fail direct transport. Include a protected report and an offer-only support probe. Separately authorize D for a public record whose anonymity requirements forbid a peer offer. | No public fallback, traceable probe, offer or cross-audience copy. The authorized private path retains its own protections. In the public case only D receives the record. |
 
 ## Non-Goals
 
@@ -668,6 +1064,41 @@ before it has been used.
    043.
 
 ## Follow-Up / Next Actions
+
+### Direct publication copies {#f2f-tracker}
+
+The [P042-F2F-006 wire probe plan, revision 1](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1)
+is frozen. It uses the [admission](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+and [permission](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1)
+designs, both at revision 1. P042-F2F-006 remains `todo` pending
+[reproducible Node results](042-inter-node-artifact-channel/f2f-wire-probes.md#completion)
+for both profiles. Schema Gate remains open.
+
+[P065-F2F-001 revision 1](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
+freezes the policy input to P042-F2F-005. Live admission at P042-F2F-002
+requires [Node results](065-local-relationship-layer/f2f-policy-probes.md#completion)
+from the [P065-F2F-003 probe plan, revision 1](065-local-relationship-layer/f2f-policy-probes.md#revision-1).
+P042-F2F-005 can use the frozen examples while those runs are pending.
+P042-F2F-004 requires separate four-node evidence.
+
+**Additional checks, 2026-12-17.** Track [successor parity](#f2f-proof)
+separately from the frozen V1 cases. P042-F2F-006 can run the original
+fixtures independently. After cutover keep them as isolated controls.
+Use the [P024-F2F-002 probe plan, revision 1](024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1)
+for successor fixtures in P042-F2F-006. Prepare fixtures while the
+issuer trials are pending. Before live successor admission require
+P024-F2F-002 results, P042-F2F-006 carrier parity and P104-013.
+
+| ID | Task | Status | Depends on | Completion gate |
+| --- | --- | --- | --- | --- |
+| P042-F2F-001 | Freeze direct-copy intent and admission | done | P035-001, S023, S017 | [Design frozen, revision 1, 2026-12-17](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1). F-01–F-07 fix the six grammar pairs, dispatch, plan selection, attempt identity, evidence, audience and [F2F01–F2F10 expectations](042-inter-node-artifact-channel/f2f-admission-baseline.md#fixtures). Schema Gate and qualification remain open. |
+| P042-F2F-002 | Admit a copy without a local relay | todo | P042-F2F-005, P042-F2F-006, P040-F2F-004, P024-F2F-001, P065-F2F-003 | After P104-013 also require P024-F2F-002 and [successor wire parity](#f2f-proof). Repeat [FW03](042-inter-node-artifact-channel/f2f-wire-probes.md#fw03), FW05 and FW07 with live authority. Require a session-bound offer and exact peer class before payload. Reserve before debit, isolate prompts and reconcile owner outcomes before replay. Reuse AD admission and the configured storage owner. Verify F2F03 and the F2F06 deposit with and without a relay, including unsupported purpose and failed storage. P040-F2F-005 owns the return. |
+| P042-F2F-003 | Compose peer and relay delivery | todo | P042-F2F-002, P065-F2F-002 | Compare both correlation layers and attempt keys per destination in [FW06](042-inter-node-artifact-channel/f2f-wire-probes.md#fw06). Prove target isolation across an interrupted shared stage or use independent calls under the [frozen plan rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans). Exercise F2F01, F2F02, F2F04, F2F09 and F2F10 through existing publishers and AD with the three approved plans, isolated target retries, session continuity, current grants and authorized readback after restart. |
+| P042-F2F-004 | Qualify all three families | todo | P042-F2F-003, P040-F2F-003, P040-F2F-005, P036-013 | Run [F2F01–F2F10](#f2f-acceptance) with the [permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance), [policy vectors](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), live ordinary issuance, exact return, joined views, optional Messaging presentation and withdrawal. Include the [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover) and [F2F09 owner warning](098-alpha-ui.md#f2f-limit-warning). Record evidence by family and identity profile. A carrier smoke alone cannot close this task. |
+| P042-F2F-005 | Bind one receiver disposition to one host effect | todo | P042-F2F-001, P065-F2F-001 | Prove [static and Flow parity](#f2f-disposition) against a recording storage port using F2F03 inputs and recorded [P065 decisions](065-local-relationship-layer/f2f-policy-baseline.md#rules). P042-F2F-002 tests real storage. Pin the verified input, target binding, prompt approval and replay scope before cached readback. Reject unauthorized effects, stale decisions and premature acknowledgement. |
+| P042-F2F-006 | Align AD and INAC at Schema Gate | todo | P042-F2F-001, P040-F2F-001 | [Probe plan frozen, revision 1, 2026-12-17](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1). Collect [FW01–FW08 evidence](042-inter-node-artifact-channel/f2f-wire-probes.md#completion) in Node separately for each identity profile. Prove [grammar parity](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar) in both trees, Rust, daemon and WSS. Encode the frozen transfer classes, location-free offers, inline-only pushes, session binding, distinct prepare and readback operations, bounded frames, attempt keys and refusal vectors. Check the [P040 matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions) separately from shape, including missing and overlapping profiles and nested references. Use recorded inputs for pending IDs until P024-F2F-001 proves live issuance. For the successor use P024-F2F-002 fixtures and the [personal proof checks](#f2f-proof). Measure control frames with maximum adapter metadata. Test F2F01–F2F04, F2F06 and F2F09 at the contract boundary. Keep ordinary paths and Messaging compatible. |
+
+### Channel follow-up
 
 1. Write the `memarium-blob.v1` JSON Schema under `doc/schemas/`
    following the content-addressed, signed pattern of

@@ -580,10 +580,16 @@ kryzysu, sukcesu i degeneracji.
     niezależnej weryfikacji wielo-rolowej, kontroli konfliktu interesów i prawie do
     odwołania. Zakres ujawnienia MUSI być związany ze sprawą i ograniczony do minimum
     koniecznego do ochrony ludzi, infrastruktury lub integralności procedur.
+    Jeżeli ochronę zapewnia wykonanie środka bez ujawnienia tożsamości,
+    organ MUSI wybrać ten sposób. Każde poszerzenie ujawnienia wymaga
+    odrębnej decyzji wskazującej konieczność, cel, odbiorcę i zakres.
 
-8. <span id="const:art-10.8"></span>Sankcje infrastrukturalne MOGĄ być nakładane już po proceduralnym zejściu
-    z nymu do tożsamości węzła, bez poznawania tożsamości pierwotnej, o ile próg
-    wyzwolenia i zakres ujawnienia określa ustawa wykonawcza.
+8. <span id="const:art-10.8"></span>Upoważnienie do wykonania sankcji samo w sobie NIE MOŻE uprawniać
+    do ustalenia, kto posługuje się nymem, ani do wyliczenia powiązanych
+    nymów lub stacji. Gdy ochrona infrastruktury wymaga ustalenia tożsamości
+    konkretnego węzła, organ MOŻE zezwolić na to na warunkach ust. 7,
+    w granicach progu i zakresu określonych ustawą wykonawczą. Zgoda ta
+    nie obejmuje tożsamości uczestnika ani tożsamości pierwotnej.
 
 9. <span id="const:art-10.9"></span>Pełne odpieczętowanie tożsamości pierwotnej wymaga rozstrzygnięcia przez
     Federację Izb Pieczęciowych działającą w trybie wieloizbowym

@@ -64,6 +64,23 @@ albo po decyzji dobrowolnego pokoju zrzeszenia o wydaniu publicznego oświadcze
 `association-room-proposal.v1` może więc poprzedzać publiczną pogłoskę, ale nie
 jest jej warunkiem wstępnym.
 
+### Proponowana granica ochrony zgłoszeń w alfie {#protected-reporting}
+
+Zastosuj [P013-REPORT-001](../../40-proposals/013-whisper-social-signal-exchange.pl.md#protected-reporting).
+Za poufne zgłoszenia i pomoc odpowiada podmiot przyjmujący zgłoszenia.
+Zapewnia też niezależną drogę w sprawie dotyczącej operatora. Zgłoszenie
+nie tworzy artefaktu Whisper, depozytu nymu ani źródła. Przy ryzyku odwetu
+[S010-002-REPORT](../010-anon/010-anon.md#privacy-integration-tracker)
+wymaga anonimowego transportu i odrzuca obniżenie poziomu ochrony.
+
+Na zwykłą ścieżkę publikacji P112 trafia dopiero własny publiczny akt
+opiekuna, na który zgłaszający wyraził osobną zgodę. Zwiąż zgodę ze
+sprawdzoną treścią po redakcji i kręgiem odbiorców. Przy publikacji sprawdź
+ponownie uprawnienie opiekuna. Dopuszczone źródło zlicz tylko raz mimo
+przekaźników i ponowień. Wygaśnięcie certyfikatu uniemożliwia jego ponowne
+użycie. Do końca epoki korzystaj ze statusu P015, aby wycofane źródło
+przestało się liczyć bez zmiany historycznych potwierdzeń.
+
 ## Cel {#purpose}
 
 Komponent odpowiada za ścieżkę wykonania na poziomie rozwiązania obejmującą:
@@ -341,6 +358,28 @@ schematów Whisper. Stały komitet lub komitet wyłoniony na podstawie reputacji
 dostarczać dowody wyboru i kworum obok rekordu pochodnego, a lokalna polityka może
 rozstrzygać, czy dla danego skutku w UI lub moderacji wymagany jest pojedynczy
 autorytet, kworum zaufane przez społeczność czy bardziej rygorystyczna klasa autorytetu.
+
+## Proponowane kopie publicznych pogłosek {#proposed-public-rumor-copies}
+
+[P013](../../40-proposals/013-whisper-social-signal-exchange.pl.md#f2f-whisper)
+oddziela prywatne doręczenie wskazanemu odbiorcy od przekazywania kopii
+publicznej pogłoski. W [F2F08](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance)
+i F2F10 sprawdź zgodę autora na ujawnienie nowym odbiorcom jeszcze
+przed wysłaniem oferty. Obciąż limit kontaktu przekazującego kopię.
+Autor się nie zmienia. Przy liczeniu źródeł w danym kontekście kolejna
+kopia nie zwiększa ich liczby ani nie przywraca wycofanego wpływu.
+
+W F2F01 przed dodaniem celów INAC do planu Agory zastosuj
+[klasyfikację wyjścia](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
+Bez niej zatrzymaj próbę przed ofertą. Powtórz próbę z klasyfikacją
+od uprawnionego producenta i zwykłą publiczną pogłoską dopuszczoną do
+rozpowszechniania. W obu próbach zachowaj osobny dziennik dla celu
+publikacji. W F2F10 odrzuć próbę przekazania `whisper-release` jako
+zwykłej kopii z pominięciem ADC.
+
+W F2F09 stosuj osobny [limit publicznych pogłosek](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits).
+Rotacja kopii nie cofa wycofania wpływu, nie zeruje licznika źródeł
+i nie zużywa limitu sygnałów prywatnych.
 
 ## Opcjonalna implementacja {#may-implement}
 
