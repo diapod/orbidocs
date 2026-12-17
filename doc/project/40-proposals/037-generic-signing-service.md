@@ -434,6 +434,14 @@ the signed payload and authorization context. P104-012 and P104-020 define
 the composite signing primitive and record profile. Historical Ed25519
 artifacts use their original verification profile.
 
+**Planned service profile.** Reserve the three [P024-014 domains](024-capability-passports-and-network-ledger-delegation.md#service-wire)
+and both [P076-050 domains](076-federation-identity-and-network-selector/service-evidence-implementation.md#families)
+in the existing signer policy. Require the typed family and role.
+Refuse generic signing for all five under wildcard authorization too.
+Exercise positive typed signing and those refusals in SI10.
+The family prepares the projection and verifies authority. The signing
+primitive supplies neither a service mandate nor a Guardian vote.
+
 ### `signer-service` crate
 
 Contains the engine. This is where policy, audit, and unlock cache live. The

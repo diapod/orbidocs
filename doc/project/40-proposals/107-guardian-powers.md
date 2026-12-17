@@ -314,6 +314,13 @@ every voter is also a custodian. A suspension acts directly as a
 conditions on lift. Never reverse a committed withdrawal by lifting
 a suspension or by replacing a power spec.
 
+**Implementation handoff.** P107-014 supplies the
+[checked service decision](076-federation-identity-and-network-selector/service-evidence-implementation.md#decision)
+and current restriction view to S006. Resolve the expected method,
+quorum, adoption rule and gates from the trusted pack independently
+of the offered bundle. Compare final outcomes with SI07. Only the
+isolated P076-050 tests may substitute fixed inputs.
+
 ### 4. Power classes and minima {#classes}
 
 The schema fixes a minimum for each class. A federation may set stricter
@@ -1159,8 +1166,10 @@ Apply the following cases at the layer that owns the constraint.
   replace or remove it. Repeat under a provisional rule. Compare
   the unchanged policy set against [NR03](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance).
 - With [SE03–SE05](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance)
-  compare two packs differing only in the directory quorum. Keep
-  identical ballots and service signatures. Reject intervention keys
+  compare two policies differing only in the directory quorum.
+  Keep the voter choices fixed. Recreate each affected pack pin,
+  act, ballot and signature for its own base. Replaying a signed
+  decision across those bases must fail. Reject intervention keys
   for the mandate table or the withdrawal log. Check disabled actions
   before and after the founding overrides expire.
 - The power-map validator refuses `root.custody/electorate` as reserved and
@@ -1183,4 +1192,4 @@ Apply the following cases at the layer that owns the constraint.
 | P107-011 | Normative alignment | todo | review of this proposal | Amendment drafts for `const:def.16`, Test 8, reserve powers, location independence, the *Key Guardian* matrix row; `DIA-ROOT-001` §10 path for the `orbiplex-main` map |
 | P107-012 | Technical identities | deferred | P107-001 | Verify a scoped `federation-service-credential.v1` carrying the §12 operator, expiry and revocation path under the issuing federation's `service-identity` rule. Refuse issuance without that rule, signatures confined to another purpose, and use after expiry or revocation. Show that even a valid credential confers no vote, quorum unit or IAL-gated role. |
 | P107-013 | Resolve federation-run IAL provider authority (§12) | deferred | P076 §6, D20 and attestation mapping | P107 and P076 document how a verifier establishes the provider's authority and method ceiling. If a new org custody purpose is needed, assign its artifact consumer and open a versioned root-schema task with signed acceptance and refusal vectors before admitting it. Until then the schema grants no IAL-issuing authority through `electorate` or `service-identity`. |
-| P107-014 | Resolve [service powers](#service-powers) and verify decisions | todo | P076-049 r1, P107-001/002/003/004, P103-016/017/018, P107-008 for member gates | Deliver effective decisions and brakes to P076-051. Run [SE03–SE07](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) including missing quorum, changed target, stale override, null masking, ratchet, cooldown and aliased sources. Reject unsupported modes at admission. Bind the compiled spec and both target digests. Exercise interim-to-full progression, a gate spanning the cutoff and a lift short of participation quorum. |
+| P107-014 | Resolve [service powers](#service-powers) and verify decisions | todo | P076-049 r1, P107-001/002/003/004, P103-016/017/018, P107-008 for member gates | Deliver [verified decision facts](076-federation-identity-and-network-selector/service-evidence-implementation.md#decision) and brakes to P076-051. Repeat SI07 with real bundles. Run [SE03–SE07](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) including missing quorum, changed target, stale override, null masking, ratchet, cooldown and aliased sources. Reject unsupported modes at admission. Bind the compiled spec and both target digests. Exercise interim-to-full progression, a gate spanning the cutoff and a lift short of participation quorum. |

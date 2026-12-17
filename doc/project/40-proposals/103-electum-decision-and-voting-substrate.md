@@ -909,11 +909,13 @@ and lifts. Interim bundles may only start provisional brakes.
 Check participation, adoption, community gates and disclosure separately.
 Exercise final decisions arriving before and after the interim proof.
 Exercise [SE04](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance)
-offline. Electum proves a decision. P076 verifies the separate service
-signatures and mandate. The initial P024-014 vocabulary excludes
-`electum-decision`. A composite official listing for it needs a later
-profile extension. A vote never depends on endorsement of its hosting
-service or on that service resolving its own directory entry.
+offline. Supply the verified outcome and witnessed times to P107-014
+for the [P076-050 decision input](076-federation-identity-and-network-selector/service-evidence-implementation.md#decision).
+P076 verifies the separate service signatures and mandate. The initial
+P024-014 vocabulary excludes `electum-decision`. A composite official
+listing for it needs a later profile extension. A vote never depends
+on endorsement of its hosting service or on that service resolving
+its own directory entry.
 
 ### 14. Scenario: member vote with a founding council's veto {#scenario}
 

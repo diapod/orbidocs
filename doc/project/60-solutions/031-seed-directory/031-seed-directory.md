@@ -242,6 +242,13 @@ Register the verified S007 advertisement and S006 scope on the same
 entry. Validate any official claim separately. Keep full signed
 withdrawals in the shared feed and retain verified facts across
 cursor retries and restore. Pass the same evidence to S041.
+Follow the [P076-050 withdrawal rules](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#cache).
+Check an endorsement withdrawal from the carried target body even
+before registration. A scope withdrawal needs the original signed
+passport. Key the withdrawal by its verified issuer, ID and digest
+within this lineage and family. Test the two arrival orders, the
+same ID under another issuer and a warm-cache replacement with one
+missing signer (SI05–SI06).
 A stale view blocks official use. Recompute after a mandate change,
 suspension or lift. Run SE05–SE08 with one embedded source and two
 external aliases. For signed queries check the P104-022 proof against

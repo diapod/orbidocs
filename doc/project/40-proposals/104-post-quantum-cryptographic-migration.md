@@ -1236,6 +1236,10 @@ The inner records survive in the signed pack payload. Bare service
 records never count as C1 consent, root approval or Electum ballots.
 Exchange SE09–SE10 inputs and results in both languages before cutover.
 The P104-020 Genesis result alone covers none of these service fixtures.
+Use [P076-050 SI09–SI10](076-federation-identity-and-network-selector/service-evidence-implementation.md#corpus)
+for the service projections. Keep the two passport role domains,
+passport withdrawal and both v2 service domains separate. Exercise
+typed signer entry points and the generic signing refusals in P037.
 
 #### 7.3 Keys and identifiers {#73-keys-and-identifiers}
 
@@ -2457,7 +2461,7 @@ proposals and are required for P104-011:
 | Family | Semantic owner and acceptance | P104 supplies | Result P104 takes over |
 | --- | --- | --- | --- |
 | `federation-root` packs and Guardian enrollment | P105-001, P105-014 (enrollment and signing), P105-005 (signed schema and C1), P105-004, P105-006, P105-007, P105-009 (assembly, admission and recovery) | P104-016, P104-020 and the P104-019 boundary fixture | Rust and Python assemble identical bytes from the same root signatures and C1 consents. Installation and restore enforce each class's authority and suite. |
-| Service scope, endorsement and withdrawal | P024-014, P025-013, P076-050/051 | P104-016/020 and P104-013 for live use | Verify SE01–SE10 with the owning profiles and matching node advertisement. Check historical separation, replay and effective status at the consuming node. |
+| Service scope, endorsement and withdrawal | P024-014, P025-013, P076-050/051 | P104-016/020 and P104-013 for live use | Use SI01–SI10 offline for P076-050. Integrate SE01–SE10 with the owning profiles and matching node advertisement under P076-051. Check historical separation, replay and effective status at the consuming node. |
 | Electum decision bundles | P103-017 | P104-020 | A certified bundle verified offline against the expected certifier threshold with carried descriptors |
 | Guardian interventions | P107-004 | P104-020 | The intervention verifier checks Guardian signatures and authority as of the witnessed time through an admitted carrier, within the intervention family's own size limit |
 | TUF roles | P106-014, P106-004 | P104-012 and the verification inputs from P104-020 | A signed TUF role verified through the updater's metadata path. A signature below the role's suite minimum is refused |

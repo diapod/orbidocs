@@ -1256,6 +1256,11 @@ to verify before D9.
   so expiry and detached withdrawal cannot strand a new reader at
   an older head. Pack withdrawals remain part of the signed history.
 
+[P076-050](076-federation-identity-and-network-selector/service-evidence-implementation.md) defines the implementation handoff.
+Review the [attestor time proposal](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
+separately. The frozen r1 contract and the active v1 deployment
+retain their existing status.
+
 #### `federation-service-endorsement.v1` (the single endorsement artifact)
 
 A thin artifact — the `signatures[]` shape of `federation-root.v1`, a distinct
@@ -1634,8 +1639,8 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-047 | Review [distributed bootstrap](#distributed-bootstrap-methods) for a later version | deferred | Requires P076-046 and a positive P110-002. Version the contract and plan migration before activation. Bind network names, native IDs and initial contacts. Check both bounds of `network-id` offline, cold join, independent methods and local narrowing. Supply P110-003 and P110-004 separately. |
 | P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | done | [Design frozen, revision 1, 2026-12-16](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1). The four references, authority chain, independent view check, evidence limits, handover and [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) use P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 takes the reference contract. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements) measures complete offline bundles for P105-016 before D9. Schema Gate and runtime qualification follow the [delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). |
 | P076-049 | Freeze the [service evidence contract](#service-evidence-cutover) | done | [Design frozen, revision 1, 2026-12-17](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-1). F-01–F-07 cover P024-014 scope, P107 D32 voting, custody, domains, lifecycle and budgets against P105-005 and P104-020. P076-050 implements the verifier. P076-051 supplies [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) results for P105-016. |
-| P076-050 | Implement v2 service evidence and the combined schema additions | todo | P076-049 r1, P105-005 common inputs, P024-014, P104-016/020. Deliver both canonical service schemas and Node mirrors, strict readers and producers, offline signer checks, activation projections and cross-language fixtures. Verify direct SE01–SE03, SE05, SE09 and SE10 byte cases. Take checked decision inputs from P107, refuse missing authority. |
-| P076-051 | Integrate official services before P105-016 | todo | P076-050, P025-013, P107-014, P105-004/006, P054-14. Run P076-049 r1 SE01–SE10 on signed joined fixtures in the ceremony and S041 with fresh start, offline recovery and per-use rechecks. Publish bounded manifest results and supply the composition for P105-014 and P104-019 measurements. P105-016 repeats against the complete pack. Compare fresh replay of expired intermediate claims with restart. Include the SE06 signed-query fixtures separately from live transport. |
+| P076-050 | Implement [v2 service evidence and the combined schema additions](076-federation-identity-and-network-selector/service-evidence-implementation.md) | todo | P076-049 r1, P105-005 common inputs, P024-014, P104-016/020 and the P107-001 field contract. Resolve the proposed attestor time rule. Deliver v2 schemas, mirrors, strict readers and producers, verified scope and decision inputs, independent results and withdrawal projection. Publish [SI01–SI10](076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance) from both languages, including direct SE01–SE03, SE05, SE09, SE10 byte cases and fixed SE07–SE08 projections. Use isolated decision fixtures before P107-014. |
+| P076-051 | Integrate official services before P105-016 | todo | P076-050, P025-013, P107-014, P105-004/006, P054-14. Replace [P076-050 test inputs](076-federation-identity-and-network-selector/service-evidence-implementation.md#decision) with verified P107-014 decisions and P025-013 checkpoints. Run P076-049 r1 SE01–SE10 on signed joined fixtures in the ceremony and S041 with fresh start, offline recovery and per-use rechecks. Publish bounded manifest results and supply the composition for P105-014 and P104-019 measurements. P105-016 repeats against the complete pack. Compare fresh replay of expired intermediate claims with restart. Include the SE06 signed-query fixtures separately from live transport. |
 
 ## Implementation Recommendations
 
@@ -1655,6 +1660,10 @@ Delivery/INAC lives in Proposal 025 §Implementation Recommendations
 ### P076-049–051 — service evidence {#service-implementation}
 
 Follow the [owner sequence](076-federation-identity-and-network-selector/service-evidence-baseline.md#handoff).
+Start with [SI01](076-federation-identity-and-network-selector/service-evidence-implementation.md#corpus) on a separate signed lineage.
+Keep the common examples intact. Pass S006 the verified base, typed
+P107 facts, evidence view and an explicit time. Compare historical
+admission and current use independently in both readers.
 Reuse P076-016/021 for subject resolution and per-use status.
 Keep P076-018 collection, P076-022 operator approval and P076-023
 caching as adapters to the same verifier. Preserve the non-own service
@@ -1664,6 +1673,9 @@ metadata out of signed bytes. Check authoritative decision bundles
 offline before showing a service as official.
 
 ### Layering map for the endorsement chain
+
+This map describes the deployed v1 path. For the combined path use
+the [P076-050 family boundaries](076-federation-identity-and-network-selector/service-evidence-implementation.md#families).
 
 ```
 protocol/contracts        schema + fixtures (federation-service-endorsement.v1)

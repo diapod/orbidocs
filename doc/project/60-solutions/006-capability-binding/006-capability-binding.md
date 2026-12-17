@@ -249,13 +249,19 @@ Status:
 ### Composite service evidence (planned)
 
 [P024-014](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#service-scope)
-and [P076-050](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#handoff)
+and [P076-050](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#result)
 extend the shared verifier. Supply the trusted base, verified decision
-facts, effective mandate, clock and withdrawal view as data. Return
-separate results for service scope, historical proof and present
-authority. Verify the participant descriptor or distinct org signers
-under P104. A custody threshold never computes a voting quorum.
-Keep I/O, refresh, vote counting and root activation with their owners.
+facts, effective mandate, operation, caller, clock and withdrawal view
+as data. Return separate scope, history, admission and use results
+with stable stages and reasons. S041 commits the head. P107 supplies
+verified decisions. S031 owns feed evidence. Never infer a voting
+quorum from custody or reuse a positive result by act ID alone.
+
+Verify the participant descriptor or distinct org signers under P104.
+Compare [SI01–SI10](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance)
+in both languages. Include the same ID with insufficient signatures,
+expiry after valid inclusion and a withdrawal before the grant.
+Repeat with real decision bundles and feeds in P076-051.
 Require identical SE01–SE05 and SE09 outcomes in every caller.
 
 ## May Implement

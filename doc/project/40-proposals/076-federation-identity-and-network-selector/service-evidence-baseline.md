@@ -409,6 +409,59 @@ zero official sources. A retained detached withdrawal at 18 also
 suppresses use at 19 without invalidating B. A first inclusion dated
 30 fails the signed interval check even on a reader starting at 31.
 
+## Proposed amendment – attestor time {#attestor-time}
+
+**2026-12-17, for review with [P076-050 F-03](service-evidence-implementation.md#time).**
+Revision 1 above remains frozen. This proposed rule makes the optional
+[P105 attestor bounds](../105-swarm-genesis-founding-ceremony/root-pack-shape.schema.json)
+operational. Record its disposition explicitly. A change to accepted
+authority requires a new design revision before deployment.
+
+Use `[valid-from, valid-until)` on the **individual attestor** selected
+by the act. Require exactly one matching identity in the authority
+snapshot. Never select among duplicate rows by date or array order.
+An omitted bound leaves that side unbounded. Reject a present null,
+an empty interval or reversed bounds. The row can name a future
+attestor. Naming it cannot activate it early. Check all other
+authorization requirements independently.
+
+| Check | Authority and instant |
+| --- | --- |
+| Original endorsement | Check the subject in the verified base at the grant's `issued-at`. Do not authorize an act dated before that base. |
+| Original withdrawal | Check the same subject in the withdrawal's own verified base at `revoked-at`, using that base's roster. Require that date to be at or after both the base and the target grant. |
+| Signed inclusion | Recheck the grant subject under each including pack at that pack's `issued-at`. A withdrawal already verified at its own base remains effective. |
+| Current use | Check the effective attestor at trusted `now`. Lost authority ends present reliance even while the grant and passport remain within their intervals. |
+| Replay | Reproduce the original checks at their signed instants. Never substitute today's roster or clock. An expired mandate cannot undo a verified withdrawal. |
+
+A shorter appointment bounds use without rewriting the signed grant.
+Do not let a successor bridge a lapse by backdating a replacement
+appointment. On the signed timeline require continuous coverage from
+the act through inclusion, using the predecessor up to the handoff
+and the successor from that instant. An extension at the exclusive
+end can preserve continuity. An extension after a gap requires fresh
+evidence under the [continuity rule](#lifecycle). These checks concern
+signed dates. They cannot establish when a signature was made.
+An attestor's window never supplies a vote or changes pack custody.
+
+**SI04.** Use the same time units as SE08. Change one boundary at a
+time. Test issuance on detached acts under G before including them
+in any successor. Use B as the base for withdrawals. In this fixture
+give the attestor `[10, 20)`, the passport `[5, 40)` and the grant
+`[10, 30)`. Accept issuance at 10 and inclusion at 12. Refuse issuance
+at 9 and 20. At 19 the grant may still be official. At 20 return
+`authority-lost` without rejecting the pack from 12. Refuse a new
+inclusion at 20 with the unchanged appointment. In a separate run
+accept withdrawal at 19 and keep it effective at 20 and after rotation.
+Refuse a new withdrawal at 20 under the expired appointment.
+
+Omitting the lower bound permits issuance at 9. Omitting the upper
+bound permits issuance at 20. Reject duplicate identity rows even if
+their windows do not overlap. If only one of two distinct attestors
+has expired, the other remains eligible. In separate successors to B,
+extend the appointment to 30. At a handoff dated 20 the new window
+can carry the grant. At 21 refuse the same carry even if the successor
+declares `valid-from` equal to 10. Replay both chains from scratch.
+
 ## Open questions
 
 Which roster and withdrawal histories fit on the qualified hosts?
@@ -417,6 +470,10 @@ history? Record measured answers under P104-019 and P076-051 before
 the combined gate. No production capacity is claimed here.
 
 ## Next actions and implementation recommendations {#handoff}
+
+[P076-050](service-evidence-implementation.md) tracks the implementation
+review and SI01–SI10. Its proposed timing cases are separate from the
+frozen SE01–SE10 results.
 
 1. Use [revision 1](#revision-1) for the P024-014 service passports
    and P107-001 root fields. Keep the P105-005 common shape unchanged.

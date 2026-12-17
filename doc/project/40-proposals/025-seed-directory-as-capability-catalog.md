@@ -1132,7 +1132,7 @@ rule and decides whether the evidence authorizes a new action under
 | P025-010 | Add peer-presentation delivery for capability proof refresh | done | Direct peer sessions can already present capability proofs through the node-signed `capability-advertisement.v1` exchange, and Artifact Delivery now has default in-process acceptors for `federation-service-endorsement.v1` delivery, `capability-passport-present.v1` refresh, and `capability-proof-presentation-batch.v1` mixed-batch proof refresh. The endorsement acceptor schema-gates the artifact, delegates local authority/revocation checks to the daemon-owned install sink, and records source/idempotency metadata in the same local installation store used by operator config-install. The passport-present acceptor schema-gates the wrapper, verifies the contained passport against local sovereign policy, updates the host passport cache, and appends metadata-only `presentation/received`, `presentation/verified`, `presentation/refused`, and `cache/updated` facts. The batch acceptor processes each `capability-passport-present.v1` and `federation-service-endorsement.v1` item independently and idempotently, stores valid artifacts, records refusal facts for invalid items, and exposes the presentation fact read model through `GET /v1/operator/capability-proof-presentations`. Daemon config rejects outbound allows for `capability-proof-presentation-batch.v1` unless they set explicit `max/bytes` capped at 256 KiB. |
 | P025-011 | Adopt P081 bounded replication for capability and revocation facts | done | `seed-directory` implements separate `seed-directory.capabilities.v1` and `seed-directory.revocations.v1` profiles over the shared summary/delta/apply contracts. It emits schema-gated bounded batches, signs source batches, recomputes batch and artifact digests, independently schema/signature-verifies every fact, rejects untrusted sources, source/origin mismatch, rollback, loops, limits, and retention gaps, preserves revocation dominance, and resumes from the accepted opaque cursor after target restart. |
 | P025-012 | Carry [signed HTTPS service routes](#service-route-hints) in the catalog | deferred | Reuse P110-001 and P104-022 with P054 and P035. Prove registration, query, replacement and restart for one relay without a DHT client on it. Refuse a stale, conflicting or mismatched route, verify revocation and retain ordinary reads without the extension. Supplies P110-005 independently of WSS. |
-| P025-013 | Verify [composite service registrations and withdrawals](#service-feed) | todo | P024-014, P076-050 and verified P107-014 inputs where required. Supply SE01 and SE05–SE10 to P076-051 using fixed P014 advertisements before live transport. Qualify live publication and replay with P104-013. Cover pagination, partial refresh, alias failover, rotation, stale or absent evidence and restore. |
+| P025-013 | Verify [composite service registrations and withdrawals](#service-feed) | todo | P024-014, P076-050 and verified P107-014 inputs where required. Supply SE01 and SE05–SE10 to P076-051 using fixed P014 advertisements before live transport. Qualify live publication and replay with P104-013. Cover pagination, partial refresh, alias failover, rotation, stale or absent evidence and restore. Repeat SI05–SI08 with durable checkpoints. Reject a conflicting passport digest and a weaker proof under a cached act ID. |
 
 ## Implementation Recommendations
 
@@ -1153,11 +1153,17 @@ and version. Do not tunnel these records in closed v1 envelopes.
    verify the v2 endorsement through the shared P076-050 verifier,
    including any P107 decision. Recheck on read. Never accept a cached
    flag or silently store a failed official registration as community.
-2. Carry complete signed withdrawals of passports and endorsements
-   with their target evidence and original authority context. Keep
-   cursor and family metadata outside the signed bytes. Check the
-   target before indexing by lineage, family and ID. Handle a withdrawal
-   before registration. A later registration cannot erase it.
+2. Apply the [P076-050 evidence rules](076-federation-identity-and-network-selector/service-evidence-implementation.md#cache).
+   Carry the original signed passport for a scope withdrawal.
+   An endorsement withdrawal carries its own target body. Verify it
+   without waiting for the grant or querying the target service.
+   Index by the verified family-specific target. For a passport
+   include the original issuer and digest even on node withdrawal.
+   Retain the verified authority context and full withdrawal before
+   projecting IDs. Keep cursor and family metadata outside signed
+   bytes. Later registration cannot clear a verified withdrawal.
+   Exercise SI05 with two issuers choosing the same passport ID.
+   Only the exact withdrawn scope loses its grants.
 3. Require a locally trusted feed policy with pinned sources and a
    finite maximum age. Bound that age by the §5 polling interval.
    Advance freshness only after verifying all required sources through

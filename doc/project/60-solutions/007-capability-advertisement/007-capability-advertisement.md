@@ -157,11 +157,15 @@ policy input, not a replacement for the passport signature.
 
 **Planned cutover.** With P014 and P104-013 verify the composite node
 descriptor and signature on the fresh advertisement. Match the exact
-[P024-014 scope](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#service-scope)
+[P024-014 scope](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#service-wire)
 and supply it to [P025-013](../../40-proposals/025-seed-directory-as-capability-catalog.md#service-feed).
 Use S006 for the separate official claim. Refuse mismatched node,
 lineage, capability, passport digest and stale replays. A signed
 advertisement alone cannot confer official status.
+Preserve the complete signed passport on retry. Check
+[SI01](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance)
+with a renewed passport and a route-only change. Only the former
+requires a new endorsement.
 
 ### Custom Capabilities
 

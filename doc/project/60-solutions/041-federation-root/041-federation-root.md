@@ -99,7 +99,13 @@ service signature separately from the outer pack signatures.
 
 Reject malformed candidates atomically. Replay each signed inclusion
 under its original base and the pack's declared interval checks.
-Local withdrawal facts and the reader's clock govern present use.
+Pass the [P076-050 inputs](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#result)
+to S006. Require acceptance of each inclusion and omission before
+updating the head. Project official use separately from that update.
+Use the caller's trusted clock and verified local withdrawal facts.
+Repeat SI08 with the ceremony reader. For the proposed SI04 cases
+compare continuous renewal and renewal after a gap. Check expiry of
+one attestor while the second remains eligible.
 Recheck on restart and restore. An expired or withdrawn grant cannot
 block replay through the successor that removed it. One source has
 one weight across all aliases. A service brake covers replacements

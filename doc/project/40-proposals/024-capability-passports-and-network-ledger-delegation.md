@@ -232,6 +232,68 @@ grant and privileged infrastructure delegation on their own profiles.
   against the original signed passport. Withhold reliance while target
   evidence is unresolved. A service endorsement cannot revive scope.
 
+##### Service passport fields (P024-014) {#service-wire}
+
+**Implementation candidate, 2026-12-17.** Supply these inputs to
+[P076-050 F-01](076-federation-identity-and-network-selector/service-evidence-implementation.md#passport).
+Use closed ASCII objects and the strict raw input, UTC, JcsV1 and
+digest rules of [P076-049](076-federation-identity-and-network-selector/service-evidence-baseline.md#bytes).
+Every listed member is required. Reject duplicates before map
+construction, nulls and additional members.
+
+| Object | Members |
+| --- | --- |
+| Passport | `schema` = `capability-passport.v3`, `federation-id`, `genesis-digest`, `passport-id`, `issuer-id`, `issuer-key`, `node-id`, `node-key`, `capability-id`, `scope`, `issued-at`, `expires-at`, `issuer-proof`, `node-proof` |
+| Scope row | `operation`, `callers` |
+| Withdrawal | `schema` = `capability-passport-revocation.v3`, `federation-id`, `genesis-digest`, `passport-id`, `passport-digest`, `role`, `revoked-at`, `proof` |
+
+- Bind the selector and raw Genesis pin of the same verified lineage.
+  Append the canonical unpadded base64url encoding of 32 fresh random
+  bytes to `passport:capability:` for the ID. Require a positive
+  interval. Recompute the `participant:did:obx` issuer and `node:did:obx`
+  recipient from their respective P104-016 signing descriptors
+  (`suite`, `public-key`). Use `mldsa87+ed448@v1` for both. Select the
+  expected signer by role before checking either bare P104-020 proof.
+- Use a nonempty `scope` array in strictly increasing ASCII operation
+  order. Each row has its own nonempty `callers` array of strictly
+  increasing exact `node:did:obx` IDs or exactly `["public"]`.
+  Never combine callers across operations. `public` adds no caller
+  restriction at this layer. It cannot grant anonymous access, relax
+  topic policy or override any service admission check. Resolve a named
+  caller from the authenticated peer, never from request text.
+  A public passport exposes any named callers. Show that list before
+  signing and keep private access lists out of public evidence.
+- For `seed-directory` use the [query modes](../../schemas/seed-directory-query-attestation.v1.schema.json)
+  `adv-get`, `adv-list`, `cap-node`, `cap-query` and `revocations`.
+  For `agora.relay` use the [query modes](../../schemas/agora-query-attestation.v1.schema.json)
+  `topic-records` and `subject-records`, plus `ingest` for a submission
+  subject to [P035 admission](035-agora-topic-addressed-record-relay.md).
+  These are operation names only. A v1 response proof does not qualify
+  on the revised path. Reject unknown operations, wrong capabilities,
+  prefixes and wildcard matching. P025 discovery reads stay open.
+  A caller outside the scope can still discover the offer. That caller
+  cannot rely on its official status for the excluded operation.
+- For withdrawal resolve `role` (`issuer` or `node`) to the corresponding
+  original descriptor. Match the exact lineage, ID and complete digest.
+  Reject a withdrawal predating issuance. A future withdrawal cannot
+  count as current proof. A valid withdrawal removes the whole scope.
+  It cannot be reversed by a fresh endorsement of the same passport.
+  Use the issuer from the verified original even when the node signs
+  the withdrawal. Another issuer can choose the same passport ID.
+  Apply the [target and conflict rules](076-federation-identity-and-network-selector/service-evidence-implementation.md#cache)
+  before projecting an ID into a local view.
+
+**Acceptance.** Exchange both v3 records between Rust and Python.
+Use one passport with `cap-node` limited to a specified node followed
+by `cap-query` open to both nodes. A different node may use only the
+latter under that scope. Reject a mixed public and named caller list.
+Test both authorized withdrawal roles, a swapped role, an
+unknown operation, an absent second proof, a changed offer with one
+old proof, repeated identical bytes, a second digest at the same ID
+and a renewal. Run [SI01, SI05 and SI09–SI10](076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance)
+with P076-050. Supply the positive and negative passport fixtures
+independently so P024-014 can finish before that joint run.
+
 ### 2a. Publisher-Signed Capability Templates for Built-In Modules
 
 Built-in modules MAY be distributed with publisher-signed capability templates.
@@ -621,9 +683,10 @@ Receivers MAY additionally reject passports by local policy, such as:
   diagnostic surface for operators before startup or deployment.
 - The canonical JSON encoder should live in a small auditable crate rather than
   inside the daemon.
-- Passport signing should use the participant signing key, not the Node
-  infrastructure signing key, because the delegating authority belongs to the
-  sovereign participant role.
+- Use the participant signing key for the issuer's delegation.
+  For [service v3](#service-wire) require the node's separate acceptance
+  over the same offer. Reuse P104 record checks and reserve both role
+  domains and the withdrawal domain for typed signing.
 - `RemoteNetworkLedgerAdapter` connects to the target Node's peer listener
   over WSS and exchanges typed ledger message pairs on the established session.
   The `RemoteLedgerClient` trait MUST be async to support the correlation-ID
@@ -719,7 +782,7 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P024-006 | Define multi-sig/custody issuance bundle for infrastructure passports | deferred | Resolved direction: separate endorsement/custody bundle attached to the passport, not multiple unrelated signatures on the passport payload itself. |
 | P024-007 | Reuse Capability Passport for exact-resource Sensorium Interface peer admission | done | P082 defines and Node implements `sensorium-interface@v1` scope over exact interface ids, remote node ids, read/subscribe operation, classification ceiling, batch/lease caps, and revocation freshness. |
 | P024-008 | Bind capability-schema consumers to shared acquisition | todo | Depends on P028-001/002. Peer AD/INAC and admitted pull resolve an exact schema ref through one verifier/cache path; wrong digest/family, oversized/transitive fetch and unknown publisher policy fixtures refuse. A hostile schema cannot grant capabilities or alter active validators; offline and restart/replay fixtures pass. |
-| P024-014 | Define and verify [composite service scope](#service-scope) | todo | P076-049 r1 and P104-016/020. Deliver closed passport and withdrawal schemas, mirrors and signed Rust/Python fixtures to P076-050 and P025-013. Exercise SE01, SE05 and SE09–SE10 with swapped roles, changed scope, issuer and node withdrawals, mismatched CIDs and expiry. No proxy, implied official status or live transport dependency. |
+| P024-014 | Implement the [v3 service passport and withdrawal](#service-wire) | todo | P076-049 r1 and P104-016/020. Deliver closed passport and withdrawal schemas, mirrors and signed Rust/Python fixtures to P076-050 and P025-013. Supply standalone inputs for P076-050 SI01, SI05 and SI09–SI10 with swapped roles, changed scope, issuer and node withdrawals, mismatched CIDs and expiry. No proxy, implied official status or live transport dependency. |
 
 ### Participant access tracker — 2026-11-06
 

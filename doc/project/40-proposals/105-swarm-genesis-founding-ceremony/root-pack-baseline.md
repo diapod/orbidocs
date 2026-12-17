@@ -308,8 +308,9 @@ the owners. The three examples are a starting corpus.
 4. Before coordinated replacement require P076-051 to supply the
    [P076-049 r1 SE01–SE10 results](../076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
    P105-016 repeats them on the joined schema. Keep the three common
-   fixtures unchanged. Use a separate signed successor for official
-   directories, their mandates, decisions and withdrawal history.
+   fixtures unchanged. Reuse the [P076-050 lineage](../076-federation-identity-and-network-selector/service-evidence-implementation.md#corpus)
+   with verified decisions, the original granting base and signed
+   withdrawal history. Compare admission and use independently.
    P076-045 with P105-017, P106-002 and P107-001 extend the same
    schema under the [purpose inventory](../105-swarm-genesis-founding-ceremony.md#custody-purpose-revision).
    Keep their additional shapes closed until each owner supplies its
