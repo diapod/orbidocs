@@ -270,7 +270,7 @@ the following decisions independent. Refuse any use without its own basis.
 | Return | Current recovery authority, live sealed claim and authorized reverse delivery | Return the exact ciphertext to the proven depositor. |
 | Redistribute | Author permission, holder policy, fresh destination consent and admission | Offer the exact record to that destination. A read grants no forwarding. |
 
-**Implementation recommendations.** Start with [P065 local policy](065-local-relationship-layer.md#f2f-policy),
+**Implementation recommendations.** Start with [P065 local policy](065-local-relationship-layer/f2f-policy-baseline.md#rules),
 the existing `memarium.custody` capability and `memarium-custody@v1` scope.
 Reuse peer, schema, content type, artifact bounds, `max_bytes`, `max_records`,
 expiry and revocation checks. Apply any `duration_seconds` at the storage
@@ -363,9 +363,13 @@ the node, receiving owner, contact across all kinds, kind across contacts
 and contact within kind. Enforce all simultaneously. Separate comments,
 opinions, public rumors and sealed deposits. Charge the authenticated
 forwarding contact using [P065](065-local-relationship-layer.md#f2f-overrides).
-Classify from verified family evidence. Charge opaque deposits to the
-outer class only. Refuse an unverified class. Bound provisional work
-before parsing and check actual encoded length before admission.
+Resolve [all matching groups](065-local-relationship-layer/f2f-policy-baseline.md#limits)
+before computing the limits. Check a current withdrawal or block
+before a new reservation. Verify owner and operation before returning
+a cached result. Classify from verified family evidence.
+Charge opaque deposits to the outer class only. Refuse an unverified
+class. Bound provisional work before parsing and check actual encoded
+length before admission.
 
 1. Charge each independent claim one record and the full admitted
    representation size, even if bytes are shared. Deduplicate only exact
@@ -422,7 +426,7 @@ limits loose except where the vector changes them.
 | Debit lifetime | With `max_records = 1`, interrupt after debit. Restart and cross the attempt deadline and the ledger cleanup boundary while the grant would still be valid. | Refuse an unsupported lifetime before readiness or preserve the debit across cleanup. No new use, repeated rotation or claim from a debit alone. |
 | Lifetime | With seven days allowed locally, use a one-hour passport duration and a later signed expiry. Retry at 59 minutes. Restart at one hour. | No extension. The claim is unavailable at the original deadline. Refuse a two-hour promise under the same limits. |
 | Reclamation | Retain a second independent claim on shared bytes. Retry a rotated transfer. Simulate an append-only target with no staging space. | No false physical credit, renewed term, resurrection or collateral deletion. Refuse before displacing anything on the full target. |
-| Overrides | Run [contact and group cases](065-local-relationship-layer.md#f2f-overrides) with both static and Flow decisions. | The same claims fit in both runs. No extra quota through multiple memberships, devices, passports, restarts or target changes. |
+| Overrides | Run [contact and group cases](065-local-relationship-layer.md#f2f-overrides) with both static and Flow decisions. Reverse class order, change a device and try a cheaper kind hint. | The same claims fit in both runs. No extra quota through multiple memberships, devices, passports, restarts or target changes. No bucket selection by hint. |
 
 ### 4. Default: Indefinite Self-Custody
 
@@ -640,7 +644,7 @@ Schema Gate and four-node qualification remain open.
 | P040-F2F-001 | Freeze independent permissions | done | P042-F2F-001 | [Design frozen, revision 1, 2026-12-17](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1). F-01–F-07 fix local issuer authority, the class and grant matrix, independent use and return rights, debit coverage, exact bytes, deadlines and owner isolation. [F2F01–F2F10](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance) define the expected results. P040-F2F-002–005 own the storage and recovery checks. |
 | P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036-014 | With rotation off run F2F03/06/09 on exact buffers. Use a recording return boundary. Check sealed storage without a key, host and owner limits, crashes after debit and after commit before the receipt, cleanup, competing writes, exact retry, expiry and restart. Compare AD and Memarium owner guarantees before adding storage. |
 | P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F02, F2F07 and F2F09 evidence at the custody boundary. Separate historical admission, promised hold and current readback after expiry and rotation. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
-| P040-F2F-004 | Bound inventory and exercise opt-in rotation | todo | P040-F2F-002, P042-F2F-005 | Run [F2F09 storage vectors](#f2f-rotation-tests) against the owner port with resolved dispositions. P042-F2F-003 covers transport. Prove concurrent reservations, stable ordering, physical headroom and restart. Preserve promises and refuse unsafe replacement. |
+| P040-F2F-004 | Bound inventory and exercise opt-in rotation | todo | P040-F2F-002, P042-F2F-005 | Run [F2F09 storage vectors](#f2f-rotation-tests) against the owner port with resolved dispositions and [P065 limits](065-local-relationship-layer/f2f-policy-baseline.md#limits). P042-F2F-003 covers transport. Prove concurrent reservations, stable ordering, physical headroom and restart. Preserve promises and refuse unsafe replacement. |
 | P040-F2F-005 | Recover a deposit through AD | todo | P040-F2F-002, P042-F2F-002 | Run the [F2F06 return sequence](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return) with two ordinary participants. Check authority after the attempt cutoff, refusal on expiry and route substitution, rebind, exact recovery and uncertain replies. Record any missing carrier binding before extending it. Include a lost deposit receipt and concurrent retries of one request. A submitted request cannot close this task. |
 
 ### Other follow-up

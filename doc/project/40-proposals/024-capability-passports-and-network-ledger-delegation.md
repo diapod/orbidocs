@@ -211,6 +211,13 @@ Reject ambiguous recipients, other allocations, stale bindings and
 withdrawn grants. A node signature or successful signature check alone
 cannot establish the participant's mandate.
 
+For [P065 personal consent](065-local-relationship-layer/f2f-policy-baseline.md#peer)
+keep local representation and remote caller proof distinct. Verify
+the sender against the approved contact or invitation, operation,
+receiving owner, attempt and fresh session challenge. A second sender
+on the same node must fail even when the caller node ID matches.
+Exercise both directions with two owners sharing each node.
+
 Reuse the ordinary signing and revocation primitives behind a constrained
 issuer. Never expose a general signing operation, relax the existing
 sovereign issuer check or publish private consent as a service.
@@ -836,7 +843,7 @@ registration and evidence of issuance by ordinary participants.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P024-F2F-001 | Issue and verify [private consent](#f2f-consent) | todo | P040-F2F-001, P024-010 | Exercise the F2F01/03/04/06 grant checks with real ordinary issuers and scoped revocation at the issuer boundary. Prove constrained signing, owner isolation, exact caller and target, single-use return invitations and the [P072 registration gate](072-capability-registry.md#f2f-consent). Preserve all general issuer, service and delegation refusals. |
+| P024-F2F-001 | Issue and verify [private consent](#f2f-consent) | todo | P040-F2F-001, P024-010 | Exercise the F2F01/03/04/06 grant checks with real ordinary issuers and scoped revocation at the issuer boundary. Prove constrained signing, owner isolation, exact caller and target, the [P065 shared-node substitutions](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), single-use return invitations and the [P072 registration gate](072-capability-registry.md#f2f-consent). Preserve all general issuer, service and delegation refusals. |
 
 ## Post-MVP Todo
 

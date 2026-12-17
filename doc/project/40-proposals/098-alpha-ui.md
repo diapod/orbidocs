@@ -1540,7 +1540,10 @@ additional mutable task or execution gate.
 [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance) is
 outside the Alpha release gate. Offer separate controls for relay
 publication and direct sharing. Preview the selected peers and explain
-possible sender linkage before approval. Let recipients edit
+possible sender linkage before approval. In F2F04 show the selecting
+participant the [group result](065-local-relationship-layer/f2f-policy-baseline.md#groups)
+and omissions. Never substitute a namesake or silently add new peers.
+Changing the active owner invalidates the preview. Let recipients edit
 [P065 standing permission](065-local-relationship-layer.md#f2f-policy),
 space limits and display preferences separately. For F2F02 and F2F09
 show the [evidence for each target](042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).

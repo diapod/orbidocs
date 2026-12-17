@@ -472,12 +472,20 @@ bytes. Distinguish an unavailable route from confirmed loss and require
 explicit approval to bind a replacement. Check issuer disclosure before
 consent and isolate every observation across a change of participant.
 
+Exercise [P065 group outcomes](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#groups)
+in F2F04. Show omissions only to the selecting participant. On a
+shared node switch owners after preview and require a new approval.
+Never display the remote party's class membership or limiting rule.
+
 For [receiver limits](../../40-proposals/065-local-relationship-layer.md#f2f-overrides)
 show the owner the effective count, bytes, lifetime and limiting rule
 per kind. Distinguish overrides from inherited values. Explain which
 future copies may rotate before enabling it. Show sizes and counts
 without revealing hidden content. F2F09 must show that changing an
 allowance cannot enable unattended intake or remove a live promise.
+After [profile recovery](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#restore),
+mark unverified settings as inactive. Show which limits require
+owner review and whether usage reconciliation still blocks intake.
 
 ## May Implement
 

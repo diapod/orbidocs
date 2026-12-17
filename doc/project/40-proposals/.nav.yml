@@ -8,6 +8,7 @@ nav:
   - "040-custodial-redelivery-and-tombstones/*.md"
   - "042-inter-node-artifact-channel/*.md"
   - "051-swarm-membership-and-reputation-bootstrap/*.md"
+  - "065-local-relationship-layer/*.md"
   - "076-federation-identity-and-network-selector/*.md"
   - "105-swarm-genesis-founding-ceremony/*.md"
   - "109-social-referral-chains-and-conditional-rewards/*.md"

@@ -256,6 +256,12 @@ binding from the actual receiving participant to the local decision
 and allocation. Recheck it on use. A positive cryptographic cache
 entry can be reused only within its verified scope and lifetime.
 
+For [P065-F2F-003](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#peer)
+supply verified peer evidence separately from the capability result.
+Test the right caller node with the wrong participant, operation,
+recipient, attempt or session challenge. None may read a cached result
+or authorize a write. P024-F2F-001 must repeat with actual issuance.
+
 F2F04 reverses two matching profiles with different ceilings and
 substitutes another local issuer under the same caller. Refuse both
 orders and the substituted issuer. Keep the general OR rule for other

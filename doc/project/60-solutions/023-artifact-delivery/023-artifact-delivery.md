@@ -1504,6 +1504,14 @@ Reuse `expand_plan`, `resolve_targets`, outbound checks and the runtime's
 the stage aggregate separate from publication readback. An INAC target
 requires classification even when its inner record is public.
 
+For [P065-F2F-003](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#snapshot)
+capture selected bindings before `resolve_targets` and compare them
+at dispatch. At Node `16e6cbe7e` the resolver context identifies a
+component and the daemon lookup defaults to the first operator.
+Have the host resolve the represented participant's groups first.
+Try explicit nodes with per-target `inac/authorization` before
+extending the resolver. Preserve original route and egress constraints.
+
 Follow the [P042 handoff table](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
 Resolve a frozen audience before node deduplication. Use the approved
 target binding to project a reserved descriptor on the peer leg only.
@@ -1534,6 +1542,9 @@ encrypted blob facts only. It supplies no direct-copy policy for
 `agora-record.v1`.
 Do not register a second acceptor to run after it. Compare a static
 choice and a Flow choice through one validated effect path in F2F03.
+Use the same [local policy outcome](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#rules)
+for both. Recheck owner, contact, terms and revisions at commit.
+Keep the decision private even on a node also running Agora.
 
 Verify the native record or blob identity separately from the AD
 transfer ID. Compare retained bytes to the original transfer digest.

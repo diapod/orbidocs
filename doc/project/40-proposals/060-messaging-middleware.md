@@ -966,6 +966,9 @@ with the verified sender. Require an opted-in viewer and current display
 permission. Label the sender separately from the signed author. Open the
 domain's authorized view. Store no duplicate body in chat history. Receipt
 creates no conversation, message grant, unread message or read receipt.
+Apply [P065's owner and sender checks](065-local-relationship-layer/f2f-policy-baseline.md#peer)
+to the local observation. In F2F04 repeat the copy prompt with contact
+creation enabled. Neither acceptance nor replay may add a contact.
 Suppress even previews and links for custody-only or hidden material.
 Reuse the local view boundary without a new Messaging attachment format.
 

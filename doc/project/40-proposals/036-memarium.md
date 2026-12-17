@@ -725,9 +725,12 @@ and its current availability separately, including after rotation.
 Reuse the existing content store and owner-scoped facts. Keep the verified
 record or opaque deposit separate from observations of sender, path,
 time, authority and retention. Bind each claim to the admitted local
-owner and space. Never infer ownership from a node or add a friend copy
-to a public collection. Shared storage cannot reveal another owner's
-hold or extend access. Rebuild only authorized views on restart.
+owner and space. Carry [P065 accounting references](065-local-relationship-layer/f2f-policy-baseline.md#limits)
+from the verified host decision into P040 reservation and commit.
+Reconcile the same forwarding contact's usage across device changes.
+Never infer ownership from a node or add a friend's copy to a public
+collection. Shared storage cannot reveal another owner's hold or
+extend access. Rebuild only authorized views on restart.
 
 Apply [P040 owner isolation](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#isolation)
 at write, recovery and read. Reuse P036-014 producer bindings and

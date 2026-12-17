@@ -191,6 +191,13 @@ ordinary relay admission and reject ambiguous dispatch. F2F03 must show
 local retention without a relay and no relay side effect with one.
 F2F06 exercises encrypted custody independently.
 
+Apply the [P065 peer checks](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#peer)
+on the authenticated operation. An operator binding alone cannot
+identify a sender on a shared node. In F2F04 change the sender while
+keeping the caller node and offer descriptor fixed. Refuse before
+returning readiness or an earlier result. Keep contact decisions
+and class lists at the host.
+
 Apply the [P042 class and support rules](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)
 to both prompted invitations and pre-issued grants. Reuse
 `inac_peer_transport.inbound_budgets` for early size and rate checks.

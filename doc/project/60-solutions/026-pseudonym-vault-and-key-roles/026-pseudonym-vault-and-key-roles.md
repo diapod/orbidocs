@@ -128,6 +128,11 @@ Status:
 > audit). Recovery bundle (this solution §Role-Aware Participant Recovery
 > Bundle) automatically includes relationship state with no further
 > change to recovery semantics.
+>
+> [P065-F2F-001](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#restore)
+> proposes including private numeric contact and group limits through
+> this same entry kind. F2F09 must demonstrate their round trip once
+> S032 records them. Importing preferences grants no permissions.
 
 Based on:
 

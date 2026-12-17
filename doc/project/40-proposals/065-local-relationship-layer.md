@@ -28,6 +28,9 @@ Accepted
 
 This proposal records rationale and decision history. The canonical
 implementation guidance now lives in the promoted solution document.
+The [direct-copy policy candidate](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
+is a separate optional extension under review. Its status is recorded
+in the [F2F tracker](#f2f-tracker).
 
 ## Executive Summary
 
@@ -375,6 +378,11 @@ relationship-policy-predicate.v1
 accept custody" is incomplete; "friends may accept custody under scope
 `artifact.custody:short-ttl`" is a complete predicate.
 
+For [direct copies](#f2f-policy) require the verified owner explicitly.
+No primary-operator default or operator binding can select the sender
+or recipient on a shared node. If the predicate cannot represent the
+verified pair, refuse and record the missing evidence at P065-F2F-003.
+
 #### `relationship-policy-candidate.v1` (new — host-internal read model)
 
 Outcome shape produced by the host policy evaluator when scanning for
@@ -711,7 +719,9 @@ bounded grant.
 
 #### Standing permission for direct copies {#f2f-policy}
 
-**Proposed, 2026-12-16.** Use two independent decisions for
+**Revision 1 candidate, 2026-12-17.** The [policy baseline](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
+specifies the local inputs and [acceptance cases](065-local-relationship-layer/f2f-policy-baseline.md#acceptance)
+for two independent decisions in
 [P042 distribution](042-inter-node-artifact-channel.md#f2f-publications).
 A selects a local audience. B decides which transfers to accept in B's
 own participant space within the operator's resource limits. A's choice
@@ -720,7 +730,11 @@ of `friends` says nothing about B's choice. Keep both lists local.
 **Implementation recommendations.** Exercise P065-M6 with local policy data
 before adding a resolver or policy hook.
 Use the [P042 snapshot](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
-for inline and configured plans. Resolve once per approval. Bind
+for inline and configured plans. Resolve once per approval in the
+[selecting participant's space](065-local-relationship-layer/f2f-policy-baseline.md#selection).
+Check [group states](065-local-relationship-layer/f2f-policy-baseline.md#groups)
+before producing selectors. The current adapter uses the first operator
+and can fall through to a namesake for an empty custom class. Bind
 each opaque peer attempt to the approved recipient. Revalidate
 against current evidence without replacing the snapshot. Group
 membership never substitutes for a scoped grant or proof of support.
@@ -735,7 +749,9 @@ replay creates a contact, reactivates a blocked one or changes classes.
   can narrow a retry. Adding a person or changing the destination requires
   fresh approval. Recheck the resolved set at dispatch. If group expansion
   cannot preserve these bindings, use explicit node selectors with
-  per-target `inac/authorization`.
+  per-target `inac/authorization`. An expanded node retains the group's
+  conditions. Keep a duplicate leg after removal only if independently
+  selected and still permitted.
 - Check collisions before AD deduplicates by `inac:node:<node-id>`.
   Collapse only equivalent deliveries. Two participants on one node
   or different grants for that node require independent, unambiguous
@@ -751,16 +767,22 @@ replay creates a contact, reactivates a blocked one or changes classes.
   with either. Refuse ambiguous sender or local recipient bindings.
 - The seeded `friends` class allows `ad.direct-target`. Only `trusted`
   includes `memarium.custody-accept` among the stock allowlists. To allow
-  short deposits by friends, explicitly permit that action in local class
-  policy and bind the predicate `artifact.custody.accept` to
-  `artifact.custody:short-ttl`. Neither the allowlist nor a positive
-  predicate mints a passport. Keep the defaults unchanged.
+  short deposits by friends, use the [local F2F permit](065-local-relationship-layer/f2f-policy-baseline.md#rules)
+  scoped by the operator to B and the action, B's independent rule and
+  an approved `artifact.custody.accept` predicate scoped to
+  `artifact.custody:short-ttl`. Require one matching class across all
+  three. Keep seeded definitions unchanged. A match issues no passport.
+  A configured one-copy prompt can admit a verified nonmember. An
+  active `untrusted` membership still requires the separate per-contact
+  operator grant for that action, even alongside a positive class.
 - Resolve [P040 permissions](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
   independently. A contact rule can authorize automatic intake under
   a current grant. It cannot sign a grant, enable a view, grant return
   or extend author permission. Bind each decision to the represented
   participant and the forwarding contact across device changes.
-  At B require current evidence for the sender on this attempt.
+  At B require [current personal evidence](065-local-relationship-layer/f2f-policy-baseline.md#peer)
+  for the sender on this attempt. Check current blocks in B's scope
+  across verified contact aliases before accepting a positive match.
   A second participant using the same node cannot reuse that proof.
   Check this separately on pushes, readback and recovery.
 - Enforce current blocks, class, grant, freshness, classification and
@@ -772,12 +794,17 @@ replay creates a contact, reactivates a blocked one or changes classes.
 
 ##### Contact and group limits {#f2f-overrides}
 
-**Proposed, 2026-12-17.** Start with a finite receiver default. Allow
-optional overrides for a local group or a single verified contact. Keep
-the rules in receiver policy, keyed by stable local references. Reuse
+**Proposed, 2026-12-17.** Apply the [policy limits](065-local-relationship-layer/f2f-policy-baseline.md#limits)
+to a finite receiver default with optional overrides for a group or
+a single verified contact. Key the rules by stable local references. Reuse
 membership and policy references. Leave relationship retention profiles,
 reserved class definitions and remote passports unchanged. A group here
 sets a per-member allowance. It neither pools nor multiplies capacity.
+
+Include the numeric defaults and overrides in the owner's private
+contact settings. [F2F09 recovery](065-local-relationship-layer/f2f-policy-baseline.md#restore)
+must restore those values without reviving consent, losing usage or
+falling back to a higher allowance when a binding is missing.
 
 Example receiver data for the comment allowance within one contact.
 The references stand for local policy subjects. These are illustrative
@@ -810,6 +837,9 @@ outside the current relationship schema.
 2. Resolve **each numeric limit** for the verified kind. Use an
    explicit contact value first, otherwise the minimum of all matching
    group values present for that field, otherwise the finite default.
+   Use every matching group even when a predicate returned only one.
+   A sender hint cannot choose a kind. Bound provisional work before
+   verification. Charge sealed transfers only as sealed deposits.
    Reject unknown references at configuration time. A missing override
    inherits. Require positive finite integers. Use a separate denial for
    blocking a contact. No allowance can override a denial.
@@ -1017,11 +1047,12 @@ ResolvedRelationshipCandidate {
 }
 ```
 
-AD's `selector/kind = "group"` resolver calls `resolve_group(group_id)`
-and gets a typed candidate list. The `group_id` may be a reserved class
-id (`friends`) or a namespaced group reference. AD then performs its own
-passport/capability checks against each candidate before delivery —
-`ResolvedRelationshipCandidate` is *selection metadata*, never authority.
+The host resolves AD's `selector/kind = "group"` in an owner context.
+For [direct copies](#f2f-policy) retain the typed candidates through
+local approval before converting to AD selectors. Use a reserved class
+ID (`friends`) or a namespaced group reference as the `group_id`.
+AD still checks each candidate's authority before delivery.
+`ResolvedRelationshipCandidate` supplies selection metadata only.
 
 ### Pre-Release Migration Decision
 
@@ -1087,8 +1118,9 @@ There is no `contacts_membership` compatibility cache and no
   Relationship Layer → consumer policy.
 - **026 Pseudonym Vault** — Local Relationship Layer state lives as
   sealed inner entries of kind `local-relationship`. Recovery bundle
-  (P026) automatically includes relationship state. Schema additively
-  extends `pseudonym-vault.v1`.
+  ([S026](../60-solutions/026-pseudonym-vault-and-key-roles/026-pseudonym-vault-and-key-roles.md))
+  includes this sealed state through the additive `pseudonym-vault.v1`
+  extension.
 - **027 Messaging Middleware** — Messaging becomes a consumer:
   - reads active `contacts` class membership for inbound/outbound policy;
   - on `contact-request.accept`, triggers relationship membership append;
@@ -1228,10 +1260,13 @@ track.
 
 Apply the frozen [P042-F2F-001 audience rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
 and [P040-F2F-001 permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions),
-both at revision 1. P065-F2F-001 still requires evidence from the
-resolver and receiving policy.
+both at revision 1. Separate the design review from the resolver and
+policy evidence formerly included in P065-F2F-001. P065-F2F-003 retains
+those checks before live admission. P065-F2F-002 remains the integration
+step. None of these tasks changes the Alpha gate.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P065-F2F-001 | Bind selection and receiving policy independently | todo | P065-M6, P040-F2F-001 | Compare named, group and explicit targets before node deduplication. Exercise empty, shadowed, partially resolved and changed groups. Pin grants through dispatch. Demonstrate default denial, opt-in, asymmetric membership, ambiguous identity and owner isolation. Resolve [finite allowances](#f2f-overrides) by contact, group and kind. Check the [permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions) with two local owners and a non-sovereign contact. Record any missing input before extending the evaluator. |
-| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-001, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. Refuse a mismatched recipient before cached results. Exercise repeated prompts with automatic contact creation enabled. No implicit contact changes. Disable intake without releasing a live promise. Withdraw a view and a grant independently. |
+| P065-F2F-001 | Freeze independent selection and receiver policy | in-progress | P065-M6, P042-F2F-001, P040-F2F-001 | Review [revision 1 candidate](065-local-relationship-layer/f2f-policy-baseline.md#revision-1), F-01–F-07 and the [F2F01–F2F10 expectations](065-local-relationship-layer/f2f-policy-baseline.md#acceptance). Pin owner and peer evidence, group outcomes, binding comparisons, decision precedence and limits. |
+| P065-F2F-003 | Exercise resolver and receiver policy in isolation | todo | P065-F2F-001 | Use the [recording ports](065-local-relationship-layer/f2f-policy-baseline.md#gates) with two owners per side and ordinary contacts. Compare all three plans before deduplication and capture per-target grants at dispatch. Test missing, empty, shadowed, partial and changed groups, ambiguous identity, default denial, blocks, opt-in, one-off invitations, each P040 row including refusal of unregistered IDs, [finite allowances](#f2f-overrides) in both orders and incomplete recovery inputs. Record missing inputs before extending the evaluator. |
+| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-003, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. Run [F2F09 recovery](065-local-relationship-layer/f2f-policy-baseline.md#restore) through both backup paths. After registration and parity repeat the standing readable best-effort case with live issuance. Refuse a mismatched recipient before cached results. Exercise repeated prompts with automatic contact creation enabled. No implicit contact changes. Disable intake without releasing a live promise. Withdraw a view and a grant independently. |

@@ -495,6 +495,10 @@ Read back the [original admission and current hold](../../40-proposals/042-inter
 separately. A replay after replacement must leave inventory, charges
 and the replacement order unchanged.
 A target switch must participate in the same owner and node limits.
+Take [P065 accounting references](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#limits)
+from the host. One forwarding contact keeps the same budget across
+devices. A second owner on the same node has a separate allocation.
+The node ceiling covers both.
 If the store cannot reserve across targets or recover a replacement
 without sacrificing a prior live claim, refuse that operation.
 
