@@ -11,11 +11,18 @@ Based on:
 
 ## Executive summary {#revision-1}
 
-**Revision 1 candidate, 2026-12-17.** Design review for
-[P042 §9](../042-inter-node-artifact-channel.md#f2f-publications).
-Optional, outside the Alpha release gate. The accepted INAC protocol and
-current schemas continue to apply until the separate Schema Gate. The
-examples below define test inputs. No runtime qualification is claimed.
+**Design frozen, revision 1, 2026-12-17.** This closes
+[P042-F2F-001](../042-inter-node-artifact-channel.md#f2f-tracker) for the optional
+[direct-copy profile](../042-inter-node-artifact-channel.md#f2f-publications).
+F-01–F-07 fix the admission rules, plan selection, retry and evidence
+boundaries, audience and expected results for
+[F2F01–F2F10](../042-inter-node-artifact-channel.md#f2f-acceptance).
+Changes to these decisions require a new revision.
+
+The freeze leaves the current INAC protocol, executable schemas and
+Alpha release gate unchanged. The examples specify test inputs.
+P042-F2F-006 owns Schema Gate and P042-F2F-004 owns qualification
+on four nodes.
 
 One approval can cover a relay and several consenting contacts. Each gets
 an independent attempt. The approval fixes who may learn even the offer
@@ -31,7 +38,7 @@ a generic INAC acceptance proves that the right participant admitted a
 local copy under the intended grant. An unauthorized delivery cannot be
 undone by deleting the receipt. Close that gap before transferring bytes.
 
-## Proposed decisions
+## Frozen design decisions
 
 ### F-01. One authorization grammar {#grammar}
 
@@ -104,7 +111,7 @@ bytes below. Both use `application/json`. Leave the inner JSON, its
 schema field, signature and the relay descriptor untouched. No wrapper,
 additional grant mode or per-family send API is required.
 
-| Transfer class proposed for Schema Gate | Bytes | Required authority |
+| Transfer class | Bytes | Required authority |
 | --- | --- | --- |
 | `f2f-agora-record.v1` | Exact approved `agora-record.v1` | For readable best effort use `invitation-passport` with `inac-invitation@v1` or `capability-passport` with `inac-push@v1`. A promise requires the custody grant below and separate read authority. |
 | `f2f-memarium-blob.v1` | Exact encrypted `memarium-blob.v1` | `custody-passport` with `memarium.custody` and `memarium-custody@v1`. No read authority. |
@@ -421,13 +428,15 @@ probe, restart or retry moves the attempt or retention deadline.
 | F2F09 | Fill B's allowance, race senders, crash after debit and before storage, revoke before commit and replay a rotated claim. | No excess inventory, extra debit or resurrection. Reconcile pending work before retry. Old outcome and current availability remain distinct. |
 | F2F10 | Substitute unreleased bytes, then a public record that forbids identifiable delivery. | Zero direct offers, including probes. Only independently authorized paths survive. |
 
-## Open questions for Schema Gate
+## Checks after the design freeze
 
-- Can bounded control metadata carry the support and readback answers
-  with existing adapter metadata at maximum field lengths?
-- Can the current target binding and retry ledger preserve separate
-  peer attempts through an interrupted shared stage? Until demonstrated,
-  use independent calls. If even those cannot isolate attempts, refuse.
+- **P042-F2F-006.** Measure support and readback frames with existing
+  adapter metadata at maximum field lengths. Record the smallest
+  failing input before extending the encoding.
+- **P042-F2F-003.** Demonstrate that target bindings and the retry
+  ledger isolate peer attempts through an interrupted shared stage.
+  Until demonstrated, use independent calls. If even those cannot
+  isolate attempts, refuse.
 
 ## Next actions and implementation checkpoints {#owners}
 

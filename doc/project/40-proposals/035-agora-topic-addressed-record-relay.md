@@ -3458,11 +3458,13 @@ authorizes republishing different bytes automatically.
 
 ### Optional direct distribution {#f2f-delivery}
 
-[P042-F2F-001/003](042-inter-node-artifact-channel.md#f2f-reuse) extends
-the producer handoff without changing P035-001–003. Prefer a configured
-AD route or inline parallel targets for an ordinary shared buffer when
-all admission constraints match. For destination-bound publication, reuse
-the retained author bytes and keep each relay or room submission intact.
+[P042-F2F-001 revision 1](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+defines the optional producer handoff without changing P035-001–003.
+[P042-F2F-003](042-inter-node-artifact-channel.md#f2f-tracker) owns its implementation.
+Prefer a configured AD route or inline parallel targets for an ordinary
+shared buffer when all admission constraints match. For destination-bound
+publication, reuse the retained author bytes and keep each relay or room
+submission intact.
 A peer receives no submission authority. Its receipt never counts as a
 relay observation. Reuse the readback evidence per selected relay for
 [F2F01, F2F02 and F2F07](042-inter-node-artifact-channel.md#f2f-acceptance).

@@ -1218,6 +1218,10 @@ track.
 
 ### Direct-copy policy tracker {#f2f-tracker}
 
+Apply the [audience rules in P042-F2F-001 revision 1](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience).
+The frozen design supplies the selection criteria. P065-F2F-001
+still requires evidence from the resolver and receiving policy.
+
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P065-F2F-001 | Bind selection and receiving policy independently | todo | P065-M6, P040-F2F-001 | Compare named, group and explicit targets before node deduplication. Exercise empty, shadowed, partially resolved and changed groups. Pin grants through dispatch. Demonstrate default denial, opt-in, asymmetric membership, ambiguous identity and owner isolation. Resolve [finite allowances](#f2f-overrides) by contact, group and kind. Record any missing input before extending the evaluator. |

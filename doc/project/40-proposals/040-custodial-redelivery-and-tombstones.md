@@ -616,7 +616,10 @@ Tradeoffs:
 
 ### Direct-copy custody tracker {#f2f-tracker}
 
-Use the shared [F2F acceptance fixtures](042-inter-node-artifact-channel.md#f2f-acceptance).
+Use [P042-F2F-001 revision 1](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+and the shared [F2F acceptance fixtures](042-inter-node-artifact-channel.md#f2f-acceptance).
+The admission design is frozen. P040-F2F-001 still owns the mapping
+from each permission to existing grants and local policy.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |

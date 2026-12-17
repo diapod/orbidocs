@@ -1492,10 +1492,11 @@ groups like `friends` as illustrative names, the actual class semantics
 live in Solution 032; this document references them but does not own
 them.
 
-### Proposed direct-copy consumer {#f2f-delivery}
+### Direct-copy consumer design {#f2f-delivery}
 
-[P042-F2F-001/003](../../40-proposals/042-inter-node-artifact-channel.md#f2f-reuse)
-uses the current AD interface. In F2F01 compare a named route with inline
+[P042-F2F-001 revision 1](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+defines the handoff rules. [P042-F2F-003](../../40-proposals/042-inter-node-artifact-channel.md#f2f-tracker)
+must demonstrate them through AD. In F2F01 compare a named route with inline
 group and node selectors for the same classification, payload and approved
 audience. Check recipient and grant collisions before node deduplication.
 Reuse `expand_plan`, `resolve_targets`, outbound checks and the runtime's

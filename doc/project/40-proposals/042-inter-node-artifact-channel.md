@@ -566,15 +566,16 @@ before it has been used.
 
 ### 9. Direct copies of public records {#f2f-publications}
 
-**Proposed extension, 2026-12-16.** A person may send a signed comment,
-opinion or public rumor to consenting peers alongside publication on Agora.
-A friend can receive a copy even when the relay is unreachable. The accepted
-INAC baseline is unchanged. This work adds no Alpha release dependency.
+**Design frozen, revision 1, 2026-12-17.** The optional profile allows
+a person to send a signed comment, opinion or public rumor to consenting
+peers alongside publication on Agora. A friend can receive an independently
+releasable copy even when the relay is unreachable. The accepted INAC
+baseline is unchanged. This work adds no Alpha release dependency.
 
-The [P042-F2F-001 admission baseline](042-inter-node-artifact-channel/f2f-admission-baseline.md)
-records the proposed decisions, the current AD and INAC validation
-differences and the inputs for Schema Gate. The executable contract
-and four-node evidence have separate owners below.
+The [P042-F2F-001 admission baseline](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+defines the admission rules and records the AD and INAC validation gaps.
+The [tracker](#f2f-tracker) separates Schema Gate, implementation
+and four-node qualification.
 
 For the two reserved classes the profile narrows the generic rules
 in §§3–5. Use location-free offers, authenticated inline pushes, exact
@@ -582,7 +583,7 @@ admission and owner-bound replay. Refuse oversize transfers before
 sending bytes. Neither `already-present` by native ID nor an attestation
 alone satisfies this profile.
 
-Freeze **one author record, independently authorized destinations**. The
+**One author record, independently authorized destinations.** The
 producer retains the exact approved bytes, digest, signature and `record/id`.
 Direct sharing defaults off. Show the audience, purpose, disclosure risk
 and time limit before approval. An outage never enables sharing. Preserve
@@ -712,7 +713,7 @@ in a new delivery requires its own authority.
 
 #### Receiver disposition {#f2f-disposition}
 
-**Proposed local contract, 2026-12-17.** A chooses destinations. B chooses
+**Local contract proposed for P042-F2F-005.** A chooses destinations. B chooses
 what happens to an admitted copy. Ship a declarative receiver profile for
 all three families. Its default target after explicit opt-in is a private,
 owner-scoped area of Personal Memarium for direct copies. Unattended
@@ -975,12 +976,12 @@ to the following cases. Record observations per attempt and owner.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P042-F2F-001 | Freeze direct-copy intent and admission | in-progress | P035-001, S023, S017 | Review [revision 1](042-inter-node-artifact-channel/f2f-admission-baseline.md) against the six grammar pairs, dispatch, plan selection, attempts, evidence, audience and F2F01–F2F10. Record the design decision separately from executable parity and qualification. |
+| P042-F2F-001 | Freeze direct-copy intent and admission | done | P035-001, S023, S017 | [Design frozen, revision 1, 2026-12-17](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1). F-01–F-07 fix the six grammar pairs, dispatch, plan selection, attempt identity, evidence, audience and [F2F01–F2F10 expectations](042-inter-node-artifact-channel/f2f-admission-baseline.md#fixtures). Schema Gate and qualification remain open. |
 | P042-F2F-002 | Admit a copy without a local relay | todo | P042-F2F-005, P042-F2F-006, P040-F2F-004 | Require a session-bound offer and exact peer class before payload. Reserve before debit, isolate prompts and reconcile owner outcomes before replay. Reuse AD admission and the configured storage owner. Verify F2F03 and F2F06 with and without a relay, including unsupported purpose and failed storage. |
-| P042-F2F-003 | Compose peer and relay delivery | todo | P042-F2F-002, P065-F2F-002 | Exercise F2F01, F2F02, F2F04, F2F09 and F2F10 through existing publishers and AD with the three approved plans, isolated target retries, session continuity, current grants and authorized readback after restart. |
+| P042-F2F-003 | Compose peer and relay delivery | todo | P042-F2F-002, P065-F2F-002 | Prove target isolation across an interrupted shared stage or use independent calls under the [frozen plan rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans). Exercise F2F01, F2F02, F2F04, F2F09 and F2F10 through existing publishers and AD with the three approved plans, isolated target retries, session continuity, current grants and authorized readback after restart. |
 | P042-F2F-004 | Qualify all three families | todo | P042-F2F-003, P040-F2F-003 | Run [F2F01–F2F10](#f2f-acceptance) including joined views, optional Messaging presentation and withdrawal. Record evidence by family. A carrier smoke alone cannot close this task. |
 | P042-F2F-005 | Bind one receiver disposition to one host effect | todo | P042-F2F-001, P065-F2F-001 | Prove [static and Flow parity](#f2f-disposition) against a recording storage port using F2F03 inputs. P042-F2F-002 tests real storage. Pin the verified input, target binding, prompt approval and replay scope before cached readback. Reject unauthorized effects, stale decisions and premature acknowledgement. |
-| P042-F2F-006 | Align AD and INAC at Schema Gate | todo | P042-F2F-001, P040-F2F-001 | Prove [grammar parity](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar) in both trees, Rust, daemon and WSS. Pin transfer classes, location-free offers, inline-only pushes, session binding, distinct prepare and readback operations, bounded frames, attempt keys and refusal vectors. Test F2F01–F2F04, F2F06 and F2F09 at the contract boundary. Keep ordinary paths and Messaging compatible. |
+| P042-F2F-006 | Align AD and INAC at Schema Gate | todo | P042-F2F-001, P040-F2F-001 | Prove [grammar parity](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar) in both trees, Rust, daemon and WSS. Encode the frozen transfer classes, location-free offers, inline-only pushes, session binding, distinct prepare and readback operations, bounded frames, attempt keys and refusal vectors. Measure control frames with maximum adapter metadata. Test F2F01–F2F04, F2F06 and F2F09 at the contract boundary. Keep ordinary paths and Messaging compatible. |
 
 ### Channel follow-up
 
