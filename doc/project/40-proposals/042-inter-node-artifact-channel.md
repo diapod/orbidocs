@@ -997,11 +997,11 @@ ordinary participants as well as deterministic pre-issued fixtures.
 
 P042-F2F-006 consumes the frozen [admission](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
 and [permission](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1)
-designs, both at revision 1. Schema Gate remains open. The
-[P065 policy candidate](065-local-relationship-layer/f2f-policy-baseline.md#gates)
-separates the design input to P042-F2F-005 from the resolver and
-policy checks required for live admission. P042-F2F-004 requires
-separate four-node evidence.
+designs, both at revision 1. Schema Gate remains open.
+[P065-F2F-001 revision 1](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
+freezes the policy input to P042-F2F-005. Live admission at P042-F2F-002
+also requires the [P065-F2F-003 probes](065-local-relationship-layer/f2f-policy-baseline.md#gates).
+P042-F2F-004 requires separate four-node evidence.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |

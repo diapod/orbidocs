@@ -129,10 +129,11 @@ Status:
 > Bundle) automatically includes relationship state with no further
 > change to recovery semantics.
 >
-> [P065-F2F-001](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#restore)
-> proposes including private numeric contact and group limits through
-> this same entry kind. F2F09 must demonstrate their round trip once
-> S032 records them. Importing preferences grants no permissions.
+> [P065-F2F-001 revision 1](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#restore)
+> specifies this same entry kind for private numeric defaults and
+> group and contact overrides. P065-F2F-002 must demonstrate their
+> round trip in F2F09 once S032 records them. Importing preferences
+> grants no permissions.
 
 Based on:
 

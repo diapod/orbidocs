@@ -636,8 +636,10 @@ Tradeoffs:
 Use [P042-F2F-001 revision 1](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
 and the shared [F2F acceptance fixtures](042-inter-node-artifact-channel.md#f2f-acceptance).
 Apply the [frozen permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance)
-to all ten cases. Both design inputs are frozen. Implementation,
-Schema Gate and four-node qualification remain open.
+to all ten cases. For P040-F2F-004 take effective limits from
+[P065-F2F-001 revision 1](065-local-relationship-layer/f2f-policy-baseline.md#limits).
+All three designs are frozen. Implementation, Schema Gate and
+four-node qualification remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |

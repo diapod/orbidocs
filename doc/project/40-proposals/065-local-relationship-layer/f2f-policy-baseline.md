@@ -8,12 +8,20 @@ Based on:
 
 ## Executive summary {#revision-1}
 
-**Design candidate, revision 1, 2026-12-17.** Review
+**Design frozen, revision 1, 2026-12-17.** This closes
 [P065-F2F-001](../065-local-relationship-layer.md#f2f-tracker)
 against the frozen [admission](../042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
 and [permission](../040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1)
-designs, both at revision 1. This optional profile leaves Alpha,
-ordinary AD routing and the current registry unchanged.
+designs, both at revision 1. F-01–F-07 fix audience selection, peer
+and owner evidence, attempt bindings, intake rules, limits and
+[preference recovery](#restore). The [F2F01–F2F10 expectations](#acceptance)
+form part of this design. Changing these decisions or expected
+outcomes requires a new revision.
+
+The optional profile leaves the Alpha release gate, ordinary AD routing,
+registry and executable schemas unchanged. The examples illustrate
+local data. Resolver, admission and restore checks still require
+[execution evidence](#gates).
 
 A selects recipients of a released publication. B independently decides
 what A may leave in B's allocation. For example, A selects friends B
@@ -34,7 +42,7 @@ Keep selection and admission as separate transformations of verified
 inputs. The local records below illustrate their contracts. They add
 no wire fields, public host capability or second relationship store.
 
-## Proposed decisions
+## Frozen design decisions
 
 ### F-01. Who selects the audience {#selection}
 
@@ -298,7 +306,7 @@ revisions and removals from the sealed `local-relationship` snapshot
 and events. Cover these preferences in both the [S026 recovery bundle](../../60-solutions/026-pseudonym-vault-and-key-roles/026-pseudonym-vault-and-key-roles.md)
 and the stopped profile backup. Prove export and restoration separately.
 The existing archive inventory alone does not establish either for
-these proposed fields.
+these preferences.
 
 Restore values only for the verified owner. Keep recovered settings
 inactive until their revision and subjects reconcile with current
@@ -401,19 +409,23 @@ the change to one, with no current revision available. Require owner
 review and usage reconciliation before intake. Reapply a lower
 operator cap. Verify no consent revival or usage reset.
 
-## Open questions
+## Checks after the design freeze
 
-- Can existing host calls provide one consistent owner-scoped selection
-  and preserve distinct grants up to dispatch? Compare explicit requests
-  with the group and named plans before changing AD.
-- Can current predicate inputs carry verified personal evidence safely?
+- **P065-F2F-003.** Check that existing host calls preserve one
+  owner-scoped selection and distinct grants up to dispatch. Compare
+  explicit requests with group and named plans before changing AD.
+  Exercise verified personal evidence at the predicate boundary.
   If a required binding is unavailable, refuse and record the missing
   input. Do not satisfy a personal rule with the node operator's identity.
+- **P065-F2F-002.** Repeat with live admission and run [F2F09](#acceptance)
+  through both backup paths. Verify owner isolation, fresh consent
+  and reconciliation of outstanding claims after restore.
 
 ## Next actions {#gates}
 
-1. Review F-01–F-07 and the ten expected outcomes for P065-F2F-001.
-   Design approval alone supplies no execution evidence.
+1. Use the frozen policy decisions as recorded inputs to P042-F2F-005
+   for static and Flow parity. This check can run independently of
+   the resolver probes.
 2. P065-F2F-003 exercises the resolver and host policy with recorded
    verified inputs and recording ports. Reuse the group and owner
    scenarios in `node:tools/acceptance/story-010-operator/`. Check every
@@ -426,7 +438,7 @@ operator cap. Verify no consent revival or usage reset.
 3. [P024-F2F-001](../024-capability-passports-and-network-ledger-delegation.md#f2f-tracker)
    proves real issuance. Repeat the pre-issued readable best-effort
    case positively at live integration after registration and parity.
-   [P042-F2F-005 and P042-F2F-002](../042-inter-node-artifact-channel.md#f2f-tracker)
-   cover disposition parity and live admission respectively. Recheck
+   [P042-F2F-002](../042-inter-node-artifact-channel.md#f2f-tracker)
+   requires both the resolver probes and disposition parity. Recheck
    the live policy at P065-F2F-002 before P042-F2F-003 composes routes.
    P042-F2F-004 owns four-node qualification of all ten cases.

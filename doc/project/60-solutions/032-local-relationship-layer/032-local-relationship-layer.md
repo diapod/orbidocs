@@ -475,10 +475,10 @@ participant-participant relationship  (local relationship layer)
 `effect/scope` is mandatory and unique per action-kind family. Scopes do
 not compose; "friend" for custody is not "friend" for crisis.
 
-### Proposed standing permission for copies {#f2f-policy}
+### Standing permission for direct copies {#f2f-policy}
 
 [P065-F2F-001 revision 1](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
-is a design candidate. Keep both transformations in the host.
+freezes the optional design. Keep both transformations in the host.
 Their local results are separate from transport and storage effects.
 
 ```text
@@ -536,7 +536,7 @@ and removals in the sealed relationship events and snapshots. Rebuild
 the projection for the verified owner. Keep unresolved preferences
 inactive. If freshness is unknown, require explicit owner review.
 Reconcile current limits and live claims before intake.
-This proposed extension still needs export and import evidence.
+P065-F2F-002 still needs export and import evidence for both paths.
 
 ### Middleware trust requirements declaration
 
@@ -759,9 +759,9 @@ Decisions inherited from Proposal 065:
 Follow the [P065 tracker](../../40-proposals/065-local-relationship-layer.md#f2f-tracker)
 for status. The completed M6 checks below cover a narrower path.
 
-| Task | Required evidence |
+| Task | Design status or required evidence |
 | --- | --- |
-| P065-F2F-001 | Review the [policy cases](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#acceptance) against both frozen inputs. |
+| P065-F2F-001 | Design frozen, revision 1, 2026-12-17. The [policy cases](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#acceptance) fix the expected outcomes against P042 and P040 revision 1. |
 | P065-F2F-003 | Exercise the actual resolver and predicate with recording ports before extending either. Reuse Story-010 owner and group fixtures. Compare the three plans, crossed owner pairs, omissions and limits. |
 | P065-F2F-002 | Repeat with live P042 admission, current P024 evidence, grant withdrawal, restart, duplicate prompts and P040 accounting. Exercise both preference recovery paths, including missing and stale cuts. Verify that only authorized effects occur. |
 

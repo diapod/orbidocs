@@ -28,9 +28,9 @@ Accepted
 
 This proposal records rationale and decision history. The canonical
 implementation guidance now lives in the promoted solution document.
-The [direct-copy policy candidate](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
-is a separate optional extension under review. Its status is recorded
-in the [F2F tracker](#f2f-tracker).
+The optional [direct-copy policy](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
+is frozen at design revision 1. The [F2F tracker](#f2f-tracker) records
+the remaining implementation and qualification work.
 
 ## Executive Summary
 
@@ -719,7 +719,7 @@ bounded grant.
 
 #### Standing permission for direct copies {#f2f-policy}
 
-**Revision 1 candidate, 2026-12-17.** The [policy baseline](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
+**Design frozen, revision 1, 2026-12-17.** The [policy baseline](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
 specifies the local inputs and [acceptance cases](065-local-relationship-layer/f2f-policy-baseline.md#acceptance)
 for two independent decisions in
 [P042 distribution](042-inter-node-artifact-channel.md#f2f-publications).
@@ -794,7 +794,7 @@ replay creates a contact, reactivates a blocked one or changes classes.
 
 ##### Contact and group limits {#f2f-overrides}
 
-**Proposed, 2026-12-17.** Apply the [policy limits](065-local-relationship-layer/f2f-policy-baseline.md#limits)
+Apply the [revision 1 limits](065-local-relationship-layer/f2f-policy-baseline.md#limits)
 to a finite receiver default with optional overrides for a group or
 a single verified contact. Key the rules by stable local references. Reuse
 membership and policy references. Leave relationship retention profiles,
@@ -1260,13 +1260,13 @@ track.
 
 Apply the frozen [P042-F2F-001 audience rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
 and [P040-F2F-001 permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions),
-both at revision 1. Separate the design review from the resolver and
-policy evidence formerly included in P065-F2F-001. P065-F2F-003 retains
-those checks before live admission. P065-F2F-002 remains the integration
-step. None of these tasks changes the Alpha gate.
+both at revision 1. P065-F2F-001 closes the design gate only.
+P065-F2F-003 owns the resolver and policy probes before live admission.
+P065-F2F-002 owns integration and preference recovery. None of these
+tasks changes the Alpha gate.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P065-F2F-001 | Freeze independent selection and receiver policy | in-progress | P065-M6, P042-F2F-001, P040-F2F-001 | Review [revision 1 candidate](065-local-relationship-layer/f2f-policy-baseline.md#revision-1), F-01–F-07 and the [F2F01–F2F10 expectations](065-local-relationship-layer/f2f-policy-baseline.md#acceptance). Pin owner and peer evidence, group outcomes, binding comparisons, decision precedence and limits. |
+| P065-F2F-001 | Freeze independent selection and receiver policy | done | P065-M6, P042-F2F-001, P040-F2F-001 | [Design frozen, revision 1, 2026-12-17](065-local-relationship-layer/f2f-policy-baseline.md#revision-1). F-01–F-07 fix owner and peer evidence, group outcomes, attempt bindings, decision precedence, limits, preference recovery and [F2F01–F2F10 expectations](065-local-relationship-layer/f2f-policy-baseline.md#acceptance). Execution evidence remains open. |
 | P065-F2F-003 | Exercise resolver and receiver policy in isolation | todo | P065-F2F-001 | Use the [recording ports](065-local-relationship-layer/f2f-policy-baseline.md#gates) with two owners per side and ordinary contacts. Compare all three plans before deduplication and capture per-target grants at dispatch. Test missing, empty, shadowed, partial and changed groups, ambiguous identity, default denial, blocks, opt-in, one-off invitations, each P040 row including refusal of unregistered IDs, [finite allowances](#f2f-overrides) in both orders and incomplete recovery inputs. Record missing inputs before extending the evaluator. |
 | P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-003, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. Run [F2F09 recovery](065-local-relationship-layer/f2f-policy-baseline.md#restore) through both backup paths. After registration and parity repeat the standing readable best-effort case with live issuance. Refuse a mismatched recipient before cached results. Exercise repeated prompts with automatic contact creation enabled. No implicit contact changes. Disable intake without releasing a live promise. Withdraw a view and a grant independently. |
