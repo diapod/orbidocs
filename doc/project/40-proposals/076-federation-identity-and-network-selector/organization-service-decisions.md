@@ -245,6 +245,13 @@ evidence for the result and refuse an uncertain cutoff.
 
 ## Trade-offs
 
+Even with `direct` for Guardians, pack signers can delay the effect
+of an org vote by repeatedly changing an unrelated route before
+[first admission](service-evidence-baseline.md#lifecycle). Signing a
+pack gives them no seat in the org electorate. In
+[SJ03](service-evidence-integration.md#base-change) the same route
+edit after admission preserves the grant.
+
 The pack commits to who votes. Public offline verification of a full
 bundle can reveal membership and individual votes. A digest alone
 offers no anonymity. Use roles suitable for this disclosure and show

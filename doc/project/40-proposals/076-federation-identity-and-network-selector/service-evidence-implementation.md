@@ -97,7 +97,7 @@ a legacy reader after a failed revised read. Check the following.
 
 ### F-03. Attestor time {#time}
 
-Implement the [P076-049 r2 appointment rule](service-evidence-baseline.md#attestor-time)
+Implement the [appointment rule](service-evidence-baseline.md#attestor-time)
 once in S006 for participant and org attestors. Resolve the exact
 subject in each supplied authority snapshot. Pass parsed UTC instants
 and preserve signed strings. Do not import v1's 30-second tolerance.
@@ -150,7 +150,7 @@ scope can remain valid when the endorsement alone has been withdrawn.
 `absent` means no claim on a permitted non-official path.
 A malformed claim never becomes absent.
 
-Use the [r2 order](service-evidence-baseline.md#acceptance) for each
+Use the [verification order](service-evidence-baseline.md#acceptance) for each
 requested check. The first failing stage wins. Within a stage order
 objects by node and act ID in ASCII order. Use the canonical input
 path to break ties. For detached inputs use the manifest key, never
@@ -201,12 +201,13 @@ Keep two separate kinds of state in the owning adapters.
   signed proof and authority needed for replay, including the verified
   admission of older detached facts. An ID set is only a projection.
   Preserve earlier proofs on partial refresh.
-  Apply the [r2 retention floor](service-evidence-baseline.md#capacity).
+  Apply the [retention floor](service-evidence-baseline.md#capacity).
   P025-013 owns durable feed checkpoints and recovery.
 - **Derived results.** Prefer reusing primitive signature checks with
-  the exact r2 comparison tuple. If caching verified history, bind the
-  complete canonical signed object, verified base, passport and all
-  relied-on evidence and policy inputs. Never cache approval by act ID
+  the [exact comparison tuple](service-evidence-baseline.md#capacity).
+  If caching verified history, bind the complete canonical signed
+  object, verified base, passport and all evidence and policy inputs
+  used in verification. Never cache approval by act ID
   alone. Recompute current use for every request with the current
   roster, rule, clock, caller, peer, brakes, withdrawals and freshness.
   An unavailable dependency cannot restore a previous positive result.
@@ -305,7 +306,7 @@ a passport covering `cap-query` and `revocations` with `public` as
 the sole caller for each. Endorse it under G. Introduce the complete
 proof on a two-route directory in successor B.
 In C withdraw the act under B and remove the inline claim. Use the
-[r2 SE08 times](service-evidence-baseline.md#acceptance) as seconds
+[SE08 times](service-evidence-baseline.md#acceptance) as seconds
 from Genesis at `2026-01-01T00:00:00Z`. Supply fresh external facts
 unless a case varies them. Add separate org and Guardian cases.
 Keep the same signed records for byte comparisons.
@@ -330,8 +331,8 @@ alone for an inline claim finds none.
 | G, B | 30 | verified / verified | accept | expired | B | 0 |
 
 Keep the withdrawal proof available through 30 for this comparison.
-Test lawful compaction separately under the r2 time floor. At 15
-with stale feeds return `unverified` for use and retain B. At 19
+Test lawful compaction separately under the nondecreasing time floor.
+At 15 with stale feeds return `unverified` for use and retain B. At 19
 with a verified withdrawal and an incomplete refresh still return
 `withdrawn`. Never reuse the fresh 15 result for either check.
 
@@ -340,7 +341,7 @@ with a verified withdrawal and an incomplete refresh still return
 | SI01 · SE01 | Verify both v3 roles and M in B. At 15 accept B with one official source. Change only a signed route in a successor and keep the grant. Reject a swapped descriptor, role, lineage, inconsistent directory reference or renewed passport under the same claim. Exercise the caller cases below. |
 | SI02 · SE02 | With a distinct 2-of-3 org verify two bare service proofs. Its wrapped C1 consents count zero for C2/C3 and service signing. Reject duplicates, mixed subjects and unauthorized extra keys. |
 | SI03 · SE03 | With the same circle in both roles accept timely founding 2-of-3 for succession. Require ordinary 3-of-3 for endorsement. Neither a vote nor pack approval supplies the third proof. |
-| SI04 · SE01/05/07/08 | Run the [r2 boundary cases](service-evidence-baseline.md#attestor-time-cases) for M and an org. Compare [results and reasons](#time) in both readers. At 20 compare use under B with admission of each successor. At 21 a backdated replacement cannot repair the lapse. Repeat with warm caches and a cold chain replay. |
+| SI04 · SE01/05/07/08 | Run the [appointment boundaries](service-evidence-baseline.md#attestor-time-cases) for M and an org. Compare [results and reasons](#time) in both readers. At 20 compare use under B with admission of each successor. At 21 a backdated replacement cannot repair the lapse. Repeat with warm caches and a cold chain replay. |
 | SI05 · SE05 | Verify a direct withdrawal before its grant under the current base. Deliver it twice and replay after rotation with retained admission. Suppress that ID only. Reject a different revoker, a target body inconsistent with its ID and a one-key withdrawal under a threshold rule. Exercise both withdrawal families below. |
 | SI06 · SE02/07 | Cache a valid 2-of-3 proof. Resubmit the same body and ID with just one valid signer. Require `signatures/insufficient-signers` with cold and warm caches. Change the roster, witness pin, approval winner, active brakes, feed age and passport digest separately. Restore the original rule after an intervening change as in SJ08. No stale positive survives. |
 | SI07 · SE03–SE05 | With fixed decision inputs accept the matching final result plus service proofs. Refuse missing authority, substituted target, weaker default, wrong base, interim approval, late gate and a founding override expiring before final approval. Lifting one of two active brakes leaves the other in force. Exercise the four OA01 role sets on both actions, including a direct org ballot, swapped digests and missing approval vs missing proof. |

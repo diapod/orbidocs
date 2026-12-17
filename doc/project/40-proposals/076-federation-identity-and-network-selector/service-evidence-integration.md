@@ -30,8 +30,8 @@ facts, resolves conflicts, or notices a change while a request is in
 flight. A persisted official label would obscure those transitions.
 Keep each fact with its existing owner and recompute the decision at
 the point of use. Reuse the existing services and root fields. Each
-owner defines its own authenticated evidence. Keep the r2 service
-signature domains unchanged.
+owner defines its own authenticated evidence. Use the
+[service signature domains](service-evidence-baseline.md#bytes).
 
 ## Integration decisions
 
@@ -278,6 +278,37 @@ changed evidence and time before signing. Compare the selected
 subject, bounds, custody, resolved rules, approvals and remaining
 brakes with the loader's independently verified results.
 
+#### SJ03. A route change during the ballot {#base-change}
+
+In a separate G use the [Agora rule](organization-service-decisions.md#rules)
+with `endorse` set to `direct` and ordinary two-of-three org custody.
+Use a detached `agora.relay` grant for `topic-records`. Keep the passport,
+appointment and service keys valid throughout. Freeze the body under G
+for issue on day 16. Use the 15-member vote on days 1–8 with the
+same tally as the dual case and finality by day 15.
+Compare two runs with complete evidence and fresh status views.
+
+1. **Before admission.** Activate a signed successor H on day 4.
+   Change only an unrelated community directory route. Satisfy all
+   pack checks including any applicable C5 requirement. On day 16
+   refuse first admission of the G act even with the matching final
+   org decision and both service signatures. Keep H. Rebuild under H
+   for day 32. The act ID changes. Refuse the old approval for that ID
+   even with fresh service signatures. Accept with a fresh vote on
+   days 17–24, finality by day 31 and signatures over the new reference.
+2. **After admission.** Admit the original grant under G on day 16.
+   Retain verified admission evidence. Apply the same route edit in
+   a successor issued and activated on day 17. Recheck the handoff.
+   The original grant remains official without a repeat vote.
+
+In the dual directory case also insert H on day 4. Build B on H
+with valid pack signatures but the original G act and both approvals.
+Refuse B and keep H. Repeat both ballots under H on days 17–24.
+Complete all gates by day 31, sign the new act on day 32 and admit
+the rebuilt successor on day 33. In separate trials reuse either G
+vote, re-sign the service act and pack and require refusal.
+Replay each branch offline with the same admission facts.
+
 ### F-06. Bound the complete offline input {#manifest}
 
 Reuse [P032 bounded verification](../032-key-delegation-passports.md#shared-verification-operations)
@@ -311,7 +342,7 @@ bytes once but check every required role and take the longest path
 through a shared object. Reject duplicate entries, conflicting
 lengths, cycles and unreferenced material.
 Enforce raw caps before allocation, then use the
-[r2 static plan](service-evidence-baseline.md#capacity) before crypto.
+[static plan](service-evidence-baseline.md#capacity) before crypto.
 Only the exact comparison tuple there can share a signature check.
 Count both components of each composite signature. Keep P107-004
 bundle limits and P076-048 policy limits independent.
@@ -370,7 +401,7 @@ mutations. A failure at an unrelated stage does not pass.
 | --- | --- | --- |
 | SJ01 | SE01, SI01 | Register D with its matching advertisement, v3 scope and direct endorsement. At 15 admit B with one eligible official source. Reject stale or substituted advertisements at registration. Repeat the two-caller and Agora cases. A route change preserves the grant. Renewing scope requires a new grant. |
 | SJ02 | SE02–SE03, SI02–SI03 | Run separate and shared org rosters through strict assembly and startup. Distinguish wrapped and bare C1, timed founding succession, ordinary org signing and voting. Refuse one missing service signer despite unanimous pack approval. |
-| SJ03 | SE04, SI04, SI07 | Run the [day-scale vote](#votes). Three yes alone fail the override. A fourth voter abstaining meets quorum. Require ratification before issue. Reject substitution of the default rule, a late gate and a changed target. At the appointment end require `authority/outside-window` even with timely approval. |
+| SJ03 | SE04, SI04, SI07 | Run the [day-scale vote](#votes) and compare [route changes before and after admission](#base-change). Three yes alone fail the override. A fourth voter abstaining meets quorum. Require ratification before issue. Reject substitution of the default rule, a late gate and a changed target. At the appointment end require `authority/outside-window` even with timely approval. |
 | SJ04 | SE05, SE07, SI05–SI07 | Deliver interim and final bundles in both orders. Exercise overlapping brakes, cooldown, lift, expiry, rotation and a replacement grant. A late interim cannot restart a brake. Deliver the same valid withdrawal twice before delivering its target grant. Suppress that ID once. A lift never clears the withdrawal. |
 | SJ05 | SE01, SE05–SE06, SI01, SI05 | Run the [offer collision](#offers) through registration, withdrawal, merge and restart. Require both arrival orders and both issuer and node withdrawals. |
 | SJ06 | SE06–SE07, SI04, SI06 | Run the [route and time checks](#routes) with two aliases and an embedded source. Compare quorum, weight and preferred mode. Refuse a wrong node, altered request, v1, partial or missing proof on the signed path. |
@@ -431,9 +462,11 @@ and a three-second maximum age. Keep the other fresh. Expect
 the same pages. Renew the observation over the unchanged head at 16
 and recover use. Reject a future observation. Repeat swapping views.
 
-With a complete head 4 observed at 13, time out at 14 before the
-next header. Keep use through 15. Repeat with an invalid signature
-on head 5. Now authenticate head 5 at 14 but lose its last page.
+Keep the other view fresh. Give the complete head 4 observed at 13
+a three-second maximum age. Time out at 14 before the next header.
+Keep use through 15 and require `unverified` at 16 without a refresh.
+Repeat with an invalid signature on head 5. In a separate run
+authenticate head 5 at 14 but lose its last page.
 Restart at 15. Replaying head 4 from 13 cannot clear the gap.
 Require `unverified` until complete verified coverage through 5.
 In separate trials after completing 5, ignore that old copy of 4,
@@ -458,7 +491,7 @@ still wins.
 ### SJ08. Restore and rollback {#restore}
 
 Repeat the [SI08 table](service-evidence-implementation.md#corpus)
-and every [r2 time case](service-evidence-baseline.md#attestor-time-cases).
+and every [appointment case](service-evidence-baseline.md#attestor-time-cases).
 Keep withdrawal at 20 in the original SE08 sequence separate from
 SI04's appointment ending at 20. In SI04 withdrawal at 19 survives
 rotation. A new withdrawal under the expired appointment fails at 20.
@@ -508,7 +541,7 @@ and planned checks for each case.
 
 Exercise raw packs at 1,048,575, 1,048,576 and 1,048,577 bytes and
 depths 64 and 65. Distinguish raw admission from semantic acceptance.
-Exercise the [r2 reserve](service-evidence-baseline.md#capacity)
+Exercise the [withdrawal reserve](service-evidence-baseline.md#capacity)
 under full replacement and roster change. An oversized composition
 must preserve the prior head and independent withdrawals.
 
@@ -532,7 +565,7 @@ of the SJ report.
    for advertisements, S031 for observations and S041 for admission.
    Keep route choice outside the verifier. Compare refusal stages
    before measuring performance or increasing the test composition.
-3. Require passing SJ01–SJ10, r2 time cases, the OA01–OA10 traces,
+3. Require passing SJ01–SJ10, appointment cases, the OA01–OA10 traces,
    measured detached limits and the [owner report](#handoff).
    Hand the composition to P105-014 and P104-019 for their measurements.
    [RC10](../105-swarm-genesis-founding-ceremony/root-pack-integration.md#budgets)

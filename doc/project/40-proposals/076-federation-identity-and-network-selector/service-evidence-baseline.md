@@ -438,6 +438,12 @@ let the first failing signature or a warm cache alter budget admission.
 - A common threshold for every act would be simpler. Explicit voting
   gates let a federation separate routine and emergency decisions.
   Gated service changes depend on available decision evidence.
+- [First admission](#lifecycle) pins one exact base. This avoids
+  inferring authority to issue a new act from continuity of an older
+  grant. Even an unrelated pack change during a ballot forces a new
+  body and fresh votes. Repeated changes can delay a grant or a
+  withdrawal indefinitely. Compare the two timelines in
+  [SJ03](service-evidence-integration.md#base-change).
 - A digest of the complete passport makes renewal more expensive.
   It avoids granting official status to a broader replacement scope.
 - Binding to a verified Genesis prevents a copied selector or founding
@@ -469,7 +475,7 @@ order for diagnostics without changing the order of signed arrays.
 For r3 extend SE02–SE05 with OA01–OA06, SE07–SE08 with OA07–OA09
 and SE09–SE10 with the scalar rejection and OA10. Include independent
 organization and Guardian decisions in the withdrawal reserve.
-The [r2 time cases](#attestor-time-cases) are part of SE01, SE05,
+The [appointment cases](#attestor-time-cases) are part of SE01, SE05,
 SE07 and SE08. Keep the existing case IDs for cross-reader reports.
 
 | ID | Input and required result |

@@ -113,7 +113,7 @@ Pass the [P076-050 inputs](../../40-proposals/076-federation-identity-and-networ
 to S006. Require acceptance of each inclusion and omission before
 updating the head. Project official use separately from that update.
 Use the caller's trusted clock and verified local withdrawal facts.
-Repeat SI08 and the [r2 SI04 cases](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases)
+Repeat SI08 and the [SI04 appointment cases](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time-cases)
 with the ceremony reader. Supply the verified handoffs to S006.
 Accept continuous renewal at the exclusive end. Refuse carry after a
 gap even under a backdated replacement. Preserve the prior head on

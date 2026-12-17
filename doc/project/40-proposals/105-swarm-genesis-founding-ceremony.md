@@ -1170,7 +1170,7 @@ Retrieval proves no community adoption.
 
 | Component | Relationship |
 | :--- | :--- |
-| P076 / S041 | Owns the root schema and loader. P105-005 coordinates the [common shape](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#inventory) and signature inputs. P076-BRAND-001 owns presentation. P076-049 r3 adds P076-052 org votes to r2 attestor time. P076-051 supplies the combined fixtures. |
+| P076 / S041 | Owns the root schema and loader. P105-005 coordinates the [common shape](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#inventory) and signature inputs. P076-BRAND-001 owns presentation. P076-049 r3 covers attestor appointments and P076-052 org votes. P076-051 supplies the combined fixtures. |
 | Ceremony tool | Reference implementation for root authorization, C1 consent, canonical assembly, two-digest reports, `--genesis`, `--previous`, the C4 refusal, enrollment and invitation handling |
 | `DIA-ROOT-001` | Its §6–7 gain the continuity rule through the charter's amendment path; the wizard implements its §4–5 identity rules |
 | P102 | Profile names derive from the selector, never from the community name |

@@ -243,9 +243,11 @@ derivation. The charter text is `Synthetic charter.` plus LF under
 `synthetic:` plus each target schema name without `.v1`. No valid
 targets are supplied. The latter two examples must pass shape and
 signature checks and withhold policy activation. Evaluate C2/C3 on
-explicitly pinned predecessor bytes in isolation. For end-to-end
-admission, failure to activate `founding` leaves the previous head
-intact. Never use the rejected pack to admit `rotation`. P105-019
+explicitly pinned predecessor bytes in isolation. Run end-to-end
+admission outside Alpha with an unconfigured Nymosium profile.
+Failure to activate `founding` leaves `genesis` as the head. Never
+use the rejected pack to admit `rotation`. In Alpha, RP09 rejects
+`genesis` itself because all four references are missing. P105-019
 needs a separately signed chain with real targets. These inputs
 establish neither production authority nor runtime capacity.
 

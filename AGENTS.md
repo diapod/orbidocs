@@ -125,6 +125,12 @@ For non-trivial strategic or architectural choices, create/update an ADR-style r
 
 Do not remove superseded decisions; mark them as replaced and link forward.
 
+Design freezes cover decisions, invariants, authority boundaries and
+acceptance criteria wherever they appear. Owner and "Next Actions" tables
+remain editable for task assignments, status and links. If a table edit
+changes the frozen contract or its acceptance criteria, record a new
+revision and link it to the previous one.
+
 ## 8. Repository Conventions
 
 Use the stratified `doc/` tree as the canonical source:

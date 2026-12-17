@@ -1263,7 +1263,7 @@ to verify before D9.
 [P076-051](076-federation-identity-and-network-selector/service-evidence-integration.md#handoff) joins it to the
 ceremony, recovery and directory owners. It requires independently
 verified evidence of both withdrawals and Guardian interventions.
-Apply the [r2 attestor window](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
+Apply the [attestor window](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
 `[valid-from, valid-until)` to the individual service attestor.
 Verify each act at its signed time and each inclusion with continuous
 authority across handoffs. Recheck present use at trusted `now`.

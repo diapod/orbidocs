@@ -1157,7 +1157,7 @@ and version. Do not tunnel these records in closed v1 envelopes.
    this view by role, target and base. Recheck through P103-019
    before relying on them. Retain verified conflicts across restore.
    The source cannot certify the absence of undisclosed votes.
-   Recheck the [r2 appointment](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
+   Recheck the [attestor appointment](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
    on read even if the feed checkpoint is unchanged. Appointment
    expiry ends official reliance without withdrawing the passport.
    Never accept a cached flag or silently store a failed official

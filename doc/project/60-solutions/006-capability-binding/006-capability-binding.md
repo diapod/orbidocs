@@ -287,7 +287,7 @@ independently of custody. Check approval continuity at every handoff.
 S031 owns feed evidence. Never infer a voting quorum from custody or
 reuse a positive result by act ID alone.
 
-Apply [P076-049 r2](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
+Apply the [P076-049 appointment rule](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
 to the named participant or org. Check the original base and each
 signed handoff on admission. Use the caller's trusted time only for
 current reliance. In SI04 return `authority-lost` at expiry while
