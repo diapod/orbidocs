@@ -439,6 +439,10 @@ and both [P076-050 domains](076-federation-identity-and-network-selector/service
 in the existing signer policy. Require the typed family and role.
 Refuse generic signing for all five under wildcard authorization too.
 Exercise positive typed signing and those refusals in SI10.
+For [SI06 and SI09](076-federation-identity-and-network-selector/service-evidence-implementation.md#signing)
+sign two projections of the same body under different approval
+references. The collector must reject mixed partial signatures.
+Adding a compatible receipt alone leaves the signing bytes intact.
 The family prepares the projection and verifies authority. The signing
 primitive supplies neither a service mandate nor a Guardian vote.
 

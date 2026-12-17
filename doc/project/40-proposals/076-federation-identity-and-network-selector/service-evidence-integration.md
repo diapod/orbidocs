@@ -113,6 +113,9 @@ With missing status policy, incomplete or stale coverage alone, return
 `unverified` with `projection/stale-view`. A verified target withdrawal
 still gives `withdrawn`. Missing historical approval evidence instead
 blocks the affected historical check at `dependencies/missing-proof`.
+Apply [withdrawal precedence](service-evidence-implementation.md#withdrawal-precedence)
+separately to an identified target. Preserve each dispute and its
+provenance even if a verified withdrawal decides current use.
 
 For first start supply independently pinned sources or an offline
 export verifiable against those pins. Never query directory D to
@@ -157,7 +160,9 @@ respective owners.
 
 - S041 retains the accepted head and version floor, actual predecessor
   chain, founding receipts and admission evidence for carried acts.
-  Keep each org's last roster pin across absence.
+  Commit the [proposed pin change](service-evidence-implementation.md#continuity)
+  only with the accepted head. Keep each org's last roster pin across
+  absence. A gap in retained history cannot establish a first pin.
 - S031 retains passport bindings, verified withdrawals, authority for
   detached acts, known org contests and competing outcomes, source
   checkpoints and evidence for the
@@ -270,7 +275,9 @@ on restore. Require its own approvals without the target's ballots.
 
 Verify the [OA cases](organization-service-decisions.md#acceptance)
 with real snapshots and signed bundles, including a failed carry
-after the roster changes. Reject a vote substituted for C5.
+after the roster changes. Repeat [SI05/SI07](service-evidence-implementation.md#controls)
+with a single authorized revoker and the ordinary snapshot threshold.
+Reject a vote substituted for C5.
 
 Use P105-004 predecessor mode for successors. Reuse the G4 review
 projection for the CLI. The wizard assembles Genesis only. Recheck
@@ -323,6 +330,12 @@ the status sources required by policy and independently retained
 facts, including withdrawals absent from the candidate. A missing
 current view cannot invalidate a complete historical check.
 
+Resolve the [SI evidence index](service-evidence-implementation.md#evidence-index)
+against the complete graph. Preserve the many-to-one relation from
+receipt variants to a role and specification. Include competitors
+through the authenticated owner views even when the act omits their
+digests. Verify all branches before selecting the winner.
+
 Include predecessor packs, admission and time receipts, authority
 history, owner proofs, fixed rosters, instance and witness descriptors,
 decision-bound snapshots, both roles' full bundles, competing decisions
@@ -356,7 +369,7 @@ truncate a history or raise an admission limit to make a run pass.
 
 | Owner | Evidence required at the boundary |
 | --- | --- |
-| [P076-050](service-evidence-implementation.md#acceptance) | SI01–SI10, both readers, producers, schemas and mirrors. Fixed decision inputs are permitted only in isolation. |
+| [P076-050](service-evidence-implementation.md#acceptance) | [SI01–SI10 manifest](service-evidence-implementation.md#case-manifest), both readers, producers, schemas and mirrors. For each substitute cite the actual evidence, its owner and the SJ step replacing it. No test verdict reaches integration. |
 | [P076-052](organization-service-decisions.md#handoff) | OA01–OA10 signed inputs, independent org and Guardian decisions and offline failures. Repeat OA01–OA06 in SJ02–SJ04, OA06 in SJ07, OA07–OA09 in SJ04 and SJ08, OA10 in SJ10. |
 | P076-051 | Execute every [SE01–SE10](service-evidence-baseline.md#acceptance) requirement through SJ01–SJ10. Supply signed cases, verified feeds and decisions, ceremony and loader results, recovery traces and measured detached limits. |
 | [P105-016](../105-swarm-genesis-founding-ceremony/root-pack-integration.md#handoff) | Repeat on the complete combined schema with other purposes, G4 review and the measured SE10 composition before D9. |
@@ -405,8 +418,8 @@ mutations. A failure at an unrelated stage does not pass.
 | SJ04 | SE05, SE07, SI05–SI07 | Deliver interim and final bundles in both orders. Exercise overlapping brakes, cooldown, lift, expiry, rotation and a replacement grant. A late interim cannot restart a brake. Deliver the same valid withdrawal twice before delivering its target grant. Suppress that ID once. A lift never clears the withdrawal. |
 | SJ05 | SE01, SE05–SE06, SI01, SI05 | Run the [offer collision](#offers) through registration, withdrawal, merge and restart. Require both arrival orders and both issuer and node withdrawals. |
 | SJ06 | SE06–SE07, SI04, SI06 | Run the [route and time checks](#routes) with two aliases and an embedded source. Compare quorum, weight and preferred mode. Refuse a wrong node, altered request, v1, partial or missing proof on the signed path. |
-| SJ07 | SE05–SE08, SI04–SI06, SI08, OA06 | Vary [freshness](#status-cases) one view at a time. Missing coverage cannot authorize use. A verified withdrawal takes effect despite an incomplete refresh. Preserve admission. |
-| SJ08 | SE07–SE08, SI04, SI08 | Run the [recovery sequence](#restore) for participant and org. Compare cold replay, restart and restore with the reader following each transition. |
+| SJ07 | SE05–SE08, SI04–SI08, SI10, OA06 | Vary [freshness](#status-cases) one view at a time. Missing coverage cannot authorize use. A verified withdrawal takes effect despite an incomplete refresh. Preserve admission. |
+| SJ08 | SE07–SE08, SI02, SI04–SI08 | Run the [recovery sequence](#restore) for participant and org. Compare cold replay, restart and restore with the reader following each transition. |
 | SJ09 | SE09–SE10, SI06, SI09–SI10 | Exchange exact signed inputs both ways between Rust and Python. Compare CLI, loader and Schema Gate at their respective boundaries. Keep v1 on historical readers. Reject a weaker proof under a cached ID, swapped domains, duplicate members and stripped nested proofs. |
 | SJ10 | SE10, SI10 | Measure the [manifest](#manifest) and run the [boundary cases](#limits). Hand off signed packs, counts and pins for the separate whole-pack measurements. |
 
@@ -479,8 +492,15 @@ brake arriving outside the log still suspends use.
 Repeat OA06 after admission of B in the dual SJ03 branch. Deliver the
 earlier org rejection through S031, then in a separate run outside
 the feed. Verify it independently. In both runs deny current reliance,
-preserve B and reproduce that result after a restart. An unsigned
+preserve B and reproduce that result after restart. An unsigned
 objection or a ballot for a different act cannot defeat approval.
+Repeat the [SI07/SI10 variants](service-evidence-implementation.md#controls)
+with real receipts, a contested closure and competing specifications.
+Repeat the [SI05/SI07 controls](service-evidence-implementation.md#controls)
+with a contest in the same input set as a first withdrawal and
+again after a previously verified withdrawal. Resolve against the
+withdrawal in both runs. Only the second retains it. Preserve this
+distinction on restart and SJ08 restore.
 
 In the withdrawal trial deliver a withdrawal at 18 on the first
 page and lose the second. Verify the withdrawal under B before
@@ -508,6 +528,12 @@ pending head with a missing page and keep zero until verified.
 Repeat the withdrawal at 18 with an invalid successor and a crash
 between storing the withdrawal and advancing its feed cursor.
 Preserve the prior accepted head and the withdrawal.
+
+Repeat SI02/SI06 across removal and return of the pinned org.
+Reject a renumbered identical list even with its digest recomputed.
+Restore from before removal. Replay through a failed advance to
+revision 6 and an accepted change at 5. Match the last pin and head
+of uninterrupted replay.
 
 In a separate SJ03 branch admit the dual grant under G on day 16
 as a detached fact. Keep it out of the signed packs. Carry the rule

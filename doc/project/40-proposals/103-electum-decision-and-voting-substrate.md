@@ -906,6 +906,16 @@ shared infrastructure.
 
 #### Service decisions at the root cutover
 
+Supply P076-050 with an early specification preimage and digest
+example from P103-001 and receipt variants from P103-017. Keep the
+[service evidence index](076-federation-identity-and-network-selector/service-evidence-implementation.md#evidence-index)
+outside the specification. Return each checked specification digest
+with its supporting bundle digests, witnessed times, contest status
+and winner. Extra receipts can change the evidence bytes without
+changing the specification. A conflicting closure of one decision
+must go through §6 before §10.1 can settle competing specifications.
+SI07 and SI10 use fixed examples until the signed owner runs.
+
 For [P107-014](107-guardian-powers.md#service-powers) compile the
 federation's effective per-action rule through §8.1. Bind the exact
 service act or brake in the target. Compare the compiled specification
@@ -945,8 +955,10 @@ irrelevant to the org tally. Keep separate decision IDs and snapshots.
   bundle that appoints its own electorate. A council's k approvals
   and the org custody threshold are independent.
 - Return the checked specification digest, target, resolved quorum,
-  tally, closure and finality evidence. Compare competing decisions
-  within the same role, target and base, including rejections.
+  tally, snapshot creation, opening and closing times, witnessed
+  closure, finality and the verified clock and witness pins. Compare
+  competing decisions within the same role, target and base,
+  including rejections.
   Report contested closure separately. A Guardian approval on the same
   act cannot win or lose the organization's ballot. P076 verifies
   that the signed references cover every required role.
@@ -1182,7 +1194,7 @@ All rows are planned. Documentary adoption is not runtime completion.
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
-| P103-001 | Freeze Electum artifact contracts | todo | P026 §shared commitment; P076 §6 | `electorate-snapshot.v1`, `electum-decision-spec.v1`, `electum-ballot.v1`, `electum-ballot-receipt.v1`, `electum-closure.v1` (`delegations`, `ballots`, `commitments`), `electum-tally.v1`, `electum-gate-outcome.v1`, `electum-decision-certificate.v1`, `electum-poll-result.v1`, `electum-proxy-passport.v1`, `electum-vote-delegation.v1`; windows, clock policy, criterion, weight-input and delegation extension points; JCS signing domains, typed refusals, capability ids. Snapshot vectors accept the decision-bound snapshot under the domain's expected authority and refuse it under an unrelated authority or for another decision. P107-008 supplies the Guardian-circle vectors. |
+| P103-001 | Freeze Electum artifact contracts | todo | P026 §shared commitment; P076 §6 | `electorate-snapshot.v1`, `electum-decision-spec.v1`, `electum-ballot.v1`, `electum-ballot-receipt.v1`, `electum-closure.v1` (`delegations`, `ballots`, `commitments`), `electum-tally.v1`, `electum-gate-outcome.v1`, `electum-decision-certificate.v1`, `electum-poll-result.v1`, `electum-proxy-passport.v1`, `electum-vote-delegation.v1`; windows, clock policy, criterion, weight-input and delegation extension points; JCS signing domains, typed refusals, capability ids. Snapshot vectors accept the decision-bound snapshot under the domain's expected authority and refuse it under an unrelated authority or for another decision. P107-008 supplies the Guardian-circle vectors. Publish the exact specification digest preimage and comparison vectors for SI07 before the full owner run. |
 | P103-002 | Freeze the profile catalogue from normative acts | todo | P103-001 | §11 profiles as versioned data with normative or charter refs; golden vectors per profile; meaningless axis combinations refused, including weights or delegation in `dia-*` and `proxy-secret` in `dia-*`. For inter-federation profiles, record the status of Open Question 1. Refuse a binding result while the issuer lacks a normative designation. Once designated, accept its in-scope snapshot and refuse one backed only by a federation's local `electorate` rule. |
 | P103-003 | Pure `decision-core` library | todo | P103-001; P103-002 | Spec and ballot validation, represented-unit quorum and weighted thresholds, gate composition including nested semantics; `yes-no-threshold.v1`, `plurality.v1`, `approval.v1`, `schulze.v1` with exact arithmetic, transcripts and cross-language vectors |
 | P103-004 | Independent verifier | todo | P103-003 | Offline recomputation of eligibility, weights, effective proxy weights and tally from published artifacts; detects omission, equivocation, transcript mismatch, invalid gates; usable by consumers and third parties |
@@ -1198,7 +1210,7 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P103-014 | Weight functions | deferred | P103-013 | `ial-fixed-bonus` from federation policy only; `reputation-domain` concave rational tables with cap; attributable secrecy only; COI declaration for reputation leverage; breaker equalization; refusal in `dia-*` profiles |
 | P103-015 | Non-transitive delegation | deferred | P103-006; P103-013 | Proxy passport and grant admission until `delegation-closes-at`, witnessed delegation closure, cap reversion in reverse admission order, override by any admitted direct ballot or commitment, base-weight-only transfer, reversion and S039 notices; refusal in `dia-*`, panel and council profiles |
 | P103-016 | Threshold shorthand | todo | P103-003 | §8.1 compiler from `voting/type` and `voting/quorum` to `method` and `quorum`; `min-yes`; refusal of `null`, `0`, `false` and decimal fractions; equivalence golden vectors Supply the five-seat quorum and abstention cases of P107-014 / SE04. |
-| P103-017 | Decision bundles and location-independent verification | todo | P103-004 | `electum-decision-bundle.v1` in `full` and `certified` forms; verification as of closure; witnessed times; disclosure deadline; `decision/target` compare-and-swap with deterministic tie-break; `compromised-since` handling; idempotent acceptance with provenance. Exercise SE04 target binding and final approval independently of service custody. Supply verifiable closure and member decision fixtures for P107-014 and SJ03. |
+| P103-017 | Decision bundles and location-independent verification | todo | P103-004 | `electum-decision-bundle.v1` in `full` and `certified` forms; verification as of closure; witnessed times; disclosure deadline; `decision/target` compare-and-swap with deterministic tie-break; `compromised-since` handling; idempotent acceptance with provenance. Exercise SE04 target binding and final approval independently of service custody. Supply early receipt and conflict examples for SI07/SI10 and verifiable closure and member decision fixtures for P107-014 and SJ03. |
 | P103-018 | Interim bundles and early certainty | todo | P103-017 | `interim` form for `open-live` with `revote: forbidden`; early closure when the outcome cannot change; witnessed; vectors for P107 brakes and lifts Use SE04–SE05 to distinguish an interim brake from final service approval. |
-| P103-019 | Supply [organization service ballots](#org-service) | todo | P103-001/002/004/016/017, P076-049 r3 design | Reuse both §11 profiles and the same compiler as P107. Deliver signed decision-bound fixtures, full bundles and OA02–OA06 results to P076-052, including refusal of a self-appointed electorate, instance or witnesses. No service listing prerequisite. |
+| P103-019 | Supply [organization service ballots](#org-service) | todo | P103-001/002/004/016/017, P076-049 r3 design | Reuse both §11 profiles and the same compiler as P107. Deliver signed decision-bound fixtures, full bundles and OA02–OA06 results to P076-052, including refusal of a self-appointed electorate, instance or witnesses. Return verified timing and per-role winner evidence for the [SI controls](076-federation-identity-and-network-selector/service-evidence-implementation.md#controls) in SJ03 and SJ07. No service listing prerequisite. |
 | P103-020 | Review [dynamic org electorates](076-federation-identity-and-network-selector/organization-service-decisions.md#registry) | deferred | P103-019, P076-052 | Specify registry authority, offline continuity, conflicts and recovery. Reject stale, split or rolled-back membership histories. Freeze a decision's snapshot through membership changes. Outside the initial D9 gate. |

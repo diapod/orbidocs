@@ -546,10 +546,12 @@ measurements for r3 remain open.
    Prepare separate fixtures for the combined profile.
 2. P076-050 uses P024-014, P104-016/020 and P105-005 inputs. Extend
    `capability-binding` with one pure, version-specific decision over
-   supplied facts. Return verified coordinates, signer sets, status
-   and refusal reason. Keep database access, clocks and network I/O in
-   the callers. Reuse P076-018 detached collection, P076-022 operator
-   issuance and P076-023 refresh. No new signing engine or directory.
+   supplied facts. Share the [requirements](service-evidence-implementation.md#requirements)
+   with P076-052 and P107-014. Return verified coordinates, signer
+   sets, status, proposed pin updates and refusal reasons. Keep
+   database access, clocks and network I/O in the callers. Reuse
+   P076-018 detached collection, P076-022 operator issuance and
+   P076-023 refresh. No new signing engine or directory.
 3. P107-014 supplies Guardian decisions and brakes. P076-052 supplies
    the org checks and signed OA cases using P103-019. P025-013 verifies
    registration, withdrawal and per-use projections through the same

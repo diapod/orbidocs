@@ -100,7 +100,14 @@ shape omits official claims. At [P076-051](../../40-proposals/076-federation-ide
 join S006 verification, S031 withdrawal facts, P107-014 Guardian
 decisions and [P076-052](../../40-proposals/076-federation-identity-and-network-selector/organization-service-decisions.md#rules)
 organization approvals. Check fixed roster and verifier pins offline
-at admission. Preserve the last roster revision across removal.
+at admission even before any ballot. Supply the
+[last accepted roster pin](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#continuity)
+for each org in this lineage, including after removal. Keep proven
+absence distinct from a missing handoff. Compare membership at
+the previous revision in S006. During replay supply the pin at each
+predecessor. Commit the resulting pins with the accepted head.
+Exercise rollback, renumbering and rejected advances in SI02/SI06
+and SJ08.
 Require all signed role references and their detached proofs offline.
 Evaluate the signed mandate, v3 scope, v2 endorsement
 and withdrawals before exposing an official directory in a successor.
@@ -132,9 +139,10 @@ At [SJ08 recovery](../../40-proposals/076-federation-identity-and-network-select
 retain the verified head together with its replay evidence. Reconcile
 S031's withdrawal history and time floor with P107's separate status
 evidence before exposing current official weight. An older archive
-cannot lower a retained floor. A failed candidate cannot erase
-independently verified withdrawals. Keep the prior accepted head
-on refusal. Preserve pending heads and gaps across interruption.
+cannot lower a retained floor. Neither a failed candidate nor a
+later dispute can erase independently verified withdrawals.
+Keep the prior accepted head on refusal. Preserve pending heads
+and gaps across interruption.
 If retained state is lost, require an independent recovery anchor
 and fresh coverage. Never restore an official label as fact.
 

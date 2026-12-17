@@ -113,10 +113,15 @@ The following are local observations. No extra result enters the pack.
 
 Return S006 `scope`, `history`, `admission` and `use` with the
 [P076-050 stages](../076-federation-identity-and-network-selector/service-evidence-implementation.md#result).
-Keep signed historical facts separate from current results. Preserve
-each status source's highest known and fully verified progress across
-restart. Never import facts from a rejected pack. Verify independent
-negative evidence on its own path. Keep the [D11 local exception](../105-swarm-genesis-founding-ceremony.md#continuity)
+Use the same [role requirements](../076-federation-identity-and-network-selector/service-evidence-implementation.md#requirements)
+for G4 and the loader. Verify roster pins even without a ballot.
+Compare the proposed pin updates in both readers. Only S041 commits
+them with the accepted head. Keep signed historical facts separate
+from current results. On restart preserve both the highest
+authenticated head and the last fully verified checkpoint for
+each source. Never import facts from a rejected pack. Verify
+independent negative evidence on its own path. Keep the
+[D11 local exception](../105-swarm-genesis-founding-ceremony.md#continuity)
 separate. On an explicit fresh-install decision, report
 `continuity-unverified` and leave predecessor checks unresolved until
 authenticated replay. Neither that state nor a local D12 discontinuity
@@ -298,7 +303,7 @@ independently verified withdrawals. Never truncate a proof to fit.
 | Input needed before D9 | Producer and boundary |
 | --- | --- |
 | Common and family fixtures | P105-005 supplies RP inputs first. P105-017 with P076-045, P106-002 and P107-001 extend them independently. P105-004 and P105-006 verify the assembled result. |
-| Service and C5 evidence | P076-050 supplies SI and P076-052 supplies OA. P076-051 replaces isolated results with owner evidence, including P054-14 for routes and P107-014 with P107-008 for member gates. P107-003/004 also supply C5 targets, coverage and bounded verification. |
+| Service and C5 evidence | P076-050 supplies the [SI manifest](../076-federation-identity-and-network-selector/service-evidence-implementation.md#case-manifest) and P076-052 supplies OA. P076-051 maps each isolated result to verified owner evidence, including P054-14 for routes and P107-014 with P107-008 for member gates. P107-003/004 also supply C5 targets, coverage and bounded verification. |
 | Four policy references | P105-019 uses the P112-003 and P113-003 validators. Deliver the projection and measurements before the full wizard. |
 | Capacity | Supply the composition to P105-014 and P104-019 before closing RC10. Only the root measurements of those tasks gate D9. |
 
@@ -337,7 +342,7 @@ Use independent profiles for siblings at the same version.
 | RC04 | SJ01, SJ03, RP04 | Run the single and dual G to B controls. Reject a missing org vote, swapped roles and a changed roster under the original pin. Compare G4 and CLI resolution of three vs four participants, three yes with and without abstention, ratification and both org signatures. Omit then mask an exact service override. Exercise both warm-up phases, a dangling mandate, an expired appointment, an altered nested proof and a ratchet violation. Change only a custody rule in a valid pack and require failure under the original signatures. |
 | RC05 | SJ03–SJ04, RP07 | Run the [C5 controls](#c5). Remove or swap the two approvals and change only one alias. Reject a pending fold, missing historical coverage, an unrelated lift and a changed document without its basis. Omit a final change by copying the predecessor entry. Require refusal even with an empty field diff. Replay two successive changes and a losing competing decision in either arrival order. Accept the final winning state or a valid lift. A brake survives changed keys, routes and grant IDs. |
 | RC06 | RP08, SJ01, SJ05–SJ06 | Run the signed two-alias directory through admission and restart. For a verified answer require one trust entry, one observation and total weight two even with the same authenticated embedded node on another route. An unbound local copy adds nothing. Test independent directories and conflicting offers. A stale alias, wrong peer or invalid query answer adds no weight. Repeat the P054-14 attempt bound. |
-| RC07 | SJ04, SJ07–SJ08 | Compare B through E, the delayed C startup and the gap. Replay the original SI08 chain after expiry. Drop each status view separately. Expect `use=unverified` with `projection/stale-view` on otherwise eligible requests. With a verified withdrawal expect `withdrawn` even during an incomplete refresh. Reject omission of the unexpired withdrawal. |
+| RC07 | SJ04, SJ07–SJ08 | Compare B through E, the delayed C startup and the gap. Restore the last org pin across absence and distinguish first verification during a contest from a later dispute over a verified withdrawal. Replay the original SI08 chain after expiry. Drop each status view separately. Expect `use=unverified` with `projection/stale-view` on otherwise eligible requests. With a verified withdrawal expect `withdrawn` even during an incomplete refresh. Reject omission of the unexpired withdrawal. |
 | RC08 | RP09, NR01–NR08, NR10 | Run G and D with actual validators and AP01–AP02. Compare G4, G5, signed import, loader and consumer at shared stages. Synthetic pins fail activation. A substituted view, unauthorized revision or missing evidence blocks the proposed set despite valid service proof. Recheck changes between review and signing. Compare only permitted disclosures. In Responsibility reserve a synthetic marker on day 18. Across D and E keep the original deadline. Check one tick before day 62 and erase at that cutoff. |
 | RC09 | RP06, SJ07–SJ08, NR11 | Re-sign D with one corrupted signature component on its withdrawal. Separately supply the issuance target with changed canonical bytes under D's unchanged pin. Expect S006 `signatures/invalid-signature` or J `digest-mismatch` respectively. Each leaves C and its pins intact. Independently deliver the valid withdrawal against C and require zero official weight. Admit the corrected D. Interrupt valid startup before and after commitment. Compare replay, restart and older-backup recovery against a continuous reader, including accepted floor, pins, status progress, remedies and no fallback after evidence loss. |
 | RC10 | RP01, RP10, SJ09–SJ10, NR09–NR10 | Measure the joint chain, both full ballots, withdrawal reserve and each offline boundary at the limit and one beyond. Repeat cold, warm and in permuted input order. With bad pack approval and 128 planned signature pairs in J expect `pack-approval`. With 129 pairs expect `over-budget` before signature work. Exercise 257 directly on the same counter. Exceed both J and service plans and report J first. With J within bounds expose the service excess at `dependencies/over-budget`. Reject an oversized recovery with a correct raw pin and preserve the previous output and head. |

@@ -298,14 +298,17 @@ decision about who can independently verify it.
 ## Next actions and implementation recommendations {#handoff}
 
 1. P076-050 owns both closed v2 layouts, the combined pack schema and
-   the shared S006 comparisons. Supply fixed role results to SI07.
+   the [S006 requirements and comparisons](service-evidence-implementation.md#requirements).
+   Only the isolated SI tests may substitute fixed role facts.
    P103-019 supplies verifiable organization fixtures using P103-001,
    decision-core, P103-016 and P103-017. Reuse P104 record checks.
    P107-014 supplies only the Guardian decisions and brakes.
-2. P076-052 composes those outputs and implements roster admission,
-   exact rule resolution and target checks. Derive a bounded list of
-   required approvals as data. Share it across G4, the CLI, S041 and
-   S006. Reuse P076-018 collection and P076-022 signing. Keep storage,
+2. P076-052 verifies roster admission and actual org approvals against
+   the same bounded list used by G4, the CLI, S041 and S006. Reuse
+   P076-050 for rule selection, target derivation and the proposed
+   roster update. Supply checked snapshot, clock, contest and finality
+   facts for the [SI controls](service-evidence-implementation.md#controls).
+   Reuse P076-018 collection and P076-022 signing. Keep storage,
    transport and issuing policy out of Electum. No new ballot engine,
    official service dependency or generic command interpreter.
 3. Supply the OA fixtures to P076-051 and P105-016 before their runs.

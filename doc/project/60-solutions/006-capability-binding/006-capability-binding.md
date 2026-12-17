@@ -281,9 +281,12 @@ facts, effective mandate, operation, caller, clock and withdrawal view
 as data. Return separate scope, history, admission and use results
 with stable stages and reasons. S041 commits the head. P107 supplies
 Guardian decisions and brakes. [P076-052](../../40-proposals/076-federation-identity-and-network-selector/organization-service-decisions.md#proofs)
-supplies org decisions. Match the exact set in `decision-refs`
-against the trusted mandate and org rules. Check both ballots
-independently of custody. Check approval continuity at every handoff.
+supplies org decisions. Derive the [requirements](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#requirements)
+from the verified base and body for the CLI, G4 and loader. Compare
+both checked targets and winners against those requirements and the
+signed `decision-refs`. Keep custody independent. Reuse the same
+roster comparison before the first ballot. Return proposed pin changes
+for S041. Recheck effective endorsement rules at every handoff.
 S031 owns feed evidence. Never infer a voting quorum from custody or
 reuse a positive result by act ID alone.
 
@@ -308,7 +311,9 @@ Supply the same four results and first failure per check for
 [RC04–RC09](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#outcomes).
 A valid service inclusion remains an input to S041. S041 alone
 commits the combined head after checking the other families.
-Keep a verified target withdrawal effective on partial refresh.
+Preserve [withdrawal precedence](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#withdrawal-precedence)
+on partial refresh or later dispute. Report the dispute independently.
+A first contested attempt establishes no verified withdrawal.
 The caller owns [rechecking before count](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#use)
 and discarding decisions based on changed facts.
 

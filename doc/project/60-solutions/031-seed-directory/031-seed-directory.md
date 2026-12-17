@@ -268,9 +268,13 @@ including responses waiting on a different directory.
 
 For [P076-052 OA06](../../40-proposals/076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance)
 carry competing org votes and contest evidence in the versioned feed.
-Group by role, target and base. Supply the original evidence to the
-shared verifier. In SJ07 retain the verified earlier rejection across
-restart and refuse official weight even with a fresh withdrawal view.
+Use the [P076-050 evidence index](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#evidence-index).
+Preserve exact bytes and provenance for each receipt variant. Supply
+competitors by role, target and base even when their specifications
+are absent from the grant. In SJ07 retain the verified earlier
+rejection across restart and refuse official weight even with a fresh
+withdrawal view. In SJ08 restore a verified withdrawal independently
+of later disputes. A contested first submission alone supplies none.
 Keep Guardian decisions in the independent P107 view.
 
 Persist authenticated withdrawal checkpoints and the signed facts
