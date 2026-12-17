@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:orbiplex:schema:p059-provider-publication-response.local:v1",
   "title": "P059 provider publication result",
-  "description": "Closed publication outcomes on the local operator route. Only a provider receipt yields confirmed. Request validation and general host failures use the identity error contract.",
+  "description": "Closed publication outcomes on the local operator route. Only a provider receipt yields confirmed. In v1, no-effect is terminal even with HTTP 503. Branch on status and never replay that CAS. Request validation and general host failures use the identity error contract.",
   "oneOf": [
     {
       "type": "object",

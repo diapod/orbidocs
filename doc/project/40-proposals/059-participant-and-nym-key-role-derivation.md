@@ -1278,7 +1278,13 @@ selects `publish` with the last confirmed operation or `resume`.
 **Local response revision, 2026-12-17.** The previous local mapping
 (Orbidocs `368ca2db`, Node `88114570d`) grouped expiry without effect
 with a provider refusal. Preserve HTTP 503 and the reason while
-distinguishing these outcomes in the status field.
+distinguishing these outcomes in the status field. Clients branch on
+`status` even for HTTP 503. The terminal `no-effect` result forbids replay
+of that CAS. Reserve HTTP 409 for this outcome in the next route version.
+An invalid result at Schema Gate returns `outcome-unknown` with `resume`.
+The daemon records the closed variant and schema location without response
+data and increments `metrics.p059_publication_egress_failures` in its
+process health snapshot.
 The [closed response](../../schemas/p059-provider-publication-response.local.v1.schema.json)
 distinguishes a receipt, owner settlement, refusal and expiry without
 effect. General request and host errors keep their identity API shape.
