@@ -1226,9 +1226,10 @@ track.
 
 ### Direct-copy policy tracker {#f2f-tracker}
 
-Apply the [audience rules in P042-F2F-001 revision 1](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience).
-The frozen design supplies the selection criteria. P065-F2F-001
-still requires evidence from the resolver and receiving policy.
+Apply the frozen [P042-F2F-001 audience rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
+and [P040-F2F-001 permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions),
+both at revision 1. P065-F2F-001 still requires evidence from the
+resolver and receiving policy.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |

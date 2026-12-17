@@ -89,12 +89,14 @@ still unimplemented composition, and the owner reports `execution/state=not-enab
 
 ### Proposed direct-copy consent identifier {#f2f-consent}
 
-[P024-F2F-001](024-capability-passports-and-network-ledger-delegation.md#f2f-tracker)
-proposes `inac.direct-copy` for pre-issued readable best-effort delivery
-using the existing `inac-push@v1` profile. The reviewed registry has no
-dedicated passport ID for this purpose. `inac.push` is host-local,
-`inac.invitation` selects invitation checks and `memarium.custody`
-selects custody checks. Do not reuse Messaging authority.
+[P040-F2F-001 revision 1](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1)
+selects `inac.direct-copy` for pre-issued readable best-effort delivery
+using the existing `inac-push@v1` profile. Registration remains with
+[P024-F2F-001](024-capability-passports-and-network-ledger-delegation.md#f2f-tracker).
+The reviewed registry has no dedicated passport ID for this purpose.
+`inac.push` is host-local. `inac.invitation` selects invitation checks
+and `memarium.custody` selects custody checks. Do not reuse Messaging
+authority.
 
 This name is unregistered. Require canonical registration and parity
 before enabling that [P040 row](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions).

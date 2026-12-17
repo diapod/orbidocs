@@ -200,8 +200,8 @@ still sovereign-operator issuance.
 
 #### Private consent for direct copies {#f2f-consent}
 
-**Proposed, 2026-12-17.** For [P040-F2F-001](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#issuer)
-let an authenticated participant issue a direct V1 consent solely for
+Under [P040-F2F-001 revision 1](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#issuer)
+an authenticated participant may issue a direct V1 consent solely for
 that participant's allocation at the receiving node. Check the trusted
 owner binding, explicit decision, signing purpose and operator ceilings
 before signing. Require the exact target node, issuer, authorized caller,
@@ -829,6 +829,10 @@ none of these tasks waits for P098 completion. All rows are unimplemented `todo`
 | P024-013 | Provision participant memory-view grants | todo | P024-011; P024-012; P036-014 | Deliver the explicit request/issuance/delivery/lookup/renewal/revocation path frozen in 011 through the existing admitted issuer and custody owners. S006 only verifies supplied authority; it is not the issuer. Record the concrete owner ports and issuer-policy profile before closure; no UI self-issuance, new authority root or automatic broad Personal grant. Prove real P/Q can obtain and use distinct scoped grants, wrong issuer/subject/view refusal, unavailable issuer, expiry, renewal and revocation, without shared UI credentials. Use owner view fixtures; filtered storage/read acceptance remains P036-013. | P036-013; P098-009 |
 
 ### Direct-copy consent tracker {#f2f-tracker}
+
+The [permission design](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1)
+is frozen at revision 1. P024-F2F-001 still requires P024-010,
+registration and evidence of issuance by ordinary participants.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |

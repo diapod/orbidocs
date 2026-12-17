@@ -247,7 +247,7 @@ Multiple-custody is explicit:
 
 #### Direct copies under a receiver's policy {#f2f-custody}
 
-**[Permission baseline, revision 1 candidate](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1), 2026-12-17.**
+**[Permission design frozen, revision 1](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1), 2026-12-17.**
 For these transfers apply the [class and grant matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
 and [return rules](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return) in place of
 the general author request, ingest and lookup defaults above.
@@ -255,7 +255,7 @@ An authorized forwarder need not be the author. Keep the receiver's
 decision private. The descriptor's `artifact/id` covers the entire
 transferred buffer.
 
-**Proposed, 2026-12-16.** For [P042 direct copies](042-inter-node-artifact-channel.md#f2f-publications)
+For [P042 direct copies](042-inter-node-artifact-channel.md#f2f-publications)
 the participant decides what to accept and the operator bounds node resources.
 A readable local copy and a sealed deposit serve different purposes. Keep
 the following decisions independent. Refuse any use without its own basis.
@@ -610,7 +610,7 @@ Tradeoffs:
 ## Open Questions
 
 - For custody outside F2F, which uses require additional scope axes?
-  The [F2F candidate](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+  The [frozen F2F permission matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
   reuses typed P024 profiles with stricter local checks.
 - Should `agora-author-proof.v1` be generalized to a reusable
   "short-lived self-proof" artifact family, since the same pattern
@@ -618,8 +618,8 @@ Tradeoffs:
 - Should `digest` cover `authored/at`-range windows by default, for
   efficient incremental reconciliation, or should range-digest be a
   later addition?
-- Should custody acceptance be allowed to be anonymous (a passport
-  bearing only a custodian pseudonym), or must the custodian's node
+- Outside the F2F profile, should custody acceptance allow a passport
+  bearing only a custodian pseudonym, or must the custodian's node
   identity always be resolvable?
 - How should custodian-held copies be evicted on author-initiated
   right-to-forget without violating the author-sovereign intent when
@@ -631,13 +631,13 @@ Tradeoffs:
 
 Use [P042-F2F-001 revision 1](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
 and the shared [F2F acceptance fixtures](042-inter-node-artifact-channel.md#f2f-acceptance).
-The admission design is frozen. Review the [permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance)
-as additions to all ten cases. The candidate leaves implementation,
-Schema Gate and four-node qualification open.
+Apply the [frozen permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance)
+to all ten cases. Both design inputs are frozen. Implementation,
+Schema Gate and four-node qualification remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P040-F2F-001 | Freeze independent permissions | in-progress | P042-F2F-001 | Review [revision 1 candidate](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1), F-01–F-07 and the F2F01–F2F10 decisions. Pin local issuance, class and grant combinations, independent use and return rights, debit coverage, exact bytes, deadlines and owner isolation. Record a dated design freeze separately from runtime evidence. |
+| P040-F2F-001 | Freeze independent permissions | done | P042-F2F-001 | [Design frozen, revision 1, 2026-12-17](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1). F-01–F-07 fix local issuer authority, the class and grant matrix, independent use and return rights, debit coverage, exact bytes, deadlines and owner isolation. [F2F01–F2F10](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance) define the expected results. P040-F2F-002–005 own the storage and recovery checks. |
 | P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036-014 | With rotation off run F2F03/06/09 on exact buffers. Use a recording return boundary. Check sealed storage without a key, host and owner limits, crashes after debit and after commit before the receipt, cleanup, competing writes, exact retry, expiry and restart. Compare AD and Memarium owner guarantees before adding storage. |
 | P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F02, F2F07 and F2F09 evidence at the custody boundary. Separate historical admission, promised hold and current readback after expiry and rotation. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
 | P040-F2F-004 | Bound inventory and exercise opt-in rotation | todo | P040-F2F-002, P042-F2F-005 | Run [F2F09 storage vectors](#f2f-rotation-tests) against the owner port with resolved dispositions. P042-F2F-003 covers transport. Prove concurrent reservations, stable ordering, physical headroom and restart. Preserve promises and refuse unsafe replacement. |

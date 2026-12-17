@@ -10,12 +10,17 @@ Based on:
 
 ## Executive summary {#revision-1}
 
-**Revision 1 candidate, 2026-12-17.** Proposed for
-[P040-F2F-001](../040-custodial-redelivery-and-tombstones.md#f2f-tracker).
-[P042-F2F-001 r1](../042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
-is frozen. This review supplies its permission and accounting inputs.
-It leaves Alpha, the active registry, executable schemas and ordinary
-INAC traffic unchanged.
+**Design frozen, revision 1, 2026-12-17.** This closes
+[P040-F2F-001](../040-custodial-redelivery-and-tombstones.md#f2f-tracker)
+for the optional [P042-F2F-001 revision 1](../042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+profile. F-01–F-07 fix the [permission matrix](#permissions), grant
+accounting, custody, recovery and owner isolation. The
+[F2F01–F2F10 expectations](#acceptance) form part of this design.
+Changes to these decisions require a new revision.
+
+The freeze leaves the Alpha release gate, active registry, executable
+schemas and ordinary INAC traffic unchanged. Issuance, storage and
+return still require implementation and qualification.
 
 A may send B a public comment, opinion or released rumor. B may keep it
 privately without displaying it. Alternatively A may entrust an opaque
@@ -32,7 +37,7 @@ the inner author, topic or record ID on a sealed request. A peer consent
 is private even when the underlying publication is public.
 
 **Source review at Node `16e6cbe7e`.** The following inputs discriminate
-between existing mechanisms and the proposed guarantees.
+between existing mechanisms and the requirements of revision 1.
 
 | Probe | Existing boundary | Consequence |
 | --- | --- | --- |
@@ -42,7 +47,7 @@ between existing mechanisms and the proposed guarantees.
 | Lose the reply after a debit | The INAC ledger keys custody consumption by transfer ID and cleans consumption rows after 30 days. | Bind attempts before debit and check coverage independently. |
 | Deposit a blob | `ad-host/src/acceptors.rs` defaults to Personal in isolation. `daemon/src/config.rs` defaults to Public. `memarium-host/src/lib.rs` writes a parsed envelope keyed via the blob ID. | Require explicit private allocation and exact bytes. |
 
-## Proposed decisions
+## Frozen design decisions
 
 ### F-01. Who may give consent {#issuer}
 
@@ -177,7 +182,7 @@ admits other shapes for other traffic.
 | Transfer class | Retention | Mode | Capability ID | Sole scope profile |
 | --- | --- | --- | --- | --- |
 | `f2f-agora-record.v1` | `best-effort`, prompted | `invitation-passport` | `inac.invitation` | `inac-invitation@v1`, single use |
-| `f2f-agora-record.v1` | `best-effort`, pre-issued | `capability-passport` | `inac.direct-copy` (proposed) | `inac-push@v1` |
+| `f2f-agora-record.v1` | `best-effort`, pre-issued | `capability-passport` | `inac.direct-copy` (unregistered) | `inac-push@v1` |
 | `f2f-agora-record.v1` | `committed` | `custody-passport` | `memarium.custody` | `memarium-custody@v1` |
 | `f2f-memarium-blob.v1` | `best-effort` or `committed` as approved | `custody-passport` | `memarium.custody` | `memarium-custody@v1` |
 
@@ -408,18 +413,21 @@ evidence before each positive check. Repeat with stale evidence.
 | F2F09 | Run the [P040 storage vectors](../040-custodial-redelivery-and-tombstones.md#f2f-rotation-tests). Set one record, exact byte cap, 3600 s duration, later expiry and commit at 10 s. Try a two-hour promise, plus one byte and a 31-day metered grant under 30-day coverage. | Refuse incompatible terms. Available at 3609 s and unavailable at 3610 s. After a crash between owner commit and receipt, repair only the receipt. Cleanup, concurrency and rotation cannot refresh the term or restore a spent use. |
 | F2F10 | Select a restricted family, an unreleased rumor or a public act forbidding direct identification. Try sealed relabeling and automatic recovery to a different audience. | No peer probe, payload, grant issuance for that attempt or fallback. Preserve independent lawful routes. |
 
-## Open questions
+## Checks after the design freeze
 
-- Can existing private retrieval carriers and their handler selection
-  prove the full return binding without extending the contract?
-- Which storage owner meets the exact deadline, isolation and physical
-  reclamation tests under the configured limits?
+- **P040-F2F-002 and P040-F2F-004.** Verify which storage owner meets
+  the deadline, isolation and physical reclamation requirements under
+  the configured limits.
+- **P040-F2F-005.** Check whether the existing private retrieval
+  carriers and handler selection can prove the full return binding.
+  If they cannot, keep recovery disabled pending contract review.
 
 ## Next actions {#owners}
 
-1. Review F-01–F-07 and the matrix under P040-F2F-001 before freezing.
-   P024-F2F-001 owns local issuance and registry work. P042-F2F-006
-   owns encoding and parity. Preserve the frozen admission baseline.
+1. P024-F2F-001 owns local issuance and the [P072 registration gate](../072-capability-registry.md#f2f-consent).
+   P042-F2F-006 owns encoding and parity against both frozen designs.
+   Keep the unregistered grant disabled until registration and parity
+   checks pass.
 2. Run P040-F2F-002 with a recording return boundary. P040-F2F-004
    covers inventory and P040-F2F-003 covers release. P040-F2F-005
    must prove the live return before P042-F2F-004 qualification.

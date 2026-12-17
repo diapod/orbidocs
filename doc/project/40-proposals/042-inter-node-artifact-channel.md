@@ -586,7 +586,7 @@ admission and owner-bound replay. Refuse oversize transfers before
 sending bytes. Neither `already-present` by native ID nor an attestation
 alone satisfies this profile.
 
-The [P040-F2F-001 candidate](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+The [P040-F2F-001 revision 1 matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
 narrows the usable grant combinations under that grammar. Require
 inline ciphertext inside an inline sealed envelope. A generic V2 shape
 pass grants no reserved-class authority. Keep independently authorized
@@ -986,6 +986,11 @@ ordinary participants as well as deterministic pre-issued fixtures.
 ## Follow-Up / Next Actions
 
 ### Direct publication copies {#f2f-tracker}
+
+P042-F2F-006 consumes the frozen [admission](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1)
+and [permission](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1)
+designs, both at revision 1. Schema Gate remains open. P042-F2F-004
+requires separate four-node evidence.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
