@@ -719,6 +719,9 @@ node/
 
 Proposed for [P040-F2F-002](040-custodial-redelivery-and-tombstones.md#f2f-tracker)
 and [P042-F2F-002](042-inter-node-artifact-channel.md#f2f-tracker).
+Use the [P042 evidence levels](042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).
+Bind a private claim to one verified attempt. Read its committed outcome
+and its current availability separately, including after rotation.
 Reuse the existing content store and owner-scoped facts. Keep the verified
 record or opaque deposit separate from observations of sender, path,
 time, authority and retention. Bind each claim to the admitted local

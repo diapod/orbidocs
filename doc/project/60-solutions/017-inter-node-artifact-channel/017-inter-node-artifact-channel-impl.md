@@ -287,6 +287,23 @@ alone supplies no owner binding, read authority or erasure policy. Test
 these separately in [P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel.md#f2f-tracker)
 before using this path for peer deposits.
 
+For [P042-F2F-006](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar)
+run both contract copies through the AD and INAC validation paths.
+Test the [reserved classes](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)
+before the V1 peer allowlist and automatic admission branches in
+`authorize_push_for_policy`. Require the grant matching the operation
+even on a trusted session. Pass a verified binding to the AD owner
+before terminal replay. The ordinary invitation and Messaging paths
+keep their existing semantics.
+
+Reuse the peer worker for both legs of negotiation. At
+`node:daemon/src/peer_runtime_host.rs` the established-session path
+avoids dialing but still selects by node. Pin the worker generation
+from the verified reply through enqueue and send. Refuse a stale
+generation before copying payload to a replacement worker. Exercise
+F2F03 with a reconnect to the same node. Bind the inbound reservation
+to the session that issued it as well.
+
 ### Open-kind handlers
 
 Open artifact kinds are registered as Artifact Delivery inbound acceptors.

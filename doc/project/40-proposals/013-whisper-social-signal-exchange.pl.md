@@ -522,6 +522,9 @@ publikacją `public-gossip`. Nie upubliczniaj w tym celu prywatnego sygnału.
 Jeszcze przed zaoferowaniem kopii sprawdź krąg odbiorców, zgodę autora
 i wymogi anonimowości. Bezpośrednie doręczenie może ujawnić związek
 węzła z nymem.
+Przed dodaniem INAC zastosuj [reguły wyboru planu P042](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
+W F2F01 odrzuć wysyłkę do znajomego bez klasyfikacji. W F2F10 zakaz
+ujawnienia wyklucza nawet zapytanie o obsługę takiej kopii.
 
 W [F2F08 i F2F10](042-inter-node-artifact-channel.md#f2f-acceptance)
 usuń duplikaty przed zastosowaniem reguły liczenia źródeł w kontekście.

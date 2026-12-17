@@ -719,6 +719,13 @@ of `friends` says nothing about B's choice. Keep both lists local.
 
 **Implementation recommendations.** Exercise P065-M6 with local policy data
 before adding a resolver or policy hook.
+Use the [P042 snapshot](042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
+for inline and configured plans. Resolve once per approval. Bind
+each opaque peer attempt to the approved recipient. Revalidate
+against current evidence without replacing the snapshot. Group
+membership never substitutes for a scoped grant or proof of support.
+An invitation prompt covers only that copy. Neither acceptance nor
+replay creates a contact, reactivates a blocked one or changes classes.
 
 - At A, reuse AD `group` and `resolve_group` for candidate selection.
   Bind the group to the selecting participant. A same-named configured
@@ -1213,5 +1220,5 @@ track.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P065-F2F-001 | Bind selection and receiving policy independently | todo | P065-M6, P040-F2F-001 | Compare group expansion and explicit targets. Demonstrate default denial, opt-in, asymmetric membership, ambiguous identity and owner isolation. Resolve [finite allowances](#f2f-overrides) by contact, group and kind. Record any missing input before extending the evaluator. |
-| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-001, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. No rights via friendship alone. |
+| P065-F2F-001 | Bind selection and receiving policy independently | todo | P065-M6, P040-F2F-001 | Compare named, group and explicit targets before node deduplication. Exercise empty, shadowed, partially resolved and changed groups. Pin grants through dispatch. Demonstrate default denial, opt-in, asymmetric membership, ambiguous identity and owner isolation. Resolve [finite allowances](#f2f-overrides) by contact, group and kind. Record any missing input before extending the evaluator. |
+| P065-F2F-002 | Exercise bounded automatic admission | todo | P065-F2F-001, P042-F2F-002 | Apply [F2F04, F2F06 and F2F09](042-inter-node-artifact-channel.md#f2f-acceptance) at the policy boundary with withdrawal between offer and push, restart, conflicting group overrides, lower limits, device changes and a second local participant. Refuse a mismatched recipient before cached results. Exercise repeated prompts with automatic contact creation enabled. No implicit contact changes. |

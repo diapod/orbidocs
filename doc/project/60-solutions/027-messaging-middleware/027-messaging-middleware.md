@@ -722,6 +722,9 @@ sent or stored by the card. Hiding the source must hide its preview.
 In F2F09 release the last direct claim through rotation and reopen the
 conversation after restart. No stale card or cached preview survives.
 The contact's independent Messaging permission remains unchanged.
+For [P042 recovery](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence)
+assert zero Messaging status queries, new message grants or deliveries
+when the sender reconciles an uncertain direct copy.
 
 ## Implementation Tracker
 

@@ -3467,6 +3467,10 @@ A peer receives no submission authority. Its receipt never counts as a
 relay observation. Reuse the readback evidence per selected relay for
 [F2F01, F2F02 and F2F07](042-inter-node-artifact-channel.md#f2f-acceptance).
 Report absence or removal only to the extent that relay attests it.
+Use the [P042 decision table](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
+Keep one destination-bound submission per SQLite destination or
+physical Matrix room. A lost peer reply must never replay it. In
+F2F02 compare the journal before and after peer recovery.
 
 ### Delivery Integration Tracker
 

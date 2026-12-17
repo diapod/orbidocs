@@ -265,14 +265,19 @@ Reuse peer, schema, content type, artifact bounds, `max_bytes`, `max_records`,
 expiry and revocation checks. Apply any `duration_seconds` at the storage
 owner. Keep target space, aggregate budgets and viewer preferences in
 local policy. Test existing scope data and exact artifact grants before
-proposing any wire change.
+proposing any wire change. The [P042 admission contract](042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)
+binds the scoped grant to a reserved transfer class. An invitation
+can lead to best-effort local retention under B's own policy. A
+commitment or a sealed deposit always needs a scoped custody grant.
+The admission owner checks it even on a trusted connection.
 A transport limit alone cannot establish durable retention or authorize
 inspection of an encrypted inner kind. For sealed custody limit the outer
 class or require verifiable evidence of the allowed class. Never trust a
 sender label or decrypt to classify.
 
 For this profile, realize the Transfer step through AD and INAC
-`push` under the scoped grant. No additional listener is needed.
+metadata-only `offer` followed by a bound `push` under the scoped grant.
+No additional listener is needed.
 Use [Memarium](036-memarium.md#f2f-storage) by default or an equivalent
 receiver-configured target. Reuse the encrypted `memarium-blob.v1` path
 for opaque custody where supported. The current blob acceptor's target
@@ -292,15 +297,20 @@ decrypt and verifies recovered bytes, ID and signature before use.
 
 Report a durable hold only on receiver evidence of committed storage
 and its deadline. A successful push or the sender's own indefinite
-self-custody supplies no such evidence.
+self-custody supplies no such evidence. Use the
+[P042 readback contract](042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence)
+after a lost reply. Verify the current reader before replay. A
+consumed grant alone confers no readback right. Preserve a minimal
+outcome through the attempt deadline even if the bytes rotate sooner.
 
 - Admit within the intersection of sender terms, current passport and
   local policy. Bound bytes, records and lifetime per peer and in total.
   Reserve capacity atomically against concurrent arrivals. Commit a hold
   only with durable storage. Reconcile interrupted writes on restart.
   Freeing storage does not refund the passport's consumed `max_records`.
-- Anchor the deadline at first acceptance, bounded by the signed expiry,
-  stated duration and local ceiling. On retry distinguish the original
+- Anchor the hold at the first durable acceptance, bounded by the
+  signed expiry, stated duration and local ceiling. Neither an offer
+  nor a debit starts a hold. On retry distinguish the original
   outcome from current availability.
   Renew only through fresh consent. Revocation stops new use immediately
   on observation and ends the affected grant. Release its claim without
@@ -377,6 +387,10 @@ before parsing and check actual encoded length before admission.
    through that deadline. Afterwards require a fresh authorized attempt.
    A retry cannot recreate a rotated copy, refresh its age or claim it
    is still held. Refuse unverifiable retries after recovery.
+   A transfer debit has its own lifetime. Retain the minimal consumption
+   record through the grant's last permitted use. Reject terms that
+   outlive proven accounting coverage. Expiring attempt evidence cannot
+   reset the passport budget.
 
 ##### F2F09 storage vectors {#f2f-rotation-tests}
 
@@ -392,6 +406,7 @@ limits loose except where the vector changes them.
 | Isolation | Repeat with only the 2 KiB claim disposable, then with an 11 KiB arrival. Fill the owner limit using another contact's opinions. | Each infeasible request leaves all live claims intact. A sealed deposit cannot claim the opinion allowance. |
 | Race | Race two targets for the last owner slot with rotation off. Then race two replacements for the same oldest claim. Pin it or revoke one grant before commit. Crash before and after commit in separate runs. | At most one allocation uses the slot or the selected claim. No eviction under a stale plan. Restart yields the old set or the committed replacement, without double debit or leaked reservation. |
 | Retry | Retry at full capacity and after rotation. Reuse an attempt key with a different recipient, grant, purpose or digest. Fail storage after passport consumption. | No eviction on exact retry. No current hold after rotation. Reject changed bindings before cached success. A pre-admission debit survives a failed write without creating a hold. |
+| Debit lifetime | With `max_records = 1`, interrupt after debit. Restart and cross the attempt deadline and the ledger cleanup boundary while the grant would still be valid. | Refuse an unsupported lifetime before readiness or preserve the debit across cleanup. No new use, repeated rotation or claim from a debit alone. |
 | Lifetime | With seven days allowed locally, use a one-hour passport duration and a later signed expiry. Retry at 59 minutes. Restart at one hour. | No extension. The claim is unavailable at the original deadline. Refuse a two-hour promise under the same limits. |
 | Reclamation | Retain a second independent claim on shared bytes. Retry a rotated transfer. Simulate an append-only target with no staging space. | No false physical credit, renewed term, resurrection or collateral deletion. Refuse before displacing anything on the full target. |
 | Overrides | Run [contact and group cases](065-local-relationship-layer.md#f2f-overrides) with both static and Flow decisions. | The same claims fit in both runs. No extra quota through multiple memberships, devices, passports, restarts or target changes. |
@@ -605,9 +620,9 @@ Use the shared [F2F acceptance fixtures](042-inter-node-artifact-channel.md#f2f-
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P040-F2F-001 | Freeze independent permissions | todo | P042-F2F-001 | Map receive, retain, read and forward decisions to existing grants and policy. Refuse missing scope. Permit authorized sealed custody without a read key and refuse access to the contents. |
-| P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036 | Exercise basic holds from F2F03, F2F06 and F2F09 with fixed limits and rotation off. Verify restart, quota races, exact retry, independent expiry and recovery by the authorized holder. |
-| P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F07 and F2F09 evidence at the custody boundary. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
+| P040-F2F-001 | Freeze independent permissions | todo | P042-F2F-001 | Map receive, retain, read and forward decisions to existing grants and policy. Pin debit coverage, the class and grant matrix for P042-F2F-006. Refuse missing scope, mode substitution and implicit custody. Permit authorized sealed custody without a read key and refuse access to the contents. |
+| P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036 | Exercise basic holds from F2F03, F2F06 and F2F09 with fixed limits and rotation off. Verify crash after debit, cleanup, restart, quota races, exact retry, independent expiry and recovery by the authorized holder. |
+| P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F07 and F2F09 evidence at the custody boundary. Separate historical admission, promised hold and current readback after expiry and rotation. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
 | P040-F2F-004 | Bound inventory and exercise opt-in rotation | todo | P040-F2F-002, P042-F2F-005 | Run [F2F09 storage vectors](#f2f-rotation-tests) against the owner port with resolved dispositions. P042-F2F-003 covers transport. Prove concurrent reservations, stable ordering, physical headroom and restart. Preserve promises and refuse unsafe replacement. |
 
 ### Other follow-up

@@ -191,14 +191,26 @@ ordinary relay admission and reject ambiguous dispatch. F2F03 must show
 local retention without a relay and no relay side effect with one.
 F2F06 exercises encrypted custody independently.
 
-Reuse `inac_peer_transport.inbound_budgets` for early size and rate
-checks. Exercise both an invitation and a passport push without an
-offer. Both require the [receiver disposition](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition)
+Apply the [P042 class and support rules](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)
+to both prompted invitations and pre-issued grants. Reuse
+`inac_peer_transport.inbound_budgets` for early size and rate checks.
+A passport push without a verified offer is a negative F2F03 control.
+Test stale replies, plain accepts and a missing reservation. No bytes
+or fetch handle leave A on unsupported paths. Keep F2F prompts
+independent of `contact_creation_after_accept`. Both positive paths
+require the [receiver disposition](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition)
 and inventory check at admission. In F2F09 verify that two device
 routes for one contact share the same local allowance. Preserve
 passport consumption independently of storage release. A transfer
 debit may precede domain refusal. It proves neither admission nor a
-live hold. Check the duration at the storage owner.
+live hold. Bind a durable attempt before any debit. Check that ledger
+cleanup cannot free a use under a still-valid grant. Check the hold
+duration at the storage owner independently.
+
+For F2F02 reconcile by [authorized readback](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence)
+without pushing again. Reject missing operation selectors before
+invitation handling. Reuse correlation and ledger patterns below.
+The Messaging status operation remains exclusive to Messaging.
 
 ## Planned Messaging Admission Reconciliation {#messaging-admission-reconciliation}
 

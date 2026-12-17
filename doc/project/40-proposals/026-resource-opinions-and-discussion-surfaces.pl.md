@@ -1618,7 +1618,11 @@ korzystają z [kontraktu intencji i wyniku P035](035-agora-topic-addressed-recor
 W [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance)
 zastosuj ścieżkę `admit -> expose -> render` danego odbiorcy do obserwacji
 lokalnych i obserwacji z Agory. Przed scaleniem według `record/id` zweryfikuj
-podpisany rekord. Zachowaj powiązania komentarzy z wpisami nadrzędnymi,
+podpisany rekord. Sprawdź skrót każdego
+[przekazu](042-inter-node-artifact-channel/f2f-admission-baseline.md#attempt)
+osobno. Różne klucze prób doręczenia dwiema drogami dają jeden wpis.
+Nowy skrót przekazu nie naprawia błędnego podpisu.
+Zachowaj powiązania komentarzy z wpisami nadrzędnymi,
 `record/about[0]` opinii i reguły jej rewizji. Ocena bez tekstu nie wymaga
 dopisywania komentarza. Stosuj tę samą politykę ekspozycji do kolejności,
 liczników, podglądów i odsyłaczy w każdym widoku. W F2F05–F2F07 ukrycie

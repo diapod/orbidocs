@@ -483,6 +483,10 @@ Exercise seeded classes, an explicit bounded opt-in and withdrawal
 through the existing predicate evaluator. The `friends` example above
 requires matching local grant policy. Preserve the seed defaults and
 test that contact or class membership alone never authorizes deposits.
+Use the [pre-resolution vectors](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#audience)
+to compare both selector orders. Keep unresolved members visible to
+the sender. An empty participant group must never resolve to a
+same-named daemon group. Check the pinned bindings again at dispatch.
 
 Compute [contact and group allowances](../../40-proposals/065-local-relationship-layer.md#f2f-overrides)
 inside the host after verifying the relationship binding. Resolve

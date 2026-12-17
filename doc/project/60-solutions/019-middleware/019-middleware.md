@@ -475,6 +475,10 @@ the domain acceptor. Keep owner resolution, grant checks, quota, writes
 and release in host services. In F2F03 compare both choices and reject
 a missing instance, forbidden call or invalid response before any write.
 This profile adds no general storage capability to AD admission.
+In the [F2F03 fixture](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#fixtures)
+invoke the evaluator only within the exact local-copy owner. Neither
+a Flow output nor sender metadata can supply the verified grant,
+declare protocol support or authorize replay.
 
 ### Multiplexed Channel Direction
 

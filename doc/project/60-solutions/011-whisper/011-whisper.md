@@ -355,6 +355,13 @@ admission. Receiving another copy never restores withdrawn influence.
 
 For F2F01 supply the required egress classification before adding INAC
 targets to an Agora plan. A route change alone cannot supply it.
+Use the [classification control](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#plans)
+with the existing unclassified relay request, then the authorized
+producer classification. Confirm the former stops before a peer offer.
+Keep a destination-bound journal separate in both runs.
+Use an ordinary released public signal for the positive case.
+Keep reserved `whisper-release` submissions on their ADC path.
+In F2F10 reject relabeling one as an ordinary direct copy.
 In F2F09 use a separate [public rumor allowance](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits).
 Rotating a local copy cannot undo a withdrawal, reset source counting
 or consume the private signal budget.

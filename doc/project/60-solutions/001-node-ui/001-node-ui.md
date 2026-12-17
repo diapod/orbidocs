@@ -458,6 +458,9 @@ presentation. Reuse authorized domain views, relationship controls and
 per-destination observations. Distinguish the forwarding contact from
 the author. Never infer relay removal from an unobserved record or
 expose a sealed deposit through search or conversation previews.
+In F2F02 and F2F09 verify the [evidence distinctions](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).
+Keep a historical result visible only to an authorized viewer.
+A rotated copy must never appear available on an old receipt.
 
 For [receiver limits](../../40-proposals/065-local-relationship-layer.md#f2f-overrides)
 show the owner the effective count, bytes, lifetime and limiting rule

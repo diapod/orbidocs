@@ -470,6 +470,9 @@ that evidence. Do not copy the body into an unbounded fact stream.
 Exercise [F2F09](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-rotation-tests)
 with shared bytes and a full target. Check logical usage and physical
 allocation separately across restart. Refuse when either is unbounded.
+Read back the [original admission and current hold](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence)
+separately. A replay after replacement must leave inventory, charges
+and the replacement order unchanged.
 A target switch must participate in the same owner and node limits.
 If the store cannot reserve across targets or recover a replacement
 without sacrificing a prior live claim, refuse that operation.

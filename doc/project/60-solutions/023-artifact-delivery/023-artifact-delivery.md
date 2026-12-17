@@ -1503,6 +1503,17 @@ Reuse `expand_plan`, `resolve_targets`, outbound checks and the runtime's
 the stage aggregate separate from publication readback. An INAC target
 requires classification even when its inner record is public.
 
+Follow the [P042 handoff table](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
+Resolve a frozen audience before node deduplication. Use the approved
+target binding to project a reserved descriptor on the peer leg only.
+If the adapter cannot isolate the class, grant, attempt key or retry,
+choose independent AD calls before the first send. Never export a
+common stage key, journal key or another recipient's identity.
+For F2F03 bind readiness to the authenticated session at dispatch.
+The ordinary adapter may stream even a small file-backed artifact.
+Refuse file-backed, local and indirect paths for these classes
+before any handoff. Test that the adapter emits no first chunk.
+
 Use separate requests up front for incompatible grants, deadlines,
 carriers or retry guarantees. Exercise unresolved groups before dispatch,
 then partial failure and lost acknowledgement. Prove safe target recovery
@@ -1531,12 +1542,19 @@ operations under their actual lifetime and size bounds. Record unmet
 [P040 requirements](../../40-proposals/040-custodial-redelivery-and-tombstones.md#f2f-limits)
 before extending a port. Keep quota ownership with the receiving store.
 
+Require the [verified attempt](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#attempt)
+before cached replay. Route the exact reserved pair to one host
+owner. Refuse a missing owner, an unknown profile or a wildcard
+match. Keep offer and readback metadata outside the author bytes.
 In `node:artifact-delivery/src/lib.rs`, standard `admit` can return a
 final ledger entry without invoking the acceptor. Its generic identity
 does not independently bind the local recipient, purpose or grant.
 Verify those bindings before replay and test a cached success after
 rotation. Reconcile a committed storage decision after a lost AD result
 by its original attempt. Never run a second replacement to repair it.
+Keep per-target recovery inside the existing retry owner. A retryable
+transport error after possible emission must enter reconciliation
+before another adapter send, including on automatic recovery.
 
 ## Must Implement
 

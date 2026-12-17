@@ -1542,7 +1542,10 @@ outside the Alpha release gate. Offer separate controls for relay
 publication and direct sharing. Preview the selected peers and explain
 possible sender linkage before approval. Let recipients edit
 [P065 standing permission](065-local-relationship-layer.md#f2f-policy),
-space limits and display preferences separately.
+space limits and display preferences separately. For F2F02 and F2F09
+show the [evidence for each target](042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).
+A recorded delivery, a promise through a date and a recent availability
+check answer separate questions. Show uncertainty after a lost reply.
 
 For F2F05–F2F07 show one entry in the appropriate thread, opinions or
 rumor view. Show "Received directly" only while that observation remains
