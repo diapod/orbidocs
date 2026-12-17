@@ -266,8 +266,10 @@ control while `inac.direct-copy` is unregistered. Expire required
 evidence before the predicate TTL and refuse at that boundary.
 P024-F2F-001 must repeat with actual issuance.
 
-For [P024-F2F-002](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
-reuse the same scope evaluation after verifying the selected profile.
+The [P024-F2F-002 probe plan, revision 1](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1)
+is frozen. Execution remains `todo`. Record the plan revision with
+each issuer and verifier result. Reuse the same scope evaluation
+after verifying the selected profile.
 Check grant, status, withdrawal and personal proof under separate
 domains and expected keys. Match one complete row before use.
 Keep verification of historical V1 signatures separate from live

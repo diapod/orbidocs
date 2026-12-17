@@ -1065,8 +1065,10 @@ P042-F2F-004 requires separate four-node evidence.
 **Additional checks, 2026-12-17.** Track [successor parity](#f2f-proof)
 separately from the frozen V1 cases. P042-F2F-006 can run the original
 fixtures independently. After cutover keep them as isolated controls.
-Use P024-F2F-002 for the successor branch of P042-F2F-006 and require
-both that branch and P104-013 before live successor admission.
+Use the [P024-F2F-002 probe plan, revision 1](024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1)
+for successor fixtures in P042-F2F-006. The frozen plan permits fixture
+preparation while Node trials are pending. Before live successor
+admission require their results, carrier parity and P104-013.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |

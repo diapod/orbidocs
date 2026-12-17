@@ -695,6 +695,11 @@ all five claims and refuse another allocation above the reduced cap.
 All three designs are frozen. Implementation, Schema Gate and
 four-node qualification remain open.
 
+For P040-F2F-005 reuse the [P024-F2F-002 probe plan, revision 1](024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1).
+Its Node results are pending. Repeat the authority checks with real AD
+and INAC handoffs in the [F2F06 transition](#f2f-cutover). An isolated
+authorization result cannot prove delivery of the original bytes.
+
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P040-F2F-001 | Freeze independent permissions | done | P042-F2F-001 | [Design frozen, revision 1, 2026-12-17](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1). F-01–F-07 fix local issuer authority, the class and grant matrix, independent use and return rights, debit coverage, exact bytes, deadlines and owner isolation. [F2F01–F2F10](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance) define the expected results. P040-F2F-002–005 own the storage and recovery checks. |

@@ -1343,11 +1343,12 @@ only X-Wing receives `kem-policy-unsatisfied` (§7.4).
 ##### Private direct copies at P104-013 {#f2f-cutover}
 
 Apply [R6](#review-decisions-r1-r7) to both AD and INAC.
-[P024-F2F-002](024-capability-passports-and-network-ledger-delegation.md#f2f-cutover)
-owns the optional composite consent, withdrawal and personal caller
-proofs. Reuse P104-016 and P104-020. Test the switch with an unsupported
-peer and an outstanding V1 hold. Refuse legacy live authority even with
-a warm cache. Verify historical bytes separately. Check the
+The [P024-F2F-002 probe plan, revision 1](024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1)
+is frozen for the optional composite consent, withdrawal and personal
+caller proofs. Node trials remain open. Reuse P104-016 and P104-020.
+Test the switch with an unsupported peer and an outstanding V1 hold.
+Refuse legacy live authority even with a warm cache. Verify historical
+bytes separately. Check the
 [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover)
 before claiming recovery across the switch. An unavailable F2F profile
 stays disabled and does not delay the common identifier cutover.

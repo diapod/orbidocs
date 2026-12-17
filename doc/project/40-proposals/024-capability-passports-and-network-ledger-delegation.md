@@ -230,8 +230,8 @@ Refuse unsupported suites or carriers. Do not silently downgrade.
 
 ##### Private consent after identifier cutover {#f2f-cutover}
 
-**Proposed, 2026-12-17.** P024-F2F-002 owns the successor to the private
-V1 profile. At [P104-013](104-post-quantum-cryptographic-migration.md#73-keys-and-identifiers)
+[P024-F2F-002](#f2f-tracker) owns the successor to the private V1
+profile. At [P104-013](104-post-quantum-cryptographic-migration.md#73-keys-and-identifiers)
 disable live F2F on any path without a qualified current profile.
 Preserve independent Agora publication. Keep the frozen V1 combinations
 as pre-cutover controls. Never rewrite signed IDs or infer consent
@@ -245,6 +245,14 @@ Reuse the [P072 registration check](072-capability-registry.md#f2f-consent)
 from P024-F2F-001. At Schema Gate compare existing scope readers and
 freeze a distinct version discriminator and exact projections. No version
 is allocated here.
+
+###### Probe plan revision 1 {#f2f-probes-r1}
+
+**Probe plan frozen, revision 1, 2026-12-17.** P024-F2F-002 remains
+`todo` until Node reproduces the issuer and verifier results below.
+The freeze covers the three checks, their controls, expected outcomes
+and completion evidence. Changing them requires a new plan revision.
+Schema Gate, carrier checks and live recovery remain separate.
 
 1. **Grant.** B directly signs a fresh grant for B's current allocation.
    Bind the federation, issuer and issuing node, target node, sole
@@ -292,8 +300,23 @@ the node fixed and both controls allowed. Substitute a service passport,
 old ID, mixed suite, wrong domain, grant, session or expired challenge.
 Reject before prompt, lookup, debit or payload as applicable. Test
 withdrawal through restart. Keep the unregistered-ID refusal in both
-profiles. Hand fixtures to [P042-F2F-006](042-inter-node-artifact-channel.md#f2f-proof)
-and current authority to the [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover).
+profiles. Run the pre-issued readable best-effort positive only after
+registration and registry parity. Record both outcomes separately.
+
+**Completion evidence.** Run the ordinary issuer and S006 in Node with
+controlled successor identities. Pair each refusal with an allowed
+control and vary one input at a time. Invalidate each signature
+component separately and require refusal in both cases. For F2F04
+record which caller and recipient passed. For F2F06 distinguish
+availability, request and return decisions, including the lost-receipt
+case. Observe which protected operations the verifier prevented.
+
+For each variation retain the plan, Node, registry and fixture revisions,
+reproducible command, clock, expected and observed decisions, refusal
+point and calls made or omitted. Keep comparisons local and redact
+exported evidence. Missing positive or negative results leave the task
+open. Supply verified fixtures to [P042-F2F-006](042-inter-node-artifact-channel.md#f2f-proof)
+and repeat the authority checks during the [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover).
 A fixture pass alone cannot authorize live traffic.
 
 #### Service scope at the P104 identity cutover {#service-scope}
@@ -915,16 +938,17 @@ uses recorded verified inputs. Repeat with real issuers here. Run the
 standing readable best-effort positive case only after registration
 and parity. Keep the unregistered-ID refusal as a control.
 
-P024-F2F-002 qualifies the issuer and verifier with controlled successor
-identities independently of live routing. Reuse P024-F2F-001's issuer
-checks under the active profile. Keep V1 runs isolated after cutover.
-P042-F2F-006 checks carrier parity. P042-F2F-002 repeats the checks live
-after P104-013. The optional profile adds no prerequisite to Alpha.
+The [P024-F2F-002 probe plan, revision 1](#f2f-probes-r1) is frozen.
+Reuse P024-F2F-001's issuer checks under the active profile. Keep V1
+runs isolated after cutover. P042-F2F-006 checks carrier parity.
+P042-F2F-002 repeats the checks live after P104-013. Neither live
+routing nor four-node qualification is required for the isolated
+trials. The optional profile adds no prerequisite to Alpha.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P024-F2F-001 | Issue and verify [private consent](#f2f-consent) | todo | P040-F2F-001, P024-010 | Exercise the F2F01/03/04/06 grant checks with real ordinary issuers and scoped revocation at the issuer boundary. Prove constrained signing, owner isolation, exact caller and target, the [P065 shared-node substitutions](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), single-use return invitations and the [P072 registration gate](072-capability-registry.md#f2f-consent). Preserve all general issuer, service and delegation refusals. |
-| P024-F2F-002 | Qualify [composite private consent and peer evidence](#f2f-cutover) | todo | P024-010, P040-F2F-001, P065-F2F-001, P104-016, P104-020 | Pin versioned projections, role domains and withdrawal. Reuse P024-F2F-001 controls with ordinary issuers and controlled successor identities. Verify both components and the four rows, including the registration gate. Record F2F04 substitutions and F2F06 request and return evidence at S006. Supply fixtures for P042-F2F-006 before live admission. |
+| P024-F2F-002 | Qualify [composite private consent and peer evidence](#f2f-cutover) | todo | P024-010, P040-F2F-001, P065-F2F-001, P104-016, P104-020 | Run the [frozen probe plan, revision 1](#f2f-probes-r1) in Node. Pin versioned projections, role domains and withdrawal. Require both signature components. Reproduce approvals and refusals for all four permission rows, including the registration gate. Record F2F04 substitutions and separate F2F06 availability, request and return results at S006. Supply fixtures for P042-F2F-006 before live admission. |
 
 ## Post-MVP Todo
 
