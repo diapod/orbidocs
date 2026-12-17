@@ -499,6 +499,10 @@ Take [P065 accounting references](../../40-proposals/065-local-relationship-laye
 from the host. One forwarding contact keeps the same budget across
 devices. A second owner on the same node has a separate allocation.
 The node ceiling covers both.
+Reuse the [P065-F2F-003 allowance cases](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#limits)
+with actual live claims and reservations for F2F09. A smaller limit
+blocks a new allocation above it. Restoring preferences or changing
+devices must neither discard an outstanding charge nor trigger eviction.
 If the store cannot reserve across targets or recover a replacement
 without sacrificing a prior live claim, refuse that operation.
 

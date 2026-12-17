@@ -1504,13 +1504,32 @@ Reuse `expand_plan`, `resolve_targets`, outbound checks and the runtime's
 the stage aggregate separate from publication readback. An INAC target
 requires classification even when its inner record is public.
 
-For [P065-F2F-003](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#snapshot)
+For [P065-F2F-003](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#dispatch)
 capture selected bindings before `resolve_targets` and compare them
 at dispatch. At Node `16e6cbe7e` the resolver context identifies a
 component and the daemon lookup defaults to the first operator.
 Have the host resolve the represented participant's groups first.
 Try explicit nodes with per-target `inac/authorization` before
 extending the resolver. Preserve original route and egress constraints.
+
+Use a recording `DeliveryTransportAdapter` in the existing runtime.
+At this revision `dedupe_targets` compares canonical keys and priority.
+The INAC node key omits the receiving owner and grant. The runtime
+can also copy the plan key into each `TransportDeliveryRequest`.
+Check both the authorization on the target and the idempotency key
+on the request. Repeat with different recipients on distinct nodes
+to detect a shared key even when no target was deduplicated.
+Compare two explicit calls under the same budgets before proposing
+any runtime change. Test a disallowed source route and a two-peer
+plan with a one-target cap. The resolved singletons alone cannot
+reconstruct those constraints. Retain the existing group and
+routing-subject authorization tests as controls.
+
+Keep the execution checks that precede handoff. A recording adapter
+must observe each request as supplied, without filling a missing key,
+class or grant from fixture data. Check call counts as well as targets.
+The [INAC frame checks](../017-inter-node-artifact-channel/017-inter-node-artifact-channel.md#f2f-copies)
+require separate observations after the real adapter builds the frames.
 
 Follow the [P042 handoff table](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
 Resolve a frozen audience before node deduplication. Use the approved

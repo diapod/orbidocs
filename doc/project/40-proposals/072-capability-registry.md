@@ -104,6 +104,9 @@ Use a passport-only entry owned by the capability/passport domain,
 without host dispatch, discovery, advertisement or a signing domain.
 Leave current IDs, flags and published catalogues unchanged at design
 review. A registration confers no right to issue or accept a copy.
+Keep the [P065-F2F-003 refusal](065-local-relationship-layer/f2f-policy-probes.md#consent)
+as a regression case with a snapshot that lacks the ID.
+Exercise the registered branch separately with P024-F2F-001.
 
 ## Status
 

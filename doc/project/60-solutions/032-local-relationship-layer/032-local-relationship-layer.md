@@ -538,6 +538,62 @@ inactive. If freshness is unknown, require explicit owner review.
 Reconcile current limits and live claims before intake.
 P065-F2F-002 still needs export and import evidence for both paths.
 
+#### Isolated host checks for P065-F2F-003 {#f2f-probes}
+
+Apply the [review findings and controls](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#controls)
+to the two transformations above. These are implementation
+recommendations from the 2026-12-17 review of Node `16e6cbe7e`.
+Start with existing host calls. Keep the fixture local and synthetic.
+
+1. **Selection (F-01/02).** Reuse `resolve_group_candidates` in
+   `node:daemon/src/local_relationship_store.rs`. Read the class
+   state and A's membership facts together or revalidate their
+   revisions. A candidate's transaction identifies a fact. It cannot
+   establish completeness of a set, especially an empty one.
+   Compare `ArtifactDeliveryLocalRelationshipGroupLookup` in
+   `node:daemon/src/artifact_delivery_bindings.rs` with that result.
+   Hold the represented owner fixed while reversing operator order.
+   Exercise the actual adapter with a same-named configured group.
+   Keep both per-member omissions and independent selection bases.
+2. **Dispatch (F-03).** Record the decision immediately before
+   `resolve_targets`. At [S023](../023-artifact-delivery/023-artifact-delivery.md#f2f-delivery)
+   use a recording `DeliveryTransportAdapter` to capture each
+   `TransportDeliveryRequest`. Compare the target authorization by ID
+   and digest and the attempt key with the approved leg. Change a
+   membership between these observations. Exclude new targets.
+   A removed member needs an independent, still valid basis from
+   the original approval. Check that a block defeats both bases.
+3. **Personal evidence (F-04).** In
+   `node:daemon/src/endpoint_routes/relationship.rs` keep
+   `verify_relationship_policy_evidence` for operator facts. Supply
+   [S006 peer proof](../006-capability-binding/006-capability-binding.md#f2f-consent)
+   separately. Reject a predicate owner conflicting with B before
+   evaluation. The store's `first_blocked_membership_for_candidates`
+   has no owner parameter. Check B's current and independent blocks
+   across aliases in B's scope before a positive membership or
+   cached read. Repeat with the same block belonging only to B2.
+   Test proof substitution with both senders permitted so a block
+   cannot mask a missing personal check.
+4. **Receiver (F-05/06).** Reuse `evaluate_predicate` in
+   `node:local-relationship-core/src/lib.rs` for the supported check.
+   Verify a common membership without rewriting the approved predicate.
+   If it reports `friends` first but only `trusted` qualifies, prove
+   the `trusted` match under the same predicate before granting custody.
+   Compute numeric bounds over the full applicable set. Neither the
+   display view nor a truncated list proves completeness. With a 60 s
+   decision and evidence valid for 5 s, recheck at 5 s before producing
+   a new effect.
+   Supply recovered preferences, revisions and outstanding usage as
+   separate inputs to the [limit cases](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#limits).
+5. **Evidence (F-07).** Reuse the Story-010 owner and group setup.
+   Record calls to prior-outcome lookup, prompt, negotiation, transport
+   and the owner effect port, including refusals before each. Compare the
+   bounded output given to the disposition with the private decision.
+   Expose no relationship facts to Flow or peers. Follow the
+   [evidence checklist](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#evidence)
+   before claiming isolation. Document the smallest unsupported input
+   before adding a host projection read or extending the evaluator.
+
 ### Middleware trust requirements declaration
 
 Middleware declares requirements, not decisions. Package manifest:
@@ -762,7 +818,7 @@ for status. The completed M6 checks below cover a narrower path.
 | Task | Design status or required evidence |
 | --- | --- |
 | P065-F2F-001 | Design frozen, revision 1, 2026-12-17. The [policy cases](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#acceptance) fix the expected outcomes against P042 and P040 revision 1. |
-| P065-F2F-003 | Exercise the actual resolver and predicate with recording ports before extending either. Reuse Story-010 owner and group fixtures. Compare the three plans, crossed owner pairs, omissions and limits. |
+| P065-F2F-003 | Pending. Run the [isolated host checks](#f2f-probes) with Story-010 controls. Match each approval to dispatch. Verify crossed owner pairs, all permission rows, evidence expiry, allowances and incomplete recovery. Retain the [F-01–F-07 results](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#completion) before live admission. |
 | P065-F2F-002 | Repeat with live P042 admission, current P024 evidence, grant withdrawal, restart, duplicate prompts and P040 accounting. Exercise both preference recovery paths, including missing and stale cuts. Verify that only authorized effects occur. |
 
 ### MVP Milestones

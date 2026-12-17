@@ -197,6 +197,20 @@ identify a sender on a shared node. In F2F04 change the sender while
 keeping the caller node and offer descriptor fixed. Refuse before
 returning readiness or an earlier result. Keep contact decisions
 and class lists at the host.
+Repeat the [P065-F2F-003 substitutions](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#peer)
+on real sessions at P042-F2F-002. A recorded AD handoff cannot prove
+the adapter performed the offer. Even with a supplied authorization,
+require a fresh bound challenge before payload. Leave ordinary
+traffic unchanged.
+
+At Node `16e6cbe7e`, `node:ad-host/src/transport.rs` can use an
+opaque request key as the legacy artifact ID and derive standard
+push keys from delivery and stage IDs. At P042-F2F-006 check the
+[F2F identity rules](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#attempt)
+on the frames themselves. Repeat at live integration. For identical
+readable bytes sent to B and C expect the same transfer digest as
+`artifact/id` and distinct opaque attempt keys, stable on retry.
+Never infer this from a successful AD handoff.
 
 Apply the [P042 class and support rules](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)
 to both prompted invitations and pre-issued grants. Reuse

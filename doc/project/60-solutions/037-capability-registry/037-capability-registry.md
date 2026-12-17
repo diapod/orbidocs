@@ -101,6 +101,8 @@ M4/M5/Q qualification and full P051-010 alignment remain open.
 no live entry at this stage. P024-F2F-001 must check the proposed
 `inac.direct-copy` ID against the canonical registry and consumers.
 Test refusal before registration and passport-only use after registration.
+Use the [P065-F2F-003 control](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#consent)
+with a valid local permit. A prepared grant cannot register an ID.
 Keep `inac.push` host-local and preserve both existing invitation and
 custody classifiers. Include negative advertisement and dispatch tests
 and regenerate registry projections with the actual registration.

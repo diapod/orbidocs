@@ -638,6 +638,12 @@ and the shared [F2F acceptance fixtures](042-inter-node-artifact-channel.md#f2f-
 Apply the [frozen permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance)
 to all ten cases. For P040-F2F-004 take effective limits from
 [P065-F2F-001 revision 1](065-local-relationship-layer/f2f-policy-baseline.md#limits).
+Share the [permission](065-local-relationship-layer/f2f-policy-probes.md#consent)
+and [allowance inputs](065-local-relationship-layer/f2f-policy-probes.md#limits)
+with P065-F2F-003. That task supplies usage as data. Here exercise
+real reservations and debits with the same limits. In F2F09 remove
+Ola's override at five live copies and test a second device. Preserve
+all five claims and refuse another allocation above the reduced cap.
 All three designs are frozen. Implementation, Schema Gate and
 four-node qualification remain open.
 

@@ -623,9 +623,11 @@ Do not add per-kind routing, another grant format or a new send API.
    copy. Require independent target grants, explicit support for local
    copies and isolation of failures. Check the
    [recipient bindings](065-local-relationship-layer/f2f-policy-baseline.md#snapshot)
-   before AD deduplicates targets. If one unresolved peer would block
-   publication or retries cannot be isolated, submit separately authorized
-   AD requests from the outset. Preserve the overall limits across calls.
+   before AD deduplicates targets. Run the [P065 dispatch comparison](065-local-relationship-layer/f2f-policy-probes.md#dispatch)
+   for matching terms, then with a prompt at B and a custody commitment
+   at C. If one unresolved peer would block publication or retries
+   cannot be isolated, submit separately authorized AD requests from
+   the outset. Preserve the overall limits across calls.
    Never strip a required grant or weaken an egress rule to fit one call.
 3. **Preserve [P035 publication intent](035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback).**
    A named relay submission or room carrier binds its own destination.
@@ -873,6 +875,16 @@ configured route group, and two senders on one authenticated node.
 Record observations per attempt and owner. Include real issuance by
 ordinary participants as well as deterministic pre-issued fixtures.
 
+Use the [P065-F2F-003 observations](065-local-relationship-layer/f2f-policy-probes.md#evidence)
+as controls when repeating these cases live. Compare each authorized
+handoff with its actual session and owner outcome. An isolated AD
+request proves neither offer verification nor storage. In F2F01
+compare the [actual INAC frames](../60-solutions/017-inter-node-artifact-channel/017-inter-node-artifact-channel.md#f2f-copies)
+with the approved per-peer attempts. For F2F02 repeat the lost-reply
+case with actual readback. For F2F04 change the sender without
+changing the authenticated caller node. Permit both senders on their
+own attempts so a block cannot mask acceptance of the wrong proof.
+
 | ID | Exercise | Required result |
 | --- | --- | --- |
 | F2F01 | A selects D, B and C. Compare inline group, explicit targets and named route in fresh runs. Reject a route with inline stages and a caller target outside host policy. Repeat with a destination-bound submission and an unclassified peer leg. | One AD call per compatible plan with the same resolved targets. Separate calls for distinct carriers. Missing classification stops peer egress. Identical author bytes, digest, signature and ID at each handoff. No relay proof or recipient list at peers. Direct sharing off sends no peer offer. |
@@ -1000,7 +1012,8 @@ and [permission](040-custodial-redelivery-and-tombstones/f2f-permissions-baselin
 designs, both at revision 1. Schema Gate remains open.
 [P065-F2F-001 revision 1](065-local-relationship-layer/f2f-policy-baseline.md#revision-1)
 freezes the policy input to P042-F2F-005. Live admission at P042-F2F-002
-also requires the [P065-F2F-003 probes](065-local-relationship-layer/f2f-policy-baseline.md#gates).
+also requires the [P065-F2F-003 results](065-local-relationship-layer/f2f-policy-probes.md#completion).
+P042-F2F-005 can use the frozen examples independently of those runs.
 P042-F2F-004 requires separate four-node evidence.
 
 | ID | Task | Status | Depends on | Completion gate |

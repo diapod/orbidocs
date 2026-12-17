@@ -481,7 +481,10 @@ a Flow output nor sender metadata can supply the verified grant,
 declare protocol support or authorize replay.
 
 Use recorded [P065 decisions](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#rules)
-before live admission. A host refusal stops both paths. In F2F03
+for P042-F2F-005. It can run independently. In
+[P065-F2F-003](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#controls)
+exercise the host that produces those decisions. Compare only the
+bounded output. A host refusal stops both paths. In F2F03
 give the template only permitted purpose, outer kind, length and
 bounded policy outcomes. In F2F09 reverse group order and lower a cap.
 Both paths must see the same effective constraint without receiving
