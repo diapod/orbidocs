@@ -1288,6 +1288,23 @@ process health snapshot.
 The [closed response](../../schemas/p059-provider-publication-response.local.v1.schema.json)
 distinguishes a receipt, owner settlement, refusal and expiry without
 effect. General request and host errors keep their identity API shape.
+
+**Local response revision, 2026-12-18.** On both `publish` and `resume`,
+the local device check returns HTTP 422 with `status: unavailable` for
+the following reasons. Earlier clients saw a generic identity error.
+An unresolved renewal takes precedence over the old grant's interval.
+
+| Reason | Operator action |
+|---|---|
+| `p059-provider-device-delegation-not-yet-valid` | Check the local clock and wait for the inclusive start. |
+| `p059-provider-device-delegation-expired` | At or past the exclusive deadline, stop the daemon and use `provider-device review-renewal` before `renew-delegation`. |
+| `p059-provider-device-renewal-pending` | Reconcile the existing [renewal](#provider-recovery-device-renewal) with the same approval. |
+
+This check precedes dispatch. It leaves the publication journal intact.
+A prior write may have reached the provider. Only the signed evidence
+specified above can settle it. Local restrictions, private export and R6
+retain their own rules while publication waits.
+
 Publication requires the local operational Vault unlock. It reuses
 the case-key projection policy of the local bundle and seals the
 current cumulative Vault under the enrolled public recovery recipient.
