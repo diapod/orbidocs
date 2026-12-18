@@ -10278,6 +10278,19 @@ byte. The shared Lean check passed all 25 identity models. These checks
 preserve the isolated qualification scope. Operational NTS, deployed
 retention and stronger erasure guarantees remain open.
 
+**Follow-up review, 2026-12-18.** At Node `db11a8f7f`, the guest incident
+exchange again includes its strict JSON parser in the single file pinned
+by both operators. It ran with only the Python standard library. All 264
+reader tests passed, including agreement on invalid JSON. All 25 identity
+models passed. Two negative controls rejected an unregistered trace
+reader and an unclaimed input.
+
+The targeted daemon run passed 129 tests with two child entry points
+ignored. The journal's five refusal codes matched the expiry schema.
+Schema Gate counts schema refusals. A valid response of the wrong kind
+produces a publication event with `keyword = "outcome"` only. These
+checks do not qualify an operational clock or change the custody profile.
+
 #### Post-merge review of custody and offline replay (2026-12-18) {#p104-review-1218}
 
 The [stopped P059 reviews](059-participant-and-nym-key-role-derivation.md#restriction-publication)
