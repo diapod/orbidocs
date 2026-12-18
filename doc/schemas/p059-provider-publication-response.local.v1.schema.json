@@ -178,7 +178,7 @@
           "const": "unavailable"
         },
         "reason": {
-          "description": "A local precondition blocked the request. The outcome of any earlier write remains unchanged.",
+          "description": "HTTP 503 for p059-provider-publication-newer-journal. HTTP 422 for a delegation not yet valid, an expired delegation or a pending renewal. The outcome of any earlier write remains unchanged.",
           "enum": [
             "p059-provider-publication-newer-journal",
             "p059-provider-device-delegation-not-yet-valid",

@@ -690,6 +690,12 @@ locally verified participant binding, the installed provider device
 delegation, and the recording owner's signed binding in the local
 catalog. The response follows
 [`p059-credential-expiry.local.v1`](../../schemas/p059-credential-expiry.local.v1.schema.json).
+On writer startup the daemon checks an existing role journal and narrows
+eligible legacy read permissions before scanning expiry. Stopped reads
+leave the file untouched. An unavailable participant binding can report
+a journal safety or history capacity reason. An unavailable interval
+cannot establish that renewal is unnecessary.
+
 Its intervals include the renewal threshold at two-thirds
 of the validity period, rounded up to the credential's clock precision.
 For the participant, `renewal/pending: true` reports a sealed renewal
@@ -1294,9 +1300,9 @@ distinguishing these outcomes in the status field. Clients branch on
 `status` even for HTTP 503. The terminal `no-effect` result forbids replay
 of that CAS. Reserve HTTP 409 for this outcome in the next route version.
 An invalid result at Schema Gate returns `outcome-unknown` with `resume`.
-The daemon records the closed variant and schema location without response
-data and increments `metrics.p059_publication_egress_failures` in its
-process health snapshot.
+Schema Gate counts egress refusals by contract in the process health map
+`metrics.schema_egress_refusals`. The P059 event reports the closed
+variant and failed keyword without the instance path or response data.
 The [closed response](../../schemas/p059-provider-publication-response.local.v1.schema.json)
 distinguishes a receipt, owner settlement, refusal and expiry without
 effect. General request and host errors keep their identity API shape.
@@ -1961,6 +1967,10 @@ provider storage and each correspondent's adoption separate. Current
 export and provider checks provide no adoption receipt.
 
 ##### Outstanding restrictions on a stopped device {#restriction-publication}
+
+A busy publication journal gives `revocation-publication-journal-busy`.
+Stop the writer before retrying. Local history exhaustion gives
+`revocation-local-history-capacity`. Neither result establishes adoption.
 
 Both restriction review and revocation receipt review read committed
 publication records under the existing journal lock. If the slot has
