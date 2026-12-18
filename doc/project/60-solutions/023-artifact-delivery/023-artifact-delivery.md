@@ -3694,6 +3694,21 @@ in the acceptance workspace, SHA-256
 The report identifies the direct development helper and exact build.
 No key representations are part of the retained observation.
 
+#### macOS user launch domain (2026-12-18) {#mailbox-launch-access}
+
+The [development comparison](node:docs/evidence/federation-cryptography/2026-12-18-mailbox-launch.md)
+at Node `ae337108b` ran the same optimized helper directly and as a
+per-user GUI LaunchAgent. Both paths opened the copied representation
+in a fresh process after the original was removed. An unrelated key
+failed authentication. Both paths reached permanent key creation and
+returned `-34018` with an ad hoc signature. The launch context alone
+did not change the result. The host had no valid code signing identity.
+
+Count the copy as usable authority. No permanent key was created, so
+the observation supplies no deletion time. The release service still
+needs its own signed run and a check of restored copies. Neither this
+control nor software retirement establishes destruction during downtime.
+
 ### Shared Exclusive Route Registry Primitive
 
 Based on:
