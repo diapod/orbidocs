@@ -1943,6 +1943,8 @@ Status:
 Status: `accepted design for the isolated v2 profile` (2026-12-02).
 P104-018 owns this decision; P104-005 owns runtime qualification. This
 decision neither enables a production route nor certifies physical erasure.
+The [December 18 decision](#mailbox-isolated-custody) selects the
+signing and custody profile used for isolated qualification.
 
 **Context and alternatives.** P104 §6.1 requires sender authentication and
 protection of stored ciphertext after later recipient compromise. The
@@ -3708,6 +3710,35 @@ Count the copy as usable authority. No permanent key was created, so
 the observation supplies no deletion time. The release service still
 needs its own signed run and a check of restored copies. Neither this
 control nor software retirement establishes destruction during downtime.
+
+#### Isolated federation custody decision (2026-12-18) {#mailbox-isolated-custody}
+
+**Decision.** For the isolated federation use ad hoc code signing on
+macOS and best-effort software custody for mailbox epoch keys. The
+[launch comparison](#mailbox-launch-access) showed that a copied key
+representation remained usable and permanent key creation failed in
+both launch contexts. This profile requires no permanent enclave key.
+The signing choice concerns the executable. The sender and epoch
+signature requirements in the [v2 design](#mailbox-v2-design-decision)
+remain unchanged.
+
+**What the receiver enforces.** At the receive deadline the software
+store persists the retirement fence before removing local wrapping
+authority. The [same-event test](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-i5-retired-event)
+observed the record absent at `2026-12-15T18:07:48.313582Z` under a
+synthetic epoch schedule. Restart returned `Retired`. Restoring the
+capsule without the device fence returned `FenceUnavailable`, even with
+a copy of the wrapping record. All three refusals left INAC and the
+peer store untouched.
+
+**Limits and review.** That timestamp records a local observation.
+Copies may survive, and an offline host may miss the deletion deadline.
+Keep the stronger exposure bound open until the target backend shows
+loss of decryption authority across downtime and restored copies.
+A release service using permanent keys needs its own signed launch
+test. [M4 delivery](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-m4-isolated)
+used fixture time. Operational NTS and a retention commitment for a
+named homeserver remain separate deployment gates.
 
 ### Shared Exclusive Route Registry Primitive
 
