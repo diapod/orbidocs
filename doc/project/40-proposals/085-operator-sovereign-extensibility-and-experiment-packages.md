@@ -2124,6 +2124,26 @@ bounded drill-down refs. `inspect`, `explain`, and `graph` must agree on the dec
 fact, and an operator must not need the full flat state projection to explain an
 admission or refusal.
 
+The 256-entry drill-down budget applies to the navigation index after
+composition. Evaluate the deciding restriction over the entire owner
+window and validate all source references before bounding the index.
+Keep the decisive fact and its matching source first, followed by
+federation, package, policy, domain and resource links, then other
+decisions by descending instant and decision ref. Break other ties by canonical
+reference order and emit the selected links in canonical order.
+`sources/complete` reports owner coverage. When distinct links exceed
+256, emit the excess count in `drilldown/omitted`. Omit this field when
+all links fit to preserve earlier v1 responses. The owner inspection
+retains its own 256-decision window.
+
+**P085-016 regression check (2026-12-18).** Node `111f53ea1` reopened
+a store with 257 decisions. The status route returned the latest 256.
+The effective-policy route returned HTTP 200 with the deciding fact,
+the resource profile and an exact omission count. The service test
+also covered 256 `PolicyAbsent` decisions with one additional source.
+The same input without the source kept all 256 links and omitted the
+count field.
+
 | ID | Work item | Status | Done criteria / evidence |
 | :--- | :--- | :--- | :--- |
 | `P085-001` | Freeze V1 decisions, limit classes, hook classes, named invariants, and Open Questions | `done` | Accepted decisions distinguish normative, proven boundary-safety, federated, operational, and temporary unclassified limits; no hook or package can create authority; all twelve design questions are resolved and recorded separately from the empty V1 Open Questions register. |

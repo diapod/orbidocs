@@ -22,6 +22,7 @@ Cognitively bounded, prompt-free effective-policy read model with stable drill-d
 | [`domain/registries`](#field-domain-registries) | `yes` | array |  |
 | [`federation`](#field-federation) | `no` | ref: `#/$defs/federation` |  |
 | [`decisive/restriction`](#field-decisive-restriction) | `no` | ref: `#/$defs/decisive` |  |
+| [`drilldown/omitted`](#field-drilldown-omitted) | `no` | integer | Count of distinct navigation links beyond the full 256-link index. Absent when all links fit. |
 | [`drilldown`](#field-drilldown) | `yes` | array |  |
 | [`sources/unavailable`](#field-sources-unavailable) | `yes` | array |  |
 
@@ -41,6 +42,30 @@ Cognitively bounded, prompt-free effective-policy read model with stable drill-d
 ## Conditional Rules
 
 ### Rule 1
+
+When:
+
+```json
+{
+  "required": [
+    "drilldown/omitted"
+  ]
+}
+```
+
+Then:
+
+```json
+{
+  "properties": {
+    "drilldown": {
+      "minItems": 256
+    }
+  }
+}
+```
+
+### Rule 2
 
 When:
 
@@ -123,6 +148,14 @@ Then:
 
 - Required: `no`
 - Shape: ref: `#/$defs/decisive`
+
+<a id="field-drilldown-omitted"></a>
+## `drilldown/omitted`
+
+- Required: `no`
+- Shape: integer
+
+Count of distinct navigation links beyond the full 256-link index. Absent when all links fit.
 
 <a id="field-drilldown"></a>
 ## `drilldown`

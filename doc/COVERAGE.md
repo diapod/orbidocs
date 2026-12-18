@@ -668,7 +668,7 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`operator-consent-decision.v1.schema.json`](schemas-gen/schemas/operator-consent-decision.v1.md) | `12` | `0` | `yes` | `yes` | `0` | `0` |
 | [`operator-consent.request.v1.schema.json`](schemas-gen/schemas/operator-consent.request.v1.md) | `14` | `1` | `yes` | `yes` | `1` | `1` |
 | [`operator-effective-policy-inspection-input.v1.schema.json`](schemas-gen/schemas/operator-effective-policy-inspection-input.v1.md) | `8` | `0` | `yes` | `yes` | `1` | `0` |
-| [`operator-effective-policy-inspection.v1.schema.json`](schemas-gen/schemas/operator-effective-policy-inspection.v1.md) | `10` | `0` | `yes` | `yes` | `1` | `1` |
+| [`operator-effective-policy-inspection.v1.schema.json`](schemas-gen/schemas/operator-effective-policy-inspection.v1.md) | `11` | `1` | `yes` | `yes` | `1` | `1` |
 | [`operator-experiment-package.v1.schema.json`](schemas-gen/schemas/operator-experiment-package.v1.md) | `18` | `2` | `yes` | `yes` | `3` | `4` |
 | [`operator-extension-activation.v1.schema.json`](schemas-gen/schemas/operator-extension-activation.v1.md) | `17` | `0` | `yes` | `yes` | `2` | `2` |
 | [`operator-extension-conformance-report.v1.schema.json`](schemas-gen/schemas/operator-extension-conformance-report.v1.md) | `14` | `0` | `yes` | `yes` | `1` | `0` |
