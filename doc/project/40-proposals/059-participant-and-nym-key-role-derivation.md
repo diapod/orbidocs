@@ -692,7 +692,15 @@ catalog. The response follows
 [`p059-credential-expiry.local.v1`](../../schemas/p059-credential-expiry.local.v1.schema.json).
 Its intervals include the renewal threshold at two-thirds
 of the validity period, rounded up to the credential's clock precision.
-A staged binding can appear here while live authority remains withheld.
+For the participant, `renewal/pending: true` reports a sealed renewal
+intent awaiting local confirmation. It can accompany the earlier
+interval if staging stopped before the journal append, or the new
+interval after that append. Even a `valid` interval and a successful
+publication can coexist with this flag. Installation of the exact signed
+revision on the same provider line clears the flag. Later expiry or
+fencing of that activation does not reopen the ceremony. Revocation
+and conflict keep their own status while an intent is outstanding.
+Neither the interval nor the absence of the flag grants live use.
 The view requires operator access and reads existing protected custody.
 The provider can be offline and the profile can lack a stored mnemonic.
 Provider receipts, passphrases, keys and private subject identifiers
