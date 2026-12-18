@@ -3264,6 +3264,19 @@ readback matched the retained signed PDU to the accepted event. Operational
 NTS, physical and backed-up erasure, production signer mapping and fresh
 isolated qualification remain open.
 
+#### Replacement confirmation and receiver visibility {#mailbox-v2-replacement-observations}
+
+A sender can have one confirmed Matrix event while delivery still
+reports `failed-retryable`. The [December 18 trials](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-mailbox-replay)
+observed this in two separate rooms. At the first check the receiver
+returned neither a matching INAC admission nor a peer file. A later
+check returned `accepted` and the original 35 bytes in each room.
+Both results survived restart without a second event. The two reads
+are sequential. Only the INAC decision authorizes peer storage.
+These trials used a fixture clock and checked both signed epochs.
+The [retirement reply](#mailbox-v2-installed-peer-reply) has its own
+capture.
+
 #### Two-daemon startup diagnostic {#mailbox-v2-two-daemon-startup}
 
 Node `fcb6ccb17` adds the [disposable diagnostic](
