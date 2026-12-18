@@ -540,7 +540,11 @@ arguments and a private `--request FILE`. The closed
 The operator supplies `operation/id`, `valid/from`, `valid/until`,
 `vault/operations` and the exclusive `intent/not-after`. The Vault
 operations are an explicit set, listed in `put`, `list`, `get`, `delete`
-order. An empty set grants only the line-writer lane. The command displays
+order. A review of an admission-only generation can show
+`"vault/operations": null`. The operator must choose the scope for a
+fresh renewal. Copying that null into the request fails with
+`p059-provider-device-renewal-shape`. An explicit empty array grants
+only the line-writer lane. The command displays
 the exact provider, opaque line, device KeyIds and Vault operations before
 signing. The operator must independently recognize the reviewed head as
 the base to keep.
@@ -1925,7 +1929,10 @@ See the [restart checks](104-post-quantum-cryptographic-migration.md#p104-privat
 The ordinary publisher reads the committed record without reopening the
 mnemonic. The local restriction and its export take effect independently
 of publication. An expired delegation leaves publication pending the
-next owner ceremony. Only a verified provider receipt confirms storage.
+next owner ceremony. After renewal the operator requests publication of
+the current state. Only a verified provider receipt confirms storage.
+Check the [accepted snapshot for the signed record](104-post-quantum-cryptographic-migration.md#p104-renewed-revocation)
+before counting the restriction as stored.
 R6 historical read remains available with a retained key and the
 revocation annotation. Subsequent admission checks continue to enforce
 the authenticated restriction. The
