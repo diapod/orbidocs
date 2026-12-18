@@ -10893,6 +10893,26 @@ admissions and zero peer writes. The operational NTS gate remains open.
 
 ### P104-006 criteria and diagnostic history {#p104-006-tracker-history}
 
+#### Hidden recording after a lost response (2026-12-18) {#p104-recording-removal}
+
+At Node `c57114848`, 16 diagnostic deployments preceded 16 fresh ones.
+Each series covered one through sixteen wraps at the
+[encoded limit](#p104-recording-fanout). After Agora accepted the PUT,
+Messaging timed out. A delegated DELETE and its retry hid version one.
+A missing GET kept the job unresolved with the same preparation.
+An owner act restored that version. Only its exact GET settled the job
+after restart. Each provider committed one PUT.
+
+[Reader and results](node:docs/evidence/federation-cryptography/2026-12-18-recording-removal.md)
+cover the signed owner and provider exchanges, the two marker revisions
+and 31 exact local reads per series. The independent grantee had no
+access without the pointer. The collection
+`fed-crypto/recording-outcomes-20261218/retained` has SHA-256 for
+`SHA256SUMS` of
+`6c4aa732682b4678d5ffe529e52d682f11d806a5836ea9bdf334af69e62e7398`.
+These are same-device restarts. The [replacement runs](#p104-s027-device-recording)
+cover new devices separately.
+
 #### Signed recording size for 1 to 16 recipients (2026-12-18) {#p104-recording-fanout}
 
 The [Node size report](node:docs/evidence/federation-cryptography/2026-12-18-recording-fanout.md)
@@ -10915,8 +10935,8 @@ Reader `33965ec97` verified both signatures per pair and the stored
 observations from `fed-crypto/recording-fanout-20261218/retained`.
 The SHA-256 of `SHA256SUMS` is
 `393473c1279ecdd148a6b28407822c63a4c6715bd8a5716d96d9b0e91c0b3163`.
-The size result leaves deletion and recovery from uncertain writes
-across the whole range for separate checks.
+The [separate removal series](#p104-recording-removal) covers deletion
+and recovery from uncertain writes across the same range.
 
 #### A recording writer without the revocation (2026-12-17) {#p104-uninformed-writer}
 
@@ -12814,7 +12834,7 @@ Closing an implementation row requires its stated evidence.
 | P104-019 | Capacity budget for composite-signed artifacts | todo | P104-020; P105-014 (signed fixtures); P105-006 (root admission) | Reconcile the [byte calculation](#root-pack-byte-budget) with P105-014's measured pack lengths for root-only, dual-role and mixed rosters. Qualify the [P105 boundary fixtures](105-swarm-genesis-founding-ceremony.md#pack-size-acceptance) through strict assembly and verification, non-bundled daemon startup, public archive recovery and startup of the restored profile. Require identical bytes and raw pin through acceptance, a size-specific refusal one byte over the limit, and preservation of the prior pack, version floor and recovery head. Retain separate depth and duplicate-member refusals. Check Schema Gate and any P025/AD carrier used, including reference resolution. Record supported composition and field bounds in P105/P107 under D24. Genesis and daemon owners. Count nested P024-014 and P076-050 records once in the signed draft. Use the [SJ10 composition](076-federation-identity-and-network-selector/service-evidence-integration.md#limits) to measure SE10 withdrawal reserve and replacement with P105-014 separately from P076-051 detached limits. Deliver whole-pack measurements for [RC10](105-swarm-genesis-founding-ceremony/root-pack-integration.md#budgets) on the full composition before D9, independently of other artifact families. |
 | P104-028 | Online P059 custody and per-message cost | done (2026-12-10, isolated ordinary Agora custody and cost) | P104-008; P104-004 (private P059 custody tranche) | The [December 16 Linux series](#p104-recording-series) met both budgets. The [December 13 native retake](#p104-native-receive-retake) missed three warm limits. Node custody and first family owners retain the [criteria and history](#p104-028-tracker-history). |
 | P104-005 | AD Matrix mailbox v2 | in-progress (2026-12-18, [replacement observations](#p104-mailbox-replay) checked, operational NTS open) | P104-003; P104-004; P104-018; P104-028 | [Twelve fresh rooms](#p104-mailbox-series) in the [ordered series](#p104-joined-order) supplied 84 signed PDUs and 24 exact restart reads. The [stock room](#p104-stock-default-window) retained all five events through E + W (48 hours). Deployed retention and operational NTS remain open. S023, AD host and daemon signer owners retain the [criteria and history](#p104-005-tracker-history). |
-| P104-006 | Agora vault key wrap v2 | in-progress (2026-12-18, [1 to 16 wraps](#p104-recording-fanout) and [restoration times](#p104-joined-order) checked) | P104-003; P104-004; P104-028 | The [twelve deployments](#p104-recording-series) met both local budgets and the [25 writer cases](#p104-uninformed-writer) distinguish missing authority from missing evidence. [Both restored readers](#p104-s027-device-recording) opened the original recording after enrollment. S027, S008 and recipient custody owners retain the [criteria and history](#p104-006-tracker-history). |
+| P104-006 | Agora vault key wrap v2 | in-progress (2026-12-18, [size](#p104-recording-fanout), [hidden readback](#p104-recording-removal) and [restoration times](#p104-joined-order) checked) | P104-003; P104-004; P104-028 | The [twelve deployments](#p104-recording-series) met both local budgets and the [25 writer cases](#p104-uninformed-writer) distinguish missing authority from missing evidence. [Both restored readers](#p104-s027-device-recording) opened the original recording after enrollment. S027, S008 and recipient custody owners retain the [criteria and history](#p104-006-tracker-history). |
 | P104-032 | DB10 writer admission inventory | in-progress (2026-12-18) | P104-004, P104-006 | The [storage review](#p104-role-storage-review) records 69 direct opens, including 43 requiring owner review. Classify indirect admission and residual writers, test effective settings and refusal before effects, and keep the [inventory check](node:tools/check_sqlite_opens.py) current. Storage and host owners. |
 | P104-031 | Story-010 strict V2 recording on B | todo | P104-006 (V2 authority and writer) | [Two-node smoke](#p104-strict-vault-smoke) with private V2 authority, exact remote readback and the V1 refusal. S027 and S008 owners. |
 | P104-007 | Baseline peer session v2 (3DH X25519 and ML-KEM-768) | todo | P104-003; P104-004 | Start with a P014 schedule review covering static and ephemeral roles, ML-KEM direction, transcript, key confirmation and protection after later long-term key compromise. Qualify the reviewed baseline under P014. For any required static descriptor, publish an independent Rust/Python fixture and add the reviewed suite to P108 v1.x. Vector its derivation, public bytes and CID through generation and backup restore. Use a matching-CID equal-layout cross-family control when layouts coincide. Refuse envelope-key substitution, a reused static component at import, and a binding for another purpose. Freeze the signed hello/ack, selected profile and static suite, binding selection, ML-KEM direction and key confirmation after review of the 3DH/ML-KEM schedule. Update `protocol`, Schema Gate, `network` and the signer adapter together. Publish independently checked vectors for both peers covering the three ordered DH terms, ML-KEM contribution, signed transcript and confirmation, session ID and tx/rx keys. Exercise signed offers, observed direct-carrier groups and modified transcripts through the normal peer entries. Round-trip an encrypted session frame in both directions, cover a probe-only path and preserve v1 within its dated window. P104-013 owns the first composite-signed peer-message after identity cut-over. `network/tests/network_boundary.rs` and ordinary daemon/peer-runtime paths are acceptance entry points. P014, protocol, crypto and peer-runtime owners |
