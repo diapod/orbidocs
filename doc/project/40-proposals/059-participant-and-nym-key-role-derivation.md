@@ -1952,6 +1952,27 @@ writes, including when the fact precedes the binding. Keep local export,
 provider storage and each correspondent's adoption separate. Current
 export and provider checks provide no adoption receipt.
 
+##### Outstanding restrictions on a stopped device {#restriction-publication}
+
+A committed signed revocation or a retained `Retired` entry remains
+publication work even when the device cannot yet stage a write. The
+owner can reconstruct this work from authenticated local history and
+the operational Vault with `provider-device review-restriction-publication`.
+Compare the participant and each anchored entry in its own scope. Match
+the exact signed bytes of revocations, including scheduled ones. Match
+retirement by entry and original binding content, distinguishing an
+unanchored legacy entry. Count the two kinds independently.
+
+Use only the last ordinary snapshot backed by a verified provider
+receipt. If none is retained, report all available local restrictions
+as outstanding. A damaged proof or invalid scoped history fails the
+comparison. Report only totals for local, outstanding and receipt-only
+facts, the receipt reference if available and whether a write is pending.
+Investigate receipt-only facts before preparing another snapshot.
+Resolve an existing CAS separately. This read creates no send authority,
+settles no write and covers neither unsigned holds nor missing history.
+Use the separate checks for owner repair and correspondent adoption.
+
 ##### Checking provider storage for one restriction {#revocation-storage-review}
 
 The stopped owner can compare `record/sha256` from a local issuance or
