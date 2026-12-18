@@ -8325,6 +8325,20 @@ profiles. This extends the [local custody tests](#p104-portable-live-devices)
 through ordinary startup with the same provider. Provider succession
 remains [separate](#p104-provider-succession).
 
+**Local fixture review (2026-12-18).** A synthetic external
+`ORBIPLEX_MODEL_ROOT` caused nine profile recovery failures. At Node
+`8fc7b4c2f`, the [fixtures](node:daemon/src/profile_recovery.rs) bind
+local model storage through configuration, including the layer in the
+[trust review cut](node:daemon/src/profile_recovery/archive/restore/trust.rs).
+With the variable unset, a literal external directory and a `{slot}`
+template, each run passed 60 cases and skipped two. The external directory
+stayed empty. The combined four-thread run passed 206 cases and skipped
+the two child entry points and the separate CLI trial.
+It included the [renewal check](node:daemon/src/identity_host/vault_recovery_bundle/publication/device/renewal/tests.rs)
+that reads state and format under one lock after reopening. The cause
+of the earlier `Busy` remains unconfirmed. These local runs leave
+the deployment evidence above unchanged.
+
 #### Exact retries in four stores (2026-12-17) {#p104-exact-retry}
 
 Node `309909ca9` ran the [same five submissions](node:docs/evidence/federation-cryptography/2026-12-17-exact-retry.md)
