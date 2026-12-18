@@ -1962,6 +1962,14 @@ export and provider checks provide no adoption receipt.
 
 ##### Outstanding restrictions on a stopped device {#restriction-publication}
 
+Both restriction review and revocation receipt review read committed
+publication records under the existing journal lock. If the slot has
+never been written, the review can report an absent receipt without
+creating a lock. A committed record without its lock or a busy journal
+prevents inspection. Only the writer may discard staging bytes left
+before rename. This rule covers delegated publications and retained
+owner repairs.
+
 A committed signed revocation or a retained `Retired` entry remains
 publication work even when the device cannot yet stage a write. The
 owner can reconstruct this work from authenticated local history and
