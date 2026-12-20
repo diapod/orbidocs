@@ -405,6 +405,43 @@ a selection change. It cannot grant access to the replacement or dispatch
 more work. Recovery must verify completeness against a protected head.
 Replaying an intact prefix alone cannot establish that its tail was empty.
 
+#### Private setup checkpoint
+
+The local-primary supervisor selects the authenticated participant's
+partition. Check the current selection, session, Vault lease and action
+authority again at the owner write. Persist the exact review identity
+and ordered starts and observations inside the participant Vault. Keep
+the protected head independent of the SQL file. Loss of either one
+prevents new work. Only fresh enrollment may create the empty owner.
+Existing installations require an explicit adoption path before rollout.
+
+The local baseline reserves eight reviews per participant. Each review
+covers at most eight purposes and three attempts per purpose, with one
+start and one final observation per attempt. Retain at most 48 such facts
+per review. Reserve space for all remaining facts at admission. Limit
+the plan to 2 KiB, a fact to 256 bytes, the private book to 128 KiB and
+the encrypted checkpoint to 512 KiB. These are storage limits. The
+number of attempts never grants permission to repeat a call.
+
+The review window ends 24 hours after creation, exclusive. An unchanged
+review retains its operation and original expiry. A new review prevents future
+starts under earlier approvals. An uncertain attempt blocks replacement
+during this window. A fresh selection may read the original participant's
+outcomes and reconcile an exact outstanding attempt. It cannot inherit
+authority to begin another step. A read or restart cannot extend expiry.
+Expired entries are unavailable and reclaimed on the next successful
+write. Expiry never proves absence of an effect. Before rollout, provide
+bounded cleanup for idle partitions and handle older installations.
+
+The review digest binds a new random operation, subject and selection
+generation, preparation revision, exact signed binding, issuance mode,
+authority, route, contactability and service inputs, visibility, attempt
+limit and time bounds. Derive a separate request key for each purpose
+and attempt from that operation and review digest. Only a verified
+observation for this key may resolve the corresponding start. Keep a
+digest of its proof and refuse inconsistent replay. Recovering a pending
+head can confirm a stored start. It never authorizes redispatch.
+
 ### Implementation Recommendations
 
 - Keep the evaluator in the owning host/domain layer; UI and daemon auto-ready are
@@ -786,7 +823,7 @@ it does not qualify all P060/P076, real federation users or release readiness.
 | MSG-ONB-001c-04 | B | MSG-ONB-001c-01, MSG-ONB-001c-02, MSG-ONB-001c-03 | done | Generators, read-only audit and three separate evidence classes; reconcile P097, S027, Node ledger and MVP. |
 | MSG-ONB-005 | Follow-up | MSG-ONB-001c-04 | done | Pinned offline real-browser fresh identity flow; pre-ceremony blocking/deferred `/app`, separately evidenced signed operator ceremony, post-restart preparation, actual INAC/contact actions and correlated opened/read message. |
 | MSG-ONB-006 | Follow-up | MSG-ONB-005 | done | Short-TTL expiry and local revocation; locked-key renewal, concurrent setup and single/bulk browser retries, response-loss replay, restart persistence and exactly-once delivery. |
-| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. The [purpose decisions](#effect-attempts-in-a-reviewed-operation) have component coverage in Node dd3694d00 and 73ae23cbc. Node 3e5aa7fde checks the selected participant and local operator binding through one Messaging passport preparation. Durable review, checks across separate steps and integrated recovery remain open. |
+| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. The [purpose decisions](#effect-attempts-in-a-reviewed-operation) have component coverage in Node dd3694d00 and 73ae23cbc. Node 3e5aa7fde checks the selected participant and local operator binding through one Messaging passport preparation. Node 0a4e914a5 exercises the [private setup checkpoint](#private-setup-checkpoint) through the explicit directory with simulated owner decisions. Live review inputs, cross-step authorization, older partitions, idle expiry and integrated recovery remain open. |
 
 The follow-up candidate dated `2026-10-16` passes the closed gate from clean Node
 `6cb581de650c249ec24ce2abb4d4fd9f31652c7f` and Orbidocs
