@@ -892,6 +892,28 @@ dispatch. Bound the daemon archive response to 16 MiB. No archive
 operation is implied by a request for the empty shell. Other user
 routes and independent participant sessions require their own checks.
 
+The authenticated local-primary home document (`GET /app`) exposes
+navigation, placeholders and form protection. Even a fragment selector
+on that route must not dispatch a lookup. Check the live session and
+primary selection before serving the document and again on release.
+Missing session enters setup. Do not synthesize counters, sync status,
+health, messages or actions for services that have not reported them.
+
+Serve identity and Messaging preparation independently through
+`/app/fragments/home/identity` and `/app/fragments/home/readiness`.
+Each requires the sensitive-view gate. Identity requires the same
+protected, unlocked participant. Readiness also requires a current
+issued-local operator binding. Verify the same binding before releasing
+the result. Match the P097 preparation revision, response contract,
+subject and both roles. Missing binding offers setup. Unavailable
+evidence gives no readiness claim. Only a deferred, unfinished
+preparation offers the existing P097 resume action. Returning to home
+never submits it. A session change discards pending responses.
+
+This boundary covers the shell and those two fragments. It leaves
+onboarding decisions with P097 and does not qualify adjacent rails,
+independent sessions or native restoration.
+
 ### Alpha surface conformance v1
 
 `alpha-surface@v1` is the P095-014 contract gate. It applies the
