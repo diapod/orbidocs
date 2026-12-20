@@ -723,6 +723,24 @@ An interrupted observation of an already enabled catalog needs the
 original plan still to match. Neither observation can change a setting,
 start a component, attest or publish a handle, or enable Messaging.
 
+#### Enabling Messaging after the catalog
+
+In pseudonymous setup only the continuation holding the confirmed
+catalog result may start the last step. The initial paired plan
+commitment covers both services against the original inputs. Apply
+[P091 ordered planning](091-file-backed-configuration-and-explainable-composition.md#existing-middleware-onoff-remains-behind-the-shared-interface)
+to predict the Messaging plan with exactly the reviewed catalog
+decision in effect. Keep the saved draft generation, route, issuer
+and live approval checks from the catalog step. Record the separate
+Messaging attempt and receipt. Confirm an already enabled service
+without writing or starting it. In public handle setup the attestation
+and publication must both precede this step.
+
+Observing either service after a lost response may confirm that
+purpose only. A matching historical receipt can survive subsequent
+settings changes. A no-write observation still needs its exact plan.
+Never dispatch, apply a setting or infer runtime readiness on return.
+
 #### Reconciliation of a reviewed send
 
 The issuer reserves the request key prefix `p097-send-v1:`. Reject that
@@ -742,7 +760,8 @@ Give the selected primary a distinct P024 grant
 names only a retained operation and its review digest. Under a current
 session and Vault lease, consult the corresponding owner only for an
 outstanding step. For [catalog eligibility](#enabling-contact-catalog-after-saving-the-draft)
-consult P091. For a draft use the [installed draft](#saving-reviewed-contactability).
+or [Messaging eligibility](#enabling-messaging-after-the-catalog) consult P091.
+For a draft use the [installed draft](#saving-reviewed-contactability).
 For a route use the pinned Vault entry above. For a
 send or [receive](#preparing-receive-on-the-selected-route), consult the issuer.
 Reconstruct the alias from the sealed review and the actual

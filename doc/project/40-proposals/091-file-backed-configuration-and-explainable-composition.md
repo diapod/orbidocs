@@ -725,6 +725,17 @@ without archive side effects. Check the live permit after revalidation
 under the shared writer. Preserve the existing transition guard, source
 selection, file commit and supervisor application fence.
 
+When two approved changes share a settings file, review both against the same
+source set and descriptors. Derive the second step by applying exactly
+the first reviewed change in memory and running the ordinary planner.
+An already enabled first service leaves the original source unchanged,
+including an absent override. Require unchanged second-service inputs
+and no withheld service in the pair. Rebuild the selected plan from
+actual sources at start and under writer ownership before saving. Any
+other source change invalidates this continuation. Each purpose retains
+its own receipt. A predicted file or a matching current setting alone
+cannot settle an earlier write.
+
 Record only the opaque commitment as `plan/ref` alongside the ordinary
 audit of a changed setting. Omit participant identity, private draft,
 route and request key. Recovery requires a unique successful transaction
