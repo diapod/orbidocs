@@ -955,6 +955,37 @@ The check before a decision on a later page must reconstruct that
 same eligible page. A changed or expired walk requires a fresh read.
 Keep independent participants and native presentation under their own gates.
 
+#### Local-primary responsibility cases
+
+Keep the case list, inspection and subject actions reachable through
+the [AS12 routes](#conformance-cases), including after a notification
+is handled or the issuing category is disabled. A case link only
+selects a destination. Require the current participant session and
+local-primary selection independently of the link. The initial shell
+must contain no case data and must not request operator navigation.
+
+The restricted handler can ask for one presentation of the matched
+route. The host resolves the subject from the session, checks the
+participant context, looks up the case in that subject's list and
+checks the inspection against the returned revision, policy and object.
+The request supplies no actor, policy, object or arbitrary command.
+Use the matched case ID as one encoded path segment. Acknowledgment
+and appeal use the revision, decision ID and reasons digest reviewed by
+the subject. Only appeal supplies a reason. P051 remains responsible
+for admitting the transition and for its time and effect boundaries.
+
+Check the live selection before requesting the signature, compare the
+returned command with the entire request and check again just before
+forwarding. Each signed command gets one attempt, including on an
+authentication failure. Invalidate the exchange on an intervening
+authority loss. A fresh inspection and the final presentation check
+guard the response. After a confirmed command, the inspection must
+reach at least the revision returned by the owner. Show a refusal
+code with the refreshed view when the owner denies the command.
+An uncertain result requires inspection before further action. Neither
+approval nor a transport response establishes that an effect was applied.
+Independent subjects still require P051-019 and P051-020.
+
 #### Local-primary event stream
 
 `GET /app/events` is a host-mediated wake-up channel for the current
