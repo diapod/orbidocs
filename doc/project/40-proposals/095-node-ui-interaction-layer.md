@@ -833,10 +833,10 @@ occurrence grants no action, survives no owner restart and supplies no
 independent-participant identity. Domain actions still require live checks
 at the owner. Streaming and native restoration need their own witnesses.
 
-For the context probe, Contacts list, chat modal and history refresh,
-compose a read-only router before merging it into the UI. The host
-authenticates the session. Its private port accepts a probe or one read
-for the matched route. The handler receives a renderer and, only for
+Compose the local-primary router before merging it into the UI. The
+host authenticates the session. The context probe, Contacts list,
+chat modal and history refresh accept a probe or one read for the
+matched route. The handler receives a renderer and, only for
 guarded fragment content, a single-use read. It gets no control transport, caller credential, raw
 session table, owner selector or inherited request extension other than
 the matched route. Rendering may use a CSRF token without retaining the
@@ -855,10 +855,27 @@ An unresolved contact has no poll target or composer. A transient failure
 must not replace earlier messages with error text. Losing the session
 or selection still invalidates the entire view.
 
+Send and mark-read are separate POST actions on this router. Validate
+the browser origin, explicit CSRF proof, form size, encoding and
+private-content request. The host keeps the form. The renderer can
+request its execution once, without changing its fields or purpose.
+Derive the recipient from the resolved contact. For mark-read, require
+one incoming mailbox row in that conversation and use its message
+identity and mailbox. A submitted mailbox can only corroborate the row.
+
+Recheck the session and primary selection before resolving the action,
+immediately before dispatch and before releasing the modal. An observed
+change before dispatch prevents the write. A change after dispatch
+withholds the response. The Messaging owner may already have acted.
+Do not replay these POSTs automatically, including after authentication
+failure or redirection. On an uncertain result direct the user to check
+the conversation. This UI check cannot make the owner commit atomic
+with role changes.
+
 Bound both queued and active exchanges, expire unfinished work and
-refuse saturation without falling back to the operator client. These
-reads do not qualify chat actions, archive access, other user routes
-or independent participant sessions.
+refuse saturation without falling back to the operator client. Archive
+access, other user routes and independent participant sessions require
+their own checks.
 
 ### Alpha surface conformance v1
 
