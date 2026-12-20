@@ -3188,6 +3188,23 @@ activation. Each map contains 1 to 256 classes.
 These descriptor examples freeze the consumer contract. They do not install
 the settings at runtime.
 
+The Alpha retention selection profile `daemon-memarium-retention:v1`
+first admits the complete node sources and validates the composed pair.
+Then select only the `/memarium/retention` subtree of each contributing
+layer in precedence order, including the factory. Preserve source
+references, classes and owner bindings. Recompute the ordered value
+identities without neighbouring declarations or raw file digests.
+Retain the exact selected inputs with the descriptor set, constraints,
+normalization inputs, resolver and domain revisions in protected storage.
+
+For historical use, verify these inputs under the recorded profile
+against the independently pinned `resolution/id`. Replay without reading
+current configuration. Refuse missing inputs, unknown profiles and
+substituted values. Do not silently convert a legacy full-source identity.
+Replay grants no activation authority. Node 9ece4b69c exercises the
+selection and replay with supervisor-supplied persistence. Installed
+history and activation remain open.
+
 ## P013 cooperative interest masking consumer
 
 Planned (2026-10-27). [P013-CIM-004 and P013-CIM-005](013-whisper-social-signal-exchange/cooperative-interest-masking.md#cooperative-interest-masking)
