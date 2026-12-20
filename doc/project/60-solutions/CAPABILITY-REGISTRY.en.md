@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **322** host-local / **354** total; **65** owner groups.
+Entries: **323** host-local / **355** total; **65** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -671,6 +671,7 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 | capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
 |---|---|---|---|---|---|---|
 | <code>messaging.participant.setup-history</code> | <code>host/messaging.participant.setup-history</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-review</code> | <code>host/messaging.participant.setup-review</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon participant Personal record owner</code>
 

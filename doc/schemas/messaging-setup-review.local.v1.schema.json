@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-review.local:v1",
+  "title": "messaging-setup-review.local.v1",
+  "description": "Private review of the proposed contact, route and ordered effects. The operation has the same shape as one history entry. Requires independent approval.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-review.local.v1"
+    },
+    "action": {
+      "const": "review"
+    },
+    "contact": {
+      "$ref": "messaging-setup-propose.local.v1.schema.json#/properties/contact"
+    },
+    "route": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "create"
+            }
+          },
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "use"
+            },
+            "routing-subject/id": {
+              "type": "string",
+              "pattern": "^routing:did:key:[^\\s\\u0000-\\u001f\\u007f]+$",
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "action",
+            "routing-subject/id"
+          ]
+        }
+      ]
+    },
+    "operation": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items",
+      "properties": {
+        "prior/review": {
+          "const": false
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "contact",
+    "route",
+    "operation"
+  ],
+  "if": {
+    "properties": {
+      "contact": {
+        "properties": {
+          "mode": {
+            "const": "pseudonymous-only"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "operation": {
+        "properties": {
+          "visibility": {
+            "const": "pseudonymous"
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "operation": {
+        "properties": {
+          "visibility": {
+            "const": "public-handle"
+          }
+        }
+      }
+    }
+  }
+}

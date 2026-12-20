@@ -520,6 +520,36 @@ with the stored attempt's key. This request is input to the issuer's
 own authorization checks. It is neither evidence of issuance nor a
 permission to issue after authority changes.
 
+#### Preparing the participant review
+
+Grant `messaging.participant.setup-review` separately from history and
+approval. This is a private P024 host route for a selected local primary
+with a current session and an unlocked lease. Each confirmed reservation
+binds the [proposal](../../schemas/messaging-setup-propose.local.v1.schema.json)
+to that subject. The only caller choice is pseudonymous contactability or
+one draft public email address or phone number. Reject extraneous fields,
+an invalid handle or a noncanonical value instead of silently changing
+the proposed contact. Neither the subject nor a target route can be
+supplied as authority.
+
+Read the signed binding, issuer, route and settings through their owners.
+Check the command before capturing those inputs, again after capture and
+at release. Serialize the short private write with permission and lease
+changes. At commit check the selection, input witnesses, monotonic clock
+and exclusive command deadline. No step may start. A repeated request for
+the same current inputs returns the same ticket and deadline. Different
+inputs cannot supersede an uncertain effect.
+
+The [review](../../schemas/messaging-setup-review.local.v1.schema.json)
+shows the proposed contact, route creation or exact existing routing
+subject, and one current operation with its ordered steps. Each service
+step requests enablement. Show publication separately from saving a
+draft. These details belong only in the current private view. Never
+expose the contact through history or diagnostics. On a lost response,
+recover the ticket through history. Re-present the same proposal to see
+the details again. Compare the returned ticket before allowing a
+separate approval. Neither route grants approval or dispatch.
+
 #### Discovering retained setup outcomes
 
 The private P024 host capability `messaging.participant.setup-history`
