@@ -709,6 +709,12 @@ P040-F2F-004 compare the recorded calls with actual reservations,
 debits and replacement. A replay at capacity must leave inventory
 unchanged.
 
+Supply the owner observations to
+[FI08 and FI09](042-inter-node-artifact-channel/f2f-admission-integration.md#fi08).
+There, compare them with actual peer attempts, restart and authorized
+queries. Use [FI07](042-inter-node-artifact-channel/f2f-admission-integration.md#fi07)
+for the sealed deposit. Keep the two recovery legs in P040-F2F-005.
+
 For P040-F2F-005 reuse the [P024-F2F-002 probe plan, revision 1](024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1).
 Its Node results are pending. Repeat the authority checks with real AD
 and INAC handoffs in the [F2F06 transition](#f2f-cutover). An isolated
@@ -727,7 +733,7 @@ when a reply was lost.
 | P040-F2F-001 | Freeze independent permissions | done | P042-F2F-001 | [Design frozen, revision 1, 2026-12-17](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#revision-1). F-01–F-07 fix local issuer authority, the class and grant matrix, independent use and return rights, debit coverage, exact bytes, deadlines and owner isolation. [F2F01–F2F10](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance) define the expected results. P040-F2F-002–005 own the storage and recovery checks. |
 | P040-F2F-002 | Exercise bounded local holds | todo | P040-F2F-001, P036-014 | With rotation off run F2F03/06/09 on exact buffers. Use a recording return boundary. Check sealed storage without a key, host and owner limits, crashes after debit and after commit before the receipt, cleanup, competing writes, exact retry, expiry and restart. Compare AD and Memarium owner guarantees before adding storage. |
 | P040-F2F-003 | Reconcile custody and relay observations | todo | P040-F2F-002, P042-F2F-002 | Replay F2F02, F2F07 and F2F09 evidence at the custody boundary. Separate historical admission, promised hold and current readback after expiry and rotation. Check correction, grant withdrawal, last-hold erasure and no unintended republication. |
-| P040-F2F-004 | Bound inventory and exercise opt-in rotation | todo | P040-F2F-002, P042-F2F-005 | Run [F2F09 storage vectors](#f2f-rotation-tests) against the owner port with resolved dispositions and [P065 limits](065-local-relationship-layer/f2f-policy-baseline.md#limits). P042-F2F-003 covers transport. Prove concurrent reservations, stable ordering, physical headroom and restart. Compare [FD08](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd08) and [FD09](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd09) with actual inventory before and after rotation. Preserve promises and refuse unsafe replacement. |
+| P040-F2F-004 | Bound inventory and exercise opt-in rotation | todo | P040-F2F-002, P042-F2F-005 | Run [F2F09 storage vectors](#f2f-rotation-tests) against the owner port with resolved dispositions and [P065 limits](065-local-relationship-layer/f2f-policy-baseline.md#limits). [P042-F2F-002](042-inter-node-artifact-channel/f2f-admission-integration.md#accounting) joins a single peer to storage. P042-F2F-003 covers multiplexing. Prove concurrent reservations, stable ordering, physical headroom and restart. Compare [FD08](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd08) and [FD09](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd09) with actual inventory before and after rotation. Preserve promises and refuse unsafe replacement. |
 | P040-F2F-005 | Recover a deposit through AD | todo | P040-F2F-002, P042-F2F-002, P024-F2F-002 | Run the [F2F06 return sequence](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return) with two ordinary participants. Repeat [FW07](042-inter-node-artifact-channel/f2f-wire-probes.md#fw07) with real storage. Check authority after the attempt cutoff, refusal on expiry and route substitution, rebind, exact recovery and uncertain replies. Record any missing carrier binding before extending it. Include a lost deposit receipt and concurrent retries of one request. Repeat [across cutover](#f2f-cutover) with a V1 hold and fresh successor authority. A submitted request cannot close this task. |
 
 ### Other follow-up

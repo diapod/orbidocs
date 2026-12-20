@@ -284,7 +284,7 @@ rejects both `blob/encryption = "none"` and descriptors with
 `artifact_delivery_acceptors.memarium_blob_custody` in
 [S023](../023-artifact-delivery/023-artifact-delivery.md). Space selection
 alone supplies no owner binding, read authority or erasure policy. Test
-these separately in [P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel.md#f2f-tracker)
+these separately in [P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#storage)
 before using this path for peer deposits.
 
 In F2F04/09 check the [permission and debit rules](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#debit)
@@ -339,6 +339,17 @@ correlations against the request where each envelope is available.
 Reuse the reply checks in `ad-host/src/transport.rs` without extending
 Messaging's status query. Measure [FW04](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md#fw04)
 at both the encoded message and frame limits.
+
+At Node `635ab2d2a`, try `PeerSender::send_bound_to_session` and
+the `ReplySession` guard for [FI05](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi05).
+The guard protects a local commit. Replace the connection between
+enqueue and send to check actual payload emission. Observe the
+corresponding inbound session at the AD handoff. For
+[FI08](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi08)
+observe the first durable binding and charge on each path. The
+ordinary `reserve_inbound_push` can consume an invitation without
+returning an attempt reservation. Interrupt at the actual durable
+boundaries and require binding before the first charge.
 
 ### Open-kind handlers
 

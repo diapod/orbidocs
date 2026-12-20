@@ -1359,6 +1359,9 @@ measure the complete encoded exchange, including the composite caller
 proof. Repeat [FW08](042-inter-node-artifact-channel/f2f-wire-probes.md#fw08)
 with current peer and Agora selectors. Record support for each signed
 payload family separately from support for the transport identity.
+For [P042-F2F-002](042-inter-node-artifact-channel/f2f-admission-integration.md#profiles)
+repeat the cutover controls at live admission. Check the pending
+attempt independently of the already committed hold.
 
 #### 7.4 Key-agreement policy
 

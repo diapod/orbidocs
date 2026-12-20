@@ -183,7 +183,7 @@ is idempotent and does not issue a replacement passport.
 
 ## Proposed direct publication copies {#f2f-copies}
 
-[P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel.md#f2f-tracker)
+[P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#scope)
 keeps the existing WSS offer, push and AD admission path. Prove the
 receiver supports the approved local-copy purpose before transfer.
 Neither a session nor a general peer allowlist grants custody. Preserve
@@ -225,6 +225,13 @@ compare the verified output of FW03, FW05 and FW07 with the local
 inputs to FD03, FD04, FD07 and FD09. Keep session challenges out of
 the durable attempt identity. A fresh challenge cannot renew a
 deadline or approve a different recipient.
+
+For [FI04 and FI05](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi04)
+repeat on a live connection with real grants. Check the generation
+at emission and validate the personal proof at each operation.
+For [FI09](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi09)
+drop a bound reply after commit. Require fresh proof for each
+metadata query and no automatic second push.
 
 At Node `16e6cbe7e`, `node:ad-host/src/transport.rs` can use an
 opaque request key as the legacy artifact ID and derive standard

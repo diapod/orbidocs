@@ -3483,6 +3483,12 @@ and F2F07 an [authorized return](040-custodial-redelivery-and-tombstones/f2f-per
 restores only the depositor's bytes. Recheck author authority and the
 intended destination independently before any later relay submission.
 
+Supply [FI02](042-inter-node-artifact-channel/f2f-admission-integration.md#fi02)
+with an ordinary ingest control on a working relay. In the direct
+run use the same released author buffer before any relay stamp.
+Check for zero new submissions or relay observations. Composition
+with an actual publication remains in P042-F2F-003.
+
 ### Delivery Integration Tracker
 
 All three rows are mandatory hard-MVP and `alpha-node` blockers until `done`.

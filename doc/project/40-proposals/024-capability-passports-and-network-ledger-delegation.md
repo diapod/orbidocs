@@ -946,6 +946,13 @@ approval, including repeated preparation. Keep the personal proof
 for the issued grant distinct from the proof permitting a question.
 The isolated disposition probe records the issuance request only.
 
+Supply the issuer observations to
+[FI04](042-inter-node-artifact-channel/f2f-admission-integration.md#fi04).
+There, compare B's decision with the exact grant that A presents
+on a fresh challenge after reconnect and issuer restart. Require
+one issuance and no implicit contact. Keep P024-F2F-001 independent
+of the two-node run.
+
 The [P024-F2F-002 probe plan, revision 1](#f2f-probes-r1) is frozen.
 Reuse P024-F2F-001's issuer checks under the active profile. Keep V1
 runs isolated after cutover. The

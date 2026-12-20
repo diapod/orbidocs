@@ -954,9 +954,10 @@ Report these results separately from revision 1.
 At B, isolate [FD01–FD10](042-inter-node-artifact-channel/f2f-disposition-probes.md#acceptance)
 from live trials. Compare authorized calls and absences at the recording
 ports, including a lost receipt after the payload commit. Repeat with
-the real owner in P042-F2F-002. In F2F03 compare claims by their
-binding and terms across clean runs. Within a retry require the
-original claim identity and deadline.
+the real owner in [FI01–FI10](042-inter-node-artifact-channel/f2f-admission-integration.md#acceptance)
+for P042-F2F-002. In F2F03 compare claims by their binding and terms
+across clean runs. Within a retry require the original claim identity
+and deadline.
 
 Run [FW01–FW08](042-inter-node-artifact-channel/f2f-wire-probes.md#acceptance)
 at the contract boundary. FW01–FW05 cover permission, placement, proof,
@@ -1104,6 +1105,16 @@ Use recorded inputs from P042-F2F-006 and P065-F2F-003 while their
 trials are pending. P040-F2F-004 uses the resolved choices for real
 inventory checks. P042-F2F-004 requires separate four-node evidence.
 
+**Draft integration plan, 2026-12-20.** For P042-F2F-002 follow
+[the two-node controls](042-inter-node-artifact-channel/f2f-admission-integration.md#controls)
+and [F-01–F-07](042-inter-node-artifact-channel/f2f-admission-integration.md#reuse).
+Use one explicit AD target first. Verify the approved attempt from
+the authenticated offer to the private receipt. Separate session
+replay from [durable accounting and startup recovery](042-inter-node-artifact-channel/f2f-admission-integration.md#fi08).
+Prove [reply loss](042-inter-node-artifact-channel/f2f-admission-integration.md#fi09)
+on the selected path. The isolated plans supply comparison data.
+Their freezes alone cannot close a Node dependency.
+
 **Additional checks, 2026-12-17.** Track [successor parity](#f2f-proof)
 separately from the frozen V1 cases. P042-F2F-006 can run the original
 fixtures independently. After cutover keep them as isolated controls.
@@ -1115,7 +1126,7 @@ P024-F2F-002 results, P042-F2F-006 carrier parity and P104-013.
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P042-F2F-001 | Freeze direct-copy intent and admission | done | P035-001, S023, S017 | [Design frozen, revision 1, 2026-12-17](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1). F-01–F-07 fix the six grammar pairs, dispatch, plan selection, attempt identity, evidence, audience and [F2F01–F2F10 expectations](042-inter-node-artifact-channel/f2f-admission-baseline.md#fixtures). Schema Gate and qualification remain open. |
-| P042-F2F-002 | Admit a copy without a local relay | todo | P042-F2F-005, P042-F2F-006, P040-F2F-004, P024-F2F-001, P065-F2F-003 | After P104-013 also require P024-F2F-002 and [successor wire parity](#f2f-proof). Repeat [FW03](042-inter-node-artifact-channel/f2f-wire-probes.md#fw03), FW05 and FW07 with live authority. Require a session-bound offer and exact peer class before payload. Reserve before debit, isolate prompts and reconcile owner outcomes before replay. Compare [FD01–FD10](042-inter-node-artifact-channel/f2f-disposition-probes.md#acceptance) with live AD admission and the configured storage owner. Verify F2F03 and the F2F06 deposit with and without a relay, including unsupported purpose and failed storage. P040-F2F-005 owns the return. |
+| P042-F2F-002 | Admit a copy without a local relay | todo | P042-F2F-005, P042-F2F-006, P040-F2F-004, P024-F2F-001, P065-F2F-003 | Run [FI01–FI10](042-inter-node-artifact-channel/f2f-admission-integration.md#acceptance) with [reproducible Node evidence](042-inter-node-artifact-channel/f2f-admission-integration.md#completion). Compare FD01–FD10, FW03, FW05 and the deposit and query checks of FW07 with live authority, AD, WSS and storage. Check session and class before payload, prompt isolation, reservation before debit and reconciliation before replay. Prove F2F03 and the F2F06 deposit with and without a relay, including unsupported purpose and failed storage. After P104-013 also require P024-F2F-002 and [successor wire parity](#f2f-proof). P040-F2F-005 owns return. |
 | P042-F2F-003 | Compose peer and relay delivery | todo | P042-F2F-002, P065-F2F-002 | Compare both correlation layers and attempt keys per destination in [FW06](042-inter-node-artifact-channel/f2f-wire-probes.md#fw06). Prove target isolation across an interrupted shared stage or use independent calls under the [frozen plan rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans). Exercise F2F01, F2F02, F2F04, F2F09 and F2F10 through existing publishers and AD with the three approved plans, isolated target retries, session continuity, current grants and authorized readback after restart. |
 | P042-F2F-004 | Qualify all three families | todo | P042-F2F-003, P040-F2F-003, P040-F2F-005, P036-013 | Run [F2F01–F2F10](#f2f-acceptance) with the [permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance), [policy vectors](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), live ordinary issuance, exact return, joined views, optional Messaging presentation and withdrawal. Include the [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover) and [F2F09 owner warning](098-alpha-ui.md#f2f-limit-warning). Record evidence by family and identity profile. A carrier smoke alone cannot close this task. |
 | P042-F2F-005 | Bind one receiver disposition to one host effect | todo | P042-F2F-001, P065-F2F-001 | [Probe plan frozen, revision 1, 2026-12-20](042-inter-node-artifact-channel/f2f-disposition-probes.md#revision-1). Run [FD01–FD10](042-inter-node-artifact-channel/f2f-disposition-probes.md#acceptance) in Node through one local admission owner with recorded peer and policy inputs. Compare static and pure Flow choices, pre-cache authorization, prompt scope, actual bytes, target revisions, deadlines and recovery across restart. Require [reproducible calls and omissions](042-inter-node-artifact-channel/f2f-disposition-probes.md#completion) at the recording ports. P042-F2F-002 tests real storage. |

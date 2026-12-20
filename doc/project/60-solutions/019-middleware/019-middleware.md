@@ -500,6 +500,13 @@ bounded policy outcomes. In F2F09 reverse group order and lower a cap.
 Both paths must see the same effective constraint without receiving
 contact IDs, memberships, grant bytes or the underlying counters.
 
+Use [FI03](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi03)
+to repeat FD01 and FD02 with the real policy and storage owner.
+Change the registered template under the same name during staging.
+The host must detect the revision change before commit. Compare
+the effective target and hold with the static control, including
+the shorter duration.
+
 ### Multiplexed Channel Direction
 
 P080's active channel uses V2 hello, acceptance, frame and host-capability-call

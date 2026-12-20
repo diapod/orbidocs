@@ -620,6 +620,13 @@ accounting reference separately from the owner's actual usage.
 Pass only the bounded projection to [S019](../019-middleware/019-middleware.md#f2f-flow).
 Recorded decisions cannot qualify the resolver here.
 
+For [FI04](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi04)
+compare the actual host's decisions on the four participant pairs
+before AD lookup. For [FI08](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi08)
+compare the effective ceilings with actual pending and live claims.
+A second authenticated device needs its own grant and shares the
+same contact allowance. Keep group details local.
+
 ### Middleware trust requirements declaration
 
 Middleware declares requirements, not decisions. Package manifest:
@@ -845,7 +852,7 @@ for status. The completed M6 checks below cover a narrower path.
 | --- | --- |
 | P065-F2F-001 | Design frozen, revision 1, 2026-12-17. The [policy cases](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#acceptance) fix the expected outcomes against P042 and P040 revision 1. |
 | P065-F2F-003 | [Probe plan frozen, revision 1, 2026-12-17](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#revision-1). Node execution remains `todo`. Run the [isolated host checks](#f2f-probes) with Story-010 controls. Match each approval to dispatch. Verify crossed owner pairs, all permission rows, evidence expiry, allowances and incomplete recovery. Retain the [F-01–F-07 results](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#completion) before live admission. |
-| P065-F2F-002 | Repeat with live P042 admission, current P024 evidence, grant withdrawal, restart, duplicate prompts and P040 accounting. Check [exception previews](../../40-proposals/065-local-relationship-layer.md#f2f-limit-preview) against the admission resolver. Exercise both preference recovery paths, including missing and stale cuts. Verify that only authorized effects occur. |
+| P065-F2F-002 | Repeat with [live P042 admission](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#completion), current P024 evidence, grant withdrawal, restart, duplicate prompts and P040 accounting. Check [exception previews](../../40-proposals/065-local-relationship-layer.md#f2f-limit-preview) against the admission resolver. Exercise both preference recovery paths, including missing and stale cuts. Verify that only authorized effects occur. |
 
 ### MVP Milestones
 

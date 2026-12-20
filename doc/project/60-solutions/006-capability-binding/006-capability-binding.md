@@ -266,6 +266,13 @@ control while `inac.direct-copy` is unregistered. Expire required
 evidence before the predicate TTL and refuse at that boundary.
 P024-F2F-001 must repeat with actual issuance.
 
+In [FI04](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi04)
+compare these decisions on a live connection. Check the same caller
+node with a different allowed participant, then reuse a cached grant
+after withdrawal. Deny both substitutions before protected access.
+Use [FI09](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi09)
+to check historical and live-query permissions independently.
+
 The [P024-F2F-002 probe plan, revision 1](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1)
 is frozen. Execution remains `todo`. Record the plan revision with
 each issuer and verifier result. Reuse the same scope evaluation

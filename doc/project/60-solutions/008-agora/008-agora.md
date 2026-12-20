@@ -2634,6 +2634,12 @@ Keep `agora.record.ingest` on the relay path. In F2F09 rotate a local
 comment or opinion and verify that an independent relay observation,
 thread position and revision chain survive.
 
+Use [FI02](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi02)
+to compare live relay counters before and after direct admission.
+Run the ordinary ingest control separately to prove the observer
+detects a write. In [FI06](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi06)
+reject a bad author signature even with a valid transfer digest.
+
 ## May Implement
 
 ### Agora Relay Capability Passport

@@ -718,7 +718,7 @@ node/
 ## Local custody of direct publication copies {#f2f-storage}
 
 Proposed for [P040-F2F-002](040-custodial-redelivery-and-tombstones.md#f2f-tracker)
-and [P042-F2F-002](042-inter-node-artifact-channel.md#f2f-tracker).
+and [P042-F2F-002](042-inter-node-artifact-channel/f2f-admission-integration.md#storage).
 Use the [P042 evidence levels](042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).
 Bind a private claim to one verified attempt. Read its committed outcome
 and its current availability separately, including after rotation.
@@ -745,7 +745,11 @@ supply B's allocation and a replacement under the same name.
 models a committed payload with a missing private receipt. At live
 integration repeat with a separate store and Memarium as receipt
 owner. Recover the receipt by the original commit without a second
-payload write or a new claim.
+payload write or a new claim. In
+[FI08](042-inter-node-artifact-channel/f2f-admission-integration.md#fi08)
+reopen each store independently. A committed copy with a missing
+receipt needs repair. An uncommitted reservation needs fresh checks
+of the original producer binding, allocation and deadline.
 
 Use existing bounded hold and erasure mechanisms where their contract
 fits. A single authorized deposit needs no dataset replication, public

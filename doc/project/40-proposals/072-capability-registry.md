@@ -107,6 +107,8 @@ review. A registration confers no right to issue or accept a copy.
 Keep the [P065-F2F-003 refusal](065-local-relationship-layer/f2f-policy-probes.md#consent)
 as a regression case with a snapshot that lacks the ID.
 Exercise the registered branch separately with P024-F2F-001.
+Pass both snapshots to [FI04](042-inter-node-artifact-channel/f2f-admission-integration.md#fi04).
+A pre-issued refusal must not open a prompt on the live path.
 
 Run both branches under the [P024-F2F-002 probe plan, revision 1](024-capability-passports-and-network-ledger-delegation.md#f2f-probes-r1).
 Record the registry revision used for each result.

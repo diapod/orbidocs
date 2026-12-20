@@ -1634,6 +1634,18 @@ Keep per-target recovery inside the existing retry owner. A retryable
 transport error after possible emission must enter reconciliation
 before another adapter send, including on automatic recovery.
 
+For [P042-F2F-002](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#handoff)
+compare the verified INAC input with what reaches AD before either
+replay shortcut. Run [FI01](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi01)
+with one explicit target. Use [FI08](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi08)
+to distinguish an interrupted write from a lost receipt. At restart
+check current authority over the original terms from the first
+store open. AD's `open_custody` invokes recovery before returning
+the owner. For [FI09](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi09)
+verify the actual send path discarded the reply and trace the
+worker before manual readback. A generic target success or an
+unverified response field cannot establish current availability.
+
 ## Must Implement
 
 ### Host-Owned Artifact Delivery Runtime

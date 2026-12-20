@@ -471,6 +471,13 @@ receipt failed, repair it from the confirmed owner commit. Preserve
 the original claim and expiry. Never write the body into a second
 store to repair the receipt.
 
+For [FI03](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi03)
+observe the first durable acceptance independently of staging.
+Check both committed ends against the owner's clock. In
+[FI09](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi09)
+observe rotation on the same bucket and read back the original
+outcome without reconstructing the claim.
+
 In [P040-F2F-005](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
 start with the archival request builder's private recovery fields and
 proof reference. In `daemon/src/memarium_archival.rs`,
