@@ -1040,8 +1040,14 @@ and blob evidence. At `fd9eb5c5b` an installation test uses the
 to admit Personal / `artifact-dispatched` and compute the initial term
 after restart. Until notice and expiry work covers this class, the
 installation refuses a lower ceiling before starting a timer pass.
-Participant admission for capture, operator UI, delivery of notices
-and expiry jobs remain open.
+At `046762050` fresh participant enrollment creates a separate Personal
+stream before the directory accepts the enrollment. It shares the
+protected audience with intake. Each stream has its own layout, lock,
+capacity and head. Two installation tests exercise the empty stream
+across restart, substitution, concurrency and loss of its head.
+Opening a session grants no repair authority. Existing installations
+still require a separate migration. Participant admission for capture,
+operator UI, delivery of notices and expiry jobs remain open.
 
 For P036-008, Node `51b4a5794` checks the link schema and supplies
 eight Lean theorems. Node `bf7b022f3` checks the same 108 transition and
