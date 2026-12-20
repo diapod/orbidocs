@@ -119,6 +119,14 @@ Required Alpha rows start as `todo`; the later editor and advanced CSS are expli
 deferred. Completing documentation does not complete these rows. Node implementation
 work must link its own ledger and evidence when scheduled.
 
+P098-001 has a partial route input at Node `2c6d74df9`. See
+`node-ui/ALPHA-PROJECTIONS.md` in Node
+and the Node implementation ledger under `node-ui-support`. The two
+listeners contribute 424 method or static-mount rows. Both Agora mounts
+retain operator authority. Seven inventory tests and the route drift check
+ran locally. The package/admission and notification inputs, compatibility
+mappings for both profiles and the combined gate remain open.
+
 | ID | Status | Dependencies | Deliverable and gate |
 |---|---|---|---|
 | P098-001 | todo | Owning solutions | Deliver a reproducible Node inventory command over registered Node UI routes, package/admission entry declarations and notification kinds/actions. Emit deterministic JSON pinned to Node/Orbidocs commit plus relevant content digests (or reject dirty sources), with coverage/refusal diagnostics for unparsed dynamic registration. Use the same sanitized artifact as catalog golden fixtures and a Node `make check-ui-inventory`/CI drift check; compare source-input digests and semantic inventory rather than volatile report timestamps or a self-containing artifact commit; never include live private participant data or treat inventory as permission. Record actual functions, owner gaps and each acceptance profile. Include existing /user/responsibility routes, operator Harvester review, Sensorium discovery/status and configuration surfaces with exact authority/representation classes. Inventory records compatibility or refusal; it never relabels an operator entry as participant access or silently drops existing protected routes. |
