@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "$id": "urn:orbiplex:schema:memarium-link-result.local:v1",
+  "title": "memarium-link-result.local.v1",
+  "description": "A decision receipt or current choices on an authorized local selection. No content or authority.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-link-result.local.v1"
+        },
+        "action": {
+          "const": "decide"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/receipt"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "items"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-link-result.local.v1"
+        },
+        "action": {
+          "const": "record"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/receipt"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "items"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-link-result.local.v1"
+        },
+        "action": {
+          "const": "rumor"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/receipt"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "items"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-link-result.local.v1"
+        },
+        "action": {
+          "const": "related"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/confirmed"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "items"
+      ]
+    }
+  ],
+  "$defs": {
+    "reference": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z$",
+      "maxLength": 30
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "record/id": {
+          "$ref": "#/$defs/digest"
+        },
+        "decision/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "decision": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "enum": [
+                    "confirmed",
+                    "deferred"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action",
+                "rejection/scope"
+              ],
+              "properties": {
+                "action": {
+                  "const": "rejected"
+                },
+                "rejection/scope": {
+                  "enum": [
+                    "pair",
+                    "rumor-context"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "recorded/at": {
+          "$ref": "#/$defs/utc"
+        }
+      },
+      "required": [
+        "record/ref",
+        "record/id",
+        "decision/ref",
+        "decision",
+        "recorded/at"
+      ]
+    },
+    "confirmed": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "record/id": {
+          "$ref": "#/$defs/digest"
+        },
+        "decision/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "confirmed"
+            }
+          },
+          "required": [
+            "action"
+          ]
+        },
+        "recorded/at": {
+          "$ref": "#/$defs/utc"
+        }
+      },
+      "required": [
+        "record/ref",
+        "record/id",
+        "decision/ref",
+        "decision",
+        "recorded/at"
+      ]
+    }
+  }
+}

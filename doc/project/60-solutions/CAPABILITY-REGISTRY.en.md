@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **314** host-local / **346** total; **63** owner groups.
+Entries: **318** host-local / **350** total; **64** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -711,6 +711,15 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 | <code>whisper.participant.work-limited</code> | <code>host/whisper.participant.work-limited</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>whisper.participant.work-list</code> | <code>host/whisper.participant.work-list</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 | <code>whisper.participant.work-stop</code> | <code>host/whisper.participant.work-stop</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon participant fact-rumor link owner</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>memarium.participant.link-decide</code> | <code>host/memarium.participant.link-decide</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>memarium.participant.link-record</code> | <code>host/memarium.participant.link-record</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>memarium.participant.link-related</code> | <code>host/memarium.participant.link-related</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>memarium.participant.link-rumor</code> | <code>host/memarium.participant.link-rumor</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon participant intake owner</code>
 

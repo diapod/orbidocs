@@ -1060,6 +1060,39 @@ choice. Preserve the order of every surviving history. Never use an
 unresolved source as evidence of expiry. No decision recreates an
 authorship link.
 
+#### Participant decisions and projections
+
+The local [command](../../schemas/memarium-link-command.local.v1.schema.json)
+and [reply](../../schemas/memarium-link-result.local.v1.schema.json) use
+separate direct P024 permissions under an unlocked participant lease.
+
+| Permission | Selection and result |
+|---|---|
+| `memarium.participant.link-decide` | Bind the decision to the exact finding, lifecycle, rumor and expected predecessor. Return one receipt on append or exact replay. |
+| `memarium.participant.link-record` | Return the current choice for each rumor on one live Personal lifecycle. |
+| `memarium.participant.link-rumor` | Return the current choice for each live Personal lifecycle on one admitted rumor. |
+| `memarium.participant.link-related` | Return only confirmed pairs on live records for the related view. |
+
+The supervisor binds the participant, finding and viewer authority.
+The finding owner resolves the exact public context for a new decision.
+Verify that authority against the same participant, finding, lifecycle
+and public ID. Recheck the live grant at commit and at release.
+Withhold a projection on lost authority or missing source coverage.
+Keep actor, finding, content and matching context out of the reply.
+A decision alone grants no content access.
+
+The initial local profile reserves a separate removable checkpoint
+per newly enrolled participant. Bound it to 128 total decision rows
+and 4 MiB of encoded state. Refuse overflow without evicting any
+choice or preventing exact replay or removal. Use random private
+envelope slots. The removal instruction identifies only survivors.
+Before deciding, reclaim histories with proven ended sources under
+the same Personal owner exclusion. Recovery completes an armed
+removal before any projection. A selected end always hides the
+history, even before physical cleanup. S020 owns background cleanup.
+A process interruption can leave an uncertain outcome. Resolve it
+with the same decision reference and intent under current authority.
+
 ### Retention and Records Tracker
 
 These post-MVP rows distinguish contract and installed owner coverage.

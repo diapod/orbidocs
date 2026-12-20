@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "$id": "urn:orbiplex:schema:memarium-link-command.local:v1",
+  "title": "memarium-link-command.local.v1",
+  "description": "One participant decision or one bounded private projection. The owner resolves actor, context and recorded time.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-link-command.local.v1"
+        },
+        "action": {
+          "const": "decide"
+        },
+        "record/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "record/id": {
+          "$ref": "#/$defs/digest"
+        },
+        "finding/id": {
+          "type": "string",
+          "pattern": "^finding:[A-Za-z0-9._:-]{6,160}$"
+        },
+        "decision/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "previous/ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/reference"
+            }
+          ]
+        },
+        "decision": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "enum": [
+                    "confirmed",
+                    "deferred"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action",
+                "rejection/scope"
+              ],
+              "properties": {
+                "action": {
+                  "const": "rejected"
+                },
+                "rejection/scope": {
+                  "enum": [
+                    "pair",
+                    "rumor-context"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "record/ref",
+        "record/id",
+        "finding/id",
+        "decision/ref",
+        "previous/ref",
+        "decision"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-link-command.local.v1"
+        },
+        "action": {
+          "const": "record"
+        },
+        "record/ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "record/ref"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-link-command.local.v1"
+        },
+        "action": {
+          "const": "rumor"
+        },
+        "record/id": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "record/id"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-link-command.local.v1"
+        },
+        "action": {
+          "const": "related"
+        }
+      },
+      "required": [
+        "schema",
+        "action"
+      ]
+    }
+  ],
+  "$defs": {
+    "reference": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    }
+  }
+}
