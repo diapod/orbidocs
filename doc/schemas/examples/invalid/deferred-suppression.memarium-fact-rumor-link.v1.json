@@ -1,0 +1,17 @@
+{
+  "schema": "memarium-fact-rumor-link.v1",
+  "record/ref": "kj_lOWbGzZND4Rr3ds1LBb4xXqSyALAuTV37D5Kbc78",
+  "actor/ref": "wM3gc-fl_ByHLD-JhgRmNn06DaMafEuFiCdXprfdS6M",
+  "decision/ref": "hq411Ypqo7V0LflO-dcWIhnwEGqRGuGVTB8GBKrsgF0",
+  "previous/ref": null,
+  "record/id": "sha256:Fvb1CnzJLtGknWsp4-uAcjK9p0JsEtqbgnzhnjXKDgE",
+  "rumor/context": {
+    "context/digest": "sha256:XOLXToGmUbx5XZC-nF_XM8szOcIOMeuBJY7atxlVSho"
+  },
+  "finding/id": "finding:story-014",
+  "decision": {
+    "action": "deferred",
+    "rejection/scope": "rumor-context"
+  },
+  "recorded/at": "2026-10-28T15:00:00.000000000Z"
+}

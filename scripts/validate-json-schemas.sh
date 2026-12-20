@@ -716,6 +716,7 @@ schema_for_file() {
     *.memarium-host-api.json)
       echo "$SCHEMAS_DIR/memarium-host-api.v1.schema.json"
       ;;
+    *.memarium-fact-rumor-link.v1.json) echo "$SCHEMAS_DIR/memarium-fact-rumor-link.v1.schema.json" ;;
     *.memarium-personal-record.v1.json) echo "$SCHEMAS_DIR/memarium-personal-record.v1.schema.json" ;;
     *.memarium-blob.json)
       echo "$SCHEMAS_DIR/memarium-blob.v1.schema.json"

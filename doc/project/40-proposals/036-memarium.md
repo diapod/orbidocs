@@ -987,6 +987,39 @@ projections: the record view and the P013 rumor curation view. The matcher
 treats rejections as suppression inputs. Link decisions derive from the record
 and expire with it.
 
+#### Link decision owner for P036-008
+
+Use a [sealed link fact](../../schemas/memarium-fact-rumor-link.v1.schema.json)
+inside one enrolled participant partition. The actor is the represented
+participant. Resolve the immutable Personal entry lifecycle through
+P036-014. Resolve the finding and its public target under live authority
+before accepting an action. Preserve the exact admitted context digest
+when present. Otherwise use both exact vocabulary fields together.
+These two key spaces are disjoint. Never derive an epoch-independent
+identity from free text or discard a profile binding. The same record ID
+must retain one context in the admitted view.
+
+A decision reference identifies one immutable intent within this
+partition. Check access, live lifecycle and complete authenticated history
+before considering replay. An exact replay recovers the first decision
+and its original owner timestamp, even after a later choice. A changed
+intent with the same reference conflicts. Compare the expected previous
+decision with the current head of the same (record lifecycle, rumor ID)
+pair under the writer. Use null only for an empty pair. A fresh finding
+cannot reset this check. Atomically append and advance that head. Stale
+notifications cannot replace a later choice.
+
+Derive both private projections from the same current heads. Include
+all three choices in detail. Only confirmed links contribute to the
+P013-DFR-003 related list. A deferred choice does not suppress a future
+match. A rejected pair suppresses that exact rumor for that lifecycle.
+A context rejection also suppresses other rumors with the same context
+for that lifecycle. The matcher consults all current rejections. Neither
+epoch nor finding identity narrows a rejection. A separate participant
+or newly created record lifecycle inherits no decision. Withhold matching
+on missing coverage. Expiry and forgetting remove these derived facts
+and indexes under P036-006. No decision recreates an authorship link.
+
 ### Retention and Records Tracker
 
 These post-MVP rows distinguish contract and installed owner coverage.
