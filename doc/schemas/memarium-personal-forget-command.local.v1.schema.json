@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "$id": "urn:orbiplex:schema:memarium-personal-forget-command.local:v1",
+  "title": "memarium-personal-forget-command.local.v1",
+  "description": "Withdraw one manually captured Personal lifecycle in the active participant partition. Repeat the same reference to finish interrupted link removal.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "memarium-personal-forget-command.local.v1"
+    },
+    "record/ref": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "action": {
+      "const": "forget"
+    }
+  },
+  "required": [
+    "schema",
+    "record/ref",
+    "action"
+  ]
+}

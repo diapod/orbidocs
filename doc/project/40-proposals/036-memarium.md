@@ -1123,6 +1123,38 @@ slot before the owner can acknowledge completion. A timer alone cannot
 prove that these separate actions ran. This mechanism removes derived
 link state. S028 remains responsible for source fact retirement.
 
+#### Explicit Personal forgetting and dependent link removal
+
+A direct supervised P024 participant may exercise the separate host-local
+`memarium.participant.forget` grant with
+[`memarium-personal-forget-command.local.v1`](../../schemas/memarium-personal-forget-command.local.v1.schema.json).
+One opaque record reference selects a manually captured Personal lifecycle
+in that participant's partition. The caller cannot supply a binding, actor,
+clock, policy or body. Unknown and foreign references have the same denial.
+A capture or link grant alone does not permit forgetting.
+
+Under participant writer exclusion the owner resolves the original assertion
+from the verified S028 membership journal. It appends one withdrawal using
+the reserved slot and a fresh owner-generated operation stored in the withdrawal. A retry
+uses the same assertion and operation even when the head is the withdrawal.
+Neither current ranking nor the availability of the P091 policy or the inner
+content is a prerequisite. Normal projections already exclude withdrawn sources.
+
+After withdrawal the owner removes **all** decisions for the lifecycle,
+including superseded choices and negative matches, from the active link
+checkpoint and its schedule. It verifies absence and current authority
+before releasing [the minimal result](../../schemas/memarium-personal-forget-result.local.v1.schema.json).
+An uncertain commit withholds success. If withdrawal is durable but removal
+cannot be established, report cleanup pending. Repeat the same command with
+current authority after repair or restart, including after a lost reply.
+Do not infer cleanup from a hidden projection or promise unattended recovery
+of a pending manual request.
+
+This boundary covers the active fact-rumor derivative of the manual family.
+Other derivatives need their own completion checks before expanding the claim.
+It does not erase encrypted S028 history, public rumors, independent copies
+or backups and does not perform P013 authorship forgetting.
+
 ### Retention and Records Tracker
 
 These post-MVP rows distinguish contract and installed owner coverage.

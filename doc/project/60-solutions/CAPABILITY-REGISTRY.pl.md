@@ -187,7 +187,7 @@ Obie wersje językowe odświeża `make capability-registry-docs`.
 Katalog obejmuje każdy wpis z powierzchnią `host-local`, niezależnie od statusu
 i `docs.human-registry` (ta flaga wybiera tylko ręczną tabelę powyżej).
 
-Wpisy: **318** host-local / **350** ogółem; grupy właścicieli: **64**.
+Wpisy: **319** host-local / **351** ogółem; grupy właścicieli: **64**.
 
 Grupowanie zachowuje dokładne wartości `owner` z rejestru; wpisy są sortowane po `capability/id`.
 `dispatchable` i `host-route` to niezależne flagi kwalifikacji; ostatnia kolumna
@@ -673,6 +673,7 @@ zgody i polityka domenowa pozostają odrębnymi kontrolami. Nazwy wire nie są U
 | capability_id | Nazwa wire | Status | Powierzchnie | `dispatchable` | `host-route` | Pozostałe włączone flagi |
 |---|---|---|---|---|---|---|
 | <code>memarium.participant.capture</code> | <code>host/memarium.participant.capture</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>memarium.participant.forget</code> | <code>host/memarium.participant.forget</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>memarium.participant.review</code> | <code>host/memarium.participant.review</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon participant applicant and authoring owner</code>
