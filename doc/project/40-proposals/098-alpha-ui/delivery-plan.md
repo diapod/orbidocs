@@ -119,17 +119,19 @@ Required Alpha rows start as `todo`; the later editor and advanced CSS are expli
 deferred. Completing documentation does not complete these rows. Node implementation
 work must link its own ledger and evidence when scheduled.
 
-P098-001 has a partial route input at Node `2c6d74df9`. See
-`node-ui/ALPHA-PROJECTIONS.md` in Node
-and the Node implementation ledger under `node-ui-support`. The two
-listeners contribute 424 method or static-mount rows. Both Agora mounts
-retain operator authority. Seven inventory tests and the route drift check
-ran locally. The package/admission and notification inputs, compatibility
-mappings for both profiles and the combined gate remain open.
+P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
+The review pins Node `a853151f1` and Orbidocs `5f8aa8d0`. Run
+`make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
+`node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
+`node-ui-support` for the pinned commands, outputs and coverage limits.
+The 424 method/mount rows, nine surface declarations including one fixture
+and 29 distinct notification kinds preserve both profiles' authority gaps.
+Unresolved runtime bindings grant no access. P098-002b owns active composition.
+P098-016 still requires the integrated handoff and conformance evidence.
 
 | ID | Status | Dependencies | Deliverable and gate |
 |---|---|---|---|
-| P098-001 | todo | Owning solutions | Deliver a reproducible Node inventory command over registered Node UI routes, package/admission entry declarations and notification kinds/actions. Emit deterministic JSON pinned to Node/Orbidocs commit plus relevant content digests (or reject dirty sources), with coverage/refusal diagnostics for unparsed dynamic registration. Use the same sanitized artifact as catalog golden fixtures and a Node `make check-ui-inventory`/CI drift check; compare source-input digests and semantic inventory rather than volatile report timestamps or a self-containing artifact commit; never include live private participant data or treat inventory as permission. Record actual functions, owner gaps and each acceptance profile. Include existing /user/responsibility routes, operator Harvester review, Sensorium discovery/status and configuration surfaces with exact authority/representation classes. Inventory records compatibility or refusal; it never relabels an operator entry as participant access or silently drops existing protected routes. |
+| P098-001 | done | Owning solutions | Deliver a reproducible Node inventory command over registered Node UI routes, package/admission entry declarations and notification kinds/actions. Emit deterministic JSON pinned to Node/Orbidocs commit plus relevant content digests (or reject dirty sources), with coverage/refusal diagnostics for unparsed dynamic registration. Use the same sanitized artifact as catalog golden fixtures and a Node `make check-ui-inventory`/CI drift check; compare source-input digests and semantic inventory rather than volatile report timestamps or a self-containing artifact commit; never include live private participant data or treat inventory as permission. Record actual functions, owner gaps and each acceptance profile. Include existing /user/responsibility routes, operator Harvester review, Sensorium discovery/status and configuration surfaces with exact authority/representation classes. Inventory records compatibility or refusal; it never relabels an operator entry as participant access or silently drops existing protected routes. |
 | P098-002 | todo | P098-002a; P098-002b | Complete the integration-contract foundation and the full catalog/configuration/theme delivery below. Keep 002a evidence distinct from active configuration, package admission and runtime qualification; this aggregate closes only when both subgates pass. |
 | P098-003 | todo | P098-002; P095-014 | Deliver responsive home/style tokens with guarded participant fragments and independent ordinary shell. Validate default and overridden palettes, derived states, density/type/radius bounds, keyboard, zoom/reflow, locale expansion, no-JS, context invalidation and native delivery. Use host-owned CSP-compatible style emission and keep passive modules unchanged. Exercise the frozen P095 conformance cases on new Alpha routes; inherited operator-route evidence does not close this gate. |
 | P098-004 | todo | P098-004a; P098-004b | Complete home and attention integration for both named profiles. Preserve separate handled/domain outcomes and P026/P057 exclusions; completion of 004a alone leaves this aggregate open. Follow-on P057-015/016 domain notices remain separate. Full cross-owner activity/resume is P098-014. |
