@@ -1093,6 +1093,24 @@ history, even before physical cleanup. S020 owns background cleanup.
 A process interruption can leave an uncertain outcome. Resolve it
 with the same decision reference and intent under current authority.
 
+#### Rumor-side projection through the supervised viewer
+
+The P013-DFR-003 participant route for one explicitly selected rumor
+requires both a P026 detail presentation and a P036 link-by-rumor
+presentation. Bind both to the same public ID and the same session.
+Before reading membership or decisions, the installed viewer checks the
+adopted inventory, permitted topic, retained eligible record and the
+live Agora visibility decision. Use the same refusal for an absent,
+hidden or topic-ineligible target. Never send Personal references, finding
+IDs, decisions or link-derived selections to Agora. The visibility request
+uses only the public selection and the viewer's ordinary policy inputs.
+
+After service calls, recheck the adopted audience, both grants and the
+same channel generation. Preserve the existing source and retention checks
+through release. Return only the private P036 projection. The viewer
+cannot vouch for findings, append decisions or infer authorship. This
+route does not authorize the related list or the record-side projection.
+
 #### Timed link removal without a participant session
 
 For immutable Personal decisions the owner supplies the exact effective
