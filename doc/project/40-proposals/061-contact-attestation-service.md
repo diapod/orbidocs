@@ -83,6 +83,15 @@ Earlier implementations may accept the same text as an ordinary request
 ID and generate an unrelated random address. Never fall back to another
 provider or create a fresh challenge on an ambiguous response.
 
+Advertise support in the signed scope of the email or phone
+attestation role. Include `bound-link-and-code-v1` in
+`challenge_modes`, both `contact-attestation-request.v1` and
+`contact-attestation-result.v1` in `schemas`, and the service origin
+in `public_endpoint`. The bound mode uses the existing
+`link-and-code` delivery preference. Advertising only that preference
+does not establish recovery support. Absence of the optional
+`challenge_modes` in a Seed response provides no such evidence either.
+
 Use SHA-256 of UTF-8 JCS, encoded as 64 lowercase hex characters, in
 both derivations. The second input is the complete schema-validated JSON
 object as sent, including the distinction between absent and present

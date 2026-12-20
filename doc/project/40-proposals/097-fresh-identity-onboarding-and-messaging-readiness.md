@@ -779,8 +779,32 @@ support [recoverable OTP challenges](061-contact-attestation-service.md#recovera
 Use that attempt's private key for correlation and preserve enough sealed
 input to reconstruct the exact request, including both timestamps.
 
+Only offer this decision after the saved public draft and the catalog
+change have both been confirmed. Select one provider node explicitly.
+Query Seed under sovereign verification for that node and the role
+corresponding to the handle kind. Send no handle, participant or
+operation identifier to Seed. Require one matching entry with an
+expiring signed passport, both protocol schemas, the bound challenge
+mode and an HTTPS origin without credentials, path or query.
+
+Display the participant, entered handle and normalized delivery
+target, purposes, provider identity, origin, role, passport and time
+window. Use the original setup opening and the earlier of the setup
+deadline and role expiry. Bind the decision to the exact saved draft
+receipt, verified provider projection, complete request, derived
+challenge address and normalized target. Rebuild these inputs before
+accepting the decision. Recheck the installed draft generation and
+disk bytes after discovery, holding the draft stable through start.
+Require current selection and permission through dispatch. Preserve
+the digest with the start in the existing protected review history.
+Do not copy the handle into a second journal.
+
 On a lost create reply, derive the address locally. Never re-send the
-request on review, observation or restart. The participant can supply a
+request on review, observation or restart. After a selection change,
+the same participant with fresh permission may recover the address
+of a started attempt from matching inputs. An earlier review cannot
+authorize a new start. Refuse recovery on changed or missing inputs.
+The participant can supply a
 delivered code only for that address under renewed live checks. A code,
 challenge address, accepted delivery or existing catalog entry cannot
 confirm the step. Verify the provider's control passport and its exact
