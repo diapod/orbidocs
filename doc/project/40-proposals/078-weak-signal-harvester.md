@@ -750,6 +750,30 @@ action.
 3. Keep network-capable and public gateway profiles deferred until their
    quarantine, receipt, and reviewer contracts are first-class.
 
+### Dormant candidate review boundary
+
+A supervised P078 producer presents only a complete, current set for
+one participant under its own source and review authority. Bound this
+initial review profile to 128 distinct pairs and distinct finding IDs.
+Refuse overflow or duplication. Preserve the producer's independent
+per-epoch cap. The participant command cannot supply this set.
+
+For each admitted `weak-signal-finding.v1` the producer resolves two
+distinct local handles, first the Personal lifecycle and then the public
+statement. It verifies both exact representations and digests before
+handing over the immutable binding. Keep the handles and digests local.
+Bind `finding/group-key` to SHA-256 in prefixed lowercase hex over the
+JCS array `["orbiplex.dormant-rumor-context.v1", context]`, where
+`context` is the [owner's exact context object](036-memarium.md#link-decision-owner-for-p036-008).
+Only the installed viewer supplies that context at review. Invalidate
+the set on any source, grant, finding or actor change. Never consult
+operator review history as participant authority.
+
+[P036](036-memarium.md#reviewing-a-bounded-page-of-link-candidates)
+filters again before a private presentation, including after restart.
+This check supplements suppression during matching. It is not evidence
+of scoring, scanning, scheduling or network pull coverage.
+
 ### Notice-Only Dormant-Fact Match
 
 The optional [P013-ADC-007 notice](013-whisper-social-signal-exchange/author-disclosure-conditions.md#optional-public-notice)

@@ -147,6 +147,22 @@
         "schema",
         "action"
       ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-link-command.local.v1"
+        },
+        "action": {
+          "const": "candidates"
+        }
+      },
+      "required": [
+        "schema",
+        "action"
+      ]
     }
   ],
   "$defs": {

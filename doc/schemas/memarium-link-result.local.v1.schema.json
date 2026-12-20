@@ -105,6 +105,30 @@
         "action",
         "items"
       ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-link-result.local.v1"
+        },
+        "action": {
+          "const": "candidates"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/candidate"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "items"
+      ]
     }
   ],
   "$defs": {
@@ -224,6 +248,27 @@
         "decision/ref",
         "decision",
         "recorded/at"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "finding/id": {
+          "type": "string",
+          "pattern": "^finding:[A-Za-z0-9._:-]{6,160}$"
+        },
+        "record/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "record/id": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "finding/id",
+        "record/ref",
+        "record/id"
       ]
     }
   }

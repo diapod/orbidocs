@@ -1129,6 +1129,29 @@ neither response. The private UI walks ordinary viewer pages even when
 the current intersection is empty. Do not derive a private count or
 exhaustion from a single page. No page grants finding or write authority.
 
+#### Reviewing a bounded page of link candidates
+
+The host-only `memarium.participant.link-candidates` permission selects
+`candidates` in the draft link command. The request names no finding,
+record, participant or scope. Pair it with an independently authorized
+ordinary P026 page in the same live session. It authorizes neither a
+decision nor an unfiltered query about a source or a rejection.
+
+The supervisor supplies a live, participant-bound set of at most 128
+[review candidates](078-weak-signal-harvester.md#dormant-candidate-review-boundary).
+Use only public page rows. Resolve the exact admitted grouping context
+from the local inventory. Retractions are never statements. Check source membership, lifetime, authority and every current
+rejection under the same owner cut. A superseded rejection cannot suppress
+a match. An unrelated later decision cannot override a current rejection.
+A changed finding ID or scan epoch alone cannot release a suppressed pair.
+Omit withdrawn or expired lifecycles. Refuse on missing evidence.
+
+Return only the finding ID, lifecycle reference and public record ID for
+surviving matches. No score, explanation, policy, source content or
+suppression reason crosses this boundary. A candidate is not a decision.
+Neither the viewer nor the matcher may write a decision as a side effect.
+Recheck both grants, finding snapshot and viewer channel before release.
+
 #### Timed link removal without a participant session
 
 For immutable Personal decisions the owner supplies the exact effective

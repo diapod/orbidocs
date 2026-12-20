@@ -24,6 +24,7 @@ A decision receipt or current choices on an authorized local selection. No conte
 | [`digest`](#def-digest) | string |  |
 | [`receipt`](#def-receipt) | object |  |
 | [`confirmed`](#def-confirmed) | object |  |
+| [`candidate`](#def-candidate) | object |  |
 ## Field Semantics
 
 ## Definition Semantics
@@ -50,5 +51,10 @@ A decision receipt or current choices on an authorized local selection. No conte
 
 <a id="def-confirmed"></a>
 ## `$defs.confirmed`
+
+- Shape: object
+
+<a id="def-candidate"></a>
+## `$defs.candidate`
 
 - Shape: object
