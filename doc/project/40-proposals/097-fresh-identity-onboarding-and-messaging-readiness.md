@@ -473,6 +473,33 @@ observation for this key may resolve the corresponding start. Keep a
 digest of its proof and refuse inconsistent replay. Recovering a pending
 head can confirm a stored start. It never authorizes redispatch.
 
+#### Inputs to passport preparation
+
+Before review and again before starting a passport purpose, derive the
+participant from the admitted session. Match the current selection
+generation and the exact signed local binding. Pin the node, federation,
+active root pack version and digest, preparation revision, requested
+caller set, local send profile and requested lifetime. Delegated issuance
+also binds the exact currently usable local-send delegation. A grant
+without the corresponding live local key cannot justify this selection.
+A status refresh can invalidate the current check without changing the
+durable identity of the selected parent.
+
+Bind the complete saved contactability draft separately. For sovereign
+issuance the receive scope covers one existing routing subject or a
+symbolic result of this operation's route selection. The latter must
+resolve to the verified owner receipt before requesting a receive
+passport. An address supplied by the UI cannot fill this slot. Delegated
+setup includes no receive issuance.
+
+Capture owner inputs outside the private checkpoint writer. Recheck the
+selection, signed binding, draft generation, root, delegated status and
+remaining live grants at the write. A concurrent change or unavailable
+witness prevents release. A committed send start can release one request
+with the stored attempt's key. This request is input to the issuer's
+own authorization checks. It is neither evidence of issuance nor a
+permission to issue after authority changes.
+
 #### Discovering retained setup outcomes
 
 The private P024 host capability `messaging.participant.setup-history`
