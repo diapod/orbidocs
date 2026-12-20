@@ -1093,6 +1093,36 @@ history, even before physical cleanup. S020 owns background cleanup.
 A process interruption can leave an uncertain outcome. Resolve it
 with the same decision reference and intent under current authority.
 
+#### Timed link removal without a participant session
+
+For immutable Personal decisions the owner supplies the exact effective
+end of the selected lifecycle to the link writer. An explicit unbounded
+end is valid only on a verified live source. Missing source evidence
+withholds the write. Never compute the end from the link timestamp.
+
+Commit the protected cleanup schedule in the same private checkpoint
+as its link history. The installation can open only the ordered slot
+deadlines and a clock floor. Bind the schedule to this installation,
+partition, purpose and exact ordered envelopes. Exclude Personal IDs,
+public IDs, choices, actors and Vault keys. Reject a missing or invalid
+schedule on a nonempty history. Older histories need verified owner
+migration before use.
+
+On an S020 turn, use the partition's persisted observation time.
+No participant session, finding grant or decryption of links is needed.
+Remove all slots whose end has arrived at that cut. Keep the order of
+the remaining envelopes. Arm only the surviving random slots and
+their replacement sealed schedule under the existing removal fence.
+Check the prior head and interruption before arming. Recover an armed
+removal even after interruption. Reject clock regression behind a
+persisted removal. Return no counts or content to the scheduler.
+
+A maintenance delay never extends a read. Explicit forgetting and
+changes to a source deadline must also update or remove every dependent
+slot before the owner can acknowledge completion. A timer alone cannot
+prove that these separate actions ran. This mechanism removes derived
+link state. S028 remains responsible for source fact retirement.
+
 ### Retention and Records Tracker
 
 These post-MVP rows distinguish contract and installed owner coverage.
