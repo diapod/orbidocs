@@ -157,6 +157,42 @@ Loopback HTTP tests cover active and inactive content. Inventory review
 `ee953f3ba` adds one static route. Active catalog composition, shell
 integration and rendered checks remain open.
 
+### Navigation declaration v1 (P098-002b)
+
+Node UI owns the node-scoped P091 setting `/node_ui/navigation`. Its
+distribution value is `node-ui/config/alpha-navigation.v1.json`. Use the
+same ordered file selection and UI restart boundary as appearance.
+The setting is sensitive. Custom copy, entry choices, provenance and
+diagnostics never enter the public layout. Installing the declaration
+does not activate any entry. Catalog admission must still validate each
+override against a unique current owner before use.
+
+Each layer is a sparse subset of the following closed object. Reject
+invalid syntax in any layer, even beneath a replacement. Check required
+fields, total limits and category references on the composed declaration.
+
+| Field | Contract |
+|---|---|
+| `schema` | `node-ui-navigation.v1` |
+| `home_order` | A replacement array of at most 16 distinct known category IDs. Empty hides all tiles. Host controls remain independent. |
+| `categories` | At most 16 keyed definitions. Each has `label` and `description` with both `pl` and `en`, and one icon from `ask`, `people`, `folder`, `messages`, `activity`. |
+| `entries` | At most 64 keyed overrides. Each independently inherits omitted `category`, `visible` and `order` fields. An explicit category must exist even for a hidden entry. Visibility is boolean and order is an integer from 0 to 65535. |
+
+A category ID matches `[a-z][a-z0-9-]{0,31}`. An entry ID consists
+of at least two such segments separated by dots, up to 96 ASCII bytes
+in total. Text is plain, escaped at rendering and bounded by UTF-8 bytes
+(80 per label, 240 per description). Reject blank or untrimmed text,
+controls, bidi overrides, directional isolates and markup delimiters.
+Validate each declaration within 16 KiB, depth 6, 1024 nodes and
+240 bytes per string under P091 JSON admission. For a setting extracted
+from a larger file the byte bound uses its compact JSON representation.
+Apply the enclosing P091 acquisition and resolution budgets as well.
+Unknown keys, duplicate keys, explicit nulls and unsupported versions
+refuse. An unknown suggestion can only use All functions. Explicit
+placement cannot silently fall back there.
+
+### Delivery tasks
+
 | ID | Status | Dependencies | Deliverable and gate |
 |---|---|---|---|
 | P098-001 | done | Owning solutions | Deliver a reproducible Node inventory command over registered Node UI routes, package/admission entry declarations and notification kinds/actions. Emit deterministic JSON pinned to Node/Orbidocs commit plus relevant content digests (or reject dirty sources), with coverage/refusal diagnostics for unparsed dynamic registration. Use the same sanitized artifact as catalog golden fixtures and a Node `make check-ui-inventory`/CI drift check; compare source-input digests and semantic inventory rather than volatile report timestamps or a self-containing artifact commit; never include live private participant data or treat inventory as permission. Record actual functions, owner gaps and each acceptance profile. Include existing /user/responsibility routes, operator Harvester review, Sensorium discovery/status and configuration surfaces with exact authority/representation classes. Inventory records compatibility or refusal; it never relabels an operator entry as participant access or silently drops existing protected routes. |
