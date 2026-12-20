@@ -1025,9 +1025,18 @@ and indexes under P036-006. No decision recreates an authorship link.
 These post-MVP rows distinguish contract and installed owner coverage.
 At Node `323d79fa1` the Story 014 record passes import and export.
 At `ba85686c9` five P036-007 owner tests check the draft and first
-retention decision before a writer callback. They use fixture evidence
-for a local blob and a fixture writer. Live enrollment, the Personal
-writer and its binding to verified plaintext remain open.
+retention decision before a writer callback. Node `8b1f4ab3d` and
+`de512b99b` exercise an enrolled Personal writer with a real S028
+stream. A single row binds membership, separately sealed record,
+first decision and the automatic clamp notice obligation. Exact
+retry after lost authority recovers the first receipt. A withdrawn
+assertion stays closed. Membership rebuild and expiry checks do not
+open the inner payload. The writer reserves a withdrawal per live
+assertion in 64 slots of 4 MiB each. Its 1020 KiB sealed limit is
+independent of the draft parser limit. Larger captures require smaller
+drafts or verified blob references. Tests use fixture grants, sealing
+and blob evidence. Installed participant admission, active class
+configuration, delivery of notices and expiry jobs remain open.
 
 For P036-008, Node `51b4a5794` checks the link schema and supplies
 eight Lean theorems. Node `bf7b022f3` checks the same 108 transition and
