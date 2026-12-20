@@ -344,6 +344,62 @@ The boundary is deliberately strict:
 - operator-managed sidecars authorizing effective configuration live in the
   active runtime configuration area, not in the package-shipped config tree.
 
+### Participant entry declarations (P098-002b)
+
+The Alpha package reader recognizes `middleware.package.v2`. This is a local
+manifest revision inside the existing whole-package artifact. The signature
+covers the complete manifest, including all participant metadata. Modifying
+an entry invalidates the package approval. The artifact and signature
+domains retain their existing purpose. A v1-only installation must skip or
+refuse the new package. Version 1 remains operator-only. New readers reject
+a reserved `participant_entries` field on v1, even an empty or null one.
+
+The v2 reader admits at most 1 MiB, 65,536 JSON nodes, 64 levels and
+65,536 bytes per string under the P091 object admission rules, including
+duplicate rejection before mapping. The host bounds acquisition of either
+revision at 1 MiB per regular manifest and refuses a linked manifest or
+package directory. Existing host fields retain their original semantics.
+Only a package directory with the ordinary artifact manifest can contribute
+participant candidates. Host-specific narrower package profiles such as
+P096 instance selection and known Sensorium capsules retain their v1 checks.
+
+The optional top-level `participant_entries` array is closed at 64 entries.
+Absence or an empty array contributes none. Each element has exactly the
+following required fields. No action, participant identifier, grant,
+private context, URL or executable content has a field in this contract.
+
+| Field | Admission |
+|---|---|
+| `entry_id` | Unique dotted name, at least two segments, at most 96 ASCII bytes. |
+| `surface_id` | One segment naming exactly one of this same manifest's `ui_surfaces`. |
+| `suggested_category` | One segment. Placement follows the current P091 navigation declaration. |
+| `order` | Integer from 0 to 65535. |
+| `audience` | Literal `participant`. This requests a boundary check and carries no authority. |
+| `label`, `description` | Each has exactly `pl` and `en` plain text, at most 80 and 240 UTF-8 bytes per language respectively. |
+
+A segment matches `[a-z][a-z0-9-]{0,31}`. Text follows P098 navigation
+constraints. The host renders it as escaped text. A nonempty section
+requires a package and module identity, each up to 96 bytes of dot-separated
+segments, and at most 64 local surface declarations with unique segment IDs.
+Reject the complete section on any invalid entry. The surface reference
+does not authorize using an operator mount, rendering a module template
+or disclosing a manifest to a participant.
+
+Package discovery retains candidates separately from operator navigation.
+The Node UI bounds the complete scan at 64 participant entries across
+packages before deduplication. On overflow, unreadable packages or invalid
+manifests, it withholds all participant candidates for that scan. Operator
+diagnostics identify the refusal without printing participant copy.
+A collision of package, surface or entry ownership cannot select the first
+loaded candidate. Fail closed on ambiguous candidates until a fresh complete
+scan. Installation is distinct from authenticated package admission, explicit
+module instance selection, current participant authorization and execution.
+The live host must match the signed package and surface, validate current
+owner and occurrence identities, and use the P080 participant channel
+contract before any rendering or invocation. Never infer that contract from
+an operator report. These are design requirements. Delivery and evidence
+are tracked in [P098](../../40-proposals/098-alpha-ui/delivery-plan.md).
+
 ## Hook And Dispatch Map
 
 This diagram is the middleware analogue of a netfilter hook map. It does not

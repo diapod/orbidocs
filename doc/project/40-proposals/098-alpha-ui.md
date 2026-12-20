@@ -499,8 +499,9 @@ possible within the existing reviewed trust boundary; executable surfaces still 
 P095's separate isolation decision. Use a new manifest schema version with a separately
 named, closed participant entry section and bounded fields. Legacy `nav_group` and its
 `middleware` default remain operator navigation only. An absent participant section
-contributes no participant entries. Freeze exact schema name/version and compatibility
-refusal in P098-002; unknown executable fields cannot pass through to a template. Reuse
+contributes no participant entries. [S019](../60-solutions/019-middleware/019-middleware.md#participant-entry-declarations-p098-002b)
+defines the `middleware.package.v2` participant entry contract, bounds and
+compatibility refusal. Unknown executable fields cannot pass through to a template. Reuse
 the current package loader/admission path rather than creating a second loader.
 
 Existing module HTML remains a bounded passive representation: permitted links and forms
