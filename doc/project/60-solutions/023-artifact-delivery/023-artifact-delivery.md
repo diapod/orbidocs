@@ -1588,6 +1588,17 @@ Use the same [local policy outcome](../../40-proposals/065-local-relationship-la
 for both. Recheck owner, contact, terms and revisions at commit.
 Keep the decision private even on a node also running Agora.
 
+Run [FD01–FD10](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#acceptance)
+through the real local entry and [record the owner calls](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#effects).
+Reuse the exact registration and durable input checks in
+`node:artifact-delivery/src/minimal_trace/admission.rs` where they fit.
+Its binding omits the receiving participant and grant. Check current
+authority before both standard and minimal replay shortcuts. Preserve
+the scope and transport limits of existing profiles. Try the interrupted
+admission tests with recorded pending, failed and committed owner
+states before adding a ledger. A retryable AD status cannot settle an
+uncertain storage write.
+
 Verify the native record or blob identity separately from the AD
 transfer ID. Compare retained bytes to the original transfer digest.
 A resolver returning the whole canonical Memarium fact cannot replace

@@ -475,6 +475,15 @@ the domain acceptor. Keep owner resolution, grant checks, quota, writes
 and release in host services. In F2F03 compare both choices and reject
 a missing instance, forbidden call or invalid response before any write.
 This profile adds no general storage capability to AD admission.
+
+Load the [FD01 executor fixture](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#flow)
+through `JsonEFlowExecutor`. Supply only the minimal invocation before
+applying `context_projection`. Restrict steps to render and respond.
+Check `allowed_decisions`, extra grants and host values independently
+of `allowed_calls`. In [FD02](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#fd02)
+reject a direct AD result even if the generic Flow acceptor would
+decode it. Inspect internal step traces and error paths in FD10.
+Sampling settings alone cannot protect the evaluator's input.
 In the [F2F03 fixture](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#fixtures)
 invoke the evaluator only within the exact local-copy owner. Neither
 a Flow output nor sender metadata can supply the verified grant,

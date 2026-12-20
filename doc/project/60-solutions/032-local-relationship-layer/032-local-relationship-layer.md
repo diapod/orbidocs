@@ -611,6 +611,15 @@ Start with existing host calls. Keep the fixture local and synthetic.
    before claiming isolation. Document the smallest unsupported input
    before adding a host projection read or extending the evaluator.
 
+For [P042-F2F-005](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#controls)
+export synthetic decisions at this boundary. In FD03 keep both
+senders allowed while swapping the proof on one attempt. In FD04
+distinguish permission to prompt from authority after approval.
+For FD07 supply the effective ceilings, evidence expiry and stable
+accounting reference separately from the owner's actual usage.
+Pass only the bounded projection to [S019](../019-middleware/019-middleware.md#f2f-flow).
+Recorded decisions cannot qualify the resolver here.
+
 ### Middleware trust requirements declaration
 
 Middleware declares requirements, not decisions. Package manifest:

@@ -463,6 +463,14 @@ where the signed format permits it. Use one allocation per independent
 claim for quotas even when a physical object is shared. Check the
 owner binding before exposing any fact or evidence.
 
+Use [FD06](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#fd06)
+and [FD08](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#fd08)
+as controls. At live integration check the allocation
+generation even when a target label is reused. If only the private
+receipt failed, repair it from the confirmed owner commit. Preserve
+the original claim and expiry. Never write the body into a second
+store to repair the receipt.
+
 In [P040-F2F-005](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
 start with the archival request builder's private recovery fields and
 proof reference. In `daemon/src/memarium_archival.rs`,

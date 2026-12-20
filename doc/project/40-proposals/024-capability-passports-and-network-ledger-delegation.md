@@ -938,6 +938,13 @@ uses recorded verified inputs. Repeat with real issuers here. Run the
 standing readable best-effort positive case only after registration
 and parity. Keep the unregistered-ID refusal as a control.
 
+For [FD04](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd04)
+provide the pre-grant decision and the subsequently issued invitation
+as separate inputs. In P024-F2F-001 verify one issuance for one
+approval, including repeated preparation. Keep the personal proof
+for the issued grant distinct from the proof permitting a question.
+The isolated disposition probe records the issuance request only.
+
 The [P024-F2F-002 probe plan, revision 1](#f2f-probes-r1) is frozen.
 Reuse P024-F2F-001's issuer checks under the active profile. Keep V1
 runs isolated after cutover. The
@@ -958,7 +965,7 @@ session. A carrier result cannot qualify issuance.
 
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
-| P024-F2F-001 | Issue and verify [private consent](#f2f-consent) | todo | P040-F2F-001, P024-010 | Exercise the F2F01/03/04/06 grant checks with real ordinary issuers and scoped revocation at the issuer boundary. Prove constrained signing, owner isolation, exact caller and target, the [P065 shared-node substitutions](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), single-use return invitations and the [P072 registration gate](072-capability-registry.md#f2f-consent). Preserve all general issuer, service and delegation refusals. |
+| P024-F2F-001 | Issue and verify [private consent](#f2f-consent) | todo | P040-F2F-001, P024-010 | Exercise the F2F01/03/04/06 grant checks with real ordinary issuers and scoped revocation at the issuer boundary. Prove constrained signing, owner isolation, exact caller and target, the [P065 shared-node substitutions](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), single-use return invitations and the [P072 registration gate](072-capability-registry.md#f2f-consent). Repeat [FD04](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd04) with the real issuer and count invitations. Preserve all general issuer, service and delegation refusals. |
 | P024-F2F-002 | Qualify [composite private consent and peer evidence](#f2f-cutover) | todo | P024-010, P040-F2F-001, P065-F2F-001, P104-016, P104-020 | Run the [frozen probe plan, revision 1](#f2f-probes-r1) in Node. Pin versioned projections, role domains and withdrawal. Require both signature components. Reproduce approvals and refusals for all four permission rows, including the registration gate. Record F2F04 substitutions and separate F2F06 availability, request and return results at S006. Supply fixtures for [P042-F2F-006](042-inter-node-artifact-channel/f2f-wire-probes.md#controls) before live admission. |
 
 ## Post-MVP Todo

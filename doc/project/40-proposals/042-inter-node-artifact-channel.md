@@ -793,8 +793,13 @@ A friend's authorship or `own-artifact` claim cannot activate it here.
 configuration. When a decision depends on verified attributes, let a
 bounded, pure [JSON-e Flow](../60-solutions/019-middleware/019-middleware.md#f2f-flow)
 return the same value inside the selected acceptor. These are example
-local data and an equivalent Flow fragment for an authorized readable
-copy. They are design fixtures, outside today's daemon and wire schemas.
+local data and an equivalent Flow fragment for a readable copy.
+They illustrate the choice shape only. Standing readable best effort
+must refuse while `inac.direct-copy` is unregistered. For a positive
+comparison use [FD01](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd01)
+with committed custody. For a one-use invitation use `prompt` in
+both choices under [FD04](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd04).
+These local choices are outside today's daemon and wire schemas.
 
 ```json
 {
@@ -843,7 +848,9 @@ copy. They are design fixtures, outside today's daemon and wire schemas.
   offer before transfer. At this point any unverified kind is a hint.
   A prompt proposes the same storage terms as `accept`. Only explicit
   approval permits one attempt without creating or reactivating a
-  contact. Bind that decision to the exact terms, sender, recipient,
+  contact. The [approved question](042-inter-node-artifact-channel/f2f-disposition-probes.md#prompt)
+  stays satisfied for that exact attempt on re-evaluation. A bare
+  `accept` cannot skip approval. Bind the decision to terms, sender, recipient,
   purpose, digest, size and kind. Recheck the bytes
   and scope before storage. Refuse a push that bypasses a required
   prompt or changes the approved terms.
@@ -855,17 +862,21 @@ copy. They are design fixtures, outside today's daemon and wire schemas.
   a missing configured Flow or timeout fail closed. No retry through a
   different rule. Display, forwarding and replies require separate
   decisions.
-- **Host effect.** Bind the choice to the verified operation, recipient,
+- **Host effect.** Use [prepare, verify and commit](042-inter-node-artifact-channel/f2f-disposition-probes.md#phases).
+  Resolve safe terms before readiness. Recheck the actual family after
+  transfer for readable records and only the outer kind for sealed
+  deposits. Bind the choice to the verified operation, recipient,
   sender, grant, transfer digest, resolved target and policy revision.
   Enforce [P065 limits](065-local-relationship-layer.md#f2f-overrides)
   and reserve capacity. At commit recheck authority and configuration,
   including the Flow and target binding. A stale choice cannot redirect
   a pending write. Require fresh approval for changed terms. Only the
   storage owner commits the bytes, bounded claim and private provenance.
-  Return success only after durable admission.
+  Return success only after durable admission and its private receipt.
 - **Retries.** Reserve the verified attempt durably before any debit.
-  Check its immutable bindings and current readback permission before
-  returning a cached outcome. The same key with changed scope or
+  Check the [verified binding](042-inter-node-artifact-channel/f2f-disposition-probes.md#binding)
+  and current readback permission before any protected outcome lookup,
+  including shortcuts before preflight. The same key with changed scope or
   bytes must fail. Replay a final outcome without another allocation,
   even at capacity. For a retryable failure reconcile any pending or
   committed write before retrying. If its fate is unknown, stop.
@@ -938,6 +949,13 @@ below for the original profile. Run [post-cutover recovery](040-custodial-redeli
 separately under current authority. For F2F09 pair the storage run with
 the [local override warning](098-alpha-ui.md#f2f-limit-warning).
 Report these results separately from revision 1.
+
+At B, isolate [FD01–FD10](042-inter-node-artifact-channel/f2f-disposition-probes.md#acceptance)
+from live trials. Compare authorized calls and absences at the recording
+ports, including a lost receipt after the payload commit. Repeat with
+the real owner in P042-F2F-002. In F2F03 compare claims by their
+binding and terms across clean runs. Within a retry require the
+original claim identity and deadline.
 
 Run [FW01–FW08](042-inter-node-artifact-channel/f2f-wire-probes.md#acceptance)
 at the contract boundary. FW01–FW05 cover permission, placement, proof,
@@ -1078,8 +1096,10 @@ for both profiles. Schema Gate remains open.
 freezes the policy input to P042-F2F-005. Live admission at P042-F2F-002
 requires [Node results](065-local-relationship-layer/f2f-policy-probes.md#completion)
 from the [P065-F2F-003 probe plan, revision 1](065-local-relationship-layer/f2f-policy-probes.md#revision-1).
-P042-F2F-005 can use the frozen examples while those runs are pending.
-P042-F2F-004 requires separate four-node evidence.
+The proposed [P042-F2F-005 disposition plan](042-inter-node-artifact-channel/f2f-disposition-probes.md#scope)
+can run with recorded inputs from both plans while their Node trials
+are pending. P040-F2F-004 uses the resolved choices for real inventory
+checks. P042-F2F-004 requires separate four-node evidence.
 
 **Additional checks, 2026-12-17.** Track [successor parity](#f2f-proof)
 separately from the frozen V1 cases. P042-F2F-006 can run the original
@@ -1092,10 +1112,10 @@ P024-F2F-002 results, P042-F2F-006 carrier parity and P104-013.
 | ID | Task | Status | Depends on | Completion gate |
 | --- | --- | --- | --- | --- |
 | P042-F2F-001 | Freeze direct-copy intent and admission | done | P035-001, S023, S017 | [Design frozen, revision 1, 2026-12-17](042-inter-node-artifact-channel/f2f-admission-baseline.md#revision-1). F-01–F-07 fix the six grammar pairs, dispatch, plan selection, attempt identity, evidence, audience and [F2F01–F2F10 expectations](042-inter-node-artifact-channel/f2f-admission-baseline.md#fixtures). Schema Gate and qualification remain open. |
-| P042-F2F-002 | Admit a copy without a local relay | todo | P042-F2F-005, P042-F2F-006, P040-F2F-004, P024-F2F-001, P065-F2F-003 | After P104-013 also require P024-F2F-002 and [successor wire parity](#f2f-proof). Repeat [FW03](042-inter-node-artifact-channel/f2f-wire-probes.md#fw03), FW05 and FW07 with live authority. Require a session-bound offer and exact peer class before payload. Reserve before debit, isolate prompts and reconcile owner outcomes before replay. Reuse AD admission and the configured storage owner. Verify F2F03 and the F2F06 deposit with and without a relay, including unsupported purpose and failed storage. P040-F2F-005 owns the return. |
+| P042-F2F-002 | Admit a copy without a local relay | todo | P042-F2F-005, P042-F2F-006, P040-F2F-004, P024-F2F-001, P065-F2F-003 | After P104-013 also require P024-F2F-002 and [successor wire parity](#f2f-proof). Repeat [FW03](042-inter-node-artifact-channel/f2f-wire-probes.md#fw03), FW05 and FW07 with live authority. Require a session-bound offer and exact peer class before payload. Reserve before debit, isolate prompts and reconcile owner outcomes before replay. Compare [FD01–FD10](042-inter-node-artifact-channel/f2f-disposition-probes.md#acceptance) with live AD admission and the configured storage owner. Verify F2F03 and the F2F06 deposit with and without a relay, including unsupported purpose and failed storage. P040-F2F-005 owns the return. |
 | P042-F2F-003 | Compose peer and relay delivery | todo | P042-F2F-002, P065-F2F-002 | Compare both correlation layers and attempt keys per destination in [FW06](042-inter-node-artifact-channel/f2f-wire-probes.md#fw06). Prove target isolation across an interrupted shared stage or use independent calls under the [frozen plan rules](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans). Exercise F2F01, F2F02, F2F04, F2F09 and F2F10 through existing publishers and AD with the three approved plans, isolated target retries, session continuity, current grants and authorized readback after restart. |
 | P042-F2F-004 | Qualify all three families | todo | P042-F2F-003, P040-F2F-003, P040-F2F-005, P036-013 | Run [F2F01–F2F10](#f2f-acceptance) with the [permission vectors](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#acceptance), [policy vectors](065-local-relationship-layer/f2f-policy-baseline.md#acceptance), live ordinary issuance, exact return, joined views, optional Messaging presentation and withdrawal. Include the [F2F06 transition](040-custodial-redelivery-and-tombstones.md#f2f-cutover) and [F2F09 owner warning](098-alpha-ui.md#f2f-limit-warning). Record evidence by family and identity profile. A carrier smoke alone cannot close this task. |
-| P042-F2F-005 | Bind one receiver disposition to one host effect | todo | P042-F2F-001, P065-F2F-001 | Prove [static and Flow parity](#f2f-disposition) against a recording storage port using F2F03 inputs and recorded [P065 decisions](065-local-relationship-layer/f2f-policy-baseline.md#rules). P042-F2F-002 tests real storage. Pin the verified input, target binding, prompt approval and replay scope before cached readback. Reject unauthorized effects, stale decisions and premature acknowledgement. |
+| P042-F2F-005 | Bind one receiver disposition to one host effect | todo | P042-F2F-001, P065-F2F-001 | Run [FD01–FD10](042-inter-node-artifact-channel/f2f-disposition-probes.md#acceptance) in Node through one local admission owner with recorded peer and policy inputs. Compare static and pure Flow choices, pre-cache authorization, prompt scope, actual bytes, target revisions, deadlines and recovery across restart. Require [reproducible calls and omissions](042-inter-node-artifact-channel/f2f-disposition-probes.md#completion) at the recording ports. P042-F2F-002 tests real storage. |
 | P042-F2F-006 | Align AD and INAC at Schema Gate | todo | P042-F2F-001, P040-F2F-001 | [Probe plan frozen, revision 1, 2026-12-17](042-inter-node-artifact-channel/f2f-wire-probes.md#revision-1). Collect [FW01–FW08 evidence](042-inter-node-artifact-channel/f2f-wire-probes.md#completion) in Node separately for each identity profile. Prove [grammar parity](042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar) in both trees, Rust, daemon and WSS. Encode the frozen transfer classes, location-free offers, inline-only pushes, session binding, distinct prepare and readback operations, bounded frames, attempt keys and refusal vectors. Check the [P040 matrix](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions) separately from shape, including missing and overlapping profiles and nested references. Use recorded inputs for pending IDs until P024-F2F-001 proves live issuance. For the successor use P024-F2F-002 fixtures and the [personal proof checks](#f2f-proof). Measure control frames with maximum adapter metadata. Test F2F01–F2F04, F2F06 and F2F09 at the contract boundary. Keep ordinary paths and Messaging compatible. |
 
 ### Channel follow-up

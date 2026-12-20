@@ -296,6 +296,14 @@ durable attempt and serialize the count and insertion. Try cleanup
 while a grant is live. Protect its usage or refuse before readiness.
 An exact lost-reply readback consumes neither grant again.
 
+At [FD03 and FD04](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#fd03)
+compare the host handoff with `InboundAdmissionRequest` constructed
+by `handle_push`. The current `messaging_push` illustrates a trusted
+reservation. Keep F2F authority separate. A matching `inac_offer_key`
+alone cannot recover B's approval. Repeat with contact creation on,
+including the already accepted invitation branch. No F2F prompt may
+create or reactivate a contact.
+
 For [P042-F2F-006](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#grammar)
 run both contract copies through the AD and INAC validation paths.
 Test the [reserved classes](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#admission)

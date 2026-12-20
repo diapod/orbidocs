@@ -220,6 +220,12 @@ For [FW07](../../40-proposals/042-inter-node-artifact-channel/f2f-wire-probes.md
 apply caller, operation and owner checks before any cached answer.
 Returning a historical result must never invoke an ingest handler.
 
+At the [P042-F2F-005 boundary](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#binding)
+compare the verified output of FW03, FW05 and FW07 with the local
+inputs to FD03, FD04, FD07 and FD09. Keep session challenges out of
+the durable attempt identity. A fresh challenge cannot renew a
+deadline or approve a different recipient.
+
 At Node `16e6cbe7e`, `node:ad-host/src/transport.rs` can use an
 opaque request key as the legacy artifact ID and derive standard
 push keys from delivery and stage IDs. At P042-F2F-006 check the

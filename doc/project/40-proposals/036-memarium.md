@@ -739,6 +739,14 @@ deposit never enters those views. Scope the private receipt independently
 of the admitted bytes. Exclude both from ordinary export and backup
 unless a separate basis covers the specific operation.
 
+At [FD06](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd06)
+supply B's allocation and a replacement under the same name.
+[FD08](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd08)
+models a committed payload with a missing private receipt. At live
+integration repeat with a separate store and Memarium as receipt
+owner. Recover the receipt by the original commit without a second
+payload write or a new claim.
+
 Use existing bounded hold and erasure mechanisms where their contract
 fits. A single authorized deposit needs no dataset replication, public
 index or relay service. Test F2F03, F2F06 and F2F09 against those limits.
