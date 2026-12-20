@@ -147,8 +147,10 @@ against page and card, action text against all three fills, and required
 boundaries, fills and outer ring against page and card. Use page as the
 inner focus separator and text as the ring. See Node
 `node-ui/ALPHA-PROJECTIONS.md`. This is a local component result only.
-The descriptor handoff, activation, admitted entry bindings and rendered
-checks are still open.
+Node `65c70dfa4` resolves the appearance descriptor over ordered P091
+files. The seven source tests exercise invalid shadowed fields, bounds,
+inheritance, composed contrast and changes of input or semantics.
+Activation, admitted entry bindings and rendered checks remain open.
 
 | ID | Status | Dependencies | Deliverable and gate |
 |---|---|---|---|
