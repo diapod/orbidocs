@@ -934,6 +934,33 @@ This boundary covers the shell and those two fragments. It leaves
 onboarding decisions with P097 and does not qualify adjacent rails,
 independent sessions or native restoration.
 
+#### Local-primary Messaging preparation
+
+The P097 setup form and its status at `/app/welcome/messaging` and
+`/app/welcome/messaging/status` require the same protected exchange as
+the readiness fragment. An ordinary navigation receives an empty shell.
+The host selects the admitted participant and checks the same signed
+local operator binding before the read and before release. Missing or
+mismatched readiness cannot expose the node contactability draft.
+Setup status may include a bounded observation of that participant's
+setup actions. The audit observation alone grants no action.
+
+For POST to `/app/welcome/messaging/defer` or
+`/app/welcome/messaging/resume`, require the private representation,
+browser origin and CSRF proof. Reject any remaining form fields. The
+matched action determines the choice. Only the host may send it to the
+P097 owner for that participant, at most once per admitted request.
+Check the session and binding before dispatch and on release. Withhold
+the navigation on a lost witness. An uncertain reply requires a fresh
+read before a person decides to retry. The guarded redirect follows
+only an exact recorded acknowledgement. Losing a reply cannot undo a
+decision already made.
+
+The setup submission at `/app/welcome/messaging/complete` shares the
+private representation gate because validation can return the same
+form. The settings transaction, its background execution and issuance
+still require separate authority review and migration.
+
 #### Local-primary notification rail
 
 For the local primary, the host owns the sensitive notification
