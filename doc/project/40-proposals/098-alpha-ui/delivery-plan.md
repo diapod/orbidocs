@@ -191,6 +191,13 @@ Unknown keys, duplicate keys, explicit nulls and unsupported versions
 refuse. An unknown suggestion can only use All functions. Explicit
 placement cannot silently fall back there.
 
+Node `10f5cb1ce` validates the bundled document and sparse syntax.
+Node `3b074a71a` consumes the private declaration through P091 at UI
+launch. Local tests cover 63 small operator layers plus the default,
+cross-layer limits, the public projection refusal and restart after
+repair. The catalog join, operator guidance and browser checks remain
+open.
+
 ### Delivery tasks
 
 | ID | Status | Dependencies | Deliverable and gate |
