@@ -3214,7 +3214,10 @@ the directory separate from live configuration and the redacted event
 journal. Profile recovery must attribute it separately.
 
 Node `cd5e471b5` tests the installation store with the supervisor
-supplying activation and the independent pin. Its bounds are 256 files,
+supplying activation and the independent pin. At Node `635f53878` the
+selected authenticated decision history supplies those pins on both
+review and confirmation. Refuse missing historical inputs before
+changing the link. The supervisor still provides the active policy. Its bounds are 256 files,
 64 MiB total and 8 MiB per resolution. Charge interrupted stages.
 At capacity refuse new inputs and keep prior reads available. Never
 evict on age alone. A failure to retain a required reduction must
