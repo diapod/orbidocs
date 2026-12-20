@@ -3217,11 +3217,29 @@ Node `cd5e471b5` tests the installation store with the supervisor
 supplying activation and the independent pin. At Node `635f53878` the
 selected authenticated decision history supplies those pins on both
 review and confirmation. Refuse missing historical inputs before
-changing the link. The supervisor still provides the active policy. Its bounds are 256 files,
+changing the link. The history bounds are 256 files,
 64 MiB total and 8 MiB per resolution. Charge interrupted stages.
 At capacity refuse new inputs and keep prior reads available. Never
 evict on age alone. A failure to retain a required reduction must
-withhold the affected work. Installed activation and safe reclamation
+withhold the affected work. Safe reclamation remains open.
+
+The timer installation is the durable consumer. Bind the initial
+generation to the compiled factory pair on fresh enrollment only.
+Preserve the application sequence and time in the manager directory
+outside profile recovery. Fail closed on missing prior state. Never
+retire a generation just because the daemon restarted. Bind increases
+to the exact installation, acknowledged generation and proposed
+resolution under independently verified operator authority. Record
+the selected inputs before publishing a pending generation. Complete
+that pass at its original time before evaluating newer declarations.
+Only acknowledge after every enrolled partition has applied it. Resume
+after interruption without restarting the notice interval. A changed
+declaration withholds new decisions until it matches the applied pair.
+
+Node `edf10952e` exercises controlled clock recovery across two
+partitions with a busy writer. Node `73a9d0d75` checks the supervised
+P024 command boundary with a local SQLite relay. Management UI,
+prior-installation migration, notice transport and formal qualification
 remain open.
 
 ## P013 cooperative interest masking consumer
