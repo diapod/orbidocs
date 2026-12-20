@@ -822,6 +822,23 @@ The handle selects one sealed version and cannot authorize an action.
 A stale selection requires a new page. Apply ordinary viewer restrictions
 separately before disclosing the public document.
 
+Add the host-only `whisper.participant.memory-visible` permission for the
+`visible` action. Pair it with a separate P026 list or continuation in
+the same active session. It accepts no participant, record, handle or
+cursor. Resolve the ordinary viewer page first, without private inputs.
+After the viewer call, intersect only displayed IDs with the current
+participant's live references. Verify the sealed version, exclusive
+deadline and exact shared lifecycle as for a management read. Never
+select an anchor, a lookahead or a record withheld by P026. A missing
+reference contributes nothing. Incomplete evidence withholds the result.
+
+Return only the matching IDs in viewer order in a separate private
+response. Follow the ordinary viewer cursor, including on an empty
+intersection. No private selection changes public page bytes or reaches
+the relay. Recheck both permissions and the live viewer before release.
+This action cannot list management handles, extend retention or publish.
+Management and forgetting remain available without opening a viewer.
+
 Forgetting by handle needs no archive access. Keep suppression only
 through the original reconciliation window. After that window remove the
 link without creating a marker. A lost acknowledgement requires a fresh

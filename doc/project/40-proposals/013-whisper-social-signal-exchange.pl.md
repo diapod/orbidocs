@@ -819,6 +819,25 @@ jedną zapieczętowaną wersję i nie nadaje uprawnień. Nieaktualny wybór
 wymaga odświeżenia strony. Przed pokazaniem publicznego dokumentu osobno
 zastosować zwykłe ograniczenia widza.
 
+Dla akcji `visible` dodać lokalne uprawnienie
+`whisper.participant.memory-visible`. W tej samej aktywnej sesji osobno
+dopuścić odczyt strony P026 albo jej kontynuacji. Akcja nie przyjmuje
+uczestnika, rekordu, uchwytu ani kursora. Najpierw ustalić zwykłą stronę
+widza bez prywatnych danych. Dopiero po tym odczycie sprawdzić, które
+z wyświetlanych identyfikatorów mają żywe referencje uczestnika. Sprawdzić
+zapieczętowaną wersję, wyłączny termin i tę samą historię życia wspólnego
+rekordu jak przy odczycie do zarządzania pamięcią. Pominąć kotwicę, rekord
+zapowiadający następną stronę i rekordy ukryte przez P026. Brak referencji
+nie dodaje wyniku. Niepełny dowód wstrzymuje wydanie wyniku.
+
+W osobnej prywatnej odpowiedzi zwrócić tylko pasujące identyfikatory
+w kolejności strony widza. Dalej używać zwykłego kursora widza, także
+przy pustym przecięciu. Prywatny wybór nie zmienia bajtów publicznej
+strony ani nie trafia do relaya. Przed wydaniem sprawdzić oba uprawnienia
+i aktualność widoku. Akcja nie udostępnia uchwytów do zarządzania pamięcią,
+nie przedłuża retencji i nie pozwala publikować. Zarządzanie pamięcią
+i zapominanie pozostają dostępne bez otwierania widoku pogłosek.
+
 Zapomnienie na podstawie uchwytu działa bez dostępu do archiwum. Znacznik
 zapomnienia zachować tylko do końca pierwotnego okna uzgadniania. Po tym
 terminie usunąć powiązanie bez tworzenia znacznika. Utrata potwierdzenia
