@@ -661,6 +661,41 @@ attempt key, passport]. Historical lookup uses the sealed scope pin and
 issuer record. It does not reopen a route, assert continuing custody,
 save the draft or enable any service.
 
+#### Saving reviewed contactability
+
+The original approval can save the draft after route confirmation for
+a delegated issuer, or after receive confirmation for a sovereign
+issuer. Reopen the selected route from the original private pin.
+Check that the reviewed draft still selects this address or that the
+reviewed empty slot permits its substitution. Resolve that slot in
+the approved contact choice. Use the ordinary draft schema, the
+selected participant and the issuer review clock for `updated/at`.
+Saving this file cannot enable services, attest a handle or publish
+a directory entry.
+
+Before replacement, seal the SHA-256 digest of the JCS array
+[`orbiplex.messaging.setup.saved-contactability.v1`, participant,
+save attempt key, complete draft] in the start. Only this receipt
+can settle that step. Keep the handle, route, draft and private pin
+out of the operation response.
+
+Serialize replacement with other local draft editors. Check the
+snapshot generation even when another editor restored the same
+content. Compare the parsed file with that snapshot and keep
+route custody stable through replacement. Recheck session, selection,
+expiry and issuer authority immediately before installation. Hold the
+session guard through the atomic replacement and snapshot update.
+Release it before synchronizing the directories. A missing success
+response after start leaves an uncertain attempt.
+
+For recovery check that the installed draft matches the
+selected participant, save key and pinned digest. Verify both the
+owner snapshot and disk and synchronize before confirming. This
+proves fulfillment of the exact request. It cannot identify which
+writer installed identical contents or prove a superseded save.
+A changed, missing or inaccessible file cannot settle the attempt.
+Observation never restores a draft or dispatches the next step.
+
 #### Reconciliation of a reviewed send
 
 The issuer reserves the request key prefix `p097-send-v1:`. Reject that
@@ -679,7 +714,8 @@ Give the selected primary a distinct P024 grant
 [request](../../schemas/messaging-setup-reconcile.local.v1.schema.json)
 names only a retained operation and its review digest. Under a current
 session and Vault lease, consult the corresponding owner only for an
-outstanding step. For a route use the pinned Vault entry above. For a
+outstanding step. For a draft use the [installed draft](#saving-reviewed-contactability).
+For a route use the pinned Vault entry above. For a
 send or [receive](#preparing-receive-on-the-selected-route), consult the issuer.
 Reconstruct the alias from the sealed review and the actual
 started attempt. Release the session lock before visiting the issuer.
@@ -1111,7 +1147,7 @@ it does not qualify all P060/P076, real federation users or release readiness.
 | MSG-ONB-001c-04 | B | MSG-ONB-001c-01, MSG-ONB-001c-02, MSG-ONB-001c-03 | done | Generators, read-only audit and three separate evidence classes; reconcile P097, S027, Node ledger and MVP. |
 | MSG-ONB-005 | Follow-up | MSG-ONB-001c-04 | done | Pinned offline real-browser fresh identity flow; pre-ceremony blocking/deferred `/app`, separately evidenced signed operator ceremony, post-restart preparation, actual INAC/contact actions and correlated opened/read message. |
 | MSG-ONB-006 | Follow-up | MSG-ONB-005 | done | Short-TTL expiry and local revocation; locked-key renewal, concurrent setup and single/bulk browser retries, response-loss replay, restart persistence and exactly-once delivery. |
-| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. The [purpose decisions](#effect-attempts-in-a-reviewed-operation) have component coverage in Node dd3694d00 and 73ae23cbc. Node 3e5aa7fde checks the selected participant and local operator binding through one Messaging passport preparation. Node 0a4e914a5 exercises the [private setup checkpoint](#private-setup-checkpoint) through the explicit directory with simulated owner decisions. Node e68c00d04 adds [discovery](#discovering-retained-setup-outcomes) on the private P024 command port with real grants and simulated downstream decisions. Node dd2168fa6 and 1cc155c79 cover [passport inputs](#inputs-to-passport-preparation) and first send request construction in separate owner tests. Node ca52e9dab and 2a6c8274c cover reviewed first send, lost settlement after sovereign issue and delegated receipt recovery after status expiry under synthetic authorities. Node c8b7f3129 and Orbidocs b17c22a6 register the separate observation capability. Node 6fbf0d3ac covers [local route selection](#selecting-a-local-route-after-send), including interrupted settlement and exact Vault recovery in a new session. Node a1e8fe2cb covers [sovereign receive](#preparing-receive-on-the-selected-route), including scope substitution, a failed live check at the issuer write and issuer observation in a new session. Keep draft and service changes, explicit directory effects, proven absence and retry, older partitions, idle expiry, the UI and integrated qualification open. |
+| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. The [purpose decisions](#effect-attempts-in-a-reviewed-operation) have component coverage in Node dd3694d00 and 73ae23cbc. Node 3e5aa7fde checks the selected participant and local operator binding through one Messaging passport preparation. Node 0a4e914a5 exercises the [private setup checkpoint](#private-setup-checkpoint) through the explicit directory with simulated owner decisions. Node e68c00d04 adds [discovery](#discovering-retained-setup-outcomes) on the private P024 command port with real grants and simulated downstream decisions. Node dd2168fa6 and 1cc155c79 cover [passport inputs](#inputs-to-passport-preparation) and first send request construction in separate owner tests. Node ca52e9dab and 2a6c8274c cover reviewed first send, lost settlement after sovereign issue and delegated receipt recovery after status expiry under synthetic authorities. Node c8b7f3129 and Orbidocs b17c22a6 register the separate observation capability. Node 6fbf0d3ac covers [local route selection](#selecting-a-local-route-after-send), including interrupted settlement and exact Vault recovery in a new session. Node a1e8fe2cb covers [sovereign receive](#preparing-receive-on-the-selected-route), including scope substitution, a failed live check at the issuer write and issuer observation in a new session. Node 77bef99b4 checks [reviewed contactability](#saving-reviewed-contactability) in both issuance families and recovers an interrupted local save across sessions. A later edit leaves the earlier attempt uncertain. Keep service changes, explicit directory effects, proven absence and retry, older partitions, idle expiry, the UI and integrated qualification open. |
 
 The follow-up candidate dated `2026-10-16` passes the closed gate from clean Node
 `6cb581de650c249ec24ce2abb4d4fd9f31652c7f` and Orbidocs
