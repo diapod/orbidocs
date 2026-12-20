@@ -591,12 +591,14 @@ owner checks.
 
 The issuer reserves the request key prefix `p097-send-v1:`. Reject that
 prefix on ordinary preparation, including automatic readiness. Only the
-approved send path may persist the alias consisting of that prefix, the
-attempt key, a colon and the reviewed authority digest (both digests in
-`sha256:` base64url form). Check the selected parent again before a
-delegated write or adoption. The alias uses the existing bounded key
-list and commits with the passport. A bare key from an earlier build or
-an ordinary caller cannot settle an interrupted reviewed attempt.
+approved send path may persist the alias. Append the `sha256:` base64url
+digest of the JCS array [`orbiplex.messaging.setup.send-alias.v1`,
+attempt key, reviewed authority digest] to that prefix. This avoids
+storing a reusable authority identifier in the issuer's key list.
+Check the selected parent again before a delegated write or adoption.
+The alias uses the existing bounded key list and commits with the
+passport. A bare key from an earlier build or an ordinary caller
+cannot settle an interrupted reviewed attempt.
 
 Give the selected primary a distinct P024 grant
 `messaging.participant.setup-reconcile`. The
@@ -607,8 +609,12 @@ send. Reconstruct the alias from the sealed review and the actual
 started attempt. Release the session lock before visiting the issuer.
 Require a unique durable match across both families for the original
 subject, node, send capability and reviewed issuance family. Use the
-same proof digest as normal settlement. Historical fulfillment does
-not require a currently usable passport, parent, root or draft.
+same proof digest as normal settlement. Verify the signed passport
+(v1 at issuance time) and the stored v2 artifact digest. The local
+issuer owns the association with its request keys. This trust boundary
+excludes malicious replacement of the issuer's own journal. Historical
+fulfillment does not require a currently usable passport, parent, root
+or draft.
 
 Recheck the original command, selection, lease and deadline before
 recording the result and at release. A new selection of the same
@@ -1029,7 +1035,7 @@ it does not qualify all P060/P076, real federation users or release readiness.
 | MSG-ONB-001c-04 | B | MSG-ONB-001c-01, MSG-ONB-001c-02, MSG-ONB-001c-03 | done | Generators, read-only audit and three separate evidence classes; reconcile P097, S027, Node ledger and MVP. |
 | MSG-ONB-005 | Follow-up | MSG-ONB-001c-04 | done | Pinned offline real-browser fresh identity flow; pre-ceremony blocking/deferred `/app`, separately evidenced signed operator ceremony, post-restart preparation, actual INAC/contact actions and correlated opened/read message. |
 | MSG-ONB-006 | Follow-up | MSG-ONB-005 | done | Short-TTL expiry and local revocation; locked-key renewal, concurrent setup and single/bulk browser retries, response-loss replay, restart persistence and exactly-once delivery. |
-| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. The [purpose decisions](#effect-attempts-in-a-reviewed-operation) have component coverage in Node dd3694d00 and 73ae23cbc. Node 3e5aa7fde checks the selected participant and local operator binding through one Messaging passport preparation. Node 0a4e914a5 exercises the [private setup checkpoint](#private-setup-checkpoint) through the explicit directory with simulated owner decisions. Node e68c00d04 adds [discovery](#discovering-retained-setup-outcomes) on the private P024 command port with real grants and simulated downstream decisions. Node dd2168fa6 and 1cc155c79 cover [passport inputs](#inputs-to-passport-preparation) and first send request construction in separate owner tests. Live settings and handle inputs, cross-step authorization, older partitions, idle expiry, the UI and integrated recovery remain open. |
+| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. The [purpose decisions](#effect-attempts-in-a-reviewed-operation) have component coverage in Node dd3694d00 and 73ae23cbc. Node 3e5aa7fde checks the selected participant and local operator binding through one Messaging passport preparation. Node 0a4e914a5 exercises the [private setup checkpoint](#private-setup-checkpoint) through the explicit directory with simulated owner decisions. Node e68c00d04 adds [discovery](#discovering-retained-setup-outcomes) on the private P024 command port with real grants and simulated downstream decisions. Node dd2168fa6 and 1cc155c79 cover [passport inputs](#inputs-to-passport-preparation) and first send request construction in separate owner tests. Node ca52e9dab and 2a6c8274c cover reviewed first send, lost settlement after sovereign issue and delegated receipt recovery after status expiry under synthetic authorities. Node c8b7f3129 and Orbidocs b17c22a6 register the separate observation capability. Continuation beyond send, proven absence and retry, older partitions, idle expiry, the UI and integrated qualification remain open. |
 
 The follow-up candidate dated `2026-10-16` passes the closed gate from clean Node
 `6cb581de650c249ec24ce2abb4d4fd9f31652c7f` and Orbidocs
