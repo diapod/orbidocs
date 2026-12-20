@@ -120,12 +120,16 @@ deferred. Completing documentation does not complete these rows. Node implementa
 work must link its own ledger and evidence when scheduled.
 
 P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
-The review pins Node `86cdeceb1` and Orbidocs `ca768868`. Run
+The review pins Node `0dda0636d` and Orbidocs `34a63338`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
-The 425 method/mount rows, nine surface declarations including one fixture
+The 427 method/mount rows, nine surface declarations including one fixture
 and 29 distinct notification kinds preserve both profiles' authority gaps.
+P095-013b also covers the local-primary home shell and two guarded
+fragments at Node `13c2a8038`. Review `aa4eab856` includes the shared
+P097 response checks. The local browser regression does not close
+P098-004a or qualify the full onboarding flow.
 Unresolved runtime bindings grant no access. P098-002b owns active composition.
 P098-016 still requires the integrated handoff and conformance evidence.
 
