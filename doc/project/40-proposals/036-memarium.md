@@ -1257,9 +1257,12 @@ both slots are removed. A new grant and the same reference complete removal
 without touching the other lifecycle. At Node `313531c9e`, two enrolled
 participants consult the same selected rumor through a supervised Agora
 service. Only the participant with a confirmed link receives its receipt.
-This test supplies the finding and audience decisions. Production finding
-integration, the related list, the record-side viewer, unattended recovery,
-deadline changes and migration remain open.
+This test supplies the finding and audience decisions. At Node
+`ddacb6a4a` and `86d868439` the record and related projections use
+the same ordinary public pages as a plain browse. A three-page test
+excludes the lookahead and anchor and refuses a private presentation
+from another session. Production finding integration, the UI,
+unattended recovery, deadline changes and migration remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
