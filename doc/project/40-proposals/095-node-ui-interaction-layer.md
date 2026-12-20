@@ -916,9 +916,9 @@ independent sessions or native restoration.
 
 #### Local-primary notification rail
 
-For the local primary, the host owns both the sensitive notification
-fragment and its action POST. Read the selected user's unread P057
-page first. Fill remaining places only from the default operator's
+For the local primary, the host owns the sensitive notification
+fragment, the page POST and the decision POST. Read the selected
+user's unread P057 page first. Fill remaining places only from the default operator's
 existing invitation, contact-request and mailbox-open delegation.
 Select operator rows through the [P057 primary action page](057-user-and-operator-notifications.md#page-and-continuation).
 Resolve the review context only for returned IDs, under a single
@@ -940,8 +940,20 @@ Recheck the primary selection immediately before dispatch and before
 releasing refreshed content. The P057 owner checks the decision.
 Dispatch at most once per admitted form, even after authentication
 failure. If the result is uncertain, inspect the current inbox before
-a new decision. This scope leaves full inbox navigation, independent
-participant sessions and native presentation to their own gates.
+a new decision.
+
+The compact view is a shortcut. Offer separate personal and delegated
+walks at `POST /app/fragments/notifications/page`. Each uses the
+[P057 continuation](057-user-and-operator-notifications.md#page-and-continuation)
+for just that selection and filter. Keep cursors in protected forms.
+Never take a recipient or an operator route from the browser. Show an
+exact unread count only for the chosen selection. Indicate uncertainty
+when the owner cannot supply one. Keep continuation available across
+empty intermediate pages. An elapsed decision can remain visible
+without its command. Handled and history views allow navigation only.
+The check before a decision on a later page must reconstruct that
+same eligible page. A changed or expired walk requires a fresh read.
+Keep independent participants and native presentation under their own gates.
 
 #### Local-primary event stream
 
