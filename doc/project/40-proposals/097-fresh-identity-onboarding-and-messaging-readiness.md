@@ -550,6 +550,43 @@ recover the ticket through history. Re-present the same proposal to see
 the details again. Compare the returned ticket before allowing a
 separate approval. Neither route grants approval or dispatch.
 
+#### Approval and first dispatch
+
+The private P024 capability `messaging.participant.setup-approve` is
+independent of proposal and history grants. The
+[approval](../../schemas/messaging-setup-approve.local.v1.schema.json)
+names the operation and digest shown by the review and repeats its
+exact contact choice. Reject an unknown pair. Derive all other inputs
+again before the first start. The caller cannot select a step, supply
+authority, retry an attempt or report an outcome.
+
+Recheck the original command, selection, lease, contact, route, settings
+and issuance authority at start. Commit the first attempt under the
+protected head before releasing the issuer request. Let go of the
+configuration and private checkpoint locks before contacting the issuer.
+Do not wait for the signer under the session lock. After waiting for
+the issuer, recheck the original binding and selection, issuance mode,
+root, draft, applicable delegation and live command. Check again before
+signing and before the durable issuer write, including adoption of an
+existing passport under a new request key.
+
+Require a unique durable receipt for the exact participant and attempt
+key in the reviewed issuance family. The persisted send passport must
+match the actual issuer response, local node and any reviewed parent.
+Bind the private proof to the JCS array of domain
+`orbiplex.messaging.setup.send-receipt.v1`, participant, request key
+and passport. Store only its digest in the setup checkpoint. A missing
+or conflicting receipt, or interruption before settlement, leaves the
+attempt uncertain. It cannot authorize redispatch.
+
+The [outcome](../../schemas/messaging-setup-outcome.local.v1.schema.json)
+shows only that operation and its steps. Require live access again at
+release. Repeat approval reads the recorded operation without invoking
+the issuer or selecting route creation, even after response loss. A
+confirmed send step says nothing about service readiness. Continuing
+the approved sequence and reconciling uncertainty require separate
+owner checks.
+
 #### Discovering retained setup outcomes
 
 The private P024 host capability `messaging.participant.setup-history`
