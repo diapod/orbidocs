@@ -124,7 +124,7 @@ P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
 freezes the inbox contract. P098-004a still requires P057-019 storage,
 wire and runtime qualification.
 
-The review pins Node `1d6517cfe` and Orbidocs `83bb314a`. Run
+The review pins Node `cb8b33860` and Orbidocs `b6e1ad42`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
@@ -154,8 +154,12 @@ behind the restricted client (19 registrations). The Chromium probe in
 `ad2dacce4` checks acknowledgment and appeal. Node `9b7c44e05` adds
 contact search, results and explicit addition (22 registrations). The
 home probe in `cfd19febb` checks the empty query. The two write outcomes
-use controlled endpoints. P097 preparation, further domain returns and
-integrated qualification remain open.
+use controlled endpoints. Node `936063733` adds the P097 preparation
+form, status, defer and resume (26 registrations). Chromium in
+`e6b9da16e` exercises both deferral forms and resumes from home. This
+covers the protected representation and the explicit choice. The
+settings transaction, issuance, reviewed effect recovery under P098-005a
+and integrated qualification remain open.
 Unresolved runtime bindings grant no access. P098-002b owns active composition.
 P098-016 still requires the integrated handoff and conformance evidence.
 
