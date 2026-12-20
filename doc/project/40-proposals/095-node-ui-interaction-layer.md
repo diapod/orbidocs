@@ -808,8 +808,30 @@ participant or grant a domain operation.
 | ID | Status | Depends on | Task and completion gate |
 |---|---|---|---|
 | P095-013a | done | accepted Node UI guard contracts | Establish separate ParticipantState/OperatorState and narrow ParticipantDaemonClient/OperatorDaemonClient ports at a minimal existing module or library test seam. Compile one Router for each state before composing services; participant FromRef, captures, extensions and public constructors expose no privileged transport escape hatch. Include positive compilation controls and forbidden-extraction tests; confirm compiler tests are discovered. No full router migration, live host calls, production AdmittedParticipant construction or general library/framework extraction is required. This type boundary consumes accepted guard semantics; full surface conformance P095-014 joins live routes later. Node `78ddf0e69`, `node-ui/src/lib.rs`. One composed-service test, one positive compilation and six discovered negative compilations. No live authority claim. See Node `9f1fd769d`, `docs/implementation-ledger.toml` (`node-ui-support`). |
-| P095-013b | todo | P095-013a; P095-014; P007-LP-001; existing Node UI operator/participant guards | Implement the restricted role-aware local-primary adapter and migrate the explicitly enumerated Alpha route set: /app, its private fragments and contact/chat/P097, attention/history and protected local Responsibility destinations, including their readback/actions. No bound handler, middleware, extension or captured state may access the old privileged client. Match session subject to explicit operator role; sole-participant inference is confined to the declared pre-migration model, never missing/corrupt role data. Adding P/Q preserves O; unsupported actors receive typed refusal. Pin route/extractor/transport coverage, preserve existing protected access, and qualify revocation and browser/native regressions. Inventory remaining legacy routes for 013c; they are outside this completion claim. Any new Alpha-bound destination must first satisfy this boundary. Independent actor admission remains P095-012 and the domain owners. |
+| P095-013b | partial | P095-013a; P095-014; P007-LP-001; existing Node UI operator/participant guards | Implement the restricted role-aware local-primary adapter and migrate the explicitly enumerated Alpha route set: /app, its private fragments and contact/chat/P097, attention/history and protected local Responsibility destinations, including their readback/actions. No bound handler, middleware, extension or captured state may access the old privileged client. Match session subject to explicit operator role; sole-participant inference is confined to the declared pre-migration model, never missing/corrupt role data. Adding P/Q preserves O; unsupported actors receive typed refusal. Pin route/extractor/transport coverage, preserve existing protected access, and qualify revocation and browser/native regressions. Inventory remaining legacy routes for 013c; they are outside this completion claim. Any new Alpha-bound destination must first satisfy this boundary. Independent actor admission remains P095-012 and the domain owners. [Local-primary presentation continuity](#local-primary-presentation-continuity) is the first part. Restricted route/client migration and conformance remain open. |
 | P095-013c | todo | P095-013a; P095-014; P007-LP-001; existing Node UI operator/participant guards | Share the route partition with 013b and migrate the remaining legacy participant routes and their guards/extractors to the restricted state/client boundary, preserving supported behavior and protected access. Until migrated, keep them outside Alpha composition with their existing explicit guards; no broad operator transport may become reachable from an Alpha handler. Record exact route dispositions and regressions. Disabling a supported route merely to close this task is not completion. This can proceed alongside 013b, retains the whole-application separation obligation and does not block delivery of the qualified Alpha route set or the independent session adapter. |
+
+#### Local-primary presentation continuity
+
+The local UI host uses the authenticated control read
+`GET /v1/host/identity/participant?view=local-primary-v1`. Its closed
+projection contains the selected subject, the P007 selection model and
+opaque occurrence, and key state. A legacy singleton is a positive choice
+of the legacy model. An unassigned role has no subject. Missing role data,
+an unknown view, an obsolete response or a lost witness cannot authorize
+a user read. Keep the existing unqualified administrative read separate.
+No module acquires this view through the buyer reference.
+
+Pin the session only while acknowledging a successful welcome repair or
+key entry under the same subject and selection. Check both again before
+a protected read and on release, after collecting bounded HTML. An
+unbound cookie cannot acquire a selection at first use. Unrelated
+enrollments preserve the selection. Reassignment away and back to the
+same person, or reopening the role owner, requires a fresh session.
+Only the opaque presentation reference may reach the browser. The
+occurrence grants no action, survives no owner restart and supplies no
+independent-participant identity. Domain actions still require live checks
+at the owner. Streaming and native restoration need their own witnesses.
 
 ### Alpha surface conformance v1
 
