@@ -702,7 +702,8 @@ All three designs are frozen. Implementation, Schema Gate and
 four-node qualification remain open.
 
 For P040-F2F-002 compare actual deadlines and crash recovery with
-the [FD07–FD09 scenarios](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd07).
+the [FD07–FD09 scenarios](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd07)
+in the frozen [P042-F2F-005 probe plan, revision 1](042-inter-node-artifact-channel/f2f-disposition-probes.md#revision-1).
 These inputs are usable before the disposition runs finish. For
 P040-F2F-004 compare the recorded calls with actual reservations,
 debits and replacement. A replay at capacity must leave inventory

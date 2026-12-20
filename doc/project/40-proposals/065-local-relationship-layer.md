@@ -1299,8 +1299,9 @@ P065-F2F-002 owns integration and preference recovery. None of these
 tasks changes the Alpha gate.
 
 Share the [FD03–FD07 inputs](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd03)
-with P042-F2F-005. For P065-F2F-003 derive the decision at the
-actual host. For P042-F2F-005 inject that decision as test data,
+with the frozen [P042-F2F-005 probe plan, revision 1](042-inter-node-artifact-channel/f2f-disposition-probes.md#revision-1).
+For P065-F2F-003 derive the decision at the actual host.
+For P042-F2F-005 inject that decision as test data,
 including a prompt-only outcome and the earliest proof expiry.
 Compare the same bounded input to each source of the choice.
 Keep the pair and accounting references with the host. Repeat

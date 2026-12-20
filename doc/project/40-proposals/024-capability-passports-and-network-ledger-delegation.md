@@ -938,7 +938,8 @@ uses recorded verified inputs. Repeat with real issuers here. Run the
 standing readable best-effort positive case only after registration
 and parity. Keep the unregistered-ID refusal as a control.
 
-For [FD04](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd04)
+In [FD04](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd04)
+of the frozen [P042-F2F-005 probe plan, revision 1](042-inter-node-artifact-channel/f2f-disposition-probes.md#revision-1),
 provide the pre-grant decision and the subsequently issued invitation
 as separate inputs. In P024-F2F-001 verify one issuance for one
 approval, including repeated preparation. Keep the personal proof

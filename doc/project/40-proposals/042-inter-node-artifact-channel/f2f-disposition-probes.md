@@ -10,12 +10,28 @@ Based on:
 
 ## Executive summary {#scope}
 
-**Proposed probe plan, revision 1, 2026-12-20.**
+**Probe plan frozen, revision 1, 2026-12-20.**
 [P042-F2F-005](../042-inter-node-artifact-channel.md#f2f-tracker)
-is `todo`. Compare a constant and a registered JSON-e Flow at the
-same receiver. For the same choice, require the same authorized
-calls, omissions and outcome through restart. Only the storage owner
-can establish that it accepted a copy.
+remains `todo` until Node reproduces the required results.
+
+Compare a constant and a registered JSON-e Flow at the same receiver.
+For the same choice, require the same authorized calls, omissions and
+outcome through restart. Only the storage owner can establish that it
+accepted a copy.
+
+### Probe plan revision 1 {#revision-1}
+
+The freeze covers the [controls](#controls) for both identity profiles,
+the [F-01–F-07 admission checks](#reuse), the paired fixtures, the
+[FD01–FD10 probes](#acceptance), their expected observations and the
+[completion criteria](#completion). Changing these requires a new plan
+revision. The local examples define test inputs only. Schema Gate
+remains open and the Alpha gate is unchanged.
+
+Use recorded inputs from the [wire](f2f-wire-probes.md#revision-1)
+and [policy](../065-local-relationship-layer/f2f-policy-probes.md#revision-1)
+probe plans, both at revision 1. Their Node trials can run independently.
+Keep live issuance, transport and storage evidence with their owners.
 
 ## One record, three destinations {#delivery-path}
 
@@ -80,7 +96,7 @@ disabled for an unsupported profile. Run their positive controls
 under V1. Report each profile separately. A recorded proof cannot
 qualify issuance or a carrier.
 
-## Proposed contract and implementation recommendations {#reuse}
+## Probe contract and implementation recommendations {#reuse}
 
 F-01–F-07 below refer to the disposition review. They leave the
 [admission baseline](f2f-admission-baseline.md#revision-1) intact.
@@ -486,10 +502,11 @@ boundary of divergence before extending any port or ledger.
 
 ## Evidence and next actions {#completion}
 
-Record plan and fixture revisions, Node commit, profile, configuration
-and registry snapshot, clock, command, input variation, expected and
-observed decisions, first refusal and ordered call counts including
-zeros. Keep exact comparisons local and export redacted evidence.
+For each FD case record P042-F2F-005 plan revision 1, fixture revisions,
+Node commit, profile, configuration and registry snapshot, clock,
+command, input variation, expected and observed decisions, first
+refusal and ordered call counts including zeros. Keep exact comparisons
+local and export redacted evidence.
 
 1. Exercise FD01 and FD03 through the real local entry before widening
    the matrix. Retain the smallest counterexample to existing reuse.

@@ -476,6 +476,7 @@ and release in host services. In F2F03 compare both choices and reject
 a missing instance, forbidden call or invalid response before any write.
 This profile adds no general storage capability to AD admission.
 
+Use the frozen [P042-F2F-005 probe plan, revision 1](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#revision-1).
 Load the [FD01 executor fixture](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#flow)
 through `JsonEFlowExecutor`. Supply only the minimal invocation before
 applying `context_projection`. Restrict steps to render and respond.

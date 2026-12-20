@@ -1588,6 +1588,8 @@ Use the same [local policy outcome](../../40-proposals/065-local-relationship-la
 for both. Recheck owner, contact, terms and revisions at commit.
 Keep the decision private even on a node also running Agora.
 
+The [P042-F2F-005 probe plan, revision 1](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#revision-1)
+is frozen. Node results are pending.
 Run [FD01–FD10](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#acceptance)
 through the real local entry and [record the owner calls](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#effects).
 Reuse the exact registration and durable input checks in
