@@ -120,7 +120,7 @@ deferred. Completing documentation does not complete these rows. Node implementa
 work must link its own ledger and evidence when scheduled.
 
 P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
-The review pins Node `55819ad55` and Orbidocs `b88f55ae`. Run
+The review pins Node `aadd34a1d` and Orbidocs `a49f513b`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
@@ -195,8 +195,12 @@ Node `10f5cb1ce` validates the bundled document and sparse syntax.
 Node `3b074a71a` consumes the private declaration through P091 at UI
 launch. Local tests cover 63 small operator layers plus the default,
 cross-layer limits, the public projection refusal and restart after
-repair. The catalog join, operator guidance and browser checks remain
-open.
+repair. Node `aadd34a1d` joins this declaration to a supplied current
+selection for `contacts.browse` and `whisper.work`. The latter retains
+its limited-work guard and cannot supply `whisper.mine`. Local tests
+cover ordering, hidden overrides, restored declarations, identical
+reinstall and stale permissions or witnesses. Live registry selection,
+operator guidance and browser checks remain open.
 
 ### Delivery tasks
 
