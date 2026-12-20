@@ -1140,14 +1140,16 @@ decision nor an unfiltered query about a source or a rejection.
 The supervisor supplies a live, participant-bound set of at most 128
 [review candidates](078-weak-signal-harvester.md#dormant-candidate-review-boundary).
 Use only public page rows. Resolve the exact admitted grouping context
-from the local inventory. Retractions are never statements. Check source membership, lifetime, authority and every current
-rejection under the same owner cut. A superseded rejection cannot suppress
-a match. An unrelated later decision cannot override a current rejection.
+from the local inventory. Retractions are never statements. Check source
+membership, lifetime, authority and every current rejection under the
+same owner cut. A superseded rejection cannot suppress a match. An
+unrelated later decision cannot override a current rejection.
 A changed finding ID or scan epoch alone cannot release a suppressed pair.
 Omit withdrawn or expired lifecycles. Refuse on missing evidence.
 
 Return only the finding ID, lifecycle reference and public record ID for
-surviving matches. No score, explanation, policy, source content or
+surviving matches, sorted by public record ID then Personal reference.
+No score, explanation, policy, source content or
 suppression reason crosses this boundary. A candidate is not a decision.
 Neither the viewer nor the matcher may write a decision as a side effect.
 Recheck both grants, finding snapshot and viewer channel before release.
@@ -1284,7 +1286,12 @@ This test supplies the finding and audience decisions. At Node
 `ddacb6a4a` and `86d868439` the record and related projections use
 the same ordinary public pages as a plain browse. A three-page test
 excludes the lookahead and anchor and refuses a private presentation
-from another session. Production finding integration, the UI,
+from another session. Node `15dd46722` and `a109576e9` check
+candidate review with two scan epochs, fresh finding IDs and the
+installed Agora channel. A pair rejection preserves the sibling.
+A context rejection hides both. A superseding deferral restores both
+in the same order even when the producer reverses its input. The test
+supplies synthetic findings. Production finding integration, the UI,
 unattended recovery, deadline changes and migration remain open.
 
 | ID | Task | Status | Depends on | Completion gate |

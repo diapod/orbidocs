@@ -774,6 +774,10 @@ filters again before a private presentation, including after restart.
 This check supplements suppression during matching. It is not evidence
 of scoring, scanning, scheduling or network pull coverage.
 
+Node `a109576e9` exercises the receiving boundary with a supplied
+snapshot. Changing the scan epoch alone does not clear a rejection.
+The producer still needs its own source resolution and matching tests.
+
 ### Notice-Only Dormant-Fact Match
 
 The optional [P013-ADC-007 notice](013-whisper-social-signal-exchange/author-disclosure-conditions.md#optional-public-notice)
