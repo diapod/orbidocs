@@ -1043,7 +1043,11 @@ eight Lean theorems. Node `bf7b022f3` checks the same 108 transition and
 matching cases, plus reconstruction of both projections from one
 history. Node `7709a247e` exercises both directions and the related list
 at the same verified lifecycle end. Missing policy history withholds the
-view. The owner cut and membership observations are fixtures.
+view. At Node `eec89c936` the Personal
+source is an enrolled and reopened journal. Only the exact selected
+lifecycles gate a view. Two records for one rumor expire independently.
+The source owner stays locked across a dependent write and its permission
+check rejects clock rollback or expiry. Link history and grants are fixtures.
 Durable append, purge and installed participant access remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
