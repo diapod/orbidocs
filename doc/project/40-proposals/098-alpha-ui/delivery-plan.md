@@ -124,11 +124,11 @@ P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
 freezes the inbox contract. P098-004a still requires P057-019 storage,
 wire and runtime qualification.
 
-The review pins Node `869649968` and Orbidocs `4b9c5c59`. Run
+The review pins Node `55f26afae` and Orbidocs `377749ac`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
-The 427 method/mount rows, nine surface declarations including one fixture
+The 428 method/mount rows, nine surface declarations including one fixture
 and 29 distinct notification kinds preserve both profiles' authority gaps.
 P095-013b also covers the local-primary home shell and two guarded
 fragments at Node `13c2a8038`. Review `aa4eab856` includes the shared
@@ -144,8 +144,11 @@ subscription. The daemon event bus and the durable P057 attention
 query have separate resource budgets and acceptance requirements.
 Node `6f4f8f027` restricts the rail and its operator wake-ups to the
 delegated P057 action selection. The review adds two source inputs for
-the selection and detail checks. The eight-row rail does not satisfy
-full history navigation or bounded own-user reads.
+the selection and detail checks. Node `4e54654c0` adds a sixteenth guarded
+registration for bounded personal and delegated page walks. The router
+fixture reaches item nine. Chromium checks both selections across all
+four filters on a fresh owner. Deep real deliveries and return to the
+supported domain owners still need integrated qualification.
 Unresolved runtime bindings grant no access. P098-002b owns active composition.
 P098-016 still requires the integrated handoff and conformance evidence.
 
