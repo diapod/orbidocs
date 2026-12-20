@@ -371,6 +371,20 @@ lost reply without submitting the setup again.
    recovery without repeating a completed effect. Exercise delegated
    and sovereign preparation separately.
 
+Route creation requires a verified empty selection for this participant
+or the initial unconfigured state. An unreadable draft, foreign owner,
+ambiguous choice or unsupported route must stop preparation. A setup
+request cannot silently choose the first entry or replace a missing
+choice in a populated selection. Verify current routing custody separately
+from structural validation.
+
+A queued caller must check the original session, selection and signed
+operator binding again after waiting and before requesting a new effect.
+A credential refresh, redirect or transport failure cannot repeat a write
+in the background. Require the exact owner's acknowledgement for the
+requested subject and purpose. A lost or mismatched response requires
+reconciliation. Caller checks alone cannot authorize an owner commit.
+
 This prerequisite leaves the earlier evidence and explicit deferral path
 intact. The UI consumes the owner's review and result. It cannot infer
 them from its audit log or retain a second effect journal.
