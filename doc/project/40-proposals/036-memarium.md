@@ -949,6 +949,33 @@ capture path validates the record before the write.
 A recorded path is personal data and becomes stale when the file moves; the
 digest still identifies the bytes that were meant at capture time.
 
+#### Capture boundary for P036-007
+
+The [personal record](../../schemas/memarium-personal-record.v1.schema.json)
+accepts a calendar date when only the day of the event is known. A time
+claim requires an explicit offset. Only the owner supplies the canonical
+UTC recording instant. An inert draft omits that field. Apply P036-004
+to the exact Personal entry kind and the recording instant. An open
+kind in the schema conveys no authority to invent a retention class.
+
+Bound the draft to 1 MiB before parsing. Check at most eight attachments.
+For each, verify the SHA-256 digest and exact byte count of the original
+content of that attachment, including its original line endings.
+Inline text uses at most 64 KiB of UTF-8. Embedded bytes use canonical
+unpadded base64url and decode to at most 256 KiB. For a blob reference,
+require live owner evidence for the exact admitted envelope and its
+verified plaintext digest, length and media type. A blob ID identifies
+the envelope alone. Ciphertext custody alone is insufficient. Never
+open a file from recorded provenance or retrieve a remote attachment.
+
+Recheck the participant, write grant and reviewed bytes at the guarded
+commit. Commit the sealed record, membership and retention decision
+together with any clamp notice. Replays use the original recording
+instant. Keep all record fields out of diagnostics. The
+[Story 014 example](../../schemas/examples/story-014.memarium-personal-record.v1.json)
+contains a synthetic submission and its text representation. Assistant
+proposal acceptance remains with P066-DFR-003.
+
 ### Fact–Rumor Link Decisions
 
 `memarium-fact-rumor-link.v1` records one decision about a link candidate: the

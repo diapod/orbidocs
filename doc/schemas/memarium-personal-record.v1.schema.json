@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:memarium-personal-record:v1",
+  "title": "memarium-personal-record.v1",
+  "description": "Neutral private record. The owner stamps recorded/at, checks UTF-8 and decoded byte limits, and verifies all content sizes and digests before capture.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "record/kind",
+    "event/at",
+    "recorded/at",
+    "provenance/class",
+    "classification",
+    "attachments"
+  ],
+  "properties": {
+    "schema": {
+      "const": "memarium-personal-record.v1"
+    },
+    "record/kind": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:[-./][a-z0-9]+)*$"
+    },
+    "recorded/at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z$",
+      "maxLength": 30
+    },
+    "event/at": {
+      "type": "string",
+      "maxLength": 40,
+      "oneOf": [
+        {
+          "format": "date",
+          "maxLength": 10
+        },
+        {
+          "format": "date-time",
+          "minLength": 20
+        }
+      ]
+    },
+    "provenance/class": {
+      "enum": [
+        "first-person-report",
+        "observed-source"
+      ]
+    },
+    "classification": {
+      "const": "personal"
+    },
+    "counterparty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "subject/title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "attachments": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/attachment"
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "attachment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "source/path",
+        "content/digest",
+        "media/type",
+        "size/bytes",
+        "content"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "original",
+            "text-representation"
+          ]
+        },
+        "source/path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "description": "Personal provenance only. Never resolve a path from this field."
+        },
+        "content/digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "media/type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*/[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*(;[^\\r\\n]+)?$"
+        },
+        "size/bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "content": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "inline/text"
+              ],
+              "properties": {
+                "inline/text": {
+                  "type": "string",
+                  "maxLength": 65536
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "embedded/base64url"
+              ],
+              "properties": {
+                "embedded/base64url": {
+                  "type": "string",
+                  "maxLength": 349526,
+                  "pattern": "^[A-Za-z0-9_-]*$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema",
+                "blob/id"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "memarium-blob.v1"
+                },
+                "blob/id": {
+                  "$ref": "#/$defs/digest"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
