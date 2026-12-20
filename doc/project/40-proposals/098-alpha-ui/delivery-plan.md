@@ -120,11 +120,11 @@ deferred. Completing documentation does not complete these rows. Node implementa
 work must link its own ledger and evidence when scheduled.
 
 P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
-The review pins Node `a853151f1` and Orbidocs `5f8aa8d0`. Run
+The review pins Node `55819ad55` and Orbidocs `b88f55ae`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
-The 424 method/mount rows, nine surface declarations including one fixture
+The 425 method/mount rows, nine surface declarations including one fixture
 and 29 distinct notification kinds preserve both profiles' authority gaps.
 Unresolved runtime bindings grant no access. P098-002b owns active composition.
 P098-016 still requires the integrated handoff and conformance evidence.
@@ -152,7 +152,10 @@ files. The seven source tests exercise invalid shadowed fields, bounds,
 inheritance, composed contrast and changes of input or semantics.
 Node `de1b23992` installs the field under the same UI instance as
 operator presentation. File repair leaves the prior launch refusal intact.
-Admitted catalog entries, asset delivery and rendered checks remain open.
+Node `ee4999190` serves the installed stylesheet at its exact digest path.
+Loopback HTTP tests cover active and inactive content. Inventory review
+`ee953f3ba` adds one static route. Active catalog composition, shell
+integration and rendered checks remain open.
 
 | ID | Status | Dependencies | Deliverable and gate |
 |---|---|---|---|
