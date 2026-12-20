@@ -460,9 +460,36 @@ starts under earlier approvals. An uncertain attempt blocks replacement
 during this window. A fresh selection may read the original participant's
 outcomes and reconcile an exact outstanding attempt. It cannot inherit
 authority to begin another step. A read or restart cannot extend expiry.
-Expired entries are unavailable and reclaimed on the next successful
-write. Expiry never proves absence of an effect. Before rollout, provide
-bounded cleanup for idle partitions and handle older installations.
+Expiry never proves absence of an effect. Filter expired reviews on
+every opening, including before the maintenance worker runs. An ordinary
+successful write also compacts the book.
+
+#### Reclaiming idle setup reviews
+
+Keep one participant-sealed slot per review and a participant-sealed
+header even when all slots expire. The header protects continuity of
+Vault access. The S020 partition rotation needs only a separate sealed
+schedule containing the observed time floor and ordered deadlines.
+Bind it to this purpose, partition, Vault revision, header and exact
+ordered ciphertext inventory. Opening with a lease must also compare
+the deadlines to the private reviews. File size and slot count may be
+observable locally. Export neither to maintenance counters.
+
+With no session or unlocked Vault, a turn checks at most eight slots.
+Remove the expired prefix at or after its exclusive deadlines. Preserve
+each remaining ciphertext unchanged. Reject time regression, changed
+state before removal and missing or inconsistent protection. Persist
+the raised floor with the remaining schedule. An interrupted durable
+removal must complete against the exact old and new heads before any
+read or write. Reclaiming setup work cannot start, confirm or retry a
+service action. An unavailable neighboring work store cannot suppress
+this pass. This bounds work per turn, not wall time during downtime.
+
+A legacy single envelope with a valid protected head remains readable
+with a lease. Its first authorized write installs slots and timers in
+the same checkpoint transaction. Maintenance cannot infer a missing
+schedule or reclaim those legacy bytes before conversion. Installations
+without a setup owner still require explicit adoption before rollout.
 
 The review digest binds a new random operation, subject and selection
 generation, preparation revision, exact signed binding, issuance mode,
