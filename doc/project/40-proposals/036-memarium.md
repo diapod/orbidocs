@@ -1054,7 +1054,11 @@ for that lifecycle. The matcher consults all current rejections. Neither
 epoch nor finding identity narrows a rejection. A separate participant
 or newly created record lifecycle inherits no decision. Withhold matching
 on missing coverage. Expiry and forgetting remove these derived facts
-and indexes under P036-006. No decision recreates an authorship link.
+and indexes under P036-006. Remove every version for the ended record
+lifecycle. Deleting only the latest decision could revive an earlier
+choice. Preserve the order of every surviving history. Never use an
+unresolved source as evidence of expiry. No decision recreates an
+authorship link.
 
 ### Retention and Records Tracker
 
@@ -1082,8 +1086,13 @@ protected audience with intake. Each stream has its own layout, lock,
 capacity and head. Two installation tests exercise the empty stream
 across restart, substitution, concurrency and loss of its head.
 Opening a session grants no repair authority. Existing installations
-still require a separate migration. Participant admission for capture,
-operator UI, delivery of notices and expiry jobs remain open.
+still require a separate migration. At Node `6178fec36` the
+supervised participant port admits manual review and capture for
+inline and embedded data. A two-participant installation test exercises
+changed drafts, omitted versus explicit terms, clamp review, replacement
+of grants, policy changes and receipt recovery after restart. A separate
+journal test interrupts authority before and after append. The blob
+owner, participant UI, delivery of notices and expiry jobs remain open.
 
 For P036-008, Node `51b4a5794` checks the link schema and supplies
 eight Lean theorems. Node `bf7b022f3` checks the same 108 transition and
@@ -1095,7 +1104,10 @@ source is an enrolled and reopened journal. Only the exact selected
 lifecycles gate a view. Two records for one rumor expire independently.
 The source owner stays locked across a dependent write and its permission
 check rejects clock rollback or expiry. Link history and grants are fixtures.
-Durable append, purge and installed participant access remain open.
+At Node `16b4414d7` two more Lean theorems cover the exact surviving
+histories and idempotence. Rust reconstructs fixture history after
+selecting all ended decisions under a verified source cut. Durable
+append, physical purge and installed participant access remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
