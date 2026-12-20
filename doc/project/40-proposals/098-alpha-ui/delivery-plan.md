@@ -124,7 +124,7 @@ P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
 freezes the inbox contract. P098-004a still requires P057-019 storage,
 wire and runtime qualification.
 
-The review pins Node `ec45e8cd4` and Orbidocs `3a6a3cf5`. Run
+The review pins Node `14206abdb` and Orbidocs `42318899`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
@@ -149,8 +149,10 @@ registration for bounded personal and delegated page walks. The router
 fixture reaches item nine. Chromium checks both selections across all
 four filters on a fresh owner. Node changes `5b7b80fe2` and `0a6033886`
 also exercise a ten-notice history and case return through the existing
-participant routes. Their restricted client migration, further domain
-returns and integrated qualification remain open.
+participant routes. Node `23afcd19f` moves the three case destinations
+behind the restricted client (19 registrations). The Chromium probe in
+`ad2dacce4` checks acknowledgment and appeal. The contact search and add
+routes, further domain returns and integrated qualification remain open.
 Unresolved runtime bindings grant no access. P098-002b owns active composition.
 P098-016 still requires the integrated handoff and conformance evidence.
 
