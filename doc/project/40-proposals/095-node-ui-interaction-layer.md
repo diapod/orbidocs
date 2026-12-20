@@ -833,22 +833,32 @@ occurrence grants no action, survives no owner restart and supplies no
 independent-participant identity. Domain actions still require live checks
 at the owner. Streaming and native restoration need their own witnesses.
 
-For the context probe and the Contacts list, compose a read-only router
-before merging it into the UI. The host authenticates the session. Its
-private port accepts a probe or one Contacts query for that session.
-The handler receives a renderer and, only for guarded Contacts content,
-a single-use read. It gets no control transport, caller credential, raw
+For the context probe, Contacts list, chat modal and history refresh,
+compose a read-only router before merging it into the UI. The host
+authenticates the session. Its private port accepts a probe or one read
+for the matched route. The handler receives a renderer and, only for
+guarded fragment content, a single-use read. It gets no control transport, caller credential, raw
 session table, owner selector or inherited request extension other than
 the matched route. Rendering may use a CSRF token without retaining the
 security owner. The host checks the subject and selection again before
-looking up memberships. Filter the response by the same subject before
+reading the owner. Filter membership rows by the same subject before
 ranking contacts. A failed check during a read invalidates that exchange
 even if the key becomes available again before release.
 
+For the local primary role, resolve an exact contact in the local contact
+catalogue before querying Messaging or attempting a mailbox fallback.
+Use only that contact's keys. A page of contact-display memberships is
+neither a conversation grant nor an exhaustive set of contacts.
+Keep history reachable after passport withdrawal under the existing
+[P032 display rule](../60-solutions/032-local-relationship-layer/032-local-relationship-layer.md#contact-display-read-and-independent-choices-p076-032-2026-10-18).
+An unresolved contact has no poll target or composer. A transient failure
+must not replace earlier messages with error text. Losing the session
+or selection still invalidates the entire view.
+
 Bound both queued and active exchanges, expire unfinished work and
 refuse saturation without falling back to the operator client. These
-two reads do not qualify the other user routes, chat or independent
-participant sessions.
+reads do not qualify chat actions, archive access, other user routes
+or independent participant sessions.
 
 ### Alpha surface conformance v1
 
