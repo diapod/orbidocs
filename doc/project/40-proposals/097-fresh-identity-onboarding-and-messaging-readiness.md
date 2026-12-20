@@ -324,6 +324,23 @@ for the same successful intent. Partial preparation resumes remaining steps with
 duplicating completed issuance or publication. This is not a distributed transaction
 across all services.
 
+For local send, look up the participant's preparation key across sovereign
+and delegated issuance before choosing a new effect. A retained receipt
+under the other authority cannot authorize a second issuance. Refuse an
+ambiguous match or an incompatible intent. The caller set is part of the
+delegated intent. The original two-caller template and its ordering remain
+canonical when both callers are selected or the legacy request omits them.
+An explicit singleton grants only that caller. Reject duplicates, unknown
+callers and empty sets. A legacy receipt which actually granted both cannot
+serve as evidence for a singleton.
+
+A full receipt still accepts its exact keys. Never evict an older key to
+make room or allocate another child to evade the bound. The delegated owner
+retains receipts for 30 days after child expiry. Beyond that horizon absence
+cannot establish that an earlier setup did nothing. Before committing a
+delegated result, verify the actual child and its parent against the current
+root and status, then recheck the participant and local binding.
+
 An old receipt is historical evidence, not proof that its passport is still usable.
 Expiry, revocation or changed root are reevaluated. A new authorized preparation
 requires a new plan revision where appropriate; a retry must not resurrect withdrawn
