@@ -442,6 +442,34 @@ observation for this key may resolve the corresponding start. Keep a
 digest of its proof and refuse inconsistent replay. Recovering a pending
 head can confirm a stored start. It never authorizes redispatch.
 
+#### Discovering retained setup outcomes
+
+The private P024 host capability `messaging.participant.setup-history`
+admits one [history read](../../schemas/messaging-setup-read.local.v1.schema.json)
+per confirmed reservation. It requires the selected local primary,
+an active enrollment, the matching session, an unlocked lease and an
+independent read grant. The caller supplies no participant, operation
+reference or plan. The capability is ineligible for passports, network
+dispatch, discovery and signing.
+
+The [response](../../schemas/messaging-setup-history.local.v1.schema.json)
+lists up to eight unexpired reviews, most recently created first.
+Each item identifies a review by its opaque operation reference and
+review digest. Return its exclusive deadline in Unix milliseconds,
+issuance and visibility choices and the ordered steps from the
+authenticated history. Only steps with an observed start carry an attempt
+number. A missing decision stays `uncertain`. Only the responsible
+owner's final exclusion of a commit yields `closed-absent`.
+`prior/review` marks a superseded review or an earlier selection
+generation. A false value grants no authority to continue.
+
+Recheck the same permission, session, lease and operator selection before
+release. Withhold the page if any displayed review expires during the read.
+An unavailable owner cannot supply an empty history. Keep contact details,
+binding material, settings, request keys and evidence private to their
+owners. Reading the history neither probes downstream services nor starts
+a step. A delayed UI return still requires a current P095 context.
+
 ### Implementation Recommendations
 
 - Keep the evaluator in the owning host/domain layer; UI and daemon auto-ready are
@@ -823,7 +851,7 @@ it does not qualify all P060/P076, real federation users or release readiness.
 | MSG-ONB-001c-04 | B | MSG-ONB-001c-01, MSG-ONB-001c-02, MSG-ONB-001c-03 | done | Generators, read-only audit and three separate evidence classes; reconcile P097, S027, Node ledger and MVP. |
 | MSG-ONB-005 | Follow-up | MSG-ONB-001c-04 | done | Pinned offline real-browser fresh identity flow; pre-ceremony blocking/deferred `/app`, separately evidenced signed operator ceremony, post-restart preparation, actual INAC/contact actions and correlated opened/read message. |
 | MSG-ONB-006 | Follow-up | MSG-ONB-005 | done | Short-TTL expiry and local revocation; locked-key renewal, concurrent setup and single/bulk browser retries, response-loss replay, restart persistence and exactly-once delivery. |
-| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. The [purpose decisions](#effect-attempts-in-a-reviewed-operation) have component coverage in Node dd3694d00 and 73ae23cbc. Node 3e5aa7fde checks the selected participant and local operator binding through one Messaging passport preparation. Node 0a4e914a5 exercises the [private setup checkpoint](#private-setup-checkpoint) through the explicit directory with simulated owner decisions. Live review inputs, cross-step authorization, older partitions, idle expiry and integrated recovery remain open. |
+| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. The [purpose decisions](#effect-attempts-in-a-reviewed-operation) have component coverage in Node dd3694d00 and 73ae23cbc. Node 3e5aa7fde checks the selected participant and local operator binding through one Messaging passport preparation. Node 0a4e914a5 exercises the [private setup checkpoint](#private-setup-checkpoint) through the explicit directory with simulated owner decisions. Node e68c00d04 adds [discovery](#discovering-retained-setup-outcomes) on the private P024 command port with real grants and simulated downstream decisions. Live review inputs, cross-step authorization, older partitions, idle expiry, the UI and integrated recovery remain open. |
 
 The follow-up candidate dated `2026-10-16` passes the closed gate from clean Node
 `6cb581de650c249ec24ce2abb4d4fd9f31652c7f` and Orbidocs
