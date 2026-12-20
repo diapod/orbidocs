@@ -150,7 +150,9 @@ inner focus separator and text as the ring. See Node
 Node `65c70dfa4` resolves the appearance descriptor over ordered P091
 files. The seven source tests exercise invalid shadowed fields, bounds,
 inheritance, composed contrast and changes of input or semantics.
-Activation, admitted entry bindings and rendered checks remain open.
+Node `de1b23992` installs the field under the same UI instance as
+operator presentation. File repair leaves the prior launch refusal intact.
+Admitted catalog entries, asset delivery and rendered checks remain open.
 
 | ID | Status | Dependencies | Deliverable and gate |
 |---|---|---|---|
