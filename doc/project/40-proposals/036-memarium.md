@@ -1032,7 +1032,9 @@ writer and its binding to verified plaintext remain open.
 For P036-008, Node `51b4a5794` checks the link schema and supplies
 eight Lean theorems. Node `bf7b022f3` checks the same 108 transition and
 matching cases, plus reconstruction of both projections from one
-history. The membership and lifecycle observations are fixtures.
+history. Node `7709a247e` exercises both directions and the related list
+at the same verified lifecycle end. Missing policy history withholds the
+view. The owner cut and membership observations are fixtures.
 Durable append, purge and installed participant access remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
