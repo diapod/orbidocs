@@ -120,7 +120,7 @@ deferred. Completing documentation does not complete these rows. Node implementa
 work must link its own ledger and evidence when scheduled.
 
 P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
-The review pins Node `aadd34a1d` and Orbidocs `a49f513b`. Run
+The review pins Node `26e0408d9` and Orbidocs `48901347`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
@@ -199,8 +199,13 @@ repair. Node `aadd34a1d` joins this declaration to a supplied current
 selection for `contacts.browse` and `whisper.work`. The latter retains
 its limited-work guard and cannot supply `whisper.mine`. Local tests
 cover ordering, hidden overrides, restored declarations, identical
-reinstall and stale permissions or witnesses. Live registry selection,
-operator guidance and browser checks remain open.
+reinstall and stale permissions or witnesses. Node `64cf467c3` adds read-only operator inspection for both settings
+under the existing configuration guard. Router tests exercise current
+files, invalid edits, refused launches, repair and reload at a fresh
+launch. They check contrast contributors and private identifier redaction.
+The source review at `7f94b5c71` preserves all 425 route registrations.
+Live registry selection, participant admission and browser checks remain
+open. The manual inspection grants no edit or activation authority.
 
 ### Delivery tasks
 
