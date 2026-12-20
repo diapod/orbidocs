@@ -83,6 +83,8 @@
             "enum": [
               "generic",
               "invitation",
+              "contact-request",
+              "mailbox-message",
               "responsibility-case",
               "matrix-recovery",
               "operator-question"

@@ -571,7 +571,8 @@ not establish this capability.
   leaves attention. At snooze end it returns only if still active.
   Opening does not handle. Handling never proves domain completion.
 * Collapse only within the same sender, recipient class, recipient ID,
-  renderer partition and collapse key. Generic kinds share a partition.
+  renderer partition, primary-action membership and collapse key.
+  A nondelegated update cannot handle a delegated predecessor or vice versa.
   Each separately rendered kind has its own partition. A matching key
   in another partition cannot supersede a generic item or change its
   counters.
@@ -588,11 +589,30 @@ not establish this capability.
 For P057-019 the control operator reads the full default operator
 partition at `POST /v1/operator/notifications/inbox` and the selected
 local operator's own user partition at
-`POST /v1/operator/notifications/own-inbox`. Both require current
-operator authority. Neither route delegates the full operator page
-to a participant renderer. A restricted action selection needs its
-own authorized partition before paging. Changed operator authority
-or a daemon restart invalidates the continuation.
+`POST /v1/operator/notifications/own-inbox`. The third selection at
+`POST /v1/operator/notifications/primary-actions` is the only operator
+list available for the local-primary rail. All three require current
+operator authority and disjoint continuation bindings. A change of
+operator authority or a daemon restart invalidates the continuation.
+
+The primary selection uses the authenticated sender of the original
+delivery to `operator:default`. The complete action set must match the
+same row below. Each action needs its corresponding target reference,
+a unique ID, no target path or input schema and no method other than
+POST when present. Require one or two actions. Accept uses the confirm
+kind. Reject and open use button.
+
+| Sender | Kind | Permitted action ID and target | Display code |
+|---|---|---|---|
+| `component:daemon.inac` | `policy-decision-required` | accept or reject under `inac.invitation.` | `invitation` |
+| `component:daemon.contact-request` | `contact-request.received` | accept or reject under `contact-request.` | `contact-request` |
+| `component:messaging-service` | `messaging.message.received` | open at `mailbox.open` | `mailbox-message` |
+
+A mixed or unknown set remains solely in the operator view. An elapsed
+action disappears from the commands without removing the retained row
+from history. Keep a separate order, watermark, summary and deadline
+budget for this subset. A versioned change to selection requires a new
+visibility binding and a rebuild before reads.
 
 Use the [closed list request](../../schemas/notification-inbox-list.local.v1.schema.json)
 and [page](../../schemas/notification-inbox-page.local.v1.schema.json).
@@ -660,7 +680,15 @@ Classify from the committed notice, retaining that classification
 across deletion. Neither separately rendered kind can issue a generic
 ping. A client binds both class and ID before forwarding an empty
 refresh hint. Receiving a hint grants no read authority. Keep v1
-compatibility for existing senders. Reconnect still requires a read.
+compatibility for control clients. Reconnect still requires a read.
+
+On the authenticated control stream a committed change in the primary
+action selection also emits `primary-action-state-changed` with exactly
+the class-bound v2 payload for the default operator. The primary browser
+adapter requires that event name for operator invalidation. It may also
+accept the ordinary v2 event for its own user class and ID. Never relay
+the full operator signal, unclassified v1, counts or notice IDs to this
+browser. Only an empty notification wake-up crosses this boundary.
 
 The event, queue, classification, next deadlines and counter delta
 commit together. Use a partitioned deadline index and an observation

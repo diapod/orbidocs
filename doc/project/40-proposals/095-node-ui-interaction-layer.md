@@ -920,6 +920,11 @@ For the local primary, the host owns both the sensitive notification
 fragment and its action POST. Read the selected user's unread P057
 page first. Fill remaining places only from the default operator's
 existing invitation, contact-request and mailbox-open delegation.
+Select operator rows through the [P057 primary action page](057-user-and-operator-notifications.md#page-and-continuation).
+Resolve the review context only for returned IDs, under a single
+bounded deadline. Require the original recipient, admitted family,
+delivery, version and still authorized action references. Never expand
+the action set from detail. Inconsistent detail withholds the panel.
 Keep at most eight rows. Check both the page and each row against
 their intended recipient. A missing required page, conflicting
 identity or ambiguous selection invalidates the combined view.
@@ -949,8 +954,10 @@ Bound stream lifetime, frame size and concurrency separately from
 ordinary reads. Reconnect through the same admission checks.
 
 Accept only complete, unambiguous frames. For P057, require the
-notification state-change contract addressed to the session subject
-or default operator. For the primary's local Messaging invalidation,
+v2 invalidation for the session user, or the distinct v2
+`primary-action-state-changed` invalidation for the default operator.
+Neither a full operator event nor an unclassified count can wake
+this panel. For the primary's local Messaging invalidation,
 require the mailbox change contract and service. The latter carries
 no independent recipient binding and grants no independent
 participant feed. Emit only the corresponding wake-up name and
