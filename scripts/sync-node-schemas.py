@@ -819,6 +819,8 @@ SCHEMA_WHITELIST = (
     "memarium-view-read.local.v1.schema.json",
     "memarium-view-result.local.v1.schema.json",
     "memarium-fact-rumor-link.v1.schema.json",
+    "memarium-personal-capture-command.local.v1.schema.json",
+    "memarium-personal-capture-result.local.v1.schema.json",
     "memarium-personal-record.v1.schema.json",
     "memarium-retention-decision.v1.schema.json",
     "memarium-retention-setting.v1.schema.json",

@@ -976,6 +976,42 @@ instant. Keep all record fields out of diagnostics. The
 contains a synthetic submission and its text representation. Assistant
 proposal acceptance remains with P066-DFR-003.
 
+#### Participant manual capture
+
+Two direct, host-local P024 permissions govern the
+[command](../../schemas/memarium-personal-capture-command.local.v1.schema.json)
+and its [reply](../../schemas/memarium-personal-capture-result.local.v1.schema.json).
+Require an authenticated participant, an unlocked lease and current
+authority at the owner boundary, before append and on release. The
+session selects the partition and its protected audience. No module,
+operator selector or command field supplies a participant.
+
+1. `memarium.participant.review` checks an inert draft and optional
+   requested duration against the acknowledged P091 class. Start with
+   `artifact-dispatched`. Check the full record schema and attachment
+   evidence before returning an offer. Show the requested term (including
+   a resolved default), effective term and any clamp. Issue a random
+   capture reference and a short-lived session binding over that reference,
+   exact canonical draft, explicit or default choice, applied generation,
+   resolved terms and review deadline. No write follows from review.
+2. `memarium.participant.capture` requires a fresh presentation and
+   explicit confirmation of the offer, including any clamp. Recheck
+   the same draft, policy, content evidence and rights. Anchor the
+   actual term to owner time on first capture. Commit the Personal
+   entry, assertion and decision together. An acknowledgement contains
+   only the opaque references, recorded time, terms and clamp result.
+3. After an uncertain response, present the identical capture under a
+   current capture grant. The existing journal can return the original
+   receipt without renewing the term, including after a session change.
+   An expired or foreign offer cannot create a new record. A changed
+   draft or request cannot replay a receipt. A new review creates a
+   distinct intent. Recover the earlier outcome before starting another.
+
+The initial installation admits inline and embedded content. Without
+an authorized plaintext owner, refuse blob references even when a
+custody envelope is present. Neither permission grants read access to
+the stored content, publication or assistant capture.
+
 ### Fact–Rumor Link Decisions
 
 `memarium-fact-rumor-link.v1` records one decision about a link candidate: the

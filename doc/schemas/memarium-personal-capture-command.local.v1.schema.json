@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:memarium-personal-capture-command.local:v1",
+  "title": "memarium-personal-capture-command.local.v1",
+  "description": "One direct participant action under a current lease. No caller selection of participant or authority.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-personal-capture-command.local.v1"
+        },
+        "action": {
+          "const": "review"
+        },
+        "draft": {
+          "type": "object",
+          "required": [
+            "schema",
+            "record/kind"
+          ],
+          "properties": {
+            "schema": {
+              "const": "memarium-personal-record.v1"
+            },
+            "record/kind": {
+              "const": "artifact-dispatched"
+            },
+            "recorded/at": false
+          },
+          "description": "Inert input. The owner stamps and validates the whole record and its content on both review and capture."
+        },
+        "requested": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "const": "until-forget"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "draft"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-personal-capture-command.local.v1"
+        },
+        "action": {
+          "const": "capture"
+        },
+        "draft": {
+          "type": "object",
+          "required": [
+            "schema",
+            "record/kind"
+          ],
+          "properties": {
+            "schema": {
+              "const": "memarium-personal-record.v1"
+            },
+            "record/kind": {
+              "const": "artifact-dispatched"
+            },
+            "recorded/at": false
+          },
+          "description": "Inert input. The owner stamps and validates the whole record and its content on both review and capture."
+        },
+        "requested": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "const": "until-forget"
+            }
+          ]
+        },
+        "capture/ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+          "minLength": 43,
+          "maxLength": 43
+        },
+        "review/until-ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "review/binding": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+          "minLength": 43,
+          "maxLength": 43
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "draft",
+        "capture/ref",
+        "review/until-ms",
+        "review/binding"
+      ]
+    }
+  ]
+}
