@@ -120,7 +120,7 @@ deferred. Completing documentation does not complete these rows. Node implementa
 work must link its own ledger and evidence when scheduled.
 
 P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
-The review pins Node `393792148` and Orbidocs `f0dbd432`. Run
+The review pins Node `740005a44` and Orbidocs `a6f35388`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
@@ -211,8 +211,12 @@ under the existing configuration guard. Router tests exercise current
 files, invalid edits, refused launches, repair and reload at a fresh
 launch. They check contrast contributors and private identifier redaction.
 The source review at `7f94b5c71` preserves all 425 route registrations.
-Live registry selection, participant admission and browser checks remain
-open. The manual inspection grants no edit or activation authority.
+Node `740005a44` installs the two built-in definitions at launch. An
+unresolved override refuses startup placement and preview, including
+hidden entries. Packages cannot claim either name. Review `77db207a9`
+checks both guarded GET registrations. Live module selection, participant
+admission and browser checks remain open. The manual inspection grants
+no edit or activation authority.
 
 ### Delivery tasks
 
