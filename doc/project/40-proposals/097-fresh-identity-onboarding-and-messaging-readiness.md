@@ -587,6 +587,39 @@ confirmed send step says nothing about service readiness. Continuing
 the approved sequence and reconciling uncertainty require separate
 owner checks.
 
+#### Reconciliation of a reviewed send
+
+The issuer reserves the request key prefix `p097-send-v1:`. Reject that
+prefix on ordinary preparation, including automatic readiness. Only the
+approved send path may persist the alias consisting of that prefix, the
+attempt key, a colon and the reviewed authority digest (both digests in
+`sha256:` base64url form). Check the selected parent again before a
+delegated write or adoption. The alias uses the existing bounded key
+list and commits with the passport. A bare key from an earlier build or
+an ordinary caller cannot settle an interrupted reviewed attempt.
+
+Give the selected primary a distinct P024 grant
+`messaging.participant.setup-reconcile`. The
+[request](../../schemas/messaging-setup-reconcile.local.v1.schema.json)
+names only a retained operation and its review digest. Under a current
+session and Vault lease, consult the issuer only for an outstanding
+send. Reconstruct the alias from the sealed review and the actual
+started attempt. Release the session lock before visiting the issuer.
+Require a unique durable match across both families for the original
+subject, node, send capability and reviewed issuance family. Use the
+same proof digest as normal settlement. Historical fulfillment does
+not require a currently usable passport, parent, root or draft.
+
+Recheck the original command, selection, lease and deadline before
+recording the result and at release. A new selection of the same
+participant can reconcile a prior review under fresh authority.
+An inaccessible owner, missing alias or conflict leaves the start
+uncertain. Never infer absence. Return just the
+[operation](../../schemas/messaging-setup-observation.local.v1.schema.json).
+A repeated observation cannot issue, authorize retry, select a route,
+extend the deadline or advance to another purpose. History and
+duplicate approval remain free of issuer probes.
+
 #### Discovering retained setup outcomes
 
 The private P024 host capability `messaging.participant.setup-history`
