@@ -334,6 +334,47 @@ It uses the same evaluator and coordinator for configured prerequisites, preserv
 withdrawn binding history, and never performs issuer admission. Its role is a bounded
 route to the same evaluated preparation state, not an alternative trust policy.
 
+#### Reviewed setup and recovery
+
+MSG-ONB-011 adds a local-primary contract for the whole setup choice.
+The qualified issuance receipt in §7 still identifies only one passport.
+A person must be able to discover which other changes occurred after a
+lost reply without submitting the setup again.
+
+1. An explicit review request binds the admitted participant and node,
+   operation, exact revision of the proposed settings, current operator
+   binding and applicable preparation plan. Show the selected route or
+   creation intent, issuance scope, service changes and any publication
+   of a contact handle. A pseudonymous choice cannot publish a handle.
+   A changed review invalidates prior approval.
+2. The daemon owns the stable operation reference and review digest.
+   Bind each effect to that approved intent and its purpose. Reuse
+   existing issuance slots, route ownership and downstream decisions.
+   Check the original subject, selection, signed binding, current
+   authorization and applicable input revisions before each new effect,
+   including background work. A later operator cannot inherit a job.
+   A step must account for its own earlier committed changes when
+   comparing revisions.
+3. An authorized read reports each applicable step as pending, confirmed,
+   refused or uncertain. Derive results from owner evidence. A missed
+   acknowledgement, fresh audit observation or current readiness alone
+   cannot establish that this operation published a handle. Reconcile
+   uncertain work with the responsible owner before offering another
+   attempt. No read, restart or return to an earlier page may dispatch
+   an effect. A duplicate approval resolves the same operation.
+4. Before enabling the flow, specify and enforce private capacity,
+   expiry and replay bounds for each retained item. Reserve recovery
+   space before dispatch. Expired or missing history grants no retry.
+   Keep the operation reference opaque and out of URLs and diagnostics.
+   Test concurrent approvals, changed review, replacement away and back,
+   loss before and after each commit, restart, bounded refusal and
+   recovery without repeating a completed effect. Exercise delegated
+   and sovereign preparation separately.
+
+This prerequisite leaves the earlier evidence and explicit deferral path
+intact. The UI consumes the owner's review and result. It cannot infer
+them from its audit log or retain a second effect journal.
+
 ### Implementation Recommendations
 
 - Keep the evaluator in the owning host/domain layer; UI and daemon auto-ready are
@@ -715,6 +756,7 @@ it does not qualify all P060/P076, real federation users or release readiness.
 | MSG-ONB-001c-04 | B | MSG-ONB-001c-01, MSG-ONB-001c-02, MSG-ONB-001c-03 | done | Generators, read-only audit and three separate evidence classes; reconcile P097, S027, Node ledger and MVP. |
 | MSG-ONB-005 | Follow-up | MSG-ONB-001c-04 | done | Pinned offline real-browser fresh identity flow; pre-ceremony blocking/deferred `/app`, separately evidenced signed operator ceremony, post-restart preparation, actual INAC/contact actions and correlated opened/read message. |
 | MSG-ONB-006 | Follow-up | MSG-ONB-005 | done | Short-TTL expiry and local revocation; locked-key renewal, concurrent setup and single/bulk browser retries, response-loss replay, restart persistence and exactly-once delivery. |
+| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. |
 
 The follow-up candidate dated `2026-10-16` passes the closed gate from clean Node
 `6cb581de650c249ec24ce2abb4d4fd9f31652c7f` and Orbidocs
