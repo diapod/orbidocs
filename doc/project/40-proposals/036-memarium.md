@@ -1111,6 +1111,24 @@ through release. Return only the private P036 projection. The viewer
 cannot vouch for findings, append decisions or infer authorship. This
 route does not authorize the related list or the record-side projection.
 
+#### Personal projections over an ordinary viewer page
+
+A participant can combine an admitted P026 list or continuation with
+one independent P036 record or related presentation in the same session.
+The viewer selects and verifies the ordinary page first. Its cursor,
+lookahead, visibility requests and eligibility rules are independent of
+the link journal. Never send a selection derived from Personal data to
+the service. Never include a cursor anchor or lookahead in a private
+selection unless it is an actual row on that page.
+
+Use only returned public IDs to select Personal decisions before checking
+the selected source lifecycles. Record reads select the current choice on
+that record. Related reads select confirmed pairs only. Render the two
+validated responses under the same live authority. On any failure release
+neither response. The private UI walks ordinary viewer pages even when
+the current intersection is empty. Do not derive a private count or
+exhaustion from a single page. No page grants finding or write authority.
+
 #### Timed link removal without a participant session
 
 For immutable Personal decisions the owner supplies the exact effective
