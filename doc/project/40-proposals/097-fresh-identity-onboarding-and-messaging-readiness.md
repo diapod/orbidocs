@@ -375,6 +375,36 @@ This prerequisite leaves the earlier evidence and explicit deferral path
 intact. The UI consumes the owner's review and result. It cannot infer
 them from its audit log or retain a second effect journal.
 
+#### Effect attempts in a reviewed operation
+
+The daemon freezes the ordered purposes at review. Start with send
+preparation and route selection. Include receive preparation only for
+sovereign issuance. Missing authority blocks preparation. Then save
+contactability and enable Contact Catalog. Only a public handle includes
+attestation and publication, in that order. Enable Messaging last.
+Confirming a configuration write alone cannot claim service readiness.
+A required restart remains visible in the readiness projection.
+
+An approval addresses the original reviewed operation. The host may
+advance an approved plan only across a confirmed prefix. Repeating the
+approval reads that operation without selecting a new purpose. A purpose
+starts at attempt one. Reserve space for its outcome and persist the
+start before dispatch. A started attempt with no final answer remains
+uncertain even after a crash before the actual call.
+
+| Verified observation | Result for that purpose | Further action |
+| --- | --- | --- |
+| Committed effect or exact durable owner receipt of fulfillment | Confirmed | Preserve the result and continue only after fresh checks for the next purpose |
+| Owner refusal with no remaining possible commit | Refused | Terminal for this operation |
+| Owner proves absence and excludes any later commit of this attempt | Pending with explicit retry available under the retained bound | Require the exact closed attempt and fresh checks before allocating its successor |
+| Timeout, missing answer, current readiness alone or inaccessible owner | Uncertain | Reconcile with that owner, without dispatch |
+| Wrong review, operation, purpose or attempt | No change | Reject the input |
+
+A verified late outcome may be recorded for the original subject after
+a selection change. It cannot grant access to the replacement or dispatch
+more work. Recovery must verify completeness against a protected head.
+Replaying an intact prefix alone cannot establish that its tail was empty.
+
 ### Implementation Recommendations
 
 - Keep the evaluator in the owning host/domain layer; UI and daemon auto-ready are
@@ -756,7 +786,7 @@ it does not qualify all P060/P076, real federation users or release readiness.
 | MSG-ONB-001c-04 | B | MSG-ONB-001c-01, MSG-ONB-001c-02, MSG-ONB-001c-03 | done | Generators, read-only audit and three separate evidence classes; reconcile P097, S027, Node ledger and MVP. |
 | MSG-ONB-005 | Follow-up | MSG-ONB-001c-04 | done | Pinned offline real-browser fresh identity flow; pre-ceremony blocking/deferred `/app`, separately evidenced signed operator ceremony, post-restart preparation, actual INAC/contact actions and correlated opened/read message. |
 | MSG-ONB-006 | Follow-up | MSG-ONB-005 | done | Short-TTL expiry and local revocation; locked-key renewal, concurrent setup and single/bulk browser retries, response-loss replay, restart persistence and exactly-once delivery. |
-| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. |
+| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. The [purpose decisions](#effect-attempts-in-a-reviewed-operation) have component coverage in Node dd3694d00 and 73ae23cbc. Daemon persistence, owner checks and integrated qualification remain open. |
 
 The follow-up candidate dated `2026-10-16` passes the closed gate from clean Node
 `6cb581de650c249ec24ce2abb4d4fd9f31652c7f` and Orbidocs
