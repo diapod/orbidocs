@@ -124,7 +124,7 @@ P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
 freezes the inbox contract. P098-004a still requires P057-019 storage,
 wire and runtime qualification.
 
-The review pins Node `8ec37a9da` and Orbidocs `6315782d`. Run
+The review pins Node `9f7c6dd7c` and Orbidocs `77433eff`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
