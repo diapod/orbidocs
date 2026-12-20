@@ -845,6 +845,26 @@ reading the owner. Filter membership rows by the same subject before
 ranking contacts. A failed check during a read invalidates that exchange
 even if the key becomes available again before release.
 
+For contact search the host owns the modal, result query and explicit
+addition. Treat a submitted form as a selector. Repeat the bounded
+invitation-only lookup using the original query and compare the selected
+handle, node, route and label with a current result before saving. Keep
+the lookup index separate from the raw handle. Discovery does not grant
+transport authority. A node route must name the same node. A routing
+subject requires its own ID. An incomplete or unsupported route grants
+no action.
+
+The contact write and membership append are separate effects. Bind the
+owner and actor of the local contacts membership to the current session
+subject. Check the selection before lookup, each write and release.
+Allow one attempt per effect. A contact result must match the request
+before using its ID in the membership append. Report success only when
+the returned membership matches that subject, contact, class and local
+basis. Distinguish an uncertain save from a saved contact whose membership
+is unconfirmed. Losing the selection withholds the response without
+undoing an earlier write. Independent participants require separate
+admission and isolation of the contact store.
+
 For the local primary role, resolve an exact contact in the local contact
 catalogue before querying Messaging or attempting a mailbox fallback.
 Use only that contact's keys. A page of contact-display memberships is
