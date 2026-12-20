@@ -129,6 +129,27 @@ and 29 distinct notification kinds preserve both profiles' authority gaps.
 Unresolved runtime bindings grant no access. P098-002b owns active composition.
 P098-016 still requires the integrated handoff and conformance evidence.
 
+P098-002b has a pure appearance preview at Node `a6fb08b52`. The current
+`encoded-srgb-q12-v1` preset in `node-ui/config/alpha-preset.v1.json` fixes
+heading, link and semantic inks. For hover and pressed fills mix the
+resolved accent toward black in light mode or white in dark mode by
+8% and 16% respectively. Compute each encoded 8-bit channel as
+`floor(((100 - weight) * channel + weight * endpoint + 50) / 100)`.
+Emit lowercase hex. Sample the sRGB linear transfer at each byte value
+divided by 255, rounding to 12 decimal places, nearest with ties upward.
+Pin the 256 samples in `node-ui/config/alpha-srgb-q12.v1.json`. Compute
+relative luminance with integer weights 2126, 7152 and 722 divided by
+10000. Compare the ratio after adding 0.05 to both luminances by exact
+cross multiplication. Never round the displayed ratio to pass a pair.
+
+Both schemes must pass before preview returns CSS. Test every text ink
+against page and card, action text against all three fills, and required
+boundaries, fills and outer ring against page and card. Use page as the
+inner focus separator and text as the ring. See Node
+`node-ui/ALPHA-PROJECTIONS.md`. This is a local component result only.
+The descriptor handoff, activation, admitted entry bindings and rendered
+checks are still open.
+
 | ID | Status | Dependencies | Deliverable and gate |
 |---|---|---|---|
 | P098-001 | done | Owning solutions | Deliver a reproducible Node inventory command over registered Node UI routes, package/admission entry declarations and notification kinds/actions. Emit deterministic JSON pinned to Node/Orbidocs commit plus relevant content digests (or reject dirty sources), with coverage/refusal diagnostics for unparsed dynamic registration. Use the same sanitized artifact as catalog golden fixtures and a Node `make check-ui-inventory`/CI drift check; compare source-input digests and semantic inventory rather than volatile report timestamps or a self-containing artifact commit; never include live private participant data or treat inventory as permission. Record actual functions, owner gaps and each acceptance profile. Include existing /user/responsibility routes, operator Harvester review, Sensorium discovery/status and configuration surfaces with exact authority/representation classes. Inventory records compatibility or refusal; it never relabels an operator entry as participant access or silently drops existing protected routes. |
