@@ -914,6 +914,30 @@ This boundary covers the shell and those two fragments. It leaves
 onboarding decisions with P097 and does not qualify adjacent rails,
 independent sessions or native restoration.
 
+#### Local-primary notification rail
+
+For the local primary, the host owns both the sensitive notification
+fragment and its action POST. Read the selected user's unread P057
+page first. Fill remaining places only from the default operator's
+existing invitation, contact-request and mailbox-open delegation.
+Keep at most eight rows. Check both the page and each row against
+their intended recipient. A missing required page, conflicting
+identity or ambiguous selection invalidates the combined view.
+Use the owner's observation time for attention and action expiry.
+The rendering port receives display fields and host-derived links.
+Never follow target paths supplied by notifications. A responsibility
+notice for the subject may link to the corresponding local case.
+
+A wake-up carries no notice content or authorization. Before acting,
+require browser form protection and rebuild the current eligible list
+for the same session. Match the exact notice, action and version.
+Recheck the primary selection immediately before dispatch and before
+releasing refreshed content. The P057 owner checks the decision.
+Dispatch at most once per admitted form, even after authentication
+failure. If the result is uncertain, inspect the current inbox before
+a new decision. This scope leaves full inbox navigation, independent
+participant sessions and native presentation to their own gates.
+
 ### Alpha surface conformance v1
 
 `alpha-surface@v1` is the P095-014 contract gate. It applies the
