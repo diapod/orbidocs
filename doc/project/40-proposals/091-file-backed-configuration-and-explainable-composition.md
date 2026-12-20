@@ -715,6 +715,25 @@ must not silently persist those commands as configuration. A successful save is
 not proof that the component is running or ready, and a shadowed requested value
 must not be applied as though it were the resolved configuration.
 
+For an approved dependent operation such as [P097 catalog setup](097-fresh-identity-onboarding-and-messaging-readiness.md#enabling-contact-catalog-after-saving-the-draft),
+bind a single enable request to the exact reviewed setting. Use the
+`sha256:` base64url digest of the JCS array
+[`orbiplex.middleware.reviewed-enable.v1`, private attempt key,
+complete P091 setting plan]. The caller records that commitment privately
+before dispatch. P091 admits only a matching, eligible `set` to true,
+without archive side effects. Check the live permit after revalidation
+under the shared writer. Preserve the existing transition guard, source
+selection, file commit and supervisor application fence.
+
+Record only the opaque commitment as `plan/ref` alongside the ordinary
+audit of a changed setting. Omit participant identity, private draft,
+route and request key. Recovery requires a unique successful transaction
+for that target, owner, path and commitment, with the original setting
+and attempt bound to the retained plan. An already enabled setting
+requires no write or lifecycle request. Recover that observation only
+while the same enabled plan remains current. Missing evidence cannot
+authorize retry or establish that a component is running.
+
 The current `control/middleware-settings.json` may remain an explicitly declared
 legacy source behind the wrapper until Decision 9's migration. Preserving the
 implementation does not freeze its hard-coded file target or mutating read path:
