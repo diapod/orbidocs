@@ -124,7 +124,7 @@ P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
 freezes the inbox contract. P098-004a still requires P057-019 storage,
 wire and runtime qualification.
 
-The review pins Node `ed2922772` and Orbidocs `99056859`. Run
+The review pins Node `869649968` and Orbidocs `4b9c5c59`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
@@ -142,6 +142,10 @@ Node `f7742428f` adds the local-primary SSE boundary as registration
 fifteen (review `c16676079`). It grants no independent mailbox
 subscription. The daemon event bus and the durable P057 attention
 query have separate resource budgets and acceptance requirements.
+Node `6f4f8f027` restricts the rail and its operator wake-ups to the
+delegated P057 action selection. The review adds two source inputs for
+the selection and detail checks. The eight-row rail does not satisfy
+full history navigation or bounded own-user reads.
 Unresolved runtime bindings grant no access. P098-002b owns active composition.
 P098-016 still requires the integrated handoff and conformance evidence.
 
