@@ -1035,8 +1035,13 @@ open the inner payload. The writer reserves a withdrawal per live
 assertion in 64 slots of 4 MiB each. Its 1020 KiB sealed limit is
 independent of the draft parser limit. Larger captures require smaller
 drafts or verified blob references. Tests use fixture grants, sealing
-and blob evidence. Installed participant admission, active class
-configuration, delivery of notices and expiry jobs remain open.
+and blob evidence. At `fd9eb5c5b` an installation test uses the
+[P091 class pair](091-file-backed-configuration-and-explainable-composition.md#p036-memarium-retention-horizon-consumer)
+to admit Personal / `artifact-dispatched` and compute the initial term
+after restart. Until notice and expiry work covers this class, the
+installation refuses a lower ceiling before starting a timer pass.
+Participant admission for capture, operator UI, delivery of notices
+and expiry jobs remain open.
 
 For P036-008, Node `51b4a5794` checks the link schema and supplies
 eight Lean theorems. Node `bf7b022f3` checks the same 108 transition and

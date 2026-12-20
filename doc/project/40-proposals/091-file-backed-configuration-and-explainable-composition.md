@@ -3174,6 +3174,15 @@ ceiling together. Disallow an indefinite default with a finite ceiling.
 Finite defaults above the ceiling remain visible to the clamp rule.
 Any ordinary class needs its own explicit policy before capture.
 
+Treat a new class as an increase. Require its own entry in both maps
+and approval of the replacement against the current applied generation.
+Reject removals, substitutions and additions outside the consumer's
+admitted set. Before recording a pending change, check that an installed
+owner can service every class whose ceiling falls. Otherwise refuse
+the change and withhold new decisions under the divergent declaration.
+The factory pair stays unchanged. Policy approval grants no capture
+or read authority.
+
 Use the current applied values as the comparison basis. A changed default
 affects new captures only. A shorter ceiling is active for new decisions
 immediately. A move to `unbounded` is an increase. Never apply an increase
@@ -3238,7 +3247,10 @@ declaration withholds new decisions until it matches the applied pair.
 
 Node `edf10952e` exercises controlled clock recovery across two
 partitions with a busy writer. Node `73a9d0d75` checks the supervised
-P024 command boundary with a local SQLite relay. Management UI,
+P024 command boundary with a local SQLite relay. At `fd9eb5c5b` the
+additional class is Personal / `artifact-dispatched`. An installation
+test checks exact approval and restart. A reduction for that class
+is refused until its notice and timer owner is installed. Management UI,
 prior-installation migration, notice transport and formal qualification
 remain open.
 
