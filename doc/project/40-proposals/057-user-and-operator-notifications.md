@@ -538,6 +538,139 @@ If Node UI exposes a browser-facing SSE route, it should proxy or translate the
 daemon event rather than reading the notification database directly. The
 daemon's read API remains the source of inbox projections.
 
+### Bounded attention and history contract v1
+
+P057-018 freezes the following owner contract for P098-004a. P057-019
+owns the wire schemas, migration, store, daemon adapters and measured
+qualification. P057-020 separately admits independent participants.
+The existing v1 list, exact state-change payload and eight-item rail do
+not establish this capability.
+
+#### Admission and ordering
+
+* The daemon derives one authorized recipient class and ID, actor and
+  current grant generation from the authenticated route. No request
+  field selects an actor. Bind the visibility profile, policy revision,
+  renderer exclusions and any delegated subset to the effective selection.
+  Recheck on release. The local primary's own notices and permitted
+  operator actions are distinct selections. Never paginate all operator
+  rows and rely on UI filtering. Independent or pod credentials cannot
+  inherit this delegation.
+* Generic pages, counts, freshness and wake-ups exclude all separately
+  rendered kinds **before** selection, ordering, work accounting and
+  limits. Keep protective notices available through their authorized
+  owner. Keep P026 assessments polling-only, including released notices.
+  The viewer resolves exposure before any assessment projection. Hidden
+  activity cannot change a generic page position, summary, revision or
+  ping. No global SQL revision, activity count or last transaction ID
+  crosses this boundary.
+* The four filters are `attention` (active and not currently snoozed),
+  `unread` (attention and unopened), `handled` (retained and handled)
+  and `history` (all retained and authorized, including snoozed and
+  expired). Active means unhandled and unexpired. At expiry the item
+  leaves attention. At snooze end it returns only if still active.
+  Opening does not handle. Handling never proves domain completion.
+* Order by the initial successful delivery instant descending, then
+  notification ID descending in SQLite BINARY order. Normalize
+  `delivered_at` to UTC with nine fractional digits before indexing.
+  Opening, handling, action submission, snooze, replay and canonical
+  timestamp repair preserve this instant and identity. Supersession
+  handles the predecessor and creates a different ID. A retired ID
+  cannot be reused within the continuation lifetime.
+
+#### Page and continuation
+
+Use authenticated local POST reads. The closed request carries filter,
+limit (1–64, default 20) and optional opaque `after`. The response
+contains rows, the observation instant, an optional `next/after`
+and a separately typed unread summary. No total page count. A first
+page starts a 900-second walk. Use whole UTC seconds rounded down
+for continuation time. Expiry is exclusive at the first observation
+plus 900 seconds. Delivery keys and row deadlines keep full precision.
+Reuse the host's private page cursor
+with a distinct P057 domain and a maximum encoded size of 4096 bytes.
+Bind recipient class and ID, actor generation, policy/visibility
+selection, sort version, filter and page size. Seal the exclusive last
+examined pair, initial deadline and last observation. Never renew the
+deadline on continuation. Reject a changed binding, invalid token,
+backward clock, obsolete order or elapsed deadline with
+`refresh-required`. Missing current permission is an authorization
+refusal even for a valid cursor. Do not retry with another recipient
+or silently start a new walk.
+
+Seek strictly below the pair, even if its row disappeared. Each page
+has one authorized snapshot at the owner's clock. Later pages read
+current state. A newly eligible row above the cut needs a refresh.
+Later inserts below it can appear. A stable walk returns every eligible
+row exactly once. No rewind on deletion or updates.
+
+Bound the page to 256 examined authorized projection keys plus one
+lookahead, at most 64 projected rows and 256 KiB serialized response.
+Seek inside the recipient and visibility partition. No foreign or
+excluded rows may consume these slots. If a temporal filter exhausts
+the examination budget, allow an empty nonterminal page with strict
+progress. Never advance past a qualifying row omitted for the byte
+limit. Refuse `projection-too-large` if even one minimal row cannot
+fit. An unready index reports `inbox-unavailable`. Never compensate
+by scanning retained payloads. P057-019 must bound SQLite work and
+record query plans and writer occupancy independently of these logical
+limits.
+
+#### Summary and effects
+
+For each authorized partition, maintain unread counts by low, medium
+and high priority. A page's summary spans **all unread** in that same
+selection, independent of the page filter. An exact result carries
+the checked sum and maximum occupied priority (absent at zero).
+Otherwise return `unknown` with a closed reason (`rebuilding`,
+`due-work`, `clock-regression`, `policy-changed` or `inconsistent`)
+and **no** count or priority. There are no capped or lower-bound values in this version.
+Do not place estimates or an unknown zero into
+`notification-state-changed.v1`. When an authorized change needs a
+wake-up without exact counts, use a separately versioned count-free
+invalidation with the same exclusions. Never suppress the durable
+update because a ping fails.
+
+The event, queue, classification, next deadlines and counter delta
+commit together. Use a partitioned deadline index and an observation
+watermark. Process at most 128 due transitions in a foreground call.
+At the same instant, expiry wins over snooze release. A stale
+deadline for an older row version cannot change a count. Exactness
+requires the matching policy and completed rebuild, monotonic clock,
+checked arithmetic and no due deadline left at the observation
+instant. Future deadlines limit reuse of a summary. Changes to the
+selection or any contributing row invalidate it immediately. Withhold
+exact values during rebuild, lag, clock regression or inconsistent
+state. Use bounded resumable maintenance and rederive from retained
+owner events/checkpoints. Never fall back to a full unread scan or
+clear unrelated expired snoozes from a page request.
+
+A list row returns only the notice ID, version, delivery and applicable
+deadlines, priority, opened/handled state, admitted display/status
+codes and bounded registered action references. Render reasons from
+an owner-approved closed vocabulary. Unknown reasons use generic
+copy. Do not expose source payloads, raw errors, target paths, caller
+metadata, free-form diagnostics or hidden counts. Resolve a retained
+return link under current resource authority and current domain
+revision. An expired or stale action returns
+`action-no-longer-available`. Never replay an approval intent. Ordinary
+restrictions do not suppress a separately permitted appeal or recovery
+entry. Reads neither open nor handle notifications. Changes require
+a separate authenticated, version-checked command with browser proof
+where applicable.
+
+**Acceptance example.** Deliver B and A at the same instant, newest
+pair B first. Open B, delete its retained row and continue from its
+cursor. A remains reachable. Advance to A's snooze end coincident with
+its expiry. It contributes zero even before a maintenance pass catches
+up. Report unknown while that proof is missing. Change the selection
+and reject the old cursor. Repeat with hidden peer activity and another
+recipient's backlog. Compare visible rows, cursor meaning, summary,
+freshness and emitted events under identical owner time. Also check
+restart, interrupted rebuild and a full stable walk against a bounded
+fixture oracle. No UI, transport or runtime qualification follows
+from freezing these rules.
+
 ### Inbox
 
 An inbox is a read model over the durable notification queue. It answers:
@@ -554,7 +687,11 @@ path can start as:
 /operator/notifications
 ```
 
-The list view should show title, sender, recipient, priority, delivery time,
+The bounded Alpha projection above uses registered display codes and
+current, authorized detail links. The following richer fields are for a
+separately authorized operator surface.
+
+The operator list view should show title, sender, recipient, priority, delivery time,
 expiry, read/opened state, and handled state. The detail view should show full
 body text, `body/ref`, optional redacted diagnostic summary, and schema-defined
 actions rendered by the UI.
@@ -933,6 +1070,6 @@ assessment counter/SSE exclusions remain binding.
 
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
-| P057-018 | Freeze bounded inbox continuation and counts | todo | P057-003 | Define recipient/class-, filter-, ordering- and policy-bound keyset continuation, page/work bounds, expiry and typed refresh on invalidated state. Specify stable ordering and behavior during updates/expiry. Define bounded authorized unread/priority summaries, with exact versus capped/lower-bound/unknown semantics; version the wire shape if needed rather than putting an estimate into an exact v1 field. Preserve assessment exclusions before count/order/ping generation. Pin the canonical queue-time meaning and tie-breaker: current storage uses delivered_at, not a created_at queue column. Prefer (delivered_at, notification_id) under a stable initial-delivery contract and recipient/filter-bound token; otherwise name the necessary versioned migration. Freeze temporal count validity for expiry/snooze and policy/exclusion changes, including a bounded unknown result when maintenance cannot reach the requested time. Keep notification read/handled state separate from domain completion. Freeze action references and bounded safe reason/status projections without private source metadata; retained links reauthorize the current domain revision. Generic participant availability cannot suppress an owner-protected appeal/recovery action solely because unrelated operations are restricted. | P057-019; P098-004a |
+| P057-018 | Freeze bounded inbox continuation and counts | done | P057-003 | [Owner contract](#bounded-attention-and-history-contract-v1) frozen for recipient, visibility, time, order, work limits, summaries and safe return actions. Node `d169075a3` tests selection, exclusive continuation and exact/unknown summary laws. P057-019 owns the storage upgrade, wire integration and bounded runtime qualification. | P057-019; P098-004a |
 | P057-019 | Deliver bounded inbox reads and state summaries | todo | P057-018 | Implement store indexes/owner API paging and bounded count/priority maintenance or budgeted reads; remove unbounded unread scans from participant request/state-change paths. Qualify ties, concurrent changes, expired cursors, retention/rebuild, recipient substitution and hidden-assessment perturbations under explicit work bounds. An interrupted rebuild reports bounded unknown/unavailable, not an unbounded fallback. Qualify the existing local-primary profile first without requiring multiple identities. Prefer rebuildable counter projections keyed by recipient/class and the kind/policy partitions needed for exclusions and priority. Update event log, queue projection and counters in the same SQLite transaction; publish wakeups only after commit. Cover read/handled/delete/supersede, replay, expiry and snooze deadlines: use a bounded deadline index/watermark and return typed unknown when maintenance exceeds budget. Per-event updates alone cannot keep time-sensitive counts exact. Rebuild from retained owner events/checkpoints under retention rules; unsupported arbitrary filter counts never trigger a full scan. Add the recipient/time/ID continuation index and compare projected counters with a bounded fixture oracle. | P057-020; P098-004a |
 | P057-020 | Bind notification actions and relationships to independent participants | todo | P007-LP-002; P024-010; P057-019 | Use actual P/Q recipient ownership and admitted actors for inbox/action/readback and local relationship Vault writes. Replace implicit operator selection in those participant paths, preserving explicit operator adapters. Prove cross-recipient/action/relationship refusal, keys locked or switched, restart and delayed results through real owner-created identities. Keep pod-user session UX and the broader P057-011 scope distinct. | P098-004b |
