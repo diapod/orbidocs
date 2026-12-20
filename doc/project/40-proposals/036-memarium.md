@@ -1236,8 +1236,12 @@ withdrawal with no additional append or body open. At `2439fdb32`
 an installed participant test withholds acknowledgment on a missing link
 fence. After repair and restart the withdrawn record is hidden even before
 both slots are removed. A new grant and the same reference complete removal
-without touching the other lifecycle. Broader producer integration,
-unattended recovery, deadline changes and migration remain open.
+without touching the other lifecycle. At Node `313531c9e`, two enrolled
+participants consult the same selected rumor through a supervised Agora
+service. Only the participant with a confirmed link receives its receipt.
+This test supplies the finding and audience decisions. Production finding
+integration, the related list, the record-side viewer, unattended recovery,
+deadline changes and migration remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
