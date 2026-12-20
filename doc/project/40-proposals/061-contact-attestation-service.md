@@ -74,6 +74,53 @@ control again. Consumed unresolved attempts do not occupy pending-challenge
 quota; protected operator status reports them separately. This conservative
 failure contract avoids issuing twice after an unknown effect.
 
+### Recoverable OTP challenge address
+
+A client that needs to resume after a lost creation response can use
+the reserved `contact-attestation-request:bound-v1:` namespace on the
+existing v1 request. Require a provider known to support the binding.
+Earlier implementations may accept the same text as an ordinary request
+ID and generate an unrelated random address. Never fall back to another
+provider or create a fresh challenge on an ambiguous response.
+
+Use SHA-256 of UTF-8 JCS, encoded as 64 lowercase hex characters, in
+both derivations. The second input is the complete schema-validated JSON
+object as sent, including the distinction between absent and present
+optional fields.
+
+```text
+request/id   = "contact-attestation-request:bound-v1:" ||
+               digest(["orbiplex.contact.attempt.v1", attemptKey, providerNodeId])
+challenge/id = "contact-attestation-challenge:bound-v1:" ||
+               digest(["orbiplex.contact.challenge.v1", originalRequest])
+```
+
+The client must use a separate, unpredictable private attempt commitment
+(`sha256:` with unpadded base64url) and the explicitly selected provider.
+Only the derived request ID travels in the request. The provider checks
+the suffix shape. It cannot authenticate the caller or infer permission
+from that ID. A client must verify the derived challenge address before
+use. Knowledge of either ID never replaces the OTP.
+
+Require a positive interval of at most 24 hours, both timestamps present,
+and an exclusive expiry within the provider TTL. Refuse clipping and
+`always_accept`. Under the same writer as admission and delivery budget,
+require current time in the interval, no live reservation of the request
+ID and no retired copy of the exact challenge. A reserved attempt refuses
+creation (`bound-challenge-reserved`, HTTP 422), even after an uncertain
+delivery or process restart. This refusal carries no OTP, status or
+passport. Never infer absence or success from it. Keep the reservation
+through expiry even if delivery reports failure. The ordinary reservation,
+retention and single-use redemption rules apply. When retiring the last
+tombstone guard, advance the durable UTC budget floor in the same write.
+At least one day separates expiry from that deletion.
+
+Resume by reconstructing the address from the frozen request locally.
+A delivery to the reviewed contact may then supply the original code.
+No new lookup by contact, delivery, claim of issuance or retry of consumed
+redemption follows from address recovery. Outside this namespace ordinary
+requests keep their existing random challenge addresses.
+
 ### Separate-provider access
 
 The provider operator MAY explicitly enable unauthenticated challenge creation

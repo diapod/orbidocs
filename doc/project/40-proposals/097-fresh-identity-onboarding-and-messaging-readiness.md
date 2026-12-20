@@ -768,6 +768,26 @@ purpose only. A matching historical receipt can survive subsequent
 settings changes. A no-write observation still needs its exact plan.
 Never dispatch, apply a setting or infer runtime readiness on return.
 
+#### Public contact challenge after catalog enablement
+
+A saved public draft and enabled catalog do not authorize disclosure
+of its handle to an attestor. Before starting `AttestHandle`, require
+a separate participant decision covering the exact draft, participant,
+selected provider and current verified service binding, contact-control
+purposes, time window and operation. Require the selected provider to
+support [recoverable OTP challenges](061-contact-attestation-service.md#recoverable-otp-challenge-address).
+Use that attempt's private key for correlation and preserve enough sealed
+input to reconstruct the exact request, including both timestamps.
+
+On a lost create reply, derive the address locally. Never re-send the
+request on review, observation or restart. The participant can supply a
+delivered code only for that address under renewed live checks. A code,
+challenge address, accepted delivery or existing catalog entry cannot
+confirm the step. Verify the provider's control passport and its exact
+request, challenge, subject, contact, purposes and authority before
+confirming. A consumed attempt with an uncertain issuance remains
+uncertain. Handle publication remains a separate approved effect.
+
 #### Reconciliation of a reviewed send
 
 The issuer reserves the request key prefix `p097-send-v1:`. Reject that
