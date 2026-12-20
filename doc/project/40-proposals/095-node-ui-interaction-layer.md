@@ -938,6 +938,26 @@ failure. If the result is uncertain, inspect the current inbox before
 a new decision. This scope leaves full inbox navigation, independent
 participant sessions and native presentation to their own gates.
 
+#### Local-primary event stream
+
+`GET /app/events` is a host-mediated wake-up channel for the current
+local primary. Authenticate and bind the presentation before opening
+the daemon stream. Recheck it on opening, before each invalidation
+and on an idle timer. Losing session, key access or primary selection
+ends the stream. Disconnect cancels the upstream even in silence.
+Bound stream lifetime, frame size and concurrency separately from
+ordinary reads. Reconnect through the same admission checks.
+
+Accept only complete, unambiguous frames. For P057, require the
+notification state-change contract addressed to the session subject
+or default operator. For the primary's local Messaging invalidation,
+require the mailbox change contract and service. The latter carries
+no independent recipient binding and grants no independent
+participant feed. Emit only the corresponding wake-up name and
+`{}`. Discard counts, identifiers, times and upstream diagnostics.
+No wake-up grants a read or confirms a decision. A missed wake-up
+can be recovered by rereading the owner's authorized projection.
+
 ### Alpha surface conformance v1
 
 `alpha-surface@v1` is the P095-014 contract gate. It applies the
