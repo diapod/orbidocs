@@ -67,25 +67,30 @@ kteří k tomu mají mandát a odpovídají se těm, jichž se rozhodnutí dotý
 
 ## Pragmatická výhoda
 
-Někdo se podle sousedské mapy pomoci vydá na uvedenou adresu a najde zamčené
-dveře. Zavolá člověku, který má službu, a ověří si, kam se výdejní místo
-přestěhovalo a kdy má otevřeno. Správkyně mapy opraví údaj a připíše zdroj
-i datum ověření. Kdo tam zítra poveze zásoby, bude vědět, kam jet a jak čerstvá
-zpráva je. Rozhovor může odeznít a to, co se lidé dozvěděli, přesto poslouží
-ostatním.
+Několik přátel z různých koutů země se snaží zjistit, proč už několik let
+v jedné řece ubývá ryb. Přidávají se k nim rybáři, vodáci, přírodovědci
+i obyvatelé obcí podél řeky. Jedni se podělí o výsledky měření, druzí
+o staré fotografie a další o deníky, do nichž si léta zapisují svá pozorování.
+Když porovnají pozorování z různých míst a období, všimnou si zákonitosti,
+která každému z nich zvlášť unikala. Společně s vědci odhalí příčinu
+a dosáhnou změny ve způsobu hospodaření s vodou v povodí řeky. Síť
+pozorovatelů, která přitom vznikla, jim slouží dál a z jejich zkušeností
+už čerpají i společenství kolem jiných řek.
 
 Tak se má roj učit z vlastní práce. Někdy stojí za to uchovat i samotný
 rozhovor, zpřístupnit materiál širšímu okruhu lidí nebo jej využít k dotrénování
 svobodného modelu pro určitý úkol. Pořízení záznamu, zveřejnění a trénování
 mají různé důsledky. Každé vyžaduje vlastní důvod a příslušná oprávnění.
-Účastníci mohou dát souhlas s tím, aby záznam zůstal týden k dispozici lidem
-ve službě. Tím jejich souhlas končí. Stejné omezení účelu a doby uchování
-platí také pro povolené kopie, ať jsou uloženy kdekoli.
+Účastníci mohou dát souhlas s tím, aby záznam zůstal týden k dispozici jen
+lidem, kteří porovnávají výsledky měření. Tím jejich souhlas končí. Stejné
+omezení účelu a doby uchování platí také pro povolené kopie, ať jsou
+uloženy kdekoli.
 
 ## Dobrovolná výměna
 
-Sousedé vedou mapu jako dar pro každého, kdo ji potřebuje. Aby posloužila
-i lidem, kteří mluví jiným jazykem, mohou si najmout překladatelku, kterou
+Přátelé vedou společnou mapu pozorování jako dar pro každého, kdo ji
+potřebuje. Když je o mapu požádají lidé žijící u téže řeky na druhé straně
+hranice, mohou si na překlad legendy a popisů najmout překladatelku, kterou
 dosud neznali. Obě strany se domluví, co má vzniknout, kdo překlad převezme
 a jak vyřeší případný spor. O pomoc může člověk požádat bez ohledu na stav
 účtu či dosavadní pověst.
@@ -289,12 +294,13 @@ Je to technický projekt, ale hodnoty zde nejsou PR – jsou **kontraktem chová
 8. **Epistemická hygiena** – oddělujeme úrovně: popis, redukci, vysvětlení,
     zkušenost, kulturu.
 
-    Když se přes Whisper šíří zvěst, že se výdejní místo přestěhovalo, je to
-    pořád zpráva k ověření. Autor rozhoduje, komu ji svěří. Zveřejnění je
-    samostatné rozhodnutí. Názor na konkrétní vydání mapy lze vyjádřit třeba
-    jen hodnocením. V komentáři v Agoře se někdo může zeptat: "Kdy byla tato
-    adresa ověřena?" I deset lidí, kteří si předali tutéž zprávu, se pořád
-    odvolává na jediný zdroj.
+    Když se přes Whisper šíří zvěst, že někdo pod jezem zahlédl uhynulé
+    ryby, je to pořád zpráva k ověření. Autor rozhoduje, komu ji svěří.
+    Zveřejnění je samostatné rozhodnutí. Názor na konkrétní verzi mapy
+    pozorování lze vyjádřit třeba jen hodnocením. V komentáři v Agoře se
+    někdo může zeptat, kdy a na kterém úseku řeky lidé ryby viděli.
+    I deset lidí, kteří si předali tutéž zprávu, se pořád odvolává na jediný
+    zdroj.
 
 Operativně chápeme inteligenci především jako **schopnost formulovat přesné
 predikce** a aktualizovat je po kontaktu s výsledkem.
@@ -383,9 +389,9 @@ a určuje pravidla přístupu. Může běžet na notebooku, serveru, zařízení
 nebo na Raspberry Pi. Podle potřeby lze přidat místní memarium, připojit
 sensorium nebo svěřit práci agentům a modelům.
 
-**Uzel je užitečný i bez internetu.** Můžeš nahlédnout do uložené mapy nebo
-napsat zprávu. K jejímu doručení druhému člověku bude zapotřebí spojení mezi
-vašimi uzly.
+**Uzel je užitečný i bez internetu.** U řeky můžeš nahlédnout do uložené mapy
+pozorování nebo napsat zprávu. K jejímu doručení druhému člověku bude
+zapotřebí spojení mezi vašimi uzly.
 
 ### Vrstva 1: Agent
 

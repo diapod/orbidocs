@@ -69,26 +69,31 @@ wobec osób dotkniętych decyzją.
 
 ## Pragmatyczna przewaga
 
-Ktoś idzie pod adres zaznaczony na sąsiedzkiej mapie pomocy i zastaje
-zamknięte drzwi. Dzwoni do osoby pełniącej dyżur i ustala nowy adres oraz
-godziny otwarcia punktu. Opiekunka mapy nanosi poprawkę wraz ze źródłem
-i datą sprawdzenia. Kto jutro ruszy z dostawą, wie już, dokąd jechać
-i jak świeża jest ta wiadomość. Rozmowa może przeminąć, a to, czego ludzie
-się dowiedzieli, przyda się następnej osobie.
+Kilkoro przyjaciół mieszkających w różnych częściach kraju próbuje ustalić,
+dlaczego od kilku lat w pewnej rzece ubywa ryb. Dołączają do nich wędkarze,
+kajakarze, przyrodnicy i mieszkańcy nadbrzeżnych miejscowości. Jedni
+udostępniają wyniki pomiarów, inni stare fotografie, jeszcze inni prowadzone
+od lat dzienniki obserwacji. Zestawienie tych świadectw w czasie i przestrzeni
+pozwala dostrzec prawidłowość, która umykała każdemu z osobna. Wspólnie
+z naukowcami ustalają jej przyczynę i doprowadzają do zmiany sposobu
+gospodarowania wodą w dorzeczu. Powstała przy okazji sieć obserwacji służy
+im nadal, a z ich doświadczeń korzystają już społeczności skupione wokół
+innych rzek.
 
 Chcemy, żeby rój w ten sposób uczył się z własnej pracy. Czasem warto zachować
 także samą rozmowę, udostępnić materiał szerzej albo użyć go do specjalizacji
 wolnego modelu. Utrwalenie, publikacja i trening mają różne skutki. Każde
 wymaga własnej podstawy i odpowiednich uprawnień. Uczestnicy mogą zgodzić się
-na zachowanie rozmowy przez tydzień w gronie dyżurnych i na tym poprzestać.
-Uzgodniony cel i czas przechowywania dotyczą także dozwolonych kopii,
-gdziekolwiek je zapisano.
+na zachowanie rozmowy przez tydzień w gronie osób porównujących wyniki
+pomiarów i na tym poprzestać. Uzgodniony cel i czas przechowywania dotyczą
+także dozwolonych kopii, gdziekolwiek je zapisano.
 
 ## Dobrowolna wymiana
 
-Sąsiedzi prowadzą mapę w darze dla każdego, kto jej potrzebuje. Kiedy chcą
-udostępnić ją osobom mówiącym innym językiem, mogą umówić się z nieznaną im
-tłumaczką na pracę za wynagrodzeniem. Obie strony ustalają, co ma powstać,
+Przyjaciele prowadzą wspólną mapę obserwacji w darze dla każdego, kto jej
+potrzebuje. Kiedy o mapę proszą ludzie mieszkający nad tą samą rzeką po
+drugiej stronie granicy, przyjaciele mogą zlecić nieznanej im tłumaczce
+odpłatny przekład legendy i opisów. Obie strony ustalają, co ma powstać,
 kto przyjmie przekład i jak rozstrzygną ewentualny spór. O pomoc można
 poprosić niezależnie od salda i dotychczasowej reputacji.
 
@@ -299,12 +304,13 @@ zachowań**.
 8. **Higiena epistemiczna** – oddzielamy poziomy: opis, redukcję, wyjaśnienie,
     doświadczenie, kulturę.
 
-    Kiedy przez Whisper dociera pogłoska, że punkt pomocy zmienił adres,
-    pozostaje ona wiadomością do sprawdzenia. Autor określa, komu ją ujawni,
-    a publikacja wymaga osobnej decyzji. Opinię można wyrazić o konkretnej
-    wersji mapy, choćby samą oceną. W komentarzu w Agorze można zapytać,
-    kiedy sprawdzono podany adres. Dziesięć osób przekazujących jedną
-    relację nadal powołuje się na jedno źródło.
+    Kiedy przez Whisper dociera pogłoska, że poniżej jazu zauważono martwe
+    ryby, pozostaje ona wiadomością do sprawdzenia. Autor określa, komu ją
+    ujawni, a publikacja wymaga osobnej decyzji. Opinię można wyrazić
+    o konkretnej wersji mapy obserwacji, choćby samą oceną. W komentarzu
+    w Agorze można zapytać, kiedy i na jakim odcinku rzeki widziano te ryby.
+    Dziesięć osób przekazujących jedną relację nadal powołuje się na jedno
+    źródło.
 
 Operacyjnie traktujemy inteligencję przede wszystkim jako **zdolność formułowania
 trafnych predykcji** i aktualizowania ich po kontakcie z wynikiem.
@@ -394,9 +400,9 @@ dane i określa zasady dostępu do nich. Może działać na laptopie, serwerze,
 czy Raspberry Pi. Zależnie od potrzeb można na nim uruchomić lokalne memarium,
 podłączyć sensorium lub powierzyć pracę agentom i modelom.
 
-**Węzeł zachowuje użyteczność bez Internetu.** Możesz zajrzeć do zachowanej
-mapy lub przygotować wiadomość. Do doręczenia jej drugiej osobie potrzebna
-będzie droga między waszymi węzłami.
+**Węzeł zachowuje użyteczność bez Internetu.** Nad rzeką możesz zajrzeć do
+zapisanej mapy obserwacji lub przygotować wiadomość. Do doręczenia jej
+drugiej osobie potrzebna będzie droga między waszymi węzłami.
 
 ### Warstwa 1: Agent
 
