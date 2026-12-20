@@ -120,7 +120,7 @@ deferred. Completing documentation does not complete these rows. Node implementa
 work must link its own ledger and evidence when scheduled.
 
 P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
-The review pins Node `26e0408d9` and Orbidocs `48901347`. Run
+The review pins Node `393792148` and Orbidocs `f0dbd432`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
@@ -128,6 +128,13 @@ The 425 method/mount rows, nine surface declarations including one fixture
 and 29 distinct notification kinds preserve both profiles' authority gaps.
 Unresolved runtime bindings grant no access. P098-002b owns active composition.
 P098-016 still requires the integrated handoff and conformance evidence.
+
+[S019](../../60-solutions/019-middleware/019-middleware.md#participant-entry-declarations-p098-002b)
+package discovery at Node `393792148` accepts inert v2 entries and keeps
+legacy packages operator-only. Review `743da4bf9` includes the shared reader,
+decoder, both restricted selectors and the S019 contract. No participant
+request was dispatched. Live owner admission and P080 channel validation
+remain open under P098-002b.
 
 P098-002b has a pure appearance preview at Node `a6fb08b52`. The current
 `encoded-srgb-q12-v1` preset in `node-ui/config/alpha-preset.v1.json` fixes
