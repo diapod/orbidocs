@@ -873,9 +873,24 @@ the conversation. This UI check cannot make the owner commit atomic
 with role changes.
 
 Bound both queued and active exchanges, expire unfinished work and
-refuse saturation without falling back to the operator client. Archive
-access, other user routes and independent participant sessions require
-their own checks.
+refuse saturation without falling back to the operator client.
+
+The archive panel, its actions and its downloads additionally require
+a current, active, locally issued operator binding for the selected
+participant. Verify both signed documents and reject imported or revoked
+records. Hold the exact signed node acceptance across the exchange.
+Recheck this binding and the primary session before reading private data
+or dispatching a command and again before releasing the complete result.
+A replacement for the same participant cannot complete the exchange.
+Withholding the result does not undo a command already dispatched.
+
+Keep the passphrase and validated form on the host. A panel action
+requires a guarded private-content request. A native download POST can
+return a buffered attachment without that selector. Both require browser
+origin and CSRF proof, a closed form for that purpose and a single
+dispatch. Bound the daemon archive response to 16 MiB. No archive
+operation is implied by a request for the empty shell. Other user
+routes and independent participant sessions require their own checks.
 
 ### Alpha surface conformance v1
 
