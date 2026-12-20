@@ -636,6 +636,19 @@ wake-up without exact counts, use a separately versioned count-free
 invalidation with the same exclusions. Never suppress the durable
 update because a ping fails.
 
+The local-primary daemon sends [v2](../../schemas/notification-state-changed.v2.schema.json)
+on the same SSE event name. It carries only the schema, recipient
+class and recipient ID. Use it when the exact summary is unavailable,
+and for audiences other than the default operator because v1 has no
+class discriminator. Only the default operator with a current exact
+summary receives v1 from this producer. The final JSON data line must
+validate unchanged. Transport metadata belongs in SSE framing.
+Classify from the committed notice, retaining that classification
+across deletion. Neither separately rendered kind can issue a generic
+ping. A client binds both class and ID before forwarding an empty
+refresh hint. Receiving a hint grants no read authority. Keep v1
+compatibility for existing senders. Reconnect still requires a read.
+
 The event, queue, classification, next deadlines and counter delta
 commit together. Use a partitioned deadline index and an observation
 watermark. Process at most 128 due transitions in a foreground call.
@@ -1052,7 +1065,7 @@ The first implementation should include tests for:
 | P057-005 | Host capability `notification.create` | done | Daemon exposes `/v1/host/capabilities/notification.create`, validates through schema-gate, binds `sender/ref` to the authenticated component identity, enforces `NotificationAllow`, evaluates policy, stores, and emits state pings. |
 | P057-006 | Operator notification API | done | Daemon exposes list/detail/opened/handled/snooze/delete routes under `/v1/operator/notifications` and `/v1/admin/notifications`. |
 | P057-007 | Operator UI inbox | done | Node UI exposes `/operator/notifications` and `/admin/notifications` list/detail views with opened, handled, and snooze actions. |
-| P057-008 | Privacy-minimal SSE ping | done | Daemon publishes only `notification-state-changed.v1` payloads; title, body, kind, subject, and action details are excluded. |
+| P057-008 | Privacy-minimal SSE ping | done | Initial `notification-state-changed.v1` exact ping, extended by P057-019 with class-bound v2 invalidation; title, body, kind, subject, and action details are excluded. |
 | P057-009 | Inline action execution registry | done | Daemon action execution dispatches wired refs including `contact-request.accept`, `contact-request.reject`, INAC invitation actions, and `mailbox.open`; unknown refs return `action-target-not-implemented`. Node UI renders active controls for wired refs and disabled controls for unwired/expired refs. Action audit facts record the bound actor identity. |
 | P057-010 | Rate limiting per sender/kind | done | `NotificationAllow` carries `rate/per-minute`; daemon runtime enforces it per `(sender/id, notification/kind)` before queue/idempotency write, and internal daemon producers use their own configured minute cap. |
 | P057-011 | Cross-recipient user inboxes | partial | Recipient class/id are first-class in model and store; daemon exposes user and pod-user scoped read/action routes; Node UI has user and pod-user inbox list surfaces; Store v3 seals notification payload per recipient; daemon read/action routes now require a matching authenticated caller binding and fail closed without one. First-run operator bindings created after daemon startup can be refreshed from the durable participant/operator store into the shared in-memory caller-binding resolver, so notification reads/actions do not require a restart after wizard setup; missing durable bindings still fail closed. Remaining work: first-class pod-user session/auth UX. |
