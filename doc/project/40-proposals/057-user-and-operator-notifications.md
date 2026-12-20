@@ -585,7 +585,20 @@ not establish this capability.
 
 #### Page and continuation
 
-Use authenticated local POST reads. The closed request carries filter,
+For P057-019 the control operator reads the full default operator
+partition at `POST /v1/operator/notifications/inbox` and the selected
+local operator's own user partition at
+`POST /v1/operator/notifications/own-inbox`. Both require current
+operator authority. Neither route delegates the full operator page
+to a participant renderer. A restricted action selection needs its
+own authorized partition before paging. Changed operator authority
+or a daemon restart invalidates the continuation.
+
+Use the [closed list request](../../schemas/notification-inbox-list.local.v1.schema.json)
+and [page](../../schemas/notification-inbox-page.local.v1.schema.json).
+Bound each row to 16 distinct currently registered action references.
+Suppress ambiguous, inline and elapsed actions. References locate a
+separate command and never prove current authority. The request carries filter,
 limit (1–64, default 20) and optional opaque `after`. The response
 contains rows, the observation instant, an optional `next/after`
 and a separately typed unread summary. No total page count. A first

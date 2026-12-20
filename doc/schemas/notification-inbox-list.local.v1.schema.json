@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:notification-inbox-list:local:v1",
+  "title": "Notification inbox list v1",
+  "description": "One generic inbox walk. The authenticated route selects the recipient and visibility policy.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/057-user-and-operator-notifications.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "filter"
+  ],
+  "properties": {
+    "schema": {
+      "const": "notification-inbox-list.local.v1"
+    },
+    "filter": {
+      "enum": [
+        "attention",
+        "unread",
+        "handled",
+        "history"
+      ]
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 20
+    },
+    "after": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    }
+  }
+}

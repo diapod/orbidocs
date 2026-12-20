@@ -972,6 +972,8 @@ SCHEMA_WHITELIST = (
     "notification-action-result.v1.schema.json",
     "notification-state-changed.v1.schema.json",
     "notification-state-changed.v2.schema.json",
+    "notification-inbox-list.local.v1.schema.json",
+    "notification-inbox-page.local.v1.schema.json",
     "notification-allow.v1.schema.json",
     "notification-delivery-policy.v1.schema.json",
     "local-contact.v1.schema.json",
