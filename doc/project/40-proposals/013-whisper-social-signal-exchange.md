@@ -1633,6 +1633,10 @@ the public viewer determines the page and cursor independently of Personal
 links. Continue across empty intersections. Node `313531c9e` and
 `86d868439` exercise those reads with two participants and a live
 Agora service. The test supplies the finding and audience decisions.
+Node `215db6996` also checks the separate visible-memory grant against the
+same public page for two participants. A queued read after forgetting drops
+the private match and preserves the public record. The test supplies the
+audience and retention activation.
 Production integration and the composed participant view remain open.
 
 Every further step is an ordinary disclosure: a related rumor authored through

@@ -1574,6 +1574,10 @@ publiczny widok wyznacza stronę i kursor niezależnie od prywatnych powiązań
 Przeglądanie trwa także po stronie bez dopasowań. Node `313531c9e`
 i `86d868439` sprawdzają te odczyty z dwojgiem uczestników i działającą
 Agorą. Test dostarcza dopasowanie i zakres tematów dopuszczonych dla uczestników.
+Node `215db6996` sprawdza też osobne uprawnienie do odczytu pamięci
+autorstwa na tej samej stronie publicznej dla dwóch uczestników. Po
+zapomnieniu wcześniej zlecony odczyt pomija prywatne oznaczenie i zachowuje
+rekord publiczny. Test dostarcza reguły widoczności i aktywację retencji.
 Integracja produkcyjna i złożony widok uczestnika pozostają otwarte.
 
 Każdy dalszy krok jest zwykłym ujawnieniem: powiązaną pogłoską utworzoną przez
