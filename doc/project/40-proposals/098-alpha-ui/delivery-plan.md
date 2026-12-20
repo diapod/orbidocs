@@ -120,7 +120,7 @@ deferred. Completing documentation does not complete these rows. Node implementa
 work must link its own ledger and evidence when scheduled.
 
 P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
-The review pins Node `911c5599e` and Orbidocs `3d26a3cc`. Run
+The review pins Node `547d87c42` and Orbidocs `a37d16b5`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
@@ -134,6 +134,10 @@ Node `4af0df918` adds the guarded notification fragment and its
 decision route. Review `56970beac` covers fourteen local-primary
 registrations. The rail checks do not qualify complete attention,
 handled history, the event stream or independent recipients.
+Node `f7742428f` adds the local-primary SSE boundary as registration
+fifteen (review `c16676079`). It grants no independent mailbox
+subscription. The daemon event bus and the durable P057 attention
+query have separate resource budgets and acceptance requirements.
 Unresolved runtime bindings grant no access. P098-002b owns active composition.
 P098-016 still requires the integrated handoff and conformance evidence.
 
