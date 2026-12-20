@@ -1176,14 +1176,18 @@ list, replay across restart and a policy change, and refusal on a
 missing fence or locked Vault. An expired lifecycle drops out of
 projections. A later decision removes its complete history while
 preserving another record on the same rumor. Finding and viewer
-authority are supplied by test adapters. Production integration,
-migration of existing participants and S020 cleanup remain open.
+authority are supplied by test adapters. Node `66f8fc4ec`
+models ordered schedules and refusal of unequal lengths. Node `b38581fdc`
+covers S020 link removal at the source deadline without a participant
+session. The check includes a surviving slot just before the deadline
+and another sweep after removal. Producer integration, explicit forget,
+deadline changes and migration remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
 | P036-004 | Freeze the fact retention horizon contract | done | P091; S028 | `memarium-retention-decision.v1` schema; class-keyed default and ceiling descriptors with the asymmetric ceiling rule. Fixtures: clamp with warning, `until-forget` refused under a bounded ceiling, latest decision wins, history retained, clock from `recorded/at`. [Contract fixtures](#decision-and-policy-binding-v1) at Node `3e3589825` and Orbidocs `acdf0141`. |
 | P036-005 | Expire through the ordinary forget path | todo | P036-004; S020 | An S020 job logically hides expired personal entries and tombstones public ones through the existing forget path; it does not physically erase Agent facts. Community and crisis records are skipped with a typed reason. Restart is idempotent, a sidecar rebuild shows no resurrection, and receipts carry no content. |
-| P036-006 | Cascade forget and expiry to derived artifacts | todo | P036-005 | `derived-from` references on sidecar rows, indexes and Harvester artifacts; forget or expiry purges them. Negative fixture: the matcher cannot see an expired record. A lowered ceiling re-clamps after the grace period with a notice. |
+| P036-006 | Cascade forget and expiry to derived artifacts | partial | P036-005 | Only [timed link removal](#timed-link-removal-without-a-participant-session) for immutable Personal decisions is installed. `derived-from` references on sidecar rows, indexes and Harvester artifacts; forget or expiry purges them. Negative fixture: the matcher cannot see an expired record. A lowered ceiling re-clamps after the grace period with a notice. |
 | P036-007 | Freeze the personal record contract | partial | P036-004; `memarium-blob.v1` | `memarium-personal-record.v1` with attachments, digests, the three content forms and size bounds. Capture validates before the write. A Story 014 record fixture passes, and diagnostics carry no path or content. |
 | P036-008 | Record fact–rumor link decisions | partial | P036-007 | `memarium-fact-rumor-link.v1`; decisions are idempotent and both projections show them. Pair and context suppression is proven over two epochs, and decisions expire with the record. |
 
