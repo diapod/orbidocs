@@ -17,6 +17,39 @@ same receiver. For the same choice, require the same authorized
 calls, omissions and outcome through restart. Only the storage owner
 can establish that it accepted a copy.
 
+## One record, three destinations {#delivery-path}
+
+[P042-F2F-003](../042-inter-node-artifact-channel.md#f2f-tracker)
+covers [multiplexing through Artifact Delivery (AD)](../042-inter-node-artifact-channel.md#f2f-reuse).
+In this example A selects three compatible targets in one parallel
+stage through an inline plan or a named route. AD uses INAC for each
+direct exchange. Each receiver controls its own disposition.
+
+```mermaid
+flowchart TD
+    A["A releases one signed record"] --> AD["AD · artifact.delivery.send"]
+    AD --> D["D · Agora relay"]
+    AD -->|INAC offer| B["B · Local disposition"]
+    AD -->|INAC offer| C["C · Local disposition"]
+    D --> Published["Published on Agora"]
+    B -->|Ready| Push["INAC push to B"]
+    Push --> Check["B · AD admission and owner recheck"]
+    Check --> Store["Private storage commit"]
+    Store --> Receipt["Private Memarium receipt"]
+    C --> Refused["Refused before transfer"]
+```
+
+P042-F2F-005 isolates the receiver's [three phases](#phases). B checks
+the choice from configuration or JSON-e Flow before readiness, against
+the transferred bytes and again at commit. C refuses before any payload
+reaches it.
+
+With `success/policy` set to `all`, the stage fails even though D
+published the record and B kept a copy. Preserve each outcome and
+never resend to successful targets. If grants, carriers or retries cannot be
+isolated, choose [separate AD requests](f2f-admission-baseline.md#plans)
+before the first send.
+
 ## Context and controls {#controls}
 
 Run the actual local Node admission path for the reserved classes.
