@@ -492,6 +492,26 @@ resolve to the verified owner receipt before requesting a receive
 passport. An address supplied by the UI cannot fill this slot. Delegated
 setup includes no receive issuance.
 
+Pin the proposed contactability save separately from the retained draft.
+Derive visibility from the same validated choice. Pseudonymous setup
+discards unused handle text. Public setup includes one trimmed handle,
+its kind and draft attestation status. Bind the subject and the complete
+save request in domain `orbiplex.messaging.setup.contactability.v1`.
+Route creation uses the same symbolic slot as receive preparation.
+Before saving, substitute only the verified route from this operation.
+
+At review and before the first send preparation, pin the P091 enable
+plans for Contact Catalog and Messaging in that order, in domain
+`orbiplex.messaging.setup.services.v1`. Both plans must describe the
+same source set, descriptor revision and expected settings bytes.
+Withheld eligibility or a busy owner prevents starting. An unavailable
+owner cannot be treated as an empty configuration. An already enabled
+service needs no extra write. Keep both the selected setting and its
+observed value in the reviewed plan. The initial pair cannot authorize
+a later configuration write directly. Enabling Contact Catalog can
+itself change the source revision. Bind each successor to the exact
+verified effect of its predecessor and recheck other inputs before use.
+
 Capture owner inputs outside the private checkpoint writer. Recheck the
 selection, signed binding, draft generation, root, delegated status and
 remaining live grants at the write. A concurrent change or unavailable
