@@ -833,6 +833,23 @@ occurrence grants no action, survives no owner restart and supplies no
 independent-participant identity. Domain actions still require live checks
 at the owner. Streaming and native restoration need their own witnesses.
 
+For the context probe and the Contacts list, compose a read-only router
+before merging it into the UI. The host authenticates the session. Its
+private port accepts a probe or one Contacts query for that session.
+The handler receives a renderer and, only for guarded Contacts content,
+a single-use read. It gets no control transport, caller credential, raw
+session table, owner selector or inherited request extension other than
+the matched route. Rendering may use a CSRF token without retaining the
+security owner. The host checks the subject and selection again before
+looking up memberships. Filter the response by the same subject before
+ranking contacts. A failed check during a read invalidates that exchange
+even if the key becomes available again before release.
+
+Bound both queued and active exchanges, expire unfinished work and
+refuse saturation without falling back to the operator client. These
+two reads do not qualify the other user routes, chat or independent
+participant sessions.
+
 ### Alpha surface conformance v1
 
 `alpha-surface@v1` is the P095-014 contract gate. It applies the
