@@ -120,7 +120,11 @@ deferred. Completing documentation does not complete these rows. Node implementa
 work must link its own ledger and evidence when scheduled.
 
 P098-001 passed its source gate locally on 2026-12-20 at Node `64296a0eb`.
-The review pins Node `547d87c42` and Orbidocs `a37d16b5`. Run
+[P057-018](../057-user-and-operator-notifications.md#bounded-attention-and-history-contract-v1)
+freezes the inbox contract. P098-004a still requires P057-019 storage,
+wire and runtime qualification.
+
+The review pins Node `d169075a3` and Orbidocs `c4a8964a`. Run
 `make check-ui-inventory` in Node. See `node-ui/ALPHA-PROJECTIONS.md`,
 `node-ui/config/ui-inventory-review.v1.json` and the Node ledger entry
 `node-ui-support` for the pinned commands, outputs and coverage limits.
