@@ -1139,8 +1139,15 @@ The source owner stays locked across a dependent write and its permission
 check rejects clock rollback or expiry. Link history and grants are fixtures.
 At Node `16b4414d7` two more Lean theorems cover the exact surviving
 histories and idempotence. Rust reconstructs fixture history after
-selecting all ended decisions under a verified source cut. Durable
-append, physical purge and installed participant access remain open.
+selecting all ended decisions under a verified source cut. At Node `f4f0c7df3` the supervised
+participant port appends sealed decisions in a separate checkpoint.
+A two-participant fixture exercises both directions and the related
+list, replay across restart and a policy change, and refusal on a
+missing fence or locked Vault. An expired lifecycle drops out of
+projections. A later decision removes its complete history while
+preserving another record on the same rumor. Finding and viewer
+authority are supplied by test adapters. Production integration,
+migration of existing participants and S020 cleanup remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
