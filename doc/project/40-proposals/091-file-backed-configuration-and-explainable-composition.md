@@ -3202,8 +3202,24 @@ against the independently pinned `resolution/id`. Replay without reading
 current configuration. Refuse missing inputs, unknown profiles and
 substituted values. Do not silently convert a legacy full-source identity.
 Replay grants no activation authority. Node 9ece4b69c exercises the
-selection and replay with supervisor-supplied persistence. Installed
-history and activation remain open.
+selection and replay with supervisor-supplied persistence.
+
+P091 owns a private, installation-local set of immutable inputs. Persist
+the admitted projection before provisioning. Serialize quota admission
+and publish complete files only. Repeating the operation verifies the
+existing input without replacing it. Read by independent pin without
+enumerating history, creating storage or acquiring the writer. Reject
+aliases, substituted inputs and files accessible to other users. Keep
+the directory separate from live configuration and the redacted event
+journal. Profile recovery must attribute it separately.
+
+Node `cd5e471b5` tests the installation store with the supervisor
+supplying activation and the independent pin. Its bounds are 256 files,
+64 MiB total and 8 MiB per resolution. Charge interrupted stages.
+At capacity refuse new inputs and keep prior reads available. Never
+evict on age alone. A failure to retain a required reduction must
+withhold the affected work. Installed activation and safe reclamation
+remain open.
 
 ## P013 cooperative interest masking consumer
 
