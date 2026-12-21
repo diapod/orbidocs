@@ -1019,6 +1019,24 @@ the ticket and previous attempt. On a missing reply, reopen history.
 A confirmed setting neither proves service readiness nor starts the
 next step.
 
+The supervised contact view on `/app/welcome/messaging` requires
+[the P097 contact grants](097-fresh-identity-onboarding-and-messaging-readiness.md#public-contact-challenge-after-catalog-enablement).
+Show the selected node and eligible history entries before discovery.
+Only an explicit choice may request a provider review. Keep the provider
+selection, ticket, operation and review binding on the host. Match the
+returned node and exact reviewed operation before displaying the entered
+contact, delivery target, purposes, participant, verified service,
+passport and verification window. Discovery grants no permission to send.
+
+Use distinct single-use forms for sending and redeeming a challenge.
+Accept only the local selector, action and CSRF proof, plus exactly one
+eight-digit code for redemption. Never return the code. A stale selector
+cannot authorize a new action. Back, reload and a missing response must
+not repeat a command. Return through a protected read and recheck the
+owner before displaying progress. After a challenge starts, do not offer
+another send. Withhold code entry after an uncertain redemption.
+Confirmation leaves the public listing unstarted.
+
 For POST to `/app/welcome/messaging/defer` or
 `/app/welcome/messaging/resume`, require the private representation,
 browser origin and CSRF proof. Reject any remaining form fields. The
