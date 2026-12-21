@@ -1037,6 +1037,22 @@ owner before displaying progress. After a challenge starts, do not offer
 another send. Withhold code entry after an uncertain redemption.
 Confirmation leaves the public listing unstarted.
 
+A separate supervised login on the same path can offer [public
+listing](097-fresh-identity-onboarding-and-messaging-readiness.md#publishing-one-controlled-handle).
+Disclose this possibility before passphrase entry. The verification
+login cannot grant it. Reuse the protected selection, single-use form,
+redirect and expiry rules above. Only the explicit review shows the
+verified contact, participant, attestor, invitation route, destination,
+use and validity. Do not copy those fields into form controls. Offer
+publication only when the owner supplied approval for that exact review.
+
+After a lost reply show the uncertain step. A separate POST can check
+the stored entry in the local catalog. It cannot publish a replacement.
+Once publication starts, stop offering edits on the listing screen.
+Only exact confirmation can unlock the first Messaging change.
+Name that change on a separate form. No GET, Back or reload may perform
+any of these effects.
+
 For POST to `/app/welcome/messaging/defer` or
 `/app/welcome/messaging/resume`, require the private representation,
 browser origin and CSRF proof. Reject any remaining form fields. The
