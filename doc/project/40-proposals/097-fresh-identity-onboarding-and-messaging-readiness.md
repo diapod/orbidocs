@@ -1078,6 +1078,15 @@ replay a step or create a missing receipt. A grant to check a local
 receipt does not permit enabling a service. Contact verification and
 public listing have separate logins and separate owner forms.
 
+After a matching protected submission, return to the same page through
+HTTP 303 and a fresh authorized GET. This includes a rejected contact
+value and an unconfirmed owner response. The redirect reports neither
+success nor failure of the domain action. A one-use notice can explain
+what to check. It must not carry the contact, code or owner token.
+A stale selector cannot replace a newer form. Loss of the session before
+release withholds even the redirect. Neither a reload nor a probe may
+repeat the action.
+
 Node `e0a9b6194` exercised the public manager in Chromium with a
 synthetic signed installation. After the deferral response was lost,
 a fresh process recovered the decision. Explicit return and a local
