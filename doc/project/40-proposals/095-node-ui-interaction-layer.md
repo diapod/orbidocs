@@ -953,6 +953,14 @@ the private GET. Show the contact and route only on a matching current
 review. Reloading after an uncertain reply reads history without repeating
 the command. This listener cannot approve setup.
 
+A distinct manager-selected preparation launch on the same path also
+requires the original setup approval grant. Display confirmation only
+for a matching, unstarted review. Keep the exact choice and operation
+at the owner. Require a separate single-use selector, origin and CSRF
+on approval. A fresh document or a changed session cannot reconstruct
+the form. Redirect to private history after a confirmed command. Loss of
+the reply permits a read and cannot start another effect.
+
 For POST to `/app/welcome/messaging/defer` or
 `/app/welcome/messaging/resume`, require the private representation,
 browser origin and CSRF proof. Reject any remaining form fields. The
