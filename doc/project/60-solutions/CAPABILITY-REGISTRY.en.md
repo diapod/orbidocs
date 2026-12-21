@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **331** host-local / **363** total; **65** owner groups.
+Entries: **332** host-local / **364** total; **65** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -672,6 +672,7 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 |---|---|---|---|---|---|---|
 | <code>messaging.participant.setup-approve</code> | <code>host/messaging.participant.setup-approve</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-approve-contact</code> | <code>host/messaging.participant.setup-approve-contact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-finish-public</code> | <code>host/messaging.participant.setup-finish-public</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-history</code> | <code>host/messaging.participant.setup-history</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-observe-publication</code> | <code>host/messaging.participant.setup-observe-publication</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-publish-handle</code> | <code>host/messaging.participant.setup-publish-handle</code> | <code>active</code> | <code>host-local</code> | false | true | — |

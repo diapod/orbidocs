@@ -901,6 +901,34 @@ stored claim. A lost reply, different listing, refusal or unavailable
 catalog cannot establish absence. A confirmed historical write does not
 imply that the handle is still discoverable.
 
+#### Enabling Messaging after publication
+
+The explicit [finish request](../../schemas/messaging-setup-finish.local.v1.schema.json)
+requires the local P024 permission `messaging.participant.setup-finish-public`.
+It selects one operation and its review digest. It supplies no service key,
+route, contact value or replacement settings. Neither approval of publication
+nor observation of a saved claim can enable Messaging.
+
+At the original public review, include the commitment to the complete
+Messaging plan P091 derives for the state **after** enabling Contact Catalog.
+Use the unchanged plan if the catalog was already enabled. Keep the original
+two-plan commitment too. The derived plan is covered by the same review and
+never supplied by the caller. Older reviews without this binding remain
+readable and cannot authorize this continuation.
+
+Require the original live selection, binding, route and exact saved draft.
+The current protected history must confirm every earlier step including
+publication of the exact signed claim. Publication is a historical fact,
+not a new check of discoverability. Check the catalog is still enabled and
+the reconstructed Messaging plan matches the reviewed successor. A
+conflicting edit or replaced permission cannot inherit the decision.
+
+Reserve only the pending final step. Reuse the eligibility writer, final
+permission check, receipt and recovery rules used by pseudonymous setup.
+A duplicate finish returns the [retained result](../../schemas/messaging-setup-finished.local.v1.schema.json)
+without starting another effect. Recover a lost result through the original
+receipt. The configuration decision does not certify service readiness.
+
 #### Reconciliation of a reviewed send
 
 The issuer reserves the request key prefix `p097-send-v1:`. Reject that

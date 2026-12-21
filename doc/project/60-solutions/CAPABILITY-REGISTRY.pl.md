@@ -187,7 +187,7 @@ Obie wersje językowe odświeża `make capability-registry-docs`.
 Katalog obejmuje każdy wpis z powierzchnią `host-local`, niezależnie od statusu
 i `docs.human-registry` (ta flaga wybiera tylko ręczną tabelę powyżej).
 
-Wpisy: **331** host-local / **363** ogółem; grupy właścicieli: **65**.
+Wpisy: **332** host-local / **364** ogółem; grupy właścicieli: **65**.
 
 Grupowanie zachowuje dokładne wartości `owner` z rejestru; wpisy są sortowane po `capability/id`.
 `dispatchable` i `host-route` to niezależne flagi kwalifikacji; ostatnia kolumna
@@ -674,6 +674,7 @@ zgody i polityka domenowa pozostają odrębnymi kontrolami. Nazwy wire nie są U
 |---|---|---|---|---|---|---|
 | <code>messaging.participant.setup-approve</code> | <code>host/messaging.participant.setup-approve</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-approve-contact</code> | <code>host/messaging.participant.setup-approve-contact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-finish-public</code> | <code>host/messaging.participant.setup-finish-public</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-history</code> | <code>host/messaging.participant.setup-history</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-observe-publication</code> | <code>host/messaging.participant.setup-observe-publication</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-publish-handle</code> | <code>host/messaging.participant.setup-publish-handle</code> | <code>active</code> | <code>host-local</code> | false | true | — |
