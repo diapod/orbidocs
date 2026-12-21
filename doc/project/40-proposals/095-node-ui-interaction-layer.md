@@ -945,6 +945,14 @@ mismatched readiness cannot expose the node contactability draft.
 Setup status may include a bounded observation of that participant's
 setup actions. The audit observation alone grants no action.
 
+On the separate supervised review listener, a private POST to
+`/app/welcome/messaging` requires the current participant session, both
+history and proposal grants, browser origin, CSRF and a single-use form
+bound to the displayed checkpoint. A confirmed proposal redirects to
+the private GET. Show the contact and route only on a matching current
+review. Reloading after an uncertain reply reads history without repeating
+the command. This listener cannot approve setup.
+
 For POST to `/app/welcome/messaging/defer` or
 `/app/welcome/messaging/resume`, require the private representation,
 browser origin and CSRF proof. Reject any remaining form fields. The
