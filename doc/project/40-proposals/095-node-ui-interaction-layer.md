@@ -953,6 +953,21 @@ the private GET. Show the contact and route only on a matching current
 review. Reloading after an uncertain reply reads history without repeating
 the command. This listener cannot approve setup.
 
+Show one contact choice, review or recovery decision at a time. Back
+to contact selection uses the same protected POST and a 303 response.
+It consumes all displayed selectors, including approval. It cannot
+submit a proposal, change the deferral choice or start a setup step.
+Do not accept contact data on this request.
+
+For an explicit change from a displayed review, keep only the contact
+choice and its matching operation in the transient edit form. Discard
+this form on use, document navigation, session loss or after five
+minutes. Redirect without extending the deadline. On the private read,
+restore the choice only if the entire operation is still current for
+the same authorized session. A new review requires a separate proposal.
+Going back from recovery offers a fresh choice without contact details.
+Neither browser history nor a resume pointer may store the form.
+
 A distinct manager-selected preparation launch on the same path also
 requires the original setup approval grant. Display confirmation only
 for a matching, unstarted review. Keep the exact choice and operation
