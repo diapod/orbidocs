@@ -961,6 +961,21 @@ on approval. A fresh document or a changed session cannot reconstruct
 the form. Redirect to private history after a confirmed command. Loss of
 the reply permits a read and cannot start another effect.
 
+The manager may instead launch the supervised onboarding view with
+an additional grant for the participant's setup choice. On that same
+private GET and POST, offer only the inverse of the current choice.
+Keep the comparison version and participant at the owner. Require the
+original grants, origin, CSRF and a separate single-use selector. Compare
+the full decision history before changing it, including intervening
+changes back to the same value. A stale form cannot change the choice.
+
+While deferred, show history and Resume. Do not offer a proposal or
+approval. Deferring discards unsaved inputs and browser confirmations.
+It preserves prior effects and review deadlines. Resume changes only
+the choice. Redirect to a private read after success. If the reply is
+lost, recover by reading the current choice without replaying the POST.
+The other supervised launches cannot acquire this grant by navigation.
+
 For POST to `/app/welcome/messaging/defer` or
 `/app/welcome/messaging/resume`, require the private representation,
 browser origin and CSRF proof. Reject any remaining form fields. The
