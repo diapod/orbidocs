@@ -864,6 +864,43 @@ without echoing the provider response. A lost or invalid result cannot
 confirm control. A confirmed attempt remains available through ordinary
 history. Neither outcome authorizes publication.
 
+#### Publishing one controlled handle
+
+Only the current local primary can approve this effect. Keep the three
+host-local P024 purposes separate, with no federation advertisement,
+automatic continuation from redemption or caller-selected service URL.
+
+* [Review](../../schemas/messaging-setup-publication-propose.local.v1.schema.json)
+  under `messaging.participant.setup-review-publication` reopens the exact
+  saved public draft, installed route and control passport in the current
+  protected review. Show the [decision](../../schemas/messaging-setup-publication-review.local.v1.schema.json)
+  including the normalized handle, participant, attestor, invitation-only
+  route, scope, validity and local destination. The initial sequence is
+  one. Updating another listing requires a separate revision contract.
+* [Approve](../../schemas/messaging-setup-publication-approve.local.v1.schema.json)
+  under `messaging.participant.setup-publish-handle` binds the operation,
+  setup review, saved draft receipt, complete unsigned claim with its empty
+  signature value and the verified control evidence, in that order after
+  `orbiplex.messaging.setup.publish-handle.v1` in a JCS array hashed with
+  SHA-256. Use the passport issue time to reproduce the claim document.
+  Check live authority and validity against the current owner clock at
+  approval and dispatch. The original signed authority and the claim
+  must still pass P058 admission. A new review never backdates authority.
+  Pin the digest of the complete signed claim before dispatch. A duplicate,
+  stale or interrupted approval cannot release a second request.
+* [Observe](../../schemas/messaging-setup-publication-observe.local.v1.schema.json)
+  under `messaging.participant.setup-observe-publication` can recover a
+  started attempt with current read permission, even after a restart.
+  Address the authenticated local read from the protected evidence only.
+  No discovery, signing, POST, renewal or replay of the handle is allowed.
+
+Both the [write result](../../schemas/messaging-setup-publication-outcome.local.v1.schema.json)
+and [observation](../../schemas/messaging-setup-publication-observation.local.v1.schema.json)
+return only the protected operation summary. Credit only the exact P058
+stored claim. A lost reply, different listing, refusal or unavailable
+catalog cannot establish absence. A confirmed historical write does not
+imply that the handle is still discoverable.
+
 #### Reconciliation of a reviewed send
 
 The issuer reserves the request key prefix `p097-send-v1:`. Reject that

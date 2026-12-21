@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-publication-propose.local:v1",
+  "title": "messaging-setup-publication-propose.local.v1",
+  "description": "Review the exact invitation-only claim for the selected participant and the local catalog. No signing or delivery.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-publication-propose.local.v1"
+    },
+    "action": {
+      "const": "review-publication"
+    },
+    "operation/ref": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/operation~1ref"
+    },
+    "review/digest": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "operation/ref",
+    "review/digest"
+  ]
+}

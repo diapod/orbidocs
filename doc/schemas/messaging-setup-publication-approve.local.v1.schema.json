@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-publication-approve.local:v1",
+  "title": "messaging-setup-publication-approve.local.v1",
+  "description": "Sign and hand off only the reviewed entry to the local catalog. No automatic retry.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-publication-approve.local.v1"
+    },
+    "action": {
+      "const": "publish-handle"
+    },
+    "operation/ref": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/operation~1ref"
+    },
+    "review/digest": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+    },
+    "publication/digest": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "operation/ref",
+    "review/digest",
+    "publication/digest"
+  ]
+}
