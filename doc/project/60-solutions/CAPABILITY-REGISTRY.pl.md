@@ -187,7 +187,7 @@ Obie wersje językowe odświeża `make capability-registry-docs`.
 Katalog obejmuje każdy wpis z powierzchnią `host-local`, niezależnie od statusu
 i `docs.human-registry` (ta flaga wybiera tylko ręczną tabelę powyżej).
 
-Wpisy: **325** host-local / **357** ogółem; grupy właścicieli: **65**.
+Wpisy: **327** host-local / **359** ogółem; grupy właścicieli: **65**.
 
 Grupowanie zachowuje dokładne wartości `owner` z rejestru; wpisy są sortowane po `capability/id`.
 `dispatchable` i `host-route` to niezależne flagi kwalifikacji; ostatnia kolumna
@@ -673,9 +673,11 @@ zgody i polityka domenowa pozostają odrębnymi kontrolami. Nazwy wire nie są U
 | capability_id | Nazwa wire | Status | Powierzchnie | `dispatchable` | `host-route` | Pozostałe włączone flagi |
 |---|---|---|---|---|---|---|
 | <code>messaging.participant.setup-approve</code> | <code>host/messaging.participant.setup-approve</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-approve-contact</code> | <code>host/messaging.participant.setup-approve-contact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-history</code> | <code>host/messaging.participant.setup-history</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-reconcile</code> | <code>host/messaging.participant.setup-reconcile</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-review</code> | <code>host/messaging.participant.setup-review</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-review-contact</code> | <code>host/messaging.participant.setup-review-contact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon participant Personal record owner</code>
 

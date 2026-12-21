@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **325** host-local / **357** total; **65** owner groups.
+Entries: **327** host-local / **359** total; **65** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -671,9 +671,11 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 | capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
 |---|---|---|---|---|---|---|
 | <code>messaging.participant.setup-approve</code> | <code>host/messaging.participant.setup-approve</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-approve-contact</code> | <code>host/messaging.participant.setup-approve-contact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-history</code> | <code>host/messaging.participant.setup-history</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-reconcile</code> | <code>host/messaging.participant.setup-reconcile</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>messaging.participant.setup-review</code> | <code>host/messaging.participant.setup-review</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-review-contact</code> | <code>host/messaging.participant.setup-review-contact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon participant Personal record owner</code>
 

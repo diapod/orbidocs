@@ -779,6 +779,18 @@ support [recoverable OTP challenges](061-contact-attestation-service.md#recovera
 Use that attempt's private key for correlation and preserve enough sealed
 input to reconstruct the exact request, including both timestamps.
 
+Require separate P024 grants for both commands, a current selected
+local primary and an unlocked lease. Bind the
+[provider selection](../../schemas/messaging-setup-contact-propose.local.v1.schema.json)
+to `messaging.participant.setup-review-contact`. Its
+[private response](../../schemas/messaging-setup-contact-review.local.v1.schema.json)
+contains the decision digest. Only
+`messaging.participant.setup-approve-contact` can accept an
+[explicit approval](../../schemas/messaging-setup-contact-approve.local.v1.schema.json)
+of that digest for the same provider. Return only the
+[retained operation](../../schemas/messaging-setup-contact-outcome.local.v1.schema.json).
+Neither the earlier setup approval nor readback can send a challenge.
+
 Only offer this decision after the saved public draft and the catalog
 change have both been confirmed. Select one provider node explicitly.
 Query Seed under sovereign verification for that node and the role
