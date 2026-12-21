@@ -3284,6 +3284,16 @@ is refused until its notice and timer owner is installed. Management UI,
 prior-installation migration, notice transport and formal qualification
 remain open.
 
+For [P013 participant intake](013-whisper-social-signal-exchange.md#participant-intake-v1),
+admit Personal / `whisper-intake-draft` as an explicit addition to both
+maps. Keep the factory pair unchanged. Require confirmation even for
+a short test term. Refuse an indefinite default or a default above
+the ceiling before recording a pending activation. The stage journal
+cannot commit a clamp notice. A lower draft ceiling requires a separate
+pass over existing decisions and remains unavailable. Default changes
+leave existing decisions intact. Policy activation and permission to
+operate on a participant's drafts are independent.
+
 ## P013 cooperative interest masking consumer
 
 Planned (2026-10-27). [P013-CIM-004 and P013-CIM-005](013-whisper-social-signal-exchange/cooperative-interest-masking.md#cooperative-interest-masking)
