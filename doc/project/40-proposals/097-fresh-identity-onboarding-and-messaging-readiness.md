@@ -272,6 +272,23 @@ A narrow Story-013-derived profile can therefore remain usable without claiming
 Messaging readiness. The preparation gap is visible; unrelated work is not gated by
 it. Another participant cannot inherit either readiness or a deferral decision.
 
+#### Guided deferral and return
+
+The host-only P024 permission `messaging.participant.setup-disposition` permits a
+[private comparison](../../schemas/messaging-setup-disposition.local.v1.schema.json)
+and [observation](../../schemas/messaging-setup-disposition-result.local.v1.schema.json)
+of this choice. It grants no setup, issuance, contact, service, readiness or
+transport authority. The selected local primary needs an active session,
+lease, signed operator binding and the original permission generation.
+An observation appends nothing. A defer or resume command compares the
+version from that participant’s displayed choice under the same writer
+as ordinary disposition changes. Bind the version to the participant,
+the current preparation plan and the complete bounded decision history.
+A change and reversal still invalidate a stale control. Do not select
+an actor from input. Check authority at the final write and on release.
+Loss of a reply requires a fresh observation. Never replay a decision
+from history or equate returning to setup with retrying a service step.
+
 ### 6. Signed, non-authoritative issuer-admission request
 
 Use a participant-signed request in the separate domain

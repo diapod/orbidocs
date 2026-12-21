@@ -408,6 +408,8 @@ SCHEMA_WHITELIST = (
     "messaging-issuance-request-create.local.v1.schema.json",
     "messaging-issuance-request-result.local.v1.schema.json",
     "messaging-issuance-status.local.v1.schema.json",
+    "messaging-setup-disposition.local.v1.schema.json",
+    "messaging-setup-disposition-result.local.v1.schema.json",
     "messaging-setup-read.local.v1.schema.json",
     "messaging-setup-history.local.v1.schema.json",
     "messaging-setup-reconcile.local.v1.schema.json",
