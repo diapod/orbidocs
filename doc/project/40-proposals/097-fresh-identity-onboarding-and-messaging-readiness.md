@@ -929,6 +929,40 @@ A duplicate finish returns the [retained result](../../schemas/messaging-setup-f
 without starting another effect. Recover a lost result through the original
 receipt. The configuration decision does not certify service readiness.
 
+#### Recovering a reviewed service change
+
+Only the live continuation that reserved the exact attempt can learn
+that the settings supervisor refused the writer slot **before** calling
+P091. For a requested change, contention on that slot leaves no queued
+writer or later commit. Settle this attempt as `closed-absent` against its
+original request key and pinned plan inside the protected checkpoint.
+If that settlement fails, keep the start uncertain. A poisoned lock,
+interrupted call, empty history, failed response or other error cannot
+prove absence. For an already enabled service retain the existing
+positive observation rule. Reconciliation never dispatches a service.
+
+Use the separate P024 permission `messaging.participant.setup-resume-service`
+for the [explicit continuation](../../schemas/messaging-setup-service-resume.local.v1.schema.json).
+Select exactly the reviewed ticket, service purpose and previous attempt.
+Require a null predecessor for a still pending step after recovery of its
+confirmed prefix. The first public Messaging decision always requires
+[finish](#enabling-messaging-after-publication). Otherwise require the
+exact closed-absent predecessor, with at most three starts in total per
+purpose. A repeated command cannot create the next attempt. Read the
+[operation](../../schemas/messaging-setup-service-result.local.v1.schema.json)
+again to see the current step. At the limit offer no further retry.
+
+Require the original live generation, grant, signed binding, installed
+route and saved draft. Catalog continuation matches the original pair of
+P091 plans. For Messaging, both visibility choices now bind the projected
+successor at review. Check it against the current enabled catalog and,
+for public handles, confirmed publication. A legacy review missing the
+required commitment cannot resume that change. For a retry, reconstruct
+the previous attempt pin too. Reserve and dispatch just the requested
+purpose under a fresh request key, with the same checks through commit.
+A catalog result cannot issue a passport, publish a handle or dispatch
+Messaging. A further step needs its own explicit command.
+
 #### Reconciliation of a reviewed send
 
 The issuer reserves the request key prefix `p097-send-v1:`. Reject that

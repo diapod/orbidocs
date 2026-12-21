@@ -426,6 +426,8 @@ SCHEMA_WHITELIST = (
     "messaging-setup-publication-observation.local.v1.schema.json",
     "messaging-setup-finish.local.v1.schema.json",
     "messaging-setup-finished.local.v1.schema.json",
+    "messaging-setup-service-resume.local.v1.schema.json",
+    "messaging-setup-service-result.local.v1.schema.json",
     "messaging-setup-approve.local.v1.schema.json",
     "messaging-setup-outcome.local.v1.schema.json",
     "messaging-setup-propose.local.v1.schema.json",
