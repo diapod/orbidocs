@@ -990,6 +990,20 @@ uncertain. The check cannot start or repeat a setup step, contact a
 remote issuer or publish a contact address. Reload and Back can read
 the result without repeating the check.
 
+A separate supervised login may also grant P097 service continuation.
+Name the exact setting and disclose the effect on this node. Use only
+the first incomplete step of the current review. Offer no change after
+an uncertain start. The user must check the receipt first. The first
+Messaging decision after a public listing keeps its separate permission.
+
+Each explicit approval of a setting consumes the form. Match the action
+and selector, the displayed active disposition and the approved history.
+An intervening defer and resume invalidates the form. P097 compares
+the history again when reserving the attempt. Only the owner may supply
+the ticket and previous attempt. On a missing reply, reopen history.
+A confirmed setting neither proves service readiness nor starts the
+next step.
+
 For POST to `/app/welcome/messaging/defer` or
 `/app/welcome/messaging/resume`, require the private representation,
 browser origin and CSRF proof. Reject any remaining form fields. The
