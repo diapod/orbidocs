@@ -976,6 +976,20 @@ the choice. Redirect to a private read after success. If the reply is
 lost, recover by reading the current choice without replaying the POST.
 The other supervised launches cannot acquire this grant by navigation.
 
+The supervisor can separately authorize a local receipt check in the
+onboarding login. Display the action only for an owner-selected uncertain
+step while setup is active. Bind one fresh selector to the displayed
+card and consume the host form on use or after five minutes. Never
+accept a position, operation reference, attempt number or digest from
+the browser. Require the same protected POST, original session, grants
+and Vault lease. A changed history requires a new display.
+
+After a confirmed check redirect to a fresh read. Only matching owner
+evidence can confirm the earlier step. A missing receipt leaves the step
+uncertain. The check cannot start or repeat a setup step, contact a
+remote issuer or publish a contact address. Reload and Back can read
+the result without repeating the check.
+
 For POST to `/app/welcome/messaging/defer` or
 `/app/welcome/messaging/resume`, require the private representation,
 browser origin and CSRF proof. Reject any remaining form fields. The
