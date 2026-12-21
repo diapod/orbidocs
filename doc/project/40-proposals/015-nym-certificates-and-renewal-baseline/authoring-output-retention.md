@@ -691,6 +691,18 @@ The participant can then recover the result without the work reference
 even after losing the first response. The locator and first checkpoint
 become visible together. An operation reference alone confers no authority.
 
+The supervisor can add preview and result permissions to draft lookup
+before login. Offer preparation only for an existing certificate. Keep
+the selection, certificate reference and reservation with the session
+owner. On submission recheck the ordered options, original deadline,
+approval and live installation inputs. Bind the release to this login
+and the selected profile. After a successful or uncertain write retain
+only a read handle for the reserved operation. A refresh reads the saved
+document without reissuing the preparation. Check read permission and
+the same retained result again before releasing the rendered page.
+Show the actual nym, audience, route, expiry and full preview. A passive
+page grants no approval, signing or delivery action.
+
 Rebuild an actionable review only with independent P013 read permission
 and current approval. Apply the same certificate, status and time checks
 as for signing. Recheck the live decision before committing approval and
