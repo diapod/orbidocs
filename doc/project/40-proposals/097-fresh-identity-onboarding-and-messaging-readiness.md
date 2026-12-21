@@ -840,6 +840,30 @@ request, challenge, subject, contact, purposes and authority before
 confirming. A consumed attempt with an uncertain issuance remains
 uncertain. Handle publication remains a separate approved effect.
 
+#### Presenting a delivered code
+
+Admit a [private redemption](../../schemas/messaging-setup-contact-redeem.local.v1.schema.json)
+only under `messaging.participant.setup-redeem-contact`. Require the
+original operation, review, provider and contact decision digest plus
+the eight delivered digits. Bind this exact command in memory. Persist
+neither the code nor a fingerprint of it. Keep the body out of URLs,
+diagnostics, redirects, automatic retries and provider discovery.
+
+Reconstruct the original address from a started attempt. No caller
+can substitute an origin, handle or challenge. Reserve one redemption
+handoff per attempt in its protected slot before releasing the POST.
+Check the installed route, draft, catalog, current participant, live
+permission and provider again at the corresponding effect boundaries.
+Reserve no second send on concurrent submission, replay, timeout,
+restart or an ambiguous provider refusal. A crash before dispatch can
+therefore leave this attempt uncertain. Only a separate verified
+absence decision could permit a new attempt.
+
+Return the [retained state](../../schemas/messaging-setup-contact-redemption.local.v1.schema.json)
+without echoing the provider response. A lost or invalid result cannot
+confirm control. A confirmed attempt remains available through ordinary
+history. Neither outcome authorizes publication.
+
 #### Reconciliation of a reviewed send
 
 The issuer reserves the request key prefix `p097-send-v1:`. Reject that

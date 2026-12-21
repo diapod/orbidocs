@@ -416,6 +416,8 @@ SCHEMA_WHITELIST = (
     "messaging-setup-contact-review.local.v1.schema.json",
     "messaging-setup-contact-approve.local.v1.schema.json",
     "messaging-setup-contact-outcome.local.v1.schema.json",
+    "messaging-setup-contact-redeem.local.v1.schema.json",
+    "messaging-setup-contact-redemption.local.v1.schema.json",
     "messaging-setup-approve.local.v1.schema.json",
     "messaging-setup-outcome.local.v1.schema.json",
     "messaging-setup-propose.local.v1.schema.json",

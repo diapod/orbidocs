@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-contact-redeem.local:v1",
+  "title": "messaging-setup-contact-redeem.local.v1",
+  "description": "Present a delivered eight-digit code to the original reviewed provider. The private command is single-use.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-contact-redeem.local.v1"
+    },
+    "action": {
+      "const": "redeem-contact"
+    },
+    "operation/ref": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/operation~1ref"
+    },
+    "review/digest": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+    },
+    "provider/node": {
+      "type": "string",
+      "pattern": "^node:did:key:z[A-Za-z0-9]{1,128}$"
+    },
+    "attestation/digest": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+    },
+    "otp/code": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 8,
+      "pattern": "^[0-9]{8}$"
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "operation/ref",
+    "review/digest",
+    "provider/node",
+    "attestation/digest",
+    "otp/code"
+  ]
+}
