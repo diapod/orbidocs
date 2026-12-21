@@ -130,6 +130,28 @@ No new lookup by contact, delivery, claim of issuance or retry of consumed
 redemption follows from address recovery. Outside this namespace ordinary
 requests keep their existing random challenge addresses.
 
+### Checking a bound result
+
+Before asking the host to issue a passport, reconstruct the challenge
+from the original request. Check the reserved address, request ID, kind,
+normalized target, digest, capability and profile against the reservation.
+Refuse a mismatch before consuming the code. Preserve the existing
+random addresses for requests outside the bound namespace.
+
+The issuer and recipient derive the same private scope from that
+request and address. Bind the contact kind, normalized value and digest,
+subject, ordered purposes, request ID, challenge ID and the control
+profile for that kind. The profile grants contact-control attestation,
+with a maximum revocation staleness of 300 seconds. Never copy this
+private scope into the public contact claim.
+
+The recipient must match the result envelope and signed scope separately.
+Check the passport's node and issuer node against the selected service,
+the issuer chain against the installed roots, the signed times, control
+grant, provider role and current revocation evidence. A valid signature
+for a different attempt does not settle this one. Missing evidence after
+redemption leaves the result uncertain.
+
 ### Separate-provider access
 
 The provider operator MAY explicitly enable unauthenticated challenge creation

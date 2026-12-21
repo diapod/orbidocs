@@ -464,6 +464,22 @@ Expiry never proves absence of an effect. Filter expired reviews on
 every opening, including before the maintenance worker runs. An ordinary
 successful write also compacts the book.
 
+A public review reserves one private control passport of up to 8 KiB
+inside the same book budget. Only the current review can hold one.
+Persist it in that review's sealed slot together with the verified
+attestation outcome. Bind the proof to the original start digest and
+the typed passport. Check that binding on every opening. A start alone
+does not confirm control. Reject a bare confirmation digest.
+
+Apply the [bound result checks](061-contact-attestation-service.md#checking-a-bound-result)
+before taking the writer. Keep the saved contact draft stable and
+recheck the live decision, snapshot freshness and exclusive deadlines
+at commit. Never retain the OTP or the transport envelope. Supersession
+drops the passport and keeps only the outcome and its digest through
+the original review deadline. Expiry removes the slot. Neither an
+earlier confirmation nor a passport in storage authorizes another
+step. Revalidate evidence before any subsequent disclosure.
+
 #### Reclaiming idle setup reviews
 
 Keep one participant-sealed slot per review and a participant-sealed

@@ -280,6 +280,14 @@ contact with itself, its nym, or its routing subject. A contact claim without
 control proof is not an opt-in contact route; it is an unauthenticated assertion
 about someone else's address book.
 
+For a signed control passport, require the grant for this kind and
+attestation reference, and a revocation view within the signed profile
+budget. Refuse revocation of the passport ID, its explicit revocation
+reference or the signing delegation. This check is shared with the
+[P097 setup owner](097-fresh-identity-onboarding-and-messaging-readiness.md#public-contact-challenge-after-catalog-enablement).
+Each caller remains responsible for checking the signature and binding
+the evidence to its own operation.
+
 The canonical schema carries at least:
 
 ```text
