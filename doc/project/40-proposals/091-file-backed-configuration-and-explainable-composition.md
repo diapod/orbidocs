@@ -3185,6 +3185,15 @@ The configuration layer exposes the resolution identity without learning
 the target record or participant. Only P013 persists this class's private
 decisions.
 
+The Alpha [P013 memory owner](013-whisper-social-signal-exchange.md#private-authorship-memory)
+limits each participant to 256 slots and 4 MiB of encoded checkpoint
+state. A reservation, the resulting reference and its later suppression
+use the same slot in succession. The encoded lookup key and sealed row
+together may occupy at most 14 KiB per reference, including its decision
+history. The checkpoint must also fit the protected schedule and notice.
+Refuse overflow without evicting earlier decisions. Changing a duration
+in P091 leaves these capacity limits intact.
+
 The Alpha P036-004 pair uses the existing node descriptor contract with
 `scope/ref = node:local`, `owner/ref = daemon:memarium`,
 `contract/revision = memarium-retention:v1` and the following two pointers.
