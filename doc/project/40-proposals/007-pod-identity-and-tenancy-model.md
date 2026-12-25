@@ -520,6 +520,16 @@ legacy reader, mint a replacement key on open or infer a new operator.
 This fresh setup grants no session and conveys no permission to export
 participant material.
 
+At supervised launch keep one exclusive participant owner for both the
+directory and its independent activation witness. After stopped management
+ends, the daemon and each admitted native service hold independent shared
+writer leases on the same profile. A writer lease grants no participant
+access. Retain the owner locks throughout the transition and recheck the
+profile identity, recovery marker, custody and both activation halves
+before startup. Do not rely on an atomic lock conversion. An interrupted
+transition cannot authorize a legacy reader. Require all writers to drain
+before management or recovery can acquire exclusive profile access.
+
 #### Recovery coverage of a participant Vault
 
 Keep the recovery marker with its own enrollment. A positive supervisor
