@@ -1111,6 +1111,13 @@ through release. Return only the private P036 projection. The viewer
 cannot vouch for findings, append decisions or infer authorship. This
 route does not authorize the related list or the record-side projection.
 
+For a rendered result, hold the output until a second check of the
+same protected selection. Revalidate public visibility on the original
+channel and read the private decisions again with the same presentations.
+Discard the result if either grant expires, the audience or channel
+changes, the source ends or the selected receipts differ. Run the
+renderer outside the session lock and Personal writer.
+
 #### Personal projections over an ordinary viewer page
 
 A participant can combine an admitted P026 list or continuation with

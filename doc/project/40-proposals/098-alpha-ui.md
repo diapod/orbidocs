@@ -950,6 +950,16 @@ authorship index or an inference that every matching rumor concerns the particip
 planned status remains explicit. My activity can reference the same owner views without
 copying private link decisions into propagation.
 
+For [rumor-side decisions](036-memarium.md#rumor-side-projection-through-the-supervised-viewer),
+the supervisor can approve a separate read before a Browse login. Only
+an explicit choice from a visible statement opens the private decision
+view. Offer that action independently of whether a decision exists.
+Show each current choice, the scope of any rejection and the time of
+the choice. Keep lifecycle, statement and decision identifiers out of
+the page and URL. Reload the selected result under fresh checks. Do
+not imply authorship, show personal content or grant a decision write.
+Ordinary browsing and the two My rumors lists confer no such read.
+
 Whisper intake remains owned by S011 and its supervised intake package: raw input,
 intermediate redaction drafts and quarantine are local/private Memarium facts under
 their existing retention/classification contracts. The UI neither stores them in an
