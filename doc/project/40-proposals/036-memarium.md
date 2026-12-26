@@ -1362,6 +1362,16 @@ logins included two with that permission. P read the confirmation and
 Q saw an empty decision view on the same statement. Both results held
 after reload. Ordinary and Related logins had no such action. The service
 test revoked the private read during rendering and withheld the result.
+
+At Node `86855a41a` a supervised test adapter reviewed a supplied
+finding and deferred the match before confirming it. The installed
+owner refused an unreleased control, discarded a page when a read grant
+changed during rendering and rejected a stale predecessor. Replacing
+the decision grant also invalidated the prepared choice. Retrying both
+decisions returned the original receipts and preserved the confirmation.
+Seven Chromium logins checked the resulting read views. The adapter made
+the decisions before browser login.
+
 Production finding integration, editing decisions in the UI, unattended
 recovery, deadline changes and migration remain open.
 
