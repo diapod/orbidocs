@@ -379,6 +379,26 @@ calls, private results and cursors cannot resume on the next unlock, even
 for the same person. A new grant requires a fresh generation. Limited
 view and stop remain independently available under their own permissions.
 
+#### Supervised signed work return
+
+A supervisor may pair the full list and the separate P024 result read
+for one enrolled participant. Select the local publication profile
+before login. The list still describes the participant's retained Whisper
+work. Opening a signed publication requires its sealed locator to match
+that profile. A list grant alone cannot disclose a signed document.
+
+Keep the selected page coordinate, work reference and revision only on
+the supervised side. On return, reread the same page. If the selection
+has moved off it, expired or changed, require a fresh selection. Use the
+same result check as the local publication presenter, including the
+second owner read before release. Supply no relay or publication command
+to this view. A signature proves no delivery or admission.
+
+The selected reference lasts at most two minutes in that session.
+Reload must neither renew it nor replay an action. A new login starts at
+the owner's list. Invalidate the presentation on a change of lease,
+session or either permission generation, even for the same participant.
+
 #### Revision and stop
 
 Compute `work/revision` as SHA-256 over this JCS array.
