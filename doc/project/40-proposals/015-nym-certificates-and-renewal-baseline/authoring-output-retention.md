@@ -391,13 +391,28 @@ Keep the selected page coordinate, work reference and revision only on
 the supervised side. On return, reread the same page. If the selection
 has moved off it, expired or changed, require a fresh selection. Use the
 same result check as the local publication presenter, including the
-second owner read before release. Supply no relay or publication command
-to this view. A signature proves no delivery or admission.
+second owner read before release. The default login supplies no relay
+or publication command. A signature proves no delivery or admission.
+
+Before login the same supervisor may also pin one local SQLite relay and
+approve a separate [observation grant](#participant-local-publication-commands).
+A passive return may then show the saved outcome of a matching started
+handoff. Opening or reloading the document never contacts the relay.
+Only an explicit, single-use selection on an unknown admission may ask
+that relay for the original receipt. Bind the command on the supervised
+side to the exact document, work revision and destination. The browser
+cannot supply any of them. Neither login grants signing, sending or retry.
+
+Show a covered absence only as of its observation time, within that
+selection. On a new login an unconfirmed outcome is unknown again.
+A confirmed receipt survives loss of the redirect and can be reopened
+without a running relay. Check the original permissions and the resulting
+work revision before releasing the private view.
 
 The selected reference lasts at most two minutes in that session.
 Reload must neither renew it nor replay an action. A new login starts at
 the owner's list. Invalidate the presentation on a change of lease,
-session or either permission generation, even for the same participant.
+session or any permission generation, even for the same participant.
 
 #### Revision and stop
 
