@@ -1372,8 +1372,17 @@ decisions returned the original receipts and preserved the confirmation.
 Seven Chromium logins checked the resulting read views. The adapter made
 the decisions before browser login.
 
-Production finding integration, editing decisions in the UI, unattended
-recovery, deadline changes and migration remain open.
+At Node `fa930db31` the supervisor supplied one selected record
+and a synthetic finding. In a separate browser session P opened the
+statement and deferred the match. After restart P confirmed it. P saw
+the related item and Q did not. After P rejected the context, a new
+session found no suggestion on either page. The forms refused reused
+controls and extra owner fields. A separate UI test simulated an
+uncertain result and checked that a reload never wrote a decision.
+Only explicit retry resubmitted the original intent.
+
+Production finding integration, interactive Personal record selection,
+unattended recovery, deadline changes and migration remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
