@@ -252,6 +252,33 @@ checks both guarded GET registrations. Live module selection, participant
 admission and browser checks remain open. The manual inspection grants
 no edit or activation authority.
 
+#### Supervised Whisper placements
+
+The host reserves three additional keys for the protected Rumors
+surfaces. Default category `rumors` has the following entry suggestions.
+
+| Key | Order | Eligible start |
+|---|---:|---|
+| `whisper.browse` | 10 | Browse the locally visible statements |
+| `whisper.compose` | 20 | Open private drafts under the approved intake permissions |
+| `whisper.mine` | 30 | My visible statements or Related to my records, as independently selected before login |
+
+My rumors has one placement. Bind its surface revision to **both**
+reviewed GETs. Moving or hiding the entry affects both projections.
+A listener can expose only its own start. Do not select one list as a
+fallback for the other. The owner witness names the approved start and
+asserts only current availability of that surface. It supplies no work
+result, count, record presence, decision or edit authority. A missing
+witness remains unknown. Reject a different purpose, audience, binding
+or expiry. A placement must never change routing, activate a second
+session or release operator metadata in the initial document.
+
+The separate `whisper.work` placement keeps its limited recovery guard
+and identity. A Contacts, Work, match or decision view cannot supply a
+Rumors start. Presence in the installed catalog leaves all P095 and
+owner checks in force. These placement checks leave production launch
+and the complete P098-006 interactions to their own gates.
+
 ### Delivery tasks
 
 | ID | Status | Dependencies | Deliverable and gate |
