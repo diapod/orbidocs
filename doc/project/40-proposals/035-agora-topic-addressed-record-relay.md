@@ -3726,7 +3726,8 @@ that many UTF-8 bytes. No compression, external resolution or duplicate
 members. Check length before allocation. Reject excess depth, wrong scope,
 missing or reordered pages, extra bytes and duplicate IDs. Separate integrity,
 signature, local trust, declared coverage, delivery and current authorization.
-Missing local trust material or a missing page is unresolved. A conflicting
+The unresolved refusal identifies the missing role (trust grant,
+descriptor, manifest or page). A conflicting
 pair requires two authenticated inconsistent cores for the same issuer,
 generation and snapshot. An independently observed snapshot can differ.
 A relay's statement cannot establish honest selection, a trustworthy clock,
@@ -3756,11 +3757,30 @@ or a fresh coverage start. Copies already disclosed remain outside recall.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
-| P035-016 | Stable public topic cut | todo | P013-DFR-001 | Revision 2 local unsigned core. Prove selection and coverage laws, atomic visibility, empty and pruned windows, delayed writes, bounded resume and agreement of reference adapters. Gates A/B/D and applicable E/G. |
-| P035-017 | Prefix catalogue and cost | todo | P035-016 | One cut for all eligible topics, exact byte totals and page bounds, empty and denied descendants, budget refusal and F1 threshold choice. Applicable A/B/D/E/G. |
+| P035-016 | Stable public topic cut | done | P013-DFR-001 | Revision 2 local unsigned core. Prove selection and coverage laws, atomic visibility, empty and pruned windows, delayed writes, bounded resume and agreement of reference adapters. Gates A/B/D and applicable E/G. |
+| P035-017 | Prefix catalogue and cost | done | P035-016 | One cut for all eligible topics, exact byte totals and page bounds, empty and denied descendants, budget refusal and F1 threshold choice. Applicable A/B/D/E/G. |
 | P035-016a | Portable signed slice export | todo | P035-016, P104-013 | Qualify the dedicated P037 operation and production node descriptor, scoped disclosure, replay and bounded export. Signed A/B/D/E and P037 regressions in G. |
 | P035-016b | Disconnected slice verification | todo | P035-016a | Gates C/E/G. Recompute the signed directory, exact ordered pages and totals with independent reader trust, zero lookups and denied network. |
 | P035-018 | Compact slice facet filters | deferred | P035-016; privacy review | Relay-published per-slice filters matched locally. Reopen only after a measured bandwidth need. |
+
+### Local qualification (2026-12-26)
+
+Node `3093923bc7d3aa26c109b02c2997a2dcfc8c1816` and Orbidocs
+`50a62b8d80ab3e7d6bc6739a62060f9dacbb4b61` passed the local scope.
+See Node evidence commit `e5c73db678a20b9031c127cb882f7ecce21b4cd5`, file
+`docs/evidence/agora-publication-delivery/2026-12-26-public-cuts/README.md`.
+The formal gates A/B/D/E/G cover the unsigned local cut and prefix catalogue.
+F1 covers the authenticated local Whisper threshold. The live Synapse test
+observes only the local projection, including the interval before backfill.
+The delayed-publication experiment showed why a complete, empty cut can
+later gain a record. The production paths still report `may-grow`.
+
+A separate rehearsal exercised composite signing, delivery verification in
+an isolated process and the manual reader with fixture credentials. The
+production mapping in P104-013 remains a prerequisite for a fresh rehearsal
+and formal qualification of P035-016a/b and P013-DFR-002a. Export stays
+disabled without that mapping. No change to P104-022, the hard MVP or
+federation completeness follows.
 
 ## Portable Admission Receipts (2026-10-27)
 

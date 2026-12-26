@@ -33,7 +33,7 @@ outer shape is `agora-vault-entry.v1`; it exposes only opaque artifact ids and
 the cryptographic envelope. Scoped list/get/delete are controlled by
 `agora-vault@v1` authority over an opaque `vault/subject`.
 
-## Public history snapshots (design, 2026-12-26)
+## Public history snapshots (2026-12-26)
 
 [P035 revision 2](../../40-proposals/035-agora-topic-addressed-record-relay.md#bounded-public-snapshots)
 assigns the local history owner the time index, visibility markers, loss facts,
@@ -42,7 +42,9 @@ this owner. The memory reference starts a new generation on restart.
 The authenticated loopback API computes a complete cut separately from the
 guarantee against late arrivals. Export needs its own grant and P104-013
 signer. Historical topic permissions alone grant neither enumeration nor
-export. Qualification remains in the P035 tracker.
+export. The [local qualification](../../40-proposals/035-agora-topic-addressed-record-relay.md#local-qualification-2026-12-26)
+covers P035-016 and P035-017 on the opt-in port. A test signer exercised
+portable export. New production exports refuse until P104-013.
 
 ## Purpose
 

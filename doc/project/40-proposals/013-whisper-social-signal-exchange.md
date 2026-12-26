@@ -1450,6 +1450,10 @@ fresh access check. Completion names only this snapshot. A later read of a
 `may-grow` window can add records. Scheduling, decoys and masking remain
 with DFR-002.
 
+The [P035 local qualification](035-agora-topic-addressed-record-relay.md#local-qualification-2026-12-26) covers F1.
+F2 passed a rehearsal with test credentials. DFR-002a remains open for
+the production P104-013 signer and a new end-to-end campaign.
+
 #### Conjunctions on the Wire
 
 Story 014 asks whether terms may be combined with AND. The v1 default is a

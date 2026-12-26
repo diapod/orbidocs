@@ -545,6 +545,10 @@ executor. DFR owns attempt reservations, bounded staging and an atomic receipt
 marker per snapshot. Agora owns enumeration and coverage. Pulling neither
 renews retention nor imports records into Memarium.
 
+The [P035 local qualification](../../40-proposals/035-agora-topic-addressed-record-relay.md#local-qualification-2026-12-26) covers F1.
+F2 passed a rehearsal with test credentials. DFR-002a remains open for
+the production P104-013 signer and a new end-to-end campaign.
+
 ## Out of Scope
 
 - transport-layer anonymity and relay topology

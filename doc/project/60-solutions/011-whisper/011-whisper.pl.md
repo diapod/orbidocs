@@ -542,6 +542,10 @@ wykonawcy. DFR posiada rezerwacje prób, ograniczony bufor i atomowy znacznik
 odbioru konkretnej migawki. Agora odpowiada za spis i pokrycie. Odczyt nie
 odnawia retencji ani nie przenosi rekordu do Memarium.
 
+[Kwalifikacja lokalna P035](../../40-proposals/035-agora-topic-addressed-record-relay.md#local-qualification-2026-12-26) obejmuje F1.
+F2 przeszło próbę roboczą z kluczem testowym. Domknięcie DFR-002a wymaga
+produkcyjnego signera P104-013 i nowej kampanii całej ścieżki.
+
 ## Poza zakresem {#out-of-scope}
 
 - anonimowość warstwy transportowej i topologia przekaźników

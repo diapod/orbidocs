@@ -1377,6 +1377,10 @@ kontroli dostępu odbiorca udostępnia wynik lokalnie. Oznaczenie ukończenia
 dotyczy tylko migawki. Okno `may-grow` może przy następnym odczycie zawierać
 kolejne rekordy. Harmonogram, atrapy i maskowanie pozostają w DFR-002.
 
+[Kwalifikacja lokalna P035](035-agora-topic-addressed-record-relay.md#local-qualification-2026-12-26) obejmuje F1.
+F2 przeszło próbę roboczą z kluczem testowym. Domknięcie DFR-002a wymaga
+produkcyjnego signera P104-013 i nowej kampanii całej ścieżki.
+
 #### Koniunkcje w transmisji {#conjunctions-on-the-wire}
 
 Story 014 pyta, czy terminy można łączyć operatorem AND. Domyślna reguła v1 to
