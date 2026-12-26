@@ -279,6 +279,13 @@ Rumors start. Presence in the installed catalog leaves all P095 and
 owner checks in force. These placement checks leave production launch
 and the complete P098-006 interactions to their own gates.
 
+Scoped host check on 2026-12-26. Node `1aded5025`, inventory
+`e5d5233e5`, `node-ui/ALPHA-PROJECTIONS.md`. P091 restart and operator
+preview tests exercise the installed catalog. Synthetic session tests
+refuse list substitution even for an unavailable observation. These
+checks cover six guarded GETs and five keys. Joining live supervised
+observations to navigation and the complete P098-006 flow remain open.
+
 ### Delivery tasks
 
 | ID | Status | Dependencies | Deliverable and gate |
