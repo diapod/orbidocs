@@ -1398,6 +1398,14 @@ controls and extra owner fields. A separate UI test simulated an
 uncertain result and checked that a reload never wrote a decision.
 Only explicit retry resubmitted the original intent.
 
+At Node `79e12af5c` four separate read-only browser sessions
+checked the same selected Personal record. The first saw no decision.
+The next two saw the deferral and confirmation respectively. After
+suppression, the last still saw the context rejection. The supervisor
+provided no finding or edit grant to these readers. An installed viewer
+test also withheld the result when the read grant changed during
+rendering.
+
 Production finding integration, interactive Personal record selection,
 unattended recovery, deadline changes and migration remain open.
 
