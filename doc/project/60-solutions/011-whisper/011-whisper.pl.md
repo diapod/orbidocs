@@ -537,6 +537,11 @@ i przygotowanego wyjścia, bez scalania pieczy wystawcy, autorytetu sprawy ani
 statusu transportu. Są to ograniczenia projektowe istniejących trackerów,
 a nie dodatkowe zaimplementowane capabilities.
 
+W projekcie DFR-002a odczyt ręczny i przyszły harmonogram korzystają z jednego
+wykonawcy. DFR posiada rezerwacje prób, ograniczony bufor i atomowy znacznik
+odbioru konkretnej migawki. Agora odpowiada za spis i pokrycie. Odczyt nie
+odnawia retencji ani nie przenosi rekordu do Memarium.
+
 ## Poza zakresem {#out-of-scope}
 
 - anonimowość warstwy transportowej i topologia przekaźników

@@ -1,0 +1,22 @@
+{
+  "schema": "agora-topic-slice-page.v1",
+  "index": {
+    "snapshot/id": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+    "topic/key": "ai.orbiplex.announcements/default",
+    "page": 0,
+    "first": 0,
+    "end": 1,
+    "count": 1,
+    "entries": [
+      {
+        "received/at": "2026-12-26T10:30:00.000000000Z",
+        "record/id": "sha256:wVceEDzftB5VOV82I_ji0Y6GR6JhcQs24NQpRdSAMW8",
+        "bytes": 755,
+        "digest": "sha512:awJDVGfTRP2hH6uDdNtxIijUKqmO5TY9hdU9itlUrhbgFrEBGKholSVfa6YVc-eSb1eGYE_C3DVjjl_d-JUQsg"
+      }
+    ]
+  },
+  "records": [
+    "eyJhdXRob3IvcGFydGljaXBhbnQtaWQiOiJwYXJ0aWNpcGFudDpkaWQ6a2V5Ono2TWtoYVhnQlpEdm90RGtMNTI1N2ZhaXp0aUdpQzJRdEtMR3Bibm5FR3RhMmRvSyIsImF1dGhvcmVkL2F0IjoiMjAyNi0wNC0xMVQwOTowMDowMFoiLCJjb250ZW50Ijp7ImJvZHkiOiJBZ29yYSBNVlAgbGFuZGVkIG9uIHRoZSBjYW5hcnkgcmVsYXkuIEFsbCBjdXJyZW50IHRvcGljIGtleXMgcmVtYWluIG9wYXF1ZTsgbm8gbWlncmF0aW9uIHJlcXVpcmVkIGZvciBleGlzdGluZyByZWNvcmQgYXV0aG9ycy4iLCJib2R5L2Zvcm1hdCI6InRleHQvcGxhaW4iLCJsYW5nIjoiZW4ifSwiY29udGVudC9zY2hlbWEiOiJwbGFpbi1jb21tZW50LnYxIiwicmVjb3JkL2lkIjoic2hhMjU2OndWY2VFRHpmdEI1Vk9WODJJX2ppMFk2R1I2SmhjUXMyNE5RcFJkU0FNVzgiLCJyZWNvcmQva2luZCI6ImNvbW1lbnQiLCJyZWNvcmQvdGFncyI6WyJyZWxlYXNlIiwiY2FuYXJ5Il0sInJlbGF5L3JlY2VpdmVkLWF0IjoiMjAyNi0xMi0yNlQxMDozMDowMC4wMDAwMDAwMDBaIiwic2NoZW1hIjoiYWdvcmEtcmVjb3JkLnYxIiwic2lnbmF0dXJlIjp7ImFsZyI6ImVkMjU1MTkiLCJrZXkvcHVibGljIjoiejZNa2hhWGdCWkR2b3REa0w1MjU3ZmFpenRpR2lDMlF0S0xHcGJubkVHdGEyZG9LIiwidmFsdWUiOiJzaWdfZXhhbXBsZV9hbm5vdW5jZW1lbnRfY2FuYXJ5X3JlbGF5XzAwMDEifSwidG9waWMva2V5IjoiYWkub3JiaXBsZXguYW5ub3VuY2VtZW50cy9kZWZhdWx0In0"
+  ]
+}

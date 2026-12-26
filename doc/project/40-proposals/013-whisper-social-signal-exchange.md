@@ -1433,11 +1433,22 @@ The same resolution serves both sides:
 The pull plan (`P013-DFR-002`) is recomputed at epoch boundaries, not when a
 fact is written. It contains a bounded number of real terms and decoys sampled
 from the population hints, so every plan has the same shape. The node pulls
-complete `(term, window)` slices through the Agora listing extended by
-[P035-016](035-agora-topic-addressed-record-relay.md#decorrelated-bucket-pull-2026-10-27).
+complete `(term, window)` slices through an [Agora snapshot](035-agora-topic-addressed-record-relay.md#bounded-public-snapshots).
 An oversized bucket is split by time window or by vocabulary child, never by a
 private facet. When the whole Whisper prefix fits the budget, the node pulls
 everything and expresses no interest at all (P035-017).
+
+**Revision of 2026-12-26.** The first manual pull DFR-002a uses S011's
+single executor and the pinned epoch resolution. Reserve request and response
+cost before enumeration. The F1 threshold test admits an authenticated local
+core. F2 requires a signed P035-016a manifest, independent reader trust and
+P035-016b verification. Pull every page of the prefix only with complete
+coverage and sufficient remaining budget, including equality. Empty requires
+an authenticated zero. Excess cost ends the attempt without narrowing the
+query. Release the collection locally after complete verification and a
+fresh access check. Completion names only this snapshot. A later read of a
+`may-grow` window can add records. Scheduling, decoys and masking remain
+with DFR-002.
 
 #### Conjunctions on the Wire
 
@@ -1537,6 +1548,7 @@ run.
 |---|---|---|---|---|
 | P013-DFR-000 | Story 014 grouped acceptance | todo | P013-DFR-001–006; [P036-004–008](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27); [P078-010–013](078-weak-signal-harvester.md#implementation-tracker); [P035-016–017](035-agora-topic-addressed-record-relay.md#decorrelated-bucket-pull-2026-10-27); [P057-015–016](057-user-and-operator-notifications.md#tracking); [P066-DFR-001–004](066-inquirium-assistant-channel.md#dormant-fact-capture-and-rumor-suggestions-2026-10-27); [P015 Gates A and B](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#acceptance-contract) | One retained [Story 014](../30-stories/story-014-dormant-contest-entry.md) run on its fixture profile, over a SQLite relay and a mirror, proves S014-A1 to S014-A11. It includes canary scans of every egress surface and durable AD copy, and the not-related, expiry, below-floor, mislabeled, local-term and pull-all variants. |
 | P013-DFR-001 | Freeze the decorrelation vocabulary | done | P091; P046 | `whisper-decorrelation-vocabulary.v1` JSON Schema and a factory JSON shipped with the Node distribution. A P091 descriptor provides keyed composition, explicit retirement, an empty-base replacement and immutable id-to-topic-key bindings; local ids are namespaced. Typed diagnostics follow factory upgrades, resolutions apply at epoch boundaries, and no vocabulary version or digest appears on the wire. Authoring and pulling validate against the same resolution; golden fixtures cover each rule. The 2026-11-29 Gate A verifies one durable resolution across restart and the epoch boundary. Scheduled pulling is DFR-002. `node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`. |
+| P013-DFR-002a | Manual public prefix pull | todo | P013-DFR-001, P035-016b, P035-017 | C/E/F1/F2/G. Signed directory, full receipt and disconnected replay, bounded cost across restart and a later read of a may-grow window. |
 | P013-DFR-002 | Epoch pull plan and scheduled bucket pull | todo | P013-DFR-001; P078-011; P035-016–017; S020 | `whisper-pull-plan.local.v1` per epoch, one entry abstraction whose local `origin` is `need`, `decoy` or `cover` ([P013-CIM-001](013-whisper-social-signal-exchange/cooperative-interest-masking.md#cooperative-interest-masking)): a bounded real-term count, decoys from rated terms, a byte budget and pull-all when eligible volume fits. An S020 job pulls complete slices from configured relays and mirrors into the local rumor store. Tests prove independence from fact-write timing and indistinguishable decoy fetches. Compile coalesced jobs once per epoch; keep local causes outside the executor, persist sampled offsets and cover mixed-origin/restart/incomplete-slice fixtures from the shared implementation recommendations. |
 | P013-DFR-003 | "My rumors" view and rumor-side link projection | todo | P036-008; P013-PA-003; P095-012 | A local view lists authored rumors and rumors confirmed as concerning the participant's records, with threshold, proposal, room and curation state. The received-rumor curation view shows link decisions keyed by `record/id`. Link data never enters outbound propagation. Bind list/detail/link decisions to the verified participant; no inferred authorship, cross-nym reverse index or cross-participant references. Reuse P095 guarded-view contracts. Supplies P098-006; that consumer is not a prerequisite. Project optional room/ADC/LLR states only from their owners; distinguish not-applicable, not-yet-available and unknown. This view does not create those workflows or qualify their operational controls; selected profiles requiring them retain their separate prerequisites. |
 | P013-DFR-004 | Related-rumor authoring | done | P015 Gate B; Story 005 | Signed signal v4 relations to locally admitted public signals in the same profile and context. See the [joining contract](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#b-public-relation-and-private-proposal) for evidence-change retry and epoch boundaries. Gate B qualified SQLite and one stock Synapse homeserver within one publication window. `node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`. |

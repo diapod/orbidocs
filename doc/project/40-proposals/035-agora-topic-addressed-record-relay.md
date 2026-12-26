@@ -506,9 +506,11 @@ useful as a deterministic page proof for local audit and replay comparison,
 but it does not prove relay accountability. Signed deployments SHOULD sign the
 canonical JSON of `agora-query-attestation.v1` with `signature` omitted.
 
-Subject-index queries MUST attach the attestation after subscribe-policy
-filtering. Otherwise the proof would describe the unfiltered subject index
-instead of the response actually returned to the caller.
+Topic and subject queries MUST compute the attestation after local visibility
+and applicable subscribe-policy filtering. Preserve the scan cursor across an
+empty filtered page. A fully pruned topic can have no oldest retained sequence.
+The absence of a pruning notice does not establish window completeness.
+See [revision 2](#bounded-public-snapshots) for the separate snapshot family.
 
 #### 5.2. Fetch one record by content id
 
@@ -3560,6 +3562,10 @@ cursor alone does not tell the reader that a time slice is complete, and the
 reader has no cheap way to decide whether pulling a whole prefix fits its
 budget.
 
+**Historical design.** The following allocation of window commitments to
+v1 and allowance for coarse filters are superseded for the first snapshot
+profile by [revision 2](#bounded-public-snapshots).
+
 - **Windowed complete slices.** The topic listing accepts a half-open window
   over relay receipt time (`relay/received-at`). Authored time is not trusted
   and is not used. Pagination within a window is complete and stable, and
@@ -3578,12 +3584,182 @@ budget.
   tested locally, in the manner of BIP157/158 client-side filtering, may reduce
   bandwidth later. They need a separate privacy review.
 
+### Revision 2. Bounded public snapshots (2026-12-26) {#bounded-public-snapshots}
+
+**Accepted design.** This revision supersedes the page and filter choices
+in the [October contract](#decorrelated-bucket-pull-2026-10-27). Its gates
+are independent of the hard MVP. A page attestation can match every returned
+row while failing to establish even the difference between an empty and a
+fully pruned topic. A reader needs one observation of all eligible positions
+and their cost before selecting a pull.
+
+**Decisions and alternatives.**
+
+| Decision | Consequence |
+|---|---|
+| R1. Separate the local core from its portable signature. | Reject a temporary Ed25519 writer. Only P104-013 can activate the production composite node signer. The local reader can qualify first. |
+| R2. Accept a complete cut marked `may-grow`. | Waiting for final settlement can delay discovery through an entire epoch. A completion marker names this snapshot only. |
+| R3. Record the first effective loss of live history, including loss of indispensable evidence. | Silently filtering expired proof would hide a gap. A payload and its proof expiring together cause one loss. |
+| R4. Move local visibility to the history owner. | An independently written JSON overlay cannot provide a transactional revision. Import the whole marker once before enabling snapshots. |
+
+#### Authority and visibility
+
+The authenticated local Agora listener owns two POST operations under
+`/v1/agora/topic-slices`, `/start` and `/page`. Each takes the corresponding
+[request](../../schemas/agora-topic-slice-request.v1.schema.json) in a JSON body.
+No query parameters, mixed variants, unknown or duplicate members, redirects
+or content coding. Use `Cache-Control: no-store`. Keep access handles out of
+URLs, public digests, traces and diagnostics. Authenticate before looking up
+a scope. Require explicit public enumeration and separate export permission,
+both off by default. Check effective ACL over the **entire** requested set,
+including overriding descendants even if absent. Require history access for
+each topic and family, again on resume and before each release. An unresolved
+or denied check refuses the entire operation without disclosing membership.
+
+Use literal bytewise equality for topic requests and literal byte prefixes
+for prefix requests. Require nonempty canonical NFC UTF-8 keys of at most
+512 bytes passing the Agora topic law. No normalization on lookup, aliases,
+wildcards, `kind`, subject, search or private facets. P046's current Whisper
+prefix is `ai.orbiplex.whispers/`. The `public-local-hide-v1` projection
+omits locally hidden positions. A flag alone keeps the row. This profile
+makes no claim to enforce future chain-revocation or flag policies. It does
+not relax any effective access check. The policy label is constant, even
+when no record was hidden. No hidden counts, raw sequences or global activity
+marks appear in the response.
+
+A start binds caller, 32 random request bytes and digest of the normalized
+request. The same bytes replay the same authorized result without extending
+its deadline. Different bytes under that identity conflict. On success
+return JSON `{result, handle}`. The result is a local
+[core](../../schemas/agora-topic-slice-core.v1.schema.json) or a portable
+[manifest](../../schemas/agora-topic-slice-manifest.v1.schema.json) according
+to the explicit representation. A random 32-byte handle authorizes lookup
+only with the same principal, live view, permission and an in-plan ordinal.
+A page POST returns one [page](../../schemas/agora-topic-slice-page.v1.schema.json).
+All opaque bytes use unpadded canonical base64url. Retries reproduce exact
+page bytes. Both endpoints require local authentication even for public data.
+
+| HTTP outcome | Meaning and retry |
+|---|---|
+| 200 | Inspect coverage and settlement before using the response. |
+| 400 / 413 | Malformed request or size limit. Correct the request. |
+| 401 / 403 | Authentication required or scope refused. Change credentials or policy. |
+| 409 | Request ID conflict, view changed or integrity failure. Resolve the cause and start a fresh snapshot. |
+| 410 | Expired or unavailable resume. Start again. |
+| 422 | Window, scope or work exceeds the profile. Submit a smaller independent request. |
+| 429 | Capacity unavailable. Retry within the original deadline. |
+| 503 | Required owner, signer or verification dependency unavailable. `slice-signing-unavailable` is mandatory before production cutover. No automatic fallback. |
+
+#### One observation of history
+
+Use a nonempty half-open interval of at most 24 hours ending no later than
+observation. Compare instants at nanosecond precision. Wire timestamps use
+UTC, nine fractional digits and Z. The local observation belongs to the
+receiving history owner. An authored time, a remote hop label, a Matrix event
+timestamp and an unverified ingress field are insufficient.
+
+| Write or effect | Time evidence and visibility | Coverage consequence |
+|---|---|---|
+| Ordinary local, Matrix v1 | Local stamp before insertion. Resample a stale unbound stamp at the writer barrier. | A regressed clock that still permits publication ends the affected guarantee and invalidates dependent resumes. |
+| Matrix v2 and bound room | Preserve the owner's original decision time through recovery. | Import can arrive late. Room completeness is outside this claim. |
+| Witnessed and deferred publication | Preserve the bound reception T0 when publication becomes visible in T1. | Pending and refused attempts contribute no positions. A later cut can grow. |
+| Duplicate, P041, detached | Preserve an existing live position once. Historical-only and private records supply none. | Neither a retry nor a gap in sequence numbers proves loss. |
+| Prune or required proof lost | Record the original time and first loss per generation, topic and position atomically. | Include hidden positions. Repeated sweeps, a proof hold alone and loss of redundant evidence contribute no extra loss. |
+
+Capture visibility revision, generation, observation floor, bounds and
+eligible positions in one consistent read under the owner. Establish coverage
+at adoption. Never infer earlier completeness from the oldest surviving row.
+Track losses for empty topics too. Known intersection gives `pruned`.
+An uncertainty interval, missing provenance, incomplete backfill or a gap
+gives `coverage-unknown`. A row without required read evidence before a
+loss was recorded gives `withheld`. Apply that precedence across a prefix.
+Only the remaining case can claim `complete`. Refuse inconsistent present
+evidence. Incomplete responses expose no partial catalogue. Their empty
+lists convey no absence claim.
+
+Advance the durable time floor at least to the exclusive end at the cut.
+For `settled` require every admitted writer and recovery path in the same
+generation and unchanged policy to guarantee future receipt times at least
+that end. For bounded delay, subtract its maximum from the enforced writer
+floor. An unknown bound yields `may-grow`. Use public path guarantees only,
+never the presence of private pending work. A later loss can still reduce
+availability. Later ingest beyond the cut cannot invalidate the frozen list.
+Invalidate on changes to necessary authorization, evidence, content or view.
+Check them after expensive work, at the final owner barrier before disclosure.
+Keep signing, cryptographic verification and network I/O out of writer SQL.
+A missing or indeterminate legacy visibility store requires reconciliation.
+
+#### Bytes, trust and bounds
+
+The local core is unsigned and nonportable. Bind the independent random
+snapshot ID, opaque view generation, window, policy, observation, deadline,
+coverage and settlement to an ordered directory. Sort topics by UTF-8 bytes
+and positions by local sequence. A complete exact topic has one directory
+entry even at zero. A complete prefix lists exactly its nonempty topics.
+Pages have global zero-based ordinals, topic-relative zero-based positions
+and exclusive ends. Fill groups of eight within each topic except its final
+group. No empty page. The ordered entry index binds each record's unchanged
+v1 ID, local time, byte length and digest. Hash raw record bytes before
+parsing. Verify actual IDs using the original v1 contract, byte counts, times,
+scope, order, presence and uniqueness. Recompute all aggregates.
+
+For role X in `record`, `page`, `core` or `request`, hash ASCII
+`orbiplex.agora-topic-slice-X.v1`, one zero byte and, respectively, the
+exact raw record, JcsV1 of the page index, JcsV1 of the core or JcsV1 of the
+request. Render as `sha512:` plus unpadded base64url of the full digest.
+New JSON commitments use P104 JcsV1 with strict duplicate detection and
+safe integers. Pages never commit back to their manifest. Transport handles
+do not enter these objects.
+
+P104 §7.2 signs JcsV1 of the declaration with only its top-level `proof`
+omitted. Use the context builder with ASCII domain
+`orbiplex.agora-topic-slice-manifest.v1` and the issuer descriptor CID.
+Require both components of `mldsa87+ed448@v1`. The reader independently
+admits the expected node, descriptor, role, time and scope. Require the
+same CID in the node ID and proof key ID. A configured relay label cannot
+grant authority. Test keys qualify no production writer. Keep P104-022's
+unsigned query page and P104-023's record migration separate.
+
+Export one manifest followed by exactly the committed pages and EOF.
+Each frame has a four-byte unsigned big-endian JSON byte length followed by
+that many UTF-8 bytes. No compression, external resolution or duplicate
+members. Check length before allocation. Reject excess depth, wrong scope,
+missing or reordered pages, extra bytes and duplicate IDs. Separate integrity,
+signature, local trust, declared coverage, delivery and current authorization.
+Missing local trust material or a missing page is unresolved. A conflicting
+pair requires two authenticated inconsistent cores for the same issuer,
+generation and snapshot. An independently observed snapshot can differ.
+A relay's statement cannot establish honest selection, a trustworthy clock,
+authorship, global absence or completeness of a remote source.
+
+| Per snapshot | Upper bound including framing where applicable |
+|---|---|
+| Topics, records, pages | 32, 128, 44 |
+| Raw record, page, total | 256 KiB, 2 MiB, 32 MiB |
+| Encoded record | 349,526 bytes, one base64url layer |
+| Page cost | Sum of encoded lengths plus 65,536 bytes, at most 2,861,744 bytes |
+| Core, framed manifest, export | 120 KiB, 128 KiB, 47,753,984 bytes |
+| Envelope depth, request body | 16, 4 KiB |
+| Portable verification | One composite proof (two components), one core digest, 44 index digests, 128 raw digests and 128 v1 ID checks |
+| Active plans | Two per principal, 16 per relay, 256 KiB metadata each, maximum 300 seconds |
+
+Use checked arithmetic and the strictest applicable lower limits. Reserve
+work separately for owner revalidation, local knowledge, transport and
+retries. Do not truncate results. Protect the original retention horizons
+even before sweeps. Never copy payload into snapshot state. Reserve space
+for invalidation before opening, sweep with existing retention, expire
+delivery rights at the earliest applicable deadline and keep bounded
+tombstones for replay. Restoring uncertain state requires reconciliation
+or a fresh coverage start. Copies already disclosed remain outside recall.
+
 ### Decorrelated Pull Tracker
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
-| P035-016 | Windowed complete topic slices | todo | P013-DFR-001 | Listing by topic key and receipt-time window with complete, stable pagination; the attestation binds the window and states completeness or pruning. Fixtures cover empty, pruned and concurrently ingested windows, and the reference relays agree on slice contents. |
-| P035-017 | Slice volume summaries and prefix enumeration | todo | P035-016 | Per-topic and per-window counts and bytes; bounded enumeration of keys under `ai.orbiplex.whispers/`; budgets and typed refusals. A reader fixture chooses pull-all below its threshold. |
+| P035-016 | Stable public topic cut | todo | P013-DFR-001 | Revision 2 local unsigned core. Prove selection and coverage laws, atomic visibility, empty and pruned windows, delayed writes, bounded resume and agreement of reference adapters. Gates A/B/D and applicable E/G. |
+| P035-017 | Prefix catalogue and cost | todo | P035-016 | One cut for all eligible topics, exact byte totals and page bounds, empty and denied descendants, budget refusal and F1 threshold choice. Applicable A/B/D/E/G. |
+| P035-016a | Portable signed slice export | todo | P035-016, P104-013 | Qualify the dedicated P037 operation and production node descriptor, scoped disclosure, replay and bounded export. Signed A/B/D/E and P037 regressions in G. |
+| P035-016b | Disconnected slice verification | todo | P035-016a | Gates C/E/G. Recompute the signed directory, exact ordered pages and totals with independent reader trust, zero lookups and denied network. |
 | P035-018 | Compact slice facet filters | deferred | P035-016; privacy review | Relay-published per-slice filters matched locally. Reopen only after a measured bandwidth need. |
 
 ## Portable Admission Receipts (2026-10-27)

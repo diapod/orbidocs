@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-topic-slice-page:v1",
+  "title": "agora-topic-slice-page.v1",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-maximum-canonical-bytes": 2861740,
+  "description": "One topic per page. Each record is the unpadded base64url of exact bytes. Index entries bind the same ordered bytes by digest. Positions are public, zero-based and end-exclusive.",
+  "type": "object",
+  "required": [
+    "schema",
+    "index",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-topic-slice-page.v1"
+    },
+    "index": {
+      "type": "object",
+      "required": [
+        "snapshot/id",
+        "topic/key",
+        "page",
+        "first",
+        "end",
+        "count",
+        "entries"
+      ],
+      "properties": {
+        "snapshot/id": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "topic/key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 43
+        },
+        "first": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "received/at",
+              "record/id",
+              "bytes",
+              "digest"
+            ],
+            "properties": {
+              "received/at": {
+                "type": "string",
+                "minLength": 30,
+                "maxLength": 30,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z$",
+                "format": "date-time"
+              },
+              "record/id": {
+                "type": "string",
+                "minLength": 50,
+                "maxLength": 50,
+                "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 262144
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 93,
+                "maxLength": 93,
+                "pattern": "^sha512:[A-Za-z0-9_-]{86}$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "additionalProperties": false
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 349526,
+        "pattern": "^[A-Za-z0-9_-]+$"
+      },
+      "minItems": 1,
+      "maxItems": 8
+    }
+  },
+  "additionalProperties": false
+}

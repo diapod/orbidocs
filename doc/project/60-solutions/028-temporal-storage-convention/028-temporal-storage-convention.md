@@ -45,6 +45,14 @@ storage to v4. Current v1 source facts, receipts, live appeals and outboxes rema
 outside that deletion set. This is a local storage-owner implementation, not a
 general retention API, authenticated operator surface, backup or D7 cutover.
 
+## Agora history snapshot adoption (design, 2026-12-26)
+
+P035 revision 2 retains visibility and coverage facts at the history owner.
+An evictable plan is a projection over positions with an exclusive deadline.
+It cannot pin content past the source horizon. Record the first effective loss
+in the deletion transaction and keep conservative coverage when compacting
+loss details. Expiry cannot silently restore the claim of an empty window.
+
 ## Executive Summary
 
 Use temporal storage when a local store represents durable state transitions,

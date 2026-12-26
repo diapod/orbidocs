@@ -1,0 +1,23 @@
+{
+  "schema": "agora-topic-slice-core.v1",
+  "scope": {
+    "mode": "prefix",
+    "key": "ai.orbiplex.whispers/",
+    "from": "2026-12-26T10:00:00.000000000Z",
+    "until": "2026-12-26T11:00:00.000000000Z"
+  },
+  "snapshot/id": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+  "view/generation": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI",
+  "observed/at": "2026-12-26T11:00:00.000000000Z",
+  "resume/until": "2026-12-26T11:05:00.000000000Z",
+  "visibility": "public-local-hide-v1",
+  "canonicalization": "orbiplex-canonical-json-jcs-v1",
+  "digest/algorithm": "sha512",
+  "coverage": "complete",
+  "settlement": "may-grow",
+  "topics": [],
+  "records": 0,
+  "pages": 0,
+  "bytes": 0,
+  "pages/max-bytes": 0
+}

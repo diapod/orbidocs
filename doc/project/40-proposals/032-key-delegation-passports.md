@@ -309,6 +309,11 @@ dependency of signature verification.
 
 ### Bounded Verification Material Across Artifact Families
 
+**Application to P035 revision 2 (2026-12-26).** The reader supplies the
+expected node descriptor and scope grant independently. The portable manifest
+and framed pages are the only evidence input. Missing material stays unresolved.
+No transport or cache may repair a malformed supplied member.
+
 **Architectural guidance, 2026-10-23.** Generalize the existing inline-proof
 pattern, not its authority: where transmission budgets and disclosure policy
 permit, a signed artifact SHOULD carry the minimum public material needed to

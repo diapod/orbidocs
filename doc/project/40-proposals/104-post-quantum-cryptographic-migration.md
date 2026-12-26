@@ -1246,6 +1246,14 @@ for the service projections. Keep the two passport role domains,
 passport withdrawal and both v2 service domains separate. Exercise
 typed signer entry points and the generic signing refusals in P037.
 
+**P035 revision 2 profile (2026-12-26).** For
+[portable topic slices](035-agora-topic-addressed-record-relay.md#bounded-public-snapshots)
+the input is JcsV1 of the declaration without `proof`. The domain passed to
+the context builder is ASCII `orbiplex.agora-topic-slice-manifest.v1` with
+no trailing separator. Both components use the node descriptor. This adds a
+P104-001 inventory use with activation gated by P104-013. The separate
+P104-022 unsigned page migration and P104-023 ID migration retain their gates.
+
 #### 7.3 Keys and identifiers {#73-keys-and-identifiers}
 
 - ML-DSA-87 keys derive from a 32-byte seed (FIPS 204 internal key

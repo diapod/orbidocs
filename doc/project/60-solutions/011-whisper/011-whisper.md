@@ -540,6 +540,11 @@ identify small head-comparison and prepared-output reuse boundaries without
 merging issuer custody, case authority or transport status. These are design
 constraints for the existing trackers, not additional implemented capabilities.
 
+In the DFR-002a design the manual port and future scheduled pulls share one
+executor. DFR owns attempt reservations, bounded staging and an atomic receipt
+marker per snapshot. Agora owns enumeration and coverage. Pulling neither
+renews retention nor imports records into Memarium.
+
 ## Out of Scope
 
 - transport-layer anonymity and relay topology

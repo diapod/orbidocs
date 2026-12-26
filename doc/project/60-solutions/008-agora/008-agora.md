@@ -33,6 +33,17 @@ outer shape is `agora-vault-entry.v1`; it exposes only opaque artifact ids and
 the cryptographic envelope. Scoped list/get/delete are controlled by
 `agora-vault@v1` authority over an opaque `vault/subject`.
 
+## Public history snapshots (design, 2026-12-26)
+
+[P035 revision 2](../../40-proposals/035-agora-topic-addressed-record-relay.md#bounded-public-snapshots)
+assigns the local history owner the time index, visibility markers, loss facts,
+plans and final release barrier. SQLite and the local Matrix projection share
+this owner. The memory reference starts a new generation on restart.
+The authenticated loopback API computes a complete cut separately from the
+guarantee against late arrivals. Export needs its own grant and P104-013
+signer. Historical topic permissions alone grant neither enumeration nor
+export. Qualification remains in the P035 tracker.
+
 ## Purpose
 
 The component is responsible for the solution-level execution path of:
