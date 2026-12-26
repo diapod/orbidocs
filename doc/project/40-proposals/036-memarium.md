@@ -1311,8 +1311,21 @@ candidate review with two scan epochs, fresh finding IDs and the
 installed Agora channel. A pair rejection preserves the sibling.
 A context rejection hides both. A superseding deferral restores both
 in the same order even when the producer reverses its input. The test
-supplies synthetic findings. Production finding integration, the UI,
-unattended recovery, deadline changes and migration remain open.
+supplies synthetic findings.
+
+Node `a02aca4da` checks the displayed match again when the participant
+decides. A new context rejection blocks a first decision on a sibling.
+Replaying the original confirmation returns the same receipt and leaves
+the later rejection in force. A stale producer snapshot withholds replay.
+Node `0d533c422` models these writer checks. At Node `b859aa680` the
+test retrieved two public pages from the installed Agora service, one
+for review and one for confirmation. The Personal writer recorded the
+synthetic participant's choice locally. Four Chromium logins on each
+of two fresh installations checked the result across restarts. P saw
+the linked statement. Q saw it only in ordinary browsing. The browser
+could read the result but had no decision permission. Production finding
+integration, the decision UI, unattended recovery, deadline changes and
+migration remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|

@@ -776,6 +776,9 @@ of scoring, scanning, scheduling or network pull coverage.
 
 Node `a109576e9` exercises the receiving boundary with a supplied
 snapshot. Changing the scan epoch alone does not clear a rejection.
+Node `a02aca4da` checks this snapshot against a fresh viewer page for
+[an explicit decision](036-memarium.md#deciding-a-match-on-a-supervised-page).
+The authority supplies the entire set again, including on exact replay.
 The producer still needs its own source resolution and matching tests.
 
 ### Notice-Only Dormant-Fact Match
