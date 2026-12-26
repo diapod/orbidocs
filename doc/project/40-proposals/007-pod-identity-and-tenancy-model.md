@@ -424,6 +424,33 @@ per partition, including reserved tombstones and locators. P013 private
 memory has its own class and quota. Expose only the caller's resource
 outcome. Bound and rotate S020 work between owners and isolate failures.
 
+### Queued work across owner changes
+
+For participant-owned named Whisper publications, freeze the original
+subject, its opaque partition and the revision of that subject's
+activation in the protected local intent before queueing.
+Authenticate the installation, producer and exact effect
+with that binding. Keep all three private coordinates out of transport,
+public records, logs and UI. A partition or activation reference confers
+no permission. Replacing the sealed binding cannot reuse an existing
+effect row.
+
+On restart verify the directory head, the same active enrollment and
+its partition fence. Obtain a fresh live witness. Recheck that witness
+and the producer's current authorization at the effect boundary. A
+selection change or unrelated enrollment leaves this participant's
+activation unchanged. Deactivation followed by activation of the same
+subject starts a different generation even across process restarts.
+Neither event transfers consent to a successor.
+
+A missing activation coordinate leaves ordinary legacy reads available
+under their existing rules. It cannot establish continuity for queued
+work. Never backfill it from the current revision or selected operator.
+A new activation can support new intents only. Keep the original
+single-owner route restricted to its own independently attributed
+reader and exact effect. Reject a roster supplied to that route even if
+its selected operator happens to match the subject.
+
 ### Participant Vault lease in an explicit installation
 
 The supervisor admits interactive unlock separately from login and from
