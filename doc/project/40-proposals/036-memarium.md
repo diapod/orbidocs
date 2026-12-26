@@ -1136,6 +1136,23 @@ neither response. The private UI walks ordinary viewer pages even when
 the current intersection is empty. Do not derive a private count or
 exhaustion from a single page. No page grants finding or write authority.
 
+For a saved decision view the trusted supervisor pins a single selected
+Personal lifecycle before login. Require independent list, continuation
+and `link-record` grants. Show the current choice, rejection scope and
+recording time alongside each matching visible statement in public page
+order. Use only its summary until an explicit, independently admitted
+detail read. Recheck the same page and private receipts after rendering.
+Withhold the output if any receipt changes, even when its choice stays
+the same. An empty page may still have a continuation.
+
+A saved rejection remains visible for this lifecycle while its source
+and the public statement remain available, even after it suppresses
+the suggestion. Do not query findings, select a different lifecycle,
+read Personal content or offer a decision write on this surface.
+The [participant UI](098-alpha-ui.md#8-participant-access-contract-memarium-and-whisper)
+uses a separate read session. A record selection requires independent
+authority upstream. It cannot be inferred from a browser field.
+
 #### Reviewing a bounded page of link candidates
 
 The host-only `memarium.participant.link-candidates` permission selects

@@ -960,6 +960,15 @@ the page and URL. Reload the selected result under fresh checks. Do
 not imply authorship, show personal content or grant a decision write.
 Ordinary browsing and the two My rumors lists confer no such read.
 
+For [saved decisions on one selected Personal record](036-memarium.md#personal-projections-over-an-ordinary-viewer-page),
+open a read-only session scoped to that selection. Distinguish each
+current choice and its time, including a rejected context after its
+suggestion disappears. Offer public details only on explicit request.
+Keep the ordinary page continuation, even on an empty page. Never
+include a Personal identifier, finding, decision reference or public
+record ID in a form, address or rendered page. Neither finding access
+nor a write permission is needed to read the saved decisions.
+
 A separate [review of possible links](036-memarium.md#reviewing-matches-for-a-selected-personal-record)
 starts with one Personal record already selected in the trusted local
 session. Its supervisor must approve the finding source, viewer reads,
