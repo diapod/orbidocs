@@ -1329,10 +1329,16 @@ test retrieved two public pages from the installed Agora service, one
 for review and one for confirmation. The Personal writer recorded the
 synthetic participant's choice locally. Four Chromium logins on each
 of two fresh installations checked the result across restarts. P saw
-the linked statement. Q saw it only in ordinary browsing. The browser
-could read the result but had no decision permission. Production finding
-integration, the decision UI, unattended recovery, deadline changes and
-migration remain open.
+the linked statement. Q saw it only in ordinary browsing.
+
+At Node `0cd070068` the supervised Browse session can read current
+choices for one selected rumor under a separate grant. Seven Chromium
+logins included two with that permission. P read the confirmation and
+Q saw an empty decision view on the same statement. Both results held
+after reload. Ordinary and Related logins had no such action. The service
+test revoked the private read during rendering and withheld the result.
+Production finding integration, editing decisions in the UI, unattended
+recovery, deadline changes and migration remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
