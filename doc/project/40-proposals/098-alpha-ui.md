@@ -960,6 +960,26 @@ the page and URL. Reload the selected result under fresh checks. Do
 not imply authorship, show personal content or grant a decision write.
 Ordinary browsing and the two My rumors lists confer no such read.
 
+A separate [review of possible links](036-memarium.md#reviewing-matches-for-a-selected-personal-record)
+starts with one Personal record already selected in the trusted local
+session. Its supervisor must approve the finding source, viewer reads,
+two private reads and the decision purpose before login. No ordinary
+reader can switch to this mode. Keep Personal content out of the viewer.
+List only candidates for the selected lifecycle on each ordinary public
+page. Keep the public continuation even when the intersection is empty.
+Open the visible statement explicitly before offering any decision.
+Show the current choice and distinguish rejecting one pair from rejecting
+its entire context for this record. Both suppress future suggestions in
+their scope. Deferral leaves the candidate available.
+
+Only a deliberate private form submission can change a choice. Resolve
+all identifiers and the previous head on the server. Reopening a page or
+following a redirect must never write a decision. Refresh stale choices.
+After an uncertain write, allow only an explicit retry of that same intent
+during its short return window. Never infer a saved decision from the
+disappearance of a candidate. A link neither attributes authorship nor
+modifies a public statement.
+
 Whisper intake remains owned by S011 and its supervised intake package: raw input,
 intermediate redaction drafts and quarantine are local/private Memarium facts under
 their existing retention/classification contracts. The UI neither stores them in an
