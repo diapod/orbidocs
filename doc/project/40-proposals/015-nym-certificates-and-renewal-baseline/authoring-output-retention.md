@@ -825,6 +825,16 @@ resume a stopped operation, act on a different place or access named AD
 or room publication. No public capability, module dispatch, browser form
 or operator token may stand in for admission.
 
+After a restart the trusted presenter can recover the signed record
+from a full work page. Keep the page and its permission binding together.
+Select by private reference on that page. A row number cannot identify
+the work on a refreshed page. Resolve the matching sealed locator and
+request the passive `result` with its separate grant. Check the original
+work revision before rendering. Withhold the result and local selection
+if the page permission, result grant or verified document changes during
+rendering. An expired card cannot supply a new selection. Reading a
+stopped operation can still support observation of a prior handoff.
+
 The trusted presenter binds the work handle, expected revision, exact
 author digest and selected destination. Compare all four with the current
 owner values before accepting the command. Validate the consent and memory
