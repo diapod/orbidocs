@@ -751,6 +751,18 @@ niepowodzenia publikacji. Utrata dostępu wstrzymuje wydanie wyniku.
 Po utracie odpowiedzi odświeżyć wybór pracy i ponowić uzgodnienie
 na podstawie zachowanego potwierdzenia.
 
+Przy powrocie do potwierdzonego przyjęcia lokalnego nadzorca może
+przed logowaniem dopuścić ten osobny cel i przypiąć zainstalowane
+archiwum. Bierny odczyt rozróżnia oczekiwanie na wspólny rekord
+i gotowość do wykonania zapisanej dyspozycji po nadejściu rekordu.
+W obu stanach pokazać pierwotny termin uzgodnienia. Tylko w drugim
+udostępnić jednorazową czynność. Wykonać tę samą komendę z pierwotnym
+uprawnieniem i ponownie sprawdzić aktualną politykę retencji. Formularz
+nie przyjmuje wyboru pamiętania. Przy zapisanej referencji pokazać jej
+własny termin retencji. Niedostępność czytnika archiwum może ukryć
+prywatny wynik bez zmiany zapisanego potwierdzenia. Nowa sesja z samym
+uprawnieniem obserwacji nie ujawnia stanu pamiętania.
+
 Przygotować prywatny widok poza blokadami właścicieli. Przed jego
 wydaniem ponownie sprawdzić pierwotną sesję, generację uprawnienia,
 dzierżawę, rewizję pracy i zastosowaną politykę retencji. Pod blokadą

@@ -409,6 +409,13 @@ A confirmed receipt survives loss of the redirect and can be reopened
 without a running relay. Check the original permissions and the resulting
 work revision before releasing the private view.
 
+For confirmed admission only, the supervisor may independently
+approve [P013 memory settlement](../013-whisper-social-signal-exchange.md#private-authorship-memory)
+before login. Bind its original grant generation and installed archive.
+Only the explicit selection can settle a pending choice. Reopening the
+result after a lost redirect reads the current outcome without repeating
+the command. This grants no authority to list, extend or forget links.
+
 The selected reference lasts at most two minutes in that session.
 Reload must neither renew it nor replay an action. A new login starts at
 the owner's list. Invalidate the presentation on a change of lease,

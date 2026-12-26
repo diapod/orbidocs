@@ -760,6 +760,18 @@ includes `reconcile/until`. `remembered` includes `retain/until`.
 publication. Loss of access withholds the result. After a lost reply,
 refresh the work selection and reconcile again using the saved receipt.
 
+For a supervised return to a confirmed local admission, the manager
+may approve this separate purpose and pin the installed archive before
+login. A passive read distinguishes waiting for the shared record from
+an available record with an outstanding instruction. Both show the
+original reconciliation deadline. Offer a single-use action only in
+the latter case. Use the same command under its original grant and
+check the current retention policy again when executing it. The form
+cannot submit a choice. A saved link shows its own retention deadline.
+A missing archive reader may hide the private status without changing
+the saved receipt. A new login with observation alone reveals no
+memory status.
+
 Hold the private result while rendering it outside the owner locks.
 Before release, check the original session, grant generation, lease,
 work revision and applied retention policy again. Read the current
