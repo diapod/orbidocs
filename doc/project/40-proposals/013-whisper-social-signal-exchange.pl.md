@@ -874,6 +874,17 @@ terminie usunąć powiązanie bez tworzenia znacznika. Utrata potwierdzenia
 wymaga ponownego odczytu. Żadna operacja nie może przeszukiwać publicznych
 rekordów w poszukiwaniu autora.
 
+Nośniki ogólne muszą odrzucać rozpoznane prywatne dokumenty pamięci
+z kodem `private-custody-carrier-required` przed obserwacją lub wywołaniem
+modelu, rejestracją zdarzenia, dostawą i eksportem kopii aplikacyjnej.
+Sprawdzać zagnieżdżony JSON oraz kompletne dokumenty JSON w polach tekstowych.
+Rozpoznawać prywatne polecenie, wynik lub referencję w `schema` lub
+`content/schema`, otwartą referencję w `entry/kind` oraz połączenie
+`memarium-retention-decision.v1` z `record/kind = whisper-authored-reference`.
+Samo ustawienie retencji ani publiczna pogłoska nie świadczą o prywatnym
+powiązaniu. Za dane bez oznaczeń, swobodny tekst i nieprzezroczyste kopie
+nadal odpowiadają producenci.
+
 Wykluczyć referencje i ich liczbę z eksploratora, diagnostyki, eksportów,
 zdarzeń, śladów i wejść modeli. Wyjaśnić, że publiczne rekordy i lokalne
 potwierdzenia pozostają. Na węźle jednej osoby potwierdzenie może

@@ -873,6 +873,16 @@ through the original reconciliation window. After that window remove the
 link without creating a marker. A lost acknowledgement requires a fresh
 read. Neither operation may scan public records for a participant.
 
+Generic carriers must refuse recognizable private memory documents with
+`private-custody-carrier-required` before model observation or dispatch,
+event capture, delivery or application backup export. Inspect nested JSON
+and complete JSON documents in text fields. Match the private command,
+result or reference in `schema` or `content/schema`, the unsealed reference
+in `entry/kind`, and the combination of `memarium-retention-decision.v1`
+and `record/kind = whisper-authored-reference`. A retention setting or
+a public rumor alone does not establish a private link. Producers remain
+responsible for unlabelled data, free text and opaque copies.
+
 Exclude these links and their counts from the explorer, diagnostics,
 exports, events, traces and model inputs. Explain that public records and
 local receipt evidence remain. A single-user node's receipt may suggest
