@@ -1161,6 +1161,31 @@ suppression reason crosses this boundary. A candidate is not a decision.
 Neither the viewer nor the matcher may write a decision as a side effect.
 Recheck both grants, finding snapshot and viewer channel before release.
 
+#### Reviewing matches for a selected Personal record
+
+For a review launched from one Personal record, compose three independent
+presentations in the same live session. Use an ordinary viewer page,
+`link-candidates` and `link-record` for exactly that lifecycle. Use the
+ordinary continuation even on an empty intersection. The Personal
+selection and finding must never affect the request to Agora. The host
+joins only surviving candidates on that record to the current pair heads.
+A first choice has no predecessor. Display an existing choice even when
+it is a deferral. A suppressed pair cannot reappear through this review.
+
+Check the same public selection, producer and both private projections
+again after rendering. Discard the whole output on change, including a
+new receipt with the same displayed choice. Hold only private server-side
+selections. Keep the finding, lifecycle and predecessor out of the form.
+The review does not open Personal content or grant a write. This
+interactive profile requires an independent decision grant in advance.
+Pin all four grant generations. A fresh grant cannot revive a stale
+form. Keep every selection inactive until both checks succeed. Bind an
+explicit choice to the reviewed pair, session and exact predecessor,
+with one fresh decision reference per intent. Submit through the
+independently authorized decision path below. A stale selection must
+never be rebased onto a later head. A lost result can be recovered
+with the same intent while authority and the selection remain valid.
+
 #### Deciding a match on a supervised page
 
 Consume a fresh ordinary list or continuation and the independent
