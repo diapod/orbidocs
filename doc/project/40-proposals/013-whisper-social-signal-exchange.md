@@ -760,6 +760,16 @@ includes `reconcile/until`. `remembered` includes `retain/until`.
 publication. Loss of access withholds the result. After a lost reply,
 refresh the work selection and reconcile again using the saved receipt.
 
+Hold the private result while rendering it outside the owner locks.
+Before release, check the original session, grant generation, lease,
+work revision and applied retention policy again. Read the current
+memory outcome and its exact deadline under the participant lock.
+For a pending or retained reference also verify the shared record's
+lifecycle. Forgetting or extending a reference can change this result
+without changing the work revision. Withhold an outdated view and
+require a fresh selection. This check cannot settle a choice, create
+a reference on archive arrival or reverse a completed action.
+
 For a saved affirmative choice, mark its existing private reservation
 only after verifying the exact signed local receipt, under the partition
 writer and before acknowledging the observation. This records admission

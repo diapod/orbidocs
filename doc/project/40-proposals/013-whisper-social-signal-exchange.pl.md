@@ -751,6 +751,17 @@ niepowodzenia publikacji. Utrata dostępu wstrzymuje wydanie wyniku.
 Po utracie odpowiedzi odświeżyć wybór pracy i ponowić uzgodnienie
 na podstawie zachowanego potwierdzenia.
 
+Przygotować prywatny widok poza blokadami właścicieli. Przed jego
+wydaniem ponownie sprawdzić pierwotną sesję, generację uprawnienia,
+dzierżawę, rewizję pracy i zastosowaną politykę retencji. Pod blokadą
+partycji uczestnika odczytać bieżący wynik pamiętania i dokładny termin.
+Przy oczekiwaniu na zapis i przy zachowanej referencji sprawdzić również
+cykl życia wspólnego rekordu. Zapomnienie lub przedłużenie referencji
+może zmienić wynik przy tej samej rewizji pracy. Wstrzymać wydanie
+nieaktualnego widoku i wymagać ponownego wyboru pracy. Sama kontrola
+nie rozlicza wyboru, nie tworzy referencji po nadejściu rekordu do
+archiwum i nie cofa wykonanej czynności.
+
 Dla zapisanej dyspozycji pamiętania oznaczyć istniejącą rezerwację
 prywatną dopiero po weryfikacji dokładnego podpisanego potwierdzenia
 lokalnego, pod blokadą partycji i przed zwróceniem wyniku obserwacji.
