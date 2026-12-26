@@ -755,8 +755,15 @@ Przy powrocie do potwierdzonego przyjęcia lokalnego nadzorca może
 przed logowaniem dopuścić ten osobny cel i przypiąć zainstalowane
 archiwum. Bierny odczyt rozróżnia oczekiwanie na wspólny rekord
 i gotowość do wykonania zapisanej dyspozycji po nadejściu rekordu.
-W obu stanach pokazać pierwotny termin uzgodnienia. Tylko w drugim
-udostępnić jednorazową czynność. Wykonać tę samą komendę z pierwotnym
+Podczas oczekiwania pokazać pierwotny termin uzgodnienia. Po nadejściu
+rekordu udostępnić jednorazową czynność tylko do wcześniejszego z dwóch
+terminów (uzgodnienia i pierwszej retencji według zastosowanej polityki).
+Ten drugi wyliczyć od pierwotnego przyjęcia bez tworzenia decyzji.
+Pokazać wcześniejszy termin. Dla istniejącej referencji uwzględnić jej
+zapisany termin i obowiązujące skrócenie. Po upływie prywatnej retencji
+nadal pokazywać potwierdzenie przyjęcia bez czynności zapisu, również
+przed sprzątaniem. Sam odczyt nie potwierdza usunięcia ani trwałej
+blokady odtworzenia. Wykonać tę samą komendę z pierwotnym
 uprawnieniem i ponownie sprawdzić aktualną politykę retencji. Formularz
 nie przyjmuje wyboru pamiętania. Przy zapisanej referencji pokazać jej
 własny termin retencji. Niedostępność czytnika archiwum może ukryć

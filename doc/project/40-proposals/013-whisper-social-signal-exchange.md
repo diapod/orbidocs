@@ -763,9 +763,16 @@ refresh the work selection and reconcile again using the saved receipt.
 For a supervised return to a confirmed local admission, the manager
 may approve this separate purpose and pin the installed archive before
 login. A passive read distinguishes waiting for the shared record from
-an available record with an outstanding instruction. Both show the
-original reconciliation deadline. Offer a single-use action only in
-the latter case. Use the same command under its original grant and
+an available record with an outstanding instruction. While waiting,
+show the original reconciliation deadline. Once the record is available,
+offer a single-use action only before the earlier of that deadline and
+the effective first retention deadline under the applied policy. Compute
+the latter from the original admission time without creating a decision.
+Show this earlier cutoff. For an existing link use its saved term and
+any applicable reduction. If the private term has elapsed, keep the
+confirmed admission visible without a save action, even before cleanup.
+This passive result does not attest deletion or permanent suppression.
+Use the same command under its original grant and
 check the current retention policy again when executing it. The form
 cannot submit a choice. A saved link shows its own retention deadline.
 A missing archive reader may hide the private status without changing
