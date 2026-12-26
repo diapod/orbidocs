@@ -876,6 +876,19 @@ absence describes one snapshot and cannot authorize a later send. Show
 `accepted/at` only from the verified original receipt. Do not expose
 coverage revisions, raw proof material or the private journal.
 
+When presenting a command result, keep the rendered response private
+until a final local check. Release the session and partition locks
+during rendering. Recheck the original command, lease and permission
+generation against the work revision reached by the action. Withhold
+the response if a concurrent stop changed that revision, even though
+a fresh observation remains possible. This check must never repeat an
+HTTP request or reserve another attempt.
+
+Withholding a view leaves a committed receipt intact. After restarting,
+make a fresh selection and authorize observation separately. Reopen
+the saved receipt locally and show its original acceptance time. No
+signing or publishing grant is required for this recovery.
+
 ## Trade-offs and Boundaries
 
 Clear deadlines reveal approximate activity locally, but never author commitments.
