@@ -1154,6 +1154,26 @@ suppression reason crosses this boundary. A candidate is not a decision.
 Neither the viewer nor the matcher may write a decision as a side effect.
 Recheck both grants, finding snapshot and viewer channel before release.
 
+#### Deciding a match on a supervised page
+
+Consume a fresh ordinary list or continuation and the independent
+`memarium.participant.link-decide` command for the same participant.
+A candidate listing conveys no permission to decide. Resolve the exact
+finding ID, Personal lifecycle and rumor against the same bounded P078
+validation used for listing and the currently displayed P026 rows.
+Derive the grouping context from the admitted public record. The
+participant cannot supply a visibility assertion or context. Keep the
+public scan independent of the private selection.
+
+Under the Personal writer, recheck current rejections before creating
+a pair. A sibling context rejection between display and commit blocks
+creation. Changing an existing choice requires its exact predecessor.
+An exact replay still recovers the original receipt under live authority.
+Keep the page deadline, session, channel and finding authority live
+through commit and release. Loss after a possible append yields an
+unknown result. Recover with the same intent and decision reference
+under new presentations. Never retry with a fresh decision reference.
+
 #### Timed link removal without a participant session
 
 For immutable Personal decisions the owner supplies the exact effective
