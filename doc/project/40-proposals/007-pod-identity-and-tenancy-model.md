@@ -557,6 +557,35 @@ before startup. Do not rely on an atomic lock conversion. An interrupted
 transition cannot authorize a legacy reader. Require all writers to drain
 before management or recovery can acquire exclusive profile access.
 
+#### Verification of a restored participant image
+
+Only the installation manager may select a stopped, known-good source.
+Retain an authenticated, current pin of the entire participant directory
+separately from that image. Bind the installation and the sealed roster
+to all relative names, kinds, file lengths and contents. Include inactive
+and retired enrollments, partition mappings, owner locks, databases,
+SQLite sidecars and fences. An attributed original operator may still
+own its separate pre-migration stores. Never infer a new partition for it.
+Refuse unfinished enrollments, missing enrolled work stores, aliases,
+links, special files and changes during the scan.
+
+Keep all writers stopped through capture or replacement. Before reopening
+a replacement, compare the complete restored image with the manager's
+expected pin under the exclusive profile lease, before owner recovery
+can create files. Verify the independent activation witness, original
+directory custody and exact image again before returning the installation.
+A mismatch withholds launch. Use the same lease for the handoff to runtime.
+Re-establish each participant's live permissions separately.
+
+This check proves equality to one admitted image. It cannot establish
+that the manager selected the latest point, repair a corrupt source or
+cover any resources outside that directory. A manager must invalidate the
+point before further writes or demonstrate independent continuity since
+capture. Never accept a pin from the restored image as its own evidence.
+The pin is private management data. It grants no export, login, signing
+or delivery authority. The single-operator recovery tool still refuses
+this profile.
+
 #### Recovery coverage of a participant Vault
 
 Keep the recovery marker with its own enrollment. A positive supervisor
