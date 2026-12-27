@@ -213,6 +213,12 @@ an artifact is added or changed.
 
 ## Design
 
+**Reserved operation (design, 2026-12-26).** P035 revision 2 requires a
+dedicated host operation for a validated slice declaration under
+`orbiplex.agora-topic-slice-manifest.v1`. Refuse generic and wrapped use.
+Absence of the P104-013 node signer is a typed refusal. The verified response
+must match the requested declaration and the independently admitted key.
+
 ### `signer-core` crate
 
 Contains only request/response types, error taxonomy, key/domain vocabulary,

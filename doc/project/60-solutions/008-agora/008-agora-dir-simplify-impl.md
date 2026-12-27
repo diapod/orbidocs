@@ -486,9 +486,10 @@ optional profile constraint:
 Historical query responses SHOULD carry `agora-query-attestation.v1`. The
 attestation is a response proof, not a new read-authorization primitive. It
 binds the query mode, scope, normalized filter, returned record ids, cursor
-metadata, and a deterministic page digest. Subject-index responses MUST attach
-or refresh the attestation after topic authorization filtering so the proof
-describes the exact response returned to the caller.
+metadata, and a deterministic page digest. Topic and subject pages MUST be attested
+after local visibility and applicable subscribe checks, preserving the scan
+cursor on empty pages. P035 revision 2 assigns window coverage to a separate
+snapshot family.
 
 ### Revocation Freshness Defaults
 

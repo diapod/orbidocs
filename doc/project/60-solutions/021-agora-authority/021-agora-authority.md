@@ -64,6 +64,11 @@ The authority model must therefore be configuration-driven and delegation-aware.
 
 ## Proposed Model / Decision
 
+**Snapshot boundary (P035 revision 2, local enumeration qualified).** A subscribe decision for
+one topic grants no right to enumerate or export a prefix. Both grants require
+local policy over the complete range. Check effective policy before lookup
+and recheck authorization at each release, including replay.
+
 ### 1. Authority Roots
 
 An authority root is a locally configured subject that the deployment accepts as

@@ -1360,11 +1360,31 @@ To samo rozstrzygnięcie służy obu stronom:
 Plan pobierania (`P013-DFR-002`) jest przeliczany na granicach epok, nie podczas
 zapisu faktu. Zawiera ograniczoną liczbę rzeczywistych terminów i atrap
 próbkowanych ze wskazówek o populacji, aby każdy plan miał ten sam kształt.
-Węzeł pobiera kompletne wycinki `(term, window)` przez listowanie Agory
-rozszerzone w [P035-016](035-agora-topic-addressed-record-relay.md#decorrelated-bucket-pull-2026-10-27).
+Węzeł pobiera kompletne wycinki `(term, window)` przez [migawkę Agory](035-agora-topic-addressed-record-relay.md#bounded-public-snapshots).
 Zbyt duży koszyk dzieli się według okna czasu albo potomka w słowniku, nigdy
 według prywatnego aspektu. Gdy cały prefiks Whisper mieści się w budżecie,
 węzeł pobiera wszystko i w ogóle nie wyraża zainteresowania (P035-017).
+
+**Rewizja z 2026-12-26.** Pierwszy ręczny odczyt DFR-002a używa jednego
+wykonawcy z S011 i przypiętego słownika epoki. Przed spisem rezerwuje koszt
+żądania i odpowiedzi. Lokalny test progu F1 dopuszcza uwierzytelniony rdzeń.
+Odczyt przenośny F2 wymaga podpisanego manifestu P035-016a, niezależnej
+polityki zaufania i weryfikacji P035-016b. Przy pełnym pokryciu i koszcie
+mieszczącym się w pozostałym budżecie (także przy równości) pobiera wszystkie
+strony prefiksu. Wynik pusty wymaga wiarygodnego zera. Nadmiar kończy próbę.
+Nie ma automatycznego zawężenia zapytania. Po pełnej weryfikacji i ponownej
+kontroli dostępu odbiorca udostępnia wynik lokalnie. Oznaczenie ukończenia
+dotyczy tylko migawki. Okno `may-grow` może przy następnym odczycie zawierać
+kolejne rekordy. Przed oceną nowości i sprawdzeniem pojemności odbiorca
+odrzuca wygasłe obserwacje, także te, które wygasły podczas pobierania.
+Jeśli ten sam ID występuje w kilku zweryfikowanych wycinkach o nakładających
+się terminach, odbiorca pamięta go do ostatniego z nich. Odtworzenie
+wyniku nie przedłuża terminu. Harmonogram, atrapy i maskowanie pozostają
+w DFR-002.
+
+[Kwalifikacja lokalna P035](035-agora-topic-addressed-record-relay.md#local-qualification-2026-12-26) obejmuje F1.
+F2 przeszło próbę roboczą z kluczem testowym. Domknięcie DFR-002a wymaga
+produkcyjnego signera P104-013 i nowej kampanii całej ścieżki.
 
 #### Koniunkcje w transmisji {#conjunctions-on-the-wire}
 
@@ -1456,7 +1476,7 @@ jedno zakwalifikowane źródło; sama relacja nie zwiększa licznika.
 
 ### Tracker rezonansu uśpionych faktów {#dormant-fact-resonance-tracker}
 
-Wszystkie wiersze mają status post-MVP `todo`. Wiersze mechanizmów zamyka się
+Zadania są poza MVP. Każdy wiersz podaje aktualny stan prac. Wiersze mechanizmów zamyka się
 na podstawie ich własnych dowodów w dokumentach właścicieli; wiersz grupujący
 zamyka się dopiero po złożonym przebiegu Story 014.
 
@@ -1464,6 +1484,7 @@ zamyka się dopiero po złożonym przebiegu Story 014.
 |---|---|---|---|---|
 | P013-DFR-000 | Grupowana akceptacja Story 014 | todo | P013-DFR-001–006; [P036-004–008](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27); [P078-010–013](078-weak-signal-harvester.md#implementation-tracker); [P035-016–017](035-agora-topic-addressed-record-relay.md#decorrelated-bucket-pull-2026-10-27); [P057-015–016](057-user-and-operator-notifications.md#tracking); [P066-DFR-001–004](066-inquirium-assistant-channel.md#dormant-fact-capture-and-rumor-suggestions-2026-10-27); [Bramki A i B P015](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#acceptance-contract) | Jeden zachowany przebieg [Story 014](../30-stories/story-014-dormant-contest-entry.md) na jego profilu fixture’ów, przez relay SQLite i mirror, dowodzi S014-A1 do S014-A11. Obejmuje skanowanie canary każdej powierzchni wyjścia i trwałej kopii AD oraz warianty: brak powiązania, wygaśnięcie, poniżej minimum, błędna etykieta, termin lokalny i pobranie wszystkiego. |
 | P013-DFR-001 | Zamrożenie słownika dekorelacji | done | P091; P046 | JSON Schema `whisper-decorrelation-vocabulary.v1` i fabryczny JSON dostarczany z dystrybucją Node. Deskryptor P091 zapewnia składanie według kluczy, jawne wycofanie, zastąpienie pustą bazą i niezmienne powiązania id z kluczem tematu; lokalne id mają przestrzeń nazw. Po aktualizacjach fabrycznych powstaje typowana diagnostyka, rozstrzygnięcia stosuje się na granicach epok, a wersja ani digest słownika nie trafia do transmisji. Autorstwo i pobieranie walidują względem tego samego rozstrzygnięcia; golden fixtures obejmują każdą regułę. Bramka A z 29 listopada 2026 r. potwierdza zachowanie rozstrzygnięcia po restarcie i na granicy epoki. Planowe pobieranie należy do DFR-002. `node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`. |
+| P013-DFR-002a | Ręczny odczyt publicznego prefiksu | todo | P013-DFR-001, P035-016b, P035-017 | C/E/F1/F2/G. Podpisany spis, pełny odbiór i odtworzenie bez sieci, limit kosztu po restarcie i ponowny odczyt okna may-grow. Po trwałym zapisie ponownie sprawdzić dostęp także wtedy, gdy czytelnik rezygnuje z pobrania stron. Próbę tej odmowy wykonano na kluczu testowym. Formalna kwalifikacja wymaga P104-013. |
 | P013-DFR-002 | Plan epoki i zaplanowane pobieranie koszyków | todo | P013-DFR-001; P078-011; P035-016–017; S020 | `whisper-pull-plan.local.v1` na epokę, jedna abstrakcja wpisu z lokalnym `origin` równym `need`, `decoy` albo `cover` ([P013-CIM-001](013-whisper-social-signal-exchange/cooperative-interest-masking.md#cooperative-interest-masking)): ograniczona liczba rzeczywistych terminów, atrapy z ocenionych terminów, budżet bajtów i pobieranie wszystkiego, gdy kwalifikująca się objętość mieści się w budżecie. Zadanie S020 pobiera kompletne wycinki ze skonfigurowanych relayów i mirrorów do lokalnego magazynu pogłosek. Testy dowodzą niezależności od czasu zapisu faktu i nierozróżnialności pobrań atrap. Skompilować scalone zadania raz na epokę; zachować lokalne przyczyny poza wykonawcą, utrwalać wylosowane przesunięcia i objąć fixture’y mieszanych źródeł pochodzenia, restartu i niekompletnego wycinka ze wspólnych zaleceń implementacyjnych. |
 | P013-DFR-003 | Widok „Moje pogłoski” i projekcja powiązań od strony pogłoski | todo | P036-008; P013-PA-003; P095-012 | Lokalny widok wymienia własne pogłoski i pogłoski potwierdzone jako dotyczące rekordów uczestnika, wraz ze stanem progu, propozycji, pokoju i kuracji. Widok kuracji otrzymanych pogłosek pokazuje decyzje o powiązaniach według `record/id`. Dane powiązań nigdy nie trafiają do propagacji wychodzącej. Związać listę, szczegóły i decyzje ze zweryfikowanym uczestnikiem; bez domniemanego autorstwa, odwrotnego indeksu między nymami ani referencji między uczestnikami. Wykorzystać kontrakty chronionych widoków P095. Dostarcza wejście P098-006; ten konsument nie jest warunkiem wstępnym. Projektować opcjonalne stany pokoju/ADC/LLR wyłącznie od ich właścicieli; rozróżniać nie dotyczy, jeszcze niedostępne i nieznane. Widok nie tworzy tych workflowów ani nie kwalifikuje ich kontroli operacyjnych; wybrane profile, które ich wymagają, zachowują osobne warunki wstępne. |
 | P013-DFR-004 | Autorstwo powiązanej pogłoski | done | P015 Gate B; Story 005 | Podpisany sygnał v4 wskazuje lokalnie przyjęty publiczny sygnał w tym samym profilu i kontekście. [Kontrakt dołączenia](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#b-public-relation-and-private-proposal) określa granicę epoki i ponowienie po zmianie dowodu. Bramka B zakwalifikowała SQLite i jeden niezmodyfikowany Synapse w obrębie jednego okna publikacji. `node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`. |

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-topic-slice-request:v1",
+  "title": "agora-topic-slice-request.v1",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-maximum-canonical-bytes": 4096,
+  "description": "Local POST bodies. The start operation chooses one representation. The page operation binds the client to a non-exported handle and one ordinal.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "operation",
+        "scope",
+        "representation",
+        "request/id"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-topic-slice-request.v1"
+        },
+        "operation": {
+          "const": "start"
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "mode",
+            "key",
+            "from",
+            "until"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "topic",
+                "prefix"
+              ]
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "from": {
+              "type": "string",
+              "minLength": 30,
+              "maxLength": 30,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z$",
+              "format": "date-time"
+            },
+            "until": {
+              "type": "string",
+              "minLength": 30,
+              "maxLength": 30,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z$",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false
+        },
+        "representation": {
+          "enum": [
+            "local",
+            "portable"
+          ]
+        },
+        "request/id": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "operation",
+        "handle",
+        "page"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-topic-slice-request.v1"
+        },
+        "operation": {
+          "const": "page"
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 43
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}
