@@ -3851,6 +3851,20 @@ currently aligns proof and payload deadlines. The injection tests the
 effect of losing indispensable evidence and does not qualify a natural
 early-expiry schedule. A hold on the proof alone causes no loss.
 
+### Lease recovery and local observation review (2026-12-27)
+
+A clock regression previously invalidated both plans of a reader while
+still charging both leases. The new local run qualified P035-016/017
+with 74 named witnesses and 126 assertions on Node
+`90737258f7a1697d832f26e38a4060cc498cf897` and Orbidocs
+`b231be19525218c454137dc9963f9dcb6ea85736`. See Node commit
+`86ac4f434dcf1b3dec099efab4409b0dc84f4bfb` at
+`docs/evidence/agora-publication-delivery/2026-12-27-public-cuts-generation/README.md`.
+Recovery of obsolete leases on reopen does not reset coverage. P035-016c
+remains open. The 94-witness test-key rehearsal also checked DFR novelty
+at the prior observation deadline during download. It grants no formal
+standing to P035-016a/b or P013-DFR-002a.
+
 ## Portable Admission Receipts (2026-10-27)
 
 Planned continuation for
