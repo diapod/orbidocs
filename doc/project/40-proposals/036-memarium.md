@@ -1153,6 +1153,18 @@ The [participant UI](098-alpha-ui.md#8-participant-access-contract-memarium-and-
 uses a separate read session. A record selection requires independent
 authority upstream. It cannot be inferred from a browser field.
 
+For the related list and both saved decision views, compute the earliest
+finite end among the live Personal sources of exactly the displayed
+decisions. Pass this bound only to the local renderer. Leave it absent
+when no selected source has a finite end, including on an empty page.
+Recheck both the selected decisions and their bound before releasing
+the fragment. Keep the link result schema unchanged.
+
+At that bound remove the entire private panel, including its controls.
+Recheck on return before revealing a hidden page. Neither event issues
+a new link query. A fresh read may still show longer-lived decisions.
+This display bound cannot extend source retention or authorize an action.
+
 #### Reviewing a bounded page of link candidates
 
 The host-only `memarium.participant.link-candidates` permission selects
