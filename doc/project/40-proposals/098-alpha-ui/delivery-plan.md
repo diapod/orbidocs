@@ -306,6 +306,15 @@ cursor lifetime and owner recheck. The HTTP fixture exercises a
 second page, reload and consumed forms. This covers one session.
 It does not close P098-014 or P098-022.
 
+Scoped P098-003 check on 2026-12-27. Node `8e23da5b5` checked
+the 11 private Whisper GET routes on the supervised listener against
+inventory `f8401707f`. With scripts disabled, a fresh Chromium login
+and reload per route returned the same instructions after accounting
+for the two session tokens and the reviewed appearance selection.
+No private fragment, presentation probe or submission followed.
+A separate login with scripts enabled exercised local submission.
+This leaves the native transport and ordinary participant journey open.
+
 ### Delivery tasks
 
 | ID | Status | Dependencies | Deliverable and gate |
