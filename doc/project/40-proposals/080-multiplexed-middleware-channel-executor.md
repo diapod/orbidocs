@@ -1542,7 +1542,11 @@ on V2 with two enrolled subjects and separate P015 stores. It uses
 the host's signed-package materialization and current launch checks
 with a test signer. Removing package approval blocks a prepared call.
 Revoking either live grant while the page is queued withholds the
-child response. Reconnect and process restart require fresh grants.
+child response. With the connection held fixed, the writer also withholds
+the queued page after a new signed registration for identical package
+bytes. Republishing the unchanged registration preserves the binding.
+Test the child release decision independently of the parent result.
+Reconnect and process restart require fresh grants.
 Holding the package fixed, the test also rejects old contexts after
 reopening the directory, restoring its sealed snapshot under the
 surviving witness and enrolling a fresh installation.
