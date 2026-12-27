@@ -945,6 +945,15 @@ terminie usunąć powiązanie bez tworzenia znacznika. Utrata potwierdzenia
 wymaga ponownego odczytu. Żadna operacja nie może przeszukiwać publicznych
 rekordów w poszukiwaniu autora.
 
+Jeśli właściciel w odpowiedzi na „Zapomnij” zgłosi oczekujące usuwanie
+w partycji, przekierować do chronionego odczytu listy. Gdy usuwanie
+nadal czeka, pokazać tylko prywatny komunikat z prośbą o odświeżenie.
+Nie pokazywać wierszy, uchwytów, liczników, formularzy ani informacji
+o pustej liście. Oczekujące usuwanie mogło rozpocząć się wcześniej.
+Nie potwierdzać usunięcia wybranego powiązania. Właściciel wznawia
+zapisaną dyspozycję przed udostępnieniem listy. Odświeżenie i restart
+nie powtarzają polecenia zapomnienia. Inne odmowy pozostają odmowami.
+
 Nośniki ogólne muszą odrzucać rozpoznane prywatne dokumenty pamięci
 z kodem `private-custody-carrier-required` przed obserwacją lub wywołaniem
 modelu, rejestracją zdarzenia, dostawą i eksportem kopii aplikacyjnej.

@@ -936,6 +936,15 @@ through the original reconciliation window. After that window remove the
 link without creating a marker. A lost acknowledgement requires a fresh
 read. Neither operation may scan public records for a participant.
 
+A blocked private removal can leave the partition awaiting cleanup.
+On that specific owner response to Forget, redirect to a fresh protected
+list read. If cleanup is still pending, show only a private status and
+ask the participant to reload. Withhold rows, handles, counts, controls
+and any claim that the list is empty. The pending removal may predate
+the selected action. Never claim that this particular link was removed.
+The owner resumes its saved instruction before serving the list. Neither
+reload nor restart repeats a forget command. Other failures remain refusals.
+
 Generic carriers must refuse recognizable private memory documents with
 `private-custody-carrier-required` before model observation or dispatch,
 event capture, delivery or application backup export. Inspect nested JSON
