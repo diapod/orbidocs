@@ -3805,6 +3805,24 @@ replay controls are in Node commit `64ee3012516dbb690ecd77851d32c635bc04ffc4` at
 The original archive remains pinned to the original reader.
 The composite rehearsal remains outside both local claims.
 
+### Coverage and capacity review (2026-12-27)
+
+The first two runs adopted empty databases and raised the request rate in
+their fixture. They did not show that adoption left every earlier topic
+unknown forever, or that a 44-page cut could not finish within its lease at
+the default rate. Failed preparations also kept their plans, flags ended
+leases and readers shared slots with publication admission. The rules above
+now bound each case.
+
+The fresh local A/B/D/E/F1/G run passed 73 named witnesses on Node
+`e969483bcf0b69768598687058b486b8ad53d665` and Orbidocs
+`7b62ef45f6f48a94c33eca67c5de70d7b2da0d0c`. The report and replay controls
+are in Node commit `d5c133040cf19843a4798d59a000f70f3d5506b4` at
+`docs/evidence/agora-publication-delivery/2026-12-27-public-cuts-coverage/README.md`.
+Two limits remain. No operator command starts a fresh coverage generation on
+an existing database. Isolated proof expiry is exercised only with an
+injected deadline.
+
 ## Portable Admission Receipts (2026-10-27)
 
 Planned continuation for
