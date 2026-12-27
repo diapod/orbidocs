@@ -1201,8 +1201,16 @@ joins only surviving candidates on that record to the current pair heads.
 A first choice has no predecessor. Display an existing choice even when
 it is a deferral. A suppressed pair cannot reappear through this review.
 
-Check the same public selection, producer and both private projections
-again after rendering. Discard the whole output on change, including a
+Validate the complete batch through release. For display, use only
+the selected Personal record's finite end, even before the first
+decision. Apply it to the populated suggestion list and the opened
+review, including its controls. An empty or suppressed selection
+reveals no deadline. Another record in the batch can interrupt release
+but cannot supply this display bound. No deadline enters the candidate
+result or the public viewer request.
+
+Check the same public selection, producer, display bound and both private
+projections again after rendering. Discard the whole output on change, including a
 new receipt with the same displayed choice. Hold only private server-side
 selections. Keep the finding, lifecycle and predecessor out of the form.
 The review does not open Personal content or grant a write. This
