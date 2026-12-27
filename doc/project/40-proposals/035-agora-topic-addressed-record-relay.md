@@ -3816,7 +3816,7 @@ the original confirmation even if the operator never saw the response.
 | P035-017 | Prefix catalogue and cost | done | P035-016 | One cut for all eligible topics, exact byte totals and page bounds, empty and denied descendants, budget refusal and F1 threshold choice. Applicable A/B/D/E/G. |
 | P035-016a | Portable signed slice export | todo | P035-016, P104-013 | Qualify the dedicated P037 operation and production node descriptor, scoped disclosure, replay and bounded export. Signed A/B/D/E and P037 regressions in G. |
 | P035-016b | Disconnected slice verification | todo | P035-016a | Gates C/E/G. Recompute the signed directory, exact ordered pages and totals with independent reader trust, zero lookups and denied network. |
-| P035-016c | Explicit coverage recovery on an existing store | todo | P035-016 | Required before production activation of public cuts. Exercise lost and contradictory marks, legacy uncertainty, forward clock jumps, stale confirmation, crashes and repeat recovery. Prove conservative adoption, invalidation of prior handles and preservation of unrelated owner state. |
+| P035-016c | Explicit coverage recovery on an existing store | done | P035-016 | Required before production activation of public cuts. Exercise lost and contradictory marks, legacy uncertainty, forward clock jumps, stale confirmation, crashes and repeat recovery. Prove conservative adoption, invalidation of prior handles and preservation of unrelated owner state. |
 | P035-018 | Compact slice facet filters | deferred | P035-016; privacy review | Relay-published per-slice filters matched locally. Reopen only after a measured bandwidth need. |
 
 ### Local qualification (2026-12-26)
@@ -3867,8 +3867,8 @@ The fresh local A/B/D/E/F1/G run passed 73 named witnesses on Node
 `7b62ef45f6f48a94c33eca67c5de70d7b2da0d0c`. The report and replay controls
 are in Node commit `d5c133040cf19843a4798d59a000f70f3d5506b4` at
 `docs/evidence/agora-publication-delivery/2026-12-27-public-cuts-coverage/README.md`.
-Two limits remain. No operator command starts a fresh coverage generation on
-an existing database. Isolated proof expiry is exercised only with an
+That revision lacked explicit coverage recovery on an existing database.
+The later P035-016c qualification covers it. Isolated proof expiry still uses an
 injected deadline. R3 stands as a defensive rule. Live registration
 currently aligns proof and payload deadlines. The injection tests the
 effect of losing indispensable evidence and does not qualify a natural
@@ -3883,10 +3883,26 @@ with 74 named witnesses and 126 assertions on Node
 `b231be19525218c454137dc9963f9dcb6ea85736`. See Node commit
 `86ac4f434dcf1b3dec099efab4409b0dc84f4bfb` at
 `docs/evidence/agora-publication-delivery/2026-12-27-public-cuts-generation/README.md`.
-Recovery of obsolete leases on reopen does not reset coverage. P035-016c
-remains open. The 94-witness test-key rehearsal also checked DFR novelty
+Recovery of obsolete leases on reopen does not reset coverage. The separate
+94-witness test-key rehearsal also checked DFR novelty
 at the prior observation deadline during download. It grants no formal
 standing to P035-016a/b or P013-DFR-002a.
+
+### Stopped-owner coverage recovery (2026-12-27)
+
+P035-016c passed the local B and G gates alongside the P035-016/017
+regressions on Node `2928659fca833af01de84bd42896fe0640df113b` and Orbidocs
+`ee6c4e8608210afeecb7cd501e5afd4792a77436`. The 83 named witnesses covered
+150 assertions. See Node commit `d962bb49ef8c483e953b966d41987a06cc150a27` at
+`docs/evidence/agora-publication-delivery/2026-12-27-public-cuts-readoption/README.md`.
+
+Explicit confirmation started a fresh observation while preserving known
+losses, later uncertainty, spent IDs and the independent proof hold. An
+injected SQL abort after replacing the marker required a fresh preview.
+This exercises a commit failure without claiming power-loss recovery or
+protection against restoration of the whole machine. The 103-witness
+composite rehearsal used test keys. P104-013 still gates the portable
+exporter, disconnected reader and manual Whisper qualification.
 
 ## Portable Admission Receipts (2026-10-27)
 
