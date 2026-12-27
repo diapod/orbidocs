@@ -758,6 +758,13 @@ initial review profile to 128 distinct pairs and distinct finding IDs.
 Refuse overflow or duplication. Preserve the producer's independent
 per-epoch cap. The participant command cannot supply this set.
 
+Assign a fresh local generation to each completed scan. Serve the
+same immutable batch while that generation is current, including
+an empty result. Never restore an invalidated generation. Verify the
+participant and authority on each access. The generation identifies
+the scan for [private review](036-memarium.md#reviewing-matches-for-a-selected-personal-record).
+It grants no permission and has no effect on existing rejections.
+
 For each admitted `weak-signal-finding.v1` the producer resolves two
 distinct local handles, first the Personal lifecycle and then the public
 statement. It verifies both exact representations and digests before

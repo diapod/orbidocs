@@ -1205,6 +1205,12 @@ joins only surviving candidates on that record to the current pair heads.
 A first choice has no predecessor. Display an existing choice even when
 it is a deferral. A suppressed pair cannot reappear through this review.
 
+Bind the selection to the generation of the complete P078 batch before
+opening the public page. A replacement invalidates the review even when
+the visible pair and every finding ID remain identical. Withhold a late
+form and refuse a submission from an earlier generation. Reopen the
+suggestion for a fresh choice. Keep the generation local to the host.
+
 Validate the complete batch through release. For the source bound,
 use only the selected Personal record's finite end, even before the
 first decision. Apply the same lease limit to the list and the opened
@@ -1429,6 +1435,11 @@ suppression, the last still saw the context rejection. The supervisor
 provided no finding or edit grant to these readers. An installed viewer
 test also withheld the result when the read grant changed during
 rendering.
+
+Node `d047433e7` exercises replacement during rendering on the installed
+Agora channel. A synthetic producer supplied identical findings twice.
+The host withheld the late form and refused the previous intent at the
+submission check. The new review passed that check.
 
 Production finding integration, interactive Personal record selection,
 unattended recovery, deadline changes and migration remain open.
