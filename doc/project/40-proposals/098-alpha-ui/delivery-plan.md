@@ -195,8 +195,9 @@ Node `de1b23992` installs the field under the same UI instance as
 operator presentation. File repair leaves the prior launch refusal intact.
 Node `ee4999190` serves the installed stylesheet at its exact digest path.
 Loopback HTTP tests cover active and inactive content. Inventory review
-`ee953f3ba` adds one static route. Active catalog composition, shell
-integration and rendered checks remain open.
+`ee953f3ba` adds one public static route. See the [supervised Whisper
+placements](#supervised-whisper-placements) for the separate participant
+listener. Full shell integration and active catalog composition remain open.
 
 ### Navigation declaration v1 (P098-002b)
 
@@ -288,6 +289,15 @@ checks cover six guarded GETs and five keys. Node `84c4884ac`, inventory
 private category. Chromium covers a move, hide, fresh launch, both lists
 and logout. Production launch, multi-entry Home and end-to-end
 contribution through result readback remain open.
+
+Scoped P098-003 check on 2026-12-27. Node `98a423e88`, inventory
+`b0b2f9cb2`. The three Rumors placements install appearance from the
+same P091 inputs as navigation. The only route addition is a guarded
+static GET on the supervised listener. Chromium checked fixed and system
+schemes across fresh launches, overrides in both palettes, hover and
+pressed fills, keyboard focus in forced colors, and reflow at 320, 390
+and 1280 CSS pixels. This check leaves Home, browser zoom, localization,
+native delivery and the complete P095 conformance matrix open.
 
 ### Delivery tasks
 
