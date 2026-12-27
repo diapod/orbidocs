@@ -3791,6 +3791,23 @@ independent fences. A crash at any boundary must recover the same decision
 or keep cuts disabled. Retrying the same confirmation cannot reset twice.
 Ordinary reads, publication and erasure remain available independently.
 
+The local preview binds the installation and file identity, marker, coverage
+head and uncertainty, publication inputs, visibility revision, outstanding
+leases and request tombstones. Confirmation requires the same stopped
+installation, an unchanged observation and a trusted clock within 300 seconds
+of the preview. The operator must first reconcile any database restoration
+against the independent owners. The action cannot reconstruct absent request
+IDs or evidence from a discarded copy. Foreign, malformed or partially
+written markers require separate repair. Never overwrite them by guessing.
+
+Only explicit confirmation can reclassify old unbounded adoption flags.
+Adopt existing publications as pre-start rows. Keep exact losses, uncertainty
+through later stamps and compacted loss horizons. An unreadable stamp remains
+unbounded. Replace only the cut fence before committing the new generation.
+A failed SQL commit then leaves a contradictory fence and cuts unavailable.
+A fresh preview can authorize a new attempt. A committed generation spends
+the original confirmation even if the operator never saw the response.
+
 ### Decorrelated Pull Tracker
 
 | ID | Task | Status | Depends on | Completion gate |
