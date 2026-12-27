@@ -674,7 +674,11 @@ seal or cursor is missing. Provisioning grants no authority to run the job.
 
 For the participant installation, require the [P007 installation manager](007-pod-identity-and-tenancy-model.md#local-ownership-and-role-selection)
 for source inspection, stopped provisioning and launch. Bind each decision
-to the current daemon incarnation. Keep both supervision and the independent
+to the current daemon incarnation. Review the final host configuration
+together with the archive selected for that installation. On every restart
+obtain the pairing from the manager's independent inventory. A proposed
+startup file cannot establish or replace this pairing.
+Keep both supervision and the independent
 archive grant live. Losing either or beginning daemon shutdown blocks
 subsequent reads, writes and releases at their next authority check,
 including checks on already open projections.

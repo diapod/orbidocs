@@ -659,7 +659,11 @@ nie uprawnia do uruchomienia zadania.
 
 W instalacji uczestników inspekcja źródła, przygotowanie przy zatrzymanym
 relayu i uruchomienie wymagają [zarządcy instalacji P007](007-pod-identity-and-tenancy-model.md#local-ownership-and-role-selection).
-Każda decyzja dotyczy bieżącego uruchomienia daemona. Zarówno nadzór,
+Każda decyzja dotyczy bieżącego uruchomienia daemona. Zarządca sprawdza
+ostateczną konfigurację hosta wraz z archiwum wybranym dla tej instalacji.
+Przy każdym restarcie ustala to powiązanie na podstawie własnej,
+niezależnej ewidencji. Proponowany plik startowy nie może ustanowić
+ani zmienić tego powiązania. Zarówno nadzór,
 jak i osobne uprawnienie do archiwizacji muszą pozostać aktywne.
 Utrata któregokolwiek lub rozpoczęcie zamykania daemona blokuje dalsze
 odczyty, zapisy i zwalnianie pozycji przy najbliższej kontroli, także
