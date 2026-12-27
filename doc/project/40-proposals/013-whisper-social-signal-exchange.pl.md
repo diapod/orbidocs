@@ -1375,7 +1375,12 @@ strony prefiksu. Wynik pusty wymaga wiarygodnego zera. Nadmiar kończy próbę.
 Nie ma automatycznego zawężenia zapytania. Po pełnej weryfikacji i ponownej
 kontroli dostępu odbiorca udostępnia wynik lokalnie. Oznaczenie ukończenia
 dotyczy tylko migawki. Okno `may-grow` może przy następnym odczycie zawierać
-kolejne rekordy. Harmonogram, atrapy i maskowanie pozostają w DFR-002.
+kolejne rekordy. Przed oceną nowości i sprawdzeniem pojemności odbiorca
+odrzuca wygasłe obserwacje, także te, które wygasły podczas pobierania.
+Jeśli ten sam ID występuje w kilku zweryfikowanych wycinkach o nakładających
+się terminach, odbiorca pamięta go do ostatniego z nich. Odtworzenie
+wyniku nie przedłuża terminu. Harmonogram, atrapy i maskowanie pozostają
+w DFR-002.
 
 [Kwalifikacja lokalna P035](035-agora-topic-addressed-record-relay.md#local-qualification-2026-12-26) obejmuje F1.
 F2 przeszło próbę roboczą z kluczem testowym. Domknięcie DFR-002a wymaga

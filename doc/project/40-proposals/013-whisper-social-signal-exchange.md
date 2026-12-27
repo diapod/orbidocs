@@ -1447,7 +1447,11 @@ coverage and sufficient remaining budget, including equality. Empty requires
 an authenticated zero. Excess cost ends the attempt without narrowing the
 query. Release the collection locally after complete verification and a
 fresh access check. Completion names only this snapshot. A later read of a
-`may-grow` window can add records. Scheduling, decoys and masking remain
+`may-grow` window can add records. At local selection, discard expired
+observations before checking novelty and capacity, including those that
+expired during download. An ID in overlapping verified cuts stays known
+until the last applicable deadline. Replay never renews it.
+Scheduling, decoys and masking remain
 with DFR-002.
 
 The [P035 local qualification](035-agora-topic-addressed-record-relay.md#local-qualification-2026-12-26) covers F1.

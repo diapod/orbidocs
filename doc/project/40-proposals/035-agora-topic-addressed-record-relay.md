@@ -3755,11 +3755,35 @@ even before sweeps. Never copy payload into snapshot state. Reserve space
 for invalidation before opening, sweep with existing retention, expire
 delivery rights at the earliest applicable deadline and keep bounded
 tombstones for replay. A failed preparation releases its active plan at once
-and keeps its tombstone. One principal may hold at most half of the
-tombstones. Keep the concurrency and request rate of readers separate from
+and keeps its tombstone. Changing the relay generation releases all
+superseded leases in that transaction, including plans being prepared.
+On upgrade, reconcile obsolete leases before serving cuts. Neither action
+reopens a spent request. One principal may hold at most 32 of 64 rows
+including tombstones. Keep the concurrency and request rate of readers separate from
 publication admission. A maximum snapshot must fit the default rate within
 its lease. Restoring uncertain state requires reconciliation
 or a fresh coverage start. Copies already disclosed remain outside recall.
+
+#### Operator recovery before production
+
+P035-016c gates production use of both local and portable cuts. A lost
+revision mark, an unresolved pending write or a clock far ahead of real
+time must never trigger automatic re-adoption. A matching mark and a
+clock that has caught up permit ordinary operation again if the history
+is otherwise healthy. Legacy unbounded uncertainty is sticky. The old
+flag alone cannot distinguish adoption from an untrusted write.
+
+Provide an explicit offline operator action under the exclusive owner
+lock. Preview the installation, old generation, observed marker state,
+cause and consequences. Require confirmation bound to that exact state.
+A changed input refuses. A new generation starts at a newly trusted
+observation. It cannot certify earlier history or silently discard known
+uncertainty about later stamps. Reconcile or quarantine future claims.
+Revoke old resumes and retain request tombstones through their original
+horizon. Preserve publications, visibility, admission evidence, holds and
+independent fences. A crash at any boundary must recover the same decision
+or keep cuts disabled. Retrying the same confirmation cannot reset twice.
+Ordinary reads, publication and erasure remain available independently.
 
 ### Decorrelated Pull Tracker
 
@@ -3769,6 +3793,7 @@ or a fresh coverage start. Copies already disclosed remain outside recall.
 | P035-017 | Prefix catalogue and cost | done | P035-016 | One cut for all eligible topics, exact byte totals and page bounds, empty and denied descendants, budget refusal and F1 threshold choice. Applicable A/B/D/E/G. |
 | P035-016a | Portable signed slice export | todo | P035-016, P104-013 | Qualify the dedicated P037 operation and production node descriptor, scoped disclosure, replay and bounded export. Signed A/B/D/E and P037 regressions in G. |
 | P035-016b | Disconnected slice verification | todo | P035-016a | Gates C/E/G. Recompute the signed directory, exact ordered pages and totals with independent reader trust, zero lookups and denied network. |
+| P035-016c | Explicit coverage recovery on an existing store | todo | P035-016 | Required before production activation of public cuts. Exercise lost and contradictory marks, legacy uncertainty, forward clock jumps, stale confirmation, crashes and repeat recovery. Prove conservative adoption, invalidation of prior handles and preservation of unrelated owner state. |
 | P035-018 | Compact slice facet filters | deferred | P035-016; privacy review | Relay-published per-slice filters matched locally. Reopen only after a measured bandwidth need. |
 
 ### Local qualification (2026-12-26)
@@ -3821,7 +3846,10 @@ are in Node commit `d5c133040cf19843a4798d59a000f70f3d5506b4` at
 `docs/evidence/agora-publication-delivery/2026-12-27-public-cuts-coverage/README.md`.
 Two limits remain. No operator command starts a fresh coverage generation on
 an existing database. Isolated proof expiry is exercised only with an
-injected deadline.
+injected deadline. R3 stands as a defensive rule. Live registration
+currently aligns proof and payload deadlines. The injection tests the
+effect of losing indispensable evidence and does not qualify a natural
+early-expiry schedule. A hold on the proof alone causes no loss.
 
 ## Portable Admission Receipts (2026-10-27)
 
