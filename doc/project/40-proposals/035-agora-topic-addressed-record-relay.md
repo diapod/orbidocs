@@ -3660,7 +3660,7 @@ timestamp and an unverified ingress field are insufficient.
 
 | Write or effect | Time evidence and visibility | Coverage consequence |
 |---|---|---|
-| Ordinary local, Matrix v1 | Local stamp before insertion. Resample a stale unbound stamp at the writer barrier. | A regressed clock that still permits publication ends the affected guarantee and invalidates dependent resumes. |
+| Ordinary local, Matrix v1 | Local stamp before insertion. Resample a stale unbound stamp at the writer barrier. | A regressed clock that still permits publication ends the affected guarantee and invalidates dependent resumes. Coverage stays unknown for windows starting at or before the floor it missed. |
 | Matrix v2 and bound room | Preserve the owner's original decision time through recovery. | Import can arrive late. Room completeness is outside this claim. |
 | Witnessed and deferred publication | Preserve the bound reception T0 when publication becomes visible in T1. | Pending and refused attempts contribute no positions. A later cut can grow. |
 | Duplicate, P041, detached | Preserve an existing live position once. Historical-only and private records supply none. | Neither a retry nor a gap in sequence numbers proves loss. |
@@ -3669,6 +3669,10 @@ timestamp and an unverified ingress field are insufficient.
 Capture visibility revision, generation, observation floor, bounds and
 eligible positions in one consistent read under the owner. Establish coverage
 at adoption. Never infer earlier completeness from the oldest surviving row.
+The adoption instant bounds that doubt. Later windows can be complete even
+for topics with earlier records. An earlier row can claim a receipt at or
+after adoption. Extend the uncertainty to the latest such claim in the topic.
+An unreadable claim has no bound.
 Track losses for empty topics too. Known intersection gives `pruned`.
 An uncertainty interval, missing provenance, incomplete backfill or a gap
 gives `coverage-unknown`. A row without required read evidence before a
@@ -3750,7 +3754,11 @@ retries. Do not truncate results. Protect the original retention horizons
 even before sweeps. Never copy payload into snapshot state. Reserve space
 for invalidation before opening, sweep with existing retention, expire
 delivery rights at the earliest applicable deadline and keep bounded
-tombstones for replay. Restoring uncertain state requires reconciliation
+tombstones for replay. A failed preparation releases its active plan at once
+and keeps its tombstone. One principal may hold at most half of the
+tombstones. Keep the concurrency and request rate of readers separate from
+publication admission. A maximum snapshot must fit the default rate within
+its lease. Restoring uncertain state requires reconciliation
 or a fresh coverage start. Copies already disclosed remain outside recall.
 
 ### Decorrelated Pull Tracker
