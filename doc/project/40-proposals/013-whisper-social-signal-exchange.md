@@ -678,6 +678,16 @@ to the current daemon incarnation. Review the final host configuration
 together with the archive selected for that installation. On every restart
 obtain the pairing from the manager's independent inventory. A proposed
 startup file cannot establish or replace this pairing.
+
+When one manager reviews the pair, keep that decision live until the host
+delivers the daemon, supervision and archive control together. Opening the
+stopped host is an intermediate step. Check the pairing before inspection,
+at the authority checks for creation and resumption, and before and after
+launch admission. Apply the earliest applicable deadline. On expiry or
+revocation withhold the handles. A write may already have completed.
+Review any interrupted attachment separately before resuming.
+
+After handoff, the opening deadline has served its purpose.
 Keep both supervision and the independent
 archive grant live. Losing either or beginning daemon shutdown blocks
 subsequent reads, writes and releases at their next authority check,

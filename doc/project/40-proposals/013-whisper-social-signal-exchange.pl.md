@@ -663,8 +663,19 @@ Każda decyzja dotyczy bieżącego uruchomienia daemona. Zarządca sprawdza
 ostateczną konfigurację hosta wraz z archiwum wybranym dla tej instalacji.
 Przy każdym restarcie ustala to powiązanie na podstawie własnej,
 niezależnej ewidencji. Proponowany plik startowy nie może ustanowić
-ani zmienić tego powiązania. Zarówno nadzór,
-jak i osobne uprawnienie do archiwizacji muszą pozostać aktywne.
+ani zmienić tego powiązania.
+
+Gdy jeden zarządca zatwierdza tę parę, decyzja musi obowiązywać aż do
+łącznego przekazania daemona, nadzoru i kontroli archiwum. Otwarcie hosta
+z zatrzymanym relayem jest krokiem pośrednim. Sprawdzać decyzję przed
+inspekcją, przy każdej kontroli uprawnień podczas tworzenia i wznawiania
+oraz przed dopuszczeniem do pracy i po nim. Obowiązuje najwcześniejszy
+z właściwych terminów. Po wygaśnięciu lub cofnięciu decyzji nie wydawać
+uchwytów. Zapis mógł już się zakończyć. Przed wznowieniem osobno sprawdzić
+stan przerwanego przyłączenia.
+
+Po przekazaniu uchwytów termin otwarcia przestaje obowiązywać.
+Zarówno nadzór, jak i osobne uprawnienie do archiwizacji muszą pozostać aktywne.
 Utrata któregokolwiek lub rozpoczęcie zamykania daemona blokuje dalsze
 odczyty, zapisy i zwalnianie pozycji przy najbliższej kontroli, także
 w już otwartym widoku. Restart wymaga
