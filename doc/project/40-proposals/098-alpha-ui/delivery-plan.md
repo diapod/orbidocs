@@ -299,6 +299,13 @@ pressed fills, keyboard focus in forced colors, and reflow at 320, 390
 and 1280 CSS pixels. This check leaves Home, browser zoom, localization,
 native delivery and the complete P095 conformance matrix open.
 
+Scoped return check on 2026-12-27. Node `9203124e8`, inventory
+`784c4685d`. The supervised signed-result reader can return to
+the page of operations used for selection. It shares the Browse
+cursor lifetime and owner recheck. The HTTP fixture exercises a
+second page, reload and consumed forms. This covers one session.
+It does not close P098-014 or P098-022.
+
 ### Delivery tasks
 
 | ID | Status | Dependencies | Deliverable and gate |
