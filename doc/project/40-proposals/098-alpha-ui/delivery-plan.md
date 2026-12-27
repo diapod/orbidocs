@@ -322,6 +322,14 @@ page. That two-minute position is independent of the draft shortcut.
 Restart requires a fresh selection. This covers the Whisper draft
 listener only. Cross-owner activity and module re-admission remain open.
 
+Scoped P098 Whisper check on 2026-12-27. Node `53dec0bc5` shows the
+signed text, topic, nym, declared audience and requested routing terms
+on the private result, first local submission and manual retry views.
+Chromium compared these fields with the selected document and exercised
+keyboard access to the full JSON. The local destination and observed
+admission remain separate. This does not qualify the earlier final
+approval or the complete participant journey.
+
 ### Delivery tasks
 
 | ID | Status | Dependencies | Deliverable and gate |
