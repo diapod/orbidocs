@@ -315,6 +315,13 @@ No private fragment, presentation probe or submission followed.
 A separate login with scripts enabled exercised local submission.
 This leaves the native transport and ordinary participant journey open.
 
+Scoped P098-014 check on 2026-12-27. Node `fbe8e9e2e` exercised
+17 drafts across two supervised Chromium logins. The reader can
+return from detail or candidate review to the originating owner
+page. That two-minute position is independent of the draft shortcut.
+Restart requires a fresh selection. This covers the Whisper draft
+listener only. Cross-owner activity and module re-admission remain open.
+
 ### Delivery tasks
 
 | ID | Status | Dependencies | Deliverable and gate |
