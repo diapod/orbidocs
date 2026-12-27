@@ -959,6 +959,14 @@ statements. Clear expired content and controls before revealing the page,
 without initiating a read or a decision. A fresh request must pass all
 owner checks again.
 
+A draft editor can already hold unsaved private text. Bound its display
+even before the first save. An empty read-only list has no such exposure.
+A populated draft or remembered-statement list, its navigation and any
+missed-deadline notice expire with the verified lease. Within the page
+honor earlier deadlines for individual rows, resume controls, document
+previews and reviews. Hiding a notice leaves it available to its owner
+until dismissal or expiry under the owner's rules.
+
 Apply the lease limit to the whole populated result or local publication
 list, including its navigation. Respect each item's own earlier deadline.
 For a signed document and its local admission, first submission or retry
