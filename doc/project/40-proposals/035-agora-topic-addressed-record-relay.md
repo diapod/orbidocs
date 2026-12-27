@@ -3245,8 +3245,17 @@ the affected scope. No claim may extend across the missing interval.
 Only revalidated coverage permits progress beyond it.
 
 The installation owner enrolls a single consumer for the adopted SQLite
-source generation before enabling archival duties. Enrollment and capacity
-changes are outside the release operation. Resolve the admitted Agora
+source generation before enabling archival duties. Stopped enrollment
+holds the existing writer lease through verification. Open only the
+registered database at its current schema, without creation, migration
+or repair. Require a contiguous retained prefix from position zero on
+each topic and capacity for the entire backlog before first enrollment.
+Reject orphan release positions. Recheck live authority before commit.
+Replaying the exact enrollment preserves all releases and cannot rebind
+the consumer or resize its reservation.
+
+Enrollment and capacity changes are outside the release operation.
+Resolve the admitted Agora
 component and use only its authenticated host channel. The internal POST
 `/internal/agora/admission/release` carries
 [`agora-admission-release.local.v1`](../../schemas/agora-admission-release.local.v1.schema.json).
