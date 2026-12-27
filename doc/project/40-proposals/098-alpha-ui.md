@@ -959,6 +959,13 @@ statements. Clear expired content and controls before revealing the page,
 without initiating a read or a decision. A fresh request must pass all
 owner checks again.
 
+Apply the lease limit to the whole populated result or local publication
+list, including its navigation. Respect each item's own earlier deadline.
+For a signed document and its local admission, first submission or retry
+view, the P015 buffer end also bounds the display. An earlier consent
+cutoff still governs the send control. Expiry of the view does not change
+retention, withdraw consent or authorize a new attempt.
+
 For [rumor-side decisions](036-memarium.md#rumor-side-projection-through-the-supervised-viewer),
 the supervisor can approve a separate read before a Browse login. Only
 an explicit choice from a visible statement opens the private decision
