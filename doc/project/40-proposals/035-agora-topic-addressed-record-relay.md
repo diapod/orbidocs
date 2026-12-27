@@ -3782,6 +3782,21 @@ and formal qualification of P035-016a/b and P013-DFR-002a. Export stays
 disabled without that mapping. No change to P104-022, the hard MVP or
 federation completeness follows.
 
+### Release barrier review (2026-12-27)
+
+A grant checked inside a write transaction may expire while the owner
+commits. Withhold the opening, its replay and each page until the owner
+checks time again after durable commit. Persist expiry even when the grant
+ends at the same instant. Rewinding the clock cannot revive the lease.
+
+The fresh local A/B/D/E/F1/G run passed 67 named witnesses on Node
+`31ad42acffdfaccddc816dfeb2c9cba7444f1ce4` and Orbidocs
+`d6b11b29c49dd3c48e51e6e0e01ff6f01bbe87f9`. The admitted report and
+replay controls are in Node commit `64ee3012516dbb690ecd77851d32c635bc04ffc4` at
+`docs/evidence/agora-publication-delivery/2026-12-27-public-cuts-review/README.md`.
+The original archive remains pinned to the original reader.
+The composite rehearsal remains outside both local claims.
+
 ## Portable Admission Receipts (2026-10-27)
 
 Planned continuation for
