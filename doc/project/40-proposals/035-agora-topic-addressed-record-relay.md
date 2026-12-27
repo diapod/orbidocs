@@ -3245,11 +3245,20 @@ the affected scope. No claim may extend across the missing interval.
 Only revalidated coverage permits progress beyond it.
 
 The installation owner enrolls a single consumer for the adopted SQLite
-source generation before enabling archival duties. Stopped enrollment
-holds the existing writer lease through verification. Open only the
-registered database at its current schema, without creation, migration
-or repair. Require a contiguous retained prefix from position zero on
-each topic and capacity for the entire backlog before first enrollment.
+source generation before enabling archival duties. For first enrollment,
+inspect the stopped registered database under its writer lease using a
+read-only transaction. Check complete coverage and capacity and return
+only the candidate generation. The manager compares this value with its
+independent source inventory before approving enrollment. Inspection
+confers no authority to enroll or start. On restart, compare with the
+originally approved generation. Require a separate decision for a
+replacement source.
+
+Stopped enrollment holds the existing writer lease through verification.
+Open only the registered database at its current schema, without
+creation, migration or repair. Require a contiguous retained prefix
+from position zero on each topic and capacity for the entire backlog
+before first enrollment.
 Reject orphan release positions. Recheck live authority before commit.
 Replaying the exact enrollment preserves all releases and cannot rebind
 the consumer or resize its reservation.
