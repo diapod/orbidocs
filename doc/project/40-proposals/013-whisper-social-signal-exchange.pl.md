@@ -627,6 +627,14 @@ przez harmonogram. Przerwaną stronę wznawia po ostatnim trwale rozliczonym
 ciągłym fragmencie. Jeśli nie może kontynuować, zgłasza niepełne pokrycie
 i odmowę właściciela. Nie naprawia luki celowanym zapytaniem sieciowym.
 
+Sukces uruchomienia S020 dotyczy jednego ograniczonego przebiegu.
+Wynik podaje, czy w inwentarzu odczytanym na początku tego przebiegu
+pozostały pozycje oczekujące na zwolnienie, także w innych tematach.
+Nieudany przebieg nie potwierdza pokrycia. Wcześniejszy sukces nie
+rozstrzyga późniejszej luki. Z wyniku nie można wnioskować o późniejszych
+przyjęciach ani o bieżącej dostępności konkretnego rekordu.
+Wynik pomija liczniki, nazwy tematów i kursory.
+
 Tylko ten konsument zapisuje do [wspólnej kolekcji P036](036-memarium.md#shared-public-archive-producer).
 Przy tych samych publicznych danych, polityce, zegarze i stanie funkcja
 `public_archive_binding` daje ten sam wynik dla rekordów własnych i odebranych.

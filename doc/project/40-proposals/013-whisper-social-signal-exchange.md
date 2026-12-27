@@ -645,6 +645,13 @@ Resume interrupted pages from the last durable contiguous acknowledgement.
 Report incomplete coverage and the owner refusal if a page cannot progress.
 Never use a targeted network lookup to repair a gap.
 
+A successful S020 launch covers one bounded pass. Report whether any
+positions in the inventory captured for that pass still await release,
+including positions on other topics. A failed launch makes no positive
+coverage statement. A prior success cannot cover a later gap. This
+observation says nothing about later admissions or the current availability
+of an individual record. Keep counts, topics and cursors out of this report.
+
 Only this consumer writes the [shared P036 collection](036-memarium.md#shared-public-archive-producer).
 For the same public input, policy, clock and state, `public_archive_binding`
 has the same result for own and received records. Keep public signed
