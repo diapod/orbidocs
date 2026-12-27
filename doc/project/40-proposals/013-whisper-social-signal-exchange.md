@@ -648,9 +648,15 @@ Never use a targeted network lookup to repair a gap.
 The installation owner must explicitly attach the P035 feed. Provisioning
 requires an independent, live decision for the registered source and the
 protected archive and manager directories. Keep these directories separate
-from each other and the module data. With the relay stopped, check the
-retained interval and capacity before creating a collection. Seal the
-installation and initialize its cursor before attaching the feed. A retry
+from each other, the module data, the entire participant profile, its
+sibling activation directory and any P007 file custody directory. Reject
+both nesting directions after resolving aliases at provisioning and launch.
+Use the resolved archive and manager paths for the lifetime of the grant.
+The installation manager must keep their parents trusted and stable.
+
+With the relay stopped, check the retained interval and capacity before
+creating a collection. Seal the installation and initialize its cursor
+before attaching the feed. A retry
 may finish an interrupted attachment only from the same sealed installation
 with intact membership and an initial cursor. After progress, require the
 original reservation. Preserve incomplete state for investigation if the

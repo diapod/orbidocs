@@ -630,8 +630,15 @@ i odmowę właściciela. Nie naprawia luki celowanym zapytaniem sieciowym.
 Właściciel instalacji jawnie podłącza źródło P035. Przygotowanie wymaga
 osobnej, aktualnej decyzji dla zarejestrowanego źródła i chronionych
 katalogów archiwum oraz zarządcy. Katalogi muszą być rozłączne ze sobą
-i z katalogiem danych modułu. Przy zatrzymanym relayu przed utworzeniem
-kolekcji trzeba sprawdzić ciągłość zachowanych pozycji i pojemność.
+oraz z danymi modułu, całym profilem uczestników, sąsiednim katalogiem
+aktywacji i ewentualnym katalogiem klucza P007. Przy przygotowaniu i starcie
+po rozwiązaniu dowiązań trzeba wykluczyć zagnieżdżenie w obu kierunkach.
+Przez cały okres uprawnienia obowiązują tak ustalone ścieżki archiwum
+i zarządcy. Zarządca instalacji zapewnia stabilność i ochronę ich katalogów
+nadrzędnych.
+
+Przy zatrzymanym relayu przed utworzeniem kolekcji trzeba sprawdzić
+ciągłość zachowanych pozycji i pojemność.
 Przed podłączeniem źródła zarządca pieczętuje instalację i inicjuje kursor.
 Przerwane podłączenie można dokończyć tylko dla tej samej zapieczętowanej
 instalacji z nienaruszoną historią członkostwa i początkowym kursorem.
