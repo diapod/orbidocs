@@ -1,0 +1,8 @@
+{
+  "schema": "agora-slice-recovery.local.v1",
+  "phase": "committed",
+  "started": "2026-12-27T12:00:01.000000000Z",
+  "generation": "sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "revision": "2",
+  "confirmation": "2026-12-27T12:00:00.000000000Z@sha256:AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM"
+}
