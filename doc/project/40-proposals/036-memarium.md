@@ -1160,7 +1160,11 @@ when no selected source has a finite end, including on an empty page.
 Recheck both the selected decisions and their bound before releasing
 the fragment. Keep the link result schema unchanged.
 
-At that bound remove the entire private panel, including its controls.
+The [local renderer](098-alpha-ui.md#6-rumors-as-a-distinct-configurable-category)
+also limits a populated panel by the current Vault lease. Compare
+the original source bounds across rendering so a shorter lease
+cannot hide a change to the selected source.
+At the effective bound remove the entire private panel, including its controls.
 Recheck on return before revealing a hidden page. Neither event issues
 a new link query. A fresh read may still show longer-lived decisions.
 This display bound cannot extend source retention or authorize an action.
@@ -1201,9 +1205,9 @@ joins only surviving candidates on that record to the current pair heads.
 A first choice has no predecessor. Display an existing choice even when
 it is a deferral. A suppressed pair cannot reappear through this review.
 
-Validate the complete batch through release. For display, use only
-the selected Personal record's finite end, even before the first
-decision. Apply it to the populated suggestion list and the opened
+Validate the complete batch through release. For the source bound,
+use only the selected Personal record's finite end, even before the
+first decision. Apply the same lease limit to the list and the opened
 review, including its controls. An empty or suppressed selection
 reveals no deadline. Another record in the batch can interrupt release
 but cannot supply this display bound. No deadline enters the candidate

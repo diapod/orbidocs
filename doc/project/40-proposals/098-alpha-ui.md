@@ -950,6 +950,15 @@ authorship index or an inference that every matching rumor concerns the particip
 planned status remains explicit. My activity can reference the same owner views without
 copying private link decisions into propagation.
 
+For each populated private projection, including the list of suggestions
+and the open review, display only until the earlier of the verified Vault
+lease end and any finite source bound. An unbounded source still requires
+the lease end. Withhold a populated projection without a valid display
+deadline. Omit this metadata on empty projections and ordinary public
+statements. Clear expired content and controls before revealing the page,
+without initiating a read or a decision. A fresh request must pass all
+owner checks again.
+
 For [rumor-side decisions](036-memarium.md#rumor-side-projection-through-the-supervised-viewer),
 the supervisor can approve a separate read before a Browse login. Only
 an explicit choice from a visible statement opens the private decision
