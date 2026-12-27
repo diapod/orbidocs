@@ -637,6 +637,17 @@ Przez cały okres uprawnienia obowiązują tak ustalone ścieżki archiwum
 i zarządcy. Zarządca instalacji zapewnia stabilność i ochronę ich katalogów
 nadrzędnych.
 
+Przed zajęciem blokady zapisu zatrzymanego relaya zarządca sprawdza
+rozwiązane ścieżki i rodzaj żądanej operacji. Porównuje oba kanoniczne
+katalogi, przydział zarejestrowanego relaya, generację źródła, kolekcję
+i liczbę zarezerwowanych miejsc z niezależnym wyborem. Dopuszcza krótszy
+termin. Utworzenie i wznowienie wymagają osobnych zgód. Po przeglądzie
+host ponownie sprawdza przypisanie. Odmowa lub zmiana przypisania na tej
+granicy pozostawia oba katalogi i źródło bez zmian. Przed każdym
+sprawdzeniem aktualności decyzji i po nim host sprawdza też nadzór
+i termin. Po rozpoczęciu zapisów przerwanie może pozostawić zainstalowaną
+kolekcję lub zatwierdzone podłączenie.
+
 Przy zatrzymanym relayu przed utworzeniem kolekcji trzeba sprawdzić
 ciągłość zachowanych pozycji i pojemność.
 Przed podłączeniem źródła zarządca pieczętuje instalację i inicjuje kursor.

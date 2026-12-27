@@ -654,6 +654,16 @@ both nesting directions after resolving aliases at provisioning and launch.
 Use the resolved archive and manager paths for the lifetime of the grant.
 The installation manager must keep their parents trusted and stable.
 
+Before taking the stopped writer lease, present the resolved deployment
+and requested action to the manager. Match both canonical roots, registered
+relay allocation, source generation, collection and slot reservation
+against an independent selection. A shorter deadline is allowed. Approval
+for creation cannot authorize resumption or conversely. Check the selection
+again after review. Refusal or a changed mapping at this boundary must
+leave both roots and the feed untouched. Recheck supervision and expiry
+around every live decision. After writes begin, an interruption can leave
+an installed collection or a committed attachment.
+
 With the relay stopped, check the retained interval and capacity before
 creating a collection. Seal the installation and initialize its cursor
 before attaching the feed. A retry
