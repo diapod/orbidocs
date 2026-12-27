@@ -77,6 +77,7 @@ schema_for_file() {
     *.agora-matrix-homeserver-admission.v1.json) echo "$SCHEMAS_DIR/agora-matrix-homeserver-admission.v1.schema.json" ;;
     *.agora-admission-receipt.v1.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v1.schema.json" ;;
     *.agora-admission-receipt.v2.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v2.schema.json" ;;
+    *.agora-slice-recovery.local.v1.json) echo "$SCHEMAS_DIR/agora-slice-recovery.local.v1.schema.json" ;;
     *.agora-topic-slice-core.v1.json) echo "$SCHEMAS_DIR/agora-topic-slice-core.v1.schema.json" ;;
     *.agora-topic-slice-manifest.v1.json) echo "$SCHEMAS_DIR/agora-topic-slice-manifest.v1.schema.json" ;;
     *.agora-topic-slice-page.v1.json) echo "$SCHEMAS_DIR/agora-topic-slice-page.v1.schema.json" ;;
