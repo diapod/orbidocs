@@ -870,7 +870,13 @@ or operator token may stand in for admission.
 After a restart the trusted presenter can recover the signed record
 from a full work page. Keep the page and its permission binding together.
 Select by private reference on that page. A row number cannot identify
-the work on a refreshed page. Resolve the matching sealed locator and
+the work on a refreshed page. To reopen a selection, retain the original
+insertion ceiling and cursor deadline even on page one. Use the same
+owner, view and permission binding. Subsequent preparations cannot
+displace the selected row. A new search still reads the latest page.
+Keep the initial position private to the presenter.
+
+Resolve the matching sealed locator and
 request the passive `result` with its separate grant. Check the original
 work revision before rendering. Withhold the result and local selection
 if the page permission, result grant or verified document changes during
