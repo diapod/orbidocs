@@ -767,6 +767,17 @@ explain how to request a new sign-in. Keep the manager out of the
 limited request handler. A failed proof consumes the approval without
 issuing a session or identifying the cause to the browser.
 
+On contention wait at most one second per installation acquisition.
+Before consumption, return a retryable busy indication and preserve
+the same form and deadline. Never replay a password. Run the derivation
+outside the installation mutex under a per-enrollment guard. Recheck
+the current supervisor, generation, slot and time under the owner before
+consumption. Bind the session and install only separately approved
+purposes in that same critical section. Erase owned password buffers
+after use. A storage, clock or dependency error incurs no strike.
+Authentication failure on an otherwise valid passphrase slot counts as
+a mismatch, including indistinguishable damage to the authentication tag.
+
 Count failed interactive custody proofs per enrollment across login,
 explicit Vault unlock and UI reconnections on the running host. Five
 failures within ten minutes start a full five-minute cooldown. A blocked

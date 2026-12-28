@@ -626,6 +626,9 @@ Pracuje rotacyjnie nad tematami, w ograniczonych porcjach i czasie wyznaczonym
 przez harmonogram. Przerwaną stronę wznawia po ostatnim trwale rozliczonym
 ciągłym fragmencie. Jeśli nie może kontynuować, zgłasza niepełne pokrycie
 i odmowę właściciela. Nie naprawia luki celowanym zapytaniem sieciowym.
+Decyzja operatora o odłączeniu w zatrzymanej instalacji według P035
+trwale kończy to podłączenie. Zachować ostatni uzasadniony kursor
+i zgłaszać niepełne pokrycie także po odzyskaniu pojemności relaya.
 
 Właściciel instalacji jawnie podłącza źródło P035. Przygotowanie wymaga
 osobnej, aktualnej decyzji dla zarejestrowanego źródła i chronionych
@@ -853,12 +856,17 @@ nieaktualnego widoku i wymagać ponownego wyboru pracy. Sama kontrola
 nie rozlicza wyboru, nie tworzy referencji po nadejściu rekordu do
 archiwum i nie cofa wykonanej czynności.
 
-Dla zapisanej dyspozycji pamiętania oznaczyć istniejącą rezerwację
-prywatną dopiero po weryfikacji dokładnego podpisanego potwierdzenia
-lokalnego, pod blokadą partycji i przed zwróceniem wyniku obserwacji.
-Oznaczenie służy wyłącznie rozliczeniu terminu. Przerwanie przed zapisem
-potwierdzenia w P015 nadal wymaga zwykłego odzyskania obserwacji dla tego
-dziennika. Ponowienie zachowuje termin. Sama rezerwacja sprzed aktualizacji
+Przed zapisem oczekującej zmiany limitu sprawdzić wszystkie partycje,
+także wycofane. Numery zablokowanych pozycji w katalogu podać wyłącznie
+zarządcy. Po nieudanej kontroli zachować poprzednią politykę. Awaria po
+zapisie wymaga wznowienia dokładnie tej samej zmiany.
+
+Najpierw zapisać zweryfikowane podpisane potwierdzenie lokalne w P015.
+Dla zapisanej dyspozycji pamiętania oznaczyć następnie prywatną rezerwację
+pod blokadą partycji na potrzeby rozliczenia terminu. W razie błędu
+potwierdzenie i nierozliczona dyspozycja oznaczają nieustalony wynik
+pamiętania. Przy powrocie uzgodnić go z potwierdzenia w pierwotnym
+terminie. Awaria prywatnego magazynu nie ukrywa przyjęcia. Sama rezerwacja sprzed aktualizacji
 nie potwierdza przyjęcia. Utworzenie referencji, blokada odtworzenia
 i zamknięcie okna zużywają ten sam slot. W chwili zamknięcia tylko
 nierozliczona rezerwacja z potwierdzeniem powoduje powiadomienie

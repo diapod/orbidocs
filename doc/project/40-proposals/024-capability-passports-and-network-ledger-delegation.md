@@ -758,8 +758,11 @@ design choices for the local port and require measurement under P024-010.
 The Alpha in-process owner reserves eight session slots per active
 participant, counting pending logins. A login has at most 30 seconds to
 complete. Bind it to one freshly generated session pair on the current
-installation and source. Consume it before verifying control, even on a
-failed attempt, and check activation and time again after verification.
+installation and source. Reserve exclusive use before verifying control. A failed proof consumes
+the login. Only owner contention before consumption may return the same
+unused approval, with the original absolute deadline and no retained
+proof. Recheck the live slot, actor generation, enrollment and time
+after verification and before establishing a session.
 An enrollment handle selects the protected credential. Possession of that
 handle alone proves nothing. An existing unlock cannot establish a session.
 Session validity ends at the earlier of the verified P095 deadline and

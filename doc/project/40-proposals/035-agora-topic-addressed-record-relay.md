@@ -3263,6 +3263,24 @@ Reject orphan release positions. Recheck live authority before commit.
 Replaying the exact enrollment preserves all releases and cannot rebind
 the consumer or resize its reservation.
 
+The SQLite attachment reserves up to 1024 positions across all topics.
+A lost key, an expired grant or a mandatory deletion before acknowledgement
+can eventually block every new admission. Warn the installation owner at
+80 percent and at exhaustion, including on reopen. Recover the original
+consumer first when continuity is still provable.
+
+If that is impossible, stop both the consumer and the relay. The local
+installation owner may explicitly abandon the entire attachment under
+the original exclusive writer lease. Review a digest binding the source,
+generation, consumer, quota and each half-open interval from the released
+prefix to the topic end. Recheck that exact cut under the writer. Record
+the gap and free the reservation atomically. Preserve previous releases.
+A lost reply permits inspection and replay of the same cut. Refuse drift
+and in-place reenrollment. The installation remains incomplete across
+restart even with no backlog. Restart serving without the archive job.
+Future coverage requires a separately approved fresh installation.
+This local operator action grants no consumer authority or repair rights.
+
 Enrollment and capacity changes are outside the release operation.
 Resolve the admitted Agora
 component and use only its authenticated host channel. The internal POST

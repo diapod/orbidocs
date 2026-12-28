@@ -3278,8 +3278,14 @@ outside profile recovery. Fail closed on missing prior state. Never
 retire a generation just because the daemon restarted. Bind increases
 to the exact installation, acknowledged generation and proposed
 resolution under independently verified operator authority. Record
-the selected inputs before publishing a pending generation. Complete
-that pass at its original time before evaluating newer declarations.
+the selected inputs before publishing a pending generation. First
+preflight the timer transition for all enrolled partitions, including
+retired enrollments. On contention or a damaged partition keep the old
+generation and report blocked zero-based directory positions only to
+the installation manager. Never skip a failed partition. Recheck the
+selection and authority before publishing pending. This preflight
+cannot exclude a later failure. Complete a pending pass at its original
+time before evaluating newer declarations.
 Only acknowledge after every enrolled partition has applied it. Resume
 after interruption without restarting the notice interval. A changed
 declaration withholds new decisions until it matches the applied pair.

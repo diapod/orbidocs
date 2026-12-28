@@ -643,7 +643,9 @@ the [covered P035 feed](035-agora-topic-addressed-record-relay.md#covered-local-
 Rotate work across topics in bounded batches under the scheduler deadline.
 Resume interrupted pages from the last durable contiguous acknowledgement.
 Report incomplete coverage and the owner refusal if a page cannot progress.
-Never use a targeted network lookup to repair a gap.
+Never use a targeted network lookup to repair a gap. A stopped operator
+cut under P035 permanently ends this attachment. Keep the last justified
+cursor and show incomplete coverage even after relay capacity returns.
 
 The installation owner must explicitly attach the P035 feed. Provisioning
 requires an independent, live decision for the registered source and the
@@ -853,12 +855,17 @@ without changing the work revision. Withhold an outdated view and
 require a fresh selection. This check cannot settle a choice, create
 a reference on archive arrival or reverse a completed action.
 
-For a saved affirmative choice, mark its existing private reservation
-only after verifying the exact signed local receipt, under the partition
-writer and before acknowledging the observation. This records admission
-for expiry only. An interruption before the P015 receipt write still
-requires ordinary observation recovery for that journal. Replaying a
-verified receipt preserves the deadline. Never infer confirmation from
+Before recording a pending ceiling change, preflight every partition,
+including retired ones. Report blocked directory ordinals only to the
+manager. Preserve the prior policy on failed preflight. A failure after
+the pending write still requires resuming that exact transition.
+
+Save the verified signed local receipt in P015 first. For a saved
+affirmative choice then mark its private reservation under the partition
+writer for expiry. If that step fails, the receipt and outstanding choice
+preserve an unresolved memory outcome. Reconcile from that receipt on
+return, within the original deadline. Never hide admission because of
+a private storage failure. Never infer confirmation from
 a reservation created by an older writer. Creation, suppression and
 closure consume the same slot. At closure only an outstanding confirmed
 slot yields a failure notice. Discard its tag. A delayed cleanup uses
