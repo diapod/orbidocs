@@ -799,9 +799,12 @@ here to avoid collisions), informed by the Creator-Credits attribution graph and
 [P114-006](114-private-reputation-and-benefits-across-nyms.md#domains)
 could deliver an independently authorized creator allocation after
 the contribution policy has settled authorship, dependency shares and
-beneficiary limits. A weight alone authorizes no payment. Test PB05
-against repeated paths and multiple nyms of one beneficiary. Leave
-the single-provider settlement and answer schema unchanged.
+beneficiary limits. Match each share to its private signed `share/ref`
+before assigning value. A weight alone authorizes no payment. Exercise
+[PB05](114-private-reputation-and-benefits-across-nyms.md#boundary-cases)
+across repeated paths, nyms, issuers and award policy revisions. Keep
+one cap rule per earning period. Leave the single-provider settlement
+and answer schema unchanged.
 
 ## Schema Conventions, Identifiers, and Invariants
 

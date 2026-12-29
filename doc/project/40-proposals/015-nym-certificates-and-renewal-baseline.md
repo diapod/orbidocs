@@ -654,8 +654,11 @@ issuer vectors independent of P035 runtime admission.
 
 [P114-002](114-private-reputation-and-benefits-across-nyms.md#collection)
 proposes a private receipt authorized while the signing nym is live.
-Bind the exact accepted act, hidden beneficiary and fresh award return
-public key before retirement. Verify the source owner's countersignature.
+Bind the exact accepted act, private `share/ref`, hidden beneficiary
+commitment, purpose, class, earning period and fresh award return
+public key before retirement. Verify the source owner's countersignature
+over the same fields. PB01 rejects a substituted share even when the
+act and award amount match.
 Keep that receipt separate from issuance transcripts, public succession
 and renewal. PB01 must work without the old signing key. PB09 must
 refuse a new binding claimed after deletion. A claim proves no right

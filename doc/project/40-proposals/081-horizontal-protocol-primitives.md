@@ -744,8 +744,11 @@ hidden holder equality, distinct inputs, corrections and unlinkability
 separately. A verified predicate leaves the grant decision with the
 domain. A presentation nonce cannot enforce single redemption across
 issuers or fresh requests. The settlement owner checks durable spent
-state under PB06–PB07. The existing certificate suite admits no new
-predicate or economic authority.
+state under PB06–PB07. Review the two correction
+[profiles](114-private-reputation-and-benefits-across-nyms.md#lifecycle)
+separately. A spent check alone cannot show whether a particular
+award was withdrawn before posting. The existing certificate suite
+admits no new predicate or economic authority.
 
 ## Completed Implementation Sequence
 
