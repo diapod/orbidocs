@@ -2865,9 +2865,13 @@ Status:
 [P035-022](../../40-proposals/035-agora-topic-addressed-record-relay.md#persona-admission)
 would reuse signed records and [P112 operation proofs](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#linkage).
 Validate the author and exact use at intake and readback. Preserve
-detached rating advances and thread openings across retries. A common
-author key changes neither visibility nor weight. Run NP03–NP07 before
-enabling each route. No additional author kind is active here.
+detached rating advances and thread openings across retries. Keep
+the private comparison separate from final record ID verification.
+Agora receives no private tag, tag digest or refusal trace. In NP04
+the relay and readers see the same events for a refused second rating
+as for an abandoned local draft. A common author key grants no extra
+visibility or weight. Run NP03–NP07 and NP09 before enabling each
+route. No additional author kind is active here.
 
 ### Agora Post-MVP: Whisper Trace Carrier Contract
 

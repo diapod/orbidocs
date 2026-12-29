@@ -326,6 +326,10 @@ apply only the authorized operation, target, scope and term. Grant
 revocation and compromised-key retirement remain with their own
 authorities. Check independent readback after reversal in NP07–NP08.
 A correction cannot restore a retired key or a revoked grant.
+Count scheduled status rounds and retries against the original
+withdrawal deadline. In NP08 inspect public timing across W1 and W2,
+including corrections. Keep that comparison in the synthetic harness.
+Execution gains no permission to collect a persona's other acts.
 
 ### Implementation Seams and Compatibility Gate
 

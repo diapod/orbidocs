@@ -80,7 +80,11 @@ keep the source scoped to the verified matter and epoch even when
 the author explicitly reuses a public nym. Check grants for each act
 and recheck source status before counting. NP03 and NP08 preserve
 disclosure conditions and distinguish a posting bar from removal of
-active influence. Keep the existing fresh-key profile intact.
+active influence. Test two distinct personas in quiet matters of one
+topic. Compare the public status rounds before withdrawal, at its
+deadline and after correction. Record how timing can link both histories
+even when changes are grouped. Preserve the withdrawal deadline and
+the existing fresh-key profile.
 
 ## Purpose
 

@@ -1067,6 +1067,9 @@ use the private subject and the exact operation, topic and term of
 each authorized effect. Neither the number of matching keys nor the
 number of blocked retries adds a finding. Reuse appeal and correction
 readback. NP08 must leave other acts and protected access untouched.
+Repeat [the NP09 confirmation comparison](112-nymosium/persona-privacy-baseline.md#vectors)
+under AP06. Recognizing K in the public corpus cannot authorize
+retrieval or disclosure of which earlier acts qualified.
 
 ### 24. Concrete Mechanisms Remain Community-Policy Objects
 

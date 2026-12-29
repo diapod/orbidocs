@@ -550,7 +550,9 @@ For [P112-020](112-nymosium/nym-personas-and-operation-proofs.md#counting)
 reuse the same rating slot and thread binding across author modes.
 Recognizing Sowa on a signal and a comment creates no revision edge.
 Test the final signed opinion ID in NP04 and the independent reply
-budget in NP05. Keep both retention schedules in force.
+budget in NP05. Apply the [P112-014 schedules](112-nymosium/authorship-continuity.md#scope-retention-review)
+in both deletion orders. Erasing a private reservation cannot end
+the public rating's influence or lift a thread mute.
 
 ### 5. Discussion Surface Is a Later Attached Layer
 
@@ -1595,6 +1597,13 @@ A textless rating, a different topic or a new credential cannot
 create another slot.
 Do not merge legacy counts without comparable evidence.
 
+Reserve the advance privately before asking an office to certify
+the selected author. With a single prior rating, compare a denied
+second attempt with an abandoned draft. Neither changes the viewer's
+projection, counters, cursors or notifications. Keep private refusals
+and slot digests out of viewer and delivery state. Defer a claim
+with missing continuity evidence even after local erasure.
+
 Show unresolved histories without guessing a winner. Preserve the refusal
 before signing under assessment exposure. Apply viewer filtering before
 projecting links, counts, order or old ratings. Reuse verified thread
@@ -1750,7 +1759,7 @@ reverse dependency on P026-007/008 completion or on P098.
 
 | ID | Task | Status | Dependencies | Completion gate |
 |---|---|---|---|---|
-| P026-018 | Project scoped opinions and comments after Alpha | deferred | P112-014, P015-015, P035-021 | Exercise [scoped revisions](#scoped-revisions) with [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Check chosen author visibility without exposing private uniqueness keys. Preserve one rating and thread mutes across independent erasure, retries and key changes. Verify distinct thread authorship, hidden-history parity and no extra weight from aliases or direct copies. |
+| P026-018 | Project scoped opinions and comments after Alpha | deferred | P112-014, P015-015, P035-021 | Exercise [scoped revisions](#scoped-revisions) with [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Check chosen author visibility without exposing private uniqueness keys. Run AU03–AU04 in both deletion orders. Preserve one rating, thread mutes and budgets across retries and key changes. Verify refused draft and hidden-history parity, distinct thread authorship and no extra weight from aliases or direct copies. |
 
 ## Open Questions
 

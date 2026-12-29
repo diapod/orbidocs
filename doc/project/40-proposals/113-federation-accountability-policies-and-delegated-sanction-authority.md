@@ -628,6 +628,10 @@ corrections against independent key and grant status. A private tag
 for W1 cannot locate influence in W2. Require an authorized withdrawal
 path under [G4](112-nymosium/nym-personas-and-operation-proofs.md#gates)
 that works while the author is offline and within the original bound.
+Use the [NP08 comparison](112-nymosium/nym-personas-and-operation-proofs.md#public-correlation)
+for scheduled changes and sparse rounds, including after correction.
+Do not delay the effect to hide a link. Refuse a successor profile
+that cannot meet both the deadline and its privacy limit.
 Any extension of the admitted surface requires its own policy decision.
 P113-001 revision 4 and its limits stay unchanged.
 

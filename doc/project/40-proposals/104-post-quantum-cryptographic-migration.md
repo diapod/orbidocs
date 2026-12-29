@@ -1877,6 +1877,20 @@ Keep participant signatures private. Version new bytes and pin proof
 budgets before admission. This work does not gate P104 closure or
 require late binding.
 
+For [NP03 and NP10](112-nymosium/nym-personas-and-operation-proofs.md#acceptance)
+review distinct signer contributions, renewal continuity and
+cross-scope archive exposure separately. The [CFRG draft, §10.1](https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-per-verifier-linkability-07.html#section-10.1)
+states a limited privacy property for a bounded set of contexts.
+This proposal has no such overall bound. Treat that draft as a
+precedent only. Require an authenticated P104-approved post-quantum
+channel to the counter. Verify a purpose-separated digest of the
+canonical scope and tag. In the persona fixture keep raw tags local
+and prove digest correctness. Erase private proof transcripts at
+invocation end, including refusal and crash. Check captures, logs,
+snapshots and restore against [each cutoff](112-nymosium/persona-privacy-baseline.md#clocks).
+A digest permits equality and may still expose a link after later
+compromise. Prove the required archive bound or reject the profile.
+
 **Post-Alpha research.** [P112-010](112-nymosium.md#late-context-binding)
 evaluates anonymous issuance and local Whisper context binding.
 Require two independent post-quantum assessments under collusion
@@ -1913,8 +1927,12 @@ needs independent assessments of issuance, hidden beneficiary binding,
 status and redemption soundness, and of long-term unlinkability across
 archived receipts, proofs and ledger observations. Include issuer
 collusion, recovery, [beneficiary tags](114-private-reputation-and-benefits-across-nyms.md#cap-origin)
-and key rotation in the PB08 evidence. Admission
-of a signature or transport suite cannot qualify either property.
+and key rotation in the PB08 evidence. Check the same channel,
+digest and erasure requirements at the limit authority, including
+its separately proposed transient tag view. Test whether private
+admission of zero or part of an award is distinguishable through
+issuance or the pooled return. Admission of a signature or transport
+suite cannot qualify either property.
 This research does not block P104 closure.
 
 **Versioning.** Three things change independently:

@@ -542,7 +542,10 @@ zachowaj wspólną dla wszystkich trybów autorstwa rezerwację oceny
 oraz osobne wiązanie z wątkiem. Rozpoznanie Sowy w pogłosce
 i komentarzu nie tworzy relacji między wersjami. W NP04 sprawdź
 ostateczny identyfikator podpisanej opinii, a w NP05 osobny limit
-odpowiedzi. Zachowaj obie reguły retencji.
+odpowiedzi. Sprawdź [terminy z P112-014](112-nymosium/authorship-continuity.md#scope-retention-review)
+w obu kolejnościach usuwania danych. Skasowanie prywatnej rezerwacji
+nie może wyłączyć opublikowanej oceny z wyniku ani znieść wyciszenia
+w wątku.
 
 ### 5. Powierzchnia dyskusji jest późniejszą warstwą dołączaną {#5-discussion-surface-is-a-later-attached-layer}
 
@@ -1667,6 +1670,13 @@ Ocena bez tekstu, inny temat ani nowe poświadczenie nie dają
 dodatkowego miejsca. Nie łącz wcześniejszych wyników bez
 porównywalnych dowodów.
 
+Zarezerwuj zmianę prywatnie, zanim poprosisz urząd o poświadczenie
+wybranego autora. Gdy zasób ma jedną ocenę, porównaj odmowę przyjęcia
+drugiej z porzuceniem szkicu. W obu przypadkach widok odbiorcy, liczniki,
+kursory i powiadomienia pozostają bez zmian. Nie zapisuj prywatnych odmów
+ani skrótów znaczników w stanie widoku lub doręczenia. Gdy brak dowodu
+ciągłości, wstrzymaj operację także po lokalnym usunięciu danych.
+
 Pokaż nierozstrzygnięte historie bez arbitralnego wyboru wersji.
 Przy aktywnej polityce ekspozycji ocen zachowaj odmowę przed podpisaniem.
 Zastosuj filtr widza przed wyświetleniem powiązań, liczników, kolejności
@@ -1834,7 +1844,7 @@ jest odwrotną zależnością od ukończenia P026-007/008 ani P098.
 
 | ID | Zadanie | Status | Zależności | Bramka ukończenia |
 |---|---|---|---|---|
-| P026-018 | Projekcja opinii i komentarzy w wybranym zakresie po alfie | deferred | P112-014, P015-015, P035-021 | Sprawdzić [rewizje i odpowiedzi](#scoped-revisions) w [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Sprawdzić widoczność wybranego autora bez ujawniania prywatnych kluczy unikalności. Zachować jedną ocenę i wyciszenia w wątku przy niezależnym usuwaniu danych, ponowieniach i zmianie klucza. Potwierdzić odrębne autorstwo w różnych wątkach, identyczny widok przy ukrytym i brakującym poprzedniku oraz brak dodatkowej wagi przez aliasy lub bezpośrednie kopie. |
+| P026-018 | Projekcja opinii i komentarzy w wybranym zakresie po alfie | deferred | P112-014, P015-015, P035-021 | Sprawdzić [rewizje i odpowiedzi](#scoped-revisions) w [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Sprawdzić widoczność wybranego autora bez ujawniania prywatnych kluczy unikalności. Wykonać AU03–AU04 w obu kolejnościach usuwania danych. Zachować jedną ocenę, wyciszenia i limity w wątku przy ponowieniach i zmianie klucza. Potwierdzić identyczny widok przy odmowie i porzuceniu szkicu oraz przy ukrytym i brakującym poprzedniku, odrębne autorstwo w różnych wątkach i brak dodatkowej wagi przez aliasy lub bezpośrednie kopie. |
 
 ## Otwarte pytania {#open-questions}
 
