@@ -1,0 +1,249 @@
+.emergat-faq {
+  overflow-wrap: anywhere;
+}
+
+/* Keep the host typography and layout outside the figures and exercise. */
+.emergat-faq :is(.emergat-flow, .emergat-screen, .emergat-vote) {
+  --accent: var(--emergat-accent, #08635b);
+  --rule: var(--emergat-rule, #c2d7d0);
+  --tint: var(--emergat-tint, #edf5f1);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 1.6em 0;
+  color: #172e32;
+  font: .94em/1.5 system-ui, sans-serif;
+  text-align: left;
+  container-type: inline-size;
+}
+
+.emergat-faq figure figcaption {
+  margin: 0;
+  font-style: normal;
+  font-weight: 650;
+  max-width: none;
+}
+
+.emergat-faq .emergat-flow figcaption {
+  color: var(--accent);
+}
+
+.emergat-faq .emergat-flow ol {
+  display: flex;
+  margin: .6em 0 0;
+  padding: 0;
+  gap: 1.5em;
+  list-style: none;
+}
+
+.emergat-faq .emergat-flow ol li {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: .8em .4em;
+  background: var(--tint);
+  border-radius: .45em;
+  text-align: center;
+  font-size: .9em;
+}
+
+.emergat-flow b {
+  display: block;
+}
+
+.emergat-flow li + li::before {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 1.67em;
+  transform: translateY(-50%);
+  color: var(--accent);
+}
+
+.emergat-faq .emergat-screen,
+.emergat-faq .emergat-vote {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: .65em;
+}
+
+.emergat-faq .emergat-screen figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25em 1em;
+  padding: .72em 1em;
+  background: var(--tint);
+  border-radius: .65em .65em 0 0;
+}
+
+.emergat-screen small {
+  white-space: nowrap;
+  color: var(--accent);
+  font-size: .75em;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.emergat-faq .emergat-screen p {
+  margin: .8em 1em 0;
+  font-weight: 650;
+}
+
+.emergat-faq .emergat-screen dl {
+  display: grid;
+  grid-template-columns: minmax(min-content, 42%) 1fr;
+  padding: .2em 1em;
+  margin: 0;
+}
+
+.emergat-faq .emergat-screen :is(dt, dd) {
+  margin: 0;
+  padding: .65em 0;
+  font-weight: 400;
+}
+
+.emergat-faq .emergat-screen dt {
+  color: var(--accent);
+  font-weight: 600;
+  padding-right: .9em;
+}
+
+.emergat-screen dd ~ :is(dt, dd) {
+  border-top: 1px solid var(--rule);
+}
+
+.emergat-scroll {
+  overflow-x: auto;
+}
+
+.emergat-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.emergat-tally {
+  width: 100%;
+  font-size: .93em;
+  overflow-wrap: normal;
+  border: 0;
+  border-collapse: collapse;
+}
+
+.emergat-tally th {
+  font-weight: 650;
+  text-align: left;
+}
+
+.emergat-tally :is(th, td) {
+  min-width: 0;
+  padding: .65em;
+  border-top: 1px solid var(--rule);
+}
+
+.emergat-faq .emergat-vote {
+  padding: min(1.2em, 3.5vw);
+  border-top: .28em solid var(--accent);
+}
+
+.emergat-faq .emergat-vote h4 {
+  margin: 0;
+  font-size: 1.25em;
+}
+
+.emergat-vote :is(.ballots, .results):not([hidden]) {
+  display: grid;
+  gap: .8em;
+  margin: 1em 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10em), 1fr));
+}
+
+.emergat-vote :is(select, button) {
+  font: inherit;
+  padding: .6em;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--accent);
+  border-radius: .4em;
+  cursor: pointer;
+}
+
+.emergat-vote select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: .2em;
+  appearance: auto;
+}
+
+.emergat-vote :is(select, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.emergat-vote button {
+  background: var(--accent);
+  color: white;
+  padding-inline: 1.1em;
+}
+
+.emergat-vote .results > div {
+  background: var(--tint);
+  border-radius: .45em;
+  font-size: .92em;
+  padding: .9em;
+}
+
+.emergat-vote .results strong {
+  display: block;
+  margin-bottom: .35em;
+  color: #923d20;
+  font-size: 1.15em;
+}
+
+.emergat-vote [data-accepted="true"] strong {
+  color: var(--accent);
+}
+
+@container (max-width: 36em) {
+  .emergat-faq .emergat-flow ol {
+    flex-direction: column;
+  }
+
+  .emergat-flow li + li::before {
+    content: "↓";
+    top: auto;
+    bottom: 100%;
+    right: 50%;
+    height: 1.67em;
+    transform: translateX(50%);
+  }
+}
+
+@container (max-width: 26em) {
+  .emergat-faq .emergat-screen dl {
+    display: block;
+  }
+
+  .emergat-faq .emergat-screen dt {
+    padding-bottom: 0;
+  }
+
+  .emergat-faq .emergat-screen dd {
+    padding-top: 0;
+    border: 0;
+  }
+
+  .emergat-tally :is(th, td) {
+    padding: .45em .28em;
+  }
+
+  .emergat-vote select {
+    padding-inline: .2em;
+  }
+
+  .emergat-vote :is(.ballots, .results):not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+}

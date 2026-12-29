@@ -1,0 +1,17 @@
+{% extends "main.html" %}
+
+{% block styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'styles/emergat-faq.css' | url }}">
+{% endblock %}
+
+{% block content %}
+  <div class="emergat-faq" lang="{{ page.meta.lang | e }}">
+    {{ super() }}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'styles/emergat-faq.js' | url }}"></script>
+{% endblock %}

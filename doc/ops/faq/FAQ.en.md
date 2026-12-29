@@ -4,7 +4,10 @@ render_macros: true
 
 # FAQ
 
-Frequently asked operational questions.
+If you’ve been invited to help build Emergat, start with
+[20 questions before our first meeting](emergat-faq.en.md).
+
+## All FAQs
 
 {{ list_faq_pages(locale="en", page=page, summaries=False) }}
 
