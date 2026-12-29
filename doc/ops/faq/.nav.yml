@@ -3,5 +3,6 @@ ignore:
 
 nav:
   - FAQ.en.md
+  - Emergat (PL): emergat-faq.pl.md
   - "*-faq.en.md"
 

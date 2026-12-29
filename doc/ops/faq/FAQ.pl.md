@@ -4,7 +4,10 @@ render_macros: true
 
 # FAQ
 
-Najczęstsze pytania operacyjne.
+Jeśli zaproszono cię do współtworzenia Emergatu, zacznij od
+[20 pytań przed pierwszym spotkaniem](emergat-faq.pl.md).
+
+## Wszystkie FAQ
 
 {{ list_faq_pages(locale="pl", page=page, summaries=False) }}
 
