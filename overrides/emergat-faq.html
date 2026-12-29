@@ -6,9 +6,7 @@
 {% endblock %}
 
 {% block content %}
-  {# To republish, take .emergat-faq from the static build, remove Material's
-     a.headerlink elements and load the two assets in the host layout. #}
-  <div class="emergat-faq" lang="pl">
+  <div class="emergat-faq" lang="{{ page.meta.lang | e }}">
     {{ super() }}
   </div>
 {% endblock %}

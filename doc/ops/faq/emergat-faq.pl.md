@@ -1,5 +1,6 @@
 ---
 template: emergat-faq.html
+lang: pl
 description: >-
   Dwadzieścia pytań dla osób zaproszonych do współtworzenia Emergatu.
   Od wspólnego badania rzeki po podpisy, głosowania i prywatność.
@@ -483,7 +484,11 @@ Od 91. dnia wystarczy nieobecność Janka, żeby Ola i Maja nie mogły utrzyma�
 blokady. Właśnie dlatego przed podpisaniem trzeba zobaczyć wszystkie objęte paktem
 uprawnienia razem i rozważyć skutki każdego ograniczenia.
 
-<section class="emergat-vote" aria-label="Porównanie progów głosowania">
+<section class="emergat-vote" aria-label="Porównanie progów głosowania"
+         data-passed="Przyjęto" data-no-quorum="Brak kworum"
+         data-no-majority="Brak większości" data-not-unanimous="Brak jednomyślności"
+         data-early="Oddano {present} z 3 głosów. Za wnioskiem {yes}."
+         data-late="Za wnioskiem {yes} z 3.">
   <h4 id="glosowanie">Co zmieni jeden głos?</h4>
   <p>Na początku Ola i Maja głosują za utrzymaniem blokady. Janek nie oddaje
   głosu. Porównaj wyniki dla tych samych głosów w dwóch różnych terminach.</p>
