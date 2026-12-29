@@ -10,12 +10,13 @@ description: >-
 
 **Orbiplex a Emergat · Otázky a odpovědi**
 
-Přichází ti pozvání ke spolupráci na vzniku Emergatu. Možná ti někdo chce svěřit
-do péče jeden z klíčů. A možná spoléhá na to, že se v pravou chvíli
-ozveš a řekneš „Počkejme, někoho jsme tu ještě nevyslechli.“
+Přichází ti pozvání ke spolupráci na vzniku Emergatu. Možná ti někdo chce
+svěřit do péče jeden ze zakladatelských klíčů. A možná spoléhá na to, že se
+v pravou chvíli ozveš a řekneš „Moment, někoho jsme ještě nevyslechli.“
 
 Abychom si dokázali představit, co bychom vlastně měli společně vytvořit,
-sejděme se na břehu pomyslné řeky, která protéká velkou částí země.
+sejdeme se o kousek dál na břehu pomyslné řeky, která protéká velkou částí
+země.
 
 [U řeky](#czesc-1) · [Federace](#czesc-2) · [Rozhodování](#czesc-3) ·
 [Soukromí](#czesc-4) · [Společná práce](#czesc-5) ·
@@ -25,8 +26,8 @@ sejděme se na břehu pomyslné řeky, která protéká velkou částí země.
 
 Emergat je první veřejná federace, kterou plánujeme spustit na
 infrastruktuře Orbiplexu. Stejně říkáme i společenství, které ji vytváří.
-Emergat už přijal svou kořenovou listinu. Výběr prvních strážců klíčů
-a spuštění federace nás teprve čekají.
+Emergat už přijal takzvanou kořenovou listinu. Výběr prvních strážců klíčů a
+spuštění federace nás teprve čekají.
 
 Už dnes si můžeš spustit takzvaný uzel a vyzkoušet některé služby.
 Průvodce zakládajícím obřadem, společné hlasování i postup při zneužití
@@ -42,13 +43,16 @@ a soubor pravidel, díky nimž si lidé mohou na síti vytvářet vlastní míst
 a vzájemně je propojovat. Mohou si tam povídat, uchovávat to, na čem se
 dohodli, a zvát další lidi ke spolupráci.
 
-Poslat zprávu na druhý konec republiky nám jde docela dobře.
-O něco hůř se nám daří zjistit, komu vlastně stojí za to ji poslat.
+Díky internetu přestalo při výměně informací záležet na zeměpisné
+vzdálenosti. Poslat zprávu na druhý konec republiky nám jde docela dobře. O
+něco hůř se nám daří zjistit, komu vlastně stojí za to ji poslat.
+Společenská vzdálenost mezi lidmi je pořád značná.
 
 Jak najít lidi, kteří řeší podobný problém, vyměnit si názory a společně
-něco podniknout? Právě k tomu má sloužit bezpečná síť odolná vůči
-výpadkům. Pokud budeme chtít, s hledáním řešení i s organizací práce
-nám může pomoci umělá inteligence.
+něco podniknout? Právě k tomu má sloužit bezpečná infrastruktura Orbiplexu
+odolná vůči výpadkům. Pokud budeme chtít, může nám s hledáním řešení a s
+organizací práce pomoci i umělá inteligence. Může nám také pomoci, aby
+rozdíly v názorech při rozhovoru nezastínily to podstatné.
 
 Představme si síť propojených nástěnek. Každá má své správce.
 Kdo pamatuje někdejší BBS a diskusní skupiny na Usenetu, nejspíš v tom
@@ -69,7 +73,9 @@ odpověď na otázku „Kdy jsme si té změny poprvé všimli?“ Pak se ho
 zeptej, odkud to víme a jestli smíme citovat člověka, který nám o ní
 řekl, až s tím budeme chtít vyjít na veřejnost.
 
-V té jediné otázce se potkávají tři potíže dnešního internetu.
+V téhle jediné otázce se potkávají tři
+[problémy](https://docs.orbiplex.ai/cs/doc/normative/20-vision/VISION/#reverse-adaptation-technika-ktera-potichu-formuje-vztahy)
+dnešního internetu:
 
 - **Kdo o tom místě rozhoduje?** Co skupině zůstane, když provozovatel
   fóra nebo sociální sítě službu ukončí či změní její podmínky?
@@ -114,13 +120,14 @@ pamatujeme si a klademe otázky. Podívejme se, jak nám při každé z těchto
 
 Představ si ráno u řeky.
 
-- **Sensorium** nám pomáhá něčeho si všimnout. Čtečka načte z webu
-  stanice naměřenou teplotu vody a ukáže, odkud a kdy údaj získala.
+- **Sensorium** nám pomáhá něčeho si všimnout.  
+  Čtečka načte z webu meteorologické stanice naměřenou teplotu vody a ukáže,
+  odkud a kdy údaj získala.
 
-- **Memarium** nám pomáhá něco si uchovat. Ola si uloží vybraný údaj
-  spolu s informací o zdroji, místě a čase měření.
+- **Memarium** nám pomáhá něco si uchovat.  
+  Ola si uloží vybraný údaj spolu s informací o zdroji, místě a čase měření.
 
-- **Inquirium** nám umožňuje položit otázku modelu umělé inteligence.
+- **Inquirium** nám umožňuje položit otázku modelu umělé inteligence.  
   Ola ho požádá, aby ve dvou velkých tabulkách našel nesrovnalosti.
 
 <figure class="emergat-flow">
@@ -135,12 +142,12 @@ Představ si ráno u řeky.
 Každá šipka ukazuje jeden z možných dalších kroků. Klidně můžeš skončit
 u odečtu teploty. K rozhovoru s Jankem umělou inteligenci nepotřebuješ.
 
-A co kdybychom k Sensoriu připojili i hodinky, které nosí Ola? S jejím
-souhlasem by mohly předat zprávu, že se jí při prohlížení výsledků měření
-zrychlil tep. Něco ji znepokojilo? Nadchlo? Nebo právě vyběhla po schodech?
-Na to se musíme zeptat Oly. Ona nám může říct, co ji zaujalo a k čemu
-stojí za to se vrátit. Tak chápeme
-[emoce a významy jako telemetrii](https://docs.orbiplex.ai/cs/doc/normative/30-core-values/CORE-VALUES/#emoce-a-vyznamy-jako-telemetrie).
+A co kdybychom k Sensoriu připojili i chytré hodinky, které nosí Ola? S
+jejím souhlasem by mohly předat zprávu, že se jí při prohlížení výsledků
+měření zrychlil tep. Něco ji znepokojilo? Nadchlo? Nebo právě vyběhla po
+schodech? Na to se musíme zeptat Oly. Ona nám může říct, co ji zaujalo a k
+čemu stojí za to se vrátit. Tak chápeme [emoce a významy jako
+telemetrii](https://docs.orbiplex.ai/cs/doc/normative/30-core-values/CORE-VALUES/#emoce-a-vyznamy-jako-telemetrie).
 
 ### 5. Jak může něčí objev přežít rozhovor? {#p05}
 
@@ -185,34 +192,40 @@ pro výměnu informací, kterým říkáme **protokoly**, umožňují programům
 tento rozdíl zachovat. Kdyby chtěla Jankovu soukromou odpověď zveřejnit
 sama Ola, potřebovala by k tomu jeho samostatný souhlas.
 
-Časem se přidávají další skupiny. Teď potřebujeme vědět, podle čeho každá
-z nich pozná tu správnou nástěnku.
+Časem se přidávají další skupiny. Teď potřebujeme vědět, podle čeho každá z
+nich pozná tu správnou „nástěnku s oznámeními“.
 
 ## II. Vlastní federace {#czesc-2}
 
 ### 6. Co znamená, že Emergat má být federací? {#p06}
 
-**Federace je okruh uzlů, které podle společných pravidel ověřují,
-čí rozhodnutí a v jakých věcech mají uznat.** Když někdo vydává vlastní
-server za oficiální Agoru federace, tvůj uzel ověří, kdo se za něj
-zaručil a zda k tomu měl oprávnění.
+**Federace je okruh uzlů, které podle společných pravidel ověřují, čí
+rozhodnutí a v jakých věcech mají uznat.** Když někdo vydává vlastní server
+za oficiální službu federace, tvůj uzel ověří, kdo se za něj zaručil a zda k
+tomu měl oprávnění.
 
-Ke společnému zkoumání řeky nám možná stačí připojit se k existující
-federaci. Proč tedy zakládat vlastní? Abychom sami rozhodli, komu
-svěříme jednotlivá rozhodnutí a jak je budeme moci zpochybnit. Bereme
-tím na sebe i péči o služby a odpovědnost za to, že zasáhneme, když se
-něco pokazí. Třeba když někdo začne rozesílat spam nebo záměrně uvádět
-ostatní v omyl.
+Chceme-li řeku zkoumat společně s lidmi, kterým záleží na jejím osudu, možná
+nám stačí připojit se k existující federaci. Proč tedy zakládat vlastní?
+Abychom sami rozhodli, komu svěříme jednotlivá rozhodnutí a jak je budeme
+moci zpochybnit. Bereme tím na sebe i péči o služby a odpovědnost za to, že
+zasáhneme, když se něco pokazí. Třeba když někdo začne rozesílat spam nebo
+záměrně uvádět ostatní v omyl.
 
-**Orbiplex** je název pro nástroje a pravidla spolupráce. **Emergat**
-je jméno první plánované veřejné federace a jejího společenství.
+Federace může spojovat lidi s velmi různými zájmy a názory, pokud jim
+vyhovují dohodnutá pravidla komunikace, respektování soukromí a vzájemného
+poskytování služeb. Systém umožňuje poskytovat služby jak v rámci
+hospodářské směny, tak i darem.
+
+**Orbiplex** je název pro nástroje a pravidla spolupráce vymezená smlouvami.
+
+**Emergat** je jméno první plánované veřejné federace a jejího společenství.
 V nastavení uzlu ji najdeš pod označením `orbiplex-main`.
 
 Rybáři, přírodovědci, konstruktéři raketových modulů, zaměstnanci
-supermarketů i programátoři mohou využívat tutéž federaci. Každý spolek
-si přitom zachová vlastní způsob rozhodování. Společný projekt může
-přesáhnout i do jiné federace, pokud se obě strany dohodnou na podmínkách
-spolupráce.
+supermarketů i programátoři mohou využívat tutéž federaci. Každé
+společenství si přitom zachová vlastní způsob samosprávy. Společný projekt
+může přesáhnout i do jiné federace, pokud se obě strany dohodnou na
+podmínkách spolupráce.
 
 Každé z těchto společenství si může napsat vlastní ústavu. Může se také
 inspirovat návrhem Ústavy Orbiplexu nebo výslovně přijmout určitou verzi
@@ -222,7 +235,7 @@ do federace takový souhlas neznamenají.
 ### 7. K čemu mě vlastně zvete? {#p07}
 
 Pro začátek k rozhovoru o tom, **jakou odpovědnost jsme ochotni převzít
-jeden za druhého**. U společného stolu potřebujeme různé otázky.
+jeden za druhého**. U společného stolu potřebujeme různé otázky:
 
 - Kdo se postará o to, abychom po výpadku pořád dokázali najít ostatní uzly?
 
@@ -425,11 +438,13 @@ uzavírá hlasování a k výsledku přikládá údaje, podle nichž lze ověři
 že hlasy byly sečteny podle vyhlášených pravidel.
 
 Představme si, že se krátce po spuštění federace objeví podezřelá
-aktualizace programu. V našem příkladu ji může jeden strážce na chvíli
-pozastavit. Aby blokace v počátečním období zůstala v platnosti, musejí
-hlasovat nejméně dva ze tří strážců a návrh musí podpořit více než polovina
-hlasujících. Kdo se zdrží, hlasování se účastní, ale návrh nepodpoří.
-Na rozhodnutí jsou tři dny. Bez potvrzení dočasná blokace vyprší.
+aktualizace softwaru uzlu. Máme podezření, že někdo nepovolaný umístil na
+distribuční server verzi napadenou virem. V našem příkladu může jeden
+strážce aktualizaci ihned na krátkou dobu pozastavit. Aby blokace v
+počátečním období zůstala v platnosti, musejí hlasovat nejméně dva ze tří
+strážců a návrh musí podpořit více než polovina hlasujících. Kdo se zdrží,
+hlasování se účastní, ale návrh nepodpoří. Na rozhodnutí jsou tři dny. Bez
+potvrzení dočasná blokace vyprší.
 
 <figure class="emergat-screen">
   <figcaption>Hlasování · zachování blokace <small>Maketa</small></figcaption>
@@ -569,20 +584,20 @@ zprávy o tom, co se děje u řeky.
    aniž se dozví tvé jméno. Pět pseudonymů jednoho člověka by se v téže
    věci a ve stejném období nemělo počítat jako pět nezávislých zdrojů.
 
-**Zaručí mi to anonymitu?** Samotný pseudonym ji nezaručí. Úřad ví,
-v jaké věci žádáš o poukázku. Když se na jeden malý přítok ptáš jen ty
-a vzápětí se objeví příspěvek, úřad si může obě události spojit a autora
-uhodnout. Kdyby úřad a vydavatel dali své údaje dohromady, také by tě
-mohli poznat. Než se přidáš, stojí za to vědět, kdo má obě instituce
+**Zaručí mi to anonymitu?** Samotný pseudonym ji nezaručí. Úřad ověřující
+oprávnění ví, v jaké věci žádáš o poukázku. Když se na jeden malý přítok
+ptáš jen ty a vzápětí se objeví příspěvek, úřad si může obě události spojit
+a autora uhodnout. Kdyby úřad a vydavatel dali své údaje dohromady, také by
+tě mohli poznat. Než se přidáš, stojí za to vědět, kdo má obě instituce
 skutečně pod kontrolou.
 
 **Můžu si vyzvednout poukázky do zásoby?**
 
-V návrhu pro alfa verzi je u každé poukázky třeba uvést konkrétní věc.
-Pokud už víš, že tě zajímá měření u jezu a stav přítoku, mohl by ti uzel
-s tvým souhlasem připravit předem pro každou z těchto věcí jeden nym
-s osvědčením. Je to volitelné usnadnění. Úřad by se o obou tvých zájmech
-dozvěděl ještě před zveřejněním příspěvků.
+V návrhu pro alfa verzi je u každé poukázky třeba uvést konkrétní věc. Pokud
+už víš, že tě zajímá měření u jezu a stav přítoku, mohl by ti uzel s tvým
+souhlasem připravit předem pro každou z těchto věcí jeden nym s osvědčením.
+Je to volitelné usnadnění. Úřad by se o obou věcech dozvěděl ještě před
+zveřejněním příspěvků.
 
 Chceme také zjistit, zda by šlo získat osvědčení předem, aniž by se
 kterákoli z obou institucí dozvěděla, co tě zajímá. Nym by tvůj uzel
@@ -712,37 +727,45 @@ nebo **se zapojit do diskuse o ní**.
   </dl>
 </figure>
 
-Názor se týká konkrétního materiálu. Můžeš ho vyjádřit slovy, hodnocením
-na stupnici od 1 do 5 nebo obojím. Komentář je příspěvek do diskusního
-vlákna, kde ti na něj někdo může odpovědět. Hodnocení mapy nezvyšuje
-ani nesnižuje Jankovu reputaci.
+Názor se týká konkrétního materiálu. Můžeš ho vyjádřit slovy, hodnocením na
+stupnici od 1 do 5 nebo obojím.
+
+Komentář je příspěvek do diskusního vlákna, kde ti na něj někdo může
+odpovědět. Hodnocení mapy nezvyšuje ani nesnižuje Jankovu reputaci.
 
 **Co mají zvěst, názor a komentář společného?**{#akty-mowy}
 
 Když Ola mluví o uhynulých rybách, upozorňuje ostatní na něco, co se jí
-dotklo. Když zvolíš „4 z 5“, hodnotíš mapu. Když se Janka ptáš na stanici,
-žádáš ho o vysvětlení.
+dotklo. Může z toho vzniknout **zvěst**, která se stane silným signálem,
+pokud se bude týkat více lidí.
 
-Kdyby byl záznam tvé otázky uložený na stovce serverů, kolikrát ses
-vlastně položil Jankovi otázku o stanici? Jednou. Tomu, co se v tu chvíli
-odehrálo, říkáme **řečový akt**. Řečovými akty jsou i zvěst, kterou
-sdílela Ola, a tvé hodnocení mapy.
+Když zvolíš „4 z 5“, hodnotíš mapu, tedy zdroj, který někdo zpřístupnil
+ostatním. Je to **názor**, který nemá žádného ústředního správce.
 
-Představ si, že by provozovatel Agory, kde se tvůj názor objevil, chtěl
-hodnocení vylepšit na „5 z 5“. Má přístup k disku. Stačí to k tomu, aby
-tvým jménem přidal mapě jednu hvězdičku?
+Když se Janka ptáš na meteorologickou stanici, žádáš ho o vysvětlení. Je to
+**komentář** v diskusi.
+
+Když se záznam tvé otázky dostane na stovku serverů, kolikrát vlastně
+zazněla tvá otázka na Janka ohledně stanice? Jednou. A právě tomu, co se v
+tu chvíli odehrálo, říkáme **řečový akt**. Řečovými akty jsou i zvěst,
+kterou sdílela Ola, a tvé hodnocení mapy. Podobu konkrétních artefaktů s
+vlastním umístěním, provozovatelem a vlastníkem získávají teprve tam, kde je
+to potřeba, v softwaru uzlu na tvém počítači.
+
+Představ si, že by provozovatel fóra, kde se tvůj názor objevil, chtěl
+hodnocení vylepšit na „5 z 5“. Má přístup k disku. Stačí to k tomu, aby tvým
+jménem přidal mapě jednu hvězdičku? V Orbiplexu to možné není.
 
 **Tím, že provozovatel platformy uchovává záznam tvé výpovědi, se
 nestává vlastníkem tvého hlasu.** Podle pravidel své služby může příspěvek
 skrýt nebo přestat provozovat server. Pokud si podepsaný záznam ponecháš,
 dá se i nadále ověřit, co zaznělo.
 
-Tato zásada prostupuje celou architekturou Orbiplexu. Už ve vlastním uzlu
-si vybíráš, co a komu chceš říct. Podepisuješ konkrétní sdělení, někdy
-pod pseudonymem. Služby přenášejí a uchovávají jeho záznam a uzel
-příjemce může podpis sám ověřit. Kdyby provozovatel změnil čtyřku na
-pětku, podpis by přestal odpovídat. Pokud po opravě mapy změníš názor,
-nové hodnocení podepíšeš ty.
+Tato zásada prostupuje celou architekturou. Už ve vlastním uzlu si vybíráš,
+co a komu chceš říct. Podepisuješ konkrétní sdělení, někdy pod pseudonymem.
+Služby přenášejí a uchovávají jeho záznam a uzel příjemce může podpis sám
+ověřit. Kdyby provozovatel změnil čtyřku na pětku, podpis by přestal
+odpovídat. Pokud po opravě mapy změníš názor, nové hodnocení podepíšeš ty.
 
 ### 19. Můžu požádat o pomoc umělou inteligenci a nechat si podklady u sebe? {#p19}
 

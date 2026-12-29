@@ -11,12 +11,12 @@ description: >-
 **Orbiplex and Emergat · Questions and answers**
 
 Someone invites you to help build Emergat. Perhaps they’d like to entrust
-you with one of the keys. Or perhaps they’re counting on you to speak up
-at just the right moment and say, “Hang on. There’s someone we haven’t
-heard from yet.”
+you with one of the founding keys. Or perhaps they’re counting on you to
+speak up at just the right moment and say, “Hang on. There’s someone we
+haven’t heard from yet.”
 
-To get a sense of what we’d be building together, let’s meet on the banks
-of an imaginary river that runs through much of the country.
+To get a sense of what we’d be building together, we’ll meet later on the
+banks of an imaginary river that runs through much of the country.
 
 [By the river](#czesc-1) · [Federation](#czesc-2) · [Decisions](#czesc-3) ·
 [Privacy](#czesc-4) · [Working together](#czesc-5) ·
@@ -24,10 +24,10 @@ of an imaginary river that runs through much of the country.
 
 **How far along are we?** *(As of 2026-12-29)*
 
-Emergat is the first public federation we plan to launch using the
-Orbiplex infrastructure. It’s also the name of the community building it.
-Emergat has already adopted its root charter. We still have to choose
-the first Key Guardians and launch the federation.
+Emergat is the first public federation we plan to launch using the Orbiplex
+infrastructure. It’s also the name of the community building it. Emergat has
+already adopted what we call a root charter. We still have to choose the
+first Key Guardians and launch the federation.
 
 You can already run a node and try some of the services. We’re still
 working on the founding ceremony wizard, collective voting and the
@@ -43,13 +43,17 @@ and a set of rules that let people create spaces of their own online and
 connect them to one another. We can talk there, keep a record of what
 we’ve agreed on and invite others to work with us.
 
-We’re quite good at getting a message to the other end of the country.
-We’re a little less good at figuring out who to send it to.
+The Internet has made geographical distance all but irrelevant to the
+exchange of information. We’re quite good at getting a message to the other
+end of the country. We’re a little less good at figuring out who to send it
+to. The social distance can still be considerable.
 
-How do we find people wrestling with a similar problem, compare notes
-and get something done together? That’s what we want a secure, resilient
-network for. If we like, we can ask artificial intelligence to help us
-find solutions and organize the work.
+How do we find people wrestling with a similar problem, compare notes and
+get something done together? That’s what the secure, resilient
+infrastructure of Orbiplex is for. If we like, we can ask artificial
+intelligence to help us find solutions and organize the work. It can also
+help us keep our differences of opinion from crowding out what matters in
+the conversation.
 
 Imagine a network of bulletin boards, each with its own hosts. If you
 remember the old BBSs and Usenet groups, this may sound familiar.
@@ -70,7 +74,9 @@ notice the change?” in five years’ worth of conversation. Then ask them
 how we know and whether we have permission to quote the person who told
 us if we decide to take the matter public.
 
-That one question brings together three difficulties we face online.
+That one question brings together three
+[problems](https://docs.orbiplex.ai/doc/normative/20-vision/VISION/#reverse-adaptation-technology-that-quietly-shapes-relations)
+we face on today’s Internet:
 
 - **Who controls the space?** What does a group get to keep when the
   operator of a forum or social network shuts it down or changes the
@@ -115,15 +121,16 @@ can help us with each of these.
 
 Imagine a morning by the river.
 
-- **Sensorium** helps us notice something. A reader picks up a water
-  temperature reading from the station’s website and shows where and
-  when it got the reading.
+- **Sensorium** helps us notice something.  
+  A reader picks up a water temperature reading from the weather station’s
+  website and shows where and when it got the reading.
 
-- **Memarium** helps us remember. Ola saves a reading she’s chosen,
-  along with its source and where and when the measurement was taken.
+- **Memarium** helps us remember.  
+  Ola saves a reading she’s chosen, along with its source and where and when
+  the measurement was taken.
 
-- **Inquirium** lets us ask an AI model a question. Ola asks it to look
-  for discrepancies between two large tables.
+- **Inquirium** lets us ask an AI model a question.  
+  Ola asks it to look for discrepancies between two large tables.
 
 <figure class="emergat-flow">
   <figcaption>One observation · three things we can do</figcaption>
@@ -137,12 +144,13 @@ Imagine a morning by the river.
 Each arrow shows a possible next step. You can stop at the reading.
 You don’t need AI to talk to Janek.
 
-What if we connected Ola’s watch to Sensorium too? With her permission,
-it could report that her heart rate went up while she was looking at
-the readings. Was she worried? Excited? Had she just run up the stairs?
-We’ll have to ask Ola. She’s the one who can tell us what caught her
-attention and what might be worth another look. That’s what we mean by
-[emotions and meaning as telemetry](https://docs.orbiplex.ai/doc/normative/30-core-values/CORE-VALUES/#emotions-and-meaning-as-telemetry).
+What if we connected Ola’s smartwatch to Sensorium too? With her permission,
+it could report that her heart rate went up while she was looking at the
+readings. Was she worried? Excited? Had she just run up the stairs? We’ll
+have to ask Ola. She’s the one who can tell us what caught her attention and
+what might be worth another look. That’s what we mean by [emotions and
+meaning as
+telemetry](https://docs.orbiplex.ai/doc/normative/30-core-values/CORE-VALUES/#emotions-and-meaning-as-telemetry).
 
 ### 5. How can a discovery outlive the conversation? {#p05}
 
@@ -186,32 +194,39 @@ The rules we agree on for exchanging information, called **protocols**,
 let programs preserve that distinction. If Ola wanted to share Janek’s
 private reply with everyone, she’d need his separate permission.
 
-In time, other groups join in. Now we need to work out how each group
-will recognize the right board.
+In time, other groups join in. Now we need to work out how each group will
+recognize the right “bulletin board”.
 
 ## II. A federation of our own {#czesc-2}
 
 ### 6. What do you mean when you say Emergat will be a federation? {#p06}
 
 **A federation is a circle of nodes that use common rules to check whose
-decisions to recognize and on what matters.** If someone claims that
-their server is the federation’s official Agora, your node checks who
+decisions to recognize and on what matters.** If someone claims that their
+server provides an official service of the federation, your node checks who
 vouched for it and whether they had the authority to do so.
 
-For our river study, joining an existing federation might be enough.
-So why start our own? To decide for ourselves whom to entrust with each
-decision and how we can challenge it. That means maintaining the services
-and responding when things go wrong, for instance when someone starts
-sending spam or deliberately misleading others.
+To study the river with others who care about what happens to it, joining an
+existing federation might be enough. So why start our own? To decide for
+ourselves whom to entrust with each decision and how we can challenge it.
+That means maintaining the services and responding when things go wrong, for
+instance when someone starts sending spam or deliberately misleading others.
 
-**Orbiplex** is the name of the tools and the rules for working together.
+A federation can bring together people with very different interests and
+views if they agree on how to communicate, respect one another’s privacy and
+make services available to each other. The system supports both economic
+exchange and giving services as gifts.
+
+**Orbiplex** is the name of the tools and the rules for working together
+that we spell out in contracts.
+
 **Emergat** is the name of the first planned public federation and its
 community. You’ll find it under `orbiplex-main` in your node settings.
 
 Anglers, naturalists, rocket module builders, supermarket staff and
-programmers can use the same federation. Each association keeps its own
-way of governing itself. A joint project can even span federations if
-both sides agree on how to work together.
+programmers can use the same federation. Each community keeps its own way of
+governing itself. A joint project can even span federations if both sides
+agree on how to work together.
 
 Each community can write its own constitution. It can draw inspiration
 from the draft Orbiplex Constitution or explicitly adopt a particular
@@ -222,7 +237,7 @@ doesn’t imply that consent.
 
 For a start, to talk about **what responsibility we’re willing to take
 for one another**. We need people around the table who ask different
-questions.
+questions:
 
 - Who’ll make sure we can still find the other nodes after an outage?
 
@@ -430,13 +445,14 @@ and when the decision is made. Sometimes the community must also agree.
 It collects votes, closes the ballot and includes enough information
 with the result for others to check the count against the published rules.
 
-Suppose a suspicious software update appears just after the federation
-launches. In our example, one Guardian can put it on hold briefly. During
-the initial period, keeping it on hold requires at least two of the three
-Guardians to vote and more than half of those voting to support the
-motion. An abstention counts toward participation but adds no support.
-There are three days to decide. Without confirmation the temporary hold
-expires.
+Suppose a suspicious update to the node software appears just after the
+federation launches. We suspect that someone without authorization has put a
+virus-infected copy on the distribution server. In our example, one Guardian
+can put the update on hold immediately for a short time. During the initial
+period, keeping it on hold requires at least two of the three Guardians to
+vote and more than half of those voting to support the motion. An abstention
+counts toward participation but adds no support. There are three days to
+decide. Without confirmation the temporary hold expires.
 
 <figure class="emergat-screen">
   <figcaption>Vote · keeping the update on hold <small>Mockup</small></figcaption>
@@ -580,22 +596,20 @@ proposed **Nymosium** design.
    person shouldn’t count as five independent sources on the same matter
    in the same period.
 
-**Does that make me anonymous?** A pseudonym alone can’t guarantee it.
-The office knows what you’re requesting a ticket for. If you’re the
+**Does that make me anonymous?** A pseudonym alone can’t guarantee it. The
+eligibility office knows what you’re requesting a ticket for. If you’re the
 only person asking about a small tributary and a post appears soon
-afterward, the office may put two and two together and guess who wrote
-it. The office and the issuer could also identify you by pooling their
-records. Before joining, it’s worth finding out who actually controls
-each of them.
+afterward, the office may put two and two together and guess who wrote it.
+The office and the issuer could also identify you by pooling their records.
+Before joining, it’s worth finding out who actually controls each of them.
 
 **Can I get tickets ahead of time?**
 
-In the design for the alpha release, you have to specify a particular
-matter for each ticket. If you already know you’re interested in readings
-at the weir and the state of the tributary, your node could, with your
-permission, prepare a certified nym for each in advance. It’s an optional
-convenience. The office would learn about both interests before you
-published anything.
+In the design for the alpha release, you have to specify a particular matter
+for each ticket. If you already know you’re interested in readings at the
+weir and the state of the tributary, your node could, with your permission,
+prepare a certified nym for each in advance. It’s an optional convenience.
+The office would know about both matters before you published anything.
 
 We’d also like to find out whether you could get a certificate in advance
 without telling either office what you’re interested in. Your node would
@@ -731,37 +745,45 @@ Janek shares the first version of a map showing the readings. You can
 </figure>
 
 An opinion concerns a particular piece of work. You can put it into
-words, rate it from 1 to 5 or do both. A comment adds to a thread where
-someone can reply to you. Rating the map leaves Janek’s reputation
-unchanged.
+words, rate it from 1 to 5 or do both.
+
+A comment adds to a thread where someone can reply to you. Rating the map
+leaves Janek’s reputation unchanged.
 
 **What do a rumor, an opinion and a comment have in common?**{#akty-mowy}
 
-When Ola mentions the dead fish, she draws attention to something that
-moved her. When you choose “4 out of 5”, you’re assessing the map. When
-you ask Janek about the station, you’re asking him to explain something.
+When Ola mentions the dead fish, she draws attention to something that moved
+her. Her observation could give rise to a **rumor** that becomes a strong
+signal when it concerns more people.
 
-If a hundred servers stored a copy of your question, how many times did
-you actually ask Janek about the station? Once. We call that one act of
-asking a **speech act**. Ola’s rumor and your rating of the map are
-speech acts too.
+When you choose “4 out of 5”, you’re rating the map, a resource someone has
+shared. That’s an **opinion**. No central authority manages it.
 
-Imagine the host of the Agora where you posted your opinion wants to
-bump your rating up to “5 out of 5”. They have access to the disk. Is
-that enough to give the map one more star on your behalf?
+When you ask Janek about the weather station, you’re asking him to explain
+something. That’s a **comment** in a discussion.
+
+If a hundred servers store a copy of your question, how many times did you
+actually ask Janek about the station? Once. We call that one act of asking a
+**speech act**. Ola’s rumor and your rating of the map are speech acts too.
+It’s only when the node software on your computer needs a record of what you
+said that it gives the act a tangible form, an artifact with a specific
+location, an operator and an owner.
+
+Imagine the host of the forum where you posted your opinion wants to bump
+your rating up to “5 out of 5”. They have access to the disk. Is that enough
+to give the map one more star on your behalf? In Orbiplex, it isn’t.
 
 **The platform owner may keep a record of what you said. Your voice
 still belongs to you.** The host may hide a post under the rules
 of the service or stop running the server. If you keep the signed
 record, it’s still possible to verify what was said.
 
-This principle runs through the entire architecture of Orbiplex. On your
-own node you choose what you want to say and to whom. You sign that
-particular statement, sometimes under a pseudonym. Services carry and
-store the record. The recipient’s node can check the signature itself.
-If the host changed the four to a five, the signature would no longer
-match. If you change your mind once Janek fixes the map, you’re the one
-who signs a new rating.
+This principle runs through the entire architecture. On your own node you
+choose what you want to say and to whom. You sign that particular statement,
+sometimes under a pseudonym. Services carry and store the record. The
+recipient’s node can check the signature itself. If the host changed the
+four to a five, the signature would no longer match. If you change your mind
+once the map is corrected, you’re the one who signs a new rating.
 
 ### 19. Can I ask AI for help and keep my materials on my computer? {#p19}
 

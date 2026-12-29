@@ -10,12 +10,12 @@ description: >-
 
 **Orbiplex i Emergat · Pytania i odpowiedzi**
 
-Ktoś zaprasza cię do współtworzenia Emergatu. Może chce ci powierzyć pieczę
-nad jednym z kluczy, a może liczy na to, że w odpowiedniej chwili zabierzesz
-głos i powiesz "Poczekajmy, kogoś tu jeszcze nie posłuchaliśmy".
+Ktoś zaprasza cię do współtworzenia Emergatu. Może chce ci powierzyć pieczę nad
+jednym z kluczy założycielskich, a może liczy na to, że w odpowiedniej chwili
+zabierzesz głos i powiesz "Moment, kogoś jeszcze nie wysłuchaliśmy".
 
-Żeby zobaczyć, co właściwie mielibyśmy razem tworzyć, spotkajmy się nad wyobrażoną
-rzeką, która płynie przez sporą część kraju.
+Żeby zobaczyć, co właściwie mielibyśmy razem tworzyć, w dalszej części spotkamy się
+nad wyobrażoną rzeką, która płynie przez sporą część kraju.
 
 [Nad rzeką](#czesc-1) · [Federacja](#czesc-2) · [Decyzje](#czesc-3) ·
 [Prywatność](#czesc-4) · [Wspólna praca](#czesc-5) ·
@@ -24,9 +24,9 @@ rzeką, która płynie przez sporą część kraju.
 **Na jakim jesteśmy etapie?** *(Stan na 2026-12-29)*
 
 Emergat to pierwsza planowana publiczna federacja korzystająca z infrastruktury
-Orbipleksu. Tak nazywamy też społeczność, która ją tworzy. Emergat ma już
-przyjętą kartę korzenia. Wybór pierwszych strażników kluczy i uruchomienie federacji
-są jeszcze przed nami.
+Orbipleksu. Tak nazywamy też społeczność, która ją tworzy. Emergat ma już przyjętą
+tzw. kartę korzenia. Wybór pierwszych strażników kluczy i uruchomienie federacji są
+jeszcze przed nami.
 
 Można już uruchomić tzw. węzeł i wypróbować część usług. Kreator ceremonii
 założycielskiej, wspólne głosowania i opisany dalej sposób rozliczania nadużyć
@@ -42,13 +42,17 @@ dzięki którym ludzie mogą tworzyć własne miejsca w sieci i łączyć je z
 tam rozmawiać, zachowywać wspólne ustalenia i zapraszać innych do
 współpracy.
 
-Z przesłaniem wiadomości na drugi koniec kraju radzimy sobie całkiem nieźle.
-Trochę gorzej z ustaleniem, komu właściwie warto ją przesłać.
+Internet unieważnił geograficzny dystans w obrocie informacją. Z przesłaniem
+wiadomości na drugi koniec kraju radzimy sobie całkiem nieźle. Trochę gorzej
+z ustaleniem, komu właściwie warto ją przesłać. Odległość społeczna wciąż pozostaje
+spora.
 
-Jak odnaleźć ludzi, którzy mierzą się z podobnym problemem, wymienić poglądy
-i razem coś zdziałać? Temu ma służyć bezpieczna, odporna na zakłócenia sieć.
-Jeśli zechcemy, w szukaniu rozwiązań i organizowaniu pracy może nam pomóc
-sztuczna inteligencja.
+Jak odnaleźć ludzi, którzy mierzą się z podobnym problemem, wymienić poglądy i razem
+coś zdziałać? Temu ma służyć bezpieczna, odporna na zakłócenia infrastruktura
+Orbipleksu. Jeżeli zechcemy, w szukaniu rozwiązań i organizowaniu pracy może nam
+dodatkowo pomóc asysta sztucznej inteligencji. Jej zadaniem jest nie tylko pomoc
+organizacyjna, lecz również wspieranie w tym, aby różnice w poglądach nie dominowały
+w rozmowach nad tym, co istotne.
 
 Wyobraźmy sobie zbiór połączonych tablic ogłoszeń, z których każda ma własnych
 gospodarzy. Kto pamięta dawne BBS-y i grupy na Usenecie, rozpozna w tym pomyśle coś
@@ -68,7 +72,9 @@ Poproś kogoś, kto dołączył dziś, żeby odnalazł w pięcioletniej rozmowi
 pytanie "Kiedy po raz pierwszy zauważyliśmy zmianę?". Potem poproś o wskazanie, skąd
 to wiemy i czy wolno zacytować rozmówcę, gdy sprawa ma stać się bardziej publiczna.
 
-W tej jednej kwestii spotykają się trzy kłopoty dzisiejszego Internetu.
+W tej jednej kwestii spotykają się trzy
+[kłopoty](https://docs.orbiplex.ai/pl/doc/normative/20-vision/VISION/#reverse-adaptation-technika-ktora-po-cichu-ksztatuje-relacje)
+dzisiejszego Internetu:
 
 - **Władza nad miejscem.** Co zostaje grupie, gdy operator (np. forum czy serwisu
   społecznościowego) zamknie usługę albo zmieni jej warunki? Chcemy móc prowadzić
@@ -84,9 +90,9 @@ W tej jednej kwestii spotykają się trzy kłopoty dzisiejszego Internetu.
 ### 3. Co to znaczy, że mam własny węzeł? {#p03}
 
 Na własnym komputerze uruchamiasz program. Gdy otwierasz jego panel, widzisz swoje
-sprawy, wiadomości i dostępne usługi. Działająca w tle usługa przechowuje dane,
-sprawdza uprawnienia i porozumiewa się z innymi takimi usługami. To twój
-**węzeł** (ang. *node*).
+sprawy, wiadomości i dostępne serwisy. Działająca w tle usługa przechowuje dane,
+sprawdza uprawnienia i porozumiewa się z innymi takimi usługami. To twój **węzeł**
+(ang. *node*).
 
 Gdy podobne węzły współpracują ze sobą, mówimy o **roju** (ang. *swarm*).
 
@@ -105,20 +111,21 @@ odzyskasz własne materiały, jeżeli biblioteka zakończy obsługę węzła.
 
 ### 4. Jakie "organy" ma węzeł? {#p04}
 
-Co właściwie robimy, gdy próbujemy się czegoś dowiedzieć? Między innymi
-zauważamy, zapamiętujemy i zadajemy pytania. Przyjrzyjmy się, jak w każdej
-z tych czynności może nam pomóc węzeł.
+Co właściwie robimy, gdy próbujemy się czegoś dowiedzieć? Między innymi zauważamy,
+zapamiętujemy i zadajemy pytania. Przyjrzyjmy się, jak w każdej z tych czynności może
+nam pomóc węzeł.
 
 Wyobraź sobie poranek nad rzeką.
 
-- **Sensorium** pozwala coś zauważyć. Czytnik pobiera ze strony stacji
-  pomiar temperatury wody i pokazuje, skąd i kiedy go uzyskał.
+- **Sensorium** pozwala coś zauważyć.  
+  Czytnik pobiera ze strony stacji pogodowej pomiar
+  temperatury wody i pokazuje, skąd i kiedy go uzyskał.
 
-- **Memarium** pozwala coś zachować. Ola odkłada wybrany odczyt razem
-  z informacją o źródle, miejscu i czasie pomiaru.
+- **Memarium** pozwala coś zachować.  
+  Ola odkłada wybrany odczyt razem z informacją o źródle, miejscu i czasie pomiaru.
 
-- **Inquirium** pozwala zadać pytanie modelowi AI. Ola prosi o znalezienie
-  rozbieżności między dwiema dużymi tabelami.
+- **Inquirium** pozwala zadać pytanie modelowi AI.  
+  Ola prosi o znalezienie rozbieżności między dwiema dużymi tabelami.
 
 <figure class="emergat-flow">
   <figcaption>Jedna obserwacja · trzy czynności</figcaption>
@@ -132,12 +139,12 @@ Wyobraź sobie poranek nad rzeką.
 Każda strzałka oznacza możliwy kolejny krok. Możesz poprzestać na odczycie. Do
 rozmowy z Jankiem nie potrzebujesz sztucznej inteligencji.
 
-A co, gdyby do Sensorium podłączyć również zegarek Oli? Za jej zgodą mógłby
-przekazać informację, że przy przeglądaniu pomiarów przyspieszyło jej tętno.
-Czy coś ją zaniepokoiło, czy podekscytowało, a może właśnie wbiegła po
-schodach? O to trzeba zapytać Olę. To ona może powiedzieć, co zwróciło jej
-uwagę i do czego warto wrócić. Tak rozumiemy
-[emocje i znaczenia jako telemetrię](https://docs.orbiplex.ai/pl/doc/normative/30-core-values/CORE-VALUES/#emocje-i-znaczenia-jako-telemetria).
+A co, gdyby do Sensorium podłączyć również inteligentny zegarek Oli? Za jej zgodą
+mógłby przekazać informację, że przy przeglądaniu pomiarów przyspieszyło jej tętno.
+Czy coś ją zaniepokoiło, czy podekscytowało, a może właśnie wbiegła po schodach? O to
+trzeba zapytać Olę. To ona może powiedzieć, co zwróciło jej uwagę i do czego warto
+wrócić. Tak rozumiemy [emocje i znaczenia jako
+telemetrię](https://docs.orbiplex.ai/pl/doc/normative/30-core-values/CORE-VALUES/#emocje-i-znaczenia-jako-telemetria).
 
 ### 5. Jak czyjeś odkrycie przetrwa dłużej niż rozmowa? {#p05}
 
@@ -175,13 +182,13 @@ uwagę i do czego warto wrócić. Tak rozumiemy
 
 Janek mógł napisać "W maju przeniesiono stację" dwa razy, słowo w słowo.
 Za pierwszym razem odpowiedział Oli. Za drugim powiadomił całą grupę.
-**Te same słowa, dwa różne [akty mowy](#akty-mowy).** Uzgodnione reguły
+**Te same słowa, a dwa różne [akty mowy](#akty-mowy).** Uzgodnione reguły
 wymiany informacji, zwane **protokołami**, pozwalają programom zachować tę
 różnicę. Gdyby to Ola chciała ogłosić wszystkim prywatną odpowiedź Janka,
 potrzebowałaby jego osobnej zgody.
 
 Z czasem dołączają inne grupy. Teraz trzeba ustalić, po czym każda z nich
-rozpozna właściwą tablicę.
+rozpozna właściwą "tablicę wymiany ogłoszeń".
 
 ## II. Własna federacja {#czesc-2}
 
@@ -189,23 +196,30 @@ rozpozna właściwą tablicę.
 
 **Federacja to krąg węzłów, które według wspólnych zasad sprawdzają,
 czyje decyzje uznać i w jakich sprawach.** Gdy ktoś przedstawia własny serwer
-jako oficjalną Agorę federacji, twój węzeł sprawdza, kto za niego poręczył
+jako oficjalną usługę federacji, twój węzeł sprawdza, kto za niego poręczył
 i czy miał do tego prawo.
 
-Do wspólnego badania rzeki może nam wystarczyć dołączenie do istniejącej
-federacji. Po co więc tworzyć własną? Żeby samodzielnie ustalić, komu
-powierzymy poszczególne decyzje i jak będziemy mogli je zakwestionować. Bierzemy
-wtedy na siebie utrzymanie usług i reagowanie, kiedy coś pójdzie źle – na przykład
-ktoś zacznie spamować bądź dezinformować innych.
+Do wspólnego badania rzeki w grupie zainteresowanych jej losem osób może nam
+wystarczyć dołączenie do istniejącej federacji. Po co więc tworzyć własną? Żeby
+samodzielnie ustalić, komu powierzymy poszczególne decyzje i jak będziemy mogli je
+kwestionować. Bierzemy wtedy na siebie utrzymanie usług i reagowanie, kiedy coś
+pójdzie źle – na przykład ktoś zacznie spamować bądź dezinformować innych.
 
-**Orbiplex** to nazwa narzędzi i reguł współpracy. **Emergat** to nazwa pierwszej
-planowanej federacji publicznej i jej społeczności. W ustawieniach węzła jej
-identyfikatorem jest `orbiplex-main`.
+Federacja może łączyć ludzi o bardzo różnych zainteresowaniach i poglądach, jeżeli
+odpowiadają im przyjęte zasady komunikacji, poszanowania prywatności i wzajemnego
+udostępniania usług (w trybie ekonomicznej wymiany bądź daru – system obsługuje oba
+te porządki).
+
+**Orbiplex** to nazwa narzędzi i określonych kontraktami reguł
+współpracy.
+
+**Emergat** to nazwa pierwszej planowanej federacji publicznej i jej
+społeczności. W ustawieniach węzła jej identyfikatorem jest `orbiplex-main`.
 
 Wędkarze, przyrodnicy, budowniczy modułów rakietowych, pracownicy supermarketów
-i programiści mogą korzystać z tej samej federacji, a każde stowarzyszenie zachowuje
-własny ustrój. Wspólny projekt może sięgać także do innej federacji, jeżeli obie
-strony uzgodnią warunki współpracy.
+i programiści mogą korzystać z tej samej federacji, a każda zachowuje własny
+ustrój. Wspólny projekt może sięgać także do innej federacji, jeżeli obie strony
+uzgodnią warunki współpracy.
 
 Każda z tych społeczności może napisać własną konstytucję. Może też
 zainspirować się projektem Konstytucji Orbipleksu albo jawnie przyjąć
@@ -214,8 +228,8 @@ ani przystąpienie do federacji nie oznacza takiej zgody.
 
 ### 7. Do czego właściwie mnie zapraszacie? {#p07}
 
-Na początek do rozmowy o tym, **jaką odpowiedzialność jesteśmy gotowi wziąć za
-siebie nawzajem**. Przy wspólnym stole potrzebne są różne pytania.
+Na początek do rozmowy o tym, **jaką odpowiedzialność jesteśmy gotowi wziąć za siebie
+nawzajem**. Przy wspólnym stole potrzebne są różne pytania:
 
 - Kto zadba o to, żeby po awarii nadal można było odnaleźć pozostałe węzły?
 
@@ -290,7 +304,7 @@ W praktyce potrzebujesz czasu na czytanie zmian, bezpiecznego miejsca na osobny
 klucz i jego kopię oraz sposobu szybkiego powiadomienia pozostałych, gdy
 podejrzewasz utratę kontroli nad kluczem.
 
-Zanim przyjmiesz rolę, ustal z grupą, **jak często trzeba będzie reagować, kto
+Zanim przyjmiesz rolę, ustal z grupą, **jak często trzeba będzie reagować, kto
 pomoże w razie awarii i jak przekazać rolę następcy**. Przy planowej zmianie
 składu dotychczasowi i nowi strażnicy zatwierdzają przejście. Następca korzysta
 z własnego klucza.
@@ -418,11 +432,12 @@ głosowanie i dołącza do wyniku dane pozwalające sprawdzić, czy głosy poli
 ogłoszonych reguł.
 
 Załóżmy, że zaraz po uruchomieniu federacji pojawiła się podejrzana aktualizacja
-programu. W naszym przykładzie jeden klucznik może ją na krótko wstrzymać. Żeby
-utrzymać blokadę w okresie rozruchu, głos musi oddać co najmniej dwoje z trojga
-strażników, a wniosek musi poprzeć ponad połowa głosujących. Kto się wstrzymuje,
-bierze udział, ale nie popiera wniosku. Na decyzję są trzy dni. Gdy zabraknie
-potwierdzenia, doraźna blokada wygaśnie.
+programu węzła i podejrzewamy, że ktoś niepowołany umieścił zainfekowaną wirusem
+wersję na serwerze dystrybucyjnym. W naszym przykładzie jeden klucznik może ją
+momentalnie na krótko wstrzymać. Żeby utrzymać blokadę w okresie rozruchu federacji,
+głos musi oddać co najmniej dwoje z trojga strażników, a wniosek musi poprzeć ponad
+połowa głosujących. Kto się wstrzymuje, bierze udział, ale nie popiera wniosku. Na
+decyzję są trzy dni. Gdy zabraknie potwierdzenia, doraźna blokada wygaśnie.
 
 <figure class="emergat-screen">
   <figcaption>Głosowanie · utrzymanie blokady <small>Makieta</small></figcaption>
@@ -560,19 +575,19 @@ o rzece.
    bez poznania twojego nazwiska. Pięć pseudonimów tej samej osoby nie powinno
    dać pięciu niezależnych źródeł w tej samej sprawie i tym samym okresie.
 
-**Czy to daje anonimowość?** Sam pseudonim jej nie gwarantuje. Urząd wie, w jakiej
-sprawie prosisz o bilet. Jeżeli tylko ty pytasz o jeden mały dopływ, a chwilę później
-ukazuje się wpis, urząd może skojarzyć oba zdarzenia i odgadnąć autora. Gdyby urząd
-i wystawca połączyli posiadane dane, również mogliby cię rozpoznać. Przed
-przystąpieniem warto wiedzieć, kto faktycznie kontroluje obie instytucje.
+**Czy to daje anonimowość?** Sam pseudonim jej nie gwarantuje. Urząd dopuszczający
+wie, w jakiej sprawie prosisz o bilet. Jeżeli tylko ty pytasz o jeden mały dopływ,
+a chwilę później ukazuje się wpis, urząd może skojarzyć oba zdarzenia i odgadnąć
+autora. Gdyby urząd i wystawca połączyli posiadane dane, również mogliby cię
+rozpoznać. Przed przystąpieniem warto wiedzieć, kto faktycznie kontroluje obie
+instytucje.
 
 **Czy mogę pobrać bilety na zapas?**
 
-W projekcie alfy przy każdym bilecie trzeba wskazać konkretną sprawę.
-Jeśli wiesz już, że interesują cię pomiary przy jazie i stan dopływu, węzeł
-mógłby za twoją zgodą przygotować zawczasu poświadczony nym dla każdej
-z tych spraw. To opcjonalne ułatwienie. Urząd poznałby obie sprawy jeszcze
-przed publikacją.
+W projekcie wydania alfa przy każdym bilecie trzeba wskazać konkretną sprawę. Jeżeli
+wiesz już, że interesują cię pomiary przy jazie i stan dopływu, węzeł mógłby za twoją
+zgodą przygotować zawczasu poświadczony nym dla każdej z tych spraw. To opcjonalne
+ułatwienie. Urząd poznałby obie sprawy jeszcze przed publikacją.
 
 Chcemy też zbadać, czy można uzyskać poświadczenie na zapas bez ujawniania
 urzędom, co cię interesuje. Dopiero przy publikacji twój węzeł powiązałby nym
@@ -698,35 +713,43 @@ się do rozmowy o niej**.
 </figure>
 
 Opinia dotyczy konkretnego materiału. Możesz ją wyrazić słowami, oceną w skali
-od 1 do 5 albo na oba sposoby. Komentarz wnosi wypowiedź do wątku, w którym
-można na nią odpowiedzieć. Ocena mapy nie obniża ani nie podwyższa reputacji
-Janka.
+od 1 do 5 albo na oba sposoby.
+
+Komentarz wnosi wypowiedź do wątku, w którym można na nią odpowiedzieć. Ocena mapy
+nie obniża ani nie podwyższa reputacji Janka.
 
 **Co mają ze sobą wspólnego pogłoska, opinia i komentarz?**{#akty-mowy}
 
-Mówiąc o śniętych rybach, Ola zwraca uwagę innych na coś, co ją poruszyło.
-Wybierając "4 z 5", oceniasz mapę. Pytając Janka o stację, prosisz go
-o wyjaśnienie.
+Mówiąc o śniętych rybach, Ola zwraca uwagę innych na coś, co ją poruszyło i co może
+być materiałem na **pogłoskę**, która stanie się silnym sygnałem, gdy będzie
+dotyczyła większej liczby osób.
 
-Gdyby zapis twojego pytania znalazł się na stu serwerach, ile razy właściwie
-zdarzyło ci się zapytać Janka o stację? Raz. I ten jeden raz nazywamy tu
-**aktem mowy**. Aktami mowy są też pogłoska Oli i twoja ocena mapy.
+Wybierając "4 z 5", oceniasz mapę (udostępniony zasób). To **opinia** pozbawiona
+centralnego zarządcy.
 
-Wyobraź sobie, że gospodarz Agory, na której ukazała się twoja opinia,
-chciałby poprawić ocenę na "5 z 5". Ma dostęp do dysku. Czy to wystarczy,
-żeby w twoim imieniu dodać mapie jedną gwiazdkę?
+Pytając Janka o stację pogodową, prosisz go o wyjaśnienie. To **komentarz**
+w dyskusji.
+
+Gdy zapis twojego pytania trafia na sto serwerów, to ile razy właściwie zdarzyło ci
+się zapytać Janka o stację? Raz. I ten jeden raz nazywamy tu **aktem mowy**. Aktami
+mowy są też pogłoska Oli i twoja ocena mapy. Urzeczowionymi artefaktami (z określonym
+miejscem, operatorem i właścicielem) stają się dopiero tam, gdzie to potrzebne
+– w oprogramowaniu węzłowym twojego komputera.
+
+Wyobraź sobie, że gospodarz forum, na którym ukazała się twoja opinia, chciałby
+poprawić ocenę na "5 z 5". Ma dostęp do dysku. Czy to wystarczy, żeby w twoim imieniu
+dodać mapie jedną gwiazdkę? W Orbipleksie jest to niemożliwe.
 
 **To, że właściciel platformy przechowuje zapis twojej wypowiedzi, nie czyni
 go właścicielem twojego głosu.** Może zgodnie z zasadami swojej usługi
 ukryć wpis albo przestać prowadzić serwer. Jeśli zachowasz podpisany zapis,
 nadal można sprawdzić, co zostało powiedziane.
 
-Ta zasada przenika całą architekturę Orbipleksu. Już w twoim węźle wybierasz,
-co i komu chcesz powiedzieć. Podpisujesz konkretną wypowiedź, czasem pod
-pseudonimem. Usługi przenoszą i przechowują jej zapis, a węzeł odbiorcy
-może sam sprawdzić podpis. Gdyby gospodarz zmienił czwórkę na piątkę,
-podpis przestałby pasować. Jeżeli po poprawieniu mapy zmienisz zdanie,
-to ty podpiszesz nową ocenę.
+Ta zasada przenika całą architekturę. Już w twoim węźle wybierasz, co i komu chcesz
+powiedzieć. Podpisujesz konkretną wypowiedź, czasem pod pseudonimem. Usługi przenoszą
+i przechowują jej zapis, a węzeł odbiorcy może sam sprawdzić podpis. Gdyby gospodarz
+zmienił czwórkę na piątkę, podpis przestałby pasować. Jeżeli po poprawieniu mapy
+zmienisz zdanie, to ty podpiszesz nową ocenę.
 
 ### 19. Czy mogę poprosić o pomoc AI, zachowując materiały u siebie? {#p19}
 
