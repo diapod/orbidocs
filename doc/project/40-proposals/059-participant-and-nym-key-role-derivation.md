@@ -94,11 +94,12 @@ Verify new authority before replacing lost return material.
 [P114-002](114-private-reputation-and-benefits-across-nyms.md#lifecycle)
 would reuse S026 encrypted custody and restore checks for an independent
 claim secret, private return key, receipt and pending request state.
-Keep the private key local to the protected vault. Do not derive
-them from a nym seed or a recovery identifier. Show the retention choice
-before deleting the author key. Verify recovery separately. A restored
-wallet cannot authorize a second claim or override current issuer and
-settlement state. Test loss and rollback under PB01, PB06 and PB09.
+Keep the claim secret and return key in the protected vault. Do not
+derive either from a nym seed or a recovery identifier. Show the
+retention choice before deleting the author key. Verify recovery
+separately. A restored wallet cannot authorize a second claim or
+override current issuer and settlement state. Test loss and rollback
+under PB01, PB06 and PB09.
 
 ## Context and Problem Statement
 

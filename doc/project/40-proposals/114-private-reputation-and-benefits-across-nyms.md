@@ -75,7 +75,7 @@ Loss of all claim material can make collection impossible.
 
 | Outcome | Authority and limit | What reaches the destination |
 | --- | --- | --- |
-| Positive recognition | P051 evaluates a contribution in one domain. Independent validation, conflicts, diversity, decay and correction apply. Personal and non-transferable. | Private evidence held for the participant. A verifier may learn an approved predicate such as “at least two qualifying contributions in this domain”. |
+| Positive recognition | P051 evaluates a contribution in one domain. Independent validation, conflicts, diversity, decay and correction apply. Personal and non-transferable. | Private evidence held for the participant. A verifier may learn an approved predicate such as "at least two qualifying contributions in this domain". |
 | Creator credits | An adopted allocation policy assesses attributable use, maintenance and bounded dependency shares. Enforce diminishing returns, concentration and surplus rules across the beneficiary's nyms. | A right to collect a specified allocation once. Transfer of settled credits depends on their own policy. |
 | Service credits | The funding owner reserves a bounded amount in one federation and unit. P016 controls posting. | An authorized credit to an eligible account. ORC uses integer minor units with scale two. No creator-credit conversion. |
 | Service use | A provider authorizes a particular offer revision, quantity, audience and expiry. | A limited redemption under the provider's rules. No ledger credit. |
@@ -100,8 +100,8 @@ mandate, policy revision, purpose, domain and validity interval.
    public key while the nym is live. The source owner verifies act
    admission, signature and same-holder proof, then countersigns a
    private receipt covering those fields. Pin the recovery method
-   and deadline. Accept one binding per origin, beneficiary share,
-   class and period across relays and retries. A receipt cannot make
+   and deadline. Accept one binding per accepted act, beneficiary
+   share, class and period across relays and retries. A receipt cannot make
    a rejected act eligible. Keep it off public records.
 3. **Before key deletion**, verify recovery of the receipt, private
    return key and claim secret, or let the holder explicitly abandon
@@ -117,6 +117,7 @@ mandate, policy revision, purpose, domain and validity interval.
    that same lineage. A policy change cannot issue the same award again.
    Reject self-awards, collusion and closed referral loops under the
    domain policy. A beneficiary cap spans all participating issuers.
+   Only the private limit authority enforces it.
 5. **Collect**, using the protected receipt and fresh proof of control.
    The source issuer verifies the original authorization and current
    decision. Issue only the authorized class and quantity to the bound
@@ -246,6 +247,9 @@ operation from its receipt, even if a reply arrives late.
   invalidate every outstanding derivative before any replacement can
   be spent. Require fresh privacy-preserving status. A stale verifier
   defers. No per-claim call to the original issuer at presentation.
+  A blindly issued single-use benefit has no serial the issuer can
+  invalidate. Issue it only after its correction window unless
+  P114-003 admits a status mechanism for it.
 - In the first funded experiment issue only after the award challenge
   window closes. Race later correction against posting at one declared
   decision point. All redeemers must enforce the same status cutoff
@@ -369,7 +373,7 @@ and require deferral. Small accounting fixtures cannot prove privacy.
 | ID | Exercise and required result |
 | --- | --- |
 | PB01 | Repeat the river example with an explicit 120-day claim window. Sign and register on day 0, delete the one-use key and disconnect. Award on day 90. Restore the protected material on the second device on day 91. Find the decision in a common batch and collect without the signing key or an identified lookup. Reject a substituted return key, a false notification, late nomination and recovery from the nym alone. |
-| PB02 | Combine two distinct approved environmental contributions under different nyms. Prove “at least two” under a third nym. Copies, renewals, a direct duplicate and two assessments of one act count once. Another holder, a different audience or domain and a repeated challenge fail. No public author chain appears. A fresh valid presentation consumes no recognition. |
+| PB02 | Combine two distinct approved environmental contributions under different nyms. Prove "at least two" under a third nym. Copies, renewals, a direct duplicate and two assessments of one act count once. Another holder, a different audience or domain and a repeated challenge fail. No public author chain appears. A fresh valid presentation consumes no recognition. |
 | PB03 | Withhold a negative event and try to prove a net score from selected praise. Refuse. Correct one of the two awards, advance the status cutoff and reject stale use. Check decay, appeal, reinstatement exactly once and bounded predicate queries. |
 | PB04 | Present praise alone, self-reviews, a colluding evaluator ring, a purchase and an unconfirmed finding. No personal grant. Try selling the evidence or redeeming against a different participant. Refuse without touching the original claim. |
 | PB05 | In one period allocate 80 and 60 creator units to two nyms of one beneficiary under a synthetic cap of 120. Admit 120 total and return 20 to common circulation. Race issuers, duplicate a dependency path and restore an old snapshot. No second allowance, ORC conversion, recruitment premium or governance effect. |
