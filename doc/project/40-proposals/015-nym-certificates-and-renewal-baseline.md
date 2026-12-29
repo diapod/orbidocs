@@ -648,6 +648,17 @@ with independent counters, scope substitution, conflicting successors,
 lost replies, stale backups and restricted re-enrollment. Keep the
 issuer vectors independent of P035 runtime admission.
 
+## Benefit claims after key retirement {#benefit-binding}
+
+[P114-002](114-private-reputation-and-benefits-across-nyms.md#collection)
+proposes a private receipt authorized while the signing nym is live.
+Bind the exact accepted act, hidden beneficiary and fresh award return
+public key before retirement. Verify the source owner's countersignature.
+Keep that receipt separate from issuance transcripts, public succession
+and renewal. PB01 must work without the old signing key. PB09 must
+refuse a new binding claimed after deletion. A claim proves no right
+to speak as the retired author. Existing certificates remain unchanged.
+
 ## Optional Confidential Affiliation Attestation {#confidential-affiliation-attestation}
 
 Proposed post-MVP direction (2026-11-04); no runtime or new credential-suite

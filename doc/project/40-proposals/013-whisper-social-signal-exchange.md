@@ -256,6 +256,15 @@ epoch end. Preserve the single P015 source across renewed
 certificates and participant keys in the same context and epoch. Keep
 private case evidence out of the signal. A trace never adds a source.
 
+<a id="private-benefits"></a>
+
+The post-Alpha [P114 example](114-private-reputation-and-benefits-across-nyms.md#collection)
+concerns a separately recognized contribution by a consenting public
+author. No payment follows from publication or crossing a source
+threshold. Keep claim material out of the signal and source count.
+Exclude protected intake. Publishing as a steward grants no claim on
+the reporter's behalf.
+
 ### 2.1. Web-derived origin through publication {#web-origin-publication}
 
 Adopted design extension, 2026-11-04; P013-WEB-001/002 are `in-progress`, not a claim

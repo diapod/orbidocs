@@ -735,6 +735,18 @@ bounds new presentation. Consult live source status separately for
 continuing influence. Preserve the withdrawal bound during batching,
 retry and clock uncertainty. Question 6 stays open for other consumers.
 
+### Private benefit proofs after Alpha {#private-benefits}
+
+[P114-003](114-private-reputation-and-benefits-across-nyms.md#reuse)
+is a research consumer of P081-019. Reuse scoped requests, audience and
+challenge checks, verifier dispatch and signed status admission. Assess
+hidden holder equality, distinct inputs, corrections and unlinkability
+separately. A verified predicate leaves the grant decision with the
+domain. A presentation nonce cannot enforce single redemption across
+issuers or fresh requests. The settlement owner checks durable spent
+state under PB06–PB07. The existing certificate suite admits no new
+predicate or economic authority.
+
 ## Completed Implementation Sequence
 
 1. Added accepted schemas and positive/negative fixtures for the hard-MVP contract

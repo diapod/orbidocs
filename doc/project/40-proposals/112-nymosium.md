@@ -157,6 +157,17 @@ Each act keeps its own evidence. A public thread or resource link grants
 no search across a participant's other nyms. Preserve the existing
 protected reporting path whenever attribution could invite retaliation.
 
+#### Private recognition and benefits {#benefits}
+
+[P114](114-private-reputation-and-benefits-across-nyms.md#collection)
+proposes a separate opt-in right to collect a benefit for an admitted
+act, including one signed by a retired nym. A new profile must prove
+the beneficiary's entitlement without disclosing a participant or using
+`sealed/binding`, `subject/ref`, an eligibility ticket, a status slot
+or a return address for collection. Never open a case to grant credit.
+P114-001 owns its own role review. No Alpha matrix cell, retention
+deadline, author profile or protected reporting path changes.
+
 #### Protected reporting and help {#protected-reporting}
 
 Keep [R015 access](../50-requirements/requirements-015-newcomer-surface-limits.md#protected-access)

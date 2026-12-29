@@ -507,6 +507,14 @@ into subject reputation.
 If a federation wants node or org opinions to affect reputation, it needs an
 explicit policy and a separate reputation artifact or validation path.
 
+<a id="private-benefits"></a>
+
+[P114](114-private-reputation-and-benefits-across-nyms.md#recognition)
+proposes private recognition for a validated contribution after Alpha.
+A useful correction in a comment can be assessed separately. A rating
+alone earns no recognition for either party. A private claim cannot
+expose a hidden predecessor, join threads or add another counted opinion.
+
 The [P112 Alpha gate](112-nymosium.md#surfaces) covers public comments
 and opinions, including a rating without text. Check the author's current
 eligibility even for direct participant signatures. Keep each kind's

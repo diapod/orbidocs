@@ -421,6 +421,15 @@ through an actual order against an eligible offer. A service voucher also
 needs the provider's authorization for the exact revision, units and expiry.
 Forwarding an offer reserves no Dator capacity and creates no order.
 
+### Private voucher redemption {#private-benefits}
+
+[P114](114-private-reputation-and-benefits-across-nyms.md#domains)
+proposes collection without revealing the source nym. A provider must
+separately admit and consume the entitlement once against the pinned
+offer terms. Bind redemption to one authorized order. Recover its result
+on retry. PB10 requires refusal if terms change. Neither a catalog
+entry nor a proof alone authorizes execution or a ledger transfer.
+
 ## Trade-offs
 
 ### Benefits

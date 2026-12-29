@@ -496,6 +496,15 @@ Konsumenci NIE MOGĄ po cichu przekładać ocen zasobu na reputację podmiotu.
 Jeżeli federacja chce, by opinie o węźle lub organizacji wpływały na reputację,
 potrzebuje jawnej polityki i osobnego artefaktu reputacyjnego lub ścieżki walidacji.
 
+<a id="private-benefits"></a>
+
+[P114](114-private-reputation-and-benefits-across-nyms.md#recognition)
+proponuje po alfie prywatne poświadczanie zweryfikowanego wkładu.
+Przydatną poprawkę w komentarzu można ocenić odrębnie. Sama ocena
+zasobu nie daje żadnej ze stron podstaw do przypisania sobie zasługi.
+Prywatny odbiór poświadczenia nie może ujawniać ukrytego poprzednika,
+łączyć wątków ani zwiększać liczby liczonych opinii.
+
 [Warunek alfy z P112](112-nymosium.md#surfaces) obejmuje publiczne
 komentarze i opinie, w tym ocenę bez tekstu. Sprawdź bieżące uprawnienie
 autora również przy bezpośrednim podpisie uczestnika. Zachowaj reguły
