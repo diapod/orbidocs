@@ -3180,6 +3180,246 @@ cannot confirm another. A displayed aggregate can say that some destination
 confirmed admission when at least one authority supplied its evidence.
 Preserve the per-destination result.
 
+#### Operation stop and observation
+
+This extension applies to retained author operations. Selective withdrawal
+above still closes both emission and further external observations for the
+selected place. The independent [P015 operation stop](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#revision-and-stop)
+closes future sending across the operation. It is irreversible. A new
+sending intention needs a new operation. Local presentation of already
+authorized history remains possible without contacting a relay.
+
+| Boundary | Required decision and recovery |
+|---|---|
+| Persist or reopen intent | Resolve the same operation under its owner fence. A stopped operation cannot adopt effects, even if none existed when stopped. |
+| Begin handoff | Reserve the exact effect durably before crossing the boundary. Only an explicit true start permits subsequent remote observation after stop. A start proves neither delivery nor admission. |
+| Handoff to AD | Recover by looking up the exact intent. Only AD retries transport after acceptance. |
+| Begin an emission | Serialize the last authorization for this attempt with stop. Check the live owner, binding, route, time and consent again, including probes, retries, room sends and shared opinion paths. A prior handoff grants no exception. An already authorized attempt may finish. |
+| Stop the operation | Preserve all effect rows, individual consents, handoff witnesses and previous facts. Do not mark the places withdrawn. Repeat safely after a lost response. |
+| Observe after stop | Require explicit selection, started handoff, current read authority, binding, authorized route and no selective withdrawal. Missing rows, false and unknown starts fail. Check every selector, including Any and Registered. Never adopt, resubmit or send a publication on this path. |
+| Withdraw one approval | Preserve terminal facts and refuse new sends and remote reads for that approval. Still available after stop. |
+| Confirm admission | Require evidence of the matching committed bytes at this place. Preserve that observation across stop or withdrawal. |
+
+A shared room transport does not merge relay decisions. Check the room
+approval and the selected observation authority independently. Test an
+operation stopped before adoption, a second operation unaffected by it,
+and a succeeded transport with unknown admission that can still be checked
+after stop. Count publication requests separately from observation requests.
+
+After the delivery cutoff, report **not sent** for a named AD destination
+only with a durable false handoff witness and proven absence of the exact
+delivery in complete local AD history. Missing history after cleanup, unknown
+start, conflict or error leaves the result unknown. This conclusion covers
+that delivery alone. Closed time alone proves neither absence nor admission.
+
+The author owner reconciles on authorized detail access and in bounded
+per-owner batches after unlock, including startup already unlocked. Use one
+local lookup rule, budget both time and count, resume by cursor and revisit
+unresolved items fairly. A locked maintenance job cannot open the intent.
+Recheck authority, intent and effect at commit. Save the resolution once in
+the existing journal and its minimal list projection. A later AD sweep cannot
+invalidate a saved resolution. Neither trigger contacts a relay or emits a
+publication. Remote observation is always a separate explicit action.
+
+#### Guarded local SQLite publication
+
+P013-PA-003 selects one local SQLite authority for a participant publishing
+`whisper-signal.v2` under profile v4. This separate direct ingest path has
+no AD delivery. Named publication keeps AD retry ownership. The UI issues a
+command to the [author owner](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#local-publication-intent).
+Only that owner can authorize each physical POST. All participant entry
+points use this port, including the HTTP authentication refresh.
+
+Send the unmodified author buffer to
+`POST /v2/agora/topics/{key}/publication/local` on the same authenticated
+loopback connection class as [observation](#local-participant-observation).
+Use one percent-encoded topic segment and no query. In exactly one
+`X-Orbiplex-Agora-Local-Submission` header carry unpadded base64url of the
+canonical `agora-publication-submission.v1` (at most 8192 decoded bytes).
+Keep the binding and both access credentials out of diagnostics and
+forwarded records. Require a separate local owner credential, ordinary
+client authentication, topic write access and the ordinary publisher
+checks. Only an HTTP 401 with the exact body
+`{"status":"refused","reason":"local-client-authentication-required"}`
+from this pinned service identifies a failed ordinary client authentication
+before ingress. Match the closed JSON fields, independently of object key
+order. A refused owner or topic cannot authorize refresh, even on a 401.
+Apply the admission rate and concurrency limits. Refuse a missing or
+misrouted binding, an incompatible document, a different destination or
+a Matrix backend. Never retry through the ordinary publication route.
+
+A successful effect is one commit of the frozen bytes with the original
+`agora-publication-receipt.local.v1`. Count physical attempts separately.
+Expose a protected local read across the service boundary. The owner
+authorizes the operation and checks the [observation rule](#operation-stop-and-observation).
+Read `publication_receipt(record_id)` and the corresponding admission in a
+single consistent view. Check the signature against the pinned relay clock,
+record ID, exact author bytes, digest and attribution to this started intent.
+Use the retained `accepted/at` for the first admission. Neither HTTP success
+nor a forwarding status proves this event. A pre-existing unrelated commit
+cannot establish a new handoff.
+
+After process restart or loss of the response, check the result first.
+The following decisions apply while the same place and bytes remain bound.
+
+| Evidence | Decision |
+|---|---|
+| Matching commit and receipt (`exact`) | Show the original result. No emission. |
+| Coherent absence of both with continuous coverage | Offer an explicit `retry-local-publication` command, even after a crash between handoff and send. Repeat the check at execution. |
+| Unavailable read or uncertain outcome | Keep `unknown` and offer `observe-admission` within its own authority. |
+| Record or receipt alone, `alternate`, attribution conflict, wrong authority or invalid proof | Refuse reconciliation with a typed reason and withhold retry. |
+| Discontinuous history or possible retirement | An empty lookup cannot authorize another send. |
+| First unambiguous pre-admission 401 from the pinned service for this command | Allow one refresh and guarded resubmission of the original buffer. A second 401 ends automatic attempts. |
+
+A read can overtake a request already in flight. Preserve duplicate
+recognition across the emission window. In either completion order SQLite
+must return the same retained receipt and acceptance time. Test loss before
+send, loss after commit, concurrent arrival, stale command, stop during
+refresh and both 401 outcomes against the owner and the real service.
+
+Show signing, handoff start, local acceptance and uncertainty separately.
+Before consent, explain that the relay controls onward forwarding after
+local acceptance. Stopping author sends cannot undo it. Local acceptance
+alone says nothing about reach to other recipients.
+
+##### Local participant observation
+
+Use an authenticated host-only connection to the configured SQLite service.
+Require explicit access to this local route, current topic history access
+and proof of possession of the frozen intent key. Fail closed when client
+authentication is disabled. Share the publication challenge store, quotas,
+single-use consumption and expiry checks with named observations. Check
+authority again immediately before returning the result. Do not follow
+redirects, log proof headers or place the submission in a URL.
+
+* Open with the existing signed submission at
+  `POST /v2/agora/records/{id}/publication/local/challenge`.
+  Verify the destination against the local contextual clock authority.
+  Return an `agora-publication-read-challenge.v1` for this intent only.
+* Use the existing nonce and proof headers on
+  `GET /v2/agora/records/{id}/publication/local`. Sign the canonical challenge
+  under `orbiplex.agora-publication-local-proof.v1` followed by a zero byte.
+  An ordinary outcome, case material or projection proof cannot substitute.
+* Return a signed `agora-publication-observation.local.v1` statement using
+  the existing publication readback signing domain and prefix. Bind the
+  distinct schema, destination, submission digest, challenge nonce, observation
+  time and outcome. Require an explicit readback grant for the configured
+  clock key. No implicit grant follows from the receipt signing permission.
+  Loss of that dependency leaves the remote observation unavailable.
+  Previously verified local results remain readable within retention.
+
+The two successful outcomes are `committed` carrying the original
+`agora-publication-receipt.local.v1`, and `absent-as-of` carrying the
+positive coverage revision at the coherent read. Keep this global revision
+inside the host adapter. It must not reach the participant view, the work
+revision or the cursor. Use the snapshot time
+for absence. Verify the outer signature, live challenge and original
+receipt with the same pinned authority. Require acceptance inside the
+delivery window and no later than observation. An absence can authorize
+a human retry only during that execution, under the same command guard.
+It cannot seal a negative result, survive restart as a permission or
+prove that no request is in flight. Any uncertainty withholds retry.
+These local implementation schemas stay with Node. They carry neither
+a participant identifier nor an archive membership.
+
+#### Covered local admission feed
+
+Design dependency of [P013-ARCHIVE-001](013-whisper-social-signal-exchange.md#shared-public-archive).
+A local consumer can prove coverage only for a stated source generation
+and interval. SQLite must supply a bounded, ordered topic inventory at the
+start of every pass. The Alpha contract admits up to 1,024 topics per
+inventory. Stop the query at 1,025 keys and refuse the whole pass with
+`topic-inventory-limit` before advancing any cursor. Unbounded
+`topic_keys()` followed by truncation cannot implement this contract.
+An unavailable inventory or a changed source generation requires a new
+consistent inventory. A deleted topic with outstanding obligations
+must remain discoverable as a coverage gap.
+
+A newly observed topic starts at its declared coverage origin, including
+earlier retained admissions. Capture a stable through-sequence and read
+at most 64 entries per page. A cursor binds source generation, topic and
+last continuously accounted sequence. Convert inclusive `from_sequence`
+to an exclusive resume position with checked arithmetic or verify and
+skip the exact checkpoint. A visible filtered page alone cannot attest
+to gaps. Account for policy exclusions without handing excluded content
+to the consumer. Separate the progress key from the data supplied for
+record binding. The feed carries exact signed author bytes, public
+record identity, relevant policies and verified admission evidence,
+including retained contextual admission where required. Omit local
+author attribution, peer, principal, delivery path and transport metadata.
+
+Persist a cursor only after durable acknowledgement of each eligible
+record and its membership. Retain the required bytes through that point
+within the configured owner quota. Reserve capacity before accepting a
+coverage obligation. A full queue must report backpressure. If retention
+policy forces earlier loss, preserve a gap and refuse completeness. Never
+extend disclosure authority through a hold. On loss of evidence, unknown
+sequence, generation change, conflicting bytes or quota failure, preserve
+the last justified cursor and report `admission-coverage-incomplete` with
+the affected scope. No claim may extend across the missing interval.
+Only revalidated coverage permits progress beyond it.
+
+The installation owner enrolls a single consumer for the adopted SQLite
+source generation before enabling archival duties. For first enrollment,
+inspect the stopped registered database under its writer lease using a
+read-only transaction. Check complete coverage and capacity and return
+only the candidate generation. The manager compares this value with its
+independent source inventory before approving enrollment. Inspection
+confers no authority to enroll or start. On restart, compare with the
+originally approved generation. Require a separate decision for a
+replacement source.
+
+Stopped enrollment holds the existing writer lease through verification.
+Open only the registered database at its current schema, without
+creation, migration or repair. Require a contiguous retained prefix
+from position zero on each topic and capacity for the entire backlog
+before first enrollment.
+Reject orphan release positions. Recheck live authority before commit.
+Replaying the exact enrollment preserves all releases and cannot rebind
+the consumer or resize its reservation.
+
+The SQLite attachment reserves up to 1024 positions across all topics.
+A lost key, an expired grant or a mandatory deletion before acknowledgement
+can eventually block every new admission. Warn the installation owner at
+80 percent and at exhaustion, including on reopen. Recover the original
+consumer first when continuity is still provable.
+
+If that is impossible, stop both the consumer and the relay. The local
+installation owner may explicitly abandon the entire attachment under
+the original exclusive writer lease. Review a digest binding the source,
+generation, consumer, quota and each half-open interval from the released
+prefix to the topic end. Recheck that exact cut under the writer. Record
+the gap and free the reservation atomically. Preserve previous releases.
+A lost reply permits inspection and replay of the same cut. Refuse drift
+and in-place reenrollment. The installation remains incomplete across
+restart even with no backlog. Restart serving without the archive job.
+Future coverage requires a separately approved fresh installation.
+This local operator action grants no consumer authority or repair rights.
+
+Enrollment and capacity changes are outside the release operation.
+Resolve the admitted Agora
+component and use only its authenticated host channel. The internal POST
+`/internal/agora/admission/release` carries
+[`agora-admission-release.local.v1`](../../schemas/agora-admission-release.local.v1.schema.json).
+No product listener, participant, author, UI proxy or remote relay receives
+this authority.
+
+The consumer may release only a fenced contiguous prefix after durable
+storage and membership or verified exclusion of every slot. Scope the
+request to the source instance, generation, consumer digest, topic and
+positive exclusive end. Preserve the integer exactly as canonical decimal
+within SQLite's signed 64-bit range. Cap each decoded body at 4 KiB.
+The request has phase `release`. Recheck installation, live invocation and
+deadline at the writer boundary. A successful reply has phase `released`
+and repeats every other field exactly. This means the release covers at
+least the requested prefix. A replay grants no additional capacity.
+
+A missing, late or mismatched reply cannot confirm release. Reconcile
+against the next covered inventory before another attempt. The consumer
+may retry an unreleased durable prefix without appending again. If the
+relay has released beyond the consumer checkpoint, stop and report
+incomplete coverage. The service never infers progress from a timeout.
+
 #### Delivery deadline and bounded exact retries
 
 For Whisper the hard transport deadline D is the earliest of the signed proof

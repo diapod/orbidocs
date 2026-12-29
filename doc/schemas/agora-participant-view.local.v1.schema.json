@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-participant-view.local:v1",
+  "title": "agora-participant-view.local.v1",
+  "description": "Private participant projection. The owner checks viewer, subject and visibility again before release.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/026-resource-opinions-and-discussion-surfaces.md",
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md"
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "cursor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "after/id",
+        "until/ms",
+        "binding"
+      ],
+      "properties": {
+        "after/id": {
+          "$ref": "#/$defs/digest"
+        },
+        "until/ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "binding": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record/id",
+        "topic/key",
+        "operation"
+      ],
+      "properties": {
+        "record/id": {
+          "$ref": "#/$defs/digest"
+        },
+        "topic/key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "operation": {
+          "enum": [
+            "publish",
+            "correct",
+            "retract"
+          ]
+        }
+      }
+    },
+    "anchor": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "record/id"
+          ],
+          "properties": {
+            "state": {
+              "const": "visible"
+            },
+            "record/id": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "const": "unavailable"
+            }
+          }
+        }
+      ]
+    },
+    "detail": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record/id",
+            "topic/key",
+            "operation",
+            "epistemic/class",
+            "text"
+          ],
+          "properties": {
+            "record/id": {
+              "$ref": "#/$defs/digest"
+            },
+            "topic/key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "operation": {
+              "const": "publish"
+            },
+            "epistemic/class": {
+              "enum": [
+                "rumor",
+                "weak-signal",
+                "observation"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record/id",
+            "topic/key",
+            "operation",
+            "epistemic/class",
+            "text",
+            "anchor"
+          ],
+          "properties": {
+            "record/id": {
+              "$ref": "#/$defs/digest"
+            },
+            "topic/key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "operation": {
+              "const": "correct"
+            },
+            "epistemic/class": {
+              "enum": [
+                "rumor",
+                "weak-signal"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            "anchor": {
+              "$ref": "#/$defs/anchor"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record/id",
+            "topic/key",
+            "operation",
+            "anchor"
+          ],
+          "properties": {
+            "record/id": {
+              "$ref": "#/$defs/digest"
+            },
+            "topic/key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "operation": {
+              "const": "retract"
+            },
+            "anchor": {
+              "$ref": "#/$defs/anchor"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "status",
+        "action",
+        "records"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-participant-view.local.v1"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "action": {
+          "enum": [
+            "list",
+            "continue"
+          ]
+        },
+        "records": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/summary"
+          }
+        },
+        "next/after": {
+          "$ref": "#/$defs/cursor"
+        }
+      },
+      "if": {
+        "required": [
+          "next/after"
+        ]
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "status",
+        "action",
+        "record"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-participant-view.local.v1"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "action": {
+          "const": "detail"
+        },
+        "record": {
+          "$ref": "#/$defs/detail"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "status",
+        "action",
+        "record/id",
+        "assessment"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-participant-view.local.v1"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "action": {
+          "const": "assessment"
+        },
+        "record/id": {
+          "$ref": "#/$defs/digest"
+        },
+        "assessment": {
+          "$ref": "resource-assessment-view.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-participant-view.local.v1"
+        },
+        "status": {
+          "const": "refused"
+        },
+        "reason": {
+          "enum": [
+            "not-available",
+            "refresh-required",
+            "exposure-unavailable",
+            "capacity"
+          ]
+        }
+      }
+    }
+  ]
+}

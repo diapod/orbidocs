@@ -280,6 +280,30 @@ contact with itself, its nym, or its routing subject. A contact claim without
 control proof is not an opt-in contact route; it is an unauthenticated assertion
 about someone else's address book.
 
+For a signed control passport, require the grant for this kind and
+attestation reference, and a revocation view within the signed profile
+budget. Refuse revocation of the passport ID, its explicit revocation
+reference or the signing delegation. This check is shared with the
+[P097 setup owner](097-fresh-identity-onboarding-and-messaging-readiness.md#public-contact-challenge-after-catalog-enablement).
+Each caller remains responsible for checking the signature and binding
+the evidence to its own operation.
+
+The admission verdict covers the proposed record. For local storage
+confirmation, pin the complete signed claim as a SHA-256 base64url
+digest of the JCS array [`orbiplex.contact-catalog.stored-claim.v1`,
+claim]. Compare the returned stored record with this pin, including
+the proof. Require the exact wire shape and verify that the admission
+response names that record, its control evidence and the earliest
+applicable expiry. A stale write can return a successful policy verdict
+with a different retained record at the same sequence. Only an exact
+match can confirm the publication.
+
+After a lost response the [P097 owner](097-fresh-identity-onboarding-and-messaging-readiness.md#publishing-one-controlled-handle)
+can read the exact claim from the authenticated local service by its
+claim ID. Treat a missing, replaced, inaccessible or malformed record
+as unresolved. The read cannot prove that a write never occurred or
+that a handle remains visible to any particular peer.
+
 The canonical schema carries at least:
 
 ```text

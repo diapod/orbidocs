@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-publication-review.local:v1",
+  "title": "messaging-setup-publication-review.local.v1",
+  "description": "Show only the private publication decision. The handle is normalized and the review does not permit delivery.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-publication-review.local.v1"
+    },
+    "action": {
+      "const": "review-publication"
+    },
+    "operation/ref": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/operation~1ref"
+    },
+    "review/digest": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+    },
+    "participant/id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "contact/kind": {
+      "enum": [
+        "email",
+        "phone"
+      ]
+    },
+    "contact/value": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320
+    },
+    "issued/at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires/at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "routing-subject/id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "destination": {
+      "const": "local-contact-catalog"
+    },
+    "disclosure/mode": {
+      "const": "invite-only"
+    },
+    "purposes": {
+      "const": [
+        "messaging"
+      ]
+    },
+    "sequence/no": {
+      "const": 1
+    },
+    "attestor/node": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "publication/digest": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "operation/ref",
+    "review/digest",
+    "participant/id",
+    "contact/kind",
+    "contact/value",
+    "issued/at",
+    "expires/at",
+    "routing-subject/id",
+    "destination",
+    "disclosure/mode",
+    "purposes",
+    "sequence/no",
+    "attestor/node",
+    "publication/digest"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "contact/kind": {
+          "const": "email"
+        },
+        "provider": {
+          "properties": {
+            "role": {
+              "const": "email-attestation"
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "contact/kind": {
+          "const": "phone"
+        },
+        "provider": {
+          "properties": {
+            "role": {
+              "const": "phone-attestation"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

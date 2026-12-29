@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:memarium-retention-decision:v1",
+  "title": "memarium-retention-decision.v1",
+  "description": "P036 decision in owner custody. Validate the original anchor, exact class, resolution identities, revision and horizon against current owner inputs.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md",
+    "doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "memarium-retention-decision.v1"
+    },
+    "space": {
+      "enum": [
+        "personal",
+        "public"
+      ]
+    },
+    "record/kind": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:[-./][a-z0-9]+)*$"
+    },
+    "target/kind": {
+      "enum": [
+        "entry",
+        "fact",
+        "removable-link"
+      ]
+    },
+    "target/ref": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "recorded/at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z$",
+      "maxLength": 30
+    },
+    "decision/ref": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "decision/revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "decided/at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z$",
+      "maxLength": 30
+    },
+    "actor/ref": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "reason": {
+      "enum": [
+        "default",
+        "explicit",
+        "extension",
+        "ceiling-reduction"
+      ]
+    },
+    "requested": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        {
+          "const": "until-forget"
+        }
+      ]
+    },
+    "effective": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        {
+          "const": "until-forget"
+        }
+      ]
+    },
+    "clamped": {
+      "type": "boolean"
+    },
+    "ceiling": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        {
+          "const": "unbounded"
+        }
+      ]
+    },
+    "resolution/id": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    }
+  },
+  "required": [
+    "schema",
+    "space",
+    "record/kind",
+    "target/kind",
+    "target/ref",
+    "recorded/at",
+    "decision/ref",
+    "decision/revision",
+    "decided/at",
+    "actor/ref",
+    "reason",
+    "requested",
+    "effective",
+    "clamped",
+    "ceiling",
+    "resolution/id"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record/kind": {
+            "const": "whisper-authored-reference"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "space": {
+            "const": "personal"
+          },
+          "target/kind": {
+            "const": "removable-link"
+          },
+          "requested": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "effective": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "ceiling": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target/kind": {
+            "const": "removable-link"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "record/kind": {
+            "const": "whisper-authored-reference"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "requested": {
+            "const": "until-forget"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "effective": {
+            "const": "until-forget"
+          },
+          "ceiling": {
+            "const": "unbounded"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "requested": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "effective": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ceiling": {
+            "const": "unbounded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "clamped": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

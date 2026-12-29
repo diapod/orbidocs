@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:participant-module-reference.local:v1",
+  "title": "participant-module-reference.local.v1",
+  "description": "Opaque reference for one child of a live P024-admitted module invocation over P080 V2. Resolve against the actual channel and host-held parent before use.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/080-multiplexed-middleware-channel-executor.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "participant-module-reference.local.v1"
+    },
+    "parent/ref": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    }
+  },
+  "required": [
+    "schema",
+    "parent/ref"
+  ]
+}

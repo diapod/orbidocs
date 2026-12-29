@@ -1728,6 +1728,113 @@ Both tasks are deferred with the perspectives client and add no MVP/alpha depend
 | P026-013a | Register kind parsers and implement bounded ancestry | deferred | P026-001/002, P091 configuration | Offline vectors prove the [contract](#resource-kind-hierarchies) for flat and unknown kinds, a missing profile, a root, multiple levels, a cycle and budget exhaustion. Two nodes with different profiles verify the same signed opinion and retrieve it by the same pair. Check HTTP/HTTPS, port and subdomain boundaries. |
 | P026-013b | Show viewer-safe opinions on ancestors | deferred | P026-013a, admitted viewer-bound reads for the selected surface (P026-015 for participant reads) | Exercise the [read path](#ancestor-opinion-implementation) with opinions on a file, its directory and its host. One viewer sees both ancestor hints, another only one. Adding a hidden opinion changes no observable hint, count, link or order. Recheck after access withdrawal. With hints disabled or the profile missing, direct file lookup still works. Verify in the API and browser that each link targets the exact ancestor and no rating is inherited or averaged. |
 
+### Participant rumor viewer v1
+
+P026-014 binds a [P024 session](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+to the local Agora owner through a private, unlocked host call. The receiver
+is `host` / `agora-viewer`. Each call requires a fresh presentation
+for the exact [request](../../schemas/agora-participant-browse.local.v1.schema.json)
+and [response](../../schemas/agora-participant-view.local.v1.schema.json)
+contract, including the host incarnation, route generation and purpose.
+Each registry entry is host-local only, with wire name `host/<P072>`.
+Grant no passport, public dispatch, signing, discovery or module access.
+
+| `action` | P072 | `purpose` |
+|---|---|---|
+| `list` | `agora.participant.list` | `list-visible-rumors` |
+| `continue` | `agora.participant.continue` | `continue-visible-rumors` |
+| `detail` | `agora.participant.detail` | `read-visible-rumor` |
+| `assessment` | `agora.participant.assessment` | `read-rumor-assessment` |
+
+The session owner resolves the viewer from the current participant.
+A module identity, operator session or asserted viewer cannot substitute.
+Require the subject's effective audience, topic admission, disclosure
+and current exposure policy at selection and again immediately before
+release. Check the original session, generation, grants, actor and lease
+at both boundaries and after expensive preparation. Reading requires
+no nym, certificate or author lookup. It never starts issuance, records
+an encounter, changes a judgment, registers a skip or releases a lane.
+Keep existing explicit encounter and unlock commands separate.
+
+#### Visible set and continuation
+
+Use the local admitted rumor projection. Select public gossip and
+individually disclosable Whisper statements and retractions using their
+owner contracts. Exclude private correlation, embargoed or aggregate-only
+material, unavailable subjects and any row not visible to this audience.
+Filter **before** ordering or limiting. Sort distinct visible record IDs
+by ascending ASCII bytes of the canonical ID. Never use global inventory positions, hidden
+peer activity, ratings or release times as sort keys. Request 1–64 summaries.
+A page may be empty and cannot exceed its limit. Include `next/after`
+only with a last returned item and a further *visible* item. Do not
+derive completeness from a truncated raw query.
+
+Use the same limit on continuation and require the current list and
+continuation grants. The cursor is an exclusive position, never authority.
+For the same visible inputs, viewer, clock and grant window, it is deterministic.
+The host holds an ephemeral key per session. `binding` is HMAC-SHA-256
+with that key over JCS of
+`["orbiplex.agora-participant-page.v1", scopeDigest, limit, afterId, untilMs]`,
+encoded as `sha256:` plus unpadded base64url. Use a private
+`scopeDigest` of JCS of
+`["orbiplex.agora-participant-scope.v1", subject, sessionGeneration, listAdmissionDigest, continueAdmissionDigest, audienceDigest, policyDigest]`.
+Use the two P024 admission digests, the effective audience and visibility
+policy digests. Both are owner facts independent of individual records. All
+digests use SHA-256 with that encoding. The two permission generations
+must be current. Derive the exclusive Unix millisecond expiry once from
+the earliest of the session, lease, grants and a ten-minute bound from
+the first page. Carry it unchanged, reject future extensions, compare
+the tag in constant time and require a matching visible anchor. A changed
+grant, audience or policy requires a fresh list. Pages are live, not a
+snapshot. Newly eligible earlier IDs require a new list. Before release, recheck the previous
+anchor, each selected record and the extra visible record that justifies
+a continuation. The extra identifier stays with the owner. If continuation
+permission is absent and another eligible page exists, refuse the query.
+Do not emit or log cursor material through a URL.
+
+Order the final visibility check and release together against local
+suppression and erasure. Apply this also to the anchor, lookahead and
+any private projection based on that selection. A removal that succeeds
+first must prevent disclosure. A competing edit that cannot establish
+the order must report failure and permit retry. Revalidate after
+rendering. An earlier permission decision from a mutable authority
+alone cannot authorize release. Keep the visibility witness internal
+and independent of unrelated participant activity.
+
+Map public gossip and original signals to `publish`. Only public gossip
+may use `observation`. Preserve the exact operation on `correct` and
+`retract`. Never infer a different epistemic class from the text.
+`detail` returns the selected statement's untrusted text and epistemic
+class or the fact of retraction. Resolve correction and retraction anchors
+only in the visible local inventory, with the P013 source, operation and
+scope checks. Return `unavailable` for every missing, hidden or invalid
+anchor without its identifier. Retraction removes support in scope and
+leaves the history readable subject to independent eligibility.
+
+`assessment` requires the same visible record and the existing
+[assessment view](../../schemas/resource-assessment-view.v1.schema.json)
+for `rumor:<record/id>`. Validate its viewer, subject, profile, nested
+opinion bindings and exposure against the current owner. Preserve own
+and protective lanes, including the pilot's empty `exempt`. Withheld or
+unrecorded disclosure has `peers: null`. A released page still needs
+ordinary admission for every opinion. No hidden peer count, ranking,
+freshness, ETag, continuation, link, cache result or SSE emission may
+vary with a withheld lane. Use private no-store responses. Do not expose
+raw records on any error or missing dependency.
+
+Bound JCS input to 4 KiB and output to 256 KiB. Use `capacity` for an
+oversized **visible** result without partial data. Use `not-available`
+uniformly for missing, hidden and unauthorized records, `refresh-required`
+for invalid continuations or a changed admitted view, and
+`exposure-unavailable` for a missing viewer policy service across the
+whole request class before probing any subject. Invalid authority at
+return suppresses the entire payload under P024. P026-015 must vary
+hidden data at a fixed clock, including changes between pages, and
+compare exact bytes and events for P and Q independently. Test forged
+selectors, policy or session change, missing exposure, anchor loss,
+and unchanged explicit encounter and operator behavior.
+
+
 ### Participant viewer tracker — 2026-11-06
 
 [P098 §8](098-alpha-ui.md#8-participant-access-contract-memarium-and-whisper)
@@ -1740,8 +1847,8 @@ reverse dependency on P026-007/008 completion or on P098.
 
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
-| P026-014 | Freeze the participant viewer and continuation contract | todo | P024-009 | Bind the admitted participant to viewer, audience, owner projection and bounded continuation. Preserve admit/expose separation, own/protective lanes, embargo/private-correlation and absence of peer-derived counts/order/cursors/ETags while withheld. Freeze canonical read/continuation and refusal shapes, exact route/registry mapping and no raw fallback; no new round contract. Viewer binding alone records no encounter or publication; preserve owner-defined encounter transitions. | P026-015; P098-010c |
-| P026-015 | Deliver participant-safe Agora read projections | todo | P026-014; P024-010; P026-006 | Implement bounded participant list/detail/continuation and assessment projections. Prove P/Q viewer isolation, context/policy change between pages, unavailable exposure, hidden-data perturbations across order/count/links and operator-viewer regressions. Retain owner/API evidence independently of P098 rendering. The real Whisper consumer and curation/attention integration are exercised by P013-PA-003 and P098; feed their results into P013-AE-001/P026-008 without making this owner task wait for those consumers. | P013-PA-003; P098-006 |
+| P026-014 | Freeze the participant viewer and continuation contract | done | P024-009 | [Contract](#participant-rumor-viewer-v1) only. P026-015 owns runtime. Bind the admitted participant to viewer, audience, owner projection and bounded continuation. Preserve admit/expose separation, own/protective lanes, embargo/private-correlation and absence of peer-derived counts/order/cursors/ETags while withheld. Freeze canonical read/continuation and refusal shapes, exact route/registry mapping and no raw fallback; no new round contract. Viewer binding alone records no encounter or publication; preserve owner-defined encounter transitions. | P026-015; P098-010c |
+| P026-015 | Deliver participant-safe Agora read projections | partial | P026-014; P024-010; P026-006 | Node `042918657` checks bounded selection and visible anchors with supplied access decisions, including signed SQLite fixtures. Node `548fa10c3` checks authenticated continuations in two enrolled sessions with supplied policy and inventory. Node `fc218bd99` checks independent detail and assessment grants against supplied owner decisions. Node `cfa8401f5` applies a supplied topic set before limiting own opinions. Node `1e34e7946` and `f6786f972` connect a complete retained SQLite scan and local details to admitted sessions. Node `26db837ea` checks a host-supplied, finite set of opinion topics against Agora admission and durable exposure before returning visible lanes. Node `ac385fce3` binds the read to the admitted viewer and checks refusals. Node `657b9122b` exercises two enrolled sessions over supervised local Agora IPC. Process replacement invalidates pending assessment and absence results. The test supplies topic eligibility, the opinion fixture and final policy checks. Node `5bc454a29` and `24bcffdbb` check the adopted relay, topic access and live suppressions through the service. With 65 of 67 signed records hidden, the second supervised test reaches both visible records across pages and checks detail and assessment. Replacing Q’s audience preserves P’s page bytes. The supervisor decisions are fixtures. Node `f6c4c9e2c` checks the same selection for API and withheld presentation. The fixture serializes all four responses before the final owner check. A revoked list grant, audience replacement, Vault lock or loss of the Agora service during rendering withholds the result. A new opinion visible to Q leaves the bytes of P’s pages, continuation, detail and assessment unchanged at a fixed clock. This test does not render HTML. Node `000754e90` also exercises an installed Agora fixture with S027 identifiers. The manager selects the exact package independently of archive authority. The four participant reads require the unique read handler on the same live launch. A missing or mismatched selection, restart during rendering or loss of the package declaration blocks release. A new request succeeds after restart. Node `444c32d60` and `77efc9cbd` exercise the private P098 view in Chromium with 17 signed gossip fixtures. Two enrolled participants page through 16 then 1, open a statement and see their own assessment separately. A list and continuation grant alone shows neither action. The host rejects selections from a different login or an earlier rendering. These tests use supplied audience and opinion data. For a retained Whisper v2 signal, Node `bd08b1e95` compares serialized owner responses at a fixed clock in both directions. Each viewer sees their own new assessment. The other viewer’s list, cursor, continuation, detail and assessment remain unchanged. In Chromium, `db38c796d` also changes the other session between pages. It compares private fragments and headers, checks fresh selectors and HTTP Date separately and rejects event channels on that page. These are B13/B15 development checks with supplied policy and projection fixtures. Node `7800064a6` repeats both comparisons on separate installations with a local v2 signal and a v5 publication admitted under the v6 SQLite policy. At Node `37e300d71` both viewers also read a v5 correction and a retraction of support. The API checks every page and both references. Chromium follows them back to the original and opens each assessment after hidden peer changes. At Node `44bc8869e` each participant also saves a private draft while the other holds a continuation. All three API checks reused the original cursors. Chromium returned matching fragments across all three fixtures in isolation. An earlier concurrent test received HTTP 503 on an assessment read. The cause remains open. At Node `d2a2f11ef` the reader released the assessment after a brief overlap with scheduled draft expiry without rendering it again. Longer contention or grant loss withheld the result. A separate development test at Node `614c69587` holds the session lock during an assessment request. HTTP 503 withholds the fragment and clears the private page. Manual reload checks the session and opens the first page without replaying the action. Loss of the grant still requires a new sign-in. After restart each participant reads only their own draft. AD transport and service-wide notifications remain outside this test. Node `72e7604ee` checks the earliest inventory deadline through release. With live grants, the development fixtures withhold a prepared assessment or a page whose continuation depends on a record expiring during private projection. Node `9d7700e88` orders supervised SQLite release against suppression and erasure across cooperating processes. Production policy selection and a live witness for dynamic topic grants remain open. Implement bounded participant list/detail/continuation and assessment projections. Prove P/Q viewer isolation, context/policy change between pages, unavailable exposure, hidden-data perturbations across order/count/links and operator-viewer regressions. Retain owner/API evidence independently of P098 rendering. The real Whisper consumer and curation/attention integration are exercised by P013-PA-003 and P098; feed their results into P013-AE-001/P026-008 without making this owner task wait for those consumers. | P013-PA-003; P098-006 |
 
 ### URL opinion profile tracker {#url-opinion-aspects-tracker}
 

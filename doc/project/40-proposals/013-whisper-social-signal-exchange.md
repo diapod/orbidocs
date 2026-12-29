@@ -684,6 +684,352 @@ Memarium remains replayable for the custodial redelivery flow
 policy; the author's consent and the receiving relay's current
 ingest policy both remain authoritative at each reship.
 
+#### Shared public archive
+
+P013-ARCHIVE-001 owns one host consumer for every eligible public rumor
+admitted by local Agora. It runs without a participant or an author
+session. Subscriptions only wake the consumer. Each periodic S020 pass
+also discovers topics, including those created after startup, through
+the [covered P035 feed](035-agora-topic-addressed-record-relay.md#covered-local-admission-feed).
+Rotate work across topics in bounded batches under the scheduler deadline.
+Resume interrupted pages from the last durable contiguous acknowledgement.
+Report incomplete coverage and the owner refusal if a page cannot progress.
+Never use a targeted network lookup to repair a gap. A stopped operator
+cut under P035 permanently ends this attachment. Keep the last justified
+cursor and show incomplete coverage even after relay capacity returns.
+
+The installation owner must explicitly attach the P035 feed. Provisioning
+requires an independent, live decision for the registered source and the
+protected archive and manager directories. Keep these directories separate
+from each other, the module data, the entire participant profile, its
+sibling activation directory and any P007 file custody directory. Reject
+both nesting directions after resolving aliases at provisioning and launch.
+Use the resolved archive and manager paths for the lifetime of the grant.
+The installation manager must keep their parents trusted and stable.
+
+Before taking the stopped writer lease, present the resolved deployment
+and requested action to the manager. Match both canonical roots, registered
+relay allocation, source generation, collection and slot reservation
+against an independent selection. A shorter deadline is allowed. Approval
+for creation cannot authorize resumption or conversely. Check the selection
+again after review. Refusal or a changed mapping at this boundary must
+leave both roots and the feed untouched. Recheck supervision and expiry
+around every live decision. After writes begin, an interruption can leave
+an installed collection or a committed attachment.
+
+With the relay stopped, check the retained interval and capacity before
+creating a collection. Seal the installation and initialize its cursor
+before attaching the feed. A retry
+may finish an interrupted attachment only from the same sealed installation
+with intact membership and an initial cursor. After progress, require the
+original reservation. Preserve incomplete state for investigation if the
+seal or cursor is missing. Provisioning grants no authority to run the job.
+
+For the participant installation, require the [P007 installation manager](007-pod-identity-and-tenancy-model.md#local-ownership-and-role-selection)
+for source inspection, stopped provisioning and launch. Bind each decision
+to the current daemon incarnation. Review the final host configuration
+together with the archive selected for that installation. On every restart
+obtain the pairing from the manager's independent inventory. A proposed
+startup file cannot establish or replace this pairing.
+
+When one manager reviews the pair, keep that decision live until the host
+delivers the daemon, supervision and archive control together. Opening the
+stopped host is an intermediate step. Check the pairing before inspection,
+at the authority checks for creation and resumption, and before and after
+launch admission. Apply the earliest applicable deadline. On expiry or
+revocation withhold the handles. A write may already have completed.
+Review any interrupted attachment separately before resuming.
+
+After handoff, the opening deadline has served its purpose.
+Keep both supervision and the independent
+archive grant live. Losing either or beginning daemon shutdown blocks
+subsequent reads, writes and releases at their next authority check,
+including checks on already open projections.
+A restart requires fresh admission even with unchanged identity and custody.
+This control does not require an enrolled participant or a browser session.
+
+Before scheduling and on each pass the host verifies the existing cursor, P036
+membership history and the covered inventory for the designated consumer.
+Check the relay instance and slot reservation in the same snapshot as the
+released positions. A release ahead of durable progress blocks the pass.
+A backlog or a lost acknowledgement need not block startup. Startup cannot
+create a replacement cursor, advance progress or acknowledge a release.
+
+A successful S020 launch covers one bounded pass. Report whether any
+positions in the inventory captured for that pass still await release,
+including positions on other topics. A failed launch makes no positive
+coverage statement. A prior success cannot cover a later gap. This
+observation says nothing about later admissions or the current availability
+of an individual record. Keep counts, topics and cursors out of this report.
+
+Only this consumer writes the [shared P036 collection](036-memarium.md#shared-public-archive-producer).
+For the same public input, policy, clock and state, `public_archive_binding`
+has the same result for own and received records. Keep public signed
+provenance intact. Local origin, private author workflow and the cursor
+do not enter this function. Keep local delivery metadata outside
+shared membership. Preserve every admitted public `agora-record.v1`
+envelope byte for byte, including superseded statements and retractions.
+Exclude drafts, private messages, refusals and pending intake. P013-PA-003 may only read local lifecycle
+observations. It cannot append or repair a missing envelope. Remember,
+decline, absence of a choice and forgetting leave the shared archive unchanged.
+
+B24 requires local v2 on profile v4 and actual v5 on profile v6 received
+from another node via named AD publication to this SQLite relay, including
+publication, correction and retraction. This uses the qualified transport
+as a fixture. Repeat with no local authors, a paused consumer, late topic
+creation, restart and rebuild. Compare all shared traces for the same
+document under both origins. Include withdrawal history and verify that
+the author path cannot write while the consumer is paused. Existing Agora
+receipts may still suggest local origin on a single-participant node.
+Disclose this limit on forgetting. B23 and B24 make no erasure or
+indistinguishability claim about those receipts.
+
+#### Private authorship memory
+
+P013-PA-003 owns the removable reference used by DFR-003. It is the only
+private join between an admitted participant and an archived rumor for
+this view. It grants no right to sign, correct, retract or retry. Before
+sending, seal the actual `remember` or `decline` choice against the opaque
+intent in the participant partition. Offer an unobtrusive opt-out. Never
+infer a missing choice from a default, replay or possession of a signature.
+Keep the choice outside Agora, AD and the author document.
+
+For `remember`, reserve capacity for the private reference and its later
+suppression before recording the first attempt. On exhaustion, refuse
+before emission and allow a fresh explicit `decline` without using that
+capacity. A reservation carries no authority, choice or retention start.
+A retry may reuse the same slot through the original reconciliation
+window. Recheck it before sending. A missing slot prevents sending and
+creation of a reference. A crash before intent commit leaves at most an
+empty reservation that expires at window closure without a Vault session.
+
+The first attributed [local SQLite commit](035-agora-topic-addressed-record-relay.md#guarded-local-sqlite-publication)
+anchors memory to the original receipt time. The sole private reference
+seals `record/id`, `recorded/at`, `retain/until` and `retention/decision-ref`.
+No copy of the label, text, nym, certificate, places, transport or signing
+material belongs here. Bind the lifecycle in the removable sealed decision
+representation under the [P036 horizon rule](036-memarium.md#removable-authorship-decision).
+Use participant Vault secrets and independent domains for the lookup and
+suppression tags. The host fence key must not index public identifiers.
+Rotate without losing suppression or refuse reconciliation.
+
+On restart, resolve the frozen intent, saved choice, exact first receipt,
+local record lifecycle and suppression tag. No signature, remote fetch,
+resend or archive write is part of reconciliation. For `remember` alone,
+recheck live authority, deadline, same present lifecycle, absence of a
+marker and effective decision at the serialized write. Keep at most one
+link per participant and record. Erase the pending instruction upon
+resolution, forgetting or window closure, no later than the P015 tombstone.
+A late receipt or archive write cannot reopen the window.
+
+Show publication and memory separately after restart. An unverified
+commit stays unknown. For a confirmed commit awaiting storage, display
+the reconciliation deadline. Temporary loss withholds access without
+changing the clock. Report the actual expiry on success. At definitive
+window closure without a link, report failure only for a confirmed commit
+and a pending affirmative choice. Serialize this with creation. For an
+absent user keep a private, non-actionable failure notice for at most 24
+hours from closure or until acknowledged, whichever comes first. Include
+no content, nym, identifiers or links. Never infer failure from an
+inaccessible store.
+
+On forgetting, expiry or verified record end, atomically close access and
+all recreation paths. Reserve space at intake for a private suppression
+tag through the last live reconciliation window and an opaque cleanup
+handle usable with a locked Vault. Reject older operations even after
+the marker expires. Remove the sealed link, lifecycle, choices, decision
+history, indexes and derivatives. Verify physical removal from active
+storage, auxiliary files and temporary copies. For SQLite use secure cell
+deletion, drain readers and clear temporary journals. If using WAL,
+checkpoint and truncate it. Once the authorized removal is durable,
+a crash or blocked SQL commit must leave the entry invisible through
+the owner. Report pending cleanup until the exact successor is durable.
+Resume before serving the partition, without another user decision.
+Refuse inconsistent recovery state. A reader holding an earlier snapshot
+may retain its old bytes until it releases the snapshot.
+
+An installation may process opaque cleanup handles without opening
+a participant Vault. Keep due times confidential outside that Vault
+as well. Authenticate the schedule against the installation, partition
+and exact inventory. A missing or mismatched schedule cannot authorize
+deletion. Check each reference against its sealed deadline before
+release even when maintenance is delayed. Opening a schedule grants
+neither a content read nor a new retention decision.
+
+Use the separate host-only P024 grant `whisper.participant.memory-reconcile`
+with purpose `settle-own-local-memory` on the private memory receiver.
+The trusted participant presenter can request `reconcile` after a local
+publication result and on return during the original window. Use the same
+command and result family as the page below. Bind the work handle and
+revision, signed byte digest and destination as in the
+[local command](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#participant-local-publication-commands).
+Require a current interactive lease. Only the supervisor supplies the
+matching profile, live policy and authorized local archive reader.
+Resolve the saved choice under the P015 writer even after stop.
+Never change that choice, contact the relay, debit a send or derive
+memory access from permission to publish or observe.
+
+Return the resulting work revision and one private memory outcome.
+`awaiting-receipt` requires a separate admission check. `awaiting-archive`
+includes `reconcile/until`. `remembered` includes `retain/until`.
+`no-request` means there is no affirmative instruction or link to act on.
+`closed` means recreation is suppressed. Neither status reports a failed
+publication. Loss of access withholds the result. After a lost reply,
+refresh the work selection and reconcile again using the saved receipt.
+
+For a supervised return to a confirmed local admission, the manager
+may approve this separate purpose and pin the installed archive before
+login. A passive read distinguishes waiting for the shared record from
+an available record with an outstanding instruction. While waiting,
+show the original reconciliation deadline. Once the record is available,
+offer a single-use action only before the earlier of that deadline and
+the effective first retention deadline under the applied policy. Compute
+the latter from the original admission time without creating a decision.
+Show this earlier cutoff. For an existing link use its saved term and
+any applicable reduction. If the private term has elapsed, keep the
+confirmed admission visible without a save action, even before cleanup.
+This passive result does not attest deletion or permanent suppression.
+Use the same command under its original grant and
+check the current retention policy again when executing it. The form
+cannot submit a choice. A saved link shows its own retention deadline.
+A missing archive reader may hide the private status without changing
+the saved receipt. A new login with observation alone reveals no
+memory status.
+
+Hold the private result while rendering it outside the owner locks.
+Before release, check the original session, grant generation, lease,
+work revision and applied retention policy again. Read the current
+memory outcome and its exact deadline under the participant lock.
+For a pending or retained reference also verify the shared record's
+lifecycle. Forgetting or extending a reference can change this result
+without changing the work revision. Withhold an outdated view and
+require a fresh selection. This check cannot settle a choice, create
+a reference on archive arrival or reverse a completed action.
+
+Before recording a pending ceiling change, preflight every partition,
+including retired ones. Report blocked directory ordinals only to the
+manager. Preserve the prior policy on failed preflight. A failure after
+the pending write still requires resuming that exact transition.
+
+Save the verified signed local receipt in P015 first. For a saved
+affirmative choice then mark its private reservation under the partition
+writer for expiry. If that step fails, the receipt and outstanding choice
+preserve an unresolved memory outcome. Reconcile from that receipt on
+return, within the original deadline. Never hide admission because of
+a private storage failure. Never infer confirmation from
+a reservation created by an older writer. Creation, suppression and
+closure consume the same slot. At closure only an outstanding confirmed
+slot yields a failure notice. Discard its tag. A delayed cleanup uses
+the original close time, even while the participant is locked.
+
+Coalesce concurrent failures into one private indication while at least
+one unacknowledged failure is younger than 24 hours. Return no count,
+record, time or work handle. Under a live unlocked lease,
+`whisper.participant.memory-notice` reads this indication via `notice`
+without archive access. Only a positive reply includes an opaque
+`notice/binding` for the current session and generation.
+`whisper.participant.memory-acknowledge` authorizes `acknowledge` of that
+generation alone. On a stale binding or lost reply read again. Neither
+command needs the original journal or permits any change to a link.
+
+Use separate P024 grants `whisper.participant.memory-review-extension`
+and `whisper.participant.memory-extend` for `review-extension` and
+`extend`. Both require an unlocked participant and a verified live
+archive lifecycle. The request names a session handle and a positive
+total duration in seconds from the original receipt. Show the previous
+deadline, requested and effective durations, any clamp and the new
+exclusive deadline. Refuse an unchanged or shorter term. A review
+does not write a decision. Its binding covers that session, envelope,
+lifecycle, active policy, terms and an exclusive review deadline of
+at most five minutes or the existing link deadline, whichever comes first.
+
+Confirmation must echo that binding, review deadline, handle and request.
+Reconstruct history against its original admitted resolutions and recheck
+all preconditions under the participant writer at commit. Append one
+fresh private decision, replace the envelope and timer together, and
+clear the previous warning. A lost response requires another page.
+The old handle cannot append twice. Neither action can publish, recover
+an expired link or write to the archive.
+
+The private P024 routes `whisper.participant.memory-list` and
+`whisper.participant.memory-forget` require separate current permissions,
+one live participant lease and a command bound to that session. Use
+`whisper-authored-memory-command.local.v1` and
+`whisper-authored-memory-result.local.v1`. Neither operation requires
+a surviving P015 intent, certificate or relay receipt. The P015 writer
+still serializes the partition and supplies the durable clock floor.
+
+A page examines up to 16 private references in session handle order from
+an exclusive authenticated cursor. Recheck the stored deadline, exact
+shared lifecycle and current authority before returning an ID. Return
+the session handle, record ID, original acceptance time and effective
+exclusive deadline. Include a private `retention/notice` only for an
+automatic clamp (`default-clamped`) or a shortening under P036
+(`ceiling-reduced` with the fixed `effective/at`). Keep the notice
+with the link until superseded by a stricter cutoff or erased.
+No lookup or activation may disclose a policy identifier or a count.
+Follow the cursor even on an empty page. Pages do not share a snapshot.
+The handle selects one sealed version and cannot authorize an action.
+A stale selection requires a new page. Apply ordinary viewer restrictions
+separately before disclosing the public document.
+
+Add the host-only `whisper.participant.memory-visible` permission for the
+`visible` action. Pair it with a separate P026 list or continuation in
+the same active session. It accepts no participant, record, handle or
+cursor. Resolve the ordinary viewer page first, without private inputs.
+After the viewer call, intersect only displayed IDs with the current
+participant's live references. Verify the sealed version, exclusive
+deadline and exact shared lifecycle as for a management read. Never
+select an anchor, a lookahead or a record withheld by P026. A missing
+reference contributes nothing. Incomplete evidence withholds the result.
+
+Return only the matching IDs in viewer order in a separate private
+response. Follow the ordinary viewer cursor, including on an empty
+intersection. No private selection changes public page bytes or reaches
+the relay. Recheck both permissions and the live viewer before release.
+This action cannot list management handles, extend retention or publish.
+Management and forgetting remain available without opening a viewer.
+
+In an open management view, clear each row at its own exclusive deadline.
+Clear an extension review at its original cutoff, even when it proposes
+a later date. A trusted local renderer of the authored list may use one
+display deadline for the whole nonempty selection. Use the earliest of
+the matched links' deadlines and the current Vault lease end. Recheck
+the same selection and cutoff after rendering. Keep this deadline out
+of the `visible` response, ordinary pages and empty selections.
+Expiry initiates no request. A fresh read must pass all checks again.
+
+Forgetting by handle needs no archive access. Keep suppression only
+through the original reconciliation window. After that window remove the
+link without creating a marker. A lost acknowledgement requires a fresh
+read. Neither operation may scan public records for a participant.
+
+A blocked private removal can leave the partition awaiting cleanup.
+On that specific owner response to Forget, redirect to a fresh protected
+list read. If cleanup is still pending, show only a private status and
+ask the participant to reload. Withhold rows, handles, counts, controls
+and any claim that the list is empty. The pending removal may predate
+the selected action. Never claim that this particular link was removed.
+The owner resumes its saved instruction before serving the list. Neither
+reload nor restart repeats a forget command. Other failures remain refusals.
+
+Generic carriers must refuse recognizable private memory documents with
+`private-custody-carrier-required` before model observation or dispatch,
+event capture, delivery or application backup export. Inspect nested JSON
+and complete JSON documents in text fields. Match the private command,
+result or reference in `schema` or `content/schema`, the unsealed reference
+in `entry/kind`, and the combination of `memarium-retention-decision.v1`
+and `record/kind = whisper-authored-reference`. A retention setting or
+a public rumor alone does not establish a private link. Producers remain
+responsible for unlabelled data, free text and opaque copies.
+
+Exclude these links and their counts from the explorer, diagnostics,
+exports, events, traces and model inputs. Explain that public records and
+local receipt evidence remain. A single-user node's receipt may suggest
+authorship. P015 traces can last about eight days, the source index through
+the epoch, and backups and snapshots according to their own policy.
+Active-store cleanup makes no media sanitization claim.
+
 ### Assessment Exposure Profile
 
 **Partial local continuation, 2026-10-24; separate from the existing M4
@@ -1503,6 +1849,18 @@ context, or defers it. Memarium records the decision once, and both the record
 view and the rumor view project it. A confirmed link appears in a local "My
 rumors" view (`P013-DFR-003`) beside the participant's own rumors.
 
+For [one selected rumor](036-memarium.md#rumor-side-projection-through-the-supervised-viewer)
+admit detail and link reads separately. For [both paged projections](036-memarium.md#personal-projections-over-an-ordinary-viewer-page)
+the public viewer determines the page and cursor independently of Personal
+links. Continue across empty intersections. Node `313531c9e` and
+`86d868439` exercise those reads with two participants and a live
+Agora service. The test supplies the finding and audience decisions.
+Node `215db6996` also checks the separate visible-memory grant against the
+same public page for two participants. A queued read after forgetting drops
+the private match and preserves the public record. The test supplies the
+audience and retention activation.
+Production integration and the composed participant view remain open.
+
 Every further step is an ordinary disclosure: a related rumor authored through
 the Story 005 redaction flow under the P015 contextual profile
 (`P013-DFR-004`), an interest registration, or joining an association room and
@@ -1569,7 +1927,7 @@ a relation itself adds no count.
 
 ### Dormant-Fact Resonance Tracker
 
-These tasks are outside the MVP. Each row records its own status. Mechanism rows close on their own evidence in
+These are post-MVP tasks. Each row records its own status. Mechanism rows close on their own evidence in
 their owning documents; the grouping row closes only on the composed Story 014
 run.
 
@@ -1579,14 +1937,297 @@ run.
 | P013-DFR-001 | Freeze the decorrelation vocabulary | done | P091; P046 | `whisper-decorrelation-vocabulary.v1` JSON Schema and a factory JSON shipped with the Node distribution. A P091 descriptor provides keyed composition, explicit retirement, an empty-base replacement and immutable id-to-topic-key bindings; local ids are namespaced. Typed diagnostics follow factory upgrades, resolutions apply at epoch boundaries, and no vocabulary version or digest appears on the wire. Authoring and pulling validate against the same resolution; golden fixtures cover each rule. The 2026-11-29 Gate A verifies one durable resolution across restart and the epoch boundary. Scheduled pulling is DFR-002. `node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`. |
 | P013-DFR-002a | Manual public prefix pull | todo | P013-DFR-001, P035-016b, P035-017 | C/E/F1/F2/G. Signed directory, full receipt and disconnected replay, bounded cost across restart and a later read of a may-grow window. Recheck access after durable consumption even when the reader declines the pages. The composite rehearsal covers this refusal. Formal qualification requires P104-013. |
 | P013-DFR-002 | Epoch pull plan and scheduled bucket pull | todo | P013-DFR-001; P078-011; P035-016–017; S020 | `whisper-pull-plan.local.v1` per epoch, one entry abstraction whose local `origin` is `need`, `decoy` or `cover` ([P013-CIM-001](013-whisper-social-signal-exchange/cooperative-interest-masking.md#cooperative-interest-masking)): a bounded real-term count, decoys from rated terms, a byte budget and pull-all when eligible volume fits. An S020 job pulls complete slices from configured relays and mirrors into the local rumor store. Tests prove independence from fact-write timing and indistinguishable decoy fetches. Compile coalesced jobs once per epoch; keep local causes outside the executor, persist sampled offsets and cover mixed-origin/restart/incomplete-slice fixtures from the shared implementation recommendations. |
-| P013-DFR-003 | "My rumors" view and rumor-side link projection | todo | P036-008; P013-PA-003; P095-012 | A local view lists authored rumors and rumors confirmed as concerning the participant's records, with threshold, proposal, room and curation state. The received-rumor curation view shows link decisions keyed by `record/id`. Link data never enters outbound propagation. Bind list/detail/link decisions to the verified participant; no inferred authorship, cross-nym reverse index or cross-participant references. Reuse P095 guarded-view contracts. Supplies P098-006; that consumer is not a prerequisite. Project optional room/ADC/LLR states only from their owners; distinguish not-applicable, not-yet-available and unknown. This view does not create those workflows or qualify their operational controls; selected profiles requiring them retain their separate prerequisites. |
+| P013-DFR-003 | "My rumors" view and rumor-side link projection | partial | P036-008; P013-PA-003; P095-012 | A local view lists authored rumors and rumors confirmed as concerning the participant's records, with threshold, proposal, room and curation state. The received-rumor curation view shows link decisions keyed by `record/id`. Link data never enters outbound propagation. Bind list/detail/link decisions to the verified participant; no inferred authorship, cross-nym reverse index or cross-participant references. Reuse P095 guarded-view contracts. Supplies P098-006; that consumer is not a prerequisite. Project optional room/ADC/LLR states only from their owners; distinguish not-applicable, not-yet-available and unknown. This view does not create those workflows or qualify their operational controls; selected profiles requiring them retain their separate prerequisites. [Removable reference](#private-authorship-memory). Node `f0d69fc08` checks the same P026 page and P036 decisions before and after rendering the confirmed list. With a supervised service and a synthetic finding, the empty page kept its cursor. Replacing the decision or either grant withheld the result. This checks the owner boundary only. Node `d6594fcd4` adds a supervised Chromium check with a retained v2 statement and a synthetic finding. P saw the confirmed link before and after restart. Q saw the statement only in Browse. Finding production, browser decisions and deployment policy remain open. Node `75acc605b` withholds the rendered selection if P forgets during rendering. In the separate Chromium check `d26285b5c`, P opened the remembered v2 statement and Q saw an empty private list. After a separate removal P saw an empty list, Q could still read the statement in Browse and the public receipt and membership were unchanged. This covers the supervised local selection only. Node `8631746d7` checks the same private extension terms before and after rendering. Chromium at `93915de53` verifies review without a write, separate confirmation under a short ceiling, isolated return after restart and unchanged public receipt and membership. At Node `cb717c986` the supervised browser test starts after expiry of the P015 journal. S020 keeps the private link at the previous deadline and removes it at the extended deadline without changing the relay receipt or shared membership. The owner test also checks earlier and simultaneous private expiry. Node `b06767514` checks return to the same statement after the P015 buffer expires. Only timely private settlement lets P reopen the statement in My visible statements. Late archiving and explicit forgetting both leave that list empty. Q can still read the statement through ordinary P026 Browse. These are local supervised checks. At Node `5c9b5e4b0` Chromium cleared an open extension review and authored list at the private deadline without a request. The owner refused the expired approval and both fresh lists were empty. At Node `acf2d1c69` the supervised related list and both saved decision views use the earliest finite deadline of the selected [P036 sources](036-memarium.md#link-decision-owner-for-p036-008). At Node `d46a12479` the first review also expires with its selected Personal record, even if a different record in the batch expires earlier. At Node `345fbc86b` the Vault lease also limits populated private panels. In Chromium a simulated return at expiry cleared the panel without a request or a saved choice. |
 | P013-DFR-004 | Related-rumor authoring | done | P015 Gate B; Story 005 | Signed signal v4 relations to locally admitted public signals in the same profile and context. See the [joining contract](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#b-public-relation-and-private-proposal) for evidence-change retry and epoch boundaries. Gate B qualified SQLite and one stock Synapse homeserver within one publication window. `node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`. |
 | P013-DFR-004-RELAY | Author readback per publication destination | done | P013-DFR-004 | The 2026-12-02 A1a campaign passed 17 SQLite scenarios with exact offline replay and 51 component tests. It covered a missing relation target after preflight, bounded exact AD retry before D, signed absence on a closed revision, lost replies and independent destination admission during outage. The topology used two relay owners on one host. Durable deferred intake is tracked in P035-019-DEFER. `node:docs/evidence/agora-publication-delivery/2026-12-02-named-sqlite/README.md`. |
 | P013-DFR-004-REVISE | Correct and retract contextual public signals | done | P013-DFR-004-RELAY; P035-019-DEFER; P015 source profile v6; P013-ADC-005-V6 | Qualify ordinary v5 signal authoring under profile v6 on SQLite and Synapse. Cover private-reset reference refusal, route continuity, deferred correction, immutable historical latch, changed ADC evidence at the same N, retraction before or after its target, both orders relative to ADC commit and local reader histories. Qualified on 2026-12-10 in eight ordinary runtime cases on two SQLite relay authorities and two Matrix relay authorities sharing one stock Synapse homeserver. Route rules and retention have named component witnesses. Cross-homeserver federation and the independent operator exercise have separate scope. Evidence: `node:docs/evidence/whisper-publication-revisions/2026-12-10-contextual-revision/README.md`. The 2026-12-11 repeat qualified the same eight cases after review. `node:docs/evidence/whisper-publication-revisions/2026-12-11-contextual-revision/README.md`. |
 | P013-DFR-004-OPERATOR | Two-node operator workflow and independent usability | partial | P013-DFR-004-RELAY; P013-DFR-004-REVISE; P026-003-REVISE | The pinned SQLite regression passed in two isolated browser sessions on 2026-12-11. It covers both relay outcomes, local history and retraction, related reply and withdrawal before a pending retry. Earlier operator observations remain partial. Resume the independent usability exercise when the interface clearly leads to the correct review, explains required values and lets an operator find a saved operation after a session reset. `node:docs/audits/WHISPER-OPERATOR-EXERCISE-2026-12-10.md`. The revised driver waits for the recorded AD outcome before requesting remote admission. `node:docs/evidence/whisper-publication-revisions/2026-12-11-contextual-revision/README.md`. |
+| P013-DFR-004-RETURN | Return to retained work through ordinary navigation | done | P013-DFR-004-REVISE; [P015-011-LOOKUP](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#retained-operation-lookup); [P035](035-agora-topic-addressed-record-relay.md#operation-stop-and-observation) | Automated U2 in two browser sessions. After session loss, locate the right reply among similar work, read destination outcomes and stop sending without transcribing identifiers. A01–A15 must show no duplicate signature, no emission starting after stop and no remote observation after individual withdrawal. Human usability remains separate. The automated browser exercise and 36 component checks passed the offline predicate at Node `981a9abd6` and Orbidocs `2d451df8` (`20261227-01`). Operator-only retention and fresh replay from ORB and BIGBOY passed on 2026-12-28, including isolated replay on BIGBOY. See the Node report `docs/evidence/whisper-publication-revisions/2026-12-27-operator-return/`. This closes the automated operator scope only. |
 | P013-DFR-004-NOTICE | Related authoring from an announcement | todo | P013-DFR-004; P013-ADC-007 | S014-A21: authorize the notice target kind, qualify authoring with only the notice visible, refuse wrong notice publication tuples and keep the hidden signal id private. |
 | P013-DFR-005 | Decide the wire conjunction rule | todo | P013-DFR-001; P078-011–012 | A fixture-corpus comparison of OR-only and pre-composed conjunction terms reports local match recall and precision, bytes per epoch and an estimated anonymity-set size per query. The decision is recorded in this section; OR-only remains the default until then. |
 | P013-DFR-006 | Association-room handoff with work sharing | todo | P070; S018; P036-007 | After opt-in, the Room handoff offers pasted text, a linked message thread and external links. Sharing a Memarium attachment requires explicit per-share declassification and shows the Room audience; external links carry an outside-guarantees warning. Joining a room shares nothing automatically. |
+
+### Participant intake v1
+
+P013-PA-001 freezes the private owner port. P013-PA-002 implements it.
+[P024](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+supplies the participant, generation and exact grant. The direct host receiver
+`whisper-intake` admits one [command](../../schemas/whisper-intake-command.local.v1.schema.json)
+and returns one [result](../../schemas/whisper-intake-result.local.v1.schema.json).
+Require an unlocked participant lease. Bind the input, action and selected
+result family before reserving the operation. Maximum JCS size is 128 KiB
+per document. Reject duplicates, unsupported versions and unknown fields.
+
+| Action | Exact P072 operation | Purpose | Effect |
+|---|---|---|---|
+| `list` | `whisper.participant.intake-list` | `list-own-drafts` | Page of authorized summaries. |
+| `detail` | `whisper.participant.intake-detail` | `read-own-stage` | Current stage only at the requested revision. |
+| `result` | `whisper.participant.intake-result` | `recover-own-write` | Original acknowledgement only. |
+| `create` | `whisper.participant.intake-create` | `create-own-draft` | Manual text → raw-private. |
+| `receive` | `whisper.participant.intake-receive` | `accept-reviewed-source` | Authorized source → raw-private. |
+| `redact` | `whisper.participant.intake-redact` | `edit-own-redaction` | Raw or redaction → redaction-draft. |
+| `candidate` | `whisper.participant.intake-candidate` | `edit-own-candidate` | Redaction or candidate → candidate-ready. |
+| `quarantine` | `whisper.participant.intake-quarantine` | `quarantine-own-draft` | Live editable stage → quarantined. |
+| `discard` | `whisper.participant.intake-discard` | `discard-own-draft` | Live editable stage → discarded. |
+
+Reserve each exact `host/<operation>` as a private host-local route.
+No public dispatch, delegation, federation, operator alias or wildcard.
+Registration and an active permission are prerequisites to execution.
+Never adapt the generic `whisper.intake` grant. P080-049 must test restart
+and readmission separately. A supervised projection may only ask for
+`list` through a separately registered exact P080-048 mapping with fresh
+parent and narrower child contexts. This contract installs no module
+route. Keep stage bytes inside the trusted redaction boundary.
+Browsing creates no draft, session unlock, certification or publication.
+
+#### Custody and continuations
+
+Use the existing intake stages. Quarantine and discard are terminal.
+Limit each private text to 16,384 UTF-8 bytes. Reject blank input.
+Assign an opaque random 32-byte draft reference, base64url without padding,
+and revision one on creation. Each successful edit compares and advances
+that draft revision. Require matching subject, lease, permission, lifetime
+and revision again at commit and at release. List and detail offer only actions
+permitted by the current stage, live grants and revision budget. Reserve
+the last revision for quarantine or discard. Reading and candidate review
+do not spend a revision. The writer checks the resulting revision again.
+Offer creation only with a live grant and room for both the first stage
+and a later terminal transition. Count each pending membership withdrawal
+against the draft limit until confirmed. Recheck availability when releasing
+the list and again inside the write transaction. Changing the creation
+grant alone does not change the page cursor.
+Review requires a candidate. The [two reviews](#participant-review-of-a-contribution)
+use the current revision, its original provenance and exact topic and body.
+Certification, review, signing, submission and disclosure remain independent
+owner outcomes. Use P015 for a saved signature and P035 for admission.
+
+Migrate SQLite with a nullable participant owner. Keep NULL rows on the
+existing operator-only path. Explicit reassignment requires separate
+migration authority and verified provenance. Rollback must refuse to open
+a participant store as legacy. Partition material, quotas, operation keys,
+stage synchronization and cleanup by participant. Seal all private stages.
+Keep one P036-004 decision from creation, bounded by custody. Apply it
+on every use. Neither an edit nor a replay renews it. Synchronize exact
+stage revisions under [P036-014](036-memarium.md#participant-resource-selection-v1)
+using Personal owner-only bindings. Exclude every stage from generic views.
+On replacement, expiry or discard withhold stale material immediately,
+invalidate prior results that expose bytes and reconcile outstanding
+withdrawals. Preserve the private receipt until its own deadline. A sync
+failure cannot change ownership or authorize fallback.
+
+Use the installation's [applied pair](091-file-backed-configuration-and-explainable-composition.md#p036-memarium-retention-horizon-consumer)
+for Personal / `whisper-intake-draft`. Require a finite default within
+the ceiling. Pin the installation, activation generation, resolution and
+partition limits. A browser cannot supply this pin. Recheck it under
+the session lock before opening the journal and on return from rendering.
+Reactivating old values does not revive an old selection. A changed
+default applies only to new drafts. Retain the original deadline on reads,
+replays and edits. The supervisor must still hold live authority.
+
+Keep the one protected stage in its producer partition. Commit the
+synchronization intent beside the stage and receipt before calling the
+Personal owner. An immutable Personal entry identifies that exact sealed
+revision. List and detail may compare it under their own grants. Receipt
+lookup and exact replay return the original result without writing membership.
+A missing or unreadable membership journal leaves synchronization unresolved.
+It does not invalidate a committed acknowledgement.
+
+Repair requires fresh admission for the exact original write, the saved
+intent, its sealed receipt and the same live revision. Verify the producer
+and custody again for a received draft. Refuse stale or missing material.
+Serialize repair with mutations for that partition. Release the intake
+database writer before calling the Personal owner. A retry can complete
+an interrupted replacement without repeating intake or delivering
+private material to the caller.
+
+Expiry applies on access even if S020 is delayed. Rotate maintenance
+across enrolled partitions. Once the draft and receipt window has ended,
+remove sealed stages, receipts and synchronization intents in bounded
+transactions without opening private material. Preserve the final revision
+until its last batch. In that transaction replace the draft slot with an
+obligation to reconcile withdrawal for the same private series, revision
+and deadline. It contains no material or caller identity. Charge it to
+that participant until settled. This removes rows from the live store.
+Snapshot, backup and physical media lifetimes remain separate.
+
+S020 may finish that [withdrawal](036-memarium.md#participant-resource-selection-v1)
+only with a matching live participant lease. A locked session, a busy
+writer, unavailable membership or an interrupted acknowledgement leaves
+work pending. Do not unlock, renew a lease, reopen the draft, report a
+private count or borrow another participant's grant. Preserve progress
+for independent owners.
+
+Use the [P036 keyset rules](036-memarium.md#participant-resource-selection-v1)
+on the participant index with immutable creation time and draft reference,
+descending. Freeze the insertion boundary. Resolve filters and live
+authority before limiting to 1–64 visible summaries. A continuation binds
+the view, actor, receiver, policy, filter and lease for at most ten minutes.
+A changed continuation requires refresh. Updated stages may change between
+pages. Omit expired drafts. Do not expose a count or the last hidden item.
+
+Before dispatch the owner reserves a random private 32-byte operation
+reference per mutation for at most ten minutes within the current lease.
+A caller cannot supply a new key. Never reuse a retired reference. Bind it under the owner to the exact JCS command and producer
+identity when present. Commit mutation, source binding, retention, sync
+intent and immutable acknowledgement together. Return `action=result`
+for both mutation and lookup. Preserve original stage, revision and time.
+Limit lookup to the original draft and custody horizon, including after
+discard. Hold an opaque spent key until the end of that window. Exact
+retry under fresh admission returns only the saved receipt. Changed input
+conflicts. After a lost reply look up that operation first. Missing or
+expired receipts give `result-unknown`. Never manufacture absence or
+automatically resubmit. An old operation requires a live reservation for
+new effects. It cannot be reopened after its window.
+
+#### Reviewed producer boundary
+
+For `receive`, resolve a private, already admitted handoff by reference.
+Use [P078's draft](../../schemas/weak-signal-whisper-draft.local.v2.schema.json)
+and verify its finding and review digests with their native encodings.
+The input to `handoff/digest` is JCS of the following ordered tuple.
+Use SHA-256 with the `sha256:` prefix and unpadded base64url.
+
+```text
+["orbiplex.whisper-intake-handoff.v1", producerId, producerContract,
+ "whisper-intake", receiverContract, subjectRef, handoffRef,
+ draftV2, reviewedIntentDigest, claims, custodyUntil]
+```
+
+The owner supplies the subject and verified explicit intake intent.
+The intent digest covers JCS of
+`["orbiplex.whisper-intake-consent.v1", subjectRef, handoffRef, producerId, producerContract, "whisper-intake", receiverContract, draftId, reviewDigest, "accept-reviewed-source"]`.
+For both tuples canonicalize all custody deadlines to UTC with nine fractional digits and a final `Z`. Preserve the exact timestamp strings inside draftV2.
+Use `draft/id` and `source/review-digest` from draftV2.
+Bind each claim in draft order to its immutable original or representation,
+snapshot, classification, claim generation, body digest and exclusive
+deadline. Require at least one original. Each claims tuple is
+`[claimFromDraft, contentDigest, until]`. Use the same digest encoding
+for exact content bytes. Custody ends at the earliest applicable horizon.
+Recheck producer, receiver, intended participant, review, classification
+and all lifetimes before first write. Store only the admitted redacted
+summary as private input with protected provenance. Recovery of a committed
+write requires no new producer read. No fetch, key use or publication
+follows from a reference. The P078 draft still requires its v3 publication
+review. Preserve that origin through edits. Withhold the v2 candidate
+action on this branch. P078-017/018 own actual producer integration.
+
+Reject malformed documents with `invalid-request`. Reject absent authority
+or a locked lease before resolution. Hide foreign, legacy and missing
+targets under `not-available`. Return `refresh-required` for stale authorized
+revisions, `operation-conflict` for key substitution and `review-changed`
+or `custody-expired` for a stale source. Distinguish `source-unavailable`
+from `owner-unavailable`. Retry those reads after recovery. Never truncate
+an over-budget projection. Return `limit-exceeded`. Exercise wrong subject,
+version, producer, claim order, review and expiry without owner effects.
+
+P013-PA-001 closes the contract and compatibility fixtures. Node checks document shapes in
+`schema-gate/tests/participant_intake.rs` (b2a6f95de), source handoff in
+`whisper-intake/src/reviewed_source/tests.rs` (dde8b6b94) and preview binding in
+`whisper-authorship/tests/retained_preview.rs` (20b52799b).
+P072 registers nine private operations (c564cc068). Integration and qualification remain with P013-PA-002/003 and P078-017/018.
+
+### Participant review of a contribution
+
+P013-PA-001/003 records two explicit decisions by the admitted participant.
+An editor or a model can suggest a candidate. Only the current participant
+can approve either review. Keep both bases in the participant's private
+partition. The API returns owner-built data. Echoing a digest cannot
+authenticate an actor or supply the basis.
+
+1. Before certification, [candidate review](../../schemas/whisper-candidate-review.local.v1.schema.json)
+   binds the opaque participant and draft references, draft revision, candidate,
+   provenance, audience, conditions, disclosure and exclusive review deadline.
+   Show the actual values. No nym is required. Repeating this step clears
+   the final decision, even for an identical candidate.
+2. After certification, [document review](../../schemas/whisper-contribution-review.local.v1.schema.json)
+   binds the same participant and verified first digest to the certification
+   reference, certificate digest, profile, context, epoch and exact P015 preview
+   digest for this operation. Show the selected nym, exact text, public fields,
+   audience and conditions. Derive the exclusive deadline as the earliest
+   of the first review, certificate and preview deadlines. Shorten the first
+   deadline for any earlier applicable draft or policy limit.
+
+For each basis remove only its own `review/digest`. Compute
+`sha256:` followed by unpadded base64url of SHA-256 over JCS of
+`["orbiplex." + schema, basis]` with the concatenated domain string first.
+Bind the complete schema including its version. The four input digests
+identify the owner's exact canonical candidate, provenance, audience and
+conditions. Use the existing P015 digest of the preview unchanged.
+Preserve the exact UTC timestamp strings when verifying. Rebuild the first
+basis from the current authorized draft and verify correspondence to the
+P015 document before final review and again before a new signature.
+
+Refuse a change to the first basis until both reviews are repeated.
+A change confined to the second basis requires fresh document approval.
+Check current authority and both deadlines at the effect boundary.
+No approval can issue another signature after success. P015 owns recovery
+of a saved result. Signing grants no route, publication or memory consent.
+
+#### Private candidate decisions
+
+P013 owns [candidate commands](../../schemas/whisper-candidate-command.local.v1.schema.json)
+and [results](../../schemas/whisper-candidate-result.local.v1.schema.json).
+Require separate host-local P024 permissions under `whisper-intake`.
+Neither permission authorizes an edit, issuance, document approval or signature.
+
+| Action | Exact operation | Purpose | Effect |
+|---|---|---|---|
+| `review` | `whisper.participant.intake-review` | `review-own-candidate` | Read the exact current candidate, basis and current approval reference, or null before approval. |
+| `approve-candidate` | `whisper.participant.intake-approve` | `approve-own-candidate` | Compare the displayed basis and previous approval. Save one fresh decision and return only its coordinates. |
+
+Require an admitted participant, live lease, matching Personal membership
+and current manual candidate. Use the draft deadline for the basis.
+Check authority, policy, custody and time again at commit and release.
+The owner reserves the operation reference as for intake writes. That
+random value becomes the new `approval/ref`. Require an explicit
+`previous/approval`, null only for the first decision of this revision.
+Compare the exact stage and previous decision at commit. A stale
+comparison requires a fresh review. Every new approval supersedes the
+previous generation even for identical content.
+
+Keep at most one protected decision per draft, alongside its sealed
+stage and under its deadline. Leave the draft revision, material,
+membership and stage receipts unchanged. Edits invalidate the decision
+in the same transaction. Expiry withholds it and cleanup removes it
+with the draft. After reply loss use `review` under fresh admission and
+compare the returned reference with the reserved operation. Exact replay
+of the current decision may return its acknowledgement. Never reapply
+a displaced approval or infer one from a digest. A missing decision
+confers no rights. P015 must require the current generation through
+the authorized effect. This local contract adds no public route.
+
+After approval, offer an explicit lookup of [local certification options](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#applicant-selection-and-recovery)
+only with an independent P015 grant. Bind the read to the same login, draft
+revision, review digest and approval reference. Recheck both permissions and
+the original options before releasing the page. A changed decision invalidates
+the result even for identical content. An empty list preserves the approval.
+Keep selection and reservation references out of the browser.
+
+#### Candidate correspondence for local publication
+
+For the participant path use the existing
+[local draft](../../schemas/whisper-signal-draft.local.v1.schema.json)
+before P015 derives the signal v2 envelope under the explicit v4 profile.
+The earlier intake validator for complete v1 signals stays on the operator
+path. Validate the topic with the Agora limit and NFC. Reject host fields,
+case extensions and private-correlation at this boundary.
+
+Use unpadded base64url SHA-256 with the `sha256:` prefix over JCS for each
+input below. The outer review already binds their names and domain.
+
+| Input | Exact preimage |
+|---|---|
+| Candidate | Complete admitted draft body, preserving an explicit or omitted schema. |
+| Provenance | Nonempty, authorized provenance object at this revision. Manual input uses `{"origin":"manual"}`. Keep producer evidence private. |
+| Audience | `[topic/key, disclosure/scope]` |
+| Conditions | `[routing/profile, routing/failure-mode, forwarding/max-hops, relay/acceptable-classes, forwarding/budget]`. Encode absent optional fields as JSON null. |
+
+At each final review and before signing, reconstruct the preview with
+the original authored time and nonce, the current admitted draft and
+the verified certificate. Require the exact P015 document digest, including
+the proof. Derive fields for the second review from that same document and
+certificate. Check the current owner, revision, review decisions, status
+and deadlines separately. No digest comparison establishes those rights.
 
 ### Participant access tracker — 2026-11-06
 
@@ -1604,9 +2245,10 @@ result readback before certification or publication becomes available.
 
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
-| P013-PA-001 | Freeze participant intake and candidate handoff | todo | P024-009; P036-012 | Freeze participant ownership, producer/view bindings and retention/custody across raw input, drafts, candidate revisions, local SQLite and Memarium synchronization. Define legacy exclusion/migration, bounded list/detail/mutation API and exact candidate/provenance/audience/review-digest handoff to P015. Actor comes from admitted context; IDs are not grants. Freeze schema/route/registry mappings and negative fixtures. Public browse does not create an intake, issue a nym or unlock a key. Include bounded participant activity/status and recoverable-draft references with owner revision, retention, permitted continuation and unknown-result semantics; these are domain read projections, not a UI history store. Include external reviewed-producer handoff: exact source/representation and review digests, classification, finite custody/expiry, intended participant owner and producer/receiver contract versions. Accept only owner-admitted references; a finding, draft intent or source receipt transfers no signing/publication authority. Freeze separate draft/review/sign/submission/disclosure outcomes and authoritative lost-response lookup; incompatible versions or expired custody refuse without refetch or effect replay. | P013-PA-002; P015-009; P098-010c |
-| P013-PA-002 | Isolate participant intake and retained stages | todo | P013-PA-001; P024-010; P036-014; P080-049 | Implement participant-bound intake, read/edit guards and stage synchronization/cleanup under module and participant authority. Prove O/P/Q isolation in both SQLite and Memarium, explicit legacy attribution, restart/replay, retention and unavailable-owner refusal. Raw/draft stages stay inside the admitted private redaction boundary and outside generic memory discovery. Use candidate fixtures; this task does not require certification/signing or completed UI. Add an explicit nullable participant-owner column to intake SQLite: existing NULL rows remain legacy/operator-only and are never attributed from current login. Participant paths require a non-NULL owner. Partition operation/idempotency keys and stage cleanup by owner; review migration and rollback without exposing one participant through another namespace. Deliver the bounded activity/status/resume projection from the same owner store, with independent continuation and expired-draft behavior. Intake retention remains required here; splitting producer bindings from explorer reads does not defer cleanup. Revalidate producer/receiver subject, source and custody bindings before accepting an external draft; scope its operation key and result lookup to the participant. Preserve exact prior outcomes on lost replies and keep source/owner outages separate from draft absence. | P013-PA-003; P098-006; P098-014 |
-| P013-PA-003 | Compose participant browse and contribution | todo | P013-PA-002; P015-010; P026-015 | Integrate admitted rumor browsing and private intake through exact v2 review/certification/sign/publication/result readback. Preserve separate effects, source/trace versions and consent; never fall back to the local-primary author or operator viewer. Prove a real owner/module workflow with O/P/Q, changed review, locked key, lost response, cross-participant operation refs and withheld curation fields. Retain local authored-result references for DFR-003. Feed relevant exposure evidence into P013-AE-001/P026-008; broader matrices remain open. Whisper owns contribution orchestration and its authorized result projection; consume P015 cryptographic results without duplicating them. Keep signed, submitted, transport-acknowledged and disclosed states distinct, including uncertainty. | P013-DFR-003; P098-006; P098-014 |
+| P013-PA-001 | Freeze participant intake and candidate handoff | done | P024-009; P036-012; P036-004 | [API](#participant-intake-v1). Freeze participant ownership, producer/view bindings and retention/custody across raw input, drafts, candidate revisions, local SQLite and Memarium synchronization. Define legacy exclusion/migration, bounded list/detail/mutation API and exact candidate/provenance/audience/review-digest handoff to P015. Actor comes from admitted context; IDs are not grants. Freeze schema/route/registry mappings and negative fixtures. Public browse does not create an intake, issue a nym or unlock a key. Include bounded participant activity/status and recoverable-draft references with owner revision, retention, permitted continuation and unknown-result semantics; these are domain read projections, not a UI history store. Include external reviewed-producer handoff: exact source/representation and review digests, classification, finite custody/expiry, intended participant owner and producer/receiver contract versions. Accept only owner-admitted references; a finding, draft intent or source receipt transfers no signing/publication authority. Freeze separate draft/review/sign/submission/disclosure outcomes and authoritative lost-response lookup; incompatible versions or expired custody refuse without refetch or effect replay. [Removable reference](#private-authorship-memory). | P013-PA-002; P015-009; P098-010c |
+| P013-PA-002 | Isolate participant intake and retained stages | todo | P013-PA-001; P024-010; P036-014; P080-049 | Implement participant-bound intake, read/edit guards and stage synchronization/cleanup under module and participant authority. Prove O/P/Q isolation in both SQLite and Memarium, explicit legacy attribution, restart/replay, retention and unavailable-owner refusal. Raw/draft stages stay inside the admitted private redaction boundary and outside generic memory discovery. Use candidate fixtures; this task does not require certification/signing or completed UI. Add an explicit nullable participant-owner column to intake SQLite: existing NULL rows remain legacy/operator-only and are never attributed from current login. Participant paths require a non-NULL owner. Partition operation/idempotency keys and stage cleanup by owner; review migration and rollback without exposing one participant through another namespace. Deliver the bounded activity/status/resume projection from the same owner store, with independent continuation and expired-draft behavior. Intake retention remains required here; splitting producer bindings from explorer reads does not defer cleanup. Revalidate producer/receiver subject, source and custody bindings before accepting an external draft; scope its operation key and result lookup to the participant. Preserve exact prior outcomes on lost replies and keep source/owner outages separate from draft absence. Node `98f86ecb0` exercises an in-memory manual draft through redaction, candidate review and applicant selection. P078 fixtures preserve the separate v3 obligation after repeated edits. Node `b67b31235` upgrades operator SQLite without attributing old rows. At `b567e46af` enrollment binds a separate intake file to each random partition. Swapped and missing files fail closed. The v3 binary refused a populated participant fixture without changing its bytes. At `5c6a6a3f9` the private host tests exercise a sealed draft, restart, receipt lookup after editing, refused stale grants and rollback on policy loss. At `3c49ee77c` and `f31a0eab6` the owner and private host tests cover draft pages, a frozen insertion boundary, concurrent changes and refusal of stale or foreign cursors across enrollments and restart. Node `c6fe9e7ab` and `7ed73aaf3` exercise post-commit Personal synchronization and separately admitted repair with a live participant lease. Node `c60bce102` and `0ebc5afd0` exercise bounded time expiry, locked cleanup, withdrawal after restart and contention between two participant partitions. Node `a3c220710` dispatches private commands on a running daemon. Two enrolled participants each fill their own one-draft quota. The owner recovers the exact receipt and candidate approval after restart. Foreign receipts remain unknown and foreign detail unavailable. At `c3a12d095` the registered S020 job purges both approved drafts at expiry with locked Vaults. After restart Q's lease settles only Q's withdrawal. P's review and receipt remain unavailable and the list is empty. The next sweep with P unlocked settles P's withdrawal once. The test supplies policy, permissions, the running phase and session time. Node `29d38c7bc` exercises the separately granted list, detail and candidate review after a P/Q restart. A changed stage, lease, permission or policy withholds the private return. The read-only listener in `e50432395` offers only owner-selected navigation. In `748497b68`, a separate manager recovers Q's dropped write receipt from the original query after restart. P sees an unknown result. Chromium opens P's candidate, Q's raw draft and P's candidate again across separate launches. That version injected retention policy. At `f3f9412ec` the manager applies both settings after approval in a synthetic installation. Chromium repeats the P/Q/P exercise across restarts. In a separate supervised editor at `c25fbe574`, Chromium submits the original, returns through a fresh manager without fetching the first result and saves an edit and a manual candidate. Each edit opens its receipt with a separate read. The form binds the first approval to the displayed revision. Changing the audience invalidates the decision. A new read-only login sees the fresh approval. Q sees no draft. In `26f463da2` Q creates and edits a draft in Chromium while P’s only slot is full. Q recovers both revisions after lost redirects. After Q discards through a separate owner command, a fresh reader sees only the terminal row. P’s approved candidate survives. In `52342a511`, the private host can recover the same receipt after loss of both the redirect and the first read. The 120-second window starts when the owner returns the lookup. Reload discards form handles and obtains fresh authorization. A new login starts at the owner list. In `729cdf55b`, restarting the signed P015 list module requires fresh grants and leaves the private approval with the host. A replacement approval for identical content invalidates the previous lookup. Node `9575f2e96` exercises B11 in a managed test installation. The live session loses approval access after expiry before cleanup. After locked S020 cleanup and restarts, neither participant can recover the old result or see draft material in Chromium. Node `d4c41e058` checks automatic startup and periodic cleanup in that installation. In Chromium at `f4a49244b`, editing text and changing the routing failure mode each require fresh approval across restarts. List and detail preserve the last revision for terminal actions (`53df01b48`). At Node `d7ca64a0e`, after a lost creation reply and owner restart, the participant can edit the saved draft in Chromium. A full partition hides the creation form. Operational dispatch, producer integration and runtime qualification remain open. | P013-PA-003; P098-006; P098-014 |
+| P013-ARCHIVE-001 | [Shared archive of admitted public rumors](#shared-public-archive) | todo | P007-LP-002 (supervision); P035; P036-012; P036-014; S020 | One P013 host consumer reads every eligible public rumor admitted by local Agora without local authorship metadata. B24 requires real receipt from another node, topic discovery and recovery of complete shared membership without participant attribution. Node `1f3c2ec53` and `fd156345c` check bounded topic discovery and contiguous SQLite pages. Tests read the exact local v2 publication and resume at a settled v5 signal after a supplied checkpoint. The synthetic dependency has no complete proof and reading from the start refuses. Node `e654c2b7b` tests durable shared membership with exact payloads at the P036 owner boundary. Node `b45457e3f` connects the P013 consumer under fixture grants. Both local B07 paths recover one shared v2 entry after process exit between the P036 append and the cursor update. Node `6f78594b6` reserves each fresh sequence in the admission transaction when coverage is enabled. Node `686c5a3f8` releases only the durable prefix. Both B07 pairs verify one release after restart under a fixture grant with the service stopped. Node `8660a3961` also verifies release against a running supervised SQLite service with fixture grants. After a denied acknowledgement it resumes from the durable cursor without a second append. Node `2b6be31ad` binds a dedicated manager key to one public collection. Node `1f27d4351` adds explicit S020 registration before startup. A supervised SQLite fixture exercises the scheduled job with a denied grant and two topics. Node `a00608d6f` checks the exact installed S027 allocation during daemon startup and exercises a periodic S020 pass and subsequent denial after revocation with a synthetic management decision. Node `a4bc0f90d` distinguishes 64 of 65 covered positions from a settled pass. A supervised SQLite test preserves the gap across restart, serves a new topic, then releases all 66 positions after recovery of the missing author bytes. A separate installed fixture checks the S020 job detail. Node `5d7700ab7` compares the entire reopened P036 history for one signed v2 document in six local variants. Both duplicate orders, refusal of a late ownership claim, declining and forgetting are covered. The comparison preserves links between fresh random references. Node `8433c1064` also runs all six cases with identical metadata references and compares the reopened rows and exact bytes passed to the sealer. Exhausting the references before the first append leaves the original store operation available for retry. A negative control detects a withdrawn personal binding. At `6315067bc` an enrolled relay refuses topic 1,025. On an oversized inventory the consumer preserves the cursor and resumes at the pending record after recovery. At `c3cad8546` the host rejects incomplete attachment, a missing progress database or membership mark, or a changed slot reservation before scheduling. The startup test preserves outstanding work. At `eb62dd3f6` the embedding manager can initialize a stopped registered source or resume an interrupted attachment (P035 `ebd437ed9`). The installed test starts the relay separately and checks refusal after reservation loss. At `013700996` the local browser exercise uses a separate P007 manager process to check the stopped source generation (P035 `776d6318c`) before first enrollment. The exercise supplies synthetic approval. At `c6a202ea4` the Chromium exercise combines a local v2 receipt and a separate AD process delivering v5 publication, correction and retraction to the same SQLite database. With fixture credentials and synthetic approval, it checks all four shared entries and the active private files after forgetting and restart. The supervised installation checks now exercise stale management on reopen, release of either handle and shutdown with both retained. An open projection and a later scheduled pass lose authority. Node `f5a3bc22d` checks two supervised restarts with a blocked release on the first topic. The new topic advances past both v1 signals while only its individually visible envelope enters the shared collection. Recovery releases the older position with unchanged membership. At `55e21e817` both installed receivers discover a new 65-position topic without an author session. A cursor failure, a release failure and a missing envelope leave the prefix intact. Only the two public entries join the original three or four. At `b9704571a` the mixed browser exercise ran with one enrolled participant and again with two. Private forgetting cleared the authored view while ordinary browsing and shared history survived. The extra topic uses v1 fixtures and the AD sender uses fixture credentials. At `1efe3073d` the mixed browser test restores both selections from a private manager inventory with a separately held digest. Restart refuses a changed collection. On 2026-12-28 the received-only development run with a freshly issued remote certificate verified the original, correction and retraction on both SQLite relays after restart. The receiver recovered the three shared entries after a process exit between append and acknowledgement. This run used the archive consumer directly. Standalone management and the joint test with the installed receivers, late topic and fresh issuance remain open. | P013-PA-003 |
+| P013-PA-003 | Compose participant browse and contribution | todo | P013-PA-002; P015-010; P026-015; P013-ARCHIVE-001; P036-004; P036-006 | Integrate admitted rumor browsing and private intake through exact v2 review/certification/sign/publication/result readback. Preserve separate effects, source/trace versions and consent; never fall back to the local-primary author or operator viewer. Prove a real owner/module workflow with O/P/Q, changed review, locked key, lost response, cross-participant operation refs and withheld curation fields. Retain local authored-result references for DFR-003. Feed relevant exposure evidence into P013-AE-001/P026-008; broader matrices remain open. Whisper owns contribution orchestration and its authorized result projection; consume P015 cryptographic results without duplicating them. Keep signed, submitted, transport-acknowledged and disclosed states distinct, including uncertainty. [Removable reference](#private-authorship-memory). [Two reviews](#participant-review-of-a-contribution). Node `434193c0e` saves the first decision with the sealed draft. The session fixture at `c8198671d` reopens it for P015 selection and preparation. At `c84bd7265` the session fixture reopens the exact preview and records final approval under an issued test certificate. At `122ae907f` the participant session signs through S026 and recovers the exact signed result by the original reference after restart. The fixture supplies the issuance and recovery witnesses. At `49d1e8cbb` the paired component test takes that path from private draft through local SQLite admission. It recovers the original receipt after stop and restart with a single author signature. At `6a93c968b` B07 runs the v4 issuer in process and reopens the participant owner after issuance. It recovers the same draft approval and uses the published status for the final review and a single v2 signature. Peer carriage, INAC notification and consumption and supervisor permissions are supplied by the test. Node `a3c220710` also exercises an installed supervisor up to preparation. Adopting a v4 profile on restart enables a previously unavailable issue choice. Reusing the choice cannot create a second preparation. At `02929377d` the supervised B07 client follows P's draft through issuance, signing and local publication to a separate SQLite Agora test process. After a lost first request, an explicit retry and one credential refresh, the relay commits the same bytes and loses the reply. P reopens the work, stops emissions and recovers the original receipt twice with one signature. The fixture supplies supervision and carries issuer envelopes in process. Installed module dispatch and end-to-end qualification remain open. Node `603f474f6` checks a live grant for one record in the local archive. Supervised fixture tests cover absence before ingestion, grant loss and the same lifecycle after relay shutdown. Node `ded9544c6` exercises the participant owner with a real local receipt and supervised archive, from awaiting storage to one sealed decision anchored to the original acceptance. `7f70b1146` exercises recovery between the private write and P015 settlement. Permissions and clock are fixtures. Node `1d8aa0402` tests private removal during the P015 read window, a supplied matching end, restart and locked S020 marker expiry against the persisted P015 clock. Node `43a92e951` drives the P036 journal through the end of membership before and after private settlement. Reopening and importing identical bytes into a fresh collection cannot revive the link. Only the test writer can end membership in this fixture. Node `9413d0bec` checks 38 shared retention traces against Lean `29bc65408`. The P015 owner uses the observation rule at `2860e378e`. Node `6ffadfe8a` adds scheduled expiry without a session after the reconciliation window. A full-slot synthetic checkpoint exercises rollback with a pinned reader. Node `613c91e85` reserves capacity before the first local debit. Full-partition refusal preserves the option to decline explicitly. In the two-participant owner test at `efbd22647` (B16/B21), Q fills and reads the last slot while P is at capacity and busy. At the grace deadline S020 removes Q’s expired links without a Vault session. After the lock is released and the host restarts, it removes P’s expired links. The test supplies archive availability and policy. At `6fd18f1e6` the participant owner lists and forgets a private reference after P015 journal expiry. A restart test uses a fixture signature and verifies that the shared entry survives. At `a35af46e9` and `39ea33650` a third local B07 client reconciles its saved receipt under a separate participant grant across a supervised archive pass. The private link stays forgotten on return. This uses fixture policy and archive authority. At Node `305e96395` the local owner checks B20 notice expiry, maintenance without a session and acknowledgement on return. Node `8359c5432` checks the B21 reduction rule with nine shared Lean and Rust vectors. Node `4bc33b1b6` persists a supplied ceiling reduction and private notice per partition. Tests cover locked maintenance, legacy timer recovery and an interrupted pass across two participants. Node `0e72a34d7` checks each saved decision under its original policy. Node `597c765ff` separates review and confirmation of an extension. Node `8ebd281ab` checks the extension after P015 expiry with both class maps read from P091 files. A lower ceiling invalidates the old review. Node `9ece4b69c` replays the admitted retention layers after restart without consulting the replacement files. Node `cd5e471b5` persists and reopens the prior pair in private installation history. At Node `635f53878` the participant owner resolves historical inputs from the selected sealed decisions before review and again before confirmation. Node `edf10952e` resumes interrupted policy activation across two enrolled partitions. Node `73a9d0d75` checks the applied generation on the paired participant path. An unconfirmed increase withholds list, reconciliation and extension while forgetting remains available. Node `b4bda57a8` checks removal with a pinned reader, three process exits and twelve shared Lean and SQLite cases. The owner resumes the approved action before serving the partition. Node `763d8c039` checks a first issue option in supervised Chromium and an empty P015 list after changing and approving the audience. The owner test at `cb7da52fb` covers an eligible v4 issue option, independent read grants and replacement of the same candidate approval during rendering. Node `4309ab568` checks a separately admitted P015 preview for an existing certification after restart. The result remains readable when the preparation witness is no longer current. Revoking read access during rendering withholds the page. Node `1a3799e21` tests the private controls separately. At Node `310b160cf`, supervised Chromium selects the existing certificate for the newer approved draft after restart. Losing the redirect and reloading twice returns the same unsigned document and digest without another preparation or contact with the status endpoint. The browser cannot request issuance or sign. Node `f826a0436` checks the missed memory deadline after restart from a signed local relay receipt. In `7690ac997` four fresh supervised Chromium sessions start from an overdue confirmed reservation. Only the affected participant sees the notice. Dismissal needs a separate grant and survives restart. Node `48590c009` covers five B20 orders with the supervised relay, the shared consumer and the private expiry pass on a controlled clock. Only a private link committed in time survives. Late return after archive admission still gives a temporary notice. The signed checkpoint and grants are fixtures. Node `9010aa9d2` tests the private metadata page with the installed archive. Replacing the list permission or revoking archive access during rendering withholds the page. A separate permission allows forgetting a selected link even if the archive goes offline. Node `97bc8cede` tests paging and confirmation at the UI boundary. Node `26e2a13de` checks the list in four fresh Chromium sessions on the same managed installation. P forgets a private reference after Q sees an empty list. P returns to an empty list and the relay receipt and shared membership are unchanged. Node `3f3af8757` checks B19 separately at the participant command port with synthetic grants. After logout S020 removes the suppression marker at the cutoff. After restart the owner refuses both the original and the current request without restoring the private link or removing the shared entry. The browser test does not exercise this late replay. Deployment, operator activation controls, migration, notice delivery, P026 content presentation, visible cleanup recovery and qualification remain open. Node `f0510da25` checks the exact draft revision and the detail grant on return. Chromium at `bef54c3bb` resumes a selected draft after refresh, refuses stale forms and starts a fresh owner list after each manager restart. Node `1a539257a` and `ba853db45` separate participant approval of the final document from preview. In Chromium, after losing the response the participant reopened the same review and read its decision without signing or sending. This supervised session uses an existing certificate. The later signature and publication require separate authority. Node `aa13c76dd` and `37c47f192` exercise an additional signing grant bound to the current Vault and reviewed work. After a lost signing response the browser recovered the same record ID twice and the owner test counted one signature. The approval-only login has no signing control. Node `42fe66c09` and `8b0c97476` follow the same reviewed document across separately authorized supervised logins. The participant signs, chooses local submission and remembering, recovers the first SQLite receipt and finds one private reference after restart. The 30 days start at the first acceptance. The installation supplies an existing certificate. On 2026-12-28 the supervised P013-PA-003 replay qualified at Node `60424c5a5` and Orbidocs `1930a4c6`. The 31 drivers include Chromium, the local SQLite service and a separate AD sender. The 79 named B01–B27 owner checks include certificate replacement. The mixed and received-only archive runs reproduced four, four and three exact commits across the single-participant, P/Q and recipient installations respectively. Deployment and fresh issuance in this flow remain open. | P013-DFR-003; P098-006; P098-014 |
 
 ## Author Disclosure Conditions {#author-disclosure-conditions}
 

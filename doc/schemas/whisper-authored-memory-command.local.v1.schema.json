@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:whisper-authored-memory-command.local:v1",
+  "title": "whisper-authored-memory-command.local.v1",
+  "description": "Private P024 reference page, forget or reconciliation for one unlocked participant. Only reconciliation takes a P015 work selection. Private failure notices carry no record or work identifiers. Review and confirm a bounded extension for one live link with separate participant grants. The visible action takes no selection and returns only matching IDs on the separately admitted viewer page.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md",
+    "doc/project/40-proposals/036-memarium.md",
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md"
+  ],
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "visible"
+        }
+      },
+      "required": [
+        "schema",
+        "action"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "list"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "after": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "position": {
+              "type": "string",
+              "minLength": 43,
+              "maxLength": 43,
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            },
+            "binding": {
+              "type": "string",
+              "minLength": 43,
+              "maxLength": 43,
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            }
+          },
+          "required": [
+            "position",
+            "binding"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "limit"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "forget"
+        },
+        "reference/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "reference/ref"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "reconcile"
+        },
+        "work/ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{32}$",
+          "minLength": 32,
+          "maxLength": 32
+        },
+        "work/revision": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 50,
+          "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "destination/id": {
+          "type": "string",
+          "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]+$",
+          "maxLength": 77
+        },
+        "author/bytes-digest": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 50,
+          "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "work/ref",
+        "work/revision",
+        "destination/id",
+        "author/bytes-digest"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "notice"
+        }
+      },
+      "required": [
+        "schema",
+        "action"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "acknowledge"
+        },
+        "notice/binding": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "notice/binding"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "review-extension"
+        },
+        "reference/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "requested/seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "reference/ref",
+        "requested/seconds"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "whisper-authored-memory-command.local.v1"
+        },
+        "action": {
+          "const": "extend"
+        },
+        "reference/ref": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "requested/seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "review/until": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 35,
+          "pattern": "Z$"
+        },
+        "review/binding": {
+          "type": "string",
+          "minLength": 43,
+          "maxLength": 43,
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "reference/ref",
+        "requested/seconds",
+        "review/until",
+        "review/binding"
+      ]
+    }
+  ]
+}

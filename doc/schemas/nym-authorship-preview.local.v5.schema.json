@@ -29,6 +29,9 @@
     "proposal/operation-id": {
       "$ref": "nym-authorship-preview.local.v4.schema.json#/properties/proposal~1operation-id"
     },
+    "work/label": {
+      "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/work~1label"
+    },
     "local-passphrase": {
       "$ref": "nym-authorship-preview.local.v4.schema.json#/properties/local-passphrase"
     },

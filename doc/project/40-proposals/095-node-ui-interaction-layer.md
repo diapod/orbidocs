@@ -757,9 +757,43 @@ routes still require their own migration and runtime evidence. The existing
 private-view and confinement rules still apply. P098 and domain UI completion are consumers, not
 prerequisites of this adapter.
 
+#### Limited participant login
+
+The verified supervisor selects one enrollment, a read deadline and an
+optional independently approved stop deadline no later than the read
+deadline. Start the [P024 login window](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+when issuing that one-use approval. Display the 30-second ceiling and
+explain how to request a new sign-in. Keep the manager out of the
+limited request handler. A failed proof consumes the approval without
+issuing a session or identifying the cause to the browser.
+
+On contention wait at most one second per installation acquisition.
+Before consumption, return a retryable busy indication and preserve
+the same form and deadline. Never replay a password. Run the derivation
+outside the installation mutex under a per-enrollment guard. Recheck
+the current supervisor, generation, slot and time under the owner before
+consumption. Bind the session and install only separately approved
+purposes in that same critical section. Erase owned password buffers
+after use. A storage, clock or dependency error incurs no strike.
+Authentication failure on an otherwise valid passphrase slot counts as
+a mismatch, including indistinguishable damage to the authentication tag.
+
+Count failed interactive custody proofs per enrollment across login,
+explicit Vault unlock and UI reconnections on the running host. Five
+failures within ten minutes start a full five-minute cooldown. A blocked
+request cannot extend it. Clear the count after successful verification.
+This local Alpha policy is volatile across daemon restarts. The legacy UI
+applies the same timing rule to its separate unlock history.
+
+Abandoning the last handle retires a pending login or bound session at
+the next owner observation. Queued module results cannot keep a session
+alive. A single HTTP connection closing does not mean logout. Require
+explicit revocation when switching and release the final holder on
+supervised shutdown. Other active sessions remain independent.
+
 | ID | Status | Depends on | Task and completion gate |
 |---|---|---|---|
-| P095-012 | todo | P024-010; P095-013a; P095-014 | Produce the P024-009 admitted context from the verified session through the authenticated UI/host port; preserve participant/operator separation in the daemon client. Bind pending work to identity/session generation and invalidate on logout, expiry, switch or revocation. Prove O/P/Q, forged body/header IDs, bare control credentials and delayed results in browser and supported native transport using a bounded host fixture. No UI-stored domain grants or generic browser signer. Supplies P098-004b/005b/006/009/012/014/015 and P013-DFR-003; those consumers do not gate this task. |
+| P095-012 | partial | P024-010; P095-013a; P095-014 | Cover AS04 and AS11, including stop-all across key lock transitions. Produce the P024-009 admitted context from the verified session through the authenticated UI/host port; preserve participant/operator separation in the daemon client. Bind pending work to identity/session generation and invalidate on logout, expiry, switch or revocation. Prove O/P/Q, forged body/header IDs, bare control credentials and delayed results in browser and supported native transport using a bounded host fixture. No UI-stored domain grants or generic browser signer. Supplies P098-004b/005b/006/009/012/014/015 and P013-DFR-003; those consumers do not gate this task. Node `47ae5379c` tests limited work projection and stale form refusal across the private port. Node `317d62055` exercises two enrolled sessions on a running daemon through the limited channel and P095 screen. It covers session mismatch before reservation, a delayed page after reselection, grant replacement, stop across both key transitions and release after logout or shutdown. Node `15c2be545` also checks the explicit request proof, renders the limited form and returns through browser history to a fresh selection in Chromium. HTMX reaches the installed owner across both key transitions. Logout rejects a stale form and clears the view. Node `4a4192307` binds the limited presentation to the verified read and optional stop generations. The UI checks them before and after rendering and on HEAD without opening work. Chromium exercises the probe on scripted blur and focus across both key transitions and gets a refusal after logout. Node `9fa5547e5` adds actual loopback HTTP login, CSRF and browser isolation for two enrolled participants. The limited session checks the credential on the installed owner. Q sees an empty list and loses the view when its permission is replaced. P retains both stop actions across key transitions. A busy probe returns 503 without a presentation reference. A later successful check can reveal the same document. Supervised launch, enrollment, grants and lifecycle commands are test controls. Node `4321f150d` moves the one-use approval and shared login/unlock budget to the installed owner. Tests cover read-only launch, stale UI replacement, held output across a new login and listener shutdown without explicit logout. Chromium exercises keyboard interaction, viewport changes and focus loss between staging and DOM commit. The P/Q witness at Node `d096c6e62` reopens a [fresh installation](007-pod-identity-and-tenancy-model.md#fresh-installation-custody) after the provisioning process exits. Node `796e1f071` holds P's read before projection and rendered replies before HTTP release. Replacing the read grant, logging out or replacing the stop grant after a successful stop leaves P with an empty 403. Q refreshes throughout. Node `b799ef965` connects the installed owner to the restricted listener through `participant-ui-host`. In a separate process, the test manager uses only public APIs. P stops two distinct operations across key changes while Q has read permission only. A fresh full-read session after reopening the installation confirms both stops on the original work references. Managed deployment, other AS04 changes and native transport stay open. No BFCache hit is claimed. |
 
 ### Separate daemon clients and the initial local-primary profile
 
@@ -784,9 +818,427 @@ participant or grant a domain operation.
 
 | ID | Status | Depends on | Task and completion gate |
 |---|---|---|---|
-| P095-013a | todo | accepted Node UI guard contracts | Establish separate ParticipantState/OperatorState and narrow ParticipantDaemonClient/OperatorDaemonClient ports at a minimal existing module or library test seam. Compile one Router for each state before composing services; participant FromRef, captures, extensions and public constructors expose no privileged transport escape hatch. Include positive compilation controls and forbidden-extraction tests; confirm compiler tests are discovered. No full router migration, live host calls, production AdmittedParticipant construction or general library/framework extraction is required. This type boundary consumes accepted guard semantics; full surface conformance P095-014 joins live routes later. |
-| P095-013b | todo | P095-013a; P095-014; P007-LP-001; existing Node UI operator/participant guards | Implement the restricted role-aware local-primary adapter and migrate the explicitly enumerated Alpha route set: /app, its private fragments and contact/chat/P097, attention/history and protected local Responsibility destinations, including their readback/actions. No bound handler, middleware, extension or captured state may access the old privileged client. Match session subject to explicit operator role; sole-participant inference is confined to the declared pre-migration model, never missing/corrupt role data. Adding P/Q preserves O; unsupported actors receive typed refusal. Pin route/extractor/transport coverage, preserve existing protected access, and qualify revocation and browser/native regressions. Inventory remaining legacy routes for 013c; they are outside this completion claim. Any new Alpha-bound destination must first satisfy this boundary. Independent actor admission remains P095-012 and the domain owners. |
+| P095-013a | done | accepted Node UI guard contracts | Establish separate ParticipantState/OperatorState and narrow ParticipantDaemonClient/OperatorDaemonClient ports at a minimal existing module or library test seam. Compile one Router for each state before composing services; participant FromRef, captures, extensions and public constructors expose no privileged transport escape hatch. Include positive compilation controls and forbidden-extraction tests; confirm compiler tests are discovered. No full router migration, live host calls, production AdmittedParticipant construction or general library/framework extraction is required. This type boundary consumes accepted guard semantics; full surface conformance P095-014 joins live routes later. Node `78ddf0e69`, `node-ui/src/lib.rs`. One composed-service test, one positive compilation and six discovered negative compilations. No live authority claim. See Node `9f1fd769d`, `docs/implementation-ledger.toml` (`node-ui-support`). |
+| P095-013b | partial | P095-013a; P095-014; P007-LP-001; existing Node UI operator/participant guards | Implement the restricted role-aware local-primary adapter and migrate the explicitly enumerated Alpha route set: /app, its private fragments and contact/chat/P097, attention/history and protected local Responsibility destinations, including their readback/actions. No bound handler, middleware, extension or captured state may access the old privileged client. Match session subject to explicit operator role; sole-participant inference is confined to the declared pre-migration model, never missing/corrupt role data. Adding P/Q preserves O; unsupported actors receive typed refusal. Pin route/extractor/transport coverage, preserve existing protected access, and qualify revocation and browser/native regressions. Inventory remaining legacy routes for 013c; they are outside this completion claim. Any new Alpha-bound destination must first satisfy this boundary. Independent actor admission remains P095-012 and the domain owners. [Local-primary presentation continuity](#local-primary-presentation-continuity) is the first part. Node `e982481bd` binds independent history, proposal and preparation logins to restricted P097 listeners. A separate manager process reopens the signed synthetic installation and rejects an unselected enrollment. A new read-only login restores the reviewed or uncertain state after restart. Restricted route/client migration and conformance remain open. |
 | P095-013c | todo | P095-013a; P095-014; P007-LP-001; existing Node UI operator/participant guards | Share the route partition with 013b and migrate the remaining legacy participant routes and their guards/extractors to the restricted state/client boundary, preserving supported behavior and protected access. Until migrated, keep them outside Alpha composition with their existing explicit guards; no broad operator transport may become reachable from an Alpha handler. Record exact route dispositions and regressions. Disabling a supported route merely to close this task is not completion. This can proceed alongside 013b, retains the whole-application separation obligation and does not block delivery of the qualified Alpha route set or the independent session adapter. |
+
+#### Local-primary presentation continuity
+
+The local UI host uses the authenticated control read
+`GET /v1/host/identity/participant?view=local-primary-v1`. Its closed
+projection contains the selected subject, the P007 selection model and
+opaque occurrence, and key state. A legacy singleton is a positive choice
+of the legacy model. An unassigned role has no subject. Missing role data,
+an unknown view, an obsolete response or a lost witness cannot authorize
+a user read. Keep the existing unqualified administrative read separate.
+No module acquires this view through the buyer reference.
+
+Pin the session only while acknowledging a successful welcome repair or
+key entry under the same subject and selection. Check both again before
+a protected read and on release, after collecting bounded HTML. An
+unbound cookie cannot acquire a selection at first use. Unrelated
+enrollments preserve the selection. Reassignment away and back to the
+same person, or reopening the role owner, requires a fresh session.
+Only the opaque presentation reference may reach the browser. The
+occurrence grants no action, survives no owner restart and supplies no
+independent-participant identity. Domain actions still require live checks
+at the owner. Streaming and native restoration need their own witnesses.
+
+Compose the local-primary router before merging it into the UI. The
+host authenticates the session. The context probe, Contacts list,
+chat modal and history refresh accept a probe or one read for the
+matched route. The handler receives a renderer and, only for
+guarded fragment content, a single-use read. It gets no control transport, caller credential, raw
+session table, owner selector or inherited request extension other than
+the matched route. Rendering may use a CSRF token without retaining the
+security owner. The host checks the subject and selection again before
+reading the owner. Filter membership rows by the same subject before
+ranking contacts. A failed check during a read invalidates that exchange
+even if the key becomes available again before release.
+
+For contact search the host owns the modal, result query and explicit
+addition. Treat a submitted form as a selector. Repeat the bounded
+invitation-only lookup using the original query and compare the selected
+handle, node, route and label with a current result before saving. Keep
+the lookup index separate from the raw handle. Discovery does not grant
+transport authority. A node route must name the same node. A routing
+subject requires its own ID. An incomplete or unsupported route grants
+no action.
+
+The contact write and membership append are separate effects. Bind the
+owner and actor of the local contacts membership to the current session
+subject. Check the selection before lookup, each write and release.
+Allow one attempt per effect. A contact result must match the request
+before using its ID in the membership append. Report success only when
+the returned membership matches that subject, contact, class and local
+basis. Distinguish an uncertain save from a saved contact whose membership
+is unconfirmed. Losing the selection withholds the response without
+undoing an earlier write. Independent participants require separate
+admission and isolation of the contact store.
+
+For the local primary role, resolve an exact contact in the local contact
+catalogue before querying Messaging or attempting a mailbox fallback.
+Use only that contact's keys. A page of contact-display memberships is
+neither a conversation grant nor an exhaustive set of contacts.
+Keep history reachable after passport withdrawal under the existing
+[P032 display rule](../60-solutions/032-local-relationship-layer/032-local-relationship-layer.md#contact-display-read-and-independent-choices-p076-032-2026-10-18).
+An unresolved contact has no poll target or composer. A transient failure
+must not replace earlier messages with error text. Losing the session
+or selection still invalidates the entire view.
+
+Send and mark-read are separate POST actions on this router. Validate
+the browser origin, explicit CSRF proof, form size, encoding and
+private-content request. The host keeps the form. The renderer can
+request its execution once, without changing its fields or purpose.
+Derive the recipient from the resolved contact. For mark-read, require
+one incoming mailbox row in that conversation and use its message
+identity and mailbox. A submitted mailbox can only corroborate the row.
+
+Recheck the session and primary selection before resolving the action,
+immediately before dispatch and before releasing the modal. An observed
+change before dispatch prevents the write. A change after dispatch
+withholds the response. The Messaging owner may already have acted.
+Do not replay these POSTs automatically, including after authentication
+failure or redirection. On an uncertain result direct the user to check
+the conversation. This UI check cannot make the owner commit atomic
+with role changes.
+
+Bound both queued and active exchanges, expire unfinished work and
+refuse saturation without falling back to the operator client.
+
+The archive panel, its actions and its downloads additionally require
+a current, active, locally issued operator binding for the selected
+participant. Verify both signed documents and reject imported or revoked
+records. Hold the exact signed node acceptance across the exchange.
+Recheck this binding and the primary session before reading private data
+or dispatching a command and again before releasing the complete result.
+A replacement for the same participant cannot complete the exchange.
+Withholding the result does not undo a command already dispatched.
+
+Keep the passphrase and validated form on the host. A panel action
+requires a guarded private-content request. A native download POST can
+return a buffered attachment without that selector. Both require browser
+origin and CSRF proof, a closed form for that purpose and a single
+dispatch. Bound the daemon archive response to 16 MiB. No archive
+operation is implied by a request for the empty shell. Other user
+routes and independent participant sessions require their own checks.
+
+The authenticated local-primary home document (`GET /app`) exposes
+navigation, placeholders and form protection. Even a fragment selector
+on that route must not dispatch a lookup. Check the live session and
+primary selection before serving the document and again on release.
+Missing session enters setup. Do not synthesize counters, sync status,
+health, messages or actions for services that have not reported them.
+
+Serve identity and Messaging preparation independently through
+`/app/fragments/home/identity` and `/app/fragments/home/readiness`.
+Each requires the sensitive-view gate. Identity requires the same
+protected, unlocked participant. Readiness also requires a current
+issued-local operator binding. Verify the same binding before releasing
+the result. Match the P097 preparation revision, response contract,
+subject and both roles. Missing binding offers setup. Unavailable
+evidence gives no readiness claim. Only a deferred, unfinished
+preparation offers the existing P097 resume action. Returning to home
+never submits it. A session change discards pending responses.
+
+This boundary covers the shell and those two fragments. It leaves
+onboarding decisions with P097 and does not qualify adjacent rails,
+independent sessions or native restoration.
+
+#### Local-primary Messaging preparation
+
+The P097 setup form and its status at `/app/welcome/messaging` and
+`/app/welcome/messaging/status` require the same protected exchange as
+the readiness fragment. An ordinary navigation receives an empty shell.
+The host selects the admitted participant and checks the same signed
+local operator binding before the read and before release. Missing or
+mismatched readiness cannot expose the node contactability draft.
+Setup status may include a bounded observation of that participant's
+setup actions. The audit observation alone grants no action.
+
+On the separate supervised review listener, a private POST to
+`/app/welcome/messaging` requires the current participant session, both
+history and proposal grants, browser origin, CSRF and a single-use form
+bound to the displayed checkpoint. A confirmed proposal redirects to
+the private GET. Show the contact and route only on a matching current
+review. Reloading after an uncertain reply reads history without repeating
+the command. This listener cannot approve setup.
+
+Show one contact choice, review or recovery decision at a time. Back
+to contact selection uses the same protected POST and a 303 response.
+It consumes all displayed selectors, including approval. It cannot
+submit a proposal, change the deferral choice or start a setup step.
+Do not accept contact data on this request.
+
+For an explicit change from a displayed review, keep only the contact
+choice and its matching operation in the transient edit form. Discard
+this form on use, document navigation, session loss or after five
+minutes. Redirect without extending the deadline. On the private read,
+restore the choice only if the entire operation is still current for
+the same authorized session. A new review requires a separate proposal.
+Going back from recovery offers a fresh choice without contact details.
+Neither browser history nor a resume pointer may store the form.
+
+A distinct manager-selected preparation launch on the same path also
+requires the original setup approval grant. Display confirmation only
+for a matching, unstarted review. Keep the exact choice and operation
+at the owner. Require a separate single-use selector, origin and CSRF
+on approval. A fresh document or a changed session cannot reconstruct
+the form. Redirect to private history after a confirmed command. Loss of
+the reply permits a read and cannot start another effect.
+
+The manager may instead launch the supervised onboarding view with
+an additional grant for the participant's setup choice. On that same
+private GET and POST, offer only the inverse of the current choice.
+Keep the comparison version and participant at the owner. Require the
+original grants, origin, CSRF and a separate single-use selector. Compare
+the full decision history before changing it, including intervening
+changes back to the same value. A stale form cannot change the choice.
+
+While deferred, show history and Resume. Do not offer a proposal or
+approval. Deferring discards unsaved inputs and browser confirmations.
+It preserves prior effects and review deadlines. Resume changes only
+the choice. Redirect to a private read after success. If the reply is
+lost, recover by reading the current choice without replaying the POST.
+The other supervised launches cannot acquire this grant by navigation.
+
+The supervisor can separately authorize a local receipt check in the
+onboarding login. Display the action only for an owner-selected uncertain
+step while setup is active. Bind one fresh selector to the displayed
+card and consume the host form on use or after five minutes. Never
+accept a position, operation reference, attempt number or digest from
+the browser. Require the same protected POST, original session, grants
+and Vault lease. A changed history requires a new display.
+
+After a confirmed check redirect to a fresh read. Only matching owner
+evidence can confirm the earlier step. A missing receipt leaves the step
+uncertain. The check cannot start or repeat a setup step, contact a
+remote issuer or publish a contact address. Reload and Back can read
+the result without repeating the check.
+
+A separate supervised login may also grant P097 service continuation.
+Name the exact setting and disclose the effect on this node. Use only
+the first incomplete step of the current review. Offer no change after
+an uncertain start. The user must check the receipt first. The first
+Messaging decision after a public listing keeps its separate permission.
+
+Each explicit approval of a setting consumes the form. Match the action
+and selector, the displayed active disposition and the approved history.
+An intervening defer and resume invalidates the form. P097 compares
+the history again when reserving the attempt. Only the owner may supply
+the ticket and previous attempt. On a missing reply, reopen history.
+A confirmed setting neither proves service readiness nor starts the
+next step.
+
+The supervised contact view on `/app/welcome/messaging` requires
+[the P097 contact grants](097-fresh-identity-onboarding-and-messaging-readiness.md#public-contact-challenge-after-catalog-enablement).
+Show the selected node and eligible history entries before discovery.
+Only an explicit choice may request a provider review. Keep the provider
+selection, ticket, operation and review binding on the host. Match the
+returned node and exact reviewed operation before displaying the entered
+contact, delivery target, purposes, participant, verified service,
+passport and verification window. Discovery grants no permission to send.
+
+Use distinct single-use forms for sending and redeeming a challenge.
+Accept only the local selector, action and CSRF proof, plus exactly one
+eight-digit code for redemption. Never return the code. A stale selector
+cannot authorize a new action. Back, reload and a missing response must
+not repeat a command. Return through a protected read and recheck the
+owner before displaying progress. After a challenge starts, do not offer
+another send. Withhold code entry after an uncertain redemption.
+Confirmation leaves the public listing unstarted.
+
+A separate supervised login on the same path can offer [public
+listing](097-fresh-identity-onboarding-and-messaging-readiness.md#publishing-one-controlled-handle).
+Disclose this possibility before passphrase entry. The verification
+login cannot grant it. Reuse the protected selection, single-use form,
+redirect and expiry rules above. Only the explicit review shows the
+verified contact, participant, attestor, invitation route, destination,
+use and validity. Do not copy those fields into form controls. Offer
+publication only when the owner supplied approval for that exact review.
+
+After a lost reply show the uncertain step. A separate POST can check
+the stored entry in the local catalog. It cannot publish a replacement.
+Once publication starts, stop offering edits on the listing screen.
+Only exact confirmation can unlock the first Messaging change.
+Name that change on a separate form. No GET, Back or reload may perform
+any of these effects.
+
+For POST to `/app/welcome/messaging/defer` or
+`/app/welcome/messaging/resume`, require the private representation,
+browser origin and CSRF proof. Reject any remaining form fields. The
+matched action determines the choice. Only the host may send it to the
+P097 owner for that participant, at most once per admitted request.
+Check the session and binding before dispatch and on release. Withhold
+the navigation on a lost witness. An uncertain reply requires a fresh
+read before a person decides to retry. The guarded redirect follows
+only an exact recorded acknowledgement. Losing a reply cannot undo a
+decision already made.
+
+The setup submission at `/app/welcome/messaging/complete` shares the
+private representation gate because validation can return the same
+form. The settings transaction, its background execution and issuance
+still require separate authority review and migration.
+
+#### Local-primary notification rail
+
+For the local primary, the host owns the sensitive notification
+fragment, the page POST and the decision POST. Read the selected
+user's unread P057 page first. Fill remaining places only from the default operator's
+existing invitation, contact-request and mailbox-open delegation.
+Select operator rows through the [P057 primary action page](057-user-and-operator-notifications.md#page-and-continuation).
+Resolve the review context only for returned IDs, under a single
+bounded deadline. Require the original recipient, admitted family,
+delivery, version and still authorized action references. Never expand
+the action set from detail. Inconsistent detail withholds the panel.
+Keep at most eight rows. Check both the page and each row against
+their intended recipient. A missing required page, conflicting
+identity or ambiguous selection invalidates the combined view.
+Use the owner's observation time for attention and action expiry.
+The rendering port receives display fields and host-derived links.
+Never follow target paths supplied by notifications. A responsibility
+notice for the subject may link to the corresponding local case.
+
+A wake-up carries no notice content or authorization. Before acting,
+require browser form protection and rebuild the current eligible list
+for the same session. Match the exact notice, action and version.
+Recheck the primary selection immediately before dispatch and before
+releasing refreshed content. The P057 owner checks the decision.
+Dispatch at most once per admitted form, even after authentication
+failure. If the result is uncertain, inspect the current inbox before
+a new decision.
+
+The compact view is a shortcut. Offer separate personal and delegated
+walks at `POST /app/fragments/notifications/page`. Each uses the
+[P057 continuation](057-user-and-operator-notifications.md#page-and-continuation)
+for just that selection and filter. Keep cursors in protected forms.
+Never take a recipient or an operator route from the browser. Show an
+exact unread count only for the chosen selection. Indicate uncertainty
+when the owner cannot supply one. Keep continuation available across
+empty intermediate pages. An elapsed decision can remain visible
+without its command. Handled and history views allow navigation only.
+The check before a decision on a later page must reconstruct that
+same eligible page. A changed or expired walk requires a fresh read.
+Keep independent participants and native presentation under their own gates.
+
+#### Local-primary responsibility cases
+
+Keep the case list, inspection and subject actions reachable through
+the [AS12 routes](#conformance-cases), including after a notification
+is handled or the issuing category is disabled. A case link only
+selects a destination. Require the current participant session and
+local-primary selection independently of the link. The initial shell
+must contain no case data and must not request operator navigation.
+
+The restricted handler can ask for one presentation of the matched
+route. The host resolves the subject from the session, checks the
+participant context, looks up the case in that subject's list and
+checks the inspection against the returned revision, policy and object.
+The request supplies no actor, policy, object or arbitrary command.
+Use the matched case ID as one encoded path segment. Acknowledgment
+and appeal use the revision, decision ID and reasons digest reviewed by
+the subject. Only appeal supplies a reason. P051 remains responsible
+for admitting the transition and for its time and effect boundaries.
+
+Check the live selection before requesting the signature, compare the
+returned command with the entire request and check again just before
+forwarding. Each signed command gets one attempt, including on an
+authentication failure. Invalidate the exchange on an intervening
+authority loss. A fresh inspection and the final presentation check
+guard the response. After a confirmed command, the inspection must
+reach at least the revision returned by the owner. Show a refusal
+code with the refreshed view when the owner denies the command.
+An uncertain result requires inspection before further action. Neither
+approval nor a transport response establishes that an effect was applied.
+Independent subjects still require P051-019 and P051-020.
+
+#### Local-primary event stream
+
+`GET /app/events` is a host-mediated wake-up channel for the current
+local primary. Authenticate and bind the presentation before opening
+the daemon stream. Recheck it on opening, before each invalidation
+and on an idle timer. Losing session, key access or primary selection
+ends the stream. Disconnect cancels the upstream even in silence.
+Bound stream lifetime, frame size and concurrency separately from
+ordinary reads. Reconnect through the same admission checks.
+
+Accept only complete, unambiguous frames. For P057, require the
+v2 invalidation for the session user, or the distinct v2
+`primary-action-state-changed` invalidation for the default operator.
+Neither a full operator event nor an unclassified count can wake
+this panel. For the primary's local Messaging invalidation,
+require the mailbox change contract and service. The latter carries
+no independent recipient binding and grants no independent
+participant feed. Emit only the corresponding wake-up name and
+`{}`. Discard counts, identifiers, times and upstream diagnostics.
+No wake-up grants a read or confirms a decision. A missed wake-up
+can be recovered by rereading the owner's authorized projection.
+
+### Alpha surface conformance v1
+
+`alpha-surface@v1` is the P095-014 contract gate. It applies the
+[sensitive-view amendment](#sensitive-view-amendment--accepted-2026-10-18)
+and [panel contract](#panel-link-and-fragment-contract) to new surfaces.
+It does not install a handler. P098-001 inventories **each** method, path
+template, audience, owner, representation, form/action, fragment target,
+allowed transport, authority profile, private fields and applicable case IDs.
+Each route has one owner, one request class and an explicit set of response
+classes per representation. Require positive and negative evidence per
+supported combination, including the actual transport. An unlisted mapping
+or unsupported profile refuses before owner access. Apply the private guard
+before panel or module selection. Keep downloads under their separate
+export contracts. A static asset or test
+fixture cannot qualify a route.
+
+#### Routes and representations
+
+| Request class | Allowed output and owner |
+| --- | --- |
+| Navigation GET/HEAD, including `/app` | `shell` with neutral bundled navigation and explicitly public P091 values only. Keep route authentication even when the bytes are public. No private projection, counter, personalized permission or owner read. HEAD is bodyless. |
+| Non-sensitive full navigation and redacted configuration GET | `full` under the declared audience and existing D1 policy. Public and operator models stay separate. Private readiness, unpublished overrides, custom labels, diagnostics and provenance require their own authorized representation. |
+| Classified private GET/HEAD | Direct navigation returns a data-free shell. A protected content GET may return one `private-fragment` for one registered owner slot. Split identity, availability, Resume, attention and activity. Reject duplicate selectors. HEAD never exposes a private body. |
+| Private local query POST | `private-fragment` or `limited-card` for the authenticated subject under the declared read effect. Keep owner references in the protected body. A query that advances owner time declares that effect. No implicit external observation. |
+| Explicit action POST | `outcome` or `limited-card` after interaction and live owner checks. Result lookup uses a fresh authorized query. Preserve the operation identity after an uncertain response. |
+| Paired detail GET | Authorized full representation or confined `panel` for one declared pair. A sensitive pair still requires private admission. Never turn a selector error into a sensitive full page. |
+| Supervised module response | `passive-fragment` confined to the admitted mount, inside the applicable privacy boundary. Host mediates all module routes. No executable module page or privileged bridge in this class. |
+| Optional observation | Bounded `observation` over the owner-approved P082 read or read-next carrier. Only a declared protected slot consumes it. No acquisition or recording authority follows from viewing. |
+
+Owner DTOs stay separate. Keep typed outcomes, authoritative lookup hints,
+permitted actions and validity on their owner projection. Project only
+fields admitted for the current subject and return context. A global shell,
+client cache or notification cannot become an activity journal. Preserve
+each owner's time, identity and activity bound. Show unknown only for
+already disclosable metadata. Losing a source invalidates that projection,
+while losing the session invalidates all private projections for the session.
+
+#### Conformance cases
+
+Each row names the reusable mechanism and the evidence still owed on the
+target route. The implementation paths below are relative to Node. Existing
+P095 rows retain their recorded scope and status.
+
+| ID | Exercise and required result | Mechanism and evidence owner |
+| --- | --- | --- |
+| AS01 | Direct navigation, HEAD, refresh and no-JS with distinct P/Q and operator canaries. Inspect the document, attributes, embedded state, preload, owner requests and response headers. No private models or reads. | `node-ui/src/private_views.rs`, P095-007 and P098 home owner. |
+| AS02 | Require one `X-Orbiplex-Private-Content: v1` on classified content requests. Document and iframe selection, a forged selector alone or an unbound template cannot reveal content. Sensitive actions without the guarded representation have no effect. | `private_views.rs`, `security.rs`, P095-008 and the registering owner. |
+| AS03 | Vary on representation selectors, retain private no-store and the current presentation context. Seed obsolete HTMX entries. Test browser Back, actual BFCache restoration where available, offline restore and a second window across session change. No stale DOM, snapshots or response reuse. | P095-007, `presentation_context.rs`, `orbiplex-privacy.js` and `orbiplex-private-views.js`. Record unavailable engine evidence explicitly. |
+| AS04 | Delay owner read and DOM update independently. Change subject, role, source, permission, instance or selection. At each boundary discard only the affected late output. Clear on logout, expiry or failed context validation. | P095-011 epochs, P095-012 and 013b/c actor checks, P024 live binding and the final presentation fence. |
+| AS05 | Require single exact `HX-Request: true` and `HX-Target: orb-detail-panel` for a registered panel. Verify full-page href, target, effects, duplicate headers, failed navigation, stale completion and bounded history. | P095-010/011, `node-ui/src/panel.rs` and `orbiplex-panel-state.js`. The first pair establishes no other pair. |
+| AS06 | Reject active content, OOB, target escapes, unexpected headers and native commands in passive fragments. Disconnect or re-admission discards late results. Swaps and remounts neither grant execution nor replay commands. | P095-008, `fragment_admission.rs` and P080-049 for represented calls. |
+| AS07 | Without JS keep navigation and admitted non-sensitive full pages usable. For sensitive material give a safe shell and supported alternative. Verify browser HTTP and each supported native HTTP/custom transport separately, including CSRF, headers, history, unlock and command scope. | P095-007/008/010 and `node-desktop/src/main.rs`. Require managed JS and nonpersistent configuration on native. Refuse unsupported transport. |
+| AS08 | Public settings include only classified public values. Operator diagnostics and participant choices never cross audiences. Render P091-resolved host theme tokens through the host stylesheet under unchanged CSP. Refuse raw CSS, selectors, URLs and active values. Verify unthemed recovery and visible refusals. | P091 composition and P098 theme consumer, P095-008 CSP. P095-015 stays deferred. |
+| AS09 | Exercise a partial publication, pending decision, typed denial and lost reply. Separate transport, admission, consent, first-hand receipt and retention. Return by owner reference. No inferred success, replay, global history or fabricated empty activity. | P098 per-owner adapters, P015 and P035 for Whisper. Use independent owner fixtures for Messaging, notifications and other outcomes. |
+| AS10 | End a dependency or revoke view access during loading. Distinguish locked, loading, unavailable and empty. Check that unavailable, private and suppressed entries expose no unauthorized counts, labels or capability hints. | P098 projection and each disclosure owner, P095-012/013b restricted clients. |
+| AS11 | With a still-authenticated participant and locked key expose only work code, deadlines and stop-all. Recheck session, subject, operation, CSRF and live stop permission. A lock transition alone preserves that form in either direction. A session, subject or grant change rejects it. No filters, label, content, observation or private result. | P095-012 limited representation, P015-011-LOOKUP and P035 stop. Require B25 on independent participants. |
+| AS12 | Exercise `GET /user/responsibility`, `GET /user/responsibility/{case_id}` and `POST /user/responsibility/{case_id}/actions`. Keep protected inspect/appeal reachable when a category disappears. Preserve owner refusal and distinguish approval from receipt. No operator fallback. | P051-019/020, P095-013b/c and P098 protected navigation. Existing operator-backed cases do not qualify P/Q. |
+| AS13 | For admitted Sensorium Web and BrainFlow observation, exercise lease loss, source change, reconnect and view teardown. Reject stale frames, bound cursor and sample work. Never start, resume or acquire on render. Stop of observation cannot imply device cleanup. Deny unsupported profiles. | P082 observation, P084 Web, P096 BrainFlow and their P098 adapters. Require separate acquisition, consent and cleanup evidence. |
+
+P095-012 owns the missing shared current-session and limited-card path.
+P095-013b/c own the restricted adapters and route partitions. A new pair,
+private model, browser or desktop surface must demonstrate its cases before
+consumer closure. A missing shared confinement, history or lifecycle mechanism
+blocks the affected route pending its P095-007/008/010/011 owner fix and
+regression. Record exact route witnesses there. No per-application bypass.
 
 ### Alpha surface conformance and advanced styling tracker — 2026-11-06
 
@@ -800,7 +1252,7 @@ provenance and activation; these rows do not define another configuration system
 
 | ID | Status | Depends on | Task and completion gate |
 |---|---|---|---|
-| P095-014 | todo | Accepted P095 private-view, fragment, representation and lifecycle contracts | Freeze a versioned Alpha surface conformance profile with exact route/representation classes, owner DTO boundaries and case IDs for public initial shells, private fragments, context/cache/history fences, passive modules, no-JS and browser/native transport. Identify reused accepted outputs and their evidence limits without closing unrelated partial rows. Include public versus operator/participant-private configuration metadata and CSP-compatible host theme delivery. Map each case to its existing mechanism and owner evidence; any missing shared mechanism requires a named P095 runtime prerequisite before consumer closure, not an Alpha-specific replacement. A profile freeze is a contract output; new-route runtime evidence belongs to its consumer. Name cross-owner conformance laws for typed outcome/readback, owner-bounded activity, private availability and authority/source/session invalidation without merging their state machines. Bind route cases for Responsibility protected access and optional P082 Web/BrainFlow observation; unsupported profiles refuse. Shell or fragment lifecycle never implicitly starts acquisition, repeats an effect or grants module execution. |
+| P095-014 | done | Accepted P095 private-view, fragment, representation and lifecycle contracts | [Alpha surface v1](#alpha-surface-conformance-v1) freezes exact route/representation classes, owner DTO boundaries and case IDs for public initial shells, private fragments, context/cache/history fences, passive modules, no-JS and browser/native transport. Identify reused accepted outputs and their evidence limits without closing unrelated partial rows. Include public versus operator/participant-private configuration metadata and CSP-compatible host theme delivery. Map each case to its existing mechanism and owner evidence; any missing shared mechanism requires a named P095 runtime prerequisite before consumer closure, not an Alpha-specific replacement. A profile freeze is a contract output; new-route runtime evidence belongs to its consumer. Name cross-owner conformance laws for typed outcome/readback, owner-bounded activity, private availability and authority/source/session invalidation without merging their state machines. Bind route cases for Responsibility protected access and optional P082 Web/BrainFlow observation; unsupported profiles refuse. Shell or fragment lifecycle never implicitly starts acquisition, repeats an effect or grants module execution. |
 | P095-015 | deferred | P095-014; existing P095 surface-admission contracts | Freeze the admission/isolation profile for a future operator CSS package and synthetic preview: resource/network bounds, privileged-control protection, private-view lifecycle, browser/native behavior, failure refusal and unthemed recovery. Decide the actual permitted style surface; namespaces, signatures and CSS layers alone are not confinement. Record a refusal if no proposed profile preserves these boundaries. P098-013 may implement only an admitted profile; this task supplies no V1 CSS permission. |
 
 ## Next Actions

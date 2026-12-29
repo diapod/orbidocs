@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:memarium-membership.local:v1",
+  "title": "memarium-membership.local.v1",
+  "description": "Owner-only membership assertion or withdrawal. The producer and audience are resolved before append.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "memarium-membership.local.v1"
+    },
+    "fact/ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "operation/ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "recorded/at": {
+      "$ref": "#/$defs/utc"
+    },
+    "producer/id": {
+      "$ref": "#/$defs/name"
+    },
+    "domain/id": {
+      "$ref": "#/$defs/name"
+    },
+    "space": {
+      "$ref": "#/$defs/space"
+    },
+    "record/kind": {
+      "$ref": "#/$defs/name"
+    },
+    "record/type": {
+      "$ref": "#/$defs/type"
+    },
+    "record/ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "binding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "audience": {
+              "const": "participant"
+            },
+            "participant/ref": {
+              "$ref": "#/$defs/reference"
+            }
+          },
+          "required": [
+            "audience",
+            "participant/ref"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "audience": {
+              "const": "shared"
+            },
+            "collection/ref": {
+              "$ref": "#/$defs/reference"
+            }
+          },
+          "required": [
+            "audience",
+            "collection/ref"
+          ]
+        }
+      ]
+    },
+    "effect": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "assert"
+            }
+          },
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "withdraw"
+            },
+            "binding/ref": {
+              "$ref": "#/$defs/reference"
+            }
+          },
+          "required": [
+            "action",
+            "binding/ref"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "fact/ref",
+    "operation/ref",
+    "recorded/at",
+    "producer/id",
+    "domain/id",
+    "space",
+    "record/kind",
+    "record/type",
+    "record/ref",
+    "binding",
+    "effect"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "space": {
+          "const": "personal"
+        },
+        "binding": {
+          "properties": {
+            "audience": {
+              "const": "participant"
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "space": {
+          "enum": [
+            "community",
+            "public"
+          ]
+        },
+        "binding": {
+          "properties": {
+            "audience": {
+              "const": "shared"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "reference": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z$",
+      "maxLength": 30
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:[-./][a-z0-9]+)*$"
+    },
+    "space": {
+      "enum": [
+        "personal",
+        "community",
+        "public"
+      ]
+    },
+    "type": {
+      "enum": [
+        "entry",
+        "fact"
+      ]
+    }
+  }
+}

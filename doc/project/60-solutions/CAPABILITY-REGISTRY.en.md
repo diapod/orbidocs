@@ -185,7 +185,7 @@ Regenerate both languages with `make capability-registry-docs`.
 Includes every entry with the `host-local` surface, regardless of lifecycle status
 or `docs.human-registry` (which selects only the curated table above).
 
-Entries: **275** host-local / **307** total; **58** owner groups.
+Entries: **336** host-local / **368** total; **66** owner groups.
 
 Grouped by the exact registry `owner`, then sorted by `capability/id`.
 `dispatchable` and `host-route` are independent eligibility flags; the last column
@@ -665,6 +665,107 @@ domain policy remain separate checks. Wire names are not endpoint URLs.
 | <code>workflow.orchestrate</code> | <code>host/workflow.orchestrate</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 | <code>workflow.step.completed.publish</code> | <code>host/workflow.step.completed.publish</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 | <code>workflow.test.trigger</code> | <code>host/workflow.test.trigger</code> | <code>active</code> | <code>host-local</code> | true | true | — |
+
+### <code>daemon participant Messaging setup owner</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>messaging.participant.setup-approve</code> | <code>host/messaging.participant.setup-approve</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-approve-contact</code> | <code>host/messaging.participant.setup-approve-contact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-disposition</code> | <code>host/messaging.participant.setup-disposition</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-finish-public</code> | <code>host/messaging.participant.setup-finish-public</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-history</code> | <code>host/messaging.participant.setup-history</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-observe-publication</code> | <code>host/messaging.participant.setup-observe-publication</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-publish-handle</code> | <code>host/messaging.participant.setup-publish-handle</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-reconcile</code> | <code>host/messaging.participant.setup-reconcile</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-redeem-contact</code> | <code>host/messaging.participant.setup-redeem-contact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-resume-service</code> | <code>host/messaging.participant.setup-resume-service</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-review</code> | <code>host/messaging.participant.setup-review</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-review-contact</code> | <code>host/messaging.participant.setup-review-contact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>messaging.participant.setup-review-publication</code> | <code>host/messaging.participant.setup-review-publication</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon participant Personal record owner</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>memarium.participant.capture</code> | <code>host/memarium.participant.capture</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>memarium.participant.forget</code> | <code>host/memarium.participant.forget</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>memarium.participant.review</code> | <code>host/memarium.participant.review</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon participant applicant and authoring owner</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>whisper.participant.nym-approve</code> | <code>host/whisper.participant.nym-approve</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-bootstrap</code> | <code>host/whisper.participant.nym-bootstrap</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-certification</code> | <code>host/whisper.participant.nym-certification</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-choices</code> | <code>host/whisper.participant.nym-choices</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-consent</code> | <code>host/whisper.participant.nym-consent</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-prepare</code> | <code>host/whisper.participant.nym-prepare</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-preview</code> | <code>host/whisper.participant.nym-preview</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-reply</code> | <code>host/whisper.participant.nym-reply</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-result</code> | <code>host/whisper.participant.nym-result</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-send</code> | <code>host/whisper.participant.nym-send</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.nym-sign</code> | <code>host/whisper.participant.nym-sign</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon participant authorship memory owner</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>whisper.participant.memory-acknowledge</code> | <code>host/whisper.participant.memory-acknowledge</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.memory-extend</code> | <code>host/whisper.participant.memory-extend</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.memory-forget</code> | <code>host/whisper.participant.memory-forget</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.memory-list</code> | <code>host/whisper.participant.memory-list</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.memory-notice</code> | <code>host/whisper.participant.memory-notice</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.memory-reconcile</code> | <code>host/whisper.participant.memory-reconcile</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.memory-review-extension</code> | <code>host/whisper.participant.memory-review-extension</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.memory-visible</code> | <code>host/whisper.participant.memory-visible</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon participant authorship owner</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>whisper.participant.local-observe</code> | <code>host/whisper.participant.local-observe</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.local-publish</code> | <code>host/whisper.participant.local-publish</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.work-full</code> | <code>host/whisper.participant.work-full</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.work-limited</code> | <code>host/whisper.participant.work-limited</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.work-list</code> | <code>host/whisper.participant.work-list</code> | <code>active</code> | <code>host-local</code> | true | true | — |
+| <code>whisper.participant.work-stop</code> | <code>host/whisper.participant.work-stop</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon participant fact-rumor link owner</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>memarium.participant.link-candidates</code> | <code>host/memarium.participant.link-candidates</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>memarium.participant.link-decide</code> | <code>host/memarium.participant.link-decide</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>memarium.participant.link-record</code> | <code>host/memarium.participant.link-record</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>memarium.participant.link-related</code> | <code>host/memarium.participant.link-related</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>memarium.participant.link-rumor</code> | <code>host/memarium.participant.link-rumor</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon participant intake owner</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>whisper.participant.intake-approve</code> | <code>host/whisper.participant.intake-approve</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-candidate</code> | <code>host/whisper.participant.intake-candidate</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-create</code> | <code>host/whisper.participant.intake-create</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-detail</code> | <code>host/whisper.participant.intake-detail</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-discard</code> | <code>host/whisper.participant.intake-discard</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-list</code> | <code>host/whisper.participant.intake-list</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-quarantine</code> | <code>host/whisper.participant.intake-quarantine</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-receive</code> | <code>host/whisper.participant.intake-receive</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-redact</code> | <code>host/whisper.participant.intake-redact</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-result</code> | <code>host/whisper.participant.intake-result</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>whisper.participant.intake-review</code> | <code>host/whisper.participant.intake-review</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon participant viewer with Agora assessment owner</code>
+
+| capability_id | Wire name | Status | Surfaces | `dispatchable` | `host-route` | Other enabled flags |
+|---|---|---|---|---|---|---|
+| <code>agora.participant.assessment</code> | <code>host/agora.participant.assessment</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>agora.participant.continue</code> | <code>host/agora.participant.continue</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>agora.participant.detail</code> | <code>host/agora.participant.detail</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+| <code>agora.participant.list</code> | <code>host/agora.participant.list</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 
 ### <code>daemon recording custody</code>
 

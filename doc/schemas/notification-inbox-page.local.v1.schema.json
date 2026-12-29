@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:notification-inbox-page:local:v1",
+  "title": "Notification inbox page v1",
+  "description": "Bounded projection of one complete authorized generic inbox partition. Action references confer no authority.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/057-user-and-operator-notifications.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "observed/at",
+    "rows",
+    "unread"
+  ],
+  "properties": {
+    "schema": {
+      "const": "notification-inbox-page.local.v1"
+    },
+    "observed/at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 64
+    },
+    "rows": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "notification/id",
+          "version",
+          "delivered/at",
+          "priority",
+          "read/opened",
+          "handled",
+          "display/code",
+          "actions"
+        ],
+        "properties": {
+          "notification/id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "delivered/at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "expires/at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "snoozed/until": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 64
+          },
+          "priority": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "read/opened": {
+            "type": "boolean"
+          },
+          "handled": {
+            "type": "boolean"
+          },
+          "display/code": {
+            "enum": [
+              "generic",
+              "invitation",
+              "contact-request",
+              "mailbox-message",
+              "responsibility-case",
+              "matrix-recovery",
+              "operator-question"
+            ]
+          },
+          "actions": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "action/id",
+                "action/ref"
+              ],
+              "properties": {
+                "action/id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[a-zA-Z0-9._:-]+$"
+                },
+                "action/ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "^[a-zA-Z0-9._:-]+$"
+                },
+                "expires/at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "maxLength": 64
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unread": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "count"
+          ],
+          "properties": {
+            "state": {
+              "const": "exact"
+            },
+            "count": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "count",
+            "highest"
+          ],
+          "properties": {
+            "state": {
+              "const": "exact"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "highest": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "unknown"
+            },
+            "reason": {
+              "enum": [
+                "rebuilding",
+                "due-work",
+                "clock-regression",
+                "policy-changed",
+                "inconsistent"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "next/after": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    }
+  }
+}

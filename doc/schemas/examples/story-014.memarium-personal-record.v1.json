@@ -1,0 +1,33 @@
+{
+  "schema": "memarium-personal-record.v1",
+  "record/kind": "artifact-dispatched",
+  "event/at": "2026-09-11",
+  "recorded/at": "2026-10-28T10:00:00.000000000Z",
+  "provenance/class": "first-person-report",
+  "classification": "personal",
+  "counterparty": "Synthetic Poetry Circle",
+  "subject/title": "Przystań",
+  "note": "Submitted to the Harbor Poetry Contest.",
+  "attachments": [
+    {
+      "role": "original",
+      "content": {
+        "embedded/base64url": "IyBQcnp5c3RhxYQKxZp3aXQga2_FgnlzemUgxYJvZHppZS4K"
+      },
+      "source/path": "poems/harbor.md",
+      "content/digest": "sha256:Iku1ZxFiVUj1g6LGmK9ootklAwEZw38ZtQfrYNOImp0",
+      "size/bytes": 36,
+      "media/type": "text/markdown"
+    },
+    {
+      "role": "text-representation",
+      "content": {
+        "inline/text": "Przystań\nŚwit kołysze łodzie.\n"
+      },
+      "source/path": "poems/harbor.md",
+      "content/digest": "sha256:ZFeZbVyXAqYnivOIo4wyUcOW2w0eDk4KYnQUngpA4tM",
+      "size/bytes": 34,
+      "media/type": "text/plain"
+    }
+  ]
+}

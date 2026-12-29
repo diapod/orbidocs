@@ -863,7 +863,8 @@ outlive the usual horizon.
    effective only under an unbounded ceiling. Every capture writes a decision,
    even when it only confirms the default, so later default changes neither
    shorten nor extend existing records silently. The latest decision for a
-   target wins; earlier decisions remain history.
+   target wins; earlier ordinary decisions remain history. Removable links have the
+   finite private history specified below.
 3. **Clock.** A horizon counts from the record's `recorded/at`, never from a
    claimed `event/at`.
 4. **Warnings.** A clamp is shown inline during manual or assistant-mediated
@@ -881,9 +882,107 @@ outlive the usual horizon.
    and are purged no later than their source.
 8. **Lowered ceiling.** Records whose effective horizon exceeds a new ceiling
    are re-clamped after a grace period, with a notice. The default grace period
-   is an open question.
+   remains open for other classes. The removable authorship class below
+   sets its own interval.
 9. **Limitation.** Erasure in the live store does not erase existing backups or
    archival exports; their own retention applies.
+
+#### Decision and policy binding v1
+
+P036-004 owns the [decision shape](../../schemas/memarium-retention-decision.v1.schema.json)
+and these semantic checks. Its [P091 settings](091-file-backed-configuration-and-explainable-composition.md#p036-memarium-retention-horizon-consumer)
+supply two settings for one exact pair of space and record kind. Read both
+from one applied P091 snapshot and bind its single `resolution/id`. Use
+canonical UTC with nine fractional digits for both instants. A
+missing class, invalid combination or inactive setting refuses capture.
+Never infer an infinite horizon from a missing value.
+
+Use a target-local stream keyed by space, record kind, target kind and an
+owner-resolved reference. Check the actor, target and write authority under
+the same owner guard. The owner supplies opaque, independently generated
+32-byte references in canonical unpadded base64url. They grant no access.
+Bind the actor to the verified decision context. For a removable link keep
+the reference mapping and actor provenance exclusively inside the sealed
+partition. Neither a public record ID nor a stable public pseudonym may
+serve as that reference. Reject the removable kind outside Personal.
+
+| Input or event | Owner rule |
+| --- | --- |
+| First capture | Commit revision 1 with the record. Use its trusted UTC `recorded/at`. A missing anchor refuses the operation. Omit event time. The reason `default` binds the actual resolved default. |
+| Positive duration | Compute the minimum of requested seconds and the finite ceiling, or the request under an unbounded ceiling. Set `clamped` exactly on reduction. Add the effective seconds to the original instant with checked arithmetic, preserving fractions. Refuse out-of-range time. |
+| `until-forget` | Allow only under `unbounded` for eligible ordinary records. The effective value is identical and the clamp flag is false. No deadline is synthesized. |
+| Clamp | Expose requested and effective values and the warning before manual confirmation. For automatic capture commit the notice obligation with the decision. |
+| Later decision | Require the current head and the same target and anchor. The next revision is exactly prior + 1. Reject gaps, forks and counter exhaustion. An exact repeated decision returns its saved outcome without a write or a clock reset. |
+| Extension | Require fresh owner authority and a live record. Never resurrect an expired decision. A policy increase or a new default alone cannot extend an existing term. |
+| Recall and expiry | Use the latest committed revision at the read boundary, with exclusive deadline. Retain prior ordinary decisions for history. For the removable class use the stricter rule below, including physical deletion. |
+| Unsupported space | Return `community-governance-required` or `crisis-minimum-protected` before writing. Maintenance reports a typed skip and advances without rewriting the protected record. |
+
+A first decision uses `default` or `explicit`. Later decisions are explicit
+reductions, ceiling reductions or extensions. Use the actual effective
+horizon to distinguish increases. Ceiling reductions retain the prior
+requested term and reapply the new bound. Refuse attempts to change
+history, backdate a decision before the anchor or the prior decision,
+or extend after the previous horizon. A finite ordinary horizon cannot
+become indefinite merely because a setting changes.
+
+An authorized replay compares the complete decision, including reference,
+actor, recorded time, revision and the shared resolution identity. A distinct
+decision cannot reuse an earlier decision reference. Reject an unresolved
+identity, a substituted ceiling or a claimed effective value differing from
+the recomputed result. Use the same rule for preflight and commit. Require
+a fresh review if any reviewed policy input changed. A failed operation
+creates neither a successful decision nor an expiry notice. Keep history
+and latest projection recoverable from the same commit.
+
+P036-004 closes the contract only. Node `3e3589825` checks both descriptor
+examples and class maps, clamps and the warning bit, bounded and indefinite
+requests, original timestamps, extension, replay and history. The tests
+include ordinary public facts and personal removable links. The P091
+installation, durable capture and notification, expiry, derived views and
+participant erasure still require their own runtime witnesses.
+
+#### Removable authorship decision
+
+P036-004 supplies the decision and horizon function for
+`whisper-authored-reference`. P091 resolves class-keyed durations on the
+node. Factory values are 30 days by default and a 90-day ceiling, independent
+of intake. Use checked arithmetic and durations of 86,400 seconds per day.
+Reject unbounded or nonpositive requests. Show clamps before a human
+decision. The first local receipt fixes `recorded/at`. Reconciliation,
+default changes, replay and extension never change it.
+
+```text
+policy_end    = recorded_at + ceiling
+requested_end = recorded_at + requested_duration
+decision_end  = min(requested_end, policy_end)
+retain_until  = min(decision_end, end) if the present record has an end
+              = decision_end otherwise
+```
+
+All deadlines are exclusive. Only a verified present lifecycle can supply
+the optional end. Uncertainty cannot stand for an unbounded lifecycle.
+Opening and maintenance enforce the same minimum. Only a fresh authorized
+decision on a live link may extend it. No extension survives the end of
+the bound record lifecycle.
+
+A lower ceiling immediately bounds new decisions. For this class the
+P036 notice interval is seven days from policy activation. Queue a private
+notice durably at activation with the effective instant. A delayed notice
+delivery or restart cannot slide that instant. Keep the prior decision
+during notice, limited by its existing expiry and record end. At the
+effective instant re-clamp from the original anchor, including immediate
+expiry if required. Further reductions cannot postpone earlier deadlines.
+An unsuccessful extension cannot shorten the protected term. A higher
+ceiling needs operator confirmation and never lengthens an existing decision.
+
+P013 owns the only stored representation, including all versions of the
+decision. The target is a fresh opaque reference. Exclude public IDs and
+cross-links from general fact streams, sidecars and audit. Within the
+private partition keep decision history only for the life of the link.
+P036-005's ordinary logical hide cannot acknowledge a completed purge.
+P036-006 requires deletion of every derivative by its owner. See the
+[private reference protocol](013-whisper-social-signal-exchange.md#private-authorship-memory).
+This exception leaves the retention of ordinary personal facts unchanged.
 
 ### Personal Records
 
@@ -910,6 +1009,69 @@ capture path validates the record before the write.
 A recorded path is personal data and becomes stale when the file moves; the
 digest still identifies the bytes that were meant at capture time.
 
+#### Capture boundary for P036-007
+
+The [personal record](../../schemas/memarium-personal-record.v1.schema.json)
+accepts a calendar date when only the day of the event is known. A time
+claim requires an explicit offset. Only the owner supplies the canonical
+UTC recording instant. An inert draft omits that field. Apply P036-004
+to the exact Personal entry kind and the recording instant. An open
+kind in the schema conveys no authority to invent a retention class.
+
+Bound the draft to 1 MiB before parsing. Check at most eight attachments.
+For each, verify the SHA-256 digest and exact byte count of the original
+content of that attachment, including its original line endings.
+Inline text uses at most 64 KiB of UTF-8. Embedded bytes use canonical
+unpadded base64url and decode to at most 256 KiB. For a blob reference,
+require live owner evidence for the exact admitted envelope and its
+verified plaintext digest, length and media type. A blob ID identifies
+the envelope alone. Ciphertext custody alone is insufficient. Never
+open a file from recorded provenance or retrieve a remote attachment.
+
+Recheck the participant, write grant and reviewed bytes at the guarded
+commit. Commit the sealed record, membership and retention decision
+together with any clamp notice. Replays use the original recording
+instant. Keep all record fields out of diagnostics. The
+[Story 014 example](../../schemas/examples/story-014.memarium-personal-record.v1.json)
+contains a synthetic submission and its text representation. Assistant
+proposal acceptance remains with P066-DFR-003.
+
+#### Participant manual capture
+
+Two direct, host-local P024 permissions govern the
+[command](../../schemas/memarium-personal-capture-command.local.v1.schema.json)
+and its [reply](../../schemas/memarium-personal-capture-result.local.v1.schema.json).
+Require an authenticated participant, an unlocked lease and current
+authority at the owner boundary, before append and on release. The
+session selects the partition and its protected audience. No module,
+operator selector or command field supplies a participant.
+
+1. `memarium.participant.review` checks an inert draft and optional
+   requested duration against the acknowledged P091 class. Start with
+   `artifact-dispatched`. Check the full record schema and attachment
+   evidence before returning an offer. Show the requested term (including
+   a resolved default), effective term and any clamp. Issue a random
+   capture reference and a short-lived session binding over that reference,
+   exact canonical draft, explicit or default choice, applied generation,
+   resolved terms and review deadline. No write follows from review.
+2. `memarium.participant.capture` requires a fresh presentation and
+   explicit confirmation of the offer, including any clamp. Recheck
+   the same draft, policy, content evidence and rights. Anchor the
+   actual term to owner time on first capture. Commit the Personal
+   entry, assertion and decision together. An acknowledgement contains
+   only the opaque references, recorded time, terms and clamp result.
+3. After an uncertain response, present the identical capture under a
+   current capture grant. The existing journal can return the original
+   receipt without renewing the term, including after a session change.
+   An expired or foreign offer cannot create a new record. A changed
+   draft or request cannot replay a receipt. A new review creates a
+   distinct intent. Recover the earlier outcome before starting another.
+
+The initial installation admits inline and embedded content. Without
+an authorized plaintext owner, refuse blob references even when a
+custody envelope is present. Neither permission grants read access to
+the stored content, publication or assistant capture.
+
 ### Fact–Rumor Link Decisions
 
 `memarium-fact-rumor-link.v1` records one decision about a link candidate: the
@@ -921,17 +1083,434 @@ projections: the record view and the P013 rumor curation view. The matcher
 treats rejections as suppression inputs. Link decisions derive from the record
 and expire with it.
 
+#### Link decision owner for P036-008
+
+Use a [sealed link fact](../../schemas/memarium-fact-rumor-link.v1.schema.json)
+inside one enrolled participant partition. The actor is the represented
+participant. Resolve the immutable Personal entry lifecycle through
+P036-014. Resolve the finding and its public target under live authority
+before accepting an action. Preserve the exact admitted context digest
+when present. Otherwise use both exact vocabulary fields together.
+These two key spaces are disjoint. Never derive an epoch-independent
+identity from free text or discard a profile binding. The same record ID
+must retain one context in the admitted view.
+
+A decision reference identifies one immutable intent within this
+partition. Check access, live lifecycle and complete authenticated history
+before considering replay. An exact replay recovers the first decision
+and its original owner timestamp, even after a later choice. A changed
+intent with the same reference conflicts. Compare the expected previous
+decision with the current head of the same (record lifecycle, rumor ID)
+pair under the writer. Use null only for an empty pair. A fresh finding
+cannot reset this check. Atomically append and advance that head. Stale
+notifications cannot replace a later choice.
+
+Derive both private projections from the same current heads. Include
+all three choices in detail. Only confirmed links contribute to the
+P013-DFR-003 related list. A deferred choice does not suppress a future
+match. A rejected pair suppresses that exact rumor for that lifecycle.
+A context rejection also suppresses other rumors with the same context
+for that lifecycle. The matcher consults all current rejections. Neither
+epoch nor finding identity narrows a rejection. A separate participant
+or newly created record lifecycle inherits no decision. Withhold matching
+on missing coverage. Expiry and forgetting remove these derived facts
+and indexes under P036-006. Remove every version for the ended record
+lifecycle. Deleting only the latest decision could revive an earlier
+choice. Preserve the order of every surviving history. Never use an
+unresolved source as evidence of expiry. No decision recreates an
+authorship link.
+
+#### Participant decisions and projections
+
+The local [command](../../schemas/memarium-link-command.local.v1.schema.json)
+and [reply](../../schemas/memarium-link-result.local.v1.schema.json) use
+separate direct P024 permissions under an unlocked participant lease.
+
+| Permission | Selection and result |
+|---|---|
+| `memarium.participant.link-decide` | Bind the decision to the exact finding, lifecycle, rumor and expected predecessor. Return one receipt on append or exact replay. |
+| `memarium.participant.link-record` | Return the current choice for each rumor on one live Personal lifecycle. |
+| `memarium.participant.link-rumor` | Return the current choice for each live Personal lifecycle on one admitted rumor. |
+| `memarium.participant.link-related` | Return only confirmed pairs on live records for the related view. |
+
+The supervisor binds the participant, finding and viewer authority.
+The finding owner resolves the exact public context for a new decision.
+Verify that authority against the same participant, finding, lifecycle
+and public ID. Recheck the live grant at commit and at release.
+Withhold a projection on lost authority or missing source coverage.
+Keep actor, finding, content and matching context out of the reply.
+A decision alone grants no content access.
+
+The initial local profile reserves a separate removable checkpoint
+per newly enrolled participant. Bound it to 128 total decision rows
+and 4 MiB of encoded state. Refuse overflow without evicting any
+choice or preventing exact replay or removal. Use random private
+envelope slots. The removal instruction identifies only survivors.
+Before deciding, reclaim histories with proven ended sources under
+the same Personal owner exclusion. Recovery completes an armed
+removal before any projection. A selected end always hides the
+history, even before physical cleanup. S020 owns background cleanup.
+A process interruption can leave an uncertain outcome. Resolve it
+with the same decision reference and intent under current authority.
+
+#### Rumor-side projection through the supervised viewer
+
+The P013-DFR-003 participant route for one explicitly selected rumor
+requires both a P026 detail presentation and a P036 link-by-rumor
+presentation. Bind both to the same public ID and the same session.
+Before reading membership or decisions, the installed viewer checks the
+adopted inventory, permitted topic, retained eligible record and the
+live Agora visibility decision. Use the same refusal for an absent,
+hidden or topic-ineligible target. Never send Personal references, finding
+IDs, decisions or link-derived selections to Agora. The visibility request
+uses only the public selection and the viewer's ordinary policy inputs.
+
+After service calls, recheck the adopted audience, both grants and the
+same channel generation. Preserve the existing source and retention checks
+through release. Return only the private P036 projection. The viewer
+cannot vouch for findings, append decisions or infer authorship. This
+route does not authorize the related list or the record-side projection.
+
+For a rendered result, hold the output until a second check of the
+same protected selection. Revalidate public visibility on the original
+channel and read the private decisions again with the same presentations.
+Discard the result if either grant expires, the audience or channel
+changes, the source ends or the selected receipts differ. Run the
+renderer outside the session lock and Personal writer.
+
+#### Personal projections over an ordinary viewer page
+
+A participant can combine an admitted P026 list or continuation with
+one independent P036 record or related presentation in the same session.
+The viewer selects and verifies the ordinary page first. Its cursor,
+lookahead, visibility requests and eligibility rules are independent of
+the link journal. Never send a selection derived from Personal data to
+the service. Never include a cursor anchor or lookahead in a private
+selection unless it is an actual row on that page.
+
+Use only returned public IDs to select Personal decisions before checking
+the selected source lifecycles. Record reads select the current choice on
+that record. Related reads select confirmed pairs only. Render the two
+validated responses under the same live authority. On any failure release
+neither response. The private UI walks ordinary viewer pages even when
+the current intersection is empty. Do not derive a private count or
+exhaustion from a single page. No page grants finding or write authority.
+
+For a saved decision view the trusted supervisor pins a single selected
+Personal lifecycle before login. Require independent list, continuation
+and `link-record` grants. Show the current choice, rejection scope and
+recording time alongside each matching visible statement in public page
+order. Use only its summary until an explicit, independently admitted
+detail read. Recheck the same page and private receipts after rendering.
+Withhold the output if any receipt changes, even when its choice stays
+the same. An empty page may still have a continuation.
+
+A saved rejection remains visible for this lifecycle while its source
+and the public statement remain available, even after it suppresses
+the suggestion. Do not query findings, select a different lifecycle,
+read Personal content or offer a decision write on this surface.
+The [participant UI](098-alpha-ui.md#8-participant-access-contract-memarium-and-whisper)
+uses a separate read session. A record selection requires independent
+authority upstream. It cannot be inferred from a browser field.
+
+For the related list and both saved decision views, compute the earliest
+finite end among the live Personal sources of exactly the displayed
+decisions. Pass this bound only to the local renderer. Leave it absent
+when no selected source has a finite end, including on an empty page.
+Recheck both the selected decisions and their bound before releasing
+the fragment. Keep the link result schema unchanged.
+
+The [local renderer](098-alpha-ui.md#6-rumors-as-a-distinct-configurable-category)
+also limits a populated panel by the current Vault lease. Compare
+the original source bounds across rendering so a shorter lease
+cannot hide a change to the selected source.
+At the effective bound remove the entire private panel, including its controls.
+Recheck on return before revealing a hidden page. Neither event issues
+a new link query. A fresh read may still show longer-lived decisions.
+This display bound cannot extend source retention or authorize an action.
+
+#### Reviewing a bounded page of link candidates
+
+The host-only `memarium.participant.link-candidates` permission selects
+`candidates` in the draft link command. The request names no finding,
+record, participant or scope. Pair it with an independently authorized
+ordinary P026 page in the same live session. It authorizes neither a
+decision nor an unfiltered query about a source or a rejection.
+
+The supervisor supplies a live, participant-bound set of at most 128
+[review candidates](078-weak-signal-harvester.md#dormant-candidate-review-boundary).
+Use only public page rows. Resolve the exact admitted grouping context
+from the local inventory. Retractions are never statements. Check source
+membership, lifetime, authority and every current rejection under the
+same owner cut. A superseded rejection cannot suppress a match. An
+unrelated later decision cannot override a current rejection.
+A changed finding ID or scan epoch alone cannot release a suppressed pair.
+Omit withdrawn or expired lifecycles. Refuse on missing evidence.
+
+Return only the finding ID, lifecycle reference and public record ID for
+surviving matches, sorted by public record ID then Personal reference.
+No score, explanation, policy, source content or
+suppression reason crosses this boundary. A candidate is not a decision.
+Neither the viewer nor the matcher may write a decision as a side effect.
+Recheck both grants, finding snapshot and viewer channel before release.
+
+#### Reviewing matches for a selected Personal record
+
+For a review launched from one Personal record, compose three independent
+presentations in the same live session. Use an ordinary viewer page,
+`link-candidates` and `link-record` for exactly that lifecycle. Use the
+ordinary continuation even on an empty intersection. The Personal
+selection and finding must never affect the request to Agora. The host
+joins only surviving candidates on that record to the current pair heads.
+A first choice has no predecessor. Display an existing choice even when
+it is a deferral. A suppressed pair cannot reappear through this review.
+
+Bind the selection to the generation of the complete P078 batch before
+opening the public page. A replacement invalidates the review even when
+the visible pair and every finding ID remain identical. Withhold a late
+form and refuse a submission from an earlier generation. Reopen the
+suggestion for a fresh choice. Keep the generation local to the host.
+
+Validate the complete batch through release. For the source bound,
+use only the selected Personal record's finite end, even before the
+first decision. Apply the same lease limit to the list and the opened
+review, including its controls. An empty or suppressed selection
+reveals no deadline. Another record in the batch can interrupt release
+but cannot supply this display bound. No deadline enters the candidate
+result or the public viewer request.
+
+Check the same public selection, producer, display bound and both private
+projections again after rendering. Discard the whole output on change, including a
+new receipt with the same displayed choice. Hold only private server-side
+selections. Keep the finding, lifecycle and predecessor out of the form.
+The review does not open Personal content or grant a write. This
+interactive profile requires an independent decision grant in advance.
+Pin all four grant generations. A fresh grant cannot revive a stale
+form. Keep every selection inactive until both checks succeed. Bind an
+explicit choice to the reviewed pair, session and exact predecessor,
+with one fresh decision reference per intent. Submit through the
+independently authorized decision path below. A stale selection must
+never be rebased onto a later head. A lost result can be recovered
+with the same intent while authority and the selection remain valid.
+
+#### Deciding a match on a supervised page
+
+Consume a fresh ordinary list or continuation and the independent
+`memarium.participant.link-decide` command for the same participant.
+A candidate listing conveys no permission to decide. Resolve the exact
+finding ID, Personal lifecycle and rumor against the same bounded P078
+validation used for listing and the currently displayed P026 rows.
+Derive the grouping context from the admitted public record. The
+participant cannot supply a visibility assertion or context. Keep the
+public scan independent of the private selection.
+
+Under the Personal writer, recheck current rejections before creating
+a pair. A sibling context rejection between display and commit blocks
+creation. Changing an existing choice requires its exact predecessor.
+An exact replay still recovers the original receipt under live authority.
+Keep the page deadline, session, channel and finding authority live
+through commit and release. Loss after a possible append yields an
+unknown result. Recover with the same intent and decision reference
+under new presentations. Never retry with a fresh decision reference.
+
+#### Timed link removal without a participant session
+
+For immutable Personal decisions the owner supplies the exact effective
+end of the selected lifecycle to the link writer. An explicit unbounded
+end is valid only on a verified live source. Missing source evidence
+withholds the write. Never compute the end from the link timestamp.
+
+Commit the protected cleanup schedule in the same private checkpoint
+as its link history. The installation can open only the ordered slot
+deadlines and a clock floor. Bind the schedule to this installation,
+partition, purpose and exact ordered envelopes. Exclude Personal IDs,
+public IDs, choices, actors and Vault keys. Reject a missing or invalid
+schedule on a nonempty history. Older histories need verified owner
+migration before use.
+
+On an S020 turn, use the partition's persisted observation time.
+No participant session, finding grant or decryption of links is needed.
+Remove all slots whose end has arrived at that cut. Keep the order of
+the remaining envelopes. Arm only the surviving random slots and
+their replacement sealed schedule under the existing removal fence.
+Check the prior head and interruption before arming. Recover an armed
+removal even after interruption. Reject clock regression behind a
+persisted removal. Return no counts or content to the scheduler.
+
+A maintenance delay never extends a read. Explicit forgetting and
+changes to a source deadline must also update or remove every dependent
+slot before the owner can acknowledge completion. A timer alone cannot
+prove that these separate actions ran. This mechanism removes derived
+link state. S028 remains responsible for source fact retirement.
+
+#### Explicit Personal forgetting and dependent link removal
+
+A direct supervised P024 participant may exercise the separate host-local
+`memarium.participant.forget` grant with
+[`memarium-personal-forget-command.local.v1`](../../schemas/memarium-personal-forget-command.local.v1.schema.json).
+One opaque record reference selects a manually captured Personal lifecycle
+in that participant's partition. The caller cannot supply a binding, actor,
+clock, policy or body. Unknown and foreign references have the same denial.
+A capture or link grant alone does not permit forgetting.
+
+Under participant writer exclusion the owner resolves the original assertion
+from the verified S028 membership journal. It appends one withdrawal using
+the reserved slot and a fresh owner-generated operation stored in the withdrawal. A retry
+uses the same assertion and operation even when the head is the withdrawal.
+Neither current ranking nor the availability of the P091 policy or the inner
+content is a prerequisite. Normal projections already exclude withdrawn sources.
+
+After withdrawal the owner removes **all** decisions for the lifecycle,
+including superseded choices and negative matches, from the active link
+checkpoint and its schedule. It verifies absence and current authority
+before releasing [the minimal result](../../schemas/memarium-personal-forget-result.local.v1.schema.json).
+An uncertain commit withholds success. If withdrawal is durable but removal
+cannot be established, report cleanup pending. Repeat the same command with
+current authority after repair or restart, including after a lost reply.
+Do not infer cleanup from a hidden projection or promise unattended recovery
+of a pending manual request.
+
+This boundary covers the active fact-rumor derivative of the manual family.
+Other derivatives need their own completion checks before expanding the claim.
+It does not erase encrypted S028 history, public rumors, independent copies
+or backups and does not perform P013 authorship forgetting.
+
 ### Retention and Records Tracker
 
-All rows are post-MVP `todo`.
+These post-MVP rows distinguish contract and installed owner coverage.
+At Node `323d79fa1` the Story 014 record passes import and export.
+At `ba85686c9` five P036-007 owner tests check the draft and first
+retention decision before a writer callback. Node `8b1f4ab3d` and
+`de512b99b` exercise an enrolled Personal writer with a real S028
+stream. A single row binds membership, separately sealed record,
+first decision and the automatic clamp notice obligation. Exact
+retry after lost authority recovers the first receipt. A withdrawn
+assertion stays closed. Membership rebuild and expiry checks do not
+open the inner payload. The writer reserves a withdrawal per live
+assertion in 64 slots of 4 MiB each. Its 1020 KiB sealed limit is
+independent of the draft parser limit. Larger captures require smaller
+drafts or verified blob references. Tests use fixture grants, sealing
+and blob evidence. At `fd9eb5c5b` an installation test uses the
+[P091 class pair](091-file-backed-configuration-and-explainable-composition.md#p036-memarium-retention-horizon-consumer)
+to admit Personal / `artifact-dispatched` and compute the initial term
+after restart. Until notice and expiry work covers this class, the
+installation refuses a lower ceiling before starting a timer pass.
+At `046762050` fresh participant enrollment creates a separate Personal
+stream before the directory accepts the enrollment. It shares the
+protected audience with intake. Each stream has its own layout, lock,
+capacity and head. Two installation tests exercise the empty stream
+across restart, substitution, concurrency and loss of its head.
+Opening a session grants no repair authority. Existing installations
+still require a separate migration. At Node `6178fec36` the
+supervised participant port admits manual review and capture for
+inline and embedded data. A two-participant installation test exercises
+changed drafts, omitted versus explicit terms, clamp review, replacement
+of grants, policy changes and receipt recovery after restart. A separate
+journal test interrupts authority before and after append. The blob
+owner, participant UI, delivery of notices and expiry jobs remain open.
+
+For P036-008, Node `51b4a5794` checks the link schema and supplies
+eight Lean theorems. Node `bf7b022f3` checks the same 108 transition and
+matching cases, plus reconstruction of both projections from one
+history. Node `7709a247e` exercises both directions and the related list
+at the same verified lifecycle end. Missing policy history withholds the
+view. At Node `eec89c936` the Personal
+source is an enrolled and reopened journal. Only the exact selected
+lifecycles gate a view. Two records for one rumor expire independently.
+The source owner stays locked across a dependent write and its permission
+check rejects clock rollback or expiry. Link history and grants are fixtures.
+At Node `16b4414d7` two more Lean theorems cover the exact surviving
+histories and idempotence. Rust reconstructs fixture history after
+selecting all ended decisions under a verified source cut. At Node `f4f0c7df3` the supervised
+participant port appends sealed decisions in a separate checkpoint.
+A two-participant fixture exercises both directions and the related
+list, replay across restart and a policy change, and refusal on a
+missing fence or locked Vault. An expired lifecycle drops out of
+projections. A later decision removes its complete history while
+preserving another record on the same rumor. Finding and viewer
+authority are supplied by test adapters. Node `66f8fc4ec`
+models ordered schedules and refusal of unequal lengths. Node `b38581fdc`
+covers S020 link removal at the source deadline without a participant
+session. The check includes a surviving slot just before the deadline
+and another sweep after removal. Node `485fd8ecc` models interrupted withdrawal
+and recovery. At `9597cab84` a reopened Personal journal repeats a manual
+withdrawal with no additional append or body open. At `2439fdb32`
+an installed participant test withholds acknowledgment on a missing link
+fence. After repair and restart the withdrawn record is hidden even before
+both slots are removed. A new grant and the same reference complete removal
+without touching the other lifecycle. At Node `313531c9e`, two enrolled
+participants consult the same selected rumor through a supervised Agora
+service. Only the participant with a confirmed link receives its receipt.
+This test supplies the finding and audience decisions. At Node
+`ddacb6a4a` and `86d868439` the record and related projections use
+the same ordinary public pages as a plain browse. A three-page test
+excludes the lookahead and anchor and refuses a private presentation
+from another session. Node `15dd46722` and `a109576e9` check
+candidate review with two scan epochs, fresh finding IDs and the
+installed Agora channel. A pair rejection preserves the sibling.
+A context rejection hides both. A superseding deferral restores both
+in the same order even when the producer reverses its input. The test
+supplies synthetic findings.
+
+Node `a02aca4da` checks the displayed match again when the participant
+decides. A new context rejection blocks a first decision on a sibling.
+Replaying the original confirmation returns the same receipt and leaves
+the later rejection in force. A stale producer snapshot withholds replay.
+Node `0d533c422` models these writer checks. At Node `b859aa680` the
+test retrieved two public pages from the installed Agora service, one
+for review and one for confirmation. The Personal writer recorded the
+synthetic participant's choice locally. Four Chromium logins on each
+of two fresh installations checked the result across restarts. P saw
+the linked statement. Q saw it only in ordinary browsing.
+
+At Node `0cd070068` the supervised Browse session can read current
+choices for one selected rumor under a separate grant. Seven Chromium
+logins included two with that permission. P read the confirmation and
+Q saw an empty decision view on the same statement. Both results held
+after reload. Ordinary and Related logins had no such action. The service
+test revoked the private read during rendering and withheld the result.
+
+At Node `86855a41a` a supervised test adapter reviewed a supplied
+finding and deferred the match before confirming it. The installed
+owner refused an unreleased control, discarded a page when a read grant
+changed during rendering and rejected a stale predecessor. Replacing
+the decision grant also invalidated the prepared choice. Retrying both
+decisions returned the original receipts and preserved the confirmation.
+Seven Chromium logins checked the resulting read views. The adapter made
+the decisions before browser login.
+
+At Node `fa930db31` the supervisor supplied one selected record
+and a synthetic finding. In a separate browser session P opened the
+statement and deferred the match. After restart P confirmed it. P saw
+the related item and Q did not. After P rejected the context, a new
+session found no suggestion on either page. The forms refused reused
+controls and extra owner fields. A separate UI test simulated an
+uncertain result and checked that a reload never wrote a decision.
+Only explicit retry resubmitted the original intent.
+
+At Node `79e12af5c` four separate read-only browser sessions
+checked the same selected Personal record. The first saw no decision.
+The next two saw the deferral and confirmation respectively. After
+suppression, the last still saw the context rejection. The supervisor
+provided no finding or edit grant to these readers. An installed viewer
+test also withheld the result when the read grant changed during
+rendering.
+
+Node `d047433e7` exercises replacement during rendering on the installed
+Agora channel. A synthetic producer supplied identical findings twice.
+The host withheld the late form and refused the previous intent at the
+submission check. The new review passed that check.
+
+Production finding integration, interactive Personal record selection,
+unattended recovery, deadline changes and migration remain open.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
-| P036-004 | Freeze the fact retention horizon contract | todo | P091; S028 | `memarium-retention-decision.v1` schema; class-keyed default and ceiling descriptors with the asymmetric ceiling rule. Fixtures: clamp with warning, `until-forget` refused under a bounded ceiling, latest decision wins, history retained, clock from `recorded/at`. |
+| P036-004 | Freeze the fact retention horizon contract | done | P091; S028 | `memarium-retention-decision.v1` schema; class-keyed default and ceiling descriptors with the asymmetric ceiling rule. Fixtures: clamp with warning, `until-forget` refused under a bounded ceiling, latest decision wins, history retained, clock from `recorded/at`. [Contract fixtures](#decision-and-policy-binding-v1) at Node `3e3589825` and Orbidocs `acdf0141`. |
 | P036-005 | Expire through the ordinary forget path | todo | P036-004; S020 | An S020 job logically hides expired personal entries and tombstones public ones through the existing forget path; it does not physically erase Agent facts. Community and crisis records are skipped with a typed reason. Restart is idempotent, a sidecar rebuild shows no resurrection, and receipts carry no content. |
-| P036-006 | Cascade forget and expiry to derived artifacts | todo | P036-005 | `derived-from` references on sidecar rows, indexes and Harvester artifacts; forget or expiry purges them. Negative fixture: the matcher cannot see an expired record. A lowered ceiling re-clamps after the grace period with a notice. |
-| P036-007 | Freeze the personal record contract | todo | P036-004; `memarium-blob.v1` | `memarium-personal-record.v1` with attachments, digests, the three content forms and size bounds. Capture validates before the write. A Story 014 record fixture passes, and diagnostics carry no path or content. |
-| P036-008 | Record fact–rumor link decisions | todo | P036-007 | `memarium-fact-rumor-link.v1`; decisions are idempotent and both projections show them. Pair and context suppression is proven over two epochs, and decisions expire with the record. |
+| P036-006 | Cascade forget and expiry to derived artifacts | partial | P036-005 | [Timed removal](#timed-link-removal-without-a-participant-session) and [explicit forgetting](#explicit-personal-forgetting-and-dependent-link-removal) cover links on immutable manual Personal lifecycles. Verify recovery after a durable withdrawal and an unavailable link checkpoint. Broader cleanup remains open. `derived-from` references on sidecar rows, indexes and Harvester artifacts; forget or expiry purges them. Negative fixture: the matcher cannot see an expired record. A lowered ceiling re-clamps after the grace period with a notice. |
+| P036-007 | Freeze the personal record contract | partial | P036-004; `memarium-blob.v1` | `memarium-personal-record.v1` with attachments, digests, the three content forms and size bounds. Capture validates before the write. A Story 014 record fixture passes, and diagnostics carry no path or content. |
+| P036-008 | Record fact–rumor link decisions | partial | P036-007 | `memarium-fact-rumor-link.v1`; decisions are idempotent and both projections show them. Pair and context suppression is proven over two epochs, and decisions expire with the record. |
 
 ### Participant memory view tracker — 2026-11-06
 
@@ -947,9 +1526,219 @@ consumes that seam and its own custody contract; it need not wait for the explor
 
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
-| P036-012 | Freeze participant resource bindings and read views | todo | P024-009 | Freeze canonical binding/view/read API contracts over existing entry/fact references: trusted producer/domain owner, participant or explicit shared collection, stable view reference/revision and append-only correction/revocation. Define legacy attribution, owner-journal/private-intake exclusions, current classification/retention predicate, bounded materialization, links/counts and continuation invalidation. New membership must obey the pinned selection rule; widening/reassignment needs fresh admission. Personal-record content forms remain P036-007's contract. Membership assertions and withdrawals are append-only facts with producer, recorded time and referenced binding; absent binding excludes a record. No legacy attribution is required to start. Continuation uses an opaque/authenticated participant/view-revision/filter-digest token with a stable `(recorded_at, record_ref)` keyset position, bounded validity and typed refresh; record references include the kind where needed for uniqueness. Freeze insertion/high-water and tie semantics without claiming snapshot isolation from an offset. | P024-011; P036-013; P013-PA-001; P098-010b; P036-014; P024-013 |
+| P036-012 | [Freeze participant resource bindings and read views](#participant-resource-selection-v1) | done | P024-009 | Freeze canonical binding/view/read API contracts over existing entry/fact references: trusted producer/domain owner, participant or explicit shared collection, stable view reference/revision and append-only correction/revocation. Define legacy attribution, owner-journal/private-intake exclusions, current classification/retention predicate, bounded materialization, links/counts and continuation invalidation. New membership must obey the pinned selection rule; widening/reassignment needs fresh admission. Personal-record content forms remain P036-007's contract. Membership assertions and withdrawals are append-only facts with producer, recorded time and referenced binding; absent binding excludes a record. No legacy attribution is required to start. Continuation uses an opaque/authenticated participant/view-revision/filter-digest token with a stable `(recorded_at, record_ref)` keyset position, bounded validity and typed refresh; record references include the kind where needed for uniqueness. Freeze insertion/high-water and tie semantics without claiming snapshot isolation from an offset. | P024-011; P036-013; P013-PA-001; P098-010b; P036-014; P024-013 |
 | P036-013 | Deliver participant memory views at the owner boundary | todo | P036-012; P036-014; P024-013; P036-004; P036-005; P036-006; P036-007 | Consume owner binding facts and provisioned view grants; implement filtered list/detail/attachment/count reads and bounded content/continuation through Memarium host/runtime/sidecar. Intersect current membership, classification, quarantine, forget and retention before selection or metadata disclosure. Prove P/Q isolation, explicit legacy migration/exclusion, policy changes between pages, no resurrection after rebuild and no raw/unscoped fallback. Generic entry/fact reads may be an earlier partial output; completion includes personal records and retention. A participant/view/time sidecar index accelerates selection; the host remains the decision boundary and checks current policy. Rebuild replays binding/withdrawal facts and cannot create membership. | P047-001; P098-009 |
-| P036-014 | Deliver trusted producer bindings and withdrawals | todo | P036-012; P024-010 | Implement the host-owned append-only binding/withdrawal seam independently of participant explorer reads. Authenticate the producer and admitted participant under existing owner write authority, validate record/collection scope and replay idempotency, preserve provenance, and refuse cross-owner attachment or legacy inference. Rebuild derives membership only from accepted facts; writes cannot grant reads. Qualify P/Q and a private-intake producer with owner fixtures, including withdrawal and restart. Domain owners retain their own custody/retention duties. No dependency on the read-view grant, personal-record explorer or P098. | P013-PA-002; P024-013; P036-013 |
+| P036-014 | Deliver trusted producer bindings and withdrawals | todo | P036-012; P024-010 | Implement the host-owned append-only binding/withdrawal seam independently of participant explorer reads. Authenticate the producer and, for participant-bound writes, the admitted participant under existing owner write authority, validate record/collection scope and replay idempotency, preserve provenance, and refuse cross-owner attachment or legacy inference. Rebuild derives membership only from accepted facts; writes cannot grant reads. Qualify P/Q and a private-intake producer with owner fixtures, including withdrawal and restart. Domain owners retain their own custody/retention duties. Qualify the [shared archive producer](#shared-public-archive-producer) separately. Node `42b67a4c2` and `9f2c2c2d2` check the pure membership transition against 72 Lean cases. Node `e6b358ed5` and `79942ddd5` check a sealed journal with a test access port, including rebuild, withdrawal reservation and withheld replies after authority loss. Node `bdc7aaaa6` checks private audience enrollment and reopening under the participant Vault, including loss, lock and substitution. Node `f4b292f45`, `c6fe9e7ab` and `7ed73aaf3` cover revision replacement, authorized intake and recovery in owner tests. Node `0ebc5afd0` checks private intake withdrawal by S020 with a matching lease. At `c3a12d095` the registered daemon job preserves pending withdrawals through restart while locked. Each participant's lease advances only its own membership head and a repeated pass leaves both heads unchanged. The test controls session time, daemon phase and grants. Node `d4a88fe18` and `e654c2b7b` add an explicitly enrolled shared layout. With fixture grants, owner tests recover a sealed assertion and its exact bytes after a withheld acknowledgement, check independent observation and reject a changed retry or reactivation. Node `b45457e3f` exercises the P013 producer on two local B07 paths with fixture grants. A fresh process verifies live membership before it acknowledges the interrupted write. Node `42750caaf` and `4f67de564` verify separate inspection without stream repair, fence promotion or append authority. The tests cover contention and both sides of an interrupted append. In a managed B11 test at Node `9575f2e96`, the driver invokes registered S020 ticks. With both Vaults locked the two membership withdrawals remain pending. Only the returning owner’s lease permits settlement. Each head advances once across repeated ticks and both settlements survive restart. At Node `d4c41e058` the managed daemon runs S020 automatically on startup and again after both deadlines. The second launch purges both drafts with locked keys. Settlement after unlock still uses explicitly requested ticks. Operational grants and runtime qualification remain open. No dependency on the read-view grant, personal-record explorer or P098. | P013-ARCHIVE-001; P013-PA-002; P024-013; P036-013 |
+
+#### Participant resource selection v1
+
+P036-012 closes the contract for a local owner port. Node checks all four
+document families in `schema-gate/tests/participant_memory.rs`. Runtime
+selection and producer admission remain open under P036-013 and P036-014.
+[P024-009](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+identifies the live represented participant. P024-011 owns the matching
+view grant, P024-013 its provisioning and P036-014 the producer port.
+A caller can present selectors. Only the owner resolves resources, assigns
+membership and applies read policy. These contracts confer no authority.
+
+##### Membership facts
+
+The [membership fact](../../schemas/memarium-membership.local.v1.schema.json)
+is a sealed owner fact. Bind one existing entry or fact to exactly one
+participant or explicitly shared collection. The owner maps the pair
+`(record/type, record/ref)` to one immutable local identity, space, class
+and lifecycle. Use a random opaque reference for each lifecycle. Bind
+participants through the local enrollment, independently of operator
+selection. Keep the durable mapping private. Issue each new reference
+once as a uniformly random 32-byte value in canonical unpadded base64url.
+Check uniqueness before admission. Reuse it only for the same object
+and purpose. Preserve original IDs behind this mapping, including the entry
+or fact kind. A change of operator cannot transfer any private mapping.
+
+Resolve the producer and its exact domain authority from the authenticated
+host port. For a module verify the current package, execution grant,
+instance and exact operation. For a participant write require the current
+participant and write grant as well. A trusted host-only shared producer
+requires an explicit collection grant. Verify the record, space, class
+and collection under the same owner serialization as the final append.
+The two audiences cannot substitute for one another. A private Whisper
+intake binding is for owner synchronization only. Reject any attempt to
+give that record shared or explorer membership. Exclude owner journals,
+suppression tags and removable authorship decisions from this port.
+
+The producer retains its operation reference for exact retry. Within
+its admitted domain, bind that reference to the canonical JCS assertion
+or withdrawal input, including resource and audience. Recheck authority
+before returning a saved result. A changed input under the same key
+conflicts. Only the owner assigns fact references, UTC recording times
+and append order. The latter is authoritative for ties and reconstruction.
+An assertion's fact reference is the binding reference. A withdrawal
+names one earlier live assertion with the same producer, resource and
+audience. Refuse an orphan or a mismatched producer. An exact replay
+after withdrawal returns the historical result without reviving it.
+
+Only one live binding per record lifecycle is permitted. A correction
+withdraws the previous binding and asserts a fresh one under fresh
+admission, serialized so readers never combine both. A replacement
+cannot widen an existing view. Rebuild in append order from verified
+facts. Gaps, incomplete withdrawals and loss of the owner checkpoint
+withhold the affected selection. Exclude unbound records, including
+legacy rows. Explicit migration requires a fresh, owner-approved
+attribution with verified provenance. Never infer it from content, a
+login, a tag or the current operator.
+
+For a private producer that replaces material in place, each Personal
+entry names one immutable revision in a producer-owned series. The
+protected assertion binds the exact sealed material held by the producer.
+The membership stream carries no second copy. Only a verified current
+revision can replace a binding. Withdraw the previous binding first.
+An interruption may leave the series unbound. Resume from the verified
+facts, including a completed withdrawal. Never reactivate a withdrawn
+revision or interpret missing coverage as a successful withdrawal.
+The producer enforces current access and retention even when membership
+is behind. Checking membership grants no write or explorer access.
+
+A producer's existing finite retention decision authorizes owner
+maintenance to withdraw an expired private series. This narrow authority
+requires the original owner partition, elapsed deadline, a committed
+removal with no remaining live draft, a current activation and an existing
+lease for that same subject. Recheck it through append. It grants no
+participant command, assertion or read. The producer retires its recovery
+marker only after matching the protected stream or completing the exact
+withdrawal. A lost acknowledgement permits the same check again.
+
+##### View and reads
+
+A [view definition](../../schemas/memarium-participant-view.local.v1.schema.json)
+pins one participant and an exact set of selection clauses. Each clause
+matches all its fields, including the producer. A Personal view
+selects only the participant's own bindings. A separate shared view
+selects Community or Public bindings for explicitly admitted collections.
+Never mix the two modes. Each shared clause names a single collection. Require the exact
+collection and community authority independently. Exclude Crisis from
+this version. Preserve space and community restrictions. No wildcard, implicit sharing
+or raw space fallback exists. Match clauses by set union and
+deduplicate selected records. Require 1–32 clauses, sorted in ascending
+JCS byte order without duplicates. Refuse unsupported producer classes.
+A generic view cannot select a private intake producer, even through
+an otherwise valid Personal clause. An unchanged rule admits
+new matching records. Replace any changed rule under a new increasing
+revision, requiring fresh admission. A new subject needs a new reference.
+Revoked definitions and superseded revisions cannot be selected again.
+
+The [read request](../../schemas/memarium-view-read.local.v1.schema.json)
+and [result](../../schemas/memarium-view-result.local.v1.schema.json)
+are private host documents. Bind the exact operation, view reference,
+revision, normalized request and caller generation through P024. Resolve
+the active definition and matching subject-bound grant for each call.
+Listing grants no detail, count or attachment access. Apply the same
+intersection before selection and again before disclosure, including to
+each endpoint of a link.
+
+```text
+current session and subject + current exact view grant + live assertion
++ pinned selection clause + space and community authority
++ classification, quarantine, disclosure, custody, retention and forget checks
+```
+
+A missing decision cannot count as permission. Derived rows only
+accelerate this test. Never materialize content or metadata before
+selection. Expose kind, reference and time only for eligible summaries.
+Return detail and attachment bytes only after their own checks. Project
+only authorized links. Withhold an over-budget projection as a whole.
+Accept only supported, authorized text for detail, at most 64 KiB of
+UTF-8. Never substitute ciphertext. Limit each detail to 64 links and
+64 attachment references. Limit each requested binary chunk to 64 KiB.
+Check canonical base64url, offset, actual byte length and chunk finality against the authorized immutable object.
+Offsets start at zero. Each nonfinal chunk fills the request. The final
+chunk is nonempty except for an empty object at offset zero.
+Total canonical result size is at most 128 KiB. No secret-bearing raw
+object, audit data or producer mapping belongs in a result. An exact
+count requires its own grant and complete selection. Never return a
+partial count or the number of excluded rows.
+
+Order pages by descending UTC `recorded/at` (nanoseconds), then descending
+`(record/type, record/ref)` in ASCII byte order. The timestamp is the
+original record time. Use an exclusive position, even after its record
+disappears. Filter before taking 1–64 visible rows and look ahead by one
+eligible row. Return `next/after` only with that witness. Freeze the
+selection's admitted membership high-water on the first page. Exclude
+later assertions, including backdated inserts and corrected memberships.
+Recheck withdrawals on every page. These pages do not form a snapshot.
+
+Seal the continuation locally for at most ten minutes, bounded also by
+the original session and grant. Bind subject, receiver, session and
+permission generations, view and revision, policy generation, source
+continuity, visible selection boundary, filter digest, limit, position
+and absolute expiry. Use the JCS array
+`["orbiplex.memarium-view-filter.v1", filter]` with SHA-256 and an empty
+object for an omitted filter. Omit the token on the last page. Never
+expose a global counter. Unrelated writes cannot invalidate the cursor.
+Use an owner-local bounded index. Count only eligible rows against
+the limit of 4,096 per count request. Refuse larger exact counts with
+`limit-exceeded`. A hidden row must never turn a valid count into a
+refusal. Resolve list pages from a scoped index, independent of counts.
+If the index cannot establish complete coverage under the current
+policy, return `owner-unavailable` without any partial result.
+Return `refresh-required` for invalid, expired or stale continuation
+under a still authorized request. Indistinguishably refuse foreign,
+excluded and absent point targets. Lost authority takes precedence over
+refresh. Never disclose a target, cursor or count in an error.
+
+| Refusal | Recovery |
+|---|---|
+| `invalid-request` | Correct the shape or operation before retrying. |
+| `not-authorized` | Establish current session and exact authority. |
+| `key-locked` | Unlock explicitly where required by the view, before any target lookup. |
+| `refresh-required` | Discard continuation and restart from the current admitted definition. |
+| `not-available` | No accessible projection. Retry only after an authorized change. |
+| `owner-unavailable` | Restore the owner, current policy or complete index. |
+| `limit-exceeded` | Narrow the query or request a supported representation. |
+
+Exercise both audiences, immutable correction history, legacy exclusion,
+same-time entry and fact ties, concurrent insertions and withdrawals,
+cursor substitution and a locked participant. P036-013 and P036-014
+retain the live P/Q, restart, producer and sidecar gates.
+
+#### Shared public archive producer
+
+P036-012 and P036-014 distinguish participant-bound writes from an
+explicitly shared collection. Require the admitted participant and
+producer together for the former. For the latter, verify the host
+producer's live authority for that exact collection, operation and
+record class, independently of any participant session. Missing participant
+information never selects shared mode. For the [public rumor archive](013-whisper-social-signal-exchange.md#shared-public-archive)
+the sole admitted producer is the P013 archive consumer. No author UI
+or recovery callback acquires that grant. Shared membership gives no
+read or disclosure rights and cannot widen the original policy.
+
+Acknowledge storage only when both the exact immutable envelope and its
+unique membership are durable. An interrupted write resumes idempotently,
+including after loss of the acknowledgement. Compare bytes on duplicate
+identity. A mismatch refuses progress. Rebuild uses accepted membership
+facts only. Never encode a participant, authorship flag, local route,
+publication effect, intent, memory choice or a derivative in the shared
+membership, withdrawal, index or archive audit. Signed public provenance
+stays intact.
+
+The owner reports one of four lifecycle observations to an authorized
+local caller. `NotYetStored` requires known absence of the first write.
+`Present` supplies the exact lifecycle reference and an optional deadline.
+An absent deadline denotes a durable envelope with no fixed end.
+`TemporarilyUnavailable` includes lock, dependency loss and uncertainty.
+`Ended` requires authoritative termination of that specific lifecycle.
+An independent observer checks the existing committed prefix under
+the owner's exclusion. It has no append, recovery or migration authority.
+An interrupted append, uncertain coverage or missing ownership state
+withholds even an absence result. Only the producer can recover and
+publish a settled prefix. Verify current authority for the exact entry
+before inspection and again before releasing the lifecycle. This port
+returns neither payload nor collection inventory.
+
+A filter or empty query cannot prove termination. Reimport under a new
+lifecycle cannot revive a previous private link. Test producer loss,
+replay and a participant-free pass, as well as an ordinary private intake
+that cannot claim the shared grant.
 
 For [optional direct copies](#f2f-storage), exercise P036-014 with
 two local owners and the same bytes. In P036-013 show only the

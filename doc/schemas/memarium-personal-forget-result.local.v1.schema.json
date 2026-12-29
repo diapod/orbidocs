@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "$id": "urn:orbiplex:schema:memarium-personal-forget-result.local:v1",
+  "title": "memarium-personal-forget-result.local.v1",
+  "description": "The source membership was withdrawn and the active link checkpoint no longer contains decisions for that lifecycle. No erasure claim for append-only history or backups.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "memarium-personal-forget-result.local.v1"
+    },
+    "record/ref": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "result": {
+      "const": "forgotten"
+    }
+  },
+  "required": [
+    "schema",
+    "record/ref",
+    "result"
+  ]
+}

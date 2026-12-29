@@ -19,6 +19,9 @@
     "certification/id": {
       "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/certification~1id"
     },
+    "work/label": {
+      "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/work~1label"
+    },
     "local-passphrase": {
       "$ref": "nym-authorship-preview.local.v1.schema.json#/properties/local-passphrase"
     },

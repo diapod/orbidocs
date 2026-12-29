@@ -672,6 +672,382 @@ odtwarzalna dla przepływu ponownego dostarczenia z przechowania (proposal 040)
 zależnie od bieżącej polityki retencji i ujawnienia węzła; zgoda autora i bieżąca
 polityka ingestu odbierającego relaya zachowują moc przy każdym ponownym wysłaniu.
 
+#### Wspólne archiwum publiczne {#shared-public-archive}
+
+P013-ARCHIVE-001 odpowiada za jednego konsumenta wszystkich dopuszczonych
+publicznych pogłosek przyjętych przez lokalną Agorę. Działa bez uczestnika
+i sesji autora. Subskrypcja jedynie budzi konsumenta. W każdym okresowym
+przebiegu S020 konsument wykrywa też tematy utworzone po starcie dzięki
+[portowi P035 z wykazanym pokryciem](035-agora-topic-addressed-record-relay.md#covered-local-admission-feed).
+Pracuje rotacyjnie nad tematami, w ograniczonych porcjach i czasie wyznaczonym
+przez harmonogram. Przerwaną stronę wznawia po ostatnim trwale rozliczonym
+ciągłym fragmencie. Jeśli nie może kontynuować, zgłasza niepełne pokrycie
+i odmowę właściciela. Nie naprawia luki celowanym zapytaniem sieciowym.
+Decyzja operatora o odłączeniu w zatrzymanej instalacji według P035
+trwale kończy to podłączenie. Zachować ostatni uzasadniony kursor
+i zgłaszać niepełne pokrycie także po odzyskaniu pojemności relaya.
+
+Właściciel instalacji jawnie podłącza źródło P035. Przygotowanie wymaga
+osobnej, aktualnej decyzji dla zarejestrowanego źródła i chronionych
+katalogów archiwum oraz zarządcy. Katalogi muszą być rozłączne ze sobą
+oraz z danymi modułu, całym profilem uczestników, sąsiednim katalogiem
+aktywacji i ewentualnym katalogiem klucza P007. Przy przygotowaniu i starcie
+po rozwiązaniu dowiązań trzeba wykluczyć zagnieżdżenie w obu kierunkach.
+Przez cały okres uprawnienia obowiązują tak ustalone ścieżki archiwum
+i zarządcy. Zarządca instalacji zapewnia stabilność i ochronę ich katalogów
+nadrzędnych.
+
+Przed zajęciem blokady zapisu zatrzymanego relaya zarządca sprawdza
+rozwiązane ścieżki i rodzaj żądanej operacji. Porównuje oba kanoniczne
+katalogi, przydział zarejestrowanego relaya, generację źródła, kolekcję
+i liczbę zarezerwowanych miejsc z niezależnym wyborem. Dopuszcza krótszy
+termin. Utworzenie i wznowienie wymagają osobnych zgód. Po przeglądzie
+host ponownie sprawdza przypisanie. Odmowa lub zmiana przypisania na tej
+granicy pozostawia oba katalogi i źródło bez zmian. Przed każdym
+sprawdzeniem aktualności decyzji i po nim host sprawdza też nadzór
+i termin. Po rozpoczęciu zapisów przerwanie może pozostawić zainstalowaną
+kolekcję lub zatwierdzone podłączenie.
+
+Przy zatrzymanym relayu przed utworzeniem kolekcji trzeba sprawdzić
+ciągłość zachowanych pozycji i pojemność.
+Przed podłączeniem źródła zarządca pieczętuje instalację i inicjuje kursor.
+Przerwane podłączenie można dokończyć tylko dla tej samej zapieczętowanej
+instalacji z nienaruszoną historią członkostwa i początkowym kursorem.
+Po zapisaniu postępu wymagana jest pierwotna rezerwacja. Przy braku
+pieczęci lub kursora należy zachować stan do wyjaśnienia. Przygotowanie
+nie uprawnia do uruchomienia zadania.
+
+W instalacji uczestników inspekcja źródła, przygotowanie przy zatrzymanym
+relayu i uruchomienie wymagają [zarządcy instalacji P007](007-pod-identity-and-tenancy-model.md#local-ownership-and-role-selection).
+Każda decyzja dotyczy bieżącego uruchomienia daemona. Zarządca sprawdza
+ostateczną konfigurację hosta wraz z archiwum wybranym dla tej instalacji.
+Przy każdym restarcie ustala to powiązanie na podstawie własnej,
+niezależnej ewidencji. Proponowany plik startowy nie może ustanowić
+ani zmienić tego powiązania.
+
+Gdy jeden zarządca zatwierdza tę parę, decyzja musi obowiązywać aż do
+łącznego przekazania daemona, nadzoru i kontroli archiwum. Otwarcie hosta
+z zatrzymanym relayem jest krokiem pośrednim. Sprawdzać decyzję przed
+inspekcją, przy każdej kontroli uprawnień podczas tworzenia i wznawiania
+oraz przed dopuszczeniem do pracy i po nim. Obowiązuje najwcześniejszy
+z właściwych terminów. Po wygaśnięciu lub cofnięciu decyzji nie wydawać
+uchwytów. Zapis mógł już się zakończyć. Przed wznowieniem osobno sprawdzić
+stan przerwanego przyłączenia.
+
+Po przekazaniu uchwytów termin otwarcia przestaje obowiązywać.
+Zarówno nadzór, jak i osobne uprawnienie do archiwizacji muszą pozostać aktywne.
+Utrata któregokolwiek lub rozpoczęcie zamykania daemona blokuje dalsze
+odczyty, zapisy i zwalnianie pozycji przy najbliższej kontroli, także
+w już otwartym widoku. Restart wymaga
+nowego dopuszczenia nawet przy zachowaniu tożsamości i kluczy.
+Nadzór działa również bez zarejestrowanych uczestników i sesji przeglądarki.
+
+Przed włączeniem zadania do harmonogramu i w każdym przebiegu host
+sprawdza istniejący kursor, historię członkostwa P036 i pokrycie
+inwentarza dla wskazanego konsumenta.
+Sprawdza instancję relaya i rezerwację miejsc w tym samym obrazie bazy
+co zwolnione pozycje. Zwolnienie pozycji przed trwałym zapisem postępu
+blokuje przebieg. Zaległości ani utrata odpowiedzi na potwierdzenie nie
+muszą blokować startu. Przy starcie host nie tworzy zastępczego kursora,
+nie przesuwa go i nie potwierdza zwolnienia pozycji.
+
+Sukces uruchomienia S020 dotyczy jednego ograniczonego przebiegu.
+Wynik podaje, czy w inwentarzu odczytanym na początku tego przebiegu
+pozostały pozycje oczekujące na zwolnienie, także w innych tematach.
+Nieudany przebieg nie potwierdza pokrycia. Wcześniejszy sukces nie
+rozstrzyga późniejszej luki. Z wyniku nie można wnioskować o późniejszych
+przyjęciach ani o bieżącej dostępności konkretnego rekordu.
+Wynik pomija liczniki, nazwy tematów i kursory.
+
+Tylko ten konsument zapisuje do [wspólnej kolekcji P036](036-memarium.md#shared-public-archive-producer).
+Przy tych samych publicznych danych, polityce, zegarze i stanie funkcja
+`public_archive_binding` daje ten sam wynik dla rekordów własnych i odebranych.
+Zachowuje podpisane publiczne dane pochodzenia. Nie otrzymuje lokalnego źródła
+przyjęcia, prywatnego przebiegu autorstwa ani kursora. Lokalne dane dostawy
+pozostają poza wspólnym członkostwem. Każdą przyjętą publiczną kopertę
+`agora-record.v1` zachowujemy bajt w bajt, również wcześniejsze wypowiedzi
+i odwołania poparcia. Pomijamy szkice, prywatne wiadomości, odmowy
+i zgłoszenia oczekujące na przyjęcie. P013-PA-003 może jedynie
+odczytywać lokalne obserwacje cyklu życia. Nie dopisuje ani nie naprawia
+brakującej koperty. Zapamiętanie, odmowa, brak wyboru i zapomnienie pozostawiają
+wspólne archiwum bez zmian.
+
+B24 wymaga lokalnej publikacji v2 na profilu v4 i rzeczywistego odbioru v5
+na profilu v6 z drugiego węzła przez nazwaną publikację AD na tym relayu
+SQLite, w tym oryginału, sprostowania i odwołania poparcia. Zakwalifikowany
+transport służy tu jako narzędzie próby. Powtórzyć bez lokalnych autorów,
+przy wstrzymanym konsumencie, późnym utworzeniu tematu, restarcie i odbudowie.
+Porównać całe wspólne ślady dla tego samego dokumentu przy obu pochodzeniach,
+łącznie z historią wycofań. Wykazać, że przy wstrzymanym konsumencie ścieżka
+autora nie zapisuje. Zachowane potwierdzenia Agory mogą nadal sugerować
+lokalne autorstwo na węźle z jednym uczestnikiem. Przy zapominaniu pokazać
+to ograniczenie. B23 i B24 nie dowodzą usunięcia ani nierozróżnialności
+tych potwierdzeń.
+
+#### Prywatna pamięć autorstwa {#private-authorship-memory}
+
+P013-PA-003 odpowiada za usuwalną referencję dla DFR-003. To jedyne
+prywatne powiązanie dopuszczonego uczestnika z pogłoską w archiwum na
+potrzeby tego widoku. Nie uprawnia do podpisania, sprostowania, odwołania
+poparcia ani ponowienia. Przed wysłaniem zapieczętować w partycji
+uczestnika faktyczny wybór `remember` lub `decline` związany z nieprzezroczystą
+intencją. Umożliwić dyskretną rezygnację. Przy braku wyboru nie odtwarzać
+go z wartości domyślnej, ponowienia ani podpisu. Wybór pozostaje poza
+Agorą, AD i dokumentem autora.
+
+Dla `remember` przed zapisem pierwszej próby zarezerwować miejsce na
+prywatną referencję i jej późniejszy znacznik zapomnienia. Przy braku
+miejsca odmówić przed wysyłką i umożliwić ponowny, jawny wybór `decline`
+bez użycia tej puli. Rezerwacja nie nadaje uprawnień, nie przesądza
+o wyborze i nie rozpoczyna retencji. Ponowienie może użyć tego samego
+miejsca do końca pierwotnego okna uzgadniania. Przed wysyłką sprawdzić
+rezerwację ponownie. Jej brak blokuje wysyłkę i utworzenie referencji.
+Po awarii przed utrwaleniem intencji pozostaje co najwyżej pusta rezerwacja,
+która wygasa wraz z oknem również bez sesji Vaulta.
+
+Czas pochodzi z pierwszego potwierdzenia [lokalnego commitu SQLite](035-agora-topic-addressed-record-relay.md#guarded-local-sqlite-publication)
+przypisanego do intencji. Referencja zawiera wyłącznie zapieczętowane
+`record/id`, `recorded/at`, `retain/until` i `retention/decision-ref`.
+Bez kopii etykiety, tekstu, nyma, certyfikatu, miejsc, transportu i danych
+podpisu. Cykl życia wiąże usuwalna, zapieczętowana decyzja według
+[reguły P036](036-memarium.md#removable-authorship-decision).
+Do wyszukiwania i tłumienia odtworzenia stosować odrębne domeny i sekret
+Vaulta uczestnika. Klucz hosta przy znaczniku ciągłości nie może indeksować
+publicznych identyfikatorów. Rotacja zachowuje ciągłość znaczników albo
+wstrzymuje uzgadnianie.
+
+Po restarcie odczytać zamrożoną intencję, wybór, pierwsze dokładne
+potwierdzenie, cykl lokalnego rekordu i znacznik zapomnienia. Wykluczyć
+podpis, zdalne pobranie, ponowną wysyłkę i zapis do archiwum.
+Wyłącznie przy `remember` ponownie sprawdzić w serializowanym zapisie
+uprawnienie, termin, ten sam obecny cykl życia, brak znacznika i ważność
+decyzji. Dopuścić najwyżej jedną referencję na uczestnika i rekord.
+Dyspozycję usunąć po rozstrzygnięciu, zapomnieniu lub zamknięciu okna,
+najpóźniej z nagrobkiem P015. Spóźnione potwierdzenie ani zapis w archiwum
+nie otwierają ponownie okna.
+
+Także po restarcie pokazać publikację i pamiętanie osobno.
+Niepotwierdzony commit pozostaje nieustalony. Przy potwierdzonej
+publikacji oczekującej na zapis podać termin uzgodnienia. Chwilowy brak
+dostępu wstrzymuje odczyt bez zatrzymania zegara. Przy sukcesie podać
+faktyczny termin. Definitywne zamknięcie okna bez referencji oznacza
+niepowodzenie tylko przy potwierdzonym przyjęciu i oczekującej
+dyspozycji zapamiętania. Rozstrzygać je pod tą samą serializacją co zapis.
+Dla nieobecnej osoby przechować prywatne powiadomienie bez akcji do
+potwierdzenia lub najwyżej 24 godziny od zamknięcia. Bez treści, nyma,
+identyfikatorów i odsyłaczy. Brak dostępu do stanu nie dowodzi porażki.
+
+Przy zapomnieniu, wygaśnięciu lub potwierdzonym końcu rekordu atomowo
+zamknąć dostęp i wszystkie drogi odtworzenia. Przy przyjęciu operacji
+zarezerwować miejsce na prywatny znacznik aż do końca ostatniego okna
+uzgodnienia i nieprzezroczysty uchwyt sprzątania działający przy
+zablokowanym Vaulcie. Po wygaśnięciu znacznika nadal odrzucać dawne
+operacje. Usunąć powiązanie, cykl, dyspozycje, historię decyzji, indeksy
+i pochodne. Sprawdzić fizyczne usunięcie z aktywnego magazynu, plików
+pomocniczych i tymczasowych. W SQLite nadpisać usuwane komórki, domknąć
+odczyty i usunąć tymczasowe dzienniki. W trybie WAL wykonać checkpoint
+i skrócić WAL. Po utrwaleniu autoryzowanej decyzji o usunięciu właściciel
+nie może udostępnić wpisu nawet po awarii lub zablokowaniu commitu SQL.
+Do czasu utrwalenia dokładnego stanu końcowego pokazywać trwające usuwanie.
+Wznowić je przed udostępnieniem partycji bez ponownej decyzji człowieka.
+Przy niespójności stanu odzyskiwania odmówić dostępu. Czytelnik, który
+otworzył wcześniejszą migawkę, może zachować jej bajty do końca odczytu.
+
+Instalacja może obsługiwać nieprzezroczyste uchwyty sprzątania bez
+otwierania Vaulta uczestnika. Terminy chronić również poza Vaultem.
+Uwierzytelnić harmonogram względem instalacji, partycji i dokładnego
+inwentarza. Brak lub niezgodność harmonogramu wyklucza usuwanie.
+Przed udostępnieniem referencji sprawdzić jej zapieczętowany termin,
+nawet gdy sprzątanie jest opóźnione. Otwarcie harmonogramu nie
+uprawnia do odczytu treści ani do nowej decyzji o retencji.
+
+Uzgadnianie wymaga osobnego lokalnego uprawnienia P024
+`whisper.participant.memory-reconcile` z celem `settle-own-local-memory`
+u odbiorcy prywatnej pamięci. Zaufany interfejs uczestnika może zlecić
+`reconcile` po uzyskaniu wyniku publikacji i po powrocie w pierwotnym
+oknie. Stosować rodzinę poleceń i wyników opisaną poniżej dla strony.
+Wiązać uchwyt i rewizję pracy, skrót podpisanych bajtów i miejsce jak
+w [poleceniu lokalnym](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#participant-local-publication-commands).
+Wymagać aktualnej dzierżawy interaktywnej. Tylko nadzorca dostarcza
+zgodny profil, bieżącą politykę i uprawniony lokalny odczyt archiwum.
+Uzgadniać zapisany wybór pod blokadą P015 także po zatrzymaniu wysyłek.
+Nie zmieniać wyboru, nie kontaktować się z relayem, nie zużywać próby
+wysyłki ani nie wywodzić dostępu do pamięci z prawa publikacji lub obserwacji.
+
+Zwrócić wynikową rewizję pracy i jeden prywatny wynik uzgodnienia.
+`awaiting-receipt` wymaga osobnego sprawdzenia przyjęcia. `awaiting-archive`
+zawiera `reconcile/until`, a `remembered` zawiera `retain/until`.
+`no-request` oznacza brak czynnej dyspozycji i powiązania.
+`closed` oznacza blokadę odtworzenia. Żaden z tych stanów nie orzeka
+niepowodzenia publikacji. Utrata dostępu wstrzymuje wydanie wyniku.
+Po utracie odpowiedzi odświeżyć wybór pracy i ponowić uzgodnienie
+na podstawie zachowanego potwierdzenia.
+
+Przy powrocie do potwierdzonego przyjęcia lokalnego nadzorca może
+przed logowaniem dopuścić ten osobny cel i przypiąć zainstalowane
+archiwum. Bierny odczyt rozróżnia oczekiwanie na wspólny rekord
+i gotowość do wykonania zapisanej dyspozycji po nadejściu rekordu.
+Podczas oczekiwania pokazać pierwotny termin uzgodnienia. Po nadejściu
+rekordu udostępnić jednorazową czynność tylko do wcześniejszego z dwóch
+terminów (uzgodnienia i pierwszej retencji według zastosowanej polityki).
+Ten drugi wyliczyć od pierwotnego przyjęcia bez tworzenia decyzji.
+Pokazać wcześniejszy termin. Dla istniejącej referencji uwzględnić jej
+zapisany termin i obowiązujące skrócenie. Po upływie prywatnej retencji
+nadal pokazywać potwierdzenie przyjęcia bez czynności zapisu, również
+przed sprzątaniem. Sam odczyt nie potwierdza usunięcia ani trwałej
+blokady odtworzenia. Wykonać tę samą komendę z pierwotnym
+uprawnieniem i ponownie sprawdzić aktualną politykę retencji. Formularz
+nie przyjmuje wyboru pamiętania. Przy zapisanej referencji pokazać jej
+własny termin retencji. Niedostępność czytnika archiwum może ukryć
+prywatny wynik bez zmiany zapisanego potwierdzenia. Nowa sesja z samym
+uprawnieniem obserwacji nie ujawnia stanu pamiętania.
+
+Przygotować prywatny widok poza blokadami właścicieli. Przed jego
+wydaniem ponownie sprawdzić pierwotną sesję, generację uprawnienia,
+dzierżawę, rewizję pracy i zastosowaną politykę retencji. Pod blokadą
+partycji uczestnika odczytać bieżący wynik pamiętania i dokładny termin.
+Przy oczekiwaniu na zapis i przy zachowanej referencji sprawdzić również
+cykl życia wspólnego rekordu. Zapomnienie lub przedłużenie referencji
+może zmienić wynik przy tej samej rewizji pracy. Wstrzymać wydanie
+nieaktualnego widoku i wymagać ponownego wyboru pracy. Sama kontrola
+nie rozlicza wyboru, nie tworzy referencji po nadejściu rekordu do
+archiwum i nie cofa wykonanej czynności.
+
+Przed zapisem oczekującej zmiany limitu sprawdzić wszystkie partycje,
+także wycofane. Numery zablokowanych pozycji w katalogu podać wyłącznie
+zarządcy. Po nieudanej kontroli zachować poprzednią politykę. Awaria po
+zapisie wymaga wznowienia dokładnie tej samej zmiany.
+
+Najpierw zapisać zweryfikowane podpisane potwierdzenie lokalne w P015.
+Dla zapisanej dyspozycji pamiętania oznaczyć następnie prywatną rezerwację
+pod blokadą partycji na potrzeby rozliczenia terminu. W razie błędu
+potwierdzenie i nierozliczona dyspozycja oznaczają nieustalony wynik
+pamiętania. Przy powrocie uzgodnić go z potwierdzenia w pierwotnym
+terminie. Awaria prywatnego magazynu nie ukrywa przyjęcia. Sama rezerwacja sprzed aktualizacji
+nie potwierdza przyjęcia. Utworzenie referencji, blokada odtworzenia
+i zamknięcie okna zużywają ten sam slot. W chwili zamknięcia tylko
+nierozliczona rezerwacja z potwierdzeniem powoduje powiadomienie
+o niepowodzeniu. Usunąć jej znacznik. Opóźnione sprzątanie liczy czas
+od pierwotnego końca okna także przy zablokowanym kluczu uczestnika.
+
+Łączyć niepowodzenia w jeden prywatny komunikat, dopóki choć jedno
+niepotwierdzone przez uczestnika zdarzenie ma mniej niż 24 godziny.
+Nie zwracać liczby, rekordu, czasu ani uchwytu pracy. Przy aktywnej
+dzierżawie odblokowanego uczestnika `whisper.participant.memory-notice`
+pozwala odczytać komunikat przez `notice` bez dostępu do archiwum.
+Tylko odpowiedź dodatnia zawiera nieprzezroczyste `notice/binding`
+bieżącej sesji i generacji. `whisper.participant.memory-acknowledge`
+uprawnia do potwierdzenia przez `acknowledge` wyłącznie tej generacji.
+Po utracie odpowiedzi lub dezaktualizacji wiązania powtórzyć odczyt.
+Żadne z poleceń nie wymaga pierwotnego dziennika ani nie pozwala
+zmieniać referencji.
+
+Polecenia `review-extension` i `extend` wymagają odrębnych uprawnień
+P024 `whisper.participant.memory-review-extension` i
+`whisper.participant.memory-extend`, odblokowanego klucza uczestnika
+i potwierdzenia, że rekord w archiwum nadal istnieje w tym samym cyklu
+życia. Żądanie wskazuje uchwyt sesyjny i dodatni łączny okres w sekundach
+od pierwotnego przyjęcia. Pokazać dotychczasowy termin, żądany i skuteczny
+okres, ewentualne ograniczenie i nowy termin wyłączny. Odmówić, jeśli
+termin nie rośnie. Przegląd nie zapisuje decyzji. Wiąże sesję, kopertę,
+cykl życia, aktywną politykę, warunki oraz wyłączny termin przeglądu.
+Wygasa najpóźniej po pięciu minutach lub z końcem referencji, zależnie
+od tego, co nastąpi wcześniej.
+
+Potwierdzenie powtarza wiązanie, termin przeglądu, uchwyt i żądanie.
+Odtworzyć historię według pierwotnych dopuszczonych wersji polityki
+i sprawdzić warunki ponownie przy zapisie pod blokadą partycji.
+Dopisać jedną prywatną decyzję, razem zastąpić kopertę i termin oraz
+usunąć poprzednie ostrzeżenie. Po utracie odpowiedzi ponownie pobrać
+stronę. Stary uchwyt nie pozwala dopisać drugiej decyzji. Żadne z tych
+poleceń nie pozwala publikować, przywracać wygasłej referencji ani
+zapisywać w archiwum.
+
+Prywatne trasy P024 `whisper.participant.memory-list` i
+`whisper.participant.memory-forget` wymagają odrębnych aktualnych uprawnień,
+żywej dzierżawy uczestnika i polecenia związanego z sesją. Obowiązują
+`whisper-authored-memory-command.local.v1` i
+`whisper-authored-memory-result.local.v1`. Obie operacje działają po
+wygaśnięciu intencji P015, certyfikatu i potwierdzenia relaya. Właściciel
+zapisu P015 nadal szereguje dostęp do partycji i utrwala dolną granicę czasu.
+
+Strona bada do 16 prywatnych referencji w kolejności uchwytów sesji,
+z wyłącznym, uwierzytelnionym kursorem. Przed zwrotem identyfikatora
+sprawdzić zapamiętany termin, dokładny cykl życia wspólnego rekordu
+i aktualność uprawnienia. Zwrócić uchwyt sesji, identyfikator
+rekordu, pierwotny czas przyjęcia i wyłączny termin dostępu. Prywatne
+`retention/notice` dołączyć tylko po automatycznym ograniczeniu wartości
+domyślnej (`default-clamped`) lub skróceniu terminu przez P036
+(`ceiling-reduced` z ustalonym `effective/at`). Powiadomienie przechowywać
+z referencją do dalszego skrócenia terminu lub usunięcia. Odczyt i aktywacja
+nie ujawniają identyfikatora polityki ani liczby wpisów. Podążać za kursorem także
+przy pustej stronie. Strony nie tworzą wspólnej migawki. Uchwyt wskazuje
+jedną zapieczętowaną wersję i nie nadaje uprawnień. Nieaktualny wybór
+wymaga odświeżenia strony. Przed pokazaniem publicznego dokumentu osobno
+zastosować zwykłe ograniczenia widza.
+
+Dla akcji `visible` dodać lokalne uprawnienie
+`whisper.participant.memory-visible`. W tej samej aktywnej sesji osobno
+dopuścić odczyt strony P026 albo jej kontynuacji. Akcja nie przyjmuje
+uczestnika, rekordu, uchwytu ani kursora. Najpierw ustalić zwykłą stronę
+widza bez prywatnych danych. Dopiero po tym odczycie sprawdzić, które
+z wyświetlanych identyfikatorów mają żywe referencje uczestnika. Sprawdzić
+zapieczętowaną wersję, wyłączny termin i tę samą historię życia wspólnego
+rekordu jak przy odczycie do zarządzania pamięcią. Pominąć kotwicę, rekord
+zapowiadający następną stronę i rekordy ukryte przez P026. Brak referencji
+nie dodaje wyniku. Niepełny dowód wstrzymuje wydanie wyniku.
+
+W osobnej prywatnej odpowiedzi zwrócić tylko pasujące identyfikatory
+w kolejności strony widza. Dalej używać zwykłego kursora widza, także
+przy pustym przecięciu. Prywatny wybór nie zmienia bajtów publicznej
+strony ani nie trafia do relaya. Przed wydaniem sprawdzić oba uprawnienia
+i aktualność widoku. Akcja nie udostępnia uchwytów do zarządzania pamięcią,
+nie przedłuża retencji i nie pozwala publikować. Zarządzanie pamięcią
+i zapominanie pozostają dostępne bez otwierania widoku pogłosek.
+
+W otwartym widoku zarządzania każdy wiersz znika z chwilą upływu
+własnego terminu. Przegląd przedłużenia znika z chwilą upływu terminu
+przeglądu, także gdy proponuje późniejszą datę. Zaufany lokalny widok
+własnych wypowiedzi może użyć jednego terminu wyświetlania dla całej
+niepustej listy. Obowiązuje najwcześniejszy z terminów dopasowanych
+powiązań i końca dzierżawy Vaulta. Po przygotowaniu widoku ponownie
+sprawdzić wybór i termin. Termin wyświetlania pozostaje poza odpowiedzią
+`visible`, zwykłymi stronami i pustymi wynikami. Wygaśnięcie nie wywołuje
+żądania. Kolejny odczyt ponownie podlega wszystkim kontrolom.
+
+Zapomnienie na podstawie uchwytu działa bez dostępu do archiwum. Znacznik
+zapomnienia zachować tylko do końca pierwotnego okna uzgadniania. Po tym
+terminie usunąć powiązanie bez tworzenia znacznika. Utrata potwierdzenia
+wymaga ponownego odczytu. Żadna operacja nie może przeszukiwać publicznych
+rekordów w poszukiwaniu autora.
+
+Jeśli właściciel w odpowiedzi na „Zapomnij” zgłosi oczekujące usuwanie
+w partycji, przekierować do chronionego odczytu listy. Gdy usuwanie
+nadal czeka, pokazać tylko prywatny komunikat z prośbą o odświeżenie.
+Nie pokazywać wierszy, uchwytów, liczników, formularzy ani informacji
+o pustej liście. Oczekujące usuwanie mogło rozpocząć się wcześniej.
+Nie potwierdzać usunięcia wybranego powiązania. Właściciel wznawia
+zapisaną dyspozycję przed udostępnieniem listy. Odświeżenie i restart
+nie powtarzają polecenia zapomnienia. Inne odmowy pozostają odmowami.
+
+Nośniki ogólne muszą odrzucać rozpoznane prywatne dokumenty pamięci
+z kodem `private-custody-carrier-required` przed obserwacją lub wywołaniem
+modelu, rejestracją zdarzenia, dostawą i eksportem kopii aplikacyjnej.
+Sprawdzać zagnieżdżony JSON oraz kompletne dokumenty JSON w polach tekstowych.
+Rozpoznawać prywatne polecenie, wynik lub referencję w `schema` lub
+`content/schema`, otwartą referencję w `entry/kind` oraz połączenie
+`memarium-retention-decision.v1` z `record/kind = whisper-authored-reference`.
+Samo ustawienie retencji ani publiczna pogłoska nie świadczą o prywatnym
+powiązaniu. Za dane bez oznaczeń, swobodny tekst i nieprzezroczyste kopie
+nadal odpowiadają producenci.
+
+Wykluczyć referencje i ich liczbę z eksploratora, diagnostyki, eksportów,
+zdarzeń, śladów i wejść modeli. Wyjaśnić, że publiczne rekordy i lokalne
+potwierdzenia pozostają. Na węźle jednej osoby potwierdzenie może
+sugerować autorstwo. Ślady P015 mogą przetrwać około ośmiu dni, indeks
+źródeł do końca epoki, a kopie i migawki zgodnie z ich polityką.
+Sprzątanie aktywnego magazynu nie gwarantuje sanitacji nośnika.
+
 ### Profil ekspozycji ocen {#assessment-exposure-profile}
 
 **Częściowa kontynuacja lokalna, 2026-10-24; osobna względem istniejącej
@@ -1434,6 +1810,18 @@ bądź odracza. Memarium zapisuje decyzję raz, a widok rekordu i widok pogło
 ją projektują. Potwierdzone powiązanie pojawia się w lokalnym widoku „Moje
 pogłoski” (`P013-DFR-003`) obok własnych pogłosek uczestnika.
 
+Dla [wybranej pogłoski](036-memarium.md#rumor-side-projection-through-the-supervised-viewer)
+osobno dopuścić odczyt szczegółów i powiązań. W [obu widokach stronicowanych](036-memarium.md#personal-projections-over-an-ordinary-viewer-page)
+publiczny widok wyznacza stronę i kursor niezależnie od prywatnych powiązań.
+Przeglądanie trwa także po stronie bez dopasowań. Node `313531c9e`
+i `86d868439` sprawdzają te odczyty z dwojgiem uczestników i działającą
+Agorą. Test dostarcza dopasowanie i zakres tematów dopuszczonych dla uczestników.
+Node `215db6996` sprawdza też osobne uprawnienie do odczytu pamięci
+autorstwa na tej samej stronie publicznej dla dwóch uczestników. Po
+zapomnieniu wcześniej zlecony odczyt pomija prywatne oznaczenie i zachowuje
+rekord publiczny. Test dostarcza reguły widoczności i aktywację retencji.
+Integracja produkcyjna i złożony widok uczestnika pozostają otwarte.
+
 Każdy dalszy krok jest zwykłym ujawnieniem: powiązaną pogłoską utworzoną przez
 przepływ redakcji Story 005 w profilu kontekstowym P015 (`P013-DFR-004`),
 rejestracją zainteresowania albo dołączeniem do pokoju zrzeszenia
@@ -1500,7 +1888,7 @@ jedno zakwalifikowane źródło; sama relacja nie zwiększa licznika.
 
 ### Tracker rezonansu uśpionych faktów {#dormant-fact-resonance-tracker}
 
-Zadania są poza MVP. Każdy wiersz podaje aktualny stan prac. Wiersze mechanizmów zamyka się
+Wiersze dotyczą zakresu po MVP. Status każdego zadania podaje tabela. Wiersze mechanizmów zamyka się
 na podstawie ich własnych dowodów w dokumentach właścicieli; wiersz grupujący
 zamyka się dopiero po złożonym przebiegu Story 014.
 
@@ -1510,14 +1898,271 @@ zamyka się dopiero po złożonym przebiegu Story 014.
 | P013-DFR-001 | Zamrożenie słownika dekorelacji | done | P091; P046 | JSON Schema `whisper-decorrelation-vocabulary.v1` i fabryczny JSON dostarczany z dystrybucją Node. Deskryptor P091 zapewnia składanie według kluczy, jawne wycofanie, zastąpienie pustą bazą i niezmienne powiązania id z kluczem tematu; lokalne id mają przestrzeń nazw. Po aktualizacjach fabrycznych powstaje typowana diagnostyka, rozstrzygnięcia stosuje się na granicach epok, a wersja ani digest słownika nie trafia do transmisji. Autorstwo i pobieranie walidują względem tego samego rozstrzygnięcia; golden fixtures obejmują każdą regułę. Bramka A z 29 listopada 2026 r. potwierdza zachowanie rozstrzygnięcia po restarcie i na granicy epoki. Planowe pobieranie należy do DFR-002. `node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`. |
 | P013-DFR-002a | Ręczny odczyt publicznego prefiksu | todo | P013-DFR-001, P035-016b, P035-017 | C/E/F1/F2/G. Podpisany spis, pełny odbiór i odtworzenie bez sieci, limit kosztu po restarcie i ponowny odczyt okna may-grow. Po trwałym zapisie ponownie sprawdzić dostęp także wtedy, gdy czytelnik rezygnuje z pobrania stron. Próbę tej odmowy wykonano na kluczu testowym. Formalna kwalifikacja wymaga P104-013. |
 | P013-DFR-002 | Plan epoki i zaplanowane pobieranie koszyków | todo | P013-DFR-001; P078-011; P035-016–017; S020 | `whisper-pull-plan.local.v1` na epokę, jedna abstrakcja wpisu z lokalnym `origin` równym `need`, `decoy` albo `cover` ([P013-CIM-001](013-whisper-social-signal-exchange/cooperative-interest-masking.md#cooperative-interest-masking)): ograniczona liczba rzeczywistych terminów, atrapy z ocenionych terminów, budżet bajtów i pobieranie wszystkiego, gdy kwalifikująca się objętość mieści się w budżecie. Zadanie S020 pobiera kompletne wycinki ze skonfigurowanych relayów i mirrorów do lokalnego magazynu pogłosek. Testy dowodzą niezależności od czasu zapisu faktu i nierozróżnialności pobrań atrap. Skompilować scalone zadania raz na epokę; zachować lokalne przyczyny poza wykonawcą, utrwalać wylosowane przesunięcia i objąć fixture’y mieszanych źródeł pochodzenia, restartu i niekompletnego wycinka ze wspólnych zaleceń implementacyjnych. |
-| P013-DFR-003 | Widok „Moje pogłoski” i projekcja powiązań od strony pogłoski | todo | P036-008; P013-PA-003; P095-012 | Lokalny widok wymienia własne pogłoski i pogłoski potwierdzone jako dotyczące rekordów uczestnika, wraz ze stanem progu, propozycji, pokoju i kuracji. Widok kuracji otrzymanych pogłosek pokazuje decyzje o powiązaniach według `record/id`. Dane powiązań nigdy nie trafiają do propagacji wychodzącej. Związać listę, szczegóły i decyzje ze zweryfikowanym uczestnikiem; bez domniemanego autorstwa, odwrotnego indeksu między nymami ani referencji między uczestnikami. Wykorzystać kontrakty chronionych widoków P095. Dostarcza wejście P098-006; ten konsument nie jest warunkiem wstępnym. Projektować opcjonalne stany pokoju/ADC/LLR wyłącznie od ich właścicieli; rozróżniać nie dotyczy, jeszcze niedostępne i nieznane. Widok nie tworzy tych workflowów ani nie kwalifikuje ich kontroli operacyjnych; wybrane profile, które ich wymagają, zachowują osobne warunki wstępne. |
+| P013-DFR-003 | Widok „Moje pogłoski” i projekcja powiązań od strony pogłoski | partial | P036-008; P013-PA-003; P095-012 | Lokalny widok wymienia własne pogłoski i pogłoski potwierdzone jako dotyczące rekordów uczestnika, wraz ze stanem progu, propozycji, pokoju i kuracji. Widok kuracji otrzymanych pogłosek pokazuje decyzje o powiązaniach według `record/id`. Dane powiązań nigdy nie trafiają do propagacji wychodzącej. Związać listę, szczegóły i decyzje ze zweryfikowanym uczestnikiem; bez domniemanego autorstwa, odwrotnego indeksu między nymami ani referencji między uczestnikami. Wykorzystać kontrakty chronionych widoków P095. Dostarcza wejście P098-006; ten konsument nie jest warunkiem wstępnym. Projektować opcjonalne stany pokoju/ADC/LLR wyłącznie od ich właścicieli; rozróżniać nie dotyczy, jeszcze niedostępne i nieznane. Widok nie tworzy tych workflowów ani nie kwalifikuje ich kontroli operacyjnych; wybrane profile, które ich wymagają, zachowują osobne warunki wstępne. [Usuwalna referencja](#private-authorship-memory). Node `f0d69fc08` sprawdza tę samą stronę P026 i decyzje P036 przed renderowaniem listy potwierdzonych powiązań i po nim. W próbie z nadzorowaną usługą i syntetycznym znaleziskiem pusta strona zachowała kursor. Zmiana decyzji lub wymiana któregokolwiek uprawnienia zablokowała wydanie wyniku. Próba dotyczy tylko granicy właściciela. Próba w Chromium w Node `d6594fcd4` objęła zachowaną wypowiedź v2 i syntetyczne znalezisko. P widział potwierdzone powiązanie przed restartem i po nim. Q widział wypowiedź tylko w widoku „Przeglądaj”. Otwarte pozostają wytwarzanie znalezisk, decyzje w przeglądarce i polityka instalacji. Node `75acc605b` wstrzymuje wydanie strony, gdy P zapomni powiązanie w trakcie renderowania. W osobnej próbie w Chromium `d26285b5c` P otworzył zapamiętaną wypowiedź v2, a Q widział pustą listę prywatną. Po usunięciu powiązania w osobnej sesji P widział pustą listę, Q nadal mógł przeczytać wypowiedź w widoku „Przeglądaj”, a publiczne potwierdzenie i członkostwo pozostały bez zmian. Zakres obejmuje tylko lokalny odczyt pod nadzorem. Node `8631746d7` sprawdza te same warunki przedłużenia przed renderowaniem i po nim. Próba w Chromium na `93915de53` obejmuje przegląd bez zapisu, osobne potwierdzenie przy krótkim limicie i izolację uczestników po restarcie. Publiczne potwierdzenie i członkostwo w kolekcji pozostają bez zmian. Na Node `cb717c986` nadzorowana próba w przeglądarce zaczyna się po wygaśnięciu dziennika P015. S020 zachowuje prywatną referencję w chwili upływu poprzedniego terminu i usuwa ją z upływem przedłużonego terminu. Potwierdzenie relaya i członkostwo we wspólnej kolekcji pozostają bez zmian. Test właściciela sprawdza też wcześniejsze i równoczesne wygaśnięcie referencji. Na Node `b06767514` sprawdzono powrót do tej samej wypowiedzi po wygaśnięciu bufora P015. P może ją ponownie otworzyć w „Moich wypowiedziach” tylko po zapisaniu prywatnego powiązania w terminie. Po spóźnionej archiwizacji lub jawnym zapomnieniu lista jest pusta. Q nadal może przeczytać wypowiedź w zwykłym widoku P026. Są to lokalne próby pod nadzorem. W próbie z Node `5c9b5e4b0` po upływie prywatnego terminu z otwartych kart Chromium zniknęły przegląd przedłużenia i lista własnych wypowiedzi. Przeglądarka nie wysłała żądania. Właściciel odmówił spóźnionego zatwierdzenia. Po ponownym odczycie obie listy były puste. W Node `acf2d1c69` nadzorowany widok powiązań i obie listy zapisanych decyzji respektują najwcześniejszy skończony termin wybranych rekordów osobistych z [P036](036-memarium.md#link-decision-owner-for-p036-008). W Node `d46a12479` także pierwszy przegląd sugestii wygasa wraz z wybranym rekordem osobistym, nawet jeśli inny rekord z tej samej partii wygasa wcześniej. W Node `345fbc86b` czas wyświetlania danych prywatnych ogranicza też termin dostępu do Vaulta. W Chromium symulowany powrót w chwili upływu terminu usunął panel bez zapytania i bez zapisania wyboru. |
 | P013-DFR-004 | Autorstwo powiązanej pogłoski | done | P015 Gate B; Story 005 | Podpisany sygnał v4 wskazuje lokalnie przyjęty publiczny sygnał w tym samym profilu i kontekście. [Kontrakt dołączenia](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#b-public-relation-and-private-proposal) określa granicę epoki i ponowienie po zmianie dowodu. Bramka B zakwalifikowała SQLite i jeden niezmodyfikowany Synapse w obrębie jednego okna publikacji. `node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`. |
 | P013-DFR-004-RELAY | Wynik publikacji dla autora na każdym relayu | done | P013-DFR-004 | Kampania A1a z 2026-12-02 zaliczyła 17 scenariuszy SQLite z dokładnym odtworzeniem offline i 51 testów komponentowych. Objęła utratę celu po preflighcie, ograniczone ponowienie tych samych bajtów przez AD przed D, podpisany brak commitu na zamkniętej rewizji, utracone odpowiedzi i niezależną admisję przy niedostępności jednego z relayów. Dwa relaye działały na jednym hoście. Trwałe przejęcie należy do P035-019-DEFER. `node:docs/evidence/agora-publication-delivery/2026-12-02-named-sqlite/README.md`. |
 | P013-DFR-004-REVISE | Sprostowanie i odwołanie poparcia dla publicznego sygnału kontekstowego | done | P013-DFR-004-RELAY; P035-019-DEFER; profil źródła P015 v6; P013-ADC-005-V6 | Zwykłe autorstwo sygnału v5 na profilu v6 z SQLite i Synapse. Sprawdź odmowę referencji po private reset, ciągłość ochrony trasy, odroczoną korektę, trwałość zatrzasku, zmianę podstawy ADC przy tym samym N, odwołanie przed albo po dotarciu celu oraz lokalny odczyt historii. Kwalifikacja z 2026-12-10 obejmuje osiem zwykłych przebiegów na dwóch autorytetach SQLite i dwóch relayach Matrix korzystających z jednego serwera Synapse. Prawo trasy i retencję sprawdzają nazwane testy komponentów. Federacja między serwerami i niezależna próba operatorska mają osobny zakres. Dowód: `node:docs/evidence/whisper-publication-revisions/2026-12-10-contextual-revision/README.md`. Po przeglądzie 2026-12-11 ponownie zakwalifikowano te same osiem przypadków. `node:docs/evidence/whisper-publication-revisions/2026-12-11-contextual-revision/README.md`. |
 | P013-DFR-004-OPERATOR | Przebieg na dwóch węzłach i samodzielność operatorów | partial | P013-DFR-004-RELAY; P013-DFR-004-REVISE; P026-003-REVISE | Przypięta regresja SQLite przeszła 2026-12-11 w dwóch izolowanych sesjach przeglądarki. Zakres obejmuje wyniki obu relayów, lokalną historię i odwołanie poparcia, powiązaną odpowiedź i cofnięcie zgody przed oczekującym ponowieniem. Dotychczasowe obserwacje operatorskie są częściowe. Próbę samodzielności wznowić, gdy interfejs prowadzi do właściwego podglądu, wskazuje źródło wymaganych wartości i pozwala odnaleźć zapisaną operację po utracie sesji. `node:docs/audits/WHISPER-OPERATOR-EXERCISE-2026-12-10.md`. Sterownik czeka na zapis wyniku AD przed odczytem admisji z relaya. `node:docs/evidence/whisper-publication-revisions/2026-12-11-contextual-revision/README.md`. |
+| P013-DFR-004-RETURN | Powrót do zachowanej operacji w zwykłym UI | done | P013-DFR-004-REVISE; [P015-011-LOOKUP](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#retained-operation-lookup); [P035](035-agora-topic-addressed-record-relay.md#operation-stop-and-observation) | U2 w dwóch sesjach przeglądarki. Po utracie sesji odnaleźć właściwą odpowiedź wśród podobnych prac, odczytać wyniki miejsc i zatrzymać wysyłki bez przepisywania identyfikatorów. W A01–A15 wykazać brak dodatkowego podpisu, emisji po zatrzymaniu i zdalnej obserwacji po indywidualnym cofnięciu. Osobno ocenić samodzielność ludzi. Automatyczna próba w przeglądarce i 36 kontroli komponentowych spełniły predykat offline na Node `981a9abd6` i Orbidocs `2d451df8` (`20261227-01`). 28 grudnia 2026 potwierdzono retencję operator-only i świeże odtworzenie z ORB oraz BIGBOY, w tym odtworzenie z BIGBOY w izolacji. Raport w Node znajduje się w `docs/evidence/whisper-publication-revisions/2026-12-27-operator-return/`. Zamknięcie obejmuje tylko automatyczną próbę operatora. |
 | P013-DFR-004-NOTICE | Autorstwo z ogłoszenia | todo | P013-DFR-004; P013-ADC-007 | S014-A21: dopuszczenie rodzaju celu, autorstwo przy widocznym wyłącznie ogłoszeniu, odmowa błędnych krotek i ochrona identyfikatora ukrytego sygnału. |
 | P013-DFR-005 | Decyzja o koniunkcji w transmisji | todo | P013-DFR-001; P078-011–012 | Porównanie wyłącznie OR ze złożonymi terminami koniunkcyjnymi na korpusie fixture’ów raportuje pełność i precyzję lokalnych dopasowań, bajty na epokę oraz szacowaną liczebność zbioru anonimowości na zapytanie. Decyzję zapisuje się w tej sekcji; do tego czasu domyślne pozostaje wyłącznie OR. |
 | P013-DFR-006 | Przekazanie do pokoju zrzeszenia z udostępnianiem prac | todo | P070; S018; P036-007 | Po opt-in przekazanie do Room oferuje wklejony tekst, powiązany wątek wiadomości i linki zewnętrzne. Udostępnienie załącznika Memarium wymaga jawnego obniżenia klasyfikacji dla każdego udostępnienia i pokazuje audytorium Room; linki zewnętrzne niosą ostrzeżenie o wyjściu poza gwarancje. Dołączenie do pokoju niczego nie udostępnia automatycznie. |
+
+### Prywatny szkic uczestnika v1 {#participant-intake-v1}
+
+P013-PA-001 ustala kontrakt właściciela, P013-PA-002 odpowiada za wykonanie.
+[P024](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+dostarcza uczestnika, generację i dokładne uprawnienie. Odbiorca hosta
+`whisper-intake` przyjmuje jedno [żądanie](../../schemas/whisper-intake-command.local.v1.schema.json)
+i zwraca jeden [wynik](../../schemas/whisper-intake-result.local.v1.schema.json).
+Wymagamy odblokowanego klucza i ważnej dzierżawy uczestnika. Przed rezerwacją
+wiążemy wejście, czynność i rodzinę odpowiedzi. Limit każdego dokumentu
+wynosi 128 KiB w JCS. Odrzucamy duplikaty, obce pola i nieobsługiwane wersje.
+
+| Czynność | Dokładna operacja P072 | Cel | Skutek |
+|---|---|---|---|
+| `list` | `whisper.participant.intake-list` | `list-own-drafts` | Strona dopuszczonych opisów. |
+| `detail` | `whisper.participant.intake-detail` | `read-own-stage` | Tylko bieżący etap wskazanej rewizji. |
+| `result` | `whisper.participant.intake-result` | `recover-own-write` | Tylko pierwotne potwierdzenie. |
+| `create` | `whisper.participant.intake-create` | `create-own-draft` | Tekst ręczny → raw-private. |
+| `receive` | `whisper.participant.intake-receive` | `accept-reviewed-source` | Dopuszczone źródło → raw-private. |
+| `redact` | `whisper.participant.intake-redact` | `edit-own-redaction` | Surowy tekst lub redakcja → redaction-draft. |
+| `candidate` | `whisper.participant.intake-candidate` | `edit-own-candidate` | Redakcja lub kandydat → candidate-ready. |
+| `quarantine` | `whisper.participant.intake-quarantine` | `quarantine-own-draft` | Edytowalny etap → quarantined. |
+| `discard` | `whisper.participant.intake-discard` | `discard-own-draft` | Edytowalny etap → discarded. |
+
+Każdy dokładny cel `host/<operacja>` wymaga prywatnej trasy lokalnej,
+rejestracji i aktywnego uprawnienia. Wykluczamy publiczny dostęp,
+delegowanie, federację, alias operatora, wieloznaczniki i dziedziczenie
+ogólnego grantu `whisper.intake`. P080-049 osobno sprawdza restart i ponowną
+admisję. Nadzorowana projekcja może korzystać wyłącznie z `list` przez
+odrębnie zarejestrowane odwzorowanie P080-048 ze świeżym kontekstem rodzica
+i zawężonym kontekstem potomnym. Kontrakt nie instaluje trasy modułu.
+Bajty etapów pozostają w zaufanej granicy redakcji. Przeglądanie niczego
+nie tworzy, nie odblokowuje klucza, nie certyfikuje i nie publikuje.
+
+#### Piecza i kontynuacje {#custody-and-continuations}
+
+Obowiązuje dotychczasowy słownik stanów. Kwarantanna i porzucenie są
+ostateczne. Każdy tekst prywatny mieści się w 16 384 bajtach UTF-8 i zawiera
+coś poza białymi znakami. Tworzenie nadaje losową 32-bajtową referencję
+w base64url bez dopełnienia oraz rewizję 1. Udana edycja porównuje i zwiększa
+rewizję szkicu. Przy zatwierdzeniu i wydaniu ponownie sprawdzamy uczestnika,
+dzierżawę, uprawnienie, czas życia i rewizję. Na liście i w szczegółach dostępne
+czynności wynikają z etapu, aktualnych uprawnień i limitu rewizji.
+Ostatnia rewizja służy wyłącznie do kwarantanny lub porzucenia szkicu.
+Odczyt i przegląd kandydata nie zużywają rewizji. Przy zapisie właściciel
+ponownie sprawdza numer wynikowej rewizji.
+Utworzenie szkicu wymaga aktualnego uprawnienia, wolnego miejsca i limitu
+rewizji pozwalającego także na późniejsze zakończenie pracy. Do chwili
+potwierdzenia usunięcia członkostwa szkic nadal zajmuje miejsce. Sprawdzamy
+je przy wydaniu listy i w transakcji zapisu. Sama zmiana uprawnienia do
+tworzenia szkiców nie unieważnia kursora.
+Przegląd wymaga kandydata.
+[Oba przeglądy](#participant-review-of-a-contribution) używają bieżącej
+rewizji, jej pochodzenia oraz dokładnego tematu i treści. Certyfikacja,
+przegląd, podpis, zgłoszenie i ujawnienie mają osobne wyniki. Zapisany
+podpis odczytujemy przez P015, admisję przez P035.
+
+Migracja SQLite dodaje kolumnę właściciela dopuszczającą NULL. Takie
+wiersze pozostają wyłącznie u operatora. Przypisanie wymaga odrębnej
+zgody migracyjnej i wykazanego pochodzenia. Po wycofaniu wersji stary
+czytnik musi odmówić otwarcia magazynu uczestnika. Materiał, limity, klucze
+operacji, synchronizacja i sprzątanie są odrębne dla każdego uczestnika.
+Pieczętujemy wszystkie etapy. Od utworzenia obowiązuje decyzja P036-004
+ograniczona pieczą. Sprawdzamy ją przy każdym użyciu. Edycja i ponowienie
+nie odnawiają terminu. Dokładne rewizje etapów synchronizujemy przez
+[P036-014](036-memarium.md#participant-resource-selection-v1) w przestrzeni
+Personal wyłącznie dla właściciela. Żaden etap nie trafia do ogólnego
+widoku. Zastąpienie, wygaśnięcie lub porzucenie natychmiast zamyka dostęp
+do poprzednich bajtów, także przez wcześniejsze wyniki. Uzgadniamy zaległe
+wycofania. Prywatne potwierdzenie ma własny termin. Awaria synchronizacji
+nie zmienia właściciela ani nie uprawnia do obejścia tej drogi.
+
+Dla klasy Personal / `whisper-intake-draft` obowiązuje [para ustawień przyjęta przez instalację](091-file-backed-configuration-and-explainable-composition.md#p036-memarium-retention-horizon-consumer).
+Domyślny czas musi być skończony i mieścić się w limicie. Właściciel
+wiąże instalację, generację aktywacji, rozstrzygnięcie i limity partycji.
+Przeglądarka nie może podać tego wiązania. Pod blokadą sesji sprawdzamy
+je przed otwarciem dziennika oraz po przygotowaniu widoku. Powrót do
+dawnych wartości nie przywraca wcześniejszego wyboru. Zmieniony czas
+domyślny dotyczy tylko nowych szkiców. Odczyt, ponowienie i edycja
+zachowują pierwotny termin. Nadzorca nadal musi mieć ważne uprawnienie.
+
+Stronicowanie stosuje [prawo P036](036-memarium.md#participant-resource-selection-v1)
+na indeksie uczestnika według niezmiennego czasu utworzenia i referencji
+szkicu, malejąco. Ustalamy granicę wstawień. Filtr i aktualne uprawnienia
+poprzedzają limit 1–64 widocznych opisów. Kontynuacja wiąże widok, aktora,
+odbiorcę, politykę, filtr i dzierżawę na najwyżej dziesięć minut.
+Zmiana wiązania wymaga odświeżenia. Etapy mogą się zmienić między stronami.
+Pomijamy wygasłe szkice. Nie ujawniamy liczby ani ostatniego ukrytego elementu.
+
+Przed wysłaniem właściciel rezerwuje prywatną losową 32-bajtową referencję
+zmiany na najwyżej dziesięć minut w granicach bieżącej dzierżawy.
+Wywołujący nie nadaje nowych kluczy. Zużyte referencje nie wracają do puli.
+Właściciel wiąże ją z dokładnym JCS żądania i tożsamością producenta,
+jeśli występuje. Zmiana, źródło, retencja, intencja synchronizacji i trwałe
+potwierdzenie powstają atomowo. Zapis i odczyt wyniku zwracają
+`action=result` z pierwotnym etapem, rewizją i czasem. Odczyt ograniczamy
+pierwotnym terminem szkicu i pieczy, również po porzuceniu. Do tego czasu
+zachowujemy nieprzezroczysty znacznik użytego klucza. Dokładne ponowienie
+po świeżej admisji zwraca wyłącznie potwierdzenie. Zmienione wejście powoduje
+konflikt. Po utracie odpowiedzi najpierw sprawdzamy wynik. Brak lub
+wygaśnięcie potwierdzenia daje `result-unknown`. Nie orzekamy braku skutku
+i nie ponawiamy automatycznie. Nowy skutek wymaga żywej rezerwacji.
+Upływ jej okna wyklucza ponowne otwarcie starej operacji.
+
+#### Granica sprawdzonego producenta {#reviewed-producer-boundary}
+
+Dla `receive` rozwiązujemy referencję już dopuszczonego prywatnego
+przekazania. Używamy [szkicu P078](../../schemas/weak-signal-whisper-draft.local.v2.schema.json)
+i sprawdzamy skróty znaleziska i przeglądu w ich oryginalnych kodowaniach.
+Wejściem `handoff/digest` jest JCS poniższej uporządkowanej krotki.
+Stosujemy SHA-256 z prefiksem `sha256:` i base64url bez dopełnienia.
+
+```text
+["orbiplex.whisper-intake-handoff.v1", producerId, producerContract,
+ "whisper-intake", receiverContract, subjectRef, handoffRef,
+ draftV2, reviewedIntentDigest, claims, custodyUntil]
+```
+
+Właściciel dostarcza uczestnika i zweryfikowaną jawną intencję przyjęcia.
+Skrót intencji obejmuje JCS krotki
+`["orbiplex.whisper-intake-consent.v1", subjectRef, handoffRef, producerId, producerContract, "whisper-intake", receiverContract, draftId, reviewDigest, "accept-reviewed-source"]`.
+W obu krotkach zapisujemy terminy pieczy w UTC z dziewięcioma cyframi po kropce i końcowym `Z`. Wewnątrz draftV2 zachowujemy pierwotne znaczniki czasu.
+Używamy `draft/id` i `source/review-digest` z draftV2.
+W kolejności ze szkicu wiążemy każde roszczenie z niezmiennym oryginałem
+lub reprezentacją, migawką, klasyfikacją, generacją, skrótem i wyłącznym
+terminem. Wymagamy co najmniej jednego oryginału. Każdy element `claims`
+ma postać `[claimFromDraft, contentDigest, until]`. Dokładne bajty materiału
+skracamy tym samym algorytmem. Obowiązuje najwcześniejszy termin.
+Przed pierwszym zapisem sprawdzamy producenta, odbiorcę, docelowego
+uczestnika, przegląd, klasyfikację i wszystkie terminy. Jedynym wejściem
+tekstowym jest dopuszczone zredagowane streszczenie z chronionym
+pochodzeniem. Odzyskanie potwierdzenia nie wymaga odczytu u producenta.
+Referencja nie upoważnia do pobierania, używania kluczy ani publikacji.
+Szkic P078 nadal wymaga przeglądu publikacji v3. Edycje zachowują to
+pochodzenie. W tej gałęzi nie udostępniamy czynności tworzenia kandydata
+v2. Integrację producenta prowadzą P078-017/018.
+
+Wadliwy dokument daje `invalid-request`. Brak uprawnienia lub dzierżawy
+rozstrzygamy przed wyszukaniem. Obcy, historyczny i nieobecny cel daje to
+samo `not-available`. Nieaktualna uprawniona rewizja daje `refresh-required`,
+podmiana klucza `operation-conflict`, zmiana przeglądu `review-changed`,
+koniec pieczy `custody-expired`. Odróżniamy `source-unavailable` od
+`owner-unavailable`. Odczyty można wznowić po odzyskaniu zależności.
+Przekroczenie budżetu oznacza `limit-exceeded`, bez obcinania wyniku.
+Sprawdzamy odmowy bez skutków przy zmianie uczestnika, wersji,
+producenta, kolejności roszczeń, przeglądu i po terminie.
+
+P013-PA-001 zamyka kontrakt i testy zgodności. W Node sprawdzamy kształt dokumentów w
+`schema-gate/tests/participant_intake.rs` (b2a6f95de), przekazanie materiału w
+`whisper-intake/src/reviewed_source/tests.rs` (dde8b6b94) i powiązanie podglądu w
+`whisper-authorship/tests/retained_preview.rs` (20b52799b).
+P072 rejestruje dziewięć prywatnych operacji (c564cc068). Integracja i kwalifikacja pozostają w P013-PA-002/003 i P078-017/018.
+
+### Przegląd wkładu przez uczestnika {#participant-review-of-a-contribution}
+
+P013-PA-001/003 zapisuje dwie jawne decyzje dopuszczonego uczestnika.
+Redaktor lub model może zaproponować kandydata. Oba przeglądy zatwierdza
+wyłącznie bieżący uczestnik. Obie podstawy pozostają w jego prywatnej
+partycji. API zwraca dane złożone przez właściciela. Odesłanie skrótu
+nie uwierzytelnia aktora ani nie dostarcza podstawy.
+
+1. Przed certyfikacją [przegląd kandydata](../../schemas/whisper-candidate-review.local.v1.schema.json)
+   wiąże nieprzezroczyste referencje uczestnika i szkicu, rewizję szkicu,
+   kandydata, pochodzenie, odbiorców, warunki, zakres ujawnienia i wyłączny
+   termin przeglądu. Pokaż rzeczywiste wartości. Nym jest zbędny. Powtórzenie
+   tego kroku usuwa drugą decyzję nawet dla identycznego kandydata.
+2. Po certyfikacji [przegląd dokumentu](../../schemas/whisper-contribution-review.local.v1.schema.json)
+   wiąże tego samego uczestnika i zweryfikowany pierwszy skrót z referencją
+   certyfikacji, skrótem certyfikatu, profilem, kontekstem, epoką i skrótem
+   dokładnego podglądu P015 tej operacji. Pokaż wybrany nym, dokładną treść,
+   publiczne pola, odbiorców i warunki. Wyłączny termin wyznacza najwcześniejszy
+   z terminów pierwszego przeglądu, certyfikatu i podglądu. Pierwszy termin
+   uwzględnia wcześniejsze ograniczenia szkicu i polityki.
+
+Z każdej podstawy usuń tylko jej własne `review/digest`. Po prefiksie
+`sha256:` zapisz bez dopełnienia base64url wyniku SHA-256 z JCS tablicy
+`["orbiplex." + schema, basis]`. Pierwszy element to połączony napis domeny
+z pełną nazwą schematu i wersją. Cztery wejściowe skróty wskazują dokładne
+kanoniczne wartości kandydata, pochodzenia, odbiorców i warunków u właściciela.
+Zachowaj istniejący skrót podglądu P015 i dokładne napisy czasu UTC.
+Przed ostatecznym przeglądem i ponownie przed nowym podpisem odtwórz pierwszą
+podstawę z bieżącego, autoryzowanego szkicu i sprawdź zgodność z dokumentem P015.
+
+Zmiana pierwszej podstawy wymaga powtórzenia obu przeglądów. Zmiana
+ograniczona do drugiej wymaga ponownego zatwierdzenia dokumentu. Na granicy
+skutku sprawdź aktualność uprawnienia i oba terminy. Po sukcesie nie wolno
+podpisać ponownie. Za odzyskanie wyniku odpowiada P015. Podpis nie uprawnia
+do wyboru trasy, publikacji ani zapamiętania autorstwa.
+
+#### Prywatne decyzje o kandydacie {#private-candidate-decisions}
+
+P013 odpowiada za [polecenia](../../schemas/whisper-candidate-command.local.v1.schema.json)
+i [wyniki](../../schemas/whisper-candidate-result.local.v1.schema.json).
+Właściciel `whisper-intake` wymaga osobnych lokalnych uprawnień P024.
+Żadne z nich nie pozwala edytować szkicu, wystawiać certyfikatu,
+zatwierdzać dokumentu ani go podpisywać.
+
+| Akcja | Dokładna operacja | Cel | Skutek |
+|---|---|---|---|
+| `review` | `whisper.participant.intake-review` | `review-own-candidate` | Odczyt aktualnego kandydata, podstawy i referencji bieżącej decyzji lub null przed zatwierdzeniem. |
+| `approve-candidate` | `whisper.participant.intake-approve` | `approve-own-candidate` | Porównanie okazanej podstawy i poprzedniej decyzji. Zapis świeżej decyzji i zwrot tylko jej identyfikatorów. |
+
+Wymagaj dopuszczonego uczestnika, aktywnej dzierżawy, zgodnego
+członkostwa Personal i aktualnego kandydata utworzonego ręcznie.
+Podstawę ogranicza termin szkicu. Sprawdzaj uprawnienie, politykę,
+pieczę i czas ponownie przy zatwierdzeniu zapisu i przed wydaniem
+wyniku. Właściciel rezerwuje losową referencję operacji jak dla zapisu
+szkicu. Staje się ona nową `approval/ref`. Wymagaj jawnej
+`previous/approval` z null wyłącznie przy pierwszej decyzji dla tej
+rewizji. Przy zapisie porównuj dokładny etap i poprzednią decyzję.
+Rozbieżność wymaga nowego przeglądu. Kolejne zatwierdzenie zastępuje
+poprzednią generację również przy identycznej treści.
+
+Zachowuj najwyżej jedną chronioną decyzję obok zapieczętowanego etapu
+i do tego samego terminu. Zachowaj rewizję szkicu, materiał,
+członkostwo i potwierdzenia etapów. Edycja unieważnia decyzję w tej
+samej transakcji. Po upływie terminu odmów dostępu i usuń decyzję
+razem ze szkicem przy sprzątaniu. Po utracie odpowiedzi wykonaj
+`review` z nowym uprawnieniem i porównaj zwróconą referencję z rezerwacją.
+Dokładne ponowienie aktualnej decyzji może zwrócić jej potwierdzenie.
+Nie przywracaj zastąpionego zatwierdzenia ani nie wyprowadzaj go ze
+skrótu. Brak decyzji nie daje uprawnień. P015 wymaga aktualnej generacji
+aż do wykonania skutku. Kontrakt pozostaje lokalny.
+
+Po zatwierdzeniu pokaż możliwość sprawdzenia [lokalnych opcji certyfikacji](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#applicant-selection-and-recovery)
+tylko z osobnym uprawnieniem P015. Powiąż odczyt z tą samą sesją, rewizją
+szkicu, skrótem przeglądu i referencją zatwierdzenia. Przed wydaniem strony
+sprawdź ponownie oba uprawnienia oraz wcześniejsze opcje. Nowa decyzja
+unieważnia wynik nawet przy identycznej treści. Pusta lista zachowuje
+zatwierdzenie. Referencje wyboru i rezerwacji pozostają poza przeglądarką.
+
+#### Zgodność kandydata z lokalną publikacją {#candidate-correspondence-for-local-publication}
+
+Dla uczestnika obowiązuje istniejący
+[szkic lokalny](../../schemas/whisper-signal-draft.local.v1.schema.json).
+P015 uzupełnia go do sygnału v2 na profilu v4 z jawnym wyborem użycia.
+Walidator kompletnych sygnałów v1 nadal obsługuje ścieżkę operatora.
+Sprawdzamy limit tematu Agory oraz NFC. Odrzucamy pola hosta,
+rozszerzenia sprawy i zakres `private-correlation`.
+
+Dla każdej podstawy liczymy SHA-256 z JCS i zapisujemy w base64url bez
+dopełnienia z prefiksem `sha256:`. Nazwy i domenę wiąże przegląd.
+
+| Podstawa | Dokładne wejście skrótu |
+|---|---|
+| Kandydat | Cała dopuszczona treść szkicu z zachowaniem obecności lub braku pola schematu. |
+| Pochodzenie | Niepusty, dopuszczony obiekt pochodzenia tej rewizji. Dla ręcznego wpisu `{"origin":"manual"}`. Dowody producenta pozostają prywatne. |
+| Odbiorcy | `[topic/key, disclosure/scope]` |
+| Warunki | `[routing/profile, routing/failure-mode, forwarding/max-hops, relay/acceptable-classes, forwarding/budget]`. Brak opcjonalnego pola kodujemy jako JSON null. |
+
+Przy każdym przeglądzie ostatecznym i przed podpisem odtwarzamy podgląd
+z pierwotnego czasu i nonce’u, bieżącego dopuszczonego szkicu
+i zweryfikowanego certyfikatu. Wymagamy zgodności skrótu całego dokumentu
+P015 wraz z dowodem. Z tego samego dokumentu i certyfikatu wyprowadzamy
+pola drugiego przeglądu. Osobno sprawdzamy aktualnego właściciela,
+rewizję, obie decyzje, status i terminy. Zgodność skrótów nie nadaje uprawnień.
 
 ### Tracker dostępu uczestnika – 2026-11-06 {#participant-access-tracker-2026-11-06}
 
@@ -1536,9 +2181,10 @@ szkicu i odczyt wyniku, zanim dostępne staną się certyfikacja lub publikacja
 
 | ID | Pozycja | Status | Zależności | Rezultat i bramka | Konsumenci (nie warunki wstępne) |
 |---|---|---|---|---|---|
-| P013-PA-001 | Zamrożenie intake uczestnika i przekazania kandydata | todo | P024-009; P036-012 | Zamrozić własność uczestnika, powiązania producenta/widoku oraz retencję/pieczę nad surowym wejściem, szkicami, rewizjami kandydatów, lokalnym SQLite i synchronizacją Memarium. Zdefiniować wykluczenie/migrację legacy, ograniczone API list/szczegółów/mutacji i dokładne przekazanie kandydata/proweniencji/audytorium/digestu przeglądu do P015. Aktor pochodzi z dopuszczonego kontekstu; ID nie są grantami. Zamrozić mapowania schematów/tras/rejestru i negatywne fixture’y. Publiczne przeglądanie nie tworzy intake, nie wydaje nymu ani nie odblokowuje klucza. Uwzględnić ograniczoną aktywność/status uczestnika i referencje do odzyskiwalnych szkiców z rewizją właściciela, retencją, dozwoloną kontynuacją i semantyką nieznanego wyniku; są to domenowe projekcje odczytu, nie magazyn historii UI. Uwzględnić przekazanie od zewnętrznego, przejrzanego producenta: dokładne digesty źródła/reprezentacji i przeglądu, klasyfikację, skończoną pieczę/wygaśnięcie, zamierzonego uczestnika-właściciela i wersje kontraktów producenta/odbiorcy. Przyjmować tylko referencje dopuszczone przez właściciela; ustalenie, intencja szkicu ani receipt źródła nie przenoszą władzy podpisania/publikacji. Zamrozić osobne wyniki szkicu/przeglądu/podpisu/przedłożenia/ujawnienia i autorytatywne wyszukiwanie po utracie odpowiedzi; niezgodne wersje lub wygasła piecza odmawiają bez ponownego pobrania lub odtwarzania skutku. | P013-PA-002; P015-009; P098-010c |
-| P013-PA-002 | Izolacja intake uczestnika i zachowanych etapów | todo | P013-PA-001; P024-010; P036-014; P080-049 | Wdrożyć intake związany z uczestnikiem, zabezpieczenia odczytu/edycji oraz synchronizację/czyszczenie etapów pod władzą modułu i uczestnika. Dowieść izolacji O/P/Q w SQLite i Memarium, jawnej atrybucji legacy, restartu/replayu, retencji i odmowy przy niedostępności właściciela. Etapy surowe/szkicowe pozostają wewnątrz dopuszczonej prywatnej granicy redakcji i poza ogólnym odkrywaniem pamięci. Użyć fixture’ów kandydatów; zadanie nie wymaga certyfikacji/podpisywania ani ukończonego UI. Dodać jawną, nullable kolumnę właściciela-uczestnika do SQLite intake: istniejące wiersze NULL pozostają wyłącznie legacy/operatorskie i nigdy nie są przypisywane na podstawie bieżącego logowania. Ścieżki uczestnika wymagają właściciela nie-NULL. Podzielić klucze operacji/idempotencji i czyszczenie etapów według właściciela; przejrzeć migrację i rollback bez ujawniania uczestnika przez cudzą przestrzeń nazw. Dostarczyć ograniczoną projekcję aktywności/statusu/wznowienia z tego samego magazynu właściciela, z niezależnym zachowaniem kontynuacji i wygasłego szkicu. Retencja intake nadal jest tu wymagana; oddzielenie powiązań producenta od odczytów eksploratora nie odracza czyszczenia. Ponownie walidować powiązania podmiotu, źródła i pieczy producenta/odbiorcy przed przyjęciem zewnętrznego szkicu; ograniczyć klucz operacji i wyszukiwanie wyniku do uczestnika. Zachować dokładne wcześniejsze wyniki po utracie odpowiedzi i oddzielić awarie źródła/właściciela od braku szkicu. | P013-PA-003; P098-006; P098-014 |
-| P013-PA-003 | Złożenie przeglądania i wkładu uczestnika | todo | P013-PA-002; P015-010; P026-015 | Zintegrować dopuszczone przeglądanie pogłosek i prywatny intake przez dokładny przegląd/certyfikację/podpis/publikację/odczyt wyniku v2. Zachować osobne skutki, wersje źródła/śladu i zgodę; nigdy nie wracać do autora local-primary ani widza operatorskiego. Dowieść rzeczywistego workflowu właściciela/modułu z O/P/Q, zmienionym przeglądem, zablokowanym kluczem, utratą odpowiedzi, referencjami operacji innych uczestników i ukrytymi polami kuracji. Zachować lokalne referencje własnych wyników dla DFR-003. Przekazać odpowiednie dowody ekspozycji do P013-AE-001/P026-008; szersze macierze pozostają otwarte. Whisper odpowiada za orkiestrację wkładu i autoryzowaną projekcję wyniku; konsumuje wyniki kryptograficzne P015 bez ich dublowania. Rozróżniać stany podpisany, przedłożony, potwierdzony transportowo i ujawniony, włącznie z niepewnością. | P013-DFR-003; P098-006; P098-014 |
+| P013-PA-001 | Zamrożenie intake uczestnika i przekazania kandydata | done | P024-009; P036-012; P036-004 | [API](#participant-intake-v1). Zamrozić własność uczestnika, powiązania producenta/widoku oraz retencję/pieczę nad surowym wejściem, szkicami, rewizjami kandydatów, lokalnym SQLite i synchronizacją Memarium. Zdefiniować wykluczenie/migrację legacy, ograniczone API list/szczegółów/mutacji i dokładne przekazanie kandydata/proweniencji/audytorium/digestu przeglądu do P015. Aktor pochodzi z dopuszczonego kontekstu; ID nie są grantami. Zamrozić mapowania schematów/tras/rejestru i negatywne fixture’y. Publiczne przeglądanie nie tworzy intake, nie wydaje nymu ani nie odblokowuje klucza. Uwzględnić ograniczoną aktywność/status uczestnika i referencje do odzyskiwalnych szkiców z rewizją właściciela, retencją, dozwoloną kontynuacją i semantyką nieznanego wyniku; są to domenowe projekcje odczytu, nie magazyn historii UI. Uwzględnić przekazanie od zewnętrznego, przejrzanego producenta: dokładne digesty źródła/reprezentacji i przeglądu, klasyfikację, skończoną pieczę/wygaśnięcie, zamierzonego uczestnika-właściciela i wersje kontraktów producenta/odbiorcy. Przyjmować tylko referencje dopuszczone przez właściciela; ustalenie, intencja szkicu ani receipt źródła nie przenoszą władzy podpisania/publikacji. Zamrozić osobne wyniki szkicu/przeglądu/podpisu/przedłożenia/ujawnienia i autorytatywne wyszukiwanie po utracie odpowiedzi; niezgodne wersje lub wygasła piecza odmawiają bez ponownego pobrania lub odtwarzania skutku. [Usuwalna referencja](#private-authorship-memory). | P013-PA-002; P015-009; P098-010c |
+| P013-PA-002 | Izolacja intake uczestnika i zachowanych etapów | todo | P013-PA-001; P024-010; P036-014; P080-049 | Wdrożyć intake związany z uczestnikiem, zabezpieczenia odczytu/edycji oraz synchronizację/czyszczenie etapów pod władzą modułu i uczestnika. Dowieść izolacji O/P/Q w SQLite i Memarium, jawnej atrybucji legacy, restartu/replayu, retencji i odmowy przy niedostępności właściciela. Etapy surowe/szkicowe pozostają wewnątrz dopuszczonej prywatnej granicy redakcji i poza ogólnym odkrywaniem pamięci. Użyć fixture’ów kandydatów; zadanie nie wymaga certyfikacji/podpisywania ani ukończonego UI. Dodać jawną, nullable kolumnę właściciela-uczestnika do SQLite intake: istniejące wiersze NULL pozostają wyłącznie legacy/operatorskie i nigdy nie są przypisywane na podstawie bieżącego logowania. Ścieżki uczestnika wymagają właściciela nie-NULL. Podzielić klucze operacji/idempotencji i czyszczenie etapów według właściciela; przejrzeć migrację i rollback bez ujawniania uczestnika przez cudzą przestrzeń nazw. Dostarczyć ograniczoną projekcję aktywności/statusu/wznowienia z tego samego magazynu właściciela, z niezależnym zachowaniem kontynuacji i wygasłego szkicu. Retencja intake nadal jest tu wymagana; oddzielenie powiązań producenta od odczytów eksploratora nie odracza czyszczenia. Ponownie walidować powiązania podmiotu, źródła i pieczy producenta/odbiorcy przed przyjęciem zewnętrznego szkicu; ograniczyć klucz operacji i wyszukiwanie wyniku do uczestnika. Zachować dokładne wcześniejsze wyniki po utracie odpowiedzi i oddzielić awarie źródła/właściciela od braku szkicu. Node `98f86ecb0` sprawdza ręczny szkic w pamięci, redakcję, przegląd kandydata i wybór certyfikacji. W testach materiał P078 wymaga osobnego przeglądu v3 także po kolejnych edycjach. Node `b67b31235` aktualizuje bazę operatora bez przypisywania dawnych wpisów. W `b567e46af` rejestracja wiąże osobny plik z losowym identyfikatorem każdej partycji. Zamiana lub utrata pliku powoduje odmowę. Binarium v3 odmówiło otwarcia wypełnionej bazy testowej uczestnika i pozostawiło jej bajty bez zmian. W `5c6a6a3f9` testy prywatnego portu hosta obejmują zapieczętowany szkic, restart, odczyt potwierdzenia po edycji, odmowę po zmianie uprawnień i wycofanie transakcji po zmianie polityki. W `3c49ee77c` i `f31a0eab6` testy właściciela i prywatnego portu hosta obejmują strony szkiców, stałą granicę wstawień, równoległe zmiany oraz odrzucenie cudzego lub nieaktualnego kursora po zmianie uczestnika i restarcie. W `c6fe9e7ab` i `7ed73aaf3` testy obejmują synchronizację z kolekcją Personal po commicie i osobno autoryzowaną naprawę przy aktywnej dzierżawie. W `c60bce102` i `0ebc5afd0` obejmują wygaszanie, sprzątanie przy zablokowanym kluczu, wycofanie po restarcie i konkurencję dwóch partycji. W `a3c220710` uruchomiony demon obsługuje dwóch uczestników z niezależnym limitem po jednym szkicu. Po restarcie właściciel odzyskuje dokładne potwierdzenie i zgodę na kandydata. Dla drugiego uczestnika wynik jest nieznany, a szczegóły niedostępne. W `c3a12d095` zarejestrowane zadanie S020 usuwa oba zatwierdzone szkice w chwili wygaśnięcia przy zablokowanych Vaultach. Po restarcie odblokowanie Q pozwala rozliczyć tylko wycofanie Q. Dla P przegląd i potwierdzenie pozostają niedostępne, a lista jest pusta. Po odblokowaniu P następny przebieg rozlicza wycofanie P dokładnie raz. Test dostarcza politykę, uprawnienia, fazę pracy demona i zegar sesji. Węzeł `29d38c7bc` sprawdza po restarcie P/Q osobne uprawnienia do listy, szczegółów i przeglądu kandydata. Zmiana etapu, dzierżawy, uprawnienia lub polityki wstrzymuje wydanie prywatnego wyniku. Widok tylko do odczytu w `e50432395` pozwala wybrać wyłącznie pozycje udostępnione przez właściciela. W `748497b68` osobny proces menedżera po restarcie odzyskuje utracone potwierdzenie Q z pierwotnego zapytania. Dla P wynik pozostaje nieznany. W kolejnych sesjach Chromium otwiera kandydata P, surowy szkic Q i ponownie kandydata P. Ta wersja podstawiała politykę retencji. W `f3f9412ec` menedżer stosuje oba ustawienia po zatwierdzeniu w instalacji testowej. Chromium ponawia próbę P/Q/P po restartach. W osobnej próbie nadzorowanej w `c25fbe574` uczestnik P zapisuje z Chromium oryginał. Po restarcie menedżera wraca do szkicu bez pobrania pierwszego potwierdzenia, redaguje tekst i przygotowuje ręcznie kandydata. Każda edycja prowadzi do osobnego odczytu potwierdzenia. Pierwsza akceptacja dotyczy pokazanej rewizji. Zmiana grona odbiorców unieważnia decyzję. Nowa sesja P tylko do odczytu widzi ponowną akceptację. Q nie widzi szkicu. W próbie na `26f463da2` Q tworzy i edytuje szkic w Chromium, gdy jedyne miejsce P jest zajęte. Po utracie przekierowań Q odzyskuje obie wersje. Po odrzuceniu szkicu przez osobne polecenie właściciela Q widzi w nowej sesji tylko wpis końcowy. P nadal widzi zaakceptowanego kandydata. W `52342a511` prywatny host przez najwyżej 120 sekund od otrzymania wskaźnika może sprawdzić to samo potwierdzenie po utracie przekierowania i odpowiedzi na pierwszy odczyt. Odświeżenie usuwa uchwyty formularzy i ponawia autoryzację odczytu. Nowa sesja zaczyna od listy właściciela. W `729cdf55b` po restarcie podpisany moduł listy P015 wymaga nowych uprawnień, a prywatna decyzja pozostaje u hosta. Kolejna akceptacja tej samej treści unieważnia poprzedni wskaźnik. W instalacji testowej B11 w Node `9575f2e96` aktywna sesja traci dostęp do potwierdzenia akceptacji po upływie terminu, jeszcze przed sprzątaniem. Po sprzątaniu S020 przy zablokowanych kluczach i restartach żaden z uczestników nie odzyskuje dawnego wyniku ani nie widzi treści szkicu w Chromium. W tej instalacji Node `d4c41e058` sprawdza automatyczne sprzątanie przy starcie i w następnym cyklu. Próba w Chromium przy `f4a49244b` potwierdza, że po zmianie tekstu oraz po zmianie zachowania przy awarii trasy trzeba ponownie zaakceptować kandydata, również po restarcie. Lista i szczegóły zachowują ostatnią rewizję na kwarantannę lub porzucenie (`53df01b48`). W Node `d7ca64a0e` po utracie odpowiedzi na utworzenie szkicu i restarcie usługi uczestnik może edytować zapisany szkic w Chromium. W pełnej partycji formularz tworzenia pozostaje niedostępny. Obsługa we wdrożeniu, integracja producenta i kwalifikacja pozostają otwarte. | P013-PA-003; P098-006; P098-014 |
+| P013-ARCHIVE-001 | [Wspólne archiwum publicznych pogłosek](#shared-public-archive) | todo | P007-LP-002 (nadzór); P035; P036-012; P036-014; S020 | Jeden konsument P013 w hoście czyta wszystkie dopuszczone publiczne pogłoski z lokalnej Agory bez danych o autorstwie. B24 wymaga odbioru z innego węzła, wykrycia tematów i odtworzenia pełnego członkostwa bez przypisania do uczestnika. Node `1f3c2ec53` i `fd156345c` sprawdzają wykrywanie tematów z limitem i ciągłość stron SQLite. Testy odczytują dokładne bajty lokalnej publikacji v2 i wznawiają odczyt od przyjętego sygnału v5 po wskazanym punkcie kontrolnym. Syntetyczna zależność ma niepełny dowód, więc odczyt od początku kończy się odmową. Node `e654c2b7b` sprawdza u właściciela P036 trwałość członkostwa we wspólnej kolekcji wraz z dokładnymi bajtami. Node `b45457e3f` łączy konsumenta P013 z magazynem przy testowych uprawnieniach. Na obu lokalnych ścieżkach B07 konsument po przerwaniu procesu między zapisem P036 a przesunięciem kursora odzyskuje jeden wspólny wpis v2. Po włączeniu pokrycia Node `6f78594b6` rezerwuje każdą nową pozycję w transakcji przyjęcia. Node `686c5a3f8` zwalnia tylko ciąg pozycji potwierdzony trwałym zapisem kursora. Oba warianty B07 sprawdzają jedno zwolnienie po restarcie przy testowym uprawnieniu i po zatrzymaniu usługi. Node `8660a3961` sprawdza też zwolnienie pozycji w działającej, nadzorowanej usłudze SQLite z testowymi uprawnieniami. Po odmowie potwierdzenia konsument wznawia pracę od zapisanego kursora bez ponownego dopisania rekordu. Node `2b6be31ad` wiąże osobny klucz zarządcy z jedną publiczną kolekcją. Node `1f27d4351` dodaje jawną rejestrację w S020 przed startem. Próba z nadzorowanym relayem SQLite sprawdza odmowę uprawnienia i obsługę dwóch tematów przez zadanie harmonogramu. Node `a00608d6f` sprawdza dokładny przydział S027 przy uruchamianiu daemona. Próba z testową decyzją zarządcy obejmuje okresowy przebieg S020 i późniejszą odmowę po cofnięciu uprawnienia. Node `a4bc0f90d` odróżnia pokrycie 64 z 65 pozycji od pełnego pokrycia. W teście z nadzorowanym relayem SQLite po restarcie luka pozostaje widoczna, nowy temat jest obsłużony, a po odzyskaniu brakujących bajtów autora wszystkie 66 pozycji jest zwolnionych. Osobna próba z zainstalowaną usługą sprawdza widok zadania S020. Node `5d7700ab7` porównuje całą historię P036 po ponownym otwarciu dla jednego podpisanego dokumentu v2 w sześciu lokalnych wariantach. Próba obejmuje obie kolejności duplikatów, odmowę późniejszego przypisania autorstwa, rezygnację z pamiętania i zapomnienie. Porównanie zachowuje związki między świeżymi losowymi referencjami. Node `8433c1064` powtarza też sześć przypadków z identycznymi referencjami metadanych i porównuje wiersze po ponownym otwarciu oraz dokładne bajty przekazane do pieczętowania. Po wyczerpaniu referencji przed pierwszym zapisem można ponowić pierwotną operację. Kontrola ujemna wykrywa wycofane powiązanie z uczestnikiem. W `6315067bc` relay po włączeniu pokrycia odmawia przyjęcia 1025. tematu. Przy zbyt dużym wykazie konsument zachowuje kursor i po naprawie wznawia pracę od oczekującego rekordu. W `c3cad8546` przed dodaniem zadania do harmonogramu host odmawia przy niepełnym podłączeniu, braku bazy postępu lub znacznika członkostwa albo zmianie rezerwacji miejsc. Test startu potwierdza zachowanie zaległych pozycji. W `eb62dd3f6` zarządca osadzający daemon może przygotować zatrzymane, zarejestrowane źródło lub wznowić przerwane podłączenie (P035 `ebd437ed9`). Test z zainstalowaną usługą osobno uruchamia relay i sprawdza odmowę po utracie rezerwacji. W `013700996` podczas lokalnej próby przeglądarkowej osobny proces zarządcy P007 sprawdza generację zatrzymanego źródła (P035 `776d6318c`) przed pierwszym podłączeniem. Zgoda pochodzi ze środowiska testowego. W `c6a202ea4` próba w Chromium łączy lokalne potwierdzenie v2 z publikacją, sprostowaniem i odwołaniem v5 dostarczonymi przez osobny proces AD do tej samej bazy SQLite. Przy testowych poświadczeniach i syntetycznej zgodzie sprawdza cztery wspólne wpisy oraz aktywne pliki prywatne po zapomnieniu i restarcie. Próby nadzorowanej instalacji obejmują poprzedniego zarządcę po restarcie, zwolnienie każdego z uchwytów osobno oraz zamknięcie daemona z zachowaniem obu. Otwarty widok i następny przebieg harmonogramu tracą uprawnienie. Node `f5a3bc22d` sprawdza dwa nadzorowane restarty przy zablokowanym potwierdzeniu pierwszego tematu. W nowym temacie kursor mija oba sygnały v1. Do wspólnej kolekcji trafia tylko koperta widoczna indywidualnie. Po wznowieniu starsza pozycja zostaje rozliczona bez zmiany członkostwa. W `55e21e817` oba zainstalowane odbiorniki wykrywają nowy temat z 65 pozycjami bez sesji autora. Awarie przy zapisie kursora i zwolnieniu pozycji oraz brak koperty nie zmieniają wcześniejszej historii. Do trzech lub czterech wpisów dołączają tylko dwa publiczne. W `b9704571a` mieszana próba przeglądarkowa objęła instalację z jednym uczestnikiem i osobno instalację z dwojgiem uczestników. Po zapomnieniu prywatnego powiązania lista własnych wypowiedzi była pusta. Zwykły widok i wspólna historia pozostały dostępne. Dodatkowy temat korzysta z testowych rekordów v1, a nadawca AD z testowych poświadczeń. W `1efe3073d` mieszana próba przeglądarkowa odtwarza wybór obu instalacji z prywatnego rejestru zarządcy na podstawie przechowywanego osobno skrótu. Po zmianie kolekcji ponowne uruchomienie kończy się odmową. W próbie deweloperskiej z 28 grudnia 2026 r. odbiorca bez własnej publikacji otrzymał trzy dokumenty nadawcy ze świeżo wydanym certyfikatem. Po restarcie potwierdzono oryginał, sprostowanie i odwołanie poparcia na obu relayach SQLite. Konsument odzyskał trzy wpisy po przerwaniu procesu między zapisem a potwierdzeniem postępu. Próba wywoływała konsumenta bezpośrednio. Pozostają konfiguracja samodzielnego zarządcy oraz wspólna próba obu instalacji z nowym tematem i świeżą certyfikacją nadawcy. | P013-PA-003 |
+| P013-PA-003 | Złożenie przeglądania i wkładu uczestnika | todo | P013-PA-002; P015-010; P026-015; P013-ARCHIVE-001; P036-004; P036-006 | Zintegrować dopuszczone przeglądanie pogłosek i prywatny intake przez dokładny przegląd/certyfikację/podpis/publikację/odczyt wyniku v2. Zachować osobne skutki, wersje źródła/śladu i zgodę; nigdy nie wracać do autora local-primary ani widza operatorskiego. Dowieść rzeczywistego workflowu właściciela/modułu z O/P/Q, zmienionym przeglądem, zablokowanym kluczem, utratą odpowiedzi, referencjami operacji innych uczestników i ukrytymi polami kuracji. Zachować lokalne referencje własnych wyników dla DFR-003. Przekazać odpowiednie dowody ekspozycji do P013-AE-001/P026-008; szersze macierze pozostają otwarte. Whisper odpowiada za orkiestrację wkładu i autoryzowaną projekcję wyniku; konsumuje wyniki kryptograficzne P015 bez ich dublowania. Rozróżniać stany podpisany, przedłożony, potwierdzony transportowo i ujawniony, włącznie z niepewnością. [Usuwalna referencja](#private-authorship-memory). [Dwa przeglądy](#participant-review-of-a-contribution). Node `434193c0e` zapisuje pierwszą decyzję razem z zapieczętowanym szkicem. Test sesji w `c8198671d` odczytuje ją ponownie przy wyborze i przygotowaniu certyfikacji P015. W `c84bd7265` test sesji otwiera ponownie dokładny podgląd i zapisuje ostateczną zgodę dla testowego certyfikatu. W `122ae907f` sesja uczestnika podpisuje dokument przez S026 i po restarcie odzyskuje dokładny wynik po pierwotnej referencji. Test dostarcza świadków wydania i aktualności kopii odtworzeniowej. W `49d1e8cbb` test dwóch procesów prowadzi od prywatnego szkicu do lokalnej admisji SQLite. Po zatrzymaniu wysyłek i restarcie odczytuje pierwotne potwierdzenie. Autor podpisuje raz. W `6a93c968b` B07 uruchamia wystawcę v4 w procesie testu. Po wydaniu certyfikatu ponownie otwiera magazyn uczestnika, odzyskuje zgodę na ten sam szkic i sprawdza opublikowany status przy ostatecznym przeglądzie i jedynym podpisie sygnału v2. Test zapewnia transport między węzłami, powiadomienie i zużycie zaproszenia INAC oraz uprawnienia nadzorcy. W `a3c220710` osobny test nadzorcy instalacji dochodzi do przygotowania wniosku. Przyjęcie profilu v4 przy restarcie umożliwia niedostępny wcześniej wybór wydania certyfikatu. Ponowne użycie tego wyboru nie tworzy drugiego wniosku. W `02929377d` nadzorowany klient B07 przechodzi od szkicu P przez wydanie certyfikatu i podpis do lokalnej publikacji w osobnym procesie testowym Agory z SQLite. Po utracie pierwszego żądania, jawnym ponowieniu i jednokrotnym odświeżeniu poświadczenia relay zatwierdza te same bajty, a odpowiedź ginie. P ponownie otwiera operację, zatrzymuje wysyłki i dwukrotnie odczytuje pierwotne potwierdzenie przy jednym podpisie. Test zapewnia nadzór i przenosi koperty wystawcy wewnątrz procesu. Wywołanie przez zainstalowany moduł i kwalifikacja całej ścieżki pozostają otwarte. Node `603f474f6` sprawdza aktualne uprawnienie do odczytu stanu jednej pogłoski w lokalnym archiwum. Testy z nadzorowaną usługą obejmują brak wpisu przed archiwizacją, utratę uprawnienia i zachowanie cyklu życia po zatrzymaniu relaya. W Node `ded9544c6` test właściciela z rzeczywistym lokalnym potwierdzeniem i nadzorowanym archiwum przechodzi od oczekiwania na zapis do jednej zapieczętowanej decyzji z terminem od pierwszego przyjęcia. `7f70b1146` sprawdza odzyskanie po przerwaniu między prywatnym zapisem a rozliczeniem P015. Uprawnienia i zegar pochodzą z testu. W Node `1d8aa0402` testy obejmują usunięcie prywatnej referencji w oknie odczytu P015, symulację końca zgodnego cyklu życia, restart i usunięcie znacznika przez S020 przy zablokowanym Vaulcie według utrwalonego zegara P015. W Node `43a92e951` testy dziennika P036 kończą członkostwo przed zapisem prywatnej referencji i po nim. Po restarcie import tych samych bajtów do nowej kolekcji nie odtwarza powiązania. W tej próbie tylko moduł testowy może zakończyć członkostwo. W Node `9413d0bec` sprawdzono 38 wspólnych scenariuszy retencji z modelem Lean `29bc65408`. Właściciel P015 stosuje regułę obserwacji od `2860e378e`. Od `6ffadfe8a` w Node sprzątanie po oknie uzgadniania działa bez sesji. Na syntetycznym magazynie z zajętymi wszystkimi miejscami sprawdzono wycofanie transakcji przy aktywnym czytelniku. Od `613c91e85` Node rezerwuje miejsce przed zapisem pierwszej próby lokalnej. Po odmowie z powodu pełnej partycji uczestnik może jawnie zrezygnować z pamiętania. W teście dwóch uczestników na `efbd22647` (B16/B21) Q zapisuje i odczytuje ostatnią referencję przy pełnej i zablokowanej przez zapis partycji P. Z końcem okresu przejściowego S020 usuwa wygasłe referencje Q bez sesji Vaulta. Po zwolnieniu blokady i restarcie hosta usuwa wygasłe referencje P. Test dostarcza stan archiwum i politykę. Od `6fd18f1e6` właściciel sesji uczestnika udostępnia listę i zapomnienie prywatnej referencji po wygaśnięciu dziennika P015. Test z restartem i testowym podpisem potwierdza zachowanie wspólnego wpisu. W `a35af46e9` i `39ea33650` trzeci lokalny klient B07 z osobnym uprawnieniem uczestnika uzgadnia zapisane potwierdzenie przed przebiegiem archiwizacji i po nim. Po powrocie zapomniana referencja nie powstaje ponownie. Próba korzysta z testowej polityki i testowego uprawnienia archiwum. W Node `305e96395` testy lokalnego właściciela B20 sprawdzają wygaśnięcie powiadomienia, sprzątanie bez sesji i potwierdzenie po powrocie. Node `8359c5432` sprawdza regułę obniżenia limitu B21 na dziewięciu wspólnych wektorach Lean i Rust. Node `4bc33b1b6` utrwala przekazane obniżenie limitu i prywatne powiadomienie w każdej partycji. Testy obejmują obsługę przy zablokowanym kluczu, odtworzenie starszego terminu i przerwanie przebiegu między dwoma uczestnikami. Node `0e72a34d7` sprawdza każdą zapisaną decyzję według jej pierwotnej polityki. Node `597c765ff` rozdziela przegląd i potwierdzenie przedłużenia. Node `8ebd281ab` sprawdza przedłużenie po wygaśnięciu P015 z obiema mapami klas odczytanymi z plików P091. Obniżenie limitu unieważnia wcześniejszy przegląd. Node `9ece4b69c` po restarcie odtwarza przyjęte warstwy retencji bez sięgania do zmienionych plików. Node `cd5e471b5` zapisuje i odtwarza poprzednią parę ustawień w prywatnej historii instalacji. Od Node `635f53878` właściciel partycji odtwarza dawne ustawienia na podstawie zapieczętowanych decyzji przed przeglądem i ponownie przed potwierdzeniem. Node `edf10952e` wznawia przerwaną aktywację polityki na dwóch partycjach uczestników. Node `73a9d0d75` sprawdza aktywną generację w próbie dwóch klientów. Niepotwierdzone zwiększenie limitu blokuje listę, uzgadnianie i przedłużanie. Uczestnik nadal może zapomnieć powiązanie. Node `b4bda57a8` sprawdza usuwanie przy otwartym odczycie, trzy przerwania procesu i dwanaście wspólnych przypadków Lean i SQLite. Właściciel wznawia zatwierdzoną czynność przed udostępnieniem partycji. Node `763d8c039` sprawdza w nadzorowanej sesji Chromium opcję pierwszego wydania oraz pustą listę P015 po zmianie i zatwierdzeniu odbiorców. Test właściciela w `cb7da52fb` obejmuje opcję wydania na profilu v4, osobne uprawnienia odczytu i zastąpienie zatwierdzenia tego samego kandydata w trakcie renderowania. Node `4309ab568` sprawdza po restarcie podgląd P015 na podstawie istniejącej certyfikacji i osobnego uprawnienia. Wynik można odczytać po utracie aktualności warunków przygotowania. Cofnięcie uprawnienia do odczytu podczas renderowania wstrzymuje wydanie strony. Node `1a3799e21` osobno sprawdza prywatne formularze. W Node `310b160cf` nadzorowana sesja Chromium po restarcie wybiera istniejący certyfikat dla nowszego zatwierdzonego szkicu. Po utracie przekierowania dwa odczyty zwracają ten sam niepodpisany dokument i skrót bez ponownego przygotowania ani połączenia z usługą statusu. Przeglądarka nie ma uprawnień do wnioskowania o certyfikat ani podpisywania. Node `f826a0436` sprawdza po restarcie powiadomienie o przekroczeniu terminu zapamiętania pogłoski na podstawie podpisanego potwierdzenia lokalnego relaya. W `7690ac997` cztery nowe nadzorowane sesje Chromium zaczynają od potwierdzonej rezerwacji po terminie. Powiadomienie widzi tylko uczestnik, którego ono dotyczy. Zamknięcie wymaga osobnego uprawnienia i zachowuje skutek po restarcie. Node `48590c009` sprawdza pięć kolejności zdarzeń B20 z nadzorowanym relayem, wspólnym konsumentem i wygaszaniem rezerwacji przy sterowanym zegarze. Pozostaje tylko prywatne powiązanie zapisane w terminie. Po spóźnionym powrocie uczestnik widzi czasowe powiadomienie, nawet gdy zapis w archiwum nastąpił na czas. Podpisany checkpoint i uprawnienia pochodzą z danych testowych. Node `9010aa9d2` sprawdza prywatną listę metadanych z zainstalowanym archiwum. Zmiana uprawnienia do listy lub cofnięcie dostępu do archiwum podczas renderowania blokuje wydanie strony. Osobne uprawnienie pozwala zapomnieć wybrane powiązanie także po utracie dostępu do archiwum. Node `97bc8cede` sprawdza stronicowanie i potwierdzenie w interfejsie. Node `26e2a13de` sprawdza listę w czterech świeżych sesjach Chromium na tej samej instalacji. Q widzi pustą listę. P usuwa własną referencję i po powrocie widzi pustą listę. Potwierdzenie relaya i członkostwo we wspólnej kolekcji pozostają bez zmian. Node `3f3af8757` sprawdza B19 osobno przez port poleceń uczestnika z syntetycznymi uprawnieniami. Po wylogowaniu S020 usuwa znacznik dokładnie w terminie. Po restarcie właściciel odrzuca zarówno pierwotne, jak i aktualne żądanie. Prywatne powiązanie nie wraca, a wspólny wpis pozostaje dostępny. Test przeglądarkowy nie obejmuje tego późnego ponowienia. Otwarte pozostają wdrożenie, obsługa aktywacji przez operatora, migracja, doręczenie powiadomień, prezentacja treści według P026, komunikat o wznowieniu sprzątania i kwalifikacja. Node `f0510da25` sprawdza dokładną rewizję szkicu i uprawnienie do odczytu szczegółów. W próbie na `bef54c3bb` Chromium wznawia wybrany szkic po odświeżeniu i odrzuca nieaktualne formularze. Po każdym restarcie procesu uczestnik wraca do świeżej listy właściciela. Node `1a539257a` i `ba853db45` oddzielają zatwierdzenie ostatecznego dokumentu przez uczestnika od podglądu. Po utracie odpowiedzi uczestnik w Chromium otworzył ten sam przegląd i odczytał decyzję bez podpisywania i wysyłania. Próba korzysta z nadzorowanej sesji i istniejącego certyfikatu. Podpis i publikacja wymagają osobnych uprawnień. Node `aa13c76dd` i `37c47f192` sprawdzają osobne uprawnienie do podpisu związane z bieżącym Vaultem i przejrzanym dokumentem. Po utracie odpowiedzi przeglądarka dwukrotnie odzyskała ten sam identyfikator rekordu. Test właściciela zliczył jeden podpis. Sesja z samym prawem zatwierdzenia nie oferuje podpisu. W Node `42fe66c09` i `8b0c97476` uczestnik korzysta z osobno uprawnionych sesji nadzorowanych. Podpisuje przejrzany dokument, wybiera publikację lokalną i zapamiętanie, odzyskuje pierwsze potwierdzenie SQLite i po restarcie znajduje jedną prywatną referencję. Okres 30 dni biegnie od pierwszego przyjęcia. Instalacja testowa dostarcza istniejący certyfikat. 28 grudnia 2026 r. odtworzenie nadzorowanej próby P013-PA-003 przeszło kwalifikację w Node `60424c5a5` i Orbidocs `1930a4c6`. W 31 scenariuszach pracowały m.in. Chromium, lokalna usługa SQLite i osobny nadawca AD. Wśród 79 nazwanych testów właścicieli B01–B27 jest wymiana certyfikatu. W archiwum potwierdzono po cztery dokładne przyjęcia w instalacji z jednym uczestnikiem i w instalacji P/Q oraz trzy w instalacji tylko odbierającej. Otwarte pozostają wdrożenie i wydanie nowego certyfikatu w tym przebiegu. | P013-DFR-003; P098-006; P098-014 |
 
 ## Warunki ujawnienia określane przez autora {#author-disclosure-conditions}
 

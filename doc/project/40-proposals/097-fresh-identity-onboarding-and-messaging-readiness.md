@@ -272,6 +272,23 @@ A narrow Story-013-derived profile can therefore remain usable without claiming
 Messaging readiness. The preparation gap is visible; unrelated work is not gated by
 it. Another participant cannot inherit either readiness or a deferral decision.
 
+#### Guided deferral and return
+
+The host-only P024 permission `messaging.participant.setup-disposition` permits a
+[private comparison](../../schemas/messaging-setup-disposition.local.v1.schema.json)
+and [observation](../../schemas/messaging-setup-disposition-result.local.v1.schema.json)
+of this choice. It grants no setup, issuance, contact, service, readiness or
+transport authority. The selected local primary needs an active session,
+lease, signed operator binding and the original permission generation.
+An observation appends nothing. A defer or resume command compares the
+version from that participant’s displayed choice under the same writer
+as ordinary disposition changes. Bind the version to the participant,
+the current preparation plan and the complete bounded decision history.
+A change and reversal still invalidate a stale control. Do not select
+an actor from input. Check authority at the final write and on release.
+Loss of a reply requires a fresh observation. Never replay a decision
+from history or equate returning to setup with retrying a service step.
+
 ### 6. Signed, non-authoritative issuer-admission request
 
 Use a participant-signed request in the separate domain
@@ -324,6 +341,23 @@ for the same successful intent. Partial preparation resumes remaining steps with
 duplicating completed issuance or publication. This is not a distributed transaction
 across all services.
 
+For local send, look up the participant's preparation key across sovereign
+and delegated issuance before choosing a new effect. A retained receipt
+under the other authority cannot authorize a second issuance. Refuse an
+ambiguous match or an incompatible intent. The caller set is part of the
+delegated intent. The original two-caller template and its ordering remain
+canonical when both callers are selected or the legacy request omits them.
+An explicit singleton grants only that caller. Reject duplicates, unknown
+callers and empty sets. A legacy receipt which actually granted both cannot
+serve as evidence for a singleton.
+
+A full receipt still accepts its exact keys. Never evict an older key to
+make room or allocate another child to evade the bound. The delegated owner
+retains receipts for 30 days after child expiry. Beyond that horizon absence
+cannot establish that an earlier setup did nothing. Before committing a
+delegated result, verify the actual child and its parent against the current
+root and status, then recheck the participant and local binding.
+
 An old receipt is historical evidence, not proof that its passport is still usable.
 Expiry, revocation or changed root are reevaluated. A new authorized preparation
 requires a new plan revision where appropriate; a retry must not resurrect withdrawn
@@ -333,6 +367,746 @@ Auto-ready keeps its existing explicit configuration and participant/key constra
 It uses the same evaluator and coordinator for configured prerequisites, preserves
 withdrawn binding history, and never performs issuer admission. Its role is a bounded
 route to the same evaluated preparation state, not an alternative trust policy.
+
+#### Reviewed setup and recovery
+
+MSG-ONB-011 adds a local-primary contract for the whole setup choice.
+The qualified issuance receipt in §7 still identifies only one passport.
+A person must be able to discover which other changes occurred after a
+lost reply without submitting the setup again.
+
+1. An explicit review request binds the admitted participant and node,
+   operation, exact revision of the proposed settings, current operator
+   binding and applicable preparation plan. Show the selected route or
+   creation intent, issuance scope, service changes and any publication
+   of a contact handle. A pseudonymous choice cannot publish a handle.
+   A changed review invalidates prior approval.
+2. The daemon owns the stable operation reference and review digest.
+   Bind each effect to that approved intent and its purpose. Reuse
+   existing issuance slots, route ownership and downstream decisions.
+   Check the original subject, selection, signed binding, current
+   authorization and applicable input revisions before each new effect,
+   including background work. A later operator cannot inherit a job.
+   A step must account for its own earlier committed changes when
+   comparing revisions.
+3. An authorized read reports each applicable step as pending, confirmed,
+   refused or uncertain. Derive results from owner evidence. A missed
+   acknowledgement, fresh audit observation or current readiness alone
+   cannot establish that this operation published a handle. Reconcile
+   uncertain work with the responsible owner before offering another
+   attempt. No read, restart or return to an earlier page may dispatch
+   an effect. A duplicate approval resolves the same operation.
+4. Before enabling the flow, specify and enforce private capacity,
+   expiry and replay bounds for each retained item. Reserve recovery
+   space before dispatch. Expired or missing history grants no retry.
+   Keep the operation reference opaque and out of URLs and diagnostics.
+   Test concurrent approvals, changed review, replacement away and back,
+   loss before and after each commit, restart, bounded refusal and
+   recovery without repeating a completed effect. Exercise delegated
+   and sovereign preparation separately.
+
+Route creation requires a verified empty selection for this participant
+or the initial unconfigured state. An unreadable draft, foreign owner,
+ambiguous choice or unsupported route must stop preparation. A setup
+request cannot silently choose the first entry or replace a missing
+choice in a populated selection. Verify current routing custody separately
+from structural validation.
+
+A queued caller must check the original session, selection and signed
+operator binding again after waiting and before requesting a new effect.
+A credential refresh, redirect or transport failure cannot repeat a write
+in the background. Require the exact owner's acknowledgement for the
+requested subject and purpose. A lost or mismatched response requires
+reconciliation. Caller checks alone cannot authorize an owner commit.
+
+This prerequisite leaves the earlier evidence and explicit deferral path
+intact. The UI consumes the owner's review and result. It cannot infer
+them from its audit log or retain a second effect journal.
+
+#### Effect attempts in a reviewed operation
+
+The daemon freezes the ordered purposes at review. Start with send
+preparation and route selection. Include receive preparation only for
+sovereign issuance. Missing authority blocks preparation. Then save
+contactability and enable Contact Catalog. Only a public handle includes
+attestation and publication, in that order. Enable Messaging last.
+Confirming a configuration write alone cannot claim service readiness.
+A required restart remains visible in the readiness projection.
+
+An approval addresses the original reviewed operation. The host may
+advance an approved plan only across a confirmed prefix. Repeating the
+approval reads that operation without selecting a new purpose. A purpose
+starts at attempt one. Reserve space for its outcome and persist the
+start before dispatch. A started attempt with no final answer remains
+uncertain even after a crash before the actual call.
+
+| Verified observation | Result for that purpose | Further action |
+| --- | --- | --- |
+| Committed effect or exact durable owner receipt of fulfillment | Confirmed | Preserve the result and continue only after fresh checks for the next purpose |
+| Owner refusal with no remaining possible commit | Refused | Terminal for this operation |
+| Owner proves absence and excludes any later commit of this attempt | Pending with explicit retry available under the retained bound | Require the exact closed attempt and fresh checks before allocating its successor |
+| Timeout, missing answer, current readiness alone or inaccessible owner | Uncertain | Reconcile with that owner, without dispatch |
+| Wrong review, operation, purpose or attempt | No change | Reject the input |
+
+A verified late outcome may be recorded for the original subject after
+a selection change. It cannot grant access to the replacement or dispatch
+more work. Recovery must verify completeness against a protected head.
+Replaying an intact prefix alone cannot establish that its tail was empty.
+
+#### Private setup checkpoint
+
+The local-primary supervisor selects the authenticated participant's
+partition. Check the current selection, session, Vault lease and action
+authority again at the owner write. Persist the exact review identity
+and ordered starts and observations inside the participant Vault. Keep
+the protected head independent of the SQL file. Loss of either one
+prevents new work. Only fresh enrollment may create the empty owner.
+Existing installations require an explicit adoption path before rollout.
+
+The local baseline reserves eight reviews per participant. Each review
+covers at most eight purposes and three attempts per purpose, with one
+start and one final observation per attempt. Retain at most 48 such facts
+per review. Reserve space for all remaining facts at admission. Limit
+the plan to 2 KiB, a fact to 256 bytes, the private book to 128 KiB and
+the encrypted checkpoint to 512 KiB. These are storage limits. The
+number of attempts never grants permission to repeat a call.
+
+The review window ends 24 hours after creation, exclusive. An unchanged
+review retains its operation and original expiry. A new review prevents future
+starts under earlier approvals. An uncertain attempt blocks replacement
+during this window. A fresh selection may read the original participant's
+outcomes and reconcile an exact outstanding attempt. It cannot inherit
+authority to begin another step. A read or restart cannot extend expiry.
+Expiry never proves absence of an effect. Filter expired reviews on
+every opening, including before the maintenance worker runs. An ordinary
+successful write also compacts the book.
+
+A public review reserves one private control passport of up to 8 KiB
+inside the same book budget. Only the current review can hold one.
+Persist it in that review's sealed slot together with the verified
+attestation outcome. Bind the proof to the original start digest and
+the typed passport. Check that binding on every opening. A start alone
+does not confirm control. Reject a bare confirmation digest.
+
+Apply the [bound result checks](061-contact-attestation-service.md#checking-a-bound-result)
+before taking the writer. Keep the saved contact draft stable and
+recheck the live decision, snapshot freshness and exclusive deadlines
+at commit. Never retain the OTP or the transport envelope. Supersession
+drops the passport and keeps only the outcome and its digest through
+the original review deadline. Expiry removes the slot. Neither an
+earlier confirmation nor a passport in storage authorizes another
+step. Revalidate evidence before any subsequent disclosure.
+
+#### Reclaiming idle setup reviews
+
+Keep one participant-sealed slot per review and a participant-sealed
+header even when all slots expire. The header protects continuity of
+Vault access. The S020 partition rotation needs only a separate sealed
+schedule containing the observed time floor and ordered deadlines.
+Bind it to this purpose, partition, Vault revision, header and exact
+ordered ciphertext inventory. Opening with a lease must also compare
+the deadlines to the private reviews. File size and slot count may be
+observable locally. Export neither to maintenance counters.
+
+With no session or unlocked Vault, a turn checks at most eight slots.
+Remove the expired prefix at or after its exclusive deadlines. Preserve
+each remaining ciphertext unchanged. Reject time regression, changed
+state before removal and missing or inconsistent protection. Persist
+the raised floor with the remaining schedule. An interrupted durable
+removal must complete against the exact old and new heads before any
+read or write. Reclaiming setup work cannot start, confirm or retry a
+service action. An unavailable neighboring work store cannot suppress
+this pass. This bounds work per turn, not wall time during downtime.
+
+A legacy single envelope with a valid protected head remains readable
+with a lease. Its first authorized write installs slots and timers in
+the same checkpoint transaction. Maintenance cannot infer a missing
+schedule or reclaim those legacy bytes before conversion. Installations
+without a setup owner still require explicit adoption before rollout.
+
+The review digest binds a new random operation, subject and selection
+generation, preparation revision, exact signed binding, issuance mode,
+authority, route, contactability and service inputs, visibility, attempt
+limit and time bounds. Derive a separate request key for each purpose
+and attempt from that operation and review digest. Only a verified
+observation for this key may resolve the corresponding start. Keep a
+digest of its proof and refuse inconsistent replay. Recovering a pending
+head can confirm a stored start. It never authorizes redispatch.
+
+#### Inputs to passport preparation
+
+Before review and again before starting a passport purpose, derive the
+participant from the admitted session. Match the current selection
+generation and the exact signed local binding. Pin the node, federation,
+active root pack version and digest, preparation revision, requested
+caller set, local send profile and requested lifetime. Delegated issuance
+also binds the exact currently usable local-send delegation. A grant
+without the corresponding live local key cannot justify this selection.
+A status refresh can invalidate the current check without changing the
+durable identity of the selected parent.
+
+Bind the complete saved contactability draft separately. For sovereign
+issuance the receive scope covers one existing routing subject or a
+symbolic result of this operation's route selection. The latter must
+resolve to the verified owner receipt before requesting a receive
+passport. An address supplied by the UI cannot fill this slot. Delegated
+setup includes no receive issuance.
+
+Pin the proposed contactability save separately from the retained draft.
+Derive visibility from the same validated choice. Pseudonymous setup
+discards unused handle text. Public setup includes one trimmed handle,
+its kind and draft attestation status. Bind the subject and the complete
+save request in domain `orbiplex.messaging.setup.contactability.v1`.
+Route creation uses the same symbolic slot as receive preparation.
+Before saving, substitute only the verified route from this operation.
+
+At review and before the first send preparation, pin the P091 enable
+plans for Contact Catalog and Messaging in that order, in domain
+`orbiplex.messaging.setup.services.v1`. Both plans must describe the
+same source set, descriptor revision and expected settings bytes.
+Withheld eligibility or a busy owner prevents starting. An unavailable
+owner cannot be treated as an empty configuration. An already enabled
+service needs no extra write. Keep both the selected setting and its
+observed value in the reviewed plan. The initial pair cannot authorize
+a later configuration write directly. Enabling Contact Catalog can
+itself change the source revision. Bind each successor to the exact
+verified effect of its predecessor and recheck other inputs before use.
+
+Capture owner inputs outside the private checkpoint writer. Recheck the
+selection, signed binding, draft generation, root, delegated status and
+remaining live grants at the write. A concurrent change or unavailable
+witness prevents release. A committed send start can release one request
+with the stored attempt's key. This request is input to the issuer's
+own authorization checks. It is neither evidence of issuance nor a
+permission to issue after authority changes.
+
+#### Preparing the participant review
+
+Grant `messaging.participant.setup-review` separately from history and
+approval. This is a private P024 host route for a selected local primary
+with a current session and an unlocked lease. Each confirmed reservation
+binds the [proposal](../../schemas/messaging-setup-propose.local.v1.schema.json)
+to that subject. The only caller choice is pseudonymous contactability or
+one draft public email address or phone number. Reject extraneous fields,
+an invalid handle or a noncanonical value instead of silently changing
+the proposed contact. Neither the subject nor a target route can be
+supplied as authority.
+
+Read the signed binding, issuer, route and settings through their owners.
+Check the command before capturing those inputs, again after capture and
+at release. Serialize the short private write with permission and lease
+changes. At commit check the selection, input witnesses, monotonic clock
+and exclusive command deadline. No step may start. A repeated request for
+the same current inputs returns the same ticket and deadline. Different
+inputs cannot supersede an uncertain effect.
+
+The [review](../../schemas/messaging-setup-review.local.v1.schema.json)
+shows the proposed contact, route creation or exact existing routing
+subject, and one current operation with its ordered steps. Each service
+step requests enablement. Show publication separately from saving a
+draft. These details belong only in the current private view. Never
+expose the contact through history or diagnostics. On a lost response,
+recover the ticket through history. Re-present the same proposal to see
+the details again. Compare the returned ticket before allowing a
+separate approval. Neither route grants approval or dispatch.
+
+The [protected change action](095-node-ui-interaction-layer.md#local-primary-messaging-preparation)
+returns to contact choice without calling a setup command. Recheck
+the current operation before showing any prior contact. A change
+requires another review before approval. Any effects already recorded
+remain in history. A new selection cannot replace an uncertain attempt.
+
+#### Approval and first dispatch
+
+The private P024 capability `messaging.participant.setup-approve` is
+independent of proposal and history grants. The
+[approval](../../schemas/messaging-setup-approve.local.v1.schema.json)
+names the operation and digest shown by the review and repeats its
+exact contact choice. Reject an unknown pair. Derive all other inputs
+again before the first start. The caller cannot select a step, supply
+authority, retry an attempt or report an outcome.
+
+Recheck the original command, selection, lease, contact, route, settings
+and issuance authority at start. Commit the first attempt under the
+protected head before releasing the issuer request. Let go of the
+configuration and private checkpoint locks before contacting the issuer.
+Do not wait for the signer under the session lock. After waiting for
+the issuer, recheck the original binding and selection, issuance mode,
+root, draft, applicable delegation and live command. Check again before
+signing and before the durable issuer write, including adoption of an
+existing passport under a new request key.
+
+An installation manager may authorize a separate enrolled sovereign
+preparation. Bind the grant to the selected participant, operation,
+review digest and initial Vault head. Require explicit permission for
+an absent initial head. Permit only the reviewed send and receive
+passports and the local route selected by this preparation. Reject
+delegation, a different installation, a changed head or an expired
+lease. Check the original grant before each effect. A new route advances
+the expected head only after durable installation. Verify the selected
+head again at receive issuance. Do not fall back to the operator signer.
+Opening history after restart grants no further key use.
+
+Require a unique durable receipt for the exact participant and attempt
+key in the reviewed issuance family. The persisted send passport must
+match the actual issuer response, local node and any reviewed parent.
+Bind the private proof to the JCS array of domain
+`orbiplex.messaging.setup.send-receipt.v1`, participant, request key
+and passport. Store only its digest in the setup checkpoint. A missing
+or conflicting receipt, or interruption before settlement, leaves the
+attempt uncertain. It cannot authorize redispatch.
+
+The [outcome](../../schemas/messaging-setup-outcome.local.v1.schema.json)
+shows only that operation and its steps. Require live access again at
+release. Repeat approval reads the recorded operation without invoking
+the issuer or selecting route creation, even after response loss. A
+confirmed send step says nothing about service readiness. Continuing
+the approved sequence and reconciling uncertainty require separate
+owner checks.
+
+#### Selecting a local route after send
+
+Only the original dispatch continuation with a verified send receipt
+may advance after recording that receipt. Capture the reviewed inputs
+again, including the post-issuance owner snapshot, and require the same
+durable inputs and live approval through the next start. A duplicate
+approval, history read or reconciliation cannot supply a continuation.
+
+A saved selection requires that exact active routing subject in the
+participant's operational Vault with this node as custodian. An empty
+reviewed draft permits ensuring the named Messaging slot. Reuse its
+unique active local entry. If absent, prepare a fresh entry under the
+existing creation lock and recovery policy. An ambiguous slot, foreign
+custodian, unavailable Vault or orphaned snapshot blocks creation.
+This local step never advertises a node or publishes a routing binding
+to Seed Directory. Any such publication requires its own disclosed
+effect and authorization. The earlier HTTP wizard does not establish
+that authorization for this port.
+
+Before installing any new snapshot, commit the route start with an
+expected receipt digest. This is a private commitment to the JCS array
+of domain `orbiplex.messaging.setup.route-receipt.v1`, participant,
+node, attempt key, Vault entry identifier and routing subject identifier.
+Include it in the existing fact budget. Recheck the live approval,
+selection, signed binding, draft and issuer before sealing and again
+before installing a new snapshot. Only the exact active entry reopened
+from the current Vault can confirm the step. Verify the corresponding
+snapshot and synchronize both files and their directory entries before
+recording confirmation. The proof commits to local custody and
+selection, without claiming who originally created that entry.
+
+An interruption leaves the start uncertain. Under the separate
+reconciliation grant, an owner may inspect the original pinned entry
+without creating or changing a route. A different entry under the same
+label, missing key, missing entry or mismatched digest leaves uncertainty.
+A successful lookup cannot start the next step. Later consumers must
+resolve this same commitment under current custody before use. Never
+use a handle or address from a return form to fill that slot.
+
+#### Preparing receive on the selected route
+
+Only sovereign setup includes this step. After confirming the route,
+the original live approval may use that same entry for local receive.
+Reopen the pinned entry under its original selection attempt and
+check the reviewed inputs again. Construct the exact receive request
+from the reviewed template and that routing subject. An existing
+address in the reviewed draft must still match. No client supplies a
+replacement address, profile or scope.
+
+Before dispatch, record a private scope commitment in the receive start.
+Use the SHA-256 digest of the JCS array
+[`orbiplex.messaging.setup.receive-scope.v1`, typed scope], omitting
+only the top-level `issued_by` metadata as in ordinary preparation.
+Reserve `p097-receive-v1:` for this path alone. Append the `sha256:`
+base64url digest of the JCS array
+[`orbiplex.messaging.setup.receive-alias.v1`, receive attempt key,
+reviewed authority digest, scope commitment]. Keep both the scope
+pin and issuer alias out of the participant response.
+
+Require the same installed and historical Vault snapshot at start,
+before signing and through any issuer write, including adoption of an
+existing passport. Serialize the final check and write against Vault
+installation. Release the installation and session locks before
+waiting for the signer. Contention or a changed snapshot cannot
+authorize issuance. After a durable start, failure to obtain a
+verified receipt leaves the step uncertain.
+
+Settlement requires a unique signed sovereign receive passport with
+the committed scope. Bind its proof to the JCS array
+[`orbiplex.messaging.setup.receive-receipt.v1`, participant, receive
+attempt key, passport]. Historical lookup uses the sealed scope pin and
+issuer record. It does not reopen a route, assert continuing custody,
+save the draft or enable any service.
+
+#### Saving reviewed contactability
+
+The original approval can save the draft after route confirmation for
+a delegated issuer, or after receive confirmation for a sovereign
+issuer. Reopen the selected route from the original private pin.
+Check that the reviewed draft still selects this address or that the
+reviewed empty slot permits its substitution. Resolve that slot in
+the approved contact choice. Use the ordinary draft schema, the
+selected participant and the issuer review clock for `updated/at`.
+Saving this file cannot enable services, attest a handle or publish
+a directory entry.
+
+Before replacement, seal the SHA-256 digest of the JCS array
+[`orbiplex.messaging.setup.saved-contactability.v1`, participant,
+save attempt key, complete draft] in the start. Only this receipt
+can settle that step. Keep the handle, route, draft and private pin
+out of the operation response.
+
+Serialize replacement with other local draft editors. Check the
+snapshot generation even when another editor restored the same
+content. Compare the parsed file with that snapshot and keep
+route custody stable through replacement. Recheck session, selection,
+expiry and issuer authority immediately before installation. Hold the
+session guard through the atomic replacement and snapshot update.
+Release it before synchronizing the directories. A missing success
+response after start leaves an uncertain attempt.
+
+For recovery check that the installed draft matches the
+selected participant, save key and pinned digest. Verify both the
+owner snapshot and disk and synchronize before confirming. This
+proves fulfillment of the exact request. It cannot identify which
+writer installed identical contents or prove a superseded save.
+A changed, missing or inaccessible file cannot settle the attempt.
+Observation never restores a draft or dispatches the next step.
+
+#### Enabling Contact Catalog after saving the draft
+
+Only the live continuation that replaced the draft may use the
+new snapshot for the catalog step. Keep the approved inputs and route
+unchanged. Settle the save, then compare both P091 plans again under
+the configuration writer before recording a catalog start. Check the
+exact installed route and saved draft generation, disk contents,
+selection, session, lease, binding and issuance authority. A later
+edit, even one that restores identical draft bytes, invalidates the
+continuation. A changed source cannot silently replace the reviewed
+plan.
+
+The start pins the [P091 eligibility receipt](091-file-backed-configuration-and-explainable-composition.md#existing-middleware-onoff-remains-behind-the-shared-interface)
+for the catalog attempt. Recheck authorization under writer ownership
+at the decision. For an already enabled catalog confirm the exact plan
+without saving settings or requesting a start. For a changed decision
+the existing supervisor owns application. Require a live permit when
+reserving it and release the participant locks before runtime work.
+A confirmed step describes durable eligibility. Inspect current service
+readiness separately, including any operator stop or required restart.
+
+If settlement was lost, match the same retained receipt after restart.
+A later disable can coexist with historical confirmation of a write.
+An interrupted observation of an already enabled catalog needs the
+original plan still to match. Neither observation can change a setting,
+start a component, attest or publish a handle, or enable Messaging.
+
+#### Enabling Messaging after the catalog
+
+In pseudonymous setup only the continuation holding the confirmed
+catalog result may start the last step. The initial paired plan
+commitment covers both services against the original inputs. Apply
+[P091 ordered planning](091-file-backed-configuration-and-explainable-composition.md#existing-middleware-onoff-remains-behind-the-shared-interface)
+to predict the Messaging plan with exactly the reviewed catalog
+decision in effect. Keep the saved draft generation, route, issuer
+and live approval checks from the catalog step. Record the separate
+Messaging attempt and receipt. Confirm an already enabled service
+without writing or starting it. In public handle setup the attestation
+and publication must both precede this step.
+
+Observing either service after a lost response may confirm that
+purpose only. A matching historical receipt can survive subsequent
+settings changes. A no-write observation still needs its exact plan.
+Never dispatch, apply a setting or infer runtime readiness on return.
+
+#### Public contact challenge after catalog enablement
+
+A saved public draft and enabled catalog do not authorize disclosure
+of its handle to an attestor. Before starting `AttestHandle`, require
+a separate participant decision covering the exact draft, participant,
+selected provider and current verified service binding, contact-control
+purposes, time window and operation. Require the selected provider to
+support [recoverable OTP challenges](061-contact-attestation-service.md#recoverable-otp-challenge-address).
+Use that attempt's private key for correlation and preserve enough sealed
+input to reconstruct the exact request, including both timestamps.
+
+Require separate P024 grants for both commands, a current selected
+local primary and an unlocked lease. Bind the
+[provider selection](../../schemas/messaging-setup-contact-propose.local.v1.schema.json)
+to `messaging.participant.setup-review-contact`. Its
+[private response](../../schemas/messaging-setup-contact-review.local.v1.schema.json)
+contains the decision digest. Only
+`messaging.participant.setup-approve-contact` can accept an
+[explicit approval](../../schemas/messaging-setup-contact-approve.local.v1.schema.json)
+of that digest for the same provider. Return only the
+[retained operation](../../schemas/messaging-setup-contact-outcome.local.v1.schema.json).
+Neither the earlier setup approval nor readback can send a challenge.
+
+Only offer this decision after the saved public draft and the catalog
+change have both been confirmed. Select one provider node explicitly.
+Query Seed under sovereign verification for that node and the role
+corresponding to the handle kind. Send no handle, participant or
+operation identifier to Seed. Require one matching entry with an
+expiring signed passport, both protocol schemas, the bound challenge
+mode and an HTTPS origin without credentials, path or query.
+
+Display the participant, entered handle and normalized delivery
+target, purposes, provider identity, origin, role, passport and time
+window. Use the original setup opening and the earlier of the setup
+deadline and role expiry. Bind the decision to the exact saved draft
+receipt, verified provider projection, complete request, derived
+challenge address and normalized target. Rebuild these inputs before
+accepting the decision. Recheck the installed draft generation and
+disk bytes after discovery, holding the draft stable through start.
+Require current selection and permission through dispatch. Preserve
+the digest with the start in the existing protected review history.
+Do not copy the handle into a second journal.
+
+On a lost create reply, derive the address locally. Never re-send the
+request on review, observation or restart. After a selection change,
+the same participant with fresh permission may recover the address
+of a started attempt from matching inputs. An earlier review cannot
+authorize a new start. Refuse recovery on changed or missing inputs.
+The participant can supply a
+delivered code only for that address under renewed live checks. A code,
+challenge address, accepted delivery or existing catalog entry cannot
+confirm the step. Verify the provider's control passport and its exact
+request, challenge, subject, contact, purposes and authority before
+confirming. A consumed attempt with an uncertain issuance remains
+uncertain. Handle publication remains a separate approved effect.
+
+#### Presenting a delivered code
+
+Admit a [private redemption](../../schemas/messaging-setup-contact-redeem.local.v1.schema.json)
+only under `messaging.participant.setup-redeem-contact`. Require the
+original operation, review, provider and contact decision digest plus
+the eight delivered digits. Bind this exact command in memory. Persist
+neither the code nor a fingerprint of it. Keep the body out of URLs,
+diagnostics, redirects, automatic retries and provider discovery.
+
+Reconstruct the original address from a started attempt. No caller
+can substitute an origin, handle or challenge. Reserve one redemption
+handoff per attempt in its protected slot before releasing the POST.
+Check the installed route, draft, catalog, current participant, live
+permission and provider again at the corresponding effect boundaries.
+Reserve no second send on concurrent submission, replay, timeout,
+restart or an ambiguous provider refusal. A crash before dispatch can
+therefore leave this attempt uncertain. Only a separate verified
+absence decision could permit a new attempt.
+
+Return the [retained state](../../schemas/messaging-setup-contact-redemption.local.v1.schema.json)
+without echoing the provider response. A lost or invalid result cannot
+confirm control. A confirmed attempt remains available through ordinary
+history. Neither outcome authorizes publication.
+
+#### Publishing one controlled handle
+
+Only the current local primary can approve this effect. Keep the three
+host-local P024 purposes separate, with no federation advertisement,
+automatic continuation from redemption or caller-selected service URL.
+
+* [Review](../../schemas/messaging-setup-publication-propose.local.v1.schema.json)
+  under `messaging.participant.setup-review-publication` reopens the exact
+  saved public draft, installed route and control passport in the current
+  protected review. Show the [decision](../../schemas/messaging-setup-publication-review.local.v1.schema.json)
+  including the normalized handle, participant, attestor, invitation-only
+  route, scope, validity and local destination. The initial sequence is
+  one. Updating another listing requires a separate revision contract.
+* [Approve](../../schemas/messaging-setup-publication-approve.local.v1.schema.json)
+  under `messaging.participant.setup-publish-handle` binds the operation,
+  setup review, saved draft receipt, complete unsigned claim with its empty
+  signature value and the verified control evidence, in that order after
+  `orbiplex.messaging.setup.publish-handle.v1` in a JCS array hashed with
+  SHA-256. Use the passport issue time to reproduce the claim document.
+  Check live authority and validity against the current owner clock at
+  approval and dispatch. The original signed authority and the claim
+  must still pass P058 admission. A new review never backdates authority.
+  Pin the digest of the complete signed claim before dispatch. A duplicate,
+  stale or interrupted approval cannot release a second request.
+* [Observe](../../schemas/messaging-setup-publication-observe.local.v1.schema.json)
+  under `messaging.participant.setup-observe-publication` can recover a
+  started attempt with current read permission, even after a restart.
+  Address the authenticated local read from the protected evidence only.
+  No discovery, signing, POST, renewal or replay of the handle is allowed.
+
+In a supervised session, derive choices from the first incomplete step
+of the validated setup history. Keep the supervisor's original grants
+and the selected review on the host. A review may be inspect-only.
+Withhold it if the setup, claim or issuer delegation expires during
+presentation. A changed review requires a fresh selection. Replacing
+a grant for the same purpose requires a fresh supervised session.
+An uncertain publication offers only observation. After confirmation,
+the current primary can decide separately whether to finish setup.
+These permissions do not authorize contact verification.
+
+Both the [write result](../../schemas/messaging-setup-publication-outcome.local.v1.schema.json)
+and [observation](../../schemas/messaging-setup-publication-observation.local.v1.schema.json)
+return only the protected operation summary. Credit only the exact P058
+stored claim. A lost reply, different listing, refusal or unavailable
+catalog cannot establish absence. A confirmed historical write does not
+imply that the handle is still discoverable.
+
+#### Enabling Messaging after publication
+
+The explicit [finish request](../../schemas/messaging-setup-finish.local.v1.schema.json)
+requires the local P024 permission `messaging.participant.setup-finish-public`.
+It selects one operation and its review digest. It supplies no service key,
+route, contact value or replacement settings. Neither approval of publication
+nor observation of a saved claim can enable Messaging.
+
+At the original public review, include the commitment to the complete
+Messaging plan P091 derives for the state **after** enabling Contact Catalog.
+Use the unchanged plan if the catalog was already enabled. Keep the original
+two-plan commitment too. The derived plan is covered by the same review and
+never supplied by the caller. Older reviews without this binding remain
+readable and cannot authorize this continuation.
+
+Require the original live selection, binding, route and exact saved draft.
+The current protected history must confirm every earlier step including
+publication of the exact signed claim. Publication is a historical fact,
+not a new check of discoverability. Check the catalog is still enabled and
+the reconstructed Messaging plan matches the reviewed successor. A
+conflicting edit or replaced permission cannot inherit the decision.
+
+Reserve only the pending final step. Reuse the eligibility writer, final
+permission check, receipt and recovery rules used by pseudonymous setup.
+A duplicate finish returns the [retained result](../../schemas/messaging-setup-finished.local.v1.schema.json)
+without starting another effect. Recover a lost result through the original
+receipt. The configuration decision does not certify service readiness.
+
+#### Recovering a reviewed service change
+
+Only the live continuation that reserved the exact attempt can learn
+that the settings supervisor refused the writer slot **before** calling
+P091. For a requested change, contention on that slot leaves no queued
+writer or later commit. Settle this attempt as `closed-absent` against its
+original request key and pinned plan inside the protected checkpoint.
+If that settlement fails, keep the start uncertain. A poisoned lock,
+interrupted call, empty history, failed response or other error cannot
+prove absence. For an already enabled service retain the existing
+positive observation rule. Reconciliation never dispatches a service.
+
+Use the separate P024 permission `messaging.participant.setup-resume-service`
+for the [explicit continuation](../../schemas/messaging-setup-service-resume.local.v1.schema.json).
+Select exactly the reviewed ticket, service purpose and previous attempt.
+Require a null predecessor for a still pending step after recovery of its
+confirmed prefix. The first public Messaging decision always requires
+[finish](#enabling-messaging-after-publication). Otherwise require the
+exact closed-absent predecessor, with at most three starts in total per
+purpose. A repeated command cannot create the next attempt. Read the
+[operation](../../schemas/messaging-setup-service-result.local.v1.schema.json)
+again to see the current step. At the limit offer no further retry.
+
+Require the original live generation, grant, signed binding, installed
+route and saved draft. Catalog continuation matches the original pair of
+P091 plans. For Messaging, both visibility choices now bind the projected
+successor at review. Check it against the current enabled catalog and,
+for public handles, confirmed publication. A legacy review missing the
+required commitment cannot resume that change. For a retry, reconstruct
+the previous attempt pin too. Reserve and dispatch just the requested
+purpose under a fresh request key, with the same checks through commit.
+A catalog result cannot issue a passport, publish a handle or dispatch
+Messaging. A further step needs its own explicit command.
+
+#### Reconciliation of a reviewed send
+
+The issuer reserves the request key prefix `p097-send-v1:`. Reject that
+prefix on ordinary preparation, including automatic readiness. Only the
+approved send path may persist the alias. Append the `sha256:` base64url
+digest of the JCS array [`orbiplex.messaging.setup.send-alias.v1`,
+attempt key, reviewed authority digest] to that prefix. This avoids
+storing a reusable authority identifier in the issuer's key list.
+Check the selected parent again before a delegated write or adoption.
+The alias uses the existing bounded key list and commits with the
+passport. A bare key from an earlier build or an ordinary caller
+cannot settle an interrupted reviewed attempt.
+
+Give the selected primary a distinct P024 grant
+`messaging.participant.setup-reconcile`. The
+[request](../../schemas/messaging-setup-reconcile.local.v1.schema.json)
+names only a retained operation and its review digest. Under a current
+session and Vault lease, consult the corresponding owner only for an
+outstanding step. For [catalog eligibility](#enabling-contact-catalog-after-saving-the-draft)
+or [Messaging eligibility](#enabling-messaging-after-the-catalog) consult P091.
+For a draft use the [installed draft](#saving-reviewed-contactability).
+For a route use the pinned Vault entry above. For a
+send or [receive](#preparing-receive-on-the-selected-route), consult the issuer.
+Reconstruct the alias from the sealed review and the actual
+started attempt. Release the session lock before visiting the issuer.
+Require a unique durable match across both families for the original
+subject, node, purpose, scope where pinned and reviewed issuance family. Use the
+same proof digest as normal settlement. Verify the signed passport
+(v1 at issuance time) and the stored v2 artifact digest. The local
+issuer owns the association with its request keys. This trust boundary
+excludes malicious replacement of the issuer's own journal. Historical
+fulfillment does not require a currently usable passport, parent, root
+or draft.
+
+Recheck the original command, selection, lease and deadline before
+recording the result and at release. A new selection of the same
+participant can reconcile a prior review under fresh authority.
+An inaccessible owner, missing alias or conflict leaves the start
+uncertain. Never infer absence. Return just the
+[operation](../../schemas/messaging-setup-observation.local.v1.schema.json).
+A repeated observation cannot issue, authorize retry, select a route,
+extend the deadline or advance to another purpose. History and
+duplicate approval remain free of issuer probes.
+
+#### Discovering retained setup outcomes
+
+The private P024 host capability `messaging.participant.setup-history`
+admits one [history read](../../schemas/messaging-setup-read.local.v1.schema.json)
+per confirmed reservation. It requires the selected local primary,
+an active enrollment, the matching session, an unlocked lease and an
+independent read grant. The caller supplies no participant, operation
+reference or plan. The capability is ineligible for passports, network
+dispatch, discovery and signing.
+
+The [response](../../schemas/messaging-setup-history.local.v1.schema.json)
+lists up to eight unexpired reviews, most recently created first.
+Each item identifies a review by its opaque operation reference and
+review digest. Return its exclusive deadline in Unix milliseconds,
+issuance and visibility choices and the ordered steps from the
+authenticated history. Only steps with an observed start carry an attempt
+number. A missing decision stays `uncertain`. Only the responsible
+owner's final exclusion of a commit yields `closed-absent`.
+`prior/review` marks a superseded review or an earlier selection
+generation. A false value grants no authority to continue.
+
+Recheck the same permission, session, lease and operator selection before
+release. Withhold the page if any displayed review expires during the read.
+An unavailable owner cannot supply an empty history. Keep contact details,
+binding material, settings, request keys and evidence private to their
+owners. Reading the history neither probes downstream services nor starts
+a step. A delayed UI return still requires a current P095 context.
+
+#### Returning through the supervised browser
+
+The manager chooses a login before opening the listener. The host derives
+the presentation from that login. A form cannot select a different grant.
+A deferral can hide controls while the saved history remains available.
+Resuming restores the applicable choices. It cannot approve the setup,
+replay a step or create a missing receipt. A grant to check a local
+receipt does not permit enabling a service. Contact verification and
+public listing have separate logins and separate owner forms.
+
+After a matching protected submission, return to the same page through
+HTTP 303 and a fresh authorized GET. This includes a rejected contact
+value and an unconfirmed owner response. The redirect reports neither
+success nor failure of the domain action. A one-use notice can explain
+what to check. It must not carry the contact, code or owner token.
+A stale selector cannot replace a newer form. Loss of the session before
+release withholds even the redirect. Neither a reload nor a probe may
+repeat the action.
+
+Node `e0a9b6194` exercised the public manager in Chromium with a
+synthetic signed installation. After the deferral response was lost,
+a fresh process recovered the decision. Explicit return and a local
+receipt check preserved the one uncertain send attempt and the five
+unstarted steps. Issued passport records stayed unchanged. Earlier forms
+and the other enrollment were refused. Logout removed private controls.
+This path exercised a service login without an eligible service change
+and both contact inspectors without an eligible public contact. It does
+not establish live provider delivery or publication.
 
 ### Implementation Recommendations
 
@@ -715,6 +1489,7 @@ it does not qualify all P060/P076, real federation users or release readiness.
 | MSG-ONB-001c-04 | B | MSG-ONB-001c-01, MSG-ONB-001c-02, MSG-ONB-001c-03 | done | Generators, read-only audit and three separate evidence classes; reconcile P097, S027, Node ledger and MVP. |
 | MSG-ONB-005 | Follow-up | MSG-ONB-001c-04 | done | Pinned offline real-browser fresh identity flow; pre-ceremony blocking/deferred `/app`, separately evidenced signed operator ceremony, post-restart preparation, actual INAC/contact actions and correlated opened/read message. |
 | MSG-ONB-006 | Follow-up | MSG-ONB-005 | done | Short-TTL expiry and local revocation; locked-key renewal, concurrent setup and single/bulk browser retries, response-loss replay, restart persistence and exactly-once delivery. |
+| MSG-ONB-011 | Alpha | MSG-ONB-003; MSG-ONB-004; MSG-ONB-006 | todo | [Bind local-primary setup to the reviewed operation](#reviewed-setup-and-recovery). Prove single effects, partial recovery, current authority and bounded private readback through the daemon across restart. The [purpose decisions](#effect-attempts-in-a-reviewed-operation) have component coverage in Node dd3694d00 and 73ae23cbc. Node 3e5aa7fde checks the selected participant and local operator binding through one Messaging passport preparation. Node 0a4e914a5 exercises the [private setup checkpoint](#private-setup-checkpoint) through the explicit directory with simulated owner decisions. Node e68c00d04 adds [discovery](#discovering-retained-setup-outcomes) on the private P024 command port with real grants and simulated downstream decisions. Node dd2168fa6 and 1cc155c79 cover [passport inputs](#inputs-to-passport-preparation) and first send request construction in separate owner tests. Node ca52e9dab and 2a6c8274c cover reviewed first send, lost settlement after sovereign issue and delegated receipt recovery after status expiry under synthetic authorities. Node c8b7f3129 and Orbidocs b17c22a6 register the separate observation capability. Node 6fbf0d3ac covers [local route selection](#selecting-a-local-route-after-send), including interrupted settlement and exact Vault recovery in a new session. Node a1e8fe2cb covers [sovereign receive](#preparing-receive-on-the-selected-route), including scope substitution, a failed live check at the issuer write and issuer observation in a new session. Node 77bef99b4 checks [reviewed contactability](#saving-reviewed-contactability) in both issuance families and recovers an interrupted local save across sessions. A later edit leaves the earlier attempt uncertain. Node c69757ee0 and 5d0c7ac24 cover [Contact Catalog eligibility](#enabling-contact-catalog-after-saving-the-draft) and interrupted settlement. Node 357402b38 checks [ordered Messaging eligibility](#enabling-messaging-after-the-catalog) for pseudonymous setup with delegated and sovereign issuance, including interrupted settlement after both settings changed. Node 7eec210f8 checks [idle removal](#reclaiming-idle-setup-reviews) across restart and converts a legacy book on an authorized edit. Node 58f9ad560 covers [the provider side of challenge recovery](#public-contact-challenge-after-catalog-enablement) with synthetic OTPs and SQLite reopen. Node 7cdd6ba99 covers selection, disclosure start and same-address recovery against synthetic provider observations in the protected owner. Node 6f2e70702 checks the two P024 decisions and a single challenge handoff with synthetic discovery and dispatch. Node d29a834a5 checks signed synthetic control results and seals the confirmed outcome through restart. Node d0266963b checks the [participant redemption command](#presenting-a-delivered-code) with synthetic provider discovery and replies, a real protected reservation and separate P024 grants. Node 89b04fa7b checks the [separate local catalog publication](#publishing-one-controlled-handle) with protected setup, real participant signing and a synthetic catalog response. Node a14d09233 checks stored versus submitted claims with the SQLite service. Node 808a8ba6e checks [explicit Messaging enablement](#enabling-messaging-after-publication) after a recovered publication. The supervisor tests exercise both P091 changes, replaced permission, an intervening settings writer and replay after a later disable. Node 9de22217d checks [explicit service recovery](#recovering-a-reviewed-service-change) on both contact modes. Only the reserved attempt refused before a requested configuration write can close as absent. Node 6c37b8590 exercises two daemon profiles with the SQLite challenge and catalog owners. P061 redeems a development code through an issuer bridge. Only the trusted issuer can advance setup. P058 retains the exact signed claim across reopen after a lost reply. Observation under a separate grant needs no further write. Node fa421379a and e92e31824 exercise private history presentation with that owner. Replacing the read grant during rendering withholds the fragment. Reopening history never contacts the catalog. Node 1ddb312e3 checks a separate supervised history login after a lost review response. Chromium reads the saved review and verifies concealment on logout. The installation and initial approval are supplied by the fixture. Node debfd1910 checks the guided proposal against the displayed private checkpoint, expiry and the original grant. It exercises readback after a new login at the supervisor port. Node 3e47c0fb1 adds an isolated Chromium exercise for a private guided proposal and lost-reply recovery under the selected local role. The test supplies launch approval. Node 917e96f09 and 423c055c2 exercise explicit supervised approval of a displayed pseudonymous review and readback after a lost reply. Chromium covers a sovereign fixture. Node 9c6f6baf3 and 53697730a exercise supervised deferral and explicit return using the same bounded participant history as the ordinary owner. A dropped response recovers by reading. Reopening the daemon preserves the decision. Node 55116f239 and 1ed6999cd expose the existing local reconciliation command under a distinct supervisor permission. After an interrupted local send issuance and a daemon restart, Chromium checks one receipt and loses the reply. The issuer record stays unchanged and later steps remain pending. Node b5b8f9982 exposes the existing service continuation command under an additional grant. The browser recovers from a busy settings writer one explicit service at a time. Losing the catalog reply leaves Messaging pending and the issuer records unchanged. Node 76a4e7141 exercises a change from public email to pseudonymous contact. The previous approval cannot issue, including after the replacement review. Node dfed06fbf exercises the supervised contact commands with synthetic discovery and delivery. A fresh login can recover the same challenge. A lost redemption stays uncertain without a new code prompt. Confirmation leaves publication pending. Node fa1c87f42 exercises selection, review, lost send response and one redemption through the private browser listener with a synthetic provider. Node e1d0d752c tests supervised publication with a synthetic issuer and local P058 SQLite. After a lost reply only an exact observation confirms the claim. A new approval under the current grant is required to enable Messaging. Node 3085777cb exercises that decision sequence in Chromium with a separate listing login, synthetic verification and the local P058 router. Node `e982481bd` tests the public manager adapter after restart. A signed test pack enables review. With the separate issuer signer locked, explicit approval leaves send attempt one uncertain and all five later steps unstarted. Another process observes the same history without replay. Node `6b9accf15` exercises the separately authorized enrolled issuer and route in an isolated sovereign installation. Chromium verified all six confirmed first attempts and read the same history through a new process. The ordinary locked issuer still cannot complete setup. The owner refused a revoked grant even with an available operator signer. See [supervised return](#returning-through-the-supervised-browser) for recovery across manager restarts. Keep live Seed discovery, HTTPS, supervised module transport, other interrupted effects, installation adoption and integrated qualification open. |
 
 The follow-up candidate dated `2026-10-16` passes the closed gate from clean Node
 `6cb581de650c249ec24ce2abb4d4fd9f31652c7f` and Orbidocs

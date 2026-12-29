@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-disposition-result.local:v1",
+  "title": "messaging-setup-disposition-result.local.v1",
+  "description": "Current onboarding disposition and its private comparison version. No readiness or setup authority.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-disposition-result.local.v1"
+    },
+    "action": {
+      "const": "disposition"
+    },
+    "choice": {
+      "enum": [
+        "observe",
+        "defer",
+        "resume"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+    },
+    "deferred": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "choice",
+    "version",
+    "deferred"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "choice": {
+            "const": "defer"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "deferred": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "choice": {
+            "const": "resume"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "deferred": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

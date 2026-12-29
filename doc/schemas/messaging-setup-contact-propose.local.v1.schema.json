@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-contact-propose.local:v1",
+  "title": "messaging-setup-contact-propose.local.v1",
+  "description": "Explicitly select one provider for a private review. No caller-supplied contact, endpoint or authority.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-contact-propose.local.v1"
+    },
+    "action": {
+      "const": "review-contact"
+    },
+    "operation/ref": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/operation~1ref"
+    },
+    "review/digest": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+    },
+    "provider/node": {
+      "type": "string",
+      "pattern": "^node:did:key:z[A-Za-z0-9]{1,128}$"
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "operation/ref",
+    "review/digest",
+    "provider/node"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-publication-outcome.local:v1",
+  "title": "messaging-setup-publication-outcome.local.v1",
+  "description": "Return the retained setup operation after an explicit publication decision. A policy verdict alone cannot confirm storage.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-publication-outcome.local.v1"
+    },
+    "action": {
+      "const": "publish-handle"
+    },
+    "operation": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items"
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "operation"
+  ]
+}

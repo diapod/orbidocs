@@ -1408,6 +1408,157 @@ even when one fixture package supplies the same report bytes to both tests.
 | P080-047 | Drain canceled host-call results without accumulating timeout markers | done | Rust and Python real-server regressions each cover 2048 timeout/cancel/completion sequences in one epoch; bounded actual workers survive reconnect accounting. Clean Node `7299287b` / Orbidocs `3856af63` hour02 qualifies 3600.004100625 seconds, 12 expiry/explicit-renewal cycles, 24 deliveries and 68 runtime cases; actual post-cleanup exit 0. Measured process/session/root continuity and drained canceled/late totals A 4/4, B 7/7 are verified offline before/after retention. First default-key-lease attempt remains refused. [Scoped evidence](https://github.com/diapod/node/tree/master/docs/evidence/limited-messaging/2026-10-24-renewal-soak); no model/VM, replacement full candidate or release claim. |
 | P080-046 | Admit isolated environments with a confirmed `environment.destroy` disposer | done | 2026-09-27, for `P094-018`: `middleware-component-contract.v1` admits `isolated-environment` with `environment.destroy` as an additive amendment of its closed enums and pairing; `middleware-runtime` validates the pair and refuses a mismatched operation, kind, or non-host-local scope. The completion contract (durable intent, idempotent confirmation, restart completion) is recorded above and implemented by Sensorium Virt. |
 
+### Participant module reference v1
+
+P080-048 freezes one profile of the existing V2 channel. It consumes
+[P024-009](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1).
+P080-049 owns enforcement and supervised qualification. The profile does
+not install any registry row, permission, public HTTP path or operator alias.
+
+#### Exact carriage and first dispatch mapping
+
+A parent is one P024-admitted operation destined for one admitted module.
+A child is one narrower invocation back to the host. Both directions use
+the same closed [reference](../../schemas/participant-module-reference.local.v1.schema.json).
+It contains only the schema and a fresh random 32-byte `parent/ref` in
+canonical unpadded base64url. Keep all authority and typed input at the
+host. Bind the input before minting the reference. Never use a cookie,
+trace identifier, frame sequence, idempotency key or caller label as this
+reference. Do not copy it to a browser, log, diagnostic, cache or durable
+job. Reject duplicate fields and noncanonical encodings at both edges.
+
+| Edge | Exact profile for the first consumer |
+| --- | --- |
+| Source and parent | Private P024 port, receiver `whisper-work-view`, kind `module`, operation `whisper-work-view.whisper.work-list`, purpose `view-own-work`. Owner input is a validated `nym-authorship-work-list.local.v1`, full view only. Include method, mount, path, input and response selection in the typed request digest. No public dispatch by path. |
+| Host → module | `module-http.invoke` with `middleware-module-http-request.v1`, POST, mount `/middleware/whisper-work-view`, path `/participant/whisper/work-list`, empty query, scope `user`, only `content-type: application/json`. Body is base64url of JCS of the reference. Host builds every field. The old operator bridge and ordinary HTTP ingress must refuse this dispatch. |
+| Module → host | One `host-capability.invoke` with `middleware-channel-host-capability-call.v2`, explicit `invoke`, `immediate`, no idempotency key, `capability/id = whisper.participant.work-list`, `request/schema = participant-module-reference.local.v1`, exact reference as request, `response/schema = nym-authorship-work-page.local.v1`. No module-provided owner argument. |
+| P072 binding | Target `host/whisper.participant.work-list`, host-local, daemon P015 adapter, exact live-session channel binding. Require active, dispatchable and host-route, with advertising, passport eligibility, signing-domain and discovery disabled. Admit only the above participant child on that channel. No generic HTTP, operator, tool, federation, lookup or deferred route. P080-049 must register and enforce this profile before dispatch. The existing `identity.nym.authorship.readback` remains operator-only. |
+| Child and result | Reconstruct the exact parent input at the host. Fresh P024 operation, kind `host`, receiver `nym-authorship`, operation `whisper.participant.work-list`, same purpose. Bind the parent operation digest and module admission in child input alongside the page request and response selection. Return a checked work page only through the matching `middleware-channel-call-result.v1`. Preserve the redacted V2 failure channel. |
+| Module → UI | Correlate `middleware-module-http-response.v1` to the outstanding parent on the same connection. Accept only the admitted passive private representation after successful child completion and P095 current-context checks. Drop unsolicited, late, duplicate or wrong-session output. Never send the module a session assertion or give it an operator client. |
+
+This mapping names a supervised conformance consumer. The existing
+`agora-ui` router is linked into Node UI. It is not a supervised package
+and acquires no channel identity. Host-rendered Alpha pages keep the
+direct P024 owner path. The P015 page **shape** is reused.
+Its operator endpoint is ineligible.
+The participant adapter requires P015-010. Until then use an owner
+conformance fixture in the supervised P080-049 gate, without treating that
+fixture as Whisper acceptance. The limited and stop paths stay host-owned.
+Other module uses need their own closed mapping with an admitted P072 row
+and exact schemas before use. No implicit catch-all dispatch.
+
+The full-view participant profile requires a current participant unlock
+lease at the owner. Reject the optional operator field `local-passphrase`
+on this path before computing any digest or reserving a parent, even for
+an empty value. Do not silently drop it. Check this refusal with zero
+dispatches and unchanged reservation capacity. A module cannot open,
+refresh or select the lease. The operator-only page contract is unchanged.
+
+The first parent input for the P024 request digest is the JCS array
+`["POST", "/middleware/whisper-work-view", "/participant/whisper/work-list", pageRequest, "nym-authorship-work-page.local.v1"]`.
+The corresponding child input is
+`[parentOperationDigest, moduleAdmissionDigest, pageRequest, "nym-authorship-work-page.local.v1"]`.
+Require the full-view owner response with `locked = false`. A lock
+transition invalidates disclosure before both returns. Never widen a
+limited page into a full response or allow module use of stop handles.
+The host validates the exact owner input and output at their own
+boundaries. Channel shape checks alone cannot validate a nested request.
+
+#### Host binding and release
+
+For this profile the logical receiver and signed package ID are both
+`whisper-work-view`. P096 allocates a separate runtime module ID. Bind
+the latter exactly as observed on the admitted channel. Never match an
+allocated label against a package name to establish identity. Keep the
+verified package reference digest in its P096 spelling (`sha256:` and 64
+lowercase hex digits) inside the binding array. The resulting P024 digests
+continue to use canonical unpadded base64url.
+
+Require an explicit host execution grant for this mapping and exact
+signed package revision and digest. Its approval attests support for
+the reference profile. Launch approval alone is insufficient. Recheck
+the current signed registration, process, connection and execution grant
+at dispatch and both returns. Replacing the admission, even with identical
+bytes, invalidates the old connection binding. Independently bind the
+participant's permission generation in the parent and child contract
+descriptor and use it as the child route generation. Issue it only for
+this mapping on the approved connection and existing unlock lease.
+Neither direct full-view permission nor a new lease revives it.
+
+1. From supervisor admission derive the package identity and verified package
+   digest, module identity, current admission and process instance incarnations
+   and authenticated channel identity (connection incarnation, session ID and
+   epoch). Use these values in that order as the module binding array for
+   P024. Incarnations are independently minted host random references at the
+   corresponding boundary. Replace at least the connection incarnation at
+   reconnect, including reconnect within the same process. Never restore
+   live bindings. A repeated session ID or reset epoch cannot resurrect one.
+2. Resolve a closed mapping from host configuration and package admission.
+   Bind the exact parent and child descriptors, allowed receiver, route,
+   operation, purpose, input, output and permission mapping under the P024
+   contract digest. Check support for this profile on the admitted package
+   before invoking it. Keep V2 handshake and framing and all ordinary
+   payloads unchanged. No fallback on older packages or mismatched profiles.
+3. After P024 admission retain a volatile entry keyed by the reference with
+   the parent request ID, exact module binding, live subject and session
+   generation, parent operation and input, expected child, authority witnesses
+   and deadline. Bound lifetime by the earliest parent, authority and channel
+   deadline. Reserve capacity before dispatch. Allow one outstanding represented
+   parent per channel, and charge it to the same per-session and host bounds
+   as P024 reservations until release. A concurrent call gets a bounded busy
+   refusal. Independent channels cannot consume each other's entries.
+4. Verify the actual calling connection and complete tuple under the host
+   guard. Require the current participant grant, module execution permission
+   for this capability, fresh receiver admission and owner resource policy
+   together. Atomically claim the one child before owner work, retaining the
+   live parent only for guarded completion. Apply P024 checks after expensive
+   work, at the commit boundary and before each release. Terminal child
+   failure, timeout, cancellation, revocation, disconnect, replacement or
+   completion retires the entry. No retry through a spent reference.
+5. On rejection use the existing redacted channel failure. Do not distinguish
+   another subject's handle from a missing one. Reacquire by a fresh owner
+   lookup only. No fallback to a module's own authority or the operator.
+
+For this first passive representation the host retains the validated page
+until parent completion. Require status 200, exactly the single header
+`content-type: application/json`, and the unpadded base64url encoding of
+the identical JCS owner page in `middleware-module-http-response.v1`.
+Compare the whole response before releasing the host's retained value.
+A well-formed replacement page is insufficient. Verify the page lifetime
+again at both returns. Bound the wait by both the remaining authority
+window and the channel timeout using elapsed time. Discard pending data
+on terminal failure. A new request requires a new admission.
+
+P080-049 must exercise two real owner subjects on the supervised path and
+an independent operator regression. Swap references and channel identities,
+substitute input, schema, purpose and receiver, drop either permission,
+race cancellation with the reply, repeat the call and reconnect with the
+same visible session tuple. Repeat after re-admission, restart, restore and
+reinstall. Assert no unintended owner effect or private output. Use a
+separate test for an old client and for successful ordinary V2 negotiation.
+
+The private P080-049 conformance path launches a signed Python package
+on V2 with two enrolled subjects and separate P015 stores. It uses
+the host's signed-package materialization and current launch checks
+with a test signer. Removing package approval blocks a prepared call.
+Revoking either live grant while the page is queued withholds the
+child response. With the connection held fixed, the writer also withholds
+the queued page after a new signed registration for identical package
+bytes. Republishing the unchanged registration preserves the binding.
+Test the child release decision independently of the parent result.
+Reconnect and process restart require fresh grants.
+Holding the package fixed, the test also rejects old contexts after
+reopening the directory, restoring its sealed snapshot under the
+surviving witness and enrolling a fresh installation.
+
+The B02 daemon test restarts the component under the same signed
+registration. A fresh P015 list grant confers no intake authority.
+The participant recovers the draft and the original receipt through
+the P013 owner port. The other enrolled participant has an independent
+intake grant and cannot read that draft. Whole-node restore, deployment
+and end-to-end operation of the participant UI remain separate
+qualification targets.
+
 ### Participant context carriage tracker — 2026-11-06
 
 [P098 §8](098-alpha-ui.md#8-participant-access-contract-memarium-and-whisper)
@@ -1418,8 +1569,8 @@ limits. The following tasks do not depend on P098 or on a completed domain UI.
 
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
-| P080-048 | Freeze participant context carriage | todo | P024-009; P080-003; P080-045 | Freeze versioned module HTTP/host-call carrier fields or opaque references for the admitted context, bound to receiver, operation and channel/instance generation. Record exact host-route/schema/registry mappings under P072 and compatibility/refusal rules. A module cannot select a participant or upgrade scope to operator; context carriage does not grant host calls. Existing V2 representation negotiation is preserved. Pin non-reuse of the complete channel/instance admission identity across restart, re-admission and restore. Counter storage is an implementation choice; a reset counter alone is insufficient. Coordinate host-issued incarnation/generation values with entry bindings; producer witnesses carry that exact binding. | P080-049; P098-010a |
-| P080-049 | Carry and enforce participant context across modules | todo | P080-048; P024-010; P080-011 | Implement bridge/client/host propagation and real supervised-module acceptance for P/Q, forged source, wrong receiver, context substitution, disconnect/restart/late reply and revoked session. Module host calls require both admitted participant authority and module execution permission. No transparent replay, operator fallback or context reuse across generations; existing operator bridge regressions pass. Use admitted-context fixtures without requiring P095 session UI. Qualify restart/restore/reinstall with stale context and witnesses: no old complete identity may become current again. Fail closed on missing/corrupt/exhausted generation state or use a newly admitted, never-reused incarnation; do not silently reset an identity in place. | P013-PA-002; P098-006 |
+| P080-048 | Freeze [participant context carriage](#participant-module-reference-v1) | done | P024-009; P080-003; P080-045 | Freeze versioned module HTTP/host-call carrier fields or opaque references for the admitted context, bound to receiver, operation and channel/instance generation. Record exact host-route/schema/registry mappings under P072 and compatibility/refusal rules. A module cannot select a participant or upgrade scope to operator; context carriage does not grant host calls. Existing V2 representation negotiation is preserved. Pin non-reuse of the complete channel/instance admission identity across restart, re-admission and restore. Counter storage is an implementation choice; a reset counter alone is insufficient. Coordinate host-issued incarnation/generation values with entry bindings; producer witnesses carry that exact binding. | P080-049; P098-010a |
+| P080-049 | Carry and enforce participant context across modules | partial | P080-048; P024-010; P080-011 | Implement bridge/client/host propagation and real supervised-module acceptance for P/Q, forged source, wrong receiver, context substitution, disconnect/restart/late reply and revoked session. Module host calls require both admitted participant authority and module execution permission. No transparent replay, operator fallback or context reuse across generations; existing operator bridge regressions pass. Use admitted-context fixtures without requiring P095 session UI. Qualify restart/restore/reinstall with stale context and witnesses: no old complete identity may become current again. Fail closed on missing/corrupt/exhausted generation state or use a newly admitted, never-reused incarnation; do not silently reset an identity in place. | P013-PA-002; P098-006 |
 
 ## Next Actions
 

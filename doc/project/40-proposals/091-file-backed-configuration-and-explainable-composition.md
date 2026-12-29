@@ -715,6 +715,36 @@ must not silently persist those commands as configuration. A successful save is
 not proof that the component is running or ready, and a shadowed requested value
 must not be applied as though it were the resolved configuration.
 
+For an approved dependent operation such as [P097 catalog setup](097-fresh-identity-onboarding-and-messaging-readiness.md#enabling-contact-catalog-after-saving-the-draft),
+bind a single enable request to the exact reviewed setting. Use the
+`sha256:` base64url digest of the JCS array
+[`orbiplex.middleware.reviewed-enable.v1`, private attempt key,
+complete P091 setting plan]. The caller records that commitment privately
+before dispatch. P091 admits only a matching, eligible `set` to true,
+without archive side effects. Check the live permit after revalidation
+under the shared writer. Preserve the existing transition guard, source
+selection, file commit and supervisor application fence.
+
+When two approved changes share a settings file, review both against the same
+source set and descriptors. Derive the second step by applying exactly
+the first reviewed change in memory and running the ordinary planner.
+An already enabled first service leaves the original source unchanged,
+including an absent override. Require unchanged second-service inputs
+and no withheld service in the pair. Rebuild the selected plan from
+actual sources at start and under writer ownership before saving. Any
+other source change invalidates this continuation. Each purpose retains
+its own receipt. A predicted file or a matching current setting alone
+cannot settle an earlier write.
+
+Record only the opaque commitment as `plan/ref` alongside the ordinary
+audit of a changed setting. Omit participant identity, private draft,
+route and request key. Recovery requires a unique successful transaction
+for that target, owner, path and commitment, with the original setting
+and attempt bound to the retained plan. An already enabled setting
+requires no write or lifecycle request. Recover that observation only
+while the same enabled plan remains current. Missing evidence cannot
+authorize retry or establish that a component is running.
+
 The current `control/middleware-settings.json` may remain an explicitly declared
 legacy source behind the wrapper until Decision 9's migration. Preserving the
 implementation does not freeze its hard-coded file target or mutating read path:
@@ -3144,6 +3174,140 @@ kind: a default horizon and a ceiling. The ceiling is a safety limit and
 follows the asymmetric operator-decision rule: lowering applies at once,
 raising waits for operator confirmation, and modules cannot raise it. Memarium
 records the ceiling `resolution/id` in each retention decision it clamps.
+
+The Alpha descriptor pair includes `whisper-authored-reference` as a
+distinct class in personal space. Supply finite positive durations
+(default 30 days, ceiling 90 days). This class cannot inherit intake
+settings or request indefinite retention. The activated ceiling applies
+immediately to new decisions. P036 owns the [notice interval and existing
+decision bounds](036-memarium.md#removable-authorship-decision).
+The configuration layer exposes the resolution identity without learning
+the target record or participant. Only P013 persists this class's private
+decisions.
+
+The Alpha [P013 memory owner](013-whisper-social-signal-exchange.md#private-authorship-memory)
+limits each participant to 256 slots and 4 MiB of encoded checkpoint
+state. A reservation, the resulting reference and its later suppression
+use the same slot in succession. The encoded lookup key and sealed row
+together may occupy at most 14 KiB per reference, including its decision
+history. The checkpoint must also fit the protected schedule and notice.
+Refuse overflow without evicting earlier decisions. Changing a duration
+in P091 leaves these capacity limits intact.
+
+The Alpha P036-004 pair uses the existing node descriptor contract with
+`scope/ref = node:local`, `owner/ref = daemon:memarium`,
+`contract/revision = memarium-retention:v1` and the following two pointers.
+
+| Pointer | Descriptor | Factory entry for Personal / whisper-authored-reference |
+| --- | --- | --- |
+| `/memarium/retention/default` | [Default](../../schemas/examples/memarium-default.config-setting-descriptor.json) | 2,592,000 seconds |
+| `/memarium/retention/ceiling` | [Ceiling](../../schemas/examples/memarium-ceiling.config-setting-descriptor.json) | 7,776,000 seconds |
+
+Each [class map](../../schemas/memarium-retention-setting.v1.schema.json)
+is a complete replacement candidate under `replace:v1`. The current node
+owner validates it before application. Require entries in ascending
+(space, kind) byte order with no duplicate pair and identical class sets
+across the two maps. No wildcard, fallback to another space, deletion of
+a required class or implicit unlimited value. Resolve the default and
+ceiling together. Disallow an indefinite default with a finite ceiling.
+Finite defaults above the ceiling remain visible to the clamp rule.
+Any ordinary class needs its own explicit policy before capture.
+
+Treat a new class as an increase. Require its own entry in both maps
+and approval of the replacement against the current applied generation.
+Reject removals, substitutions and additions outside the consumer's
+admitted set. Before recording a pending change, check that an installed
+owner can service every class whose ceiling falls. Otherwise refuse
+the change and withhold new decisions under the divergent declaration.
+The factory pair stays unchanged. Policy approval grants no capture
+or read authority.
+
+Use the current applied values as the comparison basis. A changed default
+affects new captures only. A shorter ceiling is active for new decisions
+immediately. A move to `unbounded` is an increase. Never apply an increase
+without a current explicit operator decision bound to the exact proposed
+value and predecessor. Reject module increases. Require separate proposals
+for mixed changes so a pending increase cannot postpone a reduction.
+Apply reductions first and re-resolve the later candidate. Replaying a
+confirmed value cannot raise a newly lowered ceiling. Application mode
+does not bypass these admission checks. The host exposes both settings from
+one applied snapshot to P036 with a single `resolution/id`. Refuse partial
+activation. Each map contains 1 to 256 classes.
+These descriptor examples freeze the consumer contract. They do not install
+the settings at runtime.
+
+The Alpha retention selection profile `daemon-memarium-retention:v1`
+first admits the complete node sources and validates the composed pair.
+Then select only the `/memarium/retention` subtree of each contributing
+layer in precedence order, including the factory. Preserve source
+references, classes and owner bindings. Recompute the ordered value
+identities without neighbouring declarations or raw file digests.
+Retain the exact selected inputs with the descriptor set, constraints,
+normalization inputs, resolver and domain revisions in protected storage.
+
+For historical use, verify these inputs under the recorded profile
+against the independently pinned `resolution/id`. Replay without reading
+current configuration. Refuse missing inputs, unknown profiles and
+substituted values. Do not silently convert a legacy full-source identity.
+Replay grants no activation authority. Node 9ece4b69c exercises the
+selection and replay with supervisor-supplied persistence.
+
+P091 owns a private, installation-local set of immutable inputs. Persist
+the admitted projection before provisioning. Serialize quota admission
+and publish complete files only. Repeating the operation verifies the
+existing input without replacing it. Read by independent pin without
+enumerating history, creating storage or acquiring the writer. Reject
+aliases, substituted inputs and files accessible to other users. Keep
+the directory separate from live configuration and the redacted event
+journal. Profile recovery must attribute it separately.
+
+Node `cd5e471b5` tests the installation store with the supervisor
+supplying activation and the independent pin. At Node `635f53878` the
+selected authenticated decision history supplies those pins on both
+review and confirmation. Refuse missing historical inputs before
+changing the link. The history bounds are 256 files,
+64 MiB total and 8 MiB per resolution. Charge interrupted stages.
+At capacity refuse new inputs and keep prior reads available. Never
+evict on age alone. A failure to retain a required reduction must
+withhold the affected work. Safe reclamation remains open.
+
+The timer installation is the durable consumer. Bind the initial
+generation to the compiled factory pair on fresh enrollment only.
+Preserve the application sequence and time in the manager directory
+outside profile recovery. Fail closed on missing prior state. Never
+retire a generation just because the daemon restarted. Bind increases
+to the exact installation, acknowledged generation and proposed
+resolution under independently verified operator authority. Record
+the selected inputs before publishing a pending generation. First
+preflight the timer transition for all enrolled partitions, including
+retired enrollments. On contention or a damaged partition keep the old
+generation and report blocked zero-based directory positions only to
+the installation manager. Never skip a failed partition. Recheck the
+selection and authority before publishing pending. This preflight
+cannot exclude a later failure. Complete a pending pass at its original
+time before evaluating newer declarations.
+Only acknowledge after every enrolled partition has applied it. Resume
+after interruption without restarting the notice interval. A changed
+declaration withholds new decisions until it matches the applied pair.
+
+Node `edf10952e` exercises controlled clock recovery across two
+partitions with a busy writer. Node `73a9d0d75` checks the supervised
+P024 command boundary with a local SQLite relay. At `fd9eb5c5b` the
+additional class is Personal / `artifact-dispatched`. An installation
+test checks exact approval and restart. A reduction for that class
+is refused until its notice and timer owner is installed. Management UI,
+prior-installation migration, notice transport and formal qualification
+remain open.
+
+For [P013 participant intake](013-whisper-social-signal-exchange.md#participant-intake-v1),
+admit Personal / `whisper-intake-draft` as an explicit addition to both
+maps. Keep the factory pair unchanged. Require confirmation even for
+a short test term. Refuse an indefinite default or a default above
+the ceiling before recording a pending activation. The stage journal
+cannot commit a clamp notice. A lower draft ceiling requires a separate
+pass over existing decisions and remains unavailable. Default changes
+leave existing decisions intact. Policy activation and permission to
+operate on a participant's drafts are independent.
 
 ## P013 cooperative interest masking consumer
 

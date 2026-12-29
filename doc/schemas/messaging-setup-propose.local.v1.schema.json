@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-propose.local:v1",
+  "title": "messaging-setup-propose.local.v1",
+  "description": "Single-use P024 request for a private P097 review. No participant selector, approval, effect or route override.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-propose.local.v1"
+    },
+    "action": {
+      "const": "review"
+    },
+    "contact": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "pseudonymous-only"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "public-handle-draft"
+            },
+            "handle/kind": {
+              "const": "email"
+            },
+            "handle/value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+            }
+          },
+          "required": [
+            "mode",
+            "handle/kind",
+            "handle/value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "public-handle-draft"
+            },
+            "handle/kind": {
+              "const": "phone"
+            },
+            "handle/value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "pattern": "^\\+[0-9 ()-]*[0-9()-]$"
+            }
+          },
+          "required": [
+            "mode",
+            "handle/kind",
+            "handle/value"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "contact"
+  ]
+}

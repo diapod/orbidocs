@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:nym-authorship-work-detail.local:v1",
+  "title": "nym-authorship-work-detail.local.v1",
+  "description": "Private local composition. A null publication is not proof of absence. Actions describe a current choice only and require independent authorization on use.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/authoring-output-retention.md",
+    "doc/project/40-proposals/035-agora-topic-addressed-record-relay.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "nym-authorship-work-detail.local.v1"
+    },
+    "work/ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{32}$",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "work/revision": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50
+    },
+    "stopped": {
+      "type": "boolean"
+    },
+    "authorship": {
+      "oneOf": [
+        {
+          "$ref": "nym-authorship-readback.local.v4.schema.json"
+        },
+        {
+          "$ref": "nym-authorship-readback.local.v5.schema.json"
+        },
+        {
+          "$ref": "nym-authorship-readback.local.v6.schema.json"
+        }
+      ]
+    },
+    "publication/state": {
+      "enum": [
+        "none",
+        "available",
+        "unavailable"
+      ]
+    },
+    "publication": {
+      "anyOf": [
+        {
+          "$ref": "agora-publication-outcome.local.v2.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rooms": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "admission": {
+            "allOf": [
+              {
+                "$ref": "nym-authorship-room-publication-result.local.v1.schema.json"
+              },
+              {
+                "properties": {
+                  "state": {
+                    "const": "admission"
+                  }
+                }
+              }
+            ]
+          },
+          "transport": {
+            "anyOf": [
+              {
+                "allOf": [
+                  {
+                    "$ref": "nym-authorship-room-publication-result.local.v1.schema.json"
+                  },
+                  {
+                    "properties": {
+                      "state": {
+                        "not": {
+                          "const": "admission"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "admission",
+          "transport"
+        ]
+      }
+    },
+    "places": {
+      "type": "array",
+      "maxItems": 4160,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "destination/ref": {
+            "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/destinations/items/properties/destination~1id"
+          },
+          "room/binding": {
+            "type": "string",
+            "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+            "minLength": 50,
+            "maxLength": 50
+          },
+          "handoff/started": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "consent": {
+            "enum": [
+              "active",
+              "closed",
+              "withdrawn",
+              "unregistered"
+            ]
+          }
+        },
+        "required": [
+          "destination/ref",
+          "handoff/started",
+          "consent"
+        ]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "maxItems": 4289,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "const": "observe-admission"
+              },
+              "destinations": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/destinations/items/properties/destination~1id"
+                }
+              },
+              "precondition": {
+                "const": "started-and-readable"
+              },
+              "room/binding": {
+                "type": "string",
+                "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+                "minLength": 50,
+                "maxLength": 50
+              }
+            },
+            "required": [
+              "action",
+              "destinations",
+              "precondition"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "const": "withdraw"
+              },
+              "destinations": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "agora-publication-outcome.local.v1.schema.json#/properties/destinations/items/properties/destination~1id"
+                }
+              },
+              "precondition": {
+                "const": "currently-authorized"
+              },
+              "room/binding": {
+                "type": "string",
+                "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+                "minLength": 50,
+                "maxLength": 50
+              }
+            },
+            "required": [
+              "action",
+              "destinations",
+              "precondition"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "const": "stop-all"
+              },
+              "destinations": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "precondition": {
+                "const": "authenticated-owner"
+              }
+            },
+            "required": [
+              "action",
+              "destinations",
+              "precondition"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "work/ref",
+    "work/revision",
+    "stopped",
+    "authorship",
+    "publication/state",
+    "publication",
+    "rooms",
+    "places",
+    "actions"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "publication/state": {
+            "enum": [
+              "none",
+              "unavailable"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "publication": {
+            "type": "null"
+          },
+          "places": {
+            "maxItems": 0
+          },
+          "rooms": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stopped": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "actions": {
+            "items": {
+              "not": {
+                "properties": {
+                  "action": {
+                    "const": "stop-all"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

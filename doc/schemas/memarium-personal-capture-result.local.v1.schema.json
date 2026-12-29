@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:memarium-personal-capture-result.local:v1",
+  "title": "memarium-personal-capture-result.local.v1",
+  "description": "A bounded manual review or immutable capture receipt. Never return the draft, a path or the protected audience.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-personal-capture-result.local.v1"
+        },
+        "action": {
+          "const": "review"
+        },
+        "requested": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "const": "until-forget"
+            }
+          ]
+        },
+        "effective": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "const": "until-forget"
+            }
+          ]
+        },
+        "clamped": {
+          "type": "boolean"
+        },
+        "capture/ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+          "minLength": 43,
+          "maxLength": 43
+        },
+        "review/until-ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "review/binding": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+          "minLength": 43,
+          "maxLength": 43
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "requested",
+        "effective",
+        "clamped",
+        "capture/ref",
+        "review/until-ms",
+        "review/binding"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-personal-capture-result.local.v1"
+        },
+        "action": {
+          "const": "capture"
+        },
+        "requested": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "const": "until-forget"
+            }
+          ]
+        },
+        "effective": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "const": "until-forget"
+            }
+          ]
+        },
+        "clamped": {
+          "type": "boolean"
+        },
+        "capture/ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+          "minLength": 43,
+          "maxLength": 43
+        },
+        "record/ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+          "minLength": 43,
+          "maxLength": 43
+        },
+        "recorded/at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z$",
+          "maxLength": 30
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "requested",
+        "effective",
+        "clamped",
+        "capture/ref",
+        "record/ref",
+        "recorded/at"
+      ]
+    }
+  ]
+}

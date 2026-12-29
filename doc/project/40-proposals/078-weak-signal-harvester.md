@@ -750,6 +750,44 @@ action.
 3. Keep network-capable and public gateway profiles deferred until their
    quarantine, receipt, and reviewer contracts are first-class.
 
+### Dormant candidate review boundary
+
+A supervised P078 producer presents only a complete, current set for
+one participant under its own source and review authority. Bound this
+initial review profile to 128 distinct pairs and distinct finding IDs.
+Refuse overflow or duplication. Preserve the producer's independent
+per-epoch cap. The participant command cannot supply this set.
+
+Assign a fresh local generation to each completed scan. Serve the
+same immutable batch while that generation is current, including
+an empty result. Never restore an invalidated generation. Verify the
+participant and authority on each access. The generation identifies
+the scan for [private review](036-memarium.md#reviewing-matches-for-a-selected-personal-record).
+It grants no permission and has no effect on existing rejections.
+
+For each admitted `weak-signal-finding.v1` the producer resolves two
+distinct local handles, first the Personal lifecycle and then the public
+statement. It verifies both exact representations and digests before
+handing over the immutable binding. Keep the handles and digests local.
+Bind `finding/group-key` to SHA-256 in prefixed lowercase hex over the
+JCS array `["orbiplex.dormant-rumor-context.v1", context]`, where
+`context` is the [owner's exact context object](036-memarium.md#link-decision-owner-for-p036-008).
+Only the installed viewer supplies that context at review. Invalidate
+the set on any source, grant, finding or actor change. Never consult
+operator review history as participant authority.
+
+[P036](036-memarium.md#reviewing-a-bounded-page-of-link-candidates)
+filters again before a private presentation, including after restart.
+This check supplements suppression during matching. It is not evidence
+of scoring, scanning, scheduling or network pull coverage.
+
+Node `a109576e9` exercises the receiving boundary with a supplied
+snapshot. Changing the scan epoch alone does not clear a rejection.
+Node `a02aca4da` checks this snapshot against a fresh viewer page for
+[an explicit decision](036-memarium.md#deciding-a-match-on-a-supervised-page).
+The authority supplies the entire set again, including on exact replay.
+The producer still needs its own source resolution and matching tests.
+
 ### Notice-Only Dormant-Fact Match
 
 The optional [P013-ADC-007 notice](013-whisper-social-signal-exchange/author-disclosure-conditions.md#optional-public-notice)

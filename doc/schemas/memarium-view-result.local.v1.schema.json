@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:memarium-view-result.local:v1",
+  "title": "memarium-view-result.local.v1",
+  "description": "One private result for the admitted operation. Content is an authorized projection, never a raw storage row.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/036-memarium.md"
+  ],
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-view-result.local.v1"
+        },
+        "view/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "view/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "operation": {
+          "const": "list"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/summary"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema",
+        "view/ref",
+        "view/revision",
+        "operation",
+        "status",
+        "items"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-view-result.local.v1"
+        },
+        "view/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "view/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "operation": {
+          "const": "list"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/summary"
+          },
+          "uniqueItems": true
+        },
+        "next/after": {
+          "$ref": "#/$defs/continuation"
+        }
+      },
+      "required": [
+        "schema",
+        "view/ref",
+        "view/revision",
+        "operation",
+        "status",
+        "items",
+        "next/after"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-view-result.local.v1"
+        },
+        "view/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "view/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "operation": {
+          "const": "count"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        }
+      },
+      "required": [
+        "schema",
+        "view/ref",
+        "view/revision",
+        "operation",
+        "status",
+        "count"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-view-result.local.v1"
+        },
+        "view/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "view/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "operation": {
+          "const": "detail"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "item": {
+          "$ref": "#/$defs/summary"
+        },
+        "content/text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "links": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "record/type": {
+                "$ref": "#/$defs/type"
+              },
+              "record/ref": {
+                "$ref": "#/$defs/reference"
+              }
+            },
+            "required": [
+              "record/type",
+              "record/ref"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "attachments": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema",
+        "view/ref",
+        "view/revision",
+        "operation",
+        "status",
+        "item",
+        "content/text",
+        "links",
+        "attachments"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-view-result.local.v1"
+        },
+        "view/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "view/revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "operation": {
+          "const": "attachment"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "record/type": {
+          "$ref": "#/$defs/type"
+        },
+        "record/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "attachment/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "chunk/base64url": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 87382,
+          "pattern": "^[A-Za-z0-9_-]*$"
+        },
+        "final": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema",
+        "view/ref",
+        "view/revision",
+        "operation",
+        "status",
+        "record/type",
+        "record/ref",
+        "attachment/ref",
+        "offset",
+        "chunk/base64url",
+        "final"
+      ],
+      "if": {
+        "properties": {
+          "chunk/base64url": {
+            "const": ""
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "offset": {
+            "const": 0
+          },
+          "final": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "memarium-view-result.local.v1"
+        },
+        "status": {
+          "const": "refused"
+        },
+        "reason": {
+          "enum": [
+            "not-authorized",
+            "key-locked",
+            "refresh-required",
+            "not-available",
+            "owner-unavailable",
+            "limit-exceeded",
+            "invalid-request"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "status",
+        "reason"
+      ]
+    }
+  ],
+  "$defs": {
+    "reference": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "type": {
+      "enum": [
+        "entry",
+        "fact"
+      ]
+    },
+    "utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z$",
+      "maxLength": 30
+    },
+    "space": {
+      "enum": [
+        "personal",
+        "community",
+        "public"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(?:[-./][a-z0-9]+)*$"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record/type": {
+          "$ref": "#/$defs/type"
+        },
+        "record/ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "recorded/at": {
+          "$ref": "#/$defs/utc"
+        },
+        "space": {
+          "$ref": "#/$defs/space"
+        },
+        "record/kind": {
+          "$ref": "#/$defs/name"
+        }
+      },
+      "required": [
+        "record/type",
+        "record/ref",
+        "recorded/at",
+        "space",
+        "record/kind"
+      ]
+    },
+    "continuation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    }
+  }
+}

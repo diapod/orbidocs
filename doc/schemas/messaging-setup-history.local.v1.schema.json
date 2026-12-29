@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-history.local:v1",
+  "title": "messaging-setup-history.local.v1",
+  "description": "Private P097 retained reviews in reverse creation order. The owner derives ordered steps from each authenticated plan. A prior review cannot start a step. No result conveys authority.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-history.local.v1"
+    },
+    "action": {
+      "const": "history"
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation/ref": {
+            "type": "string",
+            "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "maxLength": 50
+          },
+          "review/digest": {
+            "type": "string",
+            "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "maxLength": 50
+          },
+          "until/ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "prior/review": {
+            "type": "boolean"
+          },
+          "issuance": {
+            "enum": [
+              "sovereign",
+              "delegated"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "pseudonymous",
+              "public-handle"
+            ]
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 8,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "purpose": {
+                      "enum": [
+                        "prepare-send",
+                        "select-route",
+                        "prepare-receive",
+                        "save-contactability",
+                        "enable-catalog",
+                        "attest-handle",
+                        "publish-handle",
+                        "enable-messaging"
+                      ]
+                    },
+                    "state": {
+                      "const": "pending"
+                    }
+                  },
+                  "required": [
+                    "purpose",
+                    "state"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "purpose": {
+                      "enum": [
+                        "prepare-send",
+                        "select-route",
+                        "prepare-receive",
+                        "save-contactability",
+                        "enable-catalog",
+                        "attest-handle",
+                        "publish-handle",
+                        "enable-messaging"
+                      ]
+                    },
+                    "state": {
+                      "enum": [
+                        "uncertain",
+                        "closed-absent",
+                        "confirmed",
+                        "refused"
+                      ]
+                    },
+                    "attempt": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 3
+                    }
+                  },
+                  "required": [
+                    "purpose",
+                    "state",
+                    "attempt"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "operation/ref",
+          "review/digest",
+          "until/ms",
+          "prior/review",
+          "issuance",
+          "visibility",
+          "steps"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "operations"
+  ]
+}

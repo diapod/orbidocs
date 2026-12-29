@@ -508,8 +508,9 @@ possible within the existing reviewed trust boundary; executable surfaces still 
 P095's separate isolation decision. Use a new manifest schema version with a separately
 named, closed participant entry section and bounded fields. Legacy `nav_group` and its
 `middleware` default remain operator navigation only. An absent participant section
-contributes no participant entries. Freeze exact schema name/version and compatibility
-refusal in P098-002; unknown executable fields cannot pass through to a template. Reuse
+contributes no participant entries. [S019](../60-solutions/019-middleware/019-middleware.md#participant-entry-declarations-p098-002b)
+defines the `middleware.package.v2` participant entry contract, bounds and
+compatibility refusal. Unknown executable fields cannot pass through to a template. Reuse
 the current package loader/admission path rather than creating a second loader.
 
 Existing module HTML remains a bounded passive representation: permitted links and forms
@@ -1097,6 +1098,69 @@ authorship index or an inference that every matching rumor concerns the particip
 planned status remains explicit. My activity can reference the same owner views without
 copying private link decisions into propagation.
 
+For each populated private projection, including the list of suggestions
+and the open review, display only until the earlier of the verified Vault
+lease end and any finite source bound. An unbounded source still requires
+the lease end. Withhold a populated projection without a valid display
+deadline. Omit this metadata on empty projections and ordinary public
+statements. Clear expired content and controls before revealing the page,
+without initiating a read or a decision. A fresh request must pass all
+owner checks again.
+
+A draft editor can already hold unsaved private text. Bound its display
+even before the first save. An empty read-only list has no such exposure.
+A populated draft or remembered-statement list, its navigation and any
+missed-deadline notice expire with the verified lease. Within the page
+honor earlier deadlines for individual rows, resume controls, document
+previews and reviews. Hiding a notice leaves it available to its owner
+until dismissal or expiry under the owner's rules.
+
+Apply the lease limit to the whole populated result or local publication
+list, including its navigation. Respect each item's own earlier deadline.
+For a signed document and its local admission, first submission or retry
+view, the P015 buffer end also bounds the display. An earlier consent
+cutoff still governs the send control. Expiry of the view does not change
+retention, withdraw consent or authorize a new attempt.
+
+For [rumor-side decisions](036-memarium.md#rumor-side-projection-through-the-supervised-viewer),
+the supervisor can approve a separate read before a Browse login. Only
+an explicit choice from a visible statement opens the private decision
+view. Offer that action independently of whether a decision exists.
+Show each current choice, the scope of any rejection and the time of
+the choice. Keep lifecycle, statement and decision identifiers out of
+the page and URL. Reload the selected result under fresh checks. Do
+not imply authorship, show personal content or grant a decision write.
+Ordinary browsing and the two My rumors lists confer no such read.
+
+For [saved decisions on one selected Personal record](036-memarium.md#personal-projections-over-an-ordinary-viewer-page),
+open a read-only session scoped to that selection. Distinguish each
+current choice and its time, including a rejected context after its
+suggestion disappears. Offer public details only on explicit request.
+Keep the ordinary page continuation, even on an empty page. Never
+include a Personal identifier, finding, decision reference or public
+record ID in a form, address or rendered page. Neither finding access
+nor a write permission is needed to read the saved decisions.
+
+A separate [review of possible links](036-memarium.md#reviewing-matches-for-a-selected-personal-record)
+starts with one Personal record already selected in the trusted local
+session. Its supervisor must approve the finding source, viewer reads,
+two private reads and the decision purpose before login. No ordinary
+reader can switch to this mode. Keep Personal content out of the viewer.
+List only candidates for the selected lifecycle on each ordinary public
+page. Keep the public continuation even when the intersection is empty.
+Open the visible statement explicitly before offering any decision.
+Show the current choice and distinguish rejecting one pair from rejecting
+its entire context for this record. Both suppress future suggestions in
+their scope. Deferral leaves the candidate available.
+
+Only a deliberate private form submission can change a choice. Resolve
+all identifiers and the previous head on the server. Reopening a page or
+following a redirect must never write a decision. Refresh stale choices.
+After an uncertain write, allow only an explicit retry of that same intent
+during its short return window. Never infer a saved decision from the
+disappearance of a candidate. A link neither attributes authorship nor
+modifies a public statement.
+
 Whisper intake remains owned by S011 and its supervised intake package: raw input,
 intermediate redaction drafts and quarantine are local/private Memarium facts under
 their existing retention/classification contracts. The UI neither stores them in an
@@ -1230,7 +1294,22 @@ The session owner attests only its verified session through an authenticated,
 purpose-limited port. The host binds that context to the participant identity,
 session/instance generation, intended receiver/operation and bounded validity.
 Downstream modules receive only the admitted context/reference needed for that
-operation. Freeze its exact wire representation in P098-010; an ordinary forwarded
+operation.
+
+P098-010a reconciles the [private session port](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1)
+with the [V2 child mapping](080-multiplexed-middleware-channel-executor.md#participant-module-reference-v1).
+Both paths begin at the same host-resolved session and operation. A built-in
+owner receives the guarded subject directly. For a supervised consumer the
+host retains that parent and resolves a one-use reference only on the bound
+channel. The exact child uses the host-retained input, intersects both grants
+and cannot switch actor or receiver. Neither the assertion nor the child
+reference is browser state. The session owner handles logout, switch
+and the final current-context check. The locked card invokes stop through
+the host directly, retaining the owner's final authorization check. A channel restart invalidates
+the child even if the UI session remains current. Return through a fresh
+authorized lookup. Keep P098-018 open for independent runtime evidence.
+
+An ordinary forwarded
 `participant_id`, `caller/scope` string or browser header is not this attestation. The
 shared control credential authenticates the UI service, not the human subject.
 
@@ -1345,6 +1424,31 @@ isolation, not a claim of secrecy against the node operator or a compromised tru
 host. Any stronger custody claim needs separate evidence.
 
 #### Whisper: separate admissions for separate effects
+
+P098-010c reconciles the three participant entries. Each uses the
+current P024 participant and fresh grants for each owner action. An owner
+reference can resume selection within that owner only. It never grants
+authority. Keep operator O and participants P and Q separate at every
+transition, including return after an actor or policy change.
+
+* Browse uses the [P026 private viewer](026-resource-opinions-and-discussion-surfaces.md#participant-rumor-viewer-v1).
+  Eligibility to see a record does not release its peer assessments.
+* Contribute starts with [private intake](013-whisper-social-signal-exchange.md#participant-intake-v1).
+  Bind [both reviews](013-whisper-social-signal-exchange.md#participant-review-of-a-contribution)
+  to the current participant and draft. Use [P015 certification and authorship](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#participant-certification-and-authorship)
+  for explicit v2 use under profile v4. The final review binds the exact
+  certificate and preview digests. A change invalidates approval. Signing,
+  [local SQLite publication](015-nym-certificates-and-renewal-baseline/authoring-output-retention.md#participant-local-publication-commands),
+  receipt observation and the choice to remember are distinct decisions.
+  After loss of the response, observe first. Follow the owner's exact-byte
+  retry rules and never infer admission from a signature.
+* My rumors uses [P013 private memory](013-whisper-social-signal-exchange.md#private-authorship-memory)
+  and explicitly confirmed relevant references only. Reapply P026 on
+  every read. No private link bypasses withholding or allows a reverse
+  lookup by nym. Forgetting a link preserves public history.
+
+These are contract checks. P098-006 still requires all three integrated
+outcomes and the operator regressions.
 
 | Entry or transition | Participant contract | Required owner work |
 |---|---|---|
@@ -1462,8 +1566,8 @@ with an operator or module path.
 
 | P098 outcome / consumer | Owning tasks and inspected status | Required output or remaining owner gap |
 |---|---|---|
-| Multiple local participants / 010a and independent runtime | [P007-LP-001/002](007-pod-identity-and-tenancy-model.md#multiple-local-participants-prerequisite-tracker-2026-11-06), `todo` | Freeze explicit local activation/operator roles, then provision real O/P/Q credentials, Vaults, key/lease/recovery and recipient ownership. P024-009 consumes the contract; P024-010 requires its runtime. Full pod portability is not required, and sole-participant MVP assumptions do not qualify P/Q. |
-| Client foundation / 002a; local-primary runtime / 004a | [P095-013a/013b](095-node-ui-interaction-layer.md#separate-daemon-clients-and-the-initial-local-primary-profile), `todo` | 013a supplies separate client/state ports and compiler evidence without actor/runtime admission. 013b supplies the role-aware O=subject adapter and exactly the Alpha route migration with versioned legacy rules; P095-013c retains other legacy migrations without blocking Alpha. P095-012 later supplies independent context. No operator method is exposed to participant handlers. |
+| Multiple local participants / 010a and independent runtime | [P007-LP-001/002](007-pod-identity-and-tenancy-model.md#multiple-local-participants-prerequisite-tracker-2026-11-06), LP-001 `done` for the [ownership contract](007-pod-identity-and-tenancy-model.md#local-ownership-and-role-selection), LP-002 `partial` for enrolled identities and P015 partitions | Implement explicit activation and role selection, then provision real O/P/Q credentials, Vaults, key/lease/recovery and recipient ownership. P024-009 consumes the contract; P024-010 requires its runtime. Full pod portability is not required, and sole-participant MVP assumptions do not qualify P/Q. |
+| Client foundation / 002a; local-primary runtime / 004a | [P095-013a/013b](095-node-ui-interaction-layer.md#separate-daemon-clients-and-the-initial-local-primary-profile), 013a `done` for the compiler boundary, 013b `todo` | 013a supplies separate client/state ports and compiler evidence without actor/runtime admission. 013b supplies the role-aware O=subject adapter and exactly the Alpha route migration with versioned legacy rules; P095-013c retains other legacy migrations without blocking Alpha. P095-012 later supplies independent context. No operator method is exposed to participant handlers. |
 | Consumed configuration / 002b | [P091-016](091-file-backed-configuration-and-explainable-composition.md#ui-consumption-handoff-tracker-2026-11-06), `handoff available` | Reuse the installed-snapshot projection exercised by the Node UI presentation launch on `ae14ce82a` and the exact UI consumption/launch acknowledgement; freeze public/private disclosure and unapplied/refused states. No second resolver or inference of authority from enabled. |
 | Optional Responsibility / 024 | [P051-019/020](051-swarm-membership-and-reputation-bootstrap.md#participant-ui-integration-tracker-2026-11-06), `todo` | Freeze protected case/action/result projection, then replace operator-derived context/signing for independent actors. Existing protected route preservation remains P098-001/P095-013b work; optional independent integration does not delay baseline. |
 | Optional Sensorium observation / 025, 026 | [P082-023/024](082-sensorium-interfaces.md#participant-presentation-adapter-tracker-2026-11-06), `todo` | Freeze and deliver admitted participant read/lease/provisioning over existing P082; keep acquisition/control separate. Source and UI runtime evidence remain respective consumer gates. |
@@ -1475,14 +1579,14 @@ with an operator or module path.
 | Guided reuse / 005a, 005b | [MSG-ONB-004/006](097-fresh-identity-onboarding-and-messaging-readiness.md#implementation-tracker), `done` for its bounded profile; P013-PA-003 `todo` | Reuse the P097 local-primary preparation/recovery contract, qualify common PRG/idempotency in 005a first, then independent Whisper review in 005b. No inference of P/Q readiness from P097's operator evidence. |
 | Message someone / 012 | [P060-038/039](060-messaging-middleware.md#independent-local-participant-tracker-2026-11-06), `todo` | Participant-owned preparation, routing, keys, contacts, mailboxes and results through real P/Q identities. Existing P097/operator readiness may serve the initial profile only; it cannot qualify independent Messaging. P098-004a explicitly admits the existing contacts/chat/readiness functions as built-in people entries for the local-primary profile; it does not wait for P060-039. |
 | Complete attention / 004a, 004b | [P057-018/019/020](057-user-and-operator-notifications.md#bounded-participant-inbox-tracker-2026-11-06), `todo` | 018/019 freeze and deliver bounded recipient cursors/counts, usable in the initial profile. 020 then qualifies independently owned recipient/action/relationship paths. Neither limit-only lists nor `usize::MAX` summaries satisfy complete bounded attention. |
-| Participant context / 010a, 004b, 006, 009 | [P024-009/010](024-capability-passports-and-network-ledger-delegation.md#participant-access-tracker-2026-11-06), [P080-048/049](080-multiplexed-middleware-channel-executor.md#participant-context-carriage-tracker-2026-11-06), [P095-012](095-node-ui-interaction-layer.md#participant-session-adapter-tracker-2026-11-06), all `todo` | P024-009 and P080-048 freeze semantics/carriage; P024-010, P080-049 and P095-012 deliver verifier, module bridge and session producer. P057-011 recipient binding and P080-011 operator evidence are antecedents, not independent-participant proof. Pod-user session UX remains separate. |
+| Participant context / 010a, 004b, 006, 009 | [P024-009/010](024-capability-passports-and-network-ledger-delegation.md#participant-access-tracker-2026-11-06), [P080-048/049](080-multiplexed-middleware-channel-executor.md#participant-context-carriage-tracker-2026-11-06), [P095-012](095-node-ui-interaction-layer.md#participant-session-adapter-tracker-2026-11-06), [P024-009 contract](024-capability-passports-and-network-ledger-delegation.md#represented-participant-admission-v1), [P080-048 mapping](080-multiplexed-middleware-channel-executor.md#participant-module-reference-v1) and P098-010a `done` for contracts only, P024-010 and P095-012 `partial` for the private limited-work interaction, P080-049 `partial` for the supervised two-owner fixture | P024-009 and P080-048 freeze semantics/carriage; P024-010, P080-049 and P095-012 deliver verifier, module bridge and session producer. P057-011 recipient binding and P080-011 operator evidence are antecedents, not independent-participant proof. Pod-user session UX remains separate. |
 | Memory membership and scoped reads / 010b, 009 | [P036-012/013/014](036-memarium.md#participant-memory-view-tracker-2026-11-06), [P024-011/012/013](024-capability-passports-and-network-ledger-delegation.md#participant-access-tracker-2026-11-06), [P047-001](047-classification-label-propagation.md#participant-read-surface-tracker-2026-11-06), all `todo` | P036-012 freezes membership before P024-011 freezes read scope and grant provisioning policy. P036-014 delivers producer bindings; P024-012 verifies and P024-013 provisions scoped grants. P036-013 delivers filtered reads/materialization; P047-001 qualifies classification. Neither a membership fact nor a fixture passport supplies the full access path. |
-| Personal records and retention context / 009 | [P036-004–007](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27), all `todo` | Consume the bounded personal-record/attachment representation (007), retention decisions (004), ordinary expiry (005) and derived-artifact invalidation (006). An earlier generic entry/fact browser is a partial slice; it cannot claim this personal-record and retention coverage. UI does not implement a second expiry engine. |
-| Participant Contribute / 010c, 006 | [P013-PA-001–003](013-whisper-social-signal-exchange.md#participant-access-tracker-2026-11-06), [P015-009/010](015-nym-certificates-and-renewal-baseline.md#applicant-authorship-and-exchange-tracker), all `todo` | PA-001 defines intake/candidate custody and handoff; P015-009 freezes participant actor/Vault operations. PA-002 and P015-010 implement their respective paths; PA-003 composes the real workflow. Existing P015-001–003/006 and operator Gates A/B remain bounded antecedents. |
-| Browse and rumor assessment state / 010c, 006 | [P026-014/015](026-resource-opinions-and-discussion-surfaces.md#participant-viewer-tracker-2026-11-06) and P013-PA-003 `todo` | P026-014 freezes actual participant viewer/continuation; P026-015 delivers its projection using the accepted local contracts and P026-006. PA-003 qualifies the real Whisper consumer; its results feed the still-partial P013-AE-001/P026-007/008 matrices. Those aggregate statuses are not reverse dependencies. No raw fallback or sealed-round prerequisite. |
+| Personal records and retention context / 009 | [P036-004–007](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27), 004 contract `done`, 005–007 `todo` | Consume the bounded personal-record/attachment representation (007), retention decisions (004), ordinary expiry (005) and derived-artifact invalidation (006). An earlier generic entry/fact browser is a partial slice; it cannot claim this personal-record and retention coverage. UI does not implement a second expiry engine. |
+| Participant Contribute / 010c, 006 | [P013-PA-001–003](013-whisper-social-signal-exchange.md#participant-access-tracker-2026-11-06), [P015-009/010](015-nym-certificates-and-renewal-baseline.md#applicant-authorship-and-exchange-tracker), PA-001 and P015-009 `done` for contracts, P015-010 `partial`, PA-002/003 `todo` | PA-001 defines intake/candidate custody and handoff; P015-009 freezes participant actor/Vault operations. PA-002 owns isolated intake. P015-010 covers certification readback, bootstrap preparation, binding an offered reply and guarded first handoff to local AD at component level. Live issuance, signing and participant UI integration remain open. PA-003 composes the real workflow. Existing P015-001–003/006 and operator Gates A/B remain bounded antecedents. |
+| Browse and rumor assessment state / 010c, 006 | [P026-014/015](026-resource-opinions-and-discussion-surfaces.md#participant-viewer-tracker-2026-11-06) contract and P098-010c `done`, P026-015 `partial`, P013-PA-003 `todo` | P026-014 freezes actual participant viewer/continuation; P026-015 delivers its projection using the accepted local contracts and P026-006. PA-003 qualifies the real Whisper consumer; its results feed the still-partial P013-AE-001/P026-007/008 matrices. Those aggregate statuses are not reverse dependencies. No raw fallback or sealed-round prerequisite. |
 | My rumors / 006 | [P013-DFR-003](013-whisper-social-signal-exchange.md#dormant-fact-resonance-2026-10-27) and [P036-008](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27) `todo` | DFR-003 now explicitly depends on P036-008, P013-PA-003 and P095-012: both authored references and confirmed record–rumor links, bound to the participant. P036-007/004 remain transitive prerequisites. An authored-only early view does not complete this outcome. |
 | Follow-on attention for record/rumor lifecycle | [P057-015/016](057-user-and-operator-notifications.md#tracking) `todo` | Add resonance and retention notices when those owner events are delivered; reuse their upstream P078/P036 dependencies. These extend the general inbox from 004 and are not prerequisites for that baseline. Their UI availability waits for their owner gates; the current absence of those events does not remove the planned integrations. |
-| Guarded rendering and recovery / 003–007, 009 | [P095-014](095-node-ui-interaction-layer.md#alpha-surface-conformance-and-advanced-styling-tracker-2026-11-06), `todo`; existing P095 privacy/confinement/lifecycle contracts | Freeze exact route/representation cases and accepted contract inputs, then exercise them on each new Alpha surface in P098-003/007. P095-007/008/010/011 remain partial; unrelated migrations are not completion prerequisites, and old evidence does not qualify new routes. Deferred P095-015 owns advanced CSS admission separately. |
+| Guarded rendering and recovery / 003–007, 009 | [P095-014](095-node-ui-interaction-layer.md#alpha-surface-conformance-v1), `done` for the contract only | Map AS01–AS13 by method, route and audience. Exercise every applicable case on each new Alpha surface in P098-003/007. P095-007/008/010/011 remain partial; unrelated migrations are not completion prerequisites, and old evidence does not qualify new routes. Deferred P095-015 owns advanced CSS admission separately. |
 | Follow-on condition editor and case continuity | [P013-ADC-008](013-whisper-social-signal-exchange/author-disclosure-conditions.md) `todo`; [P013-LLR-007/008/009](013-whisper-social-signal-exchange/long-lived-rumors.md) `todo` | Preserve these as owner-tracked extensions, with P057-017 and the ADC/LLR dependency chains, including P015-005 and P013-PEX-001 where required. Their views consume owner decisions and case authority; UI must not approximate them. They do not block ordinary browse/contribute unless the selected publication profile requires their outputs. |
 
 P098-010 owns cross-owner coordination and the contract freeze, not implementation of

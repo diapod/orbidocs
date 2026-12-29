@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-participant-browse.local:v1",
+  "title": "agora-participant-browse.local.v1",
+  "description": "Private viewer selection for locally visible rumors. The session owner supplies all authority.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/026-resource-opinions-and-discussion-surfaces.md",
+    "doc/project/40-proposals/013-whisper-social-signal-exchange.md"
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 50,
+      "pattern": "^sha256:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+    },
+    "cursor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "after/id",
+        "until/ms",
+        "binding"
+      ],
+      "properties": {
+        "after/id": {
+          "$ref": "#/$defs/digest"
+        },
+        "until/ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "binding": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "action",
+        "limit"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-participant-browse.local.v1"
+        },
+        "action": {
+          "const": "list"
+        },
+        "limit": {
+          "$ref": "#/$defs/limit"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "action",
+        "limit",
+        "after"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-participant-browse.local.v1"
+        },
+        "action": {
+          "const": "continue"
+        },
+        "limit": {
+          "$ref": "#/$defs/limit"
+        },
+        "after": {
+          "$ref": "#/$defs/cursor"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "action",
+        "record/id"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-participant-browse.local.v1"
+        },
+        "action": {
+          "enum": [
+            "detail",
+            "assessment"
+          ]
+        },
+        "record/id": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:messaging-setup-contact-review.local:v1",
+  "title": "messaging-setup-contact-review.local.v1",
+  "description": "Private target and signed role selection for one contact attempt. A started attempt can only be observed.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/097-fresh-identity-onboarding-and-messaging-readiness.md",
+    "doc/project/40-proposals/024-capability-passports-and-network-ledger-delegation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "messaging-setup-contact-review.local.v1"
+    },
+    "action": {
+      "const": "review-contact"
+    },
+    "operation/ref": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/operation~1ref"
+    },
+    "review/digest": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+    },
+    "participant/id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "attestation/digest": {
+      "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "type": "string",
+          "pattern": "^node:did:key:z[A-Za-z0-9]{1,128}$"
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^https://[^/@?#\\\\\\s]+$"
+        },
+        "passport": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "digest": {
+          "$ref": "messaging-setup-history.local.v1.schema.json#/properties/operations/items/properties/review~1digest"
+        },
+        "role": {
+          "enum": [
+            "email-attestation",
+            "phone-attestation"
+          ]
+        },
+        "until": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "node",
+        "origin",
+        "passport",
+        "digest",
+        "role",
+        "until"
+      ]
+    },
+    "contact/kind": {
+      "enum": [
+        "email",
+        "phone"
+      ]
+    },
+    "contact/value": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320
+    },
+    "delivery/target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1280
+    },
+    "requested/purposes": {
+      "const": [
+        "contact",
+        "messaging"
+      ]
+    },
+    "issued/at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires/at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "started": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "action",
+    "operation/ref",
+    "review/digest",
+    "participant/id",
+    "attestation/digest",
+    "provider",
+    "contact/kind",
+    "contact/value",
+    "delivery/target",
+    "requested/purposes",
+    "issued/at",
+    "expires/at",
+    "started"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "contact/kind": {
+          "const": "email"
+        },
+        "provider": {
+          "properties": {
+            "role": {
+              "const": "email-attestation"
+            }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "contact/kind": {
+          "const": "phone"
+        },
+        "provider": {
+          "properties": {
+            "role": {
+              "const": "phone-attestation"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

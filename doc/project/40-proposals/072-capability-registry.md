@@ -251,6 +251,17 @@ is a separate product decision" is only half true:
   entry whose declared `surfaces` contradicts the recomputed set is rejected at
   registration, so `surfaces` remains a checked summary, not a second authority that can
   drift.
+- **Channel eligibility is local.** When present, `caller/channel-binding`
+  selects `bound-module-or-live-session`, `live-session` or
+  `host-configured-live-session`. Require both dispatch and host routing.
+  Exclude advertising, passport use and federated discovery. Omit the
+  field for an ordinary entry. Null is invalid.
+  The [P080 participant child](080-multiplexed-middleware-channel-executor.md#participant-module-reference-v1)
+  `whisper.participant.work-list` is eligible only inside its exact
+  supervised parent. Ordinary dispatch, host routes, derived components
+  and operator extensions must refuse it. P080 checks the exact active
+  mapping and P024 checks the participant on each use. Registration alone
+  grants neither permission.
 - **`wire/name` is explicit, unique, and validated — not a global transformation.**
   `wire/name` is the on-the-wire canonical form and is a **semantic** namespace mapping,
   not a mechanical transform of `capability/id`: the prefix is the capability's wire

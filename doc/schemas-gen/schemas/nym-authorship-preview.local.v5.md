@@ -18,6 +18,7 @@ Operator input for freezing a publish, correction or retraction under an adopted
 | [`operation/id`](#field-operation-id) | `yes` | ref: `nym-authorship-preview.local.v4.schema.json#/properties/operation~1id` |  |
 | [`certification/id`](#field-certification-id) | `yes` | ref: `nym-authorship-preview.local.v4.schema.json#/properties/certification~1id` |  |
 | [`proposal/operation-id`](#field-proposal-operation-id) | `no` | ref: `nym-authorship-preview.local.v4.schema.json#/properties/proposal~1operation-id` |  |
+| [`work/label`](#field-work-label) | `no` | ref: `nym-authorship-preview.local.v1.schema.json#/properties/work~1label` |  |
 | [`local-passphrase`](#field-local-passphrase) | `no` | ref: `nym-authorship-preview.local.v4.schema.json#/properties/local-passphrase` |  |
 | [`case`](#field-case) | `no` | ref: `nym-authorship-preview.local.v4.schema.json#/properties/case` |  |
 | [`target/ids`](#field-target-ids) | `no` | ref: `nym-authorship-preview.local.v4.schema.json#/properties/target~1ids` |  |
@@ -128,6 +129,12 @@ Then:
 
 - Required: `no`
 - Shape: ref: `nym-authorship-preview.local.v4.schema.json#/properties/proposal~1operation-id`
+
+<a id="field-work-label"></a>
+## `work/label`
+
+- Required: `no`
+- Shape: ref: `nym-authorship-preview.local.v1.schema.json#/properties/work~1label`
 
 <a id="field-local-passphrase"></a>
 ## `local-passphrase`
