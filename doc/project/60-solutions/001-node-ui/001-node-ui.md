@@ -456,6 +456,18 @@ reporter's authorized case-specific receipt projection. Compare views
 and timing across escalation with N08/AP13, and test protected access
 and notice separately with N12/N15/N16 and AP14–AP15.
 
+### Optional persona choice after Alpha
+
+For [P112-017](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#views)
+preview the actual author key, audience, issuer visibility and examples
+of earlier acts readers can connect. Keep those examples local. Explain
+that an unused request may reveal interests. Preview recovery limits
+and the risk that one identified act links the chosen history.
+On cancellation, changed scope or an incompatible secrecy choice,
+stop before signing. Check current consent before sending a queued
+act, even after restoring another device. NP09, NP11 and NP12 cover
+separate publication, ballot and contact decisions.
+
 ## Proposed direct-copy views
 
 [P098](../../40-proposals/098-alpha-ui.md#f2f-views) owns F2F05–F2F07

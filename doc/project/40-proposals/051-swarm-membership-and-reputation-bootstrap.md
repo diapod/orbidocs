@@ -1060,6 +1060,14 @@ When no such remedy applies, issue a separate neutral procedural closure.
 Neither path reveals other findings, threshold crossings, sanction
 selection or a target identifier.
 
+#### Standing nyms after Alpha
+
+For [P112-020](112-nymosium/nym-personas-and-operation-proofs.md#withdrawal)
+use the private subject and the exact operation, topic and term of
+each authorized effect. Neither the number of matching keys nor the
+number of blocked retries adds a finding. Reuse appeal and correction
+readback. NP08 must leave other acts and protected access untouched.
+
 ### 24. Concrete Mechanisms Remain Community-Policy Objects
 
 The following items are intentionally left as policy parameters or later

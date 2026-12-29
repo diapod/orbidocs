@@ -1019,6 +1019,19 @@ the decision moves to `contested`, and no consumer may apply its effect until
 resolution evidence is admitted. If the founding council's nested decision
 adopts the veto, the outcome is `vetoed` and the consumer applies nothing.
 
+### Optional persona presentation after Alpha {#persona-voting}
+
+[P112-022](112-nymosium/nym-personas-and-operation-proofs.md#electum)
+proposes a public nym where the roster and signer policy explicitly
+authorize it. Preserve role attribution and the [ballot contract](#ballots).
+Check weight and replacement by voting unit even after key changes.
+Test direct override of a proxy in NP11. A personal tag of the
+signer cannot account for the represented units. Revisions must
+preserve each unit's decision scope.
+A local persona selection for a secret mode cannot authorize publishing
+its key. Reject unsupported modes. P103-012 retains the separate
+anonymous eligibility and per-decision work.
+
 ## Invariants
 
 1. A verdict is authoritative only through recomputation from artifacts. A
@@ -1223,3 +1236,4 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P103-018 | Interim bundles and early certainty | todo | P103-017 | `interim` form for `open-live` with `revote: forbidden`; early closure when the outcome cannot change; witnessed; vectors for P107 brakes and lifts Use SE04–SE05 to distinguish an interim brake from final service approval. |
 | P103-019 | Supply [organization service ballots](#org-service) | todo | P103-001/002/004/016/017, P076-049 r3 design | Reuse both §11 profiles and the same compiler as P107. Deliver signed decision-bound fixtures, full bundles and OA02–OA06 results to P076-052, including refusal of a self-appointed electorate, instance or witnesses. Return verified timing and per-role winner evidence for the [SI controls](076-federation-identity-and-network-selector/service-evidence-implementation.md#controls) in SJ03 and SJ07. Supply omitted-ballot and void proofs for the org role and both valid specification variants for SJ09. No service listing prerequisite. |
 | P103-020 | Review [dynamic org electorates](076-federation-identity-and-network-selector/organization-service-decisions.md#registry) | deferred | P103-019, P076-052 | Specify registry authority, offline continuity, conflicts and recovery. Reject stale, split or rolled-back membership histories. Freeze a decision's snapshot through membership changes. Outside the initial D9 gate. |
+| P103-021 | Review [persona presentation](#persona-voting) by mode | deferred | P103-001, P112-019 | Bind each supported open profile to the roster, signer policy, ballot and revision. Exercise NP11 including refused secrecy and attempts to add weight. No change to DIA profiles. P112-022 owns qualification. |

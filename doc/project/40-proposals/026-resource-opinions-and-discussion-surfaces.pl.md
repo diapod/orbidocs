@@ -537,6 +537,13 @@ kto ją ocenił. Oddziel odpowiedzi, w tym wiele komentarzy jednego
 autora, od ocen. Ani udział w rozmowie, ani liczba komentarzy nie
 dowodzą niezależności źródeł i nie zmieniają niczyjej reputacji.
 
+W [P112-020](112-nymosium/nym-personas-and-operation-proofs.md#counting)
+zachowaj wspólną dla wszystkich trybów autorstwa rezerwację oceny
+oraz osobne wiązanie z wątkiem. Rozpoznanie Sowy w pogłosce
+i komentarzu nie tworzy relacji między wersjami. W NP04 sprawdź
+ostateczny identyfikator podpisanej opinii, a w NP05 osobny limit
+odpowiedzi. Zachowaj obie reguły retencji.
+
 ### 5. Powierzchnia dyskusji jest późniejszą warstwą dołączaną {#5-discussion-surface-is-a-later-attached-layer}
 
 Przyszłe powierzchnie dyskusji mogą wiązać się z tą samą tożsamością zasobu

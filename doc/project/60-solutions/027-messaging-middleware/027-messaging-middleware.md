@@ -358,6 +358,15 @@ This setup does not create a global "messaging nym". Contactability names a
 local routing subject, and pairwise contact nyms are created only when a
 contact request or relationship is accepted.
 
+### Optional private introduction after Alpha
+
+[P060-040](../../40-proposals/060-messaging-middleware.md#persona-introduction)
+would carry an opt-in proof inside an accepted relationship. Keep
+the mailbox, passport, delegation and consent checks independent.
+In [NP12](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#acceptance)
+test a second recipient and refusal after revocation. No public
+profile or standing key becomes a routing address.
+
 ## Storage Model
 
 Layer 1 is Maildir. Outbound local bodies are stored as native Orbiplex EML

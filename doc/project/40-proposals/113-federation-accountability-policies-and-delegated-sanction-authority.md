@@ -616,6 +616,21 @@ Refuse incomparable changes. The P107 flag alone cannot supply this
 guarantee. Alpha refuses unsupported delegation and ratchet modes
 explicitly.
 
+### Standing personas after Alpha {#persona-effects}
+
+[P112-018](112-nymosium/nym-personas-and-operation-proofs.md#withdrawal)
+must distinguish a scoped remedy from withdrawal of one grant and
+retirement of a signing key. Neither key reuse nor key retirement
+constitutes a finding. In NP08 verify the effect across matching
+aliases, including live source withdrawal where mandated, without
+expanding it to unrelated acts. Preserve the appeal path and verify
+corrections against independent key and grant status. A private tag
+for W1 cannot locate influence in W2. Require an authorized withdrawal
+path under [G4](112-nymosium/nym-personas-and-operation-proofs.md#gates)
+that works while the author is offline and within the original bound.
+Any extension of the admitted surface requires its own policy decision.
+P113-001 revision 4 and its limits stay unchanged.
+
 ## Trade-offs
 
 Pinning one policy makes the first deployment reproducible offline.

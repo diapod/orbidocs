@@ -546,6 +546,12 @@ Keep replies, including multiple comments from one author, separate
 from ratings. Neither participation nor the number of comments
 establishes independent sources or changes anyone's reputation.
 
+For [P112-020](112-nymosium/nym-personas-and-operation-proofs.md#counting)
+reuse the same rating slot and thread binding across author modes.
+Recognizing Sowa on a signal and a comment creates no revision edge.
+Test the final signed opinion ID in NP04 and the independent reply
+budget in NP05. Keep both retention schedules in force.
+
 ### 5. Discussion Surface Is a Later Attached Layer
 
 Future discussion surfaces may attach to the same resource identity through one

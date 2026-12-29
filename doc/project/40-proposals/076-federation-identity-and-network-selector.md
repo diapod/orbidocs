@@ -2048,6 +2048,15 @@ commit. Use the [handoff](076-federation-identity-and-network-selector/nymosium-
 for P105-006, P112-003, P113-003, P105-019 and P113-004. Do not
 treat successful shape tests as authority to enable the profile.
 
+### Post-Alpha review of persona policies
+
+[P112-018](112-nymosium/nym-personas-and-operation-proofs.md#views)
+must test whether each purpose can pin the proposed successor
+policy, controllers and role views. Keep P076-048 r1 and the Alpha
+matrix unchanged. Reject unknown versions. Require a separate
+revision before changing any frozen reference or admission rule.
+No roster of personas or mappings belongs in the pack.
+
 ### P076-019 (deferred) — remote co-signing
 
 Keep transport-agnostic. Whatever carries detached signatures, each signer

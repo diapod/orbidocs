@@ -73,6 +73,15 @@ once across relays and retries. Natural certificate expiry prevents new use
 of that certificate. Reuse P015 status through epoch end to remove a revoked
 source from current counts without rewriting historical receipts.
 
+### Proposed standing author after Alpha
+
+Under [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
+keep the source scoped to the verified matter and epoch even when
+the author explicitly reuses a public nym. Check grants for each act
+and recheck source status before counting. NP03 and NP08 preserve
+disclosure conditions and distinguish a posting bar from removal of
+active influence. Keep the existing fresh-key profile intact.
+
 ## Purpose
 
 The component is responsible for the solution-level execution path of:

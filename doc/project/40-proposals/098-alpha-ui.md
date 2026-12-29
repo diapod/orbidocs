@@ -1535,6 +1535,19 @@ Whisper producer bindings precede read-view provisioning; authoring does not wai
 for the explorer. Coordination records consume actual outputs, while delivery-lane summaries derive status and create no
 additional mutable task or execution gate.
 
+### Optional persona review after Alpha {#persona-review}
+
+[P112-017](112-nymosium/nym-personas-and-operation-proofs.md#views)
+proposes local examples of linkable acts and the actual audience
+before consent. Show that the issuer can recognize unused requests
+and a repeated key can connect public records indefinitely. Warn
+that identifying one rare act may identify the whole persona.
+Explain which actions may remain unavailable if continuity is lost.
+Show key retirement, grant withdrawal and restriction separately.
+Test cancellation and a stricter audience in NP09. Never substitute
+another author. Electum and Messaging need independent approval
+under NP11 and NP12. Keep Alpha enrollment and protected help intact.
+
 ### Optional direct-copy views {#f2f-views}
 
 [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance) is

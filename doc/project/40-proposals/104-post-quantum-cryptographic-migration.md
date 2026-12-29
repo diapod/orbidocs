@@ -1860,6 +1860,23 @@ refused.
     P113-003 owns these policy bytes. A P104-020 pack fixture alone
     cannot qualify them.
 
+<a id="persona-review"></a>
+
+**Post-Alpha persona review.** [P112-018](112-nymosium/nym-personas-and-operation-proofs.md#holder)
+requires [G5](112-nymosium/nym-personas-and-operation-proofs.md#gates)
+for the composed protocol. Review blind issuance, holder equality,
+possession, registration binding, tag correctness, signing domains,
+succession and status under P104. Test ticket, entitlement, opening
+and action substitution across issuers and generations. Evaluate
+soundness and long-term privacy separately. Include archived
+commitments, transcripts, custody, status, backups, both offices
+and domain counters. A hiding commitment alone cannot establish
+archive privacy. Test recovery coalitions and compromised old keys.
+A classical example or short lease cannot waive post-quantum review.
+Keep participant signatures private. Version new bytes and pin proof
+budgets before admission. This work does not gate P104 closure or
+require late binding.
+
 **Post-Alpha research.** [P112-010](112-nymosium.md#late-context-binding)
 evaluates anonymous issuance and local Whisper context binding.
 Require two independent post-quantum assessments under collusion
@@ -1895,7 +1912,8 @@ erasure. Approval of a custody envelope cannot qualify this construction.
 needs independent assessments of issuance, hidden beneficiary binding,
 status and redemption soundness, and of long-term unlinkability across
 archived receipts, proofs and ledger observations. Include issuer
-collusion, recovery and key rotation in the PB08 evidence. Admission
+collusion, recovery, [beneficiary tags](114-private-reputation-and-benefits-across-nyms.md#cap-origin)
+and key rotation in the PB08 evidence. Admission
 of a signature or transport suite cannot qualify either property.
 This research does not block P104 closure.
 

@@ -371,6 +371,11 @@ alias reservations outside the public certificate profile. A lookup,
 alias generation or repeated proof of contact control cannot establish
 continuity of the accountable person.
 
+[P112-023](112-nymosium/nym-personas-and-operation-proofs.md#messaging)
+proposes a private introduction to a consenting contact after Alpha.
+A catalog alias or matching display name proves no persona ownership.
+Keep this association off published cards and lookup responses.
+
 #### Federation-scoped contact alias {#federation-contact-alias}
 
 **Planned, 2026-11-27 (P058-024).** An active federation member may reserve

@@ -2860,6 +2860,15 @@ Status:
   Story-009 Agora-primary smoke remains the regression guard for the existing
   Agora substrate.
 
+### Standing authors after Alpha (proposed)
+
+[P035-022](../../40-proposals/035-agora-topic-addressed-record-relay.md#persona-admission)
+would reuse signed records and [P112 operation proofs](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#linkage).
+Validate the author and exact use at intake and readback. Preserve
+detached rating advances and thread openings across retries. A common
+author key changes neither visibility nor weight. Run NP03–NP07 before
+enabling each route. No additional author kind is active here.
+
 ### Agora Post-MVP: Whisper Trace Carrier Contract
 
 Related schema:
