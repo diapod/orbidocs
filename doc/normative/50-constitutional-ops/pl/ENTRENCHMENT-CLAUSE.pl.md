@@ -47,6 +47,8 @@ Rdzeń obejmuje ochronę:
   założycielskiej,
 - konstytucyjnej hierarchii wartości.
 
+<div id="22-conditions-for-amending-the-non-negotiable-core" markdown="1"></div>
+
 ### 2.2. Warunki zmiany rdzenia nienegocjowalnego
 
 Zmiana, zawieszenie, usunięcie lub reinterpretacja zawężająca któregokolwiek artykułu

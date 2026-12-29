@@ -236,6 +236,8 @@ publicznych i pomocowych oraz meta-komunikacja, która tłumaczy zbieżne prawd
 między różnymi językami osobistymi i kulturowymi, aby ułatwiać konsensus bez
 wymuszania homogenizacji.
 
+<div id="culture-as-a-low-pass-filter" markdown="1"></div>
+
 ### Kultura jako filtr dolnoprzepustowy
 
 Gdy modele karmią modele, a treści syntetyczne wypierają ludzkie, kultura traci

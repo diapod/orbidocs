@@ -71,6 +71,8 @@ ve smyslu. Proto je hodnotou navrhovat tak, aby se podporovala přirozená intel
 lidí: kalibrace, citlivost ke kontextu, ochrana pozornosti, regenerace a vztahy,
 namísto nahrazování těchto funkcí simulací.
 
+<div id="diversity-within-the-boundaries-of-dignity" markdown="1"></div>
+
 ### Rozmanitost v mezích důstojnosti
 
 DIA chrání rozmanitost perspektiv a hodnotových systémů, protože právě z ní vzniká
@@ -244,6 +246,8 @@ oprávnění bez ohledu na technické zásluhy uzlu. Anti-Sybil: hodnocení od n
 či nedůvěryhodných uzlů mají nízkou váhu, dokud neexistuje historie/důkazy.
 Je-li hodnocení založeno na důkazu, lze je zpochybnit pouze protidůkazem, nikoli
 narativem.
+
+<div id="reputation-as-leverage-not-power" markdown="1"></div>
 
 ### Reputace jako páka, ne moc
 
@@ -812,6 +816,8 @@ Vymáhání má procedurální, nikoli kmenovou podobu: spory o autorství se ro
 na základě důkazů (historie commitů, podpisy, logy událostí, citace, svědectví)
 a procesu odvolání, nikoli společenského tlaku.
 
+<div id="creator-credits-royalties-without-licenses-distribution-based-on-impact-and-contribution" markdown="1"></div>
+
 ### Creator Credits – tantiémy bez licence, distribuce vlivu a přínosu
 
 DIA odměňuje tvůrce za reálný vliv jejich práce na živý ekosystém nikoli prodejem
@@ -1031,6 +1037,8 @@ symptomy systémového násilí. Reakce roje na externí signály se omezuje na 
 dokumentování a podporu dotčených osob – nikoli na vynucování změn v systémech,
 v nichž roj nemá mandát. Když problém přímo zasahuje účastníka roje, může být reakce
 aktivnější, ale zůstává v mezích pomoci účastníkovi.
+
+<div id="accountability-without-dissolving-into-procedure" markdown="1"></div>
 
 ## Odpovědnost bez rozpuštění v proceduře
 

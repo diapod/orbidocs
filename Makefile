@@ -41,6 +41,15 @@ test-document-privacy:
 check-published-privacy:
 	$(PYTHON) scripts/check_document_privacy.py --site "$(OUTPUT_DIR)/html-i18n"
 
+.PHONY: check-published-links check-schema-pages
+check-published-links:
+	$(PYTHON) -m unittest discover -s scripts -p 'test_published_links.py'
+	$(PYTHON) scripts/check_published_links.py --site "$(OUTPUT_DIR)/html-i18n"
+
+check-schema-pages:
+	$(PYTHON) -m unittest discover -s scripts -p 'test_schema_pages.py'
+	$(PYTHON) scripts/generate-schema-docs.py --check-pages
+
 check-no-absolute-local-paths:
 	./scripts/check-no-absolute-local-paths.sh
 

@@ -68,6 +68,9 @@ jobs:
       - name: Test capability catalogue generation and drift detection
         run: make test-capability-registry-docs
 
+      - name: Check that every schema page has exactly one source
+        run: make check-schema-pages
+
       - name: Verify generated documentation artifacts
         run: |
           make docs-gen
@@ -83,6 +86,9 @@ jobs:
 
       - name: Build multilingual site
         run: make html-i18n
+
+      - name: Verify local links and anchors in the multilingual site
+        run: make check-published-links
 
       - name: Verify published pages and search index privacy
         run: make check-published-privacy

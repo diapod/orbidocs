@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -330,11 +332,14 @@ def summarize_condition(index: int, condition: dict[str, Any]) -> str:
 
 
 
+def schema_page(schema_path: Path) -> Path:
+    return GENERATED_SCHEMAS_DIR / (schema_path.name.removesuffix(".schema.json") + ".md")
+
+
 def generate_schema_doc(schema_path: Path) -> tuple[str, str]:
     data = json.loads(schema_path.read_text(encoding="utf-8"))
     schema_rel_to_dir = schema_path.relative_to(SCHEMAS_DIR).as_posix()
-    doc_stem = schema_path.name.removesuffix(".schema.json")
-    out_path = GENERATED_SCHEMAS_DIR / f"{doc_stem}.md"
+    out_path = schema_page(schema_path)
     from_dir = out_path.parent
 
     title = humanize_title(data.get("title", schema_path.name))
@@ -424,11 +429,42 @@ def generate_index(rows: list[tuple[str, str]]) -> None:
 
 
 
+def page_errors(schemas: list[Path], *, check_missing: bool) -> list[str]:
+    """The generator flattens nested schema names into a single page directory."""
+    owners: dict[Path, Path] = {}
+    errors = []
+    for schema in schemas:
+        page = schema_page(schema)
+        if page in owners:
+            errors.append(f"Conflicting owners of {page.name}: {owners[page]} and {schema}")
+        owners[page] = schema
+
+    actual = set(GENERATED_SCHEMAS_DIR.rglob("*.md"))
+    for page in sorted(actual - owners.keys()):
+        errors.append(f"Orphan schema page: {page}. Check the source or remove the stale page.")
+    if check_missing:
+        for page in sorted(owners.keys() - actual):
+            errors.append(f"Missing schema page: {page}. Run make schema-docs.")
+    return errors
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check-pages", action="store_true",
+                        help="Check schema page ownership without writing files")
+    args = parser.parse_args()
+    schemas = sorted(SCHEMAS_DIR.rglob("*.schema.json"))
+    errors = page_errors(schemas, check_missing=args.check_pages)
+    if errors:
+        for error in errors:
+            print(error, file=sys.stderr)
+        return 1
+    if args.check_pages:
+        print(f"Checked {len(schemas)} schema pages.")
+        return 0
+
     GENERATED_SCHEMAS_DIR.mkdir(parents=True, exist_ok=True)
-    rows: list[tuple[str, str]] = []
-    for schema_path in sorted(SCHEMAS_DIR.rglob("*.schema.json")):
-        rows.append(generate_schema_doc(schema_path))
+    rows = [generate_schema_doc(schema) for schema in schemas]
     generate_index(rows)
     return 0
 

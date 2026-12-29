@@ -770,7 +770,7 @@ not replace either runtime gate.
 
 ### Scoped direct-consumer evidence, 2026-11-08
 
-The [Node observation](../../../../../node/docs/audits/WHISPER-DIRECT-CONSUMERS-2026-11-08.md)
+The [Node observation](https://github.com/diapod/node/blob/edb31e7cfc665edfe3928992000411b5a298cf93/docs/audits/WHISPER-DIRECT-CONSUMERS-2026-11-08.md)
 records actual two-endpoint AD/INAC command/result and protected-signal custody,
 transport-only pending inbox before optional S020 processing, host offer refusals,
 terminal AD completion independent of domain acceptance, restart and exact replay.

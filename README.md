@@ -207,7 +207,15 @@ silently create extra states even when the diagram renders.
 
 ```sh
 make schema-docs
+make check-schema-pages
 ```
+
+The read-only check compares the pages in `doc/schemas-gen/schemas/` with
+the canonical schemas, including nested sources such as `_shared/`. Both
+the check and the generator reject orphan pages and conflicting output
+names. When retiring a schema, remove its generated page after checking
+the references. The generator never deletes pages. CI also checks for
+missing pages before regeneration and compares the generated content.
 
 ### Normalize multilingual docs tree
 
@@ -225,6 +233,22 @@ make html-dev
 
 ```sh
 make html-i18n
+make check-published-links
+```
+
+Both CI workflows check local hyperlinks in the finished HTML, including
+navigation, language switches and fragment targets. A directory URL must
+have an `index.html`. The check reports the referring HTML file and line
+and makes no network requests.
+
+Write relative Markdown links in the source tree. The multilingual build
+rebases them as it removes language directories and suffixes. When shared
+pages link to translated headings, keep the translated permalink and add
+the common anchor immediately above the heading. For example, the empty
+block below exposes the same ID to MkDocs and the browser.
+
+```html
+<div id="culture-as-a-low-pass-filter" markdown="1"></div>
 ```
 
 ### Compatibility alias
@@ -244,6 +268,7 @@ The repository includes a GitHub Actions workflow that:
 - validates schemas,
 - regenerates schema docs,
 - builds the multilingual site with `make html-i18n`,
+- checks local links and privacy in the generated site,
 - deploys `output/html-i18n` to GitHub Pages.
 
 For the custom domain:

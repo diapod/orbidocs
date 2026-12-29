@@ -83,6 +83,9 @@ jobs:
       - name: Verify the P094 refusal table matches the operator-task schema
         run: make check-operator-task-refusal-codes
 
+      - name: Check that every schema page has exactly one source
+        run: make check-schema-pages
+
       - name: Verify generated documentation artifacts
         run: |
           make docs-gen
@@ -98,6 +101,9 @@ jobs:
 
       - name: Build multilingual site without deployment
         run: make html-i18n
+
+      - name: Verify local links and anchors in the multilingual site
+        run: make check-published-links
 
       - name: Verify generated pages and search index privacy
         run: make check-published-privacy

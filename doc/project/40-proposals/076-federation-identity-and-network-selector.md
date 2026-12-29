@@ -214,10 +214,11 @@ artifact rather than a pseudo-block:
 [`doc/schemas/federation-root.v1.schema.json`](../../schemas/federation-root.v1.schema.json),
 with a positive example at
 [`doc/schemas/examples/orbiplex-main.federation-root.json`](../../schemas/examples/orbiplex-main.federation-root.json)
-and negative fixtures under
-[`doc/schemas/examples/invalid/`](../../schemas/examples/invalid/)
-(`org-without-custody.federation-root.json`, `unsigned.federation-root.json`,
-`unknown-field.federation-root.json`). Field names are snake_case throughout,
+and negative fixtures for
+[missing custody](../../schemas/examples/invalid/org-without-custody.federation-root.json),
+[missing signatures](../../schemas/examples/invalid/unsigned.federation-root.json)
+and an [unknown field](../../schemas/examples/invalid/unknown-field.federation-root.json).
+Field names are snake_case throughout,
 deliberately matching `seed-directory-trust.v1` rather than the `noun/attribute`
 convention of signed inter-node wire messages (`node-advertisement.v1`,
 Corpus taxonomy records) — see the schema's own top-level `description` and
@@ -1493,7 +1494,9 @@ one artifact; that is out of scope for v1.
   Schema:
   [`doc/schemas/federation-root.v1.schema.json`](../../schemas/federation-root.v1.schema.json);
   example: [`doc/schemas/examples/orbiplex-main.federation-root.json`](../../schemas/examples/orbiplex-main.federation-root.json);
-  negative fixtures under [`doc/schemas/examples/invalid/`](../../schemas/examples/invalid/).
+  negative examples include an
+  [unsigned pack](../../schemas/examples/invalid/unsigned.federation-root.json)
+  and an [invalid inline endorsement](../../schemas/examples/invalid/bad-inline-endorsement.federation-root.json).
 - `seed-directory-trust.v1` (existing, Proposal 054) — unchanged; a
   federation's bootstrap list populates this registry on first run.
 - Reused unchanged: `capability-authorization-policy.v1`, `key-delegation.v1`,
