@@ -736,9 +736,11 @@ mowy są też pogłoska Oli i twoja ocena mapy. Urzeczowionymi artefaktami (z 
 miejscem, operatorem i właścicielem) stają się dopiero tam, gdzie to potrzebne
 – w oprogramowaniu węzłowym twojego komputera.
 
-Wyobraź sobie, że gospodarz forum, na którym ukazała się twoja opinia, chciałby
-poprawić ocenę na "5 z 5". Ma dostęp do dysku. Czy to wystarczy, żeby w twoim imieniu
-dodać mapie jedną gwiazdkę? W Orbipleksie jest to niemożliwe.
+Wyobraź sobie, że właściciel serwera forum, na którym ukazała się twoja opinia,
+chciałby poprawić ocenę na "5 z 5". Ma dostęp do dysku. Czy to wystarczy, żeby
+w twoim imieniu dodać mapie jedną gwiazdkę? W Orbipleksie jest to praktycznie
+niemożliwe, ponieważ przyjęta architektura nie ma miejsca na tego rodzaju
+oddziaływanie. Nazywamy to moralnością strukturalną.
 
 **To, że właściciel platformy przechowuje zapis twojej wypowiedzi, nie czyni
 go właścicielem twojego głosu.** Może zgodnie z zasadami swojej usługi
