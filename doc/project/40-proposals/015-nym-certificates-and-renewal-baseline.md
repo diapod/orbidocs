@@ -632,8 +632,10 @@ from an omitted field or construct one from independent allowlists.
 Within a thread a valid credential may cover several replies under
 the same terms. Reserve one author line per holder and verified thread
 across devices. A root opening consumes that author's slot on finalization.
-Check fresh eligibility and a distinct signed act
-proof for each reply. Never reuse a consumed nonce or an opening grant.
+Require current status and a distinct signed act proof for each reply.
+A current credential covering the effective policy needs no issuer
+round trip. Stale or insufficient evidence stops the reply. Never
+reuse a consumed nonce or an opening grant.
 
 Keep the public author line through short renewals. When a key changes,
 require a verified successor proof within the same boundary. A private

@@ -533,7 +533,7 @@ ineligible action without changing its audience or scope.
 
 **Proposal, 2026-12-29.** The [P112 profiles](112-nymosium/authorship-continuity.md#scope)
 would add an explicitly admitted alternative to the participant author
-in §2.2. Keep the existing rules until admission. The envelope identifies
+in §2.1. Keep the existing rules until admission. The envelope identifies
 the signing nym. A reader verifies its [scoped proof](015-nym-certificates-and-renewal-baseline.md#discussion-credentials)
 without resolving the participant. A display name cannot establish
 continuity. Choosing a community or standing author nym requires
@@ -1581,9 +1581,10 @@ Require the [same private slot](112-nymosium/authorship-continuity.md#opinions)
 for an initial rating and each authorized replacement. In a mixed profile
 verify each detached advance proof against the final signed ID without
 reading the slot. For a revision, also verify the visible predecessor.
-Count at most one current opinion per admitted author and pair across
-all signing modes. A textless rating, a different topic or a new
-credential cannot create another slot.
+Count at most one current opinion per verified subject and pair across
+all signing modes. Never expose that subject to Agora or readers.
+A textless rating, a different topic or a new credential cannot
+create another slot.
 Do not merge legacy counts without comparable evidence.
 
 Show unresolved histories without guessing a winner. Preserve the refusal

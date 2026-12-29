@@ -2765,8 +2765,8 @@ to publish. Agora never resolves the underlying participant of a nym.
 
 ### Opinion and comment admission {#discussion-admission}
 
-**Post-Alpha proposal, 2026-12-29.** Under rule 10,
-[P112-014](112-nymosium.md#authorship-continuity) requires explicit
+**Post-Alpha proposal, 2026-12-29.** Under §2 rule 10 on pseudonymous
+authorship, [P112-014](112-nymosium.md#authorship-continuity) requires explicit
 per-kind admission. Preserve the participant path and N05. A generic
 envelope accepting a nym ID is insufficient. Verify the
 [P015 proof profile](015-nym-certificates-and-renewal-baseline.md#discussion-credentials)

@@ -156,9 +156,9 @@ re-enrollment. A second key under the same entitlement cannot start a
 parallel author line within the thread. Require a verified successor
 or defer. Keep a thread-local mute through verified succession.
 Do not turn a mute into an identity lookup or a federation-wide
-restriction. A discussion
-budget applies across keys even if an author discards a nym. A reset
-cannot bypass that budget or assert continuity with a lost key.
+restriction. A discussion budget applies across keys even if an author
+discards a nym. A reset cannot bypass that budget or assert continuity
+with a lost key.
 
 ## Trade-offs and failure modes
 
@@ -190,6 +190,16 @@ Stop if enforcing uniqueness would require a public identity bridge or
 unbounded private history. P112-016 also needs an authenticated community
 identifier and a reviewed rule for changing community boundaries.
 
+**Inference.** An active opinion does not expire. Its private slot
+therefore keeps a subject and resource pair for as long as the opinion
+counts. A thread line keeps a subject and thread pair in the same way.
+Together they form the participant-to-resource index warned against
+above. P112-014 must decide whether the decision owner may hold it,
+for how long and under which controls. **Speculation.** A slot tag
+hiding both the subject and the target from that owner might avoid
+the index, for example a partially oblivious PRF evaluated by the
+eligibility office. A bounded opinion lifetime is the other candidate.
+
 ## Implementation recommendations {#reuse}
 
 | Reuse first | Addition to review |
@@ -208,7 +218,7 @@ and traces. The following are proposed gates, separate from N01–N18.
 | ID | Scenario and required result |
 | --- | --- |
 | AU01 | Run Alpha N05 unchanged. Reject a nym comment or rating under the old profile even with a valid Whisper certificate. Reject unknown profiles and attempts to reuse a sponsored comment for protected publication. |
-| AU02 | Rate map M with no text, then change 4 to 5 with a valid revision after renewal. Show one current 5 and permitted history. A second participant's 4 counts separately. A parent URL and an unrelated map get independent narrow keys. |
+| AU02 | Rate map M as 4 with no text, then change it to 5 with a valid revision after renewal. Show one current 5 and permitted history. A second participant's 4 counts separately. A parent URL and an unrelated map get independent narrow keys. |
 | AU03 | Race first ratings and revisions across devices, issuers, topics, direct signatures and restored backups. Sign two different IDs over the same candidate projection. Finalize only one. Reject absent or swapped detached proofs. Abandon before commit, then lose the reply after a separate commit. Only the former releases a reservation. The latter recovers one result across an epoch boundary. No visible change until admission. Defer combined counting after a legacy import without comparable evidence. |
 | AU04 | Open two threads in one topic about M. Recognize the author and preserve a mute through nested replies and verified succession only inside the chosen thread. Try another device or a reset in the muted thread. No parallel author line or fresh posting budget. Compare both threads and M for shared author identifiers. Copies of either root retain its identity. |
 | AU05 | Admit two replies with fresh proofs under one current credential without contacting the issuer. Reject a replayed nonce and a reply lacking the stricter subtree grant. Admit the latter with the required fresh authority. Reject substituted parents, roots, resources, audiences, kinds, schemas or policies, cycles and two roots for one opening. Keep incomplete ancestry out of active views until independently verified. |

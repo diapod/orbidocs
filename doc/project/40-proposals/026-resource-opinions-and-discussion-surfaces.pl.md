@@ -522,7 +522,7 @@ bez zmiany jej zakresu ani kręgu odbiorców.
 #### Ciągłość autorstwa po alfie {#authorship-continuity}
 
 **Propozycja z 2026-12-29.** [Profile z P112](112-nymosium/authorship-continuity.md#scope)
-pozwoliłyby autorowi z §2.2 wystąpić również pod nymem. Do czasu
+pozwoliłyby autorowi z §2.1 wystąpić również pod nymem. Do czasu
 jawnego dopuszczenia profilu obowiązują dotychczasowe zasady. Koperta
 wskazuje nym, którym autor podpisał wypowiedź. Czytelnik sprawdza
 [dowód dla danego zakresu](015-nym-certificates-and-renewal-baseline.md#discussion-credentials)
@@ -1651,9 +1651,10 @@ korzystają z [tej samej prywatnej rezerwacji](112-nymosium/authorship-continui
 W profilu mieszanym sprawdź osobny dowód każdej zmiany względem
 ostatecznego identyfikatora podpisanego wpisu bez wglądu w rezerwację.
 Przy rewizji sprawdź też widocznego poprzednika. Niezależnie od sposobu
-podpisywania licz najwyżej jedną bieżącą opinię danego autora o tym
-zasobie. Ocena bez tekstu, inny temat ani nowe poświadczenie nie
-dają dodatkowego miejsca. Nie łącz wcześniejszych wyników bez
+podpisywania licz najwyżej jedną bieżącą opinię tej samej zweryfikowanej
+osoby o tym zasobie. Nie ujawniaj tej osoby Agorze ani czytelnikom.
+Ocena bez tekstu, inny temat ani nowe poświadczenie nie dają
+dodatkowego miejsca. Nie łącz wcześniejszych wyników bez
 porównywalnych dowodów.
 
 Pokaż nierozstrzygnięte historie bez arbitralnego wyboru wersji.
