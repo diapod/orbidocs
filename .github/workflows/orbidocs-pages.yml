@@ -62,6 +62,9 @@ jobs:
       - name: Verify Mermaid diagram links
         run: make check-mermaid-links
 
+      - name: Parse and render Mermaid diagrams
+        run: make check-mermaid-syntax
+
       - name: Test capability catalogue generation and drift detection
         run: make test-capability-registry-docs
 

@@ -67,6 +67,11 @@ check-constitution:
 check-mermaid-links:
 	$(PYTHON) ./scripts/check-mermaid-links.py
 
+.PHONY: check-mermaid-syntax
+check-mermaid-syntax:
+	$(PYTHON) -m unittest discover -s scripts -p 'test_mermaid_syntax.py'
+	$(PYTHON) ./scripts/check_mermaid_syntax.py
+
 check-sync-schema-targets:
 	$(PYTHON) -m unittest scripts/test_sync_node_schemas.py
 

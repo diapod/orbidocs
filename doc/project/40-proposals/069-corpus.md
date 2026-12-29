@@ -1935,7 +1935,7 @@ sequenceDiagram
   P-->>A: corpus-reasoning-bid.v1 (accept|decline|counter) or silence
   A->>A: corpus-reasoning-bid-state (states + timestamps + reason)
   A->>A: select subset by price/reputation
-  Note over A,P: MVP stops here: single contracting provider answers via P011;<br/>live deliberation is the post-MVP layer on P070
+  Note over A,P: In the MVP, a single contracting provider answers via P011.<br/>P070 covers live deliberation after the MVP.
 ```
 
 ## Attended manual inference consumer

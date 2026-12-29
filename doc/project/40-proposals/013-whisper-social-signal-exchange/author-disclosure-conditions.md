@@ -726,7 +726,7 @@ stateDiagram-v2
     awaiting_confirmation --> committed: valid confirmation and authority accepts
     awaiting_confirmation --> active: stale confirmation or retryable refusal
     awaiting_confirmation --> declined: decline this proposal
-    declined --> active: prompt suppressed; condition still active
+    declined --> active: prompt suppressed, condition still active
     active --> withdrawn: withdrawal accepted
     active --> expired: counting window or release deadline ends
     awaiting_confirmation --> withdrawn: withdrawal accepted before commit

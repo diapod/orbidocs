@@ -181,11 +181,27 @@ Standalone Orbidocs CI tests the generator on fixtures; checking catalogue
 freshness against the canonical registry requires the explicit Node-backed check
 above. It is not a live probe of host availability or a runtime readiness claim.
 
-### Mermaid diagram link consistency
+### Mermaid diagrams
 
 ```sh
 make check-mermaid-links
+make check-mermaid-syntax
 ```
+
+The first check validates local `click` links. The second parses and renders
+each Mermaid block under `doc/` and each standalone `.mmd` or `.mermaid` file
+there. Both checks run in validation and before Pages deployment.
+
+The syntax check needs Chrome or Chromium. Set `CHROME_BIN` if the browser
+is outside the usual search path. The first run downloads Mermaid 11.17.2
+from unpkg and caches it in `build/mermaid-11.17.2.min.js`. For offline
+use, put the same bundle there beforehand. The check verifies its SHA-256
+on every run. When updating Mermaid, review the version and checksum in
+`scripts/check_mermaid_syntax.py` together.
+
+In sequence and state diagram labels, use a period, a comma or Mermaid's
+`#59;` for a literal semicolon. A raw semicolon can split a message or
+silently create extra states even when the diagram renders.
 
 ### Regenerate human-facing schema pages
 
