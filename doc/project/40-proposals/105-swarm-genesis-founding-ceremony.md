@@ -1517,6 +1517,15 @@ Neither profile gates Genesis or the D9 freeze.
 | DR03 · Content and authority | Reject the wrong record, invalid author, oversized body, swapped translation and a correctly signed record carrying one changed byte. A delivery receipt alone never satisfies a read. Change the effective anchor during retrieval and repeat from cache. Neither copy passes as current. |
 | DR04 · Independent access | Refuse an unauthorized peer request or push. With the relay unavailable, accept an authorized peer copy. With no usable locator, stop within budget without a DNS attempt, unlisted fetch, automatic publication or change to the trusted pack. |
 
+#### Later persona review
+
+Compare a future [P112-017 profile](112-nymosium/persona-privacy-baseline.md#activation)
+with the offline review below. Under existing pins it must fail.
+A separate successor would have to show the additional controllers,
+deadlines, consent boundaries and inference risks displayed by the
+node. Include what a failed second rating and a public change in two
+source statuses could reveal. No additional P105-019 mandate follows.
+
 #### P105-019 acceptance for Nymosium {#nymosium-review}
 
 Use the [P076-048 reference set](076-federation-identity-and-network-selector/nymosium-policy-references.md#references)

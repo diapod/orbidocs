@@ -263,6 +263,10 @@ exact grants for the signal and any separate disclosure acts. Keep
 the forwarding nym independent. In NP03 pin one counting profile
 and test overlap with legacy records. Never pool incompatible counts
 to satisfy a release condition. The current fresh-key rule stands.
+Reserve before revealing the chosen key to the issuer. In
+[NP08](112-nymosium/nym-personas-and-operation-proofs.md#public-correlation)
+compare sparse and grouped status changes. Withdrawing influence
+in two contexts can link both histories even after a correction.
 
 <a id="private-benefits"></a>
 

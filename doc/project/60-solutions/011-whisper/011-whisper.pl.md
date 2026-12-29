@@ -89,7 +89,12 @@ i epokę, nawet gdy autor świadomie ponownie używa publicznego
 nymu. Sprawdź uprawnienia do każdego aktu, a przed liczeniem także
 aktualny status źródła. NP03 i NP08 zachowują warunki ujawnienia
 i odróżniają zakaz publikowania od wycofania bieżącego wpływu.
-Dotychczasowy profil nadal wymaga świeżego klucza.
+Sprawdź dwie różne persony w mało aktywnych sprawach z jednego
+tematu. Porównaj publiczne wydania statusów przed wycofaniem wpływu,
+w chwili upływu terminu i po korekcie. Odnotuj, jak czas zmian może
+zdradzić powiązanie obu historii, nawet gdy zmiany ogłasza się grupowo.
+Zachowaj termin wycofania wpływu. Dotychczasowy profil nadal wymaga
+świeżego klucza.
 
 ## Cel {#purpose}
 

@@ -758,6 +758,12 @@ presentation. Verify the approved relation, issuer, fresh challenge
 and domain-derived scope. Return only the facts each owner needs.
 A public reader receives no private tag. Keep the counter and
 eligibility views separate. Do not admit a common tag across services.
+In the [persona fixture](112-nymosium/persona-privacy-baseline.md#views)
+verify a scoped digest with hidden target inputs. Require a private
+reservation before issuer contact. Verify its positive presentation
+without disclosing that digest or a shared serial. Bind the later
+detached final-ID evidence to the same conditional commit. Check
+NP04 against abandonment, including traces of failed requests.
 
 ### Private benefit proofs after Alpha {#private-benefits}
 
@@ -1134,4 +1140,4 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-020 | Migrate additional Room, Inquirium, Marketplace, Contact Catalog, Messaging, Reputation, Governance, and Memarium consumers | deferred | Domain-by-domain post-MVP adoption; no blanket migration. Inquirium adoption remains subject to Open Question 5. |
 | P081-021 | Define signed revocation-snapshot admission and attestation ownership | deferred | Post-MVP hardening after Open Question 6; the current certificate suite consumes host-verified snapshot state and does not authenticate the snapshot itself. |
 | P081-022 | Admit signed status for Nymosium at the consuming host | todo | Mandatory for Alpha after P112-003. Reuse P081-012–014 and the P015 status checks. Bind exact scope, digest, signer mandate, coverage, revision and expiry. Reject a substituted snapshot, rollback and equivocation across restart. Supply [N11 and N17](112-nymosium.md#acceptance) reader vectors to P112-006. Distinguish stale evidence from a revoked slot and from certificate expiry. No dependency on P081-019 or the full P081-021 rollout. |
-| P081-023 | Check [persona and proof linkage](#persona-proofs) after Alpha | deferred | After P112-019 and P081-022 specify a separate admitted profile and verify NP02, NP06 and NP09 with positive and refusal vectors. Preserve existing suite behavior and host ownership of status. |
+| P081-023 | Check [persona and proof linkage](#persona-proofs) after Alpha | deferred | After P112-019 and P081-022 specify a separate admitted profile and verify NP02, NP06 and NP09 with positive and refusal vectors. Include the NP04 observer comparison. Preserve existing suite behavior and host ownership of status. |

@@ -2053,10 +2053,12 @@ treat successful shape tests as authority to enable the profile.
 
 ### Post-Alpha review of persona policies
 
-[P112-018](112-nymosium/nym-personas-and-operation-proofs.md#views)
-must test whether each purpose can pin the proposed successor
-policy, controllers and role views. Keep P076-048 r1 and the Alpha
-matrix unchanged. Reject unknown versions. Require a separate
+[P112-017](112-nymosium/persona-privacy-baseline.md#activation)
+requires independent admission of the complete successor view.
+P112-018 must compare the expanded matrix, clocks, PV1–PV4 and
+actual control at Genesis, enrollment, restore and live use.
+Keep P076-048 r1 and the Alpha matrix unchanged. Reject the
+persona candidate under NR04 even with matching pins. Require a separate
 revision before changing any frozen reference or admission rule.
 No roster of personas or mappings belongs in the pack.
 

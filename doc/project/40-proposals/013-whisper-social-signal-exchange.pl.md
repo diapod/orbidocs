@@ -263,6 +263,11 @@ ujawnienia. Zachowaj niezależny nym do przekazywania pogłoski.
 W NP03 ustal jeden profil liczenia i sprawdź przypadek współistnienia
 ze starszymi rekordami. Nie sumuj niezgodnych wyników, aby spełnić
 warunek ujawnienia. Nadal obowiązuje wymóg świeżego klucza.
+Zarezerwuj miejsce dla źródła przed ujawnieniem wybranego klucza
+wystawcy. W [NP08](112-nymosium/nym-personas-and-operation-proofs.md#public-correlation)
+porównaj zmiany statusu występujące pojedynczo i w grupach. Wycofanie
+wpływu w dwóch sprawach może powiązać obie historie. Późniejsza
+korekta nie cofnie tego ujawnienia.
 
 <a id="private-benefits"></a>
 

@@ -350,15 +350,21 @@ the existing local-creation baseline remains unchanged.
 ### Standing persona keys (proposed after Alpha)
 
 [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#persona)
-would allow an existing local signing key to back several exact
-grants. Keep the key generation, local choice and current grants
-separate. Reuse an existing entry only under the admitted profile.
+would let a key created for standing use in one federation back
+several exact grants there. Preserve its original purpose across
+restore and succession. Never convert a narrow, pairwise or foreign
+key. Keep key generation, local choice and current grants separate.
 Review separate protected entries for the [holder secret and openings](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#holder).
 Restoring these values proves no current authority. Never derive them
 from a participant identifier or copy them into execution evidence.
-Reconcile live grants, key status, consent and scope reservations
-before use. Missing continuity cannot authorize a fresh enrollment.
-NP01, NP07 and NP10 exercise independent lifetimes and recovery.
+Reconcile live grants, retirement and scope reservations before use.
+Recheck [current consent](../../40-proposals/112-nymosium/persona-privacy-baseline.md#consent)
+across devices before signing and release. A valid snapshot alone
+cannot establish the latest decision. A lost opening may end use
+of one key. After loss of the holder secret each domain must establish
+continuity or prove its previous constraints have ended before allowing
+a new line. An opinion can remain blocked indefinitely. NP01, NP07,
+NP09 and NP10 exercise independent lifetimes and recovery.
 No change to the existing fresh-key applicant or narrow key roles.
 
 ### Accountable issuance (proposed Alpha integration)

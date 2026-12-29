@@ -81,10 +81,13 @@ MVP implementation decisions:
    wrapping purpose. It is not social recovery, escrow, or hardware custody.
 
 For the proposed [standing nym](112-nymosium/nym-personas-and-operation-proofs.md#persona)
-let the applicant select an existing S026 signing key. Keep its
-generation independent of grant expiry. Never derive it from a
-participant, matter or contact route. A narrow or pairwise key
-cannot become a standing author key by changing its label.
+select only an S026 key created for standing use in this federation.
+Check [origin and generation](112-nymosium/persona-privacy-baseline.md#lifecycle)
+on import and restore. Keep generation independent of grant expiry.
+Never derive K from a participant, matter or contact route.
+A narrow or pairwise key
+cannot become a standing author key by changing its label. Refuse
+the inverse conversion and unknown origins too.
 
 [P112](112-nymosium.md#issuance) reuses the independent nym seed.
 The participant signs a concealed commitment to its public descriptor

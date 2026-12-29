@@ -458,15 +458,25 @@ and notice separately with N12/N15/N16 and AP14–AP15.
 
 ### Optional persona choice after Alpha
 
-For [P112-017](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#views)
-preview the actual author key, audience, issuer visibility and examples
-of earlier acts readers can connect. Keep those examples local. Explain
-that an unused request may reveal interests. Preview recovery limits
-and the risk that one identified act links the chosen history.
-On cancellation, changed scope or an incompatible secrecy choice,
-stop before signing. Check current consent before sending a queued
-act, even after restoring another device. NP09, NP11 and NP12 cover
-separate publication, ballot and contact decisions.
+Follow the [P098 preview](../../40-proposals/098-alpha-ui.md#persona-review)
+and [P112-017 consent rules](../../40-proposals/112-nymosium/persona-privacy-baseline.md#consent).
+Show the key, audience, recovery limits and examples of linkable
+acts locally. Explain unused grants and correlated withdrawals across
+personas. Render a private reservation refusal without a public
+activity entry, remote diagnostic or alternate-author retry.
+
+Keep registration, issuance, optional plan and individual act choices
+separate. Require the latest holder-authorized revision across devices
+at signing and again at release. Stop on cancellation or incompatible
+secrecy. If current consent is unknown, keep only a local draft.
+Require fresh review on changed terms. Reconcile an uncertain send
+without resending. Test NP04 and NP08–NP10, then NP11 and NP12 only
+for separately admitted ballot and contact flows.
+
+For an optional [P114 claim](../../40-proposals/114-private-reputation-and-benefits-across-nyms.md#collection)
+show the holder's award and private cap outcome locally. Never
+attribute a period's aggregate return to an individual award in a
+funder's view. Keep claim consent independent of publication.
 
 ## Proposed direct-copy views
 

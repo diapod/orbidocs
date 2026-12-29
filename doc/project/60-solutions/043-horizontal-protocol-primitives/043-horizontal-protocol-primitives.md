@@ -122,8 +122,11 @@ would reuse the scoped verifier and nonce store. Return author
 visibility and proof linkage as distinct verified facts. Reject a
 request exceeding policy in either view or in combination. Require
 authenticated status for both key generation and grant. Leave
-counting and final authority with each consumer. Exercise
-[NP02, NP06 and NP09](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#acceptance).
+counting and final authority with each consumer. Separate the private
+reservation check from verification of the signed record's final ID.
+No shared verifier cache, receipt or trace may join these views.
+Keep raw tags and proof transcripts out of counter archives. Exercise
+[NP02, NP04, NP06, NP09 and NP10](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#acceptance).
 
 ## Acceptance
 

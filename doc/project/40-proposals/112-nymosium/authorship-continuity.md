@@ -63,9 +63,9 @@ in AU10. Test the proof's [separate linkage limit](nym-personas-and-operation-pr
 even when the author is already recognizable. Keep AU01–AU08 on
 narrow profiles independent of standing-key admission. For mixed
 modes require one [scope and reset check](nym-personas-and-operation-proofs.md#counting)
-across all counted paths. Compare the holder proof candidate with
-the separate P112-014 retention option below. Neither authorizes
-reopening a slot on evidence loss.
+across all counted paths. Apply the same
+[scope and retention review](#scope-retention-review)
+to narrow, direct and standing paths in a shared count.
 
 ### Publication and recovery {#publication}
 
@@ -81,18 +81,25 @@ reopening a slot on evidence loss.
    target, audience, policy or persona requires fresh review. On failure
    stop before signing. Never substitute the participant, reuse a broader
    nym, or present a stable key under a fresh display name as unlinkable.
-3. **Certify.** For a nym reuse [private issuance](../112-nymosium.md#issuance).
+3. **Reserve privately.** Before disclosing the selected author to
+   an office, reserve the opinion advance, thread line or one-use
+   opening and check any required budget under the
+   [reviewed rules](#scope-retention-review).
+   On refusal stop locally. No registration, eligibility or issuer
+   request for this use, publication attempt or public error follows.
+4. **Certify.** For a nym reuse the
+   [private issuance path](../112-nymosium.md#issuance).
    Verify control of the selected key, the exact use and current eligibility
    for `public-publishing` (opinion) or `public-comment` (comment).
    Direct authors use the equivalent participant eligibility check.
    The accountable nym binding and short credential lifetime are
    independent of the public continuity period. A valid credential
    alone cannot authorize an edit.
-4. **Publish.** Sign the reviewed Agora record. Recheck the proof and
+5. **Publish.** Sign the reviewed Agora record. Recheck the proof and
    policy at the producer, relay and receiving node. For each new act
    apply current limits and restrictions across nyms, devices and direct
    paths. Historical verification establishes no current publishing right.
-5. **Continue.** For the same line require proof of control or a verified,
+6. **Continue.** For the same line require proof of control or a verified,
    scope-confined succession. A renewal, restart or restored backup
    grants no second rating or fresh quota. Without that proof leave the
    old record intact and refuse a claim of continuity. Never silently
@@ -116,18 +123,22 @@ across counters and issuers. All authors in a mixed profile, including
 direct participants, need the same single-advance check.
 
 1. **Prepare.** Serialize against the expected private revision. Bind
-   the exact resource, scope, authorized author and expected predecessor
-   (empty only at creation). Give eligibility a fresh commitment.
-   Keep the public record IDs and nym out of that request. The issuer
-   checks the opening against the reviewed P081 candidate projection.
+   the exact resource, scope, selected author and expected predecessor
+   (empty only at creation) through a fresh hiding commitment. Only
+   after success bind the reservation to the private authorization
+   and any one-use ticket. Keep public record IDs and the nym out of
+   eligibility. Check the reviewed P081 projection at the proof boundary.
 2. **Finalize.** After signing, bind one final `record/id` to the
    reservation through a fresh commitment. Check that the signed record
    matches the preparation, the predecessor is the last committed head
    and any succession covers the same holder and scope. Commit one
-   advance conditionally on that head and current eligibility. Release
-   detached evidence for exactly that ID only after commit. The P081
-   projection omits the nested request and presentation. Changing
-   either can change the ID without changing the projection.
+   advance conditionally on that head and current eligibility. Separate
+   the verifier of the signed ID from the private counter. The verifier
+   must verify that the hidden advance covers precisely this ID without
+   receiving any private slot identifier. Release detached evidence for
+   exactly that ID only after commit. The P081 projection omits the
+   nested request and presentation. Changing either can change the
+   ID without changing the projection.
    Proving only that projection would permit competing heads.
 3. **Admit.** Carry the detached evidence with the signed record on
    every route. Verify both before counting. Expose neither private
@@ -136,9 +147,10 @@ direct participants, need the same single-advance check.
    only after its valid revision edge is visible and admitted.
 4. **Recover.** Release an abandoned preparation only on confirmed
    non-commit. An uncertain result blocks competing advances. Recover
-   the exact signed bytes and evidence, then retry delivery subject to
-   current admission. A timeout, key rotation or failed delivery cannot
-   free a committed slot. Defer if the head cannot be recovered.
+   exact signed bytes and evidence. Reconcile delivery before any
+   retry and recheck consent and admission. A timeout, key rotation or
+   failed delivery cannot free a committed slot. Defer if the head
+   cannot be recovered.
 
 P112-014 must demonstrate private predecessor equality and single
 finalization without a public chain lookup by eligibility. A cache
@@ -156,10 +168,19 @@ reset an active opinion. If that invariant cannot be proved, defer.
 
 ### Replies and moderation {#threads}
 
+For a new thread reserve one opening before certification. Bind it
+exactly once to the signed root and finalize the author's line before
+releasing the [detached proof](../035-agora-topic-addressed-record-relay.md#discussion-admission).
+No earlier line can exist for a genuinely new root. If this cannot be
+proved, defer. An existing root always takes the ordinary line check
+before any issuance. Never use an opening to probe an existing thread.
+
 Reuse one local author binding for further replies in the thread. While
 the credential and status are current and the grant covers the effective
 policy, the node can sign a fresh proof for each reply locally. Check
-the actual parent and effective policy for each act. If evidence is stale
+the actual parent and effective policy for each act. Each reply needs
+a fresh budget decision or a disjoint, unspent allowance. A local
+credential alone cannot establish either. If evidence is stale
 or insufficient, stop until the node obtains the required authorization.
 Preserve the same private thread binding across devices, renewal and
 re-enrollment. A second key under the same entitlement cannot start a
@@ -169,6 +190,62 @@ Do not turn a mute into an identity lookup or a federation-wide
 restriction. A discussion budget applies across keys even if an author
 discards a nym. A reset cannot bypass that budget or assert continuity
 with a lost key.
+
+### P112-014 scope and retention review {#scope-retention-review}
+
+**Revision 1, 2026-12-29. Design input complete for P112-017.**
+This review pins the limits and expected refusals for the fixtures.
+P112-014 remains open for feasibility, policy and the other AU gates.
+No change to the [Alpha clocks](alpha-baseline.md#clocks) or matrix.
+
+For all contributing modes pin one logical authority for each of the
+following comparisons across issuers, devices, replicas and aliases.
+Derive scope from verified inputs. Include the federation and a
+distinct purpose. No choice of transport, signing mode, verifier,
+policy revision or restoration can create a fresh namespace.
+
+| Private comparison | Allowed state and deletion deadline in AU03–AU04 |
+| --- | --- |
+| Preparing counter | Bind an opaque reservation to one reviewed request. Clear refused input on return. Delete pending and retry material by five minutes from preparation or the earlier applicable cutoff. Never commit on or after expiry. Reconcile an unknown result against authoritative state or defer. |
+| Opinion counter | Exact primary pair, independent of topic aliases and epochs. Compare a scoped tag digest and the private head commitment for create or advance. Erase by O + 30 days, O the first committed rating. A revision inherits O. |
+| Thread line counter | Verified topic and final root ID, including the opening author's own line. Compare a separate scoped tag digest and line commitment for continuity or succession. Erase by L0 + 7 days, L0 the first line commit. |
+| Thread budget owner | Compare only its own purpose-specific digest and remaining allowance for this thread. In the fixture allow two replies in `[L0, L0 + 10 days)`. Erase the spend state at its end. |
+| Thread mute owner | Compare only its own purpose-specific digest and the active mute for this thread. In the fixture mute from L0 + 1 day until L0 + 14 days. Erase at withdrawal or expiry, whichever is earlier. |
+
+O and L0 are fixture instants. Start the budget at the window boundary
+and the mute at its decision. Their test windows happen to align
+with L0. Neither owner receives the line clock, commitment or ID.
+Use separate purposes even on the same thread. Neither digest
+authorizes a lookup of the erased line or proves first use. These
+controls do not change a reader's ability to mute a public author.
+
+Each counter may retain only a digest of its verified scope and tag
+for equality, its stated decision data and the cutoff. Clear raw tags,
+openings and proof transcripts on return, refusal or crash. Keep author
+keys, participant IDs, recognizable record IDs and reusable cross-owner
+references out of these stores. Bind the successful checks together
+without exposing their lookup values. The proof and joint observations
+still need independent review. Reject any implementation that must
+consult an issuer with the losing author to decide a reservation.
+
+All end times are exclusive. Cap an advance, reply or allowance at the
+earliest applicable deadline. End access earlier on purpose loss.
+No renewal, retry, migration or appeal restarts a clock. Erase on time
+across caches, backups and offline replicas. Refuse a replica without
+current deletion and commit evidence. A hold on one act gives no right
+to extend these stores.
+
+**Erasure is not evidence of first use.** A counter needs positive
+evidence of a first claim or of continuity with the unique live
+claim. A missing row, a public record alone or a holder's old receipt
+cannot prove that history is complete. Begin the fixture with proven
+empty history. After erasure, without independent evidence defer new
+claims, advances or replies, even indefinitely. Do not retain a
+permanent tombstone. A new lineage cannot bypass this check. Each
+domain checks its own horizon, including surviving mutes and budgets.
+An active opinion has no automatic end. The storage limit does not
+expire its weight. A different lifetime requires separate policy and
+a verified cutoff at every counting reader.
 
 ## Trade-offs and failure modes
 
@@ -187,10 +264,9 @@ Do not build an indefinite participant-to-resource index by assumption.
 
 ## Open questions before admission
 
-P112-014 must pin who can compare private claims and for how long,
-including offline replicas, restore, withdrawal, legacy migration and
-loss of the last retained proof. Specify what a refusal can reveal.
-Document joint observations by eligibility, issuer, reservation owner,
+P112-014 must demonstrate private finalization and prove the required
+continuity or absence after migration, restore and erasure. Measure
+joint observations by eligibility, issuer, reservation owner,
 relay, reader and executor. Include the frequency of rating changes,
 recognizable candidate digests and abandoned requests. Do not send the
 issuer the text of an opinion or a per-reply notification. Require a
@@ -202,26 +278,11 @@ identifier and a reviewed rule for changing community boundaries.
 
 ### Separate retention decisions {#retention}
 
-**Inference.** An opinion currently has no fixed end to its influence.
-Keeping a readable subject and resource pair while it counts can build
-an indefinite index of interests. Subject and thread pairs pose the
-same risk even after a rating stops counting.
-
-P112-014 must specify two retention schedules. For each, name the
-owner, allowed comparisons, start, deletion deadline and evidence
-required after erasure, including on restored and offline replicas.
-
-| Private state | What erasure must preserve |
-| --- | --- |
-| Opinion slot | While an opinion counts, a new key, mode or device cannot obtain a second rating. A bounded lifetime would require a separate counting rule and a cutoff enforced by all readers before the slot can reopen. |
-| Thread binding | Deleting a binding cannot start a parallel author line, bypass an active thread mute or replenish a posting budget. Pin the lifetime of each constraint independently of the opinion and of credential renewal. |
-
-**Speculation.** A slot tag hiding both the subject and the target from
-the decision owner might avoid a readable index, for example a partially
-oblivious PRF evaluated by the eligibility office. Review linkability and
-retention even for opaque tags. If the remaining evidence cannot establish
-a required invariant, defer the affected operation. Erase on schedule
-and reject a profile that would require indefinite private state.
+Use the [revision 1 schedules](#scope-retention-review). Reject
+unbounded private history even for opaque digests. Can an admitted
+proof preserve continuity beyond these limits without an interest
+index or a shared lookup? Compare any alternative to the same AU03
+and AU04 refusals before proposing different clocks.
 
 ## Implementation recommendations {#reuse}
 
@@ -251,21 +312,26 @@ and traces. The following are proposed gates, separate from N01–N18.
 | AU09 | Optional wider modes. Preview two communities in one federation. Reuse a persona only where explicitly chosen and admitted. Changing the community, target or audience requires new approval. Cancellation, disabled modes and failed issuance produce no substituted author. |
 | AU10 | Optional wider modes. Show that a standing persona links the selected posts, while fresh narrow posts share no public identifier. Stop reuse on withdrawal. Preserve earlier links, one rating per resource and operation limits across all choices. |
 
-**Retention runs for AU03 and AU04.** Use a controlled clock. Test
-each [deletion deadline](#retention) independently, just before and at
-the cutoff. Check erasure and reconnect a stale replica. Restoring a
-backup must neither resurrect the erased state nor grant a fresh slot.
+**AU03 and AU04 retention runs.** Use the
+[review clocks](#scope-retention-review). In both runs commit two
+replies before the mute starts.
+Probe each cutoff one second before, at and one second after. Include
+the five-minute prepare boundary with a lost reply. Restore a stale
+backup and reconnect an offline counter at each boundary. No erased
+state returns and no competitor wins on uncertainty.
 
-- **AU03.** After opinion state expires, try a direct duplicate from
-  another device. If the rating still counts, preserve one rating or
-  defer combined counting. If a lifetime is proposed, prove that the
-  expired rating and a replacement never count together, even on replay.
-- **AU04.** After thread state expires, retry from a second device with
-  a new key, an active mute and an exhausted budget. Require verified
-  continuity or defer. Observe no second line, unmute or budget reset.
+| Run | Required observation |
+| --- | --- |
+| AU03, O = day 0, L0 = day 27 | Revise on day 29. At day 30 the private rating state is gone. One rating still counts. Defer a new direct rating without proof from a restored device. The thread line, exhausted budget and mute survive. At days 34, 37 and 41 erase them respectively. |
+| AU04, O = L0 = day 0 | At day 7 erase the line. Retry with a fresh key. Preserve the active mute and exhausted budget independently, with no line lookup. At days 10 and 14 erase the respective controls. No second line follows even then. The rating is unaffected at every step and its private state expires on day 30. |
 
-Run both deletion orders. Deleting the opinion slot leaves the thread
-mute intact. Deleting the thread binding leaves the rating unchanged.
+In both runs attempt a second initial rating in a singleton scope,
+including after a direct first rating. Hold the prior record and
+credentials fixed. Compare with abandoning the draft locally.
+The losing holder and private counter see the refusal. Eligibility,
+issuer, final-ID verifier, relay and reader see no additional attempt.
+Reuse this comparison in [NP04](nym-personas-and-operation-proofs.md#acceptance)
+when testing standing keys.
 
 ## Next actions
 

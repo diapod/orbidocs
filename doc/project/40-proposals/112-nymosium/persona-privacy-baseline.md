@@ -1,0 +1,322 @@
+# P112-017 – Persona privacy baseline
+
+Status: **Design candidate, revision 1, 2026-12-29. Post-Alpha.**
+Synthetic inputs only. F-01–F-08 here are the P112-017 review findings.
+The [profile decisions](nym-personas-and-operation-proofs.md#persona)
+have their own numbering.
+
+Based on:
+
+- [Challenge 002](../../10-challenges/002-sybil.md)
+- [P112-001 r3](alpha-baseline.md#revision-3) and [P112-014 scope and retention review](authorship-continuity.md#scope-retention-review)
+- [Article X.2](../../../normative/40-constitution/en/CONSTITUTION.en.md#const:art-10.2)
+  and [Article X.7](../../../normative/40-constitution/en/CONSTITUTION.en.md#const:art-10.7)
+
+## Executive summary
+
+Ola can choose to make three acts recognizable as Sowa. That choice
+gives no service permission to learn who Sowa is. If she tries to
+rate the same resource as Zimorodek, only her node and a private
+counter may observe the duplicate attempt. Reserve before revealing
+the author to an issuer, even when the previous rating was direct.
+
+## Context and problem
+
+A private refusal, a simultaneous withdrawal or a recovered backup
+can disclose as much as a published key. Test who can combine facts
+on both success and refusal. A public key can remain recognizable
+after private state expires. A permanent register of private links
+would defeat the purpose of erasure.
+
+## Proposed decision
+
+### F-01. Successor matrix {#views}
+
+Use the exact [r3 IDs](../076-federation-identity-and-network-selector/nymosium-policy-references.md#view),
+[273 cells](../112-nymosium.md#knowledge-matrix),
+[X1–V4](../112-nymosium.md#view-exceptions) and [clocks](alpha-baseline.md#clocks)
+as the input. Preserve every original ceiling for the original
+operation. For standing acts `nym` includes K wherever that nym was
+already visible. `commitment` still means the one-use issuance
+commitment and `handle` the redemption handle. Neither may carry
+enrollment or registry data. Apply this delta only to the new profile.
+
+1. Append the roles and fields below by ID. Start **every** new cell
+   at `none` (–). Replace only the named cells. Each row authorizes
+   only the stated recipient and purpose, including replicas and logs.
+   T retains the r3 meaning. Other codes end at [these clocks](#clocks).
+2. The table covers the pseudonymous publishing path from local
+   choice to verification. A separate direct-author control shows
+   its participant publicly under its existing rule. Never import
+   that field into a nym verification or counter view. Compare both
+   modes at the same counter. Recipient, ballot and benefit views
+   need independent admission outside this matrix.
+3. On any unknown field, role, clock or excessive view refuse the
+   affected operation **before** disclosing it. Preserve authorized
+   historical reads, filing and correction. A new fact, derived ID,
+   join, purpose or longer clock requires another review.
+
+| New field | Maximum meaning |
+| --- | --- |
+| `lineage` | Private enrollment commitment, signer contribution and generation continuity evidence at the enrollment boundary. The last confirmed end belongs here. |
+| `secret` | Effective holder secret, holder input and private registration openings. Never includes the X1 return seed. |
+| `registration` | Federation, K, generation, independently randomized `C_K` and any verified succession certificate. |
+| `key-state` | Current generation status, or a terminal, nonassignable marker scoped to the key. |
+| `consent` | Local choice, plan and per-act authorization revisions. No common consent ID travels. |
+| `raw-tag` | Transient local input to the scoped digest proof. No reuse outside this invocation. |
+| `unit-state` | Hiding head or line commitment, source reservation, remaining budget or mute. Each purpose has its own comparison and cutoff. |
+| `tag-digest` | Purpose-separated digest for equality in one canonical scope. No raw tag or general lookup. |
+| `reservation` | Counter-private hiding request, expected state, opaque retry and disposition, including refusal. |
+| `permit` | Fresh, unlinkable proof of a successful reservation for this use. No common serial across recipients. |
+| `horizon` | Only the predicate that this lineage may act in the requested scope. No generation number or end time. |
+| `status-slot` | Independent per-grant status position and verdict. No participant instruction. |
+
+| Recipient ID | Changes from – | Sole purpose and refusal |
+| --- | --- | --- |
+| `author-node` (new) | `participant`, `nym`, `secret`, `lineage`, `registration`, `key-state`, `consent` H. `act`, `commitment`, `reservation`, `permit` Q. `use-context`, `handle`, `status-slot` L. `raw-tag`, `tag-digest`, `horizon` T. | Local holder vault and prepared operation. No shared support view. Refuse stale consent, uncertain origin or missing openings. |
+| `eligibility` | `lineage` E, `permit` T | Serialize enrollment and qualify only a reserved use. Reject an unproved lineage. No K, tag, failed reservation or final ID. |
+| `issuer` | `registration`, `key-state`, `permit` T, `status-slot` L | Check the current key and one successful request before release. Refuse stale or unrelated proofs. No counter lookup. |
+| `key-register` (new) | `nym`, `registration` B, `key-state` B | Serialize first claim, succession and retirement. Reject another claim. No operation or private enrollment commitment. |
+| `key-status` (new) | `nym`, `key-state` B | Distribute bounded key status independently of act requests. Refuse missing current authority. No unused-key directory. |
+| `domain-counter` (new) | `tag-digest`, `unit-state` U, `reservation` Q, `horizon`, `permit` T | Check one canonical counting unit, continuity and budget. Verify scope consistency on hidden inputs, including the final root and predecessor. No clear scope, author, record ID or searchable act digest. No outward receipt for refusal. |
+| `final-verifier` (new) | `nym`, `act`, `use-context`, `registration`, `key-state`, `permit`, `status-slot` T | Verify one signed final ID for detached evidence. No tag or private revision. Withhold release on uncertain finalization. |
+| `publication-relay` (new) | `nym`, `act`, `use-context`, `status-slot` P, `key-state` T | Store an admitted public copy within its audience. No lookup of registration, private permit or participant. Reject failed admission before indexing. |
+| `public-verifier` | `key-state`, `status-slot` T | Verify signed public records with current evidence for new influence. Defer on stale status. |
+| `execution-custody-quorum` | `status-slot` T | Check the named certificate for this act only. Refuse a different certificate. |
+| `merits-panel`, `originating-case-owner`, `single-finding-appeal` | `status-slot` D | Only if embedded in this act's certificate, under the same Act cutoff. Refuse other acts. |
+
+The expansion has 27 roles and 25 fields (675 cells), including
+every explicit prohibition. Instantiate `domain-counter` separately
+per purpose and isolate state even between replicas of different
+purposes.
+A hidden proof of a predicate conveys no underlying plaintext.
+Keep raw tags local and clear incoming private proofs at T. Keep the
+one-use opening with the r3 issuance commitment, separate from the
+local registration opening. Only the author's node uses H.
+Both node and counter use Q. The participant
+retains separate r3 rights as a notice recipient and may read a
+published copy as a reader. At the counter a refused request has
+only T access to its attempted digest and disposition. It
+creates no durable entry. On success retain only necessary equality
+and budget state under U. Keep any line or predecessor comparison
+hiding and randomized, with the same U cutoff. A technical proof
+that requires another observable field must reopen this table.
+
+### F-02. Inference and disclosure {#inference}
+
+Keep X1 and X2 as the only execution exceptions. Supply **no** K,
+registration, domain digest, public context or second opening to X1.
+Isolate each instruction even for two acts under the same grant.
+The following additions grant no access. Show them with the r3
+disclosures before enrollment and again on material change.
+
+| ID | Inputs and residual inference | Control and comparison |
+| --- | --- | --- |
+| PV1 | A reader can link all signed uses of K indefinitely. A confirmer matching today's excerpt or digest can find K and follow it beyond V3. | Never supply a sibling list, search tool, predicate inputs or extra context. NP09 holds the public corpus fixed. |
+| PV2 | The V4 singleton, issuance timing, an unused successful request or a direct act may identify an author and expose the rest of K's history. A rejected second rating would be especially revealing. | Reserve first. Compare refusal to abandonment in NP04. Show the visibility of accepted but unpublished intents. |
+| PV3 | X2, public status rounds, sparse topics and a correction can associate W1 and W2 and hence two entire standing histories. | Group updates within the original deadline. Measure both rounds against controls in NP08. An appeal cannot undo observations. |
+| PV4 | A register sees repeated K. A domain counter sees equality within a scope. A copied holder secret or collusion can expose more, including in restored archives. | NP09–NP10 combine observations. No recovery of a reusable secret under single-act authority. |
+
+### F-03. Actual control {#control}
+
+Apply [r3 independence](../112-nymosium.md#independence) first.
+For this fixture give registration, key status, the private counter
+and final verification separate controllers, independent of both
+offices, custody, execution and relay. Counter replicas for one unit
+share one decision owner. Keep its private comparisons outside
+the service admitting public records. The author's vault remains
+under the holder's control. Include administrators, hosting, support,
+logs, recovery, backups and emergency rights in the control graph.
+Refuse common effective control before enrollment and suspend new
+dependent operations on drift.
+
+| Joint observation to exercise in NP09 | Risk to measure under collusion and prevent under common control |
+| --- | --- |
+| Eligibility with registration or issuer | Participant joined to K by a common commitment, lookup, ticket or timing. Preserve the r3 warning about colluding offices. |
+| Eligibility with counter | Person joined to private scope history or failed attempts. |
+| Registration with issuer | Use queries exposing intended or abandoned acts to the register. Use local verification and scheduled status material. |
+| Counter with final verifier or relay | A tag digest joined to a recognizable record ID, K or direct author. Use separately randomized evidence at each boundary. |
+| Key status with execution | A generation joined to a case target or withdrawal instruction. No key-specific case callback. |
+
+Separate controllers can collude. Record the combined view even
+where the configuration itself is forbidden. Compare permitted
+combinations too, including a relay acting as a public reader.
+A disclosure cannot excuse an extra identifier or an out-of-budget
+inference. For G1 reject any configuration where an ordinary role
+can reliably resolve a participant to K, including after restore.
+A singleton control can demonstrate a reason to reject the profile.
+It cannot establish that the wider deployment is safe.
+
+### F-04. Key and credential lifecycles {#lifecycle}
+
+| From | Required authority and event | To and effect |
+| --- | --- | --- |
+| Local | Holder creates a fresh standing key for F in S026. Verify its authenticated role and origin on every import. | Local only. No rights. Narrow, pairwise, participant, foreign or unknown origins cannot enter this path. No conversion in reverse. |
+| Local | Holder proves control and continuity. Register serializes a first claim by K across issuers on complete history. | Registered, initially private. No publication or grant follows. |
+| Registered | Register commits activation under current holder proof and key policy. | Active. Only an independently authorized, reserved act may proceed. |
+| Active | Register authenticates a dispute or suspension. Evidence uncertainty also stops use locally. | Suspended authority or local deferral. Require an authenticated fresh clearance before resuming the same generation. |
+| Registered, active or suspended | Holder or separately mandated recovery owner authenticates retirement. Register commits it once. | Retired, terminal. Invalidate dependent new uses within the key bound. Preserve verifiable history. |
+| Active | Holder proves an authorized succession to an unused, same-purpose key. Serialize against the current generation, fencing the old key before successor use. | Retire old K. Register the new generation and require fresh status, permissions and consent. Competing branches defer. |
+| Retired, restored or missing history | Attempt correction, re-enrollment, replay or reassignment. | No revival. Only the recorded successor can claim continuity. Without proof start no successor. |
+
+The fixture checks the local key's declared origin and admitted
+registration history. It cannot certify non-use of copied material
+outside the system. Keep private reset distinct from visible succession.
+A corrected sanction removes only its own constraint.
+
+**Who decides after loss?** Eligibility serializes one effective
+credential lineage per entitlement. On replacement certify a hidden,
+monotone generation and the proven end of **all** earlier authority,
+including outstanding grants and offline rights. Preserve that floor
+through repeated resets. Absence of a row never proves first enrollment.
+Each domain verifies only a proved first lineage, proven continuity,
+or that all earlier rights and restrictions ended before its own
+horizon. Require independent completeness of that history. Eligibility
+cannot clear a private mute. A current epoch, surviving mute, budget
+or benefit period still binds. An opinion or author line with no
+proven end may block replacement indefinitely. If any premise is
+unknown, defer there and keep recourse available. P112-018 must
+demonstrate this predicate without a shared lineage identifier.
+
+### F-05. Time and erasure {#clocks}
+
+Use the r3 controlled clock, UTC seconds and half-open intervals.
+All figures added here are fixture bounds. Apply the earliest
+applicable cutoff. Erase by that instant, including on failure,
+restore and offline replicas. No later grant, reply, retry, renewal,
+appeal or key rotation extends the original record. Uncertain time
+blocks dependent use. Test deletion of copies, journals, indices,
+backups and recovery keys. A restored replica must prove current
+history and erasure before serving.
+
+| Code | Start, cutoff and action |
+| --- | --- |
+| T, E, L, R, D | Inherit [all r3 timers](alpha-baseline.md#clocks). For `lineage` use the specific enrollment's E. Rejecting enrollment leaves only T. Each fixture enrollment lasts at most one day. For unused enrollment at day 0, E ends on day 31. Use continuity-proven renewals for longer runs. Lost continuity after E defers, even on a different device. |
+| H | Local S026 secrets and references only while needed. In the fixture retire the local generation at day 60 from creation at the latest. Erase each opening and key on local retirement or earlier abandonment. Erase each local credential by its enrollment end. Carry effective secret continuity through proved renewals only, capped at day 60 in these runs. Revoke consent immediately on cancellation and erase that local choice by its original plan or act cutoff. Require positive current consent after loss. |
+| B | From registration commit to its fixed expiry at day 60, even if never published. End private activity on retirement. Keep only a nonassignment marker and necessary signed revocation evidence to the same cutoff. Erase rejected preparations at T. After erasure require independent positive history or defer. Never reconstruct a roster from public copies. |
+| Q | Per preparation, at most 5 minutes from reservation start, including pending and retry state. Clear failure inputs at T. At the counter keep only opaque successful retry state after resolution. A consumed or expired preparation authorizes no new use. Missing confirmation cannot free an uncertain commit. |
+| U | For Whisper keep the minimum digest and decision through the 24-hour test epoch. For opinions, thread lines, budgets and mutes apply the four independent [AU03–AU04 cutoffs](authorship-continuity.md#scope-retention-review) from the respective first commit, window or decision. Keep no private cross-purpose join. |
+| P | In the test relay delete its copy by 60 days from first admission or earlier loss of audience permission. Do not equate that with global deletion or an end to counting. Public copies, excerpts and recognized succession may outlive every private clock. |
+
+Q limits preparation. L separately limits the issued credential,
+its status slot and ticket. At the author node erase preparation
+copies of scope and handle by Q. Retain the issued scope through
+the credential lease and the handle only through its ticket lease.
+A reply needs fresh preparation within the remaining grant lifetime.
+If preparation starts at second 0 and issuance at 60, end Q at 300.
+The grant lasting to second 360 cannot revive Q. Expiry of a
+pending request can still leave a committed U decision.
+
+Use common five-minute status rounds, including empty rounds.
+Require a current key verdict no older than one round and stop new
+uses at most 15 minutes after retirement, including propagation and
+clock error. Charge all batching against the original deadline.
+Keep one-act opening separate from key and counting state. At the
+last possible use of the grant plus 30 days close general opening.
+Only a timely, isolated hold can preserve its one act for up to
+seven more days. Keep no raw tag or private proof transcript in a
+retry record, custody deposit, archive or restored state.
+
+### F-06. Consent across devices {#consent}
+
+The holder's devices share one authoritative order for each local
+choice. Reuse the [plan revision checks](../112-nymosium.md#nym-pool-reuse).
+Keep the order and the list of linked acts private to the holder.
+A remote issuer never arbitrates consent across personas.
+
+1. Approve enrollment and registration separately. Preview observers,
+   public links, irreversible exposure and alternatives in [P098](../098-alpha-ui.md#persona-review).
+2. Approve exact issuance or a bounded plan with explicit uses, count
+   and expiry. A plan may authorize those preparations only. One
+   manual request creates no plan. Require current authority before
+   reservation and before each disclosure. A denied slot stops here.
+3. Approve each act on the actual candidate, key and generation,
+   audience, scope, policy and proof profile. Any change requires
+   fresh approval. Recheck the latest revisions at signing and
+   serialize the final check with release to transport. A stale
+   or disconnected writer may keep a local draft only.
+4. Cancellation wins against any later handoff, even after signing.
+   Stop new work, abandon only proven uncommitted preparations and
+   reconcile a possible handoff without resending. A release ordered
+   first can still arrive. No cancellation promises recall or unlinking.
+
+For NP09 use a one-hour plan starting at enrollment and an act
+choice limited to its five-minute preparation. Registration consent
+ends by B, issuance consent by its request deadline. Cancelling a
+plan stops future preparations. Cancelling a specific act also
+fences that act's pending release.
+
+### F-07. Independent activation {#activation}
+
+Keep this candidate outside [P076-048 r1](../076-federation-identity-and-network-selector/nymosium-policy-references.md#view).
+Alpha requires `nym-role-view.v1` revision 3. Even two matching pins
+to this delta fail NR04 and N01D. Preserve the existing grants and
+their refusal to authorize standing reuse. Never translate them.
+
+A future mandate needs a separate profile, reviewed revision and
+independently trusted digest of the complete expanded matrix,
+purposes, clocks, control graph and exceptions. Compare accountability,
+review and effective issuance against that pin at Genesis, installation,
+enrollment, restore and use. Require the same disclosure projection
+at [P105 review](../105-swarm-genesis-founding-ceremony.md#nymosium-review)
+and in the node UI. On any mismatch refuse the new path. New authority
+or wider access needs fresh review, grant and consent. Keep the
+act-time basis for review and check current status for new effects.
+Do not merge incompatible counts or silently switch identity modes.
+P112-018 owns feasibility with P076 and P113. No live pin is assigned.
+
+## Trade-offs
+
+The fixture favors bounded storage and refusal after evidence loss.
+A shorter private lifetime can end the ability to advance an opinion
+while it still counts. Local consent can also block offline release.
+Hiding a denial requires an extra private step even on a local grant
+hit. The alternative of checking a duplicate only at redemption
+exposes losing authors in sparse scopes.
+
+## Failure modes and mitigations
+
+| Failure | Required response |
+| --- | --- |
+| Counter timeout or ambiguous finalize | Reconcile the original reservation privately. No second charge, public fallback or reuse on expiry. |
+| Deadline or latest consent unknown | Defer new authority. Preserve the draft locally and allow correction or protected reporting. |
+| A reader or joint operator learns an undeclared link | Stop admission. Review the affected cell, inference, controls and tests together. Never broaden access by implementation convention. |
+
+## Open questions
+
+Can the proof hide the exact final record from the counter, validate
+lineage horizons without a persistent index and stay within P104
+budgets? Can the permitted combinations pass the inference limits
+in sparse contexts? A negative result in [G1–G6](nym-personas-and-operation-proofs.md#gates)
+rejects the profile. No replacement authority follows from this draft.
+
+## F-08. Acceptance inputs {#vectors}
+
+Use [N01](alpha-baseline.md#jurisdiction) as the control. In a separate
+synthetic successor fixture add two devices for Ola, another holder,
+two issuance endpoints, two replicas of a single counter per purpose,
+the independent roles above and two readers. Use distinct keys Sowa
+and Zimorodek, a separate direct author control, topic W with W1
+and W2 and control topic Z. Set day 0 to 00:00 UTC on 2026-01-01.
+Change one input per negative run. Record synthetic expected fields,
+role, outcome, effect count, erasures and clock in each trace.
+Never log real proofs or private inputs to supply test evidence.
+
+| Trace | Inputs and expected result |
+| --- | --- |
+| NP01 | Create Sowa offline. No grant follows. In F register and activate it, then use three exact grants for a W1 report, a reply under verified root J and a textless 4 for pair M. Both readers recognize one K and three independent acts. Change the key origin to narrow, pairwise, unknown or foreign, and attempt the reverse conversion. Deny each. Repeat N05 and N06 on r3, including reset, renewal and a mixed profile. No new path or combined count. |
+| NP09, views | Compare each role and joint view in [F-03](#control) on a used grant, unused grant, refusal, changed audience and recovery. Inject a shared retry ID and, separately, a digest beside a recognizable final ID. Repeat with a recognizable root ID in the counter. Detect and refuse all three. Include issuer refusal after a successful reservation separately from NP04's private denial. Repeat N17 singleton and two-holder controls. Show PV2 before enrollment. |
+| NP09, confirmation | Reuse [AP06](../113-federation-accountability-policies-and-delegated-sanction-authority.md#acceptance). Hold public signed corpus, current serious act, outcome and measure fixed. Vary only the qualifying prior findings. Match the act by digest, then by excerpt. Both can reveal K and its public history. After normalizing independent local IDs and harness time require byte-identical authorized confirmation views, with no indication of actual prerequisites. Repeat at D and after restore with no retained view. |
+| NP09, consent | Cancel on the phone before reservation, after eligibility, after issuance, then after laptop signature but before handoff. No further disclosure or send. Repeat with a stale snapshot and without access to the latest revision. Change only the audience. Require new consent. Cancel after uncertain handoff and recover a single outcome without resend. |
+| NP10, clocks | At −1, 0 and +1 second relative to each [cutoff](#clocks) inspect live and restored stores. Run both AU03–AU04 orders. Under N13 give replies A and B one certificate ending at minute 5. Hold A alone on day 29. At day 30 plus 5 minutes only the isolated A remains open. At day 37 plus 5 minutes neither does. A later grant never extends B. |
+| NP10, archive | Inspect archives, traces, snapshots and backups for raw tags, proof transcripts and cross-owner joins, including after denied attempts. Require zero. Insert a raw tag in a test backup and require detection. At B try to reassign retired K from a restored register. Refuse even with an otherwise valid credential. |
+| NP10, loss | Lose K, its opening, the effective secret and then the whole vault in separate runs. Require independent succession or no use of K. Recover proven original continuity or defer at each affected domain. Reset twice during a mute. A later reset cannot clear it. A continuing rating blocks a fresh slot even after U. Restore the original material with a stale grant and require current admission. |
+
+## Next actions
+
+Use these as design inputs to [P112-018–021](../112-nymosium.md#tracker).
+Verify the private denial, withdrawal and archive comparisons in
+NP04, NP08 and NP10 before selecting a proof profile. P112-019
+models decision order. P112-020 and P112-021 exercise and qualify
+the named traces independently. Neither this review nor the model
+supplies runtime evidence.
