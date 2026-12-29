@@ -605,6 +605,62 @@ profile agreed with P013. Alpha keeps the existing source lifetime.
 Both on-demand and batch certification still require the exact context
 at issuance. An absent context never acts as a wildcard.
 
+## Opinion and comment credentials {#discussion-credentials}
+
+**Post-Alpha proposal, 2026-12-29.** [P112-014](112-nymosium.md#authorship-continuity)
+distinguishes the nym a reader recognizes from the right to sign one
+kind of act. Keep the existing participant profiles and the Whisper
+certificate unchanged. A valid Whisper credential never authorizes a
+comment or rating.
+
+Reuse S026 key custody, P015 possession checks, prepared issuance,
+renewal and status handling. Use the P112 split issuer and private
+reservation boundary. Keep one protected local binding for the selected
+principal, federation, admitted profile, kind and exact scope. A narrow
+nym uses an independent key. Do not copy a participant identity, a
+private reservation or an unrelated succession chain into a public proof.
+
+For an opinion, bind the exact [P026 primary resource](026-resource-opinions-and-discussion-surfaces.md#authorship-continuity).
+Issue the [detached advance proof](112-nymosium/authorship-continuity.md#opinions)
+only for the final signed ID selected by the private decision owner.
+The credential alone cannot advance the rating.
+For a comment, bind the verified [P035 thread or one-use opening](035-agora-topic-addressed-record-relay.md#discussion-admission).
+Certify the allowed operation, topic, kind, schema, audience and disclosure
+together. A later P112-016 persona may provide wider public recognition.
+It still needs a separate exact grant for each scope. Never infer one
+from an omitted field or construct one from independent allowlists.
+Within a thread a valid credential may cover several replies under
+the same terms. Reserve one author line per holder and verified thread
+across devices. A root opening consumes that author's slot on finalization.
+Require current status and a distinct signed act proof for each reply.
+A current credential covering the effective policy needs no issuer
+round trip. Stale or insufficient evidence stops the reply. Never
+reuse a consumed nonce or an opening grant.
+
+Keep the public author line through short renewals. When a key changes,
+require a verified successor proof within the same boundary. A private
+reset that breaks continuity cannot claim the old line. Recovery must
+reconcile the current predecessor, status and private reservation before
+signing. No ticket, epoch change or reset grants a second opinion.
+Do not copy Whisper's expiry or reset semantics into discussion history.
+
+P015-015 must bind these decisions to a reviewed proof version before
+Schema Gate. Exercise the credential legs of [AU01–AU08](112-nymosium/authorship-continuity.md#acceptance)
+with independent counters, scope substitution, conflicting successors,
+lost replies, stale backups and restricted re-enrollment. Keep the
+issuer vectors independent of P035 runtime admission.
+
+## Benefit claims after key retirement {#benefit-binding}
+
+[P114-002](114-private-reputation-and-benefits-across-nyms.md#collection)
+proposes a private receipt authorized while the signing nym is live.
+Bind the exact accepted act, hidden beneficiary and fresh award return
+public key before retirement. Verify the source owner's countersignature.
+Keep that receipt separate from issuance transcripts, public succession
+and renewal. PB01 must work without the old signing key. PB09 must
+refuse a new binding claimed after deletion. A claim proves no right
+to speak as the retired author. Existing certificates remain unchanged.
+
 ## Optional Confidential Affiliation Attestation {#confidential-affiliation-attestation}
 
 Proposed post-MVP direction (2026-11-04); no runtime or new credential-suite
@@ -870,6 +926,7 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-012 | Context identity across publication windows | todo | P015-003; P015-005 | Prove a locally admitted context survives independent per-epoch publication grants while preserving existing signed contexts. Qualify later-epoch relations and the reachable counting window against the [joining contract](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#profile-and-carrier-migration). | P013-DFR-004; P013-ADC-004 |
 | P015-013 | Separate private exchange format from authority and identity before release | todo | P015-003; P013-PEX-001 | The next inner revision or PEX offer triggers this migration before adding another wrapper. Adopt a versioned shape, explicit stable grant family, artifact identity and replay namespace, and purpose-bound signature domains with the version in the signed preimage. Coordinate the cutover with the [AD identity namespace enablement gate](013-whisper-social-signal-exchange/author-disclosure-conditions.md#executor-and-accountable-abandonment), preserve historical readers and require a separately adopted bootstrap policy. Requalify ordinary issuance, joining Gate B and the four ADC release cells together before release. | P013-DFR-004; P013-ADC-005; P013-ADC-006 |
 | P015-014 | Limit status correlation in the accountable profile | todo | P112-003, P015-013 format freeze | Supply issuer vectors for short leases, renewal only on current clearance, scheduled effect and status batches, urgent withdrawal within the original bound, sparse topics and restarts. Keep source withdrawal available until final influence. P112-005 checks issuance and P112-008 qualifies N09/N17 end to end. |
+| P015-015 | Bind narrow opinion and comment credentials after Alpha | deferred | P112-014, P112-005, P015-013 | Qualify [discussion credentials](#discussion-credentials) against AU01–AU08 issuer fixtures. Prove exact-use isolation, idempotent reservation and renewal, independent erasure of opinion and thread state, refusal on missing continuity and verified succession without a cross-scope handle. | P035-021, P026-018, P112-015 |
 
 ## Next Actions
 

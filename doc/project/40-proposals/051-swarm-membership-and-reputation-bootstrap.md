@@ -393,6 +393,18 @@ For accountable nyms, any such projection stays private and requires
 an independently upheld finding under [section 23](#private-execution).
 Thresholds alone cannot establish authorship.
 
+#### Private positive recognition after Alpha {#positive-benefits}
+
+[P114-004](114-private-reputation-and-benefits-across-nyms.md#recognition)
+proposes a holder-presented proof of distinct, independently validated
+contributions in one domain. Keep the finding requirement above.
+P114-001 must establish the independent validation mandate and review
+path before activation. A threshold, payment or sanction decision alone
+cannot establish a benefit. Never use a case opening for this purpose.
+Preserve the original signal subject. Count its private derivative
+at most once together with that signal. PB02–PB04 cover decay,
+correction, self-dealing and the limits of selective presentation.
+
 ### 6. Public Adjudication Must Separate Alarm from Sanction
 
 For public objects in a public or otherwise reputation-bearing pseudonymous

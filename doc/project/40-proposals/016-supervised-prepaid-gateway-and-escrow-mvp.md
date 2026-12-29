@@ -572,6 +572,20 @@ job. Verify the release against the terminal receipt before evaluating the
 award. A provider payment cannot double as proof that the intermediaries
 received their shares.
 
+## Proposed private benefit settlement {#private-benefits}
+
+[P114-005](114-private-reputation-and-benefits-across-nyms.md#settlement)
+requires a separate decision on pooled funding and single-use redemption.
+The host still knows the account owner. Keep public author IDs, act
+digests and issuance references out of postings and annotations.
+The MVP hold binds a known payee and contract. Neither a fictitious
+contract nor an administrative adjustment may stand in for admission
+of a new transfer class. Use synthetic ORC balances for PB06–PB07.
+Reconcile uncertain postings before closing the shared pool. Return
+only the verified residual. An issuer cannot infer the unspent part
+of a particular blind award from missing receipts. Creator credits need their
+own admitted instrument and cannot be booked as ORC by renaming a unit.
+
 ## Separation from Reputation
 
 Settlement facts and reputation facts should remain distinct artifacts.

@@ -1889,6 +1889,16 @@ across backups and recovery paths under [LC08](112-nymosium.md#mpc-acceptance).
 Report the limits of destruction evidence, including copies made before
 erasure. Approval of a custody envelope cannot qualify this construction.
 
+<a id="private-benefits"></a>
+
+**Separate post-Alpha review.** [P114-003](114-private-reputation-and-benefits-across-nyms.md#reuse)
+needs independent assessments of issuance, hidden beneficiary binding,
+status and redemption soundness, and of long-term unlinkability across
+archived receipts, proofs and ledger observations. Include issuer
+collusion, recovery and key rotation in the PB08 evidence. Admission
+of a signature or transport suite cannot qualify either property.
+This research does not block P104 closure.
+
 **Versioning.** Three things change independently:
 
 | What | Where | Changes when |

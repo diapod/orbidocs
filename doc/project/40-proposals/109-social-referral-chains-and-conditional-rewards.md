@@ -441,6 +441,16 @@ Absence forfeits nothing. At that cutoff send unresolved disputes to the
 agreed appeal procedure. Record missing clearance or uncertain transfers
 under reconciliation. Timeout authorizes no payment or refund.
 
+<a id="private-claims"></a>
+
+**Alternative under review.** [P114](114-private-reputation-and-benefits-across-nyms.md#collection)
+allows later collection under a separate holder-presented profile.
+The pilot above retains its private account binding and automatic
+posting deadline. A future agreement would have to name the claim
+window and unclaimed-share rule up front. Never switch modes during
+settlement, expose the referral path to redeem a claim or add a
+benefit to the gift-only profile.
+
 **Settlement.** At agreement, authorize evaluation of the signed promise
 by the designated settlement owner. Require no further requester signature
 after a qualifying automatic release. Create at most one award per request

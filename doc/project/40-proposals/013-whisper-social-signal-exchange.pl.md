@@ -255,6 +255,16 @@ W tym samym kontekście i epoce P015 zachowaj jedno źródło mimo odnowienia
 certyfikatu lub zmiany klucza uczestnika. Prywatne dowody sprawy pozostają
 poza sygnałem. Sam ślad nie zwiększa liczby źródeł.
 
+<a id="private-benefits"></a>
+
+[Przykład z P114](114-private-reputation-and-benefits-across-nyms.md#collection)
+dotyczy propozycji na okres po alfie. Autor publicznej pogłoski może
+zgodzić się na odrębne uznanie swojego wkładu. Sama publikacja ani
+osiągnięcie progu źródeł nie uprawniają do zapłaty. Dowód uprawnienia
+do nagrody pozostaje poza sygnałem i rachunkiem źródeł. Wyłącz z tej
+ścieżki chronione zgłoszenia. Publikacja przez opiekuna nie daje mu
+prawa do odbioru nagrody w imieniu osoby zgłaszającej.
+
 ### 2.1. Pochodzenie webowe zachowane przy publikacji {#web-origin-publication}
 
 Przyjęte rozszerzenie projektu, 2026-11-04; P013-WEB-001/002 mają status `todo`.

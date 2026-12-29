@@ -794,6 +794,15 @@ host-owned (P016). **N-way split is post-MVP**, deferred to a dedicated
 here to avoid collisions), informed by the Creator-Credits attribution graph and by
 `contributor/weights[]` already carried on the answer.
 
+#### Private collection of an allocation {#private-benefits}
+
+[P114-006](114-private-reputation-and-benefits-across-nyms.md#domains)
+could deliver an independently authorized creator allocation after
+the contribution policy has settled authorship, dependency shares and
+beneficiary limits. A weight alone authorizes no payment. Test PB05
+against repeated paths and multiple nyms of one beneficiary. Leave
+the single-provider settlement and answer schema unchanged.
+
 ## Schema Conventions, Identifiers, and Invariants
 
 All Corpus contracts MUST follow the repo's existing signed-artifact conventions (as in

@@ -44,6 +44,8 @@ an appeal and recovery after restart.
 The Alpha gate must pass with on-demand issuance alone. Both paths
 require the exact Whisper context before certification.
 [Late context binding](#late-context-binding) is post-Alpha research.
+The [opinion and comment profiles](#authorship-continuity) are a
+separate post-Alpha proposal. Neither changes the Alpha author kinds.
 
 Run this path with the [P113 fixed policy](113-federation-accountability-policies-and-delegated-sanction-authority.md#profile).
 P112 verifies identity continuity and current authority. P113 verifies
@@ -138,6 +140,33 @@ apply this same boundary to F2F08 and F2F10. A local read of authorized
 history grants no current public influence. Never attach a private
 participant binding to a copy or equate the forwarding peer with the
 author. No change to the frozen Alpha knowledge matrix.
+
+#### Authorship continuity for opinions and comments {#authorship-continuity}
+
+**Post-Alpha proposal, 2026-12-29.** Let the author choose which
+acts readers can recognize as theirs. Offer a nym for one exact resource
+when rating it and a nym for one thread when commenting. A community
+nym or a standing author nym needs separate admission and consent.
+Direct participant authorship remains an explicit option where allowed.
+If the chosen mode fails, stop and let the author decide.
+
+The [scope and publication rules](112-nymosium/authorship-continuity.md#scope)
+separate public recognition, permission to act and private accountability.
+Changing keys cannot multiply an opinion's weight or reset a restriction.
+Each act keeps its own evidence. A public thread or resource link grants
+no search across a participant's other nyms. Preserve the existing
+protected reporting path whenever attribution could invite retaliation.
+
+#### Private recognition and benefits {#benefits}
+
+[P114](114-private-reputation-and-benefits-across-nyms.md#collection)
+proposes a separate opt-in right to collect a benefit for an admitted
+act, including one signed by a retired nym. A new profile must prove
+the beneficiary's entitlement without disclosing a participant or using
+`sealed/binding`, `subject/ref`, an eligibility ticket, a status slot
+or a return address for collection. Never open a case to grant credit.
+P114-001 owns its own role review. No Alpha matrix cell, retention
+deadline, author profile or protected reporting path changes.
 
 #### Protected reporting and help {#protected-reporting}
 
@@ -1309,6 +1338,10 @@ a successor baseline before widening any frozen view.
 
 ## Implementation Recommendations {#reuse}
 
+For P112-014–016 use the [division of responsibilities](112-nymosium/authorship-continuity.md#reuse)
+between the P015 credential, P035 envelope and P026 projection.
+Do not extend the Whisper source counter to other kinds.
+
 | Reuse first | Minimum new work |
 | --- | --- |
 | [P059](059-participant-and-nym-key-role-derivation.md), S026, [P104](104-post-quantum-cryptographic-migration.md) and [P032](032-key-delegation-passports.md#shared-verification-operations) | Use the vault, purpose-separated descriptors and bounded verification. Add versioned signing domains for each statement, negative vectors and independent custody. Never reuse the participant recovery key for case opening. |
@@ -1506,6 +1539,9 @@ correction. Run identical traces against the owning Rust transitions.
 Measure real timing, erasure and multi-process behavior separately.
 
 ## Acceptance Criteria {#acceptance}
+
+[AU01–AU10](112-nymosium/authorship-continuity.md#acceptance) cover the
+separate discussion proposal. Keep Alpha N05 on the participant path.
 
 Use a controlled clock, distinct custodians, two participant nodes under
 independent operators, an actual Agora and two issuer entry points.
@@ -1816,8 +1852,12 @@ independent. Each row needs its own evidence before closure.
 | P112-011 | Optional | todo | P112-003, P112-005 | Applicant, eligibility and P015 owners implement [bounded batch certification](#nym-pool) over the reviewed exchange. Freeze limits, independent outcomes and exact retries. Pass NB01 and the batch isolation checks in NB07. |
 | P112-012 | Optional | todo | P112-011, P112-006 | S026, applicant and publishing owners implement protected inventory, atomic assignment and current admission without an issuer round trip on a hit. Pass NB02, NB04 and the binding race in NB06, including restart and restore. |
 | P112-013 | Optional | todo | P112-012, P112-008 withdrawal and status checks | Applicant and S020 owners implement [consented background refill](#nym-pool-reuse), scheduled budgets, cancellation, reconciliation and erasure. Pass [NB01–NB07](#nym-pool-acceptance) together, including N09 and N17, before enabling the option. |
+| P112-014 | Later | todo | P112-001 r3, P112-003, P026-017 | Privacy and policy owners review [narrow scopes](112-nymosium/authorship-continuity.md#scope), final-ID commitment, cross-device thread reservations, migration, issuer separation and detached proof delivery. Pin separate [opinion and thread retention schedules](112-nymosium/authorship-continuity.md#retention), including deletion and refusal after evidence loss. Resolve the open questions and freeze AU01–AU08 inputs before implementation. Preserve the Alpha matrix. |
+| P112-015 | Later | deferred | P112-014, P112-009, P015-015, P035-021, P026-018 | Node and UI owners qualify the narrow modes from reviewed choice to independent readback, recovery, remedy and appeal. Include mixed direct and nym authors in AU02 and both erasure orders in AU03–AU04. Pass [AU01–AU08](112-nymosium/authorship-continuity.md#acceptance) and rerun N05 without changing Alpha. |
+| P112-016 | Later | deferred | P112-015 | Community and authoring owners specify and separately admit wider personas, explicit linkage previews and withdrawal. Repeat AU01–AU08 with mixed modes and pass AU09–AU10 before enabling either option. |
 
-First complete the entire functional path with minimal diagnostics.
+For the Alpha rows, first complete the entire functional path with
+minimal diagnostics.
 After all cases pass, repeat on fresh candidates for formal qualification.
 Retain redacted evidence and verify it independently against the pinned
 Node and Orbidocs revisions. Record the result under the
