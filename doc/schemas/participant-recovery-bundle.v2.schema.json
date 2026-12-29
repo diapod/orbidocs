@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:participant-recovery-bundle:v2",
+  "title": "Participant recovery bundle v2",
+  "description": "Local P059 copy sealed to the participant's public recovery recipient. Import takes the expected capsule digest from the operator's independent recovery record.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "x-dia-basis": [
+    "doc/project/40-proposals/059-participant-and-nym-key-role-derivation.md"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "capsule",
+    "capsule/sha256",
+    "case-keys/results"
+  ],
+  "properties": {
+    "schema": {
+      "const": "participant-recovery-bundle.v2"
+    },
+    "capsule": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "minLength": 1655,
+      "maxLength": 22369622,
+      "description": "Unpadded base64url encoding of the exact OBXVRE01 capsule bytes."
+    },
+    "capsule/sha256": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50,
+      "description": "Fingerprint for the operator to record separately at export."
+    },
+    "case-keys/results": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "$ref": "nym-case-recovery-result.local.v1.schema.json"
+      },
+      "description": "Diagnostic result for the optional case projection from the latest cumulative vault."
+    }
+  }
+}

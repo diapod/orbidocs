@@ -77,6 +77,11 @@ schema_for_file() {
     *.agora-matrix-homeserver-admission.v1.json) echo "$SCHEMAS_DIR/agora-matrix-homeserver-admission.v1.schema.json" ;;
     *.agora-admission-receipt.v1.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v1.schema.json" ;;
     *.agora-admission-receipt.v2.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v2.schema.json" ;;
+    *.agora-slice-recovery.local.v1.json) echo "$SCHEMAS_DIR/agora-slice-recovery.local.v1.schema.json" ;;
+    *.agora-topic-slice-core.v1.json) echo "$SCHEMAS_DIR/agora-topic-slice-core.v1.schema.json" ;;
+    *.agora-topic-slice-manifest.v1.json) echo "$SCHEMAS_DIR/agora-topic-slice-manifest.v1.schema.json" ;;
+    *.agora-topic-slice-page.v1.json) echo "$SCHEMAS_DIR/agora-topic-slice-page.v1.schema.json" ;;
+    *.agora-topic-slice-request.v1.json) echo "$SCHEMAS_DIR/agora-topic-slice-request.v1.schema.json" ;;
     *.agora-admission-receipt.v3.json) echo "$SCHEMAS_DIR/agora-admission-receipt.v3.schema.json" ;;
     # Explicit versioned P084 fixture families; legacy aliases remain below.
     *.artifact-custody-configuration.local.v1.json) echo "$SCHEMAS_DIR/artifact-custody-configuration.local.v1.schema.json" ;;
@@ -2040,6 +2045,10 @@ validate_with_ajv() {
       ajv validate --spec=draft2020 --strict=false -s "$schema_file" \
         -r "$SCHEMAS_DIR/witness-signing-request.local.v3.schema.json" \
         -d "$data_file" >/dev/null
+      ;;
+    *agora-topic-slice-manifest.v1.schema.json)
+      ajv validate --spec=draft2020 --strict=false -s "$schema_file" \
+        -r "$SCHEMAS_DIR/agora-topic-slice-core.v1.schema.json" -d "$data_file" >/dev/null
       ;;
     *agora-admission-receipt.v3.schema.json)
       ajv validate --spec=draft2020 --strict=false -s "$schema_file" \

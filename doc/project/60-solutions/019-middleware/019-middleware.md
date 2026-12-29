@@ -521,6 +521,48 @@ The executor class is not the authority boundary by itself. Authority comes
 from host-owned grants: module authtok, capability passport, local config,
 dispatch gate, schema validation, timeout, size limits, and audit policy.
 
+### Proposed direct-copy decisions {#f2f-flow}
+
+For [P042-F2F-005](../../40-proposals/042-inter-node-artifact-channel.md#f2f-disposition)
+reuse a registered JSON-e Flow instance with an explicit input projection,
+bounded render and respond steps and empty `allowed_calls`. Its local
+output has the same contract as the static choice. Validate both in
+the domain acceptor. Keep owner resolution, grant checks, quota, writes
+and release in host services. In F2F03 compare both choices and reject
+a missing instance, forbidden call or invalid response before any write.
+This profile adds no general storage capability to AD admission.
+
+Use the frozen [P042-F2F-005 probe plan, revision 1](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#revision-1).
+Load the [FD01 executor fixture](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#flow)
+through `JsonEFlowExecutor`. Supply only the minimal invocation before
+applying `context_projection`. Restrict steps to render and respond.
+Check `allowed_decisions`, extra grants and host values independently
+of `allowed_calls`. In [FD02](../../40-proposals/042-inter-node-artifact-channel/f2f-disposition-probes.md#fd02)
+reject a direct AD result even if the generic Flow acceptor would
+decode it. Inspect internal step traces and error paths in FD10.
+Sampling settings alone cannot protect the evaluator's input.
+In the [F2F03 fixture](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#fixtures)
+invoke the evaluator only within the exact local-copy owner. Neither
+a Flow output nor sender metadata can supply the verified grant,
+declare protocol support or authorize replay.
+
+Use recorded [P065 decisions](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#rules)
+for P042-F2F-005. It can run independently. In
+[P065-F2F-003](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#controls)
+exercise the host that produces those decisions. Compare only the
+bounded output. A host refusal stops both paths. In F2F03
+give the template only permitted purpose, outer kind, length and
+bounded policy outcomes. In F2F09 reverse group order and lower a cap.
+Both paths must see the same effective constraint without receiving
+contact IDs, memberships, grant bytes or the underlying counters.
+
+Use [FI03](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-integration.md#fi03)
+to repeat FD01 and FD02 with the real policy and storage owner.
+Change the registered template under the same name during staging.
+The host must detect the revision change before commit. Compare
+the effective target and hold with the static control, including
+the shorter duration.
+
 ### Multiplexed Channel Direction
 
 P080's active channel uses V2 hello, acceptance, frame and host-capability-call

@@ -88,7 +88,7 @@
         },
         "vault/profile": {
           "type": "string",
-          "const": "agora-vault-entry.v1"
+          "enum": ["agora-vault-entry.v1", "agora-vault-entry.v2"]
         }
       }
     },

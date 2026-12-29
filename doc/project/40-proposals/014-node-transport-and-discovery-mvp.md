@@ -395,6 +395,18 @@ state it should already exist as a local persistence cache:
 This keeps one coherent transport view per node identity and avoids conflicting
 capability or endpoint state for the same `node-id`.
 
+**Optional experiment beyond MVP.** The
+[P110 route profile](110-dns-independent-federation-bootstrap.md#distributed-endpoint-discovery)
+reuses the advertisement codec, signer and sequence checks for a known
+HTTPS directory and a WSS seed. Keep separate role histories in that
+profile, even on one node. DNS aliases and OpenDHT networks for the same
+role share one signed URL set and sequence history. Leave v1 unchanged.
+A verified directory route can start catalog discovery
+without dialing a peer. For [OD06](110-dns-independent-federation-bootstrap.md#dns-independent-bootstrap)
+apply [P043](043-node-address-attestation-fallback.md) before dialing.
+Supply the selected IP to the socket layer, preserve the WSS URL and
+require a fresh handshake with the expected node after a move.
+
 To prepare the later rotation layer without turning it into a live MVP feature,
 node-id succession should be expressed as a separate proof artifact rather than
 as an inline `node-advertisement.v1` field. Advertisements remain reachability
@@ -476,20 +488,20 @@ This means:
 [P104](104-post-quantum-cryptographic-migration.md) makes the carrier a
 post-quantum hybrid: X25519MLKEM768 (RFC 10024) is required between Orbiplex
 nodes by default and offered first elsewhere (P104-002). P104-014 sets the
-applicable carrier and session floors. Session v2 uses static node
-descriptors `session-x25519+mlkem768@v1` (P104-007) or
-`session-p384+mlkem1024@v1` (P104-026). Each endpoint verifies its
-peer's P104 §7.7 node binding for purpose `session` and the exact suite
-required by the negotiated profile. The static session keys come from
-independent node seeds under P104 §7.3. An envelope KEM descriptor or
-signer handle cannot authorize a session operation.
+applicable carrier and session floors. The current session v2 candidates
+use static node descriptors `session-x25519+mlkem768@v1` (P104-007) and
+`session-p384+mlkem1024@v1` (P104-026). They are proposals outside the
+P108 v1.0 registry. An envelope key or its signer handle is refused at
+session admission.
 
-P014 owns the signed offers and selection, both peers' expected static
-key references, ephemeral shares, ordered 3DH terms, ML-KEM direction and
-contribution, authenticated transcript and key confirmation. Before freezing
-each profile, P104-007 and P104-026 must publish its reviewed schedule
-and independent peer vectors. Qualification of X-Wing or MLKEM1024-P384
-covers the envelope KEM only. TLS authenticates the endpoint.
+P014 owns the signed offers and selection, both peers' expected key references,
+static and ephemeral roles, ordered 3DH terms, ML-KEM direction, authenticated
+transcript and key confirmation. Begin P104-007 and P104-026 with a review of
+that schedule, including what remains confidential after later compromise
+of each long-term key. Where the reviewed schedule requires a static descriptor,
+publish independent Rust/Python fixtures and the suite in a P108 v1.x revision.
+A static key then needs its own purpose-specific binding and independent
+provisioning. The peer vectors and live admission qualify the reviewed profile.
 Since the 2026-11-29 revision of P104, `node-id` is the
 digest of the node's composite key descriptor (P104 §7.3, §7.6) instead of an
 Ed25519 `did:key`; existing `did:key` identifiers keep their meaning. P104
@@ -694,6 +706,18 @@ already expose the smallest peer-state transition traces:
 
 Without those, an operator cannot tell whether the node is isolated, flapping,
 or gradually building a live peer set.
+
+**Planned service migration (P104-013).** Supply P025-013 with a
+versioned composite successor to `capability-advertisement.v1`.
+Carry the signing descriptor and verify the node CID, signature,
+lineage, capability and [P024-014 passport digest](024-capability-passports-and-network-ledger-delegation.md#service-scope).
+Check freshness and replacement order before projection. A node cannot
+assert federation status through its advertisement. Test substituted
+nodes, stale sequences and mixed profiles with [P076-049](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance).
+Supply signed advertisement fixtures for
+[SJ01](076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance) before live exchange.
+Check them at registration. Keep live exchange out of offline root
+validation.
 
 The capability advertisement should not try to describe the whole implementation.
 It should publish passport-form capability assertions plus one small

@@ -91,21 +91,18 @@ cases, but may remain part of audits of earlier cases.
 
 ### 5.1. For `U2`
 
-The default quorum is `2 of 3` `active` or `restricted` chambers, of which at least:
+The default quorum is `2 of 3` `active` or `restricted` chambers authorized
+for `U2`. The approving set must include both of the following.
 
-- one chamber does not come from the requestor federation,
+- At least one chamber is outside the requestor's federation.
 
-- one chamber does not come from the jurisdiction of the affected party.
+- At least one chamber is outside the affected party's jurisdiction.
 
 ### 5.2. For `U3`
 
-The default quorum is `3 of 5` `active` chambers, with:
-
-- at least three different jurisdictions,
-
-- at least two different federations,
-
-- no single controlling organization supplying more than one chamber to the quorum.
+The default quorum is `3 of 5` `active` chambers. The approving chambers
+MUST represent at least three jurisdictions and at least two federations.
+No organization may control more than one approving chamber.
 
 ### 5.3. Emergency Mode
 
@@ -114,9 +111,38 @@ only if:
 
 - one or more chambers are `suspended` due to retaliation, outage, or force majeure,
 
-- diversity of at least three jurisdictions remains preserved,
+- all jurisdiction, federation and control requirements of §5.2 still hold,
 
 - the decision is automatically flagged for ex post review.
+
+### 5.4. Effective control of shares
+
+Check the decision quorum and the actual ability to open the evidence
+separately. Before activation, after a custody change and before release,
+verify who controls shares, administrative access, backups and recovery.
+Every set capable of reconstructing the protected link MUST satisfy the
+applicable independence and diversity requirements, including in emergency
+mode. No single operator or state may control a sufficient set. Unknown
+control or a weaker recovery path blocks opening.
+
+Record which constraints the mechanism enforces and which rely on verified
+organizational arrangements. Different keys, registered offices or signing
+jurisdictions alone cannot establish independence or guarantee resistance
+to coercion. Assess whether one authority could compel several offices,
+including operators outside the chambers. Record that exposure separately
+from the ability to reconstruct a secret from shares. This review gives
+chambers no access to other offices' records and no new powers to open
+or disclose evidence. Refer any compelled release to independent review
+under [the abuse protocol](ABUSE-DISCLOSURE-PROTOCOL.en.md).
+
+### 5.5. Independent appeal
+
+Before the initial approval, verify that another eligible quorum can hear
+an appeal under the same safeguards without any chamber involved in the
+original decision or its controlling organization. Include replacements
+outside the initial pool. With only five chambers in total, a decision by
+three leaves too few for an independent three-chamber review. If the
+reserve fails, withhold disclosure and keep reversible protection available.
 
 ---
 
@@ -129,6 +155,10 @@ only if:
 
 3. A chamber with conflict of interest is excluded from the case, but does not
     thereby automatically lose global `active` status.
+
+4. Record restricted references to the control assessment and the appeal
+    reserve. Recheck both before use. A replacement or appeal creates a new
+    snapshot linked to the prior one. Never include secret shares.
 
 ---
 
@@ -154,6 +184,9 @@ fip_chamber_record:
 fip_snapshot:
   fip_snapshot_id: "[snapshot identifier]"
   case_ref: "[case_id]"
+  prior_snapshot_id: "[fip_snapshot_id | null]"
+  custody_assessment_ref: "[restricted assessment]"
+  appeal_reserve_ref: "[independent quorum plan]"
   eligible_chambers:
     - "[chamber_id]"
   excluded_chambers:

@@ -250,6 +250,11 @@ Enforcement (REQUIRED):
   not by `topic/key`), but carrying the `private/…` topic key in
   the envelope lets any accidental Agora path fail fast.
 
+The prefix describes a direct-only audience. In the proposed
+[P042 distribution profile](042-inter-node-artifact-channel.md#f2f-publications)
+a peer copy of a public record keeps the original signed topic. Never
+rewrite a topic to change transport or export `local/` records to peers.
+
 #### 1.7. Unscoped / ad-hoc
 
 Anything that does not match §1.1–§1.6.

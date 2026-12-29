@@ -202,9 +202,12 @@ two rosters acts only under the rule for the operation being verified.
 | `rebuilders` (only with `rebuilders-custody?`) | Independent rebuilders, threshold | Appointment of the delegated TUF role (P106-007) and verification of rebuild attestations (P106-004) | With the flag absent or false, accept a valid `targets` delegation. With it true, require the delegated keys and threshold to match the root rule exactly. Refuse either mismatch, and in both modes refuse fewer than `k` eligible attestations or a set that fails the role's diversity constraints. |
 
 P106-002 owns the four rule shapes and their signed fixtures within the shared
-P105-005 root revision. The ceremony verifier and loader agree on the effective
-rules. For each majority example use a two-of-three roster. Refuse an
-unreachable threshold even when the pack itself has all required signatures.
+P105-005 root revision. In the [combined profile](105-swarm-genesis-founding-ceremony/root-pack-integration.md#resolution)
+each of these purposes selects one roster across the federation. Refuse
+a competing rule in a different org even with identical signers. Compare
+the effective rules in the ceremony and loader. For each majority example
+use a two-of-three roster. Refuse an unreachable threshold even when
+the pack itself has all required signatures.
 The consumers above exercise those rules with independently signed operations.
 The remaining TUF roles, including `models`, follow §4.
 
@@ -268,6 +271,12 @@ different key or a missing component. [TUF specification §§4.2.1–4.2.2](http
    to it immediately before installing (D20, P107 §13). An offline bundle
    carries the decision bundles known at its export, and the updater shows
    their age before installing.
+
+For [P107 disclosure](107-guardian-powers.md#service-powers) the same
+log can witness publication of an intervention. An inclusion proof
+covers that entry alone. [P076-051](076-federation-identity-and-network-selector/service-evidence-integration.md#freshness)
+separately verifies the coverage and age of the sources used for
+official service decisions. Keep the update policy above independent.
 
 **Rebuilders (D14).** The root flag `rebuilders-custody?` selects how
 rebuilders are appointed:
@@ -399,6 +408,12 @@ performs updates. Conformance (§5) works the same on every platform.
 - **Ordering.** `policy_version` is monotonic.
 - **Effect of each floor.** It restricts only the surfaces it names, and only
   from `effective_at` onward.
+
+[P113](113-federation-accountability-policies-and-delegated-sanction-authority.md#revisions)
+reuses this separation of policy issuance, ordering and activation.
+The two families retain distinct signing domains, authorities and
+validators. A conformance or emergency signer gains no mandate over
+participant sanctions.
 
 #### 5.2 What a floor may observe
 
@@ -682,7 +697,7 @@ completion.
 | ID | Task | Status | Depends on | Acceptance / owners |
 |---|---|---|---|---|
 | P106-001 | Freeze `federation-conformance-policy.v1` | todo | P051 surfaces | Schema, signed operation and domain (§5.1), closed observation kinds, severity grace table, emergency sunset and ratification, never-restricted surfaces, refusal codes citing policy version and rule id. Pin the signed bytes and verify that a provisional issuance cannot be presented as regular ratification, including when the rosters overlap. |
-| P106-002 | Software and conformance purposes in the shared root revision | todo | P076-BRAND-001; P105-005 | Extend the P105-005 fixtures with `software-release`, `conformance-policy`, `conformance-emergency`, optional `rebuilders` and `rebuilders-custody?` under P105 continuity. Verify signed packs with and without `agora-authority`, including a pack with the Messaging pair and flag-enabled rebuilders, through the canonical and mirrored schemas, ceremony verifier and loader. Assert the exact roster, mode, threshold and suite for each declared purpose and preserve Agora's signed namespaces and TTL. Refuse both flag/rule mismatches (true without a rule, false or absent with one). Supply purpose-specific fixtures to the [§3 consumer tasks](#authority) for quorum and cross-purpose refusals, and the mixed-purpose fixture to P104-024 and P076-042. |
+| P106-002 | Software and conformance purposes in the shared root revision | todo | [P105-005 common schema](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#handoff) including the P076-BRAND-001 shape | Extend the P105-005 fixtures with `software-release`, `conformance-policy`, `conformance-emergency`, optional `rebuilders` and `rebuilders-custody?` under P105 continuity. Verify signed packs with and without `agora-authority`, including a pack with the Messaging pair and flag-enabled rebuilders, through the canonical and mirrored schemas, ceremony verifier and loader. Assert the exact roster, mode, threshold and suite for each declared purpose and preserve Agora's signed namespaces and TTL. Refuse both flag/rule mismatches (true without a rule, false or absent with one). Supply purpose-specific fixtures to the [§3 consumer tasks](#authority) for quorum and cross-purpose refusals, and the mixed-purpose fixture to P104-024 and P076-042. Supply split-roster and duplicate cross-org rules for [RC02](105-swarm-genesis-founding-ceremony/root-pack-integration.md#acceptance). |
 | P106-003 | Repository contract | todo | P106-002 | TUF role layout and expiries; `federation-rebuild-attestation.v1`; transparency log inclusion and witness cosignatures; `not_before` time lock; TUF root bound to the root pack rule; channel and version scheme |
 | P106-004 | Updater | todo | P106-003; P106-014 | Exercise all five §4 install conditions with the role verifier and a controlled intervention query immediately before installation. An active freeze blocks an otherwise valid target. P107-005 connects this check to the intervention pipeline and owns its end-to-end acceptance. Cover pinning, rollback, channel switching, identifier-free mirror fetching, offline bundle import, opt-out at installation and later, and manual mode for cold profiles. |
 | P106-005 | Conformance evaluation in peers | todo | P106-001; P106-002 | Verify regular policy authority with the [§3 fixtures](#authority) before per-surface evaluation. Official services enforce the active policy, issue restriction notices with the rule, deadline and appeal path, and restore access on conformance. |

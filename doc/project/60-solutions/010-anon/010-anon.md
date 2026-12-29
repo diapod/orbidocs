@@ -117,6 +117,17 @@ The first slice may prove refusal and explicit downgrade without implementing
 onion routing. Reference `node:DEV-GUIDELINES.md` for authorization-before-effects,
 bounded lifecycle and honest recovery semantics.
 
+For [P112 N15](../../40-proposals/112-nymosium.md#alpha-gate), apply
+the same AD check to confidential reports, help requests and replies.
+Where retaliation is a risk, anonymity is mandatory. Exclude an implicated
+operator from the route and processing of the report. Resolve an independent
+recipient through the protected intake owner. If route or recipient
+assurances are missing, retain access to local help and report the refusal
+privately. Never queue a weaker route or forward to the usual operator.
+Neither the named Agora proxy nor encryption alone proves anonymity.
+External channels listed by [P098](../../40-proposals/098-alpha-ui.md#accountability-views)
+are offline guidance only. Never resolve, probe or select one as a fallback.
+
 ### Privacy Integration Tracker
 
 This is the single-source tracker for the S010/P013 AD integration, not a claim
@@ -127,6 +138,7 @@ that anonymity is implemented.
 | S010-001 | Freeze privacy profile and metadata threat model | todo | S023 routing/admission contract | Record observable data per actor, request/result shapes, hop authority, budgets, downgrade/refusal rules and metadata-retention limits; evaluate AD ledger/recipient expansion and whether INAC is suitable per hop. Unsupported guarantees remain explicit. |
 | S010-002 | Compose privacy provider with AD route selection | todo | S010-001 | Reuse declared middleware/host adapter contracts, sealer and AD lifecycle; unavailable required privacy refuses before enqueue/transmission, allowed downgrade is visible, and retry/fallback cannot weaken a hard requirement. No consumer-owned relay topology or private delivery queue. |
 | S010-003 | Retain privacy and failure-boundary acceptance | todo | S010-002 | Prove missing-provider refusal, policy changes during retry, relay failure, bounded loops, duplicate/replay handling, return-path scope and diagnostic redaction. Any implemented multi-hop profile has retained per-actor metadata evidence against S010-001; direct TLS/INAC success is not anonymity evidence. Reconcile Node ledger with only the proven profile. |
+| S010-002-REPORT | Enforce mandatory anonymity for protected intake | todo | S023 route selection, P112 N15 intake contract | For Alpha, withhold the required provider before enqueue and, separately, before retry after restart. Verify zero transmissions, no fallback, no notification to the implicated operator and no report data in diagnostics. Test replies too. This refusal check can close independently of full S010-002/003 and cannot qualify anonymous delivery. |
 | S010-002-AGORA | Realize a single-hop HTTPS route for named Agora publication | done | S010-001 (profile-specific limits below); S023 exact named routing | Prove the scoped Matrix publication and live relay readback path defined below. Show refusal before transmission with missing or changed authority, and retain observations at the origin, the egress, the homeserver and both relays. This row can close independently of the broader S010-002 and S010-003 profiles. `node:docs/evidence/agora-publication-delivery/2026-12-03-named-room-egress/README.md`. |
 
 ## Out of Scope

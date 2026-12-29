@@ -245,6 +245,16 @@ Gdy Whisper korzysta ze ścieżki nymu, bazowy `participant-id` powinien pozosta
 po lokalnej lub wystawiającej stronie granicy, zamiast być ujawniany w samym
 artefakcie sieciowym `whisper-signal`.
 
+[Profil alfy z P112](112-nymosium.md#admission) wymaga dla publicznych
+sygnałów nymu klasy `accountable-nym`. Sprawdź uprawnienie do publikacji
+przed jej dokonaniem, a status źródła przy wyznaczaniu progu. Samo
+wygaśnięcie certyfikatu lub zakaz nowych publikacji pozostawia w rachunku
+źródło spełniające pozostałe warunki. Do końca epoki uwzględniaj decyzję
+o wycofaniu wpływu źródła, także po wygaśnięciu certyfikatu.
+W tym samym kontekście i epoce P015 zachowaj jedno źródło mimo odnowienia
+certyfikatu lub zmiany klucza uczestnika. Prywatne dowody sprawy pozostają
+poza sygnałem. Sam ślad nie zwiększa liczby źródeł.
+
 ### 2.1. Pochodzenie webowe zachowane przy publikacji {#web-origin-publication}
 
 Przyjęte rozszerzenie projektu, 2026-11-04; P013-WEB-001/002 mają status `todo`.
@@ -502,6 +512,29 @@ Wymiana bezpośrednia jest odpowiednia, gdy:
 - routing wymaga anonimowości z `hard-fail`, a żaden relay Agory jej nie gwarantuje,
 - pogłoska jest wczesną sondą wzorca i nie przekroczyła jeszcze progu
   uzasadniającego trwałą obecność publiczną.
+
+### Bezpośrednie kopie publicznych pogłosek {#f2f-whisper}
+
+W [P042-F2F-003/004](042-inter-node-artifact-channel.md#f2f-tracker)
+użyj rekordu dopuszczonego do ujawnienia wraz z dowodami potrzebnymi do
+weryfikacji. Zachowaj rozróżnienie między publicznym sygnałem a jawną
+publikacją `public-gossip`. Nie upubliczniaj w tym celu prywatnego sygnału.
+Jeszcze przed zaoferowaniem kopii sprawdź krąg odbiorców, zgodę autora
+i wymogi anonimowości. Bezpośrednie doręczenie może ujawnić związek
+węzła z nymem.
+W F2F08 i F2F10 sprawdź [zgodę na przekazanie](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+każdemu nowemu kręgowi odbiorców. Obciąż limit uwierzytelnionego
+kontaktu przekazującego kopię. Zwrot deponentowi nie daje nowej
+zgody na ujawnienie ani nie tworzy nowego źródła.
+Przed dodaniem INAC zastosuj [reguły wyboru planu P042](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans).
+W F2F01 odrzuć wysyłkę do znajomego bez klasyfikacji. W F2F10 zakaz
+ujawnienia wyklucza nawet zapytanie o obsługę takiej kopii.
+
+W [F2F08 i F2F10](042-inter-node-artifact-channel.md#f2f-acceptance)
+usuń duplikaty przed zastosowaniem reguły liczenia źródeł w kontekście.
+Kolejna droga dostarczenia nie dodaje źródła. Nie sumuj wyników z różnych
+kręgów odbiorców ani epok. Ponowne dostarczenie nie przywraca wycofanego
+wpływu. Zachowaj odrębną ścieżkę prywatnej wymiany PEX.
 
 ### Odkrywanie zainteresowań i ograniczone prywatne rozpowszechnianie {#interest-discovery-and-bounded-private-dissemination}
 
@@ -1156,6 +1189,31 @@ rekordem koordynacji, dopóki nie istnieje osobna decyzja publikacji. Publiczna
 pogłoska nadal może być publikowana niezależnie na publicznej ścieżce słabych
 sygnałów; cykl życia propozycji nie jest obowiązkowym warunkiem wstępnym.
 
+## Poufne zgłoszenie i autorstwo publicznej pogłoski {#protected-reporting}
+
+Zgodnie z [P112 N15](112-nymosium.md#alpha-gate) można poprosić o pomoc
+i poufnie zgłosić nadużycie bez dokumentu tożsamości, telefonu, poręczenia
+ani certyfikatu Nymosium. Podmiot przyjmujący zgłoszenia zapewnia niezależną
+drogę, gdy sprawa dotyczy operatora. Zgłoszenie pozostaje poza publikacją
+Whisper, zliczaniem źródeł i depozytem do ustalenia autorstwa. Przy ryzyku
+odwetu wymagaj anonimowości także przy odpowiedziach i ponowieniach.
+[S010](../60-solutions/010-anon/010-anon.md#privacy-integration-tracker)
+musi odmówić niebezpiecznej wysyłki. Pomoc lokalna pozostaje dostępna.
+
+Zgłaszający może osobno upoważnić wskazanego opiekuna do opublikowania
+konkretnej treści po redakcji w określonym kręgu odbiorców jako własnego
+sygnału opiekuna. Sprawdź tę zgodę ponownie tuż przed publikacją.
+Wykorzystaj kontrolę zgody w Whisper, nym opiekuna klasy `accountable-nym`
+i reguły zliczania źródeł z P015. Pomiń odsyłacze do sprawy oraz szczegóły
+identyfikujące zgłaszającego. Zgłoszenie ani jego przekazanie dalej nie dają
+niezależnego potwierdzenia. Sam spór o fakty lub skarga osoby, której dotyczy
+zgłoszenie, nie uzasadnia identyfikacji zgłaszającego. Próby jego
+zdemaskowania kieruj do niezależnego rozpatrzenia.
+
+| ID | Zadanie | Status | Zależności | Kryteria akceptacji |
+|---|---|---|---|---|
+| P013-REPORT-001 | Oddzielić poufne zgłoszenie od publikacji | todo | Kontrakt przyjęcia z P112 N15, S010-002-REPORT, P015 | Przy braku zgody albo zmianie treści lub odbiorców nie powstaje publiczny sygnał, ślad ani źródło. Po uzyskaniu nowej zgody opublikować jako opiekun i powtórzyć przez dwa przekaźniki. Zliczyć najwyżej jedno źródło bez ujawniania związku ze zgłoszeniem. |
+
 ## Granica transportu z capabilities prywatności wyjścia {#transport-boundary-with-outbound-privacy-capabilities}
 
 `Whisper` nie powinien być właścicielem routingu onion ani topologii relayów.
@@ -1678,11 +1736,31 @@ To samo rozstrzygnięcie służy obu stronom:
 Plan pobierania (`P013-DFR-002`) jest przeliczany na granicach epok, nie podczas
 zapisu faktu. Zawiera ograniczoną liczbę rzeczywistych terminów i atrap
 próbkowanych ze wskazówek o populacji, aby każdy plan miał ten sam kształt.
-Węzeł pobiera kompletne wycinki `(term, window)` przez listowanie Agory
-rozszerzone w [P035-016](035-agora-topic-addressed-record-relay.md#decorrelated-bucket-pull-2026-10-27).
+Węzeł pobiera kompletne wycinki `(term, window)` przez [migawkę Agory](035-agora-topic-addressed-record-relay.md#bounded-public-snapshots).
 Zbyt duży koszyk dzieli się według okna czasu albo potomka w słowniku, nigdy
 według prywatnego aspektu. Gdy cały prefiks Whisper mieści się w budżecie,
 węzeł pobiera wszystko i w ogóle nie wyraża zainteresowania (P035-017).
+
+**Rewizja z 2026-12-26.** Pierwszy ręczny odczyt DFR-002a używa jednego
+wykonawcy z S011 i przypiętego słownika epoki. Przed spisem rezerwuje koszt
+żądania i odpowiedzi. Lokalny test progu F1 dopuszcza uwierzytelniony rdzeń.
+Odczyt przenośny F2 wymaga podpisanego manifestu P035-016a, niezależnej
+polityki zaufania i weryfikacji P035-016b. Przy pełnym pokryciu i koszcie
+mieszczącym się w pozostałym budżecie (także przy równości) pobiera wszystkie
+strony prefiksu. Wynik pusty wymaga wiarygodnego zera. Nadmiar kończy próbę.
+Nie ma automatycznego zawężenia zapytania. Po pełnej weryfikacji i ponownej
+kontroli dostępu odbiorca udostępnia wynik lokalnie. Oznaczenie ukończenia
+dotyczy tylko migawki. Okno `may-grow` może przy następnym odczycie zawierać
+kolejne rekordy. Przed oceną nowości i sprawdzeniem pojemności odbiorca
+odrzuca wygasłe obserwacje, także te, które wygasły podczas pobierania.
+Jeśli ten sam ID występuje w kilku zweryfikowanych wycinkach o nakładających
+się terminach, odbiorca pamięta go do ostatniego z nich. Odtworzenie
+wyniku nie przedłuża terminu. Harmonogram, atrapy i maskowanie pozostają
+w DFR-002.
+
+[Kwalifikacja lokalna P035](035-agora-topic-addressed-record-relay.md#local-qualification-2026-12-26) obejmuje F1.
+F2 przeszło próbę roboczą z kluczem testowym. Domknięcie DFR-002a wymaga
+produkcyjnego signera P104-013 i nowej kampanii całej ścieżki.
 
 #### Koniunkcje w transmisji {#conjunctions-on-the-wire}
 
@@ -1794,6 +1872,7 @@ zamyka się dopiero po złożonym przebiegu Story 014.
 |---|---|---|---|---|
 | P013-DFR-000 | Grupowana akceptacja Story 014 | todo | P013-DFR-001–006; [P036-004–008](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27); [P078-010–013](078-weak-signal-harvester.md#implementation-tracker); [P035-016–017](035-agora-topic-addressed-record-relay.md#decorrelated-bucket-pull-2026-10-27); [P057-015–016](057-user-and-operator-notifications.md#tracking); [P066-DFR-001–004](066-inquirium-assistant-channel.md#dormant-fact-capture-and-rumor-suggestions-2026-10-27); [Bramki A i B P015](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#acceptance-contract) | Jeden zachowany przebieg [Story 014](../30-stories/story-014-dormant-contest-entry.md) na jego profilu fixture’ów, przez relay SQLite i mirror, dowodzi S014-A1 do S014-A11. Obejmuje skanowanie canary każdej powierzchni wyjścia i trwałej kopii AD oraz warianty: brak powiązania, wygaśnięcie, poniżej minimum, błędna etykieta, termin lokalny i pobranie wszystkiego. |
 | P013-DFR-001 | Zamrożenie słownika dekorelacji | done | P091; P046 | JSON Schema `whisper-decorrelation-vocabulary.v1` i fabryczny JSON dostarczany z dystrybucją Node. Deskryptor P091 zapewnia składanie według kluczy, jawne wycofanie, zastąpienie pustą bazą i niezmienne powiązania id z kluczem tematu; lokalne id mają przestrzeń nazw. Po aktualizacjach fabrycznych powstaje typowana diagnostyka, rozstrzygnięcia stosuje się na granicach epok, a wersja ani digest słownika nie trafia do transmisji. Autorstwo i pobieranie walidują względem tego samego rozstrzygnięcia; golden fixtures obejmują każdą regułę. Bramka A z 29 listopada 2026 r. potwierdza zachowanie rozstrzygnięcia po restarcie i na granicy epoki. Planowe pobieranie należy do DFR-002. `node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`. |
+| P013-DFR-002a | Ręczny odczyt publicznego prefiksu | todo | P013-DFR-001, P035-016b, P035-017 | C/E/F1/F2/G. Podpisany spis, pełny odbiór i odtworzenie bez sieci, limit kosztu po restarcie i ponowny odczyt okna may-grow. Po trwałym zapisie ponownie sprawdzić dostęp także wtedy, gdy czytelnik rezygnuje z pobrania stron. Próbę tej odmowy wykonano na kluczu testowym. Formalna kwalifikacja wymaga P104-013. |
 | P013-DFR-002 | Plan epoki i zaplanowane pobieranie koszyków | todo | P013-DFR-001; P078-011; P035-016–017; S020 | `whisper-pull-plan.local.v1` na epokę, jedna abstrakcja wpisu z lokalnym `origin` równym `need`, `decoy` albo `cover` ([P013-CIM-001](013-whisper-social-signal-exchange/cooperative-interest-masking.md#cooperative-interest-masking)): ograniczona liczba rzeczywistych terminów, atrapy z ocenionych terminów, budżet bajtów i pobieranie wszystkiego, gdy kwalifikująca się objętość mieści się w budżecie. Zadanie S020 pobiera kompletne wycinki ze skonfigurowanych relayów i mirrorów do lokalnego magazynu pogłosek. Testy dowodzą niezależności od czasu zapisu faktu i nierozróżnialności pobrań atrap. Skompilować scalone zadania raz na epokę; zachować lokalne przyczyny poza wykonawcą, utrwalać wylosowane przesunięcia i objąć fixture’y mieszanych źródeł pochodzenia, restartu i niekompletnego wycinka ze wspólnych zaleceń implementacyjnych. |
 | P013-DFR-003 | Widok „Moje pogłoski” i projekcja powiązań od strony pogłoski | partial | P036-008; P013-PA-003; P095-012 | Lokalny widok wymienia własne pogłoski i pogłoski potwierdzone jako dotyczące rekordów uczestnika, wraz ze stanem progu, propozycji, pokoju i kuracji. Widok kuracji otrzymanych pogłosek pokazuje decyzje o powiązaniach według `record/id`. Dane powiązań nigdy nie trafiają do propagacji wychodzącej. Związać listę, szczegóły i decyzje ze zweryfikowanym uczestnikiem; bez domniemanego autorstwa, odwrotnego indeksu między nymami ani referencji między uczestnikami. Wykorzystać kontrakty chronionych widoków P095. Dostarcza wejście P098-006; ten konsument nie jest warunkiem wstępnym. Projektować opcjonalne stany pokoju/ADC/LLR wyłącznie od ich właścicieli; rozróżniać nie dotyczy, jeszcze niedostępne i nieznane. Widok nie tworzy tych workflowów ani nie kwalifikuje ich kontroli operacyjnych; wybrane profile, które ich wymagają, zachowują osobne warunki wstępne. [Usuwalna referencja](#private-authorship-memory). Node `f0d69fc08` sprawdza tę samą stronę P026 i decyzje P036 przed renderowaniem listy potwierdzonych powiązań i po nim. W próbie z nadzorowaną usługą i syntetycznym znaleziskiem pusta strona zachowała kursor. Zmiana decyzji lub wymiana któregokolwiek uprawnienia zablokowała wydanie wyniku. Próba dotyczy tylko granicy właściciela. Próba w Chromium w Node `d6594fcd4` objęła zachowaną wypowiedź v2 i syntetyczne znalezisko. P widział potwierdzone powiązanie przed restartem i po nim. Q widział wypowiedź tylko w widoku „Przeglądaj”. Otwarte pozostają wytwarzanie znalezisk, decyzje w przeglądarce i polityka instalacji. Node `75acc605b` wstrzymuje wydanie strony, gdy P zapomni powiązanie w trakcie renderowania. W osobnej próbie w Chromium `d26285b5c` P otworzył zapamiętaną wypowiedź v2, a Q widział pustą listę prywatną. Po usunięciu powiązania w osobnej sesji P widział pustą listę, Q nadal mógł przeczytać wypowiedź w widoku „Przeglądaj”, a publiczne potwierdzenie i członkostwo pozostały bez zmian. Zakres obejmuje tylko lokalny odczyt pod nadzorem. Node `8631746d7` sprawdza te same warunki przedłużenia przed renderowaniem i po nim. Próba w Chromium na `93915de53` obejmuje przegląd bez zapisu, osobne potwierdzenie przy krótkim limicie i izolację uczestników po restarcie. Publiczne potwierdzenie i członkostwo w kolekcji pozostają bez zmian. Na Node `cb717c986` nadzorowana próba w przeglądarce zaczyna się po wygaśnięciu dziennika P015. S020 zachowuje prywatną referencję w chwili upływu poprzedniego terminu i usuwa ją z upływem przedłużonego terminu. Potwierdzenie relaya i członkostwo we wspólnej kolekcji pozostają bez zmian. Test właściciela sprawdza też wcześniejsze i równoczesne wygaśnięcie referencji. Na Node `b06767514` sprawdzono powrót do tej samej wypowiedzi po wygaśnięciu bufora P015. P może ją ponownie otworzyć w „Moich wypowiedziach” tylko po zapisaniu prywatnego powiązania w terminie. Po spóźnionej archiwizacji lub jawnym zapomnieniu lista jest pusta. Q nadal może przeczytać wypowiedź w zwykłym widoku P026. Są to lokalne próby pod nadzorem. W próbie z Node `5c9b5e4b0` po upływie prywatnego terminu z otwartych kart Chromium zniknęły przegląd przedłużenia i lista własnych wypowiedzi. Przeglądarka nie wysłała żądania. Właściciel odmówił spóźnionego zatwierdzenia. Po ponownym odczycie obie listy były puste. W Node `acf2d1c69` nadzorowany widok powiązań i obie listy zapisanych decyzji respektują najwcześniejszy skończony termin wybranych rekordów osobistych z [P036](036-memarium.md#link-decision-owner-for-p036-008). W Node `d46a12479` także pierwszy przegląd sugestii wygasa wraz z wybranym rekordem osobistym, nawet jeśli inny rekord z tej samej partii wygasa wcześniej. W Node `345fbc86b` czas wyświetlania danych prywatnych ogranicza też termin dostępu do Vaulta. W Chromium symulowany powrót w chwili upływu terminu usunął panel bez zapytania i bez zapisania wyboru. |
 | P013-DFR-004 | Autorstwo powiązanej pogłoski | done | P015 Gate B; Story 005 | Podpisany sygnał v4 wskazuje lokalnie przyjęty publiczny sygnał w tym samym profilu i kontekście. [Kontrakt dołączenia](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#b-public-relation-and-private-proposal) określa granicę epoki i ponowienie po zmianie dowodu. Bramka B zakwalifikowała SQLite i jeden niezmodyfikowany Synapse w obrębie jednego okna publikacji. `node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`. |

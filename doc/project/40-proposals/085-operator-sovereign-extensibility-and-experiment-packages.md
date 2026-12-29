@@ -2095,6 +2095,23 @@ contributions and P093-GUIDE-001 for private-package visibility and revocation.
 Do not duplicate these tasks here. The first local list/describe/controller
 slice excludes private package ids; package-scope support is a later delivery.
 
+## UI catalog package boundary {#ui-catalogs}
+
+[P111](111-node-ui-localization.md#ownership) proposes optional language
+resources for admitted middleware. S019 owns package content and integrity.
+P111-004 owns catalog admission and rendering. An experiment using such a
+package inherits these checks. Catalogs remain inert data. They grant no
+hook, execution mode, participant visibility or approval. Keep package
+identity and the consequences of activation in host-owned wording even
+when the operator reads an experiment description in another language.
+
+Reuse the installed package and the exact activation binding. Changing a
+catalog changes package content. A prior approval cannot follow new bytes.
+An unsupported locale uses the same owner's fallback. Removal or suspension
+withdraws the affected contribution without making its labels available to
+another instance. Keep these UI resources separate from [signed artifact
+extensions](#signed-artifact-extensions) and their federation endorsements.
+
 ## Implementation Tracker
 
 Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
@@ -2106,6 +2123,26 @@ restriction and source, separates domain from federation detail, and exposes sta
 bounded drill-down refs. `inspect`, `explain`, and `graph` must agree on the deciding
 fact, and an operator must not need the full flat state projection to explain an
 admission or refusal.
+
+The 256-entry drill-down budget applies to the navigation index after
+composition. Evaluate the deciding restriction over the entire owner
+window and validate all source references before bounding the index.
+Keep the decisive fact and its matching source first, followed by
+federation, package, policy, domain and resource links, then other
+decisions by descending instant and decision ref. Break other ties by canonical
+reference order and emit the selected links in canonical order.
+`sources/complete` reports owner coverage. When distinct links exceed
+256, emit the excess count in `drilldown/omitted`. Omit this field when
+all links fit to preserve earlier v1 responses. The owner inspection
+retains its own 256-decision window.
+
+**P085-016 regression check (2026-12-18).** Node `111f53ea1` reopened
+a store with 257 decisions. The status route returned the latest 256.
+The effective-policy route returned HTTP 200 with the deciding fact,
+the resource profile and an exact omission count. The service test
+also covered 256 `PolicyAbsent` decisions with one additional source.
+The same input without the source kept all 256 links and omitted the
+count field.
 
 | ID | Work item | Status | Done criteria / evidence |
 | :--- | :--- | :--- | :--- |
@@ -2546,6 +2583,12 @@ as publisher or alter the author of the value.
 | ID | Work item | Status | Done criteria |
 | :--- | :--- | :--- | :--- |
 | `P085-047` | Freeze and verify [signed extension definitions](#signed-artifact-extensions) for opt-in content families | `todo` | Freeze the namespace and entry encoding, digest/signature inputs, bounds and failure outcomes. Through the [host Schema Gate](014-node-transport-and-discovery-mvp.md#schema-gate-boundary), verify a publisher definition offline without its middleware. Exercise absent definitions, wrong signer, digest substitution, wrong family, invalid value and over-budget input. Demonstrate the [Whisper consumer](013-whisper-social-signal-exchange.md#p013-ext-001). Official federation attribution additionally depends on P076-045. |
+
+### Experiment packages with localized UI
+
+| ID | Work item | Status | Depends on | Done criteria |
+| :--- | :--- | :--- | :--- | :--- |
+| `P085-048` | Verify [catalog isolation](#ui-catalogs) during experiment activation | `todo` | P111-004 | Reuse [L07](111-node-ui-localization.md#acceptance) with an admitted experiment. Switching language preserves the reviewed plan, policy, permissions and refusal codes. Reject catalog substitution under the original digest and attempted replacement of host approval text. Disable and reinstall the package. Old bindings must stay unusable. |
 
 ## Next Actions
 

@@ -114,6 +114,14 @@ A3 aktywuje manifestacja `TC4`, nie samo `TC5`.
 Kompromitacja `council:did:key` (zgodnie z protokołem nymów) jest podklasą
 `TC2` i niesie szczególne konsekwencje:
 
+Poniższe czynności dotyczą profilu rady z istniejącym powiązaniem.
+W profilu rozdzielonego wydawania wstrzymaj operacje zależne od
+naruszonego mandatu, w tym odnowienie i dopuszczenie bez aktualnego
+dowodu. Zachowaj poufne zgłaszanie i odwołanie poza naruszonym urzędem.
+Rotacja ani audyt nie uprawniają do odtworzenia mapy nymów, poszerzenia
+otwarcia lub przedłużenia retencji. Ważność historycznego podpisu nie
+wystarcza do ponownego użycia uprawnienia.
+
 1. **Zamrożenie trapdooru** — trapdoor mapujący `nym -> participant` zostaje
     natychmiast zamrożony. Nie wolno obsługiwać nowych wniosków
     deanonymizacyjnych do czasu wyjaśnienia kompromitacji.

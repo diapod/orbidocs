@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:artifact-mailbox-fixture-roster:local:v1",
+  "title": "Isolated Matrix mailbox signer roster",
+  "description": "Private, root-signed roster for an explicitly pinned isolated S023 test profile. Admission also requires the local device pin, the active federation root, exact route and current bounded time.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "federation/id",
+    "root/version",
+    "root/sha256",
+    "issuer/subject",
+    "not-before",
+    "not-after",
+    "nodes",
+    "routes",
+    "signatures"
+  ],
+  "properties": {
+    "schema": {
+      "const": "artifact-mailbox-fixture-roster.local.v1"
+    },
+    "federation/id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "not": {
+        "pattern": "[^!-~]"
+      },
+      "description": "Federation selector of the independently admitted isolated root."
+    },
+    "root/version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Version of that active root pack."
+    },
+    "root/sha256": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "maxLength": 50,
+      "not": {
+        "pattern": "[^A-Za-z0-9:_-]"
+      },
+      "description": "Digest of the exact active root pack bytes."
+    },
+    "issuer/subject": {
+      "type": "string",
+      "pattern": "^(participant|org):did:key:z[1-9A-HJ-NP-Za-km-z]{1,128}$",
+      "maxLength": 148,
+      "not": {
+        "pattern": "[^A-Za-z0-9:_-]"
+      },
+      "description": "Sovereign subject selected independently in the local fixture admission."
+    },
+    "not-before": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "not-after": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "description": "One unique legacy node address and one unique composite signer per node.",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "description": "Directed mailbox routes between roster members.",
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    },
+    "signatures": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "Ed25519 signatures satisfying the selected sovereign subject custody rule.",
+      "items": {
+        "$ref": "#/$defs/signature"
+      }
+    }
+  },
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 20,
+      "maxLength": 20,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "Whole-second UTC RFC 3339 instant."
+    },
+    "node-address": {
+      "type": "string",
+      "pattern": "^node:did:key:z[1-9A-HJ-NP-Za-km-z]{1,128}$",
+      "maxLength": 142,
+      "not": {
+        "pattern": "[^A-Za-z0-9:_-]"
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node/id",
+        "signing/key/id",
+        "signing/key/descriptor"
+      ],
+      "properties": {
+        "node/id": {
+          "$ref": "#/$defs/node-address"
+        },
+        "signing/key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "maxLength": 105,
+          "not": {
+            "pattern": "[^A-Za-z0-9:_-]"
+          }
+        },
+        "signing/key/descriptor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "suite",
+            "public-key"
+          ],
+          "properties": {
+            "suite": {
+              "const": "mldsa87+ed448@v1"
+            },
+            "public-key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "minLength": 3532,
+              "maxLength": 3532
+            }
+          }
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sender/node-id",
+        "recipient/node-id"
+      ],
+      "properties": {
+        "sender/node-id": {
+          "$ref": "#/$defs/node-address"
+        },
+        "recipient/node-id": {
+          "$ref": "#/$defs/node-address"
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "key_public",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "const": "ed25519"
+        },
+        "key_public": {
+          "type": "string",
+          "pattern": "^z[1-9A-HJ-NP-Za-km-z]{1,128}$",
+          "maxLength": 129,
+          "not": {
+            "pattern": "[^A-Za-z0-9:_-]"
+          }
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$",
+          "maxLength": 86,
+          "not": {
+            "pattern": "[^A-Za-z0-9:_-]"
+          },
+          "minLength": 86
+        }
+      }
+    }
+  }
+}

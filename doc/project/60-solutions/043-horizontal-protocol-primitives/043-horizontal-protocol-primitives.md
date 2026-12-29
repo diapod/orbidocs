@@ -103,6 +103,18 @@ scoped request to the canonical ingest candidate. Room binds the proof to the
 room and joining nym before local membership policy and transport authorization.
 A valid proof can therefore still be denied by either domain.
 
+### Nymosium integration (planned for Alpha)
+
+[P081-022](../../40-proposals/081-horizontal-protocol-primitives.md)
+keeps signed snapshot admission at the consuming host. Pass verified
+coverage, scope, revision and expiry to the verifier. Test stale, partial,
+revoked and rolled-back inputs across restart. Recheck source influence
+after certificate expiry without calling back per nym. P112 N09/N11/N17
+also check delay and correlation across releases. For N17 combine
+public observations with the eligibility office's view only in the
+synthetic test harness. Neither the verifier nor the relying service
+receives the private execution binding.
+
 ## Acceptance
 
 `node/tools/acceptance/p081-horizontal-protocol/run.py` is the repeatable

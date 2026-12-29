@@ -309,6 +309,11 @@ dependency of signature verification.
 
 ### Bounded Verification Material Across Artifact Families
 
+**Application to P035 revision 2 (2026-12-26).** The reader supplies the
+expected node descriptor and scope grant independently. The portable manifest
+and framed pages are the only evidence input. Missing material stays unresolved.
+No transport or cache may repair a malformed supplied member.
+
 **Architectural guidance, 2026-10-23.** Generalize the existing inline-proof
 pattern, not its authority: where transmission budgets and disclosure policy
 permit, a signed artifact SHOULD carry the minimum public material needed to
@@ -810,6 +815,10 @@ This proposal extends Proposal 024's signing model. The
 compact inline proof. Verification logic gains the proof → proxy-key branch.
 All existing direct-signed passports continue to work without modification.
 
+That branch belongs to v1. [P024-014](024-capability-passports-and-network-ledger-delegation.md#service-scope)
+requires direct operator and node signatures on the proposed v3
+service passport. A proxy needs a separately approved service profile.
+
 ### Proposal 025 (Seed Directory as Capability Catalog)
 
 The Seed Directory gains a new `/key` endpoint alongside `/cap` and
@@ -898,3 +907,16 @@ revision and withdrawal knowledge while use remains pending. The local retry at
 `as_of` rechecks the current root and profile without another status acquisition.
 This tolerance never extends `valid_until` or the 300-second lease. See
 [P076-038](076-limited-messaging-grants-decision.md#p076-038-two-physical-host-consent-renewal-qualification).
+
+## Private provider-bound Vault profile
+
+S008 defines
+[`agora-vault@v1`](../60-solutions/008-agora/008-agora.md#private-vault-passport)
+for private holder proof at one admitted Agora provider. The profile
+uses the same separation of proof, scope, trust and freshness.
+Its opaque partition and composite device reference do not expose a
+portable participant identity chain. A provider-signed passport is
+checked against the exact issuance request. Private effects require
+a holder proof over the exact passport digest, operation selector and
+jointly derived channel binding. The provider rechecks the current
+generation and grant in the effect transaction.

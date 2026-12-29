@@ -213,6 +213,12 @@ an artifact is added or changed.
 
 ## Design
 
+**Reserved operation (design, 2026-12-26).** P035 revision 2 requires a
+dedicated host operation for a validated slice declaration under
+`orbiplex.agora-topic-slice-manifest.v1`. Refuse generic and wrapped use.
+Absence of the P104-013 node signer is a typed refusal. The verified response
+must match the requested declaration and the independently admitted key.
+
 ### `signer-core` crate
 
 Contains only request/response types, error taxonomy, key/domain vocabulary,
@@ -433,6 +439,21 @@ backend owns private-key operations, and the calling artifact family owns
 the signed payload and authorization context. P104-012 and P104-020 define
 the composite signing primitive and record profile. Historical Ed25519
 artifacts use their original verification profile.
+
+**Planned service profile.** Reserve the three [P024-014 domains](024-capability-passports-and-network-ledger-delegation.md#service-wire)
+and both [P076-050 domains](076-federation-identity-and-network-selector/service-evidence-implementation.md#families)
+in the existing signer policy. Require the typed family and role.
+Refuse generic signing for all five under wildcard authorization too.
+Exercise positive typed signing and those refusals in SI10.
+For [SI06 and SI09](076-federation-identity-and-network-selector/service-evidence-implementation.md#signing)
+sign two projections of the same body under different approval
+references. The collector must reject mixed partial signatures.
+Adding a compatible receipt alone leaves the signing bytes intact.
+Repeat [SJ09](076-federation-identity-and-network-selector/service-evidence-integration.md#exchange)
+with the real approvals in both producer directions. Keep approval
+verification and the collection key with the caller.
+The family prepares the projection and verifies authority. The signing
+primitive supplies neither a service mandate nor a Guardian vote.
 
 ### `signer-service` crate
 

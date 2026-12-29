@@ -142,6 +142,13 @@ The full P003 transport decision remains the post-MVP direction for federated
 room-based collaboration. The MVP-ready claim covers only this schema-gated,
 selected-responder execution slice.
 
+### Proposed referral use
+
+[P109-001](109-social-referral-chains-and-conditional-rewards.md#implementation-tracker)
+compares question identity, scope and expiry with a private referral request.
+Keep responder procurement separate from the promise to reward an introduction.
+Existing `reward/mode` values convey no entitlement to a referral payment.
+
 ## Tracking
 
 | ID | Feature | Status | Evidence |

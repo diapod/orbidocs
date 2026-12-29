@@ -366,13 +366,195 @@ failure fails the node closed rather than falling back to `orbiplex-main`
 defaults — falling back silently would quietly weaken exactly the isolation
 guarantee an operator configured this file to get.
 
+#### Grouped directory endpoints in revised v1 {#distributed-bootstrap}
+
+**Proposed decision P076-046 (2026-12-13).** Include grouping in the
+single revised `federation-root.v1` before the first production freeze
+under [P105](105-swarm-genesis-founding-ceremony.md) D9/D20. A directory
+can offer several HTTPS routes even if there is never a DHT. Replace
+today's flat `seed_directory_bootstrap[].endpoint` with an ordered,
+`endpoints[]` of 1–8 distinct routes per directory, including singletons.
+Apply the [common URL and attempt bounds](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes).
+WSS keeps one `endpoint-url` per peer. Neither `discovery` nor
+`discovery-networks` belongs to this revision. The current closed schema
+does not yet admit the revised shape.
+
+Illustrative revised v1 excerpt with an abbreviated ID:
+
+```json
+{
+  "seed-directory-bootstrap": [{
+    "node-id": "node:did:obx:u...directory",
+    "trust-level": "community",
+    "weight": 2,
+    "enabled": true,
+    "endpoints": [
+      {"endpoint": "https://directory-a.orbiplex.example"},
+      {"endpoint": "https://directory-b.orbiplex.example"}
+    ]
+  }]
+}
+```
+
+**One source.** Keep the required `node-id`, enabled state, passport
+where present, endorsement, tier, weight and policy references on the
+directory. Each route owns its URL and optional TLS pin. Require the
+same authorized scope for every route. Reject repeated directory IDs,
+duplicate URLs, conflicting bindings, flat or mixed forms and per-route
+authority overrides. Apply [P054-14](054-user-maintained-federated-seed-directory.md#directory-source-identity)
+before counting evidence. The
+[service evidence cutover](#service-evidence-cutover)
+owns official status under the revised identity profile.
+The example yields at most one matching
+observation of weight two, even on the directory's own host.
+
+**Direct selection.** Try eligible DNS names in signed order, then
+permitted literal IPs. Apply the failure and authority rules below.
+In revised v1 stop there. A DNS name identifies a route for TLS and
+HTTP. Switching between authorized names leaves the service identity
+and trust policy intact. Adding or retiring a URL requires the usual
+root procedure. Recheck cached plans against the effective URL set.
+
+#### Discovery in a later pack version {#distributed-bootstrap-methods}
+
+**P076-047, deferred.** After a positive
+[P110-002 trial](110-dns-independent-federation-bootstrap.md#discovery-tracker),
+review a separate version and migration plan for distributed discovery.
+Keep the v1 grouping and add signed per-route methods for HTTPS and
+per-peer methods for WSS. Never reinterpret a frozen v1 pack.
+
+Illustrative excerpt with abbreviated IDs. Both names serve the same
+directory. Each can use either of two OpenDHT networks. The loopback
+contacts below stand in for isolated test peers only. The WSS peer uses
+OpenDHT alone. This community example makes no official claim. Official
+use also requires verified scope and inline endorsement.
+
+```json
+{
+  "discovery-networks": [
+    {"name": "orbiplex", "network-id": 17,
+     "contacts": [{"ip": "127.0.0.1", "port": 4222}]},
+    {"name": "emergat", "network-id": 23,
+     "contacts": [{"ip": "127.0.0.1", "port": 4223}]}
+  ],
+  "seed-directory-bootstrap": [{
+    "node-id": "node:did:obx:u...directory",
+    "trust-level": "community",
+    "weight": 2,
+    "enabled": true,
+    "endpoints": [
+      {
+        "endpoint": "https://directory-a.orbiplex.example",
+        "discovery": [
+          {"method": "dns"},
+          {"method": "opendht", "network": "orbiplex"},
+          {"method": "opendht", "network": "emergat"}
+        ]
+      },
+      {
+        "endpoint": "https://directory-b.orbiplex.example",
+        "discovery": [
+          {"method": "dns"},
+          {"method": "opendht", "network": "orbiplex"},
+          {"method": "opendht", "network": "emergat"}
+        ]
+      }
+    ]
+  }],
+  "bootstrap-seed-peers": [{
+    "node-id": "node:did:obx:u...peer",
+    "endpoint-url": "wss://seed.orbiplex.example/peer",
+    "discovery": [{"method": "opendht", "network": "orbiplex"}]
+  }]
+}
+```
+
+**First contacts.** The overlay operator supplies its native OpenDHT
+network ID and independently reachable literal IP and port pairs.
+Guardians review them with the signed pack. The federation distributes
+that pack with its continuity evidence. A fresh reader with a trusted
+genesis pin and permission to join needs no local contact list, target
+address, directory or public DNS to reach those peers. Changing the
+binding or contact list requires a signed pack update.
+
+Bind each unique name to a distinct integer `network-id` in the
+inclusive range `1..4294967295`. Reserve zero for the public network
+and reject it in this profile. Require a bounded, nonempty list of
+distinct (literal IP, port) pairs with ports in 1–65535 and at least
+one peer independent of the target. During offline review and loading
+reject invalid IDs, duplicate names or IDs, missing contacts and
+unknown references without consulting an adapter.
+
+Publisher and reader must use the exact signed ID. Reject a conflicting
+local mapping before I/O. If the adapter cannot represent the ID, skip
+that network without truncation or substitution. The ID selects a
+network and grants no authority over records. Disable implicit public
+bootstrap. Local policy may exclude networks or contacts and must
+authorize lookup and publication separately. Skip unavailable networks
+without remapping.
+
+**Methods.** An absent list preserves ordinary DNS or literal IP handling.
+A present list must be nonempty. `dns` requires a hostname and `ip` a
+literal IP. Permit at most one direct method per endpoint, before any
+`opendht` entries. Each `opendht` entry names a signed `network` profile,
+unique within that endpoint. Only this method takes a network. Reject
+unknown methods, extra fields, duplicate method/network pairs and
+incompatible URLs before I/O. Use HTTPS for directories and WSS for peers.
+
+A network list limits which routes the reader can use. It provides
+no confidentiality. Each network receives the whole signed URL set or
+nothing, subject to [publisher consent](110-dns-independent-federation-bootstrap.md#several-networks-one-publication).
+Derive the [P110 key](110-dns-independent-federation-bootstrap.md#distributed-endpoint-discovery)
+once from genesis, role and node ID. A rename updates signed routes at
+the same key. Never store or reissue the derived key in the pack.
+
+#### Directory selection across versions
+
+For each eligible directory apply these phases within one bounded
+operation. Skip disabled or suspended sources before any lookup.
+Step 2 applies only to P076-047.
+
+1. Try all eligible DNS names in signed endpoint order until one returns
+   a verified answer. Try permitted literal IP routes next. Do not start
+   a DHT lookup while a direct route is still eligible in this phase.
+2. On exhaustion, try authorized OpenDHT routes in endpoint order and
+   then list order within each endpoint. Resolve each network at most
+   once for this scope per operation. Verify the complete signed record
+   before projecting the exact URLs authorized for that network by the
+   active pack. Ignore an unknown well-formed URL without losing a
+   shared authorized one. With DNS excluded start at the first remaining
+   phase. Never add implicit DNS.
+3. On missing DNS data, timeout, connection failure, TLS identity or pin
+   mismatch, or failed cryptographic proof of the answering directory,
+   reject that attempt and continue. Discard its unverified result. Use
+   a fresh connection and repeat every check for the next candidate.
+   A verified empty answer ends the search for that directory.
+4. An invalid root stops bootstrap. A disabled source, withdrawn
+   authority or failed required passport or endorsement check excludes
+   that directory for this use. No alternate route can restore authority.
+   Preserve verified revocations and conflicts. On exhaustion let P054
+   apply its policy across eligible directories or report isolation.
+
+**Authority.** Within each route only the socket IP may vary. Keep that
+URL's port, path, TLS name, HTTP authority and pin fixed. A WSS result
+cannot route HTTPS. Changing the base policy requires a new signed pack
+and restart. Honor [P107 effective-root decisions](107-guardian-powers.md#72-effective-root)
+where enabled. A signed IP move under an unchanged policy requires
+neither a pack change nor a Guardian intervention. Configuring a
+discovery method grants no standing consent to dial a self-only WSS
+claim. Apply [P043](043-node-address-attestation-fallback.md) per request.
+
+The profile covers first contact. The [directory catalog](025-seed-directory-as-capability-catalog.md#service-route-hints)
+can supply later service routes. Do not copy all public services into
+the pack or DHT. Leave `presentation.homepage` and trust roots unchanged.
+
 #### Federation presentation metadata (planned)
 
 [P102](102-community-brand-and-naming-layers.md#101-federation-presentation-from-root-configuration)
 requires a federation name and allows a tagline, description and logo in root
 configuration. This is presentation data, separate from `federation_id`, trust,
-membership and operational readiness. Proposed shape for a **future versioned
-root contract**, not valid extra fields in today's closed `federation-root.v1`:
+membership and operational readiness. Proposed for the single revised
+`federation-root.v1` before D9. The current closed reader rejects it.
 
 ```json
 {
@@ -380,7 +562,7 @@ root contract**, not valid extra fields in today's closed `federation-root.v1`:
     "name": "Emergat",
     "homepage": "https://emergat.org/",
     "visibility": "public",
-    "default_locale": "en",
+    "default-locale": "en",
     "locales": {
       "en": {
         "tagline": "Agency emerges from participation.",
@@ -395,12 +577,15 @@ root contract**, not valid extra fields in today's closed `federation-root.v1`:
 }
 ```
 
-The whole block is optional for existing/minimal federation profiles; `name` is
-required when it is present. `homepage`, localized `tagline` and `description`
-are optional. If `locales` is present, `default_locale` must name one of its
-entries. Resolve each optional text by exact UI locale, base language, then
-declared default; if none defines it, omit that text. Use bounded BCP 47 keys
-and plain text, with explicit count/UTF-8 size limits frozen before coding.
+The block is optional. When present require `name` (1–128 UTF-8 bytes).
+Allow an HTTPS homepage (1–2048 ASCII bytes). Require `locales` and
+`default-locale` together or omit both. Admit 1–32 BCP 47 keys of at
+most 35 ASCII bytes, unique ignoring case. The default names one key
+exactly. Each entry has a tagline (1–256 UTF-8 bytes), a description
+(1–2048) or both. Count decoded bytes under the
+[P105-005 text profile](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#presentation).
+Resolve each text by UI locale, base language, then default. Omit
+missing text. Only these texts and the name admit Unicode.
 No HTML, remote style assets, implicit URL fetching or model-generated fallback.
 The homepage is an address only, never a bootstrap or official-service proof.
 
@@ -410,8 +595,8 @@ supplies its own artwork at authoring time.
 
 ```json
 {
-  "media_type": "image/png",
-  "data_base64url": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII"
+  "media-type": "image/png",
+  "data-base64url": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII"
 }
 ```
 
@@ -451,10 +636,10 @@ route bound to the active root revision. Apply the same read admission to a
 direct image request, return `image/png` with `nosniff` and `no-store`, and
 refuse stale revisions. This works offline with `img-src 'self'`.
 
-The schema and `FederationRootPack` loader are closed today. P076-BRAND-001 must
-freeze a new schema version and an explicit compatibility/migration path, keeping
-existing signed v1 bytes valid in their supported path and refusing unsupported
-versions. Extend existing ceremony tooling and read projection rather than adding
+Coordinate P076-BRAND-001 with P105-005 under D9. Update the closed
+schema, `FederationRootPack` loader, ceremony and fixtures together.
+Keep historical bytes as evidence. Refuse obsolete shapes at revised
+ingress. Extend the existing tooling and read projection without adding
 a brand service, second store or alternate unsigned root loader. Do not silently
 ignore unknown fields or rewrite historical packs to make them pass.
 
@@ -467,9 +652,118 @@ history unchanged and are no longer admitted; the bundled fixture is replaced
 under a new pinned digest. After the freeze, any change needs a new version
 with the compatibility path described above.
 
+#### Nymosium policy references (design frozen) {#nymosium-policies}
+
+[P076-048 revision 1](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1)
+freezes the design of [four top-level references](076-federation-identity-and-network-selector/nymosium-policy-references.md#references)
+for P105-005. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements)
+owns the offline measurements before D9.
+Reserve `identity/continuity-policy-ref`, `nym/issuance-policy-ref`,
+`nym/accountability-policy-ref` and `sanction/review-policy-ref`.
+The key fixes the purpose. Each value carries only `schema`, `id`,
+`revision` and `digest`. Authenticate the continuity, issuance and
+accountability configurations and the P113 review mandate through
+the [signed pack](076-federation-identity-and-network-selector/nymosium-policy-references.md#authority).
+Keep the targets and proofs in the offline verification material.
+No participant bindings, case evidence or status slots enter the root.
+
+Outside Alpha an unconfigured federation can omit the whole set.
+[Retirement](076-federation-identity-and-network-selector/nymosium-policy-references.md#transitions)
+requires a separate authorized transition. Reject partial configuration.
+Unresolved policy cannot enable accountable publication.
+The [Alpha profile](112-nymosium.md#alpha-gate) requires all four.
+No directory listing, endorsement, Guardian intervention or generic
+extension can substitute for a mandate. The review policy states how
+serious decisions are confirmed, challenged and allowed to lapse.
+Alpha requires independent confirmation and appeal. A pack cannot
+grant a disclosure power the governing procedure has not authorized.
+
+Require the policies to resolve the [P112 control boundaries](112-nymosium.md#independence).
+Bind the [role matrix](112-nymosium.md#knowledge-matrix), exceptions
+and cutoffs together in the accountability policy. Check the same
+revision and digest in the review mandate. Compare both against the
+[independently admitted view](076-federation-identity-and-network-selector/nymosium-policy-references.md#view).
+Even two matching pins cannot authorize a different r3 matrix.
+Pin the X1 destination-proof verification key and purpose in the
+accountability policy. Neither eligibility nor storage can appoint it.
+Require explicit operators for eligibility, issuance, threshold custody
+and private execution including the projection. Record control,
+administrative access, backup jurisdictions and the review and
+withdrawal procedure. Pin separate custody for finding references
+and adjudicator digests. Separate control of the selector and projection
+including recovery. Bind evidence to the roster revision. Only the
+selector can map positions to people. Never query case owners.
+
+Declare the effect visible to eligibility, status cadence, sealed
+pool lifetime, enrollment seed rotation, participant and X1 locator
+derivation, dispatch grant cutoff, notice route and independent
+standing verifier. Pin the [two confirmation clocks](113-federation-accountability-policies-and-delegated-sanction-authority.md#confirmation-clock)
+and ensure the exclusion cutoff covers the full window.
+For Alpha pin [P112-001 revision 3](112-nymosium/alpha-baseline.md#revision-3)
+with Use/context, its issuance and current-act confirmation deadlines
+and [V3 and V4](112-nymosium.md#view-exceptions).
+Reject mismatched mandates and incomplete disclosures under N01.
+Verify that recovery supplies no case data to eligibility and no
+participant ID to case owners. Use role and policy references only.
+
+Separate controllers for the four principal roles. The execution
+operator runs the executor and projection on separate access paths.
+Enforce the additional P112 exclusions, including selector independence.
+Check every recovery and emergency configuration.
+Reject a jurisdiction able to recover a quorum or a roster that cannot
+supply independent confirmation and appeal after all exclusions.
+Recheck on changes. Offline validation covers the declarations and
+evidence supplied. Operational independence needs separate verification.
+
+Distinguish authority to execute a remedy from any authority to disclose
+identity. Pin the protected intake routes, fallback reviewer, status
+schedule, maximum delay, notice deadlines and oversight safeguards.
+Do not place subject or case identifiers in the pack. An unconfigured
+identity release path stays unavailable. Alpha permits no identifying
+deposit or release. The transient X1 check remains subject to r3.
+
+The fourth digest authenticates the [P113 mandate](113-federation-accountability-policies-and-delegated-sanction-authority.md#mandate).
+That document pins the first policy digest and a purpose-specific
+`sanction-policy` signing rule. Reuse the organization custody verifier
+under a separate versioned contract. The rule lives in the mandate,
+outside `custody_policies[]`. It creates no attestation root, Guardian
+power or right to decide a case. Validate the entire chain offline.
+The loader selects an admitted Responsibility validator by version.
+An unsupported mandatory rule blocks activation.
+
+Use the [P113-001 AP01–AP02 vectors](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#offline)
+as inputs to P076-048. At import authenticate the pack before
+trusting any reference. Resolve the mandate and payload by their
+pins. Verify approval of the proposed body and detached signatures
+over the body with its approval proof. Keep the proposed body
+independent of its own proof and enclosing digests. Check the same
+policy decisions at P105 review, loading and consumption.
+In J verify the [reviewed procedure](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) in the pinned
+policy body. Check the exclusive I2 issuance bound independently
+of its duration, protected replies, veto continuity, appeal capacity
+and publication limits. Check the [service mandate](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#due-service),
+three-attempt minimum, independent roles, advocate replacement
+and protected rehearing. Verify [bounded I2 reservations](113-federation-accountability-policies-and-delegated-sanction-authority.md#counting).
+Require verified endpoint acceptance committed strictly before the
+act decided at the current T. Missing warning permits a later finding
+to qualify. Require marker erasure at T + 44 days even if the count
+falls to zero. Only a fresh eligible finding may reserve again.
+Check AP02 rows 8–9 on successors. Preserve live deadlines and
+reject overlap between consecutive 30-day counting windows for
+I2 reservations, including across a pack change.
+Check personal receipt for appeal separately.
+No fifth pack reference or case record.
+
+Alpha requires fixed mode. Changing the policy then requires a valid
+successor pack. Later [delegated revisions](113-federation-accountability-policies-and-delegated-sanction-authority.md#revisions)
+can change only parameters within the pinned mandate. A valid pack
+signature alone cannot loosen a previously binding amendment procedure.
+
 #### Guardian authority for successor packs (planned) {#guardian-root-signing-policy}
 
-P076-044 revises v1 before its first production freeze (P105 D9). The current
+P076-044 contributes the signing fields to the
+[P105-005 custody inventory](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#custody)
+before the first production freeze (P105 D9). The current
 loader described above derives required signers from every attestation root.
 In the revised pack, the federation appoints its root signers explicitly.
 Two signed top-level members govern the **next** pack:
@@ -505,8 +799,9 @@ window for the unchanged signing rule, narrow it or omit it. It cannot reopen
 or extend it, lower its threshold or transfer it to a replacement rule.
 Carrying the window forward preserves its witness and clock-error bound.
 
-The attestation roster continues to authorize official-service endorsements
-under their existing rules. Listing or removing a sovereign subject creates
+The attestation roster continues to authorize official-service endorsements.
+[P076-049](#service-evidence-cutover) carries this authority into the new
+identity profile. Listing or removing a sovereign subject creates
 no pack-signing seat, signature requirement or veto. Appointing a Guardian
 confers no personal right to endorse. A federation may explicitly use the
 same organization in both roles. The founding threshold applies only to pack
@@ -563,7 +858,7 @@ include this fragment in the pack selected by `orbiplex-main`:
 }
 ```
 
-The federation chooses its namespace slug explicitly. Each key in `values`
+The federation chooses its 1–64 byte ASCII namespace explicitly. Each key in `values`
 has exactly the form `<namespace>/<local-name>`. Each part matches
 `[a-z0-9]+(?:-[a-z0-9]+)*` in full. The loader checks the
 prefix against the signed `namespace`. A display-name or domain change leaves
@@ -655,6 +950,12 @@ verification.
 
 ### 6. Sovereign Operator Identity and Official-Service Endorsement
 
+**Scope of the examples.** The snake-case contracts here describe
+the deployed v1 family. For the proposed composite cutover use
+[P076-049](#service-evidence-cutover). Preserve v1 verification for
+historical evidence. Listing a subject alone grants no v2 service
+mandate.
+
 Infrastructure capability profiles (`network-ledger`, `seed-directory`,
 `offer-catalog`) carried a *sovereign operator* notion that was previously
 deployment-local and vague (Proposal 025 §2/§4/§6). This proposal grounds that
@@ -672,8 +973,9 @@ The subject-not-key distinction is what keeps threshold custody intact:
 - a **participant** sovereign subject can vouch with its single key;
 - an **org** sovereign subject inherits its `custody_mode`/`custody_policy_ref`,
   so vouching "as the org" MUST satisfy the same `federation-root` custody
-  threshold. A single custodian key is a fraction of org authority, never a
-  sovereign operator on its own (consistent with Open Questions §Resolved 2:
+  threshold. The revised `custody-mode` therefore equals `threshold`
+  for an org attestor. Holding a seat grants no personal sovereign
+  authority (consistent with Open Questions §Resolved 2:
   threshold is M-of-N unique keys, not M-of-N people).
 
 Custodian keys may attest or authorize a separate operator identity through an
@@ -781,7 +1083,9 @@ endorsements (above), while `capability-issuance` and `capability-revocation`
 cover limited Messaging grants (P076-033). No purpose substitutes for another.
 A new class of org act requires an explicit schema revision. P105-005,
 P076-045, P106-002 and P107-001 contribute to the same pre-production revision.
-P105-016 checks their combined fixtures. P107 assigns `electorate` to
+[P105-016](105-swarm-genesis-founding-ceremony/root-pack-integration.md#resolution)
+distinguishes org-scoped purposes from a single federation-wide rule
+and checks both in the same signed pack. P107 assigns `electorate` to
 community gates on Guardian acts, circle rotation and selection. P103-002
 tracks the separate designation of an inter-federation snapshot issuer.
 See the [purpose inventory and tracker owners](105-swarm-genesis-founding-ceremony.md#custody-purpose-revision).
@@ -839,10 +1143,10 @@ org_id = "org:did:key:" || multibase_base58btc(0xed01 || encode(P))
   while the invariant below holds, because no custody rule lists the embedded
   key ([P104](104-post-quantum-cryptographic-migration.md)).
 - **Recorded outside the pack for now.** `federation-root.v1` is closed and has
-  no field for derivation inputs. Until a later root version adds one, the
-  genesis manifest and the public ceremony transcript carry `federation_id`
-  and `genesis_ceremony_id`, and the production profile recomputes the
-  identifier from them (P076-040).
+  no ceremony ID field. The genesis manifest and public transcript supply
+  the derivation inputs today. Under P105-005 the pack signs both
+  `federation-id` and `genesis-ceremony-id`. Require equality with the
+  ceremony inputs before derivation. P076-040 owns the production check.
 
 **Target invariant: the key embedded in a federation-root org identifier is
 never authority.** Org authority comes only from the custody rule for the act's
@@ -919,6 +1223,79 @@ Keep historical v1 decisions on their original policy and byte contracts.
 Verify the record target and quorum signatures with their deployed NFC
 projections under the applicable historical authority. A v1 replay grants
 no new admission under a v2 root rule.
+
+#### Service evidence at the identity cutover (P076-049) {#service-evidence-cutover}
+
+**Design frozen at project level, revision 3, 2026-12-17.**
+The [service evidence baseline](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3)
+defines F-01–F-07 and the acceptance criteria for
+[SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance)
+and [OA01–OA10](076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance).
+Keep the [P105-005 common shape](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#routes)
+unchanged. P076-051 integrates the following additions for P105-016
+to verify before D9.
+
+- [P024-014](024-capability-passports-and-network-ledger-delegation.md#service-scope)
+  supplies `capability-passport.v3` for the new node and its scope.
+  The service v2 proofs use separate P104 domains and exact
+  `node:did:obx` identities. A matching URL cannot bridge identities.
+- [Service mandates](076-federation-identity-and-network-selector/service-evidence-baseline.md#mandates)
+  select eligible attestors per capability. For each action resolve
+  the [Guardian requirement](107-guardian-powers.md#service-powers)
+  and any [organization vote](#org-service-decisions) independently.
+  Neither supplies service signatures. A power to change attestation
+  roots cannot substitute for any of them. `purposes` stays informational.
+- Require the participant's own descriptor and signature or the
+  endorsing org's ordinary `federation-root` threshold. Withdrawal
+  uses the same subject and the configured single-key or threshold
+  rule. Only suspension is provisional. Neither C1 nor the pack's
+  founding threshold supplies a vote or reduces custody.
+- For official bootstrap include `scope-proof` and `endorsement`
+  on the directory. Carry `federation-service-endorsement-revocations`
+  at pack level. Admit the claim once per directory and re-evaluate
+  current use through S041, including withdrawal and suspension across
+  all aliases. Never downgrade a malformed pack. Apply the
+  [SE08 replay rule](076-federation-identity-and-network-selector/service-evidence-baseline.md#lifecycle)
+  so expiry and detached withdrawal cannot strand a new reader at
+  an older head. Pack withdrawals remain part of the signed history.
+
+[P076-050](076-federation-identity-and-network-selector/service-evidence-implementation.md) defines the verifier.
+[P076-051 candidate 2](076-federation-identity-and-network-selector/service-evidence-integration.md#handoff)
+joins it to the ceremony, recovery and directory owners. Verify
+withdrawals and Guardian interventions independently. Use
+[one evaluation](076-federation-identity-and-network-selector/service-evidence-integration.md#evaluation)
+across all ranges needed by a vote. On restore authenticate
+[prior admission](076-federation-identity-and-network-selector/service-evidence-integration.md#admission-proof)
+before applying later evidence.
+Apply the [attestor window](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
+`[valid-from, valid-until)` to the individual service attestor.
+Verify each act at its signed time and each inclusion with continuous
+authority across handoffs. Recheck present use at trusted `now`.
+An expired appointment cannot invalidate a previously verified
+withdrawal or undo historical admission. This design revision leaves
+the deployed v1 reader unchanged.
+
+#### Organization votes on services (P076-052) {#org-service-decisions}
+
+The [revision 3 contract](076-federation-identity-and-network-selector/organization-service-decisions.md#rules)
+lets an org in `attestation-roots` require a member or council ballot
+for a specific service and action. The federation signs those rules in
+`organization/powers`. A `direct` mandate needs no Guardian ballot.
+It still requires the org ballot if configured. Keep the signer rule
+separate. Fifteen members can vote and two representatives can sign.
+Require both approvals if the mandate also selects `guardian`.
+
+[P076-050](076-federation-identity-and-network-selector/service-evidence-implementation.md#requirements)
+derives the roles and rules from the trusted base and act. Check
+the org target against that act and the Guardian target against
+the corresponding P107 intervention. P103-019 verifies each org
+electorate and tally against the pack's roster, instance, witness
+and timing rules.
+P076-052 binds the org decision to the act. P107-014 owns the
+Guardian intervention. Each approval has its own entry in the signed
+`decision-refs` object. Use [OA01–OA10](076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance)
+for the combined path. Registry-based membership stays deferred.
+The historical family below has no such extension.
 
 #### `federation-service-endorsement.v1` (the single endorsement artifact)
 
@@ -1031,9 +1408,10 @@ the subject-kind default through a local `endorsement-multiplicity` policy:
   regardless of subject kind;
 - `explicit-N` — require at least `N` distinct sovereign co-signers.
 
-Policy raises, never lowers, the bar. An "official" service whose available
+Policy raises, never lowers, the bar. On the v1 path a service whose available
 endorsement does not meet the effective requirement downgrades to an unendorsed
-community pointer; it never fails open to "official".
+community pointer. The [combined path](#service-evidence-cutover)
+requires separate authorization for a community query.
 
 Multiplicity counts **signers within the named `endorser_subject_ref`**, not
 distinct sovereign subjects: a participant subject always yields exactly one
@@ -1252,7 +1630,8 @@ referenced org policy's optional `artifact-schema-endorsement` rule for the
 declared family/version scope. Count distinct eligible signing keys under
 that rule. Supply the verified offline decisions and signed packs with and
 without the rule to [P105-017](105-swarm-genesis-founding-ceremony.md#artifact-schema-mandate-acceptance).
-P105-016 requires that integration before the D9 freeze.
+[RC02](105-swarm-genesis-founding-ceremony/root-pack-integration.md#acceptance)
+requires both P105-017 variants before the D9 freeze.
 
 ## Implementation Tracker
 
@@ -1287,12 +1666,19 @@ Status values: `todo`, `in-progress`, `partial`, `done`, `deferred`.
 | P076-024 | Keep federation-root activation restart-only | done | Resolved daemon config now carries the active root activation fingerprint (`federation_id`, `pack_version`, digest). Runtime reload validates candidate config but refuses to continue when that fingerprint differs from the currently running daemon, logging a specific first-activation/removal/change restart-required event and keeping the existing runtime. Operators may still validate candidate packs through config checks, but applying a different `federation-root.v1` requires restart against the selected `data-dir`. |
 | P076-025 | Require explicit `seed_directory_bootstrap[].enabled` | done | `federation-root.v1` schema now requires `enabled` on every `seed_directory_bootstrap[]` entry, the root-loader struct has no default for that field, and negative fixtures/tests reject omitted `enabled`. Generic layered daemon config may still keep its own compatibility defaults outside the root-pack import boundary. |
 | P076-026 | Freeze the production `orbiplex-main` ceremony shape | done | Implemented 2026-07-03 in the node ceremony tooling as an explicit `--production-orbiplex-main` profile for manifest, assemble, and verify commands. The profile requires `federation_id = orbiplex-main`, exactly one org-kind threshold attestation root, optional attestation-root `purposes[]` to include `federation-root` when present, a self-contained `federation-root` custody policy, at least a 2-of-3 unique signer-key threshold with duplicate signer refs rejected, top-level `policy_ref` using the `policy:dia-root-001@...` charter-version convention, manifest digest/threshold parity, strict deterministic assembly, threshold satisfaction before writing, and hard failure on unauthorized or invalid signatures. `federation-root.v1` has no dedicated rotation-overlap field yet, so the checker records that as `not-representable-in-federation-root.v1` rather than inventing an unofficial field. Concrete roster/keys remain governance-authored. |
-| P076-040 | Derive keyless (NUMS) identifiers for federation-root orgs | todo | Ceremony tooling gains `org-id-derive`, implementing RFC 9380 `edwards25519_XMD:SHA-512_ELL2_RO_` with the DST and message encoding from §6 "Keyless identifiers for federation-root orgs", using only the Python standard library like the rest of the tool. It passes the RFC 9380 test vectors for that suite plus project vectors for the message encoding. The ceremony manifest records `genesis_ceremony_id`. `--production-orbiplex-main` recomputes the org identifier from manifest inputs and rejects a mismatch. `root-draft-from-roster`, `assemble --strict` and `verify` reject any custody rule that lists the key embedded in its own `org/id`, in every profile. `smoke-test.sh` and `test_production_profile.py` stop reusing one key as both org identifier and custodian; where a case such as 4-of-4 depends on that key, add a custodian key rather than lowering the threshold. The HOWTO and the `DIA-ROOT-001` activation use the derived identifier. |
+| P076-040 | Derive keyless (NUMS) identifiers for federation-root orgs | todo | Ceremony tooling gains `org-id-derive`, implementing RFC 9380 `edwards25519_XMD:SHA-512_ELL2_RO_` with the DST and message encoding from §6 "Keyless identifiers for federation-root orgs", using only the Python standard library like the rest of the tool. It passes the RFC 9380 test vectors for that suite plus project vectors for the message encoding. The ceremony manifest records the ceremony ID. Under P105-005 compare the exact selector and ceremony ID against the signed pack and refuse either mismatch. `--production-orbiplex-main` recomputes the org identifier from manifest inputs and rejects a mismatch. `root-draft-from-roster`, `assemble --strict` and `verify` reject any custody rule that lists the key embedded in its own `org/id`, in every profile. `smoke-test.sh` and `test_production_profile.py` stop reusing one key as both org identifier and custodian; where a case such as 4-of-4 depends on that key, add a custodian key rather than lowering the threshold. The HOWTO and the `DIA-ROOT-001` activation use the derived identifier. |
 | P076-041 | Reject stranger and self-listed org signers in the federation-root loader | done | Implemented 2026-11-28 in the daemon loader (`daemon/src/config.rs`). `validate_federation_root_signers` runs after every attestation root validates and rejects a cryptographically valid signature whose key is neither a participant root's own key nor authorized by the `federation-root` rule of an org root in the same pack, matching ceremony `--strict`; a key authorized only for `capability-issuance` or `capability-revocation` counts as a stranger on the root. `validate_federation_root_custody_policies` rejects any custody rule, for any purpose, that lists the key embedded in its own `org/id`, in bare-key or participant-id form. The raw-digest-pinned bundled-fixture bypass is unchanged; the fixture's only signer is its participant root. Unit tests cover a stranger beside a met org threshold, an unrelated signature beside a participant self-signature, a root signature by an issuance-only custodian, the embedded key in a `federation-root` rule, as a participant id, and in a revocation rule, plus an accepted pack mixing a participant self-signature with org custodians. Runtime endorsement and alliance-half verification already reject unauthorized signers through the shared `accepted_signer_keys` (`UnauthorizedSigner`), so they had no stranger gap. The upgrade note lives in the Federation Bootstrap and Trust HOWTO §4. Agora `org-custody-policy.v1` alignment is P076-042; ceremony tooling checks stay with P076-040. |
 | P076-042 | Resolve Agora org authority from root custody rules | todo | Consume the signed root fixtures from P105-005, the coexistence fixture from P106-002, and the [P104-024](104-post-quantum-cryptographic-migration.md#agora-custody-decision) decision schema and vectors. Project the referenced org rule into one effective policy for `agora-service` and `agora.record.admit`. On both paths admit an in-scope `any-authorized` record with valid delegation and a P104-023 record with a tool-assembled v2 threshold decision. Refuse root-backed authority when the rule is absent, the topic is outside scope or the configured delegation TTL is exceeded. Accept a valid delegation exactly at the TTL limit in each mode. Match the ceremony's v2 SHA-512 target before and after all three relay stamps. Refuse a v1 SHA-256 target in a v2 decision, a substituted rule or target and the key embedded in the org's own `org/id` (P076-041). Exercise startup rejection of conflicting local custody, including a local grant absent from the root. Ship ceremony digest, sign, assemble and verify commands and verify archived v1 under its historical authority. Decide whether the local registry continues for orgs outside the active root under the embedded-key rule or is retired with a migration note. [§6](#agora-root-custody-decision) |
-| P076-043 | Admit [federation-specific component configuration](#federation-component-extensions) in the revised root | todo | Coordinate with P105-005 before the root format freezes. Verify signed packs with and without `extensions` through the ceremony and loader. With the example component installed, read its exact value after activation. Without it, verify and preserve the same pack and digest. Refuse a foreign prefix, a malformed key, an unknown top-level field and a value changed after signing. Switching to another federation with the same slug must never return the previous pack's value. |
-| P076-044 | Separate successor signing authority from the attestation roster before the D9 freeze | todo | Freeze the two Guardian fields and [detached time receipt](#root-signing-time-receipt) with P105-005. Run the [offline cutoff and quorum fixtures](105-swarm-genesis-founding-ceremony.md#root-signing-time-acceptance) through P105-004/006. Check an independent endorsement roster, a missing or ambiguous policy, rotation and both threshold floors. P107-001 checks that overlays cannot change this authority. |
+| P076-043 | Admit [federation-specific component configuration](#federation-component-extensions) in the revised root | todo | Supply the extension shape to P105-005 and reuse RP04 for component admission. Verify signed packs with and without `extensions` through the ceremony and loader. With the example component installed, read its exact value after activation. Without it, verify and preserve the same pack and digest. Refuse a foreign prefix, a malformed key, an unknown top-level field and a value changed after signing. Switching to another federation with the same slug must never return the previous pack's value. |
+| P076-044 | Separate successor signing authority from the attestation roster before the D9 freeze | todo | Freeze the two Guardian fields and [detached time receipt](#root-signing-time-receipt) with P105-005. Reuse RP06–RP07 for succession. Run the [offline cutoff and quorum fixtures](105-swarm-genesis-founding-ceremony.md#root-signing-time-acceptance) through P105-004/006. Check an independent endorsement roster, a missing or ambiguous policy, rotation and both threshold floors. P107-001 checks that overlays cannot change this authority. |
 | P076-045 | Freeze the [federation mandate for field definitions](#artifact-definition-mandate) for [P085-047](085-operator-sovereign-extensibility-and-experiment-packages.md#p085-047) | todo | Required by [P105-017](105-swarm-genesis-founding-ceremony.md#artifact-schema-mandate-acceptance). Bind own issuance and external endorsement to the verified federation, publisher, field, target family/version and definition digest. Reuse subject and threshold verification. A participant node and a service accept both with no local allowlist entry. Exercise colliding slugs, a service endorsement used for the wrong purpose, and withdrawal or expiry. Missing current evidence withholds federation-wide standing. |
+| P076-046 | Group [directory endpoints](#distributed-bootstrap) in revised v1 | todo | Supply the bounded route shape to P105-005 before D9. Run RP08 including eight and nine routes. Update the loader, schema, mirrors and offline fixtures together. Check one source with several pinned aliases, signed order, singletons, rejected flat inputs and restart. Supply P054-14. No DHT dependency. |
+| P076-047 | Review [distributed bootstrap](#distributed-bootstrap-methods) for a later version | deferred | Requires P076-046 and a positive P110-002. Version the contract and plan migration before activation. Bind network names, native IDs and initial contacts. Check both bounds of `network-id` offline, cold join, independent methods and local narrowing. Supply P110-003 and P110-004 separately. |
+| P076-048 | Freeze [Nymosium policy references](#nymosium-policies) for P105-005 | done | [Design frozen, revision 1, 2026-12-16](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1). The four references, authority chain, independent view check, evidence limits, handover and [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#acceptance) use P112-001 r3, P113-001 r4 and P051-022 r3. P105-005 takes the reference contract. [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-measurements) measures complete offline bundles for P105-016 before D9. Schema Gate and runtime qualification follow the [delivery order](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). |
+| P076-049 | Freeze the [service evidence contract](#service-evidence-cutover) | done | [Design frozen, revision 3, 2026-12-17](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3). F-01–F-07 retain r2 attestor timing and define fixed electorates, witness authority, separate Guardian and organization approvals under P107 D32–D33, signed `decision-refs` and continuity across handoffs. P076-050 implements the verifier. P076-052 supplies [OA01–OA10](076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance). P076-051 integrates the signed results with [SE01–SE10](076-federation-identity-and-network-selector/service-evidence-baseline.md#acceptance) for P105-016. |
+| P076-050 | Implement [service evidence, candidate 2](076-federation-identity-and-network-selector/service-evidence-implementation.md) | todo | P076-049 r3, P105-005 common inputs, P024-014, P104-016/020 and P107-001 fields. Reuse P103-016 and P107-002 for rules. Use early digest and target examples from P103-001/017 and P107-003. Deliver both v2 schemas and mirrors, combined pack additions, strict readers and typed producers. Share S006 requirements, detached evidence checks, roster comparisons and withdrawal precedence. Publish the [SI01–SI10 manifest and two-reader results](076-federation-identity-and-network-selector/service-evidence-implementation.md#case-manifest) including SI04 and isolated SI07 before P076-052 and P107-014 integration. Preserve all common examples. |
+| P076-051 | [Integrate official services, candidate 2](076-federation-identity-and-network-selector/service-evidence-integration.md) before P105-016 | todo | P076-049 r3, P076-050, P076-052, P025-013, P107-014, P105-004/006 and P054-14. Replace each [isolated SI input](076-federation-identity-and-network-selector/service-evidence-implementation.md#case-manifest) with its named owner's evidence. Require [SJ01–SJ10](076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance) covering SE01–SE10 and OA01–OA10 with real decisions, independently verified status views, SI04 and SI08 in both readers, startup and recovery. Verify signed ranges across page boundaries, anchored admission, omission and void decisions, member ratification and cross-reader collection. Recheck all contributing sources and offers on off-feed changes at count time. Verify signed P014 and P104-022 inputs offline. Publish the [owner report](076-federation-identity-and-network-selector/service-evidence-integration.md#handoff) and measured detached limits. Supply the signed SE10 composition to P105-014 and P104-019. Supply the signed inputs and measured limits to the [P105-016 combined run](105-swarm-genesis-founding-ceremony/root-pack-integration.md#handoff) before D9. Live qualification remains with P104-013/022. |
+| P076-052 | Verify [organization decisions](#org-service-decisions) on service acts | todo | P076-049 r3, P076-050, P103-019 and P107-014. Consume the [shared requirements](076-federation-identity-and-network-selector/service-evidence-implementation.md#requirements) for the exact org and action. Verify roster admission, Electum authority, timing, competitors and detached approvals. Check custody independently and replay every handoff. Deliver [OA01–OA10](076-federation-identity-and-network-selector/organization-service-decisions.md#acceptance) with signed dual-role fixtures, offline replay, limits and negative cases to P076-051 and P105-016. Supply the org inputs for SJ07 contests and SJ09 partials. Exclude deferred P103-020. |
 
 ## Implementation Recommendations
 
@@ -1300,7 +1686,7 @@ Presentation continuation (outside the completed foundation rows above):
 
 | ID | Item | Status | Acceptance |
 |---|---|---|---|
-| P076-BRAND-001 | Version root presentation metadata and expose the verified active projection | todo | Freeze the bounded shape above, schema version and compatibility path; extend existing root/ceremony/inspection owners. Prove signed coverage, unsupported-field/version refusal, v1 continuity, absent/partial translations, public versus restricted projection and restart-only activation. Exercise absent and valid logos, tampered bytes, noncanonical encoding, boundary sizes, malformed PNG, APNG and SVG labelled as PNG. A naming change changes no selector, membership or trust key. Supplies P102-006; UI completion is not a dependency of this owner task. |
+| P076-BRAND-001 | Version root presentation metadata and expose the verified active projection | todo | Supply the presentation shape to P105-005 and exercise RP02. Extend existing inspection after common admission. Prove signed coverage, unsupported-field/version refusal, preservation of historical evidence, absent/partial translations, public versus restricted projection and restart-only activation. Exercise absent and valid logos, tampered bytes, noncanonical encoding, boundary sizes, malformed PNG, APNG and SVG labelled as PNG. A naming change changes no selector, membership or trust key. Supplies P102-006; UI completion is not a dependency of this owner task. |
 
 Task-level guidance for the tracker entries above, aligned with
 `node/DEV-GUIDELINES.md`. The goal is a smooth, layered implementation with no
@@ -1309,7 +1695,45 @@ entanglement surprises. Registration-surface details live in Proposal 025
 Delivery/INAC lives in Proposal 025 §Implementation Recommendations
 (P025-010); this section covers the node-side chain.
 
+### P076-049–052 – service evidence {#service-implementation}
+
+Follow the [owner sequence](076-federation-identity-and-network-selector/service-evidence-baseline.md#handoff).
+Start with [SI01](076-federation-identity-and-network-selector/service-evidence-implementation.md#corpus) on a separate signed lineage.
+Keep the common examples intact. Use S006 to derive requirements
+before opening a ballot. Compare verified owner results with those
+requirements under the same base. Pass signed handoffs, the last
+accepted roster pins, independent withdrawals and explicit time.
+Keep the [SI controls](076-federation-identity-and-network-selector/service-evidence-implementation.md#controls)
+independent of the joint run.
+Follow the [P076-052 handoff](076-federation-identity-and-network-selector/organization-service-decisions.md#handoff).
+Reuse the P103 compiler and verifier for both electorates.
+Compare historical admission and current use independently in both
+readers. Invalidate cached official status when an appointment ends
+even if the pack, grant and feed have not changed.
+Reuse P076-016/021 for subject resolution and per-use status.
+Keep P076-018 collection, P076-022 operator approval and P076-023
+caching as adapters to the [same signing path](076-federation-identity-and-network-selector/service-evidence-implementation.md#signing).
+Freeze the body before voting and the signed references before
+collecting service signatures. Preserve the non-own service check
+on the operator path. Replace copying ID strings into a denylist
+with projection from verified, scoped withdrawal facts. Keep transport
+metadata out of signed bytes. Check authoritative decision bundles
+offline before showing a service as official.
+
+For [P076-051](076-federation-identity-and-network-selector/service-evidence-integration.md#next-actions)
+start with one direct directory in a successor and replay its withdrawal
+from an older backup. Verify both status views before counting a reply.
+Repeat with separate Guardian, member and org decisions. Exercise
+[SJ07](076-federation-identity-and-network-selector/service-evidence-integration.md#split)
+before and after the withdrawal commit. Exchange partials through
+[SJ09](076-federation-identity-and-network-selector/service-evidence-integration.md#exchange).
+Keep the three P105-005 examples intact. Pass the signed cases and owner
+results to P105-016 without waiting for the combined gate.
+
 ### Layering map for the endorsement chain
+
+This map describes the deployed v1 path. For the combined path use
+the [P076-050 family boundaries](076-federation-identity-and-network-selector/service-evidence-implementation.md#families).
 
 ```
 protocol/contracts        schema + fixtures (federation-service-endorsement.v1)
@@ -1575,6 +1999,54 @@ without a daemon.
 - MVP supports a single active pin per endpoint. Certificate rotation is a new
   signed root pack plus restart; do not implement ad-hoc multi-pin overlap in
   individual consumers.
+
+### P076-046 — one directory with ordered HTTPS routes
+
+Reuse the P076-025 loader and P076-027 pin checks. Use RP08, with one attempt per
+eligible route and at most eight in the same directory query. Project a
+single trust entry and retain the expected node even when the optional
+passport is absent. Require verified scope and P076-049 evidence for
+official use. Replace the development shape together with the ceremony
+tools and fixtures.
+Do not add a dual reader or rewrite signed bytes.
+
+Verify packs with no directories, one URL and two URLs for one node.
+Refuse empty or oversized endpoint lists, duplicate nodes or URLs,
+per-route weights, flat entries and discovery fields. Reordering URLs
+or changing a pin or weight must invalidate the original signatures.
+After restart check the single trust projection and DNS-first order.
+Verify fallback on transport or service identity failure and zero I/O
+for disabled or suspended sources. Exercise P054-14 independently of DHT.
+
+### P076-047 — optional discovery methods and networks
+
+Reuse the selection plan for offline Guardian review and the daemon.
+Bound networks, contacts and total attempts. Without an adapter, accept
+`network-id` values `1` and `4294967295`. Refuse `-1`, `0`, `4294967296`,
+a fraction and a quoted number. Test absent and empty lists separately,
+duplicate methods, ID conflicts, unknown labels, invalid contacts,
+a changed contact under old signatures and a local attempt to remap
+the signed ID. Reject malformed inputs before any I/O.
+Show a cold join using only signed contacts with DNS disabled, then
+exclude an overlay locally and show no implicit substitute. Test
+restart with a verified successor replacing one alias. Reuse the
+[P110 fallback cases](110-dns-independent-federation-bootstrap.md#directory-failover)
+and [P025-012](025-seed-directory-as-capability-catalog.md#service-route-hints)
+for an authorized Agora read. Qualify WSS separately.
+
+### P076-048 — Nymosium policy references
+
+Reuse the P105 raw reader, schema mirror, canonical bytes and
+P076-024 restart boundary. Supply authenticated offline inputs to
+[one evaluation](076-federation-identity-and-network-selector/nymosium-policy-references.md#validation)
+shared by CLI, G4, loader and consumers. Delegate target validation
+to the owning components. Exercise the same refusal and surviving
+authority on restore. Preserve the active predecessor on candidate
+refusal. After acceptance, missing evidence cannot lower the accepted
+version or restore old powers. Exercise NR11 on both sides of that
+commit. Use the [handoff](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff)
+for P105-006, P112-003, P113-003, P105-019 and P113-004. Do not
+treat successful shape tests as authority to enable the profile.
 
 ### P076-019 (deferred) — remote co-signing
 

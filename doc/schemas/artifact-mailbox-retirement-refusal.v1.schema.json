@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:artifact-mailbox-retirement-refusal:v1",
+  "title": "Mailbox retirement refusal",
+  "description": "Recipient-signed refusal for an exact challenge with positive evidence of no INAC attempt.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "request",
+    "outcome",
+    "admission",
+    "successor",
+    "proof"
+  ],
+  "properties": {
+    "schema": {
+      "const": "artifact-mailbox-retirement-refusal.v1",
+      "description": "Closed mailbox control family."
+    },
+    "request": {
+      "$ref": "urn:orbiplex:schema:artifact-mailbox-retirement-query:v1",
+      "description": "Complete original query echoed without projection."
+    },
+    "outcome": {
+      "const": "recipient-key-retired",
+      "description": "The original epoch is durably retired."
+    },
+    "admission": {
+      "const": "not-attempted",
+      "description": "Continuous local coverage proves no INAC call began."
+    },
+    "successor": {
+      "$ref": "urn:orbiplex:schema:artifact-mailbox-retirement-query:v1#/$defs/epoch-reference",
+      "description": "Current replacement epoch, subject to independent resolution."
+    },
+    "proof": {
+      "$ref": "#/$defs/proof"
+    }
+  },
+  "$defs": {
+    "key-id": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "minLength": 105,
+      "maxLength": 105,
+      "description": "Canonical P108 agreement or signing key identifier, according to its enclosing field."
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "key/id",
+        "mldsa87",
+        "ed448"
+      ],
+      "properties": {
+        "suite": {
+          "const": "mldsa87+ed448@v1",
+          "description": "P104 composite signature suite."
+        },
+        "key/id": {
+          "$ref": "#/$defs/key-id",
+          "description": "Expected signing key of the recipient node."
+        },
+        "mldsa87": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{6170}$",
+          "minLength": 6170,
+          "maxLength": 6170,
+          "description": "Unpadded base64url of the 4,627-byte ML-DSA-87 signature."
+        },
+        "ed448": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{152}$",
+          "minLength": 152,
+          "maxLength": 152,
+          "description": "Unpadded base64url of the 114-byte Ed448 signature."
+        }
+      },
+      "description": "Composite proof over the closed refusal with proof omitted."
+    }
+  }
+}

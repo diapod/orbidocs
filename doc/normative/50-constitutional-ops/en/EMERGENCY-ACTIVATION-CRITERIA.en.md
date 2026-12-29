@@ -110,6 +110,14 @@ activates A3, not the TC5 classification itself.
 The compromise of a `council:did:key` (as defined in the nym protocol) is a
 TC2 infrastructure crisis with specific consequences:
 
+The following actions concern the council profile with an existing
+binding. For split issuance suspend operations relying on the affected
+mandate, including renewal and admission without current evidence.
+Keep confidential reporting and appeal available outside the affected
+office. Rotation and audit grant no power to reconstruct a nym map,
+widen disclosure or extend retention. Historical signature validity
+cannot authorize a new use.
+
 1. **Trapdoor freeze** — the council's nym-to-participant binding trapdoor is
     immediately frozen. No deanonymization requests are processed until the
     compromise is resolved.

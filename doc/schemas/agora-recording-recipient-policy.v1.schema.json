@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-recording-recipient-policy:v1",
+  "title": "Private Agora recording recipient policy",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "description": "Owner-signed complete roster for future recording wraps in one thread and private Vault partition.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "agora-recording-recipient-policy.v1",
+      "description": "Versioned family and P104 composite-signature domain."
+    },
+    "provider/key/id": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "description": "Independently enrolled provider signing descriptor identifier."
+    },
+    "vault/subject": {
+      "type": "string",
+      "pattern": "^agora-vault:p059-v1-u[A-Za-z0-9_-]{43}$",
+      "description": "Opaque owner partition in the enrolled provider."
+    },
+    "owner/role": {
+      "enum": [
+        "participant",
+        "nym"
+      ],
+      "description": "Role of the independently expected owner signing identity."
+    },
+    "thread/id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Exact thread identifier in the authenticated source envelope."
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "One-based revision of the complete roster in this scope."
+    },
+    "previous": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "generation",
+            "body/sha256"
+          ],
+          "properties": {
+            "generation": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "body/sha256": {
+              "type": "string",
+              "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+            }
+          }
+        }
+      ],
+      "description": "Exact preceding signed body revision, or null at generation one."
+    },
+    "not-before": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Inclusive Unix second at which the policy takes effect."
+    },
+    "not-after": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Exclusive Unix second at which new preparations are withheld."
+    },
+    "grants": {
+      "type": "array",
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recipient/role",
+          "recipient/key/id",
+          "not-before",
+          "not-after"
+        ],
+        "properties": {
+          "recipient/role": {
+            "enum": [
+              "participant",
+              "nym"
+            ],
+            "description": "Role of the recipient signing identity."
+          },
+          "recipient/key/id": {
+            "type": "string",
+            "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+            "description": "Expected signing descriptor identifier for the recipient agreement binding."
+          },
+          "not-before": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Inclusive Unix second within the policy interval."
+          },
+          "not-after": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Exclusive Unix second within the policy interval."
+          }
+        }
+      },
+      "description": "Complete ordered list of additional recipients for future wraps."
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "key/id",
+        "mldsa87",
+        "ed448"
+      ],
+      "properties": {
+        "suite": {
+          "const": "mldsa87+ed448@v1",
+          "description": "Composite signing suite."
+        },
+        "key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "minLength": 105,
+          "maxLength": 105,
+          "description": "Content identifier of the subject signing descriptor."
+        },
+        "mldsa87": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Unpadded base64url ML-DSA-87 signature.",
+          "minLength": 6170,
+          "maxLength": 6170
+        },
+        "ed448": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Unpadded base64url Ed448 signature.",
+          "minLength": 152,
+          "maxLength": 152
+        }
+      },
+      "description": "Composite signature over the canonical record with proof omitted."
+    }
+  },
+  "required": [
+    "schema",
+    "provider/key/id",
+    "vault/subject",
+    "owner/role",
+    "thread/id",
+    "generation",
+    "previous",
+    "not-before",
+    "not-after",
+    "grants",
+    "proof"
+  ]
+}

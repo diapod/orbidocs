@@ -501,7 +501,9 @@
         "mode": {
           "type": "string",
           "enum": [
-            "invitation-passport"
+            "invitation-passport",
+            "capability-passport",
+            "custody-passport"
           ]
         },
         "passport": {
@@ -518,6 +520,24 @@
             }
           },
           "additionalProperties": true
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "custody-passport"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "passport": {
+            "properties": {
+              "schema": {
+                "const": "capability-passport.v1"
+              }
+            }
+          }
         }
       },
       "additionalProperties": false

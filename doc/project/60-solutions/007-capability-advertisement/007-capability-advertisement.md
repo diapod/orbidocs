@@ -155,6 +155,25 @@ for example a sovereign operator or other accepted authority.
 or references federation policy or endorsement material. The endorsement is a
 policy input, not a replacement for the passport signature.
 
+**Planned cutover.** With P014 and P104-013 verify the composite node
+descriptor and signature on the fresh advertisement. Match the exact
+[P024-014 scope](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#service-wire)
+and supply it to [P025-013](../../40-proposals/025-seed-directory-as-capability-catalog.md#service-feed).
+Use S006 for the separate official claim. Refuse mismatched node,
+lineage, capability, passport digest and stale replays. A signed
+advertisement alone cannot confer official status.
+Preserve the complete signed passport on retry. Check
+[SI01](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-implementation.md#acceptance)
+with a renewed passport and a route-only change. Only the former
+requires a new endorsement.
+Supply [SJ01](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#acceptance)
+with the original signed input, replacement and mismatched or stale
+variants. In [SJ05](../../40-proposals/076-federation-identity-and-network-selector/service-evidence-integration.md#offers)
+keep the original signed offers available across the mid-query
+withdrawal. S031 rechecks use independently of advertisement
+freshness. Exercise registration without making live P104-013
+exchange a prerequisite of the offline run.
+
 ### Custom Capabilities
 
 Custom capabilities should not invent unscoped global names.

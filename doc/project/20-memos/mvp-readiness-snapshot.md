@@ -2,6 +2,25 @@
 
 Snapshot date: 2026-09-05.
 
+## Alpha scope amendment – 2026-12-15
+
+[P112: Nymosium](../40-proposals/112-nymosium.md#alpha-gate) is a
+mandatory hard-MVP condition for `alpha-node`. Track implementation
+and qualification separately under `nymosium-accountability` in Node.
+The draft contract and existing nym, relay and case evidence cannot
+close this gate. Historical percentages and earlier qualifications
+below retain their original scope.
+
+[P113](../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority.md#alpha-gate)
+also requires one working, root-authorized accountability profile.
+The `federation-accountability-policy` result is separate from the
+Nymosium result. Routine delegated policy changes remain outside Alpha.
+
+The 2026-12-16 revision requires N01–N18 and AP01–AP15. Demonstrate
+private enforcement without naming a participant, independent control,
+protected reporting, bounded withdrawal and a separate objection to
+disclosure. Both gates remain open pending their own runtime evidence.
+
 ## Current-status reconciliation — 2026-11-17
 
 This page preserves dated snapshots, not a second current implementation tracker.

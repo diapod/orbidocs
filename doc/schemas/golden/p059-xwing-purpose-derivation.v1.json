@@ -1,0 +1,117 @@
+{
+  "schema": "p059-xwing-purpose-derivation.v1",
+  "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "bip39-root-hex": "5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+  "entry-seed-hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "vault-recovery-seed-hex": "123e9e84e2f4ef5bfb0f5ee1f6088d73b62234e62df10bc4cc88b52c9026e078",
+  "vectors": [
+    {
+      "role": "participant",
+      "purpose": "role-dh",
+      "key-index": 1,
+      "packed-seed-hex": "8145a0d545848fb1edc55c84a567187b296a1e4bd39c27737e5f6c9b45d4d30b"
+    },
+    {
+      "role": "participant",
+      "purpose": "role-dh",
+      "key-index": 2,
+      "packed-seed-hex": "faf4583e7b4bd5e0d4449f7b215ba2094a3e745d861b93f585325960ce9dbef2"
+    },
+    {
+      "role": "participant",
+      "purpose": "role-dh",
+      "key-index": 258,
+      "packed-seed-hex": "3e2d983982ceed73911cd22e114201c92a0875a18c80085ab4e97079089030c7"
+    },
+    {
+      "role": "participant",
+      "purpose": "agora-vault",
+      "key-index": 1,
+      "packed-seed-hex": "b7f7383aba5e30c8d2b04d4e57d209a8ab66214220b6f8a13d47b0b86d6dfb09"
+    },
+    {
+      "role": "participant",
+      "purpose": "agora-vault",
+      "key-index": 2,
+      "packed-seed-hex": "877ccab7a6ba0655cab95e1d42fb8df547768f1b2cb8da1e2586bd287589bff2"
+    },
+    {
+      "role": "participant",
+      "purpose": "agora-vault",
+      "key-index": 258,
+      "packed-seed-hex": "7e263756a0dbc0d3cd906efa1cab042569317c0275538d4faffa97665abfacf4"
+    },
+    {
+      "role": "nym",
+      "purpose": "role-dh",
+      "key-index": 1,
+      "packed-seed-hex": "a82b4cc1d49ed940d68aaa0455db30ae7d2f957713e6a3641be2efac5dabba2b"
+    },
+    {
+      "role": "nym",
+      "purpose": "role-dh",
+      "key-index": 2,
+      "packed-seed-hex": "f98bc25eb965efd3d4e253506a73a7d17b4391873d6f8d6d64159becfae4ffe5"
+    },
+    {
+      "role": "nym",
+      "purpose": "role-dh",
+      "key-index": 258,
+      "packed-seed-hex": "be4b357d51bf3ee0cf733ad591726730832559aa53420e1a16848e4cba62122b"
+    },
+    {
+      "role": "nym",
+      "purpose": "agora-vault",
+      "key-index": 1,
+      "packed-seed-hex": "6cc835867710f4c29c0e5bc3b53ec51b7d5e25c1fcdf0a6daa0b486f77c73473"
+    },
+    {
+      "role": "nym",
+      "purpose": "agora-vault",
+      "key-index": 2,
+      "packed-seed-hex": "c1b2c5cea229129f64d40c8b06262129fac5fd51d026d7492621910676cb31e4"
+    },
+    {
+      "role": "nym",
+      "purpose": "agora-vault",
+      "key-index": 258,
+      "packed-seed-hex": "35af5cccc809de01b0109c0a4dd3b33f014dfe1eb4d44929bd4d91cde41810de"
+    },
+    {
+      "role": "routing-subject",
+      "purpose": "role-dh",
+      "key-index": 1,
+      "packed-seed-hex": "65552662cf1d4849e58cfc682a58108564697df66e17c98ae08f9cb58d64632f"
+    },
+    {
+      "role": "routing-subject",
+      "purpose": "role-dh",
+      "key-index": 2,
+      "packed-seed-hex": "e9f1b3e907db6cfda4e6ee0c1d3446ed150a465de2c154c78142ad6eb1eab9ad"
+    },
+    {
+      "role": "routing-subject",
+      "purpose": "role-dh",
+      "key-index": 258,
+      "packed-seed-hex": "6f49dfa02603564cc73ada25c9eb9ac5ec35175167ec2beb06cbcf842b4eb247"
+    },
+    {
+      "role": "routing-subject",
+      "purpose": "agora-vault",
+      "key-index": 1,
+      "packed-seed-hex": "ccda348a8a4e4196c0e1e3013372049aa10ff213ab9e48ed3f6f0e99fc2ebdc7"
+    },
+    {
+      "role": "routing-subject",
+      "purpose": "agora-vault",
+      "key-index": 2,
+      "packed-seed-hex": "8120877e791a76028a21bdd5a599f4421e6654368c460bd4f07a0a3e8da69c55"
+    },
+    {
+      "role": "routing-subject",
+      "purpose": "agora-vault",
+      "key-index": 258,
+      "packed-seed-hex": "59b3be07f9188797d8a33c9bf886bdf8841eb27d8e5e50fdf551d5ba66337302"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "p059-provider-recovery-derivation.v1",
+  "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "bip39-root-hex": "5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+  "labels": {
+    "line-id": "orbiplex/v1/provider-recovery/line/id",
+    "line-owner-mldsa87": "orbiplex/v1/provider-recovery/line/owner/sign/mldsa87",
+    "line-owner-ed448": "orbiplex/v1/provider-recovery/line/owner/sign/ed448",
+    "vault-owner-mldsa87": "orbiplex/v1/provider-recovery/vault/owner/sign/mldsa87",
+    "vault-owner-ed448": "orbiplex/v1/provider-recovery/vault/owner/sign/ed448"
+  },
+  "vectors": [
+    {
+      "provider-cid-hex": "01551340f13e2a69d49bb3cf7cdf87173d70624fd9df8f67e434f0c83dfe95c8d991b654102af268ffea79753cbb47488fb66b85ad9e928a2fe1180812b1fd7b697e94aa",
+      "outputs": {
+        "line-id": "34e90e78ea356d4b4b09b4fd82be408e21b4d3ced294647339b52e98d4051381",
+        "line-owner-mldsa87": "96a758b94aa0769531049d22a8a6f3701a622a37e7c0da17c4b5c10cdc7a1599",
+        "line-owner-ed448": "70b1f58e4e74f93ec683f141aeacef80b6bb04c4235ba08dcf7950f07b50e1514ed92c2dd8d009753449f0dc76cd5c777ab05ecec8972a70b1",
+        "vault-owner-mldsa87": "a0ff33390d53dc406e4de323ac07a97182fe74f6af94d9b7ff5f62c0d2a70789",
+        "vault-owner-ed448": "385881b6b37466e970c1bf4176b21b6c21e47d1d0725c1cc5810309c3394870db2737be16ad1cc99c3a27a39cb248fbb72753d25ab0c89dd7f"
+      }
+    },
+    {
+      "provider-cid-hex": "0155134014b4fe4b75438c7cf1be7c5d1f93d6599ac76a9ac7f14cc80a60d585c50966f56040eff5607b840b3bcf76329e5f0bffae54ee4b3731118a84acd4ce36db6fd5",
+      "outputs": {
+        "line-id": "2fd2082ac1e3f87f11fb1992660dc058ec0c5b549d4ed746086d82f1a13f9a1d",
+        "line-owner-mldsa87": "74995955a25bb2e58d35493777872e559fbc17462b5ec44a78decc30c0cd93cc",
+        "line-owner-ed448": "59cb444b4e008923668939d1fd7bfbd417a7ad742c2af4e7205fb4f11b605e5a9552d523ac2588185a2463fdb6d8b71924c687e2e76f0ad0a7",
+        "vault-owner-mldsa87": "cfc52ce04845710fb09d8c7ec1d7f18e2f4e92d158f1a6412e1062aebfd26b6e",
+        "vault-owner-ed448": "05c928f811910b8fa727507c72a248da808e783e7cb6cdadd6eb85f8f0587321d352309e82b048076a513cb6390a102715af6f2ee2e61cf5a1"
+      }
+    }
+  ]
+}

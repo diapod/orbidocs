@@ -70,28 +70,34 @@ who have the authority to make it and who answer to those it affects.
 
 ## Pragmatic Advantage
 
-Someone follows the neighborhood aid map and finds a locked door. They call the
-person on duty to check where the aid station has moved and when it opens.
-The map keeper corrects the entry and records the source and the date it was
-checked. Tomorrow, whoever brings supplies will know where to go and how recent
-the information is. The conversation can pass and the community can still
-benefit from what it learned.
+Several friends living in different parts of the country want to know why
+fish numbers in a river have been falling for several years. Anglers,
+kayakers, naturalists and people who live along the river join them. Some
+share measurements, others old photographs, still others field journals
+they have kept for years. When they compare what people saw at different
+times and places, a pattern emerges that none of them had noticed alone.
+Working with scientists, they identify the cause and bring about a change
+in how water is managed across the river basin. They still use the network
+of observers they built along the way, and communities along other rivers
+are already drawing on their experience.
 
 This is how we want the swarm to learn from its own work. Sometimes it is
 worth keeping the conversation itself, sharing material more widely, or using
 it to train a free model for a particular task. Recording, publishing, and
 training have different consequences. Each needs its own justification and
-permissions. Participants might agree to keep a conversation for a week among
-the people on duty and leave it at that. The same limits on purpose and
-retention apply to any authorized copy, wherever it is kept.
+permissions. Participants might agree to keep a conversation for a week,
+sharing it only among those comparing measurements, and leave it at that.
+The same limits on purpose and retention apply to any authorized copy,
+wherever it is kept.
 
 ## Voluntary Exchange
 
-Neighbors maintain the map as a gift to anyone who needs it. To make it useful
-to people who speak another language, they might hire a translator they have
-never met. Both sides agree on what the translator will deliver, who will
-accept the work, and how they will settle a dispute. Anyone can ask for help
-regardless of their balance or reputation.
+The friends keep a shared map of their observations as a gift to anyone who
+needs it. When people living along the same river across the border ask for
+the map, the friends might hire a translator they have never met to translate
+the legend and descriptions. Both sides agree on what the translator will
+deliver, who will accept the work, and how they will settle a dispute. Anyone
+can ask for help regardless of their balance or reputation.
 
 Where a federation or service offers service credits and escrow, the parties can
 choose to use them. Funds are released when the requester accepts the work or
@@ -295,12 +301,13 @@ contract**.
 8. **Epistemic hygiene** - we separate levels: description, reduction, explanation,
     experience, culture.
 
-    A rumor passed through Whisper that an aid station has moved is still
-    something to check. Its author chooses whom to tell. Publishing it is a
-    separate decision. Someone can express an opinion about a specific edition
-    of the map, even with a rating alone. In an Agora comment they might ask,
-    "When was this address checked?" Ten people passing along one account
-    are still citing a single source.
+    A rumor passed through Whisper that someone spotted dead fish downstream
+    of the weir still needs checking. Its author chooses whom to tell.
+    Publishing it is a separate decision. Someone can express an opinion
+    about a specific version of the observation map, even with a rating
+    alone. In an Agora comment they might ask, "When were the fish seen,
+    and along which stretch of the river?" Ten people passing along one
+    account are still citing a single source.
 
 Operationally, we treat intelligence primarily as the **ability to formulate accurate
 predictions** and update them after contact with outcomes.
@@ -389,9 +396,9 @@ the rules for access. It can run on a laptop, a server, a NAS, or a Raspberry Pi
 As needs arise, its operator can add a local memarium, connect sensorium, or
 entrust work to agents and models.
 
-**A node remains useful without the Internet.** You can consult a saved map or
-compose a message. Delivering that message to someone else will take a path
-between your nodes.
+**A node remains useful without the Internet.** By the river, you can consult
+a saved copy of the observation map or compose a message. Delivering that
+message to someone else will take a path between your nodes.
 
 ### Layer 1: Agent
 

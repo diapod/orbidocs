@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-recovery-line-history-readback:v1",
+  "title": "Private recovery line history readback",
+  "description": "Provider proof binding the exact owner query to a catalog page or a snapshot commitment. Available snapshot octets follow separately.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "provider/key/id",
+    "line/id",
+    "query/sha256",
+    "observed/at",
+    "result",
+    "proof"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-recovery-line-history-readback.v1"
+    },
+    "provider/key/id": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "minLength": 105,
+      "maxLength": 105,
+      "description": "Independently pinned provider audience."
+    },
+    "line/id": {
+      "type": "string",
+      "pattern": "^u[A-Za-z0-9_-]{43}$",
+      "minLength": 44,
+      "maxLength": 44,
+      "description": "Opaque provider-specific line id."
+    },
+    "query/sha256": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50,
+      "description": "SHA-256 of the exact signed query bytes, including its proof and fresh nonce."
+    },
+    "observed/at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Provider UTC Unix seconds at the read boundary."
+    },
+    "result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "entries"
+          ],
+          "properties": {
+            "mode": {
+              "const": "catalog"
+            },
+            "entries": {
+              "type": "array",
+              "maxItems": 16,
+              "items": {
+                "$ref": "#/$defs/entry"
+              },
+              "description": "Contiguous accepted versions in descending order, including versions whose payload was pruned."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "entry"
+          ],
+          "properties": {
+            "mode": {
+              "const": "snapshot"
+            },
+            "entry": {
+              "$ref": "#/$defs/entry"
+            }
+          }
+        }
+      ]
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "key/id",
+        "mldsa87",
+        "ed448"
+      ],
+      "properties": {
+        "suite": {
+          "const": "mldsa87+ed448@v1",
+          "description": "P104 composite signing suite."
+        },
+        "key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "minLength": 105,
+          "maxLength": 105,
+          "description": "Contextual identifier of the independently admitted signing key."
+        },
+        "mldsa87": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 6170,
+          "maxLength": 6170,
+          "description": "Unpadded base64url ML-DSA-87 signature."
+        },
+        "ed448": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 152,
+          "maxLength": 152,
+          "description": "Unpadded base64url Ed448 signature."
+        }
+      },
+      "description": "P104 section 7.2 signature over the canonical record with proof omitted."
+    }
+  },
+  "$defs": {
+    "head": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "ciphertext/sha256"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "Durably accepted data version."
+        },
+        "ciphertext/sha256": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+          "minLength": 50,
+          "maxLength": 50,
+          "description": "SHA-256 digest of the exact stored snapshot bytes."
+        }
+      },
+      "description": "Exact identity of a version in this recovery line."
+    },
+    "accepted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation/id",
+        "head",
+        "previous",
+        "authority/generation",
+        "snapshot/bytes",
+        "lane",
+        "accepted/at"
+      ],
+      "properties": {
+        "operation/id": {
+          "type": "string",
+          "pattern": "^u[A-Za-z0-9_-]{43}$",
+          "minLength": 44,
+          "maxLength": 44,
+          "description": "Random private operation id, stable across exact retries."
+        },
+        "head": {
+          "$ref": "#/$defs/head",
+          "description": "The exact accepted successor."
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/head"
+            }
+          ],
+          "description": "Exact predecessor of the signed write or acceptance, or null at genesis."
+        },
+        "authority/generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "Authority generation that accepted the write."
+        },
+        "snapshot/bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "Number of exact ciphertext octets, subject to the provider admission limit."
+        },
+        "lane": {
+          "enum": [
+            "delegated",
+            "owner-repair"
+          ],
+          "description": "Admission lane for this write."
+        },
+        "accepted/at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Provider UTC Unix seconds recorded at durable acceptance."
+        }
+      },
+      "description": "Immutable acceptance fact. Its time and bytes remain stable across exact retry."
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accepted",
+        "snapshot/available"
+      ],
+      "properties": {
+        "accepted": {
+          "$ref": "#/$defs/accepted"
+        },
+        "snapshot/available": {
+          "type": "boolean",
+          "description": "Whether the provider retained a payload at the observed time."
+        }
+      }
+    }
+  }
+}

@@ -128,6 +128,15 @@ Status:
 > audit). Recovery bundle (this solution §Role-Aware Participant Recovery
 > Bundle) automatically includes relationship state with no further
 > change to recovery semantics.
+>
+> [P065-F2F-001 revision 1](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#restore)
+> specifies this same entry kind for private numeric defaults and
+> group and contact overrides. P065-F2F-002 must demonstrate their
+> round trip in F2F09 once S032 records them. Replay the
+> [P065-F2F-003 recovery cases](../../40-proposals/065-local-relationship-layer/f2f-policy-probes.md#limits)
+> from actual exports. Supplying an older preference set directly
+> tests only the host's decision. Importing preferences grants no
+> permissions.
 
 Based on:
 
@@ -286,6 +295,12 @@ Status:
   requires a target local passphrase before importing vault snapshots or sealer
   recovery material on a fresh host, and fail-closes before mutating local
   identity when that target passphrase is missing.
+- P104-004 adds the opt-in `sealed-local-xwing` profile. A normal Vault
+  unlock and an enrolled public recipient suffice to export the latest
+  Vault and its opted-in case keys. A fresh target checks a separately
+  recorded capsule fingerprint and opens the copy with the phrase, then
+  installs its own operational root and public pin. See the
+  [P059 v2 local bundle contract](../../40-proposals/059-participant-and-nym-key-role-derivation.md#vault-recovery-bundle-v2).
 
 ### Pseudonymous and Routing Metadata Privacy Guard
 
@@ -331,6 +346,24 @@ turns a delivery receipt into a certificate. Reuse existing privacy guards and
 P081 certificate verification, with explicit bootstrap authority and bounded,
 private request-to-nym metadata. P015 owns acceptor implementation and acceptance;
 the existing local-creation baseline remains unchanged.
+
+### Accountable issuance (proposed Alpha integration)
+
+[P112](../../40-proposals/112-nymosium.md#issuance) reuses the local
+nym key and possession proof. Separate the participant-signed request
+to eligibility from issuer redemption, including reply keys and local
+traces. Keep case custody and authorization outside the vault. A vault
+restore supplies no current status or opening power. Exercise N02,
+N03 and N13 against restored state. Never import earlier applicant
+records into the new profile.
+
+For [N02 and N07](../../40-proposals/112-nymosium.md#notice-and-standing)
+keep the one-use return keys and the random [pool seed](../../40-proposals/112-nymosium.md#return-pool)
+under local custody. Seal the seed afresh to X1 on each issuance.
+Rotate it with enrollment. Restore cannot reactivate a superseded
+seed or exhausted destination or establish standing. After loss,
+verify fresh continuity and require a new notice and challenge.
+Never export those keys or address pools as case evidence.
 
 ### Participant DH Local-Only Role
 

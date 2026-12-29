@@ -1,0 +1,13 @@
+{
+  "schema": "agora-topic-slice-request.v1",
+  "operation": "start",
+  "request/id": "AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM",
+  "scope": {
+    "mode": "prefix",
+    "key": "ai.orbiplex.whispers/",
+    "from": "2026-12-26T10:00:00.000000000Z",
+    "until": "2026-12-26T11:00:00.000000000Z"
+  },
+  "representation": "local",
+  "kind": "opinion"
+}

@@ -327,7 +327,7 @@ The following capabilities are part of the solution boundary:
 | `notification.create` | Daemon / notification center | Notify the operator about newly stored inbound messages. |
 | `identity.routing-subject.create` | Daemon / Pseudonym Vault | Create a private reply route for outbound contact requests. |
 | `identity.messaging-recovery.mirror` | Daemon / Pseudonym Vault | Persist private recovery mirror records for membership and receive-passport references. |
-| `agora.vault.put/list/get/delete` | Agora service / daemon host bridge | Store and recover encrypted generic vault artifacts for recorded messages without exposing message metadata as Agora topic records. |
+| `agora.vault.put/list/get/delete` | Agora service / daemon host bridge | Legacy generic Vault API. V2 recording uses daemon-owned private provider capabilities; new `dev-key-commitment` PUTs are refused. |
 
 ## User-Mode Readiness
 
@@ -386,12 +386,154 @@ If Memarium is unavailable, the service stores facts in `pending_facts`, reports
 Recorded messages add a side path, not a fourth messaging storage layer.
 `message-envelope.v1.recording` states that a signed envelope is intended for
 encrypted preservation. The messaging service keeps delivery authoritative in
-the ordinary outbox/mailbox state and then attempts a best-effort
-`agora.vault.put` of an `agora-vault-entry.v1` artifact. Vault failures update
-the message's `vault.*` diagnostics and remain retryable; they do not roll back
-message delivery. Replies or forwards to a locally known recorded parent must
+the ordinary outbox/mailbox state. Its former V1 writer attempted a best-effort
+`agora.vault.put` with a discarded key and `dev-key-commitment`. Ordinary new
+V1 work now ends as `vault.failed-terminal` with reason
+`legacy-dev-key-commitment-unrecoverable`, without a Vault PUT. A queued V1
+retry from an older profile receives the same terminal result. This does not
+roll back message delivery; recoverable new recording uses V2. Replies or
+forwards to a locally known recorded parent must
 carry `recording.required = true`; otherwise inbound admission refuses before
 Maildir write with `recording-lineage-required`.
+For an outbound reply whose recording is inherited from a locally known
+recorded parent, the composer retains the parent's signed V2 `vault/profile`
+when no profile is explicitly supplied. It does not silently promote a V1
+parent to V2. The parent may be in the local inbox or outbox; conflicting or
+damaged local parent projections refuse composition before queue persistence.
+
+The [versioned S008 Vault provider](../008-agora/008-agora.md#vault-entry-v2)
+checks exact retries, immutable content and tombstones transactionally.
+The signed `recording.vault/profile` selects the V1 or V2 recording
+contract. In V2 the signed envelope's `recording.artifact/id` is its
+Messaging correlation identifier. The daemon supplies the separate
+provider artifact ID derived in the owner's private addressing scope.
+
+### V2 recording retry {#vault-recording-retry}
+
+Messaging creates a job in the same transaction as the first inbound
+projection or durable outbound admission confirmation. It calls
+`agora.vault.prepare-recording` with the admitted envelope, direction and
+locally expected participant. The custody owner verifies caller and scope,
+selects current recipient bindings, and returns the exact encrypted entry,
+its version and digest, a protected decision reference and generation, and
+ordered recipient outcomes. The first outcome is the owner. Missing the
+owner binding yields `vault.blocked-owner-key`. Additional unavailable
+bindings are reported separately and the encrypted entry may still be
+prepared for the owner. The host keeps recipient identities and key
+material in its private custody. The preparation response binds a digest
+of the entire canonical signed envelope. Before returning the response,
+the host commits the exact encrypted entry with that digest in the
+private owner partition. Repeating PREPARE before the first submit
+returns the same entry and decision after a new authority check. This
+also preserves the original provider address after address-key rotation.
+A different source cannot reserve an active artifact address. The host
+bounds its pending ciphertext copies to 512 KiB per owner partition.
+Backlog pressure is distinct from an individual oversized entry. After
+exact provider acceptance and durable local indexing, the host releases
+its ciphertext copy and keeps the decision fingerprint for readback
+with the bytes Messaging already retained.
+
+Messaging saves the encrypted bytes and exact decision in SQLite before
+calling `agora.vault.submit-recording`. Before crossing that boundary it
+durably records that the effect is possible. The initial operation asks
+for first disclosure. The host verifies the bound authorization, including
+the current decision, before any first provider PUT. If the correlated
+first submission returns `provider-unavailable-before-disclosure`, the
+worker may clear its possible-effect flag for the exact saved preparation
+while the job still has current work authority. That reply means the host
+stopped at the writer-catalog or provider-session gate before any PUT.
+The same saved bytes can enter first disclosure again after a fresh
+authority check. After a lost or uncertain submit the worker requests
+`reconcile`. This operation reads the exact
+provider artifact version and cannot issue a PUT. A missing version leaves
+the effect unknown even while the authorization for an explicit first
+publication would be current. An authenticated readback of a matching
+committed version can acknowledge a prior effect.
+A later refusal, changed policy, mismatched digest or lost reply leaves
+`vault.outcome-unknown`. The worker does not reseal or allocate a second
+artifact for that job. Success needs the exact provider artifact, version
+and digest and releases the local retry bytes. The local attempt counter can
+advance during channel startup before the provider receives a request.
+Recovery uses the exact provider readback to establish the prior effect.
+An owner address rotation may be staged during that interval.
+Reconciliation can settle the exact original entry while the new
+catalog awaits publication. The first new preparation uses the
+rotated address only after provider confirmation.
+
+Messaging may retain one bounded diagnostic with a saved preparation.
+It records the first unresolved disclosure result in the same transaction
+as its deferral. It distinguishes an unavailable host call, an invalid
+reply, a different entry and a closed host refusal class. A definitive
+stop before disclosure leaves the slot free. Reconciliation may change
+the latest error or settle the job, but cannot supply or revise that
+observation. It follows the lifetime of the local decision identity.
+Absence is admissible on upgrade and after interruption. Neither presence
+nor absence authorizes a write or establishes provider receipt.
+
+The host-local routes admit the bound Messaging module on loopback HTTP
+or its current supervised channel session. On the channel, the daemon
+binds preparation and submission to the configured Messaging executor
+and checks its exact current launch and session. A separately registered
+instance also needs its current signed package admission. Preparation
+requires the current Messaging caller and send or receive authority for
+the signed envelope. The expected owner has to match the current local participant.
+The confirmed writer catalog resolves one installed private owner partition
+for the signed thread. The request supplies neither provider nor partition.
+For reconciliation the daemon finds the exact retained decision under the
+local participant and pinned provider, uses a scoped passport, and checks a
+GET of the expected version against the submitted bytes. It returns
+`stored` after the historical owner index is durable. A missing version
+leaves the result withheld. A new PUT enters through explicit first
+disclosure and requires live recording authority.
+
+| Effect | Owner and recovery contract |
+| --- | --- |
+| Host preparation | The daemon commits the exact protected candidate in its device-local partition before returning it. Replaying a candidate needs current authority and preserves its provider address, digest and decision. |
+| Local preparation | Messaging SQLite owns the `transactional-withheld` retry record keyed to the accepted envelope and selected recording. Its commit precedes the submit. Historical or unattributed jobs cannot prepare or submit after restore. |
+| Provider PUT | S008 owns the `irreversible-external` effect at its exact version commit. The provider receipt and Messaging row carry its exact identity. Loss of the response requires exact reconciliation with the host. A later refusal cannot settle the earlier possible effect. |
+
+For a current profile, up to 64 active V2 jobs and 32 MiB of staged
+preparation data are retained. The retry deadline is 30 days from the
+first job. Expiry stops retry and releases the local ciphertext copy.
+It preserves the exact identity and unknown-effect diagnostic for any
+possible PUT.
+
+At inbound acceptance or exact outbound confirmation, Messaging expires
+elapsed V2 jobs of the current restore origin before counting occupied
+slots in the same transaction. A job at its deadline no longer counts.
+A missing owner key occupies a slot until resolution or expiry. The worker
+also excludes expired jobs from selection when the cleanup batch is full
+of older origins. A full live queue stops the new recording while
+message delivery stands.
+
+The staging transaction charges the encoded preparation against the
+32 MiB budget of active V2 jobs in the same restore origin. An exact fit
+succeeds. Insufficient headroom defers installation. An oversized entry
+can fail terminally only while the job remains unprepared. If another
+worker committed a preparation first, a late size refusal leaves those
+bytes and their retry state intact. A terminal refusal that committed
+first bars late installation.
+
+The host-local V2 caps are 176 KiB for the raw entry and 248 KiB for the
+JSON control body within the default 256 KiB middleware channel.
+Negotiated framing and the private provider limit still apply.
+
+The producer and local retry contract are implemented. The daemon has
+the protected [exact preparation and disclosure owner](../008-agora/008-agora.md#exact-recording-disclosure).
+Preparation and first disclosure require a live isolated profile with a
+separate device-local operator pin for the exact signed federation root.
+The default federation refuses both operations. Profile archives omit the
+pin. In the [replacement deployments](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-replacement-matrix)
+the replacement grantee recovered the original recording and used a
+staged private grant for the current read. This required a controlled
+pointer handoff. Integrated qualification remains open under P104-006.
+
+The [I4 comparison](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-i4-outbound)
+exercised outbound retries from an installed preparation. After an
+ambiguous submission the worker requested reconciliation, even when a
+later response reported a stop before PUT. Only a correlated first
+submission could return to the withheld state. The local host supplied
+the observations. S008 owns actual provider acceptance.
 
 ## Mailbox Resolution
 
@@ -595,6 +737,30 @@ with `.orbiplex-projection`; a MUA may rename files or set Maildir flags there
 without mutating canonical messaging state. Outbox bodies are native Orbiplex
 EML profile v1 files and can be used for outbox recovery during `reindex`.
 
+## Proposed direct-copy card
+
+For [P060](../../40-proposals/060-messaging-middleware.md#f2f-card)
+exercise F2F05 with a forwarder and F2F06 with a sealed deposit. Reuse an
+existing authorized conversation and a local reference. No message is
+sent or stored by the card. Hiding the source must hide its preview.
+In [F2F04](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#acceptance)
+repeat a prompt with automatic contact creation enabled. Neither
+the first acceptance nor replay may add a contact, unblock one or
+write a Messaging membership or consent.
+
+In F2F09 release the last direct claim through rotation and reopen the
+conversation after restart. No stale card or cached preview survives.
+The contact's independent Messaging permission remains unchanged.
+Test [restoring F2F limits](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#restore)
+separately. Recovering a contact preference never authorizes fresh
+Messaging reception or bypasses the new consent epoch.
+For [P042 recovery](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence)
+assert zero Messaging status queries, new message grants or deliveries
+when the sender reconciles an uncertain direct copy. Repeat during
+[sealed recovery](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return).
+No card, reply permission or delegated Messaging grant follows from
+a return request, ciphertext or recovery receipt.
+
 ## Implementation Tracker
 
 Completed rows retain their measured scope. S027-009 is a separate continuation
@@ -604,7 +770,7 @@ historical S027-001–008 qualifications.
 | ID | Feature | Status | Evidence |
 |---|---|---|---|
 | S027-001 | Canonical `messaging-receive@v1` profile enforcement | done | Node `capability` rejects non-canonical `messaging-receive` profile discriminators, defaults missing `max_revocation_staleness_seconds` to 300 seconds, accepts route-only profiles without `contact_nym_id`, and rejects malformed `contact_nym_id` values that do not use the `contact-nym:*` namespace. |
-| S027-002 | Messaging service runtime | done | `messaging-service` covers inbound accept, outbox, contact-lookup-result promotion, sender-side lookup against a shared remote Contact Catalog provider, receive-passport handoff, private-direct delivery, native EML outbox body storage, canonical inbound JSON Maildir storage with disposable EML sidecar projection, SQLite storage, bounded body-read endpoints for inbound mailbox rows and outbound outbox rows, temporal outbox transaction/event/attempt tables with `outbox` as the public projection, redacted outbox event snapshots that omit raw recipient handles and subjects, replay-equivalence tests, operator temporal diagnostics endpoints for status/redacted events/correlation/replay-check via daemon proxy, recorded-message lineage enforcement, best-effort Agora Vault storage diagnostics and retryable vault-job replay, kind-specific Layer 3 fact artifacts, pending Memarium replay, recovery mirroring, receiver-side revocation snapshot checks for inline `messaging-receive@v1` passports, fail-closed no-host behavior for passport-based first contact, revocation-triggered `messaging.passport-revoked.v1`, read/unread sync through `messaging.flag.v1`, reindex with remote Memarium replay + local Layer 3 replay + native EML outbox recovery + canonical inbound Maildir JSON + disposable EML sidecar rebuild + FTS5 rebuild, and strict Story-010 cross-node delivery smoke coverage. Mock-host coverage covers inline revocation, outbound passport lookup, signer, `artifact.delivery.send`, `agora.vault.put`, redacted failure classes, and remote replay. |
+| S027-002 | Messaging service runtime | done | `messaging-service` covers inbound accept, outbox, contact-lookup-result promotion, sender-side lookup against a shared remote Contact Catalog provider, receive-passport handoff, private-direct delivery, native EML outbox body storage, canonical inbound JSON Maildir storage with disposable EML sidecar projection, SQLite storage, bounded body-read endpoints for inbound mailbox rows and outbound outbox rows, temporal outbox transaction/event/attempt tables with `outbox` as the public projection, redacted outbox event snapshots that omit raw recipient handles and subjects, replay-equivalence tests, operator temporal diagnostics endpoints for status/redacted events/correlation/replay-check via daemon proxy, recorded-message lineage enforcement, best-effort recording diagnostics, V2 vault-job retry and terminal refusal of new unrecoverable V1 writes, kind-specific Layer 3 fact artifacts, pending Memarium replay, recovery mirroring, receiver-side revocation snapshot checks for inline `messaging-receive@v1` passports, fail-closed no-host behavior for passport-based first contact, revocation-triggered `messaging.passport-revoked.v1`, read/unread sync through `messaging.flag.v1`, reindex with remote Memarium replay + local Layer 3 replay + native EML outbox recovery + canonical inbound Maildir JSON + disposable EML sidecar rebuild + FTS5 rebuild, and strict Story-010 cross-node delivery smoke coverage. Mock-host coverage covers inline revocation, outbound passport lookup, signer, `artifact.delivery.send`, `agora.vault.put`, redacted failure classes, and remote replay. |
 | S027-003 | Contactability and local contacts | done | Daemon exposes contactability draft/options/attest/publish endpoints, requires contact-control passport evidence at publish time, binds the published owner participant to the draft route or attestation passport subject, signs canonical route-set `contact-claim.v1`, admits it to the supervised Contact Catalog, validates `local-contact.v1` import/export, stores local contact labels/metadata, tracks pairwise mapping lifecycle, and exposes `/v1/local-contacts/resolve`. Local contact and messaging recovery bundles seal into `pseudonym-vault.v1`, replay on import and operational-vault-key startup, preserve terminal pairwise mapping states, treat root-only as recovery/migration-only, and explicit operator passphrase replay covers `root+local-passphrase` local-contact recovery snapshots. |
 | S027-004 | Contact attestation service dependency | done | Node adds `attestation-core`, supervised opt-in `attestation-service`, contact attestation schemas/examples, schema-gate validators, `email-attestation` / `phone-attestation` capability ids, local/dev delivery, SMTP email delivery, SMS webhook delivery, attempt limits, challenge TTL, quotas, delivery audit, and a default-disabled `always_accept` provider policy for local acceptance profiles. Daemon contactability options discover trusted/fresh `role/email-attestation` / `role/phone-attestation` providers through Seed Directory, expose provider status in Node UI, start challenges through daemon contactability endpoints, import immediate `always_accept` passport results when returned, and retain challenge redeem for non-local profiles. Story-010 now uses that runtime path for e-mail-control acquisition without manual OTP handling in local profiles. |
 | S027-005 | Node UI messaging surface | done | Node UI renders `/admin/messaging` with contactability draft controls, provider challenge/redeem controls, compose, local-contact based unknown-recipient warning, inbox, read/unread actions, outbox, diagnostics, and message detail. User UI also renders a contact chat modal as a bounded read-model over the messaging-service mailbox/outbox stores: it hydrates text bodies through bounded body endpoints, merges inbound and outbound rows through the shared `local-relationship-core::route_key` canonicalizer, refreshes history through `messaging-mailbox-changed` SSE plus polling fallback, and marks rendered unread inbound rows through an explicit mailbox-scoped flag mutation. Relationship/conversation subject precedence is separated from delivery-route precedence so `participant/id` is not hidden by a transport route, and active local-contact route-key matching preserves schema-safe pairwise contact nyms while excluding blocked contacts. |
@@ -1577,6 +1743,31 @@ future policy decision for the model-storage owner. Such a policy needs exact
 digests, checked availability and a recovery procedure. The registry and
 other mutable owner state retain their own custody requirements.
 
+An operator can continue an already activated image with an explicitly
+configured, verified empty model store. The stopped action takes the exact
+selection digest and checks the approved configuration against the verified
+cut. The ModelStore owner compares the captured marker and registry, checks
+the empty root layout, and creates a fresh owner pair for the selected path.
+One durable local intent binds the restart and retry sequence. Ordinary
+registry admission and profile backup remain closed until the owner has
+committed the new pair and its receipt. A populated or migrated archive
+requires a separate model-owner disposition. The old model store remains
+in the cut, and startup uses the already approved runtime and configuration.
+
+The [portable identity checks](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-portable-live-devices)
+loaded every installation member on B. Neither owner nor grantee inherited
+the original device's writer or Vault lease. Preparing a fresh pair still
+required provider confirmation before use.
+
+The [installed B diagnostic](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-s027-installed-empty-model-owner)
+observed an exact repeat and ordinary startup and graceful shutdown on the
+same isolated restored image. The P059 device was prepared while stopped.
+Its provider grant requires separate readmission. The
+[same-B P059 loss diagnostic](../../40-proposals/104-post-quantum-cryptographic-migration.md#p104-s027-same-b-p059-readmission)
+exercised that ceremony and historical recording recovery on the exact
+runtime. Ordinary Messaging work under the successor is a separate
+qualification step.
+
 | Task | Status | Completion gate |
 |---|---|---|
 | S027-010-01 | done | The older-cut reproducer and normal restart control freeze the recovery contract. The owner inventory names storage, fences and effect boundaries. Programmatic checks cover registered storage owners, missing, foreign and duplicate activation bindings, and direct owner refusals. The native backup and activation diagnostic passed again at Node `4c0d1fb90`. |
@@ -1770,6 +1961,21 @@ materialization, earlier exports and peer copies retain separate custody.
 The local two-binary diagnostic verified owner isolation, idempotent
 removal, export filtering and an unchanged receipt after exact replay.
 Physical disposition of the raw profile remains open.
+
+### Archive evidence and runtime paths {#archive-runtime-paths}
+
+The cut inventory can retain an owner artifact solely as historical
+evidence. The P059 historical vault-recovery recipient is one such
+artifact. Include it in the package census and validate its recorded
+disposition. It contributes no path to the restored runtime
+configuration. Current P059 authority requires the appropriate
+re-enrollment ceremony after activation.
+
+An older cut may list that artifact in its captured runtime paths.
+Apply the compatibility rule to the exact identity owner, resource
+and operator-derived relative path, with the corresponding cut
+disposition. A duplicate binding or a mismatched path refuses. Keep
+the ordinary captured-path checks for all remaining runtime inputs.
 
 ### Restored conversation archive
 

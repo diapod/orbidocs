@@ -725,6 +725,16 @@ P081 authority boundary. Question 6 preserves the hard-MVP trust boundary explic
 the first certificate suite consumes a host-verified snapshot and does not claim to
 authenticate that snapshot itself.
 
+**Alpha amendment (2026-12-15).** For [P112](112-nymosium.md#admission)
+the consuming host owns signed status admission. Resolve the P015 stable
+scope reference to authenticated current bytes. Record their digest and
+revision locally. Preserve the boundary between `VerifiedClaims` and policy.
+P081-022 covers this profile. Use bounded shared snapshots without
+per-nym callbacks, subject groups or reasons. A short certificate
+bounds new presentation. Consult live source status separately for
+continuing influence. Preserve the withdrawal bound during batching,
+retry and clock uncertainty. Question 6 stays open for other consumers.
+
 ## Completed Implementation Sequence
 
 1. Added accepted schemas and positive/negative fixtures for the hard-MVP contract
@@ -1084,3 +1094,4 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-019 | Add stronger anonymous-credential and non-revocation suites | deferred | Requires independent cryptographic review, conformance vectors, migration plan, and explicit privacy analysis. |
 | P081-020 | Migrate additional Room, Inquirium, Marketplace, Contact Catalog, Messaging, Reputation, Governance, and Memarium consumers | deferred | Domain-by-domain post-MVP adoption; no blanket migration. Inquirium adoption remains subject to Open Question 5. |
 | P081-021 | Define signed revocation-snapshot admission and attestation ownership | deferred | Post-MVP hardening after Open Question 6; the current certificate suite consumes host-verified snapshot state and does not authenticate the snapshot itself. |
+| P081-022 | Admit signed status for Nymosium at the consuming host | todo | Mandatory for Alpha after P112-003. Reuse P081-012–014 and the P015 status checks. Bind exact scope, digest, signer mandate, coverage, revision and expiry. Reject a substituted snapshot, rollback and equivocation across restart. Supply [N11 and N17](112-nymosium.md#acceptance) reader vectors to P112-006. Distinguish stale evidence from a revoked slot and from certificate expiry. No dependency on P081-019 or the full P081-021 rollout. |

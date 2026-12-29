@@ -397,6 +397,15 @@ than dumping every axis and registry entry. `inspect`, `explain`, and bounded
 Mermaid `graph` views are projections of the same accepted value and must identify
 the same deciding fact.
 
+The navigation index holds up to 256 links. The deciding fact and its
+source take priority over other references. Reaching the limit leaves
+the owner view and source coverage intact. On overflow, the JSON field
+`drilldown/omitted` gives the number of omitted links. The text, graph
+and panel views report that count separately from display limits.
+Check the owner view for additional decisions. In the live daemon,
+a failure to compose or project the host's facts returns HTTP 503.
+Only the host log contains the diagnostic reason.
+
 ## Concrete Sequence
 
 ```text

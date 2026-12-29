@@ -264,6 +264,61 @@ enforcement path and preserves these boundaries:
    cooldowns must not make the protected floor unusable; ordinary bounded
    anti-abuse protections remain in force.
 
+### Proposed Alpha integration
+
+For [P051 private execution](../../40-proposals/051-swarm-membership-and-reputation-bootstrap.md#private-execution),
+the private executor evaluates thresholds in P051's restricted
+projection. Keep it separate from eligibility, issuance, custody,
+selection, ordinary case ownership and panel service. S040 accepts only the
+separately mandated effect for a single case, decision revision, target,
+operation, topic and term. Resolve targets inside the private adapter.
+Reject unsupported scope, mismatched references and attempts to test
+identity links. A U1 effect with `scope_granted = none` grants no
+access to participant, node or nym identifiers for the deciding panel.
+
+For quarantine, require current independent confirmation covering the
+frozen pool and every exclusion, including reserves. Check the separate
+measure evidence deadline. Reject missing or stale proof even on retry.
+Never query case owners, import finding lists or copy the private
+projection into restriction sources.
+Reuse source-set revisions, expiry checks and targeted withdrawals.
+Keep per-target receipts inside the enforcement boundary. Return the
+case-bound effect receipt only to the designated case execution owner
+and authorized oversight. On the [P112 schedule](../../40-proposals/112-nymosium.md#admission)
+eligibility receives the operation, scope and term for the affected
+participant. Omit act, nym and case details. Check indirect inference
+against public status changes under N07/N17. Count time in the queue
+toward the withdrawal bound.
+Keep P051's encrypted notice and single-use appeal proof outside the
+restriction source and eligibility readback.
+P051 and P113 check the [issuance limit](../../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting)
+and verify prior warning for the act decided at the current T.
+They own I2 reservation and correction upstream. Keep the private
+[reservation marker](../../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#reservation-limit)
+out of S040. Enforce the original effect expiry even on retry.
+Do not copy counting inputs, vetoes, reply keys or witnesses into
+the restriction store. Exercise AP05 and AP09.
+
+At [P076-048 handover](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#transitions)
+use only the admitted scope and a currently authorized instruction.
+A refused successor cannot cancel a valid effect. Missing current
+authority withholds new effects. Preserve independent expiry, filing
+and correction. Test NR07–NR08 without importing the count or private
+I2 marker into the restriction store.
+
+For [recovery before delivery](../../40-proposals/051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery),
+resolve `local/update-ref` only against the current effect source.
+Never export it as a case identifier or treat it as authority.
+Partial application stays pending until every required readback agrees.
+Test lost replies, restart, key replacement and correction alongside
+an unrelated limit. Verify protected filing during issuer outage and
+inspect the eligibility view after key recovery under P112 N02/N07.
+Vary the private threshold result while holding the reported act and
+its remedy fixed. Require identical merits panel and reporter views
+across restart, with no effect receipt or inferred escalation.
+Verify that neutral closure alone never produces `applied`.
+P018-15 tracks this work beyond the qualified local profile.
+
 ### Implementation Seams and Compatibility Gate
 
 The 2026-10-10 inspection found reusable code in
@@ -473,6 +528,8 @@ Implementation tracker ownership:
 - **P018-13:** host application, expiry and replay integration;
 - **P018-14:** two-case isolation, protected-access and failure evidence;
 - **P051-004 / P051-008:** domain integration and cross-component acceptance.
+- **P018-15 / P051-021:** private execution and separate views for
+  P112 N07/N08/N12/N14 and P113 AP13. P051 owns oversight under AP14.
 
 These are single-source tracker references, not a second copy of their statuses.
 See [P018 implementation tracker](../../40-proposals/018-layered-capability-limited-participant-restrictions.md#implementation-status)

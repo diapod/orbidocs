@@ -715,6 +715,66 @@ node/
    the neutral `MemariumObservation` value and never depends on daemon-private
    peer-message types.
 
+## Local custody of direct publication copies {#f2f-storage}
+
+Proposed for [P040-F2F-002](040-custodial-redelivery-and-tombstones.md#f2f-tracker)
+and [P042-F2F-002](042-inter-node-artifact-channel/f2f-admission-integration.md#storage).
+Use the [P042 evidence levels](042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).
+Bind a private claim to one verified attempt. Read its committed outcome
+and its current availability separately, including after rotation.
+Reuse the existing content store and owner-scoped facts. Keep the verified
+record or opaque deposit separate from observations of sender, path,
+time, authority and retention. Bind each claim to the admitted local
+owner and space. Carry [P065 accounting references](065-local-relationship-layer/f2f-policy-baseline.md#limits)
+from the verified host decision into P040 reservation and commit.
+Reconcile the same forwarding contact's usage across device changes.
+Never infer ownership from a node or add a friend's copy to a public
+collection. Shared storage cannot reveal another owner's hold or
+extend access. Rebuild only authorized views on restart.
+
+Apply [P040 owner isolation](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#isolation)
+at write, recovery and read. Reuse P036-014 producer bindings and
+withdrawals. P036-012/013 and P024-011–013 govern human views. A sealed
+deposit never enters those views. Scope the private receipt independently
+of the admitted bytes. Exclude both from ordinary export and backup
+unless a separate basis covers the specific operation.
+
+At [FD06](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd06)
+supply B's allocation and a replacement under the same name.
+[FD08](042-inter-node-artifact-channel/f2f-disposition-probes.md#fd08)
+models a committed payload with a missing private receipt. At live
+integration repeat with a separate store and Memarium as receipt
+owner. Recover the receipt by the original commit without a second
+payload write or a new claim. In
+[FI08](042-inter-node-artifact-channel/f2f-admission-integration.md#fi08)
+reopen each store independently. A committed copy with a missing
+receipt needs repair. An uncommitted reservation needs fresh checks
+of the original producer binding, allocation and deadline.
+
+Use existing bounded hold and erasure mechanisms where their contract
+fits. A single authorized deposit needs no dataset replication, public
+index or relay service. Test F2F03, F2F06 and F2F09 against those limits.
+Compare the [deadline and claim](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#lifetime)
+with the actual durable commit. For [P040-F2F-005](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+exercise the archival request builder and the reverse AD delivery.
+Check the returned original against the transfer digest after restart.
+A parsed envelope, archived fact or queued retrieval cannot establish
+that result.
+
+In the [F2F06 cutover run](040-custodial-redelivery-and-tombstones.md#f2f-cutover)
+reopen the existing claim in the same private space. Retain its exact
+bytes, debit and deadline. Accept a new recovery binding only from
+the verified owner path. Never derive it from a replacement node ID.
+For new sealed deposits supply P042-F2F-006 with a current blob fixture
+and a historical return control. If the existing envelope cannot carry
+the current signer, record the missing binding and require a reviewed
+successor before enabling new writes.
+
+Supply [FW02](042-inter-node-artifact-channel/f2f-wire-probes.md#fw02)
+with matching inline and nested-reference controls. Keep the saved
+ciphertext for [FW07](042-inter-node-artifact-channel/f2f-wire-probes.md#fw07).
+Check that returning it through recovery leaves the deposit unchanged.
+
 ## Federated Replication Through AD/INAC
 
 Planned post-MVP continuation (2026-10-11), owned jointly with
@@ -1679,6 +1739,11 @@ A filter or empty query cannot prove termination. Reimport under a new
 lifecycle cannot revive a previous private link. Test producer loss,
 replay and a participant-free pass, as well as an ordinary private intake
 that cannot claim the shared grant.
+
+For [optional direct copies](#f2f-storage), exercise P036-014 with
+two local owners and the same bytes. In P036-013 show only the
+currently authorized readable observation. Include a negative
+F2F05/06 control for a hidden or sealed claim and its metadata.
 
 ## Next Actions
 

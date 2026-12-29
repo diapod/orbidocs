@@ -8,7 +8,7 @@
 | `typ` | Ustawa wykonawcza (Poziom 3 hierarchii normatywnej) |
 | `wersja` | 0.1.0-draft |
 | `podstawa` | Art. III.1-9, VII.4-8, XV, XVI Konstytucji DIA; `PROCEDURAL-REPUTATION-SPEC.pl.md`; `FEDERATION-MEMBERSHIP-AND-QUORUM.pl.md`; `IDENTITY-ATTESTATION-AND-RECOVERY.pl.md` |
-| `status mechanizmów` | model danych i poziomy pewności są normatywne; konkretne integracje eID pozostają parametrami wdrożeniowymi |
+| `status mechanizmów` | Model danych i poziomy pewności są normatywne. Zmiany dotyczące nymów uczestnika i ujawniania tożsamości są propozycją oczekującą na przyjęcie. Konkretne integracje eID pozostają parametrami wdrożeniowymi. |
 
 ---
 
@@ -26,6 +26,7 @@ Brakuje jednak wspólnego modelu, który rozdzielałby:
 - **tożsamość pierwotną** osoby lub podmiotu,
 - **główną tożsamość pochodną** zakotwiczoną w tożsamości pierwotnej,
 - **trwałą tożsamość węzła** jako publiczny pseudonim odpowiedzialności,
+- **tożsamość uczestnika** odpowiadającego za własne działania,
 - **pseudonimy kryptograficzne** używane w komunikacji i governance,
 - **poziom pewności tożsamości**, od którego zależy dopuszczalny wpływ.
 
@@ -38,6 +39,8 @@ Niniejszy dokument definiuje taki model.
 
 ---
 
+<span id="2-core-principles"></span>
+
 ## 2. Zasady podstawowe
 
 1. W komunikacji roju **uczestniczą nymy**, nie cywilna tożsamość pierwotna.
@@ -45,9 +48,8 @@ Niniejszy dokument definiuje taki model.
 2. Tożsamość pierwotna służy do **zakotwiczenia, poświadczenia i ewentualnego
     odpieczętowania** tożsamości pochodnych, a nie do ciągłej ekspozycji w protokole.
 
-3. **Im większy wpływ na innych, dane wrażliwe, reputację lub decyzje
-    governance, tym wyższy wymagany poziom pewności tożsamości i tym większy
-    zakres ujawnienia proceduralnego.**
+3. Większy wpływ wymaga wyższego poziomu pewności tożsamości i większej
+    odpowiedzialności. Każde ujawnienie wymaga osobnego wykazania konieczności.
 
 4. Wiele `node-id` lub nymów wywiedzionych z jednej tożsamości pierwotnej **nie
     może samo w sobie mnożyć wpływu**. Anty-Sybil liczy źródło zakotwiczenia, nie
@@ -76,12 +78,15 @@ Niniejszy dokument definiuje taki model.
 | :--- | :--- | :--- |
 | `root-identity` | Tożsamość pierwotna osoby lub podmiotu | prywatna / ujawnialna tylko proceduralnie |
 | `anchor-identity` | Główna tożsamość pochodna: stabilny odcisk kryptograficzny zakotwiczony w `root-identity` | prywatna / selektywnie ujawnialna |
-| `node-id` | Trwała, publiczna tożsamość węzła i główny pseudonim odpowiedzialności | publiczny |
-| `nym` | Efemeryczny lub kontekstowy pseudonim kryptograficzny używany przez `node-id` | publiczny lub federacyjny |
+| `node-id` | Trwała tożsamość węzła w zakresie odpowiedzialności za infrastrukturę | publiczna |
+| `participant-id` | Tożsamość uczestnika odpowiedzialnego za własne działania | widoczna, gdy wymaga tego rola, powiązana prywatnie z kwalifikowanym nymem |
+| `nym` | Efemeryczny lub kontekstowy pseudonim w profilu węzła albo uczestnika | w kręgu odbiorców |
 | `station-id` | Konkretne urządzenie / host działający pod delegacją nymu lub węzła | publiczny lub selektywnie ujawniany |
 | `agent-id` | Proces lub instancja wykonawcza działająca w ramach uprawnień stacji | lokalny / techniczny |
 
 ### 3.2. Relacje
+
+W profilu węzłowym zachowujemy poniższy łańcuch delegacji.
 
 ```text
 root-identity
@@ -97,11 +102,18 @@ station-id
   -> może uruchamiać jeden lub wiele agent-id
 ```
 
+W proponowanym profilu uczestnik tworzy niezależny klucz nymu.
+Uprawniony wystawca poświadcza dopuszczenie do konkretnego zastosowania.
+Powiązanie ustala się na podstawie prywatnych dowodów. Prowadzenie
+węzła, przez który przechodzi komunikat, nie daje władzy nad nymami
+uczestnika.
+
 ### 3.3. Zasada źródła wpływu
 
-Wpływ reputacyjny, kwalifikowalność do ról i ograniczenia anty-Sybil odnoszą się
-domyślnie do **`node-id` zakotwiczonego w `anchor-identity`**, a nie do samej
-liczby nymów, stacji ani procesów.
+Podmiot odpowiedzialności zależy od domeny zgodnie z
+[§2.1 specyfikacji reputacji](PROCEDURAL-REPUTATION-SPEC.pl.md).
+Potwierdzone wspólne źródło wpływu liczy się w danym zakresie raz.
+Współdzielenie węzła nie dowodzi wspólnej kontroli ani odpowiedzialności.
 
 ---
 
@@ -126,7 +138,8 @@ Może być poświadczona przez:
 - podpis kwalifikowany,
 - profil zaufany / ePUAP,
 - aplikację mObywatel i mechanizm kodów QR lub równoważny kanał urzędowy,
-- kontrolowany multisig poręczeń węzłów o niezerowej reputacji proceduralnej,
+- kontrolowany multisig poręczeń węzłów, których poręczyciele mają
+  niezerową reputację proceduralną,
 - inną metodę zaakceptowaną federacyjnie, o ile zapewnia audytowalność i
   odwoływalność.
 
@@ -165,10 +178,10 @@ Szczegółowy sposób pierwszego poświadczenia, użycia frazy odzyskiwania, rol
 
 ### 5.2. Tożsamość węzła (`node-id`)
 
-`node-id` jest trwałą, publiczną tożsamością węzła i głównym pseudonimem
-odpowiedzialności w roju. To `node-id`:
+Trwała, publiczna tożsamość węzła `node-id` reprezentuje infrastrukturę.
+Węzeł:
 
-- gromadzi główną reputację proceduralną i operacyjną,
+- odpowiada za incydenty infrastrukturalne,
 - jest podstawową jednostką trasowania zaufania i kontroli anty-Sybil,
 - może delegować stacje i wystawiać nymy kontekstowe,
 - ma swojego **dysponenta** (`custodian`), identyfikowanego proceduralnie przez
@@ -186,36 +199,28 @@ stawce - z `root-identity`.
 
 ### 5.3. Nymy
 
-`nym` jest efemerycznym lub kontekstowym pseudonimem kryptograficznym
-delegowanym przez `node-id` na potrzeby komunikacji, transakcji, płatności,
-sporu, akcji albo innego działania. To nym:
+`nym` jest efemerycznym lub kontekstowym pseudonimem kryptograficznym.
+To nym:
 
 - podpisuje komunikację lub wskazuje klucz podpisujący,
 - może gromadzić reputację lokalną lub czasową,
 - pełni role kontekstowe,
 - podlega sankcjom proceduralnym,
-- jest widoczny dla innych uczestników.
+- jest widoczny dla zamierzonych odbiorców.
 
-Emitentem kryptograficznym nymu jest `node-id`, a emitentem odpowiedzialnościowym
-jest dysponent (`custodian`) tego `node-id`. Oznacza to, że protokół widzi nym
-jako maskę wystawioną przez `node-id`, a tor audytowy może - jeśli wymaga tego
-stawka sprawy - powiązać ten akt emisji z `custodian_ref`, a wyjątkowo także z
-`root-identity`.
-
-`nym` nie jest domyślnie główną jednostką wpływu w systemie. Wpływ trwały,
-anti-Sybil i główna odpowiedzialność pozostają przypisane do `node-id` oraz,
-pośrednio, do wspólnego źródła zakotwiczenia.
-
-Nym layer NIE POWINIEN wchodzić do pipeline governance wysokiej stawki. Służba
-panelowa, deklaracje COI i kwalifikowalność proceduralna mają opierać się na
-stabilnym `participant:did:key` lub równoważnej warstwie odpowiedzialności, a
-nie na łańcuchu nymów o ograniczonej linkowalności.
+W profilu węzłowym nym wystawia węzeł, a za wystawienie odpowiada jego
+dysponent. W profilu uczestnika wystawca odpowiada za poświadczenie,
+a uczestnik za własne działania. Samo udostępnienie węzła, poświadczenie
+lub przekazanie komunikatu nie przenosi odpowiedzialności za te działania.
+Służba panelowa, deklaracje COI i kwalifikowalność proceduralna wymagają
+stabilnej tożsamości uczestnika. W danej sprawie rolę tę może osłaniać
+pseudonim proceduralny.
 
 ### 5.4. Typy nymów
 
 | Typ | Zastosowanie | Własność |
 | :--- | :--- | :--- |
-| `persistent_nym` | dłuższa relacja komunikacyjna lub operacyjna | długowieczny, ale wtórny wobec `node-id` |
+| `persistent_nym` | dłuższa relacja komunikacyjna lub operacyjna | długowieczny w swoim zakresie |
 | `federation_nym` | działanie w konkretnej federacji | ograniczony kontekstem federacji |
 | `role_nym` | rola komunikacyjna lub ekspozycyjna niewymagająca proceduralnej ciągłości; nie obejmuje ról panelowych ani governance | ograniczony do roli |
 | `case_nym` | sprawa, zgłoszenie albo akcja komunikacyjna poza pipeline governance; nie obejmuje spraw panelowych ani konstytucyjnych | jednorazowy / krótkowieczny |
@@ -227,8 +232,9 @@ nie na łańcuchu nymów o ograniczonej linkowalności.
     `anchor-identity`, poświadczony federacyjnie, czy delegowany z innego
     podmiotu odpowiedzialności.
 
-2. Nym MUSI mieć jawny rekord pochodzenia: czy jest wystawiony przez `node-id`,
-    delegowany z innego nymu, czy poświadczony federacyjnie.
+2. Weryfikator MUSI móc sprawdzić wymagane pochodzenie i zakres.
+    Dla kwalifikowanego nymu uczestnika okazuje się dowód wystawcy
+    bez identyfikatorów uczestnika, węzła, kotwicy i odnośnika ciągłości.
 
 3. Federacja MOŻE ograniczyć liczbę aktywnych `node-id` lub nymów jednego źródła
     zakotwiczenia w danych klasach ról.
@@ -236,16 +242,18 @@ nie na łańcuchu nymów o ograniczonej linkowalności.
 4. `node-id` używany do ról o podwyższonej stawce MUSI mieć poziom pewności
     odpowiedni dla tej roli (sekcja 7).
 
-5. Nym używany do roli o podwyższonej stawce komunikacyjnej MUSI być delegowany z
-    `node-id`, który spełnia próg `IAL` odpowiedni dla tej roli.
+5. Komunikacja o podwyższonej stawce wymaga odpowiedniego poziomu
+    `IAL` delegującego węzła albo kwalifikowanego uczestnika, zależnie
+    od profilu.
 
 6. Panelista, członek governance albo inna rola proceduralna wysokiej stawki NIE
     MOŻE opierać swojej służby wyłącznie na nymie. Prywatność proceduralna takich
     ról ma być realizowana przez proceduralny pseudonim per-sprawa, a nie przez
     nym chain.
 
-7. Reset nymu nie resetuje automatycznie historii odpowiedzialności, jeśli
-    zachodzą przesłanki wspólnego źródła zakotwiczenia lub obejścia sankcji.
+7. Po zmianie nymu właściwe ograniczenia przechodzą wyłącznie przy
+    potwierdzonej ciągłości. Wątpliwe powiązanie wymaga weryfikacji
+    bez przenoszenia winy.
 
 ---
 
@@ -365,7 +373,7 @@ tym wyższe MUSZĄ być:
 
 - poziom pewności tożsamości,
 - wymóg utrzymywania aktualnego zakotwiczenia,
-- możliwość proceduralnego odpieczętowania,
+- zabezpieczenia ewentualnego odpieczętowania,
 - jakość śladów działania.
 
 ### 8.2. Minimalna matryca
@@ -402,7 +410,7 @@ System rozróżnia dwa profile:
 Pseudonim osiąga `IAL2`, gdy:
 
 - został poświadczony przez co najmniej `k` z `n` węzłów,
-- poręczające węzły mają niezerową reputację proceduralną,
+- uczestnicy poręczający przez te węzły mają niezerową reputację proceduralną,
 - poręczenia pozostawiają ślad, czas ważności i zakres,
 - poręczyciele nie są w oczywistym konflikcie interesów ani w jednej zwartej
   grupie kontrolnej.
@@ -438,6 +446,15 @@ Tożsamość pierwotna może zostać ujawniona wyłącznie:
 - przy wysokiej stawce,
 - przez zdefiniowaną procedurę wielo-rolową,
 - w zakresie minimalnie koniecznym.
+
+Według proponowanych [reguł odpieczętowania](IDENTITY-UNSEALING-BOARD.pl.md)
+§§4.2 i 4.5 na poziomie U1 domyślnie wykonuje się jedną decyzję bez
+ujawnienia tożsamości (`scope_granted = none`). Ujawnienie `node_id`
+wymaga odrębnego uzasadnienia w sprawie nadużycia infrastruktury, gdy
+wykonanie bez ujawnienia nie wystarcza. Ujawnienie powiązania czynu z
+`participant-id` wymaga osobnego mandatu o wyższym progu niż wykonanie
+bez ujawnienia. Żadna decyzja U1–U3 go nie nadaje. Żaden etap nie
+uprawnia do wyliczania pozostałych nymów lub stacji.
 
 ### 10.1. Reguły
 
@@ -503,6 +520,11 @@ node_record:
 ```
 
 ### 11.4. Nym
+
+Prywatny rekord `nym_record` ilustruje profil węzłowy. Nie wolno go
+publikować jako certyfikatu. Kwalifikowany nym uczestnika nie wymaga
+`node_ref`. Dowody należy rozdzielać według ról i okresów retencji.
+Nie wolno budować trwałego katalogu powiązań nymów z uczestnikami.
 
 ```yaml
 nym_record:
@@ -571,6 +593,6 @@ station_delegation:
 - **`IDENTITY-ATTESTATION-AND-RECOVERY.pl.md`**: dokument określa pierwsze
   poświadczenie, pamięć wcześniejszego poświadczenia, frazę odzyskiwania oraz
   zasady rekonstrukcji `anchor-identity`.
-- **`IDENTITY-UNSEALING-BOARD.pl.md`**: dokument definiuje Federację Izb
-  Pieczęciowych, progi `nym -> node-id` i `node-id -> root-identity` oraz
-  wieloizbowe quorum dla pełnego odpieczętowania.
+- **`IDENTITY-UNSEALING-BOARD.pl.md`** określa zasady wykonania bez
+  ujawnienia, progi wyjątkowego ujawnienia oraz wieloizbowe kworum
+  dla pełnego odpieczętowania.

@@ -187,7 +187,7 @@ Obie wersje językowe odświeża `make capability-registry-docs`.
 Katalog obejmuje każdy wpis z powierzchnią `host-local`, niezależnie od statusu
 i `docs.human-registry` (ta flaga wybiera tylko ręczną tabelę powyżej).
 
-Wpisy: **334** host-local / **366** ogółem; grupy właścicieli: **65**.
+Wpisy: **336** host-local / **368** ogółem; grupy właścicieli: **66**.
 
 Grupowanie zachowuje dokładne wartości `owner` z rejestru; wpisy są sortowane po `capability/id`.
 `dispatchable` i `host-route` to niezależne flagi kwalifikacji; ostatnia kolumna
@@ -768,6 +768,13 @@ zgody i polityka domenowa pozostają odrębnymi kontrolami. Nazwy wire nie są U
 | <code>agora.participant.continue</code> | <code>host/agora.participant.continue</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>agora.participant.detail</code> | <code>host/agora.participant.detail</code> | <code>active</code> | <code>host-local</code> | false | true | — |
 | <code>agora.participant.list</code> | <code>host/agora.participant.list</code> | <code>active</code> | <code>host-local</code> | false | true | — |
+
+### <code>daemon recording custody</code>
+
+| capability_id | Nazwa wire | Status | Powierzchnie | `dispatchable` | `host-route` | Pozostałe włączone flagi |
+|---|---|---|---|---|---|---|
+| <code>agora.vault.prepare-recording</code> | <code>host/agora.vault.prepare-recording</code> | <code>active</code> | <code>host-local</code> | true | true | — |
+| <code>agora.vault.submit-recording</code> | <code>host/agora.vault.submit-recording</code> | <code>active</code> | <code>host-local</code> | true | true | — |
 
 ### <code>daemon signer host (P037 typed witness lifecycle)</code>
 

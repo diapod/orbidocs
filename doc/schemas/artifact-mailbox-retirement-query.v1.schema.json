@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:artifact-mailbox-retirement-query:v1",
+  "title": "Mailbox retirement query",
+  "description": "Private challenge for one original mailbox attempt over an already authorized peer session.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "federation/id",
+    "sender/node-id",
+    "recipient/node-id",
+    "transfer/id",
+    "attempt/ref",
+    "prior",
+    "nonce"
+  ],
+  "properties": {
+    "schema": {
+      "const": "artifact-mailbox-retirement-query.v1",
+      "description": "Closed mailbox control family."
+    },
+    "federation/id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Federation of the authenticated route.",
+      "not": {
+        "pattern": "[^!-~]"
+      }
+    },
+    "sender/node-id": {
+      "$ref": "#/$defs/node-address"
+    },
+    "recipient/node-id": {
+      "$ref": "#/$defs/node-address"
+    },
+    "transfer/id": {
+      "type": "string",
+      "pattern": "^matrix-mailbox-transfer:[A-Za-z0-9_-]{43}$",
+      "minLength": 67,
+      "maxLength": 67,
+      "description": "Logical transfer that survives resealing."
+    },
+    "attempt/ref": {
+      "$ref": "#/$defs/digest",
+      "description": "Digest of the previous exact sealed payload."
+    },
+    "prior": {
+      "$ref": "#/$defs/epoch-reference",
+      "description": "Epoch used for the previous attempt."
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "minLength": 43,
+      "maxLength": 43,
+      "description": "Fresh challenge of exactly 32 decoded bytes."
+    }
+  },
+  "$defs": {
+    "node-address": {
+      "type": "string",
+      "pattern": "^node:did:(obx:u[A-Za-z0-9_-]{91}|key:z[1-9A-HJ-NP-Za-km-z]{1,128})$",
+      "minLength": 15,
+      "maxLength": 142,
+      "description": "Node address selected by the independently authorized route profile.",
+      "not": {
+        "pattern": "[^A-Za-z0-9:_-]"
+      }
+    },
+    "key-id": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "minLength": 105,
+      "maxLength": 105,
+      "description": "Canonical P108 agreement or signing key identifier, according to its enclosing field."
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50,
+      "description": "SHA-256 of exact canonical or opaque bytes, encoded as prefixed unpadded base64url."
+    },
+    "epoch-reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generation",
+        "key/id",
+        "binding/sha256",
+        "epoch/sha256"
+      ],
+      "properties": {
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "Ordinal in the recipient's ad-mailbox binding stream."
+        },
+        "key/id": {
+          "$ref": "#/$defs/key-id"
+        },
+        "binding/sha256": {
+          "$ref": "#/$defs/digest",
+          "description": "Digest of the complete signed binding."
+        },
+        "epoch/sha256": {
+          "$ref": "#/$defs/digest",
+          "description": "Digest of the complete signed epoch record."
+        }
+      },
+      "description": "One exact epoch in the recipient's authenticated ad-mailbox schedule."
+    }
+  }
+}

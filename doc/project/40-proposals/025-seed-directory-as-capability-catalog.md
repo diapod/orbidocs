@@ -133,6 +133,10 @@ The ordinary lookup registration remains usable when only allocation is revoked.
 
 ### 2. Registration Requires a Valid Passport
 
+The following contract covers v1. The [composite service path](#service-feed)
+has separate admission and withdrawal evidence. Never retry a rejected
+composite registration through the v1 reader.
+
 The `PUT /cap/{node-id}/{capability-id}` request body MUST carry:
 
 - a signed `capability-advertisement.v1` artifact for the Node,
@@ -318,6 +322,34 @@ This keeps old `GET /cap?capability=...` callers backward-compatible while
 still suppressing custom `~...@...` sovereign capabilities unless the consumer
 asks for them explicitly.
 
+#### Optional signed service routes (P025-012) {#service-route-hints}
+
+A catalog hit identifies a service. Its HTTPS URL may still depend on
+public DNS. Today's `endpoints[]` join can return an empty list or a WSS
+listener. Neither supplies the IP of an HTTPS relay. For
+[P110 OD08](110-dns-independent-federation-bootstrap.md#dns-independent-bootstrap)
+extend the existing capability registration and read contracts under a
+versioned profile. Start with `agora.relay` only.
+
+- The serving node signs a bounded IP set using the
+  [P110 service vector](110-dns-independent-federation-bootstrap.md#service-route-vector).
+  Bind genesis, node, capability, passport ID and digest, exact HTTPS
+  `scope.endpoint`, route sequence and validity. Do not publish this
+  service route in OpenDHT.
+- Admit the proof with `PUT /cap/{node-id}/{capability-id}`. Return the
+  original signed route beside its passport on opted-in `GET /cap` reads.
+  Include it in the [P104-022 result digest](104-post-quantum-cryptographic-migration.md#query-attestation-digests).
+  The directory attests its view. The consumer independently verifies
+  the node signature, passport, endorsement, freshness and revocations.
+- Treat the DNS name as a route alias. If a service changes its
+  passport URL, refresh the passport binding and signed route together.
+  Retain the same service node and capability identity. A prior route
+  cannot authorize the new name.
+- A missing or expired route leaves an otherwise valid catalog entry
+  visible. Without another permitted route report it as unreachable.
+  Never infer the service IP from a WSS listener or use a directory
+  response to change the passport URL, TLS policy or official status.
+
 ### 3a. Capability Query Predicate/Filter
 
 Capability discovery consumers may need to ask for "Nodes with capability X
@@ -423,9 +455,8 @@ lapses its endorsements without any revocation entry.)
 > `federation-service-endorsement`), and node consumers filter the shared feed
 > for the artifact family they need. The discriminator is feed metadata: the
 > strict revocation artifact is carried under `artifact` and is not mutated with
-> transport-only fields. Remaining convergence work is limited to a frozen
-> shared JSON Schema and fixtures for
-> `federation-service-endorsement-revocation.v1`.
+> transport-only fields. Keep this v1 contract and its fixtures separate
+> from the proposed composite families below.
 
 For `capability-passport-revocation.v1`, two signing authorities are
 recognised, discriminated by the `signed_by` field:
@@ -512,6 +543,17 @@ a **federation-official** directory — a corresponding
 establishes only that the node offers the capability, never that the federation
 vouches for it.
 
+The proposed [P076-046 directory entry](076-federation-identity-and-network-selector.md#distributed-bootstrap)
+groups HTTPS aliases under one expected node in revised v1. Only a
+later P076-047 version can add [OpenDHT](110-dns-independent-federation-bootstrap.md#directory-failover)
+after direct routes.
+Verify each route against the expected service and the current scope.
+A failed service identity check permits a fresh attempt, never a new
+identity or weaker proof. A revoked endorsement cannot be repaired by
+another route. All aliases share [one vote](054-user-maintained-federated-seed-directory.md#directory-source-identity).
+A WSS claim cannot supply the directory route. An address publication
+never registers a capability.
+
 These passports are shipped with the software distribution, equivalent to TLS
 root trust anchors:
 
@@ -546,8 +588,9 @@ A seed directory entry whose passport fails verification MUST be skipped with
 a logged warning. If no valid seed directory entry remains, the Node starts in
 isolated mode and logs a startup warning.
 
-The Seed Directory does not register itself in its own catalog. Its endpoints
-are known from the shipped passports only.
+The Seed Directory does not register itself in its own catalog. Bootstrap
+identity and authorized logical URLs come from trusted configuration.
+Within each URL discovery may change only the socket IP.
 
 ### 7. Capability Naming Convention
 
@@ -1088,13 +1131,117 @@ rule and decides whether the evidence authorizes a new action under
 | P025-009 | Add scoped `config-install` delivery for `federation-service-endorsement.v1` | done | Daemon exposes operator-local `POST /v1/operator/federation-service-endorsements/install` and `GET /v1/operator/federation-service-endorsements`. Install now requires an explicit request envelope with `endorsement`, `expected/node-id`, and `expected/capability-id`, schema-gates the artifact, verifies it against the active federation authority snapshot and local endorsement-revocation set, rejects wrong-scope installs, refuses non-idempotent overwrites with `409`, stores records under hash-derived filenames, and cleans stale temp files. The installed fact records the ingress-enforced `source`; request-provided source metadata is preserved only as optional `source/detail` and cannot mask the operator or AD surface. The AD `federation-service-endorsement.install` acceptor uses the same sink but constrains the endorsement to the local node id. |
 | P025-010 | Add peer-presentation delivery for capability proof refresh | done | Direct peer sessions can already present capability proofs through the node-signed `capability-advertisement.v1` exchange, and Artifact Delivery now has default in-process acceptors for `federation-service-endorsement.v1` delivery, `capability-passport-present.v1` refresh, and `capability-proof-presentation-batch.v1` mixed-batch proof refresh. The endorsement acceptor schema-gates the artifact, delegates local authority/revocation checks to the daemon-owned install sink, and records source/idempotency metadata in the same local installation store used by operator config-install. The passport-present acceptor schema-gates the wrapper, verifies the contained passport against local sovereign policy, updates the host passport cache, and appends metadata-only `presentation/received`, `presentation/verified`, `presentation/refused`, and `cache/updated` facts. The batch acceptor processes each `capability-passport-present.v1` and `federation-service-endorsement.v1` item independently and idempotently, stores valid artifacts, records refusal facts for invalid items, and exposes the presentation fact read model through `GET /v1/operator/capability-proof-presentations`. Daemon config rejects outbound allows for `capability-proof-presentation-batch.v1` unless they set explicit `max/bytes` capped at 256 KiB. |
 | P025-011 | Adopt P081 bounded replication for capability and revocation facts | done | `seed-directory` implements separate `seed-directory.capabilities.v1` and `seed-directory.revocations.v1` profiles over the shared summary/delta/apply contracts. It emits schema-gated bounded batches, signs source batches, recomputes batch and artifact digests, independently schema/signature-verifies every fact, rejects untrusted sources, source/origin mismatch, rollback, loops, limits, and retention gaps, preserves revocation dominance, and resumes from the accepted opaque cursor after target restart. |
+| P025-012 | Carry [signed HTTPS service routes](#service-route-hints) in the catalog | deferred | Reuse P110-001 and P104-022 with P054 and P035. Prove registration, query, replacement and restart for one relay without a DHT client on it. Refuse a stale, conflicting or mismatched route, verify revocation and retain ordinary reads without the extension. Supplies P110-005 independently of WSS. |
+| P025-013 | Verify [composite service registrations and withdrawals](#service-feed) | todo | P024-014, P076-050 and verified P076-052 and P107-014 inputs where required. Include OA06 conflicts and SI07/SI10 receipt variants in SJ07. Replay SI05 withdrawal precedence in SJ08. Supply SE01 and SE05–SE10 to P076-051 using fixed P014 advertisements before live transport. Qualify live publication and replay with P104-013. Cover pagination, partial refresh, alias failover, rotation, stale or absent evidence and restore. Repeat SI04–SI08 with durable checkpoints. Expire the service appointment with no feed change and keep the verified withdrawal after rotation. Reject a conflicting passport digest and a weaker proof under a cached act ID. Supply signed SJ ranges, paged withdrawals, disputes and anchored standalone records to SJ01 and SJ05–SJ08. Run the cross-page and off-feed cases in both arrival orders. Keep live qualification separate. |
 
 ## Implementation Recommendations
 
 Task-level guidance, aligned with `node/DEV-GUIDELINES.md`. The node-side
 endorsement chain guidance lives in Proposal 076 §Implementation
-Recommendations; this section covers the P025-010 peer-presentation delivery
-surface.
+Recommendations. This section covers peer presentation and catalog routes.
+
+### P025-013 — composite service feed {#service-feed}
+
+Reuse registration sequence checks, the revocation log, polling and
+local projections. Version the carriers and dispatch by exact family
+and version. Do not tunnel these records in closed v1 envelopes.
+
+1. Match the fresh [P014](014-node-transport-and-discovery-mvp.md)
+   advertisement to the registered node, lineage, capability
+   and [P024-014](024-capability-passports-and-network-ledger-delegation.md#service-scope)
+   passport. Verify the complete v3 scope. For an official entry also
+   verify the v2 endorsement through the shared P076-050 verifier,
+   including [organization decisions](076-federation-identity-and-network-selector/organization-service-decisions.md#proofs)
+   and P107 approvals when required. Multiple approvals still give
+   one registration. Carry competing org outcomes and contests in
+   this view by role, target and base. Recheck through P103-019
+   before relying on them. Keep the [exact evidence keys](076-federation-identity-and-network-selector/service-evidence-implementation.md#evidence-index)
+   for each receipt variant. An earlier rejection can defeat a cited
+   approval. A later dispute cannot clear a verified withdrawal.
+   Preserve both histories across restore. The source cannot certify
+   the absence of undisclosed votes.
+   Recheck the [attestor appointment](076-federation-identity-and-network-selector/service-evidence-baseline.md#attestor-time)
+   on read even if the feed checkpoint is unchanged. Appointment
+   expiry ends official reliance without withdrawing the passport.
+   Never accept a cached flag or silently store a failed official
+   registration as community.
+   Follow the [pack change guidance](076-federation-identity-and-network-selector/service-evidence-integration.md#operator-handoff)
+   when publishing for new readers. A directory's prior acceptance
+   of a detached grant cannot prove prior admission on their nodes.
+2. Apply the [P076-050 evidence rules](076-federation-identity-and-network-selector/service-evidence-implementation.md#cache).
+   Carry the original signed passport for a scope withdrawal.
+   An endorsement withdrawal carries its own target body. Verify it
+   without waiting for the grant or querying the target service.
+   Index by the verified family-specific target. For a passport
+   include the original issuer and digest even on node withdrawal.
+   Retain the verified authority context and full withdrawal before
+   projecting IDs. Keep cursor and family metadata outside signed
+   bytes. Later registration cannot clear a verified withdrawal.
+   Exercise SI05 with two issuers choosing the same passport ID.
+   Only the exact withdrawn scope loses its grants.
+3. Require a locally trusted feed policy with pinned sources and a
+   finite maximum age. Bound that age by the §5 polling interval.
+   Advance freshness only after verifying all required sources through
+   their advertised heads, including all bounded pages. Retain the
+   prior checkpoint on failure and apply verified withdrawals at once.
+   For a gated withdrawal [one check](076-federation-identity-and-network-selector/service-evidence-integration.md#evaluation)
+   spans its required decision ranges. Include verified off-feed
+   evidence before commit. Preserve staged inputs and outstanding
+   sources across restart. A fresh older checkpoint cannot replace
+   a delayed response in the same joint refresh.
+   Reuse the [owner record](076-federation-identity-and-network-selector/service-evidence-integration.md#admission-proof)
+   to distinguish an earlier commit from a first contested attempt.
+   A missing policy, stale checkpoint, gap, rollback or unresolved
+   required proof cannot establish current official status. Polling
+   cannot prove that a source disclosed every withdrawal.
+4. Merge local, pack and feed evidence under the [P076-049 lifecycle](076-federation-identity-and-network-selector/service-evidence-baseline.md#lifecycle).
+   Replay against retained checkpoints after restart and restore.
+   Offline checks consume supplied evidence. Do not require a query to
+   the directory whose status is under review. Keep scope withdrawal,
+   loss of official status and suspension of the route distinct.
+5. For [SJ07](076-federation-identity-and-network-selector/service-evidence-integration.md#freshness)
+   supply [signed withdrawal ranges](076-federation-identity-and-network-selector/service-evidence-integration.md#status-proof)
+   and the ordered entries to both offline readers. Check the trusted
+   prefix even on a higher signed head. Verify the covered range even for
+   an empty update. Bind the complete ordered range by length and
+   digest in the signed offline snapshot. A cursor alone cannot
+   refresh trust. Persist a newer authenticated head before reading
+   pages. A partial refresh preserves verified withdrawals and
+   blocks reliance on the older checkpoint even after restart.
+   Reject conflicting heads. Do not rely on the candidate directory
+   for its own status. Keep the P107 checkpoint independent.
+   Include receipt-backed omissions, resolutions and void outcomes
+   from P103-019. Run [SJ07](076-federation-identity-and-network-selector/service-evidence-integration.md#split)
+   split and whole before SJ08 recovery.
+6. Pass the [verified offer keys](076-federation-identity-and-network-selector/service-evidence-integration.md#identity)
+   to P054-14 before grouping observations. Run SJ05 across two
+   issuers with one ID. Withdraw the exact passport between replies
+   without removing its reporting directories. In SJ08 interrupt
+   after storing a withdrawal and before advancing its feed cursor.
+
+### P025-012 — reuse the capability entry and query
+
+Extend the owner of the P025-005 transaction and the existing client
+cache. Keep registration ordering separate from the signed route sequence.
+Allocate and check the route sequence per (genesis, serving node ID,
+capability ID). Carry its high-water mark and equal-sequence conflicts
+across aliases, directory changes, restarts and passport replacement.
+In OD01, change only the capability on the same node and verify the
+independent sequence. Changing a passport alone never resets it.
+Require a higher registration sequence for a route update, even with an
+unchanged passport. In the revised profile an idempotent retry must also
+match the route payload digest. Test conflicting equal sequences, stale
+replay after restart and replacement of a passport under the same node.
+Never carry a prior route across that replacement. Preserve the existing
+v1 contract. Use P054 admission and projection rules wherever replay is
+enabled. No independent hostname registry or resolver service is needed.
+
+Reuse the ordinary `agora.relay` lookup and the P110 socket selector.
+Test a missing proof, wrong node, role, URL or passport digest, expiry
+at equality, revocation and a directory re-signing a modified IP set.
+None may authorize a dial through that route. A valid route must work
+with an empty peer endpoint list, DNS disabled and the relay absent
+from OpenDHT. Check readback under [P035](035-agora-topic-addressed-record-relay.md).
 
 ### P025-010 — peer-presentation delivery
 

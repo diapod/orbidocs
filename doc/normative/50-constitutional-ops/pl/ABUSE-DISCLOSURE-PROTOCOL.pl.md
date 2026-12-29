@@ -9,6 +9,7 @@
 | `wersja` | 0.1.0-draft |
 | `podstawa` | Art. III.9, Art. X.4-10, Art. XVI.1-3 Konstytucji DIA |
 | `data` | 2026-03-12 |
+| `przegląd procedury` | Proponowane zmiany z 2026-12-16 dla spraw chronionych, oczekujące na przyjęcie. |
 
 ---
 
@@ -26,7 +27,7 @@ Dokument konkretyzuje:
 - role i wymóg współpodpisu,
 - zakres dopuszczalnego ujawnienia,
 - klasy sankcji infrastrukturalnych,
-- relację między sankcjami infrastrukturalnymi a progami `nym -> node-id`,
+- rozdzielenie wykonania sankcji, otwarcia dowodu i ujawnienia tożsamości,
 - tryb odwołania,
 - warunki notyfikacji prawnej.
 
@@ -55,6 +56,23 @@ Dokument konkretyzuje:
     dłuższy dopuszczalny horyzont oceny.
 
 ---
+
+### 2.1. Ochrona zgłaszającego
+
+Spór o prawdziwość wypowiedzi, skarga osoby, której wypowiedź dotyczy,
+ani liczba negatywnych ocen same w sobie NIE MOGĄ uzasadniać ustalenia
+tożsamości. Badanie historii sprawy wymaga odrębnej podstawy dla każdego
+powiązania. Nie wolno przeszukiwać innych nymów. Odwet, próba demaskowania
+lub nadużycie trybu ujawniania wymagają odrębnej oceny poza kontrolą
+oskarżonego organu. Niepotwierdzenie zgłoszenia w dobrej wierze nie
+stanowi nadużycia.
+
+Poufne przyjęcie zgłoszenia i prośby o pomoc MUSI być dostępne bez
+dokumentu, telefonu, poręczyciela i certyfikatu publikacyjnego, również
+poza operatorem objętym zgłoszeniem. Przy realnym ryzyku odwetu domyślny
+jest kanał anonimowy bez depozytu tożsamości. Gdy wymaganej ochrony
+brakuje, wstrzymaj wysyłkę i wskaż bezpieczną alternatywę. Ponowna próba
+nie może osłabić ochrony. Odrębna publikacja wymaga świadomej zgody.
 
 ## 3. Progi stawki i dowodów
 
@@ -117,21 +135,53 @@ Dokument konkretyzuje:
 4. Brak dostępnej roli `Legal` nie blokuje sprawy, ale blokuje notyfikację prawną,
     chyba że federacja ma ustawowy obowiązek zawiadomienia.
 
-5. Zejście `nym -> node-id` dla sankcji infrastrukturalnych jest dopuszczalne przy
-    progu `U1` określonym w `IDENTITY-UNSEALING-BOARD.pl.md` i nie stanowi jeszcze
-    odpieczętowania `root-identity`.
+5. Domyślnym skutkiem `U1` jest wykonanie środka w konkretnej sprawie
+    bez ujawnienia tożsamości. Ustalenie `node-id` wymaga osobnego
+    uzasadnienia infrastrukturalnego na zasadach
+    [organu odpieczętowania](IDENTITY-UNSEALING-BOARD.pl.md).
+    Progi środka, otwarcia i ujawnienia ocenia się oddzielnie. Obowiązują
+    wszystkie właściwe minima, w tym dla `I4` i ujawnienia zewnętrznego.
+    Poziom `D0` nie uprawnia do poznania tożsamości przez zespół sprawy.
 
-6. Jeżeli sprawa dotyczy kompromitacji zaufanego anchoru council dla nymów,
-    federacja POWINNA traktować ją jako incydent infrastrukturalny wysokiej stawki:
+6. Naruszenie zaufanego mechanizmu wydawania nymów lub pieczy nad
+    dowodami wymaga niezależnego audytu. Stosuje się [procedurę
+    awaryjną §3.3](EMERGENCY-ACTIVATION-CRITERIA.pl.md) właściwą dla
+    danego profilu. Audyt nie rozszerza uprawnień do otwierania dowodów.
 
-    - możliwe jest natychmiastowe zamrożenie trapdooru lub ścieżki odnowień,
-    - rotacja klucza council staje się środkiem ochronnym, nie zwykłą operacją,
-    - a audyt powinien zostać przekazany do panelu ad-hoc z zachowaniem zasady
-     minimalnego ujawniania.
+7. Ocenę pojedynczego czynu oddziela się od decyzji o środku zależnym
+    od serii. Panel orzekający o czynie widzi czyn i niezbędne dowody
+    bez historii osoby, wyniku sprawdzenia progu ani etapu sankcji.
+    Organ potwierdzający otrzymuje niezbędne podstawy bieżącej sprawy,
+    zweryfikowany wynik sprawdzenia progu i proponowany środek. Seria
+    pozostaje poufna. Potwierdzenie dla osoby pokrzywdzonej nie zdradza
+    wyniku sprawdzenia progu ani etapu sankcji.
+
+8. Gdy środek zależy od kilku ustaleń, z niezależnego potwierdzenia wyłącza
+    się każdego, kto orzekał o którymkolwiek z nich. Konflikty sprawdza się
+    poufnie przed wyborem panelu i ponownie przed potwierdzeniem. Ujawnia
+    się tylko wynik kwalifikacji do tej roli. Bez niezależnego quorum
+    wstrzymuje się potwierdzenie. Upływ terminu ani brak osób do rozpatrzenia
+    sprawy nie uchylają wyłączeń. Przed każdym losowaniem stosuje się
+    [poufne sprawdzenie z pkt 3](PANEL-SELECTION-PROTOCOL.pl.md)
+    do całej puli, również rezerwowej.
+
+9. W sprawach chronionych każdy środek S3+ wymaga osobnych
+    współpodpisów. Zawiadomienie o pojedynczym ustaleniu podpisuje
+    organ prowadzący sprawę niezależnie od historii. Polecenie dotyczące
+    środka łącznego podpisuje się w uprawnionym widoku wykonania.
+    Jeżeli potrzebne jest niezależne potwierdzenie, role osób
+    współpodpisujących przydziela się przed głosowaniem. Wymaga się
+    zarówno wyniku głosowania, jak i tych zgód. Nie wolno zastępować
+    brakującej zgody przydziałem roli po głosowaniu ani wcześniejszym
+    podpisem.
 
 ---
 
 ## 5. Model danych sprawy
+
+W chronionym U1 rekord logiczny sprawdza się w
+[osobnych widokach](UNSEAL-CASE-MODEL.pl.md#case-views).
+`case-id` pozostaje u podmiotu prowadzącego sprawę.
 
 Każda sprawa MUSI posiadać minimalny rekord:
 
@@ -206,6 +256,17 @@ Każda sprawa MUSI posiadać minimalny rekord:
     uczestnika. Korekta systemowa nie zastępuje dowodowego rozstrzygnięcia sprawy,
     ścieżki odwołania ani określenia warunków bezpiecznego powrotu po naprawie.
 
+6. <span id="prior-warning"></span>O ile [art. X.10 Konstytucji](../../40-constitution/pl/CONSTITUTION.pl.md#const:art-10.10)
+    nie pozwala pominąć etapu `notice` na podstawie jawnego dowodu
+    bezpośredniego zagrożenia, potwierdzenie odbioru ostrzeżenia przez
+    osobę MUSI poprzedzać czyn stanowiący podstawę przejścia do etapu
+    `restricted`.
+    Polityka MOŻE zamiast tego uznać zweryfikowane przyjęcie pełnego
+    zawiadomienia o wcześniejszym ustaleniu przez punkt odbioru tej
+    osoby. Wówczas zapis zweryfikowanego przyjęcia MUSI być ściśle
+    wcześniejszy niż czyn. Późniejsze orzeczenie nie nadaje ostrzeżeniu
+    mocy wstecznej.
+
 ---
 
 ## 8. Retencja i dane
@@ -225,6 +286,11 @@ Każda sprawa MUSI posiadać minimalny rekord:
 4. Korelaty danych wolno wykorzystywać wyłącznie wtedy, gdy ich związek ze sprawą został
     jawnie opisany w `scope-justification`.
 
+5. Retencja akt sprawy nie przedłuża dostępu do depozytu. Zabezpieczenie
+    konkretnego dowodu wymaga osobnej decyzji przed końcem jego retencji,
+    z określeniem sprawy i ostatecznego terminu. Nie wolno utrzymywać
+    nieuzasadnionego skutku po utracie dowodów potrzebnych do obrony.
+
 ---
 
 ## 9. Tryb odwołania
@@ -235,17 +301,110 @@ Każda sprawa MUSI posiadać minimalny rekord:
      lub integralności sprawy,
     - termin i ścieżkę odwoławczą.
 
-2. Minimalne `appeal-window` wynosi 14 dni, chyba że bezpośrednie zagrożenie wymaga
-    wcześniejszej izolacji.
+2. Termin odwołania (`appeal-window`) wynosi co najmniej 14 dni od
+    potwierdzenia przez osobę odbioru pełnego zawiadomienia. Samo
+    przyjęcie zawiadomienia przez punkt odbioru nie rozpoczyna biegu
+    tego terminu. Zastępca nie może przyjąć ostrzeżenia ani potwierdzić
+    odbioru w imieniu tej osoby.
+    Wcześniejsza izolacja przy bezpośrednim zagrożeniu nie skraca tego
+    terminu. Brak doręczenia nie oznacza rezygnacji z odwołania.
 
 3. Odwołanie rozpoznaje nowy skład, z wyłączeniem osób uczestniczących w decyzji
     pierwotnej.
 
-4. Odwołanie może opierać się wyłącznie na:
-    - kontr-dowodzie,
-    - wykazaniu błędu proceduralnego,
-    - wykazaniu konfliktu interesów w zespole sprawy,
-    - wykazaniu nieproporcjonalności zakresu ujawnienia.
+4. Odwołanie może dotyczyć przypisania czynu, oceny czynu lub skutku.
+    Można je wnieść bez dawnego klucza i bez ujawnienia panelowi stałego
+    identyfikatora. Podstawą może być kontrdowód, błąd proceduralny,
+    błędne powiązanie, konflikt interesów w zespole sprawy lub
+    nieproporcjonalność środka bądź ujawnienia.
+
+5. Przed nieodwracalnym ujawnieniem organ MUSI zapewnić niezależny skład
+    odwoławczy i wstrzymać wykonanie do upływu terminu sprzeciwu, a po
+    jego wniesieniu do rozstrzygnięcia. Wyjątek wymaga udokumentowanej
+    bezpośredniej groźby poważnej szkody, braku wystarczającego środka
+    odwracalnego i wszystkich wymaganych zgód. Z góry wyznacz ostateczne
+    terminy niezależnej kontroli i bezpiecznego zawiadomienia. Odroczenie
+    nie uchyla prawa do odwołania. Wygaśnięcie upoważnienia w czasie
+    wstrzymania wymaga nowej decyzji przed ujawnieniem.
+
+6. Odwołujący się może podważyć jedno ustalenie, przypisanie czynu lub
+    proporcjonalność łącznego środka bez pokazywania serii. Organ odwoławczy
+    otrzymuje sporne ustalenie albo regułę, zweryfikowany wynik sprawdzenia
+    progu i skutek potrzebne do oceny proporcjonalności. Może zażądać
+    ponownego poufnego sprawdzenia i korekty. Odmowa pokazania serii nie
+    obciąża odwołującego się. Skutek bez wystarczającej podstawy musi ustać.
+
+7. Tylko odwołujący się może wybrać wspólne przedstawienie wskazanych
+    ustaleń. Najpierw należy mu pokazać poufny podgląd dokładnie tego, co
+    zobaczą wskazani recenzenci, i wyjaśnić, jakie powiązania mogą
+    wywnioskować. Taki widok wymaga odrębnej, świadomej decyzji i ochrony
+    praw osób trzecich. Wybór ten nie upoważnia do odpieczętowania,
+    dalszego wykorzystania ani publikacji.
+
+8. Przed zaszyfrowaniem zawiadomienia właściciel sprawy musi sprawdzić,
+    czy osoba zatwierdziła ten jednorazowy adres i klucz zwrotny.
+    Samo zapewnienie pośrednika nie wystarcza. Termin na odwołanie
+    biegnie dopiero od potwierdzenia odbioru przez tę osobę.
+    Trasą doręczenia przekazuje się wyłącznie
+    nieprzejrzystą kopertę. Ani doręczenie, ani posiadanie koperty
+    nie dowodzi uprawnienia do odwołania.
+
+9. Rola niezależna od właściciela sprawy, urzędu dopuszczającego
+    i paneli orzekających sprawdza jednorazowy dowód uprawnienia do
+    odwołania związany z daną sprawą. Panel poznaje tylko wynik tej
+    kontroli. Po utracie klucza osoba może ponownie poufnie potwierdzić
+    ciągłość w urzędzie dopuszczającym i uzyskać nowe środki odbioru
+    zawiadomienia i wniesienia odwołania. Każde potwierdzenie ciągłości
+    skutkuje wymianą zapieczętowanej puli w tym samym stałym rytmie.
+    Nowy dowód uprawnienia sprawdza wyłącznie niezależny weryfikator.
+    Osoba objęta obowiązującym środkiem musi móc wystąpić o zawiadomienie
+    nawet bez wcześniejszego doręczenia i bez znajomości numeru sprawy.
+    Urząd nie otrzymuje informacji o sprawie ani sygnału, że chodzi
+    o zawiadomienie lub odwołanie. Odzyskanie dostępu nie daje wglądu
+    w inne sprawy.
+
+#### Kontynuacja odwołania w sprawie chronionej {#protected-appeal}
+
+Przy zweryfikowanej wymianie umożliwia się osobie uzyskanie niezależnego
+dowodu uprawnienia do odwołania dotyczącego tylko danej decyzji. Przy
+wnoszeniu odwołania i przed każdą odpowiedzią sprawdza się świeży dowód
+kontroli oraz jednorazowy adres dla dozwolonej czynności. Nadawca
+otrzymuje dowód ograniczony do tej wysyłki, a panel tylko wynik kontroli
+uprawnienia. Wygaśnięcie pierwotnej drogi doręczenia lub środka nie
+zamyka drogi odwoławczej. W tym celu nie wolno ponownie otwierać
+wygasłego powiązania ani przedłużać retencji.
+
+Po utracie dowodu niezależny organ przyjmuje odwołanie i zachowuje datę
+wniesienia. Do czasu weryfikacji wstrzymuje udostępnianie chronionego
+materiału. Bada brak dowodów, wstrzymuje wykonanie przy kwestionowanym
+powiązaniu, kończy środki bez podstaw i zapewnia naprawę. Utrata dostępu
+nie oznacza zrzeczenia się prawa.
+
+#### Zarzut po doręczeniu zastępcy {#roster-challenge}
+
+Po [doręczeniu zastępcy](PANEL-SELECTION-PROTOCOL.pl.md#due-service)
+przekazuje się stronie poufnie orzeczenie, skład, podstawy zastępstwa,
+odpowiedź zastępcy i pouczenie o prawie zakwestionowania doręczenia
+lub składu. Termin z §9 biegnie dopiero od potwierdzonego odbioru
+pełnego zawiadomienia przez stronę. Zarzut można wnieść wcześniej.
+Uwzględnienie go przez niezależny panel powoduje uchylenie orzeczenia,
+korektę zależnych środków i ponowne rozpoznanie w nowym składzie.
+Zachowuje się pierwotne ograniczenia mandatu, dowodów i sankcji.
+Po upływie retencji zapewnia się niezależny przegląd i naprawę bez
+przywracania dostępu.
+
+### 9.1. Kontrola organów
+
+Niezależny organ bada również odmowy, próby obejścia procedury i brak
+zawiadomienia. Ustalone nadużycie podlega odrębnej procedurze sankcyjnej
+i naprawczej. Osoba pokrzywdzona otrzymuje bezpieczne potwierdzenie
+wyniku i dostępnych środków ochrony. Za stałe okresy publikuj opóźnione
+liczby wniosków, odmów, otwarć według zakresu, odwołań, korekt
+i stwierdzonych nadużyć. Tam, gdzie publikacja jest dozwolona, osobno
+podawaj liczby żądań zewnętrznych otrzymanych, zakwestionowanych
+i wykonanych. Kategorie mogą się pokrywać. Łącz okresy lub pomijaj
+małe grupy oraz sumy, z których można odtworzyć ukryte wartości, także
+przez porównanie wydań.
 
 ---
 
@@ -270,6 +429,25 @@ Każda sprawa MUSI posiadać minimalny rekord:
     - `notified-at`,
     - `notified-by`,
     - `payload-hash`.
+
+### 10.1. Zewnętrzne żądania wydania danych
+
+Otrzymanie żądania nie uprawnia w ramach tego protokołu do otwarcia
+depozytu, łączenia zapisów ani obejścia pkt 9. Niezależnej kontroli
+podlegają pochodzenie żądania, jurysdykcja, podstawa i zakres. W miarę
+możliwości należy dążyć do zawężenia żądania lub je zakwestionować.
+Żądanie, kontrolę i rzeczywistą odpowiedź dokumentuje się oddzielnie
+z ograniczeniem dostępu. Zasady te nie rozstrzygają o mocy prawnej
+zewnętrznego żądania.
+
+Każde wydanie danych pod przymusem stanowi odrębny incydent. Zakres
+faktycznego ujawnienia i dostępne środki naprawcze wymagają niezależnej
+kontroli. Osobę, której to dotyczy, należy poufnie powiadomić, gdy tylko
+będzie to dozwolone. W razie zakazu powiadomienia trzeba zapisać podstawę
+i zakres odroczenia oraz wyznaczyć obowiązkowy termin niezależnej kontroli.
+Kontrolę powtarza się do ustania zakazu. Pełny okres odwołania biegnie od
+doręczenia. Odroczenie nie rozszerza uprawnień do ujawnienia ani nie
+zastępuje trybu pilnego.
 
 ---
 

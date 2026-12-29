@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-vault-passport:v1",
+  "title": "Private Agora Vault passport",
+  "description": "A provider-signed, holder-bound capability for one private partition and authority generation.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "capability/profile",
+    "passport/id",
+    "provider/key/id",
+    "line/id",
+    "vault/subject",
+    "authority/generation",
+    "holder/key/id",
+    "request/sha256",
+    "valid/from",
+    "valid/until",
+    "operations",
+    "proof"
+  ],
+  "properties": {
+    "schema": {
+      "const": "agora-vault-passport.v1"
+    },
+    "capability/profile": {
+      "const": "agora-vault@v1",
+      "description": "Private Agora Vault capability profile."
+    },
+    "passport/id": {
+      "type": "string",
+      "pattern": "^passport:capability:u[A-Za-z0-9_-]{43}$",
+      "description": "Digest reference to the canonical claims before adding passport/id and proof."
+    },
+    "provider/key/id": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "minLength": 105,
+      "maxLength": 105,
+      "description": "Independently pinned provider audience."
+    },
+    "line/id": {
+      "type": "string",
+      "pattern": "^u[A-Za-z0-9_-]{43}$",
+      "minLength": 44,
+      "maxLength": 44,
+      "description": "Opaque provider-specific line id."
+    },
+    "vault/subject": {
+      "type": "string",
+      "pattern": "^agora-vault:p059-v1-u[A-Za-z0-9_-]{43}$",
+      "minLength": 64,
+      "maxLength": 64,
+      "description": "Opaque subject of a provider-admitted private partition."
+    },
+    "authority/generation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Generation of the admitted Vault delegate."
+    },
+    "holder/key/id": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "minLength": 105,
+      "maxLength": 105,
+      "description": "Composite Vault delegate key pinned for this generation."
+    },
+    "request/sha256": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50,
+      "description": "Digest of the exact holder-signed passport request."
+    },
+    "valid/from": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Provider authorization instant inclusive in UTC epoch seconds."
+    },
+    "valid/until": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Exclusive expiry bounded by the request and delegation."
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "put",
+          "list",
+          "get",
+          "delete"
+        ]
+      },
+      "description": "Only operations admitted for the private partition."
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "key/id",
+        "mldsa87",
+        "ed448"
+      ],
+      "properties": {
+        "suite": {
+          "const": "mldsa87+ed448@v1",
+          "description": "P104 composite signing suite."
+        },
+        "key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "minLength": 105,
+          "maxLength": 105,
+          "description": "Contextual identifier of the independently admitted signing key."
+        },
+        "mldsa87": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 6170,
+          "maxLength": 6170,
+          "description": "Unpadded base64url ML-DSA-87 signature."
+        },
+        "ed448": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 152,
+          "maxLength": 152,
+          "description": "Unpadded base64url Ed448 signature."
+        }
+      },
+      "description": "P104 section 7.2 signature over the canonical record with proof omitted."
+    }
+  }
+}

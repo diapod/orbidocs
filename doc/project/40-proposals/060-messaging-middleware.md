@@ -548,6 +548,11 @@ If any check fails, the acceptor refuses admission before invoking
 persistence. Refusal classes are first-class operator-visible audit
 events.
 
+[P112](112-nymosium.md#surfaces) preserves this consent boundary.
+Ordinary consented Messaging requires no Nymosium certificate. A future
+recipient policy for unsolicited contact could add a scoped check before
+the prompt. It could never supply consent or block protected appeals.
+
 #### Recipient Mailbox Resolution
 
 After the acceptor has passed AD, passport, scope, and `contacts`
@@ -746,6 +751,29 @@ source of truth for messaging consent.
 
 ### 9. Recovery and Vault Integration
 
+Recoverable V2 recordings use the
+[S008 private Vault entry and effect contract](../60-solutions/008-agora/008-agora.md#vault-entry-v2).
+P104-006 owns the daemon capability that selects authorized recipients and
+prepares exact encrypted entry bytes. Messaging persists those bytes and the
+recipient decision before a provider PUT. After an uncertain result it
+reconciles the original artifact, version and digest under current authority.
+The [V2 custody codec](../60-solutions/008-agora/008-agora.md#vault-recording-wrap-v2)
+returns ciphertext and private recipient slots for the daemon to retain
+with the authorization decision.
+Delivery remains governed by the ordinary outbox and mailbox state.
+The provider retains hidden recording versions through the owner recovery
+window. Only the pinned offline Vault owner can restore visibility or
+change that window under the [S008 retention contract](../60-solutions/008-agora/008-agora.md#private-vault-retention).
+
+**Current implementation boundary (2026-12-03).** The historical V1
+`dev-key-commitment` writer discarded the content key and cannot establish a
+recoverable recording. New and queued V1 jobs now end as
+`vault.failed-terminal` without a Vault PUT; ordinary Agora PUT refuses that
+profile. The strict Story-010 recorded-storage phase needs the P104-006 V2
+daemon preparation path before it can pass again. A historical recoverable V1
+reader remains unqualified without authentic archived wrap bytes and its exact
+KDF/AAD contract.
+
 Three classes of state need recovery treatment:
 
 - **Maildir bodies (Layer 1)** are backed up like any file storage. Loss
@@ -929,6 +957,30 @@ a middleware-side direct catalog lookup. The `privacy = private-direct`
 invariant applies. Ordinary Messaging currently prepares one direct stage.
 The [offline mailbox profile](#offline-mailbox-failover) selects two private
 carriers through the same AD submission.
+
+### Optional conversation card for a direct copy {#f2f-card}
+
+In [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance),
+F2F05 may project a local reference into an existing authorized conversation
+with the verified sender. Require an opted-in viewer and current display
+permission. Label the sender separately from the signed author. Open the
+domain's authorized view. Store no duplicate body in chat history. Receipt
+creates no conversation, message grant, unread message or read receipt.
+Apply [P065's owner and sender checks](065-local-relationship-layer/f2f-policy-baseline.md#peer)
+to the local observation. In F2F04 repeat the copy prompt with contact
+creation enabled. Neither acceptance nor replay may add a contact.
+Suppress even previews and links for custody-only or hidden material.
+Reuse the local view boundary without a new Messaging attachment format.
+
+### Proposed referral attachments
+
+[P109-002](109-social-referral-chains-and-conditional-rewards.md#carrier-and-consent)
+would present a signed referral request as a passive attachment. First test
+a small typed JSON body through the existing compose, outbox, delivery and
+inbox path. Keep the signed request distinct from each sender's private note.
+Forwarding requires a fresh authorized delivery. A mailbox deposit or message
+receipt cannot establish referral priority, acceptance of work or payment.
+A general attachment manifest remains a separate decision.
 
 ### INAC (Solution 017)
 
@@ -1329,9 +1381,9 @@ original explicit-acceptance path.
 | P060-032 | `local-recipient-mailbox.resolve` host capability and inbound mailbox routing contract | done | Daemon endpoint validates `local-recipient-mailbox-resolve.v1`, uses daemon-owned local participant handle ownership records for public-handle → participant mailbox, reports `verified` only for explicit evidence status, keeps address-book contacts as mapped fallback, and falls back to the operator mailbox without a sender-visible oracle. |
 | P060-033 | Local contact and contactability bridge for Story-010 | done | Node adds `local-contact.v1` schema-gate import/export validation, local contact labels and metadata, `/v1/local-contacts/resolve`, daemon contactability draft/options/attest/publish endpoints, a Node UI contactability panel, contact-control passport binding at publish time, owner participant binding from the draft route or passport subject, signed `contact-claim.v1` construction, and supervised Contact Catalog admission. |
 | P060-034 | Contact attestation acquisition dependency for email/phone control | done | Proposal 061 defines the separate attestation role. Node worktree adds `attestation-core`, `attestation-service`, bundled opt-in `attestation-service` middleware config, `contact-attestation-request.v1` / `contact-attestation-result.v1` schemas and examples, schema-gate validators, `email-attestation` / `phone-attestation` capability ids, local/dev delivery, production SMTP email delivery, SMS webhook delivery, challenge attempt limits, TTL, quotas, and delivery audit. Daemon contactability options now discover trusted/fresh `email-attestation` / `phone-attestation` providers through Seed Directory, expose provider status to Node UI, start challenge/redeem through daemon contactability endpoints, and Story-010 uses that runtime path instead of directly selecting the attestation endpoint. |
-| P060-035 | Story-010 two-node acceptance scaffold | done | `node/tools/acceptance/story-010-operator/` contains profile generation, Node A/B daemon launchers, UI launch/stop helpers, a runbook, `story-smoke`, and self-contained `ad-smoke` for the two-node Seed Directory + Attestation Service + Contact Catalog + Messaging topology. Strict `ad-smoke` is also the top-level Contact Catalog E2E gate: it reports provider publish/trust, admission, projection, lookup, provider sync, private lookup mode, and route-set v1 phases while still exercising attestation challenge/redeem, contactability publish with passport-bound signed contact claims and supervised Contact Catalog admission, shared Contact Catalog lookup, contact request delivery, operator accept, route-only or pairwise-nym-constrained `messaging-receive@v1` passport handoff, private-direct `message-envelope.v1` delivery, delivered inbox/outbox state, `messaging.flag.v1` read/unread replay, a second recorded message, Node B Agora Vault storage, public ciphertext lookup by opaque artifact id, and authorized list/get/delete by opaque vault subject. |
+| P060-035 | Story-010 two-node acceptance scaffold | done | `node/tools/acceptance/story-010-operator/` contains profile generation, Node A/B daemon launchers, UI launch/stop helpers, a runbook, `story-smoke`, and self-contained `ad-smoke` for the two-node Seed Directory + Attestation Service + Contact Catalog + Messaging topology. Strict `ad-smoke` is also the top-level Contact Catalog E2E gate: it reports provider publish/trust, admission, projection, lookup, provider sync, private lookup mode, and route-set v1 phases while still exercising attestation challenge/redeem, contactability publish with passport-bound signed contact claims and supervised Contact Catalog admission, shared Contact Catalog lookup, contact request delivery, operator accept, route-only or pairwise-nym-constrained `messaging-receive@v1` passport handoff, private-direct `message-envelope.v1` delivery, delivered inbox/outbox state, `messaging.flag.v1` read/unread replay, a second recorded message, Node B Agora Vault storage, public ciphertext lookup by opaque artifact id, and authorized list/get/delete by opaque vault subject. **Current boundary (2026-12-03).** The historical strict pass remains evidence for its pinned source. The current script is set to stop on the explicit V1 terminal result; its recorded-storage phase needs a fresh V2 pass under P104-006 and is not a current green end-to-end gate. |
 | P060-036 | `messaging.accept` capability advertisement for messaging-capable nodes | done | Registered in `doc/project/60-solutions/CAPABILITY-REGISTRY.en.md` / `.pl.md` and node `capability` mapping as `app/messaging.accept`. Solution 007 documents it as an application advertisement tied to the canonical `messaging-receive@v1` profile and `privacy = private-direct`; lookup consumers may filter candidates by it, while admission still requires a concrete `messaging-receive` passport and local `contacts` policy. |
-| P060-037 | Recorded messaging over generic Agora Vault | done | `message-envelope.v1` has optional `recording`; `agora-vault-entry.v1` and `agora-vault-ref.v1` are schema-gated and mirrored into Node protocol contracts; `messaging-core` validates recorded envelope invariants and lineage policy; `messaging-service` persists recording/vault status in SQLite, refuses replies to known recorded parents when the flag is missing, best-effort stores encrypted message-envelope artifacts through `agora.vault.put`, and retries due `vault.failed-retryable` jobs from the outbox worker; `agora-service` stores encrypted generic vault artifacts, exposes filtered public lookup by opaque `artifact/id`, scoped list/get/delete by opaque `vault/subject`, and rejects plaintext vault entries. |
+| P060-037 | Recorded messaging over generic Agora Vault | done | `message-envelope.v1` has optional `recording`; `agora-vault-entry.v1` and `agora-vault-ref.v1` are schema-gated and mirrored into Node protocol contracts; `messaging-core` validates recorded envelope invariants and lineage policy; `messaging-service` persists recording/vault status in SQLite, refuses replies to known recorded parents when the flag is missing, best-effort stores encrypted message-envelope artifacts through `agora.vault.put`, and retries due `vault.failed-retryable` jobs from the outbox worker; `agora-service` stores encrypted generic vault artifacts, exposes filtered public lookup by opaque `artifact/id`, scoped list/get/delete by opaque `vault/subject`, and rejects plaintext vault entries. P104-006 adds the signed V2 profile and the [S027 retry contract](../60-solutions/027-messaging-middleware/027-messaging-middleware.md#vault-recording-retry). V2 retains an exact prepared ciphertext and separately tracks a possible Vault effect across retries and restore. **Current boundary (2026-12-03).** The generic V1 scaffold is retained for historical verification, but new and queued `dev-key-commitment` jobs end as `vault.failed-terminal` without a PUT. The current recoverable writer and a fresh Story-010 recorded-storage pass belong to P104-006. No authentic historical V1 wrap plus exact KDF/AAD contract has been found, so recoverable V1 reading remains unqualified. |
 
 ## Independent local participant tracker — 2026-11-06
 

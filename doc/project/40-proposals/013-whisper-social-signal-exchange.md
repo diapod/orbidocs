@@ -247,6 +247,15 @@ When Whisper uses the nym path, the backing `participant-id` should remain on th
 local or issuing side of the boundary rather than being disclosed in the
 wire-level `whisper-signal` artifact itself.
 
+The [P112 Alpha profile](112-nymosium.md#admission) requires an
+accountable nym for public signals. Check submission rights at publication
+and source status at aggregation. Certificate expiry or a bar on new
+submissions alone leaves an otherwise eligible source in the count.
+Honor a withdrawal of influence even after certificate expiry through
+epoch end. Preserve the single P015 source across renewed
+certificates and participant keys in the same context and epoch. Keep
+private case evidence out of the signal. A trace never adds a source.
+
 ### 2.1. Web-derived origin through publication {#web-origin-publication}
 
 Adopted design extension, 2026-11-04; P013-WEB-001/002 are `in-progress`, not a claim
@@ -510,6 +519,27 @@ Direct exchange is appropriate when:
   guarantee it,
 - the whisper is an early pattern probe that has not yet crossed any
   threshold that would justify durable public presence.
+
+### Direct copies of public rumors {#f2f-whisper}
+
+For [P042-F2F-003/004](042-inter-node-artifact-channel.md#f2f-tracker),
+reuse the released record and its required verification material. Preserve
+the distinction between a public signal and an explicit `public-gossip`
+publication. Never promote a private signal for this purpose. Check the
+audience, author approval and anonymity posture before even offering a
+copy. Direct delivery can expose the association between a peer and a nym.
+For F2F08 and F2F10 require [forwarding permission](040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#permissions)
+for each new audience. Charge the authenticated forwarding contact.
+A return to the depositor grants no new release or source.
+Apply the [P042 plan selection](042-inter-node-artifact-channel/f2f-admission-baseline.md#plans)
+before adding INAC. In F2F01 refuse an unclassified peer leg. In
+F2F10 suppress even a support probe when disclosure is forbidden.
+
+In [F2F08 and F2F10](042-inter-node-artifact-channel.md#f2f-acceptance),
+deduplicate exact copies before applying the existing contextual source
+rule. No extra source per path, no pooling across audiences or epochs
+and no revival of withdrawn influence by replay. Keep private PEX
+delivery separate.
 
 ### Interest discovery and bounded private dissemination
 
@@ -1150,6 +1180,30 @@ record until a separate publication decision exists. Public gossip can still be
 published independently on the public weak-signal path; the proposal lifecycle is
 not a mandatory prerequisite.
 
+## Confidential reporting and public authorship {#protected-reporting}
+
+Under [P112 N15](112-nymosium.md#alpha-gate), a person can seek help
+and report abuse confidentially without an identity document, phone,
+sponsor or Nymosium certificate. The protected intake owner provides an
+independent route when the report concerns the operator. Keep the report
+outside Whisper publication, source counting and the attribution deposit.
+Where retaliation is a risk, require anonymity even on replies and retries.
+[S010](../60-solutions/010-anon/010-anon.md#privacy-integration-tracker)
+must refuse unsafe transmission. Keep local help available.
+
+The reporter may separately authorize a named steward to publish a
+specific redacted text to a specified audience as the steward's own
+public signal. Recheck that consent just before publication. Reuse
+Whisper's consent check, the steward's `accountable-nym` and the P015
+source rules. Omit case references and identifying details. Neither the
+report nor a relay of it supplies independent corroboration. A factual
+dispute or a complaint by the subject alone cannot justify identifying the
+reporter. Route attempts to expose the reporter for independent review.
+
+| ID | Task | Status | Dependencies | Acceptance |
+|---|---|---|---|---|
+| P013-REPORT-001 | Keep protected intake separate from publication | todo | P112 N15 intake contract, S010-002-REPORT, P015 | Withhold consent or change the text or audience. Observe no public signal, trace or source. With fresh consent, publish as the steward and replay through two relays. Count at most one source and expose no link to the report. |
+
 ## Transport Boundary with Outbound Privacy Capabilities
 
 `Whisper` should not own onion routing or relay topology.
@@ -1725,11 +1779,30 @@ The same resolution serves both sides:
 The pull plan (`P013-DFR-002`) is recomputed at epoch boundaries, not when a
 fact is written. It contains a bounded number of real terms and decoys sampled
 from the population hints, so every plan has the same shape. The node pulls
-complete `(term, window)` slices through the Agora listing extended by
-[P035-016](035-agora-topic-addressed-record-relay.md#decorrelated-bucket-pull-2026-10-27).
+complete `(term, window)` slices through an [Agora snapshot](035-agora-topic-addressed-record-relay.md#bounded-public-snapshots).
 An oversized bucket is split by time window or by vocabulary child, never by a
 private facet. When the whole Whisper prefix fits the budget, the node pulls
 everything and expresses no interest at all (P035-017).
+
+**Revision of 2026-12-26.** The first manual pull DFR-002a uses S011's
+single executor and the pinned epoch resolution. Reserve request and response
+cost before enumeration. The F1 threshold test admits an authenticated local
+core. F2 requires a signed P035-016a manifest, independent reader trust and
+P035-016b verification. Pull every page of the prefix only with complete
+coverage and sufficient remaining budget, including equality. Empty requires
+an authenticated zero. Excess cost ends the attempt without narrowing the
+query. Release the collection locally after complete verification and a
+fresh access check. Completion names only this snapshot. A later read of a
+`may-grow` window can add records. At local selection, discard expired
+observations before checking novelty and capacity, including those that
+expired during download. An ID in overlapping verified cuts stays known
+until the last applicable deadline. Replay never renews it.
+Scheduling, decoys and masking remain
+with DFR-002.
+
+The [P035 local qualification](035-agora-topic-addressed-record-relay.md#local-qualification-2026-12-26) covers F1.
+F2 passed a rehearsal with test credentials. DFR-002a remains open for
+the production P104-013 signer and a new end-to-end campaign.
 
 #### Conjunctions on the Wire
 
@@ -1841,6 +1914,7 @@ run.
 |---|---|---|---|---|
 | P013-DFR-000 | Story 014 grouped acceptance | todo | P013-DFR-001–006; [P036-004–008](036-memarium.md#fact-retention-horizons-and-personal-records-2026-10-27); [P078-010–013](078-weak-signal-harvester.md#implementation-tracker); [P035-016–017](035-agora-topic-addressed-record-relay.md#decorrelated-bucket-pull-2026-10-27); [P057-015–016](057-user-and-operator-notifications.md#tracking); [P066-DFR-001–004](066-inquirium-assistant-channel.md#dormant-fact-capture-and-rumor-suggestions-2026-10-27); [P015 Gates A and B](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#acceptance-contract) | One retained [Story 014](../30-stories/story-014-dormant-contest-entry.md) run on its fixture profile, over a SQLite relay and a mirror, proves S014-A1 to S014-A11. It includes canary scans of every egress surface and durable AD copy, and the not-related, expiry, below-floor, mislabeled, local-term and pull-all variants. |
 | P013-DFR-001 | Freeze the decorrelation vocabulary | done | P091; P046 | `whisper-decorrelation-vocabulary.v1` JSON Schema and a factory JSON shipped with the Node distribution. A P091 descriptor provides keyed composition, explicit retirement, an empty-base replacement and immutable id-to-topic-key bindings; local ids are namespaced. Typed diagnostics follow factory upgrades, resolutions apply at epoch boundaries, and no vocabulary version or digest appears on the wire. Authoring and pulling validate against the same resolution; golden fixtures cover each rule. The 2026-11-29 Gate A verifies one durable resolution across restart and the epoch boundary. Scheduled pulling is DFR-002. `node:docs/evidence/whisper-contextual-grouping/2026-11-29-gate-a/README.md`. |
+| P013-DFR-002a | Manual public prefix pull | todo | P013-DFR-001, P035-016b, P035-017 | C/E/F1/F2/G. Signed directory, full receipt and disconnected replay, bounded cost across restart and a later read of a may-grow window. Recheck access after durable consumption even when the reader declines the pages. The composite rehearsal covers this refusal. Formal qualification requires P104-013. |
 | P013-DFR-002 | Epoch pull plan and scheduled bucket pull | todo | P013-DFR-001; P078-011; P035-016–017; S020 | `whisper-pull-plan.local.v1` per epoch, one entry abstraction whose local `origin` is `need`, `decoy` or `cover` ([P013-CIM-001](013-whisper-social-signal-exchange/cooperative-interest-masking.md#cooperative-interest-masking)): a bounded real-term count, decoys from rated terms, a byte budget and pull-all when eligible volume fits. An S020 job pulls complete slices from configured relays and mirrors into the local rumor store. Tests prove independence from fact-write timing and indistinguishable decoy fetches. Compile coalesced jobs once per epoch; keep local causes outside the executor, persist sampled offsets and cover mixed-origin/restart/incomplete-slice fixtures from the shared implementation recommendations. |
 | P013-DFR-003 | "My rumors" view and rumor-side link projection | partial | P036-008; P013-PA-003; P095-012 | A local view lists authored rumors and rumors confirmed as concerning the participant's records, with threshold, proposal, room and curation state. The received-rumor curation view shows link decisions keyed by `record/id`. Link data never enters outbound propagation. Bind list/detail/link decisions to the verified participant; no inferred authorship, cross-nym reverse index or cross-participant references. Reuse P095 guarded-view contracts. Supplies P098-006; that consumer is not a prerequisite. Project optional room/ADC/LLR states only from their owners; distinguish not-applicable, not-yet-available and unknown. This view does not create those workflows or qualify their operational controls; selected profiles requiring them retain their separate prerequisites. [Removable reference](#private-authorship-memory). Node `f0d69fc08` checks the same P026 page and P036 decisions before and after rendering the confirmed list. With a supervised service and a synthetic finding, the empty page kept its cursor. Replacing the decision or either grant withheld the result. This checks the owner boundary only. Node `d6594fcd4` adds a supervised Chromium check with a retained v2 statement and a synthetic finding. P saw the confirmed link before and after restart. Q saw the statement only in Browse. Finding production, browser decisions and deployment policy remain open. Node `75acc605b` withholds the rendered selection if P forgets during rendering. In the separate Chromium check `d26285b5c`, P opened the remembered v2 statement and Q saw an empty private list. After a separate removal P saw an empty list, Q could still read the statement in Browse and the public receipt and membership were unchanged. This covers the supervised local selection only. Node `8631746d7` checks the same private extension terms before and after rendering. Chromium at `93915de53` verifies review without a write, separate confirmation under a short ceiling, isolated return after restart and unchanged public receipt and membership. At Node `cb717c986` the supervised browser test starts after expiry of the P015 journal. S020 keeps the private link at the previous deadline and removes it at the extended deadline without changing the relay receipt or shared membership. The owner test also checks earlier and simultaneous private expiry. Node `b06767514` checks return to the same statement after the P015 buffer expires. Only timely private settlement lets P reopen the statement in My visible statements. Late archiving and explicit forgetting both leave that list empty. Q can still read the statement through ordinary P026 Browse. These are local supervised checks. At Node `5c9b5e4b0` Chromium cleared an open extension review and authored list at the private deadline without a request. The owner refused the expired approval and both fresh lists were empty. At Node `acf2d1c69` the supervised related list and both saved decision views use the earliest finite deadline of the selected [P036 sources](036-memarium.md#link-decision-owner-for-p036-008). At Node `d46a12479` the first review also expires with its selected Personal record, even if a different record in the batch expires earlier. At Node `345fbc86b` the Vault lease also limits populated private panels. In Chromium a simulated return at expiry cleared the panel without a request or a saved choice. |
 | P013-DFR-004 | Related-rumor authoring | done | P015 Gate B; Story 005 | Signed signal v4 relations to locally admitted public signals in the same profile and context. See the [joining contract](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#b-public-relation-and-private-proposal) for evidence-change retry and epoch boundaries. Gate B qualified SQLite and one stock Synapse homeserver within one publication window. `node:docs/evidence/whisper-contextual-grouping/2026-11-30-gate-b/README.md`. |

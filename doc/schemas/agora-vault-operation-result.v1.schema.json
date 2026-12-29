@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:orbiplex:schema:agora-vault-operation-result:v1",
+  "title": "Authenticated private Vault operation result",
+  "description": "A result sent over the same pinned connection that carried the exact operation proof. Only a successful GET includes an entry attachment.",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/selected"
+    },
+    {
+      "$ref": "#/$defs/list"
+    },
+    {
+      "$ref": "#/$defs/delete"
+    },
+    {
+      "$ref": "#/$defs/failure"
+    },
+    {
+      "$ref": "#/$defs/put"
+    }
+  ],
+  "$defs": {
+    "artifact": {
+      "type": "string",
+      "pattern": "^agora-artifact:v2:u[A-Za-z0-9_-]{43}$",
+      "minLength": 62,
+      "maxLength": 62,
+      "description": "Opaque v2 artifact identifier with a canonical 32-byte base64url value."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50,
+      "description": "SHA-256 and an unpadded canonical base64url digest."
+    },
+    "cursor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact/id",
+        "version"
+      ],
+      "properties": {
+        "artifact/id": {
+          "$ref": "#/$defs/artifact"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact/id",
+        "version",
+        "sha256",
+        "accepted/at",
+        "live/revision"
+      ],
+      "properties": {
+        "artifact/id": {
+          "$ref": "#/$defs/artifact"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "accepted/at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "live/revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "selected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "op",
+        "status",
+        "entry"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-operation-result.v1"
+        },
+        "op": {
+          "const": "get"
+        },
+        "status": {
+          "const": "applied"
+        },
+        "entry": {
+          "$ref": "#/$defs/entry"
+        }
+      }
+    },
+    "list": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "op",
+        "status",
+        "entries",
+        "next"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-operation-result.v1"
+        },
+        "op": {
+          "const": "list"
+        },
+        "status": {
+          "const": "applied"
+        },
+        "entries": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "next": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/cursor"
+            }
+          ]
+        }
+      }
+    },
+    "delete": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "op",
+        "status",
+        "head",
+        "sha256",
+        "deleted/at",
+        "recover/until"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-operation-result.v1"
+        },
+        "op": {
+          "const": "delete"
+        },
+        "status": {
+          "const": "applied"
+        },
+        "head": {
+          "$ref": "#/$defs/cursor"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "deleted/at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "recover/until": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "op",
+        "status"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-operation-result.v1"
+        },
+        "op": {
+          "enum": [
+            "put",
+            "get",
+            "list",
+            "delete"
+          ]
+        },
+        "status": {
+          "enum": [
+            "invalid-entry",
+            "not-found",
+            "conflict",
+            "capacity"
+          ]
+        }
+      }
+    },
+    "put": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "op",
+        "status",
+        "entry"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agora-vault-operation-result.v1"
+        },
+        "op": {
+          "const": "put"
+        },
+        "status": {
+          "const": "applied"
+        },
+        "entry": {
+          "$ref": "#/$defs/accepted"
+        }
+      }
+    },
+    "accepted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact/id",
+        "version",
+        "sha256",
+        "accepted/at"
+      ],
+      "properties": {
+        "artifact/id": {
+          "$ref": "#/$defs/artifact"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "accepted/at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    }
+  }
+}

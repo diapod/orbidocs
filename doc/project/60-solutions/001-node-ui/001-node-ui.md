@@ -17,12 +17,17 @@ This document defines solution-level responsibilities of the Node UI component.
 
 Planned federation presentation is tracked in
 [P102-006](../../40-proposals/102-community-brand-and-naming-layers.md#102-rollout-and-evidence),
-consuming P076-BRAND-001's verified root projection. When the logo is visible,
+consuming P076-BRAND-001's verified root projection. Replay
+[RP02](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-baseline.md#acceptance)
+through locale selection. Check Polish and Czech as escaped plain
+text after admission, with no change to the selected profile.
+When the logo is visible,
 the welcome screen centers a single column horizontally and vertically in the
 available welcome area. The logo comes first, then the name heading, then the
 optional tagline. The optional description and the `powered by Orbiplex.AI`
-footer sit outside the column. Reuse existing templates, locale fallback and
-public/private-view boundaries; do not make UI an owner of federation identity.
+footer sit outside the column. Reuse existing templates and public/private-view
+boundaries. Apply the federation's own fallback to optional branding fields
+using the proposed UI locale. Federation identity stays with the root owner.
 This is a planned capability, not a claim about the current welcome template.
 
 It does not define:
@@ -55,6 +60,15 @@ Proposed participant experience:
 visual baseline, direct and guided interactions, participant entry-point catalog
 and operator-configurable composition. It builds on existing owners and does not
 change implementation or acceptance status in this solution.
+
+**Planned localization.** [P111](../../40-proposals/111-node-ui-localization.md)
+assigns session language selection and message lookup to Node UI. The
+shared MiniJinja environment for Node UI and Agora is the integration
+point. The proposed English, Polish and Czech catalogs also cover handler
+errors, script messages and accessible controls. Preserve owner codes,
+authored content and signed bytes. The current English templates and proxy
+language headers do not establish this capability. See the
+[delivery tasks](../../40-proposals/111-node-ui-localization.md#tracker).
 
 Related bounded implementation checkpoint (2026-10-18):
 [P095: Node UI Interaction Layer](../../40-proposals/095-node-ui-interaction-layer.md)
@@ -212,6 +226,12 @@ runtime `operator_surfaces`. Keeping them separate prevents HTML fragments,
 runtime discovery metadata, and daemon config fragments from collapsing into one
 ambiguous directory.
 
+Under the [P111 package proposal](../../40-proposals/111-node-ui-localization.md#ownership),
+host-mediated views use lookup scoped to their admitted package. For
+`server-html`, the proxy passes only the selected language to modules
+declaring support. Each module renders its own text. Neither path allows it to
+replace host consent, trust or recovery wording.
+
 The rendering modes are:
 
 - `host-mediated`
@@ -339,6 +359,140 @@ Status:
 - `partial` — paid execution detail, receipts, ledger accounts/holds, gateway
   top-ups, and manual settlement actions are visible in Node UI. Broader
   disclosure exploration is still an operator-surface hardening item.
+
+### Private reporting and accountability views (planned for Alpha)
+
+Consume the [P076-048 decision](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#validation)
+from the owner. Show which authority survives a refused successor.
+Keep prospective G4 review separate from current authority. In NR11
+show the loss of current evidence without presenting a superseded
+policy as active. Check NR04 and NR10 after restore. A missing or stale
+mandate must not appear as a sanction or prevent protected filing.
+
+For [RC04 and RC08](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#outcomes)
+show the selected rule, disabled actions and outstanding proofs from
+the shared G4 projection. Distinguish a future set from the active one.
+Leave successor review to the CLI. Keep case state out of the export.
+
+[P098-024](../../40-proposals/098-alpha-ui.md#accountability-views)
+uses the protected participant surface. Render the
+[P112 knowledge matrix](../../40-proposals/112-nymosium.md#knowledge-matrix)
+before enrollment and after material changes. Show actual administrative
+and recovery access, the separate execution and projection operator's
+ability to link authorized findings, the limits of oversight and residual
+risks of collusion. Explain that eligibility sees the participant and,
+for the restriction's lifetime, the operation, scope and deadline.
+The office receives no stage, grounds, nym or act. It may infer the
+stage and, in a sparse topic, identify a nym and act from the timing,
+active handles and public status changes. Show the risk from public
+panel records. Pool storage links uses within an epoch. A seed copied
+at X1 could link epochs until enrollment rotation and could authenticate
+a substitute address under the symmetric profile. Eligibility and
+execution together could infer who gets notices and when. Check these
+[disclosures](../../40-proposals/112-nymosium.md#view-exceptions)
+against N02, N07, N16 and N17.
+
+For V3 show the panel's access to the current serious act and its
+context under the same deadline. Explain that a recognizable digest
+or excerpt can expose the public nym on Agora. Supply no earlier acts
+or contexts to independent confirmation. Check AP06 with N16.
+
+Include V4 even when there is no restriction. Eligibility sees the
+participant, Whisper context, epoch and reservation time. The issuer
+sees nym, context, epoch and timing. Public certificates can reveal
+the matter through a known descriptor. If only one person reserved
+that context in the epoch, eligibility may infer authorship. A batch
+reveals intended matters together before publication, including unused
+reservations. Reservation alone proves no publication. Show this at
+enrollment, on material change and before batch or refill consent.
+Check [N17](../../40-proposals/112-nymosium/alpha-baseline.md#reservation-views)
+and, if enabled, NB07.
+
+Include [N02/N08](../../40-proposals/112-nymosium.md#time-inference)
+in the enrollment explanation. A decision can narrow the range of
+publication times enough for the projection operator to identify
+a public act in a sparse topic.
+
+Keep confidential help and anonymous reporting distinct. Require an
+independent route when reporting an operator. On anonymous route refusal,
+keep the draft local. Offer locally listed external anonymous channels as
+unverified plain text with their provenance. Render no active links, URL
+previews or remote assets. Test with network observation that opening
+the help view and retrying an unsupported route cause no external requests,
+automatic app launch or transfer of draft, identity or case data.
+
+Reuse [S039 private notices](../039-notifications/039-notifications.md#protected-case-notices).
+Start no appeal countdown without owner-confirmed receipt. After key
+loss, offer private continuity recovery without sending the case or any
+appeal context to eligibility. Require a fresh encrypted exchange and
+one-use proof of standing for the local case. Keep recovery available
+without the former nym or a current publishing certificate. Offer
+[P051 recovery](../../40-proposals/051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery)
+directly on a private refusal even before the first notice arrives.
+
+For [P051-022](../../40-proposals/051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) show the remaining
+veto and the service basis on each roster. Show any advocate change
+and new cutoff. Explain that verified endpoint acceptance must be
+recorded before the triggering act for I2. It does not confirm
+personal receipt. Explain the [I2 rule](../../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority.md#counting)
+without showing the private count or marker. Explain that the
+minimum 44-day interval between reservations survives a break in
+the series. The restriction itself lasts 24 hours. Let the person
+challenge substitution and the roster. Show any rehearing separately.
+Only the person's verified receipt of complete notice starts the
+filing period.
+Accept a fresh verified reply route at filing after X1 expires.
+Without standing proof preserve the filing and offer independent
+review without showing protected evidence. Test AP06–AP08
+independently of notification state.
+
+Start with one finding. Preview exactly what the panel will see before
+filing. In J show only standardized grounds from additional selections
+in proportionality review. Require consent after preview. Recheck the
+approved scope and panel at submission. Keep the
+reporter, target, private binding and case narrative out of shared
+navigation and notification previews. Use only the
+reporter's authorized case-specific receipt projection. Compare views
+and timing across escalation with N08/AP13, and test protected access
+and notice separately with N12/N15/N16 and AP14–AP15.
+
+## Proposed direct-copy views
+
+[P098](../../40-proposals/098-alpha-ui.md#f2f-views) owns F2F05–F2F07
+presentation. Reuse authorized domain views, relationship controls and
+per-destination observations. Distinguish the forwarding contact from
+the author. Never infer relay removal from an unobserved record or
+expose a sealed deposit through search or conversation previews.
+In F2F02 and F2F09 verify the [evidence distinctions](../../40-proposals/042-inter-node-artifact-channel/f2f-admission-baseline.md#evidence).
+Keep a historical result visible only to an authorized viewer.
+A rotated copy must never appear available on an old receipt.
+For [F2F06 recovery](../../40-proposals/040-custodial-redelivery-and-tombstones/f2f-permissions-baseline.md#return)
+show a request as pending until the depositor verifies the returned
+bytes. Distinguish an unavailable route from confirmed loss and require
+explicit approval to bind a replacement. Check issuer disclosure before
+consent and isolate every observation across a change of participant.
+
+Exercise [P065 group outcomes](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#groups)
+in F2F04. Show omissions only to the selecting participant. On a
+shared node switch owners after preview and require a new approval.
+Never display the remote party's class membership or limiting rule.
+
+For [receiver limits](../../40-proposals/065-local-relationship-layer.md#f2f-overrides)
+show the owner the effective count, bytes, lifetime and limiting rule
+per kind. Distinguish overrides from inherited values. Explain which
+future copies may rotate before enabling it. Show sizes and counts
+without revealing hidden content. F2F09 must show that changing an
+allowance cannot enable unattended intake or remove a live promise.
+
+Use the [F2F09 contact warning](../../40-proposals/098-alpha-ui.md#f2f-limit-warning)
+for both membership and preference edits. Render S032's owner-scoped
+comparison with localized values. Keep the configured exception
+distinct from the capped result. Remove only the chosen field when
+restoring inheritance. Cancel leaves the settings unchanged. Refresh
+on stale input and clear the preview on owner change.
+After [profile recovery](../../40-proposals/065-local-relationship-layer/f2f-policy-baseline.md#restore),
+mark unverified settings as inactive. Show which limits require
+owner review and whether usage reconciliation still blocks intake.
 
 ## May Implement
 

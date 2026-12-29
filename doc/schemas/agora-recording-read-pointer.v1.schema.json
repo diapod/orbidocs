@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-dia-workflow": "project",
+  "x-dia-status": "draft",
+  "type": "object",
+  "additionalProperties": false,
+  "$id": "urn:orbiplex:schema:agora-recording-read-pointer:v1",
+  "title": "Private Agora recording read pointer",
+  "description": "The Vault owner signs one accepted recording version and its recipient wrap information for an independently scoped grantee. The pointer travels inside a recipient-encrypted P059 capsule.",
+  "properties": {
+    "schema": {
+      "const": "agora-recording-read-pointer.v1"
+    },
+    "provider/key/id": {
+      "$ref": "#/$defs/key",
+      "description": "Independently pinned provider signing key."
+    },
+    "line/id": {
+      "type": "string",
+      "pattern": "^u[A-Za-z0-9_-]{43}$",
+      "minLength": 44,
+      "maxLength": 44,
+      "description": "Opaque line of the Vault owner who issued the read grant."
+    },
+    "vault/subject": {
+      "$ref": "#/$defs/partition",
+      "description": "Source partition of the granted artifact."
+    },
+    "grantee/subject": {
+      "$ref": "#/$defs/partition",
+      "description": "Reader access partition of the accepted grant."
+    },
+    "artifact/id": {
+      "type": "string",
+      "pattern": "^agora-artifact:v2:u[A-Za-z0-9_-]{43}$",
+      "minLength": 62,
+      "maxLength": 62,
+      "description": "Opaque artifact address in the source partition."
+    },
+    "first/sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "Exact accepted bytes of version 1."
+    },
+    "content/sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "Immutable encrypted content commitment."
+    },
+    "grant/revision": {
+      "$ref": "#/$defs/version",
+      "description": "Revision of the exact accepted read grant."
+    },
+    "grant/sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "Digest of the owner request covered by the provider acceptance."
+    },
+    "version": {
+      "$ref": "#/$defs/version",
+      "description": "Version reached by the accepted grant and named by the wrap."
+    },
+    "entry/sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "Exact bytes at the accepted grant ceiling."
+    },
+    "recipient/role": {
+      "enum": [
+        "participant",
+        "nym"
+      ],
+      "description": "Role of the locally recoverable agreement key."
+    },
+    "recipient/key/id": {
+      "$ref": "#/$defs/key",
+      "description": "Expected agreement key for this wrap."
+    },
+    "recipient/key/index": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295,
+      "description": "P059 derivation index for the agreement key."
+    },
+    "recipient/hint": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22}$",
+      "minLength": 22,
+      "maxLength": 22,
+      "description": "Unpadded base64url encoding of the 16-byte wrap hint."
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "key/id",
+        "mldsa87",
+        "ed448"
+      ],
+      "properties": {
+        "suite": {
+          "const": "mldsa87+ed448@v1",
+          "description": "P104 composite signing suite."
+        },
+        "key/id": {
+          "type": "string",
+          "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+          "minLength": 105,
+          "maxLength": 105,
+          "description": "Contextual identifier of the independently admitted signing key."
+        },
+        "mldsa87": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 6170,
+          "maxLength": 6170,
+          "description": "Unpadded base64url ML-DSA-87 signature."
+        },
+        "ed448": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "minLength": 152,
+          "maxLength": 152,
+          "description": "Unpadded base64url Ed448 signature."
+        }
+      },
+      "description": "P104 section 7.2 signature over the canonical record with proof omitted."
+    }
+  },
+  "required": [
+    "schema",
+    "provider/key/id",
+    "line/id",
+    "vault/subject",
+    "grantee/subject",
+    "artifact/id",
+    "first/sha256",
+    "content/sha256",
+    "grant/revision",
+    "grant/sha256",
+    "version",
+    "entry/sha256",
+    "recipient/role",
+    "recipient/key/id",
+    "recipient/key/index",
+    "recipient/hint",
+    "proof"
+  ],
+  "$defs": {
+    "key": {
+      "type": "string",
+      "pattern": "^orbiplex:key:u[A-Za-z0-9_-]{91}$",
+      "minLength": 105,
+      "maxLength": 105,
+      "description": "Canonical descriptor key identifier."
+    },
+    "partition": {
+      "type": "string",
+      "pattern": "^agora-vault:p059-v1-u[A-Za-z0-9_-]{43}$",
+      "minLength": 64,
+      "maxLength": 64,
+      "description": "Opaque provider-scoped partition."
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "minLength": 50,
+      "maxLength": 50,
+      "description": "SHA-256 digest encoded as unpadded base64url."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  }
+}

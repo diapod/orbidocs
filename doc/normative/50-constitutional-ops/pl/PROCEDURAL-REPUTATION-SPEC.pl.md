@@ -8,7 +8,8 @@
 | `typ` | Ustawa wykonawcza (Poziom 3 hierarchii normatywnej) |
 | `wersja` | 0.1.0-draft |
 | `podstawa` | Art. VII.4-5, VII.6, VII.8, XI Konstytucji DIA; `REPUTATION-VALIDATION-PROTOCOL.pl.md`; `ROOT-IDENTITY-AND-NYMS.pl.md`; `doc/normative/30-core-values/pl/CORE-VALUES.pl.md` sekcja "Reputacja jako dźwignia, nie władza" |
-| `status mechanizmów` | `[mechanizm - hipoteza]` dla funkcji scoringowych; model danych jest normatywny |
+| `status mechanizmów` | Dotychczasowy model danych ma charakter normatywny. Na przyjęcie czekają zmiany dotyczące przypisania czynów uczestnikom, zachowania odpowiedzialności węzłów za incydenty infrastruktury (§2.1) i prywatnego zliczania ustaleń (§2.2). Funkcje obliczania wyniku pozostają hipotezami. |
+| `przegląd procedury` | Proponowane zmiany z 2026-12-16 dla spraw chronionych, oczekujące na przyjęcie. |
 
 ---
 
@@ -48,7 +49,7 @@ z których każda mierzy inny wymiar wiarygodności.
 Każda domena generuje wynik w przedziale `[0.0, 1.0]`, normalizowany w ramach
 federacji.
 
-**Tylko domena `procedural` kwalifikuje węzeł do selekcji panelu ad-hoc**
+**Tylko domena `procedural` kwalifikuje uczestnika do selekcji panelu ad-hoc**
 (ENTRENCHMENT-CLAUSE 3.2: "wysoka reputacja proceduralna, nie techniczna"). Inne
 domeny informują trasowanie zaufania, ale nie dają dźwigni w governance.
 
@@ -63,14 +64,90 @@ Każda domena MUSI mieć jawnie określony podmiot odpowiedzialności:
 
 | Domena | Podmiot domyślny |
 | :--- | :--- |
-| `contract` | `participant:did:key` |
-| `procedural` | `participant:did:key` |
-| `community` | `participant:did:key` |
-| `incident` | `participant:did:key` dla incydentów behawioralnych, `node:did:key` dla incydentów infrastrukturalnych |
+| `contract` | `participant-id` |
+| `procedural` | `participant-id` |
+| `community` | `participant-id` |
+| `incident` | `participant-id` dla incydentów behawioralnych, `node-id` dla incydentów infrastrukturalnych |
 
-W MVP, gdy `node-id` i `participant-id` są kluczowo tożsame, rozróżnienie to
-pozostaje semantyczne, ale kontrakt MUSI je zachować. Post-MVP hosted
-participants nie mogą automatycznie dziedziczyć reputacji operatora ani odwrotnie.
+Profil `did:key` rozróżnia `participant:did:key` i `node:did:key`
+także wtedy, gdy obie role używają tego samego klucza.
+Samo zaobserwowanie komunikatu na węźle potwierdza jedynie
+transport. Operator i uczestnicy nie dziedziczą po sobie reputacji ani
+sankcji z racji współdzielenia infrastruktury. W profilu węzłowym
+sprawdza się uczestnika pełniącego rolę, nawet gdy listę kandydatów
+indeksuje się według węzłów.
+
+**Proponowany profil nymu uczestnika, oczekujący na przyjęcie.**
+Sygnały pozostają przy nymie, dopóki dla każdego czynu z osobna nie
+ma podstaw do prywatnego rozstrzygnięcia. Każdy potwierdzony czyn
+liczy się raz dla zweryfikowanego podmiotu we właściwej domenie i okresie.
+Progi sprawdza się prywatnie. Sam wynik, skarga lub podejrzenie
+powtórzenia czynu nie uprawniają do łączenia nymów. Ograniczona weryfikacja
+przez prywatnego wykonawcę z [pkt 2.1 zasad odpieczętowania](IDENTITY-UNSEALING-BOARD.pl.md)
+nie upoważnia do ujawnienia tożsamości. Można osobno zaskarżyć przypisanie
+czynu i jego ocenę. Po korekcie należy ponownie obliczyć zależne skutki.
+
+### 2.2. Prywatne zliczanie czynów
+
+Operator odpowiedzialny za prywatne wykonanie i zliczanie musi być
+niezależny od organów dopuszczających, wystawcy, depozytariuszy dowodów
+i organów orzekających, również w zakresie administracji i odzyskiwania
+danych. U tego operatora weryfikację tożsamości oddziela się od poufnego
+zliczania. Zachowuje się tylko fakty potrzebne do zastosowania reguły.
+Odniesienia do składowych ustaleń przechowuje się wyłącznie w postaci
+skrótów obliczonych z kluczem pod odrębną pieczą. Wyklucza się jawne
+odniesienia, publiczne identyfikatory i akta spraw. Dopasowanie wolno
+wykonać tylko w ramach uprawnionej decyzji, odwołania lub korekty. Nikt
+nie może zlecać dowolnych porównań.
+
+Przy każdym ustaleniu właściciel sprawy poświadcza pełny skład orzekający
+i jego rewizję. Skład reprezentuje w prywatnej projekcji wyłącznie pełny,
+autoryzowany zestaw skrótów osób, które orzekały. Skróty te oblicza
+się w dozwolonym zakresie z osobnym kluczem pod odrębną pieczą,
+innym niż klucz do skrótów odniesień do ustaleń. Służą wyłącznie
+sprawdzeniu zamrożonej puli kandydatów według
+[pkt 3 protokołu wyboru panelu](PANEL-SELECTION-PROTOCOL.pl.md).
+Trzeba zachować możliwość sprawdzenia mimo zmiany węzła oraz utraty
+lub wymiany klucza osoby. Nie wolno przechowywać w projekcji listy
+nazwisk ani ujawniać powiązań między sprawami.
+Zbieżność dat i powtarzający się skład mogą zdradzić sprawę. Trzeba
+wstrzymać środek, jeżeli operator projekcji może odtworzyć to powiązanie
+z obserwowanych terminów, zbiorów skrótów i jawnych zapisów o panelach.
+
+Po upływie okna reguły ustalenie przestaje się liczyć. Już przy przyjęciu
+ustalenia retencję ogranicza się do tego okna i wymaganego czasu na
+odwołanie. Po terminie usuwa się powiązania, również z kopii umożliwiających
+odtworzenie. Przy opóźnieniu doręczenia lub podczas odwołania można zachować
+niezbędny dowód tylko w pojedynczej sprawie na podstawie osobnej,
+ograniczonej czasowo decyzji. Nie przedłuża
+to retencji indeksu serii. Odbiorcy przekazuje się wyłącznie dozwolony
+wynik i uzasadnienie dotyczące danej decyzji.
+
+Jeżeli potwierdzenie może nastąpić po usunięciu danych składowych,
+do sprawdzenia składu wolno osobno dopuścić tylko łączny zbiór
+wyłączeń dla decyzji będącej warunkiem zastosowania środka, bez
+powiązań z poszczególnymi ustaleniami. Nie przedłuża to okresu
+zliczania. Zbiór usuwa się z upływem ostatecznego terminu
+potwierdzenia lub w razie wcześniejszego unieważnienia.
+
+### Korekta chronionej decyzji {#decision-witness}
+
+Osobny mandat może zezwolić na zachowanie nieprzejrzystego dowodu dla
+jednej rewizji decyzji wyłącznie w celu sprawdzenia, czy jej podstawa
+nadal istnieje, i obsługi uwierzytelnionych korekt pierwotnych przesłanek.
+Klucze każdej rewizji podlegają osobnej, niezależnej pieczy. Chwilowy
+wynik kontroli widzi tylko wykonawca środka. Dowód nie zawiera czytelnego
+wyniku progu, czynu, listy osób, odwracalnego odniesienia ani sposobu
+wyszukiwania spraw. Nie zastępuje zbioru wyłączeń i nie przedłuża
+prywatnego zliczania.
+
+Dowód, klucze i odtwarzalne kopie usuwa się z chwilą ustania celu lub
+upływu pierwotnego terminu retencji dowodów decyzji, zależnie od tego,
+co nastąpi wcześniej. Brak dowodu blokuje eskalację i kończy środki bez
+podstaw. Zachowuje się prawo do niezależnego przeglądu i naprawy.
+Korekta może usunąć podstawę skierowania sprawy do potwierdzenia lub
+zastosowania środka. Nie pozwala zmienić wybranej ścieżki w celu
+nałożenia nowej sankcji za to samo ustalenie.
 
 ---
 
@@ -130,7 +207,7 @@ mnożników powyżej wartości domyślnych.
 
 ### 4.1. Obliczanie wyniku domeny `[hipoteza]`
 
-Dla każdej domeny wynik oblicza się z sygnałów węzła w obrębie okna kroczącego:
+Wynik domeny oblicza się z sygnałów podmiotu w obrębie okna kroczącego:
 
 ```
 domain_score = f(sum_positive, sum_negative, signal_count, diversity)
@@ -189,12 +266,15 @@ wciąż w użyciu) zachowują minimalny próg zaniku 0.3, dopóki korzyść trwa
 1. Żaden pojedynczy typ sygnału nie może wnieść więcej niż 40% pozytywnego wyniku
     domeny.
 2. Żaden pojedynczy węzeł źródłowy nie może wnieść więcej niż 20% sygnałów innego
-    węzła w żadnej domenie.
+    podmiotu w żadnej domenie.
 3. Naruszenie tych limitów wyzwala `concentration_warning` i obcina nadwyżkę.
 
 ---
 
 ## 5. Definicja węzła aktywnego
+
+Test dotyczy węzła. Jego aktywność nie nadaje uprawnień użytkownikom,
+a przerwa w pracy węzła sama w sobie nie zawiesza ich uprawnień.
 
 Węzeł jest `active` do celów reputacyjnych, jeśli spełnia wszystkie poniższe
 warunki:
@@ -214,7 +294,7 @@ reaktywacji. Reaktywacja wymaga spełnienia progu aktywności przez pełne
 
 ## 6. Asymetryczna odpowiedzialność
 
-Węzły pełniące role zaufania publicznego (Art. VII.8) podlegają surowszym
+Uczestnicy pełniący role zaufania publicznego (Art. VII.8) podlegają surowszym
 standardom:
 
 1. Waga sygnałów **negatywnych** jest mnożona przez `asymmetry_factor`
@@ -231,20 +311,21 @@ standardom:
 
 ## 7. Rozruch i inicjalizacja nowych węzłów
 
-Nowy węzeł wchodzący do federacji napotyka problem zimnego startu: brak sygnałów,
-brak wyniku, brak dostępu do governance.
+Nowy podmiot rozpoczyna bez wypracowanego wyniku. Rozruch dotyczy
+podmiotu z §2.1. Sama zmiana węzła nie rozpoczyna go od nowa.
 
 ### 7.1. Wynik rozruchowy
 
-Nowy węzeł startuje z `bootstrap_score` w każdej domenie, równym **medianie
-najniższego kwartyla** aktywnych węzłów w tej domenie. Zapobiega to:
+Nowy podmiot otrzymuje w każdej właściwej domenie `bootstrap_score`
+równy **medianie najniższego kwartyla** aktywnych podmiotów tego
+samego rodzaju w tej domenie. Zapobiega to:
 
 - barierom wejścia z zerowym wynikiem (co narusza metrykę M2),
 - zawyżonym wynikom wejściowym (co umożliwia eksploatację bootstrap).
 
 ### 7.2. Zanik rozruchowy
 
-Wynik rozruchowy zanika liniowo ku rzeczywistemu wynikowi węzła w okresie
+Wynik rozruchowy zanika liniowo ku rzeczywistemu wynikowi podmiotu w okresie
 `bootstrap_decay_period` (domyślnie: 90 dni):
 
 ```
@@ -254,7 +335,7 @@ bootstrap_remaining = 1 - (days_since_join / bootstrap_decay_period)
 
 ### 7.3. Ograniczenia governance w okresie rozruchowym
 
-Węzeł w okresie rozruchowym (`bootstrap_remaining > 0`) **nie może**:
+Uczestnik w okresie rozruchowym (`bootstrap_remaining > 0`) **nie może**:
 
 - być wybrany do panelu ad-hoc,
 - oddawać głosu ważonego (tylko głos równy),
@@ -282,7 +363,7 @@ reputacji proceduralnej.
 
 1. Federacja NIE MOŻE mnożyć wyniku reputacyjnego przez poziom `IAL`.
 
-2. Federacja MOŻE przyznać węzłowi o wyższym `IAL` niewielką, stałą premię
+2. Federacja MOŻE przyznać uczestnikowi o wyższym `IAL` niewielką, stałą premię
     proceduralną (`fixed_power_bonus`), ale tylko wtedy, gdy:
 
     - premia jest jawnie opisana w polityce federacji,
@@ -303,6 +384,13 @@ Ta projekcja odmawia albo silnie ogranicza powierzchnie wysokiego fan-out takie
 jak `unsolicited-dm`, `broadcast`, `marketplace`, `governance`,
 `panel-eligibility` i `public-trust`.
 
+W proponowanym profilu brak dowodu unikatowości pozostawia dostęp do
+działań o niskim ryzyku, poufnej pomocy i odwołania. Nie obniża
+reputacji. Limity dla nowych uczestników z R015
+stosuje się po sprawdzeniu warunków dostępu do danej funkcji. Niski
+limit, sponsoring ani kontrola adresu e-mail lub telefonu nie zastępują
+potwierdzenia unikatowości w zakresie wymaganym dla chronionej publikacji.
+
 Sponsoring może przyspieszyć wejście na nazwaną powierzchnię, ale nie zastępuje
 reputacji opartej o dowody ani bramek IAL.
 Gdy sponsorowany podmiot wyrządza potwierdzoną dowodowo szkodę w świeżym oknie
@@ -321,15 +409,22 @@ sponsoringu, a nie każdego późniejszego zachowania sponsorowanego.
 
 ## 8. Przenośny pakiet dowodów
 
-Reputacja jest lokalna dla federacji, ale węzły mogą przenosić się między
+Reputacja jest lokalna dla federacji, ale podmioty mogą przenosić się między
 federacjami. Przenośność jest realizowana przez **przenośny pakiet dowodów**,
 nie przez nagi wynik.
 
 ### 8.1. Zawartość pakietu
 
+Do pakietu trafiają tylko dowody dopuszczone dla danego odbiorcy i celu.
+Należy wyłączyć prywatne powiązania nymów, odnośniki ciągłości
+i zapieczętowane dowody oraz wszelkie odnośniki lub historie umożliwiające
+odtworzenie prywatnej serii. Zgoda na wgląd przy odwołaniu nie uprawnia
+do eksportu.
+
 ```yaml
 reputation_export_package:
-  node_id: "[identyfikator węzła]"
+  subject_kind: "participant" # participant | node
+  subject_id: "[identyfikator podmiotu reputacyjnego]"
   source_federation_id: "[federacja, która wygenerowała pakiet]"
   exported_at: "[ISO 8601]"
   package_signature: "[podpis kryptograficzny federacji źródłowej]"
@@ -362,7 +457,7 @@ reputation_export_package:
 Federacja przyjmująca:
 
 1. **Importuje** historię sygnałów jako dowody.
-2. **Przelicza** wynik węzła według własnych parametrów (funkcja wzrostu, zanik,
+2. **Przelicza** wynik podmiotu według własnych parametrów (funkcja wzrostu, zanik,
     progi).
 3. **Nie akceptuje** wyniku federacji źródłowej jako własnego.
 4. **Może** zastosować `foreign_signal_discount` (domyślnie: 0.8) do
@@ -463,8 +558,10 @@ reputation_record:
 
 ## 11. Połączenie z metrykami zdrowia (M1-M5)
 
-Niniejsza specyfikacja dostarcza dane, które konsumują metryki
-z `REPUTATION-VALIDATION-PROTOCOL`:
+M1 i M5 zachowują populacje węzłów określone przez
+`REPUTATION-VALIDATION-PROTOCOL`. Gdy obliczenie metryki wymagałoby
+przypisania wyniku uczestnika współdzielonemu węzłowi, metrykę należy
+oznaczyć jako niedostępną. Miary dla uczestników wymagają osobnej walidacji.
 
 | Metryka | Źródło danych z tej specyfikacji |
 | :--- | :--- |
@@ -486,9 +583,9 @@ z `REPUTATION-VALIDATION-PROTOCOL`:
 | Eksploatacja rozruchu | Ograniczenie `bootstrap_min_age`; domena proceduralna wymaga faktycznej służby panelowej |
 | Zanik karzący długoterminowych kontrybutorów | Wyjątek `continuing_benefit`; domena `community` ma najwolniejszy zanik |
 | Weaponizacja asymetrii przeciw rolom zaufania publicznego | Asymetria dotyczy tylko sygnałów negatywnych; procedura odwoławcza bez zmian |
-| Nieprzejrzystość wyniku eroduje zaufanie | Każdy wynik jest dekompozowalny: węzeł może zażądać pełnej historii sygnałów i rozkładu wag |
+| Nieprzejrzystość wyniku eroduje zaufanie | Podmiot ma chroniony wgląd w podstawę i wagi własnego wyniku |
 | "Zakupy reputacyjne" między federacjami | Przenośny pakiet dowodów, nie przenośny wynik; federacja przyjmująca przelicza lokalnie |
-| Zlanie reputacji operatora i hosted participanta | Jawny `subject_kind` oraz osobne rekordy dla `node:did:key` i `participant:did:key` |
+| Zlanie reputacji operatora i uczestnika | Osobne rekordy według `subject_kind` i `subject_id` |
 
 ---
 
@@ -553,20 +650,15 @@ z `REPUTATION-VALIDATION-PROTOCOL`:
   kwalifikowalności do selekcji panelu ad-hoc.
 - **`ROOT-IDENTITY-AND-NYMS.pl.md`**: Reputacja proceduralna jest liczona osobno,
   ale dla ról wysokiej stawki działa wspólnie z poziomem `IAL`; wiele nymów
-  jednego źródła nie może mnożyć wpływu bez dodatkowej procedury. Domeny
-  `contract`, `community` i `procedural` pozostają przypisane do
-  `participant:did:key`, a nie do nymu.
-- **`PANEL-SELECTION-PROTOCOL.pl.md`**: Używa `panel_procedural_threshold`
-  z niniejszej specyfikacji i interpretuje go na `participant:did:key`, nie na
-  warstwie nymów.
+  jednego źródła nie może mnożyć wpływu bez dodatkowej procedury.
+- **`PANEL-SELECTION-PROTOCOL.pl.md`** stosuje `panel_procedural_threshold`
+  wobec uczestnika pełniącego służbę w panelu.
 - **`EXCEPTION-POLICY.pl.md`**: Sygnały związane z wyjątkami (zarówno tworzenie,
   jak i prawidłowa obsługa wyjątków) zasilają domeny `procedural` i `incident`.
 - **`FEDERATION-MEMBERSHIP-AND-QUORUM.pl.md`**: Definicja statusu `active` jest
   spójna z kryteriami aktywności federacyjnej.
 - **`AUTONOMY-LEVELS.pl.md`**: Wyniki przeglądu post-kryzysu A3 zasilają domeny
   `procedural` i `incident`.
-- **`ABUSE-DISCLOSURE-PROTOCOL.pl.md`**: Wyniki ujawnienia zasilają domenę
-  `incident`, przy czym incydenty infrastrukturalne obciążają `node:did:key`, a
-  behawioralne `participant:did:key`.
-- **`NORMATIVE-HIERARCHY.pl.md`**: Niniejszy dokument jest ustawą wykonawczą
-  Poziomu 3.
+- **`ABUSE-DISCLOSURE-PROTOCOL.pl.md`** wiąże potwierdzone incydenty
+  z podmiotami według §2.1. Sam wniosek o ujawnienie nie dowodzi nadużycia.
+- **`NORMATIVE-HIERARCHY.pl.md`** umieszcza tę ustawę na poziomie 3.

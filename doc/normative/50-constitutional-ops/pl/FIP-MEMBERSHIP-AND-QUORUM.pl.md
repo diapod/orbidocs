@@ -91,22 +91,18 @@ pozostawać stroną audytu spraw wcześniejszych.
 
 ### 5.1. Dla `U2`
 
-Domyślne quorum wynosi `2 z 3` izb `active` albo `restricted`, z czego co najmniej:
+Domyślne quorum wynosi `2 z 3` izb `active` albo `restricted` uprawnionych do
+`U2`. Izby zatwierdzające decyzję muszą spełnić oba poniższe warunki.
 
-- jedna izba nie pochodzi z federacji wnioskodawcy,
+- Co najmniej jedna izba pochodzi spoza federacji wnioskodawcy.
 
-- jedna izba nie pochodzi z jurysdykcji strony objętej sprawą.
+- Co najmniej jedna izba pochodzi spoza jurysdykcji strony objętej sprawą.
 
 ### 5.2. Dla `U3`
 
-Domyślne quorum wynosi `3 z 5` izb `active`, z czego:
-
-- co najmniej trzy różne jurysdykcje,
-
-- co najmniej dwie różne federacje,
-
-- żadna pojedyncza organizacja kontrolująca nie może dostarczyć więcej niż jednej
-  izby do quorum.
+Domyślne quorum wynosi `3 z 5` izb `active`. Izby zatwierdzające MUSZĄ
+reprezentować co najmniej trzy jurysdykcje i co najmniej dwie federacje.
+Żadna organizacja nie może kontrolować więcej niż jednej z tych izb.
 
 ### 5.3. Tryb awaryjny
 
@@ -116,9 +112,40 @@ ale tylko gdy:
 - jedna lub więcej izb ma status `suspended` z powodu odwetu, awarii albo siły
   wyższej,
 
-- zachowana pozostaje różnorodność co najmniej trzech jurysdykcji,
+- zachowane są wszystkie wymogi pkt 5.2 dotyczące jurysdykcji, federacji
+  i niezależności kontroli,
 
 - decyzja jest automatycznie oznaczona do rewizji ex post.
+
+### 5.4. Faktyczna kontrola nad udziałami
+
+Quorum decyzyjne i faktyczną zdolność otwarcia dowodu sprawdza się osobno.
+Przed uruchomieniem, po zmianie pieczy i przed ujawnieniem należy sprawdzić,
+kto kontroluje udziały, dostęp administracyjny, kopie zapasowe i odzyskiwanie.
+Każdy zbiór zdolny odtworzyć chronione powiązanie MUSI spełniać właściwe
+wymogi niezależności i różnorodności, również w trybie awaryjnym. Żaden
+operator ani żadne państwo nie może samodzielnie kontrolować wystarczającego
+zbioru. Nieustalona kontrola lub słabsza ścieżka odzyskiwania blokuje otwarcie.
+
+Należy wskazać, które ograniczenia wymusza mechanizm, a które zależą od
+zweryfikowanych ustaleń organizacyjnych. Same różne klucze, siedziby lub
+jurysdykcje podpisujących nie dowodzą niezależności ani nie gwarantują
+odporności na przymus. Należy ocenić, czy jeden organ może wywrzeć przymus
+na kilka urzędów, w tym na operatorów spoza izb. Ryzyko to odnotowuje się
+osobno od możliwości odtworzenia sekretu z udziałów. Ocena nie daje izbom
+dostępu do zapisów innych urzędów ani nowych uprawnień do otwierania lub
+ujawniania dowodów. Wydanie danych pod przymusem wymaga niezależnej kontroli
+według [protokołu ujawniania nadużyć](ABUSE-DISCLOSURE-PROTOCOL.pl.md).
+
+### 5.5. Niezależne odwołanie
+
+Przed pierwotną decyzją należy sprawdzić, czy odwołanie może rozpoznać
+inne uprawnione quorum z zachowaniem tych samych gwarancji i wyłączeniem izb
+uczestniczących w pierwotnej decyzji oraz kontrolujących je organizacji.
+Trzeba uwzględnić zastępstwa spoza pierwotnej puli. Jeżeli wszystkich izb
+jest pięć, po decyzji trzech zabraknie izb do niezależnego rozpatrzenia
+odwołania przez kolejne trzy. Bez rezerwy należy wstrzymać ujawnienie
+i zachować możliwość odwracalnej ochrony.
 
 ---
 
@@ -130,6 +157,11 @@ ale tylko gdy:
 
 3. Izba objęta konfliktem interesów jest wyłączana ze sprawy, ale nie traci przez
     to automatycznie statusu `active` globalnie.
+
+4. Należy zapisać odniesienia o ograniczonej dostępności do oceny kontroli
+    i rezerwy odwoławczej. Obie trzeba ponownie sprawdzić przed użyciem.
+    Zastępstwo lub odwołanie wymaga nowej migawki powiązanej z poprzednią.
+    Migawka nie może zawierać udziałów sekretu.
 
 ---
 
@@ -155,6 +187,9 @@ fip_chamber_record:
 fip_snapshot:
   fip_snapshot_id: "[identyfikator migawki]"
   case_ref: "[case_id]"
+  prior_snapshot_id: "[fip_snapshot_id | null]"
+  custody_assessment_ref: "[ocena o ograniczonej dostępności]"
+  appeal_reserve_ref: "[plan niezależnego quorum]"
   eligible_chambers:
     - "[chamber_id]"
   excluded_chambers:

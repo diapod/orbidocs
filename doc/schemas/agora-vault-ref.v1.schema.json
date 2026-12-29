@@ -33,7 +33,7 @@
     },
     "vault/subject": {
       "type": "string",
-      "pattern": "^agora-vault:[a-z0-9][a-z0-9:-]*$",
+      "pattern": "^agora-vault:(p059-v1-u[A-Za-z0-9_-]{43}|(?!p059-v1-u)[a-z0-9][a-z0-9:-]*)$",
       "description": "Opaque storage partition. It must not encode participant or nym ids."
     },
     "allowed/artifact-kinds": {

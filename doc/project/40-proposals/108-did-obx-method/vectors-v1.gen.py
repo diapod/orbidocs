@@ -367,7 +367,7 @@ negative_resolution = [
 
 out = {
     "spec": "P108 did:obx method, vectors v1",
-    "status": "provisional until P104-016 freezes the descriptor schema",
+    "status": "v1.0",
     "generator": {"script": "vectors-v1.gen.py",
                   "openssl": run("version").decode().strip()},
     "positive": [v1, v2],
