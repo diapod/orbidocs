@@ -521,6 +521,23 @@ Keep that scope distinct from Alpha's protected `public-comment` action.
 Neither sponsorship nor a posting limit proves uniqueness. Reject an
 ineligible action without changing its audience or scope.
 
+#### Authorship continuity after Alpha {#authorship-continuity}
+
+**Proposal, 2026-12-29.** The [P112 profiles](112-nymosium/authorship-continuity.md#scope)
+would add an explicitly admitted alternative to the participant author
+in §2.2. Keep the existing rules until admission. The envelope identifies
+the signing nym. A reader verifies its [scoped proof](015-nym-certificates-and-renewal-baseline.md#discussion-credentials)
+without resolving the participant. A display name cannot establish
+continuity. Choosing a community or standing author nym requires
+separate approval and never increases the weight of an opinion.
+
+An opinion concerns the exact primary resource. A comment concerns
+the [verified discussion thread](035-agora-topic-addressed-record-relay.md#discussion-admission).
+Commenting on a rated map must not automatically reveal who rated it.
+Keep replies, including multiple comments from one author, separate
+from ratings. Neither participation nor the number of comments
+establishes independent sources or changes anyone's reputation.
+
 ### 5. Discussion Surface Is a Later Attached Layer
 
 Future discussion surfaces may attach to the same resource identity through one
@@ -1547,6 +1564,26 @@ before signing or delivery. Viewer-aware authoring and withdrawal without a
 successor require separate decisions. Publication and readback reuse the
 [P035 intent and outcome contract](035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback).
 
+### Implementing scoped revisions and replies {#scoped-revisions}
+
+For P026-018, reuse the exact pair, signed revision edges and viewer
+projection above. The only proposed exception to equal author IDs on
+`record/supersedes` is verified succession within the same nym line.
+Require the [same private slot](112-nymosium/authorship-continuity.md#opinions)
+for an initial rating and each authorized replacement. In a mixed profile
+verify each detached advance proof against the final signed ID without
+reading the slot. For a revision, also verify the visible predecessor.
+Count at most one current opinion per admitted author and pair across
+all signing modes. A textless rating, a different topic or a new
+credential cannot create another slot.
+Do not merge legacy counts without comparable evidence.
+
+Show unresolved histories without guessing a winner. Preserve the refusal
+before signing under assessment exposure. Apply viewer filtering before
+projecting links, counts, order or old ratings. Reuse verified thread
+ancestry for replies and scoped mutes. Keep both content schemas unchanged.
+Do not export a nym record as a participant-authored flat opinion.
+
 ### Direct copies in participant views {#f2f-views}
 
 For [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance)
@@ -1691,6 +1728,12 @@ reverse dependency on P026-007/008 completion or on P098.
 | ID | Task | Status | Dependencies | Completion gate |
 |---|---|---|---|---|
 | P026-017 | Compose newcomer limits with protected admission | todo | R015 FR-017, P112 surface contract | Reuse the effective limits projection. With sponsorship alone, refuse protected comments and textless opinions at publication and intake. In a separate low-risk policy test, admit only the scoped comment within its rate limit. Verify zero independent source weight, no promotion on replay and refusal after withdrawal of sponsorship. |
+
+### Authorship continuity tracker {#authorship-tracker}
+
+| ID | Task | Status | Dependencies | Completion gate |
+|---|---|---|---|---|
+| P026-018 | Project scoped opinions and comments after Alpha | deferred | P112-014, P015-015, P035-021 | Exercise [scoped revisions](#scoped-revisions) with [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Verify one active rating across retries and keys, distinct thread authorship, hidden-history parity and no extra weight from aliases or direct copies. |
 
 ## Open Questions
 

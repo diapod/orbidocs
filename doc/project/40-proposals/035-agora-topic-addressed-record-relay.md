@@ -2763,6 +2763,62 @@ opinions as well as nym-authored Whisper. Recheck on delayed ingest and
 before new influence. Historical storage and replay grant no new right
 to publish. Agora never resolves the underlying participant of a nym.
 
+### Opinion and comment admission {#discussion-admission}
+
+**Post-Alpha proposal, 2026-12-29.** Under rule 10,
+[P112-014](112-nymosium.md#authorship-continuity) requires explicit
+per-kind admission. Preserve the participant path and N05. A generic
+envelope accepting a nym ID is insufficient. Verify the
+[P015 proof profile](015-nym-certificates-and-renewal-baseline.md#discussion-credentials)
+against the locally trusted federation, exact use and signed record
+before admitting it. Unknown or mismatched profiles confer no rights.
+
+For `opinion`, use the exact primary pair in `record/about[0]`. Pass
+verified scope and succession evidence to [P026](026-resource-opinions-and-discussion-surfaces.md#authorship-continuity).
+In a mixed profile check the [detached advance proof](112-nymosium/authorship-continuity.md#opinions)
+against the final signed ID for both direct and nym authors. Keep
+unproved advances out of the combined count on every delivery route.
+The relay cannot infer a unique reviewer from a key or enforce a generic
+one-record-per-topic policy.
+
+For `comment`, the thread is the verified root comment and its topic.
+The root has no `record/parent`. Follow signed parent links within the
+topic under the admitted depth and work limits. Check inherited
+`record/policy`, any pinned root and topic, and stricter subtree rules.
+A title, an unverified root hint or an earlier policy cannot authorize
+a reply. Reject cycles and inconsistent chains. Keep dangling or
+budget-incomplete chains out of active views pending revalidation.
+
+**Opening a thread.** A certificate cannot depend on the ID of a record
+whose ID in turn depends on that certificate. In the proposed flow the
+P015 issuer preauthorizes one opening for this author, topic and policy.
+After signing, the issuer binds the opening to the final root ID once
+across counters. Verify its detached proof against the opening and the
+signed root before accepting either as a thread anchor. An ordinary
+relay receipt proves no such grant. Reuse prepared intent and retry
+handling. The same bytes must recover the same binding.
+Refuse a competing root for that opening. Require this evidence for a
+nym root under the new profile. Replies use the actual root ID, including
+when the root was authored directly by a participant. Never require old
+roots to acquire an opening retroactively.
+
+Keep detached evidence outside the bytes it binds. Require a versioned
+delivery and readback contract that preserves this evidence across
+relay, direct copy, export and restart before enabling either profile.
+Reuse the P081 candidate projection and replay order above. Verify
+the signed envelope, live grants, scope and applicable policy before
+consuming proof nonces. Test producer, independent intake and readback
+over [S023 delivery](#publication-intent-and-destination-readback) and
+authorized direct copies. Merge verified observations by `record/id`.
+Keep per-attempt receipts private. Historical replay proves neither
+current authority nor permission to expose hidden replies.
+
+#### Discussion admission tracker
+
+| ID | Task | Status | Depends on | Completion gate |
+|---|---|---|---|---|
+| P035-021 | Verify opinion and thread scopes after Alpha | deferred | P112-014, P015-015, P035-001, P035-003 | Replay [AU01–AU07](112-nymosium/authorship-continuity.md#acceptance) at both boundaries. Reject substituted advance proofs, forged openings, parent swaps, omitted or weakened policy requirements, wrong pairs, stale authority and unauthorized delivery. Prove valid nested replies and idempotent root recovery. |
+
 ## Open Questions
 
 1. Should Agora topics have a lightweight per-topic policy document (for

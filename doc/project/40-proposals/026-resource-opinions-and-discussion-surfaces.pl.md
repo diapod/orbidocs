@@ -510,6 +510,24 @@ zakres od chronionej w alfie operacji `public-comment`. Ani poręczenie,
 ani limit wpisów nie dowodzą unikalności. Odrzuć niedopuszczoną operację
 bez zmiany jej zakresu ani kręgu odbiorców.
 
+#### Ciągłość autorstwa po alfie {#authorship-continuity}
+
+**Propozycja z 2026-12-29.** [Profile z P112](112-nymosium/authorship-continuity.md#scope)
+pozwoliłyby autorowi z §2.2 wystąpić również pod nymem. Do czasu
+jawnego dopuszczenia profilu obowiązują dotychczasowe zasady. Koperta
+wskazuje nym, którym autor podpisał wypowiedź. Czytelnik sprawdza
+[dowód dla danego zakresu](015-nym-certificates-and-renewal-baseline.md#discussion-credentials)
+bez ustalania tożsamości uczestnika. Sama nazwa wyświetlana nie dowodzi
+ciągłości. Użycie nymu społecznościowego albo stałego nymu autorskiego
+wymaga osobnej zgody i nie zwiększa wagi opinii.
+
+Zakres opinii wyznacza dokładnie wskazany zasób główny, a zakres
+komentarza [zweryfikowany wątek dyskusji](035-agora-topic-addressed-record-relay.md#discussion-admission).
+Dodanie komentarza do ocenionej mapy nie może automatycznie ujawniać,
+kto ją ocenił. Oddziel odpowiedzi, w tym wiele komentarzy jednego
+autora, od ocen. Ani udział w rozmowie, ani liczba komentarzy nie
+dowodzą niezależności źródeł i nie zmieniają niczyjej reputacji.
+
 ### 5. Powierzchnia dyskusji jest późniejszą warstwą dołączaną {#5-discussion-surface-is-a-later-attached-layer}
 
 Przyszłe powierzchnie dyskusji mogą wiązać się z tą samą tożsamością zasobu
@@ -1613,6 +1631,30 @@ podpisem i przekazaniem do wysyłki. Autorstwo świadome widza i wycofanie
 opinii bez następnika wymagają osobnych decyzji. Publikacja i odczyt
 korzystają z [kontraktu intencji i wyniku P035](035-agora-topic-addressed-record-relay.md#publication-intent-and-destination-readback).
 
+### Rewizje i odpowiedzi w wybranym zakresie {#scoped-revisions}
+
+W P026-018 wykorzystaj opisaną wyżej parę identyfikującą zasób,
+podpisane powiązania rewizji i projekcję dla widza. Jedynym proponowanym
+wyjątkiem od wymogu zgodności identyfikatorów autora przy
+`record/supersedes` jest zweryfikowana sukcesja w obrębie tej samej
+linii nymu. Pierwsza ocena i każda uprawniona zmiana
+korzystają z [tej samej prywatnej rezerwacji](112-nymosium/authorship-continuity.md#opinions).
+W profilu mieszanym sprawdź osobny dowód każdej zmiany względem
+ostatecznego identyfikatora podpisanego wpisu bez wglądu w rezerwację.
+Przy rewizji sprawdź też widocznego poprzednika. Niezależnie od sposobu
+podpisywania licz najwyżej jedną bieżącą opinię danego autora o tym
+zasobie. Ocena bez tekstu, inny temat ani nowe poświadczenie nie
+dają dodatkowego miejsca. Nie łącz wcześniejszych wyników bez
+porównywalnych dowodów.
+
+Pokaż nierozstrzygnięte historie bez arbitralnego wyboru wersji.
+Przy aktywnej polityce ekspozycji ocen zachowaj odmowę przed podpisaniem.
+Zastosuj filtr widza przed wyświetleniem powiązań, liczników, kolejności
+lub wcześniejszych ocen. Przy odpowiedziach i wyciszaniu w obrębie wątku
+wykorzystaj sprawdzony łańcuch wpisów nadrzędnych. Zachowaj oba schematy
+treści bez zmian. Nie eksportuj wpisu podpisanego nymem jako płaskiego
+zapisu opinii podpisanej przez uczestnika.
+
 ### Bezpośrednie kopie w widokach uczestnika {#f2f-views}
 
 W [P042-F2F-004](042-inter-node-artifact-channel.md#f2f-acceptance)
@@ -1767,6 +1809,12 @@ jest odwrotną zależnością od ukończenia P026-007/008 ani P098.
 | ID | Zadanie | Status | Zależności | Bramka ukończenia |
 |---|---|---|---|---|
 | P026-017 | Połączyć limity nowych uczestników z kontrolą chronionych operacji | todo | R015 FR-017, kontrakt powierzchni z P112 | Użyć istniejącej projekcji limitów. Przy samym poręczeniu odmówić publikacji i przyjęcia chronionego komentarza oraz opinii bez tekstu. W osobnym teście polityki niskiego ryzyka dopuścić tylko komentarz w dozwolonym zakresie i limicie. Sprawdzić brak niezależnego źródła, brak podwyższenia uprawnień przy ponowieniu i odmowę po wycofaniu poręczenia. |
+
+### Tracker ciągłości autorstwa {#authorship-tracker}
+
+| ID | Zadanie | Status | Zależności | Bramka ukończenia |
+|---|---|---|---|---|
+| P026-018 | Projekcja opinii i komentarzy w wybranym zakresie po alfie | deferred | P112-014, P015-015, P035-021 | Sprawdzić [rewizje i odpowiedzi](#scoped-revisions) w [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Potwierdzić jedną aktywną ocenę po ponowieniach i zmianie klucza, odrębne autorstwo w różnych wątkach, identyczny widok przy ukrytym i brakującym poprzedniku oraz brak dodatkowej wagi przez aliasy lub bezpośrednie kopie. |
 
 ## Otwarte pytania {#open-questions}
 
