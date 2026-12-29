@@ -299,6 +299,14 @@ and leakage limits. Test combined views with public records and backups.
 Do not claim resistance to a coalition without evidence. If a design
 requires a standing nym-to-participant join, stop.
 
+**Inference.** A cap across nyms needs one running total per hidden
+beneficiary. The private limit authority therefore holds a stable
+handle linking every award counted against that cap, even without
+a nym, contribution or account. Bind the handle to one cap, policy
+revision and period. P114-001 must fix its retention and erasure.
+Treat a handle reused across caps, domains or periods as a standing
+join and stop.
+
 ## Failure Modes and Mitigations
 
 | Failure | Required behavior |
@@ -353,7 +361,7 @@ digest of a source reference as a shared secret. Keep local transaction
 ownership and existing durable retry paths. Before Schema Gate specify
 bounds on bytes, proof work, batch sizes, state growth and deletion.
 
-**Research candidates.** Compare [blind issuance](https://www.rfc-editor.org/rfc/rfc9576.html)
+**Research candidates.** Compare [blind issuance](https://www.rfc-editor.org/rfc/rfc9578.html)
 for single-use benefits with [anonymous credentials](https://hyperledger.github.io/anoncreds-spec/)
 for repeated predicates and [asynchronous updates](https://www.usenix.org/conference/usenixsecurity25/presentation/shih)
 for delayed recognition. Treat these as design references. None is
