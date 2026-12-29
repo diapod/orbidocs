@@ -1582,7 +1582,9 @@ for an initial rating and each authorized replacement. In a mixed profile
 verify each detached advance proof against the final signed ID without
 reading the slot. For a revision, also verify the visible predecessor.
 Count at most one current opinion per verified subject and pair across
-all signing modes. Never expose that subject to Agora or readers.
+all signing modes. A direct signature identifies the participant.
+In either mode keep the uniqueness key private. The proof must give
+neither Agora nor readers a way to identify the participant behind a nym.
 A textless rating, a different topic or a new credential cannot
 create another slot.
 Do not merge legacy counts without comparable evidence.
@@ -1742,7 +1744,7 @@ reverse dependency on P026-007/008 completion or on P098.
 
 | ID | Task | Status | Dependencies | Completion gate |
 |---|---|---|---|---|
-| P026-018 | Project scoped opinions and comments after Alpha | deferred | P112-014, P015-015, P035-021 | Exercise [scoped revisions](#scoped-revisions) with [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Verify one active rating across retries and keys, distinct thread authorship, hidden-history parity and no extra weight from aliases or direct copies. |
+| P026-018 | Project scoped opinions and comments after Alpha | deferred | P112-014, P015-015, P035-021 | Exercise [scoped revisions](#scoped-revisions) with [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Check chosen author visibility without exposing private uniqueness keys. Preserve one rating and thread mutes across independent erasure, retries and key changes. Verify distinct thread authorship, hidden-history parity and no extra weight from aliases or direct copies. |
 
 ## Open Questions
 

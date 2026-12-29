@@ -190,22 +190,35 @@ Stop if enforcing uniqueness would require a public identity bridge or
 unbounded private history. P112-016 also needs an authenticated community
 identifier and a reviewed rule for changing community boundaries.
 
-**Inference.** An active opinion does not expire. Its private slot
-therefore keeps a subject and resource pair for as long as the opinion
-counts. A thread line keeps a subject and thread pair in the same way.
-Together they form the participant-to-resource index warned against
-above. P112-014 must decide whether the decision owner may hold it,
-for how long and under which controls. **Speculation.** A slot tag
-hiding both the subject and the target from that owner might avoid
-the index, for example a partially oblivious PRF evaluated by the
-eligibility office. A bounded opinion lifetime is the other candidate.
+### Separate retention decisions {#retention}
+
+**Inference.** An opinion currently has no fixed end to its influence.
+Keeping a readable subject and resource pair while it counts can build
+an indefinite index of interests. Subject and thread pairs pose the
+same risk even after a rating stops counting.
+
+P112-014 must specify two retention schedules. For each, name the
+owner, allowed comparisons, start, deletion deadline and evidence
+required after erasure, including on restored and offline replicas.
+
+| Private state | What erasure must preserve |
+| --- | --- |
+| Opinion slot | While an opinion counts, a new key, mode or device cannot obtain a second rating. A bounded lifetime would require a separate counting rule and a cutoff enforced by all readers before the slot can reopen. |
+| Thread binding | Deleting a binding cannot start a parallel author line, bypass an active thread mute or replenish a posting budget. Pin the lifetime of each constraint independently of the opinion and of credential renewal. |
+
+**Speculation.** A slot tag hiding both the subject and the target from
+the decision owner might avoid a readable index, for example a partially
+oblivious PRF evaluated by the eligibility office. Review linkability and
+retention even for opaque tags. If the remaining evidence cannot establish
+a required invariant, defer the affected operation. Erase on schedule
+and reject a profile that would require indefinite private state.
 
 ## Implementation recommendations {#reuse}
 
 | Reuse first | Addition to review |
 | --- | --- |
 | P015 and S026 key custody, successor checks and prepared replies | Keep a local selection of mode, exact subject, persona key reference and predecessor. Use independent random narrow keys. Keep the selection and other persona choices off the wire. |
-| P112 private reservation, status and one-act execution | Separate the private slot from the public scoped author proof. Review domain separation, expiration, atomic retry and bounded erasure before Schema Gate. Never export Whisper `source/ref` or a case handle as author identity. |
+| P112 private reservation, status and one-act execution | Separate the private slot from the public scoped author proof. Reuse status and recovery checks at the two [retention boundaries](#retention). Test atomic retries and erasure before Schema Gate. Never export Whisper `source/ref` or a case handle as author identity. |
 | P035 signed envelope, P081 scoped claims and P041 admission | Bind proof to the reviewed candidate with the existing non-circular projection. Keep assertions out of `plain-comment.v1` and `resource-opinion.v1`. Version any insufficient proof contract. |
 | P026 resource and viewer projections, P035 parent traversal, S023 delivery | Derive the target from verified records. Publish through existing intent, delivery and readback operations. Maintain one viewer-specific projection across transports. No parallel forum, ratings store or identity directory. |
 
@@ -218,15 +231,31 @@ and traces. The following are proposed gates, separate from N01–N18.
 | ID | Scenario and required result |
 | --- | --- |
 | AU01 | Run Alpha N05 unchanged. Reject a nym comment or rating under the old profile even with a valid Whisper certificate. Reject unknown profiles and attempts to reuse a sponsored comment for protected publication. |
-| AU02 | Rate map M as 4 with no text, then change it to 5 with a valid revision after renewal. Show one current 5 and permitted history. A second participant's 4 counts separately. A parent URL and an unrelated map get independent narrow keys. |
+| AU02 | Rate map M as 4 with no text under a narrow nym, then change it to 5 with a valid revision after renewal. Show one current 5 and permitted history. A second participant's direct 4 counts separately. Agora and readers see only the chosen public author for each record, no private uniqueness key or participant binding for the nym. A parent URL and an unrelated map get independent narrow keys. |
 | AU03 | Race first ratings and revisions across devices, issuers, topics, direct signatures and restored backups. Sign two different IDs over the same candidate projection. Finalize only one. Reject absent or swapped detached proofs. Abandon before commit, then lose the reply after a separate commit. Only the former releases a reservation. The latter recovers one result across an epoch boundary. No visible change until admission. Defer combined counting after a legacy import without comparable evidence. |
 | AU04 | Open two threads in one topic about M. Recognize the author and preserve a mute through nested replies and verified succession only inside the chosen thread. Try another device or a reset in the muted thread. No parallel author line or fresh posting budget. Compare both threads and M for shared author identifiers. Copies of either root retain its identity. |
 | AU05 | Admit two replies with fresh proofs under one current credential without contacting the issuer. Reject a replayed nonce and a reply lacking the stricter subtree grant. Admit the latter with the required fresh authority. Reject substituted parents, roots, resources, audiences, kinds, schemas or policies, cycles and two roots for one opening. Keep incomplete ancestry out of active views until independently verified. |
 | AU06 | Attempt a revision by a namesake, an unauthorized change to direct authorship and a successor with a lost key. Refuse all three. Test conflicting heads and hidden versus absent predecessors. No extra weight, leaked reference or change to a protected viewer's result. |
-| AU07 | Deliver the same signed bytes locally, via relay and by authorized direct copy. Deduplicate after restart. Fail a new admission with stale or withdrawn authority. Keep independently verifiable history. No private ticket or stable cross-scope handle in public records, errors or logs. |
+| AU07 | Deliver the same signed bytes locally, via relay and by authorized direct copy. Deduplicate after restart. Fail a new admission with stale or withdrawn authority. Preserve independently verifiable history. No private ticket or uniqueness key in public records, errors or logs. Reject stable cross-scope handles except the public author ID where the author explicitly chose and policy permits that linkage. |
 | AU08 | Restrict one covered operation after a valid one-act decision. Test a new nym, participant key and alternate route. Preserve the restriction in scope and allow unaffected actions. Exercise notice, appeal, reversal and deletion without exposing other acts. Repeat sparse-context inference tests. |
 | AU09 | Optional wider modes. Preview two communities in one federation. Reuse a persona only where explicitly chosen and admitted. Changing the community, target or audience requires new approval. Cancellation, disabled modes and failed issuance produce no substituted author. |
 | AU10 | Optional wider modes. Show that a standing persona links the selected posts, while fresh narrow posts share no public identifier. Stop reuse on withdrawal. Preserve earlier links, one rating per resource and operation limits across all choices. |
+
+**Retention runs for AU03 and AU04.** Use a controlled clock. Test
+each [deletion deadline](#retention) independently, just before and at
+the cutoff. Check erasure and reconnect a stale replica. Restoring a
+backup must neither resurrect the erased state nor grant a fresh slot.
+
+- **AU03.** After opinion state expires, try a direct duplicate from
+  another device. If the rating still counts, preserve one rating or
+  defer combined counting. If a lifetime is proposed, prove that the
+  expired rating and a replacement never count together, even on replay.
+- **AU04.** After thread state expires, retry from a second device with
+  a new key, an active mute and an exhausted budget. Require verified
+  continuity or defer. Observe no second line, unmute or budget reset.
+
+Run both deletion orders. Deleting the opinion slot leaves the thread
+mute intact. Deleting the thread binding leaves the rating unchanged.
 
 ## Next actions
 

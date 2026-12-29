@@ -1652,7 +1652,10 @@ W profilu mieszanym sprawdź osobny dowód każdej zmiany względem
 ostatecznego identyfikatora podpisanego wpisu bez wglądu w rezerwację.
 Przy rewizji sprawdź też widocznego poprzednika. Niezależnie od sposobu
 podpisywania licz najwyżej jedną bieżącą opinię tej samej zweryfikowanej
-osoby o tym zasobie. Nie ujawniaj tej osoby Agorze ani czytelnikom.
+osoby o tym zasobie. Przy podpisie bezpośrednim widoczny jest
+identyfikator uczestnika. W obu trybach zachowaj w tajemnicy klucz
+służący do sprawdzania unikalności. Dowód nie może pozwalać Agorze
+ani czytelnikom na ustalenie, który uczestnik użył nymu.
 Ocena bez tekstu, inny temat ani nowe poświadczenie nie dają
 dodatkowego miejsca. Nie łącz wcześniejszych wyników bez
 porównywalnych dowodów.
@@ -1824,7 +1827,7 @@ jest odwrotną zależnością od ukończenia P026-007/008 ani P098.
 
 | ID | Zadanie | Status | Zależności | Bramka ukończenia |
 |---|---|---|---|---|
-| P026-018 | Projekcja opinii i komentarzy w wybranym zakresie po alfie | deferred | P112-014, P015-015, P035-021 | Sprawdzić [rewizje i odpowiedzi](#scoped-revisions) w [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Potwierdzić jedną aktywną ocenę po ponowieniach i zmianie klucza, odrębne autorstwo w różnych wątkach, identyczny widok przy ukrytym i brakującym poprzedniku oraz brak dodatkowej wagi przez aliasy lub bezpośrednie kopie. |
+| P026-018 | Projekcja opinii i komentarzy w wybranym zakresie po alfie | deferred | P112-014, P015-015, P035-021 | Sprawdzić [rewizje i odpowiedzi](#scoped-revisions) w [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Sprawdzić widoczność wybranego autora bez ujawniania prywatnych kluczy unikalności. Zachować jedną ocenę i wyciszenia w wątku przy niezależnym usuwaniu danych, ponowieniach i zmianie klucza. Potwierdzić odrębne autorstwo w różnych wątkach, identyczny widok przy ukrytym i brakującym poprzedniku oraz brak dodatkowej wagi przez aliasy lub bezpośrednie kopie. |
 
 ## Otwarte pytania {#open-questions}
 
