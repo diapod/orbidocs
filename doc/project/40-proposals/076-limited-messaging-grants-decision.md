@@ -1171,6 +1171,15 @@ distributed. See the [documentation pseudonym convention](../../ops/howto/docume
 Original evidence bytes, signatures and digests remain unchanged; these labels
 only change the documentary presentation.
 
+### Post-Alpha persona boundaries
+
+For [P112-018](112-nymosium/nym-personas-and-operation-proofs.md#holder)
+review any new issuance exchanges against the explicit family,
+recipient and lifetime limits below. No current grant widens.
+[P112-023](112-nymosium/nym-personas-and-operation-proofs.md#messaging)
+uses an accepted contact relationship. An introduction cannot
+supply receive consent, renew a passport or authorize bootstrap.
+
 ### Related Whisper authoring bootstrap
 
 The [P112 exchange](112-nymosium.md#issuance) needs separately admitted

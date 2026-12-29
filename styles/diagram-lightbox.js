@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  var ENHANCED = "diagramLightboxEnhanced";
   var zoom = 1;
   var overlay = null;
   var diagramSlot = null;
@@ -10,7 +9,8 @@
     return Array.prototype.slice
       .call(document.querySelectorAll(".mermaid"))
       .filter(function (node) {
-        return !node.closest(".diagram-lightbox");
+        // Material replaces the source with a new .mermaid inside the same host.
+        return !node.closest(".diagram-lightbox, .diagram-zoom-host");
       });
   }
 
@@ -197,13 +197,13 @@
   }
 
   function enhanceDiagram(diagram) {
-    if (diagram.dataset[ENHANCED] === "true") {
+    var source = diagramSource(diagram);
+    if (!source.trim() && !diagram.matches("svg") && !diagram.querySelector("svg")) {
       return;
     }
 
     var host = document.createElement("div");
     host.className = "diagram-zoom-host";
-    var source = diagramSource(diagram);
     diagram.parentNode.insertBefore(host, diagram);
     host.appendChild(diagram);
 
@@ -217,7 +217,6 @@
     });
 
     host.appendChild(button);
-    diagram.dataset[ENHANCED] = "true";
   }
 
   function enhanceDiagrams() {

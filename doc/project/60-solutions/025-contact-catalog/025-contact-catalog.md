@@ -45,6 +45,12 @@ planes.
 The solution-level Seed Directory boundary is defined separately in
 `doc/project/60-solutions/031-seed-directory/031-seed-directory.md`.
 
+The proposed [private introduction](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#messaging)
+stays outside discovery. Resolve the accepted pairwise route under
+existing rules. Never return persona associations in lookup results
+or infer sender consent from a matching alias. NP12 checks this after
+Alpha.
+
 ## Context and Problem Statement
 
 Proposal 058 defines Contact Catalog as a domain catalog separate from Seed

@@ -319,6 +319,14 @@ across restart, with no effect receipt or inferred escalation.
 Verify that neutral closure alone never produces `applied`.
 P018-15 tracks this work beyond the qualified local profile.
 
+### Persona effects after Alpha (proposed)
+
+For [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#withdrawal)
+apply only the authorized operation, target, scope and term. Grant
+revocation and compromised-key retirement remain with their own
+authorities. Check independent readback after reversal in NP07–NP08.
+A correction cannot restore a retired key or a revoked grant.
+
 ### Implementation Seams and Compatibility Gate
 
 The 2026-10-10 inspection found reusable code in

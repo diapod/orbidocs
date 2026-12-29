@@ -1214,7 +1214,7 @@ sequenceDiagram
     B->>C: bob.sig.json
     C->>A: carol.sig.json
     C->>B: carol.sig.json
-    Note over A,C: G6-G7 each assembles; all read the same pack digest
+    Note over A,C: G6-G7 Each Guardian assembles the pack. All compare digests aloud.
     A->>A: G8-G9 install, backup
     B->>B: G8-G9 install, backup
     C->>C: G8-G9 install, backup

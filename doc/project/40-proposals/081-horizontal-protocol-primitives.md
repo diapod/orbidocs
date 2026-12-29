@@ -735,6 +735,30 @@ bounds new presentation. Consult live source status separately for
 continuing influence. Preserve the withdrawal bound during batching,
 retry and clock uncertainty. Question 6 stays open for other consumers.
 
+### Persona and proof linkage after Alpha {#persona-proofs}
+
+[P112-018](112-nymosium/nym-personas-and-operation-proofs.md#linkage) needs
+two checks. Derive the visible author's scope from the signed envelope
+and admitted profile. Independently check the presentation's disclosed
+identifiers, scope and status against the request. Reject excess
+linkage in either or in their combination. Author consent cannot
+override a stricter audience policy. A one-shot nonce cannot make
+a repeated public key unlinkable.
+
+Keep the first suite's predicates and `linkability/max` semantics.
+For any new suite bind both choices, the exact use and the candidate
+to the request. Version insufficient shapes. Return verified facts
+to the domain. No single-use guarantee across fresh requests follows
+from local nonce consumption. Test changed persona, unchanged proof
+and the inverse, including the same name on a different key.
+
+For [G2–G3](112-nymosium/nym-personas-and-operation-proofs.md#gates)
+distinguish a private, scope-bound uniqueness check from a public
+presentation. Verify the approved relation, issuer, fresh challenge
+and domain-derived scope. Return only the facts each owner needs.
+A public reader receives no private tag. Keep the counter and
+eligibility views separate. Do not admit a common tag across services.
+
 ### Private benefit proofs after Alpha {#private-benefits}
 
 [P114-003](114-private-reputation-and-benefits-across-nyms.md#reuse)
@@ -744,8 +768,11 @@ hidden holder equality, distinct inputs, corrections and unlinkability
 separately. A verified predicate leaves the grant decision with the
 domain. A presentation nonce cannot enforce single redemption across
 issuers or fresh requests. The settlement owner checks durable spent
-state under PB06–PB07. The existing certificate suite admits no new
-predicate or economic authority.
+state under PB06–PB07. Review the two correction
+[profiles](114-private-reputation-and-benefits-across-nyms.md#lifecycle)
+separately. A spent check alone cannot show whether a particular
+award was withdrawn before posting. The existing certificate suite
+admits no new predicate or economic authority.
 
 ## Completed Implementation Sequence
 
@@ -1107,3 +1134,4 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-020 | Migrate additional Room, Inquirium, Marketplace, Contact Catalog, Messaging, Reputation, Governance, and Memarium consumers | deferred | Domain-by-domain post-MVP adoption; no blanket migration. Inquirium adoption remains subject to Open Question 5. |
 | P081-021 | Define signed revocation-snapshot admission and attestation ownership | deferred | Post-MVP hardening after Open Question 6; the current certificate suite consumes host-verified snapshot state and does not authenticate the snapshot itself. |
 | P081-022 | Admit signed status for Nymosium at the consuming host | todo | Mandatory for Alpha after P112-003. Reuse P081-012–014 and the P015 status checks. Bind exact scope, digest, signer mandate, coverage, revision and expiry. Reject a substituted snapshot, rollback and equivocation across restart. Supply [N11 and N17](112-nymosium.md#acceptance) reader vectors to P112-006. Distinguish stale evidence from a revoked slot and from certificate expiry. No dependency on P081-019 or the full P081-021 rollout. |
+| P081-023 | Check [persona and proof linkage](#persona-proofs) after Alpha | deferred | After P112-019 and P081-022 specify a separate admitted profile and verify NP02, NP06 and NP09 with positive and refusal vectors. Preserve existing suite behavior and host ownership of status. |

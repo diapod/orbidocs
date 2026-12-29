@@ -57,6 +57,16 @@ Every act still needs its own exact authorization. A community
 nym grants no membership or posting rights. Cross-federation recognition
 is outside this proposal.
 
+For standing keys apply [P112-017–021](nym-personas-and-operation-proofs.md#persona)
+in addition to these rules. AU07 allows the public author link chosen
+in AU10. Test the proof's [separate linkage limit](nym-personas-and-operation-proofs.md#linkage)
+even when the author is already recognizable. Keep AU01–AU08 on
+narrow profiles independent of standing-key admission. For mixed
+modes require one [scope and reset check](nym-personas-and-operation-proofs.md#counting)
+across all counted paths. Compare the holder proof candidate with
+the separate P112-014 retention option below. Neither authorizes
+reopening a slot on evidence loss.
+
 ### Publication and recovery {#publication}
 
 1. **Resolve.** The node verifies the primary pair or thread ancestry and

@@ -256,6 +256,14 @@ epoch end. Preserve the single P015 source across renewed
 certificates and participant keys in the same context and epoch. Keep
 private case evidence out of the signal. A trace never adds a source.
 
+The optional post-Alpha [P112 persona profile](112-nymosium/nym-personas-and-operation-proofs.md#counting)
+would let the author select a standing public key. Count the eligible
+source for the matter and epoch independently of that key. Require
+exact grants for the signal and any separate disclosure acts. Keep
+the forwarding nym independent. In NP03 pin one counting profile
+and test overlap with legacy records. Never pool incompatible counts
+to satisfy a release condition. The current fresh-key rule stands.
+
 <a id="private-benefits"></a>
 
 The post-Alpha [P114 example](114-private-reputation-and-benefits-across-nyms.md#collection)

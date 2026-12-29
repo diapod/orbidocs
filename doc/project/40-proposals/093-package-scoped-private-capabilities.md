@@ -707,22 +707,22 @@ sequenceDiagram
     participant C as Node C (caller)
     OpP->>P: activate acme-review (plan: review@peer-pkg:…, required base granted)
     P->>P: verify key and package name, scope commitment, provides entry, schemas
-    P->>P: commit activation in P085 journal; publish overlay under write gate
+    P->>P: commit activation in P085 journal, then publish overlay under write gate
     OpP->>P: issue capability-passport.v1 (holder C, review@peer-pkg:…, contract/digest, expires_at)
     P-->>C: passport delivered out of band or via capability.passport.present
     P-->>C: capability.schema.present (contract and schemas by digest)
     C->>P: package-capability.invoke.request (passport, id, contract/digest, issued-at, input)
     P->>P: window, reach, entry, contract, passport, replay, input, readiness
     P->>P: read gate: recheck generation, append started
-    P->>P: dispatch; validate output; record completed
+    P->>P: dispatch, validate output, record completed
     P--xC: invoke.response lost (completed, output, output/digest)
     Note over C,P: C asks for status instead of resending input
     C->>P: package-capability.status.request (passport, id, contract/digest, request/digest)
-    P->>P: reach, entry, contract, passport; read journal only
+    P->>P: check reach, entry, contract and passport, then read journal only
     P-->>C: status.response (completed, retained output, output/digest)
     C->>C: validate output against cached schema, release to consumer
     OpP->>P: revoke acme-review
-    P->>P: write gate: commit revoke and tombstone; publish overlay without entry
+    P->>P: write gate: commit revoke and tombstone, then publish overlay without entry
     C->>P: new invoke
     P-->>C: refused: unavailable
 ```

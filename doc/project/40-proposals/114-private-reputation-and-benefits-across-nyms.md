@@ -65,6 +65,11 @@ issuance, private collection and use. Bind the right to the original
 beneficiary without a common public identifier. Use fresh presentations.
 Require separate adoption by the federation and each consuming domain.
 
+**First funded experiment.** Identify the beneficiary share at
+admission even if its value is unknown. Pin one cap rule for the entire
+earning period. Choose [final issuance](#lifecycle) for blind claims.
+Earlier issuance requires separate review of individual status checks.
+
 **Consequences.** A disconnected holder can receive a later award after
 returning within the claim window. This profile cannot promise automatic
 credit to an unknown account while its owner stays offline. A participant
@@ -95,14 +100,19 @@ mandate, policy revision, purpose, domain and validity interval.
    Where personal entitlement or per-person limits apply, require proof
    that the commitment binds the same hidden beneficiary authorized to
    perform the act. Possession of a transferable coupon cannot prove it.
-2. **At admission**, have the nym sign the final act digest, purpose,
-   benefit class, earning period, commitment and fresh award return
-   public key while the nym is live. The source owner verifies act
-   admission, signature and same-holder proof, then countersigns a
-   private receipt covering those fields. Pin the recovery method
-   and deadline. Accept one binding per accepted act, beneficiary
-   share, class and period across relays and retries. A receipt cannot make
-   a rejected act eligible. Keep it off public records.
+2. **At admission**, the source owner assigns a private `share/ref`
+   to each authorized beneficiary share, including a sole share. Scope
+   it to the act, class and earning period. Reuse it for that share
+   across relays, issuers and retries. The amount may be decided
+   later. While the nym is live, have it sign the final act
+   digest, `share/ref`, purpose, benefit class, earning period, commitment
+   and fresh award return public key. Use separate claim material per
+   share. Verify admission, share assignment, signature and same-holder
+   proof. Countersign a private receipt covering all signed fields.
+   Pin the recovery method and deadline. Accept one binding per accepted
+   act, share, class and period. Refuse missing or conflicting assignments.
+   A receipt cannot make a rejected act eligible. Keep it off public
+   records.
 3. **Before key deletion**, verify recovery of the receipt, private
    return key and claim secret, or let the holder explicitly abandon
    them. An unregistered period cannot be added after key retirement.
@@ -113,26 +123,29 @@ mandate, policy revision, purpose, domain and validity interval.
    decision per underlying contribution or allocation, beneficiary share,
    benefit class and authorized period. Pin the earning period at source,
    independently of collection time. Canonicalize aliases, copies and
-   revisions before allocation. Corrections supersede the decision in
-   that same lineage. A policy change cannot issue the same award again.
+   revisions before allocation. Match the authorized share to the
+   countersigned `share/ref` before assigning value. Corrections preserve
+   that reference and supersede the decision in the same lineage.
+   A policy change cannot issue the same award again.
    Reject self-awards, collusion and closed referral loops under the
    domain policy. A beneficiary cap spans all participating issuers.
    Only the private limit authority enforces it.
 5. **Collect**, using the protected receipt and fresh proof of control.
    The source issuer verifies the original authorization and current
    decision. Issue only the authorized class and quantity to the bound
-   holder. For spendable benefits a candidate uses blind issuance with
-   verified attributes and a hidden redemption serial. Prove agreement
-   on all constrained fields before signing. Persist one issuance result
-   per entitlement. Save the private request state before transmission.
+   holder under the [pinned correction rules](#lifecycle). For spendable
+   benefits a candidate uses blind issuance with verified attributes
+   and a hidden redemption serial. Prove agreement on all constrained
+   fields before signing. Persist one issuance result per entitlement.
+   Save the private request state before transmission.
    A lost reply recovers that result for the same request. A new request
    cannot replace an outstanding claim even after a device restore.
 6. **Redeem or present** in a separate exchange. Prove valid issuance,
-   current status, scope and beneficiary control to the destination.
+   scope, beneficiary control and any required status to the destination.
    For an account credit prove entitlement to that destination under
    the policy. For recognition prove only the requested predicate.
    Never send the source receipt, original signature, act ID, nym,
-   commitment or issuance transcript to the destination.
+   `share/ref`, commitment or issuance transcript to the destination.
 7. **Inspect and challenge.** The holder can locally reconcile each
    source, amount, hold, correction and expiry with its outcome. Offer
    separate protected review at each owner. Preview evidence before
@@ -188,6 +201,40 @@ Keep private evidence in the holder's vault by default. A receiving
 participant profile may record a scoped, expiring result with consent.
 A presentation grants no role, privilege or exception. Recheck at use.
 
+### Origin of the beneficiary handle {#cap-origin}
+
+**Candidate for P114-003.** Reuse the [holder proof and scoped tag](112-nymosium/nym-personas-and-operation-proofs.md#counting)
+relation with independently admitted benefit credentials. No standing
+persona, common secret with publication or P112-018 rollout is required.
+Across issuers require one certified beneficiary lineage per
+entitlement, including after resets. Serialize enrollment and
+require a distinct effective secret per beneficiary.
+At [share admission](#collection) bind that beneficiary to the hidden
+entitlement for the authorized act. Before reservation
+prove that the tag belongs to this same beneficiary, using the
+countersigned share evidence privately. Bind the proof to the authorized
+obligation, amount, earning period and fresh reservation challenge.
+A different valid beneficiary credential must fail.
+
+Derive the tag scope from federation, domain, cap, pinned cap rule
+revision and earning period. Exclude award revision, issuer, route,
+nym and claim time. Only the holder and the private limit authority
+see the tag. The authority maps it atomically to one local handle
+and serializes [reservations](#settlement) against that total. Keep
+the mapping only within the approved cap retention period. Return
+only the reservation verdict and evidence bound to this obligation.
+Keep the tag and handle out of the funding and redemption interfaces.
+The limit authority receives no `share/ref`, persona commitment,
+enforcement evidence or account. Never derive a tag from those values.
+
+For this experiment, defer reservation until the holder can present
+the proof. A later valuation can remain conditional while the holder
+is away. Preserve the original deadline and require reservation
+before any funded promise or issuance. Loss of the author key alone
+cannot prevent proof from recovered claim material and the credential.
+If beneficiary continuity or the old total is unknown, defer. Issue
+no fresh allowance after restore, rotation or re-enrollment.
+
 ### Funded settlement {#settlement}
 
 Reserve value before making an economic promise. One owner serializes
@@ -196,6 +243,27 @@ shares and allocations across nyms. Apply caps before issuing claims.
 A holder's optional presentation of selected awards cannot establish
 a complete total for those caps. If the owners cannot enforce a common
 limit privately, disable that reward profile.
+
+**Period cap.** At the start of each earning period pin the cap,
+its rule revision and its boundary times for all issuers. A new award
+policy may change which acts qualify during the period. It cannot
+change that cap or start a fresh allowance. Apply a revised cap only
+from the next period. Attribute late awards, retries and corrections
+to the original period, even when collection occurs later. If that
+period can no longer be verified, defer rather than charge a new one.
+
+The private limit authority serializes reservations against one total
+per beneficiary and cap in that period. Require an authenticated,
+idempotent reservation for the admitted amount before release. On a
+lost reply recover its disposition before retrying or freeing capacity.
+Bind the reservation to the authorized amount and obligation. Reject
+reuse for another award. The funding owner verifies the reservation.
+Keep the beneficiary handle inside the limit authority and the source
+`share/ref` out of its inputs.
+
+**All routes.** Require the same period total for private claims
+and any permitted direct allocations under this cap. If a route
+cannot participate in that check, keep it closed.
 
 Use a shared issuance budget across counters. Deduplicate the economic
 obligation before choosing a delivery route. A direct payment and a
@@ -221,7 +289,8 @@ Use a shared funded account and a fresh destination-side operation ID.
 A transfer naming the original nym, contract or unique award would
 restore the link. P016 must admit the posting and funding path first.
 
-**First settlement experiment.** Reconcile blind claims by pool, unit
+**First settlement experiment.** Use final issuance under the
+[correction rules](#lifecycle). Reconcile blind claims by pool, unit
 and period. The source can cancel a proven unissued reservation. After
 issuance the source cannot distinguish a spent claim from an unused one.
 Close redemption across all replicas, resolve in-flight postings and
@@ -238,29 +307,29 @@ fulfil the order. Declare that disclosure before collection.
 
 ### Correction, expiry and recovery {#lifecycle}
 
-Pin separate deadlines for award, claim, redemption, dispute and final
-erasure before enrollment. Use authoritative commit time and half-open
-windows. Stop fresh use at the cutoff. Resolve an already committed
-operation from its receipt, even if a reply arrives late.
+Pin the correction profile and deadlines for award, challenge,
+correction, claim, redemption, dispute and erasure before enrollment.
+Use authoritative commit time and half-open windows. Stop fresh use
+at the cutoff. Resolve a committed operation from its receipt, even
+if a reply arrives late. Pause disputed issuance.
 
-- Pause disputed issuance. A superseded or withdrawn decision must
-  invalidate every outstanding derivative before any replacement can
-  be spent. Require fresh privacy-preserving status. A stale verifier
-  defers. No per-claim call to the original issuer at presentation.
-  A blindly issued single-use benefit has no serial the issuer can
-  invalidate. Issue it only after its correction window unless
-  P114-003 admits a status mechanism for it.
-- In the first funded experiment issue only after the award challenge
-  window closes. Race later correction against posting at one declared
-  decision point. All redeemers must enforce the same status cutoff
-  at commit. A preflight status check alone is insufficient. Block
-  replacement of an issued economic award unless prior settlement
-  and every outstanding part can be reconciled privately. Never
-  reissue the full amount after partial spending. A committed transfer
-  stays in the ledger. A remedy needs separate authority, evidence
-  and an auditable compensating
-  entry. If the terms require tracing a private recipient for clawback
-  and no admitted mechanism supports that, reject the terms up front.
+| Single-use profile | Issuance and correction |
+| --- | --- |
+| Final issuance (first funded experiment) | Issue only after both challenge and correction windows close and pending disputes are resolved. Serialize withdrawal against issuance. A prior withdrawal blocks issuance. After issuance the source cannot identify the hidden serial. A later correction cannot cancel or replace an outstanding token. Allow only separately authorized compensation. |
+| Individual status (separate candidate) | Earlier issuance requires a positive P114-003 review and separate admission. Order correction and posting at one decision point across redeemers. Check fresh private status at commit without a per-claim issuer callback. Defer on stale evidence. A correction that commits first bars every outstanding part. |
+
+Both profiles enforce the spending window, beneficiary binding and
+single redemption. Reject terms requiring individual cancellation
+after final issuance. Never switch profiles to settle a dispute.
+For recognition keep the [current predicate checks](#recognition).
+
+- Under individual status, block replacement until every outstanding
+  part is invalidated and all prior postings and pending parts are
+  privately reconciled. Never reissue the full amount after partial
+  spending.
+- A committed posting stands under either profile. Compensation needs
+  separate authority, evidence and an auditable entry. Reject terms
+  requiring unsupported tracing or clawback.
 - Expiry returns only confirmed unspent, undisputed value under the
   funding policy. Keep spent evidence through the last possible
   acceptance, reconciliation and appeal. Reject old periods after
@@ -270,6 +339,15 @@ operation from its receipt, even if a reply arrives late.
   continuity of the hidden beneficiary, loss of a pending response and
   loss of every copy. Without verified continuity refuse reassignment.
   Never reconstruct entitlement through P112 or an identity search.
+
+### Recognition under a standing nym after Alpha
+
+With [P112 personas](112-nymosium/nym-personas-and-operation-proofs.md#views),
+assume observers can already join the selected public acts. Test
+whether a collection, cap check or correction reveals an extra link
+to a narrow nym or beneficiary. Possession of the standing key,
+its succession or a positive balance grants no collection right
+for another act. Keep the original private beneficiary check.
 
 ## Trade-offs {#privacy}
 
@@ -285,7 +363,7 @@ settlement. Reserve enough time for delayed claims and disputes.
 | Observer | Permitted view | Excluded from the ordinary interface |
 | --- | --- | --- |
 | Source reviewer and issuer | Authorized evidence, nym if already visible, decision, committed terms and issuance state | Participant key, account, final serial or other nyms |
-| Private limit authority | Only the scoped beneficiary total and updates needed for the adopted cap | Contributions, public author keys and recipient accounts |
+| Private limit authority | Protected period tag, local beneficiary handle, scoped total and reservation updates for the pinned period cap | Contributions, source share references, public author keys and recipient accounts |
 | Redemption owner and ledger | Allowed class, amount, current proof, replay state and the account owner where required | Source IDs, original nym, per-act lookup or issuance transcript |
 | Predicate verifier | Requested result, scope, validity and proof | Award list, exact score, other domains or hidden beneficiary identifier |
 | Holder | Own evidence and local joins | Other contributors' private records |
@@ -302,10 +380,12 @@ requires a standing nym-to-participant join, stop.
 **Inference.** A cap across nyms needs one running total per hidden
 beneficiary. The private limit authority therefore holds a stable
 handle linking every award counted against that cap, even without
-a nym, contribution or account. Bind the handle to one cap, policy
-revision and period. P114-001 must fix its retention and erasure.
-Treat a handle reused across caps, domains or periods as a standing
-join and stop.
+a nym, contribution or account. Scope the handle to one federation,
+domain, cap, pinned cap rule revision and earning period. The award
+policy revision is outside this scope. P114-001 must fix retention
+for the tag mapping and handle through final reconciliation and
+set a deletion deadline for both.
+Treat reuse beyond that scope as a standing join and stop.
 
 ## Failure Modes and Mitigations
 
@@ -350,8 +430,9 @@ No shared record, schema identifier or new service is implied.
 
 | Boundary | Minimum candidate fields |
 | --- | --- |
-| Vault, encrypted | `claim/secret-ref`, `award/return-key-ref`, `source/receipt`, `issuer/pin`, `claim/until`, `reply/state`, `redemption/receipt?` |
-| Issuer | `basis/local-ref`, `share/ref`, `decision/revision`, `terms/digest`, `funding/reservation?`, `issue/retry-state` |
+| Vault, encrypted | `claim/secret-ref`, `award/return-key-ref`, `source/receipt` including `share/ref`, `issuer/pin`, `claim/until`, `reply/state`, `redemption/receipt?` |
+| Issuer | `basis/local-ref`, `share/ref`, `decision/revision`, `terms/digest`, `correction/profile`, `funding/reservation?`, `issue/retry-state` |
+| Private limit authority | `cap/ref`, `cap/revision`, `earning/period`, `beneficiary/local-handle`, `total`, `reservation/local-ref`, `reservation/state`, `erase/at` |
 | Predicate verifier | `policy/ref`, `domain`, `predicate`, `audience`, `nonce`, `valid/until`, `proof` |
 | Redemption owner | `period`, `unit`, `amount/minor`, `spent/tag`, `destination/local-ref`, `posting/ref`, `posting/state` |
 
@@ -361,8 +442,9 @@ digest of a source reference as a shared secret. Keep local transaction
 ownership and existing durable retry paths. Before Schema Gate specify
 bounds on bytes, proof work, batch sizes, state growth and deletion.
 
-**Research candidates.** Compare [blind issuance](https://www.rfc-editor.org/rfc/rfc9578.html)
-for single-use benefits with [anonymous credentials](https://hyperledger.github.io/anoncreds-spec/)
+**Research candidates.** Compare
+[blind issuance](https://www.rfc-editor.org/rfc/rfc9578.html)
+for single-use benefits with [anonymous credentials](https://anoncreds.github.io/anoncreds-spec/)
 for repeated predicates and [asynchronous updates](https://www.usenix.org/conference/usenixsecurity25/presentation/shih)
 for delayed recognition. Treat these as design references. None is
 admitted by this proposal. Evaluate soundness and long-term unlinkability
@@ -380,16 +462,62 @@ and require deferral. Small accounting fixtures cannot prove privacy.
 
 | ID | Exercise and required result |
 | --- | --- |
-| PB01 | Repeat the river example with an explicit 120-day claim window. Sign and register on day 0, delete the one-use key and disconnect. Award on day 90. Restore the protected material on the second device on day 91. Find the decision in a common batch and collect without the signing key or an identified lookup. Reject a substituted return key, a false notification, late nomination and recovery from the nym alone. |
+| PB01 | Run the [share checks](#boundary-cases) and repeat the river example with an explicit 120-day claim window. Sign and register on day 0, delete the one-use key and disconnect. Award on day 90. Restore the protected material on the second device on day 91. Find the decision in a common batch and collect without the signing key or an identified lookup. Reject a substituted return key, a false notification, late nomination and recovery from the nym alone. |
 | PB02 | Combine two distinct approved environmental contributions under different nyms. Prove "at least two" under a third nym. Copies, renewals, a direct duplicate and two assessments of one act count once. Another holder, a different audience or domain and a repeated challenge fail. No public author chain appears. A fresh valid presentation consumes no recognition. |
 | PB03 | Withhold a negative event and try to prove a net score from selected praise. Refuse. Correct one of the two awards, advance the status cutoff and reject stale use. Check decay, appeal, reinstatement exactly once and bounded predicate queries. |
 | PB04 | Present praise alone, self-reviews, a colluding evaluator ring, a purchase and an unconfirmed finding. No personal grant. Try selling the evidence or redeeming against a different participant. Refuse without touching the original claim. |
-| PB05 | In one period allocate 80 and 60 creator units to two nyms of one beneficiary under a synthetic cap of 120. Admit 120 total and return 20 to common circulation. Race issuers, duplicate a dependency path and restore an old snapshot. No second allowance, ORC conversion, recruitment premium or governance effect. |
+| PB05 | In one period allocate 80 and 60 creator units to two nyms of one beneficiary under a synthetic cap of 120. Admit 120 total and return 20 to common circulation. Repeat across [policy changes](#boundary-cases). Race issuers, duplicate a dependency path and restore an old snapshot. No second allowance, ORC conversion, recruitment premium or governance effect. |
 | PB06 | Reserve 1,500 ORC minor units from a test pool of 2,000. Race a private award against direct payment. Let the private route win. Lose the issuance reply and attempt to redraw the award. Recover the same claim. Redeem concurrently on two devices with different nonces. Drop the posting reply and retry. Exactly one credit of 1,500, 500 free, zero reserved. No simultaneous refund. Reject substitution of amount, currency, policy, account or federation. |
-| PB07 | Race withdrawal, redemption and expiry. Reject first use exactly at expiry. Recover a committed receipt without reposting. In a separate pool issue 3,000 minor units, settle 2,000 and leave 500 uncertain. Freeze all residual returns until resolution. If the pending 500 committed and the rest expired undisputed, return exactly 500 at close without attributing it. Correct a partially spent award. Block a full replacement. Reject stale replicas after replay evidence erasure. |
-| PB08 | Compare two equally sized reward cohorts with permuted recipients. Inspect the declared coalitions, including issuer plus ledger. A shared key, unique serial visible at both ends, reused receipt, issuer tag or trace join fails. A singleton amount, unique denomination bundle and isolated timing must trigger the declared privacy limit. Test deferral and expiry without named fallback. |
+| PB07 | Run the [correction cases](#boundary-cases). Race redemption and expiry. Reject first use exactly at expiry. Recover a committed receipt without reposting. In a separate pool issue 3,000 minor units, settle 2,000 and leave 500 uncertain. Freeze all residual returns until resolution. If the pending 500 committed and the rest expired undisputed, return exactly 500 at close without attributing it. Block a full replacement after partial spending. Reject stale replicas after replay evidence erasure. |
+| PB08 | Compare two equally sized reward cohorts with permuted recipients. Inspect the declared coalitions, including issuer plus ledger. Fail on a cap handle outside the limit authority, a tag outside the approved holder and limit views, a source share reference at the limit authority or destination, a shared key, unique serial visible at both ends, reused receipt, issuer tag or trace join. A singleton amount, unique denomination bundle and isolated timing must trigger the declared privacy limit. Test deferral and expiry without named fallback. |
 | PB09 | Decline enrollment and attempt late binding after key deletion. Separately lose all claim copies, exercise a protected report and try to collect using P112 custody, appeal or notice material. Refuse joins. Revoke local automation and change its destination. No further automatic use. Preserve ordinary publication, help, appeal and the original Alpha N05 and P109 gift paths. |
 | PB10 | Reconcile the holder's private statement with the two owners' separate receipts. Verify one correction with minimal disclosure. Redeem a service voucher once against the correct offer revision. Reject a second use, expired voucher or changed offer. Neither voucher nor payment changes reputation, eligibility for protected compute or voting weight. |
+
+### Boundary cases for PB01, PB05 and PB07 {#boundary-cases}
+
+**PB01, private shares.** In the river example close both challenge
+and correction windows at the start of day 91 and require no pending
+dispute for final issuance. In a separate allocation, register two
+authorized shares before their amounts are known. Check both signatures
+on each receipt. Reject a missing, substituted or unassigned `share/ref`.
+Retry through another issuer, then correct the amount before issuance.
+Recover the original binding once per share. Check PB08 for disclosure
+of a source reference at the limit authority or destination.
+
+**PB05, policy changes.** Admit 80 under award policy 1 and assess
+a distinct 60 under policy 2 in the same earning period. Keep the
+original cap of 120. Admit 40 of the second award and return 20.
+Lose the reservation reply and retry through the other issuer. Neither
+the total nor the surplus changes. Reject reuse of that reservation
+for a different award of 40. At the next period boundary apply
+a new cap and independent handle. A late claim against the old period
+cannot consume the new allowance. Defer on missing period state.
+
+**PB05, beneficiary continuity.** Repeat the 80 and 60 across
+device loss, re-enrollment and two issuers. Retire the nym before
+collection. With recovered evidence admit only 40 more. Without
+continuity defer. Repeat with a direct route for the second allocation
+or verify its refusal. Substitute a valid tag proof from another
+beneficiary. No reservation. Under PB08 compare the next period's
+independent tag and verify erasure of the previous mapping on schedule.
+
+**PB07, correction profiles.** Run the common accounting checks above
+for each supported profile. Report their results separately.
+
+- **Final issuance.** Refuse issuance just before the later cutoff
+  and at the cutoff with an unresolved dispute. With both windows
+  closed and no dispute, race withdrawal against issuance. A prior
+  withdrawal blocks the claim. If issuance wins, a later correction
+  leaves the token spendable once until expiry, with no replacement.
+  Lose the issuance reply, recover that same token and redeem once.
+  Require separate authority for compensation.
+- **Individual status, conditional.** Only for an admitted status
+  mechanism, race correction against posting after a successful
+  preflight. If correction wins, reject the posting and every other
+  outstanding part. If posting wins, retain that credit and invalidate
+  the remaining parts. With one part already spent, refuse a full
+  replacement. Defer on stale status. Record an unsupported profile
+  as outside the experiment, never as a pass.
 
 ## Next Actions
 
@@ -397,10 +525,10 @@ and require deferral. Small accounting fixtures cannot prove privacy.
 
 | ID | Status | Depends on | Owner and completion evidence |
 | --- | --- | --- | --- |
-| P114-001 | todo | P051 §5, P112-001 r3 | Privacy and policy owners freeze the opt-in boundary, actor views, coalition tests, deadlines, adverse cases and permitted domains. Record the separate decision required for positive validation. Pin PB01–PB10 fixtures. |
-| P114-002 | todo | P114-001 | P015 and S026 owners model the countersigned receipt, batch discovery after key retirement, private return-key recovery, loss, rollback and opt-out. Pass PB01 and PB09 with synthetic holders. |
-| P114-003 | todo | P114-001 | P081 and P104 owners compare proof profiles, current status, complete cap inputs, correction and spent-state requirements. Record feasibility or stop per profile, including PB08 leakage bounds. |
+| P114-001 | todo | P051 §5, P112-001 r3 | Privacy and policy owners freeze the opt-in boundary, actor views, coalition tests, deadlines, adverse cases and permitted domains. Pin share assignment, cap revision, tag visibility and handle lifetime by earning period, both correction profiles and the separate mandate for positive validation. Pin PB01–PB10 fixtures. |
+| P114-002 | todo | P114-001 | P015 and S026 owners model share assignment, verification of both signatures over `share/ref`, receipt recovery, batch discovery after key retirement, private return-key recovery, loss, rollback and opt-out. Pass PB01 and PB09 with synthetic holders. |
+| P114-003 | todo | P114-001 | P081 and P104 owners compare proof profiles, current status, complete cap inputs, correction and spent-state requirements. Verify [handle origin](#cap-origin) across routes, resets and independent issuers under PB05 and PB08. Review final issuance separately from individual status at posting. Record feasibility or stop per profile, including PB08 leakage bounds. |
 | P114-004 | deferred | P114-002, P114-003 positive review, P081-019 or separately admitted equivalent | P051 and P081 owners qualify private recognition and threshold presentations under PB02–PB04. Keep personal scoring out of ordinary Nymosium execution. |
-| P114-005 | deferred | P114-002, P114-003 positive review, P016 funding decision | Settlement owners qualify a test-only claim from reservation through posting, correction and pool closure under PB06–PB07 and PB10's inspection test. Verify conservation without a serial-to-beneficiary lookup at the issuer. |
-| P114-006 | deferred | P114-002, P114-003 positive review, adopted allocation or provider policy | Qualify each branch separately. Creator owners require funding and reconciliation evidence as in P114-005 plus PB05. Service owners qualify the P021 voucher branch of PB10 independently of ledger work. No implicit admission of a new unit. |
+| P114-005 | deferred | P114-002, P114-003 positive review, P016 funding decision | Settlement owners qualify final issuance through pool closure under PB06–PB07 and PB10's inspection test. Run the [PB07 status race](#boundary-cases) if separately admitted for testing. Otherwise record it as unsupported. Verify conservation without a serial-to-beneficiary lookup at the issuer. |
+| P114-006 | deferred | P114-002, P114-003 positive review, adopted allocation or provider policy | Qualify each branch separately. Creator owners require funding and reconciliation evidence as in P114-005 plus PB05 across issuers, award policy changes and the period boundary. Service owners qualify the P021 voucher branch of PB10 independently of ledger work. No implicit admission of a new unit. |
 | P114-007 | deferred | P114-004 or P114-005 or P114-006 for the selected profile | Independent reviewers repeat the applicable vectors end to end, including PB01, PB08 and PB09. Publish bounded evidence and unresolved risks before separate admission. No Alpha dependency. |

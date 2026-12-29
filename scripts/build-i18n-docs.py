@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import json
+import posixpath
 import re
 import shutil
 from fnmatch import fnmatch
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_DIR = ROOT / "build" / "i18n-docs"
@@ -151,17 +151,23 @@ def iter_source_files(root: Path):
             yield path
 
 
-def rewrite_markdown_links(text: str) -> str:
-    # Source normative translations live under section/locale/file.locale.md.
-    # The i18n build removes the locale directory and suffix, so cross-section
-    # normative links need one fewer ".." segment after normalization.
-    text = re.sub(
-        r"\.\./\.\./(20-vision|30-core-values|40-constitution|50-constitutional-ops|90-supplementary)/(pl|en|cs)/([^/)#]+)\.(pl|en|cs)\.md\b",
-        r"../\1/\3.md",
-        text,
-    )
-    text = re.sub(r"([A-Za-z0-9_./-]+)/(pl|en|cs)/([^/]+)\.(pl|en|cs)\.md\b", r"\1/\3.md", text)
-    text = re.sub(r"([A-Za-z0-9_./-]+)\.(pl|en|cs)\.md\b", r"\1.md", text)
+# Match the path only. Keep fragments, queries, titles and external URLs intact.
+LOCAL_PATH = re.compile(r"(?<=\]\()([\w./-]+\.md)(?=[?#)\s])")
+
+
+def rewrite_markdown_links(text: str, source: Path) -> str:
+    """Resolve links in the source tree, then relativize both normalized paths."""
+    parent = source.relative_to(ROOT).parent.as_posix()
+    staged = normalized_relative_path(source)
+
+    def rebase(match: re.Match[str]) -> str:
+        path = match[0]
+        dest = posixpath.normpath(posixpath.join(parent, path))
+        if not dest.startswith("doc/"):
+            return path
+        return posixpath.relpath(normalized_relative_path(ROOT / dest), staged.parent)
+
+    text = LOCAL_PATH.sub(rebase, text)
     replacements = {
         'src="styles/': 'src="/styles/',
         "src='styles/": "src='/styles/",
@@ -224,6 +230,8 @@ def canonical_name(path: Path) -> str:
 
 
 def normalized_relative_path(path: Path) -> Path:
+    if not path.is_relative_to(SOURCE_DOC_DIR):
+        return path.relative_to(ROOT)
     rel = path.relative_to(SOURCE_DOC_DIR)
     parts = [part for part in rel.parts if part not in LOCALES]
     normalized = Path(*parts)
@@ -235,7 +243,8 @@ def normalized_relative_path(path: Path) -> Path:
 def write_transformed_markdown(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     text = source.read_text(encoding="utf-8")
-    target.write_text(normalize_label_led_lists(rewrite_markdown_links(text)), encoding="utf-8")
+    text = rewrite_markdown_links(text, source)
+    target.write_text(normalize_label_led_lists(text), encoding="utf-8")
 
 
 def write_locale_index(locale: str) -> None:

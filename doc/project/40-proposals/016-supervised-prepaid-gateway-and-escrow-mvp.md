@@ -581,6 +581,12 @@ digests and issuance references out of postings and annotations.
 The MVP hold binds a known payee and contract. Neither a fictitious
 contract nor an administrative adjustment may stand in for admission
 of a new transfer class. Use synthetic ORC balances for PB06–PB07.
+In the first
+[PB07 run](114-private-reputation-and-benefits-across-nyms.md#boundary-cases),
+resolve competing withdrawal and issuance requests at the source.
+Later corrections need a separate remedy. Only a separately admitted
+status profile checks for individual withdrawal at posting. Keep source
+share references and private cap handles out of the ledger.
 Reconcile uncertain postings before closing the shared pool. Return
 only the verified residual. An issuer cannot infer the unspent part
 of a particular blind award from missing receipts. Creator credits need their

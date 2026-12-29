@@ -115,6 +115,16 @@ public observations with the eligibility office's view only in the
 synthetic test harness. Neither the verifier nor the relying service
 receives the private execution binding.
 
+### Standing nym proof checks (proposed after Alpha)
+
+[P081-023](../../40-proposals/081-horizontal-protocol-primitives.md#persona-proofs)
+would reuse the scoped verifier and nonce store. Return author
+visibility and proof linkage as distinct verified facts. Reject a
+request exceeding policy in either view or in combination. Require
+authenticated status for both key generation and grant. Leave
+counting and final authority with each consumer. Exercise
+[NP02, NP06 and NP09](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#acceptance).
+
 ## Acceptance
 
 `node/tools/acceptance/p081-horizontal-protocol/run.py` is the repeatable

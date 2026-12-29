@@ -81,6 +81,16 @@ przekaźników i ponowień. Wygaśnięcie certyfikatu uniemożliwia jego ponowne
 użycie. Do końca epoki korzystaj ze statusu P015, aby wycofane źródło
 przestało się liczyć bez zmiany historycznych potwierdzeń.
 
+### Proponowany stały nym autora po alfie
+
+W [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
+zachowaj zakres źródła wyznaczony przez zweryfikowaną sprawę
+i epokę, nawet gdy autor świadomie ponownie używa publicznego
+nymu. Sprawdź uprawnienia do każdego aktu, a przed liczeniem także
+aktualny status źródła. NP03 i NP08 zachowują warunki ujawnienia
+i odróżniają zakaz publikowania od wycofania bieżącego wpływu.
+Dotychczasowy profil nadal wymaga świeżego klucza.
+
 ## Cel {#purpose}
 
 Komponent odpowiada za ścieżkę wykonania na poziomie rozwiązania obejmującą:

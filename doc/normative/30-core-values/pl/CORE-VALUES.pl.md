@@ -72,6 +72,8 @@ orientacji w sensie. Stąd wartością jest projektowanie tak, by wspierać natu
 inteligencję ludzi: kalibrację, uważność na kontekst, ochronę uwagi, regenerację,
 relacje, zamiast zastępować te funkcje symulacją.
 
+<div id="diversity-within-the-boundaries-of-dignity" markdown="1"></div>
+
 ### Różnorodność w granicach godności
 
 DIA chroni różnorodność perspektyw i systemów wartości, bo tylko z niej powstaje
@@ -247,6 +249,8 @@ przynależność do tej samej wspólnoty nie przenosi winy na innych.
 uprawnień routingowych niezależnie od technicznego dorobku węzła. Anty-Sybil: oceny
 od nowych/niezaufanych węzłów mają niską wagę, dopóki nie ma historii/dowodów. Jeżeli
 ocena bazuje na dowodzie, można podważyć ją tylko kontr-dowodem, nie narracją.
+
+<div id="reputation-as-leverage-not-power" markdown="1"></div>
 
 ### Reputacja jako dźwignia, nie władza
 
@@ -837,6 +841,8 @@ Egzekwowanie ma formę proceduralną, nie plemienną: spory o autorstwo rozstrz
 przez dowody (historia commitów, podpisy, logi zdarzeń, cytowania, świadectwa) oraz
 proces odwołania, a nie przez presję społeczną.
 
+<div id="creator-credits-royalties-without-licenses-distribution-based-on-impact-and-contribution" markdown="1"></div>
+
 ### Creator Credits – tantiemy bez licencji, dystrybucja wpływu i wkładu
 
 DIA nagradza twórców za realny wpływ ich pracy na żywy ekosystem nie przez sprzedaż
@@ -1069,6 +1075,8 @@ przemocy systemowej. Reakcja roju na sygnały zewnętrzne ogranicza się do
 informowania, dokumentowania i wspierania osób dotkniętych — nie do wymuszania zmian
 w systemach, w których rój nie ma mandatu. Gdy problem bezpośrednio dotyka uczestnika
 roju, reakcja może być bardziej aktywna, lecz pozostaje w granicach pomocy uczestnikowi.
+
+<div id="accountability-without-dissolving-into-procedure" markdown="1"></div>
 
 ## Odpowiedzialność bez rozmywania w procedurze
 

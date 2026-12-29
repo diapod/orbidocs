@@ -1024,7 +1024,7 @@ sequenceDiagram
     E->>W: closure
     W-->>E: co-signature
     E-->>U: full bundle: adopted, stage 2 rollback to 0.9.4+meadow.3
-    U->>U: roll back where installed; record facts
+    U->>U: roll back where installed, then record facts
 ```
 
 1. Release `0.9.5+meadow.1` reproduces faithfully from a poisoned patch, so

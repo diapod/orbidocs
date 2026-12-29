@@ -41,6 +41,15 @@ test-document-privacy:
 check-published-privacy:
 	$(PYTHON) scripts/check_document_privacy.py --site "$(OUTPUT_DIR)/html-i18n"
 
+.PHONY: check-published-links check-schema-pages
+check-published-links:
+	$(PYTHON) -m unittest discover -s scripts -p 'test_published_links.py'
+	$(PYTHON) scripts/check_published_links.py --site "$(OUTPUT_DIR)/html-i18n"
+
+check-schema-pages:
+	$(PYTHON) -m unittest discover -s scripts -p 'test_schema_pages.py'
+	$(PYTHON) scripts/generate-schema-docs.py --check-pages
+
 check-no-absolute-local-paths:
 	./scripts/check-no-absolute-local-paths.sh
 
@@ -66,6 +75,11 @@ check-constitution:
 
 check-mermaid-links:
 	$(PYTHON) ./scripts/check-mermaid-links.py
+
+.PHONY: check-mermaid-syntax
+check-mermaid-syntax:
+	$(PYTHON) -m unittest discover -s scripts -p 'test_mermaid_syntax.py'
+	$(PYTHON) ./scripts/check_mermaid_syntax.py
 
 check-sync-schema-targets:
 	$(PYTHON) -m unittest scripts/test_sync_node_schemas.py

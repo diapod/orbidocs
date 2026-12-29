@@ -21,12 +21,12 @@ Generated coverage snapshot for the current `doc/` structure.
 | `10-challenges` (Challenges) | `10` | `2` |
 | `20-memos` (Memos) | `50` | `11` |
 | `30-stories` (Stories) | `19` | `1` |
-| `40-proposals` (Proposals) | `158` | `133` |
+| `40-proposals` (Proposals) | `159` | `134` |
 | `50-requirements` (Requirements) | `17` | `15` |
 | `60-solutions` (Solutions) | `68` | `48` |
 
-- Total project markdown files: `332`
-- Proposals referencing source material: `133` / `158`
+- Total project markdown files: `333`
+- Proposals referencing source material: `134` / `159`
 - Requirements referencing source material: `15` / `17`
 
 ## Schema Workflow
@@ -2580,6 +2580,6 @@ Generated coverage snapshot for the current `doc/` structure.
 | [`doc/project/40-proposals/091-file-backed-configuration-and-explainable-composition.md`](project/40-proposals/091-file-backed-configuration-and-explainable-composition.md) | [`capability-guidance.v1.schema.json`](schemas-gen/schemas/capability-guidance.v1.md) |
 
 - Canonical schemas: `1177`
-- Generated schema docs: `1178`
+- Generated schema docs: `1177`
 - Positive examples: `902`
 - Negative examples: `899`

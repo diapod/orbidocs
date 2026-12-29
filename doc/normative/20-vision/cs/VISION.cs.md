@@ -228,6 +228,8 @@ a pomocných věcí i meta-komunikace, která překládá souběžné pravdy mez
 osobními a kulturními jazyky, aby usnadňovala konsensus bez vynucování
 homogenizace.
 
+<div id="culture-as-a-low-pass-filter" markdown="1"></div>
+
 ### Kultura jako dolnopropustný filtr
 
 Když modely krmí modely a syntetické obsahy vytlačují lidské, kultura ztrácí

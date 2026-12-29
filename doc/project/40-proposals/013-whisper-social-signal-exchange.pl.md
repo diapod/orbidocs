@@ -255,6 +255,15 @@ W tym samym kontekście i epoce P015 zachowaj jedno źródło mimo odnowienia
 certyfikatu lub zmiany klucza uczestnika. Prywatne dowody sprawy pozostają
 poza sygnałem. Sam ślad nie zwiększa liczby źródeł.
 
+Po alfie opcjonalny [profil z P112](112-nymosium/nym-personas-and-operation-proofs.md#counting)
+pozwoliłby autorowi wybrać stały klucz publiczny. Źródło uprawnione
+w danej sprawie i epoce licz niezależnie od tego klucza. Wymagaj
+osobnych uprawnień do publikacji sygnału i każdego odrębnego aktu
+ujawnienia. Zachowaj niezależny nym do przekazywania pogłoski.
+W NP03 ustal jeden profil liczenia i sprawdź przypadek współistnienia
+ze starszymi rekordami. Nie sumuj niezgodnych wyników, aby spełnić
+warunek ujawnienia. Nadal obowiązuje wymóg świeżego klucza.
+
 <a id="private-benefits"></a>
 
 [Przykład z P114](114-private-reputation-and-benefits-across-nyms.md#collection)

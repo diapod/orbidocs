@@ -306,6 +306,12 @@ valid passport or a historical admission receipt cannot waive this
 check. Defer on stale status. Keep historical verification separate
 from the authorization of a new effect.
 
+For the post-Alpha [persona pilot](112-nymosium/nym-personas-and-operation-proofs.md#linkage)
+check [P035 admission](035-agora-topic-addressed-record-relay.md#persona-admission)
+before a new effect. Earlier intake can attest to the historical
+record. It cannot replace current key and grant status or a missing
+domain proof. Exercise delayed import after retirement in NP06–NP07.
+
 ### 5. Predicate Grammar for Tiered Access
 
 `layered` ingest modes compose from predicates. The grammar is small

@@ -553,6 +553,16 @@ Ordinary consented Messaging requires no Nymosium certificate. A future
 recipient policy for unsolicited contact could add a scoped check before
 the prompt. It could never supply consent or block protected appeals.
 
+#### Optional persona introduction after Alpha {#persona-introduction}
+
+[P112-023](112-nymosium/nym-personas-and-operation-proofs.md#messaging)
+proposes a separate presentation inside an already authorized exchange.
+Bind it to the accepted parties and a fresh challenge. Verify the
+sender and mailbox grant independently. A public nym may be the
+sender only if the existing passport and relationship authorize it.
+Review what the inline delegation in §5 reveals before introducing
+a public persona. Refuse an incompatible disclosure choice.
+
 #### Recipient Mailbox Resolution
 
 After the acceptor has passed AD, passport, scope, and `contacts`
@@ -1398,6 +1408,7 @@ participant routing contract. These new tasks do not change earlier `done` claim
 |---|---|---|---|---|---|
 | P060-038 | Freeze participant-owned Messaging routes and operations | todo | P007-LP-001; P024-009 | Bind preparation, send, receive, mailbox lookup, route/nym selection, contacts and retained results to the admitted participant and their Vault/keys. Preserve P076 grant/consent and transport rules. Freeze independent-participant API/ownership and migration semantics; a missing participant-owned route has a typed result, never operator fallback. Any historical fallback remains explicitly confined to its legacy profile and cannot cross into an addressed participant mailbox. Freeze bounded participant conversation/operation activity references, retained result status and permitted return links, with owner-local continuation and explicit unknown/expired states. No claim that a compose draft is durable unless the owner retains it. Freeze UI-facing owner facts separately for contact readiness, consent, outbox admission, attempt and receiver confirmation. Permitted action hints bind the exact owner revision/attempt and never grant later execution. Unknown delivery cannot become failed/empty or authorize retry; reuse S027 delivery identity and retained-byte recovery semantics rather than a UI-wide retry state machine. | P060-039; P098-012 |
 | P060-039 | Deliver Messaging for an independent local participant | todo | P060-038; P007-LP-002; P024-010; P060-013 | Implement host/service adapters accepting `AdmittedParticipant`, owner-specific route/Vault selection and mailbox/action/result admission. Qualify actual O/P/Q identities through preparation, send/receive, restart, locked/expired/revoked keys and wrong actor/route/recipient references. Prove P can message through P's route without becoming operator; route failure cannot select O's mailbox/key. Retain per-profile evidence and existing operator regressions; P098 owns screen integration. Deliver that activity/status projection from existing owner state; bind continuation/readback to the admitted participant and test pending/lost-reply/expired references. Provide conformance vectors for consent loss, stale action hints, unknown outcome, correlated older success and changed actor/session; retain owner confirmation versus transport success and no automatic resend on UI restoration. | P098-012; P098-014 |
+| P060-040 | Review [persona introductions](#persona-introduction) after Alpha | deferred | P112-019, P060-039 | With P058 and S027 test NP12 on two accepted relationships. Reject a transferred introduction and preserve revocation, block and routing rules. No Nymosium dependency for ordinary sends. | P112-023 |
 
 ## P076-036 receive-consent handoff
 
