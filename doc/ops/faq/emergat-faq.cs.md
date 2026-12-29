@@ -752,9 +752,11 @@ kterou sdílela Ola, a tvé hodnocení mapy. Podobu konkrétních artefaktů s
 vlastním umístěním, provozovatelem a vlastníkem získávají teprve tam, kde je
 to potřeba, v softwaru uzlu na tvém počítači.
 
-Představ si, že by provozovatel fóra, kde se tvůj názor objevil, chtěl
-hodnocení vylepšit na „5 z 5“. Má přístup k disku. Stačí to k tomu, aby tvým
-jménem přidal mapě jednu hvězdičku? V Orbiplexu to možné není.
+Představ si, že svůj názor zveřejníš na fóru. Majitel serveru, na kterém
+fórum běží, by tvé hodnocení rád vylepšil na „5 z 5“. Má přístup k disku.
+Stačí to k tomu, aby tvým jménem přidal mapě jednu hvězdičku? V Orbiplexu
+je to prakticky nemožné, protože jeho architektura nenechává prostor pro
+takový zásah. Říkáme tomu strukturální morálka.
 
 **Tím, že provozovatel platformy uchovává záznam tvé výpovědi, se
 nestává vlastníkem tvého hlasu.** Podle pravidel své služby může příspěvek

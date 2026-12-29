@@ -769,9 +769,11 @@ It’s only when the node software on your computer needs a record of what you
 said that it gives the act a tangible form, an artifact with a specific
 location, an operator and an owner.
 
-Imagine the host of the forum where you posted your opinion wants to bump
-your rating up to “5 out of 5”. They have access to the disk. Is that enough
-to give the map one more star on your behalf? In Orbiplex, it isn’t.
+Imagine you’ve posted your opinion on a forum. The owner of the server
+hosting the forum wants to bump your rating up to “5 out of 5”. They have
+access to the disk. Is that enough to give the map one more star on your
+behalf? In Orbiplex, that’s virtually impossible because its architecture
+leaves no room for that kind of interference. We call this structural morality.
 
 **The platform owner may keep a record of what you said. Your voice
 still belongs to you.** The host may hide a post under the rules
