@@ -75,6 +75,11 @@ source from current counts without rewriting historical receipts.
 
 ### Proposed standing author after Alpha
 
+For [P112-018 NP09](../../40-proposals/112-nymosium/persona-proof-feasibility.md#inference)
+test whether eligibility can resolve the sole reporter to a standing
+key using only its view and public records. Reject that configuration
+before use. Keep the existing disclosure condition and draft private.
+
 Under [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
 keep the source scoped to the verified matter and epoch even when
 the author explicitly reuses a public nym. Check grants for each act

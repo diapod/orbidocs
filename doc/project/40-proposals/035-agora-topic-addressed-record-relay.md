@@ -2832,7 +2832,7 @@ current authority nor permission to expose hidden replies.
 #### Standing author admission after Alpha {#persona-admission}
 
 [P112-020](112-nymosium/nym-personas-and-operation-proofs.md#counting)
-adds an optional public author across kinds. Recompute the exact
+would add an optional public author across kinds. Recompute the exact
 target and [both linkage checks](081-horizontal-protocol-primitives.md#persona-proofs)
 for every signed candidate. Keep one author field. Never copy a
 participant, controller record or credential inventory into the relay.
@@ -2843,6 +2843,18 @@ the committed author line for the final root before opening a mixed
 thread. Never expose private permits to the relay. In NP05 try a
 second line for that author in the first reply. Keep scope tags
 outside relay records. Refuse an unsupported route before influence.
+
+Use the [P112-018 review](112-nymosium/persona-proof-feasibility.md#commit)
+before enabling any such path. The producer withholds publication
+until all required decisions cover the same act. For a reply, race
+two devices for the last allowance and introduce a concurrent mute.
+Partial preparation or uncertain commit must produce no handoff.
+Resolve privately. In NP10 lose one owner's decision token. A round
+closing without further decisions proves no individual outcome.
+Neither a relay nor a reader may reconstruct the missing permit.
+For a rating or root, verify the detached evidence
+against the exact signed ID at admission and readback. A transport
+receipt cannot settle a private reservation.
 
 Apply [P112-017 Q](112-nymosium/persona-privacy-baseline.md#clocks)
 to private preparation and intent links even in the publication
@@ -2863,7 +2875,7 @@ The existing M4 and Alpha rules keep their original scope.
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
 | P035-021 | Verify opinion and thread scopes after Alpha | deferred | P112-014, P015-015, P035-001, P035-003 | Replay [AU01–AU07](112-nymosium/authorship-continuity.md#acceptance) at both boundaries. Reject substituted advance proofs, forged openings, parent swaps, omitted or weakened policy requirements, wrong pairs, stale authority and unauthorized delivery. Check AU02 with both author modes and no private uniqueness key at the relay. Check a late first author at each cutoff and compare refused and abandoned drafts in AU03–AU04. Prove valid nested replies and idempotent root recovery. |
-| P035-022 | Verify [standing public authors](#persona-admission) after Alpha | deferred | P112-019, P015-016, P081-023, P035-021 | Exercise NP01–NP07 and NP10 handoff at producer, independent intake and readback. Test unknown profiles, direct copies and detached evidence loss. No trace of the losing NP04 attempt. No extra source, rating or line. |
+| P035-022 | Verify [standing public authors](#persona-admission) after Alpha | deferred | P112-019, P015-016, P081-023, P035-021 | Exercise [NP01–NP07, NP09 and NP10](112-nymosium/persona-proof-feasibility.md#vectors) at producer, independent intake and readback. Test unknown profiles, direct copies and detached evidence loss. No outward trace of the losing NP04 attempt. No publication after partial preparation, cancellation before handoff or unresolved commit. No extra source, rating or line. |
 
 ## Open Questions
 

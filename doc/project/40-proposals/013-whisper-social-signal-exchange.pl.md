@@ -269,6 +269,20 @@ porównaj zmiany statusu występujące pojedynczo i w grupach. Wycofanie
 wpływu w dwóch sprawach może powiązać obie historie. Późniejsza
 korekta nie cofnie tego ujawnienia.
 
+Przed dopuszczeniem stałego klucza w Whisperze przeprowadź
+[przegląd z P112-018](112-nymosium/persona-proof-feasibility.md#inference).
+W NP09 powtórz [N17](112-nymosium/alpha-baseline.md#reservation-views).
+Porównaj przypadek, w którym tylko jedna osoba poprosiła o wydanie
+grantu, z niewykorzystanym grantem i z dwoma możliwymi autorami.
+W tym profilu rezerwacji dokonuje tylko licznik.
+[Ukrycie zakresu użycia](112-nymosium/persona-proof-feasibility.md#hidden-use)
+sprawdź osobno, także przy wycofaniu wpływu w NP08.
+Jeżeli sam urząd uprawnień
+potrafi wiarygodnie przypisać uczestnikowi klucz publiczny, odrzuć
+profil zgodnie z G1 nawet po wyświetleniu ostrzeżenia PV2. Takie
+powiązanie może ujawnić wszystkie akty podpisane tym kluczem.
+Zachowaj szkic lokalnie. Autor musi sam wybrać ewentualny inny tryb.
+
 <a id="private-benefits"></a>
 
 [Przykład z P114](114-private-reputation-and-benefits-across-nyms.md#collection)

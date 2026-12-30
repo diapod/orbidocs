@@ -470,6 +470,14 @@ and reply deadline, including on restored views. Follow the
 Never prefill a new narrow rating from history. Render a private refusal
 without a public activity entry, remote diagnostic or author switch.
 
+Apply the P112-018 verdict for the selected profile locally. Explain
+any refusal under
+[G1](../../40-proposals/112-nymosium/persona-proof-feasibility.md#inference).
+Never offer a warning override or reveal reservation counts. In NP07
+distinguish local deletion, registered retirement and expiry of one
+grant. In NP09 stop dependent new uses on loss of independent control.
+Keep the draft private and protected appeals available.
+
 Separate enrollment, registration, issuance, optional plan and act
 choices. Require the latest holder-authorized revision across devices
 at signing and again at release. Review each route before any offer.

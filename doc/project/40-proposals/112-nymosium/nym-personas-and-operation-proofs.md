@@ -105,6 +105,9 @@ entropy to the holder's hidden input. Separation assumes an honest
 signer using distinct contributions. This does not by itself ensure
 one effective secret per entitlement on renewal. Use the following
 as a research candidate only. No suite or encoding is approved.
+[P112-018 F-04](persona-proof-feasibility.md#relations) assigns the
+checks. Include [first registration after B](persona-proof-feasibility.md#registration)
+and a horizon proof before a per-use issuance request.
 
 1. **Enroll privately.** Eligibility authenticates the participant
    and serializes one credential lineage per entitlement across all
@@ -161,8 +164,14 @@ as a research candidate only. No suite or encoding is approved.
    Never disclose K to ask whether a reservation would succeed.
 4. **Qualify and redeem.** Only a successful reservation permits
    [private issuance](../112-nymosium.md#issuance). Prove that the
-   authorized holder and hidden use match that reservation, the
+   authorized holder and exact use match that reservation, the
    participant-authorized request, ticket and `sealed/binding`.
+   The counter sees the use only as a hidden input. In candidate 1
+   eligibility still authenticates the clear use after preparation.
+   This [fails G1](persona-proof-feasibility.md#inference) when
+   the office can identify a sole author. [Candidate 2](persona-proof-feasibility.md#hidden-use)
+   would also hide the use from eligibility. It needs a successor
+   to P112-017 r2 and separate checks for quotas and withdrawal.
    Eligibility checks its own authenticated entitlement, current
    permissions and quotas. Keep its references and participant
    signatures private. At redemption prove together that the
@@ -203,8 +212,10 @@ supplies a fresh hiding attestation of the verified root or opinion
 ID. The counter commits against it without learning the recognizable ID.
 Release detached evidence only after a unique commit. Use distinct
 [preparation and commit permits](persona-privacy-baseline.md#views).
-A reservation alone cannot prove a signed ID was committed. No
-issuer or relay learns a private comparison failure. A design that
+A reservation alone cannot prove a signed ID was committed.
+For joint reply decisions test [P112-018 F-05](persona-proof-feasibility.md#commit)
+separately. Coordination adds a purpose outside the current T view.
+No issuer or relay learns a private comparison failure. A design that
 lets a holder bypass preparation or test another author's slot fails G1.
 
 Registration cannot establish earlier authorship or prevent sharing.
@@ -348,7 +359,12 @@ After a verified rotation requalify each desired grant independently.
 A private reset cannot claim a public successor. Neither a reset nor
 a corrected restriction restores a compromised key or spent budget.
 
-A local mute may use a verified thread digest at its existing owner.
+A reader may filter a recognized thread line locally. For a binding
+mute demonstrate [targeting after publication](persona-proof-feasibility.md#mute)
+while the author is absent. A reader's filter alone fails that test.
+Compare checking the verified public line before final attestation
+with sealing a token for the mute owner at admission. Neither path
+has authority under the current matrix.
 A participant restriction follows the private subject at eligibility,
 including unused tickets, renewals and outstanding grants. A decision
 covering a whole topic cannot be executed from one matter tag.
@@ -444,8 +460,8 @@ right, voting weight or authority to act for the beneficiary.
 opinion slot, a thread budget, a Whisper reservation and a benefit
 cap across key loss. Issuing a fresh secret could reopen all four.
 Anyone recovering that secret could also compute tags for known
-scopes and compare them with retained observations. A rare reservation
-under V4 may expose the rest of the author's public persona.
+scopes and compare them with retained observations. An issuance request
+for a rare use may expose the rest of the author's public persona.
 
 **Proposed default.** Try holder-controlled recovery of the original
 effective secret and registration openings through the S026 vault. Recheck
@@ -496,19 +512,20 @@ A replacement credential must never authorize reassignment of K.
 
 ### P112-018 admission gates {#gates}
 
-Record a verdict and evidence for each gate per profile. Before Lean
-pin the exact assumptions, threat model, owners, costs and expected
-traces. A failed or unresolved gate stops promotion. Run the traces
-again against the implementation before qualification. A model alone
+Use the [P112-018 verdicts](persona-proof-feasibility.md#verdicts)
+for each purpose and the combined path. Before Lean pin the exact
+assumptions, threat model, owners, costs and expected traces.
+A failed or unresolved gate stops promotion. Run the traces again
+against the implementation before qualification. A model alone
 cannot establish a privacy or cryptographic guarantee.
 
 | Gate | Required evidence |
 | --- | --- |
-| G1. Separation | No ordinary role outside the holder obtains a participant-to-persona mapping through issuance, refusal, status, sanction, correction or retained archives. Recovering a reusable secret exceeds the authority to execute one decision. Refuse shared control, undeclared joins or excess inference. Compare private denial with abandonment for eligibility, issuer, register, key status, final verifier, relay and readers, including a single previous author. Test collusion and voluntary disclosure separately. NP01, NP04, NP08–NP10. |
+| G1. Separation | No ordinary role outside the holder obtains a participant-to-persona mapping through issuance, refusal, status, sanction, correction or retained archives. Recovering a reusable secret exceeds the authority to execute one decision. Refuse shared control, undeclared joins or excess inference. Compare private denial with abandonment for eligibility, issuer, register, key status, final verifier, relay and readers, including a single previous author. Compare other counters against matched abandonment on a partial refusal. Repeat the exact-use counterexamples for Whisper, ratings and threads. Test collusion and voluntary disclosure separately. NP01, NP04–NP06, NP08–NP10. |
 | G2. Same holder | Require the full [issuance relation](#holder) and fresh challenges. Reject substituted tickets, registrations, bindings, challenges and uses, including a copied holder input with a different signer contribution. Check continuity of the effective secret and the authenticated entitlement on renewal. Require one result for exact retries with authoritative evidence. Defer on uncertainty. NP02, NP03, NP06. |
 | G3. Scope and reset | Prove tag correctness, stability across devices and re-enrollment and absence of an extra cross-scope join. Serialize competing secret issuances and key claims independently. Recover the old limits or defer. NP03–NP05, NP09–NP10. Apply PB05 and PB08 separately for a P114 consumer. |
-| G4. Enforcement | Verify scope-local controls, subject-wide enforcement of the named operation, active influence withdrawal and recovery of unaffected rights separately. Keep grant, key and decision status independent. NP07–NP08. |
-| G5. Cryptographic review | Require [P104](../104-post-quantum-cryptographic-migration.md#persona-review) review of binding, soundness, unforgeability, status, post-quantum transport to counters and long-term privacy under many scopes, later compromise and archive capture. Pin A or B and its observation and cost limits per domain. For A check that credential, hidden tag and digest computation use the same `s`. Review the commit-and-prove bridge and its cost for split proofs, including consistent secret encoding and challenge binding. For B evaluate capture during verification separately from storage. Forbid B in the current P112 matrix. Persist only scoped digests for comparison, erase private proofs and test restored media. A digest or short lease alone gives no such guarantee. NP02, NP07, NP09–NP10. |
+| G4. Enforcement | Verify scope-local controls, subject-wide enforcement of the named operation, active influence withdrawal and recovery of unaffected rights separately. Keep grant, key and decision status independent. Require a binding mute to stop posting even after the publication grant expires. NP05, NP07–NP09. |
+| G5. Cryptographic review | Require [P104](../104-post-quantum-cryptographic-migration.md#persona-review) review of binding, soundness, unforgeability, status, post-quantum transport to counters and long-term privacy under many scopes, later compromise and archive capture. Pin A and its observation and cost limits for every P112-017 r2 purpose. Review B separately for P114. For A check that credential, hidden tag and digest computation use the same `s`. Review the commit-and-prove bridge and its cost for split proofs, including consistent secret encoding and challenge binding. For B evaluate capture during verification separately from storage. Forbid B in the current P112 matrix. Persist only scoped digests for comparison, erase private proofs and test restored media. A digest or short lease alone gives no such guarantee. NP02, NP07, NP09–NP10. |
 | G6. Sharing and loss | State what possession proves. Test copied keys, a copied secret alone, colluding signers and full voluntary sharing separately. Do not promise to distinguish a complete voluntary handover from the holder. Refuse profiles requiring that guarantee. NP02, NP10. |
 
 ## Implementation recommendations {#reuse}
@@ -598,7 +615,8 @@ NP11–NP12 have separate activation decisions. Require qualified
 issuance and verification for every proof they actually use.
 Local choice alone adds no Nymosium dependency. Use the
 [P112-017 r2 fixtures](persona-privacy-baseline.md#vectors) together
-with the comparisons below.
+with the comparisons below and the [P112-018 cases](persona-proof-feasibility.md#vectors).
+Record the intended observers as well as the decision for each step.
 
 | ID | Scenario and required result |
 | --- | --- |
@@ -663,8 +681,9 @@ over the predeclared limit even if withdrawal succeeds.
 
 ## Next actions
 
-In [P112-018](../112-nymosium.md#tracker) assess holder proofs and
-disclosure boundaries against P112-017 r2 and [G1–G6](#gates).
+Follow the [P112-018 handoff](persona-proof-feasibility.md#handoff)
+in the [tracker](../112-nymosium.md#tracker). Review the private
+and public paths separately before composing them.
 Run the public path end to end before a separate qualification on
 pinned revisions. Record refusals, evidence limits and unqualified
 routes. Keep Alpha N01–N18, the late-binding experiment and the

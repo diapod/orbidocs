@@ -88,6 +88,11 @@ Never derive K from a participant, matter or contact route.
 A narrow or pairwise key
 cannot become a standing author key by changing its label. Refuse
 the inverse conversion and unknown origins too.
+In [P112-018 NP10](112-nymosium/persona-proof-feasibility.md#registration)
+distinguish proof of local key origin from proof of first registration
+after B. Key generation alone cannot establish registry history.
+A new persona identifier bound to a round cannot certify a fresh
+signing key. Keep this alternative outside the r2 key rule.
 
 [P112](112-nymosium.md#issuance) reuses the independent nym seed.
 The participant signs a concealed commitment to its public descriptor

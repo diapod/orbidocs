@@ -2053,14 +2053,21 @@ treat successful shape tests as authority to enable the profile.
 
 ### Post-Alpha review of persona policies
 
-[P112-017](112-nymosium/persona-privacy-baseline.md#activation)
+[P112-017 r2](112-nymosium/persona-privacy-baseline.md#activation)
 requires independent admission of the complete successor view.
-P112-018 must compare the expanded matrix, clocks, PV1–PV4 and
-actual control at Genesis, enrollment, restore and live use.
-Keep P076-048 r1 and the Alpha matrix unchanged. Reject the
-persona candidate under NR04 even with matching pins. Require a separate
-revision before changing any frozen reference or admission rule.
-No roster of personas or mappings belongs in the pack.
+In [P112-018](112-nymosium/persona-proof-feasibility.md#activation)
+compare the expanded matrix, purposes, clocks, exceptions, PV1–PV4
+and actual control against an independently trusted profile digest
+at Genesis, installation, enrollment, restore and use. In NP09 give
+the counter and final verifier a common administrator after enrollment.
+Even with unchanged signed documents, suspend dependent new uses.
+Preserve the basis for historical review and protected appeals.
+
+Keep P076-048 r1 and the Alpha matrix unchanged. Reject the persona
+candidate under NR04 and N01D even with matching pins. A favorable
+[feasibility verdict](112-nymosium/persona-proof-feasibility.md#verdicts)
+grants no authority. A successor needs its own revision, mandate and
+consent. No roster of personas or mappings belongs in the pack.
 
 ### P076-019 (deferred) — remote co-signing
 

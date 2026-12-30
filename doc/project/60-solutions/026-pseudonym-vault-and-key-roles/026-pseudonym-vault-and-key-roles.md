@@ -369,6 +369,19 @@ and approval.
 NP01, NP07, NP09 and NP10 exercise independent lifetimes and recovery.
 No change to the existing fresh-key applicant or narrow key roles.
 
+[P112-018](../../40-proposals/112-nymosium/persona-proof-feasibility.md#registration)
+separates local key custody under H from registration history under B.
+Deletion in the vault cannot retire a key at the register.
+In NP07 check outstanding offline authority before successor use.
+In NP10, after B, require both refusal of a retired key restored from
+backup and first registration of a demonstrably fresh key. Neither
+local creation metadata alone nor an empty register proves first use.
+Never reconstruct a roster from public acts or extend B. The source
+of independent history remains unresolved. Defer on uncertainty.
+In the separate round experiment, a fresh persona identifier
+proves neither key freshness nor authorized succession. Treat
+reuse of the same visible key as a link across identifiers.
+
 ### Accountable issuance (proposed Alpha integration)
 
 [P112](../../40-proposals/112-nymosium.md#issuance) reuses the local

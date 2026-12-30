@@ -1116,8 +1116,11 @@ on the selected path. The isolated plans supply comparison data.
 Their freezes alone cannot close a Node dependency.
 
 **Separate post-Alpha proposal, 2026-12-29.** The [P112 pilot](112-nymosium/nym-personas-and-operation-proofs.md#acceptance)
-needs NP06 for any proposed direct-copy path. Check signed authorship
-and detached evidence independently of sender and transfer consent.
+needs [NP06](112-nymosium/persona-proof-feasibility.md#vectors)
+for any proposed direct-copy path. With relay-only consent, send no
+probe or offer. A copy route cannot carry a private reservation.
+Check signed authorship and detached evidence independently of
+sender and transfer consent.
 No new pair or receive authority enters frozen F2F. If the original
 evidence cannot travel intact, keep that route disabled pending a
 separate carrier revision and acceptance.

@@ -2874,8 +2874,15 @@ Keep the private comparison separate from final record ID verification.
 Agora receives no private tag, tag digest or refusal trace. In NP04
 the relay and readers see the same events for a refused second rating
 as for an abandoned local draft. A common author key grants no extra
-visibility or weight. Run NP03–NP07 and NP09 before enabling each
-route. No additional author kind is active here.
+visibility or weight.
+
+Under [P112-018](../../40-proposals/112-nymosium/persona-proof-feasibility.md#commit)
+the producer waits for the private decision to commit before handoff.
+In NP05 verify that partial preparation produces no relay submission.
+In NP06 reject detached evidence for a different final ID. Run
+NP03–NP07, NP09 and the
+[NP10 handoff](../023-artifact-delivery/023-artifact-delivery.md#persona-handoff)
+before enabling each route. No additional author kind is active here.
 
 ### Agora Post-MVP: Whisper Trace Carrier Contract
 

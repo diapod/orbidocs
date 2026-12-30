@@ -330,6 +330,10 @@ Count scheduled status rounds and retries against the original
 withdrawal deadline. In NP08 inspect public timing across W1 and W2,
 including corrections. Keep that comparison in the synthetic harness.
 Execution gains no permission to collect a persona's other acts.
+Use [P112-018 F-08](../../40-proposals/112-nymosium/persona-proof-feasibility.md#activation)
+to check a correction while key retirement or a suspension for
+shared control remains in force. Neither grants authority to act
+on another key or to withdraw a protected appeal.
 
 ### Implementation Seams and Compatibility Gate
 

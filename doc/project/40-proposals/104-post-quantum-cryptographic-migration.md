@@ -1862,7 +1862,8 @@ refused.
 
 <a id="persona-review"></a>
 
-**Post-Alpha persona review.** [P112-018](112-nymosium/nym-personas-and-operation-proofs.md#holder)
+**Post-Alpha persona review.**
+[P112-018](112-nymosium/persona-proof-feasibility.md#proof-review)
 requires [G5](112-nymosium/nym-personas-and-operation-proofs.md#gates)
 for the composed protocol. Review blind issuance, holder equality,
 possession, registration binding, tag correctness, signing domains,
@@ -1910,8 +1911,11 @@ and let eligibility match it to an unauthorized copy retained from
 enrollment, even without storing it again.
 
 Record one [G5 choice](112-nymosium/nym-personas-and-operation-proofs.md#counting)
-per domain and purpose before any wire freeze. These are review
-targets. Neither family has a qualified suite.
+per domain and purpose before any wire freeze. P112-017 r2 permits
+only A. Keep [G5 verdicts](112-nymosium/persona-proof-feasibility.md#verdicts)
+separate for all five purposes. Each remains `unresolved` pending
+evidence. B belongs to the independent P114 review. Neither family
+has a qualified suite.
 
 | Profile | Verifier view and required evidence |
 | --- | --- |
@@ -1930,8 +1934,19 @@ presents the pseudonym to the verifier. Its presentation alone
 does not supply A's digest-only view. Record assumptions, exposed
 inputs, proof bytes, peak memory, prover and verifier time and
 archive bounds for each choice. Run NP10 or PB08 as applicable.
-A failed budget defers admission. Changing the view requires a new
-privacy review, authority and version, never automatic fallback.
+For A include the horizon check without disclosing the lineage floor.
+Use the [NP10 workload](112-nymosium/persona-proof-feasibility.md#proof-review)
+on the least capable supported device class. Measure a reply with
+three independent A presentations for line, budget and mute, each
+with its own bridge if split. Never share a presentation across
+owners. Separately cost two presentations plus a verified-line check,
+the sealed token proof and candidate 2's hidden policy checks. These
+are hypotheses for a successor review. Compare elapsed time with
+remaining [preparation time](112-nymosium/persona-privacy-baseline.md#clocks)
+after status, propagation and clock margins. Distinguish a missing
+measurement from a demonstrated breach of a pinned limit. Both block
+admission. Changing the view requires a new privacy review, authority
+and version. Never fall back to B.
 
 **Post-Alpha research.** [P112-010](112-nymosium.md#late-context-binding)
 evaluates anonymous issuance and local Whisper context binding.
@@ -13096,6 +13111,9 @@ Repeat the matrix on the cutover build under P104-013.
 
 P104-009 records a superseded decision.
 Closing an implementation row requires its stated evidence.
+
+The post-Alpha [persona review](#persona-review) reports its evidence
+under [P112-018](112-nymosium.md#tracker). It stays outside P104-011.
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 | --- | --- | --- | --- | --- |

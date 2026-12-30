@@ -116,6 +116,26 @@ Shared implementation constraints:
   not documentation changes or adapter-only unit tests. Missing dependencies keep
   that consumer profile incomplete without reopening unrelated completed baselines.
 
+### Proposed persona handoff after Alpha {#persona-handoff}
+
+For [P035-022](../../40-proposals/035-agora-topic-addressed-record-relay.md#persona-admission)
+the producer checks the domain decision, required detached evidence
+and current consent before publication handoff. A failed private
+reservation produces the same publication traffic as an abandoned
+draft. Evaluate the private exchange separately under the
+[P112-018 transport review](../../40-proposals/112-nymosium/persona-proof-feasibility.md#transport).
+Existing delivery support alone establishes no privacy guarantee.
+
+In NP06 preserve the signed bytes and required detached evidence on
+each authorized route. Relay consent alone triggers no peer probe.
+In NP09 cancel after commit but before handoff. Enqueue nothing and
+leave the committed slot occupied. In NP10 reconcile uncertain handoff
+through authorized readback without resending. Erase private intent
+links and queued preparations by
+[Q](../../40-proposals/112-nymosium/persona-privacy-baseline.md#clocks)
+even on restart. Defer on uncertainty. A delivery ID cannot recover
+an erased private association or authorize another publication.
+
 ### Existing Delivery Plane
 
 The Inter-Node Artifact Channel (INAC) solution defines a direct artifact transfer

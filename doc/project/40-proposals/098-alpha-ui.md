@@ -1662,6 +1662,17 @@ before enrollment and on material change.
   the possible resources or identify a thread. Collusion, restored
   copies or a copied secret can expose further links.
 
+Apply the [G1 verdict](112-nymosium/persona-proof-feasibility.md#inference)
+for the selected profile locally. Never probe for live reservations.
+If an ordinary role can reliably identify the participant behind the
+key, refuse that profile. Acknowledging PV2 cannot override refusal.
+In NP09 repeat the N17 control and the sole-applicant cases for
+Whisper, ratings and thread entries. Explain the unavailable choice
+without revealing who requested a grant or how many people did so.
+Keep the draft private. [Hidden use](112-nymosium/persona-proof-feasibility.md#hidden-use)
+remains a research option. Any admitted alternative requires a
+separate choice and fresh approval.
+
 Separate [consent](112-nymosium/persona-privacy-baseline.md#consent)
 for enrollment, registration, issuance, an optional plan and each
 publication. Offer mixed counting only after an explicit
@@ -1670,8 +1681,8 @@ Before enrollment or registration explain why a credential over
 the holder secret `s` and retention of the lineage floor until the
 entitlement ends apply even to someone signing directly. A standing
 key remains optional. Declining the credential prevents joining
-that count. Never switch modes or
-register a key automatically. Review each route before any peer offer.
+that count. Never switch modes or register a key automatically.
+Review each route before any peer offer.
 Reserve privately before disclosing the chosen author to the issuer.
 Show a refused reservation only to the holder. Never notify the issuer
 or try a different author. Explain which actions remain unavailable
@@ -1690,9 +1701,15 @@ empty form and a fresh key. Offer no repeat or prefill action. Warn
 that reusing distinctive text or posting immediately after rollover
 can link both keys. In AU03–AU04 check this with a returning author,
 a first-time contributor and a restored cache.
-In NP09 decline mixed counting as a direct author. Verify that no
-credential, registration or submission follows. Separately cancel
-on a phone while a laptop holds a signed draft.
+
+Use the [P112-018 controls](112-nymosium/persona-proof-feasibility.md#vectors).
+In NP07 distinguish deleting a key locally from retiring its
+registered generation. In NP09 suspend dependent new uses on loss
+of operator independence. Show the affected scope and preserve access
+to protected help and appeals. In a separate NP09 run decline mixed
+counting as a direct author. Verify that no credential, registration
+or submission follows. Separately cancel on a phone while a laptop
+holds a signed draft.
 Require current consent before release. Repeat with a stricter
 audience and with a restored device. NP04 and NP08 check the
 reservation and status warnings. Electum and Messaging need separate

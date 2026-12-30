@@ -128,6 +128,17 @@ Neither the named Agora proxy nor encryption alone proves anonymity.
 External channels listed by [P098](../../40-proposals/098-alpha-ui.md#accountability-views)
 are offline guidance only. Never resolve, probe or select one as a fallback.
 
+### Post-Alpha persona reservations {#persona-transport}
+
+[P112-018 F-06](../../40-proposals/112-nymosium/persona-proof-feasibility.md#transport)
+reviews whether an admitted route can carry a private request and
+reply without exposing a failed attempt outside the allowed views.
+Use S010-001 to describe each observer. Include discovery, return
+traffic and retries in NP04, both on an idle path and under load.
+A named Agora egress result supplies no such evidence. Reject a
+route that distinguishes denial from abandonment for an observer
+required to see identical traffic. No automatic fallback.
+
 ### Privacy Integration Tracker
 
 This is the single-source tracker for the S010/P013 AD integration, not a claim

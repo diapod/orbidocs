@@ -332,6 +332,12 @@ against history independent of the backup, including withdrawals.
 Withhold new uses on unresolved continuity. Keep protected remedies
 and expiry available.
 
+For the separate [P112-018 review](../../40-proposals/112-nymosium/persona-proof-feasibility.md#activation)
+reuse NR04 to refuse the standing profile under Alpha pins. Even
+matching references cannot grant successor authority. NP09 also
+checks a change in actual control after installation. Preserve the
+accepted root and suspend dependent uses while control is uncertain.
+
 ### Acceptance Profile Root Seeding
 
 Based on:

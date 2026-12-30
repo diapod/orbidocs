@@ -556,6 +556,25 @@ in both deletion orders. Every reader stops counting at epoch end.
 Show the reply deadline and make the thread read-only at close.
 Local erasure alone cannot lift a mute or reset a live slot.
 
+For standing keys [P112-018 NP09](112-nymosium/persona-proof-feasibility.md#inference)
+compares the observed applications for grants with public records.
+Reject the exact-use profile if eligibility alone can identify the
+sole possible author of a rating, thread opening or first reply.
+For an opening compare the topic and opening round before the
+signed root ID exists. A private reservation does not conceal
+a successful issuance request from eligibility.
+
+In [P112-018 NP05](112-nymosium/persona-proof-feasibility.md#mute)
+separate two effects. A reader can filter a verified author line
+and its admitted successors in one thread. Other readers and posting
+rights are unaffected. A binding mute must instead stop that holder's
+replies on every admitted path. Test a decision taken after publication
+while the author is offline. Require enforcement across devices and
+author modes without a lookup from the post to the private counter.
+Compare enforcement on the verified line with a sealed token per
+reply. Neither is authorized by r2. If the check remains unproved,
+withhold the profile requiring it.
+
 ### 5. Discussion Surface Is a Later Attached Layer
 
 Future discussion surfaces may attach to the same resource identity through one
@@ -1914,7 +1933,7 @@ reverse dependency on P026-007/008 completion or on P098.
 
 | ID | Task | Status | Dependencies | Completion gate |
 |---|---|---|---|---|
-| P026-018 | Project scoped opinions and comments after Alpha | deferred | P112-014, P015-015, P035-021 | Exercise [scoped revisions](#scoped-revisions) with [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Check chosen author visibility without exposing private uniqueness keys. Run AU03–AU04 in both deletion orders with a new author at each cutoff. Verify [mixed admission and visibility](#rating-results) across staggered boundaries. Preserve one rating per epoch, thread mutes and budgets across retries and key changes. Verify refused draft and hidden-history parity, distinct thread authorship and no extra weight from aliases or direct copies. |
+| P026-018 | Project scoped opinions and comments after Alpha | deferred | P112-014, P015-015, P035-021 | Exercise [scoped revisions](#scoped-revisions) with [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Check chosen author visibility without exposing private uniqueness keys. Run AU03–AU04 in both deletion orders with a new author at each cutoff. Verify [mixed admission and visibility](#rating-results) across staggered boundaries. Preserve one rating per epoch, thread mutes and budgets across retries and key changes. P112-020 separately tests the [local filter and binding mute](112-nymosium/persona-proof-feasibility.md#mute) for standing authors in NP05. Verify refused draft and hidden-history parity, distinct thread authorship and no extra weight from aliases or direct copies. |
 
 ## Open Questions
 

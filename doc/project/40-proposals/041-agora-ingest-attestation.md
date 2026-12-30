@@ -310,7 +310,9 @@ For the post-Alpha [persona pilot](112-nymosium/nym-personas-and-operation-proof
 check [P035 admission](035-agora-topic-addressed-record-relay.md#persona-admission)
 before a new effect. Earlier intake can attest to the historical
 record. It cannot replace current key and grant status or a missing
-domain proof. Exercise delayed import after retirement in NP06–NP07.
+domain proof. In [NP06–NP07](112-nymosium/persona-proof-feasibility.md#vectors)
+try delayed import after retirement and a different signed ID with
+the old detached evidence. Neither creates a new effect.
 
 ### 5. Predicate Grammar for Tiered Access
 

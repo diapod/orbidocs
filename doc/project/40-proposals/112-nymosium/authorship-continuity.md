@@ -341,6 +341,16 @@ empty current result.
 
 ## Open questions before admission
 
+For the standing profile, [P112-018](persona-proof-feasibility.md#commit)
+adds a test of partial success across the line, allowance and mute
+owners. Exercise [a later mute](persona-proof-feasibility.md#mute)
+while the author is offline and the budget still permits a reply.
+Keep this separate from filtering an author on one device.
+In [NP09](persona-proof-feasibility.md#inference) compare a sole
+possible applicant for the pair or thread with several possible
+authors. Reject a standing profile that exposes the participant
+behind the public key to eligibility alone.
+
 P112-014 must demonstrate private finalization and prove the required
 continuity or absence after migration, restore and erasure. Measure
 joint observations by eligibility, issuer, reservation owner,

@@ -83,6 +83,12 @@ przestało się liczyć bez zmiany historycznych potwierdzeń.
 
 ### Proponowany stały nym autora po alfie
 
+W [P112-018 NP09](../../40-proposals/112-nymosium/persona-proof-feasibility.md#inference)
+sprawdź, czy urząd uprawnień potrafi przypisać stały klucz jedynemu
+autorowi na podstawie własnych danych i publicznych wpisów. Jeżeli
+tak, odrzuć tę konfigurację przed użyciem. Zachowaj warunek ujawnienia
+i nie udostępniaj szkicu.
+
 W [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
 zachowaj zakres źródła wyznaczony przez zweryfikowaną sprawę
 i epokę, nawet gdy autor świadomie ponownie używa publicznego

@@ -125,8 +125,15 @@ authenticated status for both key generation and grant. Leave
 counting and final authority with each consumer. Separate the private
 reservation check from verification of the signed record's final ID.
 No shared verifier cache, receipt or trace may join these views.
-Keep raw tags and proof transcripts out of counter archives. Exercise
-[NP02, NP04, NP06, NP09 and NP10](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#acceptance).
+
+Under [P112-018](../../40-proposals/112-nymosium/persona-proof-feasibility.md#relations)
+the counter would verify a scoped digest and the horizon predicate
+for the same hidden scope. Reject a raw tag even in memory. Keep
+the lineage floor at eligibility. Clear private proof transcripts
+on return, refusal or crash. Verify preparation and final commit
+for their own recipients and phases. Exercise
+[NP02–NP04, NP06 and NP09–NP10](../../40-proposals/112-nymosium/persona-proof-feasibility.md#vectors)
+separately from existing host acceptance.
 
 ## Acceptance
 

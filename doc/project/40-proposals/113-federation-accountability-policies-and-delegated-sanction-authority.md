@@ -618,13 +618,18 @@ explicitly.
 
 ### Standing personas after Alpha {#persona-effects}
 
-[P112-018](112-nymosium/nym-personas-and-operation-proofs.md#withdrawal)
+[P112-018](112-nymosium/persona-proof-feasibility.md#activation)
 must distinguish a scoped remedy from withdrawal of one grant and
 retirement of a signing key. Neither key reuse nor key retirement
-constitutes a finding. In NP08 verify the effect across matching
-aliases, including live source withdrawal where mandated, without
-expanding it to unrelated acts. Preserve the appeal path and verify
-corrections against independent key and grant status. A private tag
+constitutes a finding. In NP07 retire one key while a grant is live.
+In NP09 suspend a dependent path on loss of independent control.
+Neither event creates a sanction. Correction of a sanction cannot
+revive a retired key or clear that suspension. Keep protected
+filing and appeal available throughout.
+
+In NP08 verify the effect across matching aliases, including live
+source withdrawal where mandated. Leave unrelated acts unaffected.
+Verify corrections against independent key and grant status. A private tag
 for W1 cannot locate influence in W2. Require an authorized withdrawal
 path under [G4](112-nymosium/nym-personas-and-operation-proofs.md#gates)
 that works while the author is offline and within the original bound.

@@ -1524,7 +1524,10 @@ with the offline review below. Under existing pins it must fail.
 A separate successor would have to show the additional controllers,
 deadlines, consent boundaries and inference risks displayed by the
 node. Include what a failed second rating and a public change in two
-source statuses could reveal. No additional P105-019 mandate follows.
+source statuses could reveal. In [P112-018 NP09](112-nymosium/persona-proof-feasibility.md#activation)
+compare the offline display to the effective controllers after install.
+An unchanged pack can coexist with a new common administrator.
+No additional P105-019 mandate follows.
 
 #### P105-019 acceptance for Nymosium {#nymosium-review}
 

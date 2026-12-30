@@ -268,6 +268,18 @@ Reserve before revealing the chosen key to the issuer. In
 compare sparse and grouped status changes. Withdrawing influence
 in two contexts can link both histories even after a correction.
 
+Before admitting a standing key for Whisper, run the
+[P112-018 review](112-nymosium/persona-proof-feasibility.md#inference).
+Repeat [N17](112-nymosium/alpha-baseline.md#reservation-views) in NP09.
+Compare a sole issuance applicant, an unused successful request
+and two possible authors. Only the counter reserves the unit in
+this profile. Test [hidden use](112-nymosium/persona-proof-feasibility.md#hidden-use)
+separately, including withdrawal in NP08.
+If eligibility alone can reliably match a participant to the public
+key, reject that profile under G1 even with the PV2 warning. The
+link can expose every signed use of the key. Keep the draft local
+and require the author to choose any alternative explicitly.
+
 <a id="private-benefits"></a>
 
 The post-Alpha [P114 example](114-private-reputation-and-benefits-across-nyms.md#collection)

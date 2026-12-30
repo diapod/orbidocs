@@ -1173,9 +1173,18 @@ only change the documentary presentation.
 
 ### Post-Alpha persona boundaries
 
-For [P112-018](112-nymosium/nym-personas-and-operation-proofs.md#holder)
-review any new issuance exchanges against the explicit family,
-recipient and lifetime limits below. No current grant widens.
+For [P112-018](112-nymosium/persona-proof-feasibility.md#transport)
+check the authority for first contact, reservation, issuance, final
+verification and private reconciliation separately. Record the
+permitted family, audience, destination, lifetime and retry limits
+for each exchange. No current grant widens. In NP06 refuse a v4
+issuance invitation used for a counter request before any probe.
+
+In NP04 compare local abandonment with a private denial, including
+route setup, timing, sizes, retries and receipts. Check each observer
+and the declared joint views. A sealed payload alone cannot establish
+equivalence. Defer a route lacking authority or evidence of privacy.
+
 [P112-023](112-nymosium/nym-personas-and-operation-proofs.md#messaging)
 uses an accepted contact relationship. An introduction cannot
 supply receive consent, renew a passport or authorize bootstrap.

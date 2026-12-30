@@ -659,9 +659,10 @@ issuer vectors independent of P035 runtime admission.
 
 ## Standing persona credentials after Alpha {#persona-credentials}
 
-[P112-018](112-nymosium/nym-personas-and-operation-proofs.md#holder) proposes
-an explicit profile for several separately revocable grants on
-one selected public key. Under [G1–G6](112-nymosium/nym-personas-and-operation-proofs.md#gates)
+[P112-018](112-nymosium/persona-proof-feasibility.md#relations) reviews
+the [holder proof](112-nymosium/nym-personas-and-operation-proofs.md#holder)
+for several separately revocable grants on one selected public key.
+Under [G1–G6](112-nymosium/nym-personas-and-operation-proofs.md#gates)
 verify holder continuity from the private entitlement through the
 one-use commitment, ticket and sealed binding to the registration.
 Serialize first issuance by entitlement and first registration by
@@ -670,17 +671,32 @@ signatures alone cannot establish holder equality. Keep participant
 consent on the private leg. Preserve one sealed binding
 per certificate and one execution instruction per authorized act.
 
-Verify positive reservation evidence bound to the same hidden
-request without receiving a digest used for counting. Compare a
-losing second author with local abandonment in NP04, including
-after restore. Only the successful path reaches either office.
-Test distinct enrollment signer contributions for identical holder
-inputs, unchanged effective secrets on renewal and domain-specific
-reset checks under NP03. Keep the entitlement reference and
+Verify positive preparation for the same request without receiving
+a digest used for counting. The counter sees no clear use. In
+candidate 1 eligibility checks the exact use at issuance and the
+issuer at redemption. Compare [candidate 2](112-nymosium/persona-proof-feasibility.md#hidden-use)
+separately. It needs a reviewed change to the ticket and policy
+checks. In NP04 compare a losing second author with local abandonment,
+including after restore. Only a successful preparation can lead to
+contact with either office.
+
+For NP03 test distinct signer contributions to identical holder
+inputs at enrollment. On every renewal require proof of the same
+certified secret and the same authenticated entitlement as in the
+current credential. Switch issuance endpoints before, at and after
+the original E in a continuous renewal chain. Refuse a copied
+credential and matching secret under another entitlement. Never
+recover erased signer input. An expired credential alone cannot
+restart a chain.
+
+Keep the entitlement reference and
 [lineage floor](112-nymosium/persona-privacy-baseline.md#lifecycle)
-private to eligibility on the issuance path. Reapply the prior
-bound after every renewal. Test expiry of E during renewal and
-expiry of M with outstanding offline authority in NP10.
+private to eligibility on the issuance path. Apply the prior bound
+at every use, including after renewal. Require a proved horizon for
+the hidden scope at private reservation without a per-use query to
+eligibility. Defer on uncertainty. In NP10 test expiry of M with
+outstanding offline authority. After B test both refusal to reassign
+a retired key and acceptance of a provably fresh one.
 
 Keep the fresh-key rule for existing Whisper profiles. Version the
 request, issuance, status and presentation contracts where necessary.
@@ -969,7 +985,7 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-013 | Separate private exchange format from authority and identity before release | todo | P015-003; P013-PEX-001 | The next inner revision or PEX offer triggers this migration before adding another wrapper. Adopt a versioned shape, explicit stable grant family, artifact identity and replay namespace, and purpose-bound signature domains with the version in the signed preimage. Coordinate the cutover with the [AD identity namespace enablement gate](013-whisper-social-signal-exchange/author-disclosure-conditions.md#executor-and-accountable-abandonment), preserve historical readers and require a separately adopted bootstrap policy. Requalify ordinary issuance, joining Gate B and the four ADC release cells together before release. | P013-DFR-004; P013-ADC-005; P013-ADC-006 |
 | P015-014 | Limit status correlation in the accountable profile | todo | P112-003, P015-013 format freeze | Supply issuer vectors for short leases, renewal only on current clearance, scheduled effect and status batches, urgent withdrawal within the original bound, sparse topics and restarts. Keep source withdrawal available until final influence. P112-005 checks issuance and P112-008 qualifies N09/N17 end to end. |
 | P015-015 | Bind narrow opinion and comment credentials after Alpha | deferred | P112-014, P112-005, P015-013 | Qualify [discussion credentials](#discussion-credentials) against AU01–AU08 issuer fixtures. Prove exact-use isolation, idempotent reservation and renewal, shared rating and thread cutoffs with timely erasure, refusal on missing continuity and verified succession without a cross-scope handle. | P035-021, P026-018, P112-015 |
-| P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Qualify [holder and key checks](#persona-credentials) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Preserve the old issuer's refusal on reuse. | P112-020, P035-022 |
+| P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Qualify [holder and key checks](#persona-credentials) across E, M and B. Preserve the old issuer's refusal on reuse. | P112-020, P035-022 |
 
 ## Next Actions
 
