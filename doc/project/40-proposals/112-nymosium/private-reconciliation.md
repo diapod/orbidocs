@@ -113,10 +113,13 @@ from the decision being audited. Test an operator who aborts every
 attempt or withholds required contributions, then refuses to assist
 the audit. With intact witnesses require independent evidence of
 the affected duties and operators. If withholding the operator's
-own report prevents this, fail the independence test. On witness
-loss distinguish a proven but unattributed abort from an unresolved
-outcome. Never require the implicated party's assent to
-report incomplete coverage. A time witness cannot certify a disposition.
+own report prevents this, fail the independence test. Require
+evidence for the commitment and delivery duties separately.
+Apply [C-05](private-threshold-counting.md#availability-review)
+to distinguish an abort left unattributed by witness failure
+from a gap in coverage. Never require the implicated party's
+assent to report incomplete coverage. A time witness cannot
+certify a disposition.
 No new observer receives clear attempts or condition identifiers.
 
 Use fixed, padded checkpoint updates, including empty rounds.
@@ -194,7 +197,7 @@ would also have to keep the domains' evidence and access separate.
 | --- | --- |
 | PR01 · Replace one scheduled item by a duplicate with the same total. Omit an empty partition or falsely claim ineligibility. | Reject proven substitution or omission. Missing evidence leaves incomplete coverage. No verified zero. |
 | PR02 · Replay a durable update after restart. Restore a stale or conflicting checkpoint. | No second increment. Reject rollback and forks. A gap unresolved at expiry survives to review. |
-| PR03 · Interrupt three checks and withhold the operator's report. | Replay the MI05 silence, link cut and invalid delivery controls. Verify three affected points in the staggered trial and 30 in the concurrent trial after erasure, without inferring blame. On witness loss distinguish an unattributed abort from a gap. |
+| PR03 · Interrupt three checks and withhold the operator's report. | Replay the MI05 silence, link cut and invalid delivery controls. Verify three affected points in the staggered trial and 30 in the concurrent trial after erasure, without inferring blame. Count one `missed-contribution` for a valid share without its required commitment, also one when both are missing. Reject `unknown` with intact witnesses. On witness loss require independent proof of the abort and witness failure plus a verified tally update before accepting `unknown`. |
 | PR04 · Compare one condition with three under matched totals. Repeat with a sparse cohort. | Apply MI04 to observers, checkpoints, review and follow-up. No new link or unsafe release. Verify both erasure deadlines after restore. |
 | PR05 · Compare a second domain and run the [amount example](#comparison). | Reject substitution across purposes, epochs or units. A balanced sum with the wrong inputs fails. No return while pending and no second return on replay. Report set and amount evidence separately, including missing independent trials. |
 
