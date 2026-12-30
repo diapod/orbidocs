@@ -573,7 +573,7 @@ feed. Neither reads nor subscriptions may invoke MPC. See [HC01–HC08](112-nymo
 
 | ID | Task | Status | Dependencies | Acceptance |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Define the post-Alpha private coordination decision | todo | P112-024 r1, P015 contextual first emission | P013, P015 and S011 owners pin the question, fixed schedule, both tick modes and calendars, quota and reserve checks, both witness plans, reconciliation budget, required completion, independent closure, atomic pair and historical read model. After the [design review](112-nymosium/private-threshold-counting.md#design-review) supply an independent executable reference for [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) and HC01–HC08. Hand the fixtures to P112-025. Require a separate result from disclosure and a joint MV3 comparison with P013-ADC-012 before review under P112-018. No live authority. |
+| P013-COORD-001 | Define the post-Alpha private coordination decision | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), P015 contextual first emission | P013, P015 and S011 owners pin the question, fixed schedule, both tick modes and calendars, quota and reserve checks, both witness plans, reconciliation budget, required completion, independent closure, atomic pair and historical read model. Use the frozen contract to supply an independent executable reference for [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) and HC01–HC08. Hand the fixtures to P112-025. Require a separate result from disclosure and a joint MV3 comparison with P013-ADC-012 before review under P112-018. No live authority. |
 
 ### 6. Explicit consent gate
 

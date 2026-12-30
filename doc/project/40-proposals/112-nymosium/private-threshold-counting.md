@@ -1,7 +1,7 @@
 # P112-024 and P112-025 – Private counting of Whisper sources
 
-Status: **P112-024 revision 1, design freeze candidate, 2026-12-30.**
-[Design review](#design-review) prepared. Adoption pending. Post-Alpha.
+Status: **P112-024 revision 1 frozen for design on 2026-12-30.**
+The [design decision](#design-review) covers the shared post-Alpha contract.
 P112-025 remains an experiment plan. Both P013 reviews are open.
 Synthetic inputs only. No suite, operator mandate or deployment approved.
 
@@ -59,8 +59,8 @@ operators. Model them separately. Keep the existing P013 v1 counter,
 publications, coordination and release rules intact. Do not mix
 profiles in one total or run this experiment as a fallback.
 
-**Revision 1, 2026-12-30.** This proposed contract replaces the
-shared rules in [draft 2](#decision) for review. Keep two independent
+**Revision 1, 2026-12-30.** The [frozen contract](#design-review)
+supersedes the shared rules in draft 2. Keep two independent
 questions. A common counter with an unrestricted query interface
 would let owners isolate contributions. Review combinations before
 enabling them, even with separate owners. Retain the joint experiment
@@ -178,10 +178,13 @@ chooses the mode or draws a preferred instant.
   supply a round before opening the first. Collect applications
   through the last cutoff. Earlier intakes confer no positions,
   priority or advance view of occupancy. Pool contenders across
-  intakes before selection. Draw one independent private permutation
-  per round over the entire selected set and commit it at final
-  admission. Never allocate a late applicant only the ticks left
-  by an earlier intake.
+  intakes before selection. Draw privately once per round, independently
+  and uniformly over all complete assignments allowed by the fixed
+  rule. Commit the draw at final admission. Where each tick can take
+  at most one point, draw a uniform injection of the selected points
+  into the full set of admissible ticks. The draw also determines
+  which ticks stay unused. Never truncate the tick set to the number
+  of points or reserve positions for an earlier intake.
 
     Give the author a hiding confirmation of the bound terms. Reveal
     no tick, position, exact window or seed in that response. Operators
@@ -258,9 +261,10 @@ independently approved admission policy before taking requests.
 3. For private assignment check timing, permissions, phase order
    and expiry at **every** possible tick. Check C, quotas and all
    reservations jointly for every allowed assignment, including
-   previously booked work. A private permutation of a fixed batch
-   can preserve the same load at each tick. Exclude an incompatible
-   request before drawing. Never sample until an assignment fits.
+   previously booked work. With spare ticks, the real load at a tick
+   can vary across draws. Keep padded traffic fixed. Exclude an
+   incompatible request before drawing. Never sample until an
+   assignment fits.
 4. Charge a distinct authenticated application to its intake once,
    including a probe later refused for capacity. Use one durable order
    for applications, withdrawals, [retention changes](#shortening)
@@ -420,9 +424,10 @@ request. Never delay erasure for a witness. Before serving retries,
 writing or committing selection after restore, verify freshness
 against the current independently witnessed state, including intake
 closure. Fence stale writers. Never combine an earlier pending set
-with newer quota evidence. If freshness is uncertain, defer affected
-work. At pool close seal the outcome in the admission manifest and
-retire the checkpoint. Only final admissions create due points.
+with newer quota evidence. Missing inputs cannot prove withdrawal.
+At close, defer the whole affected pool if its joint state remains
+unverified. Seal the outcome in the admission manifest and retire
+the checkpoint. Only final admissions create due points.
 
 #### Unlinkable ADC author quotas {#author-quota}
 
@@ -471,9 +476,9 @@ that can coincide and a separate epoch unit for every duty even
 when ticks differ. If all duties can land together on a single tick
 in a permitted assignment, peak limits effectively cap the round
 at eight per author and nine per context in the reference run.
-Overlapping candidate sets alone do not imply this. A permutation
-with one duty per tick rules out that collision. Check the maximum
-joint load for each channel and step, including later messages.
+Overlapping candidate sets alone do not imply this. An injective
+draw rules out that collision. Check the maximum joint load for
+each channel and step, including later messages.
 Spend only the assigned peak units and the actual epoch demand once.
 Discard unused alternatives. An application charge stands even if
 no schedule is admitted.
@@ -724,7 +729,7 @@ The reconciler operates independently of the owners, input suppliers
 and decision quorum. Keep private assignment independent of those
 roles, the reconciler and the author. These are synthetic roles.
 Require P112-017 review of any additional H observation or retention
-before adoption.
+before adopting an H profile.
 The reference model relies on independent attestation of the
 protected fold. P112-026 may compare proof-based verification.
 Neither the decision quorum nor its owner can veto a coverage gap.
@@ -1339,6 +1344,13 @@ preserves the per-tick allowance at the cost of protected conflict
 and spent-set checks. Budget for those checks and witnessed
 recovery before admission.
 
+If the last copy of the updated state is lost after erasure but
+before the next witnessed checkpoint, recovery cannot distinguish
+a withdrawal from the loss of an eligible request. One withdrawal
+combined with that failure can cost the whole pool its booking
+opportunity. Deferral protects applicants from silent removal
+without extending retention.
+
 A private refusal can still distinguish holders when a permitted
 assignment would spend the same unit twice. Test what an applicant
 and its permitted coalition learn from that outcome separately from
@@ -1529,7 +1541,7 @@ assume the first transition can be covered one tick after evaluation.
 Use the atomic plan unless stated otherwise. For sequential delivery
 allow one more tick for the owner transition.
 Each prefix closes the tick before the next transition can use it.
-Measure the required work separately before adoption.
+Measure the required work separately before operational use.
 Unless explicitly omitted, all observations arrive on time.
 The error variants change only the indicated time bounds. The
 evaluation cut is pinned independently. For a live writer at tick t
@@ -1609,16 +1621,17 @@ Test withdrawal before acceptance independently.
 **Silent operator control.** In a separate run distribute the ten
 checks within each round at `e = 30 + 24j + 300k`, for slots
 `j = 0…9` and rounds `k = 0…2`. Assign one check per condition per
-round by one private permutation after the last intake.
-Each round admits all ten offsets above. Use one point per offset
-and draw uniformly over all ten positions independently per round.
+round by a uniform injective draw after the last intake. Each point
+admits all ten offsets in its round. With ten points each offset
+receives one point. Draw independently per round.
 For the matched exact control bind those same instants openly to
 the respective applicants. Keep the same window length and input
 histories. Send padded batches every tick, even
 when idle. In both runs require X's first contribution at e + 1.
-In the staggered run exactly one real point depends on each of
-the batches at 151, 451 and 751. Keep failure times fixed while varying
-the affected conditions. These parameters apply only to the fixture.
+In the staggered run with all ten points exactly one real point
+depends on each of the batches at 151, 451 and 751. Keep failure
+times fixed while varying the affected conditions. These parameters
+apply only to the fixture.
 
 | Case and variation | Expected observation |
 | --- | --- |
@@ -1657,6 +1670,7 @@ the affected conditions. These parameters apply only to the fixture.
 | MI04. Ask the verifier to retest a subset or a different draw. In a separate authorized control allow a common tick with the same two requests, fixed priority and spare capacity | Refuse the probe without a comparison. In the control reject the lower priority request before drawing for one author. Admit both for two authors. Export no conflict detail. Measure inference from the different decisions separately under the declared coalition bound. |
 | MI04. Match remaining requests and outcomes across individual shortening, ordinary withdrawal and padded absence. Include peers, the verifier and witnesses under their respective views | Match decisions and cadence for peers. Detect a change flag, an unchanged root on idle ticks or a removal signal in cleanup or restore traffic. Separately measure changed outcomes when a competitor qualifies or the withdrawn applicant exhausts its intake allowance. Reject excess inference. |
 | MI04. Split the staggered control 6 + 4 in each calendar. Give the author and witness intake membership and gaps. Inspect operator traffic before the draw. Expose six positions at the first cutoff as a control | In each matched private run all ten positions remain possible for each late applicant. The leaking control leaves four. Check the distribution too. Reject provisional maps or a second draw. Measure additional inference from successive admission results, carry-over limits, shortened retention and execution. |
+| MI04. Repeat the 6 + 4 split with the pre-commit withdrawal in MI05. Give each surviving point all ten offsets. As a control shuffle only the first nine | In the private draw each of the nine points has probability 1/10 at each offset. Each offset is vacant with probability 1/10 and retains padded traffic. Detect the fixed vacancy in the control. A gap at an idle offset counts no missed duty. |
 | MI04. On matched staggered histories combine the author and batch witness at 151, 451 and 751. Compare exact and private ticks before adding delivery, the owner or X | Exact timing can locate the affected check. With no other clues the private confirmation and the gap must leave all ten positions possible per round. Detect an exposed window and a singleton. Measure narrowing from retained history, other assignments, execution, acceptance and delivery. Reject excess inference even under private assignment. |
 | MI04. Repeat advance booking with real and idle traffic. Compare refusals from a personal limit, a full context and a protected share. Test a synthetic capacity-refusal aggregate for the delayed reviewer | Match the response shape and cadence. No detailed reason, free count or alert to another applicant. Test inference from the decision itself and repeated probes. In the harness count unique otherwise eligible refusals once against all eligible applications. Screen that separate view, including complements and sparse alerts. No addition to the live tally. |
 | MI04. Try nine ADC conditions plus one coordination slot, five pairs, multiple audiences, narrowing and handover. Split three misses by the same operator two plus one across purposes | Neither cohort reaches ten. No combined referral. Compare early and late owner misses under identical totals. Suppress any result revealing a reserved point or positive bit. |
@@ -1679,7 +1693,8 @@ the affected conditions. These parameters apply only to the fixture.
 | MI05. Restore after 5, 10, 20, 320, point expiry and epoch expiry. Replay a closed application. Lose the admission commit | The first intake closes at 5, the pool stops taking applications at 10. At 20 seal both rounds in the epoch run, only round one in the comparison. Defer on uncertain history or missed close. Never redraw. Check erasure on every copy. |
 | MI05. In the per-round run reach 24 author units across distinct ticks in round one. Restore after 20. Try a fresh epoch unit in round two. Repeat with 27 context units. Lose the carried evidence separately | Keep protected cumulative consumption through the last booking decision. Refuse the excess even with fresh peak capacity. Lost history blocks further booking. After 320 no quota history and no more admission in either run. Preserve prior commitments. |
 | MI05. In the 6 + 4 pool one author applies at 6 and at 7 shortens only that request's deadline to 9. Use independent applicants with spare capacity. At 9 try both exact replay and a fresh proof for the spent unit. Submit the last independent request at 9 | Erase the affected request by 9. Neither retry restores it or earns a new charge. At 10 seal intake and erase its spent set. Admit all nine remaining eligible schedules at 20 in unchanged relative priority. No peak or epoch spend, due point or miss for the removed request. With no other ADC conditions, reconcile nine internally and suppress operator totals at the minimum of ten. |
-| MI05. At 9 restore a replica from before withdrawal with the correct spent set. Try a stale checkpoint and a mixed snapshot. Repeat with the next witness checkpoint delayed beyond erasure | Fence the replica before exposing expired data, serving retries or selecting. With intact current state preserve all nine admissions. Defer on uncertainty. Erase by 9 even on witness delay. Verify the next checkpoint without the removed data. |
+| MI05. At 9 restore a replica from before withdrawal with the correct spent set. Try a stale checkpoint and a mixed snapshot. Repeat with the next witness checkpoint delayed beyond erasure | Fence the replica before exposing expired data, serving retries or selecting. Erase by 9 even on witness delay. With the protected update intact, verify the next checkpoint before close without the removed data and admit all nine at 20. |
+| MI05. After erasure at 9 lose the last updated copy before the next witnessed checkpoint. Only the earlier checkpoint survives at 20. Repeat with the same inputs missing through loss of an eligible request | In both cases defer and seal the entire affected pool at 20. No inferred withdrawal, partial selection, late draw or new due points. An unverified close leaves a coverage gap. |
 | MI05. In a separate run at 12 shorten the pending request's deadline to 14 after intake closes at 10. Try the same removal against another request and replay it after commit at 20 | Remove only the authorized pending request and erase by 14. Never reopen intake or recreate its spent set. Reject substitution. No late refund, cancellation or second draw. |
 | MI05. A shared capacity input expires at 19. Declare this before opening with normal close at 20. Separately shorten its lifetime at 7. Test a preauthorized close at 18, a delay past 19 and expiry at 9 instead | Refuse the known conflict before intake. On shortening, if safe, retain cutoff 10, commit at 18 and erase by 19 with unchanged external cadence. In both infeasible runs defer and seal the entire pending pool, erase by the new deadline and admit no subset. Seal the epoch if cumulative evidence expires. |
 | MI05. Leave the availability investigation open through tick 129599 | At 129600 close it as inconclusive. Erase all referrals, working copies and results. Restore at 129601 and verify no audit material survives, including at the oversight recipient. No automatic transfer to P113. |
@@ -1744,17 +1759,20 @@ purpose and case. A reference trace cannot qualify a proof system.
 
 ## Design review for revision 1 {#design-review}
 
-**2026-12-30. Proposed freeze scope.** C-01–C-07, MV1–MV3 and
-MI01–MI05 specify the shared decision and its limits. The table
-derives expectations from owner rules and synthetic histories for
-review before adoption. It records no operator approval or runtime
+**2026-12-30. Design decision.** Freeze C-01–C-07, MV1–MV3 and
+MI01–MI05 as P112-024 revision 1. This closes the shared design
+review. Changes to its rules, authority boundaries or expected
+outcomes require a new revision linked to this one.
+
+The table derives the expected outcomes from owner rules and
+synthetic histories. It records no operator approval or runtime
 result. The H and late-binding trials have separate verdicts.
 
 | Scope | Independent check for the design decision | Evidence still due |
 | --- | --- | --- |
 | C-01, MI01 | From [ADC](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#counting-rule) and [coordination](../013-whisper-social-signal-exchange.md#private-coordination), A and B give one other author but two participants. At minimum two only coordination passes. | P013 supplies independent executable cases for each purpose. |
 | C-02, C-03, MI02 | Start from the admitted inventory, [P015 slots](../015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#renewal-preview-and-first-emission) and [P113 effects](../113-federation-accountability-policies-and-delegated-sanction-authority.md#persona-effects). An unchanged Boolean cannot repair an omitted input or authorize an extra point. | Each adapter demonstrates coverage and continuity under omission and restore. |
-| C-02, MI03–MI05 | A per-epoch author tag or overlapping serials visible to a verifier distinguish the two-context histories. An early assignment of six known positions leaves four. Individual expiry removes one request. Only shared expiry may stop the pool. | P112 and P013 must demonstrate [holder continuity](../112-nymosium.md#epoch-secret), protected spending for all [three families](#author-quota), the pooled draw and irreversible close. P104 reviews the proof and joint views before any real ADC use. Keep the synthetic verdict separate. |
+| C-02, MI03–MI05 | A per-epoch author tag or overlapping serials visible to a verifier distinguish the two-context histories. An early assignment of six known positions leaves four. After one withdrawal each of nine points can occupy any of ten ticks. Individual expiry alone removes one request. Shared expiry or an unverifiable joint state at close can defer the pool. | P112 and P013 must demonstrate [holder continuity](../112-nymosium.md#epoch-secret), protected spending for all [three families](#author-quota), the pooled draw and irreversible close. P104 reviews the proof and joint views before any real ADC use. Keep the synthetic verdict separate. |
 | C-02, C-04, MI03 | With ε = 1 and D = 897 the bound is 894. An observation at q needs q − 1 ≥ e and q + 1 ≤ 894. At 892 only one prefix fits. Ten duties fill C. Priority selects nine or two units in the indivisible 8 + 1 + 1 case. Check every possible assignment and compare [calendar](#booking-calendar) delay with retention. | P013 verifies both journal orders and admission under measured load. |
 | C-05, MI04 | Enumerate [MV3](#joint-inference) with A and B surviving. At equal minima the two answers together determine the protected total. Reject joint use. Screen oversight independently. | [P104](../104-post-quantum-cryptographic-migration.md#persona-review) and privacy reviewers assess real views and archives. |
 | C-05, C-06, MI05 | Count one disposition per scheduled point. Three missed batches affect three or thirty duties. Missing closure cannot support a verified zero. Restore after both erasure boundaries. | [P112-026](private-reconciliation.md#acceptance) tests independent reconciliation. [P081-024](../081-horizontal-protocol-primitives.md#private-reconciliation) decides reuse separately. |
@@ -1762,13 +1780,12 @@ result. The H and late-binding trials have separate verdicts.
 
 ## Next actions
 
-1. For [P112-024](../112-nymosium.md#tracker) record the decision
-   on this [review](#design-review) with P013, P015, P081 and P104.
-   Preserve unresolved implementation and privacy hypotheses. The
-   design freeze can precede both executable reference campaigns.
+1. Build two independent executable references for [revision 1](#design-review).
    [P013-ADC-012](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
-   and [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination)
-   define the two evidence reviews.
+   checks disclosure.
+   [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination)
+   checks first emission. Report MI01–MI05 separately for each.
+   Keep the implementation and privacy questions open until tested.
 2. P112-025 runs H first with one verdict per purpose and a
    separate joint verdict. Return per-case evidence or a reason to
    stop to [P112-018](persona-proof-feasibility.md#verdicts). Record
