@@ -437,15 +437,16 @@ after an abort. The witness can observe which operator's batch is
 missing. It must see no activity per question.
 
 Bind a real duty privately to a verified reservation, party, step
-and deadline. Prove that the committed share was valid and made
-available by the deadline through the agreed channel. Committing
-and then withholding the share must fail this check. A complete
-witnessed prefix must cover all expected senders and the delivery
-cutoff. Use an independently witnessed delivery record in addition
-to the commitment. Pad this channel and its acknowledgements on
-the same fixed schedule, including empty rounds. A complete
-prefix with an empty delivery slot can prove absence. A gap in
-the prefix cannot. Verify timely delivery or its absence privately
+and deadline. Require both a valid, timely commitment and a valid
+matching share made available on time through the agreed channel.
+A valid share cannot replace a missing or invalid commitment.
+A commitment alone cannot establish delivery. Require a complete
+witnessed prefix for each channel through its own cutoff, covering
+every scheduled sender. Witness delivery independently of the
+commitment. Pad both channels and their acknowledgements on the
+same fixed schedule, including empty rounds. An empty required
+slot in a complete prefix can prove absence. A gap in the prefix
+cannot. Verify timely delivery or its absence privately
 before erasure. The witness attests time and order only. It never
 evaluates a share or learns which obligations were real. A claim
 by a recipient alone cannot establish omission.
@@ -496,16 +497,17 @@ Group across conditions and contexts by the epoch of evaluation.
 
 - After reservation count at most one [interruption](#contribution)
   per point. Attribute an authenticated abort to its role and operator.
-  Count a proven missing or invalid contribution under a separate
-  `missed-contribution` category for the responsible role and operator.
+  Count a proven failure of either the commitment or the delivery
+  under `missed-contribution` for the responsible role and operator.
   Count affected points. A retry or a second failed message for
   the same point adds nothing.
-- Use `unknown` only for an independently established abort whose
-  attribution cannot be verified, for example on witness failure.
-  Keep it outside operator totals. With intact evidence a failure
-  to identify a missing or invalid contribution fails the trial.
-  A timeout alone proves neither abort nor omission. If the outcome
-  itself lacks evidence, mark coverage incomplete.
+- Use `unknown` only when an independently proven abort cannot be
+  attributed because a required witness failed. Keep it outside
+  operator totals. Require independent evidence of witness failure
+  and a verified tally update. A timeout alone proves neither abort
+  nor omission. If these checks fail, mark coverage incomplete.
+  Failure to attribute a proven breach with intact witnesses also
+  fails the reference trial.
 - Count a miss against the scheduled owner only when the point
   was due and eligible and a complete journal proves there was
   no reservation. This locates the missed duty without assigning fault.
@@ -1145,8 +1147,9 @@ the affected conditions. These parameters apply only to the fixture.
 | MI05. Complete `below` at 896 with zero error in the 895 trial. Repeat at upper bound 894 in the one-second error trial | Verify the protected update by 898 and 896 respectively. No interruption. Erase point evidence at 899 and 897. Withhold the update until erasure and require incomplete coverage. A late proof or restored copy cannot repair it. |
 | MI05. Give one condition three due proposal points. Repeat with three due checks for one unclaimed emission slot. Inject a signed abort by computing party X after each reservation. Retry and restore a replica | Three spent points, three `Deferred` results. Verify attribution before erasure. No bit, proposal, replacement point or fallback. In the covered run the reviewer sees exactly three aborts by X after all attempt records are gone. Refer for investigation. In the sparse run verify three only in the synthetic reference and suppress the breakdown. |
 | MI05. X omits the three scheduled batches in the staggered control. Repeat with an external link cut and with no assistance from X during audit | In either covered run verify three spent deferred points, 27 healthy checks and a single `missed-contribution` total of three for X after point erasure. Trigger the same screened review. No finding of fault. With ten simultaneous duties at each loss expect 30 affected points. An idle batch loss adds zero. |
+| MI05. Deliver a valid share on time but omit its commitment, submit an authenticated invalid commitment or commit after the deadline. Repeat with both requirements missed. Separately correct the error before the cutoff | With complete prefixes and no earlier terminal event, defer the failed point without a bit. Count one `missed-contribution` for X even if both duties failed. A timely valid correction leaves no miss. Padding cannot satisfy a real duty. |
 | MI05. On one reserved point supply an authenticated invalid share, withhold a committed share or replay an earlier batch. Independently test two failed steps, a retry, a later signed abort and a false recipient complaint | Count each proven breach once per affected point in the first terminal category. Reject substitution. No second charge. An independently verified valid delivery defeats a false complaint. |
-| MI05. Omit a witness prefix. Separately retain independent evidence of termination without attribution | No inferred duty breach. For an unresolved outcome mark coverage incomplete. For a proven abort with no attribution record only `unknown`. Under partial coverage two proven disjoint misses give at most a screened lower bound of two. |
+| MI05. Omit a witness prefix. Independently vary proof of abort, loss of the witness needed for attribution and verification of the tally update. Repeat with intact witnesses but an operator withholding its own report | Never infer a breach from the gap. Only a proven abort left unattributed by proven witness failure with a verified update gives one `unknown` outside operator totals. Missing any of these proofs leaves incomplete coverage. Two verified disjoint misses then give only a screened lower bound of two. With intact witnesses require attribution of the proven missed duty or fail the trial. |
 | MI05. On one schedule prove an abort despite loss of its attribution witness, then skip the next two eligible checks. On another schedule lawfully close the remaining phase | In the synthetic tally expect one `unknown` abort and two misses by the scheduled owner. No count for cancellations or healthy controls. Suppress one miss or falsely label it ineligible. Require detection and independent review of incomplete coverage. No reconstruction from erased attempts. |
 | MI05. Drop the owner's entire report. Separately crash between the last checkpoint and point erasure, then restore a stale tally | With intact independent evidence reproduce the update without the report. With no verifiable fold by erasure require incomplete coverage, even if a replica reports zero. Never extend retention. If a valid checkpoint already includes the update, recover it once. |
 | MI05. In a separate positive trial with A, B and C lose the time witness after the verified comparison but before witnessed acceptance | Defer acceptance. If unresolved at erasure mark coverage incomplete. Charge the already observed bit to MI04. No new query, publication or presumed abort. A missing receipt alone cannot establish the slot is free. |
