@@ -1679,6 +1679,9 @@ before enrollment and on material change.
 - **[MV2, coordination](112-nymosium/private-threshold-counting.md#emission-inference).**
   A room proposal shows that enough sources participated at that
   point. Its timing alongside a release can suggest who took part.
+  When everyone knows all scheduled checks ran and every success
+  would have been delivered, even the final absence of a proposal
+  can reveal the result. Contrast that case with a missed check.
   Show a historical crossing without a count, report links or a
   live support indicator. Ask separately before joining a room.
 

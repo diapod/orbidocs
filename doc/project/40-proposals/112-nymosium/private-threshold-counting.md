@@ -287,16 +287,30 @@ without extending either deadline. Pad updates on the common
 schedule. A witness receives only a hiding batch commitment,
 never an entitlement or its activity.
 
+**At redemption.** Use the latest independently witnessed checkpoint
+required by the common schedule at the instant of the serialized
+spend. All replicas must agree on it. The holder proves inclusion
+of this ticket's handle under the same hidden entitlement against
+that checkpoint. Verify locally. No callback or handle-specific
+update request. A later required head invalidates a prepared proof
+before spend. Defer on missing coverage without extending Q or the
+ticket lease. Refuse a proved fork, rollback or substitution.
+A retry of an accepted spend cannot create a new spend.
+
+Treat the presentation as an issuer observation in MH03. Hide the
+entitlement, any stable lookup label or path, the position and the
+first checkpoint containing the entry. Only the current common head
+may be visible. Check that updates can be obtained without exposing
+redemption. A single possible insertion interval can itself reveal
+timing. Measure that residual from the ticket's permitted view.
+
+**At the counting cut.** Use the checkpoint required for this
+decision, even if it is newer than the one used at redemption.
 Inside MPC verify that the supplied set is exactly the live range
-for the X1 target against that checkpoint. Check origins, continuity
-from the previous cut and authorized expiry. Cover unused tickets
-too. Require the issuer to verify inclusion of the same handle
-under the qualified entitlement before accepting a ticket. Keep
-the entitlement and log position hidden. No spend callback.
-At redemption, a signed ticket without witnessed inclusion cannot
-produce a grant. This covers omission before checkpointing.
-At decision time, verify the issuer's full admission history
-independently. Bind both offices' coverage to the mandatory cut.
+for the X1 target. Check origins, continuity from the previous cut
+and authorized expiry. Cover unused tickets too. Verify the issuer's
+full admission history independently. Bind both offices' coverage
+to the mandatory cut.
 An inclusion receipt, an office's own latest head or signatures
 on the selected rows alone cannot certify a complete live range.
 
@@ -308,6 +322,32 @@ at L. Do not retain a chain of linkable per-person commitments.
 This is a proof obligation. No witness, log or extra access is
 authorized by H. If completeness needs a new view or longer retention,
 stop and return the design to P112-017.
+
+**Design precedents only.** Compare [CONIKS](https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/melara),
+[SEEMless](https://www.microsoft.com/en-us/research/publication/seemless-secure-end-to-end-encrypted-messaging-with-less-trust/)
+and [Parakeet](https://www.ndss-symposium.org/wp-content/uploads/2023/02/ndss2023_f545_paper.pdf)
+for checkpoint consistency and audit. Verify issuer privacy and
+erasure separately. Reject a design that exposes a stable entitlement
+label to the issuer or retains recoverable per-entitlement history
+past L, including in update material, replicas or backups.
+
+#### Issuer observations at redemption {#issuer-observations}
+
+For MH03 use two new keys, two handles and two distinct contexts.
+In one history the handles belong to one entitlement, in the other
+to two. Hold public acts, issuer-visible uses, timing, routes and
+the schedule fixed. Match the padded background load. Compare
+distributions over fresh proofs, including sizes, failures, retries
+and restored state. No issuer or coalition of its replicas may
+distinguish the assignments beyond the predeclared limit. Repeat
+with different insertion rounds under the same redemption head.
+Use a checkpoint cadence allowing more than one insertion round
+within the original ticket lease. If that is impossible, record
+the timing bound and leave this comparison unresolved.
+Detect controls with a stable entitlement label and a disclosed
+first checkpoint separately. Report timing learned from existing
+inputs separately from any additional signal in the proof. Stop
+if the proof needs a new issuer view under H.
 
 ### Disclosure fixture {#fixture}
 
@@ -383,8 +423,10 @@ can move the schedule.
 
 For NP08 use three independent schedules instead. Pin a single
 first-emission opportunity in each at 899, 900 or 901 seconds,
-respectively. Keep the order just after 0 and use unchanged I3
-throughout. Require cut 600 at 899 and cut 900 at 900 and 901.
+respectively. Use coordination row two throughout, with the I3
+order just after 0, no correction and no earlier emission. Require
+cut 600 at 899 and cut 900 at 900 and 901. At each point the
+reference counts are 1, 2 and 2. Freeze only the W2 and Z pairs.
 Repeat with a missing cut. The private check must defer and emit
 nothing, even when the previous evidence is only 300 seconds old.
 Run the reader checks on a valid pair, a stale-at-commit pair
@@ -509,12 +551,30 @@ and a combined owner. If two public reports already identify the
 pair, concealing the count cannot erase that observation.
 Apply the same disclosure and rejection rules as MV1.
 
+For the public-report control assume participation of unprotected
+reports is visible to the same audience as the reports. This is
+a worst-case fixture assumption, not a new public field. Protected
+participation remains private. Repeat with participation hidden
+to separate its contribution from timing and inventory knowledge.
+
 Compare coordination rows three and four with the same visible
 reports, two prior sources in W2 and one known I3. At 450 only
 row four emits for W2. The owner can observe the two decisions.
-A reader sees only deliveries. Delay the W2 pair in row four.
-Until delivery, the absence of an announcement is compatible with
-either outcome. A negative decision remains private.
+Delay the W2 pair in row four. Before delivery a reader can see
+the same silence in both histories.
+
+For the bounded-delivery control assume a public epoch end at
+43200 and delivery of every accepted pair to this audience by
+43500 inclusive. These are synthetic seconds relative to `t_K`.
+Observe just before, at and after the deadline, processing due
+deliveries first. If delivery is known to be complete, a missing
+pair at that point rules out emission. If every scheduled check is known
+to have completed and a positive result would have committed,
+absence also reveals that none met the threshold. Compare the
+resulting inference with the owner's. Repeat with an unavailable
+check, failed commit and unbounded delivery separately. Silence
+alone cannot distinguish these causes. Never emit a negative
+receipt or use absence to establish an exclusion.
 
 ## Failure modes and mitigations
 
@@ -543,6 +603,20 @@ disclosure vectors MH01–MH04 and the [coordination vectors](#coordination-acce
 distinct. Repeat the handle omissions, outages, time bounds and
 erasure checks on both routes.
 
+### Assignment to P112-018 {#np-map}
+
+Each case has one primary NP assignment. Reuse its evidence in
+other reviews. LC references are comparisons for P112-010 only.
+
+| Review | Common | Disclosure | Coordination |
+| --- | --- | --- | --- |
+| NP02 · Binding and coverage | MI02 | MH02 | HC03 |
+| NP08 · Selective effect and commit | MI01, MI03 | MH01 | HC01, HC02, HC04 |
+| NP09 · Observations | MI04 | MH03 | HC08 |
+| NP10 · Failure and recovery | MI05 | MH04 | HC05, HC06, HC07 |
+
+### Common and disclosure cases {#decision-cases}
+
 | Case | Expected result |
 | --- | --- |
 | MI01 · P013 parity | Compare below, at and above threshold. Exercise copies, renewal, two nyms for one source, retraction, revoked representatives and unrelated authors. Apply exact author exclusion and later-epoch N + 1 only in ADC where applicable. Test coordination participation and its unchanged minimum. Refuse mixed scopes and cross-purpose evidence. |
@@ -551,8 +625,8 @@ erasure checks on both routes.
 | MI04 · Observations | Include the owners in [MV1](#owner-view) and [MV2](#emission-inference) with exact prior counts, inventories and every authorized bit and its time. Compare an idle round with a seeded leak of one decision per round, including unused opportunities. Detect the leak. Require no fresh bit from a round alone, a retry or an out-of-schedule attempt. Pin observers, allowed views, coalition bound, trials and leakage limits first. Apply the [LC08 output comparison](../112-nymosium.md#mpc-acceptance) against matched Alpha and the declared ceiling. Compare equal public inputs and outputs separately from threshold flips. Refuse probes. Detect a seeded match leak. |
 | MI05 · Outage and erasure | Drop quorum, delay a cut and restore a stale replica. Defer at the first missing boundary. Verify recovery, erasure and resource budgets across replicas and backups. No late decision or weaker route. |
 | MH01 · NP08 and LC05 | Reproduce all [fixture rows](#fixture) offline. Test both sides of the five-minute cut and seconds 899, 900 and 901 after I3. At 899 do not accept a stale result that already missed its cut. With full coverage require selective withdrawal by 900. With a gap defer even at 900 and 901. Preserve Z and another author's weight. At each point require two readers to verify only committed releases, reject stale-at-commit evidence and observe no I3 slot update. No release yields no public result. Test a continuing effect in a new epoch without reusing the old joins. |
-| MH02 · NP02 and LC07 | Cross devices, replicas, renewals and unused tickets. Give Ola one W2 admission path. In separate trials drop its redeemed handle at the issuer and its qualified handle at eligibility. Also leave it out before checkpointing and attempt redemption. In row four the unchecked omission changes `below` to `met`. In row three it leaves `met` unchanged. Require no grant on a missing inclusion proof and no decision bit on incomplete coverage in either row. Omit an unused ticket too. Replay a stale checkpoint and fork one replica. Withhold an anchor and require deferral. Test a valid but unrelated X1 commitment and conflicting revisions. Check the original L cutoff and no fresh act lookup. |
-| MH03 · NP09 and LC08 | Hold public observations fixed. Swap applicants and vary redemption independently. Require identical eligibility views for unused and used tickets, including cleanup. Compare issuer, computing parties, both offices together and independent readers. Separately run [MV1](#owner-view) on rows four and five with pre-I3 proposals. Give the owner both inventories, exact baseline counts and the ordered proposal and commit bits with their times. Measure W2 participation and candidate-pair narrowing. Include release timing. Detect two flips in row four and only W1 in row five. Detect grouping by one-sided PSI. Measure sparse rounds and correction. Reject any excess over H's own limits as well. |
+| MH02 · NP02 and LC07 | Cross devices, replicas, renewals and unused tickets. Give Ola one W2 admission path. In separate trials drop its redeemed handle at the issuer and its qualified handle at eligibility. Also leave it out before checkpointing and attempt redemption. Advance the required checkpoint between proof and spend. A proof for the old head cannot support a new spend. In row four the unchecked omission changes `below` to `met`. In row three it leaves `met` unchanged. Require no grant on a missing inclusion proof and no decision bit on incomplete coverage in either row. Omit an unused ticket too. Replay a stale checkpoint and fork one replica. Withhold an anchor and require deferral. Test a valid but unrelated X1 commitment and conflicting revisions. Check the original L cutoff and no fresh act lookup. |
+| MH03 · NP09 and LC08 | Hold public observations fixed. Swap applicants and vary redemption independently. Require identical eligibility views for unused and used tickets, including cleanup. Run the [issuer comparison](#issuer-observations) with one and two entitlements. Detect both seeded leaks. Compare computing parties, both offices together and independent readers. Separately run [MV1](#owner-view) on rows four and five with pre-I3 proposals. Give the owner both inventories, exact baseline counts and the ordered proposal and commit bits with their times. Measure W2 participation and candidate-pair narrowing. Include release timing. Detect two flips in row four and only W1 in row five. Detect grouping by one-sided PSI. Measure sparse rounds and correction. Reject any excess over H's own limits as well. |
 | MH04 · NP10 | Inspect every retained view at expiry and after restore. Require zero author traffic after disconnect. Simulate an interrupted run and a correction after epoch end. Preserve appeal and historical evidence without new weight. Record costs and any need for extra retention. |
 
 ### P013-COORD-001 and P112-025 acceptance {#coordination-acceptance}
@@ -570,7 +644,7 @@ purpose and case. A reference trace cannot qualify a proof system.
 | HC05 · Crash | Crash before commitment, after acceptance but before finalizing drafts, after signing and between deliveries. Before acceptance require fresh authority once the original check is spent. After acceptance reproduce the same pair from the receipt, then reuse saved signed bytes. A partial pair cannot authorize a room step. Restore an old cache and replay a foreign pair. Neither rearms nor claims the local slot. Defer on uncertain history. |
 | HC06 · Readers | Two independent readers verify the pair offline after expiry. Reject a substituted proposal, status cut, threshold link, missing proof or incompatible version. Compare two and many sources. Inspect envelopes, proof size, local views, feeds, audit exports and logs for filtered counts, contributor record IDs, commitments usable for guessing and hidden per-source changes. Detect a seeded v2 leak and a size that scales with the count. |
 | HC07 · No polling | Poll, restart and rebuild before and after the crossing. Lose a negative response, race a second replica and retry the same opportunity with a changed cut or nonce. Require zero extra evaluations and no public negative result. Confirm the original pair survives an I3 drop, correction and epoch end. A new action requiring live support cannot rely on that pair. |
-| HC08 · Inference | Apply MI04 to MV2 and then MV1 plus MV2. Vary sparse and mixed cohorts, retries and delayed delivery. Test the public observer, projection owner, ADC owner and their combined view. Compare coordination rows three and four with and without delivery. Detect the two-public-report control. Reject excess inference or a hidden link across purposes. |
+| HC08 · Inference | Apply MI04 to MV2 and then MV1 plus MV2. Vary sparse and mixed cohorts, retries and delayed delivery. Test the public observer, projection owner, ADC owner and their combined view. Compare coordination rows three and four at 43499, 43500 and 43501 with visible and hidden participation. Require the [MV2](#emission-inference) inference only under the stated completeness assumptions. Detect the two-public-report control. Reject excess inference or a hidden link across purposes. |
 
 ## Next actions
 
