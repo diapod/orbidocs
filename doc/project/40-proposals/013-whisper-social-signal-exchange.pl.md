@@ -498,9 +498,12 @@ utworzenia pokoju. Nie musi przy tym poznawać dokładnej liczby
 źródeł ani listy uwzględnionych wpisów. M4 i dotychczasowy profil
 kontekstowy v2 pozostają bez zmian.
 
-1. Autorytet projekcji ustala zgodnie z przyjętą polityką krąg
-   odbiorców, próg, harmonogram i miejsce na pierwszą emisję dla
-   danego kontekstu i epoki. Sprawdza, czy odbiorcom wolno ujawnić
+1. Przyjęcie polityki ustala krąg odbiorców, próg, harmonogram
+   i miejsce na pierwszą emisję dla danego kontekstu i epoki.
+   Autorytet projekcji sprawdza niezależne umocowanie. Nie może
+   dopisywać, przesuwać ani wybiórczo odwoływać prób. Przyszłe
+   próby koordynacji można odwołać tylko przez uprawnione zamknięcie
+   całej fazy. Autorytet sprawdza, czy odbiorcom wolno ujawnić
    samą sprawę. Nawet skrót może ją zdradzić. Jeśli zakres zgody
    na to nie pozwala, wstrzymuje publikację obu rekordów.
 2. W wyznaczonym terminie zleca [P112-024](112-nymosium/private-threshold-counting.md#purposes)
@@ -526,11 +529,29 @@ kontekstowy v2 pozostają bez zmian.
    sprawdzenia. Dołączenie do pokoju i ujawnienie chronionej treści
    wymagają odrębnych zgód.
 
+**Rewizja 1 P112-024.** We wszystkich replikach powiąż [wyznaczoną próbę](112-nymosium/private-threshold-counting.md#opportunity)
+z oboma pierwotnymi miejscami na emisję. Wymagaj [kompletnej historii](112-nymosium/private-threshold-counting.md#input-coverage)
+do chwili decyzji i [poświadczenia chwili oraz kolejności](112-nymosium/private-threshold-counting.md#commit)
+zatwierdzenia pary. Cały poświadczony przedział czasu musi się
+mieścić w jednej rundzie i w oknie próby. Na niezależnej projekcji
+sprawdź wielokrotne przerywanie prób i spóźnione poświadczenia.
+Zgodnie z [regułami retencji](112-nymosium/private-threshold-counting.md#retention)
+oddziel zapis wykorzystania próby od trwałego zapisu pary.
+Przed dopuszczeniem obu zastosowań łącznie sprawdź [MV3](112-nymosium/private-threshold-counting.md#joint-inference).
+Dodatni wynik koordynacji i ujemny wynik ADC wyznaczają przedział
+możliwej liczby źródeł. Sprawdź różne progi przy znanych wcześniej
+ograniczeniach oraz osobno dopuszczalną późniejszą epokę. Przy
+równych progach bazowych poznamy dokładną liczbę źródeł. Tylko
+w pierwotnej epoce wynika z tego również udział źródła autora.
+Odrzuć połączenie, jeśli pozwala jednoznacznie ustalić którykolwiek
+z tych wcześniej nieznanych, chronionych faktów.
+
 **Proponowane artefakty.** W `whisper-threshold-reached.v3` sprawdź
 publiczny zakres, epokę i jej koniec, autorytet projekcji, odwołanie
 do polityki, próg, jego identyfikator i rundę decyzji. Ogranicz rozmiar
 dowodu osiągnięcia progu w tej rundzie. Powiąż z nim krąg odbiorców,
-treść planowanej propozycji i czas zatwierdzenia. Odbiorca musi móc
+treść planowanej propozycji i poświadczony przedział czasu
+zatwierdzenia. Odbiorca musi móc
 sprawdzić offline umocowanie, politykę i wymaganą rundę również
 po wygaśnięciu ich ważności. Sam dowód z etapu przygotowania nie
 potwierdza zatwierdzenia. Pomiń `sources/distinct-count`,
@@ -551,7 +572,7 @@ Ani odczyt, ani subskrypcja nie mogą uruchamiać MPC. Zobacz [HC01–HC08](112-
 
 | ID | Zadanie | Status | Zależności | Kryteria odbioru |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | P112-024, pierwsza emisja kontekstowa P015 | Właściciele P013, P015 i S011 ustalają pytanie, harmonogram emisji, dowód, niepodzielny zapis pary, widok historyczny i niezależny model odniesienia dla HC01–HC08. Przekazują przypadki do P112-025. Przed przeglądem w P112-018 wymagają osobnego wyniku dla koordynacji oraz oceny prywatności po połączeniu obserwacji z obu prób. Zadanie nie uprawnia do uruchomienia profilu. |
+| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | P112-024 r1, pierwsza emisja kontekstowa P015 | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, poświadczone granice czasu, obsługę przerwań, niepodzielny zapis pary, widok historyczny i niezależny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Przekazują przypadki do P112-025. Przed przeglądem w P112-018 wymagają osobnego wyniku dla koordynacji oraz oceny MV3 po połączeniu obserwacji z wynikami P013-ADC-012. Zadanie nie uprawnia do uruchomienia profilu. |
 
 ### 6. Jawna bramka zgody {#6-explicit-consent-gate}
 

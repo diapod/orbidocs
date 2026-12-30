@@ -299,13 +299,20 @@ Status values:
    The H adapter consumes the [purpose-bound decision](../../40-proposals/112-nymosium/private-threshold-counting.md#purposes).
    Never synthesize `EpochSourceBasis`, a count or representatives
    from `met`. Keep the existing clear path isolated.
-2. Reserve the scheduled check once across replicas before MPC.
+2. Verify the schedule fixed at policy admission, including the
+   evaluation instant. Reject an appended or shifted check or
+   selective cancellation before reservation. Reserve once across
+   replicas before MPC.
    Reuse the admission owner's durable ordering and recovery.
    A spent opportunity and a committed pair are different facts.
    Bind the first to its fixed inputs and expire it under the
    [decision rule](../../40-proposals/112-nymosium/private-threshold-counting.md#inputs).
    A signing retry, lost reply or changed nonce cannot buy a new
-   observation. Keep this state out of the public change feed.
+   observation. Apply the [r1 schedule](../../40-proposals/112-nymosium/private-threshold-counting.md#opportunity)
+   and [MV3 review](../../40-proposals/112-nymosium/private-threshold-counting.md#joint-inference)
+   before reservation. An interrupted reservation spends that point.
+   Keep spent points and bounded operator-abort evidence out of
+   the public change feed. A timeout alone identifies no culprit.
 3. Reuse projection signer selection and pair assembly from
    `node:whisper-authorship/src/aggregate.rs`. Fix the two logical
    IDs, authority, scope, audience and public proposal fields in
@@ -320,10 +327,16 @@ Status values:
    Prepare outside the write transaction. Inside it check the
    [P015 fence](../../40-proposals/015-nym-certificates-and-renewal-baseline.md#h-coordination)
    and both unclaimed slots. Claim both in one transaction with
-   an acceptance receipt binding intent, signer, decision evidence
-   and commit time. Pin the exact bytes needed for recovery. Reuse
-   the transaction boundary only. The existing evaluation persists
-   membership and counts, which H cannot supply.
+   a conditional acceptance binding intent, signer, decision
+   evidence and journal position. Check [r1 coverage](../../40-proposals/112-nymosium/private-threshold-counting.md#input-coverage)
+   and record the time and order needed for [offline evidence](../../40-proposals/112-nymosium/private-threshold-counting.md#commit).
+   Fence competing writers until the witnessed prefixes resolve
+   acceptance. If the time bounds cross a required boundary, defer
+   without accepting the pair. Withhold delivery while evidence
+   is incomplete. Finalize the receipt only on verified acceptance.
+   Pin exact recovery bytes under the [record limits](../../40-proposals/112-nymosium/private-threshold-counting.md#retention).
+   Reuse the transaction boundary only. The existing evaluation
+   persists membership and counts, which H cannot supply.
 5. From that receipt finalize the exact threshold draft first,
    then link the proposal to its record ID. Persist the pair
    before signing or delivery. Run signing and network calls outside

@@ -1684,6 +1684,16 @@ before enrollment and on material change.
   can reveal the result. Contrast that case with a missed check.
   Show a historical crossing without a count, report links or a
   live support indicator. Ask separately before joining a room.
+- **[MV3, combined answers](112-nymosium/private-threshold-counting.md#joint-inference).**
+  Use a synthetic example from the original epoch with a minimum
+  of two. A room proposal needs two sources. Disclosure needs two
+  others. An observer of both checks can sometimes deduce that
+  exactly two sources counted and the author's was one of them.
+  Show why the combined option is unavailable. Do not query either
+  service to illustrate it or offer consent as an override.
+  Explain that even one unavailable computing party or witness
+  can exhaust the checks. A missed check cannot prove the count
+  was below the threshold.
 
 Apply the [G1 verdict](112-nymosium/persona-proof-feasibility.md#inference)
 for the selected profile locally. Never probe for live reservations.
@@ -1753,7 +1763,7 @@ Separately cancel on a phone while a laptop holds a signed draft.
 Require current consent before release. Repeat with a stricter
 audience and with a restored device. NP04 and NP08 check the
 reservation and status warnings. In the H experiment repeat NP09
-with the MV1 and MV2 examples before enrollment and on material
+with the MV1–MV3 examples before enrollment and on material
 change. In HC07 refreshing the view must never trigger a new count.
 Electum and Messaging need separate approval under NP11 and NP12.
 Preserve Alpha enrollment and protected help.

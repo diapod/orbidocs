@@ -199,7 +199,8 @@ redemption signal. Only `r2+hold` and `H+hold` allow local holds at Q.
 All verdicts for the two H profiles remain unresolved.
 For Whisper, [P112-025](112-nymosium/private-threshold-counting.md#experiment)
 tests disclosure and coordination on synthetic H inputs. Evaluate
-each purpose separately and then compare their combined observations.
+each purpose separately. [Two authorized answers](112-nymosium/private-threshold-counting.md#joint-inference)
+can jointly reveal a protected count. Review combinations before use.
 A failure can surface without waiting for late context binding.
 A reader's filter cannot enforce a mandatory thread mute. No purpose
 has cleared all six gates.
@@ -814,8 +815,10 @@ Neither design changes Alpha or authorizes a new suite.
 ###### Private influence counting (preferred) {#private-influence-counting}
 
 **Decision of 2026-12-30.** [P112-024](112-nymosium/private-threshold-counting.md#contract)
-now owns the shared MPC step from authenticated inputs to a private
-threshold result. [P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
+proposes revision 1 of the shared MPC contract. Each permitted
+decision uses one [scheduled opportunity](112-nymosium/private-threshold-counting.md#opportunity)
+and a complete cut. A threshold result alone authorizes no release.
+[P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
 owns the disclosure evidence and commit boundary.
 [P013-COORD-001](013-whisper-social-signal-exchange.md#private-coordination)
 owns the separate first-emission decision in H. Late binding here
@@ -1746,9 +1749,15 @@ for coordination. For P112-018 follow the [NP02 and NP08–NP10 assignments](112
 on H without holds first. Keep the H+hold comparison separate. Verify
 [P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
 at proposal and release commit. Verify [P013-COORD-001](013-whisper-social-signal-exchange.md#private-coordination)
-at first emission. Test both offices' coverage, the separate and
-combined [MV1 and MV2 observations](112-nymosium/private-threshold-counting.md#owner-view)
-and independent verification of each historical decision.
+at first emission. Run the [r1 reference cases](112-nymosium/private-threshold-counting.md#reference)
+on both routes. Test schedules fixed at admission, complete input
+coverage, one spend across replicas, both time bounds at acceptance,
+repeated attributable aborts and historical verification after
+erasure. Compare [MV1](112-nymosium/private-threshold-counting.md#owner-view),
+[MV2](112-nymosium/private-threshold-counting.md#emission-inference)
+and [MV3](112-nymosium/private-threshold-counting.md#joint-inference).
+Reject a combination that newly determines a protected count or
+participation even if each answer is independently permitted.
 An unavailable count cannot pass as a selective withdrawal.
 Keep G4 open until [each consumer](013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers)
 has evidence of private enforcement or verified exclusion from H.
@@ -1955,8 +1964,8 @@ independent. Each row needs its own evidence before closure.
 | P112-021 | Later | deferred | P112-020, P112-016 standing mode, P112-009 | Qualify the public pilot independently on pinned candidates. Pass [NP01–NP10](112-nymosium/nym-personas-and-operation-proofs.md#acceptance), AU01–AU10 and Alpha regressions. Record each admitted route, residual linkage and refusals. |
 | P112-022 | Later | deferred | P112-019, P103-021, qualified proof and status paths for the selected mode | Electum and UI owners qualify [NP11](112-nymosium/nym-personas-and-operation-proofs.md#electum) by voting mode. Require P103-012 separately before anonymous voting. |
 | P112-023 | Later | deferred | P112-019, P060-040, qualified proof and status paths for the introduction | Contact, Messaging and UI owners qualify [NP12](112-nymosium/nym-personas-and-operation-proofs.md#messaging) with two contacts, rotation, refusal and ordinary delivery without a persona. |
-| P112-024 | Later | todo | P013-ADC-004, P015 source rules, P113-001 r4 as design input | P112 and P013 owners review the [common private counting contract](112-nymosium/private-threshold-counting.md#contract) with P015, P081 and P104. Pin the two [questions](112-nymosium/private-threshold-counting.md#purposes), protected inputs, coverage, purpose-bound outputs at authorized decision points, owner inference, trust limits, clocks and [MI01–MI05](112-nymosium/private-threshold-counting.md#acceptance) reference cases. Keep both input paths independent. No live authority. |
-| P112-025 | Later | todo | P112-024, P013-ADC-012 for disclosure, P013-COORD-001 for coordination, P112-017 draft H inputs | P112, P013, P113 and independent privacy reviewers run the [first H experiment](112-nymosium/private-threshold-counting.md#experiment) on synthetic inputs. Run MI01–MI05 per purpose, MH01–MH04 for disclosure and [HC01–HC08](112-nymosium/private-threshold-counting.md#coordination-acceptance) for coordination. Test offline I3, omissions at each office, [issuer observations at redemption](112-nymosium/private-threshold-counting.md#issuer-observations), status gaps, release and first-emission proofs, spent opportunities across replicas, substitution, final absence, cost and erasure. Verify disabled consumers cannot reuse historical support. Compare joint observations after both reviews. Return scoped evidence or a rejection to P112-018. Neither P112-010 completion nor a positive persona verdict is required to run the experiment. |
+| P112-024 | Later | in-progress | P013-ADC-004, P015 source rules, P113-001 r4 as design input | [Revision 1 for design review](112-nymosium/private-threshold-counting.md#contract), 2026-12-30. P112 and P013 review C-01–C-07 with P015, P081 and P104. Check joint inference, spent points, complete cuts, witnessed acceptance, trust and erasure against [MI01–MI05](112-nymosium/private-threshold-counting.md#reference). Record the review before freeze. Keep the two input paths independent. No live authority. |
+| P112-025 | Later | todo | P112-024 r1, P013-ADC-012 for disclosure, P013-COORD-001 for coordination, P112-017 draft H inputs | P112, P013, P113 and independent privacy reviewers run the [first H experiment](112-nymosium/private-threshold-counting.md#experiment) on synthetic inputs. Run MI01–MI05 per purpose, MH01–MH04 for disclosure and [HC01–HC08](112-nymosium/private-threshold-counting.md#coordination-acceptance) for coordination. Test offline I3, omissions at each office, [issuer observations at redemption](112-nymosium/private-threshold-counting.md#issuer-observations), status gaps, release and first-emission proofs, spent opportunities across replicas, schedule changes, clock uncertainty, selective aborts, substitution, final absence, cost and erasure. Verify disabled consumers cannot reuse historical support. Test [MV3](112-nymosium/private-threshold-counting.md#joint-inference) after both reviews. Report two individual verdicts and a separate joint verdict. Return scoped evidence or a rejection to P112-018. Neither P112-010 completion nor a positive persona verdict is required to run the experiment. |
 
 For the Alpha rows, first complete the entire functional path with
 minimal diagnostics.

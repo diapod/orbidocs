@@ -484,6 +484,12 @@ synthetic examples without querying a live condition. Include
 alone and alongside disclosure. Read the verified historical pair
 without a count, report links or a live support indicator. Neither
 refreshing the view nor requesting to join may poll the threshold.
+In the [MV3 example](../../40-proposals/112-nymosium/private-threshold-counting.md#joint-inference)
+show how two valid answers together can reveal the exact count
+and, in the original epoch, the author's participation. Withhold
+a rejected combination before either query. Use the local profile
+decision. Show the risk of repeated aborts without exposing private
+operator records. No live probes.
 Only `r2+hold` and `H+hold` require the warning before preparation
 that an uncertain joint decision after local readiness may block
 the affected unit from Q until its own U without publication.
