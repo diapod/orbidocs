@@ -407,9 +407,10 @@ a public proof or promise that it conceals the delegator.
 
 ### F-08. Review each new view before enrollment {#views}
 
-[P112-017 revision 2](persona-privacy-baseline.md#views) specifies
-the proposed successor delta against the [Alpha matrix](../112-nymosium.md#knowledge-matrix).
-This summary grants no access under revision 3.
+[P112-017 revision 2](persona-privacy-baseline.md#revision-2) freezes
+the [additional views](persona-privacy-baseline.md#views) for the
+post-Alpha design. The [Alpha matrix](../112-nymosium.md#knowledge-matrix)
+stays at revision 3 and grants no additional access.
 
 | Observer | Additional observation or risk to test |
 | --- | --- |
@@ -596,7 +597,7 @@ clocks and declared observations. NP01–NP10 concern public authorship.
 NP11–NP12 have separate activation decisions. Require qualified
 issuance and verification for every proof they actually use.
 Local choice alone adds no Nymosium dependency. Use the
-[P112-017 fixtures](persona-privacy-baseline.md#vectors) together
+[P112-017 r2 fixtures](persona-privacy-baseline.md#vectors) together
 with the comparisons below.
 
 | ID | Scenario and required result |
@@ -662,8 +663,9 @@ over the predeclared limit even if withdrawal succeeds.
 
 ## Next actions
 
-Use [P112-017–023](../112-nymosium.md#tracker). Review holder proofs
-and disclosure boundaries first. Run the public path end to end before
-a separate qualification on pinned revisions. Record refusals, evidence
-limits and unqualified routes. Keep Alpha N01–N18, the late-binding
-experiment and the private benefit pilots independent.
+In [P112-018](../112-nymosium.md#tracker) assess holder proofs and
+disclosure boundaries against P112-017 r2 and [G1–G6](#gates).
+Run the public path end to end before a separate qualification on
+pinned revisions. Record refusals, evidence limits and unqualified
+routes. Keep Alpha N01–N18, the late-binding experiment and the
+private benefit pilots independent.

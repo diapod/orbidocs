@@ -1,6 +1,6 @@
 # P112-017 – Persona privacy baseline
 
-Status: **Design candidate, revision 2, 2026-12-30. Post-Alpha.**
+Status: **Design frozen, revision 2, 2026-12-30. Post-Alpha.**
 Synthetic inputs only. F-01–F-08 here are the P112-017 review findings.
 The [profile decisions](nym-personas-and-operation-proofs.md#persona)
 have their own numbering.
@@ -12,17 +12,28 @@ Based on:
 - [Article X.2](../../../normative/40-constitution/en/CONSTITUTION.en.md#const:art-10.2)
   and [Article X.7](../../../normative/40-constitution/en/CONSTITUTION.en.md#const:art-10.7)
 
-### Revision history {#revisions}
+## Revision history {#revisions}
 
-**Revision 1 (2026-12-29), superseded.** The 27 × 25 matrix used
-enrollment evidence for reset checks. Once E expired, a returning
-holder could no longer prove when the earlier authority ended.
+**Revision 1 (2026-12-29), superseded by [revision 2](#revision-2).**
+The 27 × 25 matrix used enrollment evidence for reset checks. Once E
+expired, a returning holder could no longer prove when the earlier
+authority ended.
 
-**Revision 2 (2026-12-30).** Review the [27 × 26 matrix](#views)
-with `lineage-floor` and clock M, the bounded rating and reply
-windows, aligned preparation and the digest-only counter view.
-Recompute the complete [activation input](#activation). A revision 1
-approval or digest cannot authorize this candidate. Alpha stays at r3.
+### Revision 2 (2026-12-30) {#revision-2}
+
+P112-017 freezes F-01–F-08 at the design level. The [27 × 26 matrix](#views)
+preserves all 273 Alpha cells and sets the limits for the new profile.
+The freeze covers [PV1–PV4](#inference), [actual control](#control),
+[key and credential lifecycles](#lifecycle), [erasure deadlines](#clocks),
+[consent](#consent), [activation](#activation) and the expected
+[NP01, NP04 and NP07–NP10 observations](#vectors).
+
+Revision 2 separates `lineage-floor` under M from evidence erased at E.
+It adopts the rating and reply windows from
+[P112-014 r2](authorship-continuity.md#scope-retention-review),
+aligned preparation and the digest-only counter view. Recompute the
+complete activation input for any future mandate. A revision 1
+approval or digest cannot authorize revision 2. Alpha stays at r3.
 
 ## Executive summary
 
@@ -40,7 +51,7 @@ on both success and refusal. A public key can remain recognizable
 after private state expires. A permanent register of private links
 would defeat the purpose of erasure.
 
-## Proposed decision
+## Design decision {#proposed-decision}
 
 ### F-01. Successor matrix {#views}
 
@@ -341,7 +352,8 @@ required consent at the boundary it authorizes.
 
 ### F-07. Independent activation {#activation}
 
-Keep this candidate outside [P076-048 r1](../076-federation-identity-and-network-selector/nymosium-policy-references.md#view).
+Keep this design outside
+[P076-048 r1](../076-federation-identity-and-network-selector/nymosium-policy-references.md#view).
 Alpha requires `nym-role-view.v1` revision 3. Even two matching pins
 to this delta fail NR04 and N01D. Preserve the existing grants and
 their refusal to authorize standing reuse. Never translate them.
@@ -383,7 +395,7 @@ Can the proof hide the exact final record from the counter, validate
 lineage horizons without another persistent index and stay within
 P104 budgets? Can the permitted combinations pass the inference limits
 in sparse contexts? A negative result in [G1–G6](nym-personas-and-operation-proofs.md#gates)
-rejects the profile. No replacement authority follows from this draft.
+rejects the profile. This freeze grants no replacement authority.
 
 ## F-08. Acceptance inputs {#vectors}
 
@@ -421,9 +433,9 @@ Never log real proofs or private inputs to supply test evidence.
 
 ## Next actions
 
-Use these as design inputs to [P112-018–021](../112-nymosium.md#tracker).
-Verify the private denial, withdrawal and archive comparisons in
-NP04, NP07–NP08 and NP10 before selecting a proof profile. P112-019
-models decision order. P112-020 and P112-021 exercise and qualify
-the named traces independently. Neither this review nor the model
-supplies runtime evidence.
+[P112-018](../112-nymosium.md#tracker) assesses feasibility against
+revision 2. Verify the private denial, withdrawal and archive
+comparisons in NP04, NP07–NP08 and NP10 before selecting a proof
+profile. P112-019 models decision order. P112-020 and P112-021
+exercise and qualify the named traces independently. Neither the
+design freeze nor the model supplies runtime evidence.
