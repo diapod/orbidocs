@@ -118,6 +118,24 @@ as a research candidate only. No suite or encoding is approved.
    enrollment commitment and authenticated recovery of original
    continuity or apply the [reset rule](persona-privacy-baseline.md#lifecycle).
    Never index holders by their chosen input.
+
+    For reissue to the same holder, [CFRG draft §8.1.2](https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-per-verifier-linkability-07.html#section-8.1.2)
+    permits reuse of `signer_nym_entropy`. It does not specify how
+    to preserve continuity across [erasure at E](persona-privacy-baseline.md#clocks).
+    Evaluate two extensions separately under [P104](../104-post-quantum-cryptographic-migration.md#persona-review).
+
+    - Issue over a fresh hiding commitment to the already certified
+      `s`, proving continuity with the current credential without a
+      new contribution to `s`. Keep independent entropy at enrollment.
+    - Let the holder supply the original signer contribution with
+      proof that it belongs to the current credential for the same
+      entitlement. Reject this route if it requires retaining or
+      recovering the contribution past E.
+
+    Neither extension authorizes a longer retention window. If neither
+    can prove the same `s` within the approved views, defer renewal
+    and apply the reset rule.
+
 2. **Register independently of use.** Bind federation F, key K,
    generation and `C_K = Commit(s; r_K)` with fresh randomness per
    key. Require control of K and proof of a current credential over
@@ -450,7 +468,8 @@ A replacement credential must never authorize reassignment of K.
 
 1. Can blind issuance with a distinct signer contribution preserve
    the same effective secret on legitimate renewal across issuers?
-   Prove continuity of both inputs, including after issuer recovery.
+   Test both [renewal extensions](#holder) across E and issuer
+   recovery without reconstructing erased inputs.
    Can [same-holder checks](#holder) survive rotation, loss and
    independent issuers without a readable identity bridge or permanent
    private index? Which evidence establishes first use after erasure?
@@ -582,7 +601,7 @@ with the comparisons below.
 | --- | --- |
 | NP01 | Create Sowa offline with no grant. No public authority follows. Acquire distinct grants for a river report, a thread and a dataset. Publish all three to Agora and verify the same author independently. Repeat N05 on Alpha and refuse each unsupported path. |
 | NP02 | Race two holders for one K at two replicas of the same key register. At most one commits. With both signatures valid, substitute one of ticket, private reservation, sealed binding, registration, opening, status slot or credential. Repeat with a copied secret but different entitlement. For a split A proof, splice a valid credential presentation for one holder to a valid digest proof for another under the same challenge and scope. Refuse before reservation. Require a matching positive control. Replay the proof under a fresh challenge. No grant, misattribution or final charge. Verify distinct successful grants and custody receipts for the original holder. |
-| NP03 | Race enrollments from two devices. Only one lineage wins. Give two distinct entitlements identical holder input and independent signer entropy. Require two different effective secrets and scope digests. Renew at another endpoint and require unchanged equality without copying signer input into a later retention window. After a refused reset renew the new generation and require the same refusal in the overlapping scope. Reject a changed input, signer contribution or hidden generation as continuity. Re-enrollment or repeated reset creates no new weight. Preserve author exclusion or defer. Another participant contributes one source. Check N + 1 in the next epoch, incompatible profiles and distinct audiences. No combined count or premature release. |
+| NP03 | Race enrollments from two devices. Only one lineage wins. Give two distinct entitlements identical holder input and independent signer entropy. Require two different effective secrets and scope digests. For each [renewal extension](#holder) try another endpoint before, at and after the original E. Require unchanged equality or defer. Never copy signer input into a later retention window. After a refused reset renew the new generation and require the same refusal in the overlapping scope. Reject a substituted secret, signer contribution, entitlement or hidden generation as continuity. Re-enrollment or repeated reset creates no new weight. Preserve author exclusion or defer. Another participant contributes one source. Check N + 1 in the next epoch, incompatible profiles and distinct audiences. No combined count or premature release. |
 | NP04 | Race Sowa's textless 4 with Zimorodek's 5 and a direct rating on the same pair. Only one initial head wins. Repeat on a restored device. Run the [private refusal comparison](#private-refusal). Commit one valid revision, lose its reply, retry and reject a swapped final-ID proof. Run AU03 across the shared rating cutoff with a returning holder and an independent first author. |
 | NP05 | Finalize a root, then attempt its first reply under another key or direct mode. No second line. Admit two replies on the original line with one grant and fresh proofs. Reject replay and a missing subtree grant. A reset cannot undo a mute or replenish the budget. A separate verified thread retains its own budget. Repeat AU04 at common close with unused allowance and a late first author. |
 | NP06 | Change one of kind, target, audience, issuer, action, candidate, disclosure, nonce or policy. Reject each substitution. Compare local, relay and authorized direct copies of one nym-signed act. Under [F2F10](../042-inter-node-artifact-channel.md#f2f-acceptance) authorize only the relay. No peer probe or offer. A peer forwarding a copy is no proof of authorship. Retried delivery cannot add weight. Preserve historical verification after expiry. |

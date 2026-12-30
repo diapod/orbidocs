@@ -121,7 +121,7 @@ schedule, epoch and exclusive end to the request, grant and detached
 final-ID proof. No author, relay, credential renewal or policy change
 can move a live boundary. Whisper and credential clocks are independent.
 
-**AU03–AU04 schedule.** Use 30-day periods from 2025-12-13 00:00 UTC
+**Initial AU03–AU04 schedule.** Use 30-day periods from 2025-12-13 00:00 UTC
 plus a public offset of 0–29 days. From `record/about[0]` encode
 the exact pair `[resource/kind, resource/id]` as a JCS array in UTF-8.
 Read the first eight bytes of its SHA-512 digest as an unsigned
@@ -135,6 +135,17 @@ fixture computes only a time bucket. It creates no resource identity.
 For map M (`["map","M"]`) the offset is 19 and day 0 is 2026-01-01
 00:00 UTC. Map N (`["map","N"]`) has offset 11. Its boundary falls on
 day 22 while M's falls on day 30. Multiple pairs can share a bucket.
+
+**Changing the schedule.** Pin the authorized revision and its
+announcement time. For each pair, the first boundary of the old
+schedule strictly after that time becomes the new origin. End the
+old period there and start the new one at that same instant. Apply
+the new duration from that origin without adding the offset again.
+Use the same rule for previously unseen pairs. Replay the verified
+revision chain on restore, independently of local receipt or first
+use. Defer on gaps or conflicting revisions. A schedule change cannot
+extend an existing slot or grant. A longer comparison window needs
+prior retention approval under [P112-017](persona-privacy-baseline.md#activation).
 
 At the boundary every reader drops the old weight, even offline or
 on a cached view. Keep authorized history. Recheck time before each
@@ -258,7 +269,7 @@ affected operation. A missing row never grants a second use.
 | Private comparison | Constraint lifetime | Evidence and deletion in AU03–AU04 |
 | --- | --- | --- |
 | Preparing counter | From preparation through resolution, strictly before Q ends. | Bind one hidden request. Clear refusals on return. Erase pending and retry state by five minutes or earlier scope expiry. Never commit at expiry. Reconcile or defer on an uncertain result. |
-| Opinion counter | One rating per subject and primary pair within `[O, O + 30 days)`. O starts the pair's shared epoch, even for a first rating on day 29. | Keep the epoch-specific digest and head commitment from first commit to epoch end. Every revision inherits the cutoff. |
+| Opinion counter | One rating per subject and primary pair within `[O, O + duration)`. The initial duration is 30 days. O starts the pair's shared epoch, even for a first rating on day 29. | Keep the epoch-specific digest and head commitment from first commit to epoch end. Every revision inherits the cutoff. |
 | Thread line counter | One line per holder from first participation until W + 7 days, including the opening author's line. | For the verified topic and final root keep the scoped digest and line commitment only until the common close. |
 | Thread budget owner | Two replies in the authorized budget window, ending no later than thread close. | Keep only the budget digest and remaining allowance until the earlier end. No refund on reset or renewal. |
 | Thread mute owner | From the mute decision until withdrawal, expiry or thread close, whichever comes first. | Keep only the independent mute digest and decision until that end. Preserve unrelated local blocks. |
@@ -389,6 +400,7 @@ state returns. No competitor wins on uncertainty.
 | --- | --- |
 | AU03, O = day 0, W = day 27 | Revise on day 29. On day 30 erase the private head and remove its weight at every reader. Keep the line, spent budget and mute until day 34. Reject a late old proof and an old predecessor in the new epoch. In the next eligible preparation round of the new epoch admit fresh first ratings by Ola and by Jan, an independent holder enrolled before day 0 who has never rated M. Observe two eligible weights and no published aggregate. A replica missing current history defers both. |
 | AU03, staggered results | In a separate run give M and N three visible ratings each on day 1. At day 22 only N rolls over. Leave N pending and check that M still has its result. At day 30 M shows its last eligible result as dated history with zero weight. Repeat with no eligible history. Apply the same cutoffs to aliases, cached and offline views. Reject a shifted phase for the same pair. |
+| AU03, schedule change | In a separate schedule test announce a 60-day period on day 25. M completes `[0, 30)` and starts `[30, 90)`. N completes `[22, 52)` and starts `[52, 112)`. Probe one second before, at and after each handoff. Require exactly one period and no carry. Replay offline on day 53 with no prior local ratings. Require the same starts and ends. Reject a second offset or a cutover at receipt. Without approval for the longer U, defer new counting at each handoff and still erase the old state on time. |
 | AU03, exposure | With two eligible ratings of 5 and 4, add copies, text alone, 0 and a third rating hidden from this viewer. Keep the pending view identical to the run without those additions. In a separate run admit a visible third 3. Show a mean of 4 where permitted. Revise 3 to 0 or withdraw visibility. Suppress the aggregate again, including in caches and rankings. Do not revive 3. An epoch closing below the minimum supplies no historical score. |
 | AU04, O = W = day 0 | At day 7 erase the line, budget and mute. The thread stays readable and closed on every route. The rating still counts until day 30. A restored grant, a fresh key or an old root copy cannot reopen replies. |
 | AU04, isolate close | Remove the mute and leave one unused reply. In independent runs admit Ola's reply and Jan's first line in the last feasible issuance round. With P112-017 start 420 seconds before close, obtain status at −300 and commit at −180. A start at −120 cannot finish before close. Check the open window at −1 separately. At 0 and +1 refuse new replies and first lines, including a prepared reply. A late copy of an earlier commit carries history only. Admit both in a fresh thread. No identity lookup or renewal of the old line. |

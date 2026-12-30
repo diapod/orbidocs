@@ -1627,15 +1627,17 @@ decision by the counting domain under federation policy. Record
 covered modes, owner, schedule, publication minimum and justification.
 Weigh duplicate prevention against its costs. Every contributor,
 including a direct author, must obtain a credential over `s`.
-Eligibility must keep the [lineage floor](112-nymosium/persona-privacy-baseline.md#lifecycle)
+Eligibility must keep the [lineage floor (`lineage-floor`)](112-nymosium/persona-privacy-baseline.md#lifecycle)
 for the entitlement's lifetime. Without that decision keep results
 separate. Never enroll an author implicitly or add separate counts.
 
 Derive the [public phase](112-nymosium/authorship-continuity.md#opinions)
 from the exact, case-sensitive pair in `record/about[0]`. Announce
 the schedule and minimum before the period opens. Keep both fixed
-through close. Never reset a viewer's exposure history or reopen
-an independent assessment round at rollover.
+through close. For a schedule change use each pair's first old
+boundary strictly after the authorized announcement as its new
+origin. Apply the offset only once. Never reset a viewer's exposure
+history or reopen an independent assessment round at rollover.
 
 After admission, moderation and viewer exposure, count only distinct
 visible current heads with ratings 1–5. Neither copies, superseded

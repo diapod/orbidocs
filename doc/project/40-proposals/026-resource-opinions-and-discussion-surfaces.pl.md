@@ -1707,15 +1707,19 @@ Określ tryby podpisu, podmiot odpowiedzialny, harmonogram i próg
 publikacji. W uzasadnieniu rozważ koszt ochrony przed wielokrotnym
 ocenianiem. Każdy autor, także podpisujący bezpośrednio, musi uzyskać
 poświadczenie sekretu `s`. Urząd uprawnień przechowuje przez czas
-trwania uprawnienia [dane o ciągłości](112-nymosium/persona-privacy-baseline.md#lifecycle).
+trwania uprawnienia [dolną granicę linii (`lineage-floor`)](112-nymosium/persona-privacy-baseline.md#lifecycle).
 Bez takiej decyzji zachowaj osobne wyniki. Nie sumuj ich ani nie
 zapisuj autora automatycznie.
 
 [Początek epoki](112-nymosium/authorship-continuity.md#opinions)
 wyznaczaj publicznie z dokładnej pary w `record/about[0]`, zachowując
 wielkość liter. Ogłoś harmonogram i próg przed początkiem epoki.
-Zachowaj je do jej końca. Zmiana epoki nie kasuje historii odsłonięć
-danemu odbiorcy ani nie otwiera ponownie rundy niezależnej oceny.
+Zachowaj je do jej końca. Po ogłoszeniu zatwierdzonej zmiany
+harmonogramu wyznacz dla każdej pary pierwszą granicę starej epoki
+przypadającą ściśle po ogłoszeniu. Od tej chwili licz nowe okresy
+bez ponownego dodawania przesunięcia. Zmiana epoki nie kasuje
+historii odsłonięć danemu odbiorcy ani nie otwiera ponownie rundy
+niezależnej oceny.
 
 Po sprawdzeniu dopuszczalności, moderacji i widoczności dla odbiorcy
 uwzględnij wyłącznie odrębne, widoczne, bieżące oceny od 1 do 5.

@@ -1890,6 +1890,19 @@ snapshots and restore against [each cutoff](112-nymosium/persona-privacy-baselin
 A digest permits equality and may still expose a link after later
 compromise. Prove the required archive bound or reject the profile.
 
+**Renewal across E.** [CFRG draft §8.1.2](https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-per-verifier-linkability-07.html#section-8.1.2)
+allows reusing `signer_nym_entropy` for the same prover. Review the
+two [F-02 extensions](112-nymosium/nym-personas-and-operation-proofs.md#holder)
+independently of that precedent. One certifies a new commitment to
+the existing `s` without adding fresh signer entropy to it. The other
+accepts a holder-supplied contribution only with proof of its binding
+to the current credential and the same entitlement. For each, require
+a fresh challenge, continuity of `s` and preservation of the reset
+floor across issuers. Test NP03 and NP10 through the original E,
+including restored state. Reject any path that needs an expired
+input, extends retention or makes renewals linkable beyond the
+approved views. Record separate feasibility and cost decisions.
+
 Record one [G5 choice](112-nymosium/nym-personas-and-operation-proofs.md#counting)
 per domain and purpose before any wire freeze. These are review
 targets. Neither family has a qualified suite.
