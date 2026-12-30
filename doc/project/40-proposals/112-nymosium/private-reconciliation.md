@@ -94,7 +94,11 @@ For private ticks verify one draw per round after its last intake.
 In [both calendars](private-threshold-counting.md#booking-calendar)
 check the admitted prefix through every required close, including
 an empty pool. A pending withdrawal or deferred pool creates no
-duty. After admission verify authorized cancellations in order.
+duty. [Individual expiry](private-threshold-counting.md#shortening)
+leaves the other schedules eligible. Verify actual admissions
+against the closed pool manifest. Keep pending checkpoints,
+withdrawal records and quota serials inside admission. After
+admission verify authorized cancellations in order.
 An assignment change is a substitution. Exclude provisional requests,
 [quota evidence](private-threshold-counting.md#author-quota), rejected schedules,
 quota probes and the synthetic refusal comparison from the due set
@@ -237,7 +241,7 @@ would also have to keep the domains' evidence and access separate.
 
 | Case | Expected outcome |
 | --- | --- |
-| PR01 · Replace one scheduled item by a duplicate with the same total. Omit an empty partition or falsely claim ineligibility after reservation. | Reject proven substitution or omission, including a false stop after `met`. Verify zero obligations only against the independently closed empty manifest. No provisional request, pending withdrawal or rejected probe enters the expected set. Reject an omitted later pool or using a post-commit cancellation to erase admission. In the 6 + 4 split reject an early assignment or a tick swapped after admission. |
+| PR01 · Replace one scheduled item by a duplicate with the same total. Omit an empty partition or falsely claim ineligibility after reservation. | Reject proven substitution or omission, including a false stop after `met`. Verify zero obligations only against the independently closed empty manifest. No provisional request, pending withdrawal or rejected probe enters the expected set. Reject an omitted later pool or using a post-commit cancellation to erase admission. In the 6 + 4 split reject an early assignment or a tick swapped after admission. After one pending request expires, verify all nine surviving admissions in the protected fold. Reject a false empty close. At minimum ten suppress operator totals. No reviewer learns the number of pending requests or removals. |
 | PR02 · Replay a durable update after restart. Restore a stale or conflicting checkpoint. Lose both final seal and gap report, then lose only the acknowledgement of a durable seal. | No second increment. Reject rollback and forks. Missing closure gives incomplete coverage even with a valid prefix. Recover a durable seal once. A gap unresolved at expiry survives to review. |
 | PR03 · Interrupt three checks and withhold the operator's report. | Replay the MI05 silence, link cut and invalid delivery controls. Verify three affected points in the staggered trial and 30 in the concurrent trial after erasure, without inferring blame. Count one `missed-contribution` for a valid share without its required commitment, also one when both are missing. Reject `unknown` with intact witnesses. On witness loss require independent proof of the abort and witness failure plus a verified tally update before accepting `unknown`. |
 | PR04 · Compare one condition with three under matched totals. Repeat with a sparse cohort. | Apply MI04 to observers, including author plus witness in both tick modes. Detect correlation from known times or early allocations. No serial or cross-context author tag in reconciliation. Reject additional leakage through admission, evidence or follow-up. Nine ADC conditions and one pair cannot reach ten. Never add alerts across purposes. Restore at 129601 without witness gaps or tally and verify earlier point erasure. |

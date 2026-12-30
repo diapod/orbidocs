@@ -304,7 +304,11 @@ Status values:
    Check both time margins. Compare [booking calendars](../../40-proposals/112-nymosium/private-threshold-counting.md#booking-calendar).
    Order whole schedules by independent priority. Serialize withdrawal
    with admission and carry epoch usage across round closes. Apply
-   projection authority limits directly. Keep [ADC author proofs](../../40-proposals/112-nymosium/private-threshold-counting.md#author-quota)
+   [retention changes](../../40-proposals/112-nymosium/private-threshold-counting.md#shortening)
+   to their own scope. Withdrawal of a pending ADC request cannot
+   stop coordination bookings. Require evidence of final admission
+   after recovery. Keep pending checkpoints inside admission.
+   Check projection authority limits directly. Keep [ADC author proofs](../../40-proposals/112-nymosium/private-threshold-counting.md#author-quota)
    and spent serials outside coordination.
    Check the entire witness sequence for every permitted assignment.
    Enforce applicant and context limits, ADC capacity protection

@@ -1996,10 +1996,20 @@ traffic and outcomes. Reject a stable opaque author tag. Review
 [continuity](112-nymosium.md#epoch-secret) across nyms and resets,
 separation of peak, epoch and application serials, binding of all
 charges to the same holder, hidden range and assignment checks,
-and atomic spending across replicas. Test repeated use, refusals,
-side channels and restored archives. Neither excess use nor a
-colluding issuer may enable tracing or secret recovery. Assess
-post-quantum soundness and lasting unlinkability separately.
+and atomic spending across replicas. Include the admission verifier
+in [MI04](112-nymosium/private-threshold-counting.md#reference).
+Use two contexts with the same peak index and ten common candidate
+ticks but distinct final spends. Verify that conflict checks and
+spent-set updates stay inside protected computation. Reject clear
+serials, stable substitutes and observable equality through access
+patterns. Reject a verifier-selected subset or alternative draw.
+Test inference from a collision refusal separately. Check that
+removing a request leaves no link to its spent unit, including on
+restore. A valid spent set cannot authenticate the pending set.
+Check joint checkpoint freshness and hiding even on idle ticks.
+Neither excess use nor a colluding issuer may enable tracing or
+secret recovery. Assess post-quantum soundness and lasting
+unlinkability separately.
 A synthetic quota check cannot qualify the credential or proof.
 For [P112-025](112-nymosium/private-threshold-counting.md#handles)
 check the H handle joins, X1 target binding and expiry on live
