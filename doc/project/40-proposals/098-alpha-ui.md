@@ -1643,19 +1643,25 @@ additional mutable task or execution gate.
 
 Use the [P112-017 views](112-nymosium/persona-privacy-baseline.md#views)
 to preview each observer's access. Keep examples on the author's
-device. Show the real audience and explain two risks before enrollment
-and on material change.
+device. Show the real audience. Explain all four
+[PV1–PV4 risks](112-nymosium/persona-privacy-baseline.md#inference)
+before enrollment and on material change.
 
-- A repeated signing key can connect public acts indefinitely. A
-  rare report may identify the author of the entire visible history.
-  The issuer can also group requests that reach it even if the
-  author never publishes.
-- Even with different keys, someone watching status changes in two
-  quiet matters may connect both histories when influence disappears
-  in the same round. A successful appeal cannot undo that inference.
+- **PV1.** Readers, including a panel recognizing a public act,
+  can follow the same key across its entire visible history. A
+  peer offer can link that key to a contact before delivery.
+- **PV2.** A rare report may identify the author of that history.
+  Eligibility sees intentions even before publication. The issuer
+  can group requests that reach it, including unused grants.
+- **PV3.** A simultaneous withdrawal in two quiet matters can link
+  different keys. A successful appeal cannot undo that inference.
+- **PV4.** The register recognizes repeated keys. The counter sees
+  equality within a scope. Collusion, restored copies or a copied
+  secret can expose further links.
 
 Separate [consent](112-nymosium/persona-privacy-baseline.md#consent)
-for registration, issuance, an optional plan and each publication.
+for enrollment, registration, issuance, an optional plan and each
+publication. Review each route before sending even a peer offer.
 Reserve privately before disclosing the chosen author to the issuer.
 Show a refused reservation only to the holder. Never notify the issuer
 or try a different author. Explain which actions remain unavailable

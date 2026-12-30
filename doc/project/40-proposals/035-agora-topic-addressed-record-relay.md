@@ -2832,11 +2832,17 @@ for every signed candidate. Keep one author field. Never copy a
 participant, controller record or credential inventory into the relay.
 A signal cannot open a discussion or advance a rating. A grant for
 replies cannot authorize a root. Require the same detached evidence
-and readback as for narrow modes. Require proof of the private
-author-line reservation for the final root before opening a mixed
-thread. In NP05 try a second line for that author in the first
-reply. Keep scope tags outside relay records. Refuse an unsupported
-route before it can produce influence.
+and readback as for narrow modes. Require detached evidence of
+the committed author line for the final root before opening a mixed
+thread. Never expose private permits to the relay. In NP05 try a
+second line for that author in the first reply. Keep scope tags
+outside relay records. Refuse an unsupported route before influence.
+
+Apply [P112-017 Q](112-nymosium/persona-privacy-baseline.md#clocks)
+to private preparation and intent links even in the publication
+journal and delivery queue. In NP10 restart after Q with an uncertain
+handoff. Defer if readback cannot establish the outcome. Never
+recreate the private association from an admitted public copy.
 
 The new profile needs explicit successor rules for invariants 7
 and 10. Evaluate each effect at its authorized scope. Never flag the
@@ -2851,7 +2857,7 @@ The existing M4 and Alpha rules keep their original scope.
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
 | P035-021 | Verify opinion and thread scopes after Alpha | deferred | P112-014, P015-015, P035-001, P035-003 | Replay [AU01–AU07](112-nymosium/authorship-continuity.md#acceptance) at both boundaries. Reject substituted advance proofs, forged openings, parent swaps, omitted or weakened policy requirements, wrong pairs, stale authority and unauthorized delivery. Check AU02 with both author modes and no private uniqueness key at the relay. Compare refused and abandoned drafts in AU03–AU04. Prove valid nested replies and idempotent root recovery. |
-| P035-022 | Verify [standing public authors](#persona-admission) after Alpha | deferred | P112-019, P015-016, P081-023, P035-021 | Exercise NP01–NP07 at producer, independent intake and readback. Test unknown profiles, direct copies and detached evidence loss. No trace of the losing NP04 attempt. No extra source, rating or line. |
+| P035-022 | Verify [standing public authors](#persona-admission) after Alpha | deferred | P112-019, P015-016, P081-023, P035-021 | Exercise NP01–NP07 and NP10 handoff at producer, independent intake and readback. Test unknown profiles, direct copies and detached evidence loss. No trace of the losing NP04 attempt. No extra source, rating or line. |
 
 ## Open Questions
 
