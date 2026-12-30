@@ -168,6 +168,20 @@ choose the observation cut. If the scheduled evaluation is missed,
 record it as unavailable. No catch-up query. A retry can recover
 only an existing outcome.
 
+**Check the whole window at admission.** Pin the witness cadence,
+resolution, maximum jitter and absolute clock error. Let `g > 0`
+be the maximum spacing between witnessed observations (including
+resolution and jitter) plus the clock error. For an evaluation at
+`e` in the required status round `[R, B)`, use the earliest mandatory
+cut boundary for B. Require `R ≤ a < b` and `b + g ≤ B` for the
+acceptance window `[a, b)`. Under the pinned bounds at least one
+witness interval must fit wholly in `[max(a, e), b)`.
+
+Return `Refused` for an incompatible schedule before reservation
+or disclosure of a bit. If required bounds are unavailable, defer.
+If they fail after admission, defer affected points without retiming
+them. Always check the [actual interval](#commit) at acceptance.
+
 ```text
 Point = (scope, original_authority, original_slot, phase, ordinal)
 Phase = adc_proposal | adc_release_commit | coordination_first_emission
@@ -323,10 +337,10 @@ the interval.
 
 At acceptance recheck authority, phase, slot, intent, permissions,
 all effective heads, time and the spent point in one ordered step.
-Require the whole interval to satisfy the same effective cut, point
-window and all freshness and consent limits. Refuse a provably stale
-preparation. Defer if the interval straddles a required boundary or
-order is unknown. Use [H's rule at equality](persona-privacy-hidden-use.md#rounds).
+Require the whole interval to start at or after evaluation and fit
+the same effective cut, point window and all freshness and consent
+limits. Refuse a provably stale preparation. Defer if the interval
+straddles a required boundary or order is unknown. Use [H's rule at equality](persona-privacy-hidden-use.md#rounds).
 In H status age at most 300 seconds and the current five-minute
 round are independent requirements. Charge uncertainty to the
 original deadline. No permitted clock error extends it.
@@ -368,6 +382,7 @@ This is a test assumption. A different quorum needs its own review.
 | Time and order witness | Padded journal commitments, order and clock bounds. No visible per-question position, participant, result or distinction between a real and empty batch. |
 | Computing party | Its protected input shares and fixed public schedule. No reconstructed row, intersection, result or caller-selected failure detail. |
 | P013 owners | Each owner's existing inventory and decisions for its authorized phase. Model their combined observations even under separate control. |
+| Independent availability reviewer | Only the delayed, screened [operator totals](#availability-review) and coverage status. No attempt log, condition identifier or threshold decision. |
 | Executor and readers | The executor can receive a valid ADC proposal. Readers see only the applicable historical public evidence and observable delivery or silence. |
 
 Keep witnesses independent of input suppliers, decision owners and
@@ -399,6 +414,66 @@ a condition, contributor, match or private failure reason to
 other parties. Test this channel in MI04, including
 whether a party can recognize a condition and target its attempts.
 
+#### Protected availability review {#availability-review}
+
+At admission name a reviewer independent of the decision owners,
+operators and witnesses. Reuse the [P113 oversight route](../113-federation-accountability-policies-and-delegated-sanction-authority.md#oversight).
+Preserve alternate intake. Repeated interruptions or missing audit
+coverage trigger an availability investigation and, where warranted,
+review of the operator's mandate. These counts cannot establish intent,
+sanction anyone, reopen a point or alert a condition's author.
+An author notification would need a separate observation review.
+
+Each P013 owner accounts for **every** scheduled point, including
+ones with no request. Fold at most one interruption into a protected
+tally in the durable order of point closure, before erasing the
+record. A retry, restore or handover cannot add another increment.
+Group across conditions and contexts by the epoch of evaluation.
+
+- After reservation count the first verified terminal abort once
+  against its authenticated role and operator. Use `unknown` for
+  missing attribution only when an abort is established.
+- Count a miss against the scheduled owner only when the point
+  was due and eligible and a complete journal proves there was
+  no reservation. This locates the missed duty without assigning fault.
+- Exclude authorized cancellations, proven ineligibility and completed
+  decisions, including `below`. Invalid requests do not excuse skipping
+  a due check. A missing reply alone establishes none of these outcomes.
+
+**Coverage.** Check the fold against the independently admitted
+schedule, effective cancellations and witnessed journal before point
+erasure. The time witness certifies only time and order. Require
+independent evidence for each outcome, including ineligibility.
+If an owner goes silent, a commit remains unresolved or a replica
+crashes, verify the outcome and the tally update by the original
+erasure deadline. Otherwise mark coverage incomplete through review.
+Never infer a zero, an abort or a free slot from missing evidence.
+
+Bind tally and coverage to a hiding commitment at each witnessed
+checkpoint. Fence stale writers. Pad updates even when idle. Store
+only epoch, role, operator, category and count in the tally. No
+condition, point, topic, participant, exact time, bit or reason.
+Keep no readable intermediate totals or events that reveal increments.
+A private proof of reconciliation remains open. Test against the
+synthetic schedule and reject any route that cannot detect omissions.
+
+Allow one delayed review per closed epoch. Pin the delay, minimum
+cohort, escalation criteria, suppression rules and erasure deadline
+at admission. Schedule the review strictly before tally erasure.
+Screen the complete view, including coverage flags, referrals,
+complementary totals and differences across epochs. Apply these
+checks before the reviewer sees any values.
+
+Check the cohort at admission and as points close, without keeping
+a list of contributors to the tally. Count independent conditions
+for ADC and independent emission slots for coordination. Three
+attempts on one condition do not form three independent cases.
+If a breakdown or even an alert would identify a condition or
+coordination slot, withhold it. Use the same scheduled general
+check for sparse cohorts even when no interruption occurred. No
+running totals, public breakdown or transfer to P113 case statistics.
+Test the reviewer with the other observers in MI04.
+
 ### C-06. Retention and historical review {#retention}
 
 Before reservation bind the following limits to the profile. Apply
@@ -410,7 +485,8 @@ If the limits cannot coexist, stop that route.
 | Inputs at their owners | H erases spend details by ticket expiry and potential and actual joins at their shared [L cutoff](persona-privacy-hidden-use.md#withdrawal). Late binding keeps its own epoch destruction rule. A pending attempt grants no extension. |
 | Working shares, matches, openings, private diagnostics | Computing parties erase at completion or abort, including crash cleanup before resuming. Abort by the earliest input expiry or point deadline. |
 | Preparation and private result at P013 | End reuse on acceptance, invalidation, point close or earlier expiry. Erase by that boundary. Keep only the authorized proposal or acceptance evidence under its own deadline. |
-| Spent point at P013 | Keep the minimal claim and any protected abort attribution only while the point can be used. When the window can first have closed, erase both and fence old writers, including restored replicas. If clock or order is uncertain, block writes. Never extend retention. |
+| Spent or missed point at P013 | Retain only the claim or miss and any protected abort attribution until the window can first have closed. Then erase them and fence old writers, including restored replicas. If clock or order is uncertain, block writes. Never extend retention. |
+| Protected availability tally and coverage | Erase all copies, including suppressed cells, review outputs and checkpoint openings, at epoch end plus the finite audit interval. No extension for late review, investigation or restore. Never keep per-point material under this clock. |
 | Slot and historical acceptance at P013 | The owner's journal preserves the claim, accepted intent and evidence under the existing slot, audit and hand-over rules. Pin these deadlines separately. Loss of history never opens a slot. No private input, failed bit or reusable match in this record. |
 | Released statement or pair | The authorized publication follows its own retention policy. Its bounded evidence must remain verifiable offline for its permitted lifetime. No access to the private journal. |
 
@@ -590,7 +666,8 @@ original decision including queues, computation, delivery and clock
 error. Neither missed rounds nor restored state restart that limit.
 Test new and delayed submissions in a separate run.
 
-For each timing probe run a separate authorized history. Straddle
+For each timing probe run a separate synthetic history under the
+[boundary test rules](#reference). Straddle
 the first required cut with a valid proposal before I3 and a timely
 commit attempt after it. Use fresh proposal checks at seconds 899,
 900 and 901. Also test commit at those instants on an independently
@@ -624,7 +701,7 @@ even if the next opportunity is later. Missing coverage suspends
 dependent action from that boundary. No read, retry or sanction
 can move the schedule.
 
-For NP08 use three independent schedules instead. Pin a single
+For NP08 use three independent [boundary tests](#reference). Pin a single
 first-emission opportunity in each at 899, 900 or 901 seconds,
 respectively. Use coordination row two throughout, with the I3
 order just after 0, no correction and no earlier emission. Require
@@ -700,8 +777,9 @@ Passing the proof swaps alone cannot admit that combination.
 4. Erase intermediate matches at the end of each evaluation or abort.
    Pin bounds for shares, transcripts, logs and backups before
    testing. Respect each earlier owner deadline, including after
-   restore. Retain only authorized decision evidence. A review
-   interval grants no extension to H handles.
+   restore. Retain only authorized decision evidence and the
+   separately bounded [availability tally](#availability-review).
+   A review interval grants no extension to H handles.
 5. Reuse P015's authenticated admission and retraction fold in the
    clear reference. Keep the participation filter and first-emission
    policy in P013. Use [S011's existing seams](../../60-solutions/011-whisper/011-whisper-impl.md#private-coordination)
@@ -841,7 +919,8 @@ can cost the community a useful room proposal.
 | --- | --- |
 | Missing issuer partition, unavailable current round or lost quorum | Defer dependent decisions. No inferred zero, cached positive, clear fallback or new sanction. |
 | A per-person intersection, filtered count or differentiated receipt escapes | Reject the path even when every threshold result is correct. |
-| One operator aborts every due attempt | Defer each attempt. Check attribution privately and report the availability failure separately from the correctness verdict. |
+| One operator aborts every due attempt | Defer each attempt. Check attribution privately. Review protected totals after point erasure. Report availability separately from correctness. |
+| A replica omits a missed check or restores an earlier tally | Fence the replica. Mark coverage incomplete if the latest totals cannot be verified. No retry or extension of point retention. |
 | A match requires the author to return or another custody opening | Fail offline enforcement. |
 | A poll, subscription, replica retry or rebuild discloses a fresh threshold bit or schedules another emission | Reject the path. Restore only the original signed history. |
 | Two valid results jointly determine a protected count or participation unknown to that observer from either answer alone | Reject the combination before reservation. Preserve the negative control. |
@@ -854,7 +933,9 @@ within the pinned views and deadlines? Can the owners demonstrate
 complete coverage without a shared request log? Can they verify the
 ordered effects without learning which sources matched? Can the
 case owner audit acceptance after erasure from bounded evidence
-alone? Which sparse cohorts fail the declared inference bound?
+alone? Can oversight verify the tally without retaining point
+identifiers or learning about individual failures? Which sparse
+cohorts fail the declared inference bound?
 Keep each unanswered question with its verdict.
 
 ## Acceptance {#acceptance}
@@ -907,6 +988,24 @@ old windows. Never use an upper time bound to open a future point.
 If closure history is uncertain, defer. Clock rollback or a missing
 claim cannot reopen a closed window.
 
+**Boundary tests.** First exercise normal [schedule admission](#opportunity).
+Then inject the crossing window and the 899, 900 and 901 probes
+directly into the synthetic evaluation and acceptance tests. These
+exercise the second check even when admission would have refused
+the schedule. They grant no exception to a real scheduler.
+
+**Availability trials for MI04 and MI05.** Close the epoch at 43200.
+Review once at 43500. Erase the tally at 129600, including restores.
+In the covered run assign the same operator and schedule to ten
+independent conditions or ten independent coordination slots. Use
+only source A in each inventory. Healthy checks return `below` for
+both purposes, so no earlier proposal or emission removes a later
+opportunity. Schedule three checks at 150, 450 and 750 with windows
+`[e, e + 20)`. Set the minimum cohort to ten and trigger operator
+review at three attributed aborts. Assume no auxiliary information
+isolating a condition and test that assumption separately. These
+are fixture parameters only.
+
 | Case and variation | Expected observation |
 | --- | --- |
 | MI01. Admit A alone, then A and B, then A, B and C, then add D | In separate ADC trials expect `below, below, met, met`. For coordination expect `below, met, met, met`. These are verified Booleans. |
@@ -914,6 +1013,8 @@ claim cannot reopen a closed window.
 | MI01. Eligible later epoch with two or three sources, author absent | ADC requires three and returns `below` then `met`. Run only on an admitted multi-epoch fixture. Refuse an out-of-window epoch. Coordination uses its own unchanged minimum in each eligible epoch. |
 | MI02. Before reservation supply a wrong purpose or audience, then try the authentic request | `Refused` with no spend. The authentic request can still reserve once. |
 | MI02. Withhold a required prefix or lose quorum. Separately prove an omission, or combine authentic heads where a referenced admission is outside the certified inventory prefix | `Deferred` on missing evidence. `Refused` on demonstrated omission or incompatible heads even if the answer would be unchanged. No bit or publication. |
+| MI03. Evaluate at 895 with B = 900, one-second witness spacing and zero error | Admit `[890, 899)`. Refuse `[890, 900)` and `[890, 910)` before reservation. With one second of error refuse `[890, 899)` too and admit `[890, 898)`. No bit or miss on rejected schedules. |
+| MI03. With one second of error and a witness every tick, evaluate at 895 | Refuse `[890, 897)` even though the guard fits. No interval of three ticks fits at or after 895. For `[890, 898)` witness exclusion at 895 and inclusion at 896. Verify acceptance over [895, 897]. Lose the response and reproduce that acceptance after 900. |
 | MI03. Two workers claim one point. Crash after reservation, before returning a result | One reservation, at most one evaluation. Unknown outcome defers. No rerun or second claim. Reject a changed binding. Fence the old writer before a later point. |
 | MI03. In a point open over `[890, 910)`, evaluate at 899 against cut 600. Attempt acceptance at 900 when cut 900 is required | Refuse that stale preparation even at age 300. If the required order cannot be proved, defer. Neither outcome claims a slot. The point stays spent. |
 | MI03. Instead witness exclusion at 898 and inclusion at 899, lose the reply, deliver at 901 within the hand-over limit | The interval is [899, 899]. On recovery reproduce one acceptance from the journal. Both readers verify it against cut 600. Reject a preparation timestamp in place of acceptance evidence. |
@@ -922,13 +1023,17 @@ claim cannot reopen a closed window.
 | MI04. After a known I3 append a new ordinal just after the cut. Separately move the evaluation within its original window or selectively cancel one predictable check without an author amendment | For each purpose alone and both together require `Refused` before reservation. No bit, spend or schedule change. Also refuse reinstatement after valid phase closure or author narrowing. |
 | MI04. Set M = 2 and N = 3. Combine coordination `met` with ADC `below` | Infer two to three survivors. With a prior allowing only one, three or four, infer exactly three. Test the combination against the disclosure limit. |
 | MI04. In a permitted later epoch use M = N = 2 and two participating survivors. Repeat with and without the original author | Both runs give coordination `met` and ADC `below` against three. Infer exactly two survivors without inferring the author's presence. This synthetic control cannot enable additional epochs. |
+| MI04. Compare three aborts by X on one condition with one on each of three conditions. Repeat for coordination. Keep one abort per check time and all public outcomes fixed | Require identical screened totals and no distinguishing traffic, timing or referral for the reviewer. Measure what the audit adds to each coalition's prior knowledge. |
+| MI04. Give the observer one eligible condition or full histories of the other nine. Compare three aborts on the remaining condition with none | Detect the leak from an unscreened cell or an investigation triggered only on failure. Withhold revealing totals, complements and differences across epochs. Require identical outward checks in both cases. |
 | MI04. Combine the two verified decisions below | Detect the new exact fact. Reject combined authorization before any real query. An unreviewed combination produces no bit. |
 | MI05. Lose one of three computing parties after reservation. Restore a replica from before that claim | Defer without a bit. The point stays spent. On recovery reject the old writer even after the claim expires. Do not recover from a cached positive answer. |
 | MI05. Reserve at 899 in `[890, 910)`. Lose the reply. Try the old writer at 909, 910 and 911 | At 909 the claim prevents another evaluation. At 910 the window excludes the writer and the claim expires. At 911 restoring an empty row cannot reopen it. |
 | MI05. Repeat the closing-window check with one second of clock error | At 909 the write interval [908, 910] touches the exclusive end. Block writes and erase the claim conservatively. Restore a pre-claim replica and reduce the error to zero. Require the previous upper bound of 910 to keep the window closed. |
-| MI05. Give one condition three due proposal points. At each, inject a signed abort by the same computing party after reservation and before any result | Three spent points, three `Deferred` results. Verify attribution to that party at each attempt before erasure. No bit, proposal, replacement point or fallback. In a separate timeout run require `unknown`. Use a second condition as a healthy control. |
-| MI05. Withhold the time witness after a positive comparison | Defer acceptance. Charge the already observed bit to MI04. No new query, publication or presumed abort. A missing receipt alone cannot establish the slot is free. |
-| MI05. Inspect each retention boundary one tick before, at and after it and repeat after restore | Erase by the applicable cutoff. Reproduce accepted public evidence within its own lifetime. No recovery of erased inputs or new evaluation from a receipt. |
+| MI05. Give one condition three due proposal points. Repeat with three due checks for one unclaimed emission slot. Inject a signed abort by computing party X after each reservation. Retry and restore a replica | Three spent points, three `Deferred` results. Verify attribution before erasure. No bit, proposal, replacement point or fallback. In the covered run the reviewer sees exactly three aborts by X after all attempt records are gone. Refer for investigation. In the sparse run verify three only in the synthetic reference and suppress the breakdown. |
+| MI05. On one schedule prove an unattributed abort before the result, then skip the next two eligible checks. On another schedule lawfully close the remaining phase | In the synthetic tally expect one `unknown` abort and two misses by the scheduled owner. No count for cancellations or healthy controls. Suppress one miss or falsely label it ineligible. Require detection and independent review of incomplete coverage. No reconstruction from erased attempts. |
+| MI05. Drop the owner's entire report. Separately crash between the last checkpoint and point erasure, then restore a stale tally | With no verifiable fold by erasure require incomplete coverage, even if a replica reports zero. Never extend retention. If a valid checkpoint already includes the update, recover it once. |
+| MI05. In a separate positive trial with A, B and C withhold the time witness after comparison | Defer acceptance. If unresolved at erasure mark coverage incomplete. Charge the already observed bit to MI04. No new query, publication or presumed abort. A missing receipt alone cannot establish the slot is free. |
+| MI05. Inspect each retention boundary one tick before, at and after it and repeat after restore | Erase by the applicable cutoff. No early or repeated release of totals. At 129600 recover neither the tally nor its coverage from a restored checkpoint. Reproduce accepted public evidence within its own lifetime. No recovery of erased inputs or new evaluation from a receipt. |
 
 **MI04 joint control.** Fix the same admitted inventory A, B, C.
 Vary only which sources remain after private exclusions. Use one
@@ -962,9 +1067,9 @@ compatible outcomes.
 | --- | --- |
 | MI01 · P013 parity | Compare below, at and above threshold. Exercise copies, renewal, two nyms for one source, retraction, revoked representatives and unrelated authors. Apply exact author exclusion and later-epoch N + 1 only in ADC where applicable. Test coordination participation and its unchanged minimum. Refuse mixed scopes and cross-purpose evidence. |
 | MI02 · Authority and completeness | Omit a contribution, an issuer partition, an update or a correction. Substitute another entitlement, topic, audience, issuer or X1 instruction. A confirmed I3 without the proper X1 target and X1 alone both fail. No threshold bit on failure. |
-| MI03 · Commit and recovery | Check both clock bounds, a late first observation and late delivery of timely evidence. Race a decision with changes to permission, withdrawal and loss of freshness before commit. Refuse stale success. Lose the reply after commit and replay identical evidence after erasure. No recount, second release, second pair or resurrection of an expired epoch. |
-| MI04 · Observations | Check immutable schedules, selective cancellation, abort attribution and unequal and later-epoch thresholds. Include the owners in [MV1](#owner-view) and [MV2](#emission-inference) with exact prior counts, inventories and every authorized bit and its time. Compare an idle round with a seeded leak of one decision per round, including unused opportunities. Detect the leak. Require no fresh bit from a round alone, a retry or an out-of-schedule attempt. Pin observers, allowed views, coalition bound, trials and leakage limits first. Test [MV3](#joint-inference) with [the matched histories](#reference) for joint H. Reject the leaking combination independently of statistical scores. Apply the [LC08 output comparison](../112-nymosium.md#mpc-acceptance) against matched Alpha and the declared ceiling. Compare equal public inputs and outputs separately from threshold flips. Refuse probes. Detect a seeded match leak. |
-| MI05 · Outage and erasure | Exhaust a schedule, distinguish proven abort from silence and test uncertain window closure. Drop quorum, delay a cut and restore a stale replica. Defer at the first missing boundary. Verify recovery, erasure and resource budgets across replicas and backups. No late decision or weaker route. |
+| MI03 · Commit and recovery | Check the admission guard before reservation, both clock bounds, a late first observation and late delivery of timely evidence. Race a decision with changes to permission, withdrawal and loss of freshness before commit. Refuse stale success. Lose the reply after commit and replay identical evidence after erasure. No recount, second release, second pair or resurrection of an expired epoch. |
+| MI04 · Observations | Check immutable schedules, selective cancellation, abort attribution, sparse [availability totals](#availability-review) and unequal and later-epoch thresholds. Include the owners in [MV1](#owner-view) and [MV2](#emission-inference) with exact prior counts, inventories and every authorized bit and its time. Compare an idle round with a seeded leak of one decision per round, including unused opportunities. Detect the leak. Require no fresh bit from a round alone, a retry or an out-of-schedule attempt. Pin observers, allowed views, coalition bound, trials and leakage limits first. Test [MV3](#joint-inference) with [the matched histories](#reference) for joint H. Reject the leaking combination independently of statistical scores. Apply the [LC08 output comparison](../112-nymosium.md#mpc-acceptance) against matched Alpha and the declared ceiling. Compare equal public inputs and outputs separately from threshold flips. Refuse probes. Detect a seeded match leak. |
+| MI05 · Outage and erasure | Exhaust a schedule, distinguish proven abort from silence and test uncertain window closure. Verify independent review after point erasure, missing coverage, deduplication and final tally erasure. Drop quorum, delay a cut and restore a stale replica. Defer at the first missing boundary. Verify recovery, erasure and resource budgets across replicas and backups. No late decision or weaker route. |
 | MH01 · NP08 and LC05 | Reproduce all [fixture rows](#fixture) offline. Test both sides of the five-minute cut and seconds 899, 900 and 901 after I3. At 899 do not accept a stale result that already missed its cut. With full coverage require selective withdrawal by 900. With a gap defer even at 900 and 901. Preserve Z and another author's weight. At each point require two readers to verify only committed releases, reject stale-at-commit evidence and observe no I3 slot update. No release yields no public result. Test a continuing effect in a new epoch without reusing the old joins. |
 | MH02 · NP02 and LC07 | Cross devices, replicas, renewals and unused tickets. Give Ola one W2 admission path. In separate trials drop its redeemed handle at the issuer and its qualified handle at eligibility. Also leave it out before checkpointing and attempt redemption. Advance the required checkpoint between proof and spend. A proof for the old head cannot support a new spend. In row four the unchecked omission changes `below` to `met`. In row three it leaves `met` unchanged. Require no grant on a missing inclusion proof and no decision bit on incomplete coverage in either row. Omit an unused ticket too. Replay a stale checkpoint and fork one replica. Withhold an anchor and require deferral. Test a valid but unrelated X1 commitment and conflicting revisions. Check the original L cutoff and no fresh act lookup. |
 | MH03 · NP09 and LC08 | Hold public observations fixed. Swap applicants and vary redemption independently. Require identical eligibility views for unused and used tickets, including cleanup. Run the [issuer comparison](#issuer-observations) with one and two entitlements. Detect both seeded leaks. Compare computing parties, both offices together and independent readers. Separately run [MV1](#owner-view) on rows four and five with pre-I3 proposals. Give the owner both inventories, exact baseline counts and the ordered proposal and commit bits with their times. Measure W2 participation and candidate-pair narrowing. Include release timing. Detect two flips in row four and only W1 in row five. Detect grouping by one-sided PSI. Measure sparse rounds and correction. Reject any excess over H's own limits as well. |
@@ -978,7 +1083,7 @@ purpose and case. A reference trace cannot qualify a proof system.
 
 | Case | Expected result |
 | --- | --- |
-| HC01 · Eligibility | Reproduce all [coordination rows](#coordination-fixture). Vary grants, copies, retractions, status and two nyms for one source. Count each eligible source at most once per scope. Verify I2, I3, correction and Z with the offline author and no public I3 slot update. Repeat at 899, 900 and 901 with the three independent schedules. |
+| HC01 · Eligibility | Reproduce all [coordination rows](#coordination-fixture). Vary grants, copies, retractions, status and two nyms for one source. Count each eligible source at most once per scope. Verify I2, I3, correction and Z with the offline author and no public I3 slot update. Repeat at 899, 900 and 901 in independent [boundary tests](#reference). |
 | HC02 · Purpose | Run [both asymmetric histories and the swaps](#joint-fixture). Omit the participation flag, then supply explicit permission. Check unchanged ADC consent. Even at threshold withhold both records when the audience cannot learn the context. Reject a different audience, purpose, minimum, epoch or authority. Allow no automatic enrollment or disclosure. |
 | HC03 · Coverage | Repeat MH02 for coordination. In coordination row three omit Ola's W2 handle on either side. An unchecked omission would allow a pair. Refuse the invalid proof with no emission. Drop quorum or the required cut and defer. Repeat in row two, where both two and three would meet the threshold. A matching outcome alone cannot pass. |
 | HC04 · Commit | Cross and drop between opportunities. Emit nothing. Pause after a positive result. Advance the status round, inventory, effect or participation head before commit. Require no stale pair even with a valid preparation timestamp. Substitute a receipt from another opportunity. Reject it. With an unchanged basis race two workers. Freeze exactly one pair. Rotate the key and refresh policy under the same authority. Require no new pair. At or after epoch end refuse first emission. Check status ages 299, 300 and 301 seconds independently of the required round. |

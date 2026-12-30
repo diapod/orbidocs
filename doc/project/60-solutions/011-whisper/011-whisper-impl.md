@@ -300,9 +300,11 @@ Status values:
    Never synthesize `EpochSourceBasis`, a count or representatives
    from `met`. Keep the existing clear path isolated.
 2. Verify the schedule fixed at policy admission, including the
-   evaluation instant. Reject an appended or shifted check or
-   selective cancellation before reservation. Reserve once across
-   replicas before MPC.
+   evaluation instant and the margin for witness cadence and clock
+   error before the next status cut. Check that the entire witnessed
+   interval can fit at or after evaluation. Reject an appended or
+   shifted check or selective cancellation before reservation.
+   Reserve once across replicas before MPC.
    Reuse the admission owner's durable ordering and recovery.
    A spent opportunity and a committed pair are different facts.
    Bind the first to its fixed inputs and expire it under the
@@ -311,8 +313,10 @@ Status values:
    observation. Apply the [r1 schedule](../../40-proposals/112-nymosium/private-threshold-counting.md#opportunity)
    and [MV3 review](../../40-proposals/112-nymosium/private-threshold-counting.md#joint-inference)
    before reservation. An interrupted reservation spends that point.
-   Keep spent points and bounded operator-abort evidence out of
-   the public change feed. A timeout alone identifies no culprit.
+   Account for interruptions once under [independent review](../../40-proposals/112-nymosium/private-threshold-counting.md#availability-review).
+   If the tally update cannot be verified by point erasure, preserve
+   the gap in audit coverage. Keep points, abort evidence and totals
+   out of the public change feed. A timeout alone identifies no culprit.
 3. Reuse projection signer selection and pair assembly from
    `node:whisper-authorship/src/aggregate.rs`. Fix the two logical
    IDs, authority, scope, audience and public proposal fields in

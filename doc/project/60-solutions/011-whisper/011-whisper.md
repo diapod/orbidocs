@@ -97,8 +97,9 @@ independently at the producer and Agora.
 
 For [P112-025](../../40-proposals/112-nymosium/private-threshold-counting.md#fixture)
 check both exclusions only in the synthetic reference, even if a
-threshold stays met. At 899, 900 and 901 seconds run independent
-authorized trials. A missing required round defers new decisions
+threshold stays met. Run independent [boundary tests](../../40-proposals/112-nymosium/private-threshold-counting.md#reference)
+at 899, 900 and 901 seconds. These probes cannot authorize a live
+schedule. A missing required round defers new decisions
 even before the deadline. At two independent readers apply
 [P013-ADC-012](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests)
 to released material. Verify that the proof covered the required

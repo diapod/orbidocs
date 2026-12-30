@@ -110,8 +110,10 @@ u nadawcy i w Agorze.
 
 W [eksperymencie P112-025](../../40-proposals/112-nymosium/private-threshold-counting.md#fixture)
 sprawdź oba wykluczenia wyłącznie w modelu na danych syntetycznych,
-nawet gdy próg nadal jest osiągnięty. Przeprowadź niezależne,
-uprawnione próby po 899, 900 i 901 sekundach. Brak danych
+nawet gdy próg nadal jest osiągnięty. Przeprowadź niezależne
+[próby graniczne](../../40-proposals/112-nymosium/private-threshold-counting.md#reference)
+po 899, 900 i 901 sekundach. Nie uprawniają one do przyjęcia
+takiego harmonogramu w działającej sieci. Brak danych
 z wymaganej rundy wstrzymuje nowe decyzje nawet przed upływem
 terminu. U dwóch niezależnych czytelników zastosuj [P013-ADC-012](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests)
 do ujawnionych materiałów. Sprawdź, czy dowód obejmuje rundę

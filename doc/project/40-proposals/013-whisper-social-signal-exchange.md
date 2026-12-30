@@ -514,9 +514,12 @@ existing contextual v2 profile unchanged.
 to both original slots across replicas. Require [complete prefixes](112-nymosium/private-threshold-counting.md#input-coverage)
 and [witnessed acceptance](112-nymosium/private-threshold-counting.md#commit)
 of one pair intent. Verify that the entire witnessed interval
-fits the same cut and window. Test repeated aborts and delayed
-evidence on an independent projection. Keep spent points separate
-from the durable pair
+fits the same cut and window. At admission check both the margin
+before the next cut and whether a whole witnessed interval fits
+at or after evaluation. Test delayed evidence and repeated aborts on an
+independent projection. Verify [availability review](112-nymosium/private-threshold-counting.md#availability-review)
+after point erasure, including omissions and incomplete coverage.
+Keep point records, epoch totals and the durable pair separate
 under [the retention rules](112-nymosium/private-threshold-counting.md#retention).
 Before enabling a combination, apply [MV3](112-nymosium/private-threshold-counting.md#joint-inference).
 A crossing and a negative ADC result bound the count. Test unequal
@@ -548,7 +551,7 @@ feed. Neither reads nor subscriptions may invoke MPC. See [HC01–HC08](112-nymo
 
 | ID | Task | Status | Dependencies | Acceptance |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Define the post-Alpha private coordination decision | todo | P112-024 r1, P015 contextual first emission | P013, P015 and S011 owners pin the question, fixed schedule, witnessed time bounds, abort controls, atomic pair, historical read model and independent reference for [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) and HC01–HC08. Hand the fixtures to P112-025. Require a separate result from disclosure and a joint MV3 comparison with P013-ADC-012 before review under P112-018. No live authority. |
+| P013-COORD-001 | Define the post-Alpha private coordination decision | todo | P112-024 r1, P015 contextual first emission | P013, P015 and S011 owners pin the question, fixed schedule, window margins, witnessed time bounds, availability review, atomic pair, historical read model and independent reference for [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) and HC01–HC08. Hand the fixtures to P112-025. Require a separate result from disclosure and a joint MV3 comparison with P013-ADC-012 before review under P112-018. No live authority. |
 
 ### 6. Explicit consent gate
 
