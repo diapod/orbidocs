@@ -80,6 +80,20 @@ test whether eligibility can resolve the sole reporter to a standing
 key using only its view and public records. Reject that configuration
 before use. Keep the existing disclosure condition and draft private.
 
+For [P112-017 profile H on r2, draft 1](../../40-proposals/112-nymosium/persona-privacy-baseline.md#h-profile)
+compare `H` with `r2` and `H+hold` with `r2+hold` separately. Repeat
+[NP09](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#vectors)
+with the same public reports and swapped applicants. In both hidden-use
+runs eligibility receives no outcome after qualification. Check the
+current five-minute status round locally for fresh and cached grants.
+Defer when current evidence is missing or stale.
+
+In NP08 check two sources in W1 and W2 after both grants expire,
+with the author offline. I2 preserves their influence. I3 must
+withdraw both within 15 minutes of the decision. Verify both at
+independent readers. Control topic Z remains unchanged. Selective
+withdrawal without revealing matches to eligibility remains unproved.
+
 Under [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
 keep the source scoped to the verified matter and epoch even when
 the author explicitly reuses a public nym. Check grants for each act

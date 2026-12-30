@@ -1641,20 +1641,29 @@ additional mutable task or execution gate.
 
 ### Optional persona review after Alpha {#persona-review}
 
-Use the [P112-017 views](112-nymosium/persona-privacy-baseline.md#views)
-to preview each observer's access. Keep examples on the author's
-device. Show the real audience. Explain all four
+For draft 1 of [P112-017](112-nymosium/persona-privacy-baseline.md#h-profile)
+profile H on r2, preview each
+[configuration](112-nymosium/persona-privacy-hidden-use.md#profiles)
+separately. Keep examples on the author's device. Show the real
+audience and each observer's access. Explain all four
 [PV1–PV4 risks](112-nymosium/persona-privacy-baseline.md#inference)
 before enrollment and on material change.
 
 - **PV1.** Readers, including a panel recognizing a public act,
   can follow the same key across its entire visible history. A
   peer offer can link that key to a contact before delivery.
-- **PV2.** A rare report may identify the author of that history.
-  Eligibility sees intentions even before publication. The issuer
-  can group requests that reach it, including unused grants.
+- **PV2.** In `r2` and `r2+hold` eligibility sees the requested use
+  even for unpublished intentions. In `H` and `H+hold` it checks
+  permission only at qualification. It keeps no per-target index
+  and receives no subsequent signal of issuance, redemption or use.
+  A single possible resource, thread, topic or request time can still
+  identify the author. In all four configurations the issuer sees the
+  exact use at redemption and can group requests that reach it,
+  including unused grants.
 - **PV3.** A simultaneous withdrawal in two quiet matters can link
-  different keys. A successful appeal cannot undo that inference.
+  different keys. Even with hidden use, eligibility knows the
+  operation, scope and duration of an active restriction. A successful
+  appeal cannot undo that inference.
 - **PV4.** The register recognizes repeated keys. Eligibility keeps
   only the current generation and prior authority bound for reset
   checks after enrollment evidence expires, until entitlement ends.
@@ -1669,9 +1678,12 @@ key, refuse that profile. Acknowledging PV2 cannot override refusal.
 In NP09 repeat the N17 control and the sole-applicant cases for
 Whisper, ratings and thread entries. Explain the unavailable choice
 without revealing who requested a grant or how many people did so.
-Keep the draft private. [Hidden use](112-nymosium/persona-proof-feasibility.md#hidden-use)
-remains a research option. Any admitted alternative requires a
-separate choice and fresh approval.
+Keep the draft private. Repeat the
+[H inference controls](112-nymosium/persona-privacy-hidden-use.md#inference)
+with the same public acts. Compare used and unused authorizations
+after identical qualification. Require no change in the office's
+protocol view. Later checks use common current status rounds.
+Any admitted alternative requires a separate choice and fresh approval.
 
 Separate [consent](112-nymosium/persona-privacy-baseline.md#consent)
 for enrollment, registration, issuance, an optional plan and each
@@ -1689,6 +1701,16 @@ or try a different author. Explain which actions remain unavailable
 after loss of continuity and distinguish key retirement, grant withdrawal
 and restriction.
 
+For `r2+hold` and `H+hold` warn before preparation about
+[local holds](112-nymosium/persona-privacy-hidden-use.md#local-resolution).
+An unresolved joint decision after local readiness can leave a reply
+unit, author line or rating slot unavailable from the preparation
+cutoff (Q) until its own cutoff (U) without publishing anything.
+Show the deadline. In `r2` and `H` only a commit permits retention
+under U. Missing evidence alone cannot establish that the slot is
+free. In NP04–NP05 distinguish a hold from a private refusal and
+verify that no automatic retry follows.
+
 Before signing, show the pair's exact rating cutoff and remaining
 time or the thread's reply deadline. At rollover update cached views.
 While the current aggregate is pending, show the permitted result
@@ -1704,12 +1726,16 @@ a first-time contributor and a restored cache.
 
 Use the [P112-018 controls](112-nymosium/persona-proof-feasibility.md#vectors).
 In NP07 distinguish deleting a key locally from retiring its
-registered generation. In NP09 suspend dependent new uses on loss
-of operator independence. Show the affected scope and preserve access
-to protected help and appeals. In a separate NP09 run decline mixed
-counting as a direct author. Verify that no credential, registration
-or submission follows. Separately cancel on a phone while a laptop
-holds a signed draft.
+registered generation. In
+[NP09](112-nymosium/persona-privacy-hidden-use.md#vectors)
+reject a swapped pin or consent from any other configuration before
+disclosure, including on restore. Check expiry independently.
+Compare the preview with the Genesis review and suspend
+dependent new uses on loss of operator independence. Show the
+affected scope and preserve access to protected help and appeals.
+In a separate NP09 run decline mixed counting as a direct author.
+Verify that no credential, registration or submission follows.
+Separately cancel on a phone while a laptop holds a signed draft.
 Require current consent before release. Repeat with a stricter
 audience and with a restored device. NP04 and NP08 check the
 reservation and status warnings. Electum and Messaging need separate

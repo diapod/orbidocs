@@ -333,10 +333,12 @@ Withhold new uses on unresolved continuity. Keep protected remedies
 and expiry available.
 
 For the separate [P112-018 review](../../40-proposals/112-nymosium/persona-proof-feasibility.md#activation)
-reuse NR04 to refuse the standing profile under Alpha pins. Even
-matching references cannot grant successor authority. NP09 also
-checks a change in actual control after installation. Preserve the
-accepted root and suspend dependent uses while control is uncertain.
+reuse NR04 to refuse all four profiles under Alpha pins. At install
+and restore verify each expansion, digest and mandate independently.
+Keep consent checks on the holder's node. In NP09 reject substitutions
+among `r2`, `r2+hold`, `H` and `H+hold` even when the matrix codes
+agree. Recheck actual control on use. Preserve the accepted root and
+suspend dependent uses while control is uncertain.
 
 ### Acceptance Profile Root Seeding
 

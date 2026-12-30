@@ -2053,21 +2053,40 @@ treat successful shape tests as authority to enable the profile.
 
 ### Post-Alpha review of persona policies
 
-[P112-017 r2](112-nymosium/persona-privacy-baseline.md#activation)
-requires independent admission of the complete successor view.
-In [P112-018](112-nymosium/persona-proof-feasibility.md#activation)
-compare the expanded matrix, purposes, clocks, exceptions, PV1–PV4
-and actual control against an independently trusted profile digest
-at Genesis, installation, enrollment, restore and use. In NP09 give
-the counter and final verifier a common administrator after enrollment.
-Even with unchanged signed documents, suspend dependent new uses.
+Draft 1 of [P112-017](112-nymosium/persona-privacy-baseline.md#h-profile)
+profile H builds on frozen `r2`, the exact-use control. Under
+[P112-018](112-nymosium.md#tracker) review four mutually exclusive
+[configurations](112-nymosium/persona-privacy-hidden-use.md#profiles)
+named `r2`, `r2+hold`, `H` and `H+hold`. Each requires its own expansion,
+independently trusted digest, mandate and consent. Compare all
+27 × 26 cells, their meanings, purposes, clocks, exceptions, routes,
+decision rules, PV1–PV4 and actual control at Genesis, installation,
+enrollment, restore, issue, redemption and use. The codes within each
+pair agree. Only the two `+hold` variants allow a counter to hold a
+locally ready unit with an uncertain joint outcome from Q until its
+original U.
+
+In [NP09](112-nymosium/persona-privacy-hidden-use.md#vectors) swap
+each pin and mandate for those of every other configuration, one at
+a time. Test consent substitution independently on the holder's node.
+Also try matching references to the wrong profile. Refuse before
+disclosure. In both H configurations require the
+[reviewed views](112-nymosium/persona-privacy-hidden-use.md#views).
+At eligibility `use-context` changes from L to –. Check permission
+within `permit` T at qualification only. X2 still covers the active
+effect under D. Reject a per-target usage index or later callback.
+Use common current status rounds for later checks. Compare used and
+unused authorizations for signals at eligibility.
+In a separate run give the counter and final verifier a common
+administrator after enrollment. Even with unchanged signed documents,
+suspend dependent new uses.
 Preserve the basis for historical review and protected appeals.
 
-Keep P076-048 r1 and the Alpha matrix unchanged. Reject the persona
-candidate under NR04 and N01D even with matching pins. A favorable
+Keep P076-048 r1 and the Alpha matrix unchanged. Reject all four
+under NR04 and N01D even with matching pins. A favorable
 [feasibility verdict](112-nymosium/persona-proof-feasibility.md#verdicts)
-grants no authority. A successor needs its own revision, mandate and
-consent. No roster of personas or mappings belongs in the pack.
+grants no authority. No roster of personas or mappings belongs in
+the pack.
 
 ### P076-019 (deferred) — remote co-signing
 

@@ -2879,6 +2879,15 @@ visibility or weight.
 Under [P112-018](../../40-proposals/112-nymosium/persona-proof-feasibility.md#commit)
 the producer waits for the private decision to commit before handoff.
 In NP05 verify that partial preparation produces no relay submission.
+In [all four trials](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#profiles)
+keep target checks at Agora. In `H` and `H+hold` verify a new grant
+and a cached grant against one current status round without
+contacting eligibility after qualification. Test a local hold at Q
+only in `r2+hold` and `H+hold`. It changes no rating, thread, index
+or cursor at the relay. The same relay must still admit an unrelated
+author's valid submission. An unpublished committed line grants no
+visible succession. Without a verified edge defer the change through
+thread close.
 In NP06 reject detached evidence for a different final ID. Run
 NP03–NP07, NP09 and the
 [NP10 handoff](../023-artifact-delivery/023-artifact-delivery.md#persona-handoff)

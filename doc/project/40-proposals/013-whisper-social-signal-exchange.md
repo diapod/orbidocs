@@ -273,12 +273,26 @@ Before admitting a standing key for Whisper, run the
 Repeat [N17](112-nymosium/alpha-baseline.md#reservation-views) in NP09.
 Compare a sole issuance applicant, an unused successful request
 and two possible authors. Only the counter reserves the unit in
-this profile. Test [hidden use](112-nymosium/persona-proof-feasibility.md#hidden-use)
-separately, including withdrawal in NP08.
+this profile. Keep the frozen P112-017 r2 view as the control.
 If eligibility alone can reliably match a participant to the public
 key, reject that profile under G1 even with the PV2 warning. The
 link can expose every signed use of the key. Keep the draft local
 and require the author to choose any alternative explicitly.
+
+For [P112-017 profile H on r2, draft 1](112-nymosium/persona-privacy-baseline.md#h-profile)
+compare [four configurations](112-nymosium/persona-privacy-hidden-use.md#profiles)
+separately. In `H` and `H+hold` qualification ends the involvement
+of eligibility in that request. In [NP09](112-nymosium/persona-privacy-hidden-use.md#vectors)
+swap the applicants for W1 and W2 while holding public reports fixed.
+Check whether eligibility can infer the swap from timing, refusals
+or public status changes. Compare with `r2` and `r2+hold` respectively.
+
+In NP08 retain both sources under I2 and withdraw both under I3
+within 15 minutes of the decision, with the author offline and both
+grants expired. Control topic Z remains unchanged. The feasibility
+of hidden use remains open. For each configuration that clears the
+handoff, replay both cases with S011 in
+[P112-020](112-nymosium.md#tracker).
 
 <a id="private-benefits"></a>
 

@@ -470,12 +470,28 @@ and reply deadline, including on restored views. Follow the
 Never prefill a new narrow rating from history. Render a private refusal
 without a public activity entry, remote diagnostic or author switch.
 
+Preview the four P112-017
+[cases](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#profiles)
+separately. In `r2` and `H` only a proven commit survives Q under U.
+Both H configurations end eligibility checks at qualification.
+Later checks use common current status rounds. Explain how timing
+may still identify the author and how withdrawals can link keys.
+Only `r2+hold` and `H+hold` require the warning before preparation
+that an uncertain joint decision after local readiness may block
+the affected unit from Q until its own U without publication.
+Show the deadline without probing for other people's activity.
+
 Apply the P112-018 verdict for the selected profile locally. Explain
 any refusal under
 [G1](../../40-proposals/112-nymosium/persona-proof-feasibility.md#inference).
 Never offer a warning override or reveal reservation counts. In NP07
 distinguish local deletion, registered retirement and expiry of one
-grant. In NP09 stop dependent new uses on loss of independent control.
+grant. In
+[NP09](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#vectors)
+compare the preview with Genesis. Check used and unused authorizations
+for any later signal to eligibility in either H configuration. Reject
+swapped profiles and stale or mismatched consent before disclosure.
+Stop dependent new uses on loss of independent control.
 Keep the draft private and protected appeals available.
 
 Separate enrollment, registration, issuance, optional plan and act

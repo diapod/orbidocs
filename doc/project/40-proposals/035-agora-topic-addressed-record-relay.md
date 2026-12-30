@@ -2856,6 +2856,22 @@ For a rating or root, verify the detached evidence
 against the exact signed ID at admission and readback. A transport
 receipt cannot settle a private reservation.
 
+In [all four trials](112-nymosium/persona-privacy-hidden-use.md#profiles)
+verify the exact target at Agora. For `H` and `H+hold` use the same
+current status round for fresh and cached grants. Require no contact
+with eligibility after qualification. Only `r2+hold` and `H+hold`
+test a [local hold](112-nymosium/persona-privacy-hidden-use.md#local-resolution)
+at Q. A hold proves no commit. In NP04 keep the last admitted rating
+visible under its original policy. In NP05 an unresolved opening
+creates no thread and a lost allowance creates no reply. Keep
+unrelated submissions available. No relay lookup, decision log
+or moderation event follows from the hold.
+
+Separately cancel handoff after committing a new author line.
+It remains occupied until thread close. In NP05 try a successor
+without a verifiable edge to the unpublished line. Defer through
+close. No second line, private lookup or inferred succession.
+
 Apply [P112-017 Q](112-nymosium/persona-privacy-baseline.md#clocks)
 to private preparation and intent links even in the publication
 journal and delivery queue. In NP10 restart after Q with an uncertain
@@ -2875,7 +2891,7 @@ The existing M4 and Alpha rules keep their original scope.
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
 | P035-021 | Verify opinion and thread scopes after Alpha | deferred | P112-014, P015-015, P035-001, P035-003 | Replay [AU01–AU07](112-nymosium/authorship-continuity.md#acceptance) at both boundaries. Reject substituted advance proofs, forged openings, parent swaps, omitted or weakened policy requirements, wrong pairs, stale authority and unauthorized delivery. Check AU02 with both author modes and no private uniqueness key at the relay. Check a late first author at each cutoff and compare refused and abandoned drafts in AU03–AU04. Prove valid nested replies and idempotent root recovery. |
-| P035-022 | Verify [standing public authors](#persona-admission) after Alpha | deferred | P112-019, P015-016, P081-023, P035-021 | Exercise [NP01–NP07, NP09 and NP10](112-nymosium/persona-proof-feasibility.md#vectors) at producer, independent intake and readback. Test unknown profiles, direct copies and detached evidence loss. No outward trace of the losing NP04 attempt. No publication after partial preparation, cancellation before handoff or unresolved commit. No extra source, rating or line. |
+| P035-022 | Verify [standing public authors](#persona-admission) after Alpha | deferred | P112-019, P015-016, P081-023, P035-021 | Exercise [NP01–NP07, NP09 and NP10](112-nymosium/persona-proof-feasibility.md#vectors) at producer, independent intake and readback. Test unknown profiles, direct copies and detached evidence loss. Replay applicable [profile cases](112-nymosium/persona-privacy-hidden-use.md#vectors) separately. Check an unpublished committed line across restart. No outward trace of the losing NP04 attempt. No publication after partial preparation, cancellation before handoff or unresolved commit. No extra source, rating or line. |
 
 ## Open Questions
 

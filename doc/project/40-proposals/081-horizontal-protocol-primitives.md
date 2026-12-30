@@ -767,10 +767,26 @@ The counter receives no raw tag, lineage generation or prior end time.
 Do not query eligibility or the issuer for this use before success.
 Check NP04 against abandonment, including traces of failed requests.
 
+For [both H profiles](112-nymosium/persona-privacy-hidden-use.md#issuance)
+verify permission over the same hidden use as the preparation and
+ticket. Eligibility receives one result at qualification under T.
+Verify current [round clearance](112-nymosium/persona-privacy-hidden-use.md#rounds)
+locally at issuer spend, release and new use, including a grant hit.
+Require the active policy, complete restriction state and evaluation
+time without a callback to eligibility. Reuse challenge, mandate
+and freshness checks. P113
+owns the decision. The host cannot select which prohibitions count.
+Check an omitted prohibition, expiry at an unchanged revision and
+a new restriction under the same policy. Test each owner separately
+for target disclosure, including failure reasons and restored traces.
+
 Bind each permit to the phase, recipient and hidden request. Verify
 the positive presentation without disclosing the digest or a shared
 serial. Bind the later detached final-ID evidence to the same
-conditional commit. Reject a preparation presented as a commit.
+conditional commit. In [the hold profiles](112-nymosium/persona-privacy-hidden-use.md#local-resolution)
+distinguish private preparation, local readiness and final commitment.
+Neither of the first two can authorize publication. A readiness proof
+cannot expose a shared decision ID or a list of the other owners.
 Use [NP02, NP03 and NP06](112-nymosium/persona-proof-feasibility.md#vectors)
 to vary holder, horizon and audience independently. A replay check
 cannot establish any of these facts.
@@ -1150,4 +1166,4 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-020 | Migrate additional Room, Inquirium, Marketplace, Contact Catalog, Messaging, Reputation, Governance, and Memarium consumers | deferred | Domain-by-domain post-MVP adoption; no blanket migration. Inquirium adoption remains subject to Open Question 5. |
 | P081-021 | Define signed revocation-snapshot admission and attestation ownership | deferred | Post-MVP hardening after Open Question 6; the current certificate suite consumes host-verified snapshot state and does not authenticate the snapshot itself. |
 | P081-022 | Admit signed status for Nymosium at the consuming host | todo | Mandatory for Alpha after P112-003. Reuse P081-012–014 and the P015 status checks. Bind exact scope, digest, signer mandate, coverage, revision and expiry. Reject a substituted snapshot, rollback and equivocation across restart. Supply [N11 and N17](112-nymosium.md#acceptance) reader vectors to P112-006. Distinguish stale evidence from a revoked slot and from certificate expiry. No dependency on P081-019 or the full P081-021 rollout. |
-| P081-023 | Check [persona and proof linkage](#persona-proofs) after Alpha | deferred | After P112-019 and P081-022 specify a separate admitted profile and replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP02–NP04, NP06 and NP09–NP10. Include matching and mismatched proofs, the NP04 observer comparison and erasure on failure. Preserve existing suite behavior and host ownership of status. |
+| P081-023 | Check [persona and proof linkage](#persona-proofs) after Alpha | deferred | After P112-019 and P081-022 specify a separate admitted profile and replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP02–NP06 and NP09–NP10. Include matching and mismatched proofs, the NP04 observer comparison and erasure on failure. Bind the reviewed profile. For H profiles require hidden qualification and current local clearance without redemption signals. For hold profiles distinguish readiness from commit. Preserve existing suite behavior and host ownership of status. |

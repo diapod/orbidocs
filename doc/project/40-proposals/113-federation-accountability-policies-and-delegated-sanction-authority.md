@@ -637,6 +637,32 @@ Use the [NP08 comparison](112-nymosium/nym-personas-and-operation-proofs.md#publ
 for scheduled changes and sparse rounds, including after correction.
 Do not delay the effect to hide a link. Refuse a successor profile
 that cannot meet both the deadline and its privacy limit.
+
+**[P112-017 profile H on r2, draft 1](112-nymosium/persona-privacy-baseline.md#h-profile).**
+Compare [`H` with `r2` and `H+hold` with `r2+hold`](112-nymosium/persona-privacy-hidden-use.md#profiles)
+separately. Under X2 eligibility still knows the
+scope of an active instruction until correction or expiry under D.
+In both hidden-use runs its per-request role ends at qualification.
+It receives no later outcome, matching handles or count of matches.
+Keep the handle lifetime independent of use. The issuer receives
+no clear effect or participant identifier.
+
+In NP09 change one restriction during a five-minute status round
+without changing policy. Enforce the change by the next boundary
+or earlier if required. Test new issuance and reuse of a grant
+against the same complete, locally verified current round. Defer
+on missing or stale evidence. Repeat for correction and expiry.
+Check whether the qualification outcome itself identifies a target.
+
+Run [NP08](112-nymosium/persona-privacy-hidden-use.md#withdrawal)
+separately for I2 and I3. Both deny new and delayed submissions in W.
+With the author offline after grant expiry, I2 preserves influence
+in W1 and W2. I3 withdraws it in both within 15 minutes of the
+authoritative decision. Charge waiting, delivery and clock error
+to that same limit. Keep Z unaffected. Test correction within
+the epoch and after it. Enforcing both outcomes without disclosing
+which uses matched remains an open feasibility question.
+
 Any extension of the admitted surface requires its own policy decision.
 P113-001 revision 4 and its limits stay unchanged.
 
@@ -1130,7 +1156,7 @@ design if the model requires wider access or a longer deadline.
 | P113-009 | Later | deferred | P113-003 | Authorize delegated policy revisions. Accept a bounded council update without a new pack. Refuse self-expansion, stale or revoked authority, early activation, history gaps, rollback and forks across restart. |
 | P113-010 | Later | deferred | P113-003, P103 decision profiles | Verify private council majority, unanimity and Guardian ratification with independent mandates. Test absent members, recusal, quorum failure, silence, substituted target and forbidden disclosure. |
 | P113-011 | Later | deferred | P113-009, P113-010 | Qualify the ratchet over pack and policy histories. Accept a narrower rule. Refuse weaker thresholds hidden in changed weights, windows, delegate replacement, omitted flags or incomparable profiles. |
-| P113-012 | Later | deferred | P113-004, reputation validation owners | Test additional domain profiles and score thresholds in shadow. Verify circuit-break behavior, false positives and correction before any separate adoption. |
+| P113-012 | Later | deferred | P113-004, reputation validation owners | Test additional domain profiles and score thresholds in shadow. Verify circuit-break behavior, false positives and correction before any separate adoption. For standing personas compare [NP08 and NP09](#persona-effects) separately for each proposed configuration without applying live effects. |
 
 P112-009 and P113-008 may share a run, source pins and redacted receipts.
 Record two independent verdicts. Neither qualification depends on the

@@ -1519,15 +1519,27 @@ Neither profile gates Genesis or the D9 freeze.
 
 #### Later persona review
 
-Compare a future [P112-017 profile](112-nymosium/persona-privacy-baseline.md#activation)
-with the offline review below. Under existing pins it must fail.
-A separate successor would have to show the additional controllers,
-deadlines, consent boundaries and inference risks displayed by the
-node. Include what a failed second rating and a public change in two
-source statuses could reveal. In [P112-018 NP09](112-nymosium/persona-proof-feasibility.md#activation)
-compare the offline display to the effective controllers after install.
-An unchanged pack can coexist with a new common administrator.
-No additional P105-019 mandate follows.
+Under Alpha pins refuse all four
+[configurations](112-nymosium/persona-privacy-hidden-use.md#profiles)
+in draft 1 of [P112-017](112-nymosium/persona-privacy-baseline.md#h-profile)
+profile H on r2.
+Use separate offline fixtures for `r2`, `r2+hold`, `H` and `H+hold` in
+[P112-018 NP09](112-nymosium/persona-privacy-hidden-use.md#vectors).
+Show each expansion, digest, mandate and consent requirements. Equal
+matrix codes within a pair do not imply equal retention. Only the
+`+hold` fixtures show how long an uncertain decision at Q may
+block the affected unit without publication. In both H fixtures
+eligibility checks hidden use only at qualification and still
+knows the scope of an active restriction. Later checks use common
+current status rounds. Compare the same controllers, deadlines,
+consent boundaries and PV1–PV4 warnings in the
+wizard and [node preview](098-alpha-ui.md#persona-review). Include
+what a lone applicant, a failed second rating and simultaneous
+source withdrawals could reveal.
+
+Reject a swapped profile pin even within a pair. Recheck control after
+install. An unchanged pack can coexist with a new common administrator.
+These comparisons add no mandate or release gate to P105-019.
 
 #### P105-019 acceptance for Nymosium {#nymosium-review}
 

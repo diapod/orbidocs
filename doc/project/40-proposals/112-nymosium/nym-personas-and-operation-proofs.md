@@ -166,15 +166,17 @@ and a horizon proof before a per-use issuance request.
    [private issuance](../112-nymosium.md#issuance). Prove that the
    authorized holder and exact use match that reservation, the
    participant-authorized request, ticket and `sealed/binding`.
-   The counter sees the use only as a hidden input. In candidate 1
-   eligibility still authenticates the clear use after preparation.
-   This [fails G1](persona-proof-feasibility.md#inference) when
-   the office can identify a sole author. [Candidate 2](persona-proof-feasibility.md#hidden-use)
-   would also hide the use from eligibility. It needs a successor
-   to P112-017 r2 and separate checks for quotas and withdrawal.
-   Eligibility checks its own authenticated entitlement, current
-   permissions and quotas. Keep its references and participant
-   signatures private. At redemption prove together that the
+   The counter sees the use only as a hidden input. In the r2
+   control, eligibility authenticates clear use after preparation.
+   This [fails G1](persona-proof-feasibility.md#inference) for a
+   sole identifiable author. In [both H profiles](persona-privacy-hidden-use.md#issuance)
+   eligibility checks a signed hiding commitment, target-independent
+   quotas and permission at qualification only. The issuer alone
+   serializes the spend. Verify [round clearance](persona-privacy-hidden-use.md#rounds)
+   locally at consumption, release and new use. Never signal later
+   use to eligibility. Keep target-dependent counts at each private
+   owner. Reject stale or incomplete state. Keep participant signatures and
+   entitlement references private. At redemption prove that the
    credential matches the ticket's holder, `C_K` opens to that same
    `s` and the presenter controls K. Bind the fresh issuer challenge,
    registration and generation, ticket, opening, binding digest,
@@ -215,6 +217,11 @@ Release detached evidence only after a unique commit. Use distinct
 A reservation alone cannot prove a signed ID was committed.
 For joint reply decisions test [P112-018 F-05](persona-proof-feasibility.md#commit)
 separately. Coordination adds a purpose outside the current T view.
+Only `r2+hold` and `H+hold` admit the [local hold](persona-privacy-hidden-use.md#local-resolution).
+Require local readiness at each writing owner. Reads add no hold.
+Loss after readiness can consume capacity without authorizing
+publication. In all four configurations a committed but unpublished
+entry cannot serve as a visible predecessor.
 No issuer or relay learns a private comparison failure. A design that
 lets a holder bypass preparation or test another author's slot fails G1.
 
@@ -372,6 +379,10 @@ Require an independently authorized path to active source status,
 such as the [existing private withdrawal path](../112-nymosium.md#admission)
 where the successor matrix permits it. Refuse admission if it needs
 a public topic tag, another opening or a search for sibling acts.
+For H test [selective withdrawal](persona-privacy-hidden-use.md#withdrawal)
+after lease expiry without classifying handles by topic at eligibility
+or returning the matched subset. A hidden request alone proves no
+ability to execute a later order.
 
 For an I2-like effect, a bar on new submissions leaves eligible sources
 in the count. An I3-like decision also withdraws active influence in
@@ -427,11 +438,14 @@ a public proof or promise that it conceals the delegator.
 the [additional views](persona-privacy-baseline.md#views) for the
 post-Alpha design. The [Alpha matrix](../112-nymosium.md#knowledge-matrix)
 stays at revision 3 and grants no additional access.
+Compare the [four configurations](persona-privacy-hidden-use.md#profiles)
+and their [V4 and PV2 disclosures](persona-privacy-hidden-use.md#inference)
+separately. No shared mandate, consent or digest.
 
 | Observer | Additional observation or risk to test |
 | --- | --- |
 | Author's node | Local choices, linked history and abandoned intents across devices. Inspect previews, backups and logs. |
-| Eligibility | The floor links generations within a live entitlement. Even without a public key, repeated exact requests, timing and rare topics can identify an author. Retain the V4 warning. |
+| Eligibility | The floor links generations within a live entitlement. Exact requests and rare topics can identify an author. In H profiles compare identical qualifications with and without redemption. Test inference from public timing, restrictions, issuer selection and permission results. |
 | Issuer | A reused key can group requests across operations, including intended acts never published. Separate slots cannot hide that key. |
 | Registration and status owners | The register sees K, generation and commitment. Status sees K and current state. Each can link changes for that key. Test unused registrations, refusals, recovery and joint views with both offices and restored replicas. |
 | Domain counter | Equal digests group uses in one authorized scope. A rare closing round or rating phase can narrow the possible scopes. Only the holder and counter see a denied reservation. Combine alias, direct and narrow modes in tests. Public timing of a direct act may identify the holder. |
@@ -521,11 +535,11 @@ cannot establish a privacy or cryptographic guarantee.
 
 | Gate | Required evidence |
 | --- | --- |
-| G1. Separation | No ordinary role outside the holder obtains a participant-to-persona mapping through issuance, refusal, status, sanction, correction or retained archives. Recovering a reusable secret exceeds the authority to execute one decision. Refuse shared control, undeclared joins or excess inference. Compare private denial with abandonment for eligibility, issuer, register, key status, final verifier, relay and readers, including a single previous author. Compare other counters against matched abandonment on a partial refusal. Repeat the exact-use counterexamples for Whisper, ratings and threads. Test collusion and voluntary disclosure separately. NP01, NP04–NP06, NP08–NP10. |
+| G1. Separation | No ordinary role outside the holder obtains a participant-to-persona mapping through issuance, refusal, status, sanction, correction or retained archives. Recovering a reusable secret exceeds the authority to execute one decision. Refuse shared control, undeclared joins or excess inference. Compare private denial with abandonment for eligibility, issuer, register, key status, final verifier, relay and readers, including a single previous author. Compare other counters against matched abandonment on a partial refusal. Repeat the exact-use counterexamples for Whisper, ratings and threads. For both H profiles repeat target enumeration and the swapped-holder controls with X2. Compare eligibility traces for used and unused tickets, including cleanup. Test collusion and voluntary disclosure separately. NP01, NP04–NP06, NP08–NP10. |
 | G2. Same holder | Require the full [issuance relation](#holder) and fresh challenges. Reject substituted tickets, registrations, bindings, challenges and uses, including a copied holder input with a different signer contribution. Check continuity of the effective secret and the authenticated entitlement on renewal. Require one result for exact retries with authoritative evidence. Defer on uncertainty. NP02, NP03, NP06. |
 | G3. Scope and reset | Prove tag correctness, stability across devices and re-enrollment and absence of an extra cross-scope join. Serialize competing secret issuances and key claims independently. Recover the old limits or defer. NP03–NP05, NP09–NP10. Apply PB05 and PB08 separately for a P114 consumer. |
 | G4. Enforcement | Verify scope-local controls, subject-wide enforcement of the named operation, active influence withdrawal and recovery of unaffected rights separately. Keep grant, key and decision status independent. Require a binding mute to stop posting even after the publication grant expires. NP05, NP07–NP09. |
-| G5. Cryptographic review | Require [P104](../104-post-quantum-cryptographic-migration.md#persona-review) review of binding, soundness, unforgeability, status, post-quantum transport to counters and long-term privacy under many scopes, later compromise and archive capture. Pin A and its observation and cost limits for every P112-017 r2 purpose. Review B separately for P114. For A check that credential, hidden tag and digest computation use the same `s`. Review the commit-and-prove bridge and its cost for split proofs, including consistent secret encoding and challenge binding. For B evaluate capture during verification separately from storage. Forbid B in the current P112 matrix. Persist only scoped digests for comparison, erase private proofs and test restored media. A digest or short lease alone gives no such guarantee. NP02, NP07, NP09–NP10. |
+| G5. Cryptographic review | Require [P104](../104-post-quantum-cryptographic-migration.md#persona-review) review of binding, soundness, unforgeability, status, post-quantum transport to counters and long-term privacy under many scopes, later compromise and archive capture. Pin A and its observation and cost limits per purpose and configuration. Include hidden qualification, round clearance, readiness and withdrawal where applicable. Review B separately for P114. For A check that credential, hidden tag and digest computation use the same `s`. Review the commit-and-prove bridge and its cost for split proofs, including consistent secret encoding and challenge binding. For B evaluate capture during verification separately from storage. Forbid B in the current P112 matrix. Persist only scoped digests for comparison, erase private proofs and test restored media. A digest or short lease alone gives no such guarantee. NP02, NP07, NP09–NP10. |
 | G6. Sharing and loss | State what possession proves. Test copied keys, a copied secret alone, colluding signers and full voluntary sharing separately. Do not promise to distinguish a complete voluntary handover from the holder. Refuse profiles requiring that guarantee. NP02, NP10. |
 
 ## Implementation recommendations {#reuse}
@@ -583,6 +597,14 @@ production Rust owners before implementation. Names below are sketches.
 | Domain `reserve_use` | No author-bearing event for a denied request. No second grant of the same conditional change. | Compare abandon and deny traces, then crash between a private success and ticket issue. Reconcile within Q or defer. |
 | Domain `commit_effect` | Exact replay adds no effect. Under a shared uniqueness owner, aliases cannot add weight for the same unit. | Race replicas of one counter with different nonces. Lose the first reply, restore and retry. Allow two distinct replies under the same grant. Cross the rating and thread cutoffs with a late first author. |
 
+For admitted H profiles model one issuer spend, round expiry and
+local clearance on both paths. Contrast X2 under a fixed policy
+with expiry at a fixed revision. Compare offline I2 and I3 after
+grant expiry with an unrelated topic unchanged. For admitted hold
+profiles check the no-debit path before readiness, the one-unit
+hold on uncertainty after it and erasure at U. No read can create
+a hold. Model the commit-only controls separately.
+
 Model verified proof predicates, tag consistency, bounded freshness
 and serialized commits as explicit assumptions. Model history as
 available, incomplete or erased. Prove refusal on uncertain continuity.
@@ -616,6 +638,7 @@ issuance and verification for every proof they actually use.
 Local choice alone adds no Nymosium dependency. Use the
 [P112-017 r2 fixtures](persona-privacy-baseline.md#vectors) together
 with the comparisons below and the [P112-018 cases](persona-proof-feasibility.md#vectors).
+Run [profile comparisons](persona-privacy-hidden-use.md#vectors) independently.
 Record the intended observers as well as the decision for each step.
 
 | ID | Scenario and required result |

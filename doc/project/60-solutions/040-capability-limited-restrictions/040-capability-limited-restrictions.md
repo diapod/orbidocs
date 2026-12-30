@@ -335,6 +335,29 @@ to check a correction while key retirement or a suspension for
 shared control remains in force. Neither grants authority to act
 on another key or to withdraw a protected appeal.
 
+In [P112-017 profile H on r2, draft 1](../../40-proposals/112-nymosium/persona-privacy-baseline.md#h-profile)
+compare `H` with `r2` and `H+hold` with `r2+hold` separately. For
+both hidden-use configurations, eligibility ends its role in the
+request at qualification. It still receives the active X2 instruction
+and keeps its local update reference for protected recourse only
+until correction or expiry under D. Never return later outcomes,
+individual matches or their count. Keep the participant identifier
+and clear effect out of the issuer.
+
+In NP09 change a restriction mid-round. Enforce it by the next
+five-minute boundary or earlier if required. For issuance and reuse
+check the applicable status round locally. Defer on missing or stale
+evidence. Test zero matches and correction without exposing a
+target index.
+
+In [NP08](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#withdrawal)
+both I2 and I3 must stop covered new and delayed submissions.
+After grant expiry,
+with the author offline, only I3 withdraws the existing influence in
+W1 and W2. Verify the 15-minute bound from each decision, preserve
+Z and check independent readback after correction. The path from an
+instruction to the right effects under these views remains unproved.
+
 ### Implementation Seams and Compatibility Gate
 
 The 2026-10-10 inspection found reusable code in

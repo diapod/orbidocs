@@ -370,7 +370,15 @@ NP01, NP07, NP09 and NP10 exercise independent lifetimes and recovery.
 No change to the existing fresh-key applicant or narrow key roles.
 
 [P112-018](../../40-proposals/112-nymosium/persona-proof-feasibility.md#registration)
-separates local key custody under H from registration history under B.
+separates local key custody under clock H from registration history
+under B. For [each configuration](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#activation)
+recheck the distinct view, grant and consent on restore. In both H
+profiles keep the exact target local when authorizing the commitment
+for eligibility. Never contact that office to recover a spend.
+Do not restore an expired preparation or infer non-commit from
+missing local evidence. NP05 and NP10 require the counter's original
+[Q and U decisions](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#local-resolution)
+across devices.
 Deletion in the vault cannot retire a key at the register.
 In NP07 check outstanding offline authority before successor use.
 In NP10, after B, require both refusal of a retired key restored from

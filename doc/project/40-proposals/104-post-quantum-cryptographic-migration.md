@@ -1911,8 +1911,9 @@ and let eligibility match it to an unauthorized copy retained from
 enrollment, even without storing it again.
 
 Record one [G5 choice](112-nymosium/nym-personas-and-operation-proofs.md#counting)
-per domain and purpose before any wire freeze. P112-017 r2 permits
-only A. Keep [G5 verdicts](112-nymosium/persona-proof-feasibility.md#verdicts)
+per domain and purpose before any wire freeze. All
+[four configurations](112-nymosium/persona-privacy-hidden-use.md#profiles)
+require A. Keep [G5 verdicts](112-nymosium/persona-proof-feasibility.md#verdicts)
 separate for all five purposes. Each remains `unresolved` pending
 evidence. B belongs to the independent P114 review. Neither family
 has a qualified suite.
@@ -1939,9 +1940,18 @@ Use the [NP10 workload](112-nymosium/persona-proof-feasibility.md#proof-review)
 on the least capable supported device class. Measure a reply with
 three independent A presentations for line, budget and mute, each
 with its own bridge if split. Never share a presentation across
-owners. Separately cost two presentations plus a verified-line check,
-the sealed token proof and candidate 2's hidden policy checks. These
-are hypotheses for a successor review. Compare elapsed time with
+owners. Compare the cost of the verified-line variant with two
+presentations and the alternative using a sealed token proof.
+For H profiles budget [hidden qualification](112-nymosium/persona-privacy-hidden-use.md#effects)
+separately from [local round checks](112-nymosium/persona-privacy-hidden-use.md#rounds)
+at issuer spend, release and use. Include rollover, scheduled
+traffic and the cost of indistinguishable treatment of unused
+handles. Verify the same intent under the complete current state
+without querying eligibility again. For hold profiles include
+separate readiness checks for joint writes. Measure the cost of
+[offline withdrawal](112-nymosium/persona-privacy-hidden-use.md#withdrawal)
+where applicable. Inspect retained evidence for recognizable targets
+and cross-owner links. Compare elapsed time with
 remaining [preparation time](112-nymosium/persona-privacy-baseline.md#clocks)
 after status, propagation and clock margins. Distinguish a missing
 measurement from a demonstrated breach of a pinned limit. Both block

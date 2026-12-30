@@ -89,6 +89,24 @@ autorowi na podstawie własnych danych i publicznych wpisów. Jeżeli
 tak, odrzuć tę konfigurację przed użyciem. Zachowaj warunek ujawnienia
 i nie udostępniaj szkicu.
 
+W [pierwszym projekcie profilu H opartym na r2 P112-017](../../40-proposals/112-nymosium/persona-privacy-baseline.md#h-profile)
+porównaj osobno `H` z `r2` oraz `H+hold` z `r2+hold`. Powtórz
+[NP09](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#vectors)
+z tymi samymi publicznymi pogłoskami po zamianie osób wnioskujących
+o granty. W obu próbach z ukrytym zakresem użycia urząd uprawnień
+po kwalifikacji wniosku nie otrzymuje informacji o jego dalszych
+losach. Przy nowym i przy ponownie używanym grancie sprawdź lokalnie
+status z bieżącej pięciominutowej rundy. Odrocz operację, jeżeli
+brakuje aktualnych danych.
+
+W NP08 sprawdź dwa źródła w sprawach W1 i W2
+po wygaśnięciu obu grantów, gdy autor jest offline. I2 zachowuje ich
+wpływ. I3 musi wycofać wpływ obu źródeł w ciągu 15 minut od decyzji.
+Sprawdź oba skutki u niezależnych czytelników. Temat kontrolny
+Z pozostaje bez zmian. Trzeba jeszcze wykazać, że przy wycofaniu
+wpływu urząd uprawnień nie dowie się, których publikacji dotyczy
+wykonana decyzja.
+
 W [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
 zachowaj zakres źródła wyznaczony przez zweryfikowaną sprawę
 i epokę, nawet gdy autor świadomie ponownie używa publicznego

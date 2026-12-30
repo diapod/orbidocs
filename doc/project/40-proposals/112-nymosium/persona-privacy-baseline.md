@@ -35,6 +35,14 @@ aligned preparation and the digest-only counter view. Recompute the
 complete activation input for any future mandate. A revision 1
 approval or digest cannot authorize revision 2. Alpha stays at r3.
 
+### Profile H on r2, draft 1 (2026-12-30) {#h-profile}
+
+The [profile review](persona-privacy-hidden-use.md#profiles) separates
+hidden use from local holds at Q. It neither supersedes revision 2
+nor changes Alpha. In this baseline, r3 always means P112-001 r3.
+The [new comparisons](persona-privacy-hidden-use.md#vectors) are
+separate from the frozen acceptance inputs below.
+
 ## Executive summary
 
 Ola can choose to make three acts recognizable as Sowa. That choice
@@ -434,7 +442,8 @@ Never log real proofs or private inputs to supply test evidence.
 ## Next actions
 
 [P112-018](../112-nymosium.md#tracker) assesses feasibility against
-revision 2. Verify the private denial, withdrawal and archive
+revision 2 and the [draft profiles](#h-profile) separately.
+Verify the private denial, withdrawal and archive
 comparisons in NP04, NP07–NP08 and NP10 before selecting a proof
 profile. P112-019 models decision order. P112-020 and P112-021
 exercise and qualify the named traces independently. Neither the

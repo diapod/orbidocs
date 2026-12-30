@@ -672,13 +672,43 @@ consent on the private leg. Preserve one sealed binding
 per certificate and one execution instruction per authorized act.
 
 Verify positive preparation for the same request without receiving
-a digest used for counting. The counter sees no clear use. In
-candidate 1 eligibility checks the exact use at issuance and the
-issuer at redemption. Compare [candidate 2](112-nymosium/persona-proof-feasibility.md#hidden-use)
-separately. It needs a reviewed change to the ticket and policy
-checks. In NP04 compare a losing second author with local abandonment,
-including after restore. Only a successful preparation can lead to
-contact with either office.
+a digest used for counting. The counter sees no clear use. In the
+frozen P112-017 r2 control, eligibility checks the exact use at
+issuance and the issuer checks it at redemption. In NP04 compare a
+losing second author with local abandonment, including after restore.
+Only a successful preparation can lead to contact with either office.
+
+**[P112-017 profile H on r2, draft 1](112-nymosium/persona-privacy-baseline.md#h-profile).**
+Pin one of the [four configurations](112-nymosium/persona-privacy-hidden-use.md#profiles)
+per run. Both `r2` and `r2+hold` retain the clear eligibility leg.
+For `H` and `H+hold` test the proposed
+[issuance boundary](112-nymosium/persona-privacy-hidden-use.md#issuance).
+
+1. The participant signs a fresh hiding commitment. Eligibility
+   checks membership, target-independent limits and proof of
+   compliance with the complete applicable P113 state. Its part
+   ends at qualification. Charge the issuance quota once there.
+   Give it no target index or later signal of redemption, consumption,
+   issuance or use. Keep the opaque handles until the common L cutoff
+   for that schedule regardless of use.
+2. The issuer verifies the exact use against the opening and
+   serializes single consumption across its replicas. It receives
+   neither a participant identifier nor the clear effect instruction.
+   Preserve the one-act custody boundary. Keep the opening and
+   exact use out of the inner `sealed/binding` seen by X1.
+3. Check current authority locally at consumption and before
+   release. At handoff and effect admission require evidence for
+   the current five-minute status round on both fresh issuance and
+   reuse of a grant. Recheck after a round change. Defer on missing
+   or stale evidence. Never query eligibility to resolve the outcome.
+
+In NP02 change the use after preparation or omit a restriction
+effective in the current round. Refuse either substitution. In NP09
+require unused and redeemed tickets on the same public L schedule
+to remain indistinguishable to eligibility in `H` and `H+hold`.
+Include retries, lost answers, restore and erasure. Require
+separate [NP08 withdrawal evidence](112-nymosium/persona-privacy-hidden-use.md#withdrawal).
+Both proof and enforcement remain unqualified.
 
 For NP03 test distinct signer contributions to identical holder
 inputs at enrollment. On every renewal require proof of the same
@@ -985,7 +1015,7 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-013 | Separate private exchange format from authority and identity before release | todo | P015-003; P013-PEX-001 | The next inner revision or PEX offer triggers this migration before adding another wrapper. Adopt a versioned shape, explicit stable grant family, artifact identity and replay namespace, and purpose-bound signature domains with the version in the signed preimage. Coordinate the cutover with the [AD identity namespace enablement gate](013-whisper-social-signal-exchange/author-disclosure-conditions.md#executor-and-accountable-abandonment), preserve historical readers and require a separately adopted bootstrap policy. Requalify ordinary issuance, joining Gate B and the four ADC release cells together before release. | P013-DFR-004; P013-ADC-005; P013-ADC-006 |
 | P015-014 | Limit status correlation in the accountable profile | todo | P112-003, P015-013 format freeze | Supply issuer vectors for short leases, renewal only on current clearance, scheduled effect and status batches, urgent withdrawal within the original bound, sparse topics and restarts. Keep source withdrawal available until final influence. P112-005 checks issuance and P112-008 qualifies N09/N17 end to end. |
 | P015-015 | Bind narrow opinion and comment credentials after Alpha | deferred | P112-014, P112-005, P015-013 | Qualify [discussion credentials](#discussion-credentials) against AU01–AU08 issuer fixtures. Prove exact-use isolation, idempotent reservation and renewal, shared rating and thread cutoffs with timely erasure, refusal on missing continuity and verified succession without a cross-scope handle. | P035-021, P026-018, P112-015 |
-| P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Qualify [holder and key checks](#persona-credentials) across E, M and B. Preserve the old issuer's refusal on reuse. | P112-020, P035-022 |
+| P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Qualify [holder and key checks](#persona-credentials) across E, M and B. For each admitted configuration replay its [separate vectors](112-nymosium/persona-privacy-hidden-use.md#vectors) against the frozen r2 control. For hidden use race two redemptions, cross a status boundary and check that eligibility sees no outcome. Preserve the old issuer's refusal on reuse. | P112-020, P035-022 |
 
 ## Next Actions
 

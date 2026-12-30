@@ -351,6 +351,31 @@ possible applicant for the pair or thread with several possible
 authors. Reject a standing profile that exposes the participant
 behind the public key to eligibility alone.
 
+For [P112-017 profile H on r2, draft 1](persona-privacy-baseline.md#h-profile)
+repeat NP09 with hidden use in `H` and `H+hold`. Test
+[local resolution](persona-privacy-hidden-use.md#local-resolution)
+only in `r2+hold` and `H+hold` in synthetic NP04, NP05 and NP10 runs.
+Keep the frozen `r2` control and the single-counter outcome unchanged.
+
+In the two hold trials require local readiness before a possible
+joint commit. At Q only a writing owner still uncertain about that
+decision may create a hold. Prove non-entry to release an earlier
+preparation. Reading a line or mute never creates a hold.
+Require the private digest and original
+U cutoff before that decision. Preserve only that digest and
+minimal local state. Defer conflicting changes to the line or
+rating head. For a budget hold reduce the available allowance by
+exactly one, even across restarts.
+Test budget reset on day 3, thread close on day 7 and rating cutoff
+on day 30 in the respective fixtures. Erase each hold at its own
+cutoff, including immediately if Q coincides with U. A refusal or
+proven abort leaves no hold. Check that Jan can still contribute.
+
+In all four configurations commit a line and cancel publication.
+Keep the slot occupied without exposing the line. If a valid edge
+from that line cannot be demonstrated, defer succession through
+thread close. Test this separately from an uncertain decision.
+
 P112-014 must demonstrate private finalization and prove the required
 continuity or absence after migration, restore and erasure. Measure
 joint observations by eligibility, issuer, reservation owner,

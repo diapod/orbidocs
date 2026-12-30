@@ -139,6 +139,15 @@ A named Agora egress result supplies no such evidence. Reject a
 route that distinguishes denial from abandonment for an observer
 required to see identical traffic. No automatic fallback.
 
+For [both H profiles](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#inference)
+repeat NP06 and NP09 with the same public acts and swapped targets.
+Check whether discovery, route selection, issuer, deadlines or
+retries identify the target at eligibility. Include a participant
+with a known restriction. Compare the eligibility traffic for a
+redeemed and an unused ticket through cleanup. A use-specific status
+request fails even without a clear payload. Alignment alone cannot
+clear this review.
+
 ### Privacy Integration Tracker
 
 This is the single-source tracker for the S010/P013 AD integration, not a claim

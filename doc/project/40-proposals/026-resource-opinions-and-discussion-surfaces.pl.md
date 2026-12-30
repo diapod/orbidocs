@@ -559,6 +559,25 @@ temat i rundę otwarcia. Identyfikator podpisanego wpisu powstaje
 później. Prywatna rezerwacja nie ukrywa przed urzędem wniosku
 o wydanie grantu.
 
+W NP09 porównaj [cztery konfiguracje](112-nymosium/persona-privacy-hidden-use.md#profiles)
+z tymi samymi publicznymi wpisami. W `r2` i `r2+hold` urząd uprawnień
+zna cel. W [`H` i `H+hold`](112-nymosium/persona-privacy-hidden-use.md#issuance)
+wystawca nadal sprawdza dokładny cel. Urząd uprawnień nie może
+z wniosku poznać pary identyfikującej zasób, epoki oceny, wątku
+ani rundy otwarcia. W obu tych wariantach po kwalifikacji nie ma
+już kontaktu z urzędem uprawnień. Dla nowego i zachowanego grantu
+użyj tej samej bieżącej rundy statusu. Sprawdź, czy czas, limity
+lub błędy nadal pozwalają rozpoznać autora.
+
+Tylko w `r2+hold` i `H+hold` sprawdź [lokalną blokadę w chwili Q](112-nymosium/persona-privacy-hidden-use.md#local-resolution).
+Gdy wynik wspólnej decyzji jest niepewny, nowa ocena nie zastępuje
+ostatniej widocznej oceny ani nie wpływa na wynik. Zablokowanie
+jednej odpowiedzi z limitu nie tworzy wpisu ani nie wycisza autora.
+Prywatna odmowa nie pozostawia blokady. We wszystkich czterech próbach
+anuluj publikację po zatwierdzeniu linii autorstwa. Jeśli nie da się
+wykazać ciągłości z nieopublikowaną linią, odrocz zmianę do zamknięcia
+wątku. Zachowaj zajęte miejsce bez ujawniania linii.
+
 W [P112-018 NP05](112-nymosium/persona-proof-feasibility.md#mute)
 rozróżnij dwa skutki. Czytelnik może ukryć w jednym wątku wpisy
 danego autora, także po zmianie klucza, jeśli potwierdzono ciągłość
@@ -2036,7 +2055,7 @@ jest odwrotną zależnością od ukończenia P026-007/008 ani P098.
 
 | ID | Zadanie | Status | Zależności | Bramka ukończenia |
 |---|---|---|---|---|
-| P026-018 | Projekcja opinii i komentarzy w wybranym zakresie po alfie | deferred | P112-014, P015-015, P035-021 | Sprawdzić [rewizje i odpowiedzi](#scoped-revisions) w [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Sprawdzić widoczność wybranego autora bez ujawniania prywatnych kluczy unikalności. Wykonać AU03–AU04 w obu kolejnościach usuwania danych z nowym autorem na granicy każdego okresu. Sprawdzić [wspólne zliczanie i widoczność](#rating-results) przy różnych terminach zamknięcia epok. Zachować jedną ocenę na epokę, wyciszenia i limity w wątku przy ponowieniach i zmianie klucza. Dla stałych nymów autorskich [filtr lokalny i wiążące wyciszenie](112-nymosium/persona-proof-feasibility.md#mute) sprawdzamy osobno w NP05 w ramach P112-020. Potwierdzić identyczny widok przy odmowie i porzuceniu szkicu oraz przy ukrytym i brakującym poprzedniku, odrębne autorstwo w różnych wątkach i brak dodatkowej wagi przez aliasy lub bezpośrednie kopie. |
+| P026-018 | Projekcja opinii i komentarzy w wybranym zakresie po alfie | deferred | P112-014, P015-015, P035-021 | Sprawdzić [rewizje i odpowiedzi](#scoped-revisions) w [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Sprawdzić widoczność wybranego autora bez ujawniania prywatnych kluczy unikalności. Wykonać AU03–AU04 w obu kolejnościach usuwania danych z nowym autorem na granicy każdego okresu. Sprawdzić [wspólne zliczanie i widoczność](#rating-results) przy różnych terminach zamknięcia epok. Zachować jedną ocenę na epokę, wyciszenia i limity w wątku przy ponowieniach i zmianie klucza. Dla stałych nymów autorskich [filtr lokalny i wiążące wyciszenie](112-nymosium/persona-proof-feasibility.md#mute) sprawdzamy osobno w NP05 w ramach P112-020. W P112-020 powtarzamy osobno odpowiednie [próby kontrolne profili](112-nymosium/persona-privacy-hidden-use.md#vectors), w tym próbę z zatwierdzoną, lecz nieopublikowaną linią autorstwa. Potwierdzić identyczny widok przy odmowie i porzuceniu szkicu oraz przy ukrytym i brakującym poprzedniku, odrębne autorstwo w różnych wątkach i brak dodatkowej wagi przez aliasy lub bezpośrednie kopie. |
 
 ## Otwarte pytania {#open-questions}
 

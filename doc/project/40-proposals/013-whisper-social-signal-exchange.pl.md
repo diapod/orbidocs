@@ -274,14 +274,28 @@ Przed dopuszczeniem stałego klucza w Whisperze przeprowadź
 W NP09 powtórz [N17](112-nymosium/alpha-baseline.md#reservation-views).
 Porównaj przypadek, w którym tylko jedna osoba poprosiła o wydanie
 grantu, z niewykorzystanym grantem i z dwoma możliwymi autorami.
-W tym profilu rezerwacji dokonuje tylko licznik.
-[Ukrycie zakresu użycia](112-nymosium/persona-proof-feasibility.md#hidden-use)
-sprawdź osobno, także przy wycofaniu wpływu w NP08.
-Jeżeli sam urząd uprawnień
-potrafi wiarygodnie przypisać uczestnikowi klucz publiczny, odrzuć
+W tym profilu rezerwacji dokonuje tylko licznik. Jako punkt odniesienia
+zachowaj widok z zamrożonej rewizji 2 P112-017. Jeżeli sam urząd
+uprawnień potrafi wiarygodnie przypisać uczestnikowi klucz publiczny, odrzuć
 profil zgodnie z G1 nawet po wyświetleniu ostrzeżenia PV2. Takie
 powiązanie może ujawnić wszystkie akty podpisane tym kluczem.
 Zachowaj szkic lokalnie. Autor musi sam wybrać ewentualny inny tryb.
+
+W [pierwszym projekcie profilu H opartym na r2 P112-017](112-nymosium/persona-privacy-baseline.md#h-profile)
+sprawdź osobno [cztery konfiguracje](112-nymosium/persona-privacy-hidden-use.md#profiles).
+W `H` i `H+hold` rola urzędu uprawnień w obsłudze wniosku kończy
+się na jego kwalifikacji. W [NP09](112-nymosium/persona-privacy-hidden-use.md#vectors)
+zamień miejscami osoby wnioskujące o granty dla W1 i W2, zachowując
+te same publiczne pogłoski. Sprawdź, czy urząd uprawnień może wykryć
+zamianę na podstawie czasu, odmów lub publicznych zmian statusu.
+Porównaj wyniki odpowiednio z `r2` i `r2+hold`.
+
+W NP08 zachowaj wpływ obu źródeł przy I2, a przy I3 wycofaj go
+w ciągu 15 minut od decyzji, gdy autor jest offline i oba granty już
+wygasły. Temat kontrolny Z pozostaje bez zmian. Wykonalność ukrycia
+zakresu użycia pozostaje kwestią otwartą. Dla każdej konfiguracji
+dopuszczonej do implementacji powtórz oba testy z S011
+w [P112-020](112-nymosium.md#tracker).
 
 <a id="private-benefits"></a>
 

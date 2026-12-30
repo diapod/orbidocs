@@ -189,10 +189,14 @@ own horizon.
 
 [P112-018](112-nymosium/persona-proof-feasibility.md#verdicts) reviews
 five purposes against [G1–G6](112-nymosium/nym-personas-and-operation-proofs.md#gates).
-Candidate 1 fails G1 when eligibility can identify the only possible
-author of a Whisper report, rating or thread entry from matching
-issuance requests and a public act. [Candidate 2](112-nymosium/persona-proof-feasibility.md#hidden-use)
-would hide exact use from eligibility. Its verdicts remain unresolved.
+The exact-use control fails G1 when eligibility can identify the
+sole author of a report, rating or thread entry from a matching
+request and public act. [Profile H on r2, draft 1](112-nymosium/persona-privacy-baseline.md#h-profile)
+separates [four configurations](112-nymosium/persona-privacy-hidden-use.md#profiles).
+In `H` and `H+hold` eligibility stops at qualification. It knows an
+active restriction but must see neither the target nor a later
+redemption signal. Only `r2+hold` and `H+hold` allow local holds at Q.
+All verdicts for the two H profiles remain unresolved.
 A reader's filter cannot enforce a mandatory thread mute. No purpose
 has cleared all six gates.
 Keep unreviewed combinations out of the model handoff. A fresh key
@@ -1384,9 +1388,14 @@ a successor baseline before widening any frozen view.
 For P112-018 first map each [relation](112-nymosium/persona-proof-feasibility.md#relations)
 to the existing decision owner. Check the [combined reply](112-nymosium/persona-proof-feasibility.md#commit)
 against separate private views and the [route](112-nymosium/persona-proof-feasibility.md#transport)
-against NP04. Preserve P112-017 r2 on existing paths. Treat hidden
-issuance, changed registration identity, new moderation views and
-coordination by the final verifier as separate research questions.
+against NP04. Keep the r2 control. For both H profiles test
+[local clearance](112-nymosium/persona-privacy-hidden-use.md#rounds)
+and [offline withdrawal](112-nymosium/persona-privacy-hidden-use.md#withdrawal)
+separately. Compare [local holds](112-nymosium/persona-privacy-hidden-use.md#local-resolution)
+in `r2+hold` and `H+hold` with their commit-only controls even if
+hidden issuance fails. Changed registration
+identity, new moderation views and coordination by the final
+verifier remain separate research questions.
 Each change of authority, view or purpose requires successor review.
 
 For P112-019–023 reuse
@@ -1605,7 +1614,9 @@ separate discussion proposal. Keep Alpha N05 on the participant path.
 exercise standing personas and operation proofs after Alpha. Use the
 [P112-017 r2 inputs](112-nymosium/persona-privacy-baseline.md#vectors)
 for NP01, NP04 and NP07–NP10, including the private refusal and
-public status comparisons. Pin the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors)
+public status comparisons. Compare the [profile cases](112-nymosium/persona-privacy-hidden-use.md#vectors)
+independently, including NP09 with and without a seeded target index.
+Pin the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors)
 for NP01–NP10 before modeling. Repeat the narrow and Alpha refusals
 on every newly supported path.
 
@@ -1921,9 +1932,9 @@ independent. Each row needs its own evidence before closure.
 | P112-014 | Later | todo | P112-001 r3, P112-003, P026-017 | [Scope and retention r2](112-nymosium/authorship-continuity.md#scope-retention-review) supplies the rating and reply windows for [P112-017 r2](112-nymosium/persona-privacy-baseline.md#revision-2). Test staggered rating epochs, aggregate visibility and thread close with an independent late author and both AU03–AU04 deletion orders. Remaining work for privacy and policy owners covers [narrow scopes](112-nymosium/authorship-continuity.md#scope), final-ID commitment, cross-device thread reservations, migration, issuer separation and detached proof delivery. Verify feasibility of separate [opinion and thread retention schedules](112-nymosium/authorship-continuity.md#retention), including deletion and refusal after evidence loss. Resolve the open questions and freeze AU01–AU08 inputs before implementation. Preserve the Alpha matrix. |
 | P112-015 | Later | deferred | P112-014, P112-009, P015-015, P035-021, P026-018 | Node and UI owners qualify the narrow modes from reviewed choice to independent readback, recovery, remedy and appeal. Include mixed direct and nym authors in AU02 and both erasure orders in AU03–AU04. Pass [AU01–AU08](112-nymosium/authorship-continuity.md#acceptance) and rerun N05 without changing Alpha. |
 | P112-016 | Later | deferred | P112-015, P112-020 for standing keys | Community and authoring owners specify and separately admit wider personas, explicit linkage previews and withdrawal. Require a separate [mixed counting decision](026-resource-opinions-and-discussion-surfaces.md#rating-results) covering mandatory enrollment and floor retention for direct authors. Repeat AU01–AU08 with mixed modes and pass AU09–AU10 before enabling either option. |
-| P112-017 | Later | done | P112-001 r3, [P112-014 scope and retention r2](112-nymosium/authorship-continuity.md#scope-retention-review) | Privacy, continuity and UI owners. [Design revision 2, 2026-12-30](112-nymosium/persona-privacy-baseline.md#revision-2) freezes the expanded matrix, PV1–PV4, control boundaries, clocks, lifecycle, consent, activation rules and [NP01, NP04, NP07–NP10 fixtures](112-nymosium/persona-privacy-baseline.md#vectors). These cover the entitlement floor across E, M and renewal after a denied reset, Q expiry under aligned starts, final commit, retirement and erasure across handoff. Reject r1 pins. Alpha stays at P112-001 r3. Feasibility and qualification remain open. |
-| P112-018 | Later | in-progress | P112-017 r2, P112-003 | [Feasibility review, candidate 1, 2026-12-30](112-nymosium/persona-proof-feasibility.md#verdicts). P015, P081 and P104 owners record G1–G6 per purpose, route and combination. Resolve F-01–F-08 with domain owners, S026, P076 and P113. Retain the three G1 rejections for identifiable sole authors. Evaluate [candidate 2](112-nymosium/persona-proof-feasibility.md#hidden-use) separately and require a successor review before adoption. Check private refusal, both mute options, first registration after B versus fresh persona identity, renewal and reset, joint commit under partial delivery, transport, [proof A budgets](104-post-quantum-cryptographic-migration.md#persona-review), control drift, withdrawal and sharing. Pin [NP01–NP10](112-nymosium/persona-proof-feasibility.md#vectors) and the P112-003 evidence or document rejection. Missing evidence blocks promotion. P114-003 remains independent. |
-| P112-019 | Later | deferred | P112-018, P112-002 | Require a positive [handoff](112-nymosium/persona-proof-feasibility.md#handoff) for the selected purposes and their combination. Model [enrollment, reservation, use and commit transitions](112-nymosium/nym-personas-and-operation-proofs.md#lean) in Lean 4 before Rust. Bind each to its production owner. Model shared cutoffs and replacement after E without replaying an erased enrollment. Review reachable positives, counterexamples, invariants, assumptions, axioms and shared traces. Runtime correspondence follows in P112-020. |
+| P112-017 | Later | in-progress | P112-001 r3, [P112-014 scope and retention r2](112-nymosium/authorship-continuity.md#scope-retention-review) | Privacy, continuity and UI owners. [Design revision 2, 2026-12-30](112-nymosium/persona-privacy-baseline.md#revision-2) freezes the expanded matrix, PV1–PV4, control boundaries, clocks, lifecycle, consent, activation rules and [NP01, NP04, NP07–NP10 fixtures](112-nymosium/persona-privacy-baseline.md#vectors). These cover the entitlement floor across E, M and renewal after a denied reset, Q expiry under aligned starts, final commit, retirement and erasure across handoff. Reject r1 pins. Alpha stays at P112-001 r3. [Profile H on r2, draft 1](112-nymosium/persona-privacy-baseline.md#h-profile) opens separate review of F-01–F-07. Expand the 702 cells for each of the four configurations. Review X2, qualification-only access, issuer spend, local round checks, disclosures, the independent Q/U rule and [NP01–NP10 inputs](112-nymosium/persona-privacy-hidden-use.md#vectors). Record approval or rejection separately from feasibility. |
+| P112-018 | Later | in-progress | P112-017 r2, reviewed profile for each extension, P112-003 | [Feasibility review, candidate 2, 2026-12-30](112-nymosium/persona-proof-feasibility.md#verdicts). P015, P081 and P104 owners record G1–G6 per purpose, route and combination. Resolve F-01–F-08 with domain owners, S026, P076 and P113. Keep the three sole-author G1 counterexamples and their effect on combined replies. Compare [all four configurations](112-nymosium/persona-privacy-hidden-use.md#profiles), including redeemed versus unused tickets, X2 across rounds, offline I3 and both hold controls. Check private refusal, both mute options, first registration after B versus fresh persona identity, renewal and reset, joint commit under partial delivery, transport, [proof A budgets](104-post-quantum-cryptographic-migration.md#persona-review), control drift, withdrawal and sharing. Pin [NP01–NP10](112-nymosium/persona-proof-feasibility.md#vectors) and the P112-003 evidence or document rejection. Missing evidence blocks promotion. P114-003 remains independent. |
+| P112-019 | Later | deferred | P112-018, P112-002 | Require a positive [handoff](112-nymosium/persona-proof-feasibility.md#handoff) for the selected purposes and their combination. Pin the reviewed view and decision rules. Include round changes and offline withdrawal for H profiles. Model independent holds only where admitted. Model [enrollment, reservation, use and commit transitions](112-nymosium/nym-personas-and-operation-proofs.md#lean) in Lean 4 before Rust. Bind each to its production owner. Model shared cutoffs and replacement after E without replaying an erased enrollment. Review reachable positives, counterexamples, invariants, assumptions, axioms and shared traces. Runtime correspondence follows in P112-020. |
 | P112-020 | Later | deferred | P112-019, P015-016, P081-023, P035-022 | Applicant, S026, P013, P026, P051 and S040 owners integrate the [public path](112-nymosium/nym-personas-and-operation-proofs.md#reuse) on isolated fixtures. Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) against G1–G6, including proof substitution, competing enrollments, common counting, withdrawal, restore and Lean/Rust agreement before wider admission. |
 | P112-021 | Later | deferred | P112-020, P112-016 standing mode, P112-009 | Qualify the public pilot independently on pinned candidates. Pass [NP01–NP10](112-nymosium/nym-personas-and-operation-proofs.md#acceptance), AU01–AU10 and Alpha regressions. Record each admitted route, residual linkage and refusals. |
 | P112-022 | Later | deferred | P112-019, P103-021, qualified proof and status paths for the selected mode | Electum and UI owners qualify [NP11](112-nymosium/nym-personas-and-operation-proofs.md#electum) by voting mode. Require P103-012 separately before anonymous voting. |

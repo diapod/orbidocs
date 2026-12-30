@@ -136,6 +136,14 @@ links and queued preparations by
 even on restart. Defer on uncertainty. A delivery ID cannot recover
 an erased private association or authorize another publication.
 
+An uncertain joint decision blocks handoff in
+[all four trials](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#profiles).
+Only `r2+hold` and `H+hold` test a [local hold](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#local-resolution).
+In NP10 verify after restart that the hold never enters the queue,
+receipt or readback request. Neither its expiry nor a late decision
+token triggers a send. No delivery retry may contact eligibility
+after qualification in `H` or `H+hold`.
+
 ### Existing Delivery Plane
 
 The Inter-Node Artifact Channel (INAC) solution defines a direct artifact transfer

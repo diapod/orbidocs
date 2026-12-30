@@ -131,8 +131,18 @@ the counter would verify a scoped digest and the horizon predicate
 for the same hidden scope. Reject a raw tag even in memory. Keep
 the lineage floor at eligibility. Clear private proof transcripts
 on return, refusal or crash. Verify preparation and final commit
-for their own recipients and phases. Exercise
-[NP02–NP04, NP06 and NP09–NP10](../../40-proposals/112-nymosium/persona-proof-feasibility.md#vectors)
+for their own recipients and phases.
+
+In [both H profiles](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#issuance)
+eligibility checks permission at qualification only. Verify
+[current clearance](../../40-proposals/112-nymosium/persona-privacy-hidden-use.md#rounds)
+locally at issuer spend, release and new use. Bind policy,
+restriction state and evaluation time. No callback, rule index or
+target reaches eligibility. Keep scope checks at the domain owner.
+For `r2+hold` and `H+hold` separate readiness for a joint write from
+final commitment. Neither preparation nor readiness authorizes
+publication. Exercise
+[NP02–NP06 and NP09–NP10](../../40-proposals/112-nymosium/persona-proof-feasibility.md#vectors)
 separately from existing host acceptance.
 
 ## Acceptance
