@@ -476,6 +476,10 @@ separately. In `r2` and `H` only a proven commit survives Q under U.
 Both H configurations end eligibility checks at qualification.
 Later checks use common current status rounds. Explain how timing
 may still identify the author and how withdrawals can link keys.
+For the P112-025 preview include [MV1](../../40-proposals/112-nymosium/private-threshold-counting.md#owner-view)
+before enrollment and on material change. Show what a counting owner
+with both inventories can infer from two changed decisions. Use
+synthetic examples without querying a live condition.
 Only `r2+hold` and `H+hold` require the warning before preparation
 that an uncertain joint decision after local readiness may block
 the affected unit from Q until its own U without publication.

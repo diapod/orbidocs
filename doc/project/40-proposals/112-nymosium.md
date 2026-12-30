@@ -197,6 +197,9 @@ In `H` and `H+hold` eligibility stops at qualification. It knows an
 active restriction but must see neither the target nor a later
 redemption signal. Only `r2+hold` and `H+hold` allow local holds at Q.
 All verdicts for the two H profiles remain unresolved.
+For Whisper, [P112-025](112-nymosium/private-threshold-counting.md#experiment)
+tests H first on synthetic disclosure conditions. This experiment
+can expose a failure without waiting for late context binding.
 A reader's filter cannot enforce a mandatory thread mute. No purpose
 has cleared all six gates.
 Keep unreviewed combinations out of the model handoff. A fresh key
@@ -809,6 +812,14 @@ Neither design changes Alpha or authorizes a new suite.
 
 ###### Private influence counting (preferred) {#private-influence-counting}
 
+**Decision of 2026-12-30.** [P112-024](112-nymosium/private-threshold-counting.md#contract)
+now owns the shared MPC step from authenticated inputs to a private
+threshold result. [P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
+owns the evidence and commit boundary. The first experiment uses
+[H's existing handles](112-nymosium/private-threshold-counting.md#handles).
+P112-010 supplies a different protected input for late binding.
+Keep its stronger collusion tests and the lease comparison here.
+
 **Research hypothesis.** Derive `influence/ref` inside MPC. A table at
 eligibility mapping people to these references would make archived
 acts identifiable with the help of a decryption quorum. Test whether
@@ -852,24 +863,11 @@ or expiry. A later round cannot reuse the execution instruction.
 | Advance issuance | The joint computation returns a randomized encryption of `influence/ref` under the epoch threshold key to the holder. Bind it privately to the credential for that topic and epoch. Require no context. |
 | Publication | Locally rerandomize the ciphertext for each signed act. Prove equality to the value in the private credential. Bind the proof to this scope, nym, source and candidate. Hide the original ciphertext and any stable influence tag. No call to the offices or computing parties. |
 | Status | In fixed rounds include protected updates and unchanged cohorts. Require the X1 match and current P113 authority for quarantine or the separate [holder authorization](#epoch-secret) for reset. Recompute the same private reference inside MPC for each affected topic and epoch. For a continuing quarantine use the still-authorized target with a fresh proof each epoch. Never reopen the act, transfer an epoch reference or query a context. |
-| Joint calculation | Check the P013 owner's complete committed inventory and current status. Decrypt only into shares, compare inside MPC and exclude withdrawn influence before counting distinct sources by the [P013 rule](013-whisper-social-signal-exchange/author-disclosure-conditions.md#counting-rule). Never output individual matches, an author index or excluded nyms. No custody opening. |
-| Authorized result | Give the designated counting authority only the verified threshold outcome and the evidence needed to bind it to this decision. Preserve the [P013 private attestation](013-whisper-social-signal-exchange/author-disclosure-conditions.md#attestation-and-verification) boundary. No public counts, per-source verdicts or arbitrary subset queries. A positive result alone never authorizes release. |
+| Private counting | Decrypt only into shares inside the [common calculation](112-nymosium/private-threshold-counting.md#inputs). Bind the comparison to this topic and epoch. Never release the reference, linked acts or a per-source result. |
 
-The P013 v1 owner retains exact counts privately. A threshold-only
-result needs a separately reviewed evidence and audit profile. Preserve
-the owner's responsibility for a complete inventory, consent, ordering
-and release. The computing parties acquire no case or signing mandate.
-
-Decide only in fixed rounds. Group changes into cohorts and run
-unchanged rounds on the same schedule. At commit require current
-coverage of the authorized inventory and effect state. Bind the
-result to the condition, audience, context, epoch, policy, inventory
-commitment, status revision and deadline. Invalidate it on a relevant
-change. Missing inputs, an unavailable quorum or stale evidence
-defer a new decision. Never treat them as zero sources, infer
-misconduct or switch to leases or plaintext.
-Keep this first experiment limited to P013 threshold decisions.
-It supplies no general interface for checking an individual source.
+Keep P112-010's epoch reference and holder reset out of H. Both
+paths require complete inputs and current status at the P013 commit
+point. Neither path supplies an individual source lookup.
 
 ###### MPC keys and successor disclosures {#influence-views}
 
@@ -1455,11 +1453,10 @@ and trust disclosure in a successor profile before adoption.
   first binding, lost replies and total loss of the [epoch secret](#epoch-secret).
   Local assignment cannot enforce single use across disconnected copies.
   Defer any effect requiring a shared spend decision until verifiable.
-- Reuse the P013 projection, grouping and decision journal, the P015
-  status verifier and P113's authorized effect revisions. Start from
-  a synthetic reference count. Replay the same events under Alpha,
-  [MPC](#private-influence-counting) and the [lease comparison](#holder-lease).
-  Keep reference inputs and truth labels out of the measured views.
+- Apply the [shared reuse plan](112-nymosium/private-threshold-counting.md#reuse)
+  to the P013 decision. Replay the same events under Alpha,
+  [late-binding MPC](#private-influence-counting) and the
+  [lease comparison](#holder-lease). Keep the H fixture separate.
 - Before evaluating a suite, trace one entitlement through issuance,
   two local presentations, a protected update and a change of epoch.
   Review X1's commitment, the protected equality check and ciphertext
@@ -1474,15 +1471,10 @@ and trust disclosure in a successor profile before adoption.
   logs, backups and erasure. Assess [MPC](https://csrc.nist.gov/projects/pec/pec-tools)
   under malicious inputs. Require P104 review of public ciphertexts,
   later compromise, cross-epoch linkage and key destruction evidence.
-- Bind each run to one authorized P013 condition and complete snapshot.
-  Reject caller-selected subsets, thresholds and status deltas. Reuse
-  the decision identifier for exact retries. Bound observations across
-  overlapping conditions and successive rounds. A threshold change in
-  a sparse context can reveal participation even with private inputs.
-- Check status at commit under P013's 300-second limit and the stricter
-  applicable P112 cutoff. Charge rounds, cohort delay, computation,
-  propagation, caches and clock uncertainty to the original withdrawal
-  deadline. No retry extends it. Preserve a committed release on replay.
+- Run the [P013 commit tests](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
+  with the late-binding inputs. Respect the 300-second status
+  limit and any earlier cutoff. Exercise [LC08](#mpc-acceptance)
+  with both offices together even if the H experiment fails.
 - Demonstrate [bounded withdrawal](#admission) for unused credentials
   and for contributions that outlive them. Require proof of the holder's
   authorization for the chosen context without disclosing it at issuance.
@@ -1741,7 +1733,25 @@ are synthetic test inputs. Run N01–N18 independently of pool availability.
 | NB06 | Race two devices at different counters for the same initial Whisper binding. Allow one issue. Assignment, local deletion and certificate expiry permit no second initial issue or automatic reset. Test a valid renewal with its predecessor. Repeat N06, N09 and N11 across stocked contexts. Enforce one source, shared limits and the original withdrawal bound. Refuse superseded, revoked and expired entries. |
 | NB07 | Compare N02 and N17 views for on-demand use, unused batches and bursts of publications. Inspect requests, public artifacts, replies, status, scheduler history and restored stores. No participant batch identifier crosses offices or reaches readers. No per-post refill signal. Repeat the V4 comparison with a batch. Inspect eligibility's view of unused reservations. Separately check independent timing within the safe window, distinct ephemeral routes, scope-local entitlements and randomized slot allocation. Chance adjacency alone is no failure. Test a short window and insufficient routes. Report residual linkage. Verify unused key erasure and continued correction for assigned nyms. |
 
+### Shared private counting and first H experiment {#private-counting}
+
+[P112-024 and P112-025](112-nymosium/private-threshold-counting.md#acceptance)
+separate the MI01–MI05 decision tests from the MH01–MH04 handle
+tests. For P112-018 collect NP08–NP10 evidence on H without holds
+first. Keep the H+hold comparison separate. Verify the decision
+against [P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting).
+Require proof of both offices' coverage, the counting owner's
+[MV1 comparison](112-nymosium/private-threshold-counting.md#owner-view)
+and independent verification of the cut at commit. An unavailable
+count cannot pass as a selective withdrawal. Keep G4 open until
+[each consumer](013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers)
+has evidence.
+
 ### P112-010 research acceptance {#late-context-acceptance}
+
+Apply MI01–MI05 to the late-binding path in LC05, LC07 and LC08.
+Keep every profile-specific check, including the independent reset
+authority and LV5. No result from H transfers to this review.
 
 Run these comparisons separately from N01–N18 and NB01–NB07. Record a
 negative result if no reviewed suite meets the contract. Passing these
@@ -1925,7 +1935,7 @@ independent. Each row needs its own evidence before closure.
 | P112-007 | Alpha | todo | P112-005, P051-006/007 review and deadline slices, P051-021, P018-15, P113-004 | P051 and P018 owners exercise private execution, confirmation, restriction, expiry and correction. Pass N07 including wrong locators and recovery from a refusal before first delivery, N08, N13 and N18 with observed receipts, paired role views and digest retention checks. Supply the private exclusion sets and bound position masks for AP06 without owner callbacks. Supply comparison fixtures to AP13. Require N07 and N13 after both ordinary and extended opening cutoffs. |
 | P112-008 | Alpha | todo | P112-006, P112-007, P051-019/020, P013-REPORT-001, S010-002-REPORT | P051 intake, steward and UI owners prove protected reporting, notice, appeal, cross-key enforcement, fresh issuance and private readback across restart. Exercise the required P098 accountability views. Complete the N02 and N07 channel checks. Pass N09, N12 and N14–N17 end to end, including disclosure previews and external help without automatic contact. |
 | P112-009 | Alpha | todo | P112-008, P015-013 cutover qualification | Release owner compares model and runtime traces and qualifies N01–N18 on pinned clean candidates. Record scope, refusals, evidence, residual risk and the separate release result. |
-| P112-010 | Later | deferred | P112-009 | P013, P015, P081 and P104 owners evaluate [late Whisper binding](#late-context-binding) under issuer collusion. Prefer [private MPC counting](#private-influence-counting) with offline authors. Verify [X1 binding for quarantine](#private-match-tests) and test [holder withdrawal](#reset-cases) without a successor. Compare Alpha, MPC and [leases](#holder-lease) under P113. Check renewal linkage, [LV5 and LV6](#influence-views), per-epoch key erasure and output leakage against both limits. Follow the [reuse plan](#late-context-reuse) for epoch recovery, topic-wide withdrawal and both P104 properties. Record [LC01–LC08](#late-context-acceptance) or the reason to reject the candidate. Evaluate private group exclusion and optional first-contact or marketplace profiles separately. Require consent, continuity, partition and disclosure evidence per profile. |
+| P112-010 | Later | deferred | P112-009, P112-024 and P013-ADC-012 for MPC | P013, P015, P081 and P104 owners evaluate [late Whisper binding](#late-context-binding) under issuer collusion. Apply [MI01–MI05](#private-counting) to [late-binding MPC](#private-influence-counting) with offline authors, independently of P112-025. Verify [X1 binding for quarantine](#private-match-tests) and test [holder withdrawal](#reset-cases) without a successor. Compare Alpha, MPC and [leases](#holder-lease) under P113. Check renewal linkage, [LV5 and LV6](#influence-views), per-epoch key erasure and output leakage against both limits. Follow the [reuse plan](#late-context-reuse) for epoch recovery, topic-wide withdrawal and both P104 properties. Record [LC01–LC08](#late-context-acceptance) or the reason to reject the candidate. Evaluate private group exclusion and optional first-contact or marketplace profiles separately. Require consent, continuity, partition and disclosure evidence per profile. |
 | P112-011 | Optional | todo | P112-003, P112-005 | Applicant, eligibility and P015 owners implement [bounded batch certification](#nym-pool) over the reviewed exchange. Freeze limits, independent outcomes and exact retries. Pass NB01 and the batch isolation checks in NB07. |
 | P112-012 | Optional | todo | P112-011, P112-006 | S026, applicant and publishing owners implement protected inventory, atomic assignment and current admission without an issuer round trip on a hit. Pass NB02, NB04 and the binding race in NB06, including restart and restore. |
 | P112-013 | Optional | todo | P112-012, P112-008 withdrawal and status checks | Applicant and S020 owners implement [consented background refill](#nym-pool-reuse), scheduled budgets, cancellation, reconciliation and erasure. Pass [NB01–NB07](#nym-pool-acceptance) together, including N09 and N17, before enabling the option. |
@@ -1933,12 +1943,14 @@ independent. Each row needs its own evidence before closure.
 | P112-015 | Later | deferred | P112-014, P112-009, P015-015, P035-021, P026-018 | Node and UI owners qualify the narrow modes from reviewed choice to independent readback, recovery, remedy and appeal. Include mixed direct and nym authors in AU02 and both erasure orders in AU03–AU04. Pass [AU01–AU08](112-nymosium/authorship-continuity.md#acceptance) and rerun N05 without changing Alpha. |
 | P112-016 | Later | deferred | P112-015, P112-020 for standing keys | Community and authoring owners specify and separately admit wider personas, explicit linkage previews and withdrawal. Require a separate [mixed counting decision](026-resource-opinions-and-discussion-surfaces.md#rating-results) covering mandatory enrollment and floor retention for direct authors. Repeat AU01–AU08 with mixed modes and pass AU09–AU10 before enabling either option. |
 | P112-017 | Later | in-progress | P112-001 r3, [P112-014 scope and retention r2](112-nymosium/authorship-continuity.md#scope-retention-review) | Privacy, continuity and UI owners. [Design revision 2, 2026-12-30](112-nymosium/persona-privacy-baseline.md#revision-2) freezes the expanded matrix, PV1–PV4, control boundaries, clocks, lifecycle, consent, activation rules and [NP01, NP04, NP07–NP10 fixtures](112-nymosium/persona-privacy-baseline.md#vectors). These cover the entitlement floor across E, M and renewal after a denied reset, Q expiry under aligned starts, final commit, retirement and erasure across handoff. Reject r1 pins. Alpha stays at P112-001 r3. [Profile H on r2, draft 1](112-nymosium/persona-privacy-baseline.md#h-profile) opens separate review of F-01–F-07. Expand the 702 cells for each of the four configurations. Review X2, qualification-only access, issuer spend, local round checks, disclosures, the independent Q/U rule and [NP01–NP10 inputs](112-nymosium/persona-privacy-hidden-use.md#vectors). Record approval or rejection separately from feasibility. |
-| P112-018 | Later | in-progress | P112-017 r2, reviewed profile for each extension, P112-003 | [Feasibility review, candidate 2, 2026-12-30](112-nymosium/persona-proof-feasibility.md#verdicts). P015, P081 and P104 owners record G1–G6 per purpose, route and combination. Resolve F-01–F-08 with domain owners, S026, P076 and P113. Keep the three sole-author G1 counterexamples and their effect on combined replies. Compare [all four configurations](112-nymosium/persona-privacy-hidden-use.md#profiles), including redeemed versus unused tickets, X2 across rounds, offline I3 and both hold controls. Check private refusal, both mute options, first registration after B versus fresh persona identity, renewal and reset, joint commit under partial delivery, transport, [proof A budgets](104-post-quantum-cryptographic-migration.md#persona-review), control drift, withdrawal and sharing. Pin [NP01–NP10](112-nymosium/persona-proof-feasibility.md#vectors) and the P112-003 evidence or document rejection. Missing evidence blocks promotion. P114-003 remains independent. |
+| P112-018 | Later | in-progress | P112-017 r2, reviewed profile for each extension, P112-003 | [Feasibility review, candidate 2, 2026-12-30](112-nymosium/persona-proof-feasibility.md#verdicts). P015, P081 and P104 owners record G1–G6 per purpose, route and combination. Resolve F-01–F-08 with domain owners, S026, P076 and P113. Keep the three sole-author G1 counterexamples and their effect on combined replies. Compare [all four configurations](112-nymosium/persona-privacy-hidden-use.md#profiles), including redeemed versus unused tickets, X2 across rounds, offline I3 and both hold controls. Check private refusal, both mute options, first registration after B versus fresh persona identity, renewal and reset, joint commit under partial delivery, transport, [proof A budgets](104-post-quantum-cryptographic-migration.md#persona-review), control drift, withdrawal and sharing. For the H Whisper count route review [P112-025](112-nymosium/private-threshold-counting.md#experiment) under G1, G4 and G5. Pin [NP01–NP10](112-nymosium/persona-proof-feasibility.md#vectors) and the P112-003 evidence or document rejection. Missing evidence blocks promotion. P114-003 remains independent. |
 | P112-019 | Later | deferred | P112-018, P112-002 | Require a positive [handoff](112-nymosium/persona-proof-feasibility.md#handoff) for the selected purposes and their combination. Pin the reviewed view and decision rules. Include round changes and offline withdrawal for H profiles. Model independent holds only where admitted. Model [enrollment, reservation, use and commit transitions](112-nymosium/nym-personas-and-operation-proofs.md#lean) in Lean 4 before Rust. Bind each to its production owner. Model shared cutoffs and replacement after E without replaying an erased enrollment. Review reachable positives, counterexamples, invariants, assumptions, axioms and shared traces. Runtime correspondence follows in P112-020. |
 | P112-020 | Later | deferred | P112-019, P015-016, P081-023, P035-022 | Applicant, S026, P013, P026, P051 and S040 owners integrate the [public path](112-nymosium/nym-personas-and-operation-proofs.md#reuse) on isolated fixtures. Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) against G1–G6, including proof substitution, competing enrollments, common counting, withdrawal, restore and Lean/Rust agreement before wider admission. |
 | P112-021 | Later | deferred | P112-020, P112-016 standing mode, P112-009 | Qualify the public pilot independently on pinned candidates. Pass [NP01–NP10](112-nymosium/nym-personas-and-operation-proofs.md#acceptance), AU01–AU10 and Alpha regressions. Record each admitted route, residual linkage and refusals. |
 | P112-022 | Later | deferred | P112-019, P103-021, qualified proof and status paths for the selected mode | Electum and UI owners qualify [NP11](112-nymosium/nym-personas-and-operation-proofs.md#electum) by voting mode. Require P103-012 separately before anonymous voting. |
 | P112-023 | Later | deferred | P112-019, P060-040, qualified proof and status paths for the introduction | Contact, Messaging and UI owners qualify [NP12](112-nymosium/nym-personas-and-operation-proofs.md#messaging) with two contacts, rotation, refusal and ordinary delivery without a persona. |
+| P112-024 | Later | todo | P013-ADC-004, P015 source rules, P113-001 r4 as design input | P112 and P013 owners review the [common private counting contract](112-nymosium/private-threshold-counting.md#contract) with P015, P081 and P104. Pin the protected inputs, complete decision basis, permitted outputs at authorized decision points, owner inference, trust limits, clocks and [MI01–MI05](112-nymosium/private-threshold-counting.md#acceptance) reference cases. Keep both input paths independent. No live authority. |
+| P112-025 | Later | todo | P112-024, P013-ADC-012, P112-017 draft H inputs | P112, P013, P113 and independent privacy reviewers run the [first H experiment](112-nymosium/private-threshold-counting.md#experiment) on synthetic inputs. Compare MI01–MI05 and MH01–MH04, including offline I3, independent qualification and issuer omissions, release evidence, status gaps, linkage, cost and erasure. Return scoped evidence or a rejection to P112-018. Neither P112-010 completion nor a positive persona verdict is required to run the experiment. |
 
 For the Alpha rows, first complete the entire functional path with
 minimal diagnostics.

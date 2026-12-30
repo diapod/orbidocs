@@ -297,6 +297,23 @@ zakresu użycia pozostaje kwestią otwartą. Dla każdej konfiguracji
 dopuszczonej do implementacji powtórz oba testy z S011
 w [P112-020](112-nymosium.md#tracker).
 
+Przy sprawdzaniu warunków ujawnienia pogłoski
+[P112-024](112-nymosium/private-threshold-counting.md#contract)
+przewiduje wspólne obliczenie przez kilka stron (MPC). O tym,
+które źródła należy pominąć, rozstrzyga się wewnątrz tego obliczenia.
+[P112-025](112-nymosium/private-threshold-counting.md#fixture)
+zaczyna od syntetycznych zgłoszeń w profilu H. Porównaj przypadek,
+w którym wycofanie wpływu zmienia wynik, z takim, w którym próg
+nadal jest osiągnięty. Wynik nie zawiera liczby źródeł ani listy
+pominiętych. W obu profilach H stosuj I3 prywatnie
+[wszędzie, gdzie liczy się bieżący wpływ źródeł](013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers).
+Czytelnik sprawdza dowód dla rundy wymaganej w chwili zatwierdzenia
+ujawnienia. Ani I3, ani korekta decyzji nie powodują publicznej
+zmiany statusu poszczególnych źródeł. Sprawdź, [co może wywnioskować
+podmiot liczący](112-nymosium/private-threshold-counting.md#owner-view)
+ze znanego mu zbioru zgłoszeń i kolejnych wyników. Koordynacja wymaga
+osobnego sprawdzenia. Próba nie zmienia dotychczasowych zasad.
+
 <a id="private-benefits"></a>
 
 [Przykład z P114](114-private-reputation-and-benefits-across-nyms.md#collection)
@@ -2218,8 +2235,12 @@ szkicu i odczyt wyniku, zanim dostępne staną się certyfikacja lub publikacja
 
 Proponowana kontynuacja po MVP; bez twierdzenia o działaniu runtime.
 [Projekt właścicielski i tracker](013-whisper-social-signal-exchange/author-disclosure-conditions.md#author-disclosure-conditions)
-znajdują się obecnie w pliku towarzyszącym. Domena, decyzje i identyfikatory zadań
-pozostają bez zmian.
+znajdują się obecnie w pliku towarzyszącym.
+[P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
+dodaje przegląd dowodów osiągnięcia progu na potrzeby P112 po alfie.
+Po stronie P013 pozostają określenie warunku, sprawdzenie kompletności
+zbioru zgłoszeń i zgody autora oraz zatwierdzenie ujawnienia.
+Samo osiągnięcie progu nie upoważnia do ujawnienia treści.
 
 Opcjonalny [poufny przegląd powiązań](013-whisper-social-signal-exchange/author-disclosure-conditions.md#confidential-affiliation-review)
 może wspierać decyzję autora o ujawnieniu. P015 odpowiada za zgodę, powiązanie

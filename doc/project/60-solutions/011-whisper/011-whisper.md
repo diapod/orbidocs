@@ -88,11 +88,22 @@ runs eligibility receives no outcome after qualification. Check the
 current five-minute status round locally for fresh and cached grants.
 Defer when current evidence is missing or stale.
 
-In NP08 check two sources in W1 and W2 after both grants expire,
-with the author offline. I2 preserves their influence. I3 must
-withdraw both within 15 minutes of the decision. Verify both at
-independent readers. Control topic Z remains unchanged. Selective
-withdrawal without revealing matches to eligibility remains unproved.
+In NP08 let both grants expire with the author offline. In both H
+profiles I2 preserves live weight in W1 and W2. I3 excludes both
+sources privately at [each decision using their weight](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers)
+by the required cut, within 15 minutes. Keep control topic Z unchanged.
+Publish no per-source I3 update or correction. Check the posting bar
+independently at the producer and Agora.
+
+For [P112-025](../../40-proposals/112-nymosium/private-threshold-counting.md#fixture)
+use the synthetic reference to verify both exclusions, even if a
+threshold stays met. At two independent readers apply
+[P013-ADC-012](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests)
+to released material. Verify that the proof covered the required
+cut at commit. A later delivery does not require a current count.
+Silence proves nothing. Neither a per-source lookup nor an update
+to a public slot is part of that proof. Coordination still needs
+separate evidence. Existing v1 behavior stays unchanged.
 
 Under [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
 keep the source scoped to the verified matter and epoch even when
@@ -100,10 +111,10 @@ the author explicitly reuses a public nym. Check grants for each act
 and recheck source status before counting. NP03 and NP08 preserve
 disclosure conditions and distinguish a posting bar from removal of
 active influence. Test two distinct personas in quiet matters of one
-topic. Compare the public status rounds before withdrawal, at its
-deadline and after correction. Record how timing can link both histories
-even when changes are grouped. Preserve the withdrawal deadline and
-the existing fresh-key profile.
+topic. In the public-status control compare rounds before withdrawal,
+at its deadline and after correction. Record how timing can link both
+histories even when changes are grouped. Preserve the withdrawal
+deadline and the existing fresh-key profile.
 
 ## Purpose
 

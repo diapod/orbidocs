@@ -1977,7 +1977,22 @@ for each. Neither Alpha nor P104 closure depends on this research.
   confinement to the authorized opening. A KEM alone proves
   neither property.
 
-For [private influence counting](112-nymosium.md#private-influence-counting)
+For [P112-024](112-nymosium/private-threshold-counting.md#contract)
+review input authenticity and completeness, active faults, privacy
+of computation and outputs, and retained evidence for each route.
+For [P112-025](112-nymosium/private-threshold-counting.md#handles)
+check the H handle joins, X1 target binding and expiry on live
+and restored stores. Test a fork or omission against independently
+anchored [qualification coverage](112-nymosium/private-threshold-counting.md#coverage).
+Review the hiding of checkpoint updates and the binding of recipient
+evidence to a current cut at commit. Include later compromise of
+operators, archives and the two offices together. Report any link
+already possible from the original inputs separately from links
+introduced by the computation.
+Require independent evidence for the suite and each operator view.
+A clear reference comparison cannot establish either property.
+
+For [P112-010 late binding](112-nymosium.md#private-influence-counting)
 review the shared PRF, threshold keys, local ciphertext rerandomization
 and proof of consistent issuance and withdrawal inputs as one candidate.
 Assess archived public ciphertexts in signed acts, proofs, transcripts

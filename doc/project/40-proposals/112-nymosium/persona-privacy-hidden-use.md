@@ -52,7 +52,7 @@ another. Clock H retains its original meaning.
 | `H` | Hidden use, F-02–F-05 | Commit only for U | r2 with the hidden-use changes only |
 | `H+hold` | Hidden use, F-02–F-05 | F-06 | r2 with both changes |
 
-Below, “H profiles” means `H` and `H+hold`. “Hold profiles” means
+Below, "H profiles" means `H` and `H+hold`. "Hold profiles" means
 `r2+hold` and `H+hold`. Without a hold, preserve the
 [r2 uncertainty rule](persona-privacy-baseline.md#clocks).
 Erase pending data at Q. Only a proven commit can keep the digest
@@ -258,23 +258,32 @@ clock. If no common schedule can respect every applicable ceiling
 without identifying the target, defer the profile. U independently
 limits counter state.
 
+In both H profiles I3 excludes live weight privately at
+[every consuming decision](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers).
+Do not publish a slot change for I3 or its correction. Keep independent
+P015 revocations and the separate local check on new submissions.
+A status cut updates protected inputs even when no decision is due.
+Readers check a release against its required cut **at commit**. No
+reader can verify a named source's exclusion from a status list.
+
 **Open feasibility requirement.** Show how to apply the complete,
 ordered instruction privately. Do not send matched handles, counts
 or contexts back to eligibility, group siblings at the issuer or
 give the issuer the participant or X2 instruction. Require no holder
 renewal, second opening or fresh act lookup. A proof at issuance
-alone cannot cover later decisions. Compare [P112-010](../112-nymosium.md#influence-lease)
-for private counting only. Its operators, keys and views have no
-authority here.
+alone cannot cover later decisions. Test [P112-024](private-threshold-counting.md#contract)
+with the [existing H handles](private-threshold-counting.md#handles)
+first. Matching stays inside the threshold computation. No individual
+status answer follows. Keep [late binding](../112-nymosium.md#influence-lease)
+independent. No operators, keys or views gain authority here.
 
-**Research comparison only.** Test one-sided private set
-intersection (PSI) with padded handles for a subject on one side
-and the issuer's handles for W on the other. Only the issuer would
-receive matches. A single per-person result can group sibling
-sources even when individual status changes become public. That
-extra grouping fails the present view. Compare against unrelated
-changes in the same round. Require an authorized scope, completeness
-and verifiable execution without returning the matches or their
+**Negative control.** Test one-sided private set intersection (PSI)
+with padded handles for a subject on one side and the issuer's
+handles for W on the other. Only the issuer would receive matches.
+A single per-person result can group sibling sources even without
+a public change. That grouping fails the present view. Compare
+against unrelated changes in the same round. Require an authorized
+scope, completeness and verifiable execution without returning matches or their
 number to eligibility. Padding alone establishes none of these.
 No PSI construction or extra recipient is approved.
 
@@ -298,6 +307,7 @@ with these qualifications. None grants access.
 | --- | --- |
 | V4 and PV2 | Eligibility knows the applicant, qualification time and active restrictions. It may infer the author from an allowed set, refusal, issuer choice, sparse round or public timing. It must receive no indication of redemption or release, even from cleanup or quota changes. The issuer sees K, exact use and redemption timing, including for grants never published. Colluding offices may join these observations. |
 | PV1 and PV3 | One public K links a history. Status changes and corrections can associate two histories even in batches. No correction can recall an observation. |
+| [MV1, private thresholds](private-threshold-counting.md#owner-view) | An owner who knows exact prior counts and both inventories may infer a common contributor when two decisions change after a known quarantine. Release timing can expose part of that signal to readers. Test every permitted observation together. |
 | PV4 | A counter recognizes a repeated unit. Public schedule, capacity loss and retry timing can narrow the scope. Collusion, backup access and direct authors can expose more. |
 
 Use [P112-018's controls](persona-proof-feasibility.md#inference)
@@ -424,7 +434,7 @@ without retaining real requests or proof transcripts.
 | NP05, committed but unseen | Cancel after line commit before publication. Keep the last visible predecessor. Try a successor pointing at the unpublished entry. Defer on a missing edge through thread close, including after restore. Repeat with a rating head through epoch end. |
 | NP06 | Compare routes, discovery, issuers, deadlines and retries. In H profiles reject a ticket variant or probe that reveals the target to eligibility. Swap final IDs on the same route. No release. |
 | NP07 | Retire K and interrupt renewal. Withhold successor use until the original fence holds. No new target evidence on status lookup or recovery. |
-| NP08 | In both H profiles run [F-04](#withdrawal) on W1, W2 and Z against the r2 controls. Exercise intervening unused tickets and cached grants, then repeat after grant expiry with the holder offline. Check producer, Agora and two readers at the deadline and one second either side. Include sparse, mixed, empty and missed rounds, then correction during and after the epoch. Compare public linkage, matched subsets and erased joins. Reject a per-person PSI output that groups W1 and W2 at the issuer. Check omitted matches and unauthorized scope changes. |
+| NP08 | In both H profiles run [F-04](#withdrawal) on W1, W2 and Z against the r2 controls. Exercise intervening unused tickets and cached grants, then repeat after grant expiry with the holder offline. At seconds 899, 900 and 901 use separate trials. Check the posting bar at producer and Agora. Verify live exclusion in the private reference for each consumer. At two independent readers check [commit evidence](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests) only for released material. Reject stale-at-commit proof. No I3 slot change, negative receipt or inference of success from silence. Include sparse, mixed, empty and missed rounds, then correction during and after the epoch. Compare public linkage, matched subsets and erased joins. Reject a per-person PSI output that groups W1 and W2 at the issuer. Check omitted matches and unauthorized scope changes. For disclosure decisions run [MI01–MI05 and MH01–MH04](private-threshold-counting.md#acceptance) under the reviewed configuration. Check individual outcomes only in the synthetic reference. |
 | NP09 | Reproduce all three singleton failures in both exact-use configurations. In H profiles give eligibility public targets and its entire permitted view. Detect a seeded participant/target index. Remove it. Swap the private holder assignments in separate valid fixtures with the same public acts. Vary X2, allowed sets, mixed author modes, denials, clocks and restored logs. Repeat [joint observations](persona-privacy-baseline.md#control). Reject reliable linkage even with the right cell codes. Substitute Alpha and all four profile pins, including matched wrong pairs, and drift consent before handoff. Refuse before disclosure. |
 | NP09, H redemption | Hold qualifications and public inputs fixed. Redeem neither, one or both tickets, vary time, lose the reply and cancel before handoff. Require identical eligibility observations through L and restore, including traffic, quota, handle deletion and audit. Seed a callback, an early cleanup and a quota refund separately. Detect each. Separately vary public timing and measure inference under PV2. |
 | NP09, H retention | Select two hidden targets with different actual ends inside the same permitted lifetime class. Compare expiry of eligibility's opaque associations at L−1, L and L+1 seconds on live and restored stores. Require the same erasure at L. Reject a schedule that identifies the target or needs longer retention than allowed. |
@@ -436,6 +446,7 @@ without retaining real requests or proof transcripts.
    the four expansions, disclosures and expected vectors. Record
    the design decision in [P112-017](../112-nymosium.md#tracker).
 2. P112-018 evaluates G1–G6 separately for each purpose and their
-   composition. Require the applicable P112-003 review. A frozen
+   composition. Include P112-025 evidence separately for each H
+   configuration tested. Require the applicable P112-003 review. A frozen
    matrix would specify permitted observations only. Missing proofs
    or measurements still block handoff to P112-019.

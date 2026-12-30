@@ -99,13 +99,25 @@ losach. Przy nowym i przy ponownie używanym grancie sprawdź lokalnie
 status z bieżącej pięciominutowej rundy. Odrocz operację, jeżeli
 brakuje aktualnych danych.
 
-W NP08 sprawdź dwa źródła w sprawach W1 i W2
-po wygaśnięciu obu grantów, gdy autor jest offline. I2 zachowuje ich
-wpływ. I3 musi wycofać wpływ obu źródeł w ciągu 15 minut od decyzji.
-Sprawdź oba skutki u niezależnych czytelników. Temat kontrolny
-Z pozostaje bez zmian. Trzeba jeszcze wykazać, że przy wycofaniu
-wpływu urząd uprawnień nie dowie się, których publikacji dotyczy
-wykonana decyzja.
+W NP08 oba granty wygasają, gdy autor jest offline. W obu profilach
+H przy I2 źródła w sprawach W1 i W2 nadal się liczą. Przy I3
+[każdy mechanizm korzystający z ich wpływu](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers)
+pomija je w prywatnym obliczeniu od wymaganej granicy rundy,
+najpóźniej w ciągu 15 minut. Temat kontrolny Z pozostaje bez zmian.
+Ani I3, ani korekta decyzji nie powodują publicznej zmiany statusu
+poszczególnych źródeł. Osobno sprawdź blokadę nowych publikacji
+u nadawcy i w Agorze.
+
+W [eksperymencie P112-025](../../40-proposals/112-nymosium/private-threshold-counting.md#fixture)
+sprawdź oba wykluczenia w modelu na danych syntetycznych, nawet
+gdy próg nadal jest osiągnięty. U dwóch niezależnych czytelników
+zastosuj [P013-ADC-012](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests)
+do ujawnionych materiałów. Sprawdź, czy dowód obejmuje rundę
+wymaganą w chwili zatwierdzenia ujawnienia. Późniejsze doręczenie
+nie wymaga ponownego liczenia. Brak publikacji niczego nie dowodzi.
+Czytelnik nie odpytuje o pojedyncze źródła ani nie oczekuje zmiany
+ich publicznego statusu. Koordynacja wymaga osobnego sprawdzenia.
+Działanie profilu v1 pozostaje bez zmian.
 
 W [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
 zachowaj zakres źródła wyznaczony przez zweryfikowaną sprawę
@@ -114,9 +126,10 @@ nymu. Sprawdź uprawnienia do każdego aktu, a przed liczeniem także
 aktualny status źródła. NP03 i NP08 zachowują warunki ujawnienia
 i odróżniają zakaz publikowania od wycofania bieżącego wpływu.
 Sprawdź dwie różne persony w mało aktywnych sprawach z jednego
-tematu. Porównaj publiczne wydania statusów przed wycofaniem wpływu,
-w chwili upływu terminu i po korekcie. Odnotuj, jak czas zmian może
-zdradzić powiązanie obu historii, nawet gdy zmiany ogłasza się grupowo.
+tematu. W próbie kontrolnej z publicznymi zmianami statusu porównaj
+rundy przed wycofaniem wpływu, w chwili upływu terminu i po korekcie.
+Odnotuj, jak czas zmian może zdradzić powiązanie obu historii,
+nawet gdy zmiany ogłasza się grupowo.
 Zachowaj termin wycofania wpływu. Dotychczasowy profil nadal wymaga
 świeżego klucza.
 

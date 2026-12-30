@@ -708,7 +708,14 @@ require unused and redeemed tickets on the same public L schedule
 to remain indistinguishable to eligibility in `H` and `H+hold`.
 Include retries, lost answers, restore and erasure. Require
 separate [NP08 withdrawal evidence](112-nymosium/persona-privacy-hidden-use.md#withdrawal).
-Both proof and enforcement remain unqualified.
+For [P112-025](112-nymosium/private-threshold-counting.md#handles)
+test protected issuer evidence of the full handle-to-source path.
+Several grants for one source still yield a single contribution.
+Test the [qualification checkpoint](112-nymosium/private-threshold-counting.md#coverage)
+before any ticket leaves eligibility. Dropping even one potential
+handle or a matching issuer record must fail coverage. Preserve
+ordinary P015 validity and revocation tests without reporting
+individual I3 matches. Both proof and enforcement remain unqualified.
 
 For NP03 test distinct signer contributions to identical holder
 inputs at enrollment. On every renewal require proof of the same

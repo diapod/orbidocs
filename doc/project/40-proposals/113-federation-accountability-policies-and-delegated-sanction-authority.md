@@ -663,6 +663,16 @@ to that same limit. Keep Z unaffected. Test correction within
 the epoch and after it. Enforcing both outcomes without disclosing
 which uses matched remains an open feasibility question.
 
+For [P112-025](112-nymosium/private-threshold-counting.md#experiment)
+use the same decision order and deadlines. Test a valid instruction
+with a different X1 target and a corrected decision with an old
+effect revision. Neither can authorize exclusion. The P013 owner
+alone receives a threshold decision. No list, per-person count
+or new sanction authority follows. Require private execution at
+[each use of current weight](013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers)
+without a public I3 slot change. This test covers disclosure
+conditions only.
+
 Any extension of the admitted surface requires its own policy decision.
 P113-001 revision 4 and its limits stay unchanged.
 

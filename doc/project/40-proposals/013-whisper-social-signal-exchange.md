@@ -294,6 +294,19 @@ of hidden use remains open. For each configuration that clears the
 handoff, replay both cases with S011 in
 [P112-020](112-nymosium.md#tracker).
 
+For author disclosure conditions, [P112-024](112-nymosium/private-threshold-counting.md#contract)
+keeps the withdrawal match inside the private threshold calculation.
+[P112-025](112-nymosium/private-threshold-counting.md#fixture) starts
+with H and synthetic reports. Compare a withdrawal that changes the
+decision with one that leaves it unchanged. Keep exact counts and
+excluded sources out of the result. In both H profiles apply I3
+privately at [every use of live weight](013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers).
+Readers verify the required cut at release commit. Neither I3 nor
+its correction publishes a per-source status change. Test the
+[owner's inference](112-nymosium/private-threshold-counting.md#owner-view)
+from inventories and successive outcomes. Coordination requires
+its own evidence. The experiment leaves existing rules unchanged.
+
 <a id="private-benefits"></a>
 
 The post-Alpha [P114 example](114-private-reputation-and-benefits-across-nyms.md#collection)
@@ -2280,7 +2293,10 @@ result readback before certification or publication becomes available.
 
 Proposed post-MVP continuation; no runtime claim. The
 [owning design and tracker](013-whisper-social-signal-exchange/author-disclosure-conditions.md#author-disclosure-conditions)
-now live in a sidecar. The domain, decisions and task ids are unchanged.
+now live in a sidecar. [P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
+adds a post-Alpha review of threshold evidence for P112. The P013
+owner retains control of the question, inventory, consent and commit.
+A positive result alone never releases content.
 
 An optional [confidential affiliation review](013-whisper-social-signal-exchange/author-disclosure-conditions.md#confidential-affiliation-review)
 may inform the author's disclosure decision. P015 owns consent, identity binding

@@ -37,7 +37,9 @@ requires a fresh context-confined key for each certificate.
 of matter to publication and still assigns a fresh key to that matter.
 This extension of [P112](../112-nymosium.md#surfaces) keeps the
 exact use known at issuance for accountable grants and lets the author
-select an existing key. Neither late binding nor MPC is a prerequisite.
+select an existing key. Neither late binding nor MPC is a prerequisite
+for a persona. The [first MPC experiment](private-threshold-counting.md#experiment)
+addresses one withdrawal path for Whisper only.
 
 **Options considered.** One broad certificate would couple unrelated
 mandates and their withdrawal. One local nickname over unrelated keys
@@ -383,6 +385,11 @@ For H test [selective withdrawal](persona-privacy-hidden-use.md#withdrawal)
 after lease expiry without classifying handles by topic at eligibility
 or returning the matched subset. A hidden request alone proves no
 ability to execute a later order.
+For P013 disclosure conditions test the
+[private threshold decision](private-threshold-counting.md#contract)
+without returning individual status verdicts. Record separate
+evidence for [each consumer](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers).
+The proposal and commit trials cannot pass G4 for coordination.
 
 For an I2-like effect, a bar on new submissions leaves eligible sources
 in the count. An I3-like decision also withdraws active influence in
@@ -650,7 +657,7 @@ Record the intended observers as well as the decision for each step.
 | NP05 | Finalize a root, then attempt its first reply under another key or direct mode. No second line. Admit two replies on the original line with one grant and fresh proofs. Reject replay and a missing subtree grant. A reset cannot undo a mute or replenish the budget. A separate verified thread retains its own budget. Repeat AU04 at common close with unused allowance and a late first author. |
 | NP06 | Change one of kind, target, audience, issuer, action, candidate, disclosure, nonce or policy. Reject each substitution. Compare local, relay and authorized direct copies of one nym-signed act. Under [F2F10](../042-inter-node-artifact-channel.md#f2f-acceptance) authorize only the relay. No peer probe or offer. A peer forwarding a copy is no proof of authorship. Retried delivery cannot add weight. Preserve historical verification after expiry. |
 | NP07 | Revoke only the comment grant. The rating grant remains usable with valid advance evidence. Retire Sowa's key while a renewal is in flight. All dependent new uses stop within the declared bound. Try activating a successor while an old offline verdict can still authorize use. Defer until fenced. Restore a stale device, repeat after authorized rotation and reject the retired generation. Zimorodek is unaffected. |
-| NP08 | Repeat the [P113 withdrawal fixture](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting) with distinct nyms in W1 and W2, another topic and the author offline. I2 blocks both new submissions, including delayed copies, but preserves influence. After certificate expiry I3 removes both sources within 15 minutes of the quarantine decision. Check both effects just before, at and after the bound. At the bound stale status defers counting. Verify correction, unaffected topic and appeal, without a sibling search. Run the [public comparison](#public-correlation). |
+| NP08 | Repeat the [P113 withdrawal fixture](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting) with distinct nyms in W1 and W2, another topic and the author offline. I2 blocks both new submissions, including delayed copies, but preserves influence. After certificate expiry I3 excludes both sources from each live count within 15 minutes of the quarantine decision. Follow the [H checks](persona-privacy-hidden-use.md#vectors) for private exclusion and reader proof. Check both effects just before, at and after the bound. At the bound stale status defers counting. Verify correction, unaffected topic and appeal, without a sibling search. Run the [public comparison](#public-correlation). |
 | NP09 | Compare narrow and standing views at the offices, registration, counters, relay and readers, including an unused grant and a rejected renewal. Hold K fixed across scopes and change K within one scope. Check intended links and leakage limits. Reject excess linkage. Cancel before issuance. Withdraw consent after signing and restore an older device. No queued send without current consent. Cancellation after commit leaves the slot occupied. |
 | NP10 | Exercise both deletion orders from AU03–AU04. Restore a stale replica. Lose the key, an opening, the secret and all material separately. Missing continuity cannot restore a limit or reassign a key. Test full sharing under G6. Under G5 reject a raw tag even at counter input. Inspect private archives for tags and proof transcripts. Exercise floor erasure and measure Q expiries under the shared schedule. Replay Lean traces across restart, including uncertain commits, and compare durable state with independent readback. |
 | NP11 | Cast under an admitted open profile. Try a second persona for the same seat. Exercise direct override of delegated weight. No extra weight on revision. Refuse the wrong decision or revision. Reject unsupported secrecy. For any future anonymous profile check for absent persona links in ballots, receipts and logs and one effective tag per voting unit and decision across revisions. |
@@ -699,8 +706,14 @@ revives. Give observers the public archive and timed status outputs.
 Record candidate pairs before and after each round and the accuracy
 of matching W1 to W2 against the known fixture. Include X2 separately.
 A sparse round may isolate the pair. Require detection and disclosure
-of this control. Never extend the bound for cover. Reject an excess
-over the predeclared limit even if withdrawal succeeds.
+of this control. Also run [MH03](private-threshold-counting.md#acceptance)
+on private outcomes and any observable release timing. For H keep
+public I3 slot changes solely as a comparison outside the tested
+path. Against a known effect compare the counting owner's
+[inventory and decision history](private-threshold-counting.md#owner-view)
+with the evidence available to independent recipients at commit.
+Never extend the bound for cover. Reject an excess over the
+predeclared limit even if withdrawal succeeds.
 
 ## Next actions
 

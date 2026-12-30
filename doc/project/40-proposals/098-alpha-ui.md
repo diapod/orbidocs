@@ -1670,6 +1670,12 @@ before enrollment and on material change.
   A counter sees equality in its scope. A closing time may narrow
   the possible resources or identify a thread. Collusion, restored
   copies or a copied secret can expose further links.
+- **[MV1, private Whisper thresholds](112-nymosium/private-threshold-counting.md#owner-view).**
+  In a preview of P112-025 show two matters with four other
+  sources each. Even without a public change to either key, the
+  counting owner knows both sets of reports. If both thresholds
+  fail after one known quarantine, the owner may infer that one
+  person contributed to both. Readers may also notice release timing.
 
 Apply the [G1 verdict](112-nymosium/persona-proof-feasibility.md#inference)
 for the selected profile locally. Never probe for live reservations.
@@ -1738,9 +1744,10 @@ Verify that no credential, registration or submission follows.
 Separately cancel on a phone while a laptop holds a signed draft.
 Require current consent before release. Repeat with a stricter
 audience and with a restored device. NP04 and NP08 check the
-reservation and status warnings. Electum and Messaging need separate
-approval under NP11 and NP12. Preserve Alpha enrollment and protected
-help.
+reservation and status warnings. In the H experiment repeat NP09
+with the MV1 example before enrollment and on material change.
+Electum and Messaging need separate approval under NP11 and NP12.
+Preserve Alpha enrollment and protected help.
 
 ### Optional direct-copy views {#f2f-views}
 
