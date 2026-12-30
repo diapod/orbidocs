@@ -136,7 +136,7 @@ as a research candidate only. No suite or encoding is approved.
       if the office had kept an unauthorized copy. The current matrix
       grants no such access.
 
-    If either continuity check fails, refuse renewal. On uncertainty
+    If the secret or entitlement check fails, refuse renewal. On uncertainty
     defer. Apply the reset rule without recovering expired inputs.
 
 2. **Register independently of use.** Bind federation F, key K,
