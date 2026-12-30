@@ -819,11 +819,20 @@ expire, verify exact coverage, authorized outcomes and conservation
 where quantities apply. Advance a protected aggregate and its
 coverage evidence together. A gap must remain distinguishable from
 a verified zero. The owner defines what a reviewer may learn and
-when the evidence itself expires.
+when the evidence itself expires. Require an independent check
+of the expected end, including every empty partition. A valid
+earlier checkpoint or silence about gaps cannot establish closure.
+Keep the audit of a required follow-up action within its original
+mandate. No shared primitive decides which actions an owner owes.
 
 Start with [P112-024 availability](112-nymosium/private-threshold-counting.md#availability-review).
 [P112-026](112-nymosium/private-reconciliation.md#experiment)
 supplies the model, synthetic trials and comparison evidence.
+Keep ADC and coordination in separate tally and cohort scopes.
+Neither provides a second independent consumer for extraction.
+Use [PR01–PR04 and PR06](112-nymosium/private-reconciliation.md#acceptance)
+to review closure, omission, recovery and privacy. PR05 checks both
+settlement and expiry of the pending amount in the synthetic control.
 Compare [H qualification](112-nymosium/private-threshold-counting.md#coverage),
 [P114 settlement](114-private-reputation-and-benefits-across-nyms.md#settlement)
 and [Electum closure](103-electum-decision-and-voting-substrate.md#ballots)
@@ -1208,4 +1217,4 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-021 | Define signed revocation-snapshot admission and attestation ownership | deferred | Post-MVP hardening after Open Question 6; the current certificate suite consumes host-verified snapshot state and does not authenticate the snapshot itself. |
 | P081-022 | Admit signed status for Nymosium at the consuming host | todo | Mandatory for Alpha after P112-003. Reuse P081-012–014 and the P015 status checks. Bind exact scope, digest, signer mandate, coverage, revision and expiry. Reject a substituted snapshot, rollback and equivocation across restart. Supply [N11 and N17](112-nymosium.md#acceptance) reader vectors to P112-006. Distinguish stale evidence from a revoked slot and from certificate expiry. No dependency on P081-019 or the full P081-021 rollout. |
 | P081-023 | Check [persona and proof linkage](#persona-proofs) after Alpha | deferred | After P112-019 and P081-022 specify a separate admitted profile and replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP02–NP06 and NP09–NP10. Include matching and mismatched proofs, the NP04 observer comparison and erasure on failure. Bind the reviewed profile. For H profiles require hidden qualification and current local clearance without redemption signals. For hold profiles distinguish readiness from commit. Preserve existing suite behavior and host ownership of status. |
-| P081-024 | Decide [Private Reconciliation](#private-reconciliation) reuse | deferred | Assess the [P112-026 evidence](112-nymosium/private-reconciliation.md#acceptance) and independent consumer reports. Require distinct owners, mandates, units and retention clocks. Record separate set and balance verdicts. Require PB07 or equivalent consumer evidence for amounts. Defer extraction wherever evidence is missing. |
+| P081-024 | Decide [Private Reconciliation](#private-reconciliation) reuse | deferred | Assess the [P112-026 evidence](112-nymosium/private-reconciliation.md#acceptance) and independent consumer reports. Require distinct owners, mandates, units and retention clocks. Check independent closure, cohort isolation and omitted completion under PR01–PR04 and PR06. Record separate set and balance verdicts. Require PB07 or equivalent consumer evidence for amounts beyond the two synthetic PR05 branches. Defer extraction wherever evidence is missing. |

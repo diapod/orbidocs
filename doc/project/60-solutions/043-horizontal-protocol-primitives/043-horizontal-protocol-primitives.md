@@ -150,6 +150,11 @@ will assess [P112-026](../../40-proposals/112-nymosium/private-reconciliation.md
 and independent consumer evidence after Alpha. Check for different
 owners, mandates, units and retention clocks. Require an amount
 trial by a qualifying consumer before sharing balance checks.
+Require evidence for the final close even with empty partitions.
+The two counting purposes keep separate cohorts. Together they
+supply one use. [PR01–PR04 and PR06](../../40-proposals/112-nymosium/private-reconciliation.md#acceptance)
+cover scheduled work, including omissions after comparison.
+Both PR05 amount outcomes remain synthetic.
 Verifying one receipt cannot establish complete coverage. Leave admission,
 classification and retention with each owner. This comparison adds
 no host capability.

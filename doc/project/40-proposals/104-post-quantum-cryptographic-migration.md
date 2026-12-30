@@ -1980,6 +1980,12 @@ for each. Neither Alpha nor P104 closure depends on this research.
 For [P112-024](112-nymosium/private-threshold-counting.md#contract)
 review input authenticity and completeness, active faults, privacy
 of computation and outputs, and retained evidence for each route.
+Check the [witness plan](112-nymosium/private-threshold-counting.md#commit)
+against clock uncertainty, independent failures and peak padded
+capacity. Compare an author who knows exact times with one who
+knows only the rounds, both observing the same witness gaps. Check
+quota continuity and hidden assignments for new correlations.
+Verify accepted history without the channel journals.
 For [P112-025](112-nymosium/private-threshold-counting.md#handles)
 check the H handle joins, X1 target binding and expiry on live
 and restored stores. Test a fork or omission against independently

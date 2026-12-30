@@ -349,12 +349,18 @@ cut at commit without the private acceptance or an individual lookup.
 **Revision 1 handoff.** At admission the author binds distinct
 [proposal and release points](../112-nymosium/private-threshold-counting.md#opportunity)
 to the original condition and release slot under the reviewed policy.
-The counting authority verifies the admitted schedule. Require a
-margin before the next status cut, a full witnessed interval
-at or after evaluation and time to verify reconciliation before
-point erasure, even for `below`. The authority cannot
-append or retime a point, select a cut or cancel individual checks.
-Honor closure of a whole phase and accepted author-signed
+In exact mode the author binds policy-defined instants. In private
+mode the author signs the rounds and assignment rule. Admission
+binds the private ticks once, without returning them to the author.
+Verify quota continuity for the author and context without a
+readable cross-context identifier. Protect the ADC allocation
+from projection bookings. The counting authority verifies the
+admitted schedule. For every possible assignment require a
+margin before the next status cut, capacity for all concurrent
+duties and enough time for the complete witness plan and verified
+reconciliation before point erasure, even for `below`. The authority
+cannot append or retime a point, select a cut or cancel individual
+checks. Honor closure of a whole phase and accepted author-signed
 narrowing. Neither may rearm a point. Bind the effective
 manifest, consent and complete admitted prefix under [Coverage](../112-nymosium/private-threshold-counting.md#input-coverage).
 At proposal acceptance save the exact authorized attestation. At
@@ -365,6 +371,17 @@ acceptance. Reuse the owner's ordering and journal. Apply the
 [record limits](../112-nymosium/private-threshold-counting.md#retention)
 to retries, failures, recovery and hand-over. A reader verifies
 the authorized statement without a private lookup.
+
+**Completion duty in the reference profile.** At an eligible
+proposal point the counting authority must record the permitted
+attestation on a positive result while all checks still pass.
+At release this duty applies only to a valid executor request
+with the bound intent and required [consent](#release). A proposal
+cannot supply that consent. Never treat an author's silence, a
+declined confirmation or a missing voluntary request as a missed
+owner duty. A timely withdrawal ends authority. Bind any discretion
+explicitly at admission. Apply [one private disposition](../112-nymosium/private-threshold-counting.md#completion)
+to each point without exposing the phase or answer.
 
 **Freshness.** Use P013's 300-second source-status limit and the
 earliest applicable expiry. Under H require coverage of the current
@@ -439,7 +456,15 @@ after attempt erasure. Distinguish proven misses from incomplete
 coverage. In [PR01](../112-nymosium/private-reconciliation.md#acceptance)
 replace one check with a duplicate that leaves the total unchanged.
 Reject the substitution. Suppress totals or alerts that would
-identify a condition.
+identify a condition. Run atomic and sequential checks separately.
+Compare an ignored mandatory step after verified delivery with
+withdrawal, no request, missing confirmation and a lost reply.
+Only a proven owner omission adds a miss. Count the original
+condition once across audiences, narrowing and both phases. Compare
+the author and batch witness in both tick modes with identical
+gaps. Test early booking, filtered refusals and attempted redraw.
+Require an independent final close even for an empty epoch.
+An earlier valid prefix is insufficient.
 A deferral cannot stand in for a negative result. P112-010
 supplies only its own disclosure evidence.
 
@@ -2384,4 +2409,4 @@ an execution dependency of ADC-005 on LLR-009.
 | P013-ADC-009 | Sealed pre-threshold confidentiality | deferred | P013-ADC-004; cryptographic review | A mechanism in which no correlator can read protected material before N sources exist, for example threshold or escrow-style encryption. It needs a separate, proposal-grade review. |
 | P013-ADC-010 | Optional private affiliation context at disclosure confirmation | todo | P015-007–008; P013-ADC-008; P013-PEX-001 | Reuse the bounded result verifier and one host-authorized projection for UI/Agent and other consumers. Acceptance includes separate consent by the checked author, no-consent/unavailable paths with no penalty, no access to protected peer bodies, employee-as-whistleblower and employee-as-interested-party cases without an intent verdict, limited coverage/expiry, swapped-result refusal, small-group identification risk and no leakage through Agora, release proof, exports, logs or notifications. Existing counts and release authority stay identical with the feature absent, refused or unavailable; authorized context informs only the human confirmation decision. Offline synthetic fixtures qualify semantics without claiming live affiliation verification; private delivery composes the separately qualified P015-008 path. |
 | P013-ADC-011 | Lean release-ordering model before ADC-005/LLR-011 / Whisper domain owner | done | S027-009-06 pilot review; P013-ADC-001/004 contract freezes; P013-LLR-008 contract | Meet the [model gate](#lean-release-model): reviewed executable state/assumption map, checked reachable-history proofs for consent/order/narrowing/slots/replay/handoff/successor preservation, positive witnesses and guard-mutation counterexamples. Reuse S027 proof discipline and existing case laws without sharing domain authority. Pin contracts, model/toolchain and existing Rust fixtures; the subsequent LLR-011 owner comparison/qualification is separate, and ADC-005 executor/AD qualification remains open. No dependency on their completed runtime, no alpha expansion and no change to historical qualification. |
-| P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, P112-024 r1 | P013 counting and case owners define the synthetic reference, evidence and audit limits for MI01–MI05. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Supply disclosure evidence to P112-025 and P112-010 independently. Check the author's fixed schedule, window margins, reconciliation budget, complete coverage, both time bounds, independent availability review and erasure under r1. Supply the ADC side of [MV3](../112-nymosium/private-threshold-counting.md#joint-inference) with P013-COORD-001 in the joint H trial. No change to v1 or ADC-000. |
+| P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, P112-024 r1 | P013 counting and case owners independently implement the synthetic reference for [MI01–MI05](../112-nymosium/private-threshold-counting.md#reference) after the [r1 design review](../112-nymosium/private-threshold-counting.md#design-review). Check mandatory completion with consent, both witness plans, private tick assignment, protected capacity, ADC cohort isolation and independent closure. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Supply disclosure evidence to P112-025 and P112-010 independently. Check the author's fixed schedule, window margins, reconciliation budget, complete coverage, both time bounds, independent availability review and erasure under r1. Supply the ADC side of [MV3](../112-nymosium/private-threshold-counting.md#joint-inference) with P013-COORD-001 in the joint H trial. No change to v1 or ADC-000. |

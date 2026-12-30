@@ -45,8 +45,10 @@ An exact retry of a recorded transition is the same operation.
 
 1. **Establish the expected set.** Bind the original admissions and
    all authorized changes through the required cut to an independent
-   checkpoint. Include every partition, even when empty. An owner
-   cannot certify completeness by signing its own selection.
+   checkpoint. Include every partition, even when empty. Bind the required
+   terminal position or rule for deriving it, closure deadline and
+   independent verifier at admission. An owner cannot certify
+   completeness by signing its own selection.
 2. **Reconcile privately.** Verify that every expected item has
    exactly one supported disposition and each disposition belongs
    to its own expected item. When allocations split, check that the
@@ -60,7 +62,12 @@ An exact retry of a recorded transition is the same operation.
    deadline. If that fails, carry an incomplete coverage status to
    review. Erase the original rows, openings and working material
    on schedule in either case. A later receipt cannot fill that gap.
-5. **Review under the owner's rules.** Check the final evidence
+5. **Close independently.** Check the last witnessed state against
+   the complete expected end under the original mandate. Require
+   evidence for an empty close too. A missing tail, seal or gap
+   report cannot turn a previous checkpoint into a complete result.
+   A later close cannot repair an expired gap.
+6. **Review under the owner's rules.** Check the final evidence
    against the admitted period and mandate before releasing any
    permitted view. Withhold unsafe breakdowns and erase the review
    material at its own cutoff. Neither replay nor review reopens
@@ -81,20 +88,39 @@ Start from [C-02](private-threshold-counting.md#opportunity) and
 each point before the earliest possible close of its window, including
 points without a request. Reserve the C-02 budget at admission.
 Test the last permitted terminal tick for both verified outcomes.
-Do not wait for the epoch to end.
+Respect the admitted atomic or sequential plan and operator capacity.
+Use the immutable point assigned at admission in either tick mode.
+An assignment change is a substitution. Exclude rejected schedules,
+quota probes and the synthetic refusal comparison from the due set
+and the availability review. Do not wait for the epoch to end.
+
+Use the [independent reconciler](private-threshold-counting.md#trust)
+and the witnessed admission manifest. In the reference model trust
+its protected attestation of each transition and final close.
+Separate this assumption from proof verification. Reconcile one
+namespace per mandate, purpose and evaluation epoch. Verify the
+final position of every partition even when the owner submits
+nothing. Do not expose cardinalities or reconstruct erased rows.
 
 Inside the protected computation, distinguish completed decisions,
-lawful cancellations, proven ineligibility, attributed and unattributed
+lawful cancellations, proven ineligibility, authorized stops and
+discretionary conclusions, attributed and unattributed
 aborts, [missed contributions](private-threshold-counting.md#contribution),
 verified owner misses and unresolved points. Only the interruption
 categories increment the [C-05 counters](private-threshold-counting.md#availability-review).
-Resolve competing failures in the admitted order, once per point.
+Apply [the completion rule](private-threshold-counting.md#completion)
+to reserved points. Merge a proven failure to finish a required
+owner action with other owner misses. The protected comparison alone
+cannot settle that obligation. Keep the bit and phase out of the
+tally. Resolve competing failures in the admitted order, once per point.
 Use independently witnessed delivery evidence even if the operator
 never signs an abort. An omitted batch can affect many real duties
 or none. Compare the same outage under different loads.
 Apply the cohort test at admission and as points close.
 Three attempts on one condition contribute only one independent
-condition. Do not retain a contributor list to test this later.
+condition. A pair claims two slots but supplies one cohort unit.
+No pooling across purposes, including for the same operator.
+Do not retain a contributor list to test this later.
 
 An unresolved point makes coverage incomplete. Verified disjoint
 increments then establish lower bounds only. Suppress unsafe bounds
@@ -123,6 +149,9 @@ certify a disposition.
 No new observer receives clear attempts or condition identifiers.
 
 Use fixed, padded checkpoint updates, including empty rounds.
+Keep the contribution and acceptance journals separate. Never
+use a witness's sender gaps for P113 proceedings. Bound those
+journals by the tally deadline and erase point links earlier.
 [C-06](private-threshold-counting.md#retention) applies to replicas,
 recovery, checkpoints and backups. Test loss of the acknowledgement
 after durable update separately from loss before the update.
@@ -135,10 +164,10 @@ investigation by the same audit cutoff.
 **First artifact.** Model the transition in Lean before comparing
 cryptographic implementations. Prove exact coverage, one application
 per obligation, conservation, recovery and monotonic expiry. Show
-that after erasure no modeled transition can restore a point or
-turn a gap unresolved at expiry into a complete verdict for that
-period.
-Model input authenticity, independent time and durable storage as
+that no valid prefix alone proves a complete period, that independent
+closure includes empty partitions, and that no transition can
+restore an erased point or clear an expired gap. Model input
+authenticity, independent time and durable storage as
 explicit assumptions. Exercise them separately on the reference
 traces. Lean alone cannot establish physical erasure or privacy.
 
@@ -174,9 +203,16 @@ sets alone cannot qualify balances.
 Run a synthetic amount check now using [PB07](../114-private-reputation-and-benefits-across-nyms.md#acceptance).
 Split 3,000 minor units into two settled postings of 1,000 each,
 500 pending and 500 expired without dispute. Block every return
-until the posting resolves. If it settles, verify 2,500 settled and
-exactly one return of 500.
-Retry the close after a crash. Replace one of two equal settlements
+until authoritative evidence settles the posting or proves that it
+never posted and expired undisputed. Fork the pending state in two
+independent runs.
+
+| Final status of the pending 500 | Settled | One pooled return | Total |
+| --- | ---: | ---: | ---: |
+| Settles | 2,500 | 500 | 3,000 |
+| Confirmed unposted and expired without dispute | 2,000 | 1,000 | 3,000 |
+
+Retry each close after a crash. Replace one of two equal settlements
 by a duplicate of the other and require rejection despite the
 unchanged sum.
 
@@ -195,11 +231,12 @@ would also have to keep the domains' evidence and access separate.
 
 | Case | Expected outcome |
 | --- | --- |
-| PR01 · Replace one scheduled item by a duplicate with the same total. Omit an empty partition or falsely claim ineligibility. | Reject proven substitution or omission. Missing evidence leaves incomplete coverage. No verified zero. |
-| PR02 · Replay a durable update after restart. Restore a stale or conflicting checkpoint. | No second increment. Reject rollback and forks. A gap unresolved at expiry survives to review. |
+| PR01 · Replace one scheduled item by a duplicate with the same total. Omit an empty partition or falsely claim ineligibility after reservation. | Reject proven substitution or omission, including a false stop after `met`. Verify zero obligations only against the independently closed empty manifest. No rejected capacity probe enters the expected set. Reject an assigned tick swapped after admission. |
+| PR02 · Replay a durable update after restart. Restore a stale or conflicting checkpoint. Lose both final seal and gap report, then lose only the acknowledgement of a durable seal. | No second increment. Reject rollback and forks. Missing closure gives incomplete coverage even with a valid prefix. Recover a durable seal once. A gap unresolved at expiry survives to review. |
 | PR03 · Interrupt three checks and withhold the operator's report. | Replay the MI05 silence, link cut and invalid delivery controls. Verify three affected points in the staggered trial and 30 in the concurrent trial after erasure, without inferring blame. Count one `missed-contribution` for a valid share without its required commitment, also one when both are missing. Reject `unknown` with intact witnesses. On witness loss require independent proof of the abort and witness failure plus a verified tally update before accepting `unknown`. |
-| PR04 · Compare one condition with three under matched totals. Repeat with a sparse cohort. | Apply MI04 to observers, checkpoints, review and follow-up. No new link or unsafe release. Verify both erasure deadlines after restore. |
-| PR05 · Compare a second domain and run the [amount example](#comparison). | Reject substitution across purposes, epochs or units. A balanced sum with the wrong inputs fails. No return while pending and no second return on replay. Report set and amount evidence separately, including missing independent trials. |
+| PR04 · Compare one condition with three under matched totals. Repeat with a sparse cohort. | Apply MI04 to observers, including author plus witness in both tick modes. Detect correlation from known times. Reject additional leakage through admission, evidence or follow-up. Nine ADC conditions and one pair cannot reach ten. Never add alerts across purposes. Restore at 129601 without witness gaps or tally and verify earlier point erasure. |
+| PR05 · Compare a second domain and run the [amount example](#comparison). | Reject substitution across purposes, epochs or units. A balanced sum with the wrong inputs fails. No return while pending. Verify 2,500 + 500 and 2,000 + 1,000 separately with one return each. No second return on replay. Report set and amount evidence separately, including missing independent trials. |
+| PR06 · Suppress a mandatory owner action after timely positive delivery. Repeat with a lawful stop, discretion, missing evidence and simultaneous loss of delivery witnessing and reconciliation. | One owner miss only in the first case. Exclude lawful stops and authorized discretion. Require a gap when evidence or the update is unavailable. Never disclose a stage or bit. |
 
 ## Open questions
 

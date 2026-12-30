@@ -532,17 +532,34 @@ kontekstowy v2 pozostają bez zmian.
 **Rewizja 1 P112-024.** We wszystkich replikach powiąż [wyznaczoną próbę](112-nymosium/private-threshold-counting.md#opportunity)
 z oboma pierwotnymi miejscami na emisję. Wymagaj [kompletnej historii](112-nymosium/private-threshold-counting.md#input-coverage)
 do chwili decyzji i [poświadczenia chwili oraz kolejności](112-nymosium/private-threshold-counting.md#commit)
-zatwierdzenia pary. Cały poświadczony przedział czasu musi się
-mieścić w jednej rundzie i w oknie próby. Przyjmując harmonogram,
-sprawdź zapas czasu przed następną rundą. Od chwili oceny do
-usunięcia zapisu próby musi się zmieścić cały poświadczony
-przedział i czas na rozliczenie. Na niezależnej projekcji sprawdź
-spóźnione poświadczenia, wielokrotne przerywanie prób
+zatwierdzenia pary. Rezerwację wlicz do limitu autorytetu projekcji
+i limitu kontekstu. Zachowaj rezerwę dla ADC. Niezależna polityka
+ustala dokładny takt albo przydziela go niejawnie w obrębie rundy.
+Dla każdego możliwego przydziału sprawdź limity, pojemność paczek
+przy szczytowym obciążeniu i zapas czasu przed następną rundą.
+Przed usunięciem zapisu musi wystarczyć czasu na poświadczenie
+(atomowe lub sekwencyjne) i rozliczenie. Właściciel nie może
+żądać ponownego losowania. Każdy poświadczony przedział musi się
+mieścić w tej samej rundzie i w oknie próby.
+Na niezależnej projekcji sprawdź spóźnione poświadczenia,
+wielokrotne przerywanie prób
 i [brak wymaganego wkładu](112-nymosium/private-threshold-counting.md#contribution).
 Po usunięciu zapisów prób sprawdź [niezależny nadzór](112-nymosium/private-threshold-counting.md#availability-review)
 nad dostępnością, w tym wykrywanie pominiętych prób i luk w danych.
 W [P112-026](112-nymosium/private-reconciliation.md#experiment)
 rozlicz każdą zaplanowaną próbę, nawet jeśli nie ogłoszono pary.
+
+W profilu odniesienia po dodatnim wyniku właściciel projekcji ma
+obowiązek zatwierdzić parę, o ile miejsce na emisję pozostaje wolne
+i nadal wolno uwzględnić zgłoszenia oraz pokazać parę wskazanym
+odbiorcom. Sprawdź też ważność pozostałych uprawnień. Ewentualną
+swobodę decyzji określ przy dopuszczeniu harmonogramu. Porównaj [zaniechanie obowiązkowej czynności](112-nymosium/private-threshold-counting.md#completion)
+z uprawnionym wstrzymaniem emisji i utratą wiadomości. Nadzór nie
+powoduje automatycznej publikacji ani dołączenia do pokoju.
+Para liczy się w kohorcie raz, choć zajmuje oba miejsca P015,
+również po zmianie operatora.
+Wymagaj odrębnego zamknięcia rozliczeń koordynacji także w pustej
+epoce. Warunki ADC nie powiększają kohorty koordynacji.
 Zgodnie z [regułami retencji](112-nymosium/private-threshold-counting.md#retention)
 przechowuj osobno zapisy prób, liczniki epoki i trwały zapis pary.
 Przed dopuszczeniem obu zastosowań łącznie sprawdź [MV3](112-nymosium/private-threshold-counting.md#joint-inference).
@@ -580,7 +597,7 @@ Ani odczyt, ani subskrypcja nie mogą uruchamiać MPC. Zobacz [HC01–HC08](112-
 
 | ID | Zadanie | Status | Zależności | Kryteria odbioru |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | P112-024 r1, pierwsza emisja kontekstowa P015 | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, zapas czasu w oknach, czas na rozliczenie, poświadczone granice czasu, nadzór nad dostępnością, niepodzielny zapis pary, widok historyczny i niezależny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Przekazują przypadki do P112-025. Przed przeglądem w P112-018 wymagają osobnego wyniku dla koordynacji oraz oceny MV3 po połączeniu obserwacji z wynikami P013-ADC-012. Zadanie nie uprawnia do uruchomienia profilu. |
+| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | P112-024 r1, pierwsza emisja kontekstowa P015 | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, oba tryby przydziału taktów, kontrolę limitów i rezerwy, oba tryby poświadczania, czas na rozliczenie, obowiązek zatwierdzenia, niezależne zamknięcie rozliczeń, niepodzielny zapis pary i widok historyczny. Po [przeglądzie projektu](112-nymosium/private-threshold-counting.md#design-review) dostarczają niezależny, wykonywalny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Przekazują przypadki do P112-025. Przed przeglądem w P112-018 wymagają osobnego wyniku dla koordynacji oraz oceny MV3 po połączeniu obserwacji z wynikami P013-ADC-012. Zadanie nie uprawnia do uruchomienia profilu. |
 
 ### 6. Jawna bramka zgody {#6-explicit-consent-gate}
 

@@ -685,6 +685,8 @@ of identifying follow-up. Neither a gap nor an aggregate proves
 misconduct. Keep these totals outside the case statistics.
 The reviewer must close the availability inquiry and erase any
 referral and follow-up records by the [tally deadline](112-nymosium/private-threshold-counting.md#retention).
+Keep contribution journals and witness gap records out of P113
+proceedings. They cannot serve as independent evidence.
 Leave an unfinished inquiry inconclusive. A separate P113 proceeding
 needs its own mandate and independently obtained evidence.
 

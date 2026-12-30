@@ -300,9 +300,10 @@ Status values:
    Never synthesize `EpochSourceBasis`, a count or representatives
    from `met`. Keep the existing clear path isolated.
 2. Verify the schedule fixed at policy admission, including the
-   evaluation instant and the margin for witness cadence and clock
-   error before the next status cut. Check that the entire witnessed
-   interval can fit at or after evaluation. Reject an appended or
+   original exact or privately assigned tick and both time margins.
+   Check the entire witness sequence for every permitted assignment.
+   Enforce applicant and context limits, ADC capacity protection
+   and one immutable assignment across restarts. Reject an appended or
    shifted check or selective cancellation before reservation.
    Reserve once across replicas before MPC.
    Reuse the admission owner's durable ordering and recovery.
@@ -314,14 +315,22 @@ Status values:
    and [MV3 review](../../40-proposals/112-nymosium/private-threshold-counting.md#joint-inference)
    before reservation. An interrupted reservation spends that point.
    Account for interruptions once under [independent review](../../40-proposals/112-nymosium/private-threshold-counting.md#availability-review).
-   Reserve time to verify the tally update before point erasure.
+   Admit peak padded demand and reserve time for the complete
+   witness plan and verified tally update before point erasure.
+   Compare a required owner omission after a positive result with
+   a lawful stop. Keep the phase and bit out of the totals.
+   Verify the final close separately for each purpose, including
+   empty partitions. One pair contributes one cohort unit.
    Test [missing and invalid shares](../../40-proposals/112-nymosium/private-threshold-counting.md#contribution)
    against independent delivery evidence. Preserve any coverage gap
-   through the protected review. Erase follow-up by the tally cutoff.
+   through the protected review. Keep acceptance evidence separate
+   from channel logs. Erase witness gaps and follow-up by the tally
+   cutoff. Neither can supply evidence to P113.
    Keep points, interruption evidence and totals out of the public
    change feed. A timeout alone identifies no culprit.
    For [P112-026](../../40-proposals/112-nymosium/private-reconciliation.md#acceptance)
-   compare the revision fence in `commit_inner` and the bounded
+   run PR06 against a lost request and a proven owner omission.
+   Compare the revision fence in `commit_inner` and the bounded
    `sweep_existing` pass in `node:whisper-case-service/src/store.rs`
    and `retention.rs` respectively. Test rollback and missed erasure
    deadlines independently. Reuse the recovery rules without copying
