@@ -1884,12 +1884,35 @@ states a limited privacy property for a bounded set of contexts.
 This proposal has no such overall bound. Treat that draft as a
 precedent only. Require an authenticated P104-approved post-quantum
 channel to the counter. Verify a purpose-separated digest of the
-canonical scope and tag. In the persona fixture keep raw tags local
-and prove digest correctness. Erase private proof transcripts at
-invocation end, including refusal and crash. Check captures, logs,
+canonical scope and tag. Erase private proof transcripts at invocation
+end, including refusal and crash. Check captures, logs,
 snapshots and restore against [each cutoff](112-nymosium/persona-privacy-baseline.md#clocks).
 A digest permits equality and may still expose a link after later
 compromise. Prove the required archive bound or reject the profile.
+
+Record one [G5 choice](112-nymosium/nym-personas-and-operation-proofs.md#counting)
+per domain and purpose before any wire freeze. These are review
+targets. Neither family has a qualified suite.
+
+| Profile | Verifier view and required evidence |
+| --- | --- |
+| A. P112-017 opinion, thread line, budget, mute and Whisper, each separately | The holder proves the certified scope relation and canonical digest over a hidden tag. Reject raw tags at the counter, even transiently. Budget the entire proof including the hash computation, for example in a general zero-knowledge circuit. |
+| B. P114-003 private caps only | The limit authority verifies a transient tag, immediately computes the digest and erases the input. Assess live capture by that authority, even with protected transport and clean backups. Its observations cannot be imported into A. |
+
+For split A proofs, review the commit-and-prove bridge separately.
+Require equality of the certified `s` and the circuit witness across
+representations for this request, scope and challenge. Include its
+cost and linkability in the budget. Run NP02 with valid but mismatched
+halves as well as a matching pair. Reject independent verification
+without a binding between the two. No particular suite is implied.
+
+The [CFRG draft, §1.1](https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-per-verifier-linkability-07.html#section-1.1)
+presents the pseudonym to the verifier. Its presentation alone
+does not supply A's digest-only view. Record assumptions, exposed
+inputs, proof bytes, peak memory, prover and verifier time and
+archive bounds for each choice. Run NP10 or PB08 as applicable.
+A failed budget defers admission. Changing the view requires a new
+privacy review, authority and version, never automatic fallback.
 
 **Post-Alpha research.** [P112-010](112-nymosium.md#late-context-binding)
 evaluates anonymous issuance and local Whisper context binding.
@@ -1929,7 +1952,9 @@ archived receipts, proofs and ledger observations. Include issuer
 collusion, recovery, [beneficiary tags](114-private-reputation-and-benefits-across-nyms.md#cap-origin)
 and key rotation in the PB08 evidence. Check the same channel,
 digest and erasure requirements at the limit authority, including
-its separately proposed transient tag view. Test whether private
+its separately proposed transient tag view. Compare funding and
+limit owners together on gross amounts and batch timing, including
+a singleton amount and retries. Test whether private
 admission of zero or part of an award is distinguishable through
 issuance or the pooled return. Admission of a signature or transport
 suite cannot qualify either property.

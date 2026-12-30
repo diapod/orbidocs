@@ -2776,8 +2776,12 @@ before admitting it. Unknown or mismatched profiles confer no rights.
 For `opinion`, use the exact primary pair in `record/about[0]`. Pass
 verified scope and succession evidence to [P026](026-resource-opinions-and-discussion-surfaces.md#authorship-continuity).
 In a mixed profile check the [detached advance proof](112-nymosium/authorship-continuity.md#opinions)
-against the final signed ID for both direct and nym authors. Keep
-unproved advances out of the combined count on every delivery route.
+against the final signed ID and the pair's rating epoch for both direct
+and nym authors. Check the authenticated phase and cutoff on every
+delivery route and on readback. Expired ratings are history only.
+Apply [P026](026-resource-opinions-and-discussion-surfaces.md#rating-results)
+to mixed admission and aggregate exposure. Incomplete or unproved
+advances cannot enter the combined count.
 The relay cannot infer a unique reviewer from a key or enforce a generic
 one-record-per-topic policy.
 
@@ -2803,14 +2807,16 @@ ID once across counters. The independent final-ID verifier checks
 that the author's private line has committed for that exact root
 before releasing detached evidence. Keep the line hidden from both
 verifier and issuer. Verify the detached proof against the opening
-and signed root before accepting either as a thread anchor. An
-ordinary relay receipt proves no such grant. Reuse prepared intent
-and retry handling. Recover the same binding for the same bytes
-within the authorized retry window. Otherwise defer.
-Refuse a competing root for that opening. Require this evidence for a
-nym root under the new profile. Replies use the actual root ID, including
-when the root was authored directly by a participant. Never require old
-roots to acquire an opening retroactively.
+and signed root before accepting either as a thread anchor. In the
+new profile bind the opening round and common reply deadline to
+that proof for direct and nym roots alike. Recheck the deadline at
+reply admission and readback. A late copy cannot reopen a closed
+thread. An ordinary relay receipt proves no such grant. Reuse
+prepared intent and retry handling. Recover the same binding for
+the same bytes within the authorized retry window. Otherwise defer.
+Refuse a competing root for that opening. Replies use the actual
+root ID even when a participant signed the root directly. Never
+require old roots to acquire an opening retroactively.
 
 Keep detached evidence outside the bytes it binds. Require a versioned
 delivery and readback contract that preserves this evidence across
@@ -2856,7 +2862,7 @@ The existing M4 and Alpha rules keep their original scope.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
-| P035-021 | Verify opinion and thread scopes after Alpha | deferred | P112-014, P015-015, P035-001, P035-003 | Replay [AU01–AU07](112-nymosium/authorship-continuity.md#acceptance) at both boundaries. Reject substituted advance proofs, forged openings, parent swaps, omitted or weakened policy requirements, wrong pairs, stale authority and unauthorized delivery. Check AU02 with both author modes and no private uniqueness key at the relay. Compare refused and abandoned drafts in AU03–AU04. Prove valid nested replies and idempotent root recovery. |
+| P035-021 | Verify opinion and thread scopes after Alpha | deferred | P112-014, P015-015, P035-001, P035-003 | Replay [AU01–AU07](112-nymosium/authorship-continuity.md#acceptance) at both boundaries. Reject substituted advance proofs, forged openings, parent swaps, omitted or weakened policy requirements, wrong pairs, stale authority and unauthorized delivery. Check AU02 with both author modes and no private uniqueness key at the relay. Check a late first author at each cutoff and compare refused and abandoned drafts in AU03–AU04. Prove valid nested replies and idempotent root recovery. |
 | P035-022 | Verify [standing public authors](#persona-admission) after Alpha | deferred | P112-019, P015-016, P081-023, P035-021 | Exercise NP01–NP07 and NP10 handoff at producer, independent intake and readback. Test unknown profiles, direct copies and detached evidence loss. No trace of the losing NP04 attempt. No extra source, rating or line. |
 
 ## Open Questions

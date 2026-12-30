@@ -462,7 +462,12 @@ Follow the [P098 preview](../../40-proposals/098-alpha-ui.md#persona-review)
 and [P112-017 consent rules](../../40-proposals/112-nymosium/persona-privacy-baseline.md#consent).
 Show the key, audience, recovery limits and examples of linkable
 acts locally. Show all PV1–PV4 risks before enrollment and on material
-change, including joint views after restore. Render a private refusal
+change, including joint views after restore. Explain the required
+credential for mixed counting even with a direct signature and the
+separate choice to register a persona. Show the resource's cutoff
+and reply deadline, including on restored views. Follow the
+[P026 result rules](../../40-proposals/026-resource-opinions-and-discussion-surfaces.md#rating-results).
+Never prefill a new narrow rating from history. Render a private refusal
 without a public activity entry, remote diagnostic or author switch.
 
 Separate enrollment, registration, issuance, optional plan and act

@@ -539,8 +539,9 @@ without resolving the participant. A display name cannot establish
 continuity. Choosing a community or standing author nym requires
 separate approval and never increases the weight of an opinion.
 
-An opinion concerns the exact primary resource. A comment concerns
-the [verified discussion thread](035-agora-topic-addressed-record-relay.md#discussion-admission).
+A rating counts for one exact primary resource in its own shared
+[epoch](#rating-results). A reply requires an open
+[verified thread](035-agora-topic-addressed-record-relay.md#discussion-admission).
 Commenting on a rated map must not automatically reveal who rated it.
 Keep replies, including multiple comments from one author, separate
 from ratings. Neither participation nor the number of comments
@@ -551,8 +552,9 @@ reuse the same rating slot and thread binding across author modes.
 Recognizing Sowa on a signal and a comment creates no revision edge.
 Test the final signed opinion ID in NP04 and the independent reply
 budget in NP05. Apply the [P112-014 schedules](112-nymosium/authorship-continuity.md#scope-retention-review)
-in both deletion orders. Erasing a private reservation cannot end
-the public rating's influence or lift a thread mute.
+in both deletion orders. Every reader stops counting at epoch end.
+Show the reply deadline and make the thread read-only at close.
+Local erasure alone cannot lift a mute or reset a live slot.
 
 ### 5. Discussion Surface Is a Later Attached Layer
 
@@ -1589,8 +1591,9 @@ Require the [same private slot](112-nymosium/authorship-continuity.md#opinions)
 for an initial rating and each authorized replacement. In a mixed profile
 verify each detached advance proof against the final signed ID without
 reading the slot. For a revision, also verify the visible predecessor.
-Count at most one current opinion per verified subject and pair across
-all signing modes. A direct signature identifies the participant.
+Count at most one current opinion per verified subject, pair and
+rating epoch across signing modes. Even direct authors need the
+mixed count credential. A direct signature identifies the participant.
 In either mode keep the uniqueness key private. The proof must give
 neither Agora nor readers a way to identify the participant behind a nym.
 A textless rating, a different topic or a new credential cannot
@@ -1604,11 +1607,54 @@ projection, counters, cursors or notifications. Keep private refusals
 and slot digests out of viewer and delivery state. Defer a claim
 with missing continuity evidence even after local erasure.
 
+Bind the authenticated epoch to each advance. On readback, offline
+use and restore, expire old weight even in a cached total. Unresolved
+old heads remain history. A new epoch accepts a fresh initial opinion
+without an old predecessor. The rating cutoff never unlocks a hidden
+assessment or extends exposure. Recheck the root's reply deadline
+before posting, including for a first author and a late delivery.
+
 Show unresolved histories without guessing a winner. Preserve the refusal
 before signing under assessment exposure. Apply viewer filtering before
 projecting links, counts, order or old ratings. Reuse verified thread
 ancestry for replies and scoped mutes. Keep both content schemas unchanged.
 Do not export a nym record as a participant-authored flat opinion.
+
+#### Mixed counting and rating results after Alpha {#rating-results}
+
+**Proposed, 2026-12-30.** Combining author modes requires an explicit
+decision by the counting domain under federation policy. Record
+covered modes, owner, schedule, publication minimum and justification.
+Weigh duplicate prevention against its costs. Every contributor,
+including a direct author, must obtain a credential over `s`.
+Eligibility must keep the [lineage floor](112-nymosium/persona-privacy-baseline.md#lifecycle)
+for the entitlement's lifetime. Without that decision keep results
+separate. Never enroll an author implicitly or add separate counts.
+
+Derive the [public phase](112-nymosium/authorship-continuity.md#opinions)
+from the exact, case-sensitive pair in `record/about[0]`. Announce
+the schedule and minimum before the period opens. Keep both fixed
+through close. Never reset a viewer's exposure history or reopen
+an independent assessment round at rollover.
+
+After admission, moderation and viewer exposure, count only distinct
+visible current heads with ratings 1–5. Neither copies, superseded
+heads, missing ratings nor 0 count toward the minimum or the mean.
+Recheck on every change and read, including cached views. Publish
+the current aggregate only at or above the declared minimum (three
+in AU03). Below it show a pending result where allowed. Suppress
+derived counts, ranks and badges. Time alone never releases a score.
+A hidden entry must have the same effect as an absent one. This gate
+cannot conceal ratings already visible as individual opinions.
+
+While waiting, show the previous period's eligible result by default
+as dated history with zero current weight. Require the minimum both
+at close and under current viewer permissions. If either check is
+unproved, omit the historical score. Reuse authorized public records
+and exposure checks without extending private counter retention.
+Keep history out of current sorting and totals. Exercise AU03 with
+different phases, late revisions, a withdrawn rating and a restored
+cache. Exposure rules may withhold the entire view.
 
 ### Direct copies in participant views {#f2f-views}
 
@@ -1866,7 +1912,7 @@ reverse dependency on P026-007/008 completion or on P098.
 
 | ID | Task | Status | Dependencies | Completion gate |
 |---|---|---|---|---|
-| P026-018 | Project scoped opinions and comments after Alpha | deferred | P112-014, P015-015, P035-021 | Exercise [scoped revisions](#scoped-revisions) with [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Check chosen author visibility without exposing private uniqueness keys. Run AU03–AU04 in both deletion orders. Preserve one rating, thread mutes and budgets across retries and key changes. Verify refused draft and hidden-history parity, distinct thread authorship and no extra weight from aliases or direct copies. |
+| P026-018 | Project scoped opinions and comments after Alpha | deferred | P112-014, P015-015, P035-021 | Exercise [scoped revisions](#scoped-revisions) with [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Check chosen author visibility without exposing private uniqueness keys. Run AU03–AU04 in both deletion orders with a new author at each cutoff. Verify [mixed admission and visibility](#rating-results) across staggered boundaries. Preserve one rating per epoch, thread mutes and budgets across retries and key changes. Verify refused draft and hidden-history parity, distinct thread authorship and no extra weight from aliases or direct copies. |
 
 ## Open Questions
 

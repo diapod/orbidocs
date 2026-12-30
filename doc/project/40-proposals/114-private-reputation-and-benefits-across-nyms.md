@@ -226,15 +226,24 @@ A different valid beneficiary credential must fail.
 
 Derive the tag scope from federation, domain, cap, pinned cap rule
 revision and earning period. Exclude award revision, issuer, route,
-nym and claim time. Only the holder and the private limit authority
-may process a raw tag. Require a P104-reviewed post-quantum channel.
-At the limit authority verify the proof, index by a domain-separated
-digest over the canonical scope and tag, and erase the tag and proof
-transcript at call end. Keep only the digest as the local handle.
+nym and claim time. This candidate allows only the holder and the
+private limit authority to process a raw tag. Require a P104-reviewed
+post-quantum channel. Verify the proof, immediately derive a
+domain-separated digest over the canonical scope and tag, and clear
+the raw tag and proof transcript on success, refusal or crash.
+Keep only the digest as the local handle.
 Serialize [reservations](#settlement) against its total. Return the
 individual cap result privately to the holder after completion.
 Keep local retry evidence without the inputs. A digest alone proves
 no privacy.
+
+Review this transient view separately under
+[P104](104-post-quantum-cryptographic-migration.md#private-benefits).
+A compromised limit authority can copy live tags before erasure and
+retain them for later linkage. Compare that exposure and proof cost
+with verifying the digest while the tag stays with the holder, using
+the [G5 criteria](112-nymosium/nym-personas-and-operation-proofs.md#gates).
+P114 grants no raw tag access to a P112 counter.
 
 Keep the tag and handle out of the funding and redemption interfaces.
 The limit authority receives no `share/ref`, persona commitment,
@@ -246,8 +255,9 @@ is away. Preserve the original deadline and require reservation
 before any funded promise or issuance. Loss of the author key alone
 cannot prevent proof from recovered claim material and the credential.
 On a new credential lineage the limit authority must verify privately
-that it is the first or every earlier lineage ended before the relevant
-earning period, including for late claims. Otherwise require continuity
+that it is the first or all earlier authority ended at or before
+the start of the relevant earning period. Recheck on renewal and on
+late claims for that period. Otherwise require continuity
 with the old handle and total or defer. The enrollment authority cannot
 reset the allowance. Missing period state never proves a zero total.
 
@@ -274,9 +284,17 @@ period can no longer be verified, defer rather than charge a new one.
    shared pool. Reject insufficient cover before any cap check. Bind
    the full hold to this obligation, revision, period, unit and amount.
    Keep the full hold even if the private cap would admit zero.
-2. The private limit authority verifies the hidden binding to that
-   funded obligation. Serialize against one beneficiary total in
-   authenticated commit order across issuers. Reserve the lesser of
+2. The holder submits the cap proof on a common schedule for the
+   pinned earning period. Batch unrelated requests before the limit
+   authority sees them, in an order independent of funding time.
+   Include the fresh challenge in that schedule. Never probe the
+   authority individually beforehand. Apply the same rule to retries
+   and any admitted late claim window of that period. If no safe batch
+   fits before the original deadline, defer under the expiry rules.
+   Never switch periods or send an isolated request. The private
+   limit authority verifies the hidden binding to the live hold.
+   Serialize against one beneficiary total in authenticated commit
+   order across issuers. Reserve the lesser of
    the gross amount and remaining allowance, accounting for pending
    reservations. Keep the difference locked in the pool. Keep the
    decision private to the limit authority pending completion.
@@ -409,8 +427,8 @@ settlement. Reserve enough time for delayed claims and disputes.
 | Observer | Permitted view | Excluded from the ordinary interface |
 | --- | --- | --- |
 | Source reviewer and issuer | Authorized evidence, nym if already visible, gross award and uniform completion state | Individual cap outcome, participant key, account, final serial or other nyms |
-| Funding owner | Gross holds, authorized cancellations and one verified pool balance at close | Individual cap outcome, beneficiary handle and per-award surplus |
-| Private limit authority | Transient period tag and proof, local digest, scoped total and reservation updates for the pinned period cap | Contributions, source share references, public author keys and recipient accounts |
+| Funding owner | Gross amounts and hold times, authorized cancellations and one verified pool balance at close | Individual cap outcome, beneficiary handle and per-award surplus |
+| Private limit authority | Gross amount and cap request time, transient period tag and proof, local digest, scoped total and reservation updates for the pinned period cap | Contributions, source share references, public author keys and recipient accounts |
 | Redemption owner and ledger | Allowed class, amount, current proof, replay state and the account owner where required | Source IDs, original nym, per-act lookup or issuance transcript |
 | Predicate verifier | Requested result, scope, validity and proof | Award list, exact score, other domains or hidden beneficiary identifier |
 | Holder | Own evidence and local joins | Other contributors' private records |
@@ -423,6 +441,13 @@ must specify controllers, coalitions, retention by field, minimum cohort
 and leakage limits. Test combined views with public records and backups.
 Do not claim resistance to a coalition without evidence. If a design
 requires a standing nym-to-participant join, stop.
+
+**Inference.** The funding owner and limit authority together may
+match a gross hold to a beneficiary digest by amount and timing.
+This can connect obligations across nyms and identify the authors
+where an award is recognizable. Keep these controllers independent.
+Batching step 2 reduces timing precision but cannot hide a unique
+amount. Measure the combined view in [PB08](#boundary-cases).
 
 **Inference.** A cap across nyms needs one running total per hidden
 beneficiary. The private limit authority therefore holds a stable
@@ -521,7 +546,7 @@ and require deferral. Small accounting fixtures cannot prove privacy.
 | PB05 | In one period reserve 80 and 60 creator units in full for two nyms of one beneficiary under a synthetic cap of 120. Admit 120 privately. Settle 120 and return 20 only at cohort close. Repeat across [policy changes](#boundary-cases). Race issuers, duplicate a dependency path and restore an old snapshot. No second allowance, ORC conversion, recruitment premium or governance effect. |
 | PB06 | Reserve 1,500 ORC minor units from a test pool of 2,000. Race a private award against direct payment. Let the private route win. Lose the issuance reply and attempt to redraw the award. Recover the same claim. Redeem concurrently on two devices with different nonces. Drop the posting reply and retry. Exactly one credit of 1,500, 500 free, zero reserved. No simultaneous refund. Reject substitution of amount, currency, policy, account or federation. |
 | PB07 | Run the [correction cases](#boundary-cases). Race redemption and expiry. Reject first use exactly at expiry. Recover a committed receipt without reposting. In a separate pool issue 3,000 minor units, settle 2,000 and leave 500 uncertain. Freeze all residual returns until resolution. If the pending 500 committed and the rest expired undisputed, return exactly 500 at close without attributing it. Block a full replacement after partial spending. Reject stale replicas after replay evidence erasure. |
-| PB08 | Compare two equally sized reward cohorts with permuted recipients. Run the [cap disclosure test](#boundary-cases). Inspect the declared coalitions, including issuer plus ledger. Fail on a cap handle outside the limit authority, a raw cap tag outside the holder and limit views, any archived cap tag or tag proof transcript, a source share reference at the limit authority or destination, a shared key, unique serial visible at both ends, reused receipt, issuer tag or trace join. A singleton amount, unique denomination bundle and isolated timing must trigger the declared privacy limit. Test deferral and expiry without named fallback. |
+| PB08 | Compare two equally sized reward cohorts with permuted recipients. Run the [cap disclosure test](#boundary-cases). Inspect the declared coalitions, including issuer plus ledger and funding owner plus limit authority. Fail on a cap handle outside the limit authority, a raw cap tag outside the holder and limit views, any archived cap tag or tag proof transcript, a source share reference at the limit authority or destination, a shared key, unique serial visible at both ends, reused receipt, issuer tag or trace join. A singleton amount, unique denomination bundle and isolated timing must trigger the declared privacy limit. Test deferral and expiry without named fallback. |
 | PB09 | Decline enrollment and attempt late binding after key deletion. Separately lose all claim copies, exercise a protected report and try to collect using P112 custody, appeal or notice material. Refuse joins. Revoke local automation and change its destination. No further automatic use. Preserve ordinary publication, help, appeal and the original Alpha N05 and P109 gift paths. |
 | PB10 | Reconcile the holder's private statement with the two owners' separate receipts. Verify one correction with minimal disclosure. Redeem a service voucher once against the correct offer revision. Reject a second use, expired voucher or changed offer. Neither voucher nor payment changes reputation, eligibility for protected compute or voting weight. |
 
@@ -551,7 +576,10 @@ cannot consume the new allowance. Defer on missing period state.
 device loss, re-enrollment and two issuers. Retire the nym before
 collection. With recovered evidence admit only 40 more. Without
 continuity defer. Supply a successor lineage overlapping this period.
-No fresh allowance. Repeat with a direct route for the second allocation
+No fresh allowance. In separate reset runs end the prior authority
+exactly at period start and one second later. Only the first passes
+this bound. Renewal cannot clear an overlap.
+Repeat with a direct route for the second allocation
 or verify its refusal. Substitute a valid tag proof from another
 beneficiary. No cap reservation or issuance. Reconcile the gross hold
 before cancellation. Under PB08 compare the next period's independent
@@ -582,6 +610,17 @@ Inspect archived requests, logs, backups and restored replicas for raw
 tags and incoming tag proofs. Test linkage of retained digests under
 the [P104 review](104-post-quantum-cryptographic-migration.md#private-benefits).
 
+Combine funding and limit observations in the synthetic harness.
+Include the controller of any batching queue, its arrival times
+and its erasure deadline in the observation and retention review.
+Compare how many holds match each digest under immediate submission
+and under the scheduled batches. Include challenge timing, retries
+and the final batch for late claims. Isolate a hold by time, then
+by a unique gross amount in a full batch. Detect both joins.
+Refuse a batch exceeding the declared leakage limit even if the
+cohort is large enough. A missed cutoff never renews an allowance
+or releases an uncertain hold.
+
 **PB07, correction profiles.** Run the common accounting checks above
 for each supported profile. Report their results separately.
 
@@ -608,7 +647,7 @@ for each supported profile. Report their results separately.
 | --- | --- | --- | --- |
 | P114-001 | todo | P051 §5, P112-001 r3 | Privacy and policy owners freeze the opt-in boundary, actor views, coalition tests, deadlines, adverse cases and permitted domains. Pin share assignment, gross holds, cap revision, transient tags, digest lifetime and cohort closure by earning period, both correction profiles and the separate mandate for positive validation. Pin PB01–PB10 fixtures. |
 | P114-002 | todo | P114-001 | P015 and S026 owners model share assignment, verification of both signatures over `share/ref`, receipt recovery, batch discovery after key retirement, private return-key recovery, loss, rollback and opt-out. Pass PB01 and PB09 with synthetic holders. |
-| P114-003 | todo | P114-001 | P081 and P104 owners compare proof profiles, current status, complete cap inputs, correction and spent-state requirements. Verify [handle origin](#cap-origin) across routes, resets and independent issuers under PB05 and PB08. Require private split verification, uniform zero outcomes and an auditable pooled return. Review final issuance separately from individual status at posting. Record feasibility or stop per profile, including PB08 leakage bounds. |
+| P114-003 | todo | P114-001 | P081 and P104 owners compare proof profiles, current status, complete cap inputs, correction and spent-state requirements. Verify [handle origin](#cap-origin) across routes, resets and independent issuers under PB05 and PB08. Compare transient tag exposure with a holder-only tag and test funding and limit views together across batches. Require private split verification, uniform zero outcomes and an auditable pooled return. Review final issuance separately from individual status at posting. Record feasibility or stop per profile, including PB08 leakage bounds. |
 | P114-004 | deferred | P114-002, P114-003 positive review, P081-019 or separately admitted equivalent | P051 and P081 owners qualify private recognition and threshold presentations under PB02–PB04. Keep personal scoring out of ordinary Nymosium execution. |
 | P114-005 | deferred | P114-002, P114-003 positive review, P016 funding decision | Settlement owners qualify final issuance through pool closure under PB06–PB07 and PB10's inspection test. Run the [PB07 status race](#boundary-cases) if separately admitted for testing. Otherwise record it as unsupported. Verify conservation and a single pooled return without a serial-to-beneficiary lookup at the issuer. |
 | P114-006 | deferred | P114-002, P114-003 positive review, adopted allocation or provider policy | Qualify each branch separately. Creator owners require funding and reconciliation evidence as in P114-005 plus PB05 across issuers, award policy changes and the period boundary. Service owners qualify the P021 voucher branch of PB10 independently of ledger work. No implicit admission of a new unit. |

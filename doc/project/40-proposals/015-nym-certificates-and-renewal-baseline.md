@@ -621,7 +621,9 @@ nym uses an independent key. Do not copy a participant identity, a
 private reservation or an unrelated succession chain into a public proof.
 
 For an opinion, bind the exact [P026 primary resource](026-resource-opinions-and-discussion-surfaces.md#authorship-continuity).
-Reserve openings, advances and existing lines [privately](112-nymosium/authorship-continuity.md#scope-retention-review)
+Bind its shared rating epoch and cutoff independently of this
+credential's lifetime. Reserve openings, advances and existing lines
+[privately](112-nymosium/authorship-continuity.md#scope-retention-review)
 before contacting the issuer. The independent final-ID verifier
 releases the [detached advance proof](112-nymosium/authorship-continuity.md#opinions)
 only for the final signed ID after a unique private commit.
@@ -632,7 +634,8 @@ together. A later P112-016 persona may provide wider public recognition.
 It still needs a separate exact grant for each scope. Never infer one
 from an omitted field or construct one from independent allowlists.
 Within a thread a valid credential may cover several replies under
-the same terms. Reserve one author line per holder and verified thread
+the same terms only until the verified root's common reply deadline.
+Reserve one author line per holder and verified thread
 across devices. A root opening consumes that author's slot on finalization.
 Require current status and a distinct signed act proof for each reply.
 A current credential covering the effective policy needs no issuer
@@ -643,8 +646,10 @@ Keep the public author line through short renewals. When a key changes,
 require a verified successor proof within the same boundary. A private
 reset that breaks continuity cannot claim the old line. Recovery must
 reconcile the current predecessor, status and private reservation before
-signing. No ticket, epoch change or reset grants a second opinion.
-Do not copy Whisper's expiry or reset semantics into discussion history.
+signing. No ticket, renewal or reset grants a second rating in the
+same rating epoch. The next rating epoch permits a new first rating.
+Never carry a narrow rating key across that boundary or authorize
+replies after close. Retain independent historical verification.
 
 P015-015 must bind these decisions to a reviewed proof version before
 Schema Gate. Exercise the credential legs of [AU01–AU08](112-nymosium/authorship-continuity.md#acceptance)
@@ -671,8 +676,11 @@ losing second author with local abandonment in NP04, including
 after restore. Only the successful path reaches either office.
 Test distinct enrollment signer contributions for identical holder
 inputs, unchanged effective secrets on renewal and domain-specific
-reset checks under NP03. Keep the entitlement reference private
-to eligibility on the issuance path.
+reset checks under NP03. Keep the entitlement reference and
+[lineage floor](112-nymosium/persona-privacy-baseline.md#lifecycle)
+private to eligibility on the issuance path. Reapply the prior
+bound after every renewal. Test expiry of E during renewal and
+expiry of M with outstanding offline authority in NP10.
 
 Keep the fresh-key rule for existing Whisper profiles. Version the
 request, issuance, status and presentation contracts where necessary.
@@ -960,7 +968,7 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-012 | Context identity across publication windows | todo | P015-003; P015-005 | Prove a locally admitted context survives independent per-epoch publication grants while preserving existing signed contexts. Qualify later-epoch relations and the reachable counting window against the [joining contract](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#profile-and-carrier-migration). | P013-DFR-004; P013-ADC-004 |
 | P015-013 | Separate private exchange format from authority and identity before release | todo | P015-003; P013-PEX-001 | The next inner revision or PEX offer triggers this migration before adding another wrapper. Adopt a versioned shape, explicit stable grant family, artifact identity and replay namespace, and purpose-bound signature domains with the version in the signed preimage. Coordinate the cutover with the [AD identity namespace enablement gate](013-whisper-social-signal-exchange/author-disclosure-conditions.md#executor-and-accountable-abandonment), preserve historical readers and require a separately adopted bootstrap policy. Requalify ordinary issuance, joining Gate B and the four ADC release cells together before release. | P013-DFR-004; P013-ADC-005; P013-ADC-006 |
 | P015-014 | Limit status correlation in the accountable profile | todo | P112-003, P015-013 format freeze | Supply issuer vectors for short leases, renewal only on current clearance, scheduled effect and status batches, urgent withdrawal within the original bound, sparse topics and restarts. Keep source withdrawal available until final influence. P112-005 checks issuance and P112-008 qualifies N09/N17 end to end. |
-| P015-015 | Bind narrow opinion and comment credentials after Alpha | deferred | P112-014, P112-005, P015-013 | Qualify [discussion credentials](#discussion-credentials) against AU01–AU08 issuer fixtures. Prove exact-use isolation, idempotent reservation and renewal, independent erasure of opinion and thread state, refusal on missing continuity and verified succession without a cross-scope handle. | P035-021, P026-018, P112-015 |
+| P015-015 | Bind narrow opinion and comment credentials after Alpha | deferred | P112-014, P112-005, P015-013 | Qualify [discussion credentials](#discussion-credentials) against AU01–AU08 issuer fixtures. Prove exact-use isolation, idempotent reservation and renewal, shared rating and thread cutoffs with timely erasure, refusal on missing continuity and verified succession without a cross-scope handle. | P035-021, P026-018, P112-015 |
 | P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Qualify [holder and key checks](#persona-credentials) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Preserve the old issuer's refusal on reuse. | P112-020, P035-022 |
 
 ## Next Actions

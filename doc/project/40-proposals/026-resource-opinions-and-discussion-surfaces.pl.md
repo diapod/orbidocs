@@ -530,8 +530,10 @@ bez ustalania tożsamości uczestnika. Sama nazwa wyświetlana nie dowodzi
 ciągłości. Użycie nymu społecznościowego albo stałego nymu autorskiego
 wymaga osobnej zgody i nie zwiększa wagi opinii.
 
-Zakres opinii wyznacza dokładnie wskazany zasób główny, a zakres
-komentarza [zweryfikowany wątek dyskusji](035-agora-topic-addressed-record-relay.md#discussion-admission).
+Ocena dotyczy dokładnie wskazanego zasobu głównego i liczy się
+w [epoce ustalonej dla tego zasobu](#rating-results). Odpowiedzi
+można dodawać w otwartym,
+[zweryfikowanym wątku dyskusji](035-agora-topic-addressed-record-relay.md#discussion-admission).
 Dodanie komentarza do ocenionej mapy nie może automatycznie ujawniać,
 kto ją ocenił. Oddziel odpowiedzi, w tym wiele komentarzy jednego
 autora, od ocen. Ani udział w rozmowie, ani liczba komentarzy nie
@@ -543,9 +545,10 @@ oraz osobne wiązanie z wątkiem. Rozpoznanie Sowy w pogłosce
 i komentarzu nie tworzy relacji między wersjami. W NP04 sprawdź
 ostateczny identyfikator podpisanej opinii, a w NP05 osobny limit
 odpowiedzi. Sprawdź [terminy z P112-014](112-nymosium/authorship-continuity.md#scope-retention-review)
-w obu kolejnościach usuwania danych. Skasowanie prywatnej rezerwacji
-nie może wyłączyć opublikowanej oceny z wyniku ani znieść wyciszenia
-w wątku.
+w obu kolejnościach usuwania danych. Z końcem epoki każdy czytelnik
+przestaje uwzględniać ocenę w wyniku. Pokaż termin zamknięcia wątku.
+Po jego upływie wątek można tylko czytać. Samo lokalne usunięcie
+danych nie znosi wyciszenia ani nie zwalnia miejsca na kolejną ocenę.
 
 ### 5. Powierzchnia dyskusji jest późniejszą warstwą dołączaną {#5-discussion-surface-is-a-later-attached-layer}
 
@@ -1662,10 +1665,12 @@ W profilu mieszanym sprawdź osobny dowód każdej zmiany względem
 ostatecznego identyfikatora podpisanego wpisu bez wglądu w rezerwację.
 Przy rewizji sprawdź też widocznego poprzednika. Niezależnie od sposobu
 podpisywania licz najwyżej jedną bieżącą opinię tej samej zweryfikowanej
-osoby o tym zasobie. Przy podpisie bezpośrednim widoczny jest
-identyfikator uczestnika. W obu trybach zachowaj w tajemnicy klucz
-służący do sprawdzania unikalności. Dowód nie może pozwalać Agorze
-ani czytelnikom na ustalenie, który uczestnik użył nymu.
+osoby o tym zasobie w danej epoce. Przy podpisie bezpośrednim
+widoczny jest identyfikator uczestnika. Również taki autor potrzebuje
+poświadczenia wymaganego przy wspólnym zliczaniu ocen. W obu trybach
+zachowaj w tajemnicy klucz służący do sprawdzania unikalności.
+Dowód nie może pozwalać Agorze ani czytelnikom na ustalenie,
+który uczestnik użył nymu.
 Ocena bez tekstu, inny temat ani nowe poświadczenie nie dają
 dodatkowego miejsca. Nie łącz wcześniejszych wyników bez
 porównywalnych dowodów.
@@ -1677,6 +1682,15 @@ kursory i powiadomienia pozostają bez zmian. Nie zapisuj prywatnych odmów
 ani skrótów znaczników w stanie widoku lub doręczenia. Gdy brak dowodu
 ciągłości, wstrzymaj operację także po lokalnym usunięciu danych.
 
+Każdą zmianę oceny powiąż ze zweryfikowaną epoką. Przy odczycie,
+pracy bez sieci i odtwarzaniu pomijaj w wyniku wygasłe oceny, także
+w pamięci podręcznej. Nierozstrzygnięte wersje z poprzedniej epoki
+pozostają w historii. Nowa epoka pozwala na pierwszą ocenę bez
+wskazywania poprzednika. Koniec epoki nie odsłania ukrytych ocen
+ani nie przedłuża ich ekspozycji. Przed przyjęciem odpowiedzi
+sprawdź termin zamknięcia zapisany przy wpisie otwierającym wątek,
+także dla nowego autora i przy opóźnionym doręczeniu.
+
 Pokaż nierozstrzygnięte historie bez arbitralnego wyboru wersji.
 Przy aktywnej polityce ekspozycji ocen zachowaj odmowę przed podpisaniem.
 Zastosuj filtr widza przed wyświetleniem powiązań, liczników, kolejności
@@ -1684,6 +1698,46 @@ lub wcześniejszych ocen. Przy odpowiedziach i wyciszaniu w obrębie wątku
 wykorzystaj sprawdzony łańcuch wpisów nadrzędnych. Zachowaj oba schematy
 treści bez zmian. Nie eksportuj wpisu podpisanego nymem jako płaskiego
 zapisu opinii podpisanej przez uczestnika.
+
+#### Wspólne zliczanie i prezentacja ocen po alfie {#rating-results}
+
+**Propozycja z 2026-12-30.** Łączenie ocen podpisanych na różne sposoby
+wymaga jawnej decyzji w danej domenie, zgodnej z zasadami federacji.
+Określ tryby podpisu, podmiot odpowiedzialny, harmonogram i próg
+publikacji. W uzasadnieniu rozważ koszt ochrony przed wielokrotnym
+ocenianiem. Każdy autor, także podpisujący bezpośrednio, musi uzyskać
+poświadczenie sekretu `s`. Urząd uprawnień przechowuje przez czas
+trwania uprawnienia [dane o ciągłości](112-nymosium/persona-privacy-baseline.md#lifecycle).
+Bez takiej decyzji zachowaj osobne wyniki. Nie sumuj ich ani nie
+zapisuj autora automatycznie.
+
+[Początek epoki](112-nymosium/authorship-continuity.md#opinions)
+wyznaczaj publicznie z dokładnej pary w `record/about[0]`, zachowując
+wielkość liter. Ogłoś harmonogram i próg przed początkiem epoki.
+Zachowaj je do jej końca. Zmiana epoki nie kasuje historii odsłonięć
+danemu odbiorcy ani nie otwiera ponownie rundy niezależnej oceny.
+
+Po sprawdzeniu dopuszczalności, moderacji i widoczności dla odbiorcy
+uwzględnij wyłącznie odrębne, widoczne, bieżące oceny od 1 do 5.
+Kopie, zastąpione wersje, brak oceny i 0 pomijaj zarówno przy
+sprawdzaniu progu, jak i liczeniu średniej. Sprawdzaj warunki przy
+każdej zmianie i każdym odczycie, także z pamięci podręcznej. Pokaż
+bieżący wynik dopiero po osiągnięciu ustalonego minimum (w AU03
+trzech ocen). Poniżej progu, o ile wolno, pokaż informację
+użytkownikowi, że wynik jeszcze nie jest dostępny. Ukryj pochodne
+liczniki, pozycje w rankingu i odznaki. Sam upływ czasu nie odsłania wyniku.
+Ukryty wpis ma dać taki sam efekt jak jego brak. Próg nie zapewnia
+poufności pojedynczych jawnych opinii.
+
+W czasie oczekiwania domyślnie pokazuj dostępny wynik poprzedniej
+epoki jako historię z datami i bez bieżącej wagi. Wymagaj spełnienia
+progu przy zamknięciu i przy obecnych uprawnieniach odbiorcy. Bez
+dowodu spełnienia obu warunków pomiń wynik historyczny. Wykorzystaj
+dostępne publiczne wpisy i reguły ekspozycji bez wydłużania retencji
+prywatnego licznika. Historia nie wpływa na bieżącą kolejność ani
+wyniki. W AU03 sprawdź różne terminy, spóźnione rewizje, wycofanie
+oceny i odtworzenie pamięci podręcznej. Zasady ekspozycji mogą ukryć
+cały widok.
 
 ### Bezpośrednie kopie w widokach uczestnika {#f2f-views}
 
@@ -1955,7 +2009,7 @@ jest odwrotną zależnością od ukończenia P026-007/008 ani P098.
 
 | ID | Zadanie | Status | Zależności | Bramka ukończenia |
 |---|---|---|---|---|
-| P026-018 | Projekcja opinii i komentarzy w wybranym zakresie po alfie | deferred | P112-014, P015-015, P035-021 | Sprawdzić [rewizje i odpowiedzi](#scoped-revisions) w [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Sprawdzić widoczność wybranego autora bez ujawniania prywatnych kluczy unikalności. Wykonać AU03–AU04 w obu kolejnościach usuwania danych. Zachować jedną ocenę, wyciszenia i limity w wątku przy ponowieniach i zmianie klucza. Potwierdzić identyczny widok przy odmowie i porzuceniu szkicu oraz przy ukrytym i brakującym poprzedniku, odrębne autorstwo w różnych wątkach i brak dodatkowej wagi przez aliasy lub bezpośrednie kopie. |
+| P026-018 | Projekcja opinii i komentarzy w wybranym zakresie po alfie | deferred | P112-014, P015-015, P035-021 | Sprawdzić [rewizje i odpowiedzi](#scoped-revisions) w [AU02–AU07](112-nymosium/authorship-continuity.md#acceptance). Sprawdzić widoczność wybranego autora bez ujawniania prywatnych kluczy unikalności. Wykonać AU03–AU04 w obu kolejnościach usuwania danych z nowym autorem na granicy każdego okresu. Sprawdzić [wspólne zliczanie i widoczność](#rating-results) przy różnych terminach zamknięcia epok. Zachować jedną ocenę na epokę, wyciszenia i limity w wątku przy ponowieniach i zmianie klucza. Potwierdzić identyczny widok przy odmowie i porzuceniu szkicu oraz przy ukrytym i brakującym poprzedniku, odrębne autorstwo w różnych wątkach i brak dodatkowej wagi przez aliasy lub bezpośrednie kopie. |
 
 ## Otwarte pytania {#open-questions}
 

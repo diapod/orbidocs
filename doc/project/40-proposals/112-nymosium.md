@@ -144,10 +144,13 @@ author. No change to the frozen Alpha knowledge matrix.
 
 #### Authorship continuity for opinions and comments {#authorship-continuity}
 
-**Post-Alpha proposal, 2026-12-29.** Let the author choose which
-acts readers can recognize as theirs. Offer a nym for one exact resource
-when rating it and a nym for one thread when commenting. A community
-nym or a standing author nym needs separate admission and consent.
+**Post-Alpha proposal, updated 2026-12-30.** Let the author choose
+which acts readers can recognize as theirs. Offer a narrow nym for
+one resource and rating epoch or one discussion. Each resource has
+its own [rating phase and display rules](026-resource-opinions-and-discussion-surfaces.md#rating-results).
+At the applicable cutoff readers stop counting prior ratings or
+accepting new replies.
+A community or standing nym needs separate admission and consent.
 Direct participant authorship remains an explicit option where allowed.
 If the chosen mode fails, stop and let the author decide.
 
@@ -178,11 +181,14 @@ a case pseudonym, secret vote or protected channel is required.
 specifies the observer comparisons and deletion tests. Reserve at
 the private counter before revealing the chosen author to the issuer.
 A duplicate must look like an abandoned draft outside that exchange.
-Each counting owner checks its own horizon after reset. P112-018
-evaluates holder equality, independent signer input and scope digests.
+For reset checks eligibility retains a minimal
+[lineage floor](112-nymosium/persona-privacy-baseline.md#lifecycle)
+beyond the enrollment evidence. Each counting owner verifies its
+own horizon. P112-018 evaluates holder equality,
+independent signer input and the proof family for each domain.
 Pin the [six gates](112-nymosium/nym-personas-and-operation-proofs.md#gates)
-before modeling. A fresh key cannot replenish a limit. Loss of
-continuity can block a new use indefinitely. No execution decision
+before modeling. A fresh key cannot replenish a live limit. Defer
+when the relevant history cannot be proved. No execution decision
 authorizes recovery of a secret that spans other acts.
 
 #### Private recognition and benefits {#benefits}
@@ -1893,12 +1899,12 @@ independent. Each row needs its own evidence before closure.
 | P112-011 | Optional | todo | P112-003, P112-005 | Applicant, eligibility and P015 owners implement [bounded batch certification](#nym-pool) over the reviewed exchange. Freeze limits, independent outcomes and exact retries. Pass NB01 and the batch isolation checks in NB07. |
 | P112-012 | Optional | todo | P112-011, P112-006 | S026, applicant and publishing owners implement protected inventory, atomic assignment and current admission without an issuer round trip on a hit. Pass NB02, NB04 and the binding race in NB06, including restart and restore. |
 | P112-013 | Optional | todo | P112-012, P112-008 withdrawal and status checks | Applicant and S020 owners implement [consented background refill](#nym-pool-reuse), scheduled budgets, cancellation, reconciliation and erasure. Pass [NB01–NB07](#nym-pool-acceptance) together, including N09 and N17, before enabling the option. |
-| P112-014 | Later | todo | P112-001 r3, P112-003, P026-017 | [Scope and retention r1](112-nymosium/authorship-continuity.md#scope-retention-review) complete for P112-017 on 2026-12-29, including AU03–AU04 deletion orders. Remaining work for privacy and policy owners covers [narrow scopes](112-nymosium/authorship-continuity.md#scope), final-ID commitment, cross-device thread reservations, migration, issuer separation and detached proof delivery. Verify feasibility of separate [opinion and thread retention schedules](112-nymosium/authorship-continuity.md#retention), including deletion and refusal after evidence loss. Resolve the open questions and freeze AU01–AU08 inputs before implementation. Preserve the Alpha matrix. |
+| P112-014 | Later | todo | P112-001 r3, P112-003, P026-017 | [Scope and retention r2](112-nymosium/authorship-continuity.md#scope-retention-review) supplies the 2026-12-30 inputs for P112-017. Test staggered rating epochs, aggregate visibility and thread close with an independent late author and both AU03–AU04 deletion orders. Remaining work for privacy and policy owners covers [narrow scopes](112-nymosium/authorship-continuity.md#scope), final-ID commitment, cross-device thread reservations, migration, issuer separation and detached proof delivery. Verify feasibility of separate [opinion and thread retention schedules](112-nymosium/authorship-continuity.md#retention), including deletion and refusal after evidence loss. Resolve the open questions and freeze AU01–AU08 inputs before implementation. Preserve the Alpha matrix. |
 | P112-015 | Later | deferred | P112-014, P112-009, P015-015, P035-021, P026-018 | Node and UI owners qualify the narrow modes from reviewed choice to independent readback, recovery, remedy and appeal. Include mixed direct and nym authors in AU02 and both erasure orders in AU03–AU04. Pass [AU01–AU08](112-nymosium/authorship-continuity.md#acceptance) and rerun N05 without changing Alpha. |
-| P112-016 | Later | deferred | P112-015, P112-020 for standing keys | Community and authoring owners specify and separately admit wider personas, explicit linkage previews and withdrawal. Repeat AU01–AU08 with mixed modes and pass AU09–AU10 before enabling either option. |
-| P112-017 | Later | review | P112-001 r3, [P112-014 scope and retention r1](112-nymosium/authorship-continuity.md#scope-retention-review) | [Candidate r1, 2026-12-29](112-nymosium/persona-privacy-baseline.md#views). Privacy, continuity and UI owners review the expanded matrix, controls, clocks, lifecycle, consent, activation and [NP01, NP04, NP07–NP10 fixtures](112-nymosium/persona-privacy-baseline.md#vectors) together before freeze. Check preparation versus final commit, authority after retirement and erasure across handoff. Keep Alpha closed to reuse. |
-| P112-018 | Later | deferred | P112-017, P112-003 | P015, P081 and P104 owners assess [holder proofs](112-nymosium/nym-personas-and-operation-proofs.md#holder) under [G1–G6](112-nymosium/nym-personas-and-operation-proofs.md#gates). Check reserve-before-reveal, signer entropy and renewal, private reset horizons, scoped digest retention, enforcement timing and sharing. Require NP04 refusal and NP08 public correlation controls. Resolve [recovery and policy questions](112-nymosium/nym-personas-and-operation-proofs.md#feasibility) with S026, P076 and P113. Pin NP02–NP10 traces or reject the profile. P114-003 reviews its own cap use. |
-| P112-019 | Later | deferred | P112-018, P112-002 | Model [enrollment, reservation, use and commit transitions](112-nymosium/nym-personas-and-operation-proofs.md#lean) in Lean 4 before Rust. Bind each to its production owner. Review reachable positives, counterexamples, invariants, assumptions, axioms and shared traces. Runtime correspondence follows in P112-020. |
+| P112-016 | Later | deferred | P112-015, P112-020 for standing keys | Community and authoring owners specify and separately admit wider personas, explicit linkage previews and withdrawal. Require a separate [mixed counting decision](026-resource-opinions-and-discussion-surfaces.md#rating-results) covering mandatory enrollment and floor retention for direct authors. Repeat AU01–AU08 with mixed modes and pass AU09–AU10 before enabling either option. |
+| P112-017 | Later | in-progress | P112-001 r3, [P112-014 scope and retention r2](112-nymosium/authorship-continuity.md#scope-retention-review) | [Candidate r2, 2026-12-30](112-nymosium/persona-privacy-baseline.md#revisions). Privacy, continuity and UI owners review the expanded matrix, controls, clocks, lifecycle, consent, activation and [NP01, NP04, NP07–NP10 fixtures](112-nymosium/persona-privacy-baseline.md#vectors) together before freeze. Reject r1 pins. Check the entitlement floor across E, M and renewal after a denied reset, Q expiries under aligned starts, final commit, retirement and erasure across handoff. Keep Alpha closed to reuse. |
+| P112-018 | Later | deferred | P112-017, P112-003 | P015, P081 and P104 owners assess [holder proofs](112-nymosium/nym-personas-and-operation-proofs.md#holder) under [G1–G6](112-nymosium/nym-personas-and-operation-proofs.md#gates). Check reserve-before-reveal, signer entropy and renewal without extending E, private reset horizons, proof equality across systems, [proof choice and costs](104-post-quantum-cryptographic-migration.md#persona-review) by domain, scoped digest retention, enforcement timing and sharing. Require NP04 refusal and NP08 public correlation controls. Resolve [recovery and policy questions](112-nymosium/nym-personas-and-operation-proofs.md#feasibility) with S026, P076 and P113. Pin NP02–NP10 traces or reject the profile. P114-003 reviews its own cap use. |
+| P112-019 | Later | deferred | P112-018, P112-002 | Model [enrollment, reservation, use and commit transitions](112-nymosium/nym-personas-and-operation-proofs.md#lean) in Lean 4 before Rust. Bind each to its production owner. Model shared cutoffs and replacement after E without replaying an erased enrollment. Review reachable positives, counterexamples, invariants, assumptions, axioms and shared traces. Runtime correspondence follows in P112-020. |
 | P112-020 | Later | deferred | P112-019, P015-016, P081-023, P035-022 | Applicant, S026, P013, P026, P051 and S040 owners integrate the [public path](112-nymosium/nym-personas-and-operation-proofs.md#reuse) on isolated fixtures. Test G1–G6, proof substitution, competing enrollments, common counting, withdrawal, restore and Lean/Rust agreement before wider admission. |
 | P112-021 | Later | deferred | P112-020, P112-016 standing mode, P112-009 | Qualify the public pilot independently on pinned candidates. Pass [NP01–NP10](112-nymosium/nym-personas-and-operation-proofs.md#acceptance), AU01–AU10 and Alpha regressions. Record each admitted route, residual linkage and refusals. |
 | P112-022 | Later | deferred | P112-019, P103-021, qualified proof and status paths for the selected mode | Electum and UI owners qualify [NP11](112-nymosium/nym-personas-and-operation-proofs.md#electum) by voting mode. Require P103-012 separately before anonymous voting. |

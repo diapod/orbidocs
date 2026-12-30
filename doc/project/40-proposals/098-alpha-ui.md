@@ -1655,20 +1655,44 @@ before enrollment and on material change.
   can group requests that reach it, including unused grants.
 - **PV3.** A simultaneous withdrawal in two quiet matters can link
   different keys. A successful appeal cannot undo that inference.
-- **PV4.** The register recognizes repeated keys. The counter sees
-  equality within a scope. Collusion, restored copies or a copied
-  secret can expose further links.
+- **PV4.** The register recognizes repeated keys. Eligibility keeps
+  only the current generation and prior authority bound for reset
+  checks after enrollment evidence expires, until entitlement ends.
+  A counter sees equality in its scope. A closing time may narrow
+  the possible resources or identify a thread. Collusion, restored
+  copies or a copied secret can expose further links.
 
 Separate [consent](112-nymosium/persona-privacy-baseline.md#consent)
 for enrollment, registration, issuance, an optional plan and each
-publication. Review each route before sending even a peer offer.
+publication. Offer mixed counting only after an explicit
+[domain decision](026-resource-opinions-and-discussion-surfaces.md#rating-results).
+Before enrollment or registration explain why a credential over
+the holder secret `s` and retention of the lineage floor until the
+entitlement ends apply even to someone signing directly. A standing
+key remains optional. Declining the credential prevents joining
+that count. Never switch modes or
+register a key automatically. Review each route before any peer offer.
 Reserve privately before disclosing the chosen author to the issuer.
 Show a refused reservation only to the holder. Never notify the issuer
 or try a different author. Explain which actions remain unavailable
 after loss of continuity and distinguish key retirement, grant withdrawal
 and restriction.
 
-In NP09 cancel on a phone while a laptop holds a signed draft.
+Before signing, show the pair's exact rating cutoff and remaining
+time or the thread's reply deadline. At rollover update cached views.
+While the current aggregate is pending, show the permitted result
+of the previous period as dated history without weight. Never show
+zero for an unavailable score. Respect exposure rules even for the
+pending state and historical view.
+
+For a new epoch require fresh consent. In narrow mode start with an
+empty form and a fresh key. Offer no repeat or prefill action. Warn
+that reusing distinctive text or posting immediately after rollover
+can link both keys. In AU03–AU04 check this with a returning author,
+a first-time contributor and a restored cache.
+In NP09 decline mixed counting as a direct author. Verify that no
+credential, registration or submission follows. Separately cancel
+on a phone while a laptop holds a signed draft.
 Require current consent before release. Repeat with a stricter
 audience and with a restored device. NP04 and NP08 check the
 reservation and status warnings. Electum and Messaging need separate

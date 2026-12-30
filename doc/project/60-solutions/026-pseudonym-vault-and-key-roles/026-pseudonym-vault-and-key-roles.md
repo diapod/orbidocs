@@ -361,10 +361,12 @@ Reconcile live grants, retirement and scope reservations before use.
 Recheck [current consent](../../40-proposals/112-nymosium/persona-privacy-baseline.md#consent)
 across devices before signing and release. A valid snapshot alone
 cannot establish the latest decision. A lost opening may end use
-of one key. After loss of the holder secret each domain must establish
-continuity or prove its previous constraints have ended before allowing
-a new line. An opinion can remain blocked indefinitely. NP01, NP07,
-NP09 and NP10 exercise independent lifetimes and recovery.
+of one key. After secret loss check the [eligibility floor](../../40-proposals/112-nymosium/persona-privacy-baseline.md#lifecycle)
+for each domain, including on renewal. It cannot restore a secret or
+K. Defer on overlap or uncertainty. Respect the current rating epoch
+and thread close. In narrow mode a new epoch requires a fresh key
+and approval.
+NP01, NP07, NP09 and NP10 exercise independent lifetimes and recovery.
 No change to the existing fresh-key applicant or narrow key roles.
 
 ### Accountable issuance (proposed Alpha integration)

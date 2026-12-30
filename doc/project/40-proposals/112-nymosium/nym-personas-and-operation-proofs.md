@@ -1,6 +1,6 @@
 # P112 – Nym personas and operation proofs
 
-Status: **Proposed, 2026-12-29. Post-Alpha.** F-01–F-08.
+Status: **Proposed, updated 2026-12-30. Post-Alpha.** F-01–F-08.
 
 Based on:
 - `doc/project/10-challenges/002-sybil.md`
@@ -112,8 +112,9 @@ as a research candidate only. No suite or encoding is approved.
    committed hidden holder input to certify an effective secret `s`.
    Keep the entitlement reference on the private eligibility leg.
    Neither that reference nor the signer contribution, alone or
-   together, may yield `s` or a tag. Preserve both inputs and prove
-   the same effective secret on renewal. Require a reviewed hiding
+   together, may yield `s` or a tag. Prove continuity of the effective
+   secret on renewal without extending either input's retention.
+   Carry every prior-generation bound. Require a reviewed hiding
    enrollment commitment and authenticated recovery of original
    continuity or apply the [reset rule](persona-privacy-baseline.md#lifecycle).
    Never index holders by their chosen input.
@@ -205,11 +206,30 @@ Hide caller identity, routing identifiers and the candidate from
 counter metadata. A transport exposing the attempt to the relay
 fails NP04. Keep the proof on a [P104-reviewed channel](../104-post-quantum-cryptographic-migration.md#persona-review).
 Compare only a domain-separated digest such as `H(scope, tag)`
-over canonical, unambiguously framed inputs. Prefer a proof directly
-over that digest. Raw tags and incoming proof transcripts must never
-persist. The fixture permits raw tag computation only at the holder.
-A digest still links equal inputs within a scope. Apply the
+over canonical, unambiguously framed inputs. A digest still links
+equal inputs in its scope. Apply the
 [separate deletion clocks](persona-privacy-baseline.md#clocks).
+
+**Choose the proof per domain.**
+[P104](../104-post-quantum-cryptographic-migration.md#persona-review)
+distinguishes two verifier views.
+
+- **A. Holder proves the digest.** Keep the tag at the holder. Prove
+  the certified scope relation and digest computation together,
+  for example in a general zero-knowledge circuit. Budget the hash
+  inside the proof. If credential and circuit proofs are separate,
+  require a commit-and-prove bridge for the same hidden `s` under
+  the same scope, request and challenge. Two individually valid
+  proofs do not establish that equality. Avoid a reusable public
+  commitment. P112-017 requires A.
+- **B. Verifier sees a transient tag.** Verify it on an authenticated
+  post-quantum channel, hash immediately and discard the tag. A live
+  compromised counter could archive it despite later erasure. Only
+  the separate [P114 cap candidate](../114-private-reputation-and-benefits-across-nyms.md#cap-origin)
+  considers B here. P112 would need a new matrix review before use.
+
+Erase incoming private proof transcripts on return, refusal or crash.
+Never fall back from A to B when a proof fails or exceeds budget.
 
 Serialize overlapping preparations, including those for direct
 authors. Bind positive evidence to just this request and deadline.
@@ -239,16 +259,19 @@ to one total. Defer mixed counting on incompatible evidence.
 | Domain | Unit and independent controls |
 | --- | --- |
 | [Whisper](../013-whisper-social-signal-exchange.md) | One effective source per admitted counting authority, profile, context and epoch across devices and nyms. Keep the exact matter, audience, disclosure conditions and collection rules. |
-| [Opinion](authorship-continuity.md#opinions) | One active rating per verified subject and exact primary resource pair. Include direct authors, aliases and restored devices. Only a committed, admitted revision replaces it. |
-| [Comment](authorship-continuity.md#threads) | One author line per holder and verified thread. Check parent, subtree rules, mute and posting budget independently on every reply. |
+| [Opinion](authorship-continuity.md#opinions) | One active rating per verified subject, primary pair and shared rating epoch. Include direct authors, aliases and restored devices. Within the epoch only an admitted committed revision replaces it. At expiry all readers remove its weight. |
+| [Comment](authorship-continuity.md#threads) | One author line per holder and verified thread until its common reply deadline. Check parent, subtree rules, mute and posting budget independently on every reply. Thereafter allow history only. |
 | Electum | Count each eligible voting unit at most once per decision, including delegated weight. P103 owns the unit and any anonymous tag. A signer's personal tag cannot stand for every represented seat. |
 | [P114](../114-private-reputation-and-benefits-across-nyms.md#cap-origin) | One allowance per beneficiary, domain, cap, pinned cap rule and earning period. Reuse the proof relation independently. No common handle or dependency on a standing key. |
 | Messaging | The recipient controls consent and scope. Sender limits and delivery deduplication apply separately. |
 
-For a thread include its verified topic and final root ID. For an
-opinion use the exact primary pair across topic aliases, without an
-epoch. For Whisper include the counting profile, matter, audience
-and epoch. Distinguish the private reservation from public `source/ref`.
+For a thread bind the verified topic, final root and authenticated
+closing round. For an opinion bind the exact primary pair across
+topic aliases and its [shared rating epoch](authorship-continuity.md#opinions).
+Never derive it from a certificate. In mixed counts direct authors
+also need a credential over `s`. They need no standing key. For
+Whisper include the counting profile, matter, audience and epoch.
+Distinguish the private reservation from public `source/ref`.
 After a private reset preserve exclusion of the protected signal's
 own source or defer reactivation for that epoch. Retain the later
 epoch [N + 1 rule](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#counting-rule)
@@ -363,17 +386,17 @@ a public proof or promise that it conceals the delegator.
 
 ### F-08. Review each new view before enrollment {#views}
 
-[P112-017 revision 1](persona-privacy-baseline.md#views) specifies
+[P112-017 revision 2](persona-privacy-baseline.md#views) specifies
 the proposed successor delta against the [Alpha matrix](../112-nymosium.md#knowledge-matrix).
 This summary grants no access under revision 3.
 
 | Observer | Additional observation or risk to test |
 | --- | --- |
 | Author's node | Local choices, linked history and abandoned intents across devices. Inspect previews, backups and logs. |
-| Eligibility | Even without a public key, repeated exact requests, timing and rare topics can identify an author. Retain the V4 warning. |
+| Eligibility | The floor links generations within a live entitlement. Even without a public key, repeated exact requests, timing and rare topics can identify an author. Retain the V4 warning. |
 | Issuer | A reused key can group requests across operations, including intended acts never published. Separate slots cannot hide that key. |
 | Registration and status owners | The register sees K, generation and commitment. Status sees K and current state. Each can link changes for that key. Test unused registrations, refusals, recovery and joint views with both offices and restored replicas. |
-| Domain counter | Equal digests group uses in one authorized scope. Only the holder and counter see a denied reservation. Combine alias, direct and narrow modes in tests. Public timing of a direct act may identify the holder. |
+| Domain counter | Equal digests group uses in one authorized scope. A rare closing round or rating phase can narrow the possible scopes. Only the holder and counter see a denied reservation. Combine alias, direct and narrow modes in tests. Public timing of a direct act may identify the holder. |
 | Status observer | Compare W1 and W2 on withdrawal and correction. Correlated changes can link two standing histories even without a case record. |
 | Reader, relay or contact | Public continuity links chosen acts indefinitely. Later identification can reveal all of them. A recipient can bridge a public and private relationship. |
 | Case actors, ballot and benefit owners | No new right to compare acts, locate a participant or join evidence stores. Test joint observations through receipts, errors and timing. |
@@ -408,10 +431,11 @@ current authority and reconcile outstanding effects. After total loss,
 each domain must verify its own [horizon](persona-privacy-baseline.md#lifecycle)
 or defer. Eligibility alone cannot clear a private constraint.
 Preserve recourse.
-An opinion with no influence cutoff may prevent a safe restart
-indefinitely. Loss of an opening can end use of K even if the holder
-recovers the counting secret. A replacement credential must never
-authorize reassignment of K.
+The [eligibility floor](persona-privacy-baseline.md#lifecycle)
+survives enrollment erasure while the entitlement lasts. A reset
+can still block use until a new epoch or thread. Loss of an opening
+can end use of K even if the holder recovers the counting secret.
+A replacement credential must never authorize reassignment of K.
 
 ## Failure modes and mitigations
 
@@ -433,8 +457,10 @@ authorize reassignment of K.
 2. Which authority can retire a key across grant issuers, with what
    maximum delay, and how do offline verifiers learn its current state
    without a per-act query? Who resolves competing recovery requests?
-3. Can the proposed presentations enforce both linkage limits and the
-   existing disclosure conditions within each consumer's proof budget?
+3. Which [proof family](#counting) meets each domain's disclosure
+   and cost limits? Compare A's circuit costs with B's transient
+   exposure under live compromise. Can the selected profile enforce
+   both linkage limits and the existing disclosure conditions?
    Require the [P104 review](../104-post-quantum-cryptographic-migration.md#persona-review)
    before freezing bytes. Reject a profile that fails its privacy bound.
 4. Can a recovery quorum help the holder without gaining the ability
@@ -460,7 +486,7 @@ cannot establish a privacy or cryptographic guarantee.
 | G2. Same holder | Require the full [issuance relation](#holder) and fresh challenges. Reject substituted tickets, registrations, bindings, challenges and uses, including a copied holder input with a different signer contribution. Check continuity of the effective secret and the authenticated entitlement on renewal. Require one result for exact retries with authoritative evidence. Defer on uncertainty. NP02, NP06. |
 | G3. Scope and reset | Prove tag correctness, stability across devices and re-enrollment and absence of an extra cross-scope join. Serialize competing secret issuances and key claims independently. Recover the old limits or defer. NP03–NP05, NP09–NP10. Apply PB05 and PB08 separately for a P114 consumer. |
 | G4. Enforcement | Verify scope-local controls, subject-wide enforcement of the named operation, active influence withdrawal and recovery of unaffected rights separately. Keep grant, key and decision status independent. NP07–NP08. |
-| G5. Cryptographic review | Require [P104](../104-post-quantum-cryptographic-migration.md#persona-review) review of binding, soundness, unforgeability, status, post-quantum transport to counters and long-term privacy under many scopes, later compromise and archive capture. Keep only scoped digests for comparison, erase private proofs and test restored media. A digest or short lease alone gives no such guarantee. NP02, NP07, NP09–NP10. |
+| G5. Cryptographic review | Require [P104](../104-post-quantum-cryptographic-migration.md#persona-review) review of binding, soundness, unforgeability, status, post-quantum transport to counters and long-term privacy under many scopes, later compromise and archive capture. Pin A or B and its observation and cost limits per domain. For A check that credential, hidden tag and digest computation use the same `s`. Review the commit-and-prove bridge and its cost for split proofs, including consistent secret encoding and challenge binding. For B evaluate capture during verification separately from storage. Forbid B in the current P112 matrix. Persist only scoped digests for comparison, erase private proofs and test restored media. A digest or short lease alone gives no such guarantee. NP02, NP07, NP09–NP10. |
 | G6. Sharing and loss | State what possession proves. Test copied keys, a copied secret alone, colluding signers and full voluntary sharing separately. Do not promise to distinguish a complete voluntary handover from the holder. Refuse profiles requiring that guarantee. NP02, NP10. |
 
 ## Implementation recommendations {#reuse}
@@ -513,10 +539,10 @@ production Rust owners before implementation. Names below are sketches.
 
 | Transition | Invariant over reachable states | Discriminating trace |
 | --- | --- | --- |
-| P015 `admit_holder` | One secret lineage per live entitlement and one registration lineage per K. Every grant matches both at issue. | Race two secrets and keys for one subject, then two subjects for one key. Rotate and deliver a delayed renewal. |
+| P015 `admit_holder` | One secret lineage per live entitlement and one registration lineage per K. Every grant matches both at issue. | Race two secrets and keys for one subject, then two subjects for one key. Rotate and deliver a delayed renewal. Erase E and reset twice under M. The floor cannot decrease. |
 | P112 `check_use` | No substitution of signer, grant or target. Once withdrawal is effective at the verifier, a stale success cannot authorize new use. Correction removes only the named effect. | Reorder grant withdrawal, key retirement, appeal, restore and retry. A different live grant survives a single withdrawal. |
 | Domain `reserve_use` | No author-bearing event for a denied request. No second grant of the same conditional change. | Compare abandon and deny traces, then crash between a private success and ticket issue. Reconcile within Q or defer. |
-| Domain `commit_effect` | Exact replay adds no effect. Under a shared uniqueness owner, aliases cannot add weight for the same unit. | Race replicas of one counter with different nonces. Lose the first reply, restore and retry. Allow two distinct replies under the same grant. |
+| Domain `commit_effect` | Exact replay adds no effect. Under a shared uniqueness owner, aliases cannot add weight for the same unit. | Race replicas of one counter with different nonces. Lose the first reply, restore and retry. Allow two distinct replies under the same grant. Cross the rating and thread cutoffs with a late first author. |
 
 Model verified proof predicates, tag consistency, bounded freshness
 and serialized commits as explicit assumptions. Model history as
@@ -555,15 +581,15 @@ with the comparisons below.
 | ID | Scenario and required result |
 | --- | --- |
 | NP01 | Create Sowa offline with no grant. No public authority follows. Acquire distinct grants for a river report, a thread and a dataset. Publish all three to Agora and verify the same author independently. Repeat N05 on Alpha and refuse each unsupported path. |
-| NP02 | Race two holders for one K at two replicas of the same key register. At most one commits. With both signatures valid, substitute one of ticket, private reservation, sealed binding, registration, opening, status slot or credential. Repeat with a copied secret but different entitlement. Replay the proof under a fresh challenge. No grant, misattribution or final charge. Verify distinct successful grants and custody receipts for the original holder. |
-| NP03 | Race enrollments from two devices. Only one lineage wins. Give two distinct entitlements identical holder input and independent signer entropy. Require two different effective secrets and scope digests. Renew with original inputs at another endpoint and require unchanged equality. Reject a changed input, signer contribution or hidden generation as continuity. Re-enrollment or repeated reset creates no new weight. Preserve author exclusion or defer. Another participant contributes one source. Check N + 1 in the next epoch, incompatible profiles and distinct audiences. No combined count or premature release. |
-| NP04 | Race Sowa's textless 4 with Zimorodek's 5 and a direct rating on the same pair. Only one initial head wins. Repeat on a restored device. Run the [private refusal comparison](#private-refusal). Commit one valid revision, lose its reply, retry and reject a swapped final-ID proof. |
-| NP05 | Finalize a root, then attempt its first reply under another key or direct mode. No second line. Admit two replies on the original line with one grant and fresh proofs. Reject replay and a missing subtree grant. A reset cannot undo a mute or replenish the budget. A separate verified thread retains its own budget. |
+| NP02 | Race two holders for one K at two replicas of the same key register. At most one commits. With both signatures valid, substitute one of ticket, private reservation, sealed binding, registration, opening, status slot or credential. Repeat with a copied secret but different entitlement. For a split A proof, splice a valid credential presentation for one holder to a valid digest proof for another under the same challenge and scope. Refuse before reservation. Require a matching positive control. Replay the proof under a fresh challenge. No grant, misattribution or final charge. Verify distinct successful grants and custody receipts for the original holder. |
+| NP03 | Race enrollments from two devices. Only one lineage wins. Give two distinct entitlements identical holder input and independent signer entropy. Require two different effective secrets and scope digests. Renew at another endpoint and require unchanged equality without copying signer input into a later retention window. After a refused reset renew the new generation and require the same refusal in the overlapping scope. Reject a changed input, signer contribution or hidden generation as continuity. Re-enrollment or repeated reset creates no new weight. Preserve author exclusion or defer. Another participant contributes one source. Check N + 1 in the next epoch, incompatible profiles and distinct audiences. No combined count or premature release. |
+| NP04 | Race Sowa's textless 4 with Zimorodek's 5 and a direct rating on the same pair. Only one initial head wins. Repeat on a restored device. Run the [private refusal comparison](#private-refusal). Commit one valid revision, lose its reply, retry and reject a swapped final-ID proof. Run AU03 across the shared rating cutoff with a returning holder and an independent first author. |
+| NP05 | Finalize a root, then attempt its first reply under another key or direct mode. No second line. Admit two replies on the original line with one grant and fresh proofs. Reject replay and a missing subtree grant. A reset cannot undo a mute or replenish the budget. A separate verified thread retains its own budget. Repeat AU04 at common close with unused allowance and a late first author. |
 | NP06 | Change one of kind, target, audience, issuer, action, candidate, disclosure, nonce or policy. Reject each substitution. Compare local, relay and authorized direct copies of one nym-signed act. Under [F2F10](../042-inter-node-artifact-channel.md#f2f-acceptance) authorize only the relay. No peer probe or offer. A peer forwarding a copy is no proof of authorship. Retried delivery cannot add weight. Preserve historical verification after expiry. |
 | NP07 | Revoke only the comment grant. The rating grant remains usable with valid advance evidence. Retire Sowa's key while a renewal is in flight. All dependent new uses stop within the declared bound. Try activating a successor while an old offline verdict can still authorize use. Defer until fenced. Restore a stale device, repeat after authorized rotation and reject the retired generation. Zimorodek is unaffected. |
 | NP08 | Repeat the [P113 withdrawal fixture](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting) with distinct nyms in W1 and W2, another topic and the author offline. I2 blocks both new submissions, including delayed copies, but preserves influence. After certificate expiry I3 removes both sources within 15 minutes of the quarantine decision. Check both effects just before, at and after the bound. At the bound stale status defers counting. Verify correction, unaffected topic and appeal, without a sibling search. Run the [public comparison](#public-correlation). |
 | NP09 | Compare narrow and standing views at the offices, registration, counters, relay and readers, including an unused grant and a rejected renewal. Hold K fixed across scopes and change K within one scope. Check intended links and leakage limits. Reject excess linkage. Cancel before issuance. Withdraw consent after signing and restore an older device. No queued send without current consent. Cancellation after commit leaves the slot occupied. |
-| NP10 | Exercise both deletion orders from AU03–AU04. Restore a stale replica. Lose the key, an opening, the secret and all material separately. Missing continuity cannot restore a limit or reassign a key. Test full sharing under G6. Inspect private archives under G5 for raw tags and proof transcripts. Replay Lean traces across restart, including uncertain commits, and compare durable state with independent readback. |
+| NP10 | Exercise both deletion orders from AU03–AU04. Restore a stale replica. Lose the key, an opening, the secret and all material separately. Missing continuity cannot restore a limit or reassign a key. Test full sharing under G6. Under G5 reject a raw tag even at counter input. Inspect private archives for tags and proof transcripts. Exercise floor erasure and measure Q expiries under the shared schedule. Replay Lean traces across restart, including uncertain commits, and compare durable state with independent readback. |
 | NP11 | Cast under an admitted open profile. Try a second persona for the same seat. Exercise direct override of delegated weight. No extra weight on revision. Refuse the wrong decision or revision. Reject unsupported secrecy. For any future anonymous profile check for absent persona links in ballots, receipts and logs and one effective tag per voting unit and decision across revisions. |
 | NP12 | Introduce Sowa to one consenting contact. Replay to another contact, revoke consent and retry after rotation. No new route, bypass or public join. Check participant exposure on delegated sends. Ordinary consented sends still work without Nymosium. |
 
@@ -594,10 +620,11 @@ call. Register and activate independently, then repeat A and B.
 ### NP08. Public correlation {#public-correlation}
 
 Under the [P113 AP06 schedule](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting)
-let K denote the quarantine instant here. Set the 24-hour test epoch
-from K − 12 h to K + 12 h, excluding the end. Publish fresh signals
-at K − 1 h and let the certificates expire before K. Check both
-sources still count just before K. Verify withdrawal by K + 15 min.
+use `t_K` for the quarantine instant and K for a signing key. Set the
+test epoch to `[t_K − 12 h, t_K + 12 h)`. Publish fresh signals at
+`t_K − 1 h` and let the certificates expire before `t_K`. Check both
+sources still count just before `t_K`. Verify withdrawal by
+`t_K + 15 min`.
 
 Use different standing keys with distinct prior histories. Compare
 a shared holder against independent holders under the same public
