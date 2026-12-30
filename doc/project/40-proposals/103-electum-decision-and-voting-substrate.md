@@ -537,6 +537,13 @@ explicit option; whether it counts toward participation is a profile parameter
   - An uncertain cutoff never silently counts an entry.
   - S020 may wake work; it does not own deadline truth.
 
+**Post-Alpha comparison, 2026-12-30.** For [Private Reconciliation](112-nymosium/private-reconciliation.md#contract)
+compare the complete admitted set with all revisions in the closure
+before applying the revote rule. Test omission of a superseded ballot
+that leaves the tally unchanged. The closure must still fail review.
+Keep Electum publication, contest and retention rules. This comparison
+grants no permission to erase ballots or replace required evidence.
+
 ### 7. Secrecy modes {#secrecy}
 
 1. **`open-live`.** Signed ballots are visible as soon as they are admitted.

@@ -806,6 +806,47 @@ separately. A spent check alone cannot show whether a particular
 award was withdrawn before posting. The existing certificate suite
 admits no new predicate or economic authority.
 
+### Private Reconciliation after Alpha {#private-reconciliation}
+
+**Design direction accepted on 2026-12-30.** A system should be able
+to forget individual events while retaining the ability to show
+that it accounted for them correctly. Use *Private Reconciliation*
+as the working name for this shared abstraction.
+
+An owner fixes the independently admitted input set, cutoff and
+rules for classifying or allocating each item. Before the inputs
+expire, verify exact coverage, authorized outcomes and conservation
+where quantities apply. Advance a protected aggregate and its
+coverage evidence together. A gap must remain distinguishable from
+a verified zero. The owner defines what a reviewer may learn and
+when the evidence itself expires.
+
+Start with [P112-024 availability](112-nymosium/private-threshold-counting.md#availability-review).
+[P112-026](112-nymosium/private-reconciliation.md#experiment)
+supplies the model, synthetic trials and comparison evidence.
+Compare [H qualification](112-nymosium/private-threshold-counting.md#coverage),
+[P114 settlement](114-private-reputation-and-benefits-across-nyms.md#settlement)
+and [Electum closure](103-electum-decision-and-voting-substrate.md#ballots)
+under their own rules.
+
+**Extraction decision.** P081-024 decides separately for sets and
+balances. Require two independently reviewed uses of the same
+transition. They must differ in accountable owner, mandate, unit of
+account and retention clock. Two purposes of the same tally, another
+replica or a synthetic replay by the same team cannot qualify.
+Check each adapter's admission boundary, privacy, recovery and
+erasure separately. A common model alone grants no implementation
+authority.
+
+Two qualifying set uses justify at most the set checks. To include
+balances require at least one of the independent consumers to
+demonstrate conservation of actual amounts in its own approved
+test profile under [PB07](114-private-reputation-and-benefits-across-nyms.md#acceptance)
+or equivalent criteria. Check splits, pending postings and a single
+residual return. A P112 simulation cannot substitute for that review.
+Keep unqualified code local. No new service, shared journal or
+cross-domain lookup.
+
 ## Completed Implementation Sequence
 
 1. Added accepted schemas and positive/negative fixtures for the hard-MVP contract
@@ -1167,3 +1208,4 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-021 | Define signed revocation-snapshot admission and attestation ownership | deferred | Post-MVP hardening after Open Question 6; the current certificate suite consumes host-verified snapshot state and does not authenticate the snapshot itself. |
 | P081-022 | Admit signed status for Nymosium at the consuming host | todo | Mandatory for Alpha after P112-003. Reuse P081-012–014 and the P015 status checks. Bind exact scope, digest, signer mandate, coverage, revision and expiry. Reject a substituted snapshot, rollback and equivocation across restart. Supply [N11 and N17](112-nymosium.md#acceptance) reader vectors to P112-006. Distinguish stale evidence from a revoked slot and from certificate expiry. No dependency on P081-019 or the full P081-021 rollout. |
 | P081-023 | Check [persona and proof linkage](#persona-proofs) after Alpha | deferred | After P112-019 and P081-022 specify a separate admitted profile and replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP02–NP06 and NP09–NP10. Include matching and mismatched proofs, the NP04 observer comparison and erasure on failure. Bind the reviewed profile. For H profiles require hidden qualification and current local clearance without redemption signals. For hold profiles distinguish readiness from commit. Preserve existing suite behavior and host ownership of status. |
+| P081-024 | Decide [Private Reconciliation](#private-reconciliation) reuse | deferred | Assess the [P112-026 evidence](112-nymosium/private-reconciliation.md#acceptance) and independent consumer reports. Require distinct owners, mandates, units and retention clocks. Record separate set and balance verdicts. Require PB07 or equivalent consumer evidence for amounts. Defer extraction wherever evidence is missing. |

@@ -314,9 +314,18 @@ Status values:
    and [MV3 review](../../40-proposals/112-nymosium/private-threshold-counting.md#joint-inference)
    before reservation. An interrupted reservation spends that point.
    Account for interruptions once under [independent review](../../40-proposals/112-nymosium/private-threshold-counting.md#availability-review).
-   If the tally update cannot be verified by point erasure, preserve
-   the gap in audit coverage. Keep points, abort evidence and totals
-   out of the public change feed. A timeout alone identifies no culprit.
+   Reserve time to verify the tally update before point erasure.
+   Test [missing and invalid shares](../../40-proposals/112-nymosium/private-threshold-counting.md#contribution)
+   against independent delivery evidence. Preserve any coverage gap
+   through the protected review. Erase follow-up by the tally cutoff.
+   Keep points, interruption evidence and totals out of the public
+   change feed. A timeout alone identifies no culprit.
+   For [P112-026](../../40-proposals/112-nymosium/private-reconciliation.md#acceptance)
+   compare the revision fence in `commit_inner` and the bounded
+   `sweep_existing` pass in `node:whisper-case-service/src/store.rs`
+   and `retention.rs` respectively. Test rollback and missed erasure
+   deadlines independently. Reuse the recovery rules without copying
+   case events into the tally.
 3. Reuse projection signer selection and pair assembly from
    `node:whisper-authorship/src/aggregate.rs`. Fix the two logical
    IDs, authority, scope, audience and public proposal fields in

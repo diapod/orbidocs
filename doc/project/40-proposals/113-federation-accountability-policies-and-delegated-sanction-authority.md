@@ -676,6 +676,18 @@ independently. The same I3 cut applies even when the next authorized
 decision comes later. Preserve already committed releases and
 announcements as history.
 
+For [P112-026](112-nymosium/private-reconciliation.md#experiment)
+reuse the [independent oversight route](#oversight) only under a
+separate post-Alpha mandate. A party that interrupts the count
+must not control the availability review. Apply [C-05](112-nymosium/private-threshold-counting.md#availability-review)
+to the review itself, including incomplete coverage and suppression
+of identifying follow-up. Neither a gap nor an aggregate proves
+misconduct. Keep these totals outside the case statistics.
+The reviewer must close the availability inquiry and erase any
+referral and follow-up records by the [tally deadline](112-nymosium/private-threshold-counting.md#retention).
+Leave an unfinished inquiry inconclusive. A separate P113 proceeding
+needs its own mandate and independently obtained evidence.
+
 Any extension of the admitted surface requires its own policy decision.
 P113-001 revision 4 and its limits stay unchanged.
 

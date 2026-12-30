@@ -827,6 +827,12 @@ covers disclosure alone. The first experiment uses
 P112-010 supplies a different protected input for late binding.
 Keep its stronger collusion tests and the lease comparison here.
 
+[Private Reconciliation](112-nymosium/private-reconciliation.md#contract)
+starts with the P112-024 availability tally. Each scheduled point
+must be accounted for before its evidence expires. The protected
+review can survive erasure of the attempts. It cannot authorize
+another observation, identify a condition or establish intent.
+
 **Research hypothesis.** Derive `influence/ref` inside MPC. A table at
 eligibility mapping people to these references would make archived
 acts identifiable with the help of a decryption quorum. Test whether
@@ -1750,11 +1756,14 @@ on H without holds first. Keep the H+hold comparison separate. Verify
 [P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
 at proposal and release commit. Verify [P013-COORD-001](013-whisper-social-signal-exchange.md#private-coordination)
 at first emission. Run the [r1 reference cases](112-nymosium/private-threshold-counting.md#reference)
-on both routes. Verify fixed schedules and margins at admission,
-complete inputs, one spend across replicas and both time bounds
-at acceptance. Repeat attributable aborts and omit an owner's report.
+on both routes. Verify fixed schedules, status margins and the
+reconciliation budget at admission, complete inputs, one spend
+across replicas and both time bounds at acceptance. Compare signed
+aborts, [missed contributions](112-nymosium/private-threshold-counting.md#contribution),
+network cuts, witness loss and an omitted owner report.
 After point erasure check [availability review](112-nymosium/private-threshold-counting.md#availability-review)
-and historical verification. Suppress revealing operator totals.
+and historical verification. Screen lower bounds and interruption
+totals. End availability inquiries by the tally cutoff.
 Compare [MV1](112-nymosium/private-threshold-counting.md#owner-view),
 [MV2](112-nymosium/private-threshold-counting.md#emission-inference)
 and [MV3](112-nymosium/private-threshold-counting.md#joint-inference).
@@ -1763,6 +1772,13 @@ participation even if each answer is independently permitted.
 An unavailable count cannot pass as a selective withdrawal.
 Keep G4 open until [each consumer](013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers)
 has evidence of private enforcement or verified exclusion from H.
+
+Run [PR01–PR05](112-nymosium/private-reconciliation.md#acceptance)
+for P112-026. Check the exact input set even when a substitution
+preserves the totals. Run the synthetic PB07 split now. Supply
+evidence for the [P081-024 decision](081-horizontal-protocol-primitives.md#private-reconciliation).
+Report independent audit availability and privacy separately from
+correctness of the threshold decision.
 
 ### P112-010 research acceptance {#late-context-acceptance}
 
@@ -1966,8 +1982,9 @@ independent. Each row needs its own evidence before closure.
 | P112-021 | Later | deferred | P112-020, P112-016 standing mode, P112-009 | Qualify the public pilot independently on pinned candidates. Pass [NP01–NP10](112-nymosium/nym-personas-and-operation-proofs.md#acceptance), AU01–AU10 and Alpha regressions. Record each admitted route, residual linkage and refusals. |
 | P112-022 | Later | deferred | P112-019, P103-021, qualified proof and status paths for the selected mode | Electum and UI owners qualify [NP11](112-nymosium/nym-personas-and-operation-proofs.md#electum) by voting mode. Require P103-012 separately before anonymous voting. |
 | P112-023 | Later | deferred | P112-019, P060-040, qualified proof and status paths for the introduction | Contact, Messaging and UI owners qualify [NP12](112-nymosium/nym-personas-and-operation-proofs.md#messaging) with two contacts, rotation, refusal and ordinary delivery without a persona. |
-| P112-024 | Later | in-progress | P013-ADC-004, P015 source rules, P113-001 r4 as design input | [Revision 1 for design review](112-nymosium/private-threshold-counting.md#contract), 2026-12-30. P112 and P013 review C-01–C-07 with P015, P081 and P104. Check joint inference, window margins, spent points, complete cuts, witnessed acceptance, trust, independent review of interruptions and erasure against [MI01–MI05](112-nymosium/private-threshold-counting.md#reference). Record the review before freeze. Keep the two input paths independent. No live authority. |
-| P112-025 | Later | todo | P112-024 r1, P013-ADC-012 for disclosure, P013-COORD-001 for coordination, P112-017 draft H inputs | P112, P013, P113 and independent privacy reviewers run the [first H experiment](112-nymosium/private-threshold-counting.md#experiment) on synthetic inputs. Run MI01–MI05 per purpose, MH01–MH04 for disclosure and [HC01–HC08](112-nymosium/private-threshold-counting.md#coordination-acceptance) for coordination. Test offline I3, omissions at each office, [issuer observations at redemption](112-nymosium/private-threshold-counting.md#issuer-observations), status gaps, release and first-emission proofs, spent opportunities across replicas, schedule changes, clock uncertainty, selective aborts, sparse audit totals, substitution, final absence, cost and erasure. Verify disabled consumers cannot reuse historical support. Test [MV3](112-nymosium/private-threshold-counting.md#joint-inference) after both reviews. Report two individual verdicts and a separate joint verdict. Return scoped evidence or a rejection to P112-018. Neither P112-010 completion nor a positive persona verdict is required to run the experiment. |
+| P112-024 | Later | in-progress | P013-ADC-004, P015 source rules, P113-001 r4 as design input | [Revision 1 for design review](112-nymosium/private-threshold-counting.md#contract), 2026-12-30. P112 and P013 review C-01–C-07 with P015, P081 and P104. Check joint inference, window margins, reconciliation time, spent points, complete cuts, witnessed acceptance, trust, missed contributions, independent review and erasure against [MI01–MI05](112-nymosium/private-threshold-counting.md#reference). Supply the first [Private Reconciliation](112-nymosium/private-reconciliation.md#experiment) case. Record the review before freeze. Keep the two input paths independent. No live authority. |
+| P112-025 | Later | todo | P112-024 r1, P013-ADC-012 for disclosure, P013-COORD-001 for coordination, P112-017 draft H inputs | P112, P013, P113 and independent privacy reviewers run the [first H experiment](112-nymosium/private-threshold-counting.md#experiment) on synthetic inputs. Run MI01–MI05 per purpose, MH01–MH04 for disclosure and [HC01–HC08](112-nymosium/private-threshold-counting.md#coordination-acceptance) for coordination. Compare qualification coverage with P112-026. Test offline I3, omissions at each office, [issuer observations at redemption](112-nymosium/private-threshold-counting.md#issuer-observations), status gaps, release and first-emission proofs, spent opportunities across replicas, schedule changes, clock uncertainty, selective aborts, sparse audit totals, substitution, final absence, cost and erasure. Verify disabled consumers cannot reuse historical support. Test [MV3](112-nymosium/private-threshold-counting.md#joint-inference) after both reviews. Report two individual verdicts and a separate joint verdict. Return scoped evidence or a rejection to P112-018. Neither P112-010 completion nor a positive persona verdict is required to run the experiment. |
+| P112-026 | Later | todo | P112-024 r1 and MI04–MI05 as design inputs | P112, P013 and independent oversight model [Private Reconciliation](112-nymosium/private-reconciliation.md) in Lean first. Investigate CONIKS first among checkpoint designs with P104. Run PR01–PR04 on scheduled checks and PR05 on a second domain with the synthetic PB07 control. Record gaps, erasure and independent audit under operator refusal. Supply evidence and unresolved claims to P081-024 for separate set and balance decisions. No live authority. |
 
 For the Alpha rows, first complete the entire functional path with
 minimal diagnostics.

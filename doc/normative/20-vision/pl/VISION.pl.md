@@ -438,6 +438,12 @@ Memarium jest podzielone na przestrzenie:
 Każda przestrzeń ma własne zasady: szyfrowanie, replikacja, retencja, anonimizacja,
 prawo do zapomnienia.
 
+System powinien móc zapomnieć zdarzenia jednostkowe, zachowując zdolność
+wykazania, że zostały prawidłowo rozliczone. Gdy ze wspólnej puli wypłacamy
+wynagrodzenia za wykonaną pracę, chcemy móc później sprawdzić, czy każdą
+należność uwzględniono dokładnie raz. W tym celu nie musimy na zawsze
+pamiętać, kto, kiedy i ile otrzymał.
+
 ### Warstwa 3: Kooperacja (*Swarm Protocol*)
 
 Rój potrzebuje protokołu do następujących celów:

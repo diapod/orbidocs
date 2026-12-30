@@ -358,6 +358,13 @@ Suppress interim totals and overlapping queries that reveal a single
 split by subtraction. If the cohort fails [PB08](#acceptance), keep
 the funds reserved under the agreed review and expiry rules.
 
+**Reuse comparison, 2026-12-30.** Apply [Private Reconciliation](112-nymosium/private-reconciliation.md#contract)
+to the independently admitted gross holds. In PB07 duplicate a
+settlement and omit an equal one. Reject the resulting balance
+even though the arithmetic still works. A missing posting keeps
+the affected return blocked under the original deadlines. Preserve
+the domain's correction, inspection and dispute rights.
+
 After issuance the source must be unable to distinguish a spent claim
 from an unused one. Do not query serials by contributor, refund an
 individual award on silence or infer nonpayment from an absent
@@ -649,6 +656,6 @@ for each supported profile. Report their results separately.
 | P114-002 | todo | P114-001 | P015 and S026 owners model share assignment, verification of both signatures over `share/ref`, receipt recovery, batch discovery after key retirement, private return-key recovery, loss, rollback and opt-out. Pass PB01 and PB09 with synthetic holders. |
 | P114-003 | todo | P114-001 | P081 and P104 owners compare proof profiles, current status, complete cap inputs, correction and spent-state requirements. Verify [handle origin](#cap-origin) across routes, resets and independent issuers under PB05 and PB08. Compare transient tag exposure with a holder-only tag and test funding and limit views together across batches. Require private split verification, uniform zero outcomes and an auditable pooled return. Review final issuance separately from individual status at posting. Record feasibility or stop per profile, including PB08 leakage bounds. |
 | P114-004 | deferred | P114-002, P114-003 positive review, P081-019 or separately admitted equivalent | P051 and P081 owners qualify private recognition and threshold presentations under PB02–PB04. Keep personal scoring out of ordinary Nymosium execution. |
-| P114-005 | deferred | P114-002, P114-003 positive review, P016 funding decision | Settlement owners qualify final issuance through pool closure under PB06–PB07 and PB10's inspection test. Run the [PB07 status race](#boundary-cases) if separately admitted for testing. Otherwise record it as unsupported. Verify conservation and a single pooled return without a serial-to-beneficiary lookup at the issuer. |
+| P114-005 | deferred | P114-002, P114-003 positive review, P016 funding decision | Settlement owners qualify final issuance through pool closure under PB06–PB07 and PB10's inspection test. Run the [PB07 status race](#boundary-cases) if separately admitted for testing. Otherwise record it as unsupported. Compare PB07 with [PR05](112-nymosium/private-reconciliation.md#acceptance). Verify conservation and a single pooled return without a serial-to-beneficiary lookup at the issuer. |
 | P114-006 | deferred | P114-002, P114-003 positive review, adopted allocation or provider policy | Qualify each branch separately. Creator owners require funding and reconciliation evidence as in P114-005 plus PB05 across issuers, award policy changes and the period boundary. Service owners qualify the P021 voucher branch of PB10 independently of ledger work. No implicit admission of a new unit. |
 | P114-007 | deferred | P114-004 or P114-005 or P114-006 for the selected profile | Independent reviewers repeat the applicable vectors end to end, including PB01, PB08 and PB09. Publish bounded evidence and unresolved risks before separate admission. No Alpha dependency. |

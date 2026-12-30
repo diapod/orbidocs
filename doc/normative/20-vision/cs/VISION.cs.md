@@ -426,6 +426,12 @@ Memarium je rozděleno do prostorů:
 Každý prostor má vlastní pravidla: šifrování, replikaci, retenci, anonymizaci,
 právo být zapomenut.
 
+Systém by měl umět zapomenout na jednotlivé události a přitom si zachovat
+schopnost doložit, že je správně zohlednil. Když ze společného fondu
+vyplácíme odměny za vykonanou práci, chceme mít možnost později ověřit,
+že jsme každou dlužnou částku započítali právě jednou. Kvůli tomu si
+nemusíme navždy pamatovat, kdo kdy kolik dostal.
+
 ### Vrstva 3: Kooperace (*Swarm Protocol*)
 
 Roj potřebuje protokol pro následující cíle:

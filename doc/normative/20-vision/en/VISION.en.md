@@ -432,6 +432,12 @@ Memarium is divided into spaces:
 Each space has its own rules: encryption, replication, retention, anonymization, right
 to be forgotten.
 
+The system should be able to forget individual events while retaining
+the ability to show that it accounted for them correctly. When we pay
+people for their work from a common fund, we want to be able to check
+later that every amount due was accounted for exactly once. We need
+not keep a permanent record of who received how much and when.
+
 ### Layer 3: Cooperation (*Swarm Protocol*)
 
 The swarm needs a protocol for:

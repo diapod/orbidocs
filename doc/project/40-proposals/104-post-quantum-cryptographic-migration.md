@@ -1996,6 +1996,21 @@ introduced by the computation.
 Require independent evidence for the suite and each operator view.
 A clear reference comparison cannot establish either property.
 
+For [P112-026](112-nymosium/private-reconciliation.md#reuse)
+investigate CONIKS first for checkpoint consistency. Separately
+verify the complete input set, correct aggregate transitions and
+what can still be checked after erasure. Test an operator withholding
+audit cooperation, a consistent but incomplete log, conflicting views,
+linkage through archived updates and recovery of expired openings.
+Compare zkLedger and Prio3Histogram only for their respective
+properties. For [missed contributions](112-nymosium/private-threshold-counting.md#contribution)
+check the private binding of duty, share validity, witnessed delivery
+and deadline. Compare a missing batch with a missing witness.
+Reject evidence that exposes activity per question or requires
+the silent operator to participate. Require independent post-quantum
+and privacy assessments.
+No precedent selects a suite.
+
 For [P112-010 late binding](112-nymosium.md#private-influence-counting)
 review the shared PRF, threshold keys, local ciphertext rerandomization
 and proof of consistent issuance and withdrawal inputs as one candidate.

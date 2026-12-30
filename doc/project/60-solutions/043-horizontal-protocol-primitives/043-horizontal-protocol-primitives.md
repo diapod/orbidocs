@@ -145,6 +145,15 @@ publication. Exercise
 [NP02–NP06 and NP09–NP10](../../40-proposals/112-nymosium/persona-proof-feasibility.md#vectors)
 separately from existing host acceptance.
 
+[P081-024](../../40-proposals/081-horizontal-protocol-primitives.md#private-reconciliation)
+will assess [P112-026](../../40-proposals/112-nymosium/private-reconciliation.md#comparison)
+and independent consumer evidence after Alpha. Check for different
+owners, mandates, units and retention clocks. Require an amount
+trial by a qualifying consumer before sharing balance checks.
+Verifying one receipt cannot establish complete coverage. Leave admission,
+classification and retention with each owner. This comparison adds
+no host capability.
+
 ## Acceptance
 
 `node/tools/acceptance/p081-horizontal-protocol/run.py` is the repeatable
