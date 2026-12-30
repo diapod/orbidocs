@@ -1891,17 +1891,23 @@ A digest permits equality and may still expose a link after later
 compromise. Prove the required archive bound or reject the profile.
 
 **Renewal across E.** [CFRG draft §8.1.2](https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-per-verifier-linkability-07.html#section-8.1.2)
-allows reusing `signer_nym_entropy` for the same prover. Review the
-two [F-02 extensions](112-nymosium/nym-personas-and-operation-proofs.md#holder)
-independently of that precedent. One certifies a new commitment to
-the existing `s` without adding fresh signer entropy to it. The other
-accepts a holder-supplied contribution only with proof of its binding
-to the current credential and the same entitlement. For each, require
-a fresh challenge, continuity of `s` and preservation of the reset
-floor across issuers. Test NP03 and NP10 through the original E,
-including restored state. Reject any path that needs an expired
-input, extends retention or makes renewals linkable beyond the
-approved views. Record separate feasibility and cost decisions.
+allows reusing `signer_nym_entropy` for the same prover. Only
+[F-02 variant 1](112-nymosium/nym-personas-and-operation-proofs.md#holder)
+remains a research candidate. Review it separately from that
+precedent. Require a fresh challenge and proof that the new
+commitment binds the same certified `s` under the same authenticated
+entitlement as the current credential. Add no fresh signer entropy
+to `s`. Preserve the reset floor across issuers. Test NP03 and NP10
+through the original E, including restored state. Refuse a copied
+credential and matching secret presented under another entitlement.
+Reject any path that needs expired inputs, extends retention or
+links renewals beyond the permitted views. Record feasibility and cost.
+
+**Variant 2 rejected (2026-12-30).** The holder must never return the
+old signer contribution for renewal. Seeing it again after E would
+exceed the [P112-017 limits](112-nymosium/persona-privacy-baseline.md#clocks)
+and let eligibility match it to an unauthorized copy retained from
+enrollment, even without storing it again.
 
 Record one [G5 choice](112-nymosium/nym-personas-and-operation-proofs.md#counting)
 per domain and purpose before any wire freeze. These are review
