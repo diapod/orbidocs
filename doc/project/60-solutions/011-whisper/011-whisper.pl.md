@@ -108,21 +108,24 @@ Ani I3, ani korekta decyzji nie powodują publicznej zmiany statusu
 poszczególnych źródeł. Osobno sprawdź blokadę nowych publikacji
 u nadawcy i w Agorze.
 
-W [eksperymencie P112-025](../../40-proposals/112-nymosium/private-threshold-counting.md#fixture)
-sprawdź oba wykluczenia wyłącznie w modelu na danych syntetycznych,
+P112-027 realizuje [scenariusze P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#fixture).
+Sprawdź oba wykluczenia wyłącznie w modelu na danych syntetycznych,
 nawet gdy próg nadal jest osiągnięty. Przeprowadź niezależne
-[próby graniczne](../../40-proposals/112-nymosium/private-threshold-counting.md#reference)
-po 899, 900 i 901 sekundach. Nie uprawniają one do przyjęcia
+[próby graniczne](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#boundaries)
+po 299, 300, 301, 899, 900 i 901 sekundach. Nie uprawniają one do przyjęcia
 takiego harmonogramu w działającej sieci. Brak danych
 z wymaganej rundy wstrzymuje nowe decyzje nawet przed upływem
 terminu. U dwóch niezależnych czytelników zastosuj [P013-ADC-012](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests)
 do ujawnionych materiałów. Sprawdź, czy dowód obejmuje rundę
-wymaganą w chwili zatwierdzenia ujawnienia. Późniejsze doręczenie
-nie wymaga ponownego liczenia. Brak publikacji niczego nie dowodzi.
+wymaganą w chwili zatwierdzenia ujawnienia. Materiał przekazany w terminie do
+Artifact Delivery może dotrzeć później. Odbiór nie wymaga
+ponownego liczenia. Sam brak publikacji nie dowodzi
+wykluczenia źródła.
 Czytelnik nie odpytuje o pojedyncze źródła ani nie oczekuje zmiany
 ich publicznego statusu. U obu czytelników powtórz próbę z osobnym
 dowodem dla [pary rekordów koordynacji](#private-coordination).
-Decyzję sprzed I3 doręczoną po terminie sprawdź jako historyczną.
+Jeśli decyzja sprzed I3 dotrze po upływie 900 sekund od I3,
+sprawdź ją jako historyczną.
 Czytelnik nie otrzymuje bieżącego wyniku ani listy wykluczonych
 źródeł. Działanie profilu v1 pozostaje bez zmian.
 
@@ -376,7 +379,7 @@ Status:
 #### Prywatna koordynacja w profilu H po alfie {#private-coordination}
 
 Dla [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.pl.md#private-coordination)
-sprawdź [scenariusz koordynacji P112-025](../../40-proposals/112-nymosium/private-threshold-counting.md#coordination-fixture)
+sprawdź [scenariusz koordynacji P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture)
 osobno od ujawnienia treści. W wyznaczonym terminie zatwierdź parę
 rekordów dopiero po uzyskaniu pozytywnego wyniku i sprawdzeniu
 aktualności danych zgodnie z P015. Pokaż wynik historyczny, np.

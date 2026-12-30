@@ -663,9 +663,12 @@ to that same limit. Keep Z unaffected. Test correction within
 the epoch and after it. Enforcing both outcomes without disclosing
 which uses matched remains an open feasibility question.
 
-For [P112-025](112-nymosium/private-threshold-counting.md#experiment)
-use the same decision order and deadlines. Test a valid instruction
-with a different X1 target and a corrected decision with an old
+For [P112-025](112-nymosium/hidden-use-counting-experiment.md#experiment)
+retain the same decision order and deadlines. P112-027 checks
+[the first mandatory cut and the outer deadline](112-nymosium/hidden-use-counting-experiment.md#boundaries)
+separately. A synthetic overlap test grants no new authority
+to combine measures. Test a valid instruction with a different
+X1 target and a corrected decision with an old
 effect revision. Neither can authorize exclusion. The P013 owner
 alone receives a threshold decision. No list, per-person count
 or new sanction authority follows. Require private execution at

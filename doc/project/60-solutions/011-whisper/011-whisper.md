@@ -95,20 +95,22 @@ by the required cut, within 15 minutes. Keep control topic Z unchanged.
 Publish no per-source I3 update or correction. Check the posting bar
 independently at the producer and Agora.
 
-For [P112-025](../../40-proposals/112-nymosium/private-threshold-counting.md#fixture)
-check both exclusions only in the synthetic reference, even if a
-threshold stays met. Run independent [boundary tests](../../40-proposals/112-nymosium/private-threshold-counting.md#reference)
-at 899, 900 and 901 seconds. These probes cannot authorize a live
-schedule. A missing required round defers new decisions
-even before the deadline. At two independent readers apply
+P112-027 runs the [P112-025 histories](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#fixture).
+Check both exclusions only in the synthetic reference, even if a
+threshold stays met. Run independent [boundary tests](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#boundaries)
+at 299, 300, 301, 899, 900 and 901 seconds. These probes cannot
+authorize a live schedule. A missing required round defers new
+decisions even before the deadline. At two independent readers apply
 [P013-ADC-012](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests)
 to released material. Verify that the proof covered the required
-cut at commit. A later delivery does not require a current count.
-Silence proves nothing. Neither a per-source lookup nor an update
-to a public slot is part of that proof. Repeat at both readers for
+cut at commit. A timely first hand-over can precede
+later delivery. Never recount on receipt.
+Silence alone cannot establish exclusion. Neither a per-source
+lookup nor an update to a public slot is part of that proof.
+Repeat at both readers for
 [the signed coordination pair](#private-coordination) using its
-own evidence. Verify a pre-I3 decision delivered after the deadline
-as history. No reader receives a live threshold bit or a list of
+own evidence. Verify a pre-I3 decision received more than 900 seconds
+after I3 as history. No reader receives a live threshold bit or a list of
 withdrawn sources. Existing v1 behavior stays unchanged.
 
 Under [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
@@ -357,7 +359,7 @@ Status:
 #### Private coordination in H after Alpha {#private-coordination}
 
 For [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination)
-test the [P112-025 coordination fixture](../../40-proposals/112-nymosium/private-threshold-counting.md#coordination-fixture)
+test the [P112-025 coordination fixture](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture)
 separately from disclosure. At a permitted opportunity freeze a pair
 only after a verified positive check and the P015 commit fence.
 Show the historical result, for example "The threshold was met

@@ -2011,12 +2011,16 @@ Neither excess use nor a colluding issuer may enable tracing or
 secret recovery. Assess post-quantum soundness and lasting
 unlinkability separately.
 A synthetic quota check cannot qualify the credential or proof.
-For [P112-025](112-nymosium/private-threshold-counting.md#handles)
-check the H handle joins, X1 target binding and expiry on live
+For [P112-025](112-nymosium/hidden-use-counting-experiment.md#handles)
+review P112-027 evidence for both independent input histories.
+Check the H handle joins, X1 target binding and expiry on live
 and restored stores. Test a fork or omission against independently
-anchored [qualification coverage](112-nymosium/private-threshold-counting.md#coverage).
-Review the hiding of checkpoint updates and the binding of recipient
-evidence to a current cut at commit. Separate ADC proposal,
+anchored [qualification coverage](112-nymosium/hidden-use-counting-experiment.md#coverage).
+Compare [two insertion rounds](112-nymosium/hidden-use-counting-experiment.md#issuance-clock)
+under one redemption head. Test disclosure of a stable label and
+of the first inclusion round separately. Review the hiding of
+checkpoint updates and the binding of recipient evidence to a
+current cut at commit. Separate ADC proposal,
 release and [first-emission evidence](013-whisper-social-signal-exchange.md#private-coordination).
 Verify the full purpose and pair intent. Test proof swaps, link
 substitution and leakage through size or a guessable commitment.

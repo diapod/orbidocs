@@ -301,9 +301,10 @@ Przy sprawdzaniu warunków ujawnienia pogłoski
 [P112-024](112-nymosium/private-threshold-counting.md#contract)
 przewiduje wspólne obliczenie przez kilka stron (MPC). O tym,
 które źródła należy pominąć, rozstrzyga się wewnątrz tego obliczenia.
-[P112-025](112-nymosium/private-threshold-counting.md#fixture)
-zaczyna od syntetycznych zgłoszeń w profilu H. Porównaj przypadek,
-w którym wycofanie wpływu zmienia wynik, z takim, w którym próg
+[P112-025](112-nymosium/hidden-use-counting-experiment.md#fixture)
+określa scenariusze dla profilu H. P112-027 sprawdza je na
+syntetycznych zgłoszeniach. Porównaj przypadek, w którym wycofanie
+wpływu zmienia wynik, z takim, w którym próg
 nadal jest osiągnięty. Wynik nie zawiera liczby źródeł ani listy
 pominiętych. W obu profilach H stosuj I3 prywatnie
 [wszędzie, gdzie liczy się bieżący wpływ źródeł](013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers).
@@ -599,11 +600,11 @@ progu. W H odrzucaj stare i nieznane zestawienia wersji.
 i [podział odpowiedzialności z S011](../60-solutions/011-whisper/011-whisper-impl.md#private-coordination).
 Oddziel dowód historyczny od bieżącego statusu. W H lokalny widok
 i strumień zmian pokazują tylko zweryfikowane pary historyczne.
-Ani odczyt, ani subskrypcja nie mogą uruchamiać MPC. Zobacz [HC01–HC08](112-nymosium/private-threshold-counting.md#coordination-acceptance).
+Ani odczyt, ani subskrypcja nie mogą uruchamiać MPC. Zobacz [HC01–HC08](112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance).
 
 | ID | Zadanie | Status | Zależności | Kryteria odbioru |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), pierwsza emisja kontekstowa P015 | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, oba tryby przydziału taktów i oba kalendarze naboru, kontrolę limitów i rezerwy, oba tryby poświadczania, czas na rozliczenie, obowiązek zatwierdzenia, niezależne zamknięcie rozliczeń, niepodzielny zapis pary i widok historyczny. Na podstawie zamrożonego kontraktu dostarczają niezależny, wykonywalny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Przekazują przypadki do P112-025. Przed przeglądem w P112-018 wymagają osobnego wyniku dla koordynacji oraz oceny MV3 po połączeniu obserwacji z wynikami P013-ADC-012. Zadanie nie uprawnia do uruchomienia profilu. |
+| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), pierwsza emisja kontekstowa P015 | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, oba tryby przydziału taktów i oba kalendarze naboru, kontrolę limitów i rezerwy, oba tryby poświadczania, czas na rozliczenie, obowiązek zatwierdzenia, niezależne zamknięcie rozliczeń, niepodzielny zapis pary i widok historyczny. Na podstawie zamrożonego kontraktu dostarczają niezależny, wykonywalny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Sprawdzają [rozliczenie punktów w P112-025](112-nymosium/hidden-use-counting-experiment.md#accounting) i sześć prób granicznych. Przekazują model do P112-027 niezależnie od ADC. Do P112-018 zgłaszają osobny wynik dla koordynacji. Wspólnie z P013-ADC-012 dostarczają próby łączące oba zastosowania w HC02 i HC08 do oceny MV3. Zadanie nie uprawnia do uruchomienia profilu. |
 
 ### 6. Jawna bramka zgody {#6-explicit-consent-gate}
 

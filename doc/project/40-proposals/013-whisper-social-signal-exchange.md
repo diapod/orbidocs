@@ -296,9 +296,10 @@ handoff, replay both cases with S011 in
 
 For author disclosure conditions, [P112-024](112-nymosium/private-threshold-counting.md#contract)
 keeps the withdrawal match inside the private threshold calculation.
-[P112-025](112-nymosium/private-threshold-counting.md#fixture) starts
-with H and synthetic reports. Compare a withdrawal that changes the
-decision with one that leaves it unchanged. Keep exact counts and
+[P112-025](112-nymosium/hidden-use-counting-experiment.md#fixture) defines
+the H histories. P112-027 runs them on synthetic reports.
+Compare a withdrawal that changes the decision with one that
+leaves it unchanged. Keep exact counts and
 excluded sources out of the result. In both H profiles apply I3
 privately at [every use of live weight](013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers).
 Readers verify the required cut at release commit. Neither I3 nor
@@ -569,11 +570,11 @@ in H. These are design candidates only.
 and [S011's projection boundary](../60-solutions/011-whisper/011-whisper-impl.md#private-coordination).
 Keep historical evidence separate from live status. In H serve
 only verified historical pairs through the local view and change
-feed. Neither reads nor subscriptions may invoke MPC. See [HC01–HC08](112-nymosium/private-threshold-counting.md#coordination-acceptance).
+feed. Neither reads nor subscriptions may invoke MPC. See [HC01–HC08](112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance).
 
 | ID | Task | Status | Dependencies | Acceptance |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Define the post-Alpha private coordination decision | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), P015 contextual first emission | P013, P015 and S011 owners pin the question, fixed schedule, both tick modes and calendars, quota and reserve checks, both witness plans, reconciliation budget, required completion, independent closure, atomic pair and historical read model. Use the frozen contract to supply an independent executable reference for [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) and HC01–HC08. Hand the fixtures to P112-025. Require a separate result from disclosure and a joint MV3 comparison with P013-ADC-012 before review under P112-018. No live authority. |
+| P013-COORD-001 | Define the post-Alpha private coordination decision | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), P015 contextual first emission | P013, P015 and S011 owners pin the question, fixed schedule, both tick modes and calendars, quota and reserve checks, both witness plans, reconciliation budget, required completion, independent closure, atomic pair and historical read model. Use the frozen contract to supply an independent executable reference for [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) and HC01–HC08. Check the [P112-025 dispositions](112-nymosium/hidden-use-counting-experiment.md#accounting) and all six boundary probes. Supply the coordination reference to P112-027 independently of ADC. Report coordination separately to P112-018. With P013-ADC-012 supply the joint HC02 and HC08 controls for the MV3 review. No live authority. |
 
 ### 6. Explicit consent gate
 

@@ -289,7 +289,7 @@ Status values:
 
 | Work item | Status | Evidence / remaining work |
 | --- | --- | --- |
-| [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination) in H | deferred | Compare [HC01–HC08](../../40-proposals/112-nymosium/private-threshold-counting.md#coordination-acceptance) on synthetic fixtures with P112-025. Require a reviewed profile, operator mandate, proof and schema versions before runtime adoption. No change to M4, v2 or ADC. |
+| [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination) in H | deferred | Compare [HC01–HC08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance) against [P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture) in P112-027. Verify the first pair and every later ineligible point separately. Require a reviewed profile, operator mandate, proof and schema versions before runtime adoption. No change to M4, v2 or ADC. |
 
 **Implementation recommendations, 2026-12-30.**
 

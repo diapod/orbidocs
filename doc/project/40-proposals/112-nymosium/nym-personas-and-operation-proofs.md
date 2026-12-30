@@ -38,7 +38,7 @@ of matter to publication and still assigns a fresh key to that matter.
 This extension of [P112](../112-nymosium.md#surfaces) keeps the
 exact use known at issuance for accountable grants and lets the author
 select an existing key. Neither late binding nor MPC is a prerequisite
-for a persona. The [first MPC experiment](private-threshold-counting.md#experiment)
+for a persona. The [first MPC experiment](hidden-use-counting-experiment.md#experiment)
 addresses one withdrawal path for Whisper only.
 
 **Options considered.** One broad certificate would couple unrelated
@@ -389,7 +389,7 @@ For both P013 purposes test the
 [private threshold decision](private-threshold-counting.md#contract)
 without returning individual status verdicts. Record separate
 evidence for [each consumer](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers).
-Require separate [first-emission tests](private-threshold-counting.md#coordination-acceptance)
+Require separate [first-emission tests](hidden-use-counting-experiment.md#coordination-acceptance)
 for coordination in H. No result crosses purposes.
 
 For an I2-like effect, a bar on new submissions leaves eligible sources
@@ -707,7 +707,7 @@ revives. Give observers the public archive and timed status outputs.
 Record candidate pairs before and after each round and the accuracy
 of matching W1 to W2 against the known fixture. Include X2 separately.
 A sparse round may isolate the pair. Require detection and disclosure
-of this control. Also run [MH03](private-threshold-counting.md#acceptance)
+of this control. Also run [MH03](hidden-use-counting-experiment.md#disclosure-acceptance)
 on private outcomes and observable release timing. In HC08 compare
 [first-emission timing](private-threshold-counting.md#emission-inference)
 alone and alongside disclosure, including both owners' views.

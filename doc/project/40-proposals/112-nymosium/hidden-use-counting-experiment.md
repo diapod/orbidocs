@@ -1,0 +1,755 @@
+# P112-025 – Private counting in the hidden-use profile
+
+Status: **Revision 1, design candidate, 2026-12-30.** Post-Alpha.
+[P112-027](../112-nymosium.md#tracker) owns execution. No run,
+proof system, controller mandate or profile is approved here.
+
+Based on:
+
+- `doc/project/10-challenges/002-sybil.md`
+- [P112-024 r1](private-threshold-counting.md#design-review)
+- [H inputs](persona-privacy-hidden-use.md#withdrawal)
+- [P013 counting](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#counting-rule)
+  and [coordination](../013-whisper-social-signal-exchange.md#private-coordination)
+
+## Executive summary {#experiment}
+
+Ola contributes to W1 and W2 under different names and goes offline.
+After her grants expire, quarantine in W must remove both contributions
+from live decisions. Control topic Z keeps its weight. Can the two
+offices supply enough evidence without telling either office which
+of Ola's contributions matched?
+
+Apply [P112-024 r1](private-threshold-counting.md#design-review)
+to two decisions. A disclosure condition asks whether enough
+**other** sources support a proposal or release. Coordination asks
+whether enough participating sources support the **first** proposal
+for a room. Run each alone, then compare what the answers reveal
+together. Correct answers can require rejection of their combination.
+
+## Context and scope {#scope}
+
+This revision carries forward the H fixtures and MH/HC cases from
+[the shared draft](private-threshold-counting.md#decision).
+C-01–C-07, MV1–MV3 and MI01–MI05 remain with P112-024 r1.
+F-01–F-07 below are local to this review. A conflict with the
+frozen contract stops the affected route pending separate review.
+
+Start with [H without holds](persona-privacy-hidden-use.md#profiles)
+and synthetic inputs. Pin the four-profile comparison's exact H
+matrix and meaning changes. Repeat separately for `H+hold` before
+making any claim for it. Neither an uncertain hold nor an uncommitted
+preparation adds weight. Treat upstream success as an explicit
+assumption outside the operation under test. Exercise the admission
+boundary itself in MH02 and HC03.
+
+**Decision proposed.** Test the existing handle joins first.
+Returning one person's intersection to the issuer exposes the
+group. Requiring the holder to renew influence would exclude Ola
+for being offline. Retain the former as a negative control and
+[leases](../112-nymosium.md#holder-lease) as a separate comparison.
+
+Run the [reference cases](private-threshold-counting.md#reference)
+before the H histories. Use the same ordered inputs for the independent
+P013 reference and the protected comparison. Keep clear identities,
+counts, match sets and expected outcomes in an isolated test harness.
+Only that harness may compare individual exclusions. In a separate
+instrumented synthetic run, compare the protected path's actual
+pre-threshold set with the independent reference inside the test
+boundary. Seed a missed W2 exclusion that preserves the Boolean.
+Require the comparison to detect it. Do not expose this diagnostic
+to an operator, add a query or instrument the privacy run. If only
+the final bit can be checked, leave exact enforcement unresolved.
+P112-010 supplies its own late-binding inputs. Neither experiment
+depends on the other's success.
+
+## F-01. Establish the expected inputs independently {#origins}
+
+Reuse the [Private Reconciliation contract](private-reconciliation.md#contract)
+with separate obligations for qualification and issuance. Before the
+run bind the participating authorities, partitions, sequence rules,
+opening state, mandatory cuts and independent closing evidence for
+each stream, including empty partitions. Use independently attested
+synthetic transitions first. Keep the expected set outside the
+supplier's chosen export. A witness of a root alone cannot establish
+that all events entered it.
+
+| Independent boundary | Obligation to account for at a cut |
+| --- | --- |
+| Eligibility | Make successful qualification, its single quota charge and the protected insertion of one potential handle one conditional transition. The ticket is usable only after independent coverage of that transition. Include unused tickets. |
+| Issuer | Serialize one spend per handle across replicas. Require an independently covered grant and its withdrawal binding before release. Bind each renewal to its existing source. A spent ticket alone adds no weight. |
+| P013 and P015 | Independently cover accepted originals, their revisions, withdrawals and status. Verify every required grant path against the issuer prefix before deduplication. No reverse report of publication to either office. |
+| P113 and X1 | Verify the ordered effect, target and applicable scope against the original execution evidence inside the computation. A bare assertion by an office cannot select the target. |
+
+In the synthetic reference, witness the obligation at the transition
+that makes a ticket or grant effective. Give the protected check an
+independent closing frontier for that order. Compare it with the
+supplier's export **before** accepting the cut. For qualification
+this includes the independent charge. For issuance it includes the
+spend outcome and custody receipt. Pin expected counts inside the
+check only. Independently ordered inputs are a fixture assumption.
+A real witness may see only the [C-05 view](private-threshold-counting.md#trust).
+If an office can issue usable material outside the witnessed order,
+reject that construction. A witness outage defers the dependent path.
+
+Check inclusion **both ways** within each stream, multiplicity
+before deduplication, authorized removals and continuity through
+the required end. A replica retry is the same transition. A
+replacement partition inherits the previous seal. Across streams
+every effective spend needs one qualification. A qualification
+may have no spend. Eligibility must never learn which tickets
+were used.
+
+| MH02 / HC03 control | Required result |
+| --- | --- |
+| Omit a proposed ticket before effective qualification and present it anyway | No usable ticket. Refuse proven non-membership. Mere absence of evidence defers. No grant. |
+| Lose the reply after effective qualification but before ticket delivery | Keep one potential handle and one charge. A retry cannot requalify it. |
+| Omit a qualified but never redeemed handle from an otherwise consistent export, including before its first supplier signature | The independent obligation survives. Refuse the contradicted range even with unchanged counts. |
+| Drop an issued renewal, substitute an equally sized partition or omit the last batch | Refuse proven contradictions. An unverified end or missing independent checkpoint defers dependent work. Neither returns a bit. |
+
+Before ticket expiry reconcile the spend and custody evidence into
+the minimal live withdrawal association for each spent ticket.
+At later cuts verify its continuity against the independently
+sealed transition, including
+the last live cut before L. Drop an edge after spend erasure and
+require a failed check even on restore. Do not keep a second spend
+journal or require the original ticket for this test. An unverified tail
+cannot become a verified empty set after L. Keep at most the allowed
+coverage outcome under its own deadline. No retained per-ticket audit
+trail or shared keys with the availability tally. A failure to detect
+an omission in the protected path fails the trial even when the
+harness knows what happened.
+
+### Can the existing joins suffice? {#handles}
+
+**Hypothesis.** Preserve the two existing private views. Each owner
+contributes protected inputs on the common schedule. Pad traffic
+and include empty rounds. The issuer knows its own redemptions.
+Never send a person's handle set to an issuer or send the issuer's
+coverage back to eligibility.
+
+- Eligibility supplies the complete associations between the
+  affected entitlement and **potential** handles, including unused
+  tickets. Verify both inclusion and completeness as described
+  [below](#coverage).
+  Its quota, traffic, erasure and recovery behavior must be the same
+  with and without redemption. No target-dependent index or callback.
+- Each issuer supplies covered handle-to-slot and source bindings
+  for its admitted scope. Prove consistency with the signed use,
+  renewal history and admission evidence. Preserve one source across
+  renewals. Distinguish an unused handle from an omitted issuer
+  record by independent coverage. If a necessary edge cannot be
+  proved under [L](persona-privacy-hidden-use.md#withdrawal),
+  stop. Do not retain a spent ticket past its lease or extend a join.
+- The execution owner binds the approved measure, revision, interval
+  and topic to the X1 target. Check that the input from eligibility
+  covers that very target. A bare assertion by either office cannot
+  move the effect to another person. Resolve topic membership inside
+  MPC. Keep the instruction and grouped results away from the issuer.
+- No operator may reuse a live ticket handle outside its authorized
+  purpose. Start with one logical issuer and its replicas. Exercise
+  migration or multiple issuers in separate scoped counts. Do not
+  combine audiences or count the same source twice.
+
+Prove that the H joins cover every eligible renewal and replica,
+including a grant consumed just before a status cut. Bind a source
+to the correct qualification without giving a single party both
+maps. Test substitution of one valid handle for another as well as
+omission. Keep only the authorized minimal associations through L.
+A missing binding cannot mean "unaffected". A profile needing a new
+link, operator view or clock must return to P112-017 for review.
+Do not publish individual I3 slot changes alongside this experiment.
+Such a second output would undo the privacy comparison. Existing
+P015 admission and independent revocation checks still apply.
+
+### Eligibility coverage under L {#coverage}
+
+**Candidate for testing.** Commit every potential handle to a private
+qualification log for its entitlement before the ticket can leave
+eligibility. Bind inserts to the same qualification and L cutoff.
+Make retries idempotent and include every device, replica and renewal.
+Require an independently witnessed, ordered checkpoint over all
+partitions through the cut. Pin advancement against rollback and
+forks. Test a checkpoint delayed past Q or ticket expiry. Defer
+without extending either deadline. Pad updates on the common
+schedule. A witness receives only a hiding batch commitment,
+never an entitlement or its activity.
+
+**At redemption.** Use the latest independently witnessed checkpoint
+required by the common schedule at the instant of the serialized
+spend. All replicas must agree on it. The holder proves inclusion
+of this ticket's handle under the same hidden entitlement against
+that checkpoint. Verify locally. No callback or handle-specific
+update request. A later required head invalidates a prepared proof
+before spend. Defer on missing coverage without extending Q or the
+ticket lease. Refuse a proved fork, rollback or substitution.
+A retry of an accepted spend cannot create a new spend.
+
+Treat the presentation as an issuer observation in MH03. Hide the
+entitlement, any stable lookup label or path, the position and the
+first checkpoint containing the entry. Only the current common head
+may be visible. Check that updates can be obtained without exposing
+redemption. A single possible insertion interval can itself reveal
+timing. Measure that residual from the ticket's permitted view.
+
+**At the counting cut.** Use the checkpoint required for this
+decision, even if it is newer than the one used at redemption.
+Inside MPC verify that the supplied set is exactly the live range
+for the X1 target. Check origins, continuity from the previous cut
+and authorized expiry. Cover unused tickets too. Verify the issuer's
+complete live obligations independently. Bind both offices' coverage
+to the mandatory cut.
+An inclusion receipt, an office's own latest head or signatures
+on the selected rows alone cannot certify a complete live range.
+
+Use synthetic checkpoints first. A gap or missing checkpoint defers
+the dependent decision. A proved omission, equivocation or invalid
+opening fails verification. Neither returns a bit. Test recovery
+of the same head and timely erasure of rows, openings and backups
+at L. Do not retain a chain of linkable per-person commitments.
+This is a proof obligation. No witness, log or extra access is
+authorized by H. If completeness needs a new view or longer retention,
+stop and return the design to P112-017.
+
+**Design precedents only.** Investigate [CONIKS](https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/melara)
+first under [P112-026](private-reconciliation.md#reuse). Then compare
+[SEEMless](https://www.microsoft.com/en-us/research/publication/seemless-secure-end-to-end-encrypted-messaging-with-less-trust/)
+and [Parakeet](https://www.ndss-symposium.org/wp-content/uploads/2023/02/ndss2023_f545_paper.pdf)
+for checkpoint consistency and audit. Verify issuer privacy and
+erasure separately. Reject a design that exposes a stable entitlement
+label to the issuer or retains recoverable per-entitlement history
+past L, including in update material, replicas or backups.
+
+### Issuer observations at redemption {#issuer-observations}
+
+For MH03 use two new keys, two handles and two distinct contexts.
+In one history the handles belong to one entitlement, in the other
+to two. Hold public acts, issuer-visible uses, timing, routes and
+the schedule fixed. Match the padded background load. Compare
+distributions over fresh proofs, including sizes, failures, retries
+and restored state. No issuer or coalition of its replicas may
+distinguish the assignments beyond the predeclared limit. Repeat
+with different insertion rounds under the same redemption head.
+Use a checkpoint cadence allowing more than one insertion round
+within the original ticket lease. If that is impossible, record
+the timing bound and leave this comparison unresolved.
+Detect controls with a stable entitlement label and a disclosed
+first checkpoint separately. Report timing learned from existing
+inputs separately from any additional signal in the proof. Stop
+if the proof needs a new issuer view under H.
+
+## F-02. Fit qualification and spend inside Q {#issuance-clock}
+
+Use the [r2 preparation clock](persona-privacy-baseline.md#clocks)
+and [H clearance rule](persona-privacy-hidden-use.md#rounds).
+In this synthetic trace `u` measures seconds from preparation.
+The qualification service emits a padded checkpoint every ten
+seconds starting at 5, including when there are no insertions.
+Spend and issuance have their own protected order. These faster
+checkpoints never advance status or grant a threshold observation.
+
+| u | Ordered event and expected evidence |
+| --- | --- |
+| 0 | Reserve privately. Q ends at 300, or sooner at an earlier applicable cutoff. The next status boundary is 120. |
+| 20 or 30 | In separate runs propose the same kind of qualification. Witness the insertion at 25 or 35 respectively. |
+| 40 | Deliver the effective ticket on a common schedule with the same visible terms. Fix its exclusive expiry at 320 in both runs, within five minutes even from 20. Hide the insertion round. |
+| 55, 60 | Use head 55 at serialized spend at 60. Verify current clearance. Require independently covered issuance and custody at 60. The grant expires at 360. |
+| 120 | Cover the grant at the new status cut. Recheck clearance locally before release and again at handoff and effect admission. |
+| 130, 140, 150 | In the timely run sign, commit and deliver the decision, then hand off at 150. Verify admission within Q and the grant. Never wait beyond 299 under this preparation. |
+
+In this trace qualifications take effect only at a witnessed
+checkpoint. For cut 120 verify head 115 **and** independent closure
+through 120 under this rule. No insertion can take effect in the
+gap before 125. Include the separate issuance evidence through 120.
+A spend proof using 55 cannot certify this later cut.
+
+Keep traffic, visible deadlines, spend time and size identical for
+the two insertions. Race two replicas at 60. Require one spend and
+one grant. On another run delay the first spend to 66 with head 55.
+Require head 65 and a fresh presentation before any spend. A stale
+proof cannot consume the ticket. An unavailable mandatory head
+defers. A retry of an accepted spend can recover only the existing
+result, subject to current clearance and the original lease.
+
+In separate runs withhold qualification coverage past Q and past
+ticket expiry, and delay grant coverage to 300 and 420. No late
+release. Probe each deadline at offsets −1, 0 and +1 second,
+including after restore. Isolate the ticket and grant expiry checks
+from Q. At 319 the original preparation has already expired. Only
+a separately valid new preparation may use a cached grant before
+360, without another qualification or spend. Test the cache hit
+with and without current clearance. Charge every wait, retry, proof
+and clock margin to the original limits. Keep the single-insertion
+timing control in MH03. A candidate that needs a new issuer
+observation goes back to P112-017.
+
+## F-03. Resolve both time boundaries {#boundaries}
+
+Use [NP08](nym-personas-and-operation-proofs.md#public-correlation).
+Time t is in seconds relative to the decision at `t_K`, immediately
+**after** cut 0. Use a 24-hour epoch [−43200, 43200). Here 43200
+is its end, not the length of the separate C-07 calendar comparison.
+Take Ola's NP08 publications at −3600 as admitted inputs. Disconnect
+her immediately and let her W grants expire before 0. Require zero
+further traffic from her. Use separate runs for delayed and new
+submissions. Keep Z outside W throughout.
+
+For a separate trace including actual preparation, start F-02 at
+t = −3720. Issue at −3660, cover at −3600, hand off at −3570 and
+disconnect after admission at that tick. Expiry is −3360. Expect
+the same outcomes. Do not assume instantaneous publication at the
+first coverage boundary in a timed run.
+
+Order changes by the [H round rule](persona-privacy-hidden-use.md#rounds).
+Cover I3 by 300, including when no question is due. Apply an earlier
+mandatory cutoff if applicable. Exercise empty rounds. From the first
+missing required cut defer dependent work. Waiting until 900 to start
+exclusion fails this test. Count queues, execution, propagation and
+clock uncertainty against the original 900 seconds. Neither recovery
+nor another attempt restarts that clock.
+
+### Normal admission and injected probes
+
+Use [C-02](private-threshold-counting.md#opportunity) and
+[C-04](private-threshold-counting.md#commit) with the
+[C-07 clock](private-threshold-counting.md#reference).
+For example, before boundary B, take [B − 10, B − 1), guard one
+tick, zero clock error and two ticks for accounting. D = B − 1,
+d = B − 4. In the admission arithmetic the last evaluation is
+B − 5 for one prefix and B − 6 for two. Require sufficient measured
+margin for the actual plan. Refuse an evaluation at B − 1 on that
+basis. Test normal admission separately from the probes below.
+
+Inject one synthetic atomic evaluation and acceptance check at t
+with exact bounds [t, t] from p = t − 1 and q = t. This tests the
+current-cut predicate alone, including cases that cannot be booked.
+Use a fresh history per instant and phase. For disclosure row
+three test a proposal alone, then independently a release request
+with valid consent. In the release run prebook the proposal at 150.
+Cut 0 still applies, so all three proposals succeed. Keep the
+attestation valid for 900 seconds and bind the actual request before
+the probe. For coordination row two use one opportunity with no
+earlier pair. All additional sources are present by −135. No
+correction in these probes.
+
+| t | Required cut | Other sources W1/W2/Z and eligible ADC intents | Participants W1/W2/Z and first pairs |
+| --- | --- | --- | --- |
+| 299 | 0 | 4/7/4, all three | 2/3/2, all three |
+| 300, 301 | 300 | 3/6/4, W2 and Z | 1/2/2, W2 and Z |
+| 899 | 600 | 3/6/4, W2 and Z | 1/2/2, W2 and Z |
+| 900, 901 | 900 | 3/6/4, W2 and Z | 1/2/2, W2 and Z |
+
+Repeat without I3. All three pass at every probe. Withhold the
+common mandatory cut and require `Deferred` for all three. A gap
+specific to W leaves Z usable only with independent proof of its
+complete basis. Refuse an established stale cut even at age 300.
+An interval spanning the boundary defers. Recheck a sequential
+positive across the boundary and spend the point without accepting
+a stale intent. No other question follows a failed proposal.
+
+At two independent readers check only the
+[proof at commit](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
+or the accepted first pair. Reject evidence stale at acceptance.
+Neither a missing publication nor a change of individual slots proves
+selective withdrawal. Require no such changes for I3 or correction.
+
+**Delayed delivery control.** In a separate ADC history admit all
+sources before −600. Book proposal at −450 and release at −150.
+For the accepted release fix the first [Artifact Delivery hand-over](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#release)
+deadline at 30. Hand over at −60 and deliver at 901 under a valid
+delivery lease. Both readers must verify the historical release.
+In a separate run miss the first hand-over deadline. Require no
+late first submission and no second commit. Repeat late receipt
+for a pair accepted before I3 under its own delivery rules.
+
+## F-04. Follow each contribution through expiry {#continuity}
+
+Compare the harness's contributing sets before comparing bits.
+Run the following transitions on both purposes with otherwise
+eligible sources. Apply the original-author exclusion and the
+participation rule separately. These independent variations do
+not add observations to a live schedule.
+
+| Transition | Required result for the affected source |
+| --- | --- |
+| Unused ticket, or spent ticket and unposted grant | Zero. Keep eligibility's potential association on the same L schedule as for actual use. |
+| One admitted report, copied and renewed through two grants | One. Verify both paths and their common source before counting. Expiry of both grants alone leaves one. |
+| I2 in W | Keep the one existing contribution. Refuse new use at both producer and Agora, including delayed submissions, unused tickets, renewals and cached grants. |
+| I3 in W | Same posting bar. Remove the source privately through every covered path, including an expired grant with surviving influence. An unrelated source stays. |
+| Correction or end during the epoch | Restore at the required cut only if otherwise eligible. Preserve independent revocation, retraction, participation withdrawal and other effective exclusions. A withdrawn coordination permission alone does not remove ADC weight. |
+| History already accepted | Preserve the release or first pair. Do not rearm the slot or assert live support. |
+| Epoch end | Zero old weight. Erase the joins even during appeal. A continuing bar applies to the next epoch's new admissions. After it ends require an independently admitted new contribution. |
+
+In a synthetic composition control supply two independently valid
+exclusions. Correct one, then the other. Expect zero until both
+cease. This tests the adapter without authorizing overlapping
+sanctions under P113. Reject a revision for another target.
+An unknown effective order defers. Test correction just before, at
+and after epoch end without carrying a private association forward.
+
+Inspect state after each deadline and after restoring an older replica.
+Erase each transient input after use, preparation by Q, ticket and
+spend details by ticket expiry, and associations by their original L
+at the latest. U bounds the counter independently. Test an earlier
+ceiling that prevents full coverage. Defer the route before relying
+on it. Follow [C-06](private-threshold-counting.md#retention) for
+attempts, aggregates and acceptance evidence. An appeal cannot
+authorize a second opening or reconstruction of H inputs.
+
+## F-05. Close the schedule and account for every point {#histories}
+
+In the ordinary histories below, use separate exact-tick epoch
+pools. Close applications at −600 and admission at −500. Fix every
+point, including later conditional points, before the first check.
+Bind the mandatory completion rule and deadline d at admission.
+Do not use the single-round calendar for a multi-round schedule.
+For evaluation at e use [e, e + 20), D = e + 20, d = e + 17.
+Use the C-07 concurrent offsets +1 and +2 for contributions, +3
+for the first observation and +4 for a sequential acceptance.
+Run each history once per witness plan. In the atomic run the
+owner learns the result at e + 3 only after resolution. In the
+sequential run a positive bit at e + 3 still needs acceptance at
+e + 4. All table times denote evaluations unless labeled otherwise.
+Assume capacity ten, one duty per point per step, sufficient
+permissions and no retransmission. Keep the protected author quota
+and the public projection limits distinct. Test calendar, contention,
+private draw, retry and expiry separately under MI03–MI05.
+
+### Disclosure fixture {#fixture}
+
+Use three separately authorized original-epoch conditions with
+N = 4. Their protected authors are distinct from the participant
+under review. The harness computes the following reference counts
+after original-author exclusion and the indicated effects. In the
+base fixture include one contribution by Ola in each matter under
+distinct keys, other independent sources and one unused ticket.
+Z is outside topic W. Keep all three decisions separate.
+
+| Synthetic run | W1 | W2 | Z | Expected private decisions in that order |
+| --- | --- | --- | --- | --- |
+| Before the measure or after grant expiry alone | 4 | 7 | 4 | met, met, met |
+| I2 | 4 | 7 | 4 | met, met, met |
+| I3 | 3 | 6 | 4 | below, met, met |
+| I3 with W2 initially at four | 3 | 3 | 4 | below, below, met |
+| I3 with four independent contributors in W2 and no Ola there | 3 | 4 | 4 | below, met, met |
+| Timely reversal of I3 in the first fixture, all else eligible | 4 | 7 | 4 | met, met, met |
+
+In rows four and five start with four sources in W2. Replace Ola
+by a control author in the fifth. Keep visible reports comparable
+and compare both against the reference. This catches a blanket
+withdrawal in W2. Each row has its own fixed inventory. Seeing W2
+still meet the threshold in the third row cannot establish that its
+seventh contribution was removed. Never lower N or probe a subset
+of a live condition to find out. Test corrections on fresh authorized
+evaluations before release. Preserve an earlier commit separately.
+
+Admit each protected original before intake and the remaining
+sources by −300. For each condition book a proposal at −150 and
+release at 450. In row six alone prebook release at 650 instead.
+Correct I3 at 400, covered at 600. All three proposals meet the
+threshold in every row. Use a 900-second attestation lifetime,
+explicit pre-authorization and a valid executor request with the
+exact intent ready before each release check. Ola is a contributor,
+distinct from the condition authors and executors. Each row has
+six completed points, including negatives. In order expect
+3, 3, 2, 1, 2 and 3 accepted releases. Only accepted releases
+reach recipients.
+
+Repeat in confirm mode. Withhold the author's confirmation or
+the voluntary executor request. In either case no release check
+is due, no bit is returned and no owner miss is recorded. Repeat
+with timely confirmation and an eligible request. Require the same
+decisions as under pre-authorization.
+
+In separate histories obtain `below` at proposal. The dependent
+release is ineligible. A later correction can support a new proposal
+only at a separately prebooked point with fresh authority and a
+still available slot. Verify the same limits with I3 absent.
+
+### Coordination fixture {#coordination-fixture}
+
+Test [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination)
+independently of the [disclosure fixture](#fixture). Keep its offline
+author, separate W1, W2 and Z decisions, 24-hour epoch and X1 order.
+Use a policy minimum of two. Ola qualifies once in each matter,
+under distinct keys. A renewal and a forward add no source. Her
+grants expire before `t_K`. Each other source below is independent.
+Use eligible, consenting reports unless testing exclusion.
+
+**Synthetic clock.** Preassign opportunities ten minutes apart,
+at seconds −150, 450 and 1050 relative to the test order. Fix
+the schedule before introducing I3. At −150 each matter contains
+only Ola, except for her replacement in W2 in the last row.
+Admit all additional sources at −135, after the first checks finish.
+For example, start at −420, issue at −360, cover at −300 and finish
+within Q before −120. Maintain five-minute status rounds from
+admission, including cuts at −300, 0, 300, 600 and 900. Order I3
+just after the cut at 0. Require it in force by 300 even if the
+next opportunity is later. Missing coverage suspends
+dependent action from that boundary. No read, retry or sanction
+can move the schedule.
+
+| Independent history at 450 | W1 | W2 | Z | First pairs to freeze |
+| --- | --- | --- | --- | --- |
+| No measure, or I2 alone | 2 | 3 | 2 | W1, W2, Z |
+| I3 | 1 | 2 | 2 | W2, Z |
+| I3 with one fewer independent source in W2 | 1 | 1 | 2 | Z |
+| Same sparse W2, replace Ola there with an independent author | 1 | 2 | 2 | W2, Z |
+
+These numbers belong to the reference harness. The second row
+detects a blanket ban on W. The last two distinguish private
+exclusion from a ban on the matter. In a separate continuation
+of row two correct I3 at 700 and cover it by 900. Only W1 can
+emit from the 1050 check. W2 and Z have already emitted.
+In another history admit the second W1 source at −450, so that
+the −150 check commits a W1 pair. Deliver the frozen pair at 901.
+Its historical proof must still verify. Expect no W1 evaluation
+at 450 or 1050, even after correction. Separately admit the second
+source at −135 and retract it at 60. With no other W1 source, this
+transient crossing produces no pair.
+
+| History | Due checks completed | Of which below | First pairs | Later points made ineligible |
+| --- | ---: | ---: | ---: | ---: |
+| Row one | 6 | 3 | 3 | 3 |
+| Row two | 7 | 5 | 2 | 2 |
+| Row three | 8 | 7 | 1 | 1 |
+| Row four | 7 | 5 | 2 | 2 |
+| Row two with correction | 7 | 4 | 3 | 2 |
+
+### Disposition controls {#accounting}
+
+Reconcile all six or nine obligations privately. An ineligible
+point has a disposition without a query. An accepted pair counts
+once across both records. In separate histories withdraw consent,
+prove an owner miss, then lose the evidence needed to prove that
+miss. Expect a lawful stop, one owner miss and a coverage gap
+respectively. Interruption after acceptance never consumes a second
+point. Use the [C-05 precedence](private-threshold-counting.md#completion).
+
+Close the epoch at 43200, seal by 43350, review once at 43500
+and erase by 129600. Three conditions or slots fall below the
+reference cohort of ten. Require suppression even if the private
+arithmetic is correct. Run the separate C-07 ten-member control.
+No case identifiers, exposed counts or additional observer rights.
+Supply the histories to [P112-026](private-reconciliation.md#acceptance)
+for its independent tests. MI05 cannot substitute for that verdict.
+
+### Same inventory, different questions {#joint-fixture}
+
+In two independent histories use the original epoch, minimum two
+for both purposes and a protected author A. B and C are other
+sources. Keep all authorizations except those varied here fixed.
+
+- A allows coordination and B participates. Only A and B have
+  reports. Coordination reaches two. Disclosure has just one
+  other source and stays below threshold.
+- Admit A, B and C for disclosure. A and C are protected and
+  exclude coordination. Only B participates. Disclosure reaches
+  two others. Coordination stays below threshold.
+
+Repeat the second history with C also allowing coordination.
+Both reference decisions are positive at the same minimum and scope. Swap
+their proofs. Refuse both swaps even if the same operator is
+authorized for both purposes. A proposal to open a room is never
+an ADC proposal, a membership grant or consent to publish the story.
+
+These synthetic histories test decision semantics in isolation. Apply the
+[MV3 control](private-threshold-counting.md#reference) before
+combining observations. The two-report example establishes the
+decision rules. For the inference test admit A, B and C in all
+runs. Vary the surviving subset as in C-07 so that neither answer
+alone determines the total.
+Passing the proof swaps alone cannot admit that combination.
+
+## F-06. Decide what the observations reveal {#inference}
+
+Predeclare the observer, allowed inputs, protected fact, matched
+histories, classifier, comparison profile and rejection bound.
+Record the observer's prior knowledge before adding each output.
+Never give private test truth to the observer being scored.
+
+| Trial | Discriminating observation and expected result |
+| --- | --- |
+| [MV1](private-threshold-counting.md#owner-view), MH03 | In disclosure rows four and five give the owner the same visible inventories, pre-exclusion totals, successful proposals and knowledge of a single isolated I3. W2 becoming negative identifies the history with Ola there. |
+| [MV2](private-threshold-counting.md#emission-inference), HC08 | In coordination rows three and four the projection owner can distinguish W2 at the first witnessed result for the 450 check, at 453 in the timely run. A reader with delayed delivery can see identical silence at 43499. Process all due deliveries before observing 43500 and 43501. Only complete delivery proves no pair. Inferring no crossing also requires complete checks and guaranteed commit on success. |
+| [MV3](private-threshold-counting.md#joint-inference), HC02 and HC08 | Under the [C-07 prior](private-threshold-counting.md#reference), with admitted A, B and C and only A and B surviving, the two decisions together fix the total and participation of A. Refuse joint authorization before reservation. Inject the answers only into the comparison harness. Repeat with unequal minima, later epochs and cooperating owners. |
+
+For the isolated W2 controls classify a negative W2 decision as
+participation by Ola. With the stated knowledge and one history
+of each kind, expect one true positive and no false positive.
+The difference in positive rates is one. This can establish
+participation without identifying a particular nym. Score balanced
+trials by the absolute difference between true and false positive
+rates. Report both rates, the score and its uncertainty per view for
+outputs alone and for all allowed observations. Remove knowledge
+of I3, vary other concurrent changes and repeat. Keep the public,
+owner, witness, issuer and combined views separate. Include existing
+office collusion and archive exposure in the report. In the
+[two-office control](private-threshold-counting.md#limits) expect
+the shared handles to permit linkage without MPC. Reject a claim
+of protection against that coalition. Test for additional linkage
+within the declared fault bound separately.
+
+Require zero additional distinguishing information in deterministic
+equal-view controls, including eligibility's redeemed versus unused
+histories. Detect the seeded labels, timing disclosure, issuer match
+list and public exact-count leak. Failure to detect a control
+invalidates that measurement. For permitted output inference compare
+the same histories against Alpha, following the
+[LV6 method](../112-nymosium.md#mpc-acceptance). Match admissions,
+effects, thresholds and observer knowledge. If there is no equivalent
+observable, mark the comparison unresolved. Pin an H
+ceiling per protected fact before running. Reject excess under
+either bound. A negative control is evidence about that configuration,
+not proof that a different configuration is safe. A prohibited join
+or a newly determined protected fact under MV3 cannot be waived
+by a statistical threshold.
+
+## F-07. Separate the design decision from execution {#verdicts}
+
+P112-025 fixes the questions and expected observations. For a design
+decision P013, P015, P112, P113 and the privacy reviewers must agree
+that the following checks have determinate answers from the named
+owner rules. Record disagreements before freezing this revision.
+
+| Review | Check without an implementation |
+| --- | --- |
+| F-01, F-02 | Trace qualification, spend and withdrawal to independent obligations. Deleting a pre-signature event must be detectable. Locate every cutoff and the two distinct insertion intervals under one spend head. |
+| F-03, F-04 | Derive the six probe outcomes and separate them from legal booking. Check both renewal paths, effect scope, the last live cut, erasure and a continuing restriction with no cross-epoch join. |
+| F-05 | Recompute all ADC and coordination rows from the P013 rules. Balance each schedule, including spent negatives and ineligible points. Confirm the distinct treatment of accepted history. |
+| F-06 | Reproduce the two W2 distinctions and the forbidden joint inference. Name the observers, controls, assumptions and stop rules before collecting observations. |
+| F-07 | Assign each case, recipient and evidence gap. Check that either purpose can stop without claiming a result for the other. |
+
+### P112-027. Execution and reuse {#execution}
+
+1. Reuse the [P112-024 design](private-threshold-counting.md#reuse)
+   and its [trust boundary](private-threshold-counting.md#trust).
+   Obtain independent executable owner decisions from
+   [P013-ADC-012](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests)
+   and [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination)
+   for the respective arms. Implement the clear reference independently
+   of the protected comparison. Reuse P015 grant lineage, P113 order
+   and P013 admission and acceptance journals. Keep policy, consent,
+   participation, publication and latches with their owners.
+2. Before each run bind a manifest to the design revisions, exact H
+   profile, fixture and independent expected outcomes. Pin purpose,
+   authority, partition coverage, cut sequence, observer coalitions,
+   load, calendar, witness plan, failure schedule, device class,
+   proof configuration and retention deadlines. Require all three
+   parties. Run with all healthy, then with one faulty at a time.
+   Repeat the C-05 coalitions,
+   including witness gaps, and separate their observations from
+   out-of-model collusion. Predeclare sample sizes, confidence
+   rule, inference ceilings and limits for bytes,
+   memory, latency and availability. Commit to synthetic inputs and
+   the run plan before observing outputs. Report deviations separately.
+3. Run MI01–MI05 independently for each purpose, then its MH or HC
+   cases. Test issuer privacy in both. For HC02 test the coordination
+   permission and intent alone first. For HC08 test MV2 alone first.
+   Mark the joint portions pending until both references exist.
+   Start with the semantic model. Distinguish an injected test, a
+   model comparison and an isolated implementation trial. Include
+   [P104 review](../104-post-quantum-cryptographic-migration.md#persona-review)
+   before claiming proof, transport or archive protection. No selection
+   of an operational suite follows from a successful model.
+4. Once both references are available, complete the HC02 proof swaps,
+   HC08 combined views and MI04 joint controls on aligned histories.
+   Run forbidden combinations only as isolated controls. A missing
+   reference leaves composition unresolved without blocking review
+   of the other purpose. For each tested profile check all
+   [consumers of influence](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers).
+   Attempt to reuse historical success in feeds, room membership,
+   promotion, propagation, ranking and reputation. Require disabled
+   paths to stay disabled. Inventory any new consumer before G4.
+5. Deliver per-case evidence or the precise stopping reason to
+   [P112-018](persona-proof-feasibility.md#verdicts) and each owner.
+   Report the manifest reference, aggregate measurements, scope and
+   verdict within the approved views. Reproduce synthetic histories
+   from the fixture, never from retained production joins. Reuse
+   findings with P112-026. P081-024 decides extraction independently.
+
+| Verdict per profile and purpose | Required evidence |
+| --- | --- |
+| G1, separation | MI04 and the MH03 issuer controls on both paths. Include MH03 for disclosure or HC08 for coordination, timing, omissions, office coalitions, recovery and public outputs. Compare MV3 separately for the joint view. |
+| G4, enforcement | MI01–MI03 and MI05, MH01–MH02 and MH04 for disclosure or HC01–HC07 for coordination. Check complete origins, current effects, accepted history and every live or disabled consumer. Include all failure and retention cases. |
+| G5, protection and cost | NP02 and NP10 cases for that purpose, P104 review and evidence for the actual inputs, issuer presentations, computation, acceptance proofs, archives, erasure, load and deadlines on the declared equipment. |
+
+Use `pass`, `reject` or `unresolved` per tested claim. A demonstrated
+violation rejects that claim. An untested path, missing prerequisite,
+inconclusive measurement or unpinned bound stays unresolved. Preserve
+failures alongside unknowns. A model can refute a design assumption.
+A positive model result covers only the modeled behavior. Report
+disclosure, first emission and composition separately. Two passes
+cannot authorize their combination. A documented rejection can close
+the corresponding trial. An unrun arm remains open. None of these
+outcomes enables H or settles G2, G3 or G6.
+
+Close P112-027 for the pinned H design only after both individual
+reports and the joint assessment have a result or a documented
+rejection that rules out further work on that path. If an arm is
+rejected, record why the combination is disabled. Preserve any
+untested joint claim as unresolved. A missing prerequisite alone
+cannot close the task. Record H+hold separately if tested.
+
+## Acceptance {#acceptance}
+
+### Assignment to P112-018 {#np-map}
+
+Each case has one primary NP assignment. Reuse its evidence in
+other reviews. LC references are comparisons for P112-010 only.
+
+| Review | Common | Disclosure | Coordination |
+| --- | --- | --- | --- |
+| NP02 · Binding and coverage | MI02 | MH02 | HC03 |
+| NP08 · Selective effect and commit | MI01, MI03 | MH01 | HC01, HC02, HC04 |
+| NP09 · Observations | MI04 and MH03 issuer controls | MH03 | HC08 |
+| NP10 · Failure and recovery | MI05 | MH04 | HC05, HC06, HC07 |
+
+### Disclosure and common H inputs {#disclosure-acceptance}
+
+| Case | Expected result |
+| --- | --- |
+| MH01 · NP08 and LC05 | Reproduce all [fixture rows](#fixture) offline. Run the [six probes](#boundaries) and [expiry transitions](#continuity). With complete coverage require exclusion by 300. Reject a stale result even at 899. Verify the full 900-second execution budget separately. With a gap defer even at 900 and 901. Preserve Z and another author's weight. At each point require two readers to verify only committed releases, reject stale-at-commit evidence and observe no I3 slot update. A withheld release produces no public result. Test a continuing effect in a new epoch without reusing the old joins. |
+| MH02 · NP02 and LC07 | Run the [independent origin controls](#origins) and [Q trace](#issuance-clock). Cross devices, replicas, renewals and unused tickets. Give Ola one W2 admission path. In separate trials drop its redeemed handle at the issuer and its qualified handle at eligibility. Also leave it out before checkpointing and attempt redemption. Advance the required checkpoint between proof and spend. A proof for the old head cannot support a new spend. In row four the unchecked omission changes `below` to `met`. In row three it leaves `met` unchanged. Require no grant on a missing inclusion proof and no decision bit on incomplete coverage in either row. Omit an unused ticket too. Replay a stale checkpoint and fork one replica. Withhold an anchor and require deferral. Test a valid but unrelated X1 commitment and conflicting revisions. Check the original L cutoff and no fresh act lookup. |
+| MH03 · NP09 and LC08 | Hold public observations fixed. For the eligibility comparison keep applicants and qualifications fixed. Vary redemption without publishing. Require identical eligibility views for unused and used tickets, including cleanup. Run the [issuer comparison](#issuer-observations) with one and two entitlements. Detect both seeded leaks. Compare computing parties, both offices together and independent readers. Separately run [MV1](private-threshold-counting.md#owner-view) on rows four and five with pre-I3 proposals. Give the owner both inventories, exact baseline counts and the ordered proposal and commit bits with their times. Measure W2 participation and candidate-pair narrowing. Include release timing. Detect two flips in row four and only W1 in row five. Detect grouping by one-sided PSI. Measure sparse rounds and correction. Reject any excess over H's own limits as well. |
+| MH04 · NP10 | Balance the [dispositions](#accounting). Inspect every retained view at expiry and after restore. Require zero traffic from Ola after disconnect. Distinguish the first hand-over deadline from later delivery. Test missing consent and an absent executor request. Simulate an interrupted run and a correction after epoch end. Preserve appeal and historical evidence without new weight. Record costs and any need for extra retention. |
+
+### P013-COORD-001 and P112-025 acceptance {#coordination-acceptance}
+
+P013 supplies the independent expected decisions. P112-027 tests
+them under H. Repeat MH03's issuer comparison for coordination
+even if disclosure is unavailable. Separate the [joint portions](#execution)
+of HC02 and HC08. Record one verdict per configuration, purpose
+and case. A reference trace cannot qualify a proof system.
+
+| Case | Expected result |
+| --- | --- |
+| HC01 · Eligibility | Reproduce all [coordination rows](#coordination-fixture). Vary grants, copies, retractions, status and two nyms for one source. Count each eligible source at most once per scope. Verify I2, I3, correction and Z with the offline author and no public I3 slot update. Run all six independent [boundary tests](#boundaries). |
+| HC02 · Purpose | Run [both asymmetric histories and the swaps](#joint-fixture). Omit the participation flag, then supply explicit permission. Check unchanged ADC consent. Even at threshold withhold both records when the audience cannot learn the context. Reject a different audience, purpose, minimum, epoch or authority. Allow no automatic enrollment or disclosure. |
+| HC03 · Coverage | Repeat MH02 for coordination, including both independent prefixes and the spend race. In coordination row three omit Ola's W2 handle on either side. An unchecked omission would allow a pair. Refuse the invalid proof with no emission. Drop quorum or the required cut and defer. Repeat in row two, where both two and three would meet the threshold. A matching outcome alone cannot pass. |
+| HC04 · Commit | Cross and drop between opportunities. Emit nothing. On the sequential path pause after a positive result. Advance the status round, inventory, effect or participation head before commit. Require no stale pair even with a valid preparation timestamp. Substitute a receipt from another opportunity. Reject it. With an unchanged basis race two workers. Freeze exactly one pair. Rotate the key and refresh policy under the same authority. Require no new pair. At or after epoch end refuse first emission. Check status ages 299, 300 and 301 seconds independently of the required round. |
+| HC05 · Crash | Crash before commitment, after acceptance but before finalizing drafts, after signing and between deliveries. Before acceptance require fresh authority once the original check is spent. After acceptance recover the bound pair from the owner journal and receipt without recounting. Reuse saved signed bytes on retry. A partial pair cannot authorize a room step. Restore an old cache and replay a foreign pair. Neither rearms nor claims the local slot. Defer on uncertain history. |
+| HC06 · Readers | Two independent readers verify the pair offline after expiry. Reject a substituted proposal, status cut, threshold link, missing proof or incompatible version. Compare two and many sources. Inspect envelopes, proof size, local views, feeds, audit exports and logs for filtered counts, contributor record IDs, commitments usable for guessing and hidden per-source changes. Detect a seeded v2 leak and a size that scales with the count. |
+| HC07 · No polling | Poll, restart and rebuild before and after the crossing. Lose a negative response, race a second replica and retry the same opportunity with a changed cut or nonce. Require zero extra evaluations and no public negative result. Confirm the original pair survives an I3 drop, correction and epoch end. A new action requiring live support cannot rely on that pair. |
+| HC08 · Inference | Apply the [observer controls](#inference) and MI04 to MV2 alone, to MV1 plus MV2 and to [MV3](private-threshold-counting.md#joint-inference). Require the exact-count control to fail joint admission. Repeat with separate owners sharing their permitted observations. Vary sparse and mixed cohorts, retries and delayed delivery. Test the public observer, projection owner, ADC owner and their combined view. Compare coordination rows three and four at 43499, 43500 and 43501 with visible and hidden participation. Require the [MV2](private-threshold-counting.md#emission-inference) inference only under the stated completeness assumptions. Detect the two-public-report control. Reject excess inference or a hidden link across purposes. |
+
+## Failure modes and trade-offs
+
+| Failure | Disposition |
+| --- | --- |
+| Missing decision evidence or a required computing party before a bit is released | Defer without a bit. Preserve a spent point and account for the interruption. Never classify it as a negative count. |
+| Evidence lost after a bit was delivered | Record the exposure. Withhold an unverified acceptance. A gap in audit closure alone cannot undo a verified acceptance. |
+| Correct count from an incomplete export | Reject the route if it accepts the export. Never fill gaps from a public status change or an author callback. |
+| Sparse observations determine a protected fact | Preserve the inference result even if the answer was correct. Withhold an unsafe combination. No additional queries to diagnose it. |
+| Faster checkpoints or protected proof updates exceed the load budget | Record the affected phase and budget. A longer lease or wider operator view requires its own upstream review. |
+
+## Open questions and next actions
+
+- Can independent qualification and spend evidence fit the existing
+  H views and deadlines at peak load? A new view or longer retention
+  requires P112-017 review. No fallback to a public per-source update.
+- Can either observer policy pass on sparse inputs? If only one arm
+  survives, keep the other disabled and preserve the joint rejection.
+- Complete the design review above. P112-027 records execution
+  separately. P013 retains both domain decisions and P112-018
+  retains the feasibility verdict.

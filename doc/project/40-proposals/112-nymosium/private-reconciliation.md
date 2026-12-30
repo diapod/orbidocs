@@ -8,7 +8,7 @@ Based on:
 - [Challenge 002](../../10-challenges/002-sybil.md), [Vision](../../../normative/20-vision/en/VISION.en.md)
   and [P081 horizontal primitives](../081-horizontal-protocol-primitives.md#private-reconciliation)
 - [P112-024 availability review](private-threshold-counting.md#availability-review)
-  and [P112-025 qualification coverage](private-threshold-counting.md#coverage)
+  and [P112-025 qualification coverage](hidden-use-counting-experiment.md#coverage)
 
 ## Executive summary
 
@@ -199,7 +199,7 @@ of each candidate before adoption.
 
 | Comparison | What stays with the owner |
 | --- | --- |
-| [P112-025](private-threshold-counting.md#coverage) | Verify the exact live range including unused tickets. Keep eligibility blind to redemption and respect L. |
+| [P112-025](hidden-use-counting-experiment.md#coverage) | Compare [independent obligations](hidden-use-counting-experiment.md#origins) with P112-027 evidence. Drop a qualified unused ticket before the first export and an issued renewal independently. Verify the exact live ranges without revealing redemption or extending L. No dependency on an H pass. |
 | [P114](../114-private-reputation-and-benefits-across-nyms.md#settlement) | Keep units and pools separate. Resolve uncertainty before returning a residual once. |
 | [P103](../103-electum-decision-and-voting-substrate.md#ballots) | Cover all admitted revisions. Electum decides which ballot counts and what evidence its profile retains or publishes. |
 

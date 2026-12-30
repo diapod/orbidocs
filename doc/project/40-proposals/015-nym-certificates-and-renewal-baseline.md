@@ -708,10 +708,13 @@ require unused and redeemed tickets on the same public L schedule
 to remain indistinguishable to eligibility in `H` and `H+hold`.
 Include retries, lost answers, restore and erasure. Require
 separate [NP08 withdrawal evidence](112-nymosium/persona-privacy-hidden-use.md#withdrawal).
-For [P112-025](112-nymosium/private-threshold-counting.md#handles)
-test protected issuer evidence of the full handle-to-source path.
+For [P112-025](112-nymosium/hidden-use-counting-experiment.md#handles)
+supply P112-027 with the expected grant and source transitions.
+Compare a spent but unpublished grant, an expired grant with live
+weight and a renewal on the [same source](112-nymosium/hidden-use-counting-experiment.md#continuity).
+Verify the complete issuer path against independent obligations.
 Several grants for one source still yield a single contribution.
-Test the [qualification checkpoint](112-nymosium/private-threshold-counting.md#coverage)
+Test the [qualification checkpoint](112-nymosium/hidden-use-counting-experiment.md#coverage)
 before any ticket leaves eligibility. Dropping even one potential
 handle or a matching issuer record must fail coverage. Preserve
 ordinary P015 validity and revocation tests without reporting
@@ -772,7 +775,7 @@ first-emission marker on restart and projection rebuild. Verify
 later deliveries at the original point without consulting a
 current source list.
 
-For [HC01–HC08](112-nymosium/private-threshold-counting.md#coordination-acceptance)
+For [HC01–HC08](112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance)
 exercise ages 299, 300 and 301 seconds with independent round checks.
 At 300 the age test alone passes. A previous round still fails.
 Also test a current signature over an incomplete snapshot, expiry
@@ -1060,7 +1063,7 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-013 | Separate private exchange format from authority and identity before release | todo | P015-003; P013-PEX-001 | The next inner revision or PEX offer triggers this migration before adding another wrapper. Adopt a versioned shape, explicit stable grant family, artifact identity and replay namespace, and purpose-bound signature domains with the version in the signed preimage. Coordinate the cutover with the [AD identity namespace enablement gate](013-whisper-social-signal-exchange/author-disclosure-conditions.md#executor-and-accountable-abandonment), preserve historical readers and require a separately adopted bootstrap policy. Requalify ordinary issuance, joining Gate B and the four ADC release cells together before release. | P013-DFR-004; P013-ADC-005; P013-ADC-006 |
 | P015-014 | Limit status correlation in the accountable profile | todo | P112-003, P015-013 format freeze | Supply issuer vectors for short leases, renewal only on current clearance, scheduled effect and status batches, urgent withdrawal within the original bound, sparse topics and restarts. Keep source withdrawal available until final influence. P112-005 checks issuance and P112-008 qualifies N09/N17 end to end. |
 | P015-015 | Bind narrow opinion and comment credentials after Alpha | deferred | P112-014, P112-005, P015-013 | Qualify [discussion credentials](#discussion-credentials) against AU01–AU08 issuer fixtures. Prove exact-use isolation, idempotent reservation and renewal, shared rating and thread cutoffs with timely erasure, refusal on missing continuity and verified succession without a cross-scope handle. | P035-021, P026-018, P112-015 |
-| P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Qualify [holder and key checks](#persona-credentials) across E, M and B. For each admitted configuration replay its [separate vectors](112-nymosium/persona-privacy-hidden-use.md#vectors) against the frozen r2 control. For hidden use race two redemptions, cross a status boundary and check that eligibility sees no outcome. Preserve the old issuer's refusal on reuse. At integration replay the [H coordination checks](#h-coordination) separately from disclosure for any configuration admitted for both. The P112-025 synthetic run does not depend on this implementation. | P112-020, P035-022 |
+| P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Qualify [holder and key checks](#persona-credentials) across E, M and B. For each admitted configuration replay its [separate vectors](112-nymosium/persona-privacy-hidden-use.md#vectors) against the frozen r2 control. For hidden use race two redemptions, cross a status boundary and check that eligibility sees no outcome. Preserve the old issuer's refusal on reuse. At integration replay the [H coordination checks](#h-coordination) separately from disclosure for any configuration admitted for both. The P112-027 synthetic run does not depend on this implementation. | P112-020, P035-022 |
 
 ## Next Actions
 

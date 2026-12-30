@@ -833,7 +833,8 @@ Neither provides a second independent consumer for extraction.
 Use [PR01–PR04 and PR06](112-nymosium/private-reconciliation.md#acceptance)
 to review closure, omission, recovery and privacy. PR05 checks both
 settlement and expiry of the pending amount in the synthetic control.
-Compare [H qualification](112-nymosium/private-threshold-counting.md#coverage),
+Compare [H qualification and issuance](112-nymosium/hidden-use-counting-experiment.md#origins)
+using P112-027 evidence when available,
 [P114 settlement](114-private-reputation-and-benefits-across-nyms.md#settlement)
 and [Electum closure](103-electum-decision-and-voting-substrate.md#ballots)
 under their own rules.
