@@ -1985,7 +1985,11 @@ check the H handle joins, X1 target binding and expiry on live
 and restored stores. Test a fork or omission against independently
 anchored [qualification coverage](112-nymosium/private-threshold-counting.md#coverage).
 Review the hiding of checkpoint updates and the binding of recipient
-evidence to a current cut at commit. Include later compromise of
+evidence to a current cut at commit. Separate ADC proposal,
+release and [first-emission evidence](013-whisper-social-signal-exchange.md#private-coordination).
+Verify the full purpose and pair intent. Test proof swaps, link
+substitution and leakage through size or a guessable commitment.
+Include later compromise of
 operators, archives and the two offices together. Report any link
 already possible from the original inputs separately from links
 introduced by the computation.

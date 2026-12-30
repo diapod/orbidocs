@@ -385,11 +385,12 @@ For H test [selective withdrawal](persona-privacy-hidden-use.md#withdrawal)
 after lease expiry without classifying handles by topic at eligibility
 or returning the matched subset. A hidden request alone proves no
 ability to execute a later order.
-For P013 disclosure conditions test the
+For both P013 purposes test the
 [private threshold decision](private-threshold-counting.md#contract)
 without returning individual status verdicts. Record separate
 evidence for [each consumer](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers).
-The proposal and commit trials cannot pass G4 for coordination.
+Require separate [first-emission tests](private-threshold-counting.md#coordination-acceptance)
+for coordination in H. No result crosses purposes.
 
 For an I2-like effect, a bar on new submissions leaves eligible sources
 in the count. An I3-like decision also withdraws active influence in
@@ -707,9 +708,12 @@ Record candidate pairs before and after each round and the accuracy
 of matching W1 to W2 against the known fixture. Include X2 separately.
 A sparse round may isolate the pair. Require detection and disclosure
 of this control. Also run [MH03](private-threshold-counting.md#acceptance)
-on private outcomes and any observable release timing. For H keep
-public I3 slot changes solely as a comparison outside the tested
-path. Against a known effect compare the counting owner's
+on private outcomes and observable release timing. In HC08 compare
+[first-emission timing](private-threshold-counting.md#emission-inference)
+alone and alongside disclosure, including both owners' views.
+In H only the synthetic reference checks the individual
+withdrawals. Keep public I3 slot changes solely as a comparison
+outside the tested path. Against a known effect compare the owner's
 [inventory and decision history](private-threshold-counting.md#owner-view)
 with the evidence available to independent recipients at commit.
 Never extend the bound for cover. Reject an excess over the

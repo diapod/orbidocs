@@ -670,8 +670,11 @@ effect revision. Neither can authorize exclusion. The P013 owner
 alone receives a threshold decision. No list, per-person count
 or new sanction authority follows. Require private execution at
 [each use of current weight](013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers)
-without a public I3 slot change. This test covers disclosure
-conditions only.
+without a public I3 slot change. Compare disclosure and
+[coordination](013-whisper-social-signal-exchange.md#private-coordination)
+independently. The same I3 cut applies even when the next authorized
+decision comes later. Preserve already committed releases and
+announcements as history.
 
 Any extension of the admitted surface requires its own policy decision.
 P113-001 revision 4 and its limits stay unchanged.

@@ -1676,6 +1676,11 @@ before enrollment and on material change.
   counting owner knows both sets of reports. If both thresholds
   fail after one known quarantine, the owner may infer that one
   person contributed to both. Readers may also notice release timing.
+- **[MV2, coordination](112-nymosium/private-threshold-counting.md#emission-inference).**
+  A room proposal shows that enough sources participated at that
+  point. Its timing alongside a release can suggest who took part.
+  Show a historical crossing without a count, report links or a
+  live support indicator. Ask separately before joining a room.
 
 Apply the [G1 verdict](112-nymosium/persona-proof-feasibility.md#inference)
 for the selected profile locally. Never probe for live reservations.
@@ -1745,7 +1750,8 @@ Separately cancel on a phone while a laptop holds a signed draft.
 Require current consent before release. Repeat with a stricter
 audience and with a restored device. NP04 and NP08 check the
 reservation and status warnings. In the H experiment repeat NP09
-with the MV1 example before enrollment and on material change.
+with the MV1 and MV2 examples before enrollment and on material
+change. In HC07 refreshing the view must never trigger a new count.
 Electum and Messaging need separate approval under NP11 and NP12.
 Preserve Alpha enrollment and protected help.
 

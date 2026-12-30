@@ -304,8 +304,9 @@ privately at [every use of live weight](013-whisper-social-signal-exchange/autho
 Readers verify the required cut at release commit. Neither I3 nor
 its correction publishes a per-source status change. Test the
 [owner's inference](112-nymosium/private-threshold-counting.md#owner-view)
-from inventories and successive outcomes. Coordination requires
-its own evidence. The experiment leaves existing rules unchanged.
+from inventories and successive outcomes. Test [coordination](#private-coordination)
+independently and then combine the observations. The experiment
+leaves existing rules unchanged.
 
 <a id="private-benefits"></a>
 
@@ -474,6 +475,62 @@ a firsthand social statement. The first implementation may use one projection
 node or delegated projection key, but the protocol should remain compatible with
 future static or reputation-selected committee authorities that attach inline
 selection and quorum proofs.
+
+#### 5.1. Private coordination in H after Alpha {#private-coordination}
+
+**Proposed on 2026-12-30.** A community may learn that enough
+independent sources support proposing a room. It need not learn
+how many qualified or which reports counted. Keep M4 and the
+existing contextual v2 profile unchanged.
+
+1. The projection authority pins one admitted policy, audience,
+   minimum, schedule and first-emission slot for the context and
+   epoch. Use only a context authorized for that audience. A digest
+   of a private subject can still identify it. Withhold the pair
+   if announcing the matter itself would exceed consent.
+2. At a permitted opportunity ask [P112-024](112-nymosium/private-threshold-counting.md#purposes)
+   the `coordination` question. Apply [participation](013-whisper-social-signal-exchange/author-disclosure-conditions.md#coordination-independence)
+   per contribution before counting. A protected report defaults
+   to `excluded`. Explicit `allowed` permits counting only. Compare
+   distinct eligible sources to the policy minimum in this epoch.
+   Count the initiating source if eligible. No ADC author exclusion
+   or later-epoch increment applies.
+3. At commit check the clock and the complete basis again. Only
+   a verified positive result can freeze an announcement and
+   its linked proposal together. All replicas share one check per
+   scheduled opportunity. A negative result consumes that check
+   and leaves the first-emission slot open. A lost reply never
+   authorizes a second query. Defer on uncertain commit history.
+4. Verify the signed pair offline against the original decision.
+   A later loss of support neither rewrites history nor rearms the
+   slot. A new action requiring current support must have its own
+   admitted check. Keep it disabled until then. Joining the room
+   and releasing protected content require separate consent.
+
+**Candidate artifacts.** Test `whisper-threshold-reached.v3` with
+the public scope, epoch and end, projection authority, policy
+reference, minimum, threshold ID, decision round and bounded proof
+of success at that cut. Bind the audience, proposal intent and
+actual acceptance time to the evidence. A reader must be able to
+check the authority, policy and required round offline, even after
+expiry. A proof from preparation alone cannot establish acceptance.
+Omit `sources/distinct-count`, `basis/record-ids`, source tags and
+public commitments to enumerable sets. Reuse the shape of
+`association-room-proposal.v2` only under an explicit pairing rule.
+Its `threshold/record-id` names the announcement. It cannot name
+a contributing report. Require the same authority, profile,
+context, epoch and threshold ID. Reject old or unknown combinations
+in H. These are design candidates only.
+
+**Implementation and acceptance.** Reuse [P015's first-emission checks](015-nym-certificates-and-renewal-baseline.md#h-coordination)
+and [S011's projection boundary](../60-solutions/011-whisper/011-whisper-impl.md#private-coordination).
+Keep historical evidence separate from live status. In H serve
+only verified historical pairs through the local view and change
+feed. Neither reads nor subscriptions may invoke MPC. See [HC01–HC08](112-nymosium/private-threshold-counting.md#coordination-acceptance).
+
+| ID | Task | Status | Dependencies | Acceptance |
+| --- | --- | --- | --- | --- |
+| P013-COORD-001 | Define the post-Alpha private coordination decision | todo | P112-024, P015 contextual first emission | P013, P015 and S011 owners pin the question, emission schedule, evidence, atomic pair, historical read model and independent reference for HC01–HC08. Hand the fixtures to P112-025. Require a separate result from disclosure and a joint privacy comparison before review under P112-018. No live authority. |
 
 ### 6. Explicit consent gate
 
@@ -1585,7 +1642,7 @@ database, transport or UI to obtain a helper.
 | `node:canonical-json/src/lib.rs`, `node:crypto/src/lib.rs` and the existing per-use signing functions in `node:nym-core/src/lib.rs` | Canonical bytes and strict signature verification, with a closed per-artifact preimage/signing-use wrapper. Preserve the exact domain, omitted signature fields, key role and byte bounds; cryptographic validity adds no authority. | P015-004/005 and ADC-001/004: reuse the primitives and one set of byte-law fixtures; keep purpose-specific admission. |
 | `nym-core::PublicationTimeVerifier`, `PublicationAnchor` and `SignalBinding`; P035 pure admission evaluator | The time port remains a narrow record/author-byte/time binding. A verified full admission token projects to it; Matrix time evidence alone is `insufficient-claim` for LLR-002. P035 owns separate full and detached tokens, independent local trust and snapshot-relative history. | P035-019 and first LLR-002 consumer: read-only Agora inspection. ADC-004 and Memarium keep their own runtime gates. Never fabricate a full-signal binding from a public manifest. |
 | P032's cross-artifact verification contract; existing inline-proof consumers and P076's qualified carrier as examples | Bounded exact evidence, independent local trust, separate historical/current results and zero-fetch acceptance. The shared operations are below family adapters; case authority and freshness remain Whisper-owned. | [The Whisper profile matrix](#portable-verification-profiles) applies across signal, embargo and case artifacts. LLR-009 composes P015-004, P035-019 and LLR-008; ADC-005 is the other proof-package consumer. No private-body disclosure or P076-038 scope expansion. |
-| P015 contextual eligibility and the two P013 consumers of source counts | One bounded per-context/epoch contribution view, followed by separate coordination and disclosure decisions. Preserve source identity and evidence; reduce repeated copies to one eligible source. No truth claim, cross-epoch identity or consent follows from that reduction. | P015 Gate B and ADC-004: one contribution evaluator, separate emission latch and release-commit policy; [counting details](013-whisper-social-signal-exchange/author-disclosure-conditions.md#implementation-recommendations). |
+| P015 contextual eligibility and the two P013 consumers of source counts | One bounded per-context/epoch contribution view, followed by separate coordination and disclosure decisions. Preserve source identity and evidence; reduce repeated copies to one eligible source. No truth claim, cross-epoch identity or consent follows from that reduction. | P015 Gate B and ADC-004: one contribution evaluator, separate emission latch and release-commit policy; [counting details](013-whisper-social-signal-exchange/author-disclosure-conditions.md#implementation-recommendations). In H, [P013-COORD-001](#private-coordination) and P013-ADC-012 share a private comparison with distinct questions and commit points. |
 | Scope/revision/digest comparison inside `node:nym-core/src/status.rs` (`StatusCursor::advance`) and LLR's case-status high-water rule | A small pure authenticated-head comparison, reused by two domain cursors. Preserve scope, equality, rollback and equivocation laws; leave cumulative revocations, chain continuity, freshness and terminal effects with their owners. | LLR-008 extracts only that comparison when adding the second consumer, retaining P015 regression vectors; [case details](013-whisper-social-signal-exchange/long-lived-rumors.md#implementation-recommendations). |
 | LLR case succession/control and ADC amendments, confirmations and release commits | One case request header, acceptance record, fold and transactional acceptance owner. Typed operation bodies keep distinct signers and preconditions. A common revision orders effects; it does not authorize them. | LLR-008 owns ordering and replay; ADC-005 contributes the release transition to that owner, not a second state store. |
 | DFR need/decoy plans and CIM accepted cover requests | One local plan-entry abstraction and one executable bucket-job shape. Local causes inform planning but are discarded at the network boundary; only the coarse topic/window survives. | DFR-002 owns the executor; CIM-001/003 add inputs and scheduling through it; [plan details](013-whisper-social-signal-exchange/cooperative-interest-masking.md#implementation-recommendations). |
@@ -2296,7 +2353,8 @@ Proposed post-MVP continuation; no runtime claim. The
 now live in a sidecar. [P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
 adds a post-Alpha review of threshold evidence for P112. The P013
 owner retains control of the question, inventory, consent and commit.
-A positive result alone never releases content.
+A positive result alone never releases content. For a room proposal
+use the separate [P013-COORD-001 tracker](#private-coordination).
 
 An optional [confidential affiliation review](013-whisper-social-signal-exchange/author-disclosure-conditions.md#confidential-affiliation-review)
 may inform the author's disclosure decision. P015 owns consent, identity binding

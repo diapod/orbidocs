@@ -96,14 +96,19 @@ Publish no per-source I3 update or correction. Check the posting bar
 independently at the producer and Agora.
 
 For [P112-025](../../40-proposals/112-nymosium/private-threshold-counting.md#fixture)
-use the synthetic reference to verify both exclusions, even if a
-threshold stays met. At two independent readers apply
+check both exclusions only in the synthetic reference, even if a
+threshold stays met. At 899, 900 and 901 seconds run independent
+authorized trials. A missing required round defers new decisions
+even before the deadline. At two independent readers apply
 [P013-ADC-012](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests)
 to released material. Verify that the proof covered the required
 cut at commit. A later delivery does not require a current count.
 Silence proves nothing. Neither a per-source lookup nor an update
-to a public slot is part of that proof. Coordination still needs
-separate evidence. Existing v1 behavior stays unchanged.
+to a public slot is part of that proof. Repeat at both readers for
+[the signed coordination pair](#private-coordination) using its
+own evidence. Verify a pre-I3 decision delivered after the deadline
+as history. No reader receives a live threshold bit or a list of
+withdrawn sources. Existing v1 behavior stays unchanged.
 
 Under [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
 keep the source scoped to the verified matter and epoch even when
@@ -347,6 +352,23 @@ Status:
   sign and ingest those derived records when a host signer is available.
   Direct and daemon-hosted Story-005 smoke coverage proves the same path with a
   real daemon HostSigner.
+
+#### Private coordination in H after Alpha {#private-coordination}
+
+For [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination)
+test the [P112-025 coordination fixture](../../40-proposals/112-nymosium/private-threshold-counting.md#coordination-fixture)
+separately from disclosure. At a permitted opportunity freeze a pair
+only after a verified positive check and the P015 commit fence.
+Show the historical result, for example "The threshold was met
+when this room was proposed." Offer a separate opt-in. Show no
+count, contributing records, current support badge or list of people
+to invite. Derive no bootstrap roster from the hidden sources.
+
+Follow the [implementation tracker](011-whisper-impl.md#private-coordination)
+for recovery, partial delivery and the separate local view. A later
+I3 cannot rewrite an emitted pair. Keep any action that needs live
+support unavailable without its own fresh authorization. This is a
+research plan. The qualified paths above remain unchanged.
 
 <a id="planned-assessment-exposure-in-curation"></a>
 

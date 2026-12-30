@@ -485,6 +485,12 @@ It omits status references and private basis commitments. With the same public
 view inputs, the annotation bytes are identical across exclusion causes.
 Historical first emission and finalized ADC retain their original basis.
 
+**Separate research profile, 2026-12-30.** [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination)
+uses this fold as a reference. A private threshold decision in H
+cannot populate the v2 annotation, change feed or emission record.
+Test a separate signed pair and historical read view. Preserve
+the current profile and its evidence.
+
 A natural proof or certificate expiry can prevent a new admission while the
 previously admitted source still contributes elsewhere. After reconciling
 ambiguous outcomes, the author may approve a fresh retraction of the same

@@ -285,6 +285,65 @@ Status values:
 | Version policy used by every threshold decision | partial | Deterministic M4 is replayable; richer policy-version facts remain pending. |
 | Replay-equivalence tests across policy versions | not-started | Required once richer policy facts exist. |
 
+#### Private coordination after Alpha {#private-coordination}
+
+| Work item | Status | Evidence / remaining work |
+| --- | --- | --- |
+| [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination) in H | deferred | Compare [HC01–HC08](../../40-proposals/112-nymosium/private-threshold-counting.md#coordination-acceptance) on synthetic fixtures with P112-025. Require a reviewed profile, operator mandate, proof and schema versions before runtime adoption. No change to M4, v2 or ADC. |
+
+**Implementation recommendations, 2026-12-30.**
+
+1. Use `node:whisper-core/src/contextual.rs` and the existing
+   P015 contribution rules as a clear test reference. Apply the
+   coordination filter and private exclusions before deduplication.
+   The H adapter consumes the [purpose-bound decision](../../40-proposals/112-nymosium/private-threshold-counting.md#purposes).
+   Never synthesize `EpochSourceBasis`, a count or representatives
+   from `met`. Keep the existing clear path isolated.
+2. Reserve the scheduled check once across replicas before MPC.
+   Reuse the admission owner's durable ordering and recovery.
+   A spent opportunity and a committed pair are different facts.
+   Bind the first to its fixed inputs and expire it under the
+   [decision rule](../../40-proposals/112-nymosium/private-threshold-counting.md#inputs).
+   A signing retry, lost reply or changed nonce cannot buy a new
+   observation. Keep this state out of the public change feed.
+3. Reuse projection signer selection and pair assembly from
+   `node:whisper-authorship/src/aggregate.rs`. Fix the two logical
+   IDs, authority, scope, audience and public proposal fields in
+   a pair intent before proving success. Omit the proof, final
+   content addresses and derived back-reference from this intent.
+   Bind the proof to this intent and the required cut. The
+   evaluation time belongs to the preparation. Acceptance time
+   comes from the owner's commit. Neither a later signature nor
+   delivery can supply that time.
+4. Reuse `node:agora-relay-sqlite/src/contextual/aggregation.rs`
+   for the revision check and durable first-emission boundary.
+   Prepare outside the write transaction. Inside it check the
+   [P015 fence](../../40-proposals/015-nym-certificates-and-renewal-baseline.md#h-coordination)
+   and both unclaimed slots. Claim both in one transaction with
+   an acceptance receipt binding intent, signer, decision evidence
+   and commit time. Pin the exact bytes needed for recovery. Reuse
+   the transaction boundary only. The existing evaluation persists
+   membership and counts, which H cannot supply.
+5. From that receipt finalize the exact threshold draft first,
+   then link the proposal to its record ID. Persist the pair
+   before signing or delivery. Run signing and network calls outside
+   the transaction. Recovery uses only the accepted inputs or
+   saved bytes. Never issue another query. Verify the same intent
+   from the signed pair. Require explicit version pairing at Schema
+   Gate, relay and UI. Block room actions on a partial pair. Missing
+   or inconsistent durable history blocks another claim. Never
+   reopen on restore, policy refresh or key rotation.
+6. Keep a separate H read view. Return only permitted historical
+   pair references and proof verification status. Omit
+   `current/sources`, `last-evaluation`, membership digests, links
+   to contributing records and a live threshold Boolean. Do not
+   populate the v2 projection or membership-change journal from H
+   results. Check `current_view.rs`, `result_changes.rs`, event
+   streams, UI, logs, exports and recovery. No read can evaluate
+   the predicate or distinguish a failed check from an idle round.
+   Cover the [consumer inventory](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers),
+   including Layer 7. A historical pair cannot authorize promotion.
+
 ### Association-room lifecycle
 
 #### Association-room transport and replication decision

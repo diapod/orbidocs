@@ -109,15 +109,20 @@ poszczególnych źródeł. Osobno sprawdź blokadę nowych publikacji
 u nadawcy i w Agorze.
 
 W [eksperymencie P112-025](../../40-proposals/112-nymosium/private-threshold-counting.md#fixture)
-sprawdź oba wykluczenia w modelu na danych syntetycznych, nawet
-gdy próg nadal jest osiągnięty. U dwóch niezależnych czytelników
-zastosuj [P013-ADC-012](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests)
+sprawdź oba wykluczenia wyłącznie w modelu na danych syntetycznych,
+nawet gdy próg nadal jest osiągnięty. Przeprowadź niezależne,
+uprawnione próby po 899, 900 i 901 sekundach. Brak danych
+z wymaganej rundy wstrzymuje nowe decyzje nawet przed upływem
+terminu. U dwóch niezależnych czytelników zastosuj [P013-ADC-012](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests)
 do ujawnionych materiałów. Sprawdź, czy dowód obejmuje rundę
 wymaganą w chwili zatwierdzenia ujawnienia. Późniejsze doręczenie
 nie wymaga ponownego liczenia. Brak publikacji niczego nie dowodzi.
 Czytelnik nie odpytuje o pojedyncze źródła ani nie oczekuje zmiany
-ich publicznego statusu. Koordynacja wymaga osobnego sprawdzenia.
-Działanie profilu v1 pozostaje bez zmian.
+ich publicznego statusu. U obu czytelników powtórz próbę z osobnym
+dowodem dla [pary rekordów koordynacji](#private-coordination).
+Decyzję sprzed I3 doręczoną po terminie sprawdź jako historyczną.
+Czytelnik nie otrzymuje bieżącego wyniku ani listy wykluczonych
+źródeł. Działanie profilu v1 pozostaje bez zmian.
 
 W [P112-020](../../40-proposals/112-nymosium/nym-personas-and-operation-proofs.md#counting)
 zachowaj zakres źródła wyznaczony przez zweryfikowaną sprawę
@@ -365,6 +370,25 @@ Status:
   Usługa Agory może podpisywać i przyjmować te rekordy pochodne, gdy dostępny jest
   signer hosta. Pokrycie smoke Story-005 bezpośrednio i z hostowaniem przez daemona
   dowodzi tej samej ścieżki z rzeczywistym HostSignerem daemona.
+
+#### Prywatna koordynacja w profilu H po alfie {#private-coordination}
+
+Dla [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.pl.md#private-coordination)
+sprawdź [scenariusz koordynacji P112-025](../../40-proposals/112-nymosium/private-threshold-counting.md#coordination-fixture)
+osobno od ujawnienia treści. W wyznaczonym terminie zatwierdź parę
+rekordów dopiero po uzyskaniu pozytywnego wyniku i sprawdzeniu
+aktualności danych zgodnie z P015. Pokaż wynik historyczny, np.
+„W chwili zgłoszenia propozycji pokoju próg był osiągnięty”.
+Dołączenie wymaga osobnej zgody. Nie pokazuj liczby źródeł,
+uwzględnionych wpisów, wskaźnika bieżącego poparcia ani listy osób
+do zaproszenia. Z ukrytych źródeł nie wyłaniaj grupy inicjującej.
+
+Przy odtwarzaniu stanu, częściowym doręczeniu i budowie osobnego
+widoku lokalnego stosuj [zalecenia implementacyjne](011-whisper-impl.md#private-coordination).
+Późniejsze I3 nie zmienia opublikowanej pary. Jeśli czynność wymaga
+bieżącego poparcia, wstrzymaj ją do czasu uzyskania odrębnego,
+aktualnego upoważnienia. To plan badań. Zakres dotychczasowej
+kwalifikacji pozostaje bez zmian.
 
 <a id="planned-assessment-exposure-in-curation"></a>
 

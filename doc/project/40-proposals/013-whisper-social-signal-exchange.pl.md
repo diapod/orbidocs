@@ -311,8 +311,9 @@ Czytelnik sprawdza dowód dla rundy wymaganej w chwili zatwierdzenia
 ujawnienia. Ani I3, ani korekta decyzji nie powodują publicznej
 zmiany statusu poszczególnych źródeł. Sprawdź, [co może wywnioskować
 podmiot liczący](112-nymosium/private-threshold-counting.md#owner-view)
-ze znanego mu zbioru zgłoszeń i kolejnych wyników. Koordynacja wymaga
-osobnego sprawdzenia. Próba nie zmienia dotychczasowych zasad.
+ze znanego mu zbioru zgłoszeń i kolejnych wyników. Sprawdź
+[koordynację](#private-coordination) osobno, a potem zestaw obserwacje
+z obu prób. Eksperyment nie zmienia dotychczasowych zasad.
 
 <a id="private-benefits"></a>
 
@@ -488,6 +489,69 @@ Pierwsza implementacja może używać jednego węzła projekcji lub delegowanego
 projekcji, lecz protokół powinien pozostać zgodny z przyszłymi autorytetami
 komitetowymi, stałymi lub wyłanianymi reputacyjnie, które dołączają dowody wyboru
 i kworum inline.
+
+#### 5.1. Prywatna koordynacja w profilu H po alfie {#private-coordination}
+
+**Propozycja z 2026-12-30.** Wspólnota może dowiedzieć się, że
+wystarczająco wiele niezależnych źródeł uzasadnia propozycję
+utworzenia pokoju. Nie musi przy tym poznawać dokładnej liczby
+źródeł ani listy uwzględnionych wpisów. M4 i dotychczasowy profil
+kontekstowy v2 pozostają bez zmian.
+
+1. Autorytet projekcji ustala zgodnie z przyjętą polityką krąg
+   odbiorców, próg, harmonogram i miejsce na pierwszą emisję dla
+   danego kontekstu i epoki. Sprawdza, czy odbiorcom wolno ujawnić
+   samą sprawę. Nawet skrót może ją zdradzić. Jeśli zakres zgody
+   na to nie pozwala, wstrzymuje publikację obu rekordów.
+2. W wyznaczonym terminie zleca [P112-024](112-nymosium/private-threshold-counting.md#purposes)
+   sprawdzenie progu w celu `coordination`. Przed zliczeniem
+   źródeł trzeba sprawdzić [zgodę na udział](013-whisper-social-signal-exchange/author-disclosure-conditions.md#coordination-independence)
+   dla każdego zgłoszenia. Chroniona pogłoska jest domyślnie
+   wyłączona (`excluded`). Jawne `allowed` pozwala ją uwzględnić
+   w obliczeniu. Liczą się odrębne uprawnione źródła w danej epoce,
+   również źródło inicjujące, jeśli spełnia warunki. Nie stosuje
+   się reguł ADC wyłączających autora i podnoszących próg
+   w kolejnych epokach.
+3. Przy zatwierdzaniu autorytet ponownie sprawdza czas i kompletność
+   danych. Tylko po zweryfikowaniu pozytywnego wyniku może zapisać
+   ogłoszenie i propozycję pokoju w jednej operacji. Na wszystkie
+   repliki przypada jedno sprawdzenie w wyznaczonym terminie.
+   Wynik ujemny wyczerpuje tę próbę i pozostawia możliwość pierwszej
+   emisji w kolejnym terminie. Utrata odpowiedzi nie uprawnia do
+   ponownego pytania. Niepewność co do zatwierdzenia wstrzymuje emisję.
+4. Odbiorca sprawdza podpisaną parę offline według stanu z chwili
+   decyzji. Późniejszy spadek poniżej progu nie zmienia historii
+   ani nie pozwala na ponowną emisję. Jeśli kolejna czynność wymaga
+   aktualnego poparcia, wstrzymaj ją do czasu dopuszczenia osobnego
+   sprawdzenia. Dołączenie do pokoju i ujawnienie chronionej treści
+   wymagają odrębnych zgód.
+
+**Proponowane artefakty.** W `whisper-threshold-reached.v3` sprawdź
+publiczny zakres, epokę i jej koniec, autorytet projekcji, odwołanie
+do polityki, próg, jego identyfikator i rundę decyzji. Ogranicz rozmiar
+dowodu osiągnięcia progu w tej rundzie. Powiąż z nim krąg odbiorców,
+treść planowanej propozycji i czas zatwierdzenia. Odbiorca musi móc
+sprawdzić offline umocowanie, politykę i wymaganą rundę również
+po wygaśnięciu ich ważności. Sam dowód z etapu przygotowania nie
+potwierdza zatwierdzenia. Pomiń `sources/distinct-count`,
+`basis/record-ids`, znaczniki źródeł i publiczne zobowiązania, które
+pozwalają odgadnąć zbiór przez sprawdzanie kolejnych kombinacji.
+Zachowaj strukturę `association-room-proposal.v2` tylko przy jawnej
+regule wiążącej oba rekordy. Pole `threshold/record-id` wskazuje
+ogłoszenie. Nie może wskazywać zgłoszenia źródłowego. Wymagaj
+zgodności autorytetu, profilu, kontekstu, epoki i identyfikatora
+progu. W H odrzucaj stare i nieznane zestawienia wersji.
+
+**Zalecenia implementacyjne i odbiór.** Wykorzystaj
+[reguły pierwszej emisji z P015](015-nym-certificates-and-renewal-baseline.md#h-coordination)
+i [podział odpowiedzialności z S011](../60-solutions/011-whisper/011-whisper-impl.md#private-coordination).
+Oddziel dowód historyczny od bieżącego statusu. W H lokalny widok
+i strumień zmian pokazują tylko zweryfikowane pary historyczne.
+Ani odczyt, ani subskrypcja nie mogą uruchamiać MPC. Zobacz [HC01–HC08](112-nymosium/private-threshold-counting.md#coordination-acceptance).
+
+| ID | Zadanie | Status | Zależności | Kryteria odbioru |
+| --- | --- | --- | --- | --- |
+| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | P112-024, pierwsza emisja kontekstowa P015 | Właściciele P013, P015 i S011 ustalają pytanie, harmonogram emisji, dowód, niepodzielny zapis pary, widok historyczny i niezależny model odniesienia dla HC01–HC08. Przekazują przypadki do P112-025. Przed przeglądem w P112-018 wymagają osobnego wyniku dla koordynacji oraz oceny prywatności po połączeniu obserwacji z obu prób. Zadanie nie uprawnia do uruchomienia profilu. |
 
 ### 6. Jawna bramka zgody {#6-explicit-consent-gate}
 
@@ -1562,7 +1626,7 @@ ani UI tylko po to, by uzyskać helper.
 | `node:canonical-json/src/lib.rs`, `node:crypto/src/lib.rs` i istniejące funkcje podpisu per użycie w `node:nym-core/src/lib.rs` | Kanoniczne bajty i ścisła weryfikacja podpisu, z zamkniętym wrapperem preimage/użycia podpisu per artefakt. Zachować dokładną domenę, pomijane pola podpisu, rolę klucza i limity bajtów; poprawność kryptograficzna nie dodaje uprawnień. | P015-004/005 i ADC-001/004: wykorzystać prymitywy i wspólny zestaw fixture'ów praw bajtowych; zachować admisję właściwą celowi. |
 | `nym-core::PublicationTimeVerifier`, `PublicationAnchor` i `SignalBinding`; czysty ewaluator admisji P035 | Port czasu pozostaje wąskim wiązaniem rekord/bajty autora/czas. Projektuje się do niego zweryfikowany pełny token admisji; sam dowód czasu Matrix daje `insufficient-claim` dla LLR-002. P035 jest właścicielem osobnych tokenów pełnych i odłączonych, niezależnego lokalnego zaufania i historii względem snapshotu. | P035-019 i pierwszy konsument LLR-002: inspekcja Agory tylko do odczytu. ADC-004 i Memarium zachowują własne bramki runtime'u. Nigdy nie fabrykować wiązania pełnego sygnału z publicznego manifestu. |
 | Międzyartefaktowy kontrakt weryfikacji P032; istniejący konsumenci dowodów inline i kwalifikowany nośnik P076 jako przykłady | Ograniczone dokładne dowody, niezależne lokalne zaufanie, osobne wyniki historyczne/bieżące i akceptacja bez pobierania. Wspólne operacje są poniżej adapterów rodzin; autorytet i świeżość sprawy pozostają własnością Whisper. | [Macierz profili Whisper](#portable-verification-profiles) dotyczy sygnałów, embarga i artefaktów sprawy. LLR-009 składa P015-004, P035-019 i LLR-008; ADC-005 jest drugim konsumentem pakietu dowodowego. Bez ujawnienia prywatnego ciała i rozszerzenia zakresu P076-038. |
-| Kwalifikowalność kontekstowa P015 i dwóch konsumentów liczników źródeł P013 | Jeden ograniczony widok wkładów per kontekst/epoka, a potem osobne decyzje koordynacji i ujawnienia. Zachować tożsamość i dowody źródła; zredukować powtarzane kopie do jednego uprawnionego źródła. Redukcja nie daje twierdzenia o prawdzie, tożsamości między epokami ani zgody. | P015 Gate B i ADC-004: jeden ewaluator wkładów, osobny zatrzask emisji i polityka commitu uwolnienia; [szczegóły zliczania](013-whisper-social-signal-exchange/author-disclosure-conditions.md#implementation-recommendations). |
+| Kwalifikowalność kontekstowa P015 i dwóch konsumentów liczników źródeł P013 | Jeden ograniczony widok wkładów per kontekst/epoka, a potem osobne decyzje koordynacji i ujawnienia. Zachować tożsamość i dowody źródła; zredukować powtarzane kopie do jednego uprawnionego źródła. Redukcja nie daje twierdzenia o prawdzie, tożsamości między epokami ani zgody. | P015 Gate B i ADC-004: jeden ewaluator wkładów, osobny zatrzask emisji i polityka commitu uwolnienia; [szczegóły zliczania](013-whisper-social-signal-exchange/author-disclosure-conditions.md#implementation-recommendations). W H [P013-COORD-001](#private-coordination) i P013-ADC-012 wykorzystują wspólne prywatne obliczenie przy osobnych pytaniach i momentach zatwierdzenia. |
 | Porównanie zakresu/rewizji/digestu w `node:nym-core/src/status.rs` (`StatusCursor::advance`) i reguła najwyższego statusu sprawy LLR | Małe czyste porównanie uwierzytelnionego czoła, używane przez dwa kursory domenowe. Zachować prawa zakresu, równości, cofnięcia i ekwiwokacji; skumulowane odwołania, ciągłość łańcucha, świeżość i skutki terminalne pozostawić właścicielom. | LLR-008 wydziela tylko to porównanie, dodając drugiego konsumenta i zachowując wektory regresji P015; [szczegóły sprawy](013-whisper-social-signal-exchange/long-lived-rumors.md#implementation-recommendations). |
 | Sukcesja/kontrola sprawy LLR oraz poprawki, potwierdzenia i commity uwolnienia ADC | Jeden nagłówek żądania sprawy, rekord przyjęcia, fold i transakcyjny właściciel przyjęcia. Typowane ciała operacji zachowują różnych podpisujących i warunki wstępne. Wspólna rewizja porządkuje efekty, nie uprawnia do nich. | LLR-008 odpowiada za kolejność i replay; ADC-005 wnosi przejście uwolnienia do tego właściciela, nie drugi magazyn stanu. |
 | Plany potrzeb/wabików DFR i zaakceptowane żądania osłony CIM | Jedna lokalna abstrakcja wpisu planu i jeden wykonywalny kształt zadania bucketu. Lokalne przyczyny wspierają planowanie, lecz są odrzucane na granicy sieci; pozostaje tylko zgrubny temat/okno. | DFR-002 jest właścicielem wykonawcy; CIM-001/003 dodają przez niego wejścia i harmonogram; [szczegóły planu](013-whisper-social-signal-exchange/cooperative-interest-masking.md#implementation-recommendations). |
@@ -2241,6 +2305,7 @@ dodaje przegląd dowodów osiągnięcia progu na potrzeby P112 po alfie.
 Po stronie P013 pozostają określenie warunku, sprawdzenie kompletności
 zbioru zgłoszeń i zgody autora oraz zatwierdzenie ujawnienia.
 Samo osiągnięcie progu nie upoważnia do ujawnienia treści.
+Propozycję pokoju obejmuje [osobne zadanie P013-COORD-001](#private-coordination).
 
 Opcjonalny [poufny przegląd powiązań](013-whisper-social-signal-exchange/author-disclosure-conditions.md#confidential-affiliation-review)
 może wspierać decyzję autora o ujawnieniu. P015 odpowiada za zgodę, powiązanie

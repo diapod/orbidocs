@@ -326,8 +326,9 @@ The existing v1 owner retains exact counts and evaluates the basis
 at commit. The experiment asks whether the owner can verify a
 threshold decision without learning the filtered count or which
 sources a remedy removed. Keep v1, its evidence, ADC-004 qualification
-and the separate coordination path unchanged. Never encode a missing
-count as zero or fabricate one from a threshold bit.
+and current coordination unchanged. The separate [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination)
+review covers first emission in H. Never encode a missing count
+as zero or fabricate one from a threshold bit.
 
 **Clarification, 2026-12-30.** The [ADC-004 public statement](#adc-004-public-statement-contract-checkpoint-2026-11-17)
 supersedes the earlier sketch of a public exact count. The owner's
@@ -355,15 +356,21 @@ version and review before any change in attestation or audit semantics.
 
 #### Consumers of current influence in H {#influence-consumers}
 
-Require private exclusion at every decision using live source weight.
-P013 has two such paths. Track their downstream uses separately.
+Apply I3 privately wherever current source weight is used. Inventory
+the following boundaries under H. For each enabled consumer record
+its owner, authorized question, decision point, current evidence
+and missing-coverage behavior. Test a new action after a pre-I3
+success. Never treat a historical result as current support.
 
 | Path | Obligation and scope of evidence |
 | --- | --- |
 | Disclosure (ADC) | Evaluate the private proposal and release commit separately. P013-ADC-012 covers only this path. Apply the condition's own counting basis and distinct admission, consent and withdrawal checks. |
-| Contextual coordination | Apply the participation filter and exclusions before updating the current projection and change feed, testing the threshold or claiming the first-emission latch. Cover both the threshold announcement and the linked room proposal. Keep [coordination opt-in](#coordination-independence) separate. Require a separate design and tests before enabling H here. |
-| Derived uses | A fresh decision based on source diversity or a live threshold, including any such promotion to durable publication, inherits the relevant private check. Missing coverage blocks that use. A historical crossing alone grants no current weight, consent or room membership. |
-| History | Agora relay, storage, replay and offline verification of an already authorized artifact use its original evidence. They never recompute a live count or receive a match list. Count neither legacy M4 nodes nor reader interest as contextual sources. |
+| Contextual coordination | [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination) covers the participation filter, private exclusions and first-emission latch for the announcement and linked room proposal. Require [HC01–HC08](../112-nymosium/private-threshold-counting.md#coordination-acceptance). Preserve separate [coordination opt-in](#coordination-independence). |
+| Projection, UI and change feeds | In H expose verified history only. Disable live support annotations, membership changes and per-source updates. Reading, rebuilding or replaying an event must not evaluate the threshold. Neither a badge nor a separate aggregate notice may assert fresh support. |
+| Room bootstrap and membership | No derivation of a roster, invitations or membership from the counted set. A join requires a separate act. Block any room action requiring current support until it has its own reviewed decision. |
+| Promotion and propagation | A threshold-dependent [durable promotion](../../60-solutions/011-whisper/011-whisper-impl.md#layer-7-threshold-detection-and-durable-promotion), spread decision or diversity gate needs its own private check and authority. Keep these uses of H weight disabled. Independent publication, transport limits and protective moderation retain their own rules. |
+| Other inputs | Never add M4 nodes, interest records, traces, cover traffic or curation scores to an H total. Do not feed H source weight into ranking or reputation. |
+| History | Agora relay, storage, replay and offline verification of an already authorized artifact use its original evidence. They never recompute a live count or receive a match list. |
 
 The current coordination adapter in `node:whisper-authorship/src/aggregate.rs`
 includes `sources/distinct-count` and `basis/record-ids` in
@@ -371,7 +378,9 @@ includes `sources/distinct-count` and `basis/record-ids` in
 A threshold bit cannot populate these fields. Do not copy filtered
 membership into that artifact or into the SQLite current view and
 change feed. Inventory every further consumer before activation.
-An unreviewed consumer blocks G4 for the combined profile.
+For G4 exercise every live use and verify that the remaining
+paths stay disabled for H. An unreviewed consumer blocks G4 for
+the combined profile.
 
 #### Acceptance for the evidence design {#private-counting-tests}
 
@@ -392,8 +401,11 @@ or negative receipt may distinguish a withheld release. Run the
 [MV1 comparison](../112-nymosium/private-threshold-counting.md#owner-view)
 with the owner's actual knowledge. Require an independent review
 path without retaining a forbidden join. Document every unsupported
-case. P112-025 performs the first comparison with H. P112-010
-supplies its own evidence later.
+case. P112-025 performs the first comparison with H. Include the
+[joint cases](../112-nymosium/private-threshold-counting.md#joint-fixture)
+when both reviews are ready. Reject a crossing as proof of consent,
+proposal or release. Measure what the owner learns from the timing
+of both outputs. P112-010 supplies only its own disclosure evidence.
 
 ### Exact proposal readback and commit evidence {#adc-exact-proposal-readback}
 
@@ -530,7 +542,9 @@ accepted commit nor frees its slot.
   trust; confirm mode keeps the author's final word.
 - **Irreversibility.** A release cannot be recalled. Revocations after a
   release change the current annotation, as P015 does for first emissions, but
-  not the released record.
+  not the released record. In the proposed [H profile](#influence-consumers)
+  only the original authorization is shown. No live annotation
+  exposes the effect of I3.
 
 The executor journals each execution phase, including the intent and the
 deterministic AD delivery id before submission, as P035-001 requires. Recovery
@@ -2334,4 +2348,4 @@ an execution dependency of ADC-005 on LLR-009.
 | P013-ADC-009 | Sealed pre-threshold confidentiality | deferred | P013-ADC-004; cryptographic review | A mechanism in which no correlator can read protected material before N sources exist, for example threshold or escrow-style encryption. It needs a separate, proposal-grade review. |
 | P013-ADC-010 | Optional private affiliation context at disclosure confirmation | todo | P015-007–008; P013-ADC-008; P013-PEX-001 | Reuse the bounded result verifier and one host-authorized projection for UI/Agent and other consumers. Acceptance includes separate consent by the checked author, no-consent/unavailable paths with no penalty, no access to protected peer bodies, employee-as-whistleblower and employee-as-interested-party cases without an intent verdict, limited coverage/expiry, swapped-result refusal, small-group identification risk and no leakage through Agora, release proof, exports, logs or notifications. Existing counts and release authority stay identical with the feature absent, refused or unavailable; authorized context informs only the human confirmation decision. Offline synthetic fixtures qualify semantics without claiming live affiliation verification; private delivery composes the separately qualified P015-008 path. |
 | P013-ADC-011 | Lean release-ordering model before ADC-005/LLR-011 / Whisper domain owner | done | S027-009-06 pilot review; P013-ADC-001/004 contract freezes; P013-LLR-008 contract | Meet the [model gate](#lean-release-model): reviewed executable state/assumption map, checked reachable-history proofs for consent/order/narrowing/slots/replay/handoff/successor preservation, positive witnesses and guard-mutation counterexamples. Reuse S027 proof discipline and existing case laws without sharing domain authority. Pin contracts, model/toolchain and existing Rust fixtures; the subsequent LLR-011 owner comparison/qualification is separate, and ADC-005 executor/AD qualification remains open. No dependency on their completed runtime, no alpha expansion and no change to historical qualification. |
-| P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, P112-024 | P013 counting and case owners define the synthetic reference, evidence and audit limits for MI01–MI05. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Record the review for P112-025 and P112-010 before their respective experiments. No change to v1 or ADC-000. |
+| P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, P112-024 | P013 counting and case owners define the synthetic reference, evidence and audit limits for MI01–MI05. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Supply disclosure evidence to P112-025 and P112-010 independently. Compare with P013-COORD-001 in the joint H trial. No change to v1 or ADC-000. |
