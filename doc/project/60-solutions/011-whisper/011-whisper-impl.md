@@ -299,8 +299,13 @@ Status values:
    The H adapter consumes the [purpose-bound decision](../../40-proposals/112-nymosium/private-threshold-counting.md#purposes).
    Never synthesize `EpochSourceBasis`, a count or representatives
    from `met`. Keep the existing clear path isolated.
-2. Verify the schedule fixed at policy admission, including the
-   original exact or privately assigned tick and both time margins.
+2. Verify the schedule at final admission, including the exact tick
+   or the single private draw per round after its last intake.
+   Check both time margins. Compare [booking calendars](../../40-proposals/112-nymosium/private-threshold-counting.md#booking-calendar).
+   Order whole schedules by independent priority. Serialize withdrawal
+   with admission and carry epoch usage across round closes. Apply
+   projection authority limits directly. Keep [ADC author proofs](../../40-proposals/112-nymosium/private-threshold-counting.md#author-quota)
+   and spent serials outside coordination.
    Check the entire witness sequence for every permitted assignment.
    Enforce applicant and context limits, ADC capacity protection
    and one immutable assignment across restarts. Reject an appended or

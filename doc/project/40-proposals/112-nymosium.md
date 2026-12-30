@@ -758,6 +758,13 @@ or test membership from credential material. Assess inference from
 permitted outcomes separately under [LC08](#mpc-acceptance).
 Reject any rate limit that exposes the secret on excess use.
 
+[P112-024 ADC quotas](112-nymosium/private-threshold-counting.md#author-quota)
+require the same continuity property within their booking horizon.
+Use separate domains. A repeated quota identifier could link two
+conditions even without exposing the secret. Compare one author
+with two in MI04. The H experiment can model this requirement
+independently of the late-binding experiment.
+
 Evaluate blind certification of one holder-generated secret per
 entitlement and epoch. Require a single binding across issuer counters,
 devices and re-enrollment, with proof that every credential uses it.
@@ -1760,8 +1767,11 @@ on H without holds first. Keep the H+hold comparison separate. Verify
 [P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
 at proposal and release commit. Verify [P013-COORD-001](013-whisper-social-signal-exchange.md#private-coordination)
 at first emission. Run the [r1 reference cases](112-nymosium/private-threshold-counting.md#reference)
-on both routes. Check exact and private ticks, peak and epoch
-quotas, the reserved ADC share and admission privacy. Verify status
+on both routes. Check both tick modes, the 6 + 4 pooled draw,
+peak and epoch quotas and the reserved ADC share. Compare the
+[booking calendars](112-nymosium/private-threshold-counting.md#booking-calendar)
+for delayed admission, withdrawal order and erasure. Test application
+limits and unlinkability across contexts at ADC admission. Verify status
 margins and the reconciliation budget, complete inputs, one spend
 across replicas and both time bounds at acceptance. Compare signed
 aborts, [missed contributions](112-nymosium/private-threshold-counting.md#contribution),
@@ -1988,7 +1998,7 @@ independent. Each row needs its own evidence before closure.
 | P112-021 | Later | deferred | P112-020, P112-016 standing mode, P112-009 | Qualify the public pilot independently on pinned candidates. Pass [NP01–NP10](112-nymosium/nym-personas-and-operation-proofs.md#acceptance), AU01–AU10 and Alpha regressions. Record each admitted route, residual linkage and refusals. |
 | P112-022 | Later | deferred | P112-019, P103-021, qualified proof and status paths for the selected mode | Electum and UI owners qualify [NP11](112-nymosium/nym-personas-and-operation-proofs.md#electum) by voting mode. Require P103-012 separately before anonymous voting. |
 | P112-023 | Later | deferred | P112-019, P060-040, qualified proof and status paths for the introduction | Contact, Messaging and UI owners qualify [NP12](112-nymosium/nym-personas-and-operation-proofs.md#messaging) with two contacts, rotation, refusal and ordinary delivery without a persona. |
-| P112-024 | Later | in-progress | P013-ADC-004, P015 source rules, P113-001 r4 as design input | [Revision 1 freeze candidate](112-nymosium/private-threshold-counting.md#design-review), 2026-12-30. P112 and P013 record the design decision with P015, P081 and P104 on C-01–C-07, MV1–MV3 and [MI01–MI05](112-nymosium/private-threshold-counting.md#reference). Check both witness plans, allocation limits, tick assignment, completion duties, independent closing evidence, cohort isolation, witness loss and erasure. Keep adapter campaigns, [reconciliation](112-nymosium/private-reconciliation.md#experiment) and extraction verdicts separate. No live authority. |
+| P112-024 | Later | in-progress | P013-ADC-004, P015 source rules, P113-001 r4 as design input, [holder continuity](#epoch-secret) for ADC author limits | [Revision 1 freeze candidate](112-nymosium/private-threshold-counting.md#design-review), 2026-12-30. P112 and P013 record the design decision with P015, P081 and P104 on C-01–C-07, MV1–MV3 and [MI01–MI05](112-nymosium/private-threshold-counting.md#reference). Check both witness plans, [unlinkable ADC quotas](112-nymosium/private-threshold-counting.md#author-quota), independent priority and one draw per round in both calendars, completion duties, independent closing evidence, cohort isolation, witness loss and erasure. Keep adapter campaigns, [reconciliation](112-nymosium/private-reconciliation.md#experiment) and extraction verdicts separate. No live authority. |
 | P112-025 | Later | todo | P112-024 r1, P013-ADC-012 for disclosure, P013-COORD-001 for coordination, P112-017 draft H inputs | P112, P013, P113 and independent privacy reviewers run the [first H experiment](112-nymosium/private-threshold-counting.md#experiment) on synthetic inputs. Run MI01–MI05 per purpose, MH01–MH04 for disclosure and [HC01–HC08](112-nymosium/private-threshold-counting.md#coordination-acceptance) for coordination. Compare qualification coverage with P112-026. Test offline I3, omissions at each office, [issuer observations at redemption](112-nymosium/private-threshold-counting.md#issuer-observations), status gaps, release and first-emission proofs, spent opportunities across replicas, schedule changes, clock uncertainty, both witness plans, peak capacity, advance bookings, author and witness correlation, omitted completion, selective aborts, sparse audit totals, missing closure, substitution, final absence, cost and erasure at the witnesses too. Verify disabled consumers cannot reuse historical support. Test [MV3](112-nymosium/private-threshold-counting.md#joint-inference) after both reviews. Report two individual verdicts and a separate joint verdict. Return scoped evidence or a rejection to P112-018. Neither P112-010 completion nor a positive persona verdict is required to run the experiment. |
 | P112-026 | Later | todo | P112-024 r1 and MI04–MI05 as design inputs | P112, P013 and independent oversight model [Private Reconciliation](112-nymosium/private-reconciliation.md) in Lean first. Investigate CONIKS first among checkpoint designs with P104. Run [PR01–PR04 and PR06](112-nymosium/private-reconciliation.md#acceptance) on scheduled checks including independent closure, witness failure, cohort separation, erasure and post-result omissions. For PR05 compare a second domain and test both synthetic PB07 outcomes. Supply evidence and unresolved claims to P081-024 for separate set and balance decisions. No live authority. |
 

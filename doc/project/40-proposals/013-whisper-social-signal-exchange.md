@@ -515,9 +515,14 @@ to both original slots across replicas. Require [complete prefixes](112-nymosium
 and [witnessed acceptance](112-nymosium/private-threshold-counting.md#commit)
 of one pair intent. Charge the projection authority and context
 for booked capacity. Keep the ADC reserve unavailable to projection.
-The independent policy fixes an exact tick or assigns one privately
-within the round. Check every possible assignment for peak load,
-quotas, the margin before the next cut and time for the witness
+Check the public authority's limits directly. Only ADC needs
+[unlinkable author quotas](112-nymosium/private-threshold-counting.md#author-quota).
+The independent policy fixes an exact tick or pools all intakes
+for a single private draw per round after its last cutoff.
+Compare [epoch and per-round booking](112-nymosium/private-threshold-counting.md#booking-calendar).
+Preserve the complete schedule, both slots and cumulative usage
+across admission decisions. Check every possible assignment for
+peak load, quotas, the margin before the next cut and time for the witness
 plan plus reconciliation before erasure. The owner cannot request
 another draw. Every observation must fit the same cut and window.
 Test delayed evidence, repeated aborts and
@@ -568,7 +573,7 @@ feed. Neither reads nor subscriptions may invoke MPC. See [HC01–HC08](112-nymo
 
 | ID | Task | Status | Dependencies | Acceptance |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Define the post-Alpha private coordination decision | todo | P112-024 r1, P015 contextual first emission | P013, P015 and S011 owners pin the question, fixed schedule, both tick modes, quota and reserve checks, both witness plans, reconciliation budget, required completion, independent closure, atomic pair and historical read model. After the [design review](112-nymosium/private-threshold-counting.md#design-review) supply an independent executable reference for [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) and HC01–HC08. Hand the fixtures to P112-025. Require a separate result from disclosure and a joint MV3 comparison with P013-ADC-012 before review under P112-018. No live authority. |
+| P013-COORD-001 | Define the post-Alpha private coordination decision | todo | P112-024 r1, P015 contextual first emission | P013, P015 and S011 owners pin the question, fixed schedule, both tick modes and calendars, quota and reserve checks, both witness plans, reconciliation budget, required completion, independent closure, atomic pair and historical read model. After the [design review](112-nymosium/private-threshold-counting.md#design-review) supply an independent executable reference for [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) and HC01–HC08. Hand the fixtures to P112-025. Require a separate result from disclosure and a joint MV3 comparison with P013-ADC-012 before review under P112-018. No live authority. |
 
 ### 6. Explicit consent gate
 

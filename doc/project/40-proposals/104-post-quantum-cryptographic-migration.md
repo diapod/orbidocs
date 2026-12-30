@@ -1982,10 +1982,25 @@ review input authenticity and completeness, active faults, privacy
 of computation and outputs, and retained evidence for each route.
 Check the [witness plan](112-nymosium/private-threshold-counting.md#commit)
 against clock uncertainty, independent failures and peak padded
-capacity. Compare an author who knows exact times with one who
-knows only the rounds, both observing the same witness gaps. Check
-quota continuity and hidden assignments for new correlations.
-Verify accepted history without the channel journals.
+capacity. Compare exact and private ticks with the same witness
+gaps. In the 6 + 4 split check the view before the single pooled
+draw and after execution. Compare [both calendars](112-nymosium/private-threshold-counting.md#booking-calendar)
+for leakage from cumulative usage, repeated admission outcomes and
+an early internal close. Verify accepted history without the channel
+journals.
+
+For [ADC author quotas](112-nymosium/private-threshold-counting.md#author-quota)
+require indistinguishable admission views for one author across
+two contexts and for two authors with matched context counters,
+traffic and outcomes. Reject a stable opaque author tag. Review
+[continuity](112-nymosium.md#epoch-secret) across nyms and resets,
+separation of peak, epoch and application serials, binding of all
+charges to the same holder, hidden range and assignment checks,
+and atomic spending across replicas. Test repeated use, refusals,
+side channels and restored archives. Neither excess use nor a
+colluding issuer may enable tracing or secret recovery. Assess
+post-quantum soundness and lasting unlinkability separately.
+A synthetic quota check cannot qualify the credential or proof.
 For [P112-025](112-nymosium/private-threshold-counting.md#handles)
 check the H handle joins, X1 target binding and expiry on live
 and restored stores. Test a fork or omission against independently

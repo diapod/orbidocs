@@ -533,8 +533,14 @@ kontekstowy v2 pozostają bez zmian.
 z oboma pierwotnymi miejscami na emisję. Wymagaj [kompletnej historii](112-nymosium/private-threshold-counting.md#input-coverage)
 do chwili decyzji i [poświadczenia chwili oraz kolejności](112-nymosium/private-threshold-counting.md#commit)
 zatwierdzenia pary. Rezerwację wlicz do limitu autorytetu projekcji
-i limitu kontekstu. Zachowaj rezerwę dla ADC. Niezależna polityka
-ustala dokładny takt albo przydziela go niejawnie w obrębie rundy.
+i limitu kontekstu. Zachowaj rezerwę dla ADC. Limity jawnego
+organu projekcji sprawdzaj wprost. Tylko ADC wymaga [sprawdzania limitów autora bez łączenia jego zgłoszeń](112-nymosium/private-threshold-counting.md#author-quota).
+Niezależna polityka ustala dokładny takt albo przewiduje jedno
+niejawne losowanie na rundę. Po ostatnim naborze losuje się takty
+dla wszystkich zakwalifikowanych zgłoszeń, także wcześniejszych.
+Porównaj [nabór na epokę i na rundę](112-nymosium/private-threshold-counting.md#booking-calendar).
+Zachowaj cały harmonogram, oba miejsca na emisję i łączne zużycie
+limitu epoki między naborami.
 Dla każdego możliwego przydziału sprawdź limity, pojemność paczek
 przy szczytowym obciążeniu i zapas czasu przed następną rundą.
 Przed usunięciem zapisu musi wystarczyć czasu na poświadczenie
@@ -597,7 +603,7 @@ Ani odczyt, ani subskrypcja nie mogą uruchamiać MPC. Zobacz [HC01–HC08](112-
 
 | ID | Zadanie | Status | Zależności | Kryteria odbioru |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | P112-024 r1, pierwsza emisja kontekstowa P015 | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, oba tryby przydziału taktów, kontrolę limitów i rezerwy, oba tryby poświadczania, czas na rozliczenie, obowiązek zatwierdzenia, niezależne zamknięcie rozliczeń, niepodzielny zapis pary i widok historyczny. Po [przeglądzie projektu](112-nymosium/private-threshold-counting.md#design-review) dostarczają niezależny, wykonywalny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Przekazują przypadki do P112-025. Przed przeglądem w P112-018 wymagają osobnego wyniku dla koordynacji oraz oceny MV3 po połączeniu obserwacji z wynikami P013-ADC-012. Zadanie nie uprawnia do uruchomienia profilu. |
+| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | P112-024 r1, pierwsza emisja kontekstowa P015 | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, oba tryby przydziału taktów i oba kalendarze naboru, kontrolę limitów i rezerwy, oba tryby poświadczania, czas na rozliczenie, obowiązek zatwierdzenia, niezależne zamknięcie rozliczeń, niepodzielny zapis pary i widok historyczny. Po [przeglądzie projektu](112-nymosium/private-threshold-counting.md#design-review) dostarczają niezależny, wykonywalny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Przekazują przypadki do P112-025. Przed przeglądem w P112-018 wymagają osobnego wyniku dla koordynacji oraz oceny MV3 po połączeniu obserwacji z wynikami P013-ADC-012. Zadanie nie uprawnia do uruchomienia profilu. |
 
 ### 6. Jawna bramka zgody {#6-explicit-consent-gate}
 

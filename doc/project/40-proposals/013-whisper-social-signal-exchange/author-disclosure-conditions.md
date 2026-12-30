@@ -350,14 +350,28 @@ cut at commit without the private acceptance or an individual lookup.
 [proposal and release points](../112-nymosium/private-threshold-counting.md#opportunity)
 to the original condition and release slot under the reviewed policy.
 In exact mode the author binds policy-defined instants. In private
-mode the author signs the rounds and assignment rule. Admission
-binds the private ticks once, without returning them to the author.
-Verify quota continuity for the author and context without a
-readable cross-context identifier. Protect the ADC allocation
-from projection bookings. The counting authority verifies the
-admitted schedule. For every possible assignment require a
-margin before the next status cut, capacity for all concurrent
-duties and enough time for the complete witness plan and verified
+mode the author signs the rounds and assignment rule. Pool all
+intakes for each round before its single draw. Return no assigned
+tick to the author. Check [author limits](../112-nymosium/private-threshold-counting.md#author-quota)
+for applications, peak and epoch demand across nyms and resets.
+Admission may learn no cross-context author equality from those
+checks, even through an opaque tag. Defer if [holder continuity](../112-nymosium.md#epoch-secret)
+or unlinkability is unproven. Check context limits independently.
+Protect the ADC allocation from projection bookings. The counting
+authority verifies the admitted schedule.
+
+The [reference calendar](../112-nymosium/private-threshold-counting.md#booking-calendar)
+closes submissions once for the epoch. A condition created just
+after cutoff can wait roughly an epoch or expire before its first
+check. In the comparison with per-round intake, keep the same
+epoch limits across rounds. Require the complete schedule to fit
+one round. Never defer the choice of release points until after
+a proposal result. Withdrawal before admission leaves only the
+application charge. Cancellation after admission refunds nothing.
+
+For every possible assignment require a margin before the next
+status cut, capacity for all concurrent duties and enough time
+for the complete witness plan and verified
 reconciliation before point erasure, even for `below`. The authority
 cannot append or retime a point, select a cut or cancel individual
 checks. Honor closure of a whole phase and accepted author-signed
@@ -462,7 +476,14 @@ withdrawal, no request, missing confirmation and a lost reply.
 Only a proven owner omission adds a miss. Count the original
 condition once across audiences, narrowing and both phases. Compare
 the author and batch witness in both tick modes with identical
-gaps. Test early booking, filtered refusals and attempted redraw.
+gaps. Compare the pooled 6 + 4 draw with early disclosure of six
+positions. Compare both calendars for late conditions, reversed
+priority, withdrawal around commit and shortened retention. Verify
+that a closed round stays closed and that earlier epoch charges
+survive while booking remains open. Test filtered refusals and
+attempted redraw. Match
+context counters and outcomes for two reservations by one author
+and by two across contexts. Reject a distinguishing admission view.
 Require an independent final close even for an empty epoch.
 An earlier valid prefix is insufficient.
 A deferral cannot stand in for a negative result. P112-010
@@ -2409,4 +2430,4 @@ an execution dependency of ADC-005 on LLR-009.
 | P013-ADC-009 | Sealed pre-threshold confidentiality | deferred | P013-ADC-004; cryptographic review | A mechanism in which no correlator can read protected material before N sources exist, for example threshold or escrow-style encryption. It needs a separate, proposal-grade review. |
 | P013-ADC-010 | Optional private affiliation context at disclosure confirmation | todo | P015-007–008; P013-ADC-008; P013-PEX-001 | Reuse the bounded result verifier and one host-authorized projection for UI/Agent and other consumers. Acceptance includes separate consent by the checked author, no-consent/unavailable paths with no penalty, no access to protected peer bodies, employee-as-whistleblower and employee-as-interested-party cases without an intent verdict, limited coverage/expiry, swapped-result refusal, small-group identification risk and no leakage through Agora, release proof, exports, logs or notifications. Existing counts and release authority stay identical with the feature absent, refused or unavailable; authorized context informs only the human confirmation decision. Offline synthetic fixtures qualify semantics without claiming live affiliation verification; private delivery composes the separately qualified P015-008 path. |
 | P013-ADC-011 | Lean release-ordering model before ADC-005/LLR-011 / Whisper domain owner | done | S027-009-06 pilot review; P013-ADC-001/004 contract freezes; P013-LLR-008 contract | Meet the [model gate](#lean-release-model): reviewed executable state/assumption map, checked reachable-history proofs for consent/order/narrowing/slots/replay/handoff/successor preservation, positive witnesses and guard-mutation counterexamples. Reuse S027 proof discipline and existing case laws without sharing domain authority. Pin contracts, model/toolchain and existing Rust fixtures; the subsequent LLR-011 owner comparison/qualification is separate, and ADC-005 executor/AD qualification remains open. No dependency on their completed runtime, no alpha expansion and no change to historical qualification. |
-| P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, P112-024 r1 | P013 counting and case owners independently implement the synthetic reference for [MI01–MI05](../112-nymosium/private-threshold-counting.md#reference) after the [r1 design review](../112-nymosium/private-threshold-counting.md#design-review). Check mandatory completion with consent, both witness plans, private tick assignment, protected capacity, ADC cohort isolation and independent closure. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Supply disclosure evidence to P112-025 and P112-010 independently. Check the author's fixed schedule, window margins, reconciliation budget, complete coverage, both time bounds, independent availability review and erasure under r1. Supply the ADC side of [MV3](../112-nymosium/private-threshold-counting.md#joint-inference) with P013-COORD-001 in the joint H trial. No change to v1 or ADC-000. |
+| P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, P112-024 r1 | P013 counting and case owners independently implement the synthetic reference for [MI01–MI05](../112-nymosium/private-threshold-counting.md#reference) after the [r1 design review](../112-nymosium/private-threshold-counting.md#design-review). Check mandatory completion with consent, both witness plans, a pooled private draw, [both calendars](../112-nymosium/private-threshold-counting.md#booking-calendar), [unlinkable author limits](../112-nymosium/private-threshold-counting.md#author-quota), protected capacity, ADC cohort isolation and independent closure. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Supply disclosure evidence to P112-025 and P112-010 independently. Check the author's fixed schedule, window margins, reconciliation budget, complete coverage, both time bounds, independent availability review and erasure under r1. Supply the ADC side of [MV3](../112-nymosium/private-threshold-counting.md#joint-inference) with P013-COORD-001 in the joint H trial. No change to v1 or ADC-000. |

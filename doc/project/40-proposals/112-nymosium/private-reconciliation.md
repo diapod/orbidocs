@@ -89,8 +89,14 @@ each point before the earliest possible close of its window, including
 points without a request. Reserve the C-02 budget at admission.
 Test the last permitted terminal tick for both verified outcomes.
 Respect the admitted atomic or sequential plan and operator capacity.
-Use the immutable point assigned at admission in either tick mode.
-An assignment change is a substitution. Exclude rejected schedules,
+Use the immutable point fixed at final admission in either tick mode.
+For private ticks verify one draw per round after its last intake.
+In [both calendars](private-threshold-counting.md#booking-calendar)
+check the admitted prefix through every required close, including
+an empty pool. A pending withdrawal or deferred pool creates no
+duty. After admission verify authorized cancellations in order.
+An assignment change is a substitution. Exclude provisional requests,
+[quota evidence](private-threshold-counting.md#author-quota), rejected schedules,
 quota probes and the synthetic refusal comparison from the due set
 and the availability review. Do not wait for the epoch to end.
 
@@ -231,10 +237,10 @@ would also have to keep the domains' evidence and access separate.
 
 | Case | Expected outcome |
 | --- | --- |
-| PR01 · Replace one scheduled item by a duplicate with the same total. Omit an empty partition or falsely claim ineligibility after reservation. | Reject proven substitution or omission, including a false stop after `met`. Verify zero obligations only against the independently closed empty manifest. No rejected capacity probe enters the expected set. Reject an assigned tick swapped after admission. |
+| PR01 · Replace one scheduled item by a duplicate with the same total. Omit an empty partition or falsely claim ineligibility after reservation. | Reject proven substitution or omission, including a false stop after `met`. Verify zero obligations only against the independently closed empty manifest. No provisional request, pending withdrawal or rejected probe enters the expected set. Reject an omitted later pool or using a post-commit cancellation to erase admission. In the 6 + 4 split reject an early assignment or a tick swapped after admission. |
 | PR02 · Replay a durable update after restart. Restore a stale or conflicting checkpoint. Lose both final seal and gap report, then lose only the acknowledgement of a durable seal. | No second increment. Reject rollback and forks. Missing closure gives incomplete coverage even with a valid prefix. Recover a durable seal once. A gap unresolved at expiry survives to review. |
 | PR03 · Interrupt three checks and withhold the operator's report. | Replay the MI05 silence, link cut and invalid delivery controls. Verify three affected points in the staggered trial and 30 in the concurrent trial after erasure, without inferring blame. Count one `missed-contribution` for a valid share without its required commitment, also one when both are missing. Reject `unknown` with intact witnesses. On witness loss require independent proof of the abort and witness failure plus a verified tally update before accepting `unknown`. |
-| PR04 · Compare one condition with three under matched totals. Repeat with a sparse cohort. | Apply MI04 to observers, including author plus witness in both tick modes. Detect correlation from known times. Reject additional leakage through admission, evidence or follow-up. Nine ADC conditions and one pair cannot reach ten. Never add alerts across purposes. Restore at 129601 without witness gaps or tally and verify earlier point erasure. |
+| PR04 · Compare one condition with three under matched totals. Repeat with a sparse cohort. | Apply MI04 to observers, including author plus witness in both tick modes. Detect correlation from known times or early allocations. No serial or cross-context author tag in reconciliation. Reject additional leakage through admission, evidence or follow-up. Nine ADC conditions and one pair cannot reach ten. Never add alerts across purposes. Restore at 129601 without witness gaps or tally and verify earlier point erasure. |
 | PR05 · Compare a second domain and run the [amount example](#comparison). | Reject substitution across purposes, epochs or units. A balanced sum with the wrong inputs fails. No return while pending. Verify 2,500 + 500 and 2,000 + 1,000 separately with one return each. No second return on replay. Report set and amount evidence separately, including missing independent trials. |
 | PR06 · Suppress a mandatory owner action after timely positive delivery. Repeat with a lawful stop, discretion, missing evidence and simultaneous loss of delivery witnessing and reconciliation. | One owner miss only in the first case. Exclude lawful stops and authorized discretion. Require a gap when evidence or the update is unavailable. Never disclose a stage or bit. |
 
