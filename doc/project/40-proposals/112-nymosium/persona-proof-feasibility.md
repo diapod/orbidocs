@@ -18,12 +18,13 @@ An attempt to obtain a second slot for the same pair and epoch as
 Zimorodek must stop before either issuing office learns of it.
 
 This review tests [G1–G6](nym-personas-and-operation-proofs.md#gates).
-**No profile is ready for P112-019.** In candidate 1, an eligibility
-office that knows the exact use can recognize a sole possible author
+**No profile is ready for P112-019.** An eligibility office that
+knows the exact use can recognize a sole possible author
 of a report, rating or thread entry. All three paths fail G1 under
 those conditions. A local filter also fails as a substitute for a
-mandatory mute. [Candidate 2](#hidden-use) would hide the use from
-eligibility. It requires a successor to the frozen privacy baseline.
+mandatory mute. The [hidden-use configuration (H)](#hidden-use)
+would conceal the target from eligibility. It requires a successor
+to the frozen privacy baseline.
 
 ## Context and problem
 
@@ -41,9 +42,10 @@ erasure and recovery evidence reused from it, and every difference.
 An upstream result covers only the reviewed operation. While it is
 missing, work on synthetic cases and record counterexamples. Keep
 promotion blocked. The findings below use P112-018 numbering.
-Candidate 2 here concerns issuance visibility. The rejected renewal
-variant 2 in [P112 F-02](nym-personas-and-operation-proofs.md#holder)
-stays excluded.
+Numbered candidates denote drafts of this document. Earlier links
+to the second issuance design refer to **configuration H**. Clock H
+still denotes local retention. The rejected renewal variant 2 in
+[P112 F-02](nym-personas-and-operation-proofs.md#holder) stays excluded.
 
 ## Proposed decision
 
@@ -64,10 +66,10 @@ independently. No P112-010 result or P114 rollout is required.
 | Thread opening and author line | reject | unresolved | unresolved | unresolved | unresolved | unresolved | [F-01](#inference), NP09. One possible opener or first contributor. Also check one root and line across succession in NP05–07. |
 | Reply allowance | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | [F-05](#commit), NP05, NP09–10. No duplicate spend or visible partial success on a grant hit. |
 | Binding thread mute | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | [F-02](#mute), NP05. A later authorized decision must reach the right line without the author's help. |
-| Candidate 2, hidden use at eligibility (research only) | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | [F-01 alternative](#hidden-use), NP02, NP04–06, NP08–10. Repeat the assessment separately for each proposed purpose and combination. |
+| Hidden-use configuration (H), research only | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | [F-01 alternative](#hidden-use), NP02, NP04–06, NP08–10. Repeat the assessment separately for each proposed purpose and combination. |
 
-The first five rows assess candidate 1. The three rejections concern
-the exact-use configuration admitting the [single-author cases](#inference).
+The first five rows assess the exact-use configuration. The three
+rejections concern the [single-author cases](#inference).
 An allowance check on an existing grant and an independent mute
 decision need no fresh issuance. Assessed alone, neither inherits
 that counterexample. A reply relying on a rejected line still fails.
@@ -84,7 +86,7 @@ production join service.
 
 - `pass` requires reviewed evidence for the entire gate in that scope.
 - `reject` records a demonstrated violation, including a failed hard
-  bound. Identify the exact candidate and retain the counterexample.
+  bound. Identify the exact variant and retain the counterexample.
 - `unresolved` covers missing assumptions, bounds, reviews or evidence.
   Record the next discriminating check. Missing data cannot count as zero.
 
@@ -93,7 +95,7 @@ modeling. A reply requires the line, allowance and mute together.
 An independently admitted purpose cannot rescue a failed combination.
 Reassess shared assumptions across the selected set. A changed scope
 needs a fresh row and review. A rejection can conclude review of that
-candidate without authorizing a replacement. No verdict activates a
+configuration without authorizing a replacement. No verdict activates a
 service or qualifies a runtime.
 
 Track the shared gaps once and cite them from each affected cell.
@@ -109,7 +111,8 @@ Track the shared gaps once and cite them from each affected cell.
 
 ### F-01. Inference by an ordinary observer {#inference}
 
-Candidate 1 inherits [eligibility × Use/context = L](../112-nymosium.md#knowledge-matrix)
+The exact-use configuration inherits
+[eligibility × Use/context = L](../112-nymosium.md#knowledge-matrix)
 under [r2](persona-privacy-baseline.md#views). A private counter
 reserves the unit. Eligibility sees only successful preparations
 presented for issuance and authenticates the participant and exact
@@ -144,8 +147,8 @@ For each purpose list the public data, time resolution, side information
 and allowed views of each operator, including a public reader. Repeat
 with one and two holders, unused successes, sparse and busy rounds,
 same and different holders, direct first authors and restored archives.
-Hold intended public links fixed. Compare candidate sets before and
-after each observation, correct matches, false matches and abstentions
+Hold intended public links fixed. Compare possible authors before
+and after each observation, correct matches, false matches and abstentions
 against the synthetic truth and a public-only control. Include combined
 views in [F-03 of r2](persona-privacy-baseline.md#control) separately.
 
@@ -161,7 +164,7 @@ If an identifiable case remains reachable, withhold that profile before
 exposure. A separately reviewed alternative needs fresh consent.
 Never retry privately refused work in a different identity mode.
 
-#### Candidate 2. Hide exact use from eligibility {#hidden-use}
+#### Hidden-use configuration (H) {#hidden-use}
 
 **Research hypothesis.** For standing issuance only, propose changing
 `eligibility × use-context` from L to –. Review a successor to r2
@@ -173,22 +176,41 @@ disclosure and consent. The frozen profile still applies today.
    Bind its use to the same preparation, holder, challenge and ticket.
    Exclude clear use and any recognizable substitute from the
    eligibility request, assertion, ticket and logs visible there.
-2. Eligibility authenticates the entitlement and verifies permission,
-   quota and applicable P113 restrictions as predicates over that
-   committed use. Demonstrate enforcement against current policy
-   without revealing which resource, thread or context matched.
-   A client-selected restriction or stale policy cannot suffice.
-3. Of the two offices only the issuer sees the exact use. Verify the
+2. Eligibility checks entitlement and enforces only target-independent
+   quotas. Require a proof of permission and non-membership of the
+   committed use in the full set of applicable P113 prohibitions.
+   Bind the proof to the same entitlement, request, current policy
+   and authoritative restriction revision. Recheck at consumption
+   and before release. Refuse omitted rules, stale revisions and a
+   restriction set chosen by the holder.
+3. Put every target-dependent count at the corresponding private
+   domain counter. Reuse [profile A](nym-personas-and-operation-proofs.md#counting).
+   The holder proves the scoped digest of `PRF_s(scope)`. The raw
+   tag stays local. Eligibility receives neither value and keeps no
+   per-target usage state, including deterministic indices, retry
+   records or logs that identify the target. An active X2 instruction
+   authorizes no history of where the person tried to act.
+4. Of the two offices only the issuer sees the exact use. Verify the
    opening at redemption and preserve the binding to the same act
    under [one-act custody](../112-nymosium.md#issuance). Keep the
    opening in the outer evidence for the authorized quorum. X1 sees
    the signed commitment inside `sealed/binding`, without the
    opening, clear use, K or a recognizable digest of the use.
-4. Repeat NP08. Show that I2 still blocks covered submissions and
+5. Repeat NP08. Show that I2 still blocks covered submissions and
    I3 reaches every affected source through epoch end, including
    after grant expiry with the author offline. Give eligibility no
    context index or `source/ref`. A private uniqueness check alone
    cannot establish withdrawal.
+
+**NP09, target enumeration.** Give the synthetic eligibility observer
+the participant, the public catalogue of topics, pairs and threads,
+and its complete permitted view, including restored copies.
+Seed one run with a deterministic participant/topic index. Require
+the harness to identify the topic from the list and reject the
+configuration. Repeat without the index. Reject any equivalent
+lookup through tickets, quota changes, handles, errors or archived
+state. Test whether a single possible target or issue time still
+identifies the author. Apply the same G1 refusal in that case.
 
 Repeat NP09 with the same public acts and the same controls. In a
 paired run swap which of two eligible holders requested which target
@@ -324,7 +346,7 @@ The table specifies obligations. No row defines new wire bytes.
 | Domain counter, reservation | Verify the credential, canonical hidden unit, its digest, horizon and exact hidden request together. Bind the applicable grant or request where required. | A private refusal or a preparation for that request only. No raw tag, K, clear target or common serial. |
 | Eligibility and issuer, issue and redeem | Bind independently randomized evidence of success to the same holder, request, ticket and sealed binding. At redemption verify the registration, key possession and fresh challenge together. | One result per ticket. Neither office receives a counter digest. Only eligibility receives participant authorization. Preserve one-act custody and release checks. |
 | Final verifier and counter, finalize | Match the signed ID to the preparation. Verify one conditional advance or opening and the commit permit for that very ID on the second call. | The verifier sees the ID at T. The counter sees only a hiding relation. Only detached evidence follows the public act. |
-| Producer, relay and reader, use | Bind the fresh act, grant, candidate, scope, status, audience and policy. Check author visibility and proof linkage separately and together. | Verify before nonce consumption. Keep private permits off public records. Recheck new effects independently of historical verification. |
+| Producer, relay and reader, use | Bind the fresh act, grant, reviewed content, scope, status, audience and policy. Check author visibility and proof linkage separately and together. | Verify before nonce consumption. Keep private permits off public records. Recheck new effects independently of historical verification. |
 
 **Before reservation.** Show how the holder proves `horizon` from
 current private authority and the verified scope start without a
@@ -365,8 +387,8 @@ outcome for a reply does not authorize a shared transaction log.
    Release other preparations only on proven non-commit. Other
    counters must see the same events as abandonment after the same
    successful preparations. No reason, timing signal or capacity
-   change may disclose the refusal. Never spend a reply on partial
-   success.
+   change may disclose the refusal. A partial preparation never
+   counts as a posted reply. Compare later available capacity too.
 3. For success name the point at which the whole action commits.
    Show how each owner verifies the **same** use, current predicates
    and its own expected state without a shared visible ID. Order a
@@ -413,26 +435,64 @@ private digests, common counter serial or participant identifier.
   only after evidence of the full outcome. Require proof of how
   the decision survives failure without retaining the verifier's
   transient inputs. No such decision store is approved in r2.
-- Test a signed aggregate statement closing a round to new decisions
-  without per-request identifiers. It cannot rule out a commit
-  already taken. Presume abort at Q **only with proof of non-commit**
-  covering that preparation under the closed decision history.
-  A timeout or the round statement alone is insufficient.
 - Disconnect the holder after the decision reaches just one owner.
-  Block handoff and conflicting use. Reconcile only through permitted
-  evidence. At Q erase preparation and retry state, including on
-  restore. Without independent evidence, suspend conflicting work
-  across the affected partition. Erase the individual lock without
-  reallocating the unit. This may block unrelated users until the
-  applicable constraint ends. Test how the owner detects missing
-  delivery without querying by act or retaining a private join.
-  A late token cannot authorize a new commit or restart Q. Verify
-  no partial spend or double allocation on either recovery path.
+  Block handoff and reconcile through permitted evidence before Q.
+  A signed statement closing a round to new decisions cannot exclude
+  an earlier commit. The holder may be the only party able to supply
+  evidence for a particular preparation. Require local resolution
+  even if that evidence never arrives.
 
-In NP05 use `q = 300 s` and `m = 30 s` as a synthetic control.
-A decision at 269 with timely delivery can commit. At 270 and 271
-refuse a new decision. At 300 compare a lost token for a committed
-decision with a proven abort. Only the latter frees the unit.
+#### Local resolution at Q {#local-resolution}
+
+**Proposed default for a successor review.** Each owner resolves
+only its own scoped digest. This change is independent of configuration
+H. [Frozen r2](persona-privacy-baseline.md#views) allows only a commit
+to retain a digest under U. Keep [NP04](persona-privacy-baseline.md#vectors)
+as the r2 control. The proposal adds one narrowly defined reason to
+retain a digest. It does not turn uncertainty into a commit.
+
+Before a preparation can enter a joint decision, require each
+affected counter to know the canonical private digest and original
+U cutoff for its own unit. For a new thread bind the actual signed
+root to its hidden line first. An opening nonce cannot stand in for
+that line. Defer before entering the decision if either input is
+missing.
+
+At the exclusive Q cutoff apply the following rules atomically with
+erasure of pending and retry state, including on restart and replicas.
+
+1. A private refusal leaves nothing. An authoritative local commit
+   survives to its original U even if the answer was lost. Never
+   charge it again. A counter deciding alone uses its own outcome.
+2. **Proven abort is an optimization.** Release a preparation whose
+   owner can establish non-commit. Neither a timeout nor a missing
+   token suffices. Do not wait for the holder beyond Q.
+3. **Uncertain joint decision.** If the accepted preparation could
+   have committed and neither outcome is established, retain only
+   its `tag-digest` and the minimum local `unit-state` under U.
+   Count one reply unit as unavailable exactly once. For a line or
+   opinion head keep that slot occupied and defer conflicting
+   changes to thread close or rating epoch end. Preserve any last
+   visible committed version. Never create an act, mute, finding,
+   public effect, commit permit or cross-owner reference.
+4. Erase the hold at the original unit cutoff. Carry nothing
+   forward if U ends at Q. A late token or retry cannot reopen Q,
+   create a second debit or authorize publication. Keep other digests
+   available. A replica unable to prove the local transition must
+   reconcile before serving the affected state.
+
+In NP05 use `q = 300 s` and `m = 30 s`. A decision at 269 with timely
+delivery can commit. At 270 and 271 refuse a new decision. At 300
+compare a lost commit token with an abort that the owner cannot
+prove. Both leave the same conservative local outcome for that owner.
+A proven abort frees Ola's unit. Jan's independent digest remains
+usable in all three runs. Compare refusal by the last counter with
+abandonment after identical preparations, including later capacity
+at every other counter. Check immediately before, at and after Q
+and each U. Use the day 3 budget reset and day 7 thread close in
+NP05. In NP04 compare an uncertain joint advance at the day 30
+rating boundary with a single counter that committed and lost its
+reply.
 
 The feasibility issue is whether the owners can attest to one
 outcome under their separate views and deadlines. Test a crash
@@ -473,7 +533,7 @@ reviews **A only** for each purpose in the matrix. The counter learns
 a scoped digest and approved predicates. Transient raw tags are also
 forbidden. B belongs to the separate [P114 cap review](../114-private-reputation-and-benefits-across-nyms.md#cap-origin).
 
-Name the candidate, versions, assumptions and independent reviewers.
+Name the proof, versions, assumptions and independent reviewers.
 Check the entire [relation](#relations), including cross-issuer
 renewal, status and anti-substitution. For split proofs require the
 same hidden `s`, encoding, scope, request and challenge across both
@@ -484,7 +544,7 @@ retained commitments, custody, status and local copies. No approval
 follows from a precedent.
 
 Pin hard limits and a reference workload on the least capable
-supported device class before comparing candidates. Include phone
+supported device class before comparing designs. Include phone
 and single-board computer fixtures when supported. Budget a full
 reply with three separately randomized A presentations for line,
 allowance and mute. Use independent challenges across recipients
@@ -513,8 +573,8 @@ Use [P076](../076-federation-identity-and-network-selector.md#post-alpha-review-
 and [P105](../105-swarm-genesis-founding-ceremony.md#later-persona-review)
 for independent review of a future mandate. Require the complete
 [r2 activation input](persona-privacy-baseline.md#activation) for
-candidate 1 and a separately reviewed successor for each changed
-view or purpose. Check the applicable controls at
+the exact-use control and a separately reviewed successor for each
+changed view or purpose. Check the applicable controls at
 Genesis, install, enrollment, restore and live use. Compare actual
 controllers and the disclosure shown by [P098](../098-alpha-ui.md#persona-review).
 Existing Alpha pins must refuse this profile under NR04 even when
@@ -545,22 +605,27 @@ A single inference can expose all its signed uses. Bounded erasure
 can prevent both malicious reuse and honest recovery. Private checks
 can add a network round even when the author already has a grant.
 Record the cost of refusing actions as well as the cost of serving them.
+[Local resolution](#local-resolution) keeps unrelated users active.
+A holder can lose a reply or the use of a slot for the rest of its
+window even when nothing was published. Disclose that cost before
+preparation and measure it separately from committed actions.
 
 ## Failure modes and mitigations
 
 | Failure | Required disposition |
 | --- | --- |
-| A positive case passes only because the harness supplies forbidden knowledge | Reject the candidate. Keep the synthetic oracle outside every role. |
+| A positive case passes only because the harness supplies forbidden knowledge | Reject the configuration. Keep the synthetic oracle outside every role. |
 | A negative case passes by refusing everything | Require the matched positive case before a pass. Document unavailable authority explicitly. |
-| A lost answer or outdated offline copy cannot establish current state | Defer without reallocation, disclosure, fallback or extended retention. |
+| A lost decision leaves an owner uncertain | Withhold handoff. Test [local resolution](#local-resolution) under separate authority. Preserve the r2 control and every original cutoff. |
 | A new purpose, field, join, authority or clock is essential | Stop. Seek a separately reviewed revision with new views, disclosure, mandate and consent as applicable. Preserve r2 and the act-time basis. |
 
 ## Open questions
 
 Can each owner demonstrate [first claim after B](#registration),
 [late mute targeting](#mute) and [one private outcome](#commit)
-without expanding r2? Which routes meet the [observer limits](#transport)?
-Which reviewed A candidate fits the combined budget? Name the resolver
+within r2? What loss of usable capacity can the reviewed successor
+accept at Q? Which routes meet the [observer limits](#transport)?
+Which reviewed A proof fits the combined budget? Name the resolver
 of disputed recovery and the evidence its mandate permits it to inspect.
 Keep each question with its affected cells in the review record.
 
@@ -579,13 +644,13 @@ model and production comparison. NP11 and NP12 stay separate.
 | NP01 | On a synthetic admitted path check three grants on one K independently at two readers. Remove one grant and refuse just its use. Under Alpha reject standing reuse. A synthetic happy path grants no exception to F-01. |
 | NP02 | Race one K at two replicas. Accept one claim. For a valid preparation change one holder, entitlement, challenge, binding, ticket or proof half at a time. Reject before the next effect. Matching halves succeed once. Exact retries cannot mint a second result. |
 | NP03 | Race enrollments. Check identical holder inputs with distinct signer contributions. Renew at another endpoint before, at and after the original E using the current credential. Refuse either mismatch, an erased input request and rollback of the prior bound. Repeat after two resets and with unknown end. Only a proved horizon passes. Preserve one Whisper source and the protected exclusion control. |
-| NP04 | Race Sowa, Zimorodek and direct mode against one rating head. Compare both losing orders to abandonment, including a direct first author. Inject an issuer query and a relay receipt separately. Detect each. Lose the commit reply. Reject preparation as final evidence. A genuine retry before Q recovers one result. |
-| NP05 | Finalize a direct root and attempt another line as a nym. Refuse. Admit two authorized replies on one grant. Separately race two devices for the last unit. Allow at most one spend. Order a mute immediately before and after commit. No new spend while muted. Compare the other counters after refusal by the last counter and matched abandonment. Decide a later mute with the author offline after Q. Test succession, reset, another thread, early correction and common close. Compare [both mute candidates](#mute) with the reader-only negative control. Exercise the [decision cutoff and lost token](#commit). |
+| NP04 | Race Sowa, Zimorodek and direct mode against one rating head. Compare both losing orders to abandonment, including a direct first author. Inject an issuer query and a relay receipt separately. Detect each. Lose the commit reply. Reject preparation as final evidence. A genuine retry before Q recovers one result. Separately test a joint advance under [local resolution](#local-resolution). An uncertain slot has no new rating weight. |
+| NP05 | Finalize a direct root and attempt another line as a nym. Refuse. Admit two authorized replies on one grant. Separately race two devices for the last unit. Allow at most one spend. Order a mute immediately before and after commit. No new spend while muted. Compare the other counters after refusal by the last counter and matched abandonment. Decide a later mute with the author offline after Q. Test succession, reset, another thread, early correction and common close. Compare [both mute options](#mute) with the reader-only negative control. Exercise the [decision cutoff](#commit) and [local resolution](#local-resolution). Distinguish a lost allowance from a successful publication. |
 | NP06 | Change one target, audience, issuer, action, policy, nonce or final ID. Refuse substitution even with a valid prior ingest receipt. Reject a v4 invitation for reservation before contact. With relay-only consent emit no peer probe. An independently permitted copy preserves detached evidence and adds no weight. |
 | NP07 | Withdraw one grant, then separately retire K during renewal. Hold a valid offline verdict at one reader. Delay activation until every old use is fenced. Test the retirement limit at −1, 0 and +1 second. Keep unrelated keys live. A rival claim alone leaves current status intact. Require authenticated dispute authority. A disputed recovery request cannot authorize succession. Test the [round variant](#registration) without treating its new ID as succession. |
-| NP08 | Compare W1 and W2 on different keys against unrelated holders and control topic Z. With the author offline after grant expiry compare I2 and I3, then correction during and after the epoch. Check the original withdrawal bound on both sides and at equality. Measure sparse and mixed rounds against the predeclared limits. Preserve appeal and unrelated effects. Repeat under candidate 2 without an eligibility context index. |
-| NP09 | Replay N17 and the [three exact-use cases](#inference). Detect all three G1 failures. Compare [hidden use](#hidden-use) on the same inputs. Exercise every controller pair in r2, including restored logs. Give the counter and final verifier one administrator after enrollment without changing signed policy. Suspend new uses. Compare disclosure at Genesis and in the UI. Reject r1, missing mixed-mode approval and stale consent. Cancel after commit before handoff. No publication or refund. |
-| NP10 | Exercise E, M, H, B, Q, U and P at −1, 0 and +1 second, both AU deletion orders and the full Q phase sweep. Pair retired K with a fresh registration after B. Repeat with old and fresh rounds and a reused key. Crash after partial token delivery and restore at Q. A progress statement alone never frees a slot. Verify no private retry after Q, no raw tag or private proof archive, and detection of a seeded leak. Repeat the G6 loss and sharing cases independently. |
+| NP08 | Compare W1 and W2 on different keys against unrelated holders and control topic Z. With the author offline after grant expiry compare I2 and I3, then correction during and after the epoch. Check the original withdrawal bound on both sides and at equality. Measure sparse and mixed rounds against the predeclared limits. Preserve appeal and unrelated effects. Repeat under configuration H without an eligibility context index. |
+| NP09 | Replay N17 and the [three exact-use cases](#inference). Detect all three G1 failures. For [configuration H](#hidden-use) test target enumeration with and without a seeded index, including on restore. Separately vary only the effective restriction revision. Reject stale or incomplete checks. Exercise every controller pair in r2, including restored logs. Give the counter and final verifier one administrator after enrollment without changing signed policy. Suspend new uses. Compare disclosure at Genesis and in the UI. Reject r1, missing mixed-mode approval and stale consent. Cancel after commit before handoff. No publication or refund. |
+| NP10 | Exercise E, M, H, B, Q, U and P at −1, 0 and +1 second, both AU deletion orders and the full Q phase sweep. Pair retired K with a fresh registration after B. Repeat with old and fresh rounds and a reused key. Crash after partial token delivery and restore at Q. Test a proven abort, an uncertain outcome and an already committed unit. Check each local cutoff, unrelated digests and no second debit. A progress statement alone never frees a slot. Verify no private retry after Q, no raw tag or private proof archive, and detection of a seeded leak. Repeat the G6 loss and sharing cases independently. |
 
 ## Next actions {#handoff}
 
@@ -593,8 +658,8 @@ model and production comparison. NP11 and NP12 stay separate.
    P081 and P104 owners collect evidence with S026, the domain owners,
    P076, P113 and the independent privacy reviewer. Record the
    P112-003 dependency and retain rejected configurations.
-2. Pin NP01–NP10 for each candidate and its applicable controls. Document
-   the reason for every unexecuted comparison. Pass only admitted
+2. Pin NP01–NP10 for each configuration and its applicable controls.
+   Document the reason for every unexecuted comparison. Pass only admitted
    design assumptions, limits and trace expectations to
    [P112-019](nym-personas-and-operation-proofs.md#lean).
 3. P112-020 replays the traces against the implementation. P112-021
