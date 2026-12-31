@@ -663,6 +663,18 @@ to that same limit. Keep Z unaffected. Test correction within
 the epoch and after it. Enforcing both outcomes without disclosing
 which uses matched remains an open feasibility question.
 
+In the post-Alpha H comparison a [P013-COORD-002 change](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+on an admitted original is private case control. Apply the
+[P112 check for new influence](112-nymosium.md#admission) before
+counting and again at acceptance. I2 bars new submissions and
+preserves the eligibility of admitted reports. A first opt-in can
+therefore add support during I2 without publishing again. Barring
+this would extend I2 to existing reports. I3 additionally excludes
+their affected weight regardless of the choice. Keep the ordinary
+opt-in limit and permit withdrawal under both measures and on
+correction.
+No change to the frozen Alpha profile follows.
+
 For [P112-025](112-nymosium/hidden-use-counting-experiment.md#experiment)
 retain the same decision order and deadlines. P112-027 checks
 [the first mandatory cut and the outer deadline](112-nymosium/hidden-use-counting-experiment.md#boundaries)

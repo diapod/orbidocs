@@ -367,6 +367,16 @@ when this room was proposed." Offer a separate opt-in. Show no
 count, contributing records, current support badge or list of people
 to invite. Derive no bootstrap roster from the hidden sources.
 
+For [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+use the closed roster. The case owner orders signed choices per
+original outside audience status. The reference allows two opt-ins
+per scoped source and epoch. Withdrawal needs neither a unit nor
+a matching predecessor. Count only permission held continuously
+from cut through evaluation. Losing a relied-on permission before
+acceptance stops the pair. A pending opt-in leaves the result intact.
+A later withdrawal preserves accepted history.
+Neither direction requires a new nym use or changes ADC consent.
+
 Follow the [implementation tracker](011-whisper-impl.md#private-coordination)
 for recovery, partial delivery and the separate local view. A later
 I3 cannot rewrite an emitted pair. Keep any action that needs live

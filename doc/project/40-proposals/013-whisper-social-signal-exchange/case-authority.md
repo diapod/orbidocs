@@ -149,6 +149,15 @@ and its local refusal independently; carried role counts alone do not size it.
 Global physical-storage failures remain dependency failures, not a persistence
 guarantee from a logical reservation.
 
+**Post-Alpha H.** [Private participation](long-lived-rumors.md#participation-authority)
+has a separate order, replay namespace, receipts and capacity.
+Keep the v1 namespace above intact. A choice cannot consume a v1
+request id, bump a case revision, change the reported digest, evict
+a status response or spend a read, signature or history budget.
+The next ordinary case event follows its ordinary predecessor
+without a gap. Test repeated [audience reads](../112-nymosium/hidden-use-counting-experiment.md#inference)
+across writes and recovery, including refusal rates and timing.
+
 ### Accepted material identity
 
 Succession acceptance binds the exact historical successor certificate, profile

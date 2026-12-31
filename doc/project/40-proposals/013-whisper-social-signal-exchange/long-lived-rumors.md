@@ -1,6 +1,6 @@
 # Long-Lived Rumors and Historical Authorship {#long-lived-rumors-and-historical-authorship}
 
-Created: 2026-10-27. Revised: 2026-11-06.
+Created: 2026-10-27. Revised: 2026-12-31.
 
 Based on: [P013 domain map](../013-whisper-social-signal-exchange.md).
 
@@ -340,8 +340,10 @@ current authority is deferred or refused.
 ## Case State and Currency {#case-state-and-currency}
 
 Signatures verified offline prove authenticity, not that no newer withdrawal or
-closure exists. Every act of the continuity key is therefore a case event in a
-small ordered contract. This is not a full key event log.
+closure exists. The following case operations share a small ordered
+contract. The proposed [H permission changes](#coordination-participation)
+use the same key under a separate purpose and private order. They
+never enter this audience-visible history.
 
 - **Requests and accepted events.** The continuity key signs case requests:
   condition amendments and withdrawal, release confirmations, case closure and
@@ -420,6 +422,171 @@ has one declared use:
 | Disclosure attestations and case status | Counting or status authority | Authority claims | Admission of that authority |
 | Release record | Releasing node | The release act | Node identity |
 | Cover request | None | Authenticated by the peer session | None |
+
+## Private participation in H {#coordination-participation}
+
+**P013-COORD-002 design, 2026-12-31.** An author can allow one
+protected original to count toward [proposing a room](../013-whisper-social-signal-exchange.md#private-coordination).
+Keep publication, ADC disclosure and membership independent. Fix
+the rule for unprotected reports separately in each run. Reuse the
+[case key](#case-continuity-key-and-case-bound-succession) and
+[durable acceptance rules](private-case-continuity.md#one-case-authority).
+This post-Alpha command needs its own signing and transport profiles.
+No existing wire version or completed LLR task enables it.
+
+### Two orders at the case authority {#participation-authority}
+
+Pin a finite roster of case authorities and covered partitions at
+profile admission. Check the original's committed authority and
+signed operation policy before admitting it to H. Refuse an unlisted
+authority at that boundary. An author cannot add a dependency by
+naming another server. Never drop an already admitted original or
+reassign it to escape a missing authority. Require independently
+covered handover or defer the affected decision.
+
+The same authority checks case validity and orders participation
+against closure, expiry and anchor invalidation. In a single durable
+transition check that basis and advance only the protected
+`participation/head` for the scoped original. Bind the command,
+applicable predecessor, order and outcome there. Use a distinct
+request-ID namespace and rollback protection. Never advance
+`case/revision`, `case/previous`, succession or the ADC narrowing
+head for this operation. Preserve the [audience read contract](case-authority.md#saved-results-and-audience-reads),
+including subsequent history, cache behavior and budgets. No
+participation event, placeholder, gap or timing marker in audience
+status, proofs, feeds or history pages.
+
+### One private command {#participation-command}
+
+1. Commit a fresh case key and the authority in every eligible
+   original regardless of choice. A choice before publication is
+   local intent. Require admission and registration of the exact
+   signed anchor first. Proven initial state means `excluded`.
+   No valid key commitment means no opt-in. Missing history cannot
+   prove the default.
+2. Use one dedicated S026 purpose, provisionally
+   `SetCoordinationParticipation`. Bind federation, H profile,
+   anchor, case authority, original contribution, context, audience,
+   epoch, projection authority, policy digest, `request/id`,
+   `coordination/participation` and an exclusive deadline. The
+   anchor suffices when it identifies the exact original. Never
+   transfer consent to a copy, another audience or a successor.
+3. Authenticate privately under the committed key. Require the exact
+   scope, an active case and an unexpired command for a new effect.
+   No nym signature, ADC amendment, join query or participant login
+   substitutes for this use. Neither office receives a request.
+   After authentication recover exact retries by scoped ID before
+   testing state. Return only the original outcome within retention.
+   Refuse changed bytes under that ID. A retry never advances order,
+   changes consent or spends another allowance.
+
+| Signed choice | Acceptance rule |
+| --- | --- |
+| `allowed` | Bind `participation/previous` to the last private head or a distinct scoped initial value. Refuse a stale predecessor. Only a fresh signed choice can opt in again. Earliest effect is the next covered cut, subject to the [limit](#participation-limit). |
+| `excluded` | Require no predecessor. Accept once at any head within scope and time, including against an already excluded state. Immediately cancel active and pending permission for this original and advance the private head. A late first delivery can cancel a newer opt-in. Expiry of the withdrawal request never restores permission. |
+
+When an author signs an opt-in and then a withdrawal before the
+first reply, both delivery orders end excluded. If withdrawal wins, the old
+opt-in is stale. If the opt-in wins, withdrawal still succeeds without
+another signature. A later intentional opt-in must follow the exclusion
+in the protected order. Distinguish an authentic delayed withdrawal
+from replay of an already accepted one. Return the resulting
+private head in the saved receipt. For an authenticated opt-in
+with a stale predecessor return the head at refusal privately.
+Require a deliberate new signature to retry against that head.
+Never expose it through audience status or across originals.
+
+**Lifetime.** Bound the deadline by case and epoch end. End permission
+at its deadline or earlier closure, anchor invalidation or loss of
+scope. Expiry never uncovers an older permission. Grant expiry alone
+does not remove weight. Local key loss prevents new commands but
+cannot cancel remote consent. Explain this before erasure.
+
+### Bound repeat opt-ins {#participation-limit}
+
+The H reference admits **two opt-ins per source per epoch** for
+one coordination decision scope. This permits a change of mind
+or two originals. Pin the limit with the profile. Share it across
+all originals, nyms, renewals, devices, case authorities and replicas
+of that source in the same context, audience and epoch. Preserve
+usage across policy refresh and handover. Never reset on withdrawal,
+expiry or restart. If a replacement source cannot prove continuity
+for this limit, defer its activation rather than granting fresh units.
+
+In the protected P013 reference fold use the same source equivalence
+as [P015](../015-nym-certificates-and-renewal-baseline.md#h-coordination).
+At each cut process new valid opt-in commands in independently
+witnessed acceptance order across the roster. Pin a deterministic
+tie order at admission. Charge each valid opt-in once, including
+an initial choice and one withdrawn or expired before the cut.
+Only the first two can activate. Reject excess activations without
+changing existing permissions. An opt-in while already allowed
+cannot extend the existing deadline or queue a later activation.
+A private receipt attests the recorded command alone.
+Keep usage, matches and exhaustion inside the protected calculation.
+Do not expose another original through a quota response or ask
+the issuer to resolve a person. Unknown order or usage defers.
+A new operator view or retention requirement stops this route.
+
+**Withdrawal has no opt-in quota.** Keep dedicated withdrawal and
+replay capacity separate from case closure and audience reads.
+Bound transport and storage by the admitted resource policy.
+Exhaustion is a service failure. Never acknowledge a lost write or
+claim current permission without complete coverage.
+
+### Two checks on one permission {#participation-order}
+
+P013-COORD-001 uses [C-03 and C-04](../112-nymosium/private-threshold-counting.md#input-coverage).
+Separate the head of all private commands from the head of permissions
+effective for a given cut. Prove complete prefixes for both. Pending
+opt-ins can change only the former until the next cut.
+
+- **Counting revision.** Pin the permissions effective at the cut
+  and continuously valid through evaluation. At equality order
+  acceptance against the signed cut. Remove earlier withdrawals
+  and expirations before reducing originals to distinct sources.
+  A source counts once if any original independently qualifies.
+- **Acceptance revision.** At the ordered pair transition verify
+  the complete intervening prefix and the same effective basis.
+  Among permission changes only loss of a relied-on permission
+  invalidates the preparation, even if an alternative original could
+  suffice. Never recount. A pending opt-in or an exclusion on an
+  already excluded original cannot invalidate it. Other C-04 checks
+  still apply. Account for an exposed bit and spend the reserved
+  point even on failure. A withdrawal after acceptance leaves the
+  historical pair and its slot intact.
+
+The projection authority alone accepts the pair. Prove order through
+its conditional commit, including empty intervals, even with separate
+stores. A recent status or equal revisions cannot establish this.
+Defer on unknown order or incomplete coverage. Refuse proven stale
+evidence, omission, substitution, fork or rollback. The reference
+can model this order directly. An unproven live route stays disabled.
+
+I2 allows changing permission for an admitted original, including
+a first opt-in. I3 excludes all affected current influence. Apply
+[current policy](../113-federation-accountability-policies-and-delegated-sanction-authority.md#counting)
+before either effect. A correction lifts only its own bar.
+
+**Visibility and erasure.** In ADC cases the case authority also
+counts for disclosure. Without ADC the default is the projection
+authority. Model each combined operator's actual knowledge of
+command, sender, timing, inventory and decisions. Logical separation
+cannot hide its own inputs from it. Also test separate operators.
+Give the comparison only protected state and order evidence. No
+new raw history, author lookup or per-source output for another
+role. Expire command bodies, receipts and retry records by the earlier
+case retention limit or epoch end. Keep the replay fence while
+commands can apply. If earlier erasure would destroy proof of
+usage or order, defer affected activations. Never infer unused
+allowance from an absent entry. Erase protected quota state by
+epoch end under the original H ceilings. Reject expired scopes
+after restore.
+Preserve ordinary case verification without private command history.
+
+Use the [P112-025 participation cases](../112-nymosium/hidden-use-counting-experiment.md#participation-review)
+for the independent P013 reference. Keep private reference inputs
+out of measured observer views.
 
 ## Invariants {#invariants}
 

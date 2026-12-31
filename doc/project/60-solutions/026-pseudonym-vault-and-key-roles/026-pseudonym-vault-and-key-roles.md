@@ -574,6 +574,16 @@ Qualify this entry under P058-024 before offering alias backup in the UI.
 
 ## Planned Whisper Case-Key Consumer
 
+**Post-Alpha H design, 2026-12-31.** [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#participation-command)
+proposes one closed case-key use, `SetCoordinationParticipation`.
+Check the committed key, authority, original, purpose, scope,
+request ID, value and horizon. Bind a private predecessor only to
+opt in. Withdrawal applies once at any head until its deadline.
+Refuse an ADC, succession, join-query or
+nym-publication operation in its place. Keep key creation independent
+of choice. Loss of local custody cannot withdraw remote consent.
+No generic signing route, new recovery copy or activation follows.
+
 [P013-LLR-006](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#case-continuity-key-and-case-bound-succession)
 owns the case continuity key commitment, uses and lifetime; S026 owns custody.
 Reuse existing host keystore and recovery-bundle mechanisms. Generate one fresh

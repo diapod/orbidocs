@@ -530,6 +530,27 @@ kontekstowy v2 pozostają bez zmian.
    sprawdzenia. Dołączenie do pokoju i ujawnienie chronionej treści
    wymagają odrębnych zgód.
 
+**Zgoda na udział w H, 2026-12-31.** Zgodnie z [P013-COORD-002](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+autor wiąże klucz sprawy z pierwotnym zgłoszeniem niezależnie od
+wyboru. Po rejestracji sprawy może nim prywatnie podpisać zmianę
+zgody dla danego zgłoszenia, kręgu odbiorców i epoki. Uprawnienie
+do publikacji z P015 pozostaje bez zmian. Profil określa zamknięty zbiór
+organów prowadzących sprawy. Organ ustala kolejność zmian prywatnie,
+poza statusem dostępnym odbiorcom. Tylko udzielenie zgody wymaga
+wskazania aktualnej rewizji. Organ przyjmuje ważne polecenie
+wycofania raz, niezależnie od rewizji. W modelu odniesienia jedno
+źródło może udzielić zgody dwa razy w danym kontekście, kręgu
+odbiorców i epoce. Wycofanie zgody nie zużywa limitu.
+
+Przy obliczeniu uwzględnij zgodę obowiązującą nieprzerwanie od
+chwili cięcia do chwili oceny. Przy zatwierdzaniu pary autorytet
+projekcji ponownie sprawdza podstawę decyzji. Utrata zgody, na
+której oparto wynik, unieważnia go. Nowa zgoda czeka na kolejne
+cięcie.
+Jeśli nie można ustalić kolejności, odrocz decyzję. Luka w historii
+nie oznacza braku zgody. Jej wycofanie ani wygaśnięcie nie wycofuje
+zgłoszenia i nie zmienia warunku ujawnienia treści.
+
 **Rewizja 1 P112-024.** We wszystkich replikach powiąż [wyznaczoną próbę](112-nymosium/private-threshold-counting.md#opportunity)
 z oboma pierwotnymi miejscami na emisję. Wymagaj [kompletnej historii](112-nymosium/private-threshold-counting.md#input-coverage)
 do chwili decyzji i [poświadczenia chwili oraz kolejności](112-nymosium/private-threshold-counting.md#commit)
@@ -604,7 +625,8 @@ Ani odczyt, ani subskrypcja nie mogą uruchamiać MPC. Zobacz [HC01–HC08](112-
 
 | ID | Zadanie | Status | Zależności | Kryteria odbioru |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), pierwsza emisja kontekstowa P015 | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, oba tryby przydziału taktów i oba kalendarze naboru, kontrolę limitów i rezerwy, oba tryby poświadczania, czas na rozliczenie, obowiązek zatwierdzenia, niezależne zamknięcie rozliczeń, niepodzielny zapis pary i widok historyczny. Na podstawie zamrożonego kontraktu dostarczają niezależny, wykonywalny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Sprawdzają [rozliczenie punktów w P112-025](112-nymosium/hidden-use-counting-experiment.md#accounting) i sześć prób granicznych. Przekazują model do P112-027 niezależnie od ADC. Do P112-018 zgłaszają osobny wynik dla koordynacji. Wspólnie z P013-ADC-012 dostarczają próby łączące oba zastosowania w HC02 i HC08 do oceny MV3. Zadanie nie uprawnia do uruchomienia profilu. |
+| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), pierwsza emisja kontekstowa P015, P013-COORD-002 w zakresie zgody | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, oba tryby przydziału taktów i oba kalendarze naboru, kontrolę limitów i rezerwy, oba tryby poświadczania, czas na rozliczenie, obowiązek zatwierdzenia, niezależne zamknięcie rozliczeń, niepodzielny zapis pary i widok historyczny. Na podstawie zamrożonego kontraktu dostarczają niezależny, wykonywalny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Sprawdzają [rozliczenie punktów w P112-025](112-nymosium/hidden-use-counting-experiment.md#accounting) i sześć prób granicznych. Przekazują model do P112-027 niezależnie od ADC. Do P112-018 zgłaszają osobny wynik dla koordynacji. Wspólnie z P013-ADC-012 dostarczają próby łączące oba zastosowania w HC02 i HC08 do oceny MV3. Zadanie nie uprawnia do uruchomienia profilu. |
+| P013-COORD-002 | Dostarczyć [model odniesienia dla prywatnej zgody na udział](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [zakres P015](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | Właściciele P013 i S011 modelują prywatną kolejność zmian, limit zgód, wyścigi z wycofaniem, terminy, ponowienia i odtwarzanie. Sprawdzają zamknięty zbiór organów, wspólną kontrolę i odpytywanie o status sprawy przez odbiorców. Dostarczają niezależne, uporządkowane historie zgody do P013-COORD-001 i P112-027. Wyprowadzają [wyniki HI01 i HC](112-nymosium/hidden-use-counting-experiment.md#participation-review) dla obu rewizji, również przy rozdzieleniu organów, I2, I3, korekcie i kasowaniu danych. Z właścicielami P112-017 i P112-018 sprawdzają widoki poszczególnych ról. Zadanie nie uprawnia do użycia klucza w działającym systemie. |
 
 ### 6. Jawna bramka zgody {#6-explicit-consent-gate}
 

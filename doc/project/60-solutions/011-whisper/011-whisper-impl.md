@@ -290,8 +290,22 @@ Status values:
 | Work item | Status | Evidence / remaining work |
 | --- | --- | --- |
 | [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination) in H | deferred | Compare [HC01–HC08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance) against [P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture) in P112-027. Verify the first pair and every later ineligible point separately. Require a reviewed profile, operator mandate, proof and schema versions before runtime adoption. No change to M4, v2 or ADC. |
+| [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#participation-command) in H | deferred | Supply the independent case-command histories for [HI01 and HC](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#participation-review). Test replay across exclusion, delayed authority evidence, both orders at 300 and 454, repeated withdrawals, shared and separate controllers, audience polling, expiry and restore. Keep live signing and transport disabled pending review. |
 
-**Implementation recommendations, 2026-12-30.**
+**Implementation recommendations, 2026-12-31.**
+
+Reuse the typed case transitions, durable acceptance and checkpoints
+of [the case authority](../../40-proposals/013-whisper-social-signal-exchange/private-case-continuity.md#one-case-authority).
+Order private commands against case closure without changing
+the audience head. Isolate replay, storage and signature budgets.
+Check the closed roster and apply the opt-in cap using protected
+P015 source equivalence. Keep raw commands out of the comparison.
+Use S026 for the dedicated command. Exercise the private exchange
+without exposing the choice to the issuer or triggering a callback. Confirm
+permission coverage through acceptance even across separate stores.
+Invalidate a positive on loss of a relied-on permission. Ignore
+pending opt-ins for that decision. Verify consent,
+request and transport erasure separately from pair recovery.
 
 1. Use `node:whisper-core/src/contextual.rs` and the existing
    P015 contribution rules as a clear test reference. Apply the

@@ -388,6 +388,19 @@ Dołączenie wymaga osobnej zgody. Nie pokazuj liczby źródeł,
 uwzględnionych wpisów, wskaźnika bieżącego poparcia ani listy osób
 do zaproszenia. Z ukrytych źródeł nie wyłaniaj grupy inicjującej.
 
+W [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+organ z zamkniętej listy ustala kolejność podpisanych zmian zgody
+dla pierwotnego zgłoszenia poza statusem dostępnym odbiorcom.
+W modelu odniesienia źródło może udzielić zgody dwa razy w danym
+zakresie i epoce. Wycofanie nie zużywa limitu ani nie wymaga
+wskazania poprzedniej rewizji. Uwzględnij zgodę obowiązującą
+nieprzerwanie od chwili cięcia do chwili oceny. Utrata zgody,
+na której oparto wynik, przed zatwierdzeniem pary wstrzymuje
+jej emisję. Oczekująca zgoda nie zmienia wyniku.
+Późniejsze wycofanie nie zmienia historii. Ani udzielenie zgody,
+ani jej wycofanie nie wymaga ponownego użycia nyma i nie zmienia
+zgody na ujawnienie treści.
+
 Przy odtwarzaniu stanu, częściowym doręczeniu i budowie osobnego
 widoku lokalnego stosuj [zalecenia implementacyjne](011-whisper-impl.md#private-coordination).
 Późniejsze I3 nie zmienia opublikowanej pary. Jeśli czynność wymaga

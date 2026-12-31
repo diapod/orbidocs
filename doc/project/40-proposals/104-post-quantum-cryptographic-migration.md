@@ -2022,7 +2022,12 @@ of the first inclusion round separately. Review the hiding of
 checkpoint updates and the binding of recipient evidence to a
 current cut at commit. Separate ADC proposal,
 release and [first-emission evidence](013-whisper-social-signal-exchange.md#private-coordination).
-Verify the full purpose and pair intent. Test proof swaps, link
+Verify the full purpose and pair intent. For [P013-COORD-002](013-whisper-social-signal-exchange/long-lived-rumors.md#participation-command)
+review scope and the separate case-key purpose. Bind the private
+predecessor only on opt-in. Test withdrawals across heads, replay
+fences, protected quota continuity and order through acceptance.
+Check erasure and links through transport or audience status.
+An older case suite grants no H approval. Test proof swaps, link
 substitution and leakage through size or a guessable commitment.
 Include later compromise of
 operators, archives and the two offices together. Report any link

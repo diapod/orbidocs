@@ -1682,6 +1682,19 @@ before enrollment and on material change.
   When everyone knows all scheduled checks ran and every success
   would have been delivered, even the final absence of a proposal
   can reveal the result. Contrast that case with a missed check.
+  For [P013-COORD-002](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+  default protected reports to excluded. Ask separately whether this
+  report may count toward proposing a room for the named audience
+  through the displayed deadline. Explain what the case authority
+  learns from the command and its timing, including when it also
+  counts or proposes rooms. Show the scope and limit on opt-ins.
+  Withdrawal is independent of that limit. Distinguish local intent,
+  pending delivery, a recorded command and unknown current state.
+  A receipt proves neither available allowance nor inclusion.
+  A delayed first withdrawal can override a newer opt-in.
+  A lost key cannot withdraw remote consent. A withdrawal cannot
+  undo a pair already accepted. Neither action joins the room,
+  changes ADC consent nor requires renewal of the grant.
   Show a historical crossing without a count, report links or a
   live support indicator. Ask separately before joining a room.
 - **[MV3, combined answers](112-nymosium/private-threshold-counting.md#joint-inference).**
