@@ -113,6 +113,19 @@ Representative files:
 
 ## Build and Validation
 
+### Local documentation tools
+
+With Python 3.12 installed, run `make docs-env` once and again after changes
+to `requirements-docs.txt`. Subsequent Make invocations prefer the ignored
+`local/docs-venv/bin` for MkDocs, Python and schema validation. No shell
+activation is needed. CI installs the same requirements directly. Without
+this opt-in, Make continues to use the tools on your path.
+
+The local environment checks the MkDocs distribution file list. Some
+packaged installations omit it, which makes mkdocs-static-i18n warn and
+fall back to a built-in list of Lunr languages. This setup preserves
+warning reporting and needs no changes to system packages.
+
 ### Documentation privacy
 
 Use stable host/address pseudonyms and keep the reverse map local. See the

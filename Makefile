@@ -11,6 +11,12 @@ PYTHON         ?= python3
 MKDOCS         ?= mkdocs
 NODE_SRC       ?= ../node
 
+# Opt in once. Shell validators and MkDocs must use the same installation.
+DOCS_ENV := $(CURDIR)/local/docs-venv
+ifneq (,$(wildcard $(DOCS_ENV)/.ready))
+export PATH := $(DOCS_ENV)/bin:$(PATH)
+endif
+
 # Space-separated Markdown source patterns to render into PDF.
 PDF_SOURCE_PATTERNS ?= \
 	doc/normative/20-vision/pl/*.md \
@@ -34,6 +40,14 @@ PDF_OUTPUTS := $(patsubst %.md,$(OUTPUT_DIR)/pdf/%.pdf,$(PDF_SOURCES))
 
 check-json-syntax:
 	./scripts/validate-json-schemas.sh --syntax-only
+
+.PHONY: docs-env
+docs-env:
+	test -x "$(DOCS_ENV)/bin/python" || python3.12 -m venv "$(DOCS_ENV)"
+	"$(DOCS_ENV)/bin/python" -m pip install -r requirements-docs.txt
+	"$(DOCS_ENV)/bin/python" -m pip check
+	"$(DOCS_ENV)/bin/python" -c 'from importlib.metadata import files; files("mkdocs") or exit("Missing MkDocs distribution file list")'
+	touch "$(DOCS_ENV)/.ready"
 
 test-document-privacy:
 	$(PYTHON) -m unittest discover -s scripts -p 'test_document_privacy.py'
