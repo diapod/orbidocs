@@ -1,0 +1,585 @@
+{
+  "cs": {
+    "forms": 5009,
+    "generated": {
+      "linked_negative": 0,
+      "linked_positive": 294,
+      "missed": [],
+      "negative": 25,
+      "new_false": [],
+      "positive": 294
+    },
+    "groups": 1599,
+    "gzip_bytes": 16682,
+    "json_bytes": 61999,
+    "negative_pairs": 272,
+    "original": {
+      "linked_negative": 0,
+      "linked_positive": 0,
+      "negative": 25,
+      "new_false": [],
+      "positive": 51
+    },
+    "positive_pairs": 294,
+    "s0": {
+      "count": 20,
+      "generated": {
+        "first": 18,
+        "top5": 20
+      },
+      "original": {
+        "first": 8,
+        "top5": 10
+      },
+      "simplemma": {
+        "first": 17,
+        "top5": 19
+      },
+      "ud": {
+        "first": 14,
+        "top5": 18
+      },
+      "ud_cc0": {
+        "first": 16,
+        "top5": 20
+      }
+    },
+    "simplemma": {
+      "linked_negative": 0,
+      "linked_positive": 294,
+      "missed": [],
+      "negative": 25,
+      "new_false": [],
+      "positive": 294
+    },
+    "supplement": {
+      "count": 12,
+      "generated": {
+        "first": 12,
+        "top5": 12
+      },
+      "original": {
+        "first": 8,
+        "top5": 10
+      },
+      "simplemma": {
+        "first": 12,
+        "top5": 12
+      },
+      "ud": {
+        "first": 12,
+        "top5": 12
+      },
+      "ud_cc0": {
+        "first": 12,
+        "top5": 12
+      }
+    },
+    "ud": {
+      "linked_negative": 0,
+      "linked_positive": 246,
+      "negative": 25,
+      "new_false": [],
+      "positive": 249
+    },
+    "ud_cc0": {
+      "linked_negative": 0,
+      "linked_positive": 270,
+      "negative": 25,
+      "new_false": [],
+      "positive": 271
+    }
+  },
+  "manifest": {
+    "format": "orbidocs.inflection-groups.v1",
+    "index_sha256": "671a3ac1e7055e76c6549c21c97d6f86a214ad493031c82611052f20c7868dbc",
+    "licenses": {
+      "cs.json": "CC-BY-SA-4.0",
+      "pl.json": "BSD-2-Clause"
+    },
+    "sha256": {
+      "cs-NOTICE.md": "8c96c8543c5bc8c6b0b50d5f75a23658df0ed0d31a8f16f63f6a2cd185140b02",
+      "cs.json": "241b94572c1468ccd2dd6846158536597fa580e66751e3516a6a34b8974137a8",
+      "pl-NOTICE.txt": "f281d9db0f3c08f9a59ae8106b08bcea6bb082d225f4cbe8ca6a6841286c4ea4",
+      "pl.json": "958be202183bf87a3ed862cf2ce146b6012614ef2d70e0ed81afdb6cc8047c22",
+      "sources.json": "84e1262eda98b5a1558ec617c41aa59cbd02d12affef72ff80c0cd0a1144f7a4"
+    }
+  },
+  "pl": {
+    "forms": 15252,
+    "generated": {
+      "linked_negative": 0,
+      "linked_positive": 242,
+      "missed": [],
+      "negative": 26,
+      "new_false": [],
+      "positive": 242
+    },
+    "groups": 4079,
+    "gzip_bytes": 47308,
+    "json_bytes": 201949,
+    "negative_pairs": 282,
+    "original": {
+      "linked_negative": 0,
+      "linked_positive": 0,
+      "negative": 26,
+      "new_false": [],
+      "positive": 36
+    },
+    "positive_pairs": 242,
+    "s0": {
+      "count": 20,
+      "generated": {
+        "first": 15,
+        "top5": 20
+      },
+      "original": {
+        "first": 2,
+        "top5": 3
+      },
+      "simplemma": {
+        "first": 13,
+        "top5": 19
+      }
+    },
+    "simplemma": {
+      "linked_negative": 4,
+      "linked_positive": 220,
+      "missed": [
+        "mogą>może",
+        "może>mogą",
+        "prawa>praw",
+        "prawa>prawem",
+        "prawa>prawo",
+        "prawem>prawa",
+        "prawo>prawa",
+        "rozwiązania>rozwiązanie",
+        "rozwiązanie>rozwiązania",
+        "rozwiązanie>rozwiązań",
+        "rozwiązań>rozwiązanie",
+        "uprawnienia>uprawnienie",
+        "uprawnienie>uprawnienia",
+        "uprawnienie>uprawnień",
+        "uprawnień>uprawnienie",
+        "wymiana>wymian",
+        "wymianie>wymian",
+        "wymiany>wymian"
+      ],
+      "negative": 30,
+      "new_false": [
+        "rozwiązanie>rozwiązać",
+        "rozwiązać>rozwiązanie",
+        "uprawnienie>uprawniony",
+        "uprawniony>uprawnienie"
+      ],
+      "positive": 224
+    },
+    "supplement": {
+      "count": 12,
+      "generated": {
+        "first": 10,
+        "top5": 12
+      },
+      "original": {
+        "first": 2,
+        "top5": 4
+      },
+      "simplemma": {
+        "first": 10,
+        "top5": 12
+      }
+    }
+  },
+  "ranks": {
+    "cs": {
+      "asymetrie překlad": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "doba krize": {
+        "generated": 2,
+        "original": 2,
+        "simplemma": 2,
+        "ud": 2,
+        "ud_cc0": 2
+      },
+      "důvěry procedurální": {
+        "generated": 1,
+        "original": 5,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "ekonomický směr": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "inteligenci vědění": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "jazyka dat": {
+        "generated": 1,
+        "original": 134,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "jazyka zkušenost": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "kontraktů architektury": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1,
+        "ud": 6,
+        "ud_cc0": 1
+      },
+      "kořenového balíčku": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "krize důvěra": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "krizi energetické": {
+        "generated": 3,
+        "original": null,
+        "simplemma": 3,
+        "ud": 3,
+        "ud_cc0": 3
+      },
+      "kultury poctivost": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "lidé důstojnosti": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1,
+        "ud": 3,
+        "ud_cc0": 1
+      },
+      "ochrany inteligenci": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "odhalení totožnost": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "orgán uzlu": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "osob péče": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "pravda svět": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "pravidlo autorita": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "předpoklad modelu": {
+        "generated": 1,
+        "original": 2,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "reputaci zabezpečení": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "riziko omezení": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "rozdíl gramatika": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "rozhovory poznatky": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "strážci klíčů": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "systém informace": {
+        "generated": 1,
+        "original": 3,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "uzel občanství": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "uzlu komunity": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1,
+        "ud": null,
+        "ud_cc0": 2
+      },
+      "uzlů vrstvy": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1,
+        "ud": 5,
+        "ud_cc0": 5
+      },
+      "uživatelé data": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 8,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "vzdělávání rozvoje": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      },
+      "výměně dobrovolné": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1,
+        "ud": 1,
+        "ud_cc0": 1
+      }
+    },
+    "pl": {
+      "awaria relay": {
+        "generated": 1,
+        "original": 31,
+        "simplemma": 1
+      },
+      "czas kryzys": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1
+      },
+      "edukacji rozwoju": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1
+      },
+      "inteligencja wiedza": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1
+      },
+      "języka danych": {
+        "generated": 1,
+        "original": 94,
+        "simplemma": 3
+      },
+      "komenda agenta": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1
+      },
+      "komponenty współpracy": {
+        "generated": 1,
+        "original": 38,
+        "simplemma": 1
+      },
+      "kontraktów architektury": {
+        "generated": 2,
+        "original": null,
+        "simplemma": 2
+      },
+      "końcowa odpowiedź": {
+        "generated": 1,
+        "original": 3,
+        "simplemma": 1
+      },
+      "kryzys zaufanie": {
+        "generated": 1,
+        "original": 6,
+        "simplemma": 1
+      },
+      "kryzysu energetycznego": {
+        "generated": 4,
+        "original": null,
+        "simplemma": 4
+      },
+      "książka adresowa": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1
+      },
+      "kształt dane": {
+        "generated": 2,
+        "original": 3,
+        "simplemma": 3
+      },
+      "kultury uczciwość": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1
+      },
+      "ludzi godności": {
+        "generated": 2,
+        "original": null,
+        "simplemma": 2
+      },
+      "ochrony sygnalisty": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1
+      },
+      "osoba proces": {
+        "generated": 3,
+        "original": 11,
+        "simplemma": 3
+      },
+      "pierwszej wiadomości": {
+        "generated": 2,
+        "original": null,
+        "simplemma": 2
+      },
+      "prawda świat": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1
+      },
+      "protokół język": {
+        "generated": 1,
+        "original": 1,
+        "simplemma": 1
+      },
+      "pytanie zgoda": {
+        "generated": 1,
+        "original": 48,
+        "simplemma": 1
+      },
+      "reputacji zabezpieczenia": {
+        "generated": 1,
+        "original": 34,
+        "simplemma": 1
+      },
+      "rola uczestnika": {
+        "generated": 1,
+        "original": 123,
+        "simplemma": 1
+      },
+      "trasy uczestników": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1
+      },
+      "użytkownicy dane": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 6
+      },
+      "współpracy sieci": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1
+      },
+      "wymianie dobrowolnej": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1
+      },
+      "węzeł obywatelstwo": {
+        "generated": 1,
+        "original": 2,
+        "simplemma": 1
+      },
+      "węzłów warstwy": {
+        "generated": 1,
+        "original": null,
+        "simplemma": 1
+      },
+      "węźle wspólnoty": {
+        "generated": 1,
+        "original": 47,
+        "simplemma": 1
+      },
+      "zaufania kontraktowego": {
+        "generated": 1,
+        "original": 17,
+        "simplemma": 1
+      },
+      "źródło wiedza": {
+        "generated": 5,
+        "original": 40,
+        "simplemma": 5
+      }
+    }
+  },
+  "supplement_sha256": "4e2b5fcc360c751d61ddd02ecca4c80e12cd36be0787ddab465a774afc53c61c",
+  "worker_sha256": "cfb35333fafd6d2eb148eba21452849fb7fbde32fdfbf986836573f963106188"
+}

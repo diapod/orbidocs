@@ -13,6 +13,10 @@ relative to the baseline. Retain it as the recall comparator.
 including potential non-commercial inputs in both languages. A public pilot
 needs traceable inputs and a fresh evaluation on other parts of the site.
 
+**Follow-up.** The [offline dictionary generator](GENERATOR.md) uses SGJP
+for Polish and independently sourced Czech data (variant B). Its separate
+[measurement](generator-results.json) preserves this S1 reference.
+
 ## S0 · frozen reference
 
 - Orbidocs revision `6b8452ff58686fe3c1fda82f0659e106814225ad` built with

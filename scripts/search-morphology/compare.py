@@ -3,10 +3,7 @@
 import argparse
 import csv
 import gzip
-import hashlib
-import html
 import json
-import re
 import subprocess
 import tempfile
 from collections import defaultdict
@@ -14,8 +11,7 @@ from importlib.metadata import distribution
 from itertools import permutations, product
 from pathlib import Path
 
-import simplemma
-import snowballstemmer
+from lexicon import digest, families, hunspell_keys, vocabulary
 
 HERE = Path(__file__).resolve().parent
 LANGS = {"pl": ("pl_PL", "polish"), "cs": ("cs_CZ", "czech")}
@@ -28,42 +24,21 @@ FIXTURES = {
 }
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
 def rows(name):
     with (HERE / name).open(encoding="utf-8") as file:
         return list(csv.DictReader(file, delimiter="\t"))
 
 
-def vocabulary(docs, lang):
-    words = set()
-    for doc in docs:
-        if doc["location"].startswith(lang + "/"):
-            text = doc["title"] + " " + doc["text"]
-            plain = html.unescape(re.sub(r"<[^>]+>", " ", text)).lower()
-            words.update(re.findall(r"[^\W\d_]{3,}", plain))
-    return words
-
-
 def analyze(engine, lang, words, folder):
     dictionary, language = LANGS[lang]
     if engine == "hunspell":
-        result = subprocess.run(
-            ["hunspell", "-s", "-p", "/dev/null", "-i", "UTF-8", "-d", str(folder / dictionary)],
-            input="\n".join(sorted(words)) + "\n", capture_output=True, check=True, encoding="utf-8",
-        )
-        if result.stderr:
-            raise ValueError(result.stderr)
-        output = defaultdict(set)
-        for line in result.stdout.splitlines():
-            parts = line.split()
-            if len(parts) == 2 and parts[0] in words:
-                output[parts[0]].add(parts[1])
-        return output
+        return hunspell_keys(folder / dictionary, words)
     if engine == "simplemma":
+        import simplemma
+
         return {word: {simplemma.lemmatize(word, lang=lang, greedy=False)} for word in sorted(words)}
+    import snowballstemmer
+
     stemmer = snowballstemmer.stemmer(language)
     return {word: {stemmer.stemWord(word)} for word in sorted(words)}
 
@@ -78,15 +53,6 @@ def input_bytes(engine, lang, folder):
     return distribution("snowballstemmer").locate_file(
         f"snowballstemmer/{language}_stemmer.py"
     ).stat().st_size
-
-
-def families(keys, vocab):
-    # Direct overlap only. An ambiguous form must not merge two entire families.
-    groups = defaultdict(list)
-    for word in sorted(vocab):
-        for key in keys.get(word, ()):
-            groups[key].append(word)
-    return dict(groups)
 
 
 def alternatives(keys, groups, word):
@@ -179,38 +145,47 @@ def compare(lang, folder, docs, plans):
     return report
 
 
+def checked_index(site):
+    for name, expected in FIXTURES.items():
+        if digest(HERE / name) != expected:
+            raise ValueError(f"S0 fixture changed: {name}")
+    (worker,) = (site / "assets/javascripts/workers").glob("search.*.js")
+    if digest(worker) != WORKER:
+        raise ValueError("Material worker changed")
+    index = site / "search/search_index.json"
+    if digest(index) != PIN:
+        raise ValueError("Rebuild the pinned S0 index before comparing results")
+    return index
+
+
+def rank(site, plans):
+    with tempfile.TemporaryDirectory() as work:
+        path = Path(work) / "plans.json"
+        path.write_text(json.dumps(plans), encoding="utf-8")
+        run = subprocess.run(
+            ["node", "--max-old-space-size=4096", HERE / "rank.mjs", site, path],
+            check=True, stdout=subprocess.PIPE, encoding="utf-8",
+        )
+    return json.loads(run.stdout)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path)
     parser.add_argument("dictionaries", type=Path)
     args = parser.parse_args()
-    for name, expected in FIXTURES.items():
-        if digest(HERE / name) != expected:
-            raise ValueError(f"S0 fixture changed: {name}")
-    (worker,) = (args.site / "assets/javascripts/workers").glob("search.*.js")
-    if digest(worker) != WORKER:
-        raise ValueError("Material worker changed")
+    index = checked_index(args.site)
     folder = args.dictionaries.resolve()
     for line in (HERE / "dictionaries.sha256").read_text().splitlines():
         expected, name = line.split()
         if digest(folder / name) != expected:
             raise ValueError(f"Dictionary drift in {name}")
-    index = args.site / "search/search_index.json"
-    if digest(index) != PIN:
-        raise ValueError("Rebuild the pinned S0 index before comparing results")
     plans = rows("queries.tsv")
     for row in plans:
         row["queries"] = {"original": row["query"]}
     docs = json.loads(index.read_bytes())["docs"]
     result = {lang: compare(lang, folder, docs, plans) for lang in LANGS}
-    with tempfile.TemporaryDirectory() as work:
-        path = Path(work) / "plans.json"
-        path.write_text(json.dumps(plans), encoding="utf-8")
-        run = subprocess.run(
-            ["node", "--max-old-space-size=4096", HERE / "rank.mjs", args.site, path],
-            check=True, stdout=subprocess.PIPE, encoding="utf-8",
-        )
-    ranked = json.loads(run.stdout)
+    ranked = rank(args.site, plans)
     result["controls"] = ranked["controls"]
     result["index_sha256"] = PIN
     result["worker_sha256"] = WORKER

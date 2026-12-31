@@ -34,18 +34,20 @@ async function send(type, data) {
 await send(0, { ...index, options: { suggest: true } });
 const cases = JSON.parse(readFileSync(plans, "utf8"));
 const runs = [];
-for (const { locale, section, queries } of cases) {
-  const targets = [...locations].filter(url =>
+for (const { locale, section, location, queries } of cases) {
+  const targets = location ? [location] : [...locations].filter(url =>
     url.startsWith(locale + "/doc/normative/") && url.endsWith("#" + section)
   );
   assert.equal(targets.length, 1, section);
+  const [target] = targets;
+  assert(locations.has(target) && target.startsWith(locale + "/") && target.includes("#"), target);
   const ranks = {};
   for (const [mode, query] of Object.entries(queries)) {
     const { items } = await send(2, query);
     // Material groups by article. Recover global section order by score.
     const results = items.flat().filter(hit => hit.score > 0 && hit.location.includes("#"));
     results.sort((a, b) => b.score - a.score);
-    const rank = results.findIndex(hit => hit.location === targets[0]) + 1;
+    const rank = results.findIndex(hit => hit.location === target) + 1;
     ranks[mode] = rank || null;
   }
   runs.push(ranks);
