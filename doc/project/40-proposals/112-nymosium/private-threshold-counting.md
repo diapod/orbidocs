@@ -6,6 +6,8 @@ Status: **P112-024 revision 1 frozen for design on 2026-12-30.**
 The [design decision](#design-review) covers the shared post-Alpha contract.
 [P112-025](hidden-use-counting-experiment.md) specifies the H trials.
 P112-027 owns execution. Both P013 reviews are open.
+The separate [revision 2 proposal](#suggestions) changes the result
+for new purposes only. The freeze covers revision 1 alone.
 Synthetic inputs only. No suite, operator mandate or deployment approved.
 
 Based on:
@@ -1557,3 +1559,145 @@ result. The H and late-binding trials have separate verdicts.
 4. [P112-026](private-reconciliation.md#experiment) tests availability
    first using MI04–MI05. Keep its verdict separate from threshold
    correctness and the P112-024 design review.
+
+## Proposed revision 2. Private suggestions {#suggestions}
+
+**2026-12-31, design only, tracked by P112-028.** The
+[frozen revision 1](#design-review) remains the exact reference for
+P112-010 and the H controls. A consumer of its answer can infer a
+decisive contribution even if the private computation is perfect.
+[P112-025 r2](hidden-use-counting-experiment.md#actions) therefore
+changes the authorized observable. These deltas apply only to new
+bookings with reviewed terms. Reject a mixed revision or a conversion
+of existing authority. No change to the MI01–MI05 verdicts.
+
+### What the owner can request {#suggestion-contract}
+
+1. Replace C-01 with one **invitation** to an independently known
+   audience about an already authorized topic, or one **reminder**
+   to the requesting author. P013 fixes the permissible act and
+   audience before registration. Both acts must make sense with
+   *no* qualifying contributions. Independent authority must cover
+   the act, the use of inputs for this purpose and the possibility
+   of silence. One permission cannot supply another. Independent
+   disclosure evidence never enters this interface.
+2. Keep C-02 admission, quotas, timing, protected booking and refusal
+   rules. Additionally fix the eligible calendar, input universe,
+   recipient, one exact template, decision law, comparison class,
+   observable history and its exposure limit **before** any private
+   input can select a target or a time. Include empty inventories.
+   Policy fixes the invitation minimum. For reminders the author
+   selects N from an admitted set before reservation. Bind the
+   selection to the request and its permitted terms. No per-query
+   threshold, adaptive second point or result-dependent scheduling.
+   Reject if a private choice alone enables a visible booking,
+   names a recipient or changes the public calendar.
+3. Retain the C-03 completeness, source and status checks. Derive
+   the applicable [P013 predicate](#purposes) inside the protected
+   computation. Filter each original by its own [permission for
+   this purpose](../013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions).
+   For a reminder keep the original author exclusion and epoch
+   adjustment. An author's request grants no authority over others'
+   inputs. A verified empty eligible set goes through the same
+   procedure. Missing evidence cannot establish emptiness.
+4. Replace C-04's exposed answer with **one atomic decision**. Use
+   the witnessed atomic plan and its full timing bounds. Freeze
+   eligible contributions at the required cut. In private, remove
+   any that lose permission, validity or weight before commitment.
+   Order same-tick withdrawals by the witnessed journal. Expiry
+   is exclusive even at equality. Deduplicate surviving originals
+   by source. Apply no late additions. Recheck heads and the intent
+   under the same ordered transition. A proven individual loss
+   changes the private input, never a public cancellation. Missing
+   order, coverage or authority blocks the transition. No sequential
+   exposure, second draw or threshold certificate.
+5. For a valid opportunity select the permitted action with a
+   probability fixed for each internal answer. Both probabilities
+   lie strictly between zero and one. Precheck both the act and
+   silence against the [r2 likelihood bound](hidden-use-counting-experiment.md#likelihood)
+   in both directions. Require the same bound on the joint view.
+   Publish the invitation policy before admission. Never label an
+   outcome with its branch or let it settle which rate applied
+   for an observer who lacked that knowledge. Accept either the
+   exact act or no act, each terminal. Expose only the consequence
+   to its recipient. Confirmation of a committed act can attest
+   the policy, scope, order and compliance, with no count, answer,
+   branch, source list, coin, opening or reconstructible randomness.
+   No observer, including the owner, may learn the internal answer
+   from intermediate messages. Stop if a party can preview the
+   choice and selectively abort, bias it or replay for another.
+
+These rules replace the return, commit and follow-up duties in
+[r1](#inputs) for the new purposes. The only required transition
+after admission is to carry out the scheduled decision when due.
+No hidden comparison can create a duty to publish. The private
+choice of an action is independent of the C-02 tick assignment.
+Keep separate scopes and randomness for both. Reusing an
+observable scheduling choice as a coin fails review.
+
+### Composition, recovery and expiry {#suggestion-recovery}
+
+**One opportunity for the matter.** P013's independent observation
+policy binds the finite group, calendar and close before intake.
+Group all opportunities that could expose the same protected fact
+to an admitted observer or coalition. Include related contexts,
+aliases, audiences, purposes, authorities and epochs. Take the
+transitive closure of possible overlaps. Require disjointness
+from earlier groups without consulting actual opt-ins. If this
+cannot be established, combine before admission or refuse. Never
+keep a directory of people and their interests.
+
+Choose just one slot and purpose for the group in advance. Even
+an unused slot cannot move to another request. In later meetings
+ordinary invitations may follow an independent public calendar.
+No counted follow-up, including a reminder to another author about
+the same matter. A new epoch, restored node, different label or
+fresh policy does not end a fact's exposure.
+
+**Closure.** Fix the last admissible input, the exclusive decision
+deadline and a finite end for delivery and retry in the policy.
+At the decision deadline fence all writers, including restored
+replicas, against a new decision. At the final deadline close the
+group when independent evidence covers the schedule and fences
+further use, including outstanding deliveries. Missing evidence
+leaves coverage unresolved and blocks reuse. Closure ends authority
+to act. It cannot reset what observers know. Count again only
+for a separately admitted matter with independently demonstrated
+disjoint histories. Refuse calendars that would need an identifying
+tombstone or an extension of C-06 to prevent reopening. A policy
+that permanently admits just one dated slot in its scope is the
+simplest reference. Test a successor that relabels the same scope.
+
+**Failure cost.** Reserve once across replicas. An abort, timeout
+or lawful stop after reservation spends the opportunity, including
+before the draw. Each required computing party or witness can
+permanently suppress this suggestion. No backup slot in r2.
+An uncertain outcome blocks any conflicting attempt. Only the
+original committed act may be delivered or retried within its
+deadline. Never redraw or recreate a missing decision. Enforce
+the closed decision window even after individual records expire.
+Verify the fence before deletion within the original limits.
+
+Keep C-05 and C-06, including independent oversight, with both
+witnessed outcomes counted as completed under one category. Keep
+lawful stops, omissions and unresolved coverage distinct. No
+result split in availability data or extension of point retention.
+Preserve only necessary authorized act evidence for its owner's
+existing term. Erase transient answers, coins, linkable proof
+material and recoverable copies on completion or abort, no later
+than the original bound. Test recovery from before commitment and
+after expiry. Review any extra view or clock first in P112-017.
+
+### Proposed acceptance for the changed result {#suggestion-tests}
+
+Use independent P013 references and the
+[P112-025 r2 vectors](hidden-use-counting-experiment.md#action-tests).
+Retain C-07 as a control. Map MI01–MI02 to private eligibility and
+the two terminal consequences, MI03 to atomic timing and exposure
+reservation, MI04 to the complete observer histories and MI05 to
+completion, recovery, closure and deletion. Report these as separate
+r2 results. P112-028 supplies expected outcomes. P112-027 runs
+the checks. An r1 pass supplies no r2 evidence. Require a reviewed
+way to enforce the law without exposing or biasing the draw. A
+synthetic model tests semantics only. P112-026 still owns the
+separate reconciliation experiment.

@@ -1670,8 +1670,28 @@ before enrollment and on material change.
   A counter sees equality in its scope. A closing time may narrow
   the possible resources or identify a thread. Collusion, restored
   copies or a copied secret can expose further links.
+- **[P112-025 r2 preview](112-nymosium/hidden-use-counting-experiment.md#actions).**
+  Use synthetic cases only. For an invitation show "Would you like
+  to discuss the river at the next meeting?" Show recipients the
+  fixed policy link, both rates and the single opportunity.
+  Explain that even an interruption can consume it. For each
+  original present two separate unchecked choices. "May this
+  report influence an invitation?" and "May this report influence
+  private reminders for other authors in this context?" Show the
+  audience, expiry, shared limit and separate withdrawal controls.
+  Explain that a later epoch may include the requester's own new
+  source in the adjusted minimum.
+  Separately let the requester choose an allowed N before booking.
+  Show "Would you like to review your draft?" only as a prompt.
+  Either message can occur with zero other reports. Silence is
+  possible with many. Joining or publishing starts a new decision.
+  For independent release show the prior calendar and emphasize
+  that publication alone qualifies, whatever the bulletin says.
+  Preview the bulletin, evidence authority, exact approved text,
+  audience, expiry and effective withdrawal point. Require confirmation
+  by default. Never preselect automation or transfer existing consent.
 - **[MV1, private Whisper thresholds](112-nymosium/private-threshold-counting.md#owner-view).**
-  In a preview of P112-025 show two matters with four other
+  In a preview of P112-025 r1 show two matters with four other
   sources each. Even without a public change to either key, the
   counting owner knows both sets of reports. If both thresholds
   fail after one known quarantine, the owner may infer that one

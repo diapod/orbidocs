@@ -292,7 +292,20 @@ Status values:
 | [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination) in H | deferred | Compare [HC01–HC08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance) against [P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture) in P112-027. Verify the first pair and every later ineligible point separately. Require a reviewed profile, operator mandate, proof and schema versions before runtime adoption. No change to M4, v2 or ADC. |
 | [P013-COORD-002 r1](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#participation-command) in H | deferred | Supply the independent case-command histories for [HI01 and HC](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#participation-review). Test replay across exclusion, delayed authority evidence, both orders at 300 and 454, same-original floods before authentication, free redundant refusals, expiry under both witness plans, offline refresh, visible retractions, shared and separate controllers, inference from final silence under the [HC08 consent distributions](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#inference), audience polling, expiry and restore. Keep live signing and transport disabled pending review. |
 
-**Implementation recommendations, 2026-12-31.**
+**[P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-tests),
+design only.** Keep three deferred owner tasks for P112-027.
+
+| Work item | Status | Evidence / remaining work |
+| --- | --- | --- |
+| P013-COORD-003 | deferred | Reuse the private case order and withdrawal reserve with new invitation terms. Test one witnessed action or silence, fixed policy link, no threshold record, stable retries, interruption cost and independent membership. |
+| P013-ADC-013 | deferred | Test separate per-original permission, both journal orders, fixed N, hidden opt-in under HI01 and scheduled private retrieval. Exercise fresh publication with and without a prompt. No executor access. |
+| P013-ADC-014 | deferred | Reuse the ordered release and offline verification boundaries. Test scheduled publication under prior public terms at proposal and commit, default confirmation, explicit preauthorization and withdrawal. Reject content predicates and suggestions as evidence. |
+
+Keep both suggestion decisions out of the v2 projection and
+release journal. Use HA01–HA08 for recovery, observer comparisons
+and utility. No implementation evidence transfers from r1.
+
+**Implementation recommendations for the r1 controls, 2026-12-31.**
 
 Reuse the typed case transitions, durable acceptance and checkpoints
 of [the case authority](../../40-proposals/013-whisper-social-signal-exchange/private-case-continuity.md#one-case-authority).

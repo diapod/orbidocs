@@ -1,8 +1,9 @@
 # P112-025 – Private counting in the hidden-use profile
 
-Status: **Revision 1, proposed for design review, 2026-12-31.**
-Post-Alpha. This candidate replaces the open participation hypothesis
-of 2026-12-30 with [P013-COORD-002 r1](#participation-review).
+Status: **Revision 2, proposed for design review, 2026-12-31.**
+Post-Alpha. Review [the three r2 actions](#actions) and their
+[acceptance criteria](#action-tests) separately. Keep [revision 1](#experiment)
+as the exact-result control, including [P013-COORD-002 r1](#participation-review).
 [P112-027](../112-nymosium.md#tracker) owns execution. No run,
 proof system, controller mandate or profile is approved here.
 
@@ -14,7 +15,345 @@ Based on:
 - [P013 counting](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#counting-rule)
   and [coordination](../013-whisper-social-signal-exchange.md#private-coordination)
 
-## Executive summary {#experiment}
+## Revision 2. What may follow from a private count? {#actions}
+
+**Proposed 2026-12-31.** A community already holds monthly
+meetings about its river. For one meeting it can offer a discussion
+of a particular spill even with no reports. That matter gets one
+opportunity. All other meeting invitations follow the ordinary
+calendar independently of reports and of that decision.
+
+In a separate case an author may ask for one private reminder
+to review a draft. Neither message asserts corroboration.
+For automatic publication the author can name a public laboratory
+bulletin scheduled before the case opened and approve the exact
+text in advance. Only the fact of publication qualifies in r2.
+
+| Route | Authorized result and recipient | What may change it |
+| --- | --- | --- |
+| [Invitation, P013-COORD-003](../013-whisper-social-signal-exchange.md#h-invitation) | One neutral invitation to the preselected audience or silence | Eligible participation changes the probability. It cannot certify interest or create a room. |
+| [Author reminder, P013-ADC-013](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder) | One private prompt to the author or silence | The eligible count of others changes the probability. Only a separate act by the author can initiate publication. |
+| [Independent condition, P013-ADC-014](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release) | At most one exact release to the approved audience | Independent verified evidence, an effective release authorization and ordered acceptance. No private count or draw. |
+
+The first two ask [P112-024 proposed r2](private-threshold-counting.md#suggestions)
+for a bounded suggestion. The third bypasses private counting
+entirely. Test each alone before any combination. **Keep exact
+automatic release on N other private sources disabled in H.**
+A deterministic positive could identify the decisive source. A
+false positive would break the author's embargo. A probability of
+zero below N still lets a positive certify that N was reached.
+Increasing N, hiding only negative messages or adding noise after
+showing an owner the answer leaves a decisive history.
+
+These are new purposes and separate terms. No migration of an
+embargo, room mandate, proof or opt-in. Preserve prior charges
+where limits overlap. A new purpose grants no fresh quota. Keep r1's
+[expected rejection](#verdicts), P112-024 r1, Alpha, Whisper v1,
+contextual v2 and all live authorizations unchanged. Use synthetic
+inputs only. No suite or runtime approval follows.
+
+### One private choice for one authorized opportunity {#action-law}
+
+Use the r1 [origins](#origins), [qualification](#issuance-clock),
+[withdrawal histories](#continuity) and [observer priors](#inference)
+as controlled inputs. Apply the r2 permission and purpose before
+counting. Do not execute an exact r1 question alongside the r2
+action on the same live facts. The r1 numbers below are known only
+to the independent test reference. The [r1 controls](#experiment)
+follow this plan. No duty to propose a room or publish a draft
+transfers from them.
+
+1. P013 admits a topic already visible to the audience or an author's
+   private review request. It fixes a neutral template, calendar,
+   recipient and independent authority even for zero qualifying
+   reports. Do not choose topics, senders, templates or recipients
+   from the inventory.
+   Link the invitation to the same published policy on both
+   branches. For a reminder the author fixes N from the admitted
+   set before booking. Show the local case label only after
+   private retrieval. Refuse discovery of a hidden subject.
+2. Reserve the [shared exposure allowance](private-threshold-counting.md#suggestion-recovery).
+   For the first experiment permit one decision over any possibly
+   overlapping histories. Exercise additional actions on disjoint
+   synthetic histories or as explicit rejection controls. Any
+   selection, denial or wait visible to a requester is part of the
+   tested view. A private request cannot suppress a public booking
+   in a way that reveals the request. Preallocate disjoint plans
+   or refuse the combination independently of actual choices.
+3. At the booked point use the required cut and witnessed atomic
+   plan. Check [separate opt-ins per original](../013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions)
+   to influence an invitation or another author's private review.
+   Neither is implied by requesting a reminder. Recheck permission
+   and effective exclusions through acceptance. Remove invalid
+   contributions privately.
+   Use [the complete-input rule](private-threshold-counting.md#suggestion-contract)
+   for legitimate zero weight. Defer on uncertainty, including
+   hidden omissions. Do not turn a failure into an empty inventory.
+4. **Synthetic law only.** Let the private comparison choose a rate,
+   then commit once. Use a fresh private draw independent of
+   admission priority, tick placement, unrelated opportunities
+   and all observer inputs. Below the minimum, act with probability
+   0.30. At or above it, act with probability 0.70. For an exhaustive
+   model enumerate ten equally likely hidden values 0 through 9.
+   Act on values below 3 or below 7 respectively. No implementation
+   may use a public seed or return that value. A visible value of
+   4 and the action together recover the comparison.
+5. The invitation or reminder carries no proof of support. No
+   threshold announcement, linked proposal, release proposal,
+   common message id across purposes or new P015 signing use.
+   Commit silence as terminal too. Separate accepted actions from
+   delivery and from a person's later choice. A read, timeout,
+   blocked delivery, reversal or new device cannot buy another draw.
+
+### What changes in the reference histories {#action-reference}
+
+Use complete independent runs at 450, cut 300, timely atomic
+acceptance at 453. Omit the r1 proposal at −150 and the second
+check at 1050. Reserve the single r2 opportunity before the
+measure. Each cell below describes one isolated run, never three
+simultaneous observations about Ola. For each column register
+fresh opt-ins on eligible originals for that purpose only.
+Use the coordination fixture's consent times for invitations.
+For reminders register Ola's choice at −3590 before disconnecting
+and other contributors' choices by −250 after admission. Require
+effective permissions by cut 0 through the final probe unless
+varied explicitly. Repeat all six [timing probes](#boundaries)
+as injected timing tests, separate from valid booking.
+
+| Synthetic input, in W1, W2, Z order | Invitation rates, minimum 2 | Reminder rates, N = 4 |
+| --- | --- | --- |
+| Base rows of the [coordination](#coordination-fixture) and [disclosure](#fixture) inventories, no measure or I2 | 0.70, 0.70, 0.70 | 0.70, 0.70, 0.70 |
+| I3 with Ola offline, same inventories | 0.30, 0.70, 0.70 | 0.30, 0.70, 0.70 |
+| Sparse W2 with Ola, I3 (coordination row 3, disclosure row 4) | 0.30, 0.30, 0.70 | 0.30, 0.30, 0.70 |
+| Replace Ola in sparse W2, same I3 (rows 4 and 5 respectively) | 0.30, 0.70, 0.70 | 0.30, 0.70, 0.70 |
+| Certified empty eligible inventory in each scope | 0.30, 0.30, 0.30 | 0.30, 0.30, 0.30 |
+
+I2 bars new submissions and leaves previously admitted sources
+eligible under the original limits. I3 removes affected influence
+at the first required cut, including on an expired grant, within
+the same 15-minute outer limit. Keep the unaltered rate in Z.
+At 299 use the pre-I3 basis, from 300 use the exclusion. An
+individual invitation after I3 cannot establish enforcement.
+Compare the internal eligible sets in the independent model and
+the authorized distribution at the boundary. Never ask readers
+to find missing users, changes to slots or a threshold proof.
+
+Vary one pivotal original A, with one other source for invitations
+or three others for reminders. Keep the requesting author distinct.
+Without A's effective permission for this purpose expect 0.30.
+With A eligible and consenting expect 0.70. Exercise each row
+independently against atomic acceptance at 453.
+
+| Change to A | Expected rate or disposition |
+| --- | --- |
+| Withdrawal at 452 or ordered first at 453 | 0.30 |
+| Withdrawal at 453 ordered after the act or silence | 0.70, no change to the committed outcome |
+| Unknown order at 453 | Defer without sampling, spend the reserved opportunity |
+| Expiry at 453 or at 454 | 0.30 or 0.70 respectively, independent of journal tie order |
+| First opt-in ordered after cut 300 | 0.30 |
+| Permission for the other purpose only | 0.30 |
+| One original lost, another from A continuously eligible since the cut | 0.70, one source |
+
+A visible retraction changes no outer schedule or cancellation
+message. Recheck surviving sources privately. Missing history
+defers and that stop counts in the observable view. The r1 pair
+controls retain their own cancellation rule.
+
+### Revision 2 privacy and usefulness decisions {#action-verdicts}
+
+Retain both [F-07 tests](#verdicts), the [F-06 protected facts](#inference)
+and the matched Alpha comparison. Score authorization, effect and
+reliance separately for each contribution and each purpose. Also
+test whether an author requested review, received a reminder or
+reacted to it and whether a release was selected through a hidden
+input. Specify who already knows each fact and why. Include all
+authorized roles, readers, authors, case authorities, projection
+alone and under common control, recipients, delivery observers
+and permitted coalitions. Distinguish the authority's prior
+knowledge of a command from a deduction about its use. No operator
+gets the internal comparison or random value.
+
+Pin authorized recipients before comparing views. The requester
+may see their own reminder. The case authority may read a command
+it must order. Test each delivery for exposure to other observers,
+including during empty polls. Neither delivery authorizes learning
+whose contribution counted. Never treat a deduction from the
+observed history as prior knowledge.
+
+#### A limit on each observation {#likelihood}
+
+**Proposed r2 addition to F-07.** For each observer or allowed
+coalition compare every pair of admissible histories differing on
+a protected fact under the same prior knowledge, independently
+authorized inputs and observer strategy. For every observable
+event E require both inequalities, including at every prefix.
+
+- `P(E | first history) ≤ 3 × P(E | second history)`
+- `P(E | second history) ≤ 3 × P(E | first history)`
+
+An event possible on only one side fails. A zero on both sides
+adds no evidence. Include joint observations, silence, adaptive
+responses and timing ranges. For each finite observation horizon
+enumerate distinct transcripts through that point. Apply the
+inequalities to each transcript, then sum the positive probability
+differences over this partition for the strongest distinguishing
+score. Never sum overlapping prefixes or average away a failing
+history, coalition or rare event.
+
+The bound limits the multiplier on prior odds. Equal prior odds
+can become at most 3 to 1 (75%). It implies the 0.5 score ceiling
+and rules out newly certain outcomes for the compared histories.
+For any event with probabilities p ≥ q, the difference d = p − q
+satisfies d ≤ 2q and d ≤ 2(1 − p) by the complement. Adding gives
+2d ≤ 2(1 − d), hence d ≤ 0.5. Retain the r1 tests for diagnosis.
+Apply the bound to the **whole** history without resetting it.
+Require a model argument for all events. Sampling or passing a
+timing tolerance cannot establish or relax the bound.
+
+| Injected comparison | Best score | Largest likelihood ratio | Expected r2 output check |
+| --- | ---: | ---: | --- |
+| Fixed 0.50 on both branches | 0 | 1 | Within bound, no count-dependent utility |
+| 0.30 / 0.70 once | 0.40 | 7/3 | Within bound for this bit alone |
+| 0.30 / 0.70 twice, independent draws | 0.40 | 49/9 | Reject even with unchanged score |
+| 0.30 / 0.70 three times, independent draws | 0.568 | 343/27 | Reject on both measures |
+| 0.01 / 0.50 once | 0.49 | 50 | Reject. With even prior odds a positive gives probability 50/51 |
+| 0.50 / 0.99 once | 0.49 | 50 | Reject on silence |
+
+For the 0.30 / 0.70 law both action and silence are possible
+even with B's permission known. For three draws the majority
+rates are 0.784 and 0.216. Inject repeats only in the model.
+Reject a second opportunity before reservation. Check repeated
+delivery of identical bytes separately. It adds no draw but can
+add information through timing or a response. Keep [MV3](private-threshold-counting.md#joint-inference)
+as the exact-result rejection control. An independent release
+contributes a ratio of one only on matched independent evidence,
+authority and selection. Test a bulletin chosen in response to a
+private report as a negative control.
+
+#### What the trial measures {#action-measures}
+
+**Full view.** Run the same tests through restore, final silence
+and erasure. Include action eligibility, failed intake, reservation,
+operator timing, withdrawals, selective omissions, missing evidence,
+author prompts, polling, joined rooms and follow-up publications.
+Include the public policy and access to it in both views. Reject
+a request-triggered fetch that reveals the private request to
+a third party. Keep the ability to inspect the rule independent
+of a click. Fix independent inputs before comparison. Never ignore
+a difference in completion, delivery or human response. If the
+requested layout cannot bound such a difference, leave it unresolved
+or reject a demonstrated violation. No claim about arbitrary human
+behavior follows from the one-bit calculation. A missing Alpha
+analogue leaves that comparison unresolved. Score added exposure
+on equal outcomes separately under F-07. Deterministic fields must
+match exactly. Predeclare distribution tolerances and simultaneous
+confidence limits. No differential privacy or system-wide guarantee
+is claimed from these examples.
+
+**Utility.** Compare suggestions with an independent schedule
+at the same expected volume. Also run a separate control without
+suggestions. With timely delivery and balanced synthetic histories
+expect 70 suggestions per 100 qualifying cases and 30 per 100
+below the minimum, versus 50 and 50 at a constant 0.50. Neither
+rate predicts voluntary responses.
+
+Count all scheduled opportunities, including interrupted ones.
+Any of the three computing parties or a required witness can
+suppress the only decision. Report opportunities lost per cause
+and the worst single-operator loss, with zero deliveries when
+one party always aborts. Separate voluntary cancellation, missing
+evidence, committed silence and failed delivery in the synthetic
+reference only. No fallback draw. Compare the gain over ordinary
+calendar messages under the same failures.
+
+For invitations measure useful voluntary contacts, unnecessary
+prompts and missed opportunities. For reminders measure timely
+private reviews and unwanted interruptions. For independent
+release measure timely authorized delivery, missed releases and
+unauthorized publication (zero permitted). Use synthetic inputs.
+Any future study of actual responses needs separate consent
+and review. No production tracking. Before a run P013 fixes
+minimum gains, nuisance limits, deadlines, workloads and
+uncertainty rules per route. Report loss of automatic action
+on private corroboration explicitly.
+No useful gain, a failed privacy test or a broken authorization
+blocks adoption. Missing criteria or evidence leave it unresolved.
+
+### HI01 for both r2 permissions {#action-issuer}
+
+Run the [issuer comparison](#issuer-observations) once per pinned
+configuration with H issuance. Preserve the entitlement control.
+In r2 apply the choice control separately to each reachable
+purpose, even with invitations disabled. Prove the absence of
+a path before marking only its control inapplicable.
+
+For the same original compare no command, invitation permission
+alone, reminder permission alone and both where allowed. Repeat
+opt-in and withdrawal separately at −90, −60 and 150 in the
+grant-expiry fixture. Match public inputs and compare observations
+up to the decision. Then compare equal consequences separately.
+Vary the requesting author's private booking too. Require no new
+grant, grant label, spend, callback, public revision or distinguishable
+polling. Include delayed delivery, refusal and restore. Test the
+private receipt and shared quota for cross-purpose disclosures.
+Seed a purpose-specific ticket and a choice-triggered renewal.
+Detect both. Keep the r1 applicability rule for r1 controls only.
+
+### Revision 2 acceptance {#action-tests}
+
+These are expected outcomes for P112-027, separate from the
+[revision 1 controls](#acceptance). Each isolated run starts from
+a new synthetic history. Never use live queries as test probes.
+
+| ID | Owner reference and expected outcome |
+| --- | --- |
+| HA01 | P013-COORD-003 and P013-ADC-013 enumerate all ten values on each [reference row](#action-reference). Exactly 3 or 7 acts, including 3 for proven empty input. Values 2, 3, 6, 7 give act/skip/skip/skip below and act/act/act/skip above or at the minimum. Missing evidence defers without sampling. Refuse an ineligible topic, an unrequested reminder and any reused r1 consent. |
+| HA02 | With P015 and P113 repeat the six probes, I2, I3, a reversal before the sole point in a separate run, both orders at 453, uncertain order, exclusive expiry and the unaffected Z. Require the [reference rates](#action-reference) without status grouping. Preserve committed outcomes. Run the [r2 HI01 controls](#action-issuer) including reminder-only H. |
+| HA03 | When sent, P013-COORD-003 delivers identical text and a stable public policy link on either branch. Refuse missing or substituted terms. No threshold assertion, case link, room, membership or ranking effect. Later meetings follow the same ordinary calendar with either outcome or an abort. Test an independently authorized topic with no reports, a hidden topic, a forward, a duplicate, a read and a request to join. Only the separate join procedure can admit a member. |
+| HA04 | P013-ADC-013 tests no command, invitation permission only, fresh reminder consent, withdrawal and cross-purpose replay. Enable both permissions on one original, spend two units, withdraw one and verify that the other survives. Refuse a third opt-in. Refuse N outside the admitted set and a change after booking. With N = 4 in the original epoch, three consenting others give 0.30 and four give 0.70. In a separate later-epoch run four eligible sources give 0.30 and five give 0.70. Exercise private polling, silence, dismissal, offline return before or after expiry and a new publication with or without a prompt. Require the same ordinary authorization and redaction checks. No change to a held payload, public case revision, release right or executor state. |
+| HA05 | P013-ADC-014 supplies the independent [release cases](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release). Vary all H inputs and draws with evidence and authority fixed. Require identical actions and recipient proofs for matched deterministic inputs, modulo reviewed proof randomness. Reject an unannounced series, unscheduled supplement or content predicate. Never release on a suggestion, an indirectly H-triggered bulletin, an old confirmation or uncertain coverage. |
+| HA06 | Supply P112-018 with the [likelihood controls](#likelihood) including 0.01 / 0.50 and its silence counterpart. Check the r1 score of 1, the two-draw rejection at 0.40 and three draws at 0.568. Accept equality at ratio 3 for this check alone (0.25 / 0.75). Reject a one-sided zero. Repeat MV1–MV3 and HC08 with the revised consequences. Include final silence at 43499, 43500 and 43501 where delivery is bounded. An absence can establish no invitation after complete delivery, never the threshold answer by itself. Reject a leaked coin, grant label, threshold proof, audience status jump or a result-dependent timeout. |
+| HA07 | P112-027 runs the P112-028 cases for concurrent reservations, overlapping purposes and epochs, handover, abort before or after drawing, silence, lost acknowledgments, close and restore after erasure. Expect one spent reservation and at most one immutable act. Refuse relabeling, missing closure and unproved separation. Admit a demonstrably disjoint matter. Both completed dispositions have the same accounting class. No second sample, observer query or event log retained for statistics. |
+| HA08 | P112-027 returns separate privacy, utility, authorization, coverage, cost and retention evidence. Interrupt the sole point at each required party and witness in turn. Include losses in utility. Compare a constant-rate suggestion and a useful exact detector. Neither passes both gates. Test each disabled arm, all applicable combinations and an absent comparator. An enabled path with no evidence remains unresolved. |
+
+### P112-027. Revision 2 execution plan {#action-run}
+
+1. Require independent P013 references for each enabled action.
+   Start with H without holds and one enabled action. Review H+hold
+   separately. Retain the r1 negative controls and [manifest](#execution).
+   Add the action revision, eligibility and authority for empty
+   inputs, text, public policy, permitted minima and selected N,
+   rate law, bound on likelihood ratios, exposure groups, close
+   and fences, private evidence owners, matched priors, loss model,
+   comparison plans and utility gates. Reuse the C-07 clock.
+   Pin the prior bulletin schedule and release fixtures for HA05.
+2. Enumerate the finite model first. Keep true counts and injected
+   draws in the synthetic reference only. Before testing any
+   protected implementation require P112-017 view and retention
+   review, P104 review of the unobservable choice and evidence,
+   and separate P015 authority for new uses. Run [r2 checks](private-threshold-counting.md#suggestion-tests)
+   only on suggestions. Keep P112-026 reconciliation separate.
+   Clearance remains a [synthetic oracle](#scope).
+3. Repeat with all attempted combinations, including an old answer
+   alongside a new act. Require admission refusal for forbidden
+   overlap. Supply NP02 the authority and issuer controls, NP08
+   the effect and authorization histories, NP09 the observer and
+   composition results and NP10 the replay, expiry and cost checks.
+   Apply [HI01 for r2](#action-issuer). For independent release
+   alone prove that no use of counting is reachable. Report G1,
+   G4 and G5 evidence to P112-018 per route and joint view.
+   [P081-027](../081-horizontal-protocol-primitives.md#private-suggestions)
+   reviews reuse only after independent evidence.
+4. **Open before adoption.** Can the parties enforce the law and
+   expiry without an observable branch or selective abort? Can
+   they close exposure groups without retaining a map? Can the
+   independent condition and its proof avoid encoding a private
+   choice? Require owner decisions on these issues, the F-07
+   limits and the utility thresholds. All r2 verdicts remain
+   `unresolved`. P112-025 records design only. P112-027 owns the
+   unrun trials and cannot authorize a feature.
+
+## Revision 1. Exact-result control {#experiment}
 
 Ola contributes to W1 and W2 under different names and goes offline.
 After her grants expire, quarantine in W must remove both contributions
@@ -32,7 +371,7 @@ every r1 layout enabling either purpose. Each still admits a
 decisive history. P112-027 can test enforcement and measure
 additional exposure in isolation.
 
-## Context and scope {#scope}
+## Revision 1 context and scope {#scope}
 
 This revision carries forward the H fixtures and MH/HC cases from
 [P112-024](private-threshold-counting.md#experiment).
@@ -1178,7 +1517,7 @@ coverage and the [observer limits](#inference). A permission event
 changes neither the ADC condition nor its authorization to release.
 Never pass its body, an individual head or an author list to readers.
 
-### P112-027. Execution and reuse {#execution}
+### P112-027. Execution and reuse for r1 {#execution}
 
 1. Reuse the [P112-024 design](private-threshold-counting.md#reuse)
    and its [trust boundary](private-threshold-counting.md#trust).
@@ -1269,7 +1608,7 @@ rejected, record why the combination is disabled. Preserve any
 untested joint claim as unresolved. A missing prerequisite alone
 cannot close the task. Record H+hold separately if tested.
 
-## Acceptance {#acceptance}
+## Revision 1 acceptance {#acceptance}
 
 ### Assignment to P112-018 {#np-map}
 
@@ -1347,7 +1686,7 @@ and case. A reference trace cannot qualify a proof system.
 | A permitted observation determines a protected fact | Even hidden permissions can give a score of one. The proposed rules reject every r1 layout enabling either purpose. A higher minimum or more reports alone cannot bound the inference. No additional queries to diagnose it. |
 | Faster checkpoints or protected proof updates exceed the load budget | Record the affected phase and budget. A longer lease or wider operator view requires its own upstream review. |
 
-## Open questions and next actions
+## Revision 1 open questions and next actions {#open-questions-and-next-actions}
 
 - Can P112-017 prove current clearance locally without revealing
   matches or signaling individual use to eligibility? Reassess

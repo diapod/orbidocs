@@ -675,7 +675,18 @@ opt-in limit and permit withdrawal under both measures and on
 correction.
 No change to the frozen Alpha profile follows.
 
-For [P112-025](112-nymosium/hidden-use-counting-experiment.md#experiment)
+Under [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#action-reference)
+keep these same I2 and I3 scopes for invitations and reminders.
+Check both permission types separately. An opt-in during I2
+cannot admit a new submission or override I3. Recheck eligible
+contributions before the single atomic choice.
+The owner sees no threshold result. One observed action cannot
+establish or refute exclusion. Use HA02 to test the private
+basis and resulting rates. Independent release uses no source
+weight. Keep its own authorization, holds and applicable
+publication restrictions in force.
+
+For [P112-025 r1](112-nymosium/hidden-use-counting-experiment.md#experiment)
 retain the same decision order and deadlines. P112-027 checks
 [the first mandatory cut and the outer deadline](112-nymosium/hidden-use-counting-experiment.md#boundaries)
 separately. A synthetic overlap test grants no new authority

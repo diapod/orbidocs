@@ -747,6 +747,22 @@ import an old context map or widen a grant on renewal.
 
 ### H source checks for a coordination decision {#h-coordination}
 
+**P112-025 r2, 2026-12-31.** Supply the same admitted source and
+status inputs to [HA01–HA04](112-nymosium/hidden-use-counting-experiment.md#action-tests).
+Reuse private order for both [purpose-specific choices](013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions).
+At atomic acceptance keep eligible originals from the cut that
+remain valid. Order same-tick withdrawals by witnessed order
+and enforce exclusive expiry. Count each source once. Prove
+complete intervening history. Do not issue the r1 pair or expose
+a retraction-dependent stop for a known individual loss. Never
+redeem a grant to fetch a prompt, change either permission or
+learn the result. Test [HI01](112-nymosium/hidden-use-counting-experiment.md#action-issuer)
+before, at and after grant expiry, including reminder-only H.
+A new author publication still needs its own exact authorization.
+Require separate review for [independent release evidence](013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release).
+No existing auxiliary signing use or exact threshold proof covers
+these new purposes. The pair rules below apply to r1.
+
 **Proposed, 2026-12-30.** For [P013-COORD-001](013-whisper-social-signal-exchange.md#private-coordination)
 reuse the [contextual profile](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#source-profile-and-ordering)
 as the clear reference. Keep admission distinct from current weight.

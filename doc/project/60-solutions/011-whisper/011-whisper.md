@@ -95,7 +95,7 @@ by the required cut, within 15 minutes. Keep control topic Z unchanged.
 Publish no per-source I3 update or correction. Check the posting bar
 independently at the producer and Agora.
 
-P112-027 runs the [P112-025 histories](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#fixture).
+P112-027 runs the [P112-025 r1 histories](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#fixture).
 Check both exclusions only in the synthetic reference, even if a
 threshold stays met. Run independent [boundary tests](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#boundaries)
 at 299, 300, 301, 899, 900 and 901 seconds. These probes cannot
@@ -358,7 +358,34 @@ Status:
 
 #### Private coordination in H after Alpha {#private-coordination}
 
-For [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination)
+**Proposed [P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#actions).**
+S011 provides three separate references to P112-027. None is
+available in Alpha.
+
+- [P013-COORD-003](../../40-proposals/013-whisper-social-signal-exchange.md#h-invitation)
+  can offer a discussion of an independently known topic, even
+  with no reports. Decide once per matter. Show invitees the
+  fixed public policy link with both rates. Keep other meetings
+  on the ordinary calendar. Never derive recipients from reports
+  or assert a crossing.
+- [P013-ADC-013](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
+  can privately prompt the author to review a draft. Require an
+  independent opt-in per contributing original, off by default.
+  The author chooses an admitted minimum before booking and
+  initiates any later publication separately. Ignore expired prompts.
+- [P013-ADC-014](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
+  requires publication of the scheduled issue under public terms
+  predating the case, plus confirmation or explicit advance
+  authorization for exact release. The contents, draw and
+  source count cannot trigger it.
+
+In [HA01–HA08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-tests)
+check I3 inside the private decision for the first two paths.
+Neither a message nor silence proves how many sources qualified.
+Check independent release at two readers against the accepted
+evidence. A read or a retry must never reopen a choice.
+
+**Revision 1 control.** For [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination)
 test the [P112-025 coordination fixture](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture)
 separately from disclosure. At a permitted opportunity freeze a pair
 only after a verified positive check and the P015 commit fence.

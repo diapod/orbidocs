@@ -574,6 +574,18 @@ Qualify this entry under P058-024 before offering alias backup in the UI.
 
 ## Planned Whisper Case-Key Consumer
 
+For [P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#actions)
+review separate purposes and terms before any new signing use.
+Reject a replay of an r1 command as permission to influence an
+invitation. Bind each [private command](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions)
+to the original and either invitation or reminder contribution.
+Refuse a purpose swap, including on withdrawal. Neither the
+requester's prompt nor a contributor's opt-in authorizes release.
+Require exact evidence of scheduled publication and independent
+authorization for a new release profile.
+Test swaps between these purposes without widening access to
+the case key.
+
 **Post-Alpha H design, 2026-12-31.** [P013-COORD-002 r1](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#participation-command)
 proposes one closed case-key use, `SetCoordinationParticipation`.
 Check the committed case key, authority, original, purpose, scope,

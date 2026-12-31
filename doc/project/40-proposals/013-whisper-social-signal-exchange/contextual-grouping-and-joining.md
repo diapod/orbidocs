@@ -491,6 +491,11 @@ cannot populate the v2 annotation, change feed or emission record.
 Test a separate signed pair and historical read view. Preserve
 the current profile and its evidence.
 
+The [P013-COORD-003 invitation](../013-whisper-social-signal-exchange.md#h-invitation)
+in H r2 has no crossing record. It cannot supply an annotation,
+establish shared interest, merge contexts, create a room or stand
+in for permission to contact an author.
+
 A natural proof or certificate expiry can prevent a new admission while the
 previously admitted source still contributes elsewhere. After reconciling
 ambiguous outcomes, the author may approve a fresh retraction of the same

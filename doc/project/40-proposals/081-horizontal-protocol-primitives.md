@@ -858,6 +858,32 @@ residual return. A P112 simulation cannot substitute for that review.
 Keep unqualified code local. No new service, shared journal or
 cross-domain lookup.
 
+### One private suggestion after Alpha {#private-suggestions}
+
+**P081-027, proposed 2026-12-31.** Compare the invitation and
+author reminder in [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).
+Reuse scoped admission, bounded claims, ordered acceptance and
+replay checks first. Test whether both owners can use the same
+[P112-024 r2 transition](112-nymosium/private-threshold-counting.md#suggestions).
+The candidate takes an independently authorized opportunity and
+exact permitted act. It commits that act or terminal silence once.
+Keep the predicate, roster, scope of possible overlap, law, utility
+and follow-up rights with the domain. No shared service learns
+the internal answer, draw or cross-purpose identity.
+
+Compare crash traces before and after each terminal outcome.
+Test substitution of the audience, action or permission, a new
+draw after restore, selective abort and missing closure. Include
+the entire sequence in the [likelihood check](112-nymosium/hidden-use-counting-experiment.md#likelihood).
+Check that closing a group cannot refresh its budget. Require the
+[HA06–HA08 evidence](112-nymosium/hidden-use-counting-experiment.md#action-tests)
+and separate owner review before reuse. An independently evidenced
+release can reuse authority and replay checks only. It never uses
+the probabilistic transition. [Private Reconciliation](#private-reconciliation)
+may check coverage without the branch. Keep P081-024's independence
+rule. Two H suggestions are one family. Defer extraction until a
+second independent owner and use demonstrate the same contract.
+
 ## Completed Implementation Sequence
 
 1. Added accepted schemas and positive/negative fixtures for the hard-MVP contract
@@ -1260,3 +1286,4 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-024 | Decide [Private Reconciliation](#private-reconciliation) reuse | deferred | Assess the [P112-026 evidence](112-nymosium/private-reconciliation.md#acceptance) and independent consumer reports. Require distinct owners, mandates, units and retention clocks. Check independent closure, cohort isolation and omitted completion under PR01–PR04 and PR06. Record separate set and balance verdicts. Require PB07 or equivalent consumer evidence for amounts beyond the two synthetic PR05 branches. Defer extraction wherever evidence is missing. |
 | P081-025 | Review Room nonce order with P070 | todo | Use one durable replay store for X and Y. Compare wrong room, invalid proof, missing or false `nym/certificate-current`, denial after binding, concurrent use and restart. Prefer binding audience, context, verified subject and the required true claim before reservation. Record a dated owner decision and model changed transitions before implementation. Preserve Agora's record-bound retry and the one-shot Room rule after binding. Track actual caller evidence in [P115-012](115-scoped-subjects-and-identity-presentation.md#tracker). |
 | P081-026 | Enforce the [receiver window](#claim-window) | todo | P081 and consuming hosts pin lifetime and skew per operation. Check both intervals before reservation. Exercise zero, exact maximum, one tick over, short presentation under an oversized request, overflow, absent policy, clock boundaries, full store and restart. Assert refusal with no new reservation, preservation of live entries and ordinary reuse after expiry. Report Room and Agora separately. |
+| P081-027 | Compare [private suggestion](#private-suggestions) transitions | deferred | P112-028 and P112-027 supply design and execution evidence respectively. Replay HA01–HA04 and HA06–HA08 for both suggestions. Reject exposure through receipts, cancellation, recovery or a second opportunity. Use HA05 to check separation of release authority. No common runtime or change to P081-024 on H evidence alone. |

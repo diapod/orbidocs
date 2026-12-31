@@ -778,6 +778,13 @@ with the evidence available to independent recipients at commit.
 Never extend the bound for cover. Reject an excess over the
 predeclared limit even if withdrawal succeeds.
 
+For [P112-025 r2](hidden-use-counting-experiment.md#action-reference)
+run HA02 independently. I3 removes eligible influence on an
+invitation or reminder. Neither action attests eligibility.
+Verify the private comparison in the synthetic model and review
+the entire visible sequence in NP09. Independent release never
+consults this count.
+
 ## Next actions
 
 Follow the [P112-018 handoff](persona-proof-feasibility.md#handoff)

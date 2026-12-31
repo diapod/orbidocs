@@ -476,7 +476,21 @@ separately. In `r2` and `H` only a proven commit survives Q under U.
 Both H configurations end eligibility checks at qualification.
 Later checks use common current status rounds. Explain how timing
 may still identify the author and how withdrawals can link keys.
-For the P112-025 preview include [MV1](../../40-proposals/112-nymosium/private-threshold-counting.md#owner-view)
+For [P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#actions)
+preview the audience invitation, private author prompt and
+independent release separately. Show the fixed public policy link
+on invitations. Explain both rates and loss of the single opportunity
+on interruption. Use separate unchecked permissions per original
+for invitations and for reminders to other authors. Test revoking
+just one. The requester chooses an admitted minimum separately
+before booking. Both suggestions are possible with no support. Display
+no count or preselected join or publish action. Explain publication
+of the scheduled issue regardless of content. Show the evidence,
+audience, approved text, expiry and separate consent for automation.
+Test silence, withdrawal order and expiry.
+Synthetic examples only.
+
+For the P112-025 r1 preview include [MV1](../../40-proposals/112-nymosium/private-threshold-counting.md#owner-view)
 before enrollment and on material change. Show what a counting owner
 with both inventories can infer from two changed decisions. Use
 synthetic examples without querying a live condition. Include

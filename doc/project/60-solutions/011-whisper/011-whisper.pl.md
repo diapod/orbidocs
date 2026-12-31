@@ -108,7 +108,7 @@ Ani I3, ani korekta decyzji nie powodują publicznej zmiany statusu
 poszczególnych źródeł. Osobno sprawdź blokadę nowych publikacji
 u nadawcy i w Agorze.
 
-P112-027 realizuje [scenariusze P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#fixture).
+P112-027 realizuje [scenariusze P112-025 r1](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#fixture).
 Sprawdź oba wykluczenia wyłącznie w modelu na danych syntetycznych,
 nawet gdy próg nadal jest osiągnięty. Przeprowadź niezależne
 [próby graniczne](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#boundaries)
@@ -378,7 +378,37 @@ Status:
 
 #### Prywatna koordynacja w profilu H po alfie {#private-coordination}
 
-Dla [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.pl.md#private-coordination)
+**Propozycja [P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#actions).**
+S011 dostarcza do P112-027 trzy odrębne modele odniesienia.
+Żadna z tych funkcji nie wchodzi do alfy.
+
+- [P013-COORD-003](../../40-proposals/013-whisper-social-signal-exchange.pl.md#h-invitation)
+  pozwala zaprosić do rozmowy na znany już temat, nawet bez
+  zgłoszeń. Decyzja zapada raz w danej sprawie. Zaproszeni dostają
+  stały odnośnik do publicznej reguły z obiema wartościami
+  prawdopodobieństwa. Pozostałe spotkania odbywają się zgodnie
+  z kalendarzem. Nie dobieramy odbiorców na podstawie zgłoszeń
+  ani nie ogłaszamy przekroczenia progu.
+- [P013-ADC-013](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
+  pozwala prywatnie przypomnieć autorowi o szkicu. Uwzględnienie
+  każdego zgłoszenia wymaga osobnej, domyślnie wyłączonej zgody.
+  Przed rezerwacją autor wybiera próg spośród dopuszczonych
+  wartości. Sam inicjuje ewentualną publikację. Pomijamy
+  przypomnienia po upływie ich ważności.
+- [P013-ADC-014](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
+  wymaga ukazania się biuletynu zgodnie z planem ogłoszonym przed
+  otwarciem sprawy oraz potwierdzenia albo wyraźnego upoważnienia
+  do ujawnienia określonej treści udzielonego z góry. Treść
+  biuletynu, losowanie i liczba źródeł nie uruchamiają publikacji.
+
+W [HA01–HA08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-tests)
+sprawdź zastosowanie I3 wewnątrz prywatnego obliczenia dla dwóch
+pierwszych ścieżek. Ani wiadomość, ani cisza nie dowodzą, ile źródeł
+spełniało warunki. U dwóch czytelników sprawdź niezależny dowód
+przyjęty w chwili zatwierdzenia ujawnienia. Odczyt i ponowienie
+nie otwierają zakończonej decyzji.
+
+**Próba kontrolna r1.** Dla [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.pl.md#private-coordination)
 sprawdź [scenariusz koordynacji P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture)
 osobno od ujawnienia treści. W wyznaczonym terminie zatwierdź parę
 rekordów dopiero po uzyskaniu pozytywnego wyniku i sprawdzeniu

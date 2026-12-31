@@ -2011,7 +2011,18 @@ Neither excess use nor a colluding issuer may enable tracing or
 secret recovery. Assess post-quantum soundness and lasting
 unlinkability separately.
 A synthetic quota check cannot qualify the credential or proof.
-For [P112-025](112-nymosium/hidden-use-counting-experiment.md#handles)
+For [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#action-run)
+review whether the atomic choice can resist bias, selective
+abort and replay without exposing the branch, draw or recoverable
+randomness to any admitted observer, including after restore.
+Require independent evidence of the law. A finite enumeration
+cannot qualify an implementation. Check the [two permissions](013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions)
+against replay and purpose substitution. Verify the prior public
+schedule and issuance of the exact bulletin, signer mandate and
+offline proof separately. Check archives for cross-purpose links.
+Neither use inherits approval from a threshold attestation.
+
+For [P112-025 r1](112-nymosium/hidden-use-counting-experiment.md#handles)
 review P112-027 evidence for both independent input histories.
 Check the H handle joins, X1 target binding and expiry on live
 and restored stores. Test a fork or omission against independently

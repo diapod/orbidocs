@@ -710,6 +710,66 @@ Use the [P112-025 participation cases](../112-nymosium/hidden-use-counting-exper
 for the independent P013 reference. Keep private reference inputs
 out of measured observer views.
 
+### P013-COORD-003. Permission for an invitation {#invitation-permission}
+
+**Proposed r2 use, 2026-12-31.** An original can influence
+[one invitation](../013-whisper-social-signal-exchange.md#h-invitation)
+only by fresh case-key permission. Bind the independent audience,
+neutral text and versioned public policy to the epoch terms.
+No permission or reporting activity can create another slot.
+
+#### Two permissions in one private order {#suggestion-permissions}
+
+Reuse [the private command order](#participation-authority),
+[limits and reserves](#participation-limit) of P013-COORD-002 r1.
+For r2 give each original two independent choices, initially
+excluded, including on public reports. Bind one of the following
+purposes in the signed command, private state and receipt.
+
+| Purpose | What this original may influence |
+| --- | --- |
+| Invitation | The probability of inviting the designated audience to discuss this matter. |
+| [Review reminder](author-disclosure-conditions.md#review-reminder) | The probability of a private prompt for other authors in the same context and authorized audience. Never name a requesting author or reveal whether anyone asked. |
+
+Use the same closed roster and witnessed order against expiry
+and case closure. Scope the private predecessor, pending state,
+request ID and replay checks to the original **and purpose**.
+One withdrawal cancels only that choice at any head. Require
+distinct authenticated commands and purpose-specific authority.
+A command for an invitation cannot become reminder consent by
+changing a label. A request to review one's own draft supplies
+neither choice. An old permission, forward, successor key or
+publication signature alone never suffices. Require complete
+history to prove a default. No new issuer call, audience event
+or disclosure right.
+
+Bind both scopes to their respective immutable terms, including
+the operation, permitted minima, calendar, probabilities, expiry,
+withdrawal rules and the authorized recipient class. Keep the
+requester's selected minimum private to its authorized path.
+Preserve the two-unit opt-in allowance across both purposes per
+source, context, audience and epoch. Charge each fresh valid
+opt-in once, preserve prior usage and refuse redundant commands
+without charge. Withdrawals remain free. Size the authenticated
+reserve for both withdrawals even at exhaustion. Test both orders,
+cross-purpose replay, renewed terms, erasure, audience polling
+and quota leakage. The choices confer no additional exposure
+budget. Do not mix r1 and r2 in one phase.
+
+For both suggestions replace the pair rule of
+[the second check](#participation-order). At atomic acceptance
+keep only originals continuously eligible from the cut.
+For a withdrawal in the same tick, witnessed order decides.
+Withdrawal first removes that contribution. Commitment first
+preserves the committed act or silence. Expiry is exclusive
+regardless of order. Ignore late additions and count a source
+once if any qualifying original survives. Never cancel the
+opportunity solely because a report disappeared or the result
+fell below the minimum. With complete coverage the baseline
+probability still applies at zero. Loss of independent authority
+for the action itself stops it. Uncertain history or order defers.
+Include both stops in the [observable histories](../112-nymosium/hidden-use-counting-experiment.md#action-tests).
+
 ## Invariants {#invariants}
 
 1. Succession proves authorization by key holders, never identity of sources;

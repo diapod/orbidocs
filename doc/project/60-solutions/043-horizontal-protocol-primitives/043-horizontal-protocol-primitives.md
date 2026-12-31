@@ -159,6 +159,14 @@ Verifying one receipt cannot establish complete coverage. Leave admission,
 classification and retention with each owner. This comparison adds
 no host capability.
 
+[P081-027](../../40-proposals/081-horizontal-protocol-primitives.md#private-suggestions)
+compares private suggestions after Alpha. Test ordered admission,
+one witnessed disposition, bounded retries and closure in
+[HA01–HA08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-tests).
+Keep the draw and count out of host evidence. An independent
+release never consumes a suggestion as proof. Both suggestion
+paths belong to one family. No new shared surface is admitted.
+
 ## Acceptance
 
 `node/tools/acceptance/p081-horizontal-protocol/run.py` is the repeatable

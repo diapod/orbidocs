@@ -151,6 +151,14 @@ guarantee from a logical reservation.
 
 **Post-Alpha H.** [Private participation](long-lived-rumors.md#participation-authority)
 has a separate order, replay namespace, receipts and capacity.
+Keep the same separation for [both r2 permissions](long-lived-rumors.md#suggestion-permissions)
+and private reminders. Order changes privately per original,
+including withdrawals in the commitment tick. Preserve capacity
+for both purposes. Neither advances audience status. For
+[an independent release](author-disclosure-conditions.md#independent-release)
+order authorization and withdrawal at the ordinary commit fence.
+No suggestion is a release event.
+
 For [P013-COORD-002 r1](long-lived-rumors.md#participation-limit)
 reserve withdrawal and replay resources for each original at
 admission. Verify the case signature and scope from a separate

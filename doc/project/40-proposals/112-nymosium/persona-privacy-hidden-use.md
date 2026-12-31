@@ -280,7 +280,8 @@ P015 revocations and the separate local check on new submissions.
 A status cut updates protected inputs even when no decision is due.
 Use the private reference alone to check exact exclusion in tests.
 No status round by itself supplies a decision to a counting owner.
-Readers check the required cut **at commit** for a release or
+In the P112-025 r1 control readers check the required cut
+**at commit** for a release or
 [the first coordination pair](../013-whisper-social-signal-exchange.md#private-coordination).
 An earlier pair remains historical. Its presence does not establish
 current support. No reader can verify a named source's exclusion
@@ -331,6 +332,18 @@ with these qualifications. None grants access.
 | [MV2, first emission](private-threshold-counting.md#emission-inference) | Timing or final absence of a room proposal can narrow the set of possible contributors. With known complete evaluation, commit and delivery, silence can disclose a negative result. Apply the [HC08 admission rule](hidden-use-counting-experiment.md#inference) to readers, case authorities and the projection owner. Include the worst permitted joint consent rate per view, decisions before first emission and the combined view with MV1. |
 | [MV3, combined answers](private-threshold-counting.md#joint-inference) | With a common basis, successful coordination and a negative ADC check bound the total. Prior knowledge can fix it exactly. Equal base minima reveal the total and, in the original epoch, participation of the author's source. Reject a combination that newly determines either protected fact. |
 | PV4 | A counter recognizes a repeated unit. Public schedule, capacity loss and retry timing can narrow the scope. Collusion, backup access and direct authors can expose more. |
+
+For [P112-025 r2](hidden-use-counting-experiment.md#actions) also
+show the separate opt-ins, public invitation rule and single
+opportunity. A message may occur without support or be absent
+despite support. Apply the [likelihood bound](hidden-use-counting-experiment.md#likelihood)
+to the joint view including timing and later publication.
+Check the recipient, case owner, projection and combined views
+through expiry. Test
+whether a separate public evidence source selects a private case.
+Do not add an owner view of a comparison, draw, quota identity or
+another party's reaction. A new view, use or clock needs review
+before admission.
 
 Keep the [proposed r1 output rules](hidden-use-counting-experiment.md#verdicts)
 for MV1 and MV2 separate from the P112-027 measurements. A pivotal
@@ -462,7 +475,7 @@ without retaining real requests or proof transcripts.
 | NP05, committed but unseen | Cancel after line commit before publication. Keep the last visible predecessor. Try a successor pointing at the unpublished entry. Defer on a missing edge through thread close, including after restore. Repeat with a rating head through epoch end. |
 | NP06 | Compare routes, discovery, issuers, deadlines and retries. In H profiles reject a ticket variant or probe that reveals the target to eligibility. Swap final IDs on the same route. No release. |
 | NP07 | Retire K and interrupt renewal. Withhold successor use until the original fence holds. No new target evidence on status lookup or recovery. |
-| NP08 | In both H profiles run [F-04](#withdrawal) on W1, W2 and Z against the r2 controls. Exercise intervening unused tickets and cached grants, then repeat after grant expiry with the holder offline. At seconds 299, 300, 301, 899, 900 and 901 run independent synthetic [boundary tests](hidden-use-counting-experiment.md#boundaries) for each purpose. Require the admission margin separately. Require the current cut even at 899. Check the posting bar at producer and Agora. In the synthetic reference verify both exclusions for every live consumer, including an unchanged result. Check disabled uses cannot act on an earlier decision. At two independent readers verify only [commit evidence](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests) for released material and [first-emission evidence](hidden-use-counting-experiment.md#coordination-acceptance) for a signed pair. Reject stale-at-commit proof. Deliver a pre-I3 commit after the deadline and verify it as history. No I3 slot change, negative receipt or inference of success from silence. Include sparse, mixed, empty and missed rounds, then correction during and after the epoch. Compare public linkage, matched subsets and erased joins. Reject a per-person PSI output that groups W1 and W2 at the issuer. Use MI01, MI03, MH01, HC01, HC02 and HC04. In coordination row two with complete coverage require all three pairs at 299 and only W2 and Z in each later probe. No timing probe may rearm a slot. |
+| NP08 | For [P112-025 r2](hidden-use-counting-experiment.md#action-reference) check the six probes in HA02 on the private basis and action rates, without an exact answer, public slot changes or a signed pair. Keep independent release out of the count. For P112-025 r1 in both H profiles run [F-04](#withdrawal) on W1, W2 and Z against the r2 controls. Exercise intervening unused tickets and cached grants, then repeat after grant expiry with the holder offline. At seconds 299, 300, 301, 899, 900 and 901 run independent synthetic [boundary tests](hidden-use-counting-experiment.md#boundaries) for each purpose. Require the admission margin separately. Require the current cut even at 899. Check the posting bar at producer and Agora. In the synthetic reference verify both exclusions for every live consumer, including an unchanged result. Check disabled uses cannot act on an earlier decision. At two independent readers verify only [commit evidence](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting-tests) for released material and [first-emission evidence](hidden-use-counting-experiment.md#coordination-acceptance) for a signed pair. Reject stale-at-commit proof. Deliver a pre-I3 commit after the deadline and verify it as history. No I3 slot change, negative receipt or inference of success from silence. Include sparse, mixed, empty and missed rounds, then correction during and after the epoch. Compare public linkage, matched subsets and erased joins. Reject a per-person PSI output that groups W1 and W2 at the issuer. Use MI01, MI03, MH01, HC01, HC02 and HC04. In coordination row two with complete coverage require all three pairs at 299 and only W2 and Z in each later probe. No timing probe may rearm a slot. |
 | NP09 | Reproduce all three singleton failures in both exact-use configurations. In H profiles give eligibility public targets and its entire permitted view. Detect a seeded participant/target index. Remove it. Swap the private holder assignments in separate valid fixtures with the same public acts. Vary X2, allowed sets, mixed author modes, denials, clocks and restored logs. Repeat [joint observations](persona-privacy-baseline.md#control). Reject reliable linkage even with the right cell codes. Substitute Alpha and all four profile pins, including matched wrong pairs, and drift consent before handoff. Refuse before disclosure. |
 | NP09, H redemption | Hold qualifications and public inputs fixed. Redeem neither, one or both tickets, vary time, lose the reply and cancel before handoff. Require identical eligibility observations through L and restore, including traffic, quota, handle deletion and audit. Seed a callback, an early cleanup and a quota refund separately. Detect each. Separately vary public timing and measure inference under PV2. Run [HI01](hidden-use-counting-experiment.md#issuer-observations) once per configuration. Always test entitlement. Only a proven disabled coordination path makes the participation control inapplicable. Otherwise compare initial choice, later opt-in and withdrawal before, at and after grant expiry. No issuer signal. Check [private case events](hidden-use-counting-experiment.md#inference) under shared case control, with projection and issuer and at a polling audience member. Detect a seeded revision jump. Run MI04 per purpose, MH03 for disclosure and HC08 for coordination. Include the [availability reviewer](private-threshold-counting.md#availability-review) and test inference from sparse operator totals. Compare the shared HI01 result with the reader's final observations in MV2. Require the [MV3 joint control](private-threshold-counting.md#reference) to detect the count and original-epoch participation even without an I3 timing signal. Test the count alone in a later-epoch control. Refuse changes to the evaluation time or selective cancellation by an observer. |
 | NP09, H retention | Select two hidden targets with different actual ends inside the same permitted lifetime class. Compare expiry of eligibility's opaque associations at L−1, L and L+1 seconds on live and restored stores. Require the same erasure at L. Reject a schedule that identifies the target or needs longer retention than allowed. |
@@ -474,8 +487,9 @@ without retaining real requests or proof transcripts.
    the four expansions, disclosures and expected vectors. Record
    the design decision in [P112-017](../112-nymosium.md#tracker).
 2. P112-018 evaluates G1–G6 separately for each purpose and their
-   composition. Review [P112-027 evidence](hidden-use-counting-experiment.md#verdicts)
-   against P112-025 separately for each H
-   configuration tested. Require the applicable P112-003 review. A frozen
-   matrix would specify permitted observations only. Missing proofs
+   composition. Review [r1 controls](hidden-use-counting-experiment.md#verdicts)
+   and [P112-027 r2 evidence](hidden-use-counting-experiment.md#action-run)
+   separately for each H configuration tested. Require the
+   applicable P112-003 review. A frozen matrix would specify
+   permitted observations only. Missing proofs
    or measurements still block handoff to P112-019.
