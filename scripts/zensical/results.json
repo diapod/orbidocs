@@ -1,0 +1,919 @@
+{
+  "source": "9b9bef54b9b2691a98ebd1895f04e3c39f3a07cb",
+  "material": {
+    "anchors": 306455,
+    "entries": 30692,
+    "inventory_sha256": "a8cef82d4b042902eab04983c7acc7f51a898477db13d4c3ba096a3875a262c6",
+    "pages": 4723,
+    "routes": {
+      "cs": 1574,
+      "pl": 1574,
+      "root": 1575
+    },
+    "routes_sha256": "330b69a66e2752d3a7326abb1ad6ceee5c29864149827e8d16e7a829a34dd6b5",
+    "search_bytes": 27462897,
+    "search_sha256": "0ecafedf64614f741ea118adf624bbd31d1fdcae1a7caad24b226fac9f722346"
+  },
+  "material_chrome": {
+    "index": "0ecafedf64614f741ea118adf624bbd31d1fdcae1a7caad24b226fac9f722346",
+    "fixtures": {
+      "queries.tsv": "5ee247ac5ad6d4f24cd5d63d974f1b2b2f4a58ace9e2077e60e0ac62909b7749",
+      "supplement.tsv": "4e2b5fcc360c751d61ddd02ecca4c80e12cd36be0787ddab465a774afc53c61c"
+    },
+    "manifest": "2ff5a38a62cac8f4479ae19dc21a89be23daae8fb247de16699e86c5664baa94",
+    "browser": "159.0.8154.113",
+    "pl": [
+      {
+        "url": "/assets/javascripts/workers/search.a7633da7.min.js",
+        "setupMs": 2488.0999999046326,
+        "ranks": [
+          null,
+          2,
+          47,
+          null,
+          null,
+          null,
+          1,
+          6,
+          11,
+          null,
+          1,
+          17,
+          null,
+          null,
+          40,
+          95,
+          34,
+          null,
+          null,
+          null,
+          3,
+          38,
+          1,
+          123,
+          3,
+          null,
+          null,
+          31,
+          1,
+          null,
+          null,
+          49
+        ],
+        "times": [
+          1.2999999523162842,
+          1.2000000476837158,
+          0.5,
+          1.2000000476837158,
+          0.39999985694885254,
+          0.40000009536743164,
+          0.5,
+          0.6000001430511475,
+          13.700000047683716,
+          0.6999998092651367,
+          1.7000000476837158,
+          0.5,
+          0.09999990463256836,
+          0.5999999046325684,
+          0.7000000476837158,
+          1.2000000476837158,
+          0.5,
+          0.2999999523162842,
+          0.20000004768371582,
+          0,
+          1.1999998092651367,
+          0.2999999523162842,
+          0.5,
+          0.9000000953674316,
+          0.39999985694885254,
+          0.40000009536743164,
+          0.5999999046325684,
+          7.599999904632568,
+          0.3000001907348633,
+          0.40000009536743164,
+          0.2999999523162842,
+          0.40000009536743164
+        ],
+        "prefixes": [
+          {
+            "prefix": "suwerenność uż",
+            "suggest": [
+              "suwerenność",
+              "użytkownika"
+            ],
+            "medianMs": 1.9500000476837158
+          },
+          {
+            "prefix": "suwerenność int",
+            "suggest": [
+              "suwerenność",
+              "inteligencji"
+            ],
+            "medianMs": 41.800000071525574
+          }
+        ],
+        "medianMs": 0.5,
+        "p95Ms": 7.599999904632568,
+        "first": 4,
+        "top5": 7
+      },
+      {
+        "url": "/assets/javascripts/workers/inflection.pl.e5a5cca92ab7f473.js",
+        "setupMs": 2257.100000143051,
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          2,
+          1,
+          1,
+          1,
+          2,
+          5,
+          1,
+          1,
+          1,
+          4,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "times": [
+          5.599999904632568,
+          3.5,
+          4.599999904632568,
+          4.200000047683716,
+          1,
+          0.5,
+          0.8999998569488525,
+          1.3999998569488525,
+          19.700000047683716,
+          1.0999999046325684,
+          1.5,
+          0.7000000476837158,
+          0.7000000476837158,
+          2.1000001430511475,
+          1.6000001430511475,
+          2,
+          0.7999999523162842,
+          0.7999999523162842,
+          0.20000004768371582,
+          0.20000004768371582,
+          2.200000047683716,
+          1.0999999046325684,
+          2.5,
+          9.5,
+          1.2000000476837158,
+          6,
+          0.8000001907348633,
+          8.099999904632568,
+          0.39999985694885254,
+          1.5,
+          1,
+          1.2000000476837158
+        ],
+        "prefixes": [
+          {
+            "prefix": "suwerenność uż",
+            "suggest": [
+              "suwerenność",
+              "użytkownika"
+            ],
+            "medianMs": 1.850000023841858
+          },
+          {
+            "prefix": "suwerenność int",
+            "suggest": [
+              "suwerenność",
+              "inteligencji"
+            ],
+            "medianMs": 43.75
+          }
+        ],
+        "medianMs": 1.2999999523162842,
+        "p95Ms": 9.5,
+        "first": 25,
+        "top5": 32
+      }
+    ],
+    "cs": [
+      {
+        "url": "/assets/javascripts/workers/search.a7633da7.min.js",
+        "setupMs": 2478.2000000476837,
+        "ranks": [
+          null,
+          1,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          1,
+          null,
+          2,
+          5,
+          null,
+          null,
+          null,
+          134,
+          1,
+          null,
+          null,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          null,
+          1,
+          null,
+          1,
+          1
+        ],
+        "times": [
+          0.40000009536743164,
+          0.40000009536743164,
+          0.39999985694885254,
+          10.299999952316284,
+          0.2999999523162842,
+          0.19999980926513672,
+          0.40000009536743164,
+          0.09999990463256836,
+          2.5,
+          0.3000001907348633,
+          0.19999980926513672,
+          0.20000004768371582,
+          0.09999990463256836,
+          0.2999999523162842,
+          0,
+          14.5,
+          0.7999999523162842,
+          0.20000004768371582,
+          0.10000014305114746,
+          0.20000004768371582,
+          0.7999999523162842,
+          0.20000004768371582,
+          0.2999999523162842,
+          0.2999999523162842,
+          0.20000004768371582,
+          0.20000004768371582,
+          0.5,
+          0.09999990463256836,
+          0.10000014305114746,
+          0.10000014305114746,
+          0,
+          0.09999990463256836
+        ],
+        "prefixes": [
+          {
+            "prefix": "suverenita už",
+            "suggest": [
+              "suverenita",
+              "uživatele"
+            ],
+            "medianMs": 0.3000001907348633
+          },
+          {
+            "prefix": "suverenita int",
+            "suggest": [
+              "suverenita",
+              "inteligence"
+            ],
+            "medianMs": 42.049999952316284
+          }
+        ],
+        "medianMs": 0.20000004768371582,
+        "p95Ms": 10.299999952316284,
+        "first": 16,
+        "top5": 20
+      },
+      {
+        "url": "/assets/javascripts/workers/inflection.cs.d73ec1160f4a45c8.js",
+        "setupMs": 2429.5,
+        "ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "times": [
+          1.2000000476837158,
+          0.5,
+          0.7000000476837158,
+          11.900000095367432,
+          0.40000009536743164,
+          0.40000009536743164,
+          0.40000009536743164,
+          0.2999999523162842,
+          2.9000000953674316,
+          1,
+          0.20000004768371582,
+          0.2999999523162842,
+          0.2999999523162842,
+          1.6000001430511475,
+          0.40000009536743164,
+          16.299999952316284,
+          0.5,
+          0.5,
+          0.09999990463256836,
+          0.09999990463256836,
+          12.100000143051147,
+          0.5999999046325684,
+          0.40000009536743164,
+          0.20000004768371582,
+          0.2999999523162842,
+          0.20000004768371582,
+          0.5,
+          0.2999999523162842,
+          0.39999985694885254,
+          0.2999999523162842,
+          0.2999999523162842,
+          0.10000014305114746
+        ],
+        "prefixes": [
+          {
+            "prefix": "suverenita už",
+            "suggest": [
+              "suverenita",
+              "uživatele"
+            ],
+            "medianMs": 0.2999999523162842
+          },
+          {
+            "prefix": "suverenita int",
+            "suggest": [
+              "suverenita",
+              "inteligence"
+            ],
+            "medianMs": 42.25
+          }
+        ],
+        "medianMs": 0.40000009536743164,
+        "p95Ms": 12.100000143051147,
+        "first": 30,
+        "top5": 32
+      }
+    ]
+  },
+  "disco_chrome": {
+    "browser": "159.0.8154.113",
+    "pl": {
+      "worker": "./assets/javascripts/workers/search.719e0d91.min.js",
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        1,
+        null,
+        null,
+        1,
+        1,
+        null,
+        null,
+        null
+      ],
+      "missing": [],
+      "first": 5,
+      "top5": 5
+    },
+    "cs": {
+      "worker": "./assets/javascripts/workers/search.719e0d91.min.js",
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        1,
+        null,
+        1,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        2,
+        1,
+        null,
+        null,
+        null,
+        null,
+        1,
+        1
+      ],
+      "missing": [],
+      "first": 9,
+      "top5": 10
+    }
+  },
+  "builds": [
+    {
+      "scope": "all",
+      "separator": "default",
+      "inputs": {
+        "en": {
+          "fallback": 0,
+          "rendered": 11
+        },
+        "pl": {
+          "fallback": 0,
+          "rendered": 11
+        },
+        "cs": {
+          "fallback": 64,
+          "rendered": 11
+        }
+      },
+      "exit": 1,
+      "seconds": 51.82,
+      "macro_errors": 0,
+      "html": 4723,
+      "rejection": "Search field 'text' at 'cs/doc/COVERAGE/#schema-workflow' exceeds the search index limit (15006 token positions; maximum 8192 for 86674 items). Shorten this field, split the page into smaller sections, or exclude it from search.",
+      "warnings": 378
+    },
+    {
+      "scope": "all",
+      "separator": "custom",
+      "inputs": {
+        "en": {
+          "fallback": 0,
+          "rendered": 11
+        },
+        "pl": {
+          "fallback": 0,
+          "rendered": 11
+        },
+        "cs": {
+          "fallback": 64,
+          "rendered": 11
+        }
+      },
+      "exit": 1,
+      "seconds": 51.52,
+      "macro_errors": 0,
+      "html": 4723,
+      "rejection": "Search field 'text' at 'cs/doc/COVERAGE/#schema-workflow' exceeds the search index limit (178334 bytes; maximum 8192 bytes for 86674 items). Shorten this field, split the page into smaller sections, or exclude it from search.",
+      "warnings": 378
+    },
+    {
+      "scope": "all",
+      "separator": "off",
+      "inputs": {
+        "en": {
+          "fallback": 0,
+          "rendered": 11
+        },
+        "pl": {
+          "fallback": 0,
+          "rendered": 11
+        },
+        "cs": {
+          "fallback": 64,
+          "rendered": 11
+        }
+      },
+      "exit": 0,
+      "seconds": 47.68,
+      "warnings": 378,
+      "macro_errors": 0,
+      "html": 4723,
+      "items": 0,
+      "size": 93,
+      "sha256": "358e40185f303c7f68581bb2c65393c79ef813f6cc8fe3ba3f95d24113e65ddc"
+    },
+    {
+      "scope": "en",
+      "separator": "default",
+      "inputs": {
+        "en": {
+          "fallback": 0,
+          "rendered": 11
+        }
+      },
+      "exit": 0,
+      "seconds": 17.43,
+      "macro_errors": 0,
+      "html": 1575,
+      "items": 28899,
+      "size": 26854862,
+      "sha256": "7f15b5eb8f50467dd7b074d3f0f121c7057e7d2a2add8522925ff6c47e897887",
+      "warnings": 126
+    },
+    {
+      "scope": "en",
+      "separator": "custom",
+      "inputs": {
+        "en": {
+          "fallback": 0,
+          "rendered": 11
+        }
+      },
+      "exit": 1,
+      "seconds": 17.78,
+      "macro_errors": 0,
+      "html": 1575,
+      "rejection": "Search field 'text' at 'doc/COVERAGE/#schema-workflow' exceeds the search index limit (178334 bytes; maximum 32768 bytes for 28899 items). Shorten this field, split the page into smaller sections, or exclude it from search.",
+      "warnings": 126
+    },
+    {
+      "scope": "pl",
+      "separator": "default",
+      "inputs": {
+        "pl": {
+          "fallback": 0,
+          "rendered": 11
+        }
+      },
+      "exit": 0,
+      "seconds": 17.77,
+      "macro_errors": 0,
+      "html": 1575,
+      "items": 28876,
+      "size": 26976598,
+      "sha256": "cb9dd38684a226bbcfc18c03b771336d66c8819cffaf265f026f4c66cfe163f5",
+      "warnings": 126
+    },
+    {
+      "scope": "pl",
+      "separator": "custom",
+      "inputs": {
+        "pl": {
+          "fallback": 0,
+          "rendered": 11
+        }
+      },
+      "exit": 1,
+      "seconds": 17.56,
+      "macro_errors": 0,
+      "html": 1575,
+      "rejection": "Search field 'text' at 'doc/COVERAGE/#schema-workflow' exceeds the search index limit (178334 bytes; maximum 32768 bytes for 28876 items). Shorten this field, split the page into smaller sections, or exclude it from search.",
+      "warnings": 126
+    },
+    {
+      "scope": "cs",
+      "separator": "default",
+      "inputs": {
+        "cs": {
+          "fallback": 64,
+          "rendered": 11
+        }
+      },
+      "exit": 0,
+      "seconds": 17.65,
+      "macro_errors": 0,
+      "html": 1575,
+      "items": 28899,
+      "size": 26817791,
+      "sha256": "57a7cd75ad67fb9831d535d062756445c5fcdab5ca9bfd2028080f4aa5a2b9b1",
+      "warnings": 126
+    },
+    {
+      "scope": "cs",
+      "separator": "custom",
+      "inputs": {
+        "cs": {
+          "fallback": 64,
+          "rendered": 11
+        }
+      },
+      "exit": 1,
+      "seconds": 16.55,
+      "macro_errors": 0,
+      "html": 1575,
+      "rejection": "Search field 'text' at 'doc/COVERAGE/#schema-workflow' exceeds the search index limit (178334 bytes; maximum 32768 bytes for 28899 items). Shorten this field, split the page into smaller sections, or exclude it from search.",
+      "warnings": 126
+    }
+  ],
+  "disco_fields": {
+    "en": {
+      "8192": {
+        "bytes": 181,
+        "positions": 10
+      },
+      "16384": {
+        "bytes": 59,
+        "positions": 3
+      },
+      "32768": {
+        "bytes": 21,
+        "positions": 0
+      }
+    },
+    "pl": {
+      "8192": {
+        "bytes": 187,
+        "positions": 10
+      },
+      "16384": {
+        "bytes": 60,
+        "positions": 3
+      },
+      "32768": {
+        "bytes": 21,
+        "positions": 0
+      }
+    },
+    "cs": {
+      "8192": {
+        "bytes": 181,
+        "positions": 10
+      },
+      "16384": {
+        "bytes": 59,
+        "positions": 3
+      },
+      "32768": {
+        "bytes": 21,
+        "positions": 0
+      }
+    }
+  },
+  "combined_default_excess": {
+    "en": [
+      {
+        "location": "doc/COVERAGE/#schema-workflow",
+        "field": "text",
+        "bytes": 178334,
+        "positions": 15006
+      },
+      {
+        "location": "doc/COVERAGE/#schema-project-lineage",
+        "field": "text",
+        "bytes": 202147,
+        "positions": 23543
+      },
+      {
+        "location": "doc/COVERAGE/#schema-traceability",
+        "field": "text",
+        "bytes": 96315,
+        "positions": 11240
+      },
+      {
+        "location": "doc/project/20-memos/mvp-readiness-snapshot/#earlier-dated-checkpoints",
+        "field": "text",
+        "bytes": 194535,
+        "positions": 26505
+      },
+      {
+        "location": "doc/project/40-proposals/064-inquirium-implementation-recommendations/#implementation-tracking",
+        "field": "text",
+        "bytes": 64555,
+        "positions": 8200
+      },
+      {
+        "location": "doc/project/40-proposals/094-operator-task-packs-for-bounded-problem-solving/#implementation-tracker",
+        "field": "text",
+        "bytes": 95472,
+        "positions": 13201
+      },
+      {
+        "location": "doc/project/40-proposals/104-post-quantum-cryptographic-migration/#p104-agora-current-grantee-process",
+        "field": "text",
+        "bytes": 77796,
+        "positions": 11099
+      },
+      {
+        "location": "doc/project/40-proposals/104-post-quantum-cryptographic-migration/#p104-006-two-wrap-adjacent",
+        "field": "text",
+        "bytes": 70070,
+        "positions": 10142
+      },
+      {
+        "location": "doc/project/60-solutions/CAPABILITY-MATRIX/#capability-matrix",
+        "field": "text",
+        "bytes": 123866,
+        "positions": 11583
+      },
+      {
+        "location": "doc/schemas-gen/schema-index/",
+        "field": "text",
+        "bytes": 243139,
+        "positions": 29892
+      }
+    ],
+    "pl": [
+      {
+        "location": "doc/COVERAGE/#schema-workflow",
+        "field": "text",
+        "bytes": 178334,
+        "positions": 15006
+      },
+      {
+        "location": "doc/COVERAGE/#schema-project-lineage",
+        "field": "text",
+        "bytes": 202147,
+        "positions": 23543
+      },
+      {
+        "location": "doc/COVERAGE/#schema-traceability",
+        "field": "text",
+        "bytes": 96315,
+        "positions": 11240
+      },
+      {
+        "location": "doc/project/20-memos/mvp-readiness-snapshot/#earlier-dated-checkpoints",
+        "field": "text",
+        "bytes": 194535,
+        "positions": 26505
+      },
+      {
+        "location": "doc/project/40-proposals/064-inquirium-implementation-recommendations/#implementation-tracking",
+        "field": "text",
+        "bytes": 64555,
+        "positions": 8200
+      },
+      {
+        "location": "doc/project/40-proposals/094-operator-task-packs-for-bounded-problem-solving/#implementation-tracker",
+        "field": "text",
+        "bytes": 95472,
+        "positions": 13201
+      },
+      {
+        "location": "doc/project/40-proposals/104-post-quantum-cryptographic-migration/#p104-agora-current-grantee-process",
+        "field": "text",
+        "bytes": 77796,
+        "positions": 11099
+      },
+      {
+        "location": "doc/project/40-proposals/104-post-quantum-cryptographic-migration/#p104-006-two-wrap-adjacent",
+        "field": "text",
+        "bytes": 70070,
+        "positions": 10142
+      },
+      {
+        "location": "doc/project/60-solutions/CAPABILITY-MATRIX/#macierz-zdolnosci",
+        "field": "text",
+        "bytes": 123870,
+        "positions": 11583
+      },
+      {
+        "location": "doc/schemas-gen/schema-index/",
+        "field": "text",
+        "bytes": 243139,
+        "positions": 29892
+      }
+    ],
+    "cs": [
+      {
+        "location": "doc/COVERAGE/#schema-workflow",
+        "field": "text",
+        "bytes": 178334,
+        "positions": 15006
+      },
+      {
+        "location": "doc/COVERAGE/#schema-project-lineage",
+        "field": "text",
+        "bytes": 202147,
+        "positions": 23543
+      },
+      {
+        "location": "doc/COVERAGE/#schema-traceability",
+        "field": "text",
+        "bytes": 96315,
+        "positions": 11240
+      },
+      {
+        "location": "doc/project/20-memos/mvp-readiness-snapshot/#earlier-dated-checkpoints",
+        "field": "text",
+        "bytes": 194535,
+        "positions": 26505
+      },
+      {
+        "location": "doc/project/40-proposals/064-inquirium-implementation-recommendations/#implementation-tracking",
+        "field": "text",
+        "bytes": 64555,
+        "positions": 8200
+      },
+      {
+        "location": "doc/project/40-proposals/094-operator-task-packs-for-bounded-problem-solving/#implementation-tracker",
+        "field": "text",
+        "bytes": 95472,
+        "positions": 13201
+      },
+      {
+        "location": "doc/project/40-proposals/104-post-quantum-cryptographic-migration/#p104-agora-current-grantee-process",
+        "field": "text",
+        "bytes": 77796,
+        "positions": 11099
+      },
+      {
+        "location": "doc/project/40-proposals/104-post-quantum-cryptographic-migration/#p104-006-two-wrap-adjacent",
+        "field": "text",
+        "bytes": 70070,
+        "positions": 10142
+      },
+      {
+        "location": "doc/project/60-solutions/CAPABILITY-MATRIX/#capability-matrix",
+        "field": "text",
+        "bytes": 123866,
+        "positions": 11583
+      },
+      {
+        "location": "doc/schemas-gen/schema-index/",
+        "field": "text",
+        "bytes": 243139,
+        "positions": 29892
+      }
+    ]
+  },
+  "direct": {
+    "exit": 1,
+    "warnings": 595,
+    "macro_errors": 21,
+    "html": 4659,
+    "rejection": "Search field 'text' at 'cs/doc/COVERAGE/#schema-workflow' exceeds the search index limit (178334 bytes; maximum 8192 bytes for 85489 items). Shorten this field, split the page into smaller sections, or exclude it from search."
+  },
+  "comparison": {
+    "missing": 0,
+    "added": 0,
+    "lost_targets": 0,
+    "missing_ids": 164734,
+    "removed_nav": 163628,
+    "removed_toc": 1106,
+    "local_links": 307135
+  },
+  "boundary": {
+    "32768": "accepted",
+    "32769": "Search field 'text' at 'doc/COVERAGE/#schema-project-lineage' exceeds the search index limit (23543 token positions; maximum 16384 for 32769 items). Shorten this field, split the page into smaller sections, or exclude it from search."
+  }
+}

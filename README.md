@@ -126,6 +126,9 @@ packaged installations omit it, which makes mkdocs-static-i18n warn and
 fall back to a built-in list of Lunr languages. This setup preserves
 warning reporting and needs no changes to system packages.
 
+The [Zensical migration measurements](scripts/zensical/README.md) run
+in a separate environment. Material remains the publication path.
+
 ### Documentation privacy
 
 Use stable host/address pseudonyms and keep the reverse map local. See the
