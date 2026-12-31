@@ -359,7 +359,8 @@ Status:
 
 #### Private coordination in H after Alpha {#private-coordination}
 
-**Proposed [P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#actions).**
+**[P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-review)
+was frozen for design on 2026-12-31.**
 S011 provides three separate references to P112-027. None is
 available in Alpha.
 

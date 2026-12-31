@@ -379,7 +379,8 @@ Status:
 
 #### Prywatna koordynacja w profilu H po alfie {#private-coordination}
 
-**Propozycja [P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#actions).**
+**[P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-review)
+zamrożono na poziomie projektu 2026-12-31.**
 S011 dostarcza do P112-027 trzy odrębne modele odniesienia.
 Żadna z tych funkcji nie wchodzi do alfy.
 

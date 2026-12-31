@@ -1,7 +1,7 @@
 # P112-025 – Private counting in the hidden-use profile
 
-Status: **Revision 2, [decision pending](#action-review), 2026-12-31.**
-Post-Alpha. Review [the three r2 actions](#actions) and their
+Status: **Revision 2 [frozen for design](#action-review) on 2026-12-31.**
+Post-Alpha. Evaluate [the three r2 actions](#actions) and their
 [acceptance criteria](#action-tests) separately. Keep [revision 1](#experiment)
 as the exact-result control. Its [negative design decision](#design-review)
 is frozen as of 2026-12-31. The [participation reference](#participation-review)
@@ -20,7 +20,7 @@ Based on:
 
 ## Revision 2. What may follow from a private count? {#actions}
 
-**Proposed 2026-12-31.** A community already holds monthly
+**Frozen for design on 2026-12-31.** A community already holds monthly
 meetings about its river. For one meeting it can offer a discussion
 of a particular spill even with no reports. That matter gets one
 opportunity. All other meeting invitations follow the ordinary
@@ -672,9 +672,9 @@ with its owners.
    feasibility verdicts remain `unresolved`. P112-027 owns the
    unrun trials and cannot authorize a feature.
 
-### Proposed design decision for revision 2 {#action-review}
+### Design decision for revision 2 {#action-review}
 
-**2026-12-31. Pending approval.** P112-025 remains in progress.
+**2026-12-31.** Freeze revision 2 for design and close P112-025.
 The [r1 rejection](#design-review) rules out exact automatic
 publication and coordination on private corroboration in H.
 The experiment compares invitations and private reminders
@@ -684,7 +684,7 @@ authorized public condition can automate release
 in this experiment. A probabilistic decision to publish would
 violate the embargo.
 
-**Proposed scope.** Freeze the [three routes](#actions),
+**Scope of the freeze.** The decision covers the [three routes](#actions),
 [use of one opportunity](#action-law), [reference histories](#action-reference),
 cut, interruption and delivery expectations,
 [observer and utility rules](#action-verdicts), [HI01 adaptation](#action-issuer),
@@ -706,24 +706,35 @@ for the NP and G assignments. Assume
 the three [P013 references](#action-map),
 [P015 source continuity](../015-nym-certificates-and-renewal-baseline.md#h-coordination)
 and [P113 effects](../113-federation-accountability-policies-and-delegated-sanction-authority.md#persona-effects).
-Keep these inputs with their owners. The decision must identify
-the commit containing this candidate and its external inputs.
-P112-024 retains its own input baseline at `4ad8b58d`.
+Keep these inputs with their owners. Compare unnumbered inputs
+against candidate `2b8614ba`. Use the named revisions above,
+with the same commit as the reference for their draft text.
+
+**P112-024 r2 compatibility, 2026-12-31.** Changes since
+`4ad8b58d` to P013-COORD-003, P013-ADC-013, P015 and P113
+add H test cases and update references only. The H observer checks and case
+authority guidance apply the existing witness and erasure rules.
+The participation rules and both contribution permissions are
+unchanged. Authority, scope, source limits, admissible histories,
+observations, clocks and retention still match the
+[P112-024 r2 assumptions](private-threshold-counting.md#suggestion-review).
+No decision, privacy bound or expected result changes there.
+In ADC-014 the author approves the scheduled issue and the
+executor later binds the verified evidence revision. This change
+affects independent release alone, outside P112-024.
 
 **Revisit rule.** Record compatibility before relying on changed
 inputs. Suspend the affected route and reopen review if scope,
 authority, timing, eligibility, observations, retention or
 expected outcomes could change, or equivalence is uncertain.
 Apply the P112-024 rule separately to any common contract change.
-After adoption, changing a frozen expectation requires a new
-linked revision.
+Link any successor revision to this decision.
 
 **Consequences.** No further owner approval is inferred. Preserve
 the Alpha boundary and r1 findings. P112-027 still owes independent
 evidence of feasibility, privacy, cost and usefulness under the
 two-group cap. Keep reconciliation, reuse, P104 review and any
-deployment decision separate. A design freeze would settle no
-runtime verdict.
+deployment decision separate. No runtime verdict follows.
 
 ## Revision 1. Exact-result control {#experiment}
 
