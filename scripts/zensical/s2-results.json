@@ -1,0 +1,201 @@
+{
+  "source": "c422e88da7497eb08359e75d4c9632e8a677b961",
+  "browser": "159.0.8154.113",
+  "classic": {
+    "scope": "all",
+    "separator": "off",
+    "inputs": {
+      "en": {
+        "fallback": 0,
+        "rendered": 11
+      },
+      "pl": {
+        "fallback": 0,
+        "rendered": 11
+      },
+      "cs": {
+        "fallback": 64,
+        "rendered": 11
+      }
+    },
+    "exit": 0,
+    "seconds": 48.02,
+    "warnings": 378,
+    "macro_errors": 0,
+    "html": 4723,
+    "items": 0,
+    "size": 93,
+    "sha256": "358e40185f303c7f68581bb2c65393c79ef813f6cc8fe3ba3f95d24113e65ddc"
+  },
+  "candidate": {
+    "pages": 4719,
+    "raw": 86692,
+    "shared": 30698,
+    "languages": {
+      "en": 28905,
+      "cs": 218,
+      "pl": 1575
+    },
+    "bytes": 27497425,
+    "sha256": "bb9d21eebbd740301646b76495422097d76c4111b45908464f768c163edf8f25",
+    "index_seconds": 12.176,
+    "total_seconds": 17.553
+  },
+  "checked_locations": 30698,
+  "cross_language": [
+    {
+      "start": "pl/",
+      "width": 1360,
+      "destination": "cs/doc/normative/30-core-values/CORE-VALUES/#suverenita-uzivatele-a-jeho-dat"
+    },
+    {
+      "start": "cs/doc/project/PROJECTS/",
+      "width": 390,
+      "destination": "doc/normative/30-core-values/CORE-VALUES/#user-and-data-sovereignty"
+    },
+    {
+      "start": "",
+      "width": 1360,
+      "destination": "pl/doc/normative/30-core-values/CORE-VALUES/#suwerennosc-uzytkownika-i-jego-danych"
+    }
+  ],
+  "fixtures": {
+    "queries.tsv": "5ee247ac5ad6d4f24cd5d63d974f1b2b2f4a58ace9e2077e60e0ac62909b7749",
+    "supplement.tsv": "4e2b5fcc360c751d61ddd02ecca4c80e12cd36be0787ddab465a774afc53c61c"
+  },
+  "manifest": "2ff5a38a62cac8f4479ae19dc21a89be23daae8fb247de16699e86c5664baa94",
+  "pl": {
+    "reference": {
+      "first": 25,
+      "top5": 32,
+      "setupMs": 2501,
+      "medianMs": 1.25,
+      "p95Ms": 10.4
+    },
+    "candidate": {
+      "first": 25,
+      "top5": 32,
+      "setupMs": 2314.8,
+      "medianMs": 1.3,
+      "p95Ms": 9.9
+    },
+    "repeat": {
+      "first": 25,
+      "top5": 32,
+      "setupMs": 2168.6,
+      "medianMs": 1.2,
+      "p95Ms": 9.6
+    },
+    "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      2,
+      1,
+      1,
+      1,
+      2,
+      5,
+      1,
+      1,
+      1,
+      4,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "suggestions": {
+      "suwerenność uż": [
+        "suwerenność",
+        "użytkownika"
+      ],
+      "suwerenność int": [
+        "suwerenność",
+        "inteligencji"
+      ]
+    }
+  },
+  "cs": {
+    "reference": {
+      "first": 30,
+      "top5": 32,
+      "setupMs": 2851.7,
+      "medianMs": 0.45,
+      "p95Ms": 16
+    },
+    "candidate": {
+      "first": 30,
+      "top5": 32,
+      "setupMs": 2453.2,
+      "medianMs": 0.4,
+      "p95Ms": 13
+    },
+    "repeat": {
+      "first": 30,
+      "top5": 32,
+      "setupMs": 2198.8,
+      "medianMs": 0.4,
+      "p95Ms": 12.1
+    },
+    "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "suggestions": {
+      "suverenita už": [
+        "suverenita",
+        "uživatele"
+      ],
+      "suverenita int": [
+        "suverenita",
+        "inteligence"
+      ]
+    }
+  }
+}

@@ -1,11 +1,15 @@
-# Zensical migration · S0 and S1
+# Zensical migration · S0 to S2
 
 **Decision, 2026-12-31. Keep publishing with Material.** A combined Classic
 site can preserve our addresses with a staging adapter. Stock Disco cannot
 index that corpus with either separator tested. Separate default indexes fit
 today but lose cross-language retrieval and much of our PL and CS recall.
 
-These are isolated measurements on Orbidocs `9b9bef54`, before concurrent
+[S2](S2.md) reproduced the shared Material index from Zensical HTML
+and tested the existing search interface in Chrome. It remains an
+opt-in diagnostic with a separate output directory.
+
+S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,
 Chrome samples, individual builds and field counts. No candidate artifacts
 go to Pages. The production hooks, dependencies and workflows are unchanged.
@@ -120,11 +124,11 @@ readiness, without attributing the difference to one algorithm.
 | PL | 25 / 32 | 5 / 5 | 1.3 / 9.5 |
 | CS | 30 / 32 | 9 / 10 | 0.4 / 12.1 |
 
-## Next decision
+## Decision after S1
 
-First test a separate static search layer that keeps the current shared
+We selected a separate static search layer that keeps the current shared
 retrieval contract, dictionaries, licenses and suggestion tests while
-changing the renderer. Alternatively, split oversized sections at stable
+changing the renderer. An alternative would split oversized sections at stable
 anchors and qualify a new Disco query adapter. Per-language indexes alone
 would require a policy for searching across locales, a growth check and a
 decision on technical punctuation. Do not discard oversized fields, change
