@@ -371,9 +371,10 @@ For [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-
 use the closed roster. The case owner orders signed choices per
 original outside audience status. The reference allows two opt-ins
 per scoped source and epoch. A fresh opt-in while one is pending
-or active spends a unit without extending consent. Withdrawal
-needs neither a unit nor a matching predecessor. Its signed
-deadline must equal the earlier of case and epoch end.
+or active spends an available unit at the cut without extending
+consent. An exact retry spends nothing. Withdrawal needs neither
+a unit nor a matching predecessor. Its signed deadline must equal
+the earlier of the committed case end and epoch end.
 Count only permission held continuously from cut through evaluation.
 Losing a relied-on permission before acceptance stops the pair.
 A pending opt-in leaves the result intact.

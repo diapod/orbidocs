@@ -660,8 +660,9 @@ Never give private test truth to the observer being scored.
 | [MV3](private-threshold-counting.md#joint-inference), HC02 and HC08 | Under the [C-07 prior](private-threshold-counting.md#reference), with admitted A, B and C and only A and B surviving, the two decisions together fix the total and participation of A. Refuse joint authorization before reservation. Inject the answers only into the comparison harness. Repeat with unequal minima, later epochs and cooperating owners. |
 
 For the isolated W2 controls classify a negative W2 decision as
-participation by Ola. With the stated knowledge and one history
-of each kind, expect one true positive and no false positive.
+participation by Ola. For rows three and four with the stated prior
+and both sources consenting, expect one true positive and no
+false positive.
 The difference in positive rates is one. This can establish
 participation without identifying a particular nym. Score balanced
 trials by the absolute difference between true and false positive
@@ -709,7 +710,10 @@ of the relevant case authorities and without equivalent knowledge.
 Compare row three with a variant of row four in which the
 replacement stays excluded by choice. Hold the two visible reports
 fixed. Both histories give `below`. The bit alone cannot distinguish
-them. This control does not replace the two consenting histories.
+them. The same classifier gives one true positive and one false
+positive, hence a score of zero on the bit alone. Score the full
+operator and coalition views separately. Keep the two consenting
+histories as a separate control.
 If common control exceeds the H ceiling, reject that layout.
 Require separate controllers and a fresh passing review, including
 permitted coalitions, before enabling that path. Where a mandatory
@@ -826,21 +830,24 @@ earlier erasure frees a unit for 3. Lose the usage proof on restore
 and require deferral of dependent activations.
 
 **HC04, redundant consent.** Use one protected original from A,
-B eligible throughout, minimum two and only 1050 booked. Record
-A's first opt-in at −110 until 600. Submit a second command at
+B participating throughout, minimum two and only 1050 booked. Use
+the sequential plan with acceptance at 1054. Record A's first
+opt-in at −110 until 600. Submit a second command at
 the indicated time, then replay it exactly. At 700 always submit
 a fresh opt-in until 1200. Bind the current private predecessor
 for every fresh request. Only the isolated reference sees usage.
 
-| Second command | Units spent by cut 600 | Effective at 900 | Pair at 1050 |
+| Second command | Units spent by cut 600 | Effective at 900 | Pair at 1054 |
 | --- | ---: | --- | --- |
 | Exact retry at 150 | 1 | Yes | Yes |
 | New at 150, valid until 1200 | 2 | No | No |
+| Exact retry at 599 | 1 | Yes | Yes |
 | New at 599, valid until 1200 | 2 | No | No |
 | New at −90 before activation, valid until 1200 | 2 | No | No |
 
 In every row A's first permission starts at cut 0 and expires
-at 600. Repeat the last row with the first deadline at −30.
+at 600. In both runs with a command at 599 require only one unit
+spent by cut 300. Repeat the last row with the first deadline at −30.
 Neither command activates at 0. Both units are spent. Separately
 race two fresh opt-ins with the same predecessor. Only the first
 in the protected order can spend a unit. The stale request and
@@ -852,11 +859,15 @@ deadlines of 1800 and 43200 respectively. Reject shorter or longer
 values. Let A opt in at −110 until 1200. Sign withdrawal at −90,
 lose the first transmission and deliver it at 700. Grant expiry
 at −60 has no bearing on the command. With minimum two, only
-1050 booked and B eligible, expect no pair. The unchanged history
-emits one. In fresh histories with consent through the applicable
-end, accept first delivery one tick before that end. At equality
-refuse a first delivery and require zero surviving permission
-either way.
+1050 booked and B participating throughout, expect no pair. The
+matched history without withdrawal emits one. In fresh histories
+with consent through the applicable end, accept first delivery one
+tick before that end. Separately refuse first delivery exactly at
+the end. Require zero surviving permission in both.
+
+Lose the reply to a timely withdrawal and retry within retention.
+Return the same stored receipt without applying the withdrawal
+again. After erasure never infer delivery from expired permission.
 
 **HC01 and HC05.** Use two independently authorized originals of
 one source plus B. Start both originals as allowed. In separate

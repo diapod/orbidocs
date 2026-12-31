@@ -517,13 +517,16 @@ registration can that key authorize private changes per report,
 audience and epoch. P015 publication rights stay fixed. Use a
 closed roster of case authorities. Each orders changes privately,
 outside audience status. Require the current private predecessor
-only to opt in. Accept a withdrawal once at any head until the
-earlier of case and epoch end. Require exactly that deadline.
+only to opt in. Set the signed withdrawal deadline to the earlier
+of the committed case end and epoch end. Accept a first delivery
+once at any head while the case is active and strictly before
+that deadline.
 The reference allows two opt-ins per source in the same context,
 audience and epoch. A fresh opt-in while the first awaits its
-cut or is active costs a unit without extending consent. Exact
-retries and withdrawals cost none. Count permission held
-continuously from the cut through evaluation.
+cut or is active spends an available unit at the cut without
+extending or reactivating consent. Exact retries and withdrawals
+cost none. Count only permission held continuously from the cut
+through evaluation.
 When projection commits the pair, loss of a relied-on permission
 invalidates the preparation. A pending opt-in waits for the next cut.
 Unknown order defers. Never infer exclusion from missing history.
@@ -593,7 +596,7 @@ feed. Neither reads nor subscriptions may invoke MPC. See [HC01–HC08](112-nymo
 | ID | Task | Status | Dependencies | Acceptance |
 | --- | --- | --- | --- | --- |
 | P013-COORD-001 | Define the post-Alpha private coordination decision | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), P015 contextual first emission, P013-COORD-002 for permission inputs | P013, P015 and S011 owners pin the question, fixed schedule, both tick modes and calendars, quota and reserve checks, both witness plans, reconciliation budget, required completion, independent closure, atomic pair and historical read model. Use the frozen contract to supply an independent executable reference for [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) and HC01–HC08. Check the [P112-025 dispositions](112-nymosium/hidden-use-counting-experiment.md#accounting) and all six boundary probes. Supply the coordination reference to P112-027 independently of ADC. Report coordination separately to P112-018. With P013-ADC-012 supply the joint HC02 and HC08 controls for the MV3 review. No live authority. |
-| P013-COORD-002 | Supply the [private participation reference](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [P015 scope](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | P013 and S011 owners model the private order, redundant opt-ins, withdrawal races, both binding deadlines, retry and restore. Test the closed roster, shared control and polling of audience status. Supply independent ordered permission histories to P013-COORD-001 and P112-027. Derive [HI01 and HC outcomes](112-nymosium/hidden-use-counting-experiment.md#participation-review) for both revisions, including separate authorities, I2, I3, correction and erasure. Review actual views with P112-017 and P112-018. No live signing use. |
+| P013-COORD-002 | Supply the [private participation reference](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [P015 scope](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | P013 and S011 owners model the private order, the shared two-unit limit, redundant opt-ins, withdrawal races, both binding deadlines, retry and restore. Test the closed roster, shared control and polling of audience status. Supply independent ordered permission histories to P013-COORD-001 and P112-027. Derive [HI01 and HC outcomes](112-nymosium/hidden-use-counting-experiment.md#participation-review) for both revisions, including separate authorities, I2, I3, correction and erasure. Review actual views with P112-017 and P112-018. No live signing use. |
 
 ### 6. Explicit consent gate
 

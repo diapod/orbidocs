@@ -579,9 +579,11 @@ proposes one closed case-key use, `SetCoordinationParticipation`.
 Check the committed key, authority, original, purpose, scope,
 request ID, value and horizon. Bind a private predecessor only to
 opt in. For withdrawal derive the exclusive deadline from the
-earlier of case and epoch end. Refuse any other value. The command
-applies once at any head. Refuse an ADC, succession, join-query or
-nym-publication operation in its place. Keep key creation independent
+earlier of the committed case end and epoch end. Refuse any other
+value. While the case is active, a withdrawal can apply once at any
+head strictly before that deadline. Preserve the signed bytes on
+retry. Refuse an ADC, succession, join-query or nym-publication
+operation in its place. Keep key creation independent
 of choice. Loss of local custody cannot withdraw remote consent.
 No generic signing route, new recovery copy or activation follows.
 

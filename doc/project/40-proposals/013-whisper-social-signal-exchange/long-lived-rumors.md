@@ -504,7 +504,9 @@ any exclusive deadline up to `end`. For withdrawal require exactly
 never shorten the signed withdrawal. Retry the same signed command
 within the original storage limits. Lost delivery evidence cannot
 establish withdrawal. At `end` no permission survives and a first
-delivery is too late.
+delivery is too late. An authenticated retry can only recover a
+previously recorded outcome while it is retained. Expiry alone
+never proves delivery.
 
 Earlier case closure, anchor invalidation or loss of scope ends
 permission immediately. Expiry never uncovers an older permission.
@@ -527,17 +529,17 @@ In the protected P013 reference fold use the same source equivalence
 as [P015](../015-nym-certificates-and-renewal-baseline.md#h-coordination).
 At each cut process new valid opt-in commands in independently
 witnessed acceptance order across the roster. Pin a deterministic
-tie order at admission. Charge each valid opt-in once, including
-an initial choice and one withdrawn or expired before the cut.
-Only the first two can activate. Reject excess activations without
-changing existing permissions. An exact retry is free.
+tie order at admission. Charge the first two distinct valid opt-ins
+once each, even if withdrawn or expired before the cut. Reject excess
+activations without charging a third unit or changing existing
+permissions. An exact retry spends nothing.
 
 For each original replay the ordered commands at their recorded
 times, including withdrawals and expiry. A fresh valid opt-in
 recorded while an earlier opt-in awaits its cut or is active
 spends an available unit but leaves the earlier choice and its
 deadline unchanged. It cannot reactivate the original if the
-earlier choice expires before the cut. A fresh request following
+earlier choice expires before or at the cut. A fresh request following
 withdrawal or expiry can activate at a later cut only with
 remaining allowance. Reject a stale predecessor before charging.
 
