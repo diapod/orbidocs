@@ -453,7 +453,27 @@ Preserve [P103 key checks](../103-electum-decision-and-voting-substrate.md#bundl
 and the consumer's independent decision. Keep private status evidence
 out of public ballots, receipts and logs. Review the verifier and
 auditor views together with the public views above. Live persona
-voting remains closed pending P103-021 and P112-022.
+voting remains closed pending P103-021, P103-022 and P112-022.
+
+**Access and evidence revision, 2026-12-31.** Extend the timing decision
+above with [P103's access review](../103-electum-decision-and-voting-substrate.md#persona-access).
+Show the cutoff, exact audience and publication channel, ordinary
+path and any risk of losing a first vote or revote before consent.
+Declining a persona never authorizes release of the participant key.
+If the sole presentation becomes unusable, keep the unit eligible.
+Ordinary certificate expiry after admission preserves that use while
+preventing another use of the expired certificate. Independently
+check any key-authority role under P103 §10.1.
+
+Review [P103-022](../103-electum-decision-and-voting-substrate.md#persona-evidence)
+with three distinct views. Public observers receive only permitted
+artifacts and references. The voter receives private signed dispositions
+for authenticated attempts, distinguishing refusal from deferral.
+Authorized auditors receive the historical inputs needed for independent
+reconstruction. Test digest matching, disclosure by the voter and joins
+across views under [SS07](../115-scoped-subjects-and-identity-presentation.md#observer-checks).
+If the required evidence cannot be verified within the permitted views,
+keep the mode closed.
 
 ### F-07. Messaging {#messaging}
 
@@ -641,6 +661,7 @@ For NP11 compose `check_use` with Electum's durable admission in
 Model a restriction arriving between release and admission, a lost
 receipt and status learned only after closure. Compare the instance's
 evidence at admission with the authorized auditor's reconstruction.
+Include the [access and evidence traces](../115-scoped-subjects-and-identity-presentation.md#ballot-review).
 This extension belongs to P112-022. Earlier pilots remain independent.
 
 For admitted H profiles model one issuer spend, round expiry and
@@ -699,7 +720,7 @@ Record the intended observers as well as the decision for each step.
 | NP08 | Repeat the [P113 withdrawal fixture](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting) with distinct nyms in W1 and W2, another topic and the author offline. I2 blocks both new submissions, including delayed copies, but preserves influence. After certificate expiry I3 excludes both sources from each live count within 15 minutes of the quarantine decision. Follow the [H checks](persona-privacy-hidden-use.md#vectors) for private exclusion and reader proof. Check both effects just before, at and after the bound. At the bound stale status defers counting. Verify correction, unaffected topic and appeal, without a sibling search. Run the [public comparison](#public-correlation). |
 | NP09 | Compare narrow and standing views at the offices, registration, counters, relay and readers, including an unused grant and a rejected renewal. Hold K fixed across scopes and change K within one scope. Check intended links and leakage limits. Reject excess linkage. Cancel before issuance. Withdraw consent after signing and restore an older device. No queued send without current consent. Cancellation after commit leaves the slot occupied. |
 | NP10 | Exercise both deletion orders from AU03–AU04. Restore a stale replica. Lose the key, an opening, the secret and all material separately. Missing continuity cannot restore a limit or reassign a key. Test full sharing under G6. Under G5 reject a raw tag even at counter input. Inspect private archives for tags and proof transcripts. Exercise floor erasure and measure Q expiries under the shared schedule. Replay Lean traces across restart, including uncertain commits, and compare durable state with independent readback. |
-| NP11 | Cast under an admitted open profile. Try a second persona for the same seat. Exercise direct override of delegated weight. No extra weight on revision. Run [SS04a–f](../115-scoped-subjects-and-identity-presentation.md#ballot-laws), including grant withdrawal between revisions, key compromise and independent consumer refusal. Refuse the wrong decision or revision. Reject unsupported secrecy. For any future anonymous profile check for absent persona links in ballots, receipts and logs and one effective tag per voting unit and decision across revisions. |
+| NP11 | Cast under an admitted open profile. Exercise [C1–C5](../115-scoped-subjects-and-identity-presentation.md#pilot-c), including nonresponse, certificate expiry, sole-signer loss, private responses and restricted recount. Try a second persona for the same seat. Exercise direct override of delegated weight. No extra weight on revision. Run [SS04a–f](../115-scoped-subjects-and-identity-presentation.md#ballot-laws), including grant withdrawal between revisions, key compromise and independent consumer refusal. Refuse the wrong decision or revision. Reject unsupported secrecy. For any future anonymous profile check for absent persona links in ballots, receipts and logs and one effective tag per voting unit and decision across revisions. |
 | NP12 | Introduce Sowa to one consenting contact. Replay to another contact, revoke consent and retry after rotation. No new route, bypass or public join. Check participant exposure on delegated sends. Ordinary consented sends still work without Nymosium. |
 
 ### NP04. Private refusal {#private-refusal}

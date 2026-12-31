@@ -688,6 +688,7 @@ Resolved on 2026-07-10:
    proposal, not a monolithic runtime component.
 4. Scoped-claim nonce replay cache retention is `expires/at` plus configured
    clock-skew, and the cache is durable across daemon restart for that window.
+   Apply the [receiver window](#claim-window) before accepting the interval.
 5. The first scoped-claim consumers are the nym-authored Agora ingest path and the
    Room admission path.
 6. `canonical-sequence-sha256-v1` reuses the existing artifact canonical digest. The
@@ -1077,6 +1078,37 @@ These are the positive allowlist for `orbiplex.nym-ed25519-cert.v1`. The suite M
 NOT derive participant identity, reputation, unrestricted federation membership,
 absence of sanctions, or any other predicate not explicitly listed above.
 
+#### Receiver limit on claim lifetime {#claim-window}
+
+**Design revision, 2026-12-31, P081-026.** Extend the
+[existing replay rule](#resolved-deferred-decisions), item 4, with a
+receiver limit on claim lifetime. A count limit
+bounds simultaneous reservations. A signed expiry alone gives the
+receiver no independent limit on how long a reservation lasts.
+
+For each admitted audience and operation the receiver pins a finite,
+positive maximum request lifetime and a separate bounded clock skew.
+Before nonce reservation, check the following under that trusted policy.
+
+1. Require `0 < expires/at − issued/at ≤ maximum` on the request. Check
+   the presentation's own positive interval and containment in the
+   request. A shorter presentation cannot cure an oversized request.
+2. Require current validity of both records under the configured clock
+   rule. Check all arithmetic, including expiry plus skew. Refuse missing
+   bounds, overflow and excessive intervals without allocating a nonce
+   or performing the effect. Do not truncate a signed interval.
+3. For an accepted request preserve protection through the entire replay
+   window, including skew and restart. Never shorten a live reservation
+   on policy change or evict it to make room. Preserve the existing
+   semantics for a repeated record and for a one-shot proof.
+
+The profile owners must pin the numbers before enabling the revised
+path. The one-minute example and an entry count give no such policy.
+P081-012 and P081-014 retain their original evidence scope. Qualify
+this additional check in [Room](070-room-primitive.md) and
+[Agora](035-agora-topic-addressed-record-relay.md#p081-scoped-claim-ingest-path)
+under [P115 pilot A](115-scoped-subjects-and-identity-presentation.md#pilot-a).
+
 ### Boundary Validation and Error Classes
 
 All ingress and egress artifacts pass through schema-gate before typed parsing.
@@ -1226,4 +1258,5 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-022 | Admit signed status for Nymosium at the consuming host | todo | Mandatory for Alpha after P112-003. Reuse P081-012–014 and the P015 status checks. Bind exact scope, digest, signer mandate, coverage, revision and expiry. Reject a substituted snapshot, rollback and equivocation across restart. Supply [N11 and N17](112-nymosium.md#acceptance) reader vectors to P112-006. Distinguish stale evidence from a revoked slot and from certificate expiry. No dependency on P081-019 or the full P081-021 rollout. |
 | P081-023 | Check [persona and proof linkage](#persona-proofs) after Alpha | deferred | After P112-019 and P081-022 specify a separate admitted profile and replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP02–NP06 and NP09–NP10. Include matching and mismatched proofs, the NP04 observer comparison and erasure on failure. Bind the reviewed profile. For H profiles require hidden qualification and current local clearance without redemption signals. For hold profiles distinguish readiness from commit. Preserve existing suite behavior and host ownership of status. |
 | P081-024 | Decide [Private Reconciliation](#private-reconciliation) reuse | deferred | Assess the [P112-026 evidence](112-nymosium/private-reconciliation.md#acceptance) and independent consumer reports. Require distinct owners, mandates, units and retention clocks. Check independent closure, cohort isolation and omitted completion under PR01–PR04 and PR06. Record separate set and balance verdicts. Require PB07 or equivalent consumer evidence for amounts beyond the two synthetic PR05 branches. Defer extraction wherever evidence is missing. |
-| P081-025 | Review Room nonce order with P070 | todo | Compare valid proof for X presented at Y, invalid proof, denial after binding, concurrent use and restart. Prefer binding the expected context and verified subject before durable nonce consumption. Record a dated owner decision and model changed transitions before implementation. Preserve Agora’s record-bound retry and the one-shot Room rule after binding. Track actual caller evidence in [P115-012](115-scoped-subjects-and-identity-presentation.md#tracker). |
+| P081-025 | Review Room nonce order with P070 | todo | Use one durable replay store for X and Y. Compare wrong room, invalid proof, missing or false `nym/certificate-current`, denial after binding, concurrent use and restart. Prefer binding audience, context, verified subject and the required true claim before reservation. Record a dated owner decision and model changed transitions before implementation. Preserve Agora's record-bound retry and the one-shot Room rule after binding. Track actual caller evidence in [P115-012](115-scoped-subjects-and-identity-presentation.md#tracker). |
+| P081-026 | Enforce the [receiver window](#claim-window) | todo | P081 and consuming hosts pin lifetime and skew per operation. Check both intervals before reservation. Exercise zero, exact maximum, one tick over, short presentation under an oversized request, overflow, absent policy, clock boundaries, full store and restart. Assert refusal with no new reservation, preservation of live entries and ordinary reuse after expiry. Report Room and Agora separately. |

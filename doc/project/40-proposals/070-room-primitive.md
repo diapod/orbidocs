@@ -1621,9 +1621,15 @@ evidence) · `[!]` blocked/needs decision.
   valid nonce before Room compares the audience, room, joining nym and
   current-certificate claim. Record this baseline in
   [P115 pilot A](115-scoped-subjects-and-identity-presentation.md#pilot-a).
-  Review checking context and verified subject before reservation.
-  Preserve one durable winner and local policy after binding. Trace a
-  real join caller before claiming end-to-end admission.
+  Use one durable replay store for both rooms in the X-after-Y test.
+  Review checking audience, room, verified subject and a true
+  `nym/certificate-current` claim before reservation. Preserve one
+  durable winner and local policy after binding. Trace a real join
+  caller before claiming end-to-end admission.
+- [ ] **Receiver limit revision, 2026-12-31.** Qualify
+  [P081-026](081-horizontal-protocol-primitives.md#claim-window)
+  before reservation independently of the order selected in P081-025.
+  An overlong request must spend no nonce, even with a short proof.
 
 ### Phase 2 — Live transport contract
 

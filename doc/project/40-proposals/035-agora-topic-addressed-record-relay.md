@@ -2764,6 +2764,14 @@ trust and time. [P115 pilot A](115-scoped-subjects-and-identity-presentation.md#
 compares Room with this path, including reverification for the identical
 record ID after a downstream failure. This comparison adds no authority.
 
+**Receiver policy revision, 2026-12-31.** For the scoped request pair
+require [P081-026](081-horizontal-protocol-primitives.md#claim-window)
+before reservation. Pin the maximum lifetime independently of the
+author and the clock skew. Demonstrate refusal without reservation
+even when the presentation itself is short. Preserve exact-record
+reverification and all publication checks. Earlier ingest evidence
+does not qualify this limit.
+
 **Required Alpha integration.** [P112-006](112-nymosium.md#admission)
 adds a mandatory current eligibility check on covered publications.
 Keep the P081 candidate projection above, including the outer signature
