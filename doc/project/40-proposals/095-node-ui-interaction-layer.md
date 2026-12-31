@@ -377,7 +377,7 @@ host controller's scope could still name its actions:
 
 ### Browser hardening that precedes the controller layer
 
-#### Sensitive-view amendment — accepted 2026-10-18
+#### Sensitive-view amendment — accepted 2026-10-18 {#sensitive-view-amendment-accepted-2026-10-18}
 
 JavaScript is required only for representations containing secrets or sensitive
 unredacted data, including recovery/secret-entry views, private message/personal
@@ -1177,7 +1177,7 @@ can be recovered by rereading the owner's authorized projection.
 ### Alpha surface conformance v1
 
 `alpha-surface@v1` is the P095-014 contract gate. It applies the
-[sensitive-view amendment](#sensitive-view-amendment--accepted-2026-10-18)
+[sensitive-view amendment](#sensitive-view-amendment-accepted-2026-10-18)
 and [panel contract](#panel-link-and-fragment-contract) to new surfaces.
 It does not install a handler. P098-001 inventories **each** method, path
 template, audience, owner, representation, form/action, fragment target,
