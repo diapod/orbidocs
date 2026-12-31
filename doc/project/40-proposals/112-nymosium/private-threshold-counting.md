@@ -2,12 +2,12 @@
 
 <a id="p112-024-and-p112-025-private-counting-of-whisper-sources"></a>
 
-Status: **P112-024 revision 1 frozen for design on 2026-12-30.**
-The [design decision](#design-review) covers the shared post-Alpha contract.
+Status: **P112-024 revisions 1 and 2 frozen for design.**
+[Revision 1](#design-review) covers exact results (2026-12-30).
+[Revision 2](#suggestion-review) covers private suggestions and
+[MS01–MS07](#suggestion-tests) under P112-028 (2026-12-31).
 [P112-025](hidden-use-counting-experiment.md) specifies the H trials.
-P112-027 owns execution. Both P013 reviews are open.
-The [revision 2 proposal](#suggestions) and [MS01–MS07](#suggestion-tests)
-are ready for design review under P112-028. Only r1 is frozen.
+P112-027 owns execution. The P013 references remain separate.
 Synthetic inputs only. No suite, operator mandate or deployment approved.
 
 Based on:
@@ -1560,10 +1560,11 @@ result. The H and late-binding trials have separate verdicts.
    first using MI04–MI05. Keep its verdict separate from threshold
    correctness and the P112-024 design review.
 
-## Proposed revision 2. Private suggestions {#suggestions}
+## Revision 2. Private suggestions {#suggestions}
 
-**2026-12-31. P112-028, candidate for design freeze.** [Revision 1](#design-review)
-remains the exact-result contract for P112-010 and the H controls.
+**Frozen for design on 2026-12-31 under [P112-028](#suggestion-review).**
+[Revision 1](#design-review) remains the exact-result contract
+for P112-010 and the H controls.
 Even perfect private counting can reveal who mattered through a
 deterministic answer. In r2 P013 can authorize one group decision
 even with zero reports. The count changes its probability. No one
@@ -1573,8 +1574,8 @@ supplies the H applications. Use synthetic inputs only.
 Apply this section in place of the r1 rules listed below for fresh
 r2 bookings. Keep all other r1 safeguards. Refuse mixed terms and
 conversions of existing rights. Neither r1 results nor approvals
-carry over. The [review record](#suggestion-review) separates
-the proposed decisions from evidence still due.
+carry over. The [design decision](#suggestion-review) specifies
+the frozen scope and the evidence still due.
 
 | r1 boundary | r2 decision |
 | --- | --- |
@@ -1814,6 +1815,7 @@ that is also a recipient has the union of both views.
 | --- | --- |
 | P013 admission and decision owners | Own independently authorized inventory, fixed policy, plan capacity, scheduled group duty and protected settlement. No readable request set, recipient mask, draw or disposition. |
 | P013 case authority for reminders | Fixed protected cancellation order per place. No readable requests, draft list, cancellation flags or recipients. No audience case event. |
+| Time and order witness for reminders | One padded root per group on the fixed cadence. No visible places, changes or cancellation flags. |
 | Delivery role | Public schedule, preassigned opaque routes, fixed envelopes and retry fences. No request, cancellation, occupancy, outcome or acknowledgement of real use. |
 | Applicant or recipient | Own commands and private receipts. Only an authorized recipient may see their own message. No information about other requests through polling, quota or cancellation. |
 | Executor, audience and readers | No ADC proposal, count or room pair. Observe only their authorized output and ordinary public consequences. |
@@ -1830,12 +1832,14 @@ protected fact for those who lack it, including whether another
 person asked, canceled, received a prompt or contributed.
 
 **Finite mechanism record.** Compare admissible histories differing
-in **one person in one group**. Include absence and simultaneous
-changes to all their originals, aliases, permissions, withdrawals
-and requests there. Hold other people, other groups, independent
-inputs, exogenous fault schedule, observer strategy and prior
-information fixed. Include induced changes, adaptive interactions
-and later consequences. Predeclare a finite observation alphabet
+in **one person in one group**. Hold the sealed audience snapshot
+fixed. Absence means no originals, permissions or requests, never
+a smaller audience. Include simultaneous changes to that person's
+originals, aliases, permissions, withdrawals and requests there.
+Hold other people, other groups, independent inputs, exogenous
+fault schedule, observer strategy and prior information fixed.
+Include induced changes, adaptive interactions and later
+consequences. Predeclare a finite observation alphabet
 and horizon through closure and restore, including grant metadata,
 admission, refusals, scheduled times, clock buckets, errors, cover,
 polling, retries, action, absence, delivery and cleanup.
@@ -1910,10 +1914,13 @@ decline the plan.
 with cancellations for that place. A cancellation ordered first
 blocks delivery. A later one leaves the delivered copy alone
 and blocks every retry. On uncertain order send only cover.
-Require fresh proof of the case authority's current head and
-continuity through handover. Two matching restored copies alone
-cannot establish freshness. Never read an expired decision record
-to authorize delivery.
+At every retrieval or retry, including after D, verify the case
+authority's current head privately against the independent time
+and order witness. Require coverage through that retrieval and
+continuity through handover. A stale checkpoint or two matching
+restored copies cannot establish freshness. Send only cover
+without fresh proof. Never read an expired decision record to
+authorize delivery.
 
 **Trade-offs.** All K places cost capacity even with no demand.
 A common comparison rules out personalized minima and exclusions.
@@ -1942,6 +1949,7 @@ cannot be established after erasure, fail closed.
 | P013 admission | Bind the static partition, cap, purpose and immutable dates to the independently authorized policy. Preserve only policy facts needed across revisions, without applicant, interest or usage history. Erase working mappings, admission copies and private openings by pool close. Pass the fixed plan and protected recipient instructions to execution. Apply C-06 to quota state. |
 | P013 decision owner and computing parties | Keep protected instructions only through execution or earlier expiry. Erase working inputs, coins and matches at completion or abort. By D settle the point and erase claims, openings, interruptions, silence evidence and point links. No restored point may decide again. |
 | P013 case authority for reminders | Maintain a protected cancellation order per place from intake through the exclusive delivery end, including after D. Keep only the authenticated head of the current prefix, replay fence and cancellation state under cover. No draft, decision, opening or point history. Erase every copy by the delivery end, sooner on an earlier data limit. Missing or stale evidence permits cover only. |
+| Time and order witness for reminders | From intake keep one padded root of the current cancellation heads per group. Replace and re-randomize it on the fixed cadence even when nothing changes. Retain no previous roots. The witness sees no places, changes or flags. Erase every copy by the exclusive delivery end. |
 | Authorized delivery role | Keep fixed protected batches, minimum private authorization evidence and retry fences on the same schedule. For reminders check the current cancellation prefix on every retrieval or retry, including after D. Require private proof that delivery is still permitted. Erase transient copies after each exchange. At any earlier individual deadline replace that payload and its state with cover. Erase the full delivery state by its exclusive end. Never authorize a retry from an older restored mask. No pending result in audience status or a public release journal. |
 | Independent reconciler and reviewer | Before D fold the disposition on the independently witnessed schedule. Apply the original fixed seals, screening, channel erasure and tally expiry. Keep final delivery closure separate from point settlement. No reopening for a delayed receipt. |
 
@@ -1971,7 +1979,7 @@ counter or new referral follows. Delivery can outlast the
 point tally seal. A live review would require its own timing,
 screening, observation and retention decision.
 
-### Proposed acceptance for the changed result {#suggestion-tests}
+### Acceptance for private suggestions {#suggestion-tests}
 
 **P112-028 supplies these oracles. P112-027 runs them.** Use
 independent P013 references. Apply MS01 and MS03–MS07 to each
@@ -2014,22 +2022,26 @@ from different devices. Reverse their authenticated order.
 In each run only the first may receive a prompt. Retry it,
 then cancel it. Neither draft may receive a pending prompt.
 No extra place, debit or public status change.
-Refuse a third entitlement without a draft before intake. Defer
-if snapshot completeness is unknown. In another run seal one
-entitlement with K = 2. A later join gets no place. Cover both
-channels and charge only the original entitlement. With two live
-requests revoke one entitlement before retrieval. Mask that place
-alone. Separately refuse eleven concurrent duties at C = 10.
+In a separate admission control refuse a third entitlement
+without a draft before intake. Defer if snapshot completeness
+is unknown. In another run seal one entitlement with K = 2.
+A later join gets no place. Cover both channels and charge only
+the original entitlement. With two live requests revoke one
+entitlement before retrieval. Mask that place alone. Separately
+refuse eleven concurrent duties at C = 10.
 
 **MS06 cancellation controls.** Start with two pending prompts.
 Cancel one at 471, after D. Restore an older batch alone, then
 in a separate run restore both the batch and the case replica
 from before 471 and hand over authority. In both runs require
-cover at 1199 even if the stale copies agree. In fresh runs race
-an authorized retrieval and cancellation at 1199. Only retrieval
-proved first may deliver the prompt. Test both orders and unknown
-order. Keep the other place unchanged. Erase every cancellation
-copy by 1200 and block restored delivery at 1201.
+cover at 1199 even if the stale copies agree. Check against
+the witness's current root. Separately withhold fresh proof
+and require cover again. In fresh runs race an authorized
+retrieval and cancellation at 1199. Only retrieval proved
+first may deliver the prompt. Test both orders and unknown order. Keep
+the other place unchanged. Erase every cancellation copy,
+including the witness root, by 1200 and block restored delivery
+at 1201.
 
 **MS07 delivery control.** In separate runs schedule protected
 batches at 480, 600 and 900. Witness the first, prove the second
@@ -2048,10 +2060,10 @@ limit the reference cohort of ten is unreachable. Expect suppression
 and the ordinary scheduled general check. Expose that loss of
 oversight in the utility report. Do not silently relax the minimum.
 
-### Design review for revision 2 {#suggestion-review}
+### Design decision for revision 2 {#suggestion-review}
 
-**2026-12-31. P112-028 decision proposed for approval.**
-Revision 2 remains open. On approval adopt one covered opportunity
+**2026-12-31. Design decision.** Freeze P112-024 revision 2
+for design and close P112-028. Adopt one covered opportunity
 per original group, with one policy comparison and one shared draw.
 This avoids repeated threshold observations and keeps private
 demand out of scheduling. The cost is reserving the full audience
@@ -2059,7 +2071,7 @@ capacity even without requests. Keep [revision 1](#design-review)
 and the [negative H decision](hidden-use-counting-experiment.md#design-review)
 independent.
 
-**Proposed scope of the freeze.** Include the [r1 inheritance
+**Scope of the freeze.** Freeze the [r1 inheritance
 table](#suggestions), [mandates](#suggestion-contract),
 [allocation and reservation](#suggestion-booking), [atomic
 decision](#suggestion-commit), [observation policy](#suggestion-view),
@@ -2072,6 +2084,7 @@ execution assignments do not determine the common verdict.
 **Inputs outside this freeze.** The reference assumes
 [P112-017 H draft 1](persona-privacy-hidden-use.md#profiles),
 [P013-COORD-002 r1](../013-whisper-social-signal-exchange/long-lived-rumors.md#participation-authority),
+[both P013 contribution permissions for r2](../013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions),
 [P013-COORD-003](../013-whisper-social-signal-exchange.md#h-invitation),
 [P013-ADC-013](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder),
 [P015's one-source guarantee](../015-nym-certificates-and-renewal-baseline.md#h-coordination)
@@ -2081,28 +2094,34 @@ Their private verification still needs independent review.
 The procedures and evidence remain with their owners. No
 approval of H, P112-025 r2 or an implementation is implied.
 
-**Revisit rule.** Before relying on a changed input, compare its
-authority, scope, source bound, admissible histories, observations,
-clocks and retention against these assumptions. Suspend the
+**Revisit rule.** Compare unnumbered inputs against commit
+`4ad8b58d`. For numbered inputs use the versions listed above.
+Before relying on a changed input, compare its authority,
+scope, source bound, admissible histories, observations, clocks
+and retention against these assumptions. Suspend the
 affected route and reopen review if any can change a decision,
 the privacy bound or an expected result, or if compatibility is
 unknown. Record the comparison when the contract is preserved.
-After approval a change to any frozen rule or expected outcome
-requires a new revision. Record the approval and date in P112-028
-only after reviewing the items below.
+Any change to a frozen rule, authority boundary or expected
+outcome requires a new revision linked to this decision.
 
-| Review | Decision to confirm | Evidence still due after design review |
+**Review record.** No further owner approval is inferred.
+The owners below retain the checks for their respective inputs
+and the evidence required before use. Verify each expected
+outcome independently.
+
+| Review | Owner checks | Evidence still due |
 | --- | --- | --- |
-| [Mandates](#suggestion-contract) and [booking](#suggestion-booking), MS01–MS02 | P013 and P112 agree on the two phase definitions, isolated intake, K and the distinction between booking, reservation and delivery. | Demonstrate private distinctness, costs, quota isolation and coverage. |
+| [Mandates](#suggestion-contract) and [booking](#suggestion-booking), MS01–MS02 | P013 and P112 check both phases, isolated intake, K and the distinction between booking, reservation and delivery. | Demonstrate private distinctness, costs, quota isolation and coverage. |
 | [Atomic decision](#suggestion-commit), MS01, MS03 | P015 and P113 verify the source bound, permissions, current cut, corrections and clock examples. | Demonstrate finalization with intervening changes under load. |
-| [Observation policy](#suggestion-view), MS02, MS04–MS06 | P013 and privacy reviewers pin the partition, comparison unit, cap and model limits. P104 reviews the assumed choice and abort boundary. | Prove enforceability, analyze permitted joint observations, measure residual timing and utility. |
-| [Recovery](#suggestion-recovery) and [retention](#suggestion-retention), MS06–MS07 | Decision owners and oversight agree on durable outcomes, restore, closure, deletion and suppression. Verify every expected row independently. | P112-027 executes, P112-026 tests reconciliation separately. P081-027 reviews reuse only after independent evidence. |
+| [Observation policy](#suggestion-view), MS02, MS04–MS06 | P013 and privacy reviewers check the partition, fixed audience, comparison unit, cap and model limits. P104 reviews the assumed choice and abort boundary. | Prove enforceability, analyze permitted joint observations, measure residual timing and utility. |
+| [Recovery](#suggestion-recovery) and [retention](#suggestion-retention), MS06–MS07 | Decision owners, witnesses and oversight check durable outcomes, fresh cancellation evidence, restore, closure, deletion and suppression. | P112-027 executes, P112-026 tests reconciliation separately. P081-027 reviews reuse only after independent evidence. |
 
 **Open questions and next actions.** Can protected allocation,
 atomic sampling and the closure fences be implemented without
 new knowledge or longer retention? Can the service remain useful
 at this cap and under interruption? Require P112-017 review of new
-views or clocks. P112-028 records the design decision only. Hand
-the expectations to P112-027 and results to P112-018. Missing
-evidence remains unresolved. No implementation mandate, profile
-approval or G1–G6 result follows from a freeze.
+views or clocks. P112-027 must test feasibility, cost and utility
+under the two-group cap and report to P112-018. Missing evidence
+remains unresolved. No implementation mandate, profile approval
+or G1–G6 result follows from this freeze.

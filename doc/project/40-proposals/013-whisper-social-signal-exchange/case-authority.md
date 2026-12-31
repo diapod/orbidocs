@@ -164,9 +164,10 @@ the case authority maintains the protected cancellation order
 for every place independently of audience case status. Order
 each retrieval or retry with cancellations through the exclusive
 delivery end, including after D. Prove the current head privately
-and fence the previous writer on handover. If freshness,
-continuity or precedence is uncertain, send only cover for that
-place. Erase every copy by the [delivery deadline](../112-nymosium/private-threshold-counting.md#suggestion-retention)
+against the [time and order witness's group root](../112-nymosium/private-threshold-counting.md#suggestion-retention).
+Fence the previous writer on handover. If freshness, continuity
+or precedence is uncertain, send only cover for that place.
+Erase every copy by the [delivery deadline](../112-nymosium/private-threshold-counting.md#suggestion-retention)
 or an earlier applicable limit. Never retain the decision log
 for this purpose.
 
