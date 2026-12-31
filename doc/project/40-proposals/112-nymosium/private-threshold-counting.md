@@ -1279,8 +1279,15 @@ and their execution in P112-027 separate.
 
 ### Assignment to P112-018 {#np-map}
 
-[Primary NP assignments](hidden-use-counting-experiment.md#np-map)
-for the common contract and both H arms.
+Each common case has one primary NP assignment. P112-010 reuses
+the MI cases directly under its own [LC review](../112-nymosium.md#late-context-acceptance).
+
+| Review | Common |
+| --- | --- |
+| NP02 · Binding and coverage | MI02 |
+| NP08 · Selective effect and commit | MI01, MI03 |
+| NP09 · Observations | MI04 |
+| NP10 · Failure and recovery | MI05 |
 
 ### C-07. Revision 1 reference outcomes {#reference}
 
@@ -1506,7 +1513,9 @@ compatible outcomes.
 
 P112-027 runs [MH01–MH04](hidden-use-counting-experiment.md#disclosure-acceptance)
 and [HC01–HC08](hidden-use-counting-experiment.md#coordination-acceptance)
-against independent P013 references.
+against independent P013 references. The [H assignments](hidden-use-counting-experiment.md#np-map)
+include one [shared issuer check](hidden-use-counting-experiment.md#issuer-acceptance)
+per configuration.
 
 ## Design review for revision 1 {#design-review}
 
