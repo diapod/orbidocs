@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import sys
 
-from probe import run
+from classic import run
 
 
 def check(root, target):

@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from probe import LOCALES, prepare, run
+from classic import LOCALES, prepare, run
 
 # Match only the inline destinations used by this corpus. Check the inventory
 # against the unmodified render so a code sample cannot be silently rewritten.
@@ -83,9 +83,19 @@ def render(source, output, lang, files, revision):
     result = run(project, config + "\nplugins:\n  - search:\n      enabled: false\n")
     print(lang, result, flush=True)
     if any(result[key] for key in ("exit", "warnings", "macro_errors", "items")):
-        raise ValueError(f"Check {project / 'build.log'}")
+        log = (project / "build.log").read_text(errors="replace")
+        raise ValueError(f"Failed {lang} render: {log[:2000]}")
     return targets, dict(**metadata[lang], **result, multiline=wrapped,
                          links=dict(Counter(v.partition(":")[0] for v in targets.elements())))
+
+
+def render_locales(source, output, files, revision):
+    results = {}
+    actual = Counter()
+    for lang in LOCALES:
+        links, results[lang] = render(source, output, lang, files, revision)
+        actual.update(links)
+    return actual, results
 
 
 def build(source, fixture, node, revision, output):
@@ -100,11 +110,7 @@ def build(source, fixture, node, revision, output):
     expected = Counter()
     for html in (fixture / "site").rglob("*.html"):
         expected.update(HREF.findall(html.read_text()))
-    results = {}
-    actual = Counter()
-    for lang in LOCALES:
-        links, results[lang] = render(source, output, lang, files, revision)
-        actual.update(links)
+    actual, results = render_locales(source, output, files, revision)
     if actual != expected or sum(r["multiline"] for r in results.values()) != warnings["multiline"]:
         raise ValueError("Staged links do not match the initial rendered inventory")
     report = dict(node=revision, warnings=warnings, locales=results)

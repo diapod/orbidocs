@@ -50,28 +50,32 @@ def alternatives(html, url, lang):
             raise ValueError(f"Incorrect alternate {href} on {url}")
 
 
-def check(reference, site, report):
+def check(reference, site, report, expected_node=None):
     routes = {p.relative_to(site) for p in site.rglob("*.html")}
-    if routes != {p.relative_to(reference) for p in reference.rglob("*.html")}:
+    if reference is not None and routes != {p.relative_to(reference) for p in reference.rglob("*.html")}:
         raise ValueError("HTML route inventory changed")
     counts = Counter(html=len(routes))
+    node = Counter()
+    prefix = BLOB + report["node"] + "/"
     for rel in sorted(routes):
         html = (site / rel).read_text()
         if HREF.search(html):
             raise ValueError(f"Custom repository locator left on {rel}")
         if rel.name != "index.html" or 'data-md-component="content"' not in html:
             continue
-        old = (reference / rel).read_text()
+        old = (reference / rel).read_text() if reference is not None else None
+        node.update(link[len(prefix):] for link in re.findall(r'<a [^>]*?href="([^"]+)"', html)
+                    if link.startswith(prefix))
         lang = locale(rel.as_posix())
         url = "/" + rel.as_posix().removesuffix("index.html").rstrip("/")
         if f'<html lang="{lang}"' not in html:
             raise ValueError(f"Wrong locale for {url}")
         alternatives(html, url, lang)
         links = primary(html, url, True)
-        if links != primary(old, url, False):
+        if old is not None and links != primary(old, url, False):
             raise ValueError(f"Navigation changed on {url}")
         diagrams = list(map(unescape, MERMAID.findall(html)))
-        if diagrams != list(map(unescape, MERMAID.findall(old))):
+        if old is not None and diagrams != list(map(unescape, MERMAID.findall(old))):
             raise ValueError(f"Mermaid source changed on {url}")
         for source in diagrams:
             for href in re.findall(r'^\s*click\s+\S+\s+"([^"]+)"', source, re.M):
@@ -82,6 +86,8 @@ def check(reference, site, report):
         counts.update({lang: 1, "nav": len(links), "switches": len(LANGUAGES),
                        "diagrams": len(diagrams), "node": html.count(BLOB + report["node"] + "/"),
                        "fallback": html.count('<article class="md-content__inner md-typeset" lang="en">')})
+    if expected_node is not None and node != expected_node:
+        raise ValueError(f"Unexpected Node links: missing {expected_node - node}, extra {node - expected_node}")
     for lang, result in report["locales"].items():
         if counts[lang] != result["html"] - 2:
             raise ValueError(f"Review coverage for {lang}")

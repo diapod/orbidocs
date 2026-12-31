@@ -41,6 +41,36 @@ PDF_OUTPUTS := $(patsubst %.md,$(OUTPUT_DIR)/pdf/%.pdf,$(PDF_SOURCES))
 check-json-syntax:
 	./scripts/validate-json-schemas.sh --syntax-only
 
+ZENSICAL_ENV ?= $(CURDIR)/local/zensical-venv
+ZENSICAL_PY := $(ZENSICAL_ENV)/bin/python
+ZENSICAL_SITE := output/html-zensical
+ZENSICAL_PORT ?= 8001
+
+.PHONY: zensical-env
+zensical-env:
+	test -x "$(ZENSICAL_PY)" || python3.12 -m venv "$(ZENSICAL_ENV)"
+	"$(ZENSICAL_PY)" -m pip install -r scripts/zensical/requirements-build.txt
+	"$(ZENSICAL_PY)" -m pip check
+
+.PHONY: html-zensical html-zensical-serve check-zensical check-zensical-node
+html-zensical: i18n-docs
+	@test -x "$(ZENSICAL_PY)" || { echo "Run make zensical-env first." >&2; exit 1; }
+	"$(ZENSICAL_PY)" scripts/zensical/build.py
+
+html-zensical-serve: html-zensical
+	"$(ZENSICAL_PY)" scripts/zensical/serve.py --port "$(ZENSICAL_PORT)"
+
+check-zensical-node: i18n-docs
+	"$(ZENSICAL_PY)" scripts/zensical/node_links.py "$(NODE_SRC)"
+
+check-zensical:
+	"$(ZENSICAL_PY)" -m unittest discover -s scripts/zensical -p '*tests.py'
+	"$(ZENSICAL_PY)" -m unittest discover -s scripts/zensical -p 'test_*.py'
+	"$(ZENSICAL_PY)" scripts/site_discovery.py build/i18n-docs "$(ZENSICAL_SITE)"
+	node scripts/check_published_search.mjs "$(ZENSICAL_SITE)"
+	"$(ZENSICAL_PY)" scripts/check_published_links.py --site "$(ZENSICAL_SITE)"
+	"$(ZENSICAL_PY)" scripts/check_document_privacy.py --site "$(ZENSICAL_SITE)"
+
 .PHONY: docs-env
 docs-env:
 	test -x "$(DOCS_ENV)/bin/python" || python3.12 -m venv "$(DOCS_ENV)"

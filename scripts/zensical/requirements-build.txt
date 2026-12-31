@@ -1,0 +1,4 @@
+# The renderer and the shared index adapter run together, outside docs-venv.
+-r requirements.txt
+mkdocs==1.6.1
+mkdocs-material==9.8.3

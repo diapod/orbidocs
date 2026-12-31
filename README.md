@@ -126,8 +126,12 @@ packaged installations omit it, which makes mkdocs-static-i18n warn and
 fall back to a built-in list of Lunr languages. This setup preserves
 warning reporting and needs no changes to system packages.
 
-The [Zensical migration measurements](scripts/zensical/README.md) run
-in a separate environment. Material remains the publication path.
+To build [Zensical Classic](scripts/zensical/S5.md) independently, run
+`make zensical-env`, `make html-zensical` and `make check-zensical`.
+Use `make html-zensical-serve` for a local preview. The result goes to
+`output/html-zensical`. Both renderers share source staging, so run them
+sequentially in a checkout. Material remains the Pages publication path.
+See the [migration measurements](scripts/zensical/README.md).
 
 ### Documentation privacy
 

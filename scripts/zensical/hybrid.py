@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import hashlib
+from html import escape
 from importlib.metadata import distribution
 import json
 from pathlib import Path
@@ -145,6 +146,9 @@ def install(site):
             lang=strings, features=["search.suggest"], config={"theme": {"icon": {
                 "search": "material/magnify", "previous": "material/arrow-left", "close": "material/close"
             }}})
+        # Classic inserts the partial directly, bypassing Material's header override.
+        dialog = 'data-md-component="search" role="dialog"'
+        panel = once(panel, dialog, dialog + f' aria-label="{escape(strings.t("search"))}"')
         icon = (templates / ".icons/material/magnify.svg").read_text()
         button = f'<label class="md-header__button md-icon" for="__search">{icon}</label>'
         languages[lang] = (strings, button + panel)
