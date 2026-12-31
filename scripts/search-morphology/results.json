@@ -1,0 +1,918 @@
+{
+  "cases": [
+    {
+      "locale": "pl",
+      "query": "węzłów warstwy",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 9,
+        "snowball_analyzed": 9
+      },
+      "section": "warstwa-0-weze-node"
+    },
+    {
+      "locale": "pl",
+      "query": "węzeł obywatelstwo",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 2,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 2,
+        "snowball_analyzed": 2
+      },
+      "section": "prawa-i-obowiazki-weza-obywatelstwo-roju"
+    },
+    {
+      "locale": "pl",
+      "query": "węźle wspólnoty",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 47,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 2,
+        "snowball_analyzed": 2
+      },
+      "section": "sprawczosc-zbiorowa-roje-wezy-wspolnota"
+    },
+    {
+      "locale": "pl",
+      "query": "użytkownicy dane",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 6,
+        "simplemma_analyzed": 6,
+        "snowball": 8,
+        "snowball_analyzed": 8
+      },
+      "section": "suwerennosc-uzytkownika-i-jego-danych"
+    },
+    {
+      "locale": "pl",
+      "query": "inteligencja wiedza",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "suwerennosc-inteligencji-i-wiedzy"
+    },
+    {
+      "locale": "pl",
+      "query": "kultury uczciwość",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "kultura-uczciwosci"
+    },
+    {
+      "locale": "pl",
+      "query": "prawda świat",
+      "rank": {
+        "hunspell": 2,
+        "hunspell_analyzed": 2,
+        "original": 1,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 2,
+        "snowball_analyzed": 2
+      },
+      "section": "prawda-o-swiecie-przez-wyrocznie"
+    },
+    {
+      "locale": "pl",
+      "query": "kryzys zaufanie",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 6,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "kryzys-autorytetow-i-rol-zaufania-publicznego"
+    },
+    {
+      "locale": "pl",
+      "query": "osoba proces",
+      "rank": {
+        "hunspell": 3,
+        "hunspell_analyzed": 3,
+        "original": 11,
+        "simplemma": 3,
+        "simplemma_analyzed": 3,
+        "snowball": 11,
+        "snowball_analyzed": 11
+      },
+      "section": "proces-osoby-ludzkiej-jako-domyslna-sciezka-mocy"
+    },
+    {
+      "locale": "pl",
+      "query": "ludzi godności",
+      "rank": {
+        "hunspell": 5,
+        "hunspell_analyzed": 5,
+        "original": null,
+        "simplemma": 2,
+        "simplemma_analyzed": 2,
+        "snowball": 5,
+        "snowball_analyzed": 5
+      },
+      "section": "czowiek-godnosc-i-sprawiedliwosc"
+    },
+    {
+      "locale": "pl",
+      "query": "czas kryzys",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 1,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "odpowiedzialnosc-w-czasie-kryzysu"
+    },
+    {
+      "locale": "pl",
+      "query": "zaufania kontraktowego",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 17,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "zaufanie-kontraktowe-bez-znajomosci"
+    },
+    {
+      "locale": "pl",
+      "query": "wymianie dobrowolnej",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "dobrowolna-wymiana"
+    },
+    {
+      "locale": "pl",
+      "query": "kontraktów architektury",
+      "rank": {
+        "hunspell": 2,
+        "hunspell_analyzed": 2,
+        "original": null,
+        "simplemma": 2,
+        "simplemma_analyzed": 2,
+        "snowball": 2,
+        "snowball_analyzed": 2
+      },
+      "section": "architektura-warstwy-i-kontrakty-stratyfikacja-w-praktyce"
+    },
+    {
+      "locale": "pl",
+      "query": "źródło wiedza",
+      "rank": {
+        "hunspell": 5,
+        "hunspell_analyzed": 5,
+        "original": 40,
+        "simplemma": 5,
+        "simplemma_analyzed": 5,
+        "snowball": 5,
+        "snowball_analyzed": 5
+      },
+      "section": "temporalne-uzrodowienie-wiedzy"
+    },
+    {
+      "locale": "pl",
+      "query": "języka danych",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 94,
+        "simplemma": 3,
+        "simplemma_analyzed": 3,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "dane-jako-wspolny-jezyk-logika-na-brzegach"
+    },
+    {
+      "locale": "pl",
+      "query": "reputacji zabezpieczenia",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 34,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "reputacja-jako-zabezpieczenie-nie-status"
+    },
+    {
+      "locale": "pl",
+      "query": "ochrony sygnalisty",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "ochrona-sygnalistow-jako-infrastruktura"
+    },
+    {
+      "locale": "pl",
+      "query": "kryzysu energetycznego",
+      "rank": {
+        "hunspell": 4,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 4,
+        "simplemma_analyzed": 1,
+        "snowball": 4,
+        "snowball_analyzed": 1
+      },
+      "section": "kryzys-energetyczny-blackout"
+    },
+    {
+      "locale": "pl",
+      "query": "edukacji rozwoju",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": null,
+        "snowball_analyzed": 1
+      },
+      "section": "edukacja-i-rozwoj"
+    },
+    {
+      "locale": "cs",
+      "query": "uzlů vrstvy",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 6,
+        "snowball_analyzed": 6
+      },
+      "section": "vrstva-0-uzel-node"
+    },
+    {
+      "locale": "cs",
+      "query": "uzel občanství",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 1,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "prava-a-povinnosti-uzlu-obcanstvi-roje"
+    },
+    {
+      "locale": "cs",
+      "query": "uzlu komunity",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "kolektivni-schopnost-jednat-roje-uzly-komunita"
+    },
+    {
+      "locale": "cs",
+      "query": "uživatelé data",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 8,
+        "simplemma_analyzed": 8,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "suverenita-uzivatele-a-jeho-dat"
+    },
+    {
+      "locale": "cs",
+      "query": "inteligenci vědění",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 1,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "suverenita-inteligence-a-vedeni"
+    },
+    {
+      "locale": "cs",
+      "query": "kultury poctivost",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 1,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "kultura-poctivosti"
+    },
+    {
+      "locale": "cs",
+      "query": "pravda svět",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 1,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "pravda-o-svete-skrze-orakula"
+    },
+    {
+      "locale": "cs",
+      "query": "krize důvěra",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 1,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "krize-autorit-a-roli-verejne-duvery"
+    },
+    {
+      "locale": "cs",
+      "query": "osob péče",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 1,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "pece-roje-o-osoby-vystavene-odvete"
+    },
+    {
+      "locale": "cs",
+      "query": "lidé důstojnosti",
+      "rank": {
+        "hunspell": 4,
+        "hunspell_analyzed": 4,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 4,
+        "snowball_analyzed": 4
+      },
+      "section": "clovek-dustojnost-a-spravedlnost"
+    },
+    {
+      "locale": "cs",
+      "query": "doba krize",
+      "rank": {
+        "hunspell": 2,
+        "hunspell_analyzed": 1,
+        "original": 2,
+        "simplemma": 2,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "odpovednost-v-dobe-krize"
+    },
+    {
+      "locale": "cs",
+      "query": "důvěry procedurální",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 5,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "proceduralni-duvera-bez-znamosti"
+    },
+    {
+      "locale": "cs",
+      "query": "výměně dobrovolné",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "dobrovolna-vymena"
+    },
+    {
+      "locale": "cs",
+      "query": "kontraktů architektury",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "architektura-vrstvy-a-kontrakty-stratifikace-v-praxi"
+    },
+    {
+      "locale": "cs",
+      "query": "pravidlo autorita",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "governance-bez-knezi-pravidla-misto-autority"
+    },
+    {
+      "locale": "cs",
+      "query": "jazyka dat",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 134,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "data-jako-spolecny-jazyk-logika-na-okrajich"
+    },
+    {
+      "locale": "cs",
+      "query": "reputaci zabezpečení",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 1,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "reputace-jako-zabezpeceni-ne-status"
+    },
+    {
+      "locale": "cs",
+      "query": "ochrany inteligenci",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "ochrana-prirozene-inteligence"
+    },
+    {
+      "locale": "cs",
+      "query": "krizi energetické",
+      "rank": {
+        "hunspell": 3,
+        "hunspell_analyzed": 1,
+        "original": null,
+        "simplemma": 3,
+        "simplemma_analyzed": 1,
+        "snowball": 3,
+        "snowball_analyzed": 1
+      },
+      "section": "energeticka-krize-blackout"
+    },
+    {
+      "locale": "cs",
+      "query": "vzdělávání rozvoje",
+      "rank": {
+        "hunspell": 1,
+        "hunspell_analyzed": 1,
+        "original": 1,
+        "simplemma": 1,
+        "simplemma_analyzed": 1,
+        "snowball": 1,
+        "snowball_analyzed": 1
+      },
+      "section": "vzdelavani-a-rozvoj"
+    }
+  ],
+  "controls": {
+    "P104-013": "doc/project/40-proposals/104-post-quantum-cryptographic-migration/#p104-paired-replay",
+    "X25519MLKEM768": "doc/project/40-proposals/104-post-quantum-cryptographic-migration/#context-and-problem-statement",
+    "did:obx": "doc/project/40-proposals/108-did-obx-method/",
+    "nym/dh": "doc/project/40-proposals/059-participant-and-nym-key-role-derivation/#2-participant-key-roles-are-derived-from-a-root-seed-layer-not-chained-from-ad-hoc-private-keys",
+    "pseudonym-vault.v1": "doc/schemas-gen/schemas/pseudonym-vault.v1/"
+  },
+  "cs": {
+    "absent_query_terms": [
+      "doba",
+      "energetické"
+    ],
+    "hunspell": {
+      "analyzed_hits_at_5": 20,
+      "groups": 1927,
+      "gzip_bytes": 24888,
+      "hits_at_5": 20,
+      "input_bytes": 3767937,
+      "json_bytes": 101276,
+      "linked_negative": 6,
+      "linked_positive": 282,
+      "missed": [
+        "lidé>lidí",
+        "lidé>člověk",
+        "lidé>člověka",
+        "lidí>lidé",
+        "lidí>člověk",
+        "lidí>člověka",
+        "člověk>lidé",
+        "člověk>lidí",
+        "člověka>lidé",
+        "člověka>lidí",
+        "člověka>člověk"
+      ],
+      "negative": 28,
+      "new_false": [
+        "souhlasit>souhlas",
+        "souhlasí>souhlas",
+        "staví>stav"
+      ],
+      "positive": 283
+    },
+    "negative_pairs": 272,
+    "original": {
+      "hits_at_5": 10,
+      "linked_negative": 0,
+      "linked_positive": 0,
+      "negative": 25,
+      "new_false": [],
+      "positive": 51
+    },
+    "positive_pairs": 294,
+    "simplemma": {
+      "analyzed_hits_at_5": 19,
+      "groups": 1668,
+      "gzip_bytes": 21731,
+      "hits_at_5": 19,
+      "input_bytes": 318096,
+      "json_bytes": 85938,
+      "linked_negative": 0,
+      "linked_positive": 294,
+      "missed": [],
+      "negative": 25,
+      "new_false": [],
+      "positive": 294
+    },
+    "snowball": {
+      "analyzed_hits_at_5": 19,
+      "groups": 1689,
+      "gzip_bytes": 21380,
+      "hits_at_5": 19,
+      "input_bytes": 10159,
+      "json_bytes": 83262,
+      "linked_negative": 54,
+      "linked_positive": 250,
+      "missed": [
+        "autor>autoři",
+        "autora>autoři",
+        "autoři>autor",
+        "autoři>autora",
+        "důvěra>důvěře",
+        "důvěru>důvěře",
+        "důvěry>důvěře",
+        "důvěře>důvěra",
+        "důvěře>důvěru",
+        "důvěře>důvěry",
+        "lidé>člověk",
+        "lidé>člověka",
+        "lidí>člověk",
+        "lidí>člověka",
+        "mohou>může",
+        "mohou>můžeš",
+        "může>mohou",
+        "můžeš>mohou",
+        "můžeš>může",
+        "pravidel>pravidla",
+        "pravidel>pravidlo",
+        "pravidel>pravidly",
+        "pravidla>pravidel",
+        "pravidlo>pravidel",
+        "pravidly>pravidel",
+        "síti>síť",
+        "sítích>síť",
+        "sítě>síť",
+        "síť>síti",
+        "síť>sítích",
+        "síť>sítě",
+        "uzel>uzlem",
+        "uzel>uzlu",
+        "uzel>uzly",
+        "uzel>uzlů",
+        "uzlem>uzel",
+        "uzlu>uzel",
+        "uzly>uzel",
+        "uzlů>uzel",
+        "člověk>lidé",
+        "člověk>lidí",
+        "člověka>lidé",
+        "člověka>lidí"
+      ],
+      "negative": 72,
+      "new_false": [
+        "klíče>klíčový",
+        "klíčem>klíčový",
+        "klíčový>klíč",
+        "klíčový>klíče",
+        "klíčový>klíčem",
+        "klíčový>klíčů",
+        "klíčů>klíčový",
+        "práva>právě",
+        "právem>právě",
+        "právo>právě",
+        "právě>práv",
+        "právě>práva",
+        "právě>právem",
+        "právě>právo",
+        "souhlasem>souhlasí",
+        "souhlasu>souhlasí",
+        "souhlasí>souhlas",
+        "souhlasí>souhlasem",
+        "souhlasí>souhlasu",
+        "stavu>staví",
+        "stavy>staví",
+        "staví>stav",
+        "staví>stavu",
+        "staví>stavy",
+        "staví>stavů",
+        "stavů>staví",
+        "síti>síto",
+        "síto>síti",
+        "síto>sítích",
+        "síto>sítě",
+        "sítích>síto",
+        "sítě>síto",
+        "síťová>síť",
+        "zdroje>zdrojové",
+        "zdrojem>zdrojové",
+        "zdrojové>zdroj",
+        "zdrojové>zdroje",
+        "zdrojové>zdrojem",
+        "zdrojové>zdrojů",
+        "zdrojů>zdrojové",
+        "čase>časové",
+        "časem>časové",
+        "časové>čas",
+        "časové>čase",
+        "časové>časem",
+        "časové>času",
+        "času>časové"
+      ],
+      "positive": 251
+    },
+    "vocabulary": 9194
+  },
+  "index_sha256": "671a3ac1e7055e76c6549c21c97d6f86a214ad493031c82611052f20c7868dbc",
+  "pl": {
+    "absent_query_terms": [
+      "edukacji",
+      "energetycznego"
+    ],
+    "hunspell": {
+      "analyzed_hits_at_5": 20,
+      "groups": 4115,
+      "gzip_bytes": 63314,
+      "hits_at_5": 20,
+      "input_bytes": 5509638,
+      "json_bytes": 296642,
+      "linked_negative": 26,
+      "linked_positive": 234,
+      "missed": [
+        "człowiek>ludzi",
+        "człowiek>ludzie",
+        "człowieka>ludzi",
+        "człowieka>ludzie",
+        "ludzi>człowiek",
+        "ludzi>człowieka",
+        "ludzie>człowiek",
+        "ludzie>człowieka"
+      ],
+      "negative": 52,
+      "new_false": [
+        "głosowania>głosować",
+        "głosowanie>głosować",
+        "głosowaniu>głosować",
+        "głosować>głosowania",
+        "głosować>głosowanie",
+        "głosować>głosowaniu",
+        "nazwać>nazwę",
+        "nazwę>nazwać",
+        "rozwiązania>rozwiązać",
+        "rozwiązanie>rozwiązać",
+        "rozwiązać>rozwiązania",
+        "rozwiązać>rozwiązanie",
+        "rozwiązać>rozwiązań",
+        "rozwiązań>rozwiązać",
+        "uprawnienia>uprawniony",
+        "uprawnienie>uprawniony",
+        "uprawnień>uprawniony",
+        "uprawniony>uprawnienia",
+        "uprawniony>uprawnienie",
+        "uprawniony>uprawnień",
+        "zaufania>zaufać",
+        "zaufanie>zaufać",
+        "zaufaniu>zaufać",
+        "zaufać>zaufania",
+        "zaufać>zaufanie",
+        "zaufać>zaufaniu"
+      ],
+      "positive": 234
+    },
+    "negative_pairs": 282,
+    "original": {
+      "hits_at_5": 3,
+      "linked_negative": 0,
+      "linked_positive": 0,
+      "negative": 26,
+      "new_false": [],
+      "positive": 36
+    },
+    "positive_pairs": 242,
+    "simplemma": {
+      "analyzed_hits_at_5": 19,
+      "groups": 3787,
+      "gzip_bytes": 59447,
+      "hits_at_5": 19,
+      "input_bytes": 1037872,
+      "json_bytes": 259766,
+      "linked_negative": 4,
+      "linked_positive": 220,
+      "missed": [
+        "mogą>może",
+        "może>mogą",
+        "prawa>praw",
+        "prawa>prawem",
+        "prawa>prawo",
+        "prawem>prawa",
+        "prawo>prawa",
+        "rozwiązania>rozwiązanie",
+        "rozwiązanie>rozwiązania",
+        "rozwiązanie>rozwiązań",
+        "rozwiązań>rozwiązanie",
+        "uprawnienia>uprawnienie",
+        "uprawnienie>uprawnienia",
+        "uprawnienie>uprawnień",
+        "uprawnień>uprawnienie",
+        "wymiana>wymian",
+        "wymianie>wymian",
+        "wymiany>wymian"
+      ],
+      "negative": 30,
+      "new_false": [
+        "rozwiązanie>rozwiązać",
+        "rozwiązać>rozwiązanie",
+        "uprawnienie>uprawniony",
+        "uprawniony>uprawnienie"
+      ],
+      "positive": 224
+    },
+    "snowball": {
+      "analyzed_hits_at_5": 17,
+      "groups": 4095,
+      "gzip_bytes": 59567,
+      "hits_at_5": 16,
+      "input_bytes": 8772,
+      "json_bytes": 256773,
+      "linked_negative": 14,
+      "linked_positive": 196,
+      "missed": [
+        "autora>autorzy",
+        "autorzy>autor",
+        "autorzy>autora",
+        "członek>członka",
+        "członek>członków",
+        "członka>członek",
+        "członków>członek",
+        "człowiek>ludzi",
+        "człowiek>ludzie",
+        "człowieka>ludzi",
+        "człowieka>ludzie",
+        "ludzi>człowiek",
+        "ludzi>człowieka",
+        "ludzie>człowiek",
+        "ludzie>człowieka",
+        "mogą>może",
+        "może>mogą",
+        "osoba>osoby",
+        "osoby>osoba",
+        "osoby>osobę",
+        "osobę>osoby",
+        "uczestnicy>uczestnik",
+        "uczestnicy>uczestnika",
+        "uczestnicy>uczestników",
+        "uczestnik>uczestnicy",
+        "uczestnika>uczestnicy",
+        "uczestników>uczestnicy",
+        "węzeł>węzła",
+        "węzeł>węzłami",
+        "węzeł>węzły",
+        "węzeł>węzłów",
+        "węzeł>węźle",
+        "węzła>węzeł",
+        "węzła>węźle",
+        "węzłami>węzeł",
+        "węzłami>węźle",
+        "węzły>węzeł",
+        "węzły>węźle",
+        "węzłów>węzeł",
+        "węzłów>węźle",
+        "węźle>węzeł",
+        "węźle>węzła",
+        "węźle>węzłami",
+        "węźle>węzły",
+        "węźle>węzłów"
+      ],
+      "negative": 38,
+      "new_false": [
+        "nazwać>nazw",
+        "nazwać>nazwa",
+        "nazwać>nazwy",
+        "nazwać>nazwę",
+        "nazwy>nazwać",
+        "nazwę>nazwać",
+        "zaufania>zaufany",
+        "zaufanie>zaufany",
+        "zaufaniu>zaufany",
+        "zaufany>zaufania",
+        "zaufany>zaufanie",
+        "zaufany>zaufaniu"
+      ],
+      "positive": 197
+    },
+    "vocabulary": 22502
+  },
+  "worker_sha256": "cfb35333fafd6d2eb148eba21452849fb7fbde32fdfbf986836573f963106188"
+}

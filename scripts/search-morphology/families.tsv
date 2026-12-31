@@ -1,0 +1,53 @@
+locale	forms	contrasts
+pl	węzeł węzła węzłów węzły węźle węzłami	węzłowy
+pl	tożsamość tożsamości tożsamością	tożsamościowy
+pl	uczestnik uczestnika uczestnicy uczestników	uczestnictwo uczestniczy
+pl	uprawnienie uprawnienia uprawnień	uprawniony
+pl	człowiek człowieka ludzie ludzi	ludzka człowieczeństwo
+pl	sieć sieci siecią sieciach	sieciowy
+pl	prawo prawa praw prawem	prawny prawda
+pl	klucz klucza kluczy kluczem	klucznik kluczowy
+pl	dostęp dostępu dostępie	dostępność dostępny
+pl	sprawa sprawy sprawie spraw	sprawczość sprawdza
+pl	nazwa nazw nazwy nazwę	nazwać nazwisko
+pl	osoba osoby osobę	osobny osobno
+pl	głosowanie głosowania głosowaniu	głos głosować
+pl	decyzja decyzje decyzji decyzjach	decyduje
+pl	zaufanie zaufania zaufaniu	zaufany zaufać
+pl	wymiana wymianie wymiany wymian	wymaga
+pl	autor autora autorzy	autorstwo autorytet
+pl	członek członków członka	członkostwo członkowski
+pl	źródło źródła źródłem	źródłowy
+pl	czas czasie czasem czasu	czasowy czasownik
+pl	wiadomość wiadomości wiadomością	wiedza
+pl	urządzenie urządzenia urządzeń	urząd
+pl	grupa grupy grupie grup	grupowanie grupowa
+pl	społeczność społeczności społecznością	społeczny
+pl	rozwiązanie rozwiązania rozwiązań	rozwiązać
+pl	może mogą	możliwość
+cs	uzel uzly uzlů uzlu uzlem	území
+cs	identita identity identitě identitou	identifikace
+cs	účastník účastníci účastníků účastníka	účast
+cs	člověk člověka lidé lidí	lidský lidství
+cs	síť sítě síti sítích	síto síťová
+cs	právo práva práv právem	právní právě
+cs	klíč klíče klíčů klíčem	klíčový
+cs	přístup přístupu přístupy přístupů	přístupný
+cs	případ případy případě případů	případný
+cs	jméno jména jménem	jiný
+cs	osoba osoby osob osobě	osobní osobnosti
+cs	výměna výměny výměně výměnu	význam
+cs	zpráva zprávy zprávě zpráv	správy
+cs	skupina skupiny skupině skupin	skutečnost
+cs	autor autora autoři	autorství autorita
+cs	zdroj zdroje zdrojů zdrojem	zdrojové
+cs	člen členů členy člena	členství členění
+cs	čas čase časem času	časové často
+cs	uživatel uživatele uživatelé uživatelů uživateli	užitek
+cs	stav stavy stavu stavů	stavbu staví
+cs	souhlas souhlasu souhlasem	souhlasí souhlasit
+cs	pravidlo pravidla pravidly pravidel	pravidelností
+cs	život života životě životem	životní
+cs	důvěra důvěry důvěru důvěře	důvěrnosti
+cs	rozhodnutí rozhodnutím	rozhodnout rozhodování
+cs	může mohou můžeš	možnost
