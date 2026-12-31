@@ -367,7 +367,7 @@ when this room was proposed." Offer a separate opt-in. Show no
 count, contributing records, current support badge or list of people
 to invite. Derive no bootstrap roster from the hidden sources.
 
-For [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+For [P013-COORD-002 r1](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
 use the closed roster. Without ADC default to separate control of
 cases and projection in H. Preserve ADC counting authority over
 its cases. Test what a case owner or reader can infer from final
@@ -376,14 +376,21 @@ highest joint consent rate permitted for each view.
 
 The case owner orders signed choices for each original outside
 audience status. The reference allows two opt-ins per scoped source
-and epoch. A fresh opt-in while one is pending
-or active spends an available unit at the cut without extending
-consent. An exact retry spends nothing. Withdrawal needs neither
-a unit nor a matching predecessor. Its signed deadline must equal
-the earlier of the committed case end and epoch end.
+and epoch. Refuse a redundant opt-in locally without charge.
+An exact retry spends nothing. Reserve withdrawal and replay
+capacity per original. Verify the signature and scope separately
+before charging that reserve. Withdrawal needs neither a unit nor
+a matching predecessor. Its signed deadline must equal the earlier
+of the committed case end and epoch end. Refresh under unchanged
+terms preserves consent. Changing terms requires phase closure
+and fresh consent in a new epoch.
+
 Count only permission held continuously from cut through evaluation.
-Losing a relied-on permission before acceptance stops the pair.
-A pending opt-in leaves the result intact.
+Verify all changes through acceptance. Losing a pinned representative
+or its permission stops the pair. Any effective audience-visible
+retraction in scope between evaluation and acceptance also stops
+it, even for an uncounted report. A new report or pending opt-in
+alone leaves the basis intact.
 A later withdrawal preserves accepted history.
 Neither direction requires a new nym use or changes ADC consent.
 
@@ -391,7 +398,10 @@ Follow the [implementation tracker](011-whisper-impl.md#private-coordination)
 for recovery, partial delivery and the separate local view. A later
 I3 cannot rewrite an emitted pair. Keep any action that needs live
 support unavailable without its own fresh authorization. This is a
-research plan. The qualified paths above remain unchanged.
+research plan. Even an authorized pair can reveal a private
+choice. The [proposed rules](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#verdicts)
+predict rejection of every r1 layout enabling either purpose.
+Keep both disabled. The qualified paths above remain unchanged.
 
 <a id="planned-assessment-exposure-in-curation"></a>
 

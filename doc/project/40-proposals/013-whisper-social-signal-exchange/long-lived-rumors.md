@@ -427,8 +427,8 @@ has one declared use:
 
 ## Private participation in H {#coordination-participation}
 
-**P013-COORD-002 design, 2026-12-31.** An author can allow one
-protected original to count toward [proposing a room](../013-whisper-social-signal-exchange.md#private-coordination).
+**P013-COORD-002, revision 1 for design review, 2026-12-31.**
+An author can allow one protected original to count toward [proposing a room](../013-whisper-social-signal-exchange.md#private-coordination).
 Keep publication, ADC disclosure and membership independent. Fix
 the rule for unprotected reports separately in each run. Reuse the
 [case key](#case-continuity-key-and-case-bound-succession) and
@@ -466,6 +466,40 @@ including subsequent history, cache behavior and budgets. No
 participation event, placeholder, gap or timing marker in audience
 status, proofs, feeds or history pages.
 
+### Immutable coordination terms {#participation-terms}
+
+At epoch admission P013 fixes one digest of the terms the author
+accepts. Bind the profile and purpose, projection authority identity,
+case authority identities and assigned partitions, scope, audience,
+epoch bounds, minimum, scheduling rule and calendar, opt-in limit,
+permitted use, observation and retention rules. Bind the identifier
+and semantic version of the disclosures shown to the author. A
+translation or layout fix preserves that version. A change of meaning
+requires a new version. Exclude localized text, envelope, signing
+keys and refresh sequence from this digest.
+
+Follow [C-02](../112-nymosium/private-threshold-counting.md#opportunity).
+In exact mode the public calendar fixes the evaluation instants.
+In private mode bind rounds, point ordinals, admissible ticks and
+the window and assignment rules. Keep the drawn tick, private
+window, position, seed and any guessable commitment to them out
+of the terms and author receipts. Verify the assignment separately.
+
+- Authenticate each refresh and handover. A change of key or serving
+  replica with proven continuity of the same authorities, terms,
+  protected histories and reserves preserves pending choices,
+  active permissions, deadlines and usage for offline authors.
+  Replacing an authority or changing a partition assignment changes
+  the terms, even when the new operator has all prior records.
+- Refuse a unilateral replacement. An authorized change to these
+  terms must close the affected phase under [C-02](../112-nymosium/private-threshold-counting.md#opportunity)
+  before taking effect. At closure end all pending and effective
+  permissions and invalidate any preparation. Do not reopen this
+  epoch, reset usage or revive consent on rollback. Start the new
+  terms in a new epoch with fresh authorization. Never transfer an
+  old choice. Preserve accepted history and honor withdrawals under
+  their original scope and deadline. Defer on uncertain continuity.
+
 ### One private command {#participation-command}
 
 1. Commit a fresh case key and the authority in every eligible
@@ -477,9 +511,9 @@ status, proofs, feeds or history pages.
 2. Use one dedicated S026 purpose, provisionally
    `SetCoordinationParticipation`. Bind federation, H profile,
    anchor, case authority, original contribution, context, audience,
-   epoch, projection authority, policy digest, `request/id`,
-   `coordination/participation` and an exclusive deadline. The
-   anchor suffices when it identifies the exact original. Never
+   epoch, projection authority, [terms digest](#participation-terms),
+   `request/id`, `coordination/participation` and an exclusive deadline.
+   The anchor suffices when it identifies the exact original. Never
    transfer consent to a copy, another audience or a successor.
 3. Authenticate privately under the committed key. Require the exact
    scope, an active case and an unexpired command for a new effect.
@@ -492,7 +526,7 @@ status, proofs, feeds or history pages.
 
 | Signed choice | Acceptance rule |
 | --- | --- |
-| `allowed` | Bind `participation/previous` to the last private head or a distinct scoped initial value. Refuse a stale predecessor. Only a fresh signed choice can opt in again. Earliest effect is the next covered cut, subject to the [limit](#participation-limit). |
+| `allowed` | Bind `participation/previous` to the last private head or a distinct scoped initial value. Require an open phase. Refuse a stale predecessor or a redundant choice before charging. Earliest effect is the next covered cut, subject to the [limit](#participation-limit). |
 | `excluded` | Require no predecessor. Accept once at any head within scope and time, including against an already excluded state. Immediately cancel active and pending permission for this original and advance the private head. A late first delivery can cancel a newer opt-in. Expiry of the withdrawal request never restores permission. |
 
 When an author signs an opt-in and then a withdrawal before the
@@ -508,14 +542,16 @@ Never expose it through audience status or across originals.
 
 **Lifetime.** Let `end` be the earlier of the committed case end
 and the end of the bound epoch. For opt-in the author may choose
-any exclusive deadline up to `end`. For withdrawal require exactly
-`end` at signing and verification. A transport retry limit must
-never shorten the signed withdrawal. Retry the same signed command
-within the original storage limits. Lost delivery evidence cannot
-establish withdrawal. At `end` no permission survives and a first
-delivery is too late. An authenticated retry can only recover a
-previously recorded outcome while it is retained. Expiry alone
-never proves delivery.
+any exclusive deadline up to `end`. Preserve the chosen instant.
+Rounding up to a status cut would extend consent. Rounding down
+can lose a valid atomic acceptance before the next cut. For
+withdrawal require exactly `end` at signing and verification.
+A transport retry limit must never shorten the signed withdrawal.
+Retry the same signed command within the original storage limits.
+Lost delivery evidence cannot establish withdrawal. At `end` no
+permission survives and a first delivery is too late. An authenticated
+retry can only recover a previously recorded outcome while it is
+retained. Expiry alone never proves delivery.
 
 Earlier case closure, anchor invalidation or loss of scope ends
 permission immediately. Expiry never uncovers an older permission.
@@ -534,6 +570,16 @@ usage across policy refresh and handover. Never reset on withdrawal,
 expiry or restart. If a replacement source cannot prove continuity
 for this limit, defer its activation rather than granting fresh units.
 
+**Check redundancy locally.** After replay and predecessor checks,
+refuse a new opt-in while the same original has an unexpired
+recorded opt-in with no intervening withdrawal. Use only its private
+command history, even if the request never obtained weight. Do not
+consult the source allowance or disclose activation. Save the private
+refusal for exact retries. Leave the head, deadline and usage intact.
+To change a live deadline, record withdrawal and bind a fresh opt-in
+to the resulting head. At or after expiry a fresh opt-in may also
+follow the old head. Both paths still require an available unit.
+
 In the protected P013 reference fold use the same source equivalence
 as [P015](../015-nym-certificates-and-renewal-baseline.md#h-coordination).
 At each cut process new valid opt-in commands in independently
@@ -543,16 +589,9 @@ once each, even if withdrawn or expired before the cut. Reject excess
 activations without charging a third unit or changing existing
 permissions. An exact retry spends nothing.
 
-For each original replay the ordered commands at their recorded
-times, including withdrawals and expiry. A fresh valid opt-in
-recorded while an earlier opt-in awaits its cut or is active
-spends an available unit but leaves the earlier choice and its
-deadline unchanged. It cannot reactivate the original if the
-earlier choice expires at or before the cut. To change the deadline,
-record a withdrawal and bind a fresh opt-in to the resulting head.
-After withdrawal or expiry a fresh request can activate at the next
-covered cut only with remaining allowance. Reject a stale predecessor
-before charging.
+Replay accepted commands at their recorded times. An opt-in
+withdrawn or expired at or before its cut cannot activate. A refused
+duplicate cannot take its place. Do not refund a charged unit.
 
 A private receipt attests the recorded command alone.
 Keep usage, matches and exhaustion inside the protected calculation.
@@ -560,11 +599,24 @@ Do not expose another original through a quota response or ask
 the issuer to resolve a person. Unknown order or usage defers.
 A new operator view or retention requirement stops this route.
 
-**Withdrawal has no opt-in quota.** Keep dedicated withdrawal and
-replay capacity separate from case closure and audience reads.
-Bound transport and storage by the admitted resource policy.
-Exhaustion is a service failure. Never acknowledge a lost write or
-claim current permission without complete coverage.
+**Withdrawal has no opt-in quota.** At admission reserve independent
+withdrawal and replay capacity per original, following the
+[case reserve](case-authority.md#saved-results-and-audience-reads).
+Size it for the declared horizon, bounded rate, outstanding requests,
+bytes, signatures and saved responses. Isolate queues and processing
+budgets across originals, including under one operator. Size a
+separate ingress and verification budget for the declared load,
+including invalid traffic. Charge the original's reserve only after
+verifying the signature under its committed case key, scope and
+operation. A claimed anchor or request ID cannot allocate state,
+evict a receipt or consume a withdrawal slot. Authenticate before
+serving retries. Preserve capacity for valid withdrawals on that
+same original under the declared load. Keep opt-ins, refusals,
+closure and audience reads separate. Refuse admission if these
+reserves cannot be guaranteed. Preserve them across restart and
+handover. Isolate excess traffic. Beyond the load bound availability
+is unproven. Never acknowledge a lost write or claim current
+permission without complete coverage.
 
 ### Two checks on one permission {#participation-order}
 
@@ -578,15 +630,46 @@ opt-ins can change only the former until the next cut.
   acceptance against the signed cut. Remove earlier withdrawals
   and expirations before reducing originals to distinct sources.
   A source counts once if any original independently qualifies.
-- **Acceptance revision.** At the ordered pair transition verify
-  the complete intervening prefix and the same effective basis.
-  Among permission changes only loss of a relied-on permission
-  invalidates the preparation, even if an alternative original could
-  suffice. Never recount. A pending opt-in or an exclusion on an
-  already excluded original cannot invalidate it. Other C-04 checks
-  still apply. Account for an exposed bit and spend the reserved
-  point even on failure. A withdrawal after acceptance leaves the
-  historical pair and its slot intact.
+  For **every** counted source privately pin the first eligible
+  original in [canonical record order](author-disclosure-conditions.md#implementation-recommendations)
+  as its representative.
+  Never select a convenient subset at the minimum.
+- **Acceptance revision.** Recheck the exact evaluation cut and
+  verify the complete intervening prefixes through acceptance.
+  For inventory and permission changes require continuous validity
+  of every pinned contribution and its permission. Losing one
+  invalidates the preparation even when another record could replace
+  it or enough sources remain. Never recount or replace a
+  representative. Apply all other C-04 checks independently.
+  Account for any exposed bit. Spend a reserved point even on
+  failure. A later withdrawal preserves the accepted pair and slot.
+
+**Visible retractions.** Also withhold the pair on every effective
+retraction of an admitted report in the same decision scope ordered
+after evaluation and before acceptance if the retraction is visible
+to the decision audience. Determine visibility from the bound
+publication policy independently of actual delivery or private
+participation. Include uncounted reports, duplicates and reports
+added during the interval. Require an authenticated transition
+from present to retracted. Ignore exact retries, invalid requests
+and other scopes. Order ties by the witnessed journal. Defer on
+uncertain visibility, coverage or order. Treat a proven stop
+under this phase rule as a [lawful stop](../112-nymosium/private-threshold-counting.md#completion).
+The reserved point is spent and the pair slot remains unclaimed.
+
+This rule prevents a visible retraction from testing which report
+counted. An author can still consume an opportunity at the cost of
+losing a report, outside the two-opt-in budget. A new report alone,
+a pending opt-in or a private withdrawal on an uncounted original
+does not invalidate the preparation. A private withdrawal changes
+permission only. It never retracts the report.
+
+Prove continuity inside the protected comparison against the full
+ordered change history. Expose no representative or reason per
+original. Test what a withheld pair reveals about reliance in
+[HC08](../112-nymosium/hidden-use-counting-experiment.md#inference).
+If proving irrelevance needs an extra query, an unreviewed output
+or longer retention, leave that route disabled.
 
 The projection authority alone accepts the pair. Prove order through
 its conditional commit, including empty intervals, even with separate
@@ -609,6 +692,8 @@ Test what an observer can remember after erasure without extending
 retention. Include readers and authorities that know only one choice.
 Use the worst joint consent rate allowed by the profile for each
 observer. Hidden choices alone cannot justify a lower rate.
+Check every possible output for [conclusive inference](../112-nymosium/hidden-use-counting-experiment.md#verdicts)
+even if the numerical score meets its limit.
 
 Give the comparison only protected state and order evidence. No
 new raw history, author lookup or per-source output for another

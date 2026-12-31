@@ -96,7 +96,9 @@ identification also fails G1 here.
 
 | Purpose under review | G1 separation | G2 holder | G3 reset | G4 enforcement | G5 proof | G6 sharing | Next discriminating comparison |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Whisper source | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | NP02, NP08–NP10. Check the [hidden permission](#hidden-use) and [P112-025](#h-count) for selective I3 after grant expiry. No holder callback or matched handles at eligibility. Record each configuration separately. |
+| Whisper source outside P112-025 r1 | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | NP02, NP08–NP10. Check the [hidden permission](#hidden-use) and [P112-025](#h-count) for selective I3 after grant expiry. No holder callback or matched handles at eligibility. Record each configuration separately. |
+| Whisper with P112-025 r1 disclosure | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | Expected `reject` if approved. [MV1](hidden-use-counting-experiment.md#verdicts) reveals contribution from the release outcome alone. |
+| Whisper with P112-025 r1 coordination | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | Expected `reject` if approved. [MV2 and HC02](hidden-use-counting-experiment.md#verdicts) reveal contribution or a choice under the stated priors. |
 | Opinion head and advance | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | NP03–04, NP09–10. Compare a rare pair, an unused request and a direct first author across reset and rollover. |
 | Thread opening and author line | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | NP02, NP05–07, NP09. Bind the hidden opening to one signed root. Compare the sole possible opener with an unused grant. |
 | Reply allowance | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | NP04–05, NP10. Compare denial and abandonment on a grant hit. Compare [one unavailable unit](#local-resolution) in `H+hold` with no hold in `H` under lost delivery. |
@@ -296,8 +298,14 @@ Review downstream observations separately. Require both references
 for the joint HC02 and HC08 cases. Keep an untested combination
 unresolved and disabled. Follow the [P112-027 handoff](hidden-use-counting-experiment.md#execution).
 
-Keep all three gates unresolved pending evidence. A failed trial
-rejects the tested construction. A positive threshold comparison
+Keep G1 `unresolved` pending approval of the [P112-025 r1 limits](hidden-use-counting-experiment.md#verdicts).
+If adopted, record `reject` for every r1 layout enabling either
+purpose, including combined use with or without holds. All admit
+pivotal histories. Even a score of 0.5 can hide a conclusive
+observation. Check that rule independently of the numerical ceiling.
+Keep additional exposure, G4 and G5 unresolved pending separate
+evidence. Preserve these distinctions for each configuration.
+A failed trial rejects the tested construction. A positive comparison
 cannot qualify the full Whisper path, grant status, coordination or
 any other purpose. A different construction needs its own review.
 

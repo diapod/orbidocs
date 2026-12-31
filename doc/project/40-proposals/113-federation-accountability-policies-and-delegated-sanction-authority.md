@@ -663,7 +663,7 @@ to that same limit. Keep Z unaffected. Test correction within
 the epoch and after it. Enforcing both outcomes without disclosing
 which uses matched remains an open feasibility question.
 
-In the post-Alpha H comparison a [P013-COORD-002 change](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+In the post-Alpha H comparison a [P013-COORD-002 r1 change](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
 on an admitted original is private case control. Apply the
 [P112 check for new influence](112-nymosium.md#admission) before
 counting and again at acceptance. I2 bars new submissions and

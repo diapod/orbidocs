@@ -1684,7 +1684,7 @@ before enrollment and on material change.
   can reveal the result. Contrast that case with a missed check.
   Show how a reader who knows of a single quarantine can infer
   participation more readily when both sources usually opt in.
-  For [P013-COORD-002](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+  For [P013-COORD-002 r1](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
   default protected reports to excluded. Ask separately whether this
   report may count toward proposing a room for the named audience
   through the displayed deadline. Explain what the case authority
@@ -1692,12 +1692,18 @@ before enrollment and on material change.
   counts or proposes rooms. Even a separate case authority can
   sometimes infer who contributed from both choices, a known
   exclusion and the absence of a proposal by the delivery deadline.
-  Show the scope and limit on opt-ins.
-  Before a new opt-in explain that repeating a pending or active
-  choice can spend a unit without extending consent. To change
-  the deadline, wait for a recorded withdrawal and sign a fresh
-  opt-in. It still needs an available unit. Explain this without
-  querying usage. Retry the same signed bytes after a lost reply.
+  If one of two authors is known to have agreed, the proposal
+  itself can disclose the other's choice. Even without that knowledge
+  a pair can reveal both choices when both are necessary. Explain
+  the [expected r1 rejection](112-nymosium/hidden-use-counting-experiment.md#verdicts)
+  in the synthetic preview. Enable no live control for that profile.
+  Show scope, fixed terms and the opt-in limit without querying
+  usage. A refresh preserving the terms needs no action. If terms
+  change, show that the old choice ends with phase closure.
+  Refuse a redundant opt-in without spending a unit. To change
+  the deadline before expiry, wait for a recorded withdrawal and
+  sign a fresh opt-in. It still needs an available unit.
+  Retry the same signed bytes after a lost reply.
   Withdrawal uses no unit. Show its exclusive deadline at the
   earlier of the committed case end and epoch end. On expiry stop
   retries without reporting delivery. Distinguish local intent,

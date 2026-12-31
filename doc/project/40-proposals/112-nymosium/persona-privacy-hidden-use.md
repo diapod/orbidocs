@@ -228,7 +228,7 @@ How to prove clearance without disclosing matches remains open.
 
 ### F-04. Withdraw the right influence {#withdrawal}
 
-For [P013-COORD-002](../013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+For [P013-COORD-002 r1](../013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
 model the scoped participation command inside the P013 case boundary.
 Document the case authority's existing view of the original, sender
 and event timing and the proposed additional choice it processes.
@@ -331,6 +331,12 @@ with these qualifications. None grants access.
 | [MV2, first emission](private-threshold-counting.md#emission-inference) | Timing or final absence of a room proposal can narrow the set of possible contributors. With known complete evaluation, commit and delivery, silence can disclose a negative result. Apply the [HC08 admission rule](hidden-use-counting-experiment.md#inference) to readers, case authorities and the projection owner. Include the worst permitted joint consent rate per view, decisions before first emission and the combined view with MV1. |
 | [MV3, combined answers](private-threshold-counting.md#joint-inference) | With a common basis, successful coordination and a negative ADC check bound the total. Prior knowledge can fix it exactly. Equal base minima reveal the total and, in the original epoch, participation of the author's source. Reject a combination that newly determines either protected fact. |
 | PV4 | A counter recognizes a repeated unit. Public schedule, capacity loss and retry timing can narrow the scope. Collusion, backup access and direct authors can expose more. |
+
+Keep the [proposed r1 output rules](hidden-use-counting-experiment.md#verdicts)
+for MV1 and MV2 separate from the P112-027 measurements. A pivotal
+source or a single unknown permission can be disclosed by the
+result alone. Every layout using either r1 purpose admits such
+histories. Expect rejection if the proposed limits are adopted.
 
 Use [P112-018's controls](persona-proof-feasibility.md#inference)
 on each ordinary and joint view, including administrators, replicas,

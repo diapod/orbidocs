@@ -574,13 +574,15 @@ Qualify this entry under P058-024 before offering alias backup in the UI.
 
 ## Planned Whisper Case-Key Consumer
 
-**Post-Alpha H design, 2026-12-31.** [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#participation-command)
+**Post-Alpha H design, 2026-12-31.** [P013-COORD-002 r1](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#participation-command)
 proposes one closed case-key use, `SetCoordinationParticipation`.
-Check the committed key, authority, original, purpose, scope,
-request ID, value and horizon. Bind a private predecessor only to
-opt in. For withdrawal derive the exclusive deadline from the
-earlier of the committed case end and epoch end. Refuse any other
-value. While the case is active, a withdrawal can apply once at any
+Check the committed case key, authority, original, purpose, scope,
+immutable epoch terms digest, request ID, value and horizon.
+A successor nym key cannot replace the original case key.
+Bind a private predecessor only for opt-in. For withdrawal
+derive the exclusive deadline from the earlier of the committed
+case end and epoch end. Refuse any other value. While the case
+is active, a withdrawal can apply once at any
 head strictly before that deadline. Preserve the signed bytes on
 retry. Refuse an ADC, succession, join-query or nym-publication
 operation in its place. Keep key creation independent

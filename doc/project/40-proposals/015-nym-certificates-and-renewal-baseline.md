@@ -756,7 +756,7 @@ grant alone cannot supply weight. Grant expiry alone cannot take it
 away. Exclude ineligible contributions before reducing to one source
 per context, audience and epoch under one issuer and profile.
 
-[P013-COORD-002](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+[P013-COORD-002 r1](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
 uses a dedicated case-key command after registration. The publication
 commits the same kind of key and authority for every choice. Keep
 participation out of the exact grant, ticket, spend, renewal and
@@ -775,10 +775,16 @@ follows. Keep ordinary issuer revocations independent.
 At first emission require the current H round, a complete inventory
 and status at most 300 seconds old, subject to any earlier deadline.
 A collection lease alone cannot authorize emission. At atomic
-acceptance sample the clock again. Check the epoch, current cut
-and the same source, policy, effect and status heads. Recheck
-the effective permissions used at evaluation. A private command
-that removes none of them leaves this check intact. Require the [P013 order](013-whisper-social-signal-exchange/long-lived-rumors.md#participation-order)
+acceptance sample the clock again. Verify the epoch, current cut,
+authority, terms, effect and status heads. Recheck the source heads
+as of that cut and prove continuous validity of every pinned source,
+representative and permission through acceptance. Authenticate the
+full intervening prefixes. Withhold on any effective, audience-visible
+retraction in scope between evaluation and acceptance, even of an
+uncounted report. A new report alone or a private withdrawal on an
+uncounted original leaves the basis intact. No replacement or
+recount. A policy refresh must preserve [epoch terms](013-whisper-social-signal-exchange/long-lived-rumors.md#participation-terms).
+Require the [P013 order](013-whisper-social-signal-exchange/long-lived-rumors.md#participation-order)
 from the counting cut through evaluation and pair acceptance.
 Status freshness cannot close a gap in permission history.
 A fresh preparation just before the boundary does not
@@ -1076,7 +1082,7 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-013 | Separate private exchange format from authority and identity before release | todo | P015-003; P013-PEX-001 | The next inner revision or PEX offer triggers this migration before adding another wrapper. Adopt a versioned shape, explicit stable grant family, artifact identity and replay namespace, and purpose-bound signature domains with the version in the signed preimage. Coordinate the cutover with the [AD identity namespace enablement gate](013-whisper-social-signal-exchange/author-disclosure-conditions.md#executor-and-accountable-abandonment), preserve historical readers and require a separately adopted bootstrap policy. Requalify ordinary issuance, joining Gate B and the four ADC release cells together before release. | P013-DFR-004; P013-ADC-005; P013-ADC-006 |
 | P015-014 | Limit status correlation in the accountable profile | todo | P112-003, P015-013 format freeze | Supply issuer vectors for short leases, renewal only on current clearance, scheduled effect and status batches, urgent withdrawal within the original bound, sparse topics and restarts. Keep source withdrawal available until final influence. P112-005 checks issuance and P112-008 qualifies N09/N17 end to end. |
 | P015-015 | Bind narrow opinion and comment credentials after Alpha | deferred | P112-014, P112-005, P015-013 | Qualify [discussion credentials](#discussion-credentials) against AU01–AU08 issuer fixtures. Prove exact-use isolation, idempotent reservation and renewal, shared rating and thread cutoffs with timely erasure, refusal on missing continuity and verified succession without a cross-scope handle. | P035-021, P026-018, P112-015 |
-| P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Qualify [holder and key checks](#persona-credentials) across E, M and B. For each admitted configuration replay its [separate vectors](112-nymosium/persona-privacy-hidden-use.md#vectors) against the frozen r2 control. For hidden use race two redemptions, cross a status boundary and check that eligibility sees no outcome. Preserve the old issuer's refusal on reuse. At integration replay the [H coordination checks](#h-coordination) separately from disclosure when enabled. Verify P013-COORD-002 changes require no new P015 use. Test the disabled path separately. The P112-027 synthetic run does not depend on this implementation. | P112-020, P035-022 |
+| P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Qualify [holder and key checks](#persona-credentials) across E, M and B. For each admitted configuration replay its [separate vectors](112-nymosium/persona-privacy-hidden-use.md#vectors) against the frozen r2 control. For hidden use race two redemptions, cross a status boundary and check that eligibility sees no outcome. Preserve the old issuer's refusal on reuse. At integration replay the [H coordination checks](#h-coordination) separately from disclosure when enabled. Verify P013-COORD-002 r1 changes require no new P015 use. Test the disabled path separately. The P112-027 synthetic run does not depend on this implementation. | P112-020, P035-022 |
 
 ## Next Actions
 

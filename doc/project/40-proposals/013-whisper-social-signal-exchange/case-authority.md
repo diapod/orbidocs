@@ -151,6 +151,12 @@ guarantee from a logical reservation.
 
 **Post-Alpha H.** [Private participation](long-lived-rumors.md#participation-authority)
 has a separate order, replay namespace, receipts and capacity.
+For [P013-COORD-002 r1](long-lived-rumors.md#participation-limit)
+reserve withdrawal and replay resources for each original at
+admission. Verify the case signature and scope from a separate
+budget before charging the original. Invalid traffic must preserve
+withdrawal capacity for that original and the others within the
+declared load.
 Keep the v1 namespace above intact. A choice cannot consume a v1
 request id, bump a case revision, change the reported digest, evict
 a status response or spend a read, signature or history budget.

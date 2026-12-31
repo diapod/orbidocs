@@ -290,22 +290,28 @@ Status values:
 | Work item | Status | Evidence / remaining work |
 | --- | --- | --- |
 | [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination) in H | deferred | Compare [HC01–HC08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance) against [P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture) in P112-027. Verify the first pair and every later ineligible point separately. Require a reviewed profile, operator mandate, proof and schema versions before runtime adoption. No change to M4, v2 or ADC. |
-| [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#participation-command) in H | deferred | Supply the independent case-command histories for [HI01 and HC](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#participation-review). Test replay across exclusion, delayed authority evidence, both orders at 300 and 454, repeated withdrawals, renewal after withdrawal, shared and separate controllers, inference from final silence under the [HC08 consent distributions](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#inference), audience polling, expiry and restore. Keep live signing and transport disabled pending review. |
+| [P013-COORD-002 r1](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#participation-command) in H | deferred | Supply the independent case-command histories for [HI01 and HC](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#participation-review). Test replay across exclusion, delayed authority evidence, both orders at 300 and 454, same-original floods before authentication, free redundant refusals, expiry under both witness plans, offline refresh, visible retractions, shared and separate controllers, inference from final silence under the [HC08 consent distributions](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#inference), audience polling, expiry and restore. Keep live signing and transport disabled pending review. |
 
 **Implementation recommendations, 2026-12-31.**
 
 Reuse the typed case transitions, durable acceptance and checkpoints
 of [the case authority](../../40-proposals/013-whisper-social-signal-exchange/private-case-continuity.md#one-case-authority).
 Order private commands against case closure without changing
-the audience head. Isolate replay, storage and signature budgets.
+the audience head. Reserve withdrawal and replay resources per
+original. Use a separate budget to check signatures and scope.
+Test overload after restart. Refuse redundant opt-ins from command
+history alone. Check immutable terms across refresh.
 Check the closed roster and apply the opt-in cap using protected
 P015 source equivalence. Keep raw commands out of the comparison.
 Use S026 for the dedicated command. Exercise the private exchange
-without exposing the choice to the issuer or triggering a callback. Confirm
-permission coverage through acceptance even across separate stores.
-Invalidate a positive on loss of a relied-on permission. Ignore
-pending opt-ins for that decision. Verify consent,
-request and transport erasure separately from pair recovery.
+without exposing the choice to the issuer or triggering a callback.
+Confirm permission coverage through acceptance across stores.
+Verify continuity of the counted representatives and their
+permissions without disclosing the set. Withhold on every visible
+retraction in scope between evaluation and acceptance. Compare
+against private withdrawal and a new report. Check consent, request
+and transport erasure separately from pair recovery. Test the
+expected r1 rejections separately from additional exposure.
 
 1. Use `node:whisper-core/src/contextual.rs` and the existing
    P015 contribution rules as a clear test reference. Apply the

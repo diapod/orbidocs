@@ -859,7 +859,7 @@ the executor can use the material.
 
 ## Coordination Independence {#coordination-independence}
 
-For H, [P013-COORD-002](long-lived-rumors.md#coordination-participation)
+For H, [P013-COORD-002 r1](long-lived-rumors.md#coordination-participation)
 orders participation separately under the case key. Its state is
 outside the signed ADC manifest, amendment and release consent.
 A command advances only the private participation head. It leaves
@@ -869,6 +869,11 @@ cannot grant participation. Continue to
 check common prerequisites such as case closure. Test a pending ADC
 proposal across a participation change and the reverse. Only changes
 to the decision's own basis may invalidate it.
+
+Apply the [proposed r1 tests](../112-nymosium/hidden-use-counting-experiment.md#verdicts)
+even when the same operator handles both purposes. A release result
+alone can reveal participation. A room proposal alone can reveal
+one author's choice. Keep the ADC commitment rule unchanged.
 
 - Disclosure conditions and coordination thresholds have separate state and
   separate artifacts. `coordination/participation` defaults to `excluded`: a

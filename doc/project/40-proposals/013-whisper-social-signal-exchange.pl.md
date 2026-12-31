@@ -530,7 +530,7 @@ kontekstowy v2 pozostają bez zmian.
    sprawdzenia. Dołączenie do pokoju i ujawnienie chronionej treści
    wymagają odrębnych zgód.
 
-**Zgoda na udział w H, 2026-12-31.** Zgodnie z [P013-COORD-002](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+**Zgoda na udział w H, 2026-12-31.** Zgodnie z [P013-COORD-002 r1](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
 autor wiąże klucz sprawy z pierwotnym zgłoszeniem niezależnie od
 wyboru. Po rejestracji sprawy może nim prywatnie podpisać zmianę
 zgody dla danego zgłoszenia, kręgu odbiorców i epoki. Uprawnienie
@@ -543,26 +543,42 @@ Przy dwóch źródłach i znanej sankcji I3 nawet czytelnik może
 z braku pary po terminie doręczenia wywnioskować, że osoba objęta
 sankcją zabrała głos w sprawie. Dla każdego obserwatora sprawdź
 najwyższą dopuszczalną częstość jednoczesnego obowiązywania obu
-zgód. Uwzględnij też obserwatorów znających jedną lub obie zgody.
+zgód. Gdy do progu potrzeba zgody obu osób, sama propozycja
+pokoju ujawnia decyzję każdej z nich. Już jeden dopuszczalny
+wynik może przesądzić o wcześniej nieznanym fakcie. Przy
+[zasadach proponowanych w r1](112-nymosium/hidden-use-counting-experiment.md#verdicts)
+spodziewamy się odrzucenia każdego układu, który dopuszcza
+ujawnienie treści lub koordynację. Przy identycznych wynikach
+sprawdź, co dodatkowo ujawnia sposób ich uzyskania.
 
 Organ ustala kolejność zmian prywatnie, poza statusem dostępnym
 odbiorcom. Tylko udzielenie zgody wymaga wskazania aktualnej
 rewizji. Podpisane polecenie wycofania musi wygasać we wcześniejszym
 z ustalonych terminów zakończenia sprawy i epoki.
-Organ przyjmuje polecenie raz,
-niezależnie od rewizji, gdy sprawa jest aktywna i pierwsze
-doręczenie nastąpiło przed tym terminem. W modelu odniesienia
-jedno źródło może udzielić zgody dwa razy w danym kontekście, kręgu odbiorców
-i epoce. Jeśli poprzednia zgoda czeka na cięcie lub już obowiązuje,
-nowe polecenie udzielenia tej samej zgody zużywa przy cięciu
-dostępną jednostkę limitu. Nie przedłuża zgody ani jej nie przywraca.
-Ponowienie tego samego polecenia i wycofanie zgody nie zużywają limitu.
+Organ przyjmuje polecenie raz, niezależnie od rewizji, gdy sprawa
+jest aktywna i pierwsze doręczenie nastąpiło przed tym terminem.
+Dla każdego pierwotnego zgłoszenia zarezerwuj osobne zasoby na
+wycofanie zgody i ponowienia. Obciążaj tę rezerwę dopiero po
+sprawdzeniu podpisu kluczem sprawy i zakresu polecenia.
+Jedno źródło może udzielić zgody dwa razy w danym kontekście,
+kręgu odbiorców i epoce. Na podstawie historii poleceń dla tego
+zgłoszenia odmów ponownego udzielenia zgody, jeśli poprzedniej
+nie wycofano i nie minął jej termin. Nie sprawdzaj przy tym, czy
+została uwzględniona. Odmowa, ponowienie tego samego polecenia
+i wycofanie zgody nie zużywają limitu.
+Odświeżenie polityki z zachowaniem [warunków epoki](013-whisper-social-signal-exchange/long-lived-rumors.md#participation-terms)
+zachowuje zgodę. Zmiana warunków wymaga uprawnionego zamknięcia
+fazy i nowej zgody w kolejnej epoce.
 
 Przy obliczeniu uwzględnij zgodę obowiązującą nieprzerwanie od
 chwili cięcia do chwili oceny. Przy zatwierdzaniu pary autorytet
-projekcji ponownie sprawdza podstawę decyzji. Utrata zgody, na
-której oparto wynik, unieważnia go. Nowa zgoda czeka na kolejne
-cięcie.
+projekcji sprawdza wszystkie zmiany od czasu oceny. Utrata
+uwzględnionego wkładu lub zgody na jego użycie unieważnia
+przygotowany wynik. Jeśli między oceną a zatwierdzeniem wycofano
+zgłoszenie w zakresie decyzji i odbiorcy mogą to zobaczyć, wstrzymaj
+emisję także wtedy, gdy zgłoszenia nie uwzględniono. Samo dodanie
+zgłoszenia ani oczekująca zgoda nie zmieniają podstawy decyzji.
+Nie podmieniaj wkładów ani nie licz źródeł ponownie.
 Jeśli nie można ustalić kolejności, odrocz decyzję. Luka w historii
 nie oznacza braku zgody. Jej wycofanie ani wygaśnięcie nie wycofuje
 zgłoszenia i nie zmienia warunku ujawnienia treści.
@@ -641,8 +657,8 @@ Ani odczyt, ani subskrypcja nie mogą uruchamiać MPC. Zobacz [HC01–HC08](112-
 
 | ID | Zadanie | Status | Zależności | Kryteria odbioru |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), pierwsza emisja kontekstowa P015, P013-COORD-002 w zakresie zgody | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, oba tryby przydziału taktów i oba kalendarze naboru, kontrolę limitów i rezerwy, oba tryby poświadczania, czas na rozliczenie, obowiązek zatwierdzenia, niezależne zamknięcie rozliczeń, niepodzielny zapis pary i widok historyczny. Na podstawie zamrożonego kontraktu dostarczają niezależny, wykonywalny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Sprawdzają [rozliczenie punktów w P112-025](112-nymosium/hidden-use-counting-experiment.md#accounting) i sześć prób granicznych. Przekazują model do P112-027 niezależnie od ADC. Do P112-018 zgłaszają osobny wynik dla koordynacji. Wspólnie z P013-ADC-012 dostarczają próby łączące oba zastosowania w HC02 i HC08 do oceny MV3. Zadanie nie uprawnia do uruchomienia profilu. |
-| P013-COORD-002 | Dostarczyć [model odniesienia dla prywatnej zgody na udział](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [zakres P015](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | Właściciele P013 i S011 modelują prywatną kolejność zmian, wspólny limit dwóch jednostek, ponowne udzielenie zgody, wyścigi z wycofaniem, oba warianty terminu, ponowienia i odtwarzanie. Sprawdzają zamknięty zbiór organów, wspólną kontrolę, odpytywanie o status sprawy przez odbiorców i brak pary po terminie doręczenia. Różnicują wiedzę o obowiązujących zgodach i uwzględniają najwyższą dopuszczalną częstość ich współwystępowania. Dostarczają niezależne, uporządkowane historie zgody do P013-COORD-001 i P112-027. Wyprowadzają [wyniki HI01 i HC](112-nymosium/hidden-use-counting-experiment.md#participation-review) dla obu rewizji, również przy rozdzieleniu organów, I2, I3, korekcie i kasowaniu danych. Z właścicielami P112-017 i P112-018 sprawdzają widoki poszczególnych ról. Zadanie nie uprawnia do użycia klucza w działającym systemie. |
+| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), pierwsza emisja kontekstowa P015, P013-COORD-002 r1 w zakresie zgody | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, oba tryby przydziału taktów i oba kalendarze naboru, kontrolę limitów i rezerwy, oba tryby poświadczania, czas na rozliczenie, obowiązek zatwierdzenia, niezależne zamknięcie rozliczeń, niepodzielny zapis pary i widok historyczny. Na podstawie zamrożonego kontraktu dostarczają niezależny, wykonywalny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Sprawdzają [rozliczenie punktów w P112-025](112-nymosium/hidden-use-counting-experiment.md#accounting) i sześć prób granicznych. Przekazują model do P112-027 niezależnie od ADC. Do P112-018 zgłaszają osobny wynik dla koordynacji. Wspólnie z P013-ADC-012 dostarczają próby łączące oba zastosowania w HC02 i HC08 do oceny MV3. Zadanie nie uprawnia do uruchomienia profilu. |
+| P013-COORD-002 | Dostarczyć [model odniesienia dla prywatnej zgody na udział w r1](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [zakres P015](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | Właściciele P013 i S011 modelują prywatną kolejność zmian, wspólny limit dwóch jednostek, odmowę bez obciążenia limitu, wyścigi z wycofaniem, wygaśnięcie przy ocenie i zatwierdzeniu, ponowienia i odtwarzanie. Sprawdzają zalew żądań dla tego samego zgłoszenia, wygaśnięcie w obu trybach, widoczne wycofania wpisów uwzględnionych i pominiętych, odświeżenie polityki podczas nieobecności autora i zamknięcie fazy. Sprawdzają zamknięty zbiór organów, wspólną kontrolę, odpytywanie o status sprawy przez odbiorców i brak pary po terminie doręczenia. Osobno oceniają wnioskowanie o zgodzie i o autorstwie. Uwzględniają najwyższą dopuszczalną częstość współwystępowania zgód, pewność wniosku z pojedynczej obserwacji oraz próby z identycznym wynikiem. Dostarczają niezależne, uporządkowane historie zgody do P013-COORD-001 i P112-027. Wyprowadzają [wyniki HI01 i HC](112-nymosium/hidden-use-counting-experiment.md#participation-review) dla obu sprawdzeń zgody, również przy rozdzieleniu organów, I2, I3, korekcie i kasowaniu danych. Z właścicielami P112-017 i P112-018 sprawdzają widoki poszczególnych ról. Zadanie nie uprawnia do użycia klucza w działającym systemie. |
 
 ### 6. Jawna bramka zgody {#6-explicit-consent-gate}
 

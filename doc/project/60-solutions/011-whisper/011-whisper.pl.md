@@ -388,7 +388,7 @@ Dołączenie wymaga osobnej zgody. Nie pokazuj liczby źródeł,
 uwzględnionych wpisów, wskaźnika bieżącego poparcia ani listy osób
 do zaproszenia. Z ukrytych źródeł nie wyłaniaj grupy inicjującej.
 
-W [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
+W [P013-COORD-002 r1](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
 profil H bez ADC domyślnie rozdziela kontrolę nad sprawami
 i projekcją. Przy ADC sprawę nadal prowadzi organ liczący.
 Sprawdź, co organ lub czytelnik może wywnioskować z braku pary
@@ -399,20 +399,32 @@ częstość jednoczesnego obowiązywania obu zgód.
 Organ z zamkniętej listy ustala kolejność podpisanych zmian zgody
 dla pierwotnego zgłoszenia poza statusem dostępnym odbiorcom.
 W modelu odniesienia źródło może udzielić zgody dwa razy w danym
-zakresie i epoce. Jeśli zgoda czeka na cięcie lub już obowiązuje,
-ponowne jej udzielenie zużywa przy cięciu dostępną jednostkę
-limitu i nie przedłuża zgody. Ponowienie tego samego polecenia
-nie zużywa limitu. Wycofanie nie zużywa limitu ani nie wymaga
-wskazania poprzedniej rewizji. Podpisane polecenie wycofania
+zakresie i epoce. Odmowa ponownego udzielenia tej samej zgody
+i ponowienie tego samego polecenia nie zużywają limitu. Zarezerwuj
+zasoby na wycofanie i ponowienia osobno dla każdego zgłoszenia.
+Obciążaj tę rezerwę dopiero po sprawdzeniu podpisu i zakresu
+polecenia. Wycofanie nie zużywa limitu ani nie wymaga wskazania
+poprzedniej rewizji. Podpisane polecenie wycofania
 wygasa we wcześniejszym z ustalonych terminów zakończenia
-sprawy i epoki. Uwzględnij zgodę obowiązującą
-nieprzerwanie od chwili cięcia do chwili oceny.
-Jeżeli przed zatwierdzeniem pary przestanie obowiązywać zgoda,
-na której oparto wynik, wstrzymaj emisję. Oczekująca zgoda nie
-zmienia wyniku.
+sprawy i epoki. Odświeżenie polityki bez zmiany warunków zachowuje
+zgodę. Zmiana warunków wymaga zamknięcia fazy i nowej zgody
+w kolejnej epoce.
+
+Uwzględnij zgodę obowiązującą nieprzerwanie od cięcia do oceny.
+Sprawdź wszystkie zmiany do zatwierdzenia pary. Utrata uwzględnionego
+wpisu lub zgody na jego użycie wstrzymuje emisję. Wstrzymaj ją
+także po każdym widocznym dla odbiorców wycofaniu zgłoszenia
+w zakresie decyzji między oceną a zatwierdzeniem, nawet gdy wpis
+nie został uwzględniony. Samo dodanie zgłoszenia ani oczekująca
+zgoda nie zmieniają podstawy decyzji.
 Późniejsze wycofanie nie zmienia historii. Ani udzielenie zgody,
 ani jej wycofanie nie wymaga ponownego użycia nyma i nie zmienia
 zgody na ujawnienie treści.
+
+Sama para może ujawnić decyzję autora. Przy [proponowanych zasadach](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#verdicts)
+spodziewamy się odrzucenia każdego układu r1, który dopuszcza
+ujawnienie treści lub koordynację. Obie funkcje w H pozostają
+wyłączone.
 
 Przy odtwarzaniu stanu, częściowym doręczeniu i budowie osobnego
 widoku lokalnego stosuj [zalecenia implementacyjne](011-whisper-impl.md#private-coordination).
