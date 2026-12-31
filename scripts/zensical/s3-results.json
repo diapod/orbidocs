@@ -1,0 +1,248 @@
+{
+  "source": "0ed4ebb3b86faa67a3a3c9a09fdab04f677a8509",
+  "baseline": {
+    "scope": "all",
+    "separator": "off",
+    "inputs": {
+      "en": {
+        "fallback": 0,
+        "rendered": 11
+      },
+      "pl": {
+        "fallback": 0,
+        "rendered": 11
+      },
+      "cs": {
+        "fallback": 64,
+        "rendered": 11
+      }
+    },
+    "exit": 0,
+    "seconds": 48.2,
+    "warnings": 378,
+    "macro_errors": 0,
+    "html": 4723,
+    "items": 0,
+    "size": 93,
+    "sha256": "358e40185f303c7f68581bb2c65393c79ef813f6cc8fe3ba3f95d24113e65ddc"
+  },
+  "classic": {
+    "node": "1e42bfea5dd42b7ef6d4aec904eedb9ab8c38ecf",
+    "warnings": {
+      "orbidocs": 6,
+      "node": 366,
+      "multiline": 6
+    },
+    "locales": {
+      "en": {
+        "fallback": 0,
+        "rendered": 11,
+        "exit": 0,
+        "seconds": 23.96,
+        "warnings": 0,
+        "macro_errors": 0,
+        "html": 1575,
+        "items": 0,
+        "size": 93,
+        "sha256": "358e40185f303c7f68581bb2c65393c79ef813f6cc8fe3ba3f95d24113e65ddc",
+        "multiline": 2,
+        "links": {
+          "orbidocs": 2,
+          "node": 229
+        }
+      },
+      "pl": {
+        "fallback": 0,
+        "rendered": 11,
+        "exit": 0,
+        "seconds": 18.99,
+        "warnings": 0,
+        "macro_errors": 0,
+        "html": 1575,
+        "items": 0,
+        "size": 93,
+        "sha256": "3c0fa1a1f978e555438b2448fa4ae8e998ef66f8e9155e3b69ec1ee101c8d1f0",
+        "multiline": 2,
+        "links": {
+          "orbidocs": 2,
+          "node": 229
+        }
+      },
+      "cs": {
+        "fallback": 64,
+        "rendered": 11,
+        "exit": 0,
+        "seconds": 19.01,
+        "warnings": 0,
+        "macro_errors": 0,
+        "html": 1575,
+        "items": 0,
+        "size": 93,
+        "sha256": "0ef842e2a0d45155e308603479785be6235ef16915b11810594a1544c2b40df7",
+        "multiline": 2,
+        "links": {
+          "orbidocs": 2,
+          "node": 229
+        }
+      }
+    }
+  },
+  "navigation": {
+    "html": 4723,
+    "en": 1573,
+    "nav": 1775917,
+    "switches": 14157,
+    "diagrams": 141,
+    "node": 687,
+    "fallback": 64,
+    "cs": 1573,
+    "diagram_links": 171,
+    "pl": 1573
+  },
+  "candidate": {
+    "pages": 4719,
+    "raw": 86692,
+    "shared": 30698,
+    "languages": {
+      "en": 28905,
+      "cs": 218,
+      "pl": 1575
+    },
+    "bytes": 27497425,
+    "sha256": "bb9d21eebbd740301646b76495422097d76c4111b45908464f768c163edf8f25",
+    "index_seconds": 12.316,
+    "total_seconds": 21.651
+  },
+  "checked_locations": 30698,
+  "journeys": [
+    {
+      "start": "pl/",
+      "width": 1360,
+      "destination": "cs/doc/normative/30-core-values/CORE-VALUES/#suverenita-uzivatele-a-jeho-dat"
+    },
+    {
+      "start": "cs/doc/project/PROJECTS/",
+      "width": 390,
+      "destination": "doc/normative/30-core-values/CORE-VALUES/#user-and-data-sovereignty"
+    },
+    {
+      "start": "",
+      "width": 1360,
+      "destination": "pl/doc/normative/30-core-values/CORE-VALUES/#suwerennosc-uzytkownika-i-jego-danych"
+    }
+  ],
+  "worker": {
+    "pl": {
+      "first": 25,
+      "top5": 32,
+      "medianMs": 1.05,
+      "p95Ms": 9.6
+    },
+    "cs": {
+      "first": 30,
+      "top5": 32,
+      "medianMs": 0.45,
+      "p95Ms": 14.1
+    }
+  },
+  "axe_core": "4.10.3",
+  "mermaid": "11.17.2",
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "candidate": {
+      "axe": {
+        "en-1360/": {},
+        "en-1360/doc/normative/30-core-values/CORE-VALUES/": {},
+        "en-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "pl-1360/": {},
+        "pl-1360/doc/normative/30-core-values/CORE-VALUES/": {},
+        "pl-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "cs-1360/": {},
+        "cs-1360/doc/normative/30-core-values/CORE-VALUES/": {},
+        "cs-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "en-390/": {},
+        "en-390/doc/normative/30-core-values/CORE-VALUES/": {},
+        "en-390/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "pl-390/": {},
+        "pl-390/doc/normative/30-core-values/CORE-VALUES/": {},
+        "pl-390/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "cs-390/": {},
+        "cs-390/doc/normative/30-core-values/CORE-VALUES/": {},
+        "cs-390/doc/diagrams/architecture/host-capability-authorization-strata/": {}
+      },
+      "missing_sitemaps": []
+    },
+    "reference": {
+      "axe": {
+        "en-1360/": {
+          "link-in-text-block": 1
+        },
+        "en-1360/doc/normative/30-core-values/CORE-VALUES/": {
+          "link-in-text-block": 4
+        },
+        "en-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {
+          "target-size": 2
+        },
+        "pl-1360/": {
+          "color-contrast": 1,
+          "link-in-text-block": 1
+        },
+        "pl-1360/doc/normative/30-core-values/CORE-VALUES/": {
+          "color-contrast": 1,
+          "link-in-text-block": 4
+        },
+        "pl-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {
+          "color-contrast": 1
+        },
+        "cs-1360/": {
+          "color-contrast": 1
+        },
+        "cs-1360/doc/normative/30-core-values/CORE-VALUES/": {
+          "color-contrast": 1,
+          "link-in-text-block": 4
+        },
+        "cs-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {
+          "color-contrast": 1
+        },
+        "en-390/": {
+          "link-in-text-block": 1
+        },
+        "en-390/doc/normative/30-core-values/CORE-VALUES/": {
+          "link-in-text-block": 4
+        },
+        "en-390/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "pl-390/": {
+          "color-contrast": 1,
+          "link-in-text-block": 1
+        },
+        "pl-390/doc/normative/30-core-values/CORE-VALUES/": {
+          "color-contrast": 1,
+          "link-in-text-block": 4
+        },
+        "pl-390/doc/diagrams/architecture/host-capability-authorization-strata/": {
+          "color-contrast": 1
+        },
+        "cs-390/": {
+          "color-contrast": 1
+        },
+        "cs-390/doc/normative/30-core-values/CORE-VALUES/": {
+          "color-contrast": 1,
+          "link-in-text-block": 4
+        },
+        "cs-390/doc/diagrams/architecture/host-capability-authorization-strata/": {
+          "color-contrast": 1
+        }
+      },
+      "missing_sitemaps": [
+        "cs/doc/diagrams/architecture/host-capability-authorization-strata/sitemap.xml",
+        "cs/doc/normative/30-core-values/CORE-VALUES/sitemap.xml",
+        "cs/sitemap.xml",
+        "doc/diagrams/architecture/host-capability-authorization-strata/sitemap.xml",
+        "doc/normative/30-core-values/CORE-VALUES/sitemap.xml",
+        "pl/doc/diagrams/architecture/host-capability-authorization-strata/sitemap.xml",
+        "pl/doc/normative/30-core-values/CORE-VALUES/sitemap.xml",
+        "pl/sitemap.xml"
+      ]
+    }
+  }
+}

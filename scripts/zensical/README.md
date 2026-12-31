@@ -1,4 +1,4 @@
-# Zensical migration · S0 to S2
+# Zensical migration · S0 to S3
 
 **Decision, 2026-12-31. Keep publishing with Material.** A combined Classic
 site can preserve our addresses with a staging adapter. Stock Disco cannot
@@ -8,6 +8,10 @@ today but lose cross-language retrieval and much of our PL and CS recall.
 [S2](S2.md) reproduced the shared Material index from Zensical HTML
 and tested the existing search interface in Chrome. It remains an
 opt-in diagnostic with a separate output directory.
+
+[S3](S3.md) restores full localized menus, checks the rendered diagrams
+and accessibility, and resolves all 378 warnings in a temporary projection.
+It keeps the Material publication path intact.
 
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,

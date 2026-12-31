@@ -1,4 +1,4 @@
-"""S2 only. Add Material 9 search to a fresh copy of the S1 Classic HTML fixture."""
+"""S2 and S3. Add Material 9 search to a fresh copy of the S1 Classic HTML fixture."""
 
 import argparse
 from collections import Counter
@@ -175,7 +175,8 @@ def integrate(html, lang, assets):
         link = prefix + "search/inflection/" + publish.NOTICES[lang]
         notice = f'<div class="md-grid md-typeset"><small><a href="{link}">{LABELS[lang]}</a></small></div>'
         html = once(html, FOOTER, notice + FOOTER)
-        html = once(html, '<html lang="en"', f'<html lang="{lang}"')
+        if f'<html lang="{lang}"' not in html:
+            html = once(html, '<html lang="en"', f'<html lang="{lang}"')
     return html
 
 
@@ -186,6 +187,11 @@ def build(project, output):
     if (run["scope"], run["separator"], run["exit"], run["items"], run["macro_errors"]) != (
             "all", "off", 0, 0, 0):
         raise ValueError("Expected the combined S1 search-off fixture")
+    render(project, output)
+
+
+def render(project, output, *, mount=None):
+    """The S2 and S3 callers validate their respective builds before copying."""
     output.mkdir()
     site = output / "site"
     start = time.monotonic()
@@ -202,7 +208,10 @@ def build(project, output):
     assets = install(site)
     for url in [*pages, "404.html"]:
         path = site / url if url == "404.html" else site / url / "index.html"
-        path.write_text(integrate(path.read_text(), locale(url), assets))
+        html = path.read_text()
+        if mount:
+            html = mount(html, url)
+        path.write_text(integrate(html, locale(url), assets))
     result["total_seconds"] = round(time.monotonic() - start, 3)
     report = json.dumps(result, indent=2) + "\n"
     (output / "result.json").write_text(report)

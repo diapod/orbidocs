@@ -1,0 +1,33 @@
+/* Opt-in Classic preview only. Keep the three language links on small screens. */
+.s3-languages {
+  display: flex;
+  font-size: .68rem;
+  font-weight: 500;
+}
+.s3-languages a {
+  display: grid;
+  place-items: center;
+  min-width: 1.65rem;
+  min-height: 2rem;
+}
+.s3-languages [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.md-typeset :is(p, li, td, small) a:not(.headerlink, .md-button) {
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+.md-typeset small a[href*="search/inflection/"] { color: #283593; }
+.md-header :focus-visible, .diagram-lightbox :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.diagram-zoom-button:hover, .diagram-zoom-button:focus {
+  background: #283593;
+  color: white;
+}
+.md-nav--primary .md-nav__link {
+  min-height: 24px;
+  align-items: center;
+}
