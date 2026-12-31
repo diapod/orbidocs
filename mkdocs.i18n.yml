@@ -38,6 +38,9 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
 
+hooks:
+  - scripts/search-morphology/publish.py
+
 plugins:
   - search:
       # One shared index. Keep words like Polish "i" and Czech "a" in

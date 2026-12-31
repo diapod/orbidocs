@@ -7,7 +7,7 @@ and Czech (variant B). The offline scorer found the target section among the
 first five for all 64 queries, compared with 62 for Simplemma. Two builds with
 independent source directories and different Python hash seeds reproduced all
 six bundle files and the [measurement](generator-results.json) byte for byte.
-The published search, its inputs and its deployment remain unchanged.
+This measurement predates the [multilingual integration](INTEGRATION.md).
 
 ## Context
 
@@ -124,7 +124,7 @@ diff -qr "$work/bundle-1" "$work/bundle-42"
 python3.12 -m venv "$work/env"
 py="$work/env/bin/python"
 "$py" -m pip install --only-binary=:all: --require-hashes -r "$bench/requirements.txt"
-node scripts/check_published_search.mjs "$SITE"
+node scripts/check_published_search.mjs "$SITE" --stock
 for seed in 1 42; do
   PYTHONHASHSEED=$seed "$py" -B "$bench/measure.py" "$SITE" \
     "$work/bundle-$seed" "$work/sources" > "$work/report-$seed.json"
@@ -140,7 +140,8 @@ The build requires a new output directory under an existing parent outside
 the site. It checks all inputs before analysis and installs the completed
 bundle by rename. Other bilingual indexes may be used for generation.
 The comparison refuses changed S0 inputs, fixtures or worker. Keep the
-reference results under version control and the generated bundles outside it.
+reference results under version control and experimental bundles outside it.
+Only the reviewed [publication bundle](data/manifest.json) is tracked.
 
 ## Open questions and next checks
 

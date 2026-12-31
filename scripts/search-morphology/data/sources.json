@@ -1,0 +1,80 @@
+{
+  "files": {
+    "cs_CZ.aff": {
+      "license": "CC0-1.0",
+      "sha256": "38b16f59adb8d32e98506a2a39ad9ce7cef01b436489fe6fd2110b07607b7d46",
+      "url": "https://gitlab.com/api/v4/projects/strepon%2Fczech-cc0-dictionaries/repository/files/hunspell%2Fcs_CZ.aff/raw?ref=0a9f0b748d08b5a45a01a821f51ce3296e4c8700"
+    },
+    "cs_CZ.dic": {
+      "license": "CC0-1.0",
+      "sha256": "03f54bfbff964f351490aef9586cabff9bdee54e85640c85fbda902b36560ea7",
+      "url": "https://gitlab.com/api/v4/projects/strepon%2Fczech-cc0-dictionaries/repository/files/hunspell%2Fcs_CZ.dic/raw?ref=0a9f0b748d08b5a45a01a821f51ce3296e4c8700"
+    },
+    "cs_cac-ud-dev.conllu": {
+      "license": "CC-BY-SA-4.0",
+      "sha256": "06ab3b41d0192641a063048c58f27ecc10640b61c0bae3112dd778ea1f4201f7",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Czech-CAC/414d8497523be1df3b23d153755c16d1fd15855f/cs_cac-ud-dev.conllu"
+    },
+    "cs_cac-ud-test.conllu": {
+      "license": "CC-BY-SA-4.0",
+      "sha256": "71c03ef1ab14451e294bbc0d7896ea4f8a3faf26790fc2f04cc473e62e43162c",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Czech-CAC/414d8497523be1df3b23d153755c16d1fd15855f/cs_cac-ud-test.conllu"
+    },
+    "cs_cac-ud-train.conllu": {
+      "license": "CC-BY-SA-4.0",
+      "sha256": "b089aeebc4a2a32b0cc07767e2704dc2ea61410970c45f0ff8b01e223c12d154",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Czech-CAC/414d8497523be1df3b23d153755c16d1fd15855f/cs_cac-ud-train.conllu"
+    },
+    "cs_cltt-ud-dev.conllu": {
+      "license": "CC-BY-SA-4.0",
+      "sha256": "ad067342247f90fa70b973a7f7c6e00f9bbd85ee1b68ddbbafb197bbc388c9ab",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Czech-CLTT/b1d6be45b00d0d6fb9c7ec576b2d3d822b991254/cs_cltt-ud-dev.conllu"
+    },
+    "cs_cltt-ud-test.conllu": {
+      "license": "CC-BY-SA-4.0",
+      "sha256": "22c4c7a972d685b9d2408b39ede626f23c39be6756c625462020dbf12223f258",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Czech-CLTT/b1d6be45b00d0d6fb9c7ec576b2d3d822b991254/cs_cltt-ud-test.conllu"
+    },
+    "cs_cltt-ud-train.conllu": {
+      "license": "CC-BY-SA-4.0",
+      "sha256": "6302be79c2f79f03604612f5ec8cec2d912f5ce9134c212f818384a58f6f7ee7",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Czech-CLTT/b1d6be45b00d0d6fb9c7ec576b2d3d822b991254/cs_cltt-ud-train.conllu"
+    },
+    "sgjp-20261213.tab.gz": {
+      "license": "BSD-2-Clause",
+      "sha256": "756a395fe4ad771ad76eb2de8066010af304da15e3c85aa67003090c80af15f9",
+      "url": "https://download.sgjp.pl/morfeusz/20261213/sgjp-20261213.tab.gz"
+    }
+  },
+  "lexemes_license": "CC0-1.0",
+  "lexemes": {
+    "L1715017": {
+      "forms": [
+        "uzel",
+        "uzle",
+        "uzlech",
+        "uzlem",
+        "uzlu",
+        "uzly",
+        "uzlů",
+        "uzlům"
+      ],
+      "lemma": "uzel",
+      "revision": 2548172588
+    },
+    "L348368": {
+      "forms": [
+        "práv",
+        "práva",
+        "právech",
+        "právem",
+        "právo",
+        "právu",
+        "právy",
+        "právům"
+      ],
+      "lemma": "právo",
+      "revision": 1321376560
+    }
+  }
+}

@@ -102,6 +102,9 @@ jobs:
       - name: Build multilingual site without deployment
         run: make html-i18n
 
+      - name: Verify multilingual search workers and dictionaries
+        run: make check-published-search
+
       - name: Verify local links and anchors in the multilingual site
         run: make check-published-links
 

@@ -1,5 +1,9 @@
 # Polish and Czech search morphology · S0 and S1
 
+**Current multilingual build.** See the [integration and browser checks](INTEGRATION.md)
+for the shipped dictionaries, boundaries, performance and refresh procedure.
+The sections below record the earlier baseline.
+
 Measured on 2026-12-31. This is an offline experiment. It does not change the
 published search worker, its configuration, CI, or the site's assets.
 
@@ -173,7 +177,7 @@ for lang in pl_PL cs_CZ; do
     curl -fsSL "$base/$rev/$lang/$lang.$ext" -o "$work/$lang.$ext"
   done
 done
-node scripts/check_published_search.mjs "$SITE"
+node scripts/check_published_search.mjs "$SITE" --stock
 "$py" -B "$bench/test_compare.py"
 "$py" -B "$bench/compare.py" "$SITE" "$work" > "$work/results.json"
 diff -u "$bench/results.json" "$work/results.json"

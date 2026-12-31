@@ -41,6 +41,11 @@ test-document-privacy:
 check-published-privacy:
 	$(PYTHON) scripts/check_document_privacy.py --site "$(OUTPUT_DIR)/html-i18n"
 
+.PHONY: check-published-search
+check-published-search:
+	$(PYTHON) -m unittest discover -s scripts/search-morphology -p 'test_*.py'
+	node scripts/check_published_search.mjs "$(OUTPUT_DIR)/html-i18n"
+
 .PHONY: check-published-links check-schema-pages
 check-published-links:
 	$(PYTHON) -m unittest discover -s scripts -p 'test_published_links.py'

@@ -1,0 +1,15 @@
+{
+  "format": "orbidocs.inflection-groups.v1",
+  "index_sha256": "532f534e6a93ba922923f65e474eef4b1d1662b4a6dc11bccfabd00155af2679",
+  "licenses": {
+    "cs.json": "CC-BY-SA-4.0",
+    "pl.json": "BSD-2-Clause"
+  },
+  "sha256": {
+    "cs-NOTICE.md": "8c96c8543c5bc8c6b0b50d5f75a23658df0ed0d31a8f16f63f6a2cd185140b02",
+    "cs.json": "241b94572c1468ccd2dd6846158536597fa580e66751e3516a6a34b8974137a8",
+    "pl-NOTICE.txt": "f281d9db0f3c08f9a59ae8106b08bcea6bb082d225f4cbe8ca6a6841286c4ea4",
+    "pl.json": "2cc345557ad1e69077a134fae878f0b9dc257ee5392434cd876cd7f60f7cfaa7",
+    "sources.json": "84e1262eda98b5a1558ec617c41aa59cbd02d12affef72ff80c0cd0a1144f7a4"
+  }
+}

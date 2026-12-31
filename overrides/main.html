@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block config %}
+  {% if localize_search is defined and i18n_page_locale in ["pl", "cs"] %}
+    {{ localize_search(super(), i18n_page_locale) }}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+  {% if localize_search is defined and i18n_page_locale in ["pl", "cs"] %}
+    <div class="md-grid md-typeset">
+      <small>
+        {% if i18n_page_locale == "pl" %}
+          <a href="{{ 'search/inflection/pl-NOTICE.txt' | url }}">Słownik wyszukiwarki · SGJP (BSD-2-Clause)</a>
+        {% else %}
+          <a href="{{ 'search/inflection/cs-NOTICE.md' | url }}">Slovník vyhledávání · zdroje a licence (CC BY-SA 4.0)</a>
+        {% endif %}
+      </small>
+    </div>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
