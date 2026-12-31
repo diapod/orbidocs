@@ -368,9 +368,15 @@ count, contributing records, current support badge or list of people
 to invite. Derive no bootstrap roster from the hidden sources.
 
 For [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
-use the closed roster. The case owner orders signed choices per
-original outside audience status. The reference allows two opt-ins
-per scoped source and epoch. A fresh opt-in while one is pending
+use the closed roster. Without ADC default to separate control of
+cases and projection in H. Preserve ADC counting authority over
+its cases. Test what a case owner or reader can infer from final
+silence even without private projection results. Include the
+highest joint consent rate permitted for each view.
+
+The case owner orders signed choices for each original outside
+audience status. The reference allows two opt-ins per scoped source
+and epoch. A fresh opt-in while one is pending
 or active spends an available unit at the cut without extending
 consent. An exact retry spends nothing. Withdrawal needs neither
 a unit nor a matching predecessor. Its signed deadline must equal

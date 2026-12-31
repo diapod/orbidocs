@@ -486,10 +486,13 @@ without a count, report links or a live support indicator. Neither
 refreshing the view nor requesting to join may poll the threshold.
 In the [P013-COORD-002 preview](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
 show initial exclusion, report, audience, expiry and case-authority
-visibility including combined roles. Explain the shared source
-limit without revealing its balance. Distinguish an exact retry
-from a fresh opt-in that can spend a unit while one is pending or
-active. Keep an unacknowledged withdrawal pending even at the limit
+visibility including combined roles. Show how final silence
+can reveal participation to a separate case authority or a
+reader who expects both sources to opt in.
+Explain the shared source limit without revealing its balance.
+Distinguish an exact retry, a redundant opt-in that can spend a
+unit and a fresh opt-in after recorded withdrawal that can set a
+new deadline. Keep an unacknowledged withdrawal pending even at the limit
 while the scope remains active. Stop retransmission at the earlier
 of the committed case end and epoch end. Show expiry separately
 from delivery. A receipt proves recording alone. Test a stale

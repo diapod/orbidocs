@@ -1682,16 +1682,23 @@ before enrollment and on material change.
   When everyone knows all scheduled checks ran and every success
   would have been delivered, even the final absence of a proposal
   can reveal the result. Contrast that case with a missed check.
+  Show how a reader who knows of a single quarantine can infer
+  participation more readily when both sources usually opt in.
   For [P013-COORD-002](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
   default protected reports to excluded. Ask separately whether this
   report may count toward proposing a room for the named audience
   through the displayed deadline. Explain what the case authority
   learns from the command and its timing, including when it also
-  counts or proposes rooms. Show the scope and limit on opt-ins.
+  counts or proposes rooms. Even a separate case authority can
+  sometimes infer who contributed from both choices, a known
+  exclusion and the absence of a proposal by the delivery deadline.
+  Show the scope and limit on opt-ins.
   Before a new opt-in explain that repeating a pending or active
-  choice can spend a unit without extending consent. Give the warning
-  without querying usage. Retry the same signed bytes after a lost
-  reply. Withdrawal uses no unit. Show its exclusive deadline at the
+  choice can spend a unit without extending consent. To change
+  the deadline, wait for a recorded withdrawal and sign a fresh
+  opt-in. It still needs an available unit. Explain this without
+  querying usage. Retry the same signed bytes after a lost reply.
+  Withdrawal uses no unit. Show its exclusive deadline at the
   earlier of the committed case end and epoch end. On expiry stop
   retries without reporting delivery. Distinguish local intent,
   pending delivery, a recorded command and unknown current state.

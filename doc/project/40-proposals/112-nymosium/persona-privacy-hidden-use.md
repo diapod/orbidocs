@@ -234,8 +234,10 @@ Document the case authority's existing view of the original, sender
 and event timing and the proposed additional choice it processes.
 Keep order and opt-in usage outside audience status. Test polling
 across changes, including under shared case and counting or
-projection control. Include private transport and the offices
-in coalition tests. No new cells in H follow from a synthetic input. If
+projection control. Test the [case authority alone](hidden-use-counting-experiment.md#inference)
+with its prior knowledge and public delivery history through the
+deadline. Include private transport and the offices in coalition
+tests. No new cells in H follow from a synthetic input. If
 that choice, retained evidence or a cross-role observation needs
 authority outside the reviewed profile, require a separate view
 and retention review before use. The counting path receives only
@@ -326,7 +328,7 @@ with these qualifications. None grants access.
 | V4 and PV2 | Eligibility knows the applicant, qualification time and active restrictions. It may infer the author from an allowed set, refusal, issuer choice, sparse round or public timing. It must receive no indication of redemption or release, even from cleanup or quota changes. The issuer sees K, exact use and redemption timing, including for grants never published. Colluding offices may join these observations. |
 | PV1 and PV3 | One public K links a history. Status changes and corrections can associate two histories even in batches. No correction can recall an observation. |
 | [MV1, private thresholds](private-threshold-counting.md#owner-view) | An owner who knows exact prior counts and both inventories may infer a common contributor when two decisions change after a known quarantine. Release timing can expose part of that signal to readers. Test every permitted observation together. |
-| [MV2, first emission](private-threshold-counting.md#emission-inference) | Timing or final absence of a room proposal can narrow the set of possible contributors. With known complete evaluation, commit and delivery, silence can disclose a negative result. Test readers and the projection owner together with MV1, including decisions before first emission. |
+| [MV2, first emission](private-threshold-counting.md#emission-inference) | Timing or final absence of a room proposal can narrow the set of possible contributors. With known complete evaluation, commit and delivery, silence can disclose a negative result. Apply the [HC08 admission rule](hidden-use-counting-experiment.md#inference) to readers, case authorities and the projection owner. Include the worst permitted joint consent rate per view, decisions before first emission and the combined view with MV1. |
 | [MV3, combined answers](private-threshold-counting.md#joint-inference) | With a common basis, successful coordination and a negative ADC check bound the total. Prior knowledge can fix it exactly. Equal base minima reveal the total and, in the original epoch, participation of the author's source. Reject a combination that newly determines either protected fact. |
 | PV4 | A counter recognizes a repeated unit. Public schedule, capacity loss and retry timing can narrow the scope. Collusion, backup access and direct authors can expose more. |
 

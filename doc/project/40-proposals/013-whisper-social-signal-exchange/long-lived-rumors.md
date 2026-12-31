@@ -367,10 +367,11 @@ never enter this audience-visible history.
 - **Status authority.** The first signal of a case commits to
   `case/status-authority` beside the continuity-key digest. For a case with an
   author disclosure condition it must be the condition's counting authority,
-  so counting and ordering happen in one place;
-  otherwise the editor proposes the profile's projection authority, and the
-  choice is always committed explicitly. The author node submits each event to
-  it through the private exchange path. The authority serves a signed
+  so counting and ordering happen in one place. Without such a condition
+  the editor normally proposes the profile's projection authority.
+  [H coordination](#participation-authority) changes that default.
+  Always commit the choice explicitly. The author node submits each
+  event through the private exchange path. The authority serves a signed
   `whisper-case-status.v1` with the head revision and digest, the state
   (`active`, `closed` or `conflicted`), the effective succession as
   `case/current-succession` (the digest of its event, with the successor nym),
@@ -444,6 +445,14 @@ authority at that boundary. An author cannot add a dependency by
 naming another server. Never drop an already admitted original or
 reassign it to escape a missing authority. Require independently
 covered handover or defer the affected decision.
+
+For H coordination without ADC, default to separate controllers
+for cases and projection. With ADC keep the condition's counting
+authority. Before enabling coordination review the roster and
+test what each operator can infer from its own inputs and public
+delivery in [HC08](../112-nymosium/hidden-use-counting-experiment.md#inference).
+If no layout passes, leave coordination disabled. Never select
+an authority based on a private choice.
 
 The same authority checks case validity and orders participation
 against closure, expiry and anchor invalidation. In a single durable
@@ -539,9 +548,11 @@ times, including withdrawals and expiry. A fresh valid opt-in
 recorded while an earlier opt-in awaits its cut or is active
 spends an available unit but leaves the earlier choice and its
 deadline unchanged. It cannot reactivate the original if the
-earlier choice expires before or at the cut. A fresh request following
-withdrawal or expiry can activate at a later cut only with
-remaining allowance. Reject a stale predecessor before charging.
+earlier choice expires at or before the cut. To change the deadline,
+record a withdrawal and bind a fresh opt-in to the resulting head.
+After withdrawal or expiry a fresh request can activate at the next
+covered cut only with remaining allowance. Reject a stale predecessor
+before charging.
 
 A private receipt attests the recorded command alone.
 Keep usage, matches and exhaustion inside the protected calculation.
@@ -589,11 +600,16 @@ a first opt-in. I3 excludes all affected current influence. Apply
 [current policy](../113-federation-accountability-policies-and-delegated-sanction-authority.md#counting)
 before either effect. A correction lifts only its own bar.
 
-**Visibility and erasure.** In ADC cases the case authority also
-counts for disclosure. Without ADC the default is the projection
-authority. Model each combined operator's actual knowledge of
-command, sender, timing, inventory and decisions. Logical separation
-cannot hide its own inputs from it. Also test separate operators.
+**Visibility and erasure.** Model each operator's actual knowledge
+of commands, senders, timing, inventory and decisions. Test the
+ordinary shared layout and separate operators. Even without access
+to projection, the authority for both cases can combine its prior
+knowledge with the absence of a pair after the delivery deadline.
+Test what an observer can remember after erasure without extending
+retention. Include readers and authorities that know only one choice.
+Use the worst joint consent rate allowed by the profile for each
+observer. Hidden choices alone cannot justify a lower rate.
+
 Give the comparison only protected state and order evidence. No
 new raw history, author lookup or per-source output for another
 role. Expire command bodies, receipts and retry records by the earlier

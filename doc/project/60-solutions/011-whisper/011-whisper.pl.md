@@ -389,7 +389,14 @@ uwzględnionych wpisów, wskaźnika bieżącego poparcia ani listy osób
 do zaproszenia. Z ukrytych źródeł nie wyłaniaj grupy inicjującej.
 
 W [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
-organ z zamkniętej listy ustala kolejność podpisanych zmian zgody
+profil H bez ADC domyślnie rozdziela kontrolę nad sprawami
+i projekcją. Przy ADC sprawę nadal prowadzi organ liczący.
+Sprawdź, co organ lub czytelnik może wywnioskować z braku pary
+po terminie doręczenia nawet bez dostępu do prywatnych wyników
+projekcji. Dla każdej z tych ról uwzględnij najwyższą dopuszczalną
+częstość jednoczesnego obowiązywania obu zgód.
+
+Organ z zamkniętej listy ustala kolejność podpisanych zmian zgody
 dla pierwotnego zgłoszenia poza statusem dostępnym odbiorcom.
 W modelu odniesienia źródło może udzielić zgody dwa razy w danym
 zakresie i epoce. Jeśli zgoda czeka na cięcie lub już obowiązuje,
