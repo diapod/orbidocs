@@ -241,6 +241,19 @@ navigation, language switches and fragment targets. A directory URL must
 have an `index.html`. The check reports the referring HTML file and line
 and makes no network requests.
 
+To check search after the multilingual build, run
+`node scripts/check_published_search.mjs output/html-i18n` with Node.js 18
+or newer. It exercises the generated Material worker on the three versions
+of the Vision document. It needs no npm packages or network access.
+
+The shared index keeps Polish `i`, Czech `a` and English `of` searchable
+inside quoted queries. Material's bundled Lunr has no Polish or Czech
+stemmer. Search preserves diacritics and supports prefixes. It does not
+match all inflected forms. Some MkDocs installations omit package file
+metadata, triggering a Lunr language detection warning even when the
+worker and the multilingual index work. Check the generated site before
+diagnosing missing results from that warning alone.
+
 Write relative Markdown links in the source tree. The multilingual build
 rebases them as it removes language directories and suffixes. When shared
 pages link to translated headings, keep the translated permalink and add

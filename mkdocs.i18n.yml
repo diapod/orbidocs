@@ -39,7 +39,12 @@ markdown_extensions:
       alternate_style: true
 
 plugins:
-  - search
+  - search:
+      # One shared index. Keep words like Polish "i" and Czech "a" in
+      # required queries and preserve diacritics on both ends of a token.
+      pipeline: []
+      # Keep dots and colons inside technical names such as did:obx.
+      separator: '[\s\-"„“”«»…()\[\],;!?]+|[.:](?=\s|$)'
   - macros:
       render_by_default: false
   - i18n:
