@@ -488,8 +488,9 @@ Historical first emission and finalized ADC retain their original basis.
 **Separate research profile, 2026-12-30.** [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination)
 uses this fold as a reference. A private threshold decision in H
 cannot populate the v2 annotation, change feed or emission record.
-Test a separate signed pair and historical read view. Preserve
-the current profile and its evidence.
+Model the pair as a synthetic observation under the
+[P112-025 r1 rejection](../112-nymosium/hidden-use-counting-experiment.md#design-review).
+Preserve the current profile and its evidence.
 
 The [P013-COORD-003 invitation](../013-whisper-social-signal-exchange.md#h-invitation)
 in H r2 has no crossing record. It cannot supply an annotation,

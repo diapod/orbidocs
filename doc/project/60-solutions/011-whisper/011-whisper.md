@@ -95,7 +95,8 @@ by the required cut, within 15 minutes. Keep control topic Z unchanged.
 Publish no per-source I3 update or correction. Check the posting bar
 independently at the producer and Agora.
 
-P112-027 runs the [P112-025 r1 histories](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#fixture).
+P112-027 keeps [r1 inference controls](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#execution).
+Exercise the following mechanisms only where r2 reuses them.
 Check both exclusions only in the synthetic reference, even if a
 threshold stays met. Run independent [boundary tests](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#boundaries)
 at 299, 300, 301, 899, 900 and 901 seconds. These probes cannot
@@ -387,7 +388,7 @@ evidence. A read or a retry must never reopen a choice.
 
 **Revision 1 control.** For [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination)
 test the [P112-025 coordination fixture](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture)
-separately from disclosure. At a permitted opportunity freeze a pair
+in a synthetic model only. In that model a pair is committed
 only after a verified positive check and the P015 commit fence.
 Show the historical result, for example "The threshold was met
 when this room was proposed." Offer a separate opt-in. Show no
@@ -425,9 +426,9 @@ Follow the [implementation tracker](011-whisper-impl.md#private-coordination)
 for recovery, partial delivery and the separate local view. A later
 I3 cannot rewrite an emitted pair. Keep any action that needs live
 support unavailable without its own fresh authorization. This is a
-research plan. Even an authorized pair can reveal a private
-choice. The [proposed rules](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#verdicts)
-predict rejection of every r1 layout enabling either purpose.
+control model. Even an authorized pair can reveal a private
+choice. The [frozen decision](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#design-review)
+rejects every H layout enabling either r1 purpose.
 Keep both disabled. The qualified paths above remain unchanged.
 
 <a id="planned-assessment-exposure-in-curation"></a>

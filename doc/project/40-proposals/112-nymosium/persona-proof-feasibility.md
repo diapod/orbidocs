@@ -26,8 +26,9 @@ those conditions. A local filter also fails as a substitute for a
 mandatory mute. The [hidden-use configuration (H)](#hidden-use)
 is under [P112-017 review, draft 1](persona-privacy-baseline.md#h-profile).
 Candidate 2 evaluates [four configurations](persona-privacy-hidden-use.md#profiles)
-by purpose. For Whisper, assess the [first private count](#h-count)
-under G1, G4 and G5. Test the proposed [local hold](#local-resolution)
+by purpose. For Whisper the [first private count](#h-count)
+fails G1 in both H profiles. G4 and G5 remain unresolved.
+Test the proposed [local hold](#local-resolution)
 with each issuance rule.
 
 ## Context and problem
@@ -97,8 +98,8 @@ identification also fails G1 here.
 | Purpose under review | G1 separation | G2 holder | G3 reset | G4 enforcement | G5 proof | G6 sharing | Next discriminating comparison |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Whisper source outside P112-025 | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | NP02, NP08–NP10. Check the [hidden permission](#hidden-use) and [P112-025](#h-count) for selective I3 after grant expiry. No holder callback or matched handles at eligibility. Record each configuration separately. |
-| Whisper with P112-025 r1 disclosure | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | Expected `reject` if approved. [MV1](hidden-use-counting-experiment.md#verdicts) reveals contribution from the release outcome alone. |
-| Whisper with P112-025 r1 coordination | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | Expected `reject` if approved. [MV2 and HC02](hidden-use-counting-experiment.md#verdicts) reveal contribution or a choice under the stated priors. |
+| Whisper with P112-025 r1 disclosure | reject | unresolved | unresolved | unresolved | unresolved | unresolved | [Frozen rejection](hidden-use-counting-experiment.md#design-review) in H and H+hold. [MV1](hidden-use-counting-experiment.md#verdicts) reveals contribution from the release outcome alone. |
+| Whisper with P112-025 r1 coordination | reject | unresolved | unresolved | unresolved | unresolved | unresolved | [Frozen rejection](hidden-use-counting-experiment.md#design-review) in H and H+hold. [MV2 and HC02](hidden-use-counting-experiment.md#verdicts) reveal contribution or a choice under the stated priors. |
 | Whisper with P112-025 r2 invitation | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | HA01–HA03, HA06–HA08. Test hidden permission, I3 at acceptance, silence and overlapping opportunities. |
 | Whisper with P112-025 r2 reminder | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | HA01–HA02, HA04, HA06–HA08. Include private retrieval and a later independent publication. |
 | Whisper with P112-025 r2 independent release | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | HA05–HA06, HA08. Test evidence origin, publication authority and joint inference. This path supplies no evidence for counting or withdrawal from a count. |
@@ -285,45 +286,28 @@ authorization, replay and offline evidence reveal no additional
 fact. Do not transfer a result across the three actions, their
 combinations or the r1 control.
 
-**Research plan, 2026-12-30.** [P112-025 r1](hidden-use-counting-experiment.md#experiment)
-specifies the [P112-027 trials](hidden-use-counting-experiment.md#execution)
-of selective withdrawal at disclosure and at coordination's
-first emission. Use [separate questions](private-threshold-counting.md#purposes)
-and one shared private comparison. Start with `H` and no holds
-on synthetic admitted inputs. The [clearance oracle](hidden-use-counting-experiment.md#scope)
-tests when the posting bar applies. P112-017 still needs to show
-how to [prove clearance privately](persona-privacy-hidden-use.md#rounds).
-A separate `H+hold` run needs its own decisions and evidence.
-Do not wait for a positive P112-018 verdict to look for failures.
-Neither H configuration authorizes computing parties today.
+**Negative design result, 2026-12-31.** The [P112-025 r1 decision](hidden-use-counting-experiment.md#design-review)
+settles G1 for the two exact results, alone and together. Both
+H and H+hold admit the same decisive histories without holds.
+MV1 discloses a contribution at release. MV2 and HC02 can
+disclose participation or a choice on the first pair. The
+[certainty rule](hidden-use-counting-experiment.md#verdicts)
+rejects even a rare outcome that settles an unknown fact.
 
-| Gate | Required result for this route |
-| --- | --- |
-| G1 | In NP09 compare scheduled inputs, effects, retries and restored views. No per-person intersection, new redemption signal or list of sources. Apply the [observer tests](hidden-use-counting-experiment.md#inference), including the shared [HI01 at spend](hidden-use-counting-experiment.md#issuer-observations), [MV1](private-threshold-counting.md#owner-view), [MV2](private-threshold-counting.md#emission-inference), [MV3](private-threshold-counting.md#joint-inference), sparse decisions, both owners' joint view and the two offices together. State the collusion limit explicitly. |
-| G4 | In NP08 match the P013 reference on W1, W2 and Z after grant expiry. Require both the threshold-changing and unchanged W2 decisions for each purpose. Test a crossing without permission to release and a release without enough participating sources. A loss of support cannot rearm first emission. A positive W2 result alone cannot show correct exclusion. Run the [six probes](hidden-use-counting-experiment.md#boundaries), timely correction, loss of coverage and historical proof at two readers. Neither issuer grouping nor a public I3 slot change is permitted. Keep the posting bar separate. Require [consumer-by-consumer evidence](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers) before closing G4, including refusal of any disabled use based on a historical pair. |
-| G5 | In NP02 and NP10 verify [independent origins](hidden-use-counting-experiment.md#origins), [spend within Q](hidden-use-counting-experiment.md#issuance-clock) and all joins against complete authenticated inputs, including [qualification coverage](hidden-use-counting-experiment.md#coverage) before issuance and through L. Require [P013-ADC-012](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting) and [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination) evidence separately. For coordination verify [both permission revisions](../013-whisper-social-signal-exchange/long-lived-rumors.md#participation-order). Reject cross-purpose proofs, substituted proposal links and evidence covering only preparation. Test one authorized check across replicas after a lost response. Verify both time bounds and the admitted schedule. Distinguish attributable aborts from unproven timeouts. Require P104 review of the actual computation, clocks, cost and retained views. |
-
-Count HI01 once per pinned configuration in G1. Apply the
-[enabled-function rule](hidden-use-counting-experiment.md#issuer-observations).
-A verified disclosure-only configuration needs entitlement alone.
-Otherwise require both controls even for a disclosure-only run.
-Both reports for the same configuration share the result, including
-failure or uncertainty. Repeating the comparison for
-purpose-dependent fields adds no independent confirmation.
-Review downstream observations separately. Require both references
-for the joint HC02 and HC08 cases. Keep an untested combination
-unresolved and disabled. Follow the [P112-027 handoff](hidden-use-counting-experiment.md#execution).
-
-Keep G1 `unresolved` pending approval of the [P112-025 r1 limits](hidden-use-counting-experiment.md#verdicts).
-If adopted, record `reject` for every r1 layout enabling either
-purpose, including combined use with or without holds. All admit
-pivotal histories. Even a score of 0.5 can hide a conclusive
-observation. Check that rule independently of the numerical ceiling.
-Keep additional exposure, G4 and G5 unresolved pending separate
-evidence. Preserve these distinctions for each configuration.
-A failed trial rejects the tested construction. A positive comparison
-cannot qualify the full Whisper path, grant status, coordination or
-any other purpose. A different construction needs its own review.
+Use the [P112-027 execution split](hidden-use-counting-experiment.md#execution)
+for the NP assignments below. Run the synthetic inference controls.
+Check HI01, complete origins, Q, the six probes, withdrawal and
+erasure only as applicable to the independently reviewed successor.
+Keep a single HI01 entry per configuration. Record the exact
+release and pair campaigns as `not run, path rejected`. Added
+exposure on matched outputs and G2–G6 remain `unresolved`.
+No clearance, enforcement, proof or cost claim follows. P112-017
+still owns [private clearance](persona-privacy-hidden-use.md#rounds).
+Any later claim for H+hold needs its own evidence. For G4 verify
+[every consumer](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#influence-consumers),
+including refusal to use a historical pair as current weight.
+For G5 require P104 review of the actual computation, evidence,
+clocks, cost and retained views.
 
 ### F-02. A mute decided after publication {#mute}
 

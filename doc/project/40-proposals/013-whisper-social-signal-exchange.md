@@ -297,7 +297,8 @@ handoff, replay both cases with S011 in
 For author disclosure conditions, [P112-024](112-nymosium/private-threshold-counting.md#contract)
 keeps the withdrawal match inside the private threshold calculation.
 [P112-025](112-nymosium/hidden-use-counting-experiment.md#fixture) defines
-the H histories. P112-027 runs them on synthetic reports.
+the H histories. P112-027 retains [synthetic controls](112-nymosium/hidden-use-counting-experiment.md#execution)
+after the r1 rejection.
 Compare a withdrawal that changes the decision with one that
 leaves it unchanged. Keep exact counts and
 excluded sources out of the result. In both H profiles apply I3
@@ -479,7 +480,10 @@ selection and quorum proofs.
 
 #### 5.1. Private coordination in H after Alpha {#private-coordination}
 
-The exact pair below is the r1 control. For the new action see
+**Control model only, 2026-12-31.** The [P112-025 r1 decision](112-nymosium/hidden-use-counting-experiment.md#design-review)
+rejects exact coordination in H and H+hold. The procedure below
+defines the observations in a synthetic history. No pair emission
+campaign or live activation follows. For the new action see
 [the r2 invitation](#h-invitation).
 
 **Proposed on 2026-12-30.** A community may learn that enough
@@ -521,15 +525,13 @@ audience and epoch. P015 publication rights stay fixed. Use a
 closed roster of case authorities. Without ADC, H defaults to
 a case authority independent of projection. With ADC the counting
 authority remains responsible for the case. Test [HC08](112-nymosium/hidden-use-counting-experiment.md#inference)
-before enabling either layout. With two sources and a known I3,
+in both layouts. With two sources and a known I3,
 even a reader may infer participation from the final absence of a
 pair. Test the worst permitted joint consent rate for each observer,
 including those who know one or both permissions. With two eligible
 authors, a room proposal alone can disclose the choice of either
-one. Under the [proposed r1 limits](112-nymosium/hidden-use-counting-experiment.md#verdicts)
-expect rejection of every layout enabling either purpose. Even
-one permitted outcome can settle a previously unknown fact.
-Test additional exposure separately on equal outputs.
+one. That conclusive observation suffices to reject r1. An
+equal-output comparison concerns additional exposure only.
 
 Order changes privately, outside audience status. Require the
 current private predecessor only to opt in. Set the signed
@@ -612,9 +614,10 @@ in H. These are design candidates only.
 
 **Implementation and acceptance.** Reuse [P015's first-emission checks](015-nym-certificates-and-renewal-baseline.md#h-coordination)
 and [S011's projection boundary](../60-solutions/011-whisper/011-whisper-impl.md#private-coordination).
-Keep historical evidence separate from live status. In r1 serve
-only verified historical pairs through the local view and change
-feed. Neither reads nor subscriptions may invoke MPC. See [HC01–HC08](112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance).
+Model the historical pair separately from live status. Neither
+reads nor subscriptions may invoke MPC. Use only the
+[retained controls](112-nymosium/hidden-use-counting-experiment.md#execution)
+from [HC01–HC08](112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance).
 
 #### 5.2. A probabilistic invitation in H {#h-invitation}
 
@@ -646,8 +649,8 @@ No invitation can authorize disclosure.
 
 | ID | Task | Status | Dependencies | Acceptance |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Define the post-Alpha private coordination decision | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), P015 contextual first emission, P013-COORD-002 r1 for permission inputs | P013, P015 and S011 owners pin the question, fixed schedule, both tick modes and calendars, quota and reserve checks, both witness plans, reconciliation budget, required completion, independent closure, atomic pair and historical read model. Use the frozen contract to supply an independent executable reference for [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) and HC01–HC08. Check the [P112-025 dispositions](112-nymosium/hidden-use-counting-experiment.md#accounting) and all six boundary probes. Supply the coordination reference to P112-027 independently of ADC. Report coordination separately to P112-018. With P013-ADC-012 supply the joint HC02 and HC08 controls for the MV3 review. No live authority. |
-| P013-COORD-002 | Supply the [r1 private participation reference](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [P015 scope](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | P013 and S011 owners model the private order, the shared two-unit limit, free redundant refusals, withdrawal races, expiry at evaluation and acceptance, retry and restore. Check same-original floods, both expiry plans, visible retractions of counted and uncounted reports, offline refresh and phase closure. Test the closed roster, shared control, audience polling and final absence. Score consent separately from authorship. Check the worst admitted joint consent rate, certainty on individual outcomes and equal-output controls. Supply independent ordered permission histories to P013-COORD-001 and P112-027. Derive [HI01 and HC outcomes](112-nymosium/hidden-use-counting-experiment.md#participation-review) for both permission checks, including separate authorities, I2, I3, correction and erasure. Review actual views with P112-017 and P112-018. No live signing use. |
+| P013-COORD-001 | Model the rejected exact coordination result in H | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), P015 first emission and P013-COORD-002 r1 | P013, P015 and S011 supply independent synthetic histories to [P112-027](112-nymosium/hidden-use-counting-experiment.md#execution). Reproduce MV2, HC02 permission inference and HC08 scores including the zero controls. Combine with P013-ADC-012 for MV3. Record the frozen G1 rejection in P112-018. Skip pair execution. |
+| P013-COORD-002 | Supply the [r1 private participation reference](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [P015 scope](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | P013 and S011 owners model the private order, the shared two-unit limit, free redundant refusals, withdrawal races, expiry at evaluation and acceptance, retry and restore. Check same-original floods, both expiry plans, visible retractions of counted and uncounted reports, offline refresh and phase closure. Test the closed roster, shared control, audience polling and final absence. Score consent separately from authorship. Check the worst admitted joint consent rate, certainty on individual outcomes and equal-output controls. Supply only control histories for P013-COORD-001. Execute shared mechanisms in P112-027 where r2 uses them. Derive [HI01 and HC outcomes](112-nymosium/hidden-use-counting-experiment.md#participation-review) for both permission checks, including separate authorities, I2, I3, correction and erasure. Review actual views with P112-017 and P112-018. No live signing use. |
 | P013-COORD-003 | [Neutral invitation](#h-invitation) in H | todo | P013-COORD-002 order and limits, P112-028, P015 and S011 | Supply P112-027 with the independent [HA01–HA03 and HA06–HA08](112-nymosium/hidden-use-counting-experiment.md#action-tests) reference. Test zero weight, I3, exclusive expiry, both withdrawal orders, fixed text and policy link, silence, one decision across replicas, ordinary meetings and independent room consent. Reject an exact pair or inferred interest. |
 
 ### 6. Explicit consent gate

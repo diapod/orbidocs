@@ -302,8 +302,9 @@ Przy sprawdzaniu warunków ujawnienia pogłoski
 przewiduje wspólne obliczenie przez kilka stron (MPC). O tym,
 które źródła należy pominąć, rozstrzyga się wewnątrz tego obliczenia.
 [P112-025](112-nymosium/hidden-use-counting-experiment.md#fixture)
-określa scenariusze dla profilu H. P112-027 sprawdza je na
-syntetycznych zgłoszeniach. Porównaj przypadek, w którym wycofanie
+określa scenariusze dla profilu H. Po odrzuceniu r1 P112-027
+zachowuje [próby kontrolne](112-nymosium/hidden-use-counting-experiment.md#execution)
+na danych syntetycznych. Porównaj przypadek, w którym wycofanie
 wpływu zmienia wynik, z takim, w którym próg
 nadal jest osiągnięty. Wynik nie zawiera liczby źródeł ani listy
 pominiętych. W obu profilach H stosuj I3 prywatnie
@@ -493,8 +494,11 @@ i kworum inline.
 
 #### 5.1. Prywatna koordynacja w profilu H po alfie {#private-coordination}
 
-Para dokumentująca przekroczenie progu służy jako próba kontrolna
-w r1. W r2 badamy [zaproszenie](#h-invitation).
+**Tylko model kontrolny, 2026-12-31.** [Decyzja w P112-025 r1](112-nymosium/hidden-use-counting-experiment.md#design-review)
+wyklucza koordynację opartą na dokładnym wyniku w H i H+hold.
+Poniższa procedura określa, co można zaobserwować w syntetycznej
+historii. Pomijamy próby emisji pary. Oba warianty pozostają
+wyłączone. W r2 badamy [zaproszenie](#h-invitation).
 
 **Propozycja z 2026-12-30.** Wspólnota może dowiedzieć się, że
 wystarczająco wiele niezależnych źródeł uzasadnia propozycję
@@ -540,19 +544,16 @@ zgody dla danego zgłoszenia, kręgu odbiorców i epoki. Uprawnienie
 do publikacji z P015 pozostaje bez zmian. Profil określa zamknięty zbiór
 organów prowadzących sprawy. Bez ADC profil H domyślnie wskazuje
 organ niezależny od autorytetu projekcji. Przy ADC sprawę nadal
-prowadzi organ liczący. Przed włączeniem koordynacji sprawdź dany
-układ w [HC08](112-nymosium/hidden-use-counting-experiment.md#inference).
+prowadzi organ liczący. Oba układy sprawdź w [HC08](112-nymosium/hidden-use-counting-experiment.md#inference).
 Przy dwóch źródłach i znanej sankcji I3 nawet czytelnik może
 z braku pary po terminie doręczenia wywnioskować, że osoba objęta
 sankcją zabrała głos w sprawie. Dla każdego obserwatora sprawdź
 najwyższą dopuszczalną częstość jednoczesnego obowiązywania obu
 zgód. Gdy do progu potrzeba zgody obu osób, sama propozycja
 pokoju ujawnia decyzję każdej z nich. Już jeden dopuszczalny
-wynik może przesądzić o wcześniej nieznanym fakcie. Przy
-[zasadach proponowanych w r1](112-nymosium/hidden-use-counting-experiment.md#verdicts)
-spodziewamy się odrzucenia każdego układu, który dopuszcza
-ujawnienie treści lub koordynację. Przy identycznych wynikach
-sprawdź, co dodatkowo ujawnia sposób ich uzyskania.
+wynik może przesądzić o wcześniej nieznanym fakcie. To wystarcza
+do odrzucenia r1. Porównanie przypadków o identycznych wynikach
+dotyczy tylko dodatkowych informacji ujawnianych przez mechanizm.
 
 Organ ustala kolejność zmian prywatnie, poza statusem dostępnym
 odbiorcom. Tylko udzielenie zgody wymaga wskazania aktualnej
@@ -654,10 +655,10 @@ progu. W H odrzucaj stare i nieznane zestawienia wersji.
 **Zalecenia implementacyjne i odbiór.** Wykorzystaj
 [reguły pierwszej emisji z P015](015-nym-certificates-and-renewal-baseline.md#h-coordination)
 i [podział odpowiedzialności z S011](../60-solutions/011-whisper/011-whisper-impl.md#private-coordination).
-Oddziel dowód historyczny od bieżącego statusu. W próbie r1
-lokalny widok i strumień zmian pokazują tylko zweryfikowane
-pary historyczne.
-Ani odczyt, ani subskrypcja nie mogą uruchamiać MPC. Zobacz [HC01–HC08](112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance).
+W modelu oddziel historyczną parę od bieżącego statusu. Ani odczyt,
+ani subskrypcja nie mogą uruchamiać MPC. Uwzględnij tylko
+[zachowane próby kontrolne](112-nymosium/hidden-use-counting-experiment.md#execution)
+z [HC01–HC08](112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance).
 
 #### 5.2. Zaproszenie do rozmowy w profilu H {#h-invitation}
 
@@ -695,8 +696,8 @@ ujawnienia treści.
 
 | ID | Zadanie | Status | Zależności | Kryteria odbioru |
 | --- | --- | --- | --- | --- |
-| P013-COORD-001 | Określić zasady prywatnej koordynacji po alfie | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), pierwsza emisja kontekstowa P015, P013-COORD-002 r1 w zakresie zgody | Właściciele P013, P015 i S011 ustalają pytanie, stały harmonogram, oba tryby przydziału taktów i oba kalendarze naboru, kontrolę limitów i rezerwy, oba tryby poświadczania, czas na rozliczenie, obowiązek zatwierdzenia, niezależne zamknięcie rozliczeń, niepodzielny zapis pary i widok historyczny. Na podstawie zamrożonego kontraktu dostarczają niezależny, wykonywalny model odniesienia dla [MI01–MI05](112-nymosium/private-threshold-counting.md#reference) i HC01–HC08. Sprawdzają [rozliczenie punktów w P112-025](112-nymosium/hidden-use-counting-experiment.md#accounting) i sześć prób granicznych. Przekazują model do P112-027 niezależnie od ADC. Do P112-018 zgłaszają osobny wynik dla koordynacji. Wspólnie z P013-ADC-012 dostarczają próby łączące oba zastosowania w HC02 i HC08 do oceny MV3. Zadanie nie uprawnia do uruchomienia profilu. |
-| P013-COORD-002 | Dostarczyć [model odniesienia dla prywatnej zgody na udział w r1](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [zakres P015](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | Właściciele P013 i S011 modelują prywatną kolejność zmian, wspólny limit dwóch jednostek, odmowę bez obciążenia limitu, wyścigi z wycofaniem, wygaśnięcie przy ocenie i zatwierdzeniu, ponowienia i odtwarzanie. Sprawdzają zalew żądań dla tego samego zgłoszenia, wygaśnięcie w obu trybach, widoczne wycofania wpisów uwzględnionych i pominiętych, odświeżenie polityki podczas nieobecności autora i zamknięcie fazy. Sprawdzają zamknięty zbiór organów, wspólną kontrolę, odpytywanie o status sprawy przez odbiorców i brak pary po terminie doręczenia. Osobno oceniają wnioskowanie o zgodzie i o autorstwie. Uwzględniają najwyższą dopuszczalną częstość współwystępowania zgód, pewność wniosku z pojedynczej obserwacji oraz próby z identycznym wynikiem. Dostarczają niezależne, uporządkowane historie zgody do P013-COORD-001 i P112-027. Wyprowadzają [wyniki HI01 i HC](112-nymosium/hidden-use-counting-experiment.md#participation-review) dla obu sprawdzeń zgody, również przy rozdzieleniu organów, I2, I3, korekcie i kasowaniu danych. Z właścicielami P112-017 i P112-018 sprawdzają widoki poszczególnych ról. Zadanie nie uprawnia do użycia klucza w działającym systemie. |
+| P013-COORD-001 | Opracować model kontrolny odrzuconej koordynacji w H | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), pierwsza emisja P015 i P013-COORD-002 r1 | Właściciele P013, P015 i S011 dostarczają do [P112-027](112-nymosium/hidden-use-counting-experiment.md#execution) niezależne historie syntetyczne. Odtwarzają MV2, wnioskowanie o zgodzie w HC02 i oceny HC08, w tym próby z wynikiem zerowym. Łączą je z P013-ADC-012 w MV3. W P112-018 odnotowują odrzucenie w G1. Pomijają wykonanie emisji pary. |
+| P013-COORD-002 | Dostarczyć [model odniesienia dla prywatnej zgody na udział w r1](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [zakres P015](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | Właściciele P013 i S011 modelują prywatną kolejność zmian, wspólny limit dwóch jednostek, odmowę bez obciążenia limitu, wyścigi z wycofaniem, wygaśnięcie przy ocenie i zatwierdzeniu, ponowienia i odtwarzanie. Sprawdzają zalew żądań dla tego samego zgłoszenia, wygaśnięcie w obu trybach, widoczne wycofania wpisów uwzględnionych i pominiętych, odświeżenie polityki podczas nieobecności autora i zamknięcie fazy. Sprawdzają zamknięty zbiór organów, wspólną kontrolę, odpytywanie o status sprawy przez odbiorców i brak pary po terminie doręczenia. Osobno oceniają wnioskowanie o zgodzie i o autorstwie. Uwzględniają najwyższą dopuszczalną częstość współwystępowania zgód, pewność wniosku z pojedynczej obserwacji oraz próby z identycznym wynikiem. Do P013-COORD-001 dostarczają tylko historie kontrolne. W P112-027 sprawdzają wspólne mechanizmy w zakresie wykorzystanym w r2. Wyprowadzają [wyniki HI01 i HC](112-nymosium/hidden-use-counting-experiment.md#participation-review) dla obu sprawdzeń zgody, również przy rozdzieleniu organów, I2, I3, korekcie i kasowaniu danych. Z właścicielami P112-017 i P112-018 sprawdzają widoki poszczególnych ról. Zadanie nie uprawnia do użycia klucza w działającym systemie. |
 | P013-COORD-003 | [Neutralne zaproszenie](#h-invitation) w H | todo | Kolejność i limity P013-COORD-002, P112-028, P015 i S011 | Dostarczyć do P112-027 niezależny model dla [HA01–HA03 i HA06–HA08](112-nymosium/hidden-use-counting-experiment.md#action-tests). Sprawdzić zerową wagę, I3, wygaśnięcie zgody, obie kolejności wycofania i zatwierdzenia, stałą treść i odnośnik do reguły, ciszę, jedną decyzję dla wszystkich replik, zwykłe spotkania i osobną zgodę na dołączenie do pokoju. Odrzucić emisję pary z r1 i przypisanie zainteresowania na podstawie zaproszenia. |
 
 ### 6. Jawna bramka zgody {#6-explicit-consent-gate}

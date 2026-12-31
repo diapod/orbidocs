@@ -1542,16 +1542,16 @@ result. The H and late-binding trials have separate verdicts.
 
 ## Next actions
 
-1. Build two independent executable references for [revision 1](#design-review).
+1. **2026-12-31, H assignment.** The [P112-025 r1 rejection](hidden-use-counting-experiment.md#design-review)
+   leaves [C-01–C-07 and MI01–MI05](#design-review) intact.
    [P013-ADC-012](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)
-   checks disclosure.
+   retains the executable disclosure reference for P112-010.
    [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination)
-   checks first emission. Report MI01–MI05 separately for each.
-   Keep the implementation and privacy questions open until tested.
-2. P112-027 runs H first with one verdict per purpose and a
-   separate joint verdict. Return per-case evidence or a reason to
-   stop to [P112-018](persona-proof-feasibility.md#verdicts). Record
-   privacy, enforcement and feasibility separately. No trial here
+   supplies the independent synthetic coordination controls.
+2. Apply the [P112-027 execution split](hidden-use-counting-experiment.md#execution)
+   to [H acceptance](#coordination-acceptance). Report the negative
+   controls, skipped mechanics and reused checks separately to
+   [P112-018](persona-proof-feasibility.md#verdicts). No trial here
    enables a profile or closes NP08 on other surfaces.
 3. P112-010 reuses the common checks with its own inputs and
    [LC01–LC08](../112-nymosium.md#late-context-acceptance). Neither

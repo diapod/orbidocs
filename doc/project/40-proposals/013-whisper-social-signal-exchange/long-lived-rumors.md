@@ -428,6 +428,11 @@ has one declared use:
 ## Private participation in H {#coordination-participation}
 
 **P013-COORD-002, revision 1 for design review, 2026-12-31.**
+The [negative result for P112-025 r1](../112-nymosium/hidden-use-counting-experiment.md#design-review)
+leaves this input under review. Model the permission observations
+for HC02 and HC08 without implementing the rejected pair. Exercise
+reused ordering rules separately for each successor purpose.
+
 An author can allow one protected original to count toward [proposing a room](../013-whisper-social-signal-exchange.md#private-coordination).
 Keep publication, ADC disclosure and membership independent. Fix
 the rule for unprotected reports separately in each run. Reuse the
@@ -448,10 +453,10 @@ covered handover or defer the affected decision.
 
 For H coordination without ADC, default to separate controllers
 for cases and projection. With ADC keep the condition's counting
-authority. Before enabling coordination review the roster and
+authority. In the control model review the roster and
 test what each operator can infer from its own inputs and public
 delivery in [HC08](../112-nymosium/hidden-use-counting-experiment.md#inference).
-If no layout passes, leave coordination disabled. Never select
+Keep exact coordination disabled in both layouts. Never select
 an authority based on a private choice.
 
 The same authority checks case validity and orders participation

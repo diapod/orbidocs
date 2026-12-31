@@ -1715,7 +1715,7 @@ before enrollment and on material change.
   If one of two authors is known to have agreed, the proposal
   itself can disclose the other's choice. Even without that knowledge
   a pair can reveal both choices when both are necessary. Explain
-  the [expected r1 rejection](112-nymosium/hidden-use-counting-experiment.md#verdicts)
+  the [frozen r1 rejection](112-nymosium/hidden-use-counting-experiment.md#design-review)
   in the synthetic preview. Enable no live control for that profile.
   Show scope, fixed terms and the opt-in limit without querying
   usage. A refresh preserving the terms needs no action. If terms

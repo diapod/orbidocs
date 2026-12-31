@@ -108,7 +108,8 @@ Ani I3, ani korekta decyzji nie powodują publicznej zmiany statusu
 poszczególnych źródeł. Osobno sprawdź blokadę nowych publikacji
 u nadawcy i w Agorze.
 
-P112-027 realizuje [scenariusze P112-025 r1](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#fixture).
+P112-027 zachowuje [próby kontrolne r1](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#execution).
+Dalsze próby dotyczą mechanizmów wykorzystywanych w r2.
 Sprawdź oba wykluczenia wyłącznie w modelu na danych syntetycznych,
 nawet gdy próg nadal jest osiągnięty. Przeprowadź niezależne
 [próby graniczne](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#boundaries)
@@ -410,7 +411,7 @@ nie otwierają zakończonej decyzji.
 
 **Próba kontrolna r1.** Dla [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.pl.md#private-coordination)
 sprawdź [scenariusz koordynacji P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture)
-osobno od ujawnienia treści. W wyznaczonym terminie zatwierdź parę
+wyłącznie w modelu syntetycznym. Model przewiduje zatwierdzenie pary
 rekordów dopiero po uzyskaniu pozytywnego wyniku i sprawdzeniu
 aktualności danych zgodnie z P015. Pokaż wynik historyczny, np.
 „W chwili zgłoszenia propozycji pokoju próg był osiągnięty”.
@@ -451,16 +452,15 @@ Późniejsze wycofanie nie zmienia historii. Ani udzielenie zgody,
 ani jej wycofanie nie wymaga ponownego użycia nyma i nie zmienia
 zgody na ujawnienie treści.
 
-Sama para może ujawnić decyzję autora. Przy [proponowanych zasadach](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#verdicts)
-spodziewamy się odrzucenia każdego układu r1, który dopuszcza
-ujawnienie treści lub koordynację. Obie funkcje w H pozostają
-wyłączone.
+Sama para może ujawnić decyzję autora. [Zamrożona decyzja](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#design-review)
+wyklucza każdy układ H, który dopuszcza ujawnienie treści lub
+koordynację według r1. Obie funkcje pozostają wyłączone.
 
 Przy odtwarzaniu stanu, częściowym doręczeniu i budowie osobnego
 widoku lokalnego stosuj [zalecenia implementacyjne](011-whisper-impl.md#private-coordination).
 Późniejsze I3 nie zmienia opublikowanej pary. Jeśli czynność wymaga
 bieżącego poparcia, wstrzymaj ją do czasu uzyskania odrębnego,
-aktualnego upoważnienia. To plan badań. Zakres dotychczasowej
+aktualnego upoważnienia. To model kontrolny. Zakres dotychczasowej
 kwalifikacji pozostaje bez zmian.
 
 <a id="planned-assessment-exposure-in-curation"></a>

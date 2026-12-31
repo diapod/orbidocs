@@ -766,8 +766,8 @@ revives. Give observers the public archive and timed status outputs.
 Record candidate pairs before and after each round and the accuracy
 of matching W1 to W2 against the known fixture. Include X2 separately.
 A sparse round may isolate the pair. Require detection and disclosure
-of this control. Also run [MH03](hidden-use-counting-experiment.md#disclosure-acceptance)
-on private outcomes and observable release timing. In HC08 compare
+of this control. In the [retained r1 model](hidden-use-counting-experiment.md#execution)
+use MH03 to derive MV1 from the release outcome. In HC08 compare
 [first-emission timing](private-threshold-counting.md#emission-inference)
 alone and alongside disclosure, including both owners' views.
 In H only the synthetic reference checks the individual

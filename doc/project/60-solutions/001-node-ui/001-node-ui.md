@@ -504,8 +504,8 @@ visibility including combined roles. Show how final silence
 can reveal participation to a separate case authority or a
 reader who expects both sources to opt in.
 Show how a proposal can settle a private choice, including when
-both permissions were previously unknown. Explain why r1 would
-fail the proposed test. Compare ordinary refresh with phase closure
+both permissions were previously unknown. Explain why r1 fails
+the [certainty rule](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#verdicts). Compare ordinary refresh with phase closure
 on changed terms. Explain the source limit without showing usage.
 Distinguish an exact retry, a free refusal of a redundant opt-in
 and a fresh opt-in after recorded withdrawal that can set a new

@@ -763,7 +763,8 @@ Require separate review for [independent release evidence](013-whisper-social-si
 No existing auxiliary signing use or exact threshold proof covers
 these new purposes. The pair rules below apply to r1.
 
-**Proposed, 2026-12-30.** For [P013-COORD-001](013-whisper-social-signal-exchange.md#private-coordination)
+**Control model only, 2026-12-31.** The [P112-025 r1 decision](112-nymosium/hidden-use-counting-experiment.md#design-review)
+excludes pair emission in H and H+hold. For [P013-COORD-001](013-whisper-social-signal-exchange.md#private-coordination)
 reuse the [contextual profile](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#source-profile-and-ordering)
 as the clear reference. Keep admission distinct from current weight.
 Verify the complete local inventory, authenticated publication time,

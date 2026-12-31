@@ -289,7 +289,7 @@ Status values:
 
 | Work item | Status | Evidence / remaining work |
 | --- | --- | --- |
-| [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination) in H | deferred | Compare [HC01–HC08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-acceptance) against [P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture) in P112-027. Verify the first pair and every later ineligible point separately. Require a reviewed profile, operator mandate, proof and schema versions before runtime adoption. No change to M4, v2 or ADC. |
+| [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination) in H | deferred | Supply the [negative controls](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#execution) for MV2, MV3, HC02 consent and HC08 scores. Keep emission, signing and delivery of the exact pair out of P112-027. No change to M4, v2 or ADC. |
 | [P013-COORD-002 r1](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#participation-command) in H | deferred | Supply the independent case-command histories for [HI01 and HC](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#participation-review). Test replay across exclusion, delayed authority evidence, both orders at 300 and 454, same-original floods before authentication, free redundant refusals, expiry under both witness plans, offline refresh, visible retractions, shared and separate controllers, inference from final silence under the [HC08 consent distributions](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#inference), audience polling, expiry and restore. Keep live signing and transport disabled pending review. |
 
 **[P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-tests),
@@ -305,7 +305,10 @@ Keep both suggestion decisions out of the v2 projection and
 release journal. Use HA01–HA08 for recovery, observer comparisons
 and utility. No implementation evidence transfers from r1.
 
-**Implementation recommendations for the r1 controls, 2026-12-31.**
+**Reference behavior for the r1 controls, 2026-12-31.**
+Use the procedures below to derive synthetic observations.
+Do not implement the rejected pair. Execute shared mechanisms
+only where r2 uses them, under the r2 rules.
 
 Reuse the typed case transitions, durable acceptance and checkpoints
 of [the case authority](../../40-proposals/013-whisper-social-signal-exchange/private-case-continuity.md#one-case-authority).
@@ -323,8 +326,8 @@ Verify continuity of the counted representatives and their
 permissions without disclosing the set. Withhold on every visible
 retraction in scope between evaluation and acceptance. Compare
 against private withdrawal and a new report. Check consent, request
-and transport erasure separately from pair recovery. Test the
-expected r1 rejections separately from additional exposure.
+and transport erasure separately from pair recovery. Reproduce the
+r1 counterexamples separately from any exposure measurements.
 
 1. Use `node:whisper-core/src/contextual.rs` and the existing
    P015 contribution rules as a clear test reference. Apply the

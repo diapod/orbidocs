@@ -328,7 +328,7 @@ at commit. The experiment asks whether the owner can verify a
 threshold decision without learning the filtered count or which
 sources a remedy removed. Keep v1, its evidence, ADC-004 qualification
 and current coordination unchanged. The separate [P013-COORD-001](../013-whisper-social-signal-exchange.md#private-coordination)
-review covers first emission in H. Never encode a missing count
+model covers first emission in H. Never encode a missing count
 as zero or fabricate one from a threshold bit.
 
 **Clarification, 2026-12-30.** The [ADC-004 public statement](#adc-004-public-statement-contract-checkpoint-2026-11-17)
@@ -448,6 +448,12 @@ the combined profile.
 
 #### Acceptance for the evidence design {#private-counting-tests}
 
+Keep the full P013-ADC-012 reference for P112-010. For H the
+[frozen negative result](../112-nymosium/hidden-use-counting-experiment.md#design-review)
+limits P112-027 to [controls and reuse](../112-nymosium/hidden-use-counting-experiment.md#execution).
+Simulate the proposal and release observations for MV1 and MV3.
+Skip execution of exact disclosure in H.
+
 Prepare independent ADC reference decisions for
 [MI01–MI05](../112-nymosium/private-threshold-counting.md#reference)
 using the [existing counting rule](#counting-rule). Specify how to
@@ -465,10 +471,10 @@ or negative receipt may distinguish a withheld release. Run the
 [MV1 comparison](../112-nymosium/private-threshold-counting.md#owner-view)
 with the owner's actual knowledge. Require an independent review
 path without retaining a forbidden join. Document every unsupported
-case. Derive [MH01–MH04](../112-nymosium/hidden-use-counting-experiment.md#disclosure-acceptance)
-independently for P112-027. Verify the six proposal and release
-points per history, the original-author exclusion and the
-[separate boundary probes](../112-nymosium/hidden-use-counting-experiment.md#boundaries).
+case. Retain the [MH01–MH04](../112-nymosium/hidden-use-counting-experiment.md#disclosure-acceptance)
+reference histories. Check the original-author exclusion and
+[boundary probes](../112-nymosium/hidden-use-counting-experiment.md#boundaries)
+where r2 reuses them.
 Separate consent, voluntary submission and mandatory completion.
 Check timely hand-over followed by late delivery, and separately
 a missed first hand-over deadline. Include the
@@ -999,7 +1005,7 @@ check common prerequisites such as case closure. Test a pending ADC
 proposal across a participation change and the reverse. Only changes
 to the decision's own basis may invalidate it.
 
-Apply the [proposed r1 tests](../112-nymosium/hidden-use-counting-experiment.md#verdicts)
+Apply the [r1 certainty rule](../112-nymosium/hidden-use-counting-experiment.md#verdicts)
 even when the same operator handles both purposes. A release result
 alone can reveal participation. A room proposal alone can reveal
 one author's choice. Keep the ADC commitment rule unchanged.
@@ -2596,6 +2602,6 @@ an execution dependency of ADC-005 on LLR-009.
 | P013-ADC-009 | Sealed pre-threshold confidentiality | deferred | P013-ADC-004; cryptographic review | A mechanism in which no correlator can read protected material before N sources exist, for example threshold or escrow-style encryption. It needs a separate, proposal-grade review. |
 | P013-ADC-010 | Optional private affiliation context at disclosure confirmation | todo | P015-007–008; P013-ADC-008; P013-PEX-001 | Reuse the bounded result verifier and one host-authorized projection for UI/Agent and other consumers. Acceptance includes separate consent by the checked author, no-consent/unavailable paths with no penalty, no access to protected peer bodies, employee-as-whistleblower and employee-as-interested-party cases without an intent verdict, limited coverage/expiry, swapped-result refusal, small-group identification risk and no leakage through Agora, release proof, exports, logs or notifications. Existing counts and release authority stay identical with the feature absent, refused or unavailable; authorized context informs only the human confirmation decision. Offline synthetic fixtures qualify semantics without claiming live affiliation verification; private delivery composes the separately qualified P015-008 path. |
 | P013-ADC-011 | Lean release-ordering model before ADC-005/LLR-011 / Whisper domain owner | done | S027-009-06 pilot review; P013-ADC-001/004 contract freezes; P013-LLR-008 contract | Meet the [model gate](#lean-release-model): reviewed executable state/assumption map, checked reachable-history proofs for consent/order/narrowing/slots/replay/handoff/successor preservation, positive witnesses and guard-mutation counterexamples. Reuse S027 proof discipline and existing case laws without sharing domain authority. Pin contracts, model/toolchain and existing Rust fixtures; the subsequent LLR-011 owner comparison/qualification is separate, and ADC-005 executor/AD qualification remains open. No dependency on their completed runtime, no alpha expansion and no change to historical qualification. |
-| P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, [P112-024 r1](../112-nymosium/private-threshold-counting.md#design-review) | P013 counting and case owners independently implement the synthetic reference for [MI01–MI05](../112-nymosium/private-threshold-counting.md#reference) against the frozen design. Check mandatory completion with consent, both witness plans, a pooled private draw, [both calendars](../112-nymosium/private-threshold-counting.md#booking-calendar), [unlinkable author limits](../112-nymosium/private-threshold-counting.md#author-quota), protected capacity, isolated application expiry, verifier privacy, ADC cohort isolation and independent closure. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Derive the [P112-025 histories](../112-nymosium/hidden-use-counting-experiment.md#fixture) and dispositions. Supply executable disclosure cases to P112-027 and P112-010 independently. Check the author's fixed schedule, window margins, reconciliation budget, complete coverage, both time bounds, independent availability review and erasure under r1. Run disclosure with coordination disabled under the [HI01 applicability rule](../112-nymosium/hidden-use-counting-experiment.md#issuer-observations). With coordination enabled test unchanged ADC weight and consent across private changes. Supply the ADC side of HC02, HC08 and [MV3](../112-nymosium/private-threshold-counting.md#joint-inference) with P013-COORD-001 in the joint H trial. No change to v1 or ADC-000. |
+| P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, [P112-024 r1](../112-nymosium/private-threshold-counting.md#design-review) | P013 counting and case owners independently implement the synthetic reference for [MI01–MI05](../112-nymosium/private-threshold-counting.md#reference) against the frozen design. Check mandatory completion with consent, both witness plans, a pooled private draw, [both calendars](../112-nymosium/private-threshold-counting.md#booking-calendar), [unlinkable author limits](../112-nymosium/private-threshold-counting.md#author-quota), protected capacity, isolated application expiry, verifier privacy, ADC cohort isolation and independent closure. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Derive the [P112-025 histories](../112-nymosium/hidden-use-counting-experiment.md#fixture) and dispositions. Keep the full executable disclosure reference for P112-010. P112-027 uses only negative controls and mechanisms retained in r2. Check the author's fixed schedule, window margins, reconciliation budget, complete coverage, both time bounds, independent availability review and erasure under r1. Supply MV1 and the ADC side of [MV3](../112-nymosium/private-threshold-counting.md#joint-inference) with P013-COORD-001 in the synthetic model. Skip exact H release execution. No change to v1 or ADC-000. |
 | P013-ADC-013 | [Private review reminder](#review-reminder) in H | todo | P013-ADC-012 counting semantics, P112-028, P013-PEX-001 | Supply the P013 reference for [HA01–HA04 and HA06–HA08](../112-nymosium/hidden-use-counting-experiment.md#action-tests). Test purpose-specific opt-ins, N chosen before reservation, empty input, later epoch exclusion rules, cancellation, offline retrieval, equal polling, HI01 without invitations and separate author publication. |
 | P013-ADC-014 | [Independent evidence for release](#independent-release) in H | todo | P013-ADC-004, P013-ADC-011, P015 and P035 owner review | Supply the independent predicate, ordered intent and offline recipient reference to P112-027 for HA05–HA06 and HA08. Check prior public schedules, publication alone, both modes, private dependencies, amendments, holds, proof substitution, expiry, lost replies and forbidden combinations. No private counting dependency. |

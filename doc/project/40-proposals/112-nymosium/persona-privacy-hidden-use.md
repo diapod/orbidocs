@@ -345,11 +345,13 @@ Do not add an owner view of a comparison, draw, quota identity or
 another party's reaction. A new view, use or clock needs review
 before admission.
 
-Keep the [proposed r1 output rules](hidden-use-counting-experiment.md#verdicts)
-for MV1 and MV2 separate from the P112-027 measurements. A pivotal
-source or a single unknown permission can be disclosed by the
-result alone. Every layout using either r1 purpose admits such
-histories. Expect rejection if the proposed limits are adopted.
+The [frozen r1 decision](hidden-use-counting-experiment.md#design-review)
+rejects either exact output at G1 in H and H+hold. Holds add no
+weight and both layouts admit decisive histories. Follow the
+[P112-027 split](hidden-use-counting-experiment.md#execution) for
+all r1 NP cases below. Reproduce the inference controls, skip
+exact release and pair execution and measure reused mechanisms
+only in their new scope. Further exposure remains unresolved.
 
 Use [P112-018's controls](persona-proof-feasibility.md#inference)
 on each ordinary and joint view, including administrators, replicas,
