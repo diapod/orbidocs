@@ -442,6 +442,12 @@ Current permission is evaluated again when its required evidence expires or the
 local authority/status view changes; a cached cryptographic result is not a
 cached authorization. Numerical limits and revocation merge rules stay per profile.
 
+**Related draft, 2026-12-31.** [P115 §3](115-scoped-subjects-and-identity-presentation.md#contract)
+separates receiver constraints, supplied declarations and checked facts
+before projecting an operation-specific view. Its reuse review starts
+from this contract. A projection carries no independent grant and
+cannot replace exact evidence for verification or reconciliation.
+
 [P013's family matrix](013-whisper-social-signal-exchange.md#portable-verification-profiles)
 applies this contract to the new Whisper mechanisms. P076 is one existing
 qualification precedent for a bounded carrier and a zero-fetch consumer test;

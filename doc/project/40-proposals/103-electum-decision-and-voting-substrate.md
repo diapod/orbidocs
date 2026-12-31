@@ -1039,6 +1039,22 @@ A local persona selection for a secret mode cannot authorize publishing
 its key. Reject unsupported modes. P103-012 retains the separate
 anonymous eligibility and per-decision work.
 
+**Owner review, 2026-12-31.** [P115 pilot C](115-scoped-subjects-and-identity-presentation.md#pilot-c)
+uses synthetic rosters only. Publishing the snapshot can link a member
+to a standing nym before voting. For P103-021 review a default of one
+identity presentation per unit, preserving required threshold signatures.
+Before publishing any such link, review exact holder consent, permitted
+audiences and combined views with P112. Refusing disclosure cannot
+silently remove a member. No dual presentation is admitted here.
+
+Settle [persona timing](115-scoped-subjects-and-identity-presentation.md#ballot-time)
+with P112 before live use. The proposal checks the persona grant on
+each revision's admission and retains that fact for tally. Decide
+whether tally or later use requires a distinct current check. Preserve
+[the snapshot](#electorate), [proxy reversion](#delegation) and
+[key authority at closure](#bundles), including witnessed revocation
+and the consumer's compromise rule. This review changes no voting mode.
+
 ## Invariants
 
 1. A verdict is authoritative only through recomputation from artifacts. A

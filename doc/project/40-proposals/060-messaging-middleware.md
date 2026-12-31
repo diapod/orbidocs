@@ -563,6 +563,12 @@ sender only if the existing passport and relationship authorize it.
 Review what the inline delegation in §5 reveals before introducing
 a public persona. Refuse an incompatible disclosure choice.
 
+[P115 pilot D](115-scoped-subjects-and-identity-presentation.md#pilot-d)
+proposes a consumer test for P060-040 and P112-023. Check disclosure
+in the intended contact and isolation from a second contact. Ordinary
+delivery must still work without an introduction when independently
+authorized. Retiring the introduction changes no mailbox grant.
+
 #### Recipient Mailbox Resolution
 
 After the acceptor has passed AD, passport, scope, and `contacts`

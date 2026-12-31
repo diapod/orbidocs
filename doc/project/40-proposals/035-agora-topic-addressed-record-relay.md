@@ -2755,6 +2755,15 @@ badly signed outer envelope cannot consume a valid presentation nonce. The path 
 disabled by default and fails closed unless trusted council issuers and fresh local
 revocation snapshot metadata are configured.
 
+**Field provenance, 2026-12-31.** The nonce, validity bounds and
+`linkability/max` arrive in the author's scoped request. Verification
+against those values alone cannot demonstrate a fresh Agora challenge
+or a receiver-selected disclosure limit. Agora independently sets the
+expected audience, derives the candidate context and supplies local
+trust and time. [P115 pilot A](115-scoped-subjects-and-identity-presentation.md#pilot-a)
+compares Room with this path, including reverification for the identical
+record ID after a downstream failure. This comparison adds no authority.
+
 **Required Alpha integration.** [P112-006](112-nymosium.md#admission)
 adds a mandatory current eligibility check on covered publications.
 Keep the P081 candidate projection above, including the outer signature

@@ -1616,6 +1616,15 @@ evidence) · `[!]` blocked/needs decision.
   current-certificate claim, then calls independent local policy and the existing live
   transport authorization. Tests prove a valid proof can still be denied by Room policy.
 
+- [ ] **Follow-up, 2026-12-31, P081-025.** At Node `1e42bfea5` the
+  service method has test callers only. The shared runtime consumes a
+  valid nonce before Room compares the audience, room, joining nym and
+  current-certificate claim. Record this baseline in
+  [P115 pilot A](115-scoped-subjects-and-identity-presentation.md#pilot-a).
+  Review checking context and verified subject before reservation.
+  Preserve one durable winner and local policy after binding. Trace a
+  real join caller before claiming end-to-end admission.
+
 ### Phase 2 — Live transport contract
 
 - [x] Define `room-live-message.v1` and the transport contract (auth via room-scoped

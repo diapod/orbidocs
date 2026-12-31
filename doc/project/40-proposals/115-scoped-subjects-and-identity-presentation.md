@@ -1,6 +1,7 @@
 # Proposal 115: Scoped Subjects and Identity Presentation
 
 Status: **Proposed (Draft)**. Date: **2026-12-31**.
+Revision 2, **2026-12-31**. [Review and scope](#revision-2).
 Release scope: **post-Alpha, opt-in by operation**.
 [Implementation tracker](#tracker) · [Decision record](#decision)
 
@@ -12,7 +13,8 @@ Based on:
   Preserve minimal disclosure and require evidence for continuity.
 - [Challenge 002](../10-challenges/002-sybil.md) and
   [Challenge 097](../10-challenges/097-fresh-identity-messaging-onboarding.md).
-  Count the right unit while allowing a fresh identity where the operation permits one.
+  Count the right unit while allowing a fresh identity where the
+  operation permits one.
 - [P032 shared verification operations](032-key-delegation-passports.md#shared-verification-operations),
   [P081 scoped claims](081-horizontal-protocol-primitives.md) and
   [P112 personas](112-nymosium.md#personas).
@@ -29,7 +31,13 @@ key or an admitted nym demonstrated control.
 **The family decides which presentations can fill each role.** A service
 that requires named attribution keeps it. A service that needs only a
 room-bound fact can omit the underlying identifier from its business
-logic. Neither service needs to discover the person behind a nym.
+logic. Neither calculation requires a general lookup of the person
+behind a nym. A published roster can still disclose a specific link.
+
+**Substitution requires two checks.** Equivalent presentations must
+give the same domain decision. Each disclosure, including what can be
+learned by combining visible records, must also be permitted. Equal
+results never authorize publishing the link between presentations.
 
 This draft adds no accepted credential, public lookup, signing operation,
 wire format or authority. Existing family contracts and release gates,
@@ -49,7 +57,9 @@ Two different forms of reuse already have concrete starting points.
 - **One presentation mechanism, several operations.** P081-014 and
   [S043](../60-solutions/043-horizontal-protocol-primitives/043-horizontal-protocol-primitives.md)
   describe scoped claims in Room and Agora. Both have nym-specific
-  checks. Sharing a verifier leaves their admission decisions separate.
+  checks. Agora invokes the verifier on ingest. In the reviewed Node
+  revision, only tests call the Room adapter. Sharing verifier code
+  leaves admission separate and live Room integration unproven.
 - **Several roles, one operation.** In Node, `PolicyRecipient` in
   `identity/src/recording_recipient_policy.rs` retains a role and signer.
   `VerifiedRecipientPolicy::recipients_at` applies one validity rule to
@@ -71,7 +81,7 @@ a consumer's calculation unchanged when the verified facts are identical.
 | Principal | Who acts, and in which capacity? | A proxy acting for several members, authenticated by the permitted signer set |
 | Presentation | What exact evidence demonstrates the claimed facts? | An admitted ballot signature and applicable authorization evidence |
 | Authority | Which rule or act permits this effect, at which boundary? | The voting specification, signed roster, closed delegation set and direct override |
-| Accounting unit | What can be counted, charged, replaced or spent once? | One voting unit within this decision |
+| Accounting unit | What can be counted, charged, replaced or spent once? | A member or a block, as fixed by the electorate authority |
 
 The principal can be the subject. A key proves only the claim covered
 by its profile. A subject may have several units, and a principal may
@@ -92,9 +102,11 @@ each unit, including its scope and lifetime.
 
 These layers describe responsibilities. They do not require a single
 process to see all the inputs. Share the resolution rules across adapters.
-Run each projection where its inputs may lawfully meet. Under the
-[P112 role matrix](112-nymosium.md#knowledge-matrix), eligibility,
-issuance, private counting and publication have different views. A
+Run each projection where its inputs may lawfully meet. Preserve the
+[P112 Alpha matrix](112-nymosium.md#knowledge-matrix) for the original
+operations. The [successor matrix](112-nymosium/persona-privacy-baseline.md#views)
+adds separate private counting views for pseudonymous publication.
+Ballot, recipient and benefit views require independent admission. A
 common adapter must never assemble their union, even for diagnostics.
 Where a private check is needed, pass only the permitted request-bound
 result. If the required combination is forbidden, leave the profile closed.
@@ -111,11 +123,12 @@ or a user's local role.
 
 ### 3. Contract at the service boundary {#contract}
 
-Each family declares a **closed set of profiles per operation and version**. Its
-declaration answers all of the following before a first request.
+Each family declares a **closed set of profiles per operation and
+version**. Answer these questions before the first request.
 
 1. Which subject and principal roles are required? Which presentations,
-   suites and sources can establish each fact? Which combinations are forbidden?
+   suites and sources can establish each fact? Which combinations
+   are forbidden?
 2. Which scope comes from the receiver? Include the applicable federation,
    target, audience, direction, relationship, action and decision epoch.
    For an initially unknown author, bind the demonstrated signer to the
@@ -129,10 +142,20 @@ declaration answers all of the following before a first request.
    guards and limits on bytes, items, depth, checks and concurrent work apply?
    Missing required bounds keep the profile closed.
 
+Record provenance per field in the operation matrix. The following
+example covers the [Agora claim pair](035-agora-topic-addressed-record-relay.md#p081-scoped-claim-ingest-path).
+
+| Source | Examples | What the receiver can rely on |
+|---|---|---|
+| Independent receiver context | Expected `agora-ingest` audience, candidate digest computed by the receiver, trusted issuers, clock and local policy | Constraints against which to check the record |
+| Author-supplied request and presentation | Nonce, issued and expiry times, `linkability/max`, claimed audience and context | Signed declarations. The nonce does not prove a fresh receiver challenge. The declared bounds cannot expand receiver policy |
+| Verification under that context | Signature and candidate match, nonce match, validity at the observed time, disclosed linkage within the request ceiling | Only the checked facts. Record separately whether local limits and current status were checked and whether the nonce was reserved |
+
 Conceptually, `resolve(expected, verified, basis)` is a pure, bounded
-operation over immutable inputs. `expected` comes from the receiver,
-`verified` from the admitted profile, and `basis` names the relevant
-versions and time observation. Preserve separate results for signature,
+operation over immutable inputs. `expected` contains independent
+receiver constraints. `verified` retains the origin of each checked
+claim. `basis` names the relevant versions and time observation.
+Preserve separate results for signature,
 delegation, trust, historical admission and current status. Missing
 evidence stays explicit. A valid signature fills only its own slot.
 Resolution has three alternatives.
@@ -159,7 +182,11 @@ No common serialized subject object crosses service boundaries.
 For example, this synthetic **local projection** lets Electum check a
 direct voter's eligibility. D, S and U are fixture references. The
 instance retains the [exact ballot](103-electum-decision-and-voting-substrate.md#ballots)
-and provenance under Electum's retention policy.
+and provenance under Electum's retention policy. `roster/unit` here
+means the snapshot's `member/ref` for an individual vote. For a block
+vote use the authority's `block/ref` as the counting unit while retaining
+the member and signer evidence for verification. Keep the two namespaces
+distinct. Never infer common control from keys.
 
 ```json
 {
@@ -176,8 +203,9 @@ body, against U's signer policy. Keep the projection bound to that
 verified input for its entire use. A different ballot can have the same
 five fields. Exchanging their evidence must fail before admission.
 
-Both admitted presentations in pilot C should produce this same view
-for the same direct action. Only the eligibility calculation can use
+In C2, two authorized signers can yield this view for the same direct
+action in alternative traces. The separate rosters in C1 have distinct
+specification digests. Only the eligibility calculation can use
 this view alone with the frozen roster and relevant history. Receipts,
 revision conflicts, closure and recount require their own exact inputs.
 For a proxy, Electum derives the represented units from its delegation
@@ -198,9 +226,10 @@ decision basis. Compare those projections in tests. Exact signed bytes
 and evidence provenance can differ and remain independently verifiable.
 A representation admitted for reading need not be admitted for writing.
 
-- An explicit roster mapping can assign two permitted signers to one
-  unit. Equal key bytes across roles, joint recovery, a shared device or
-  matching labels cannot establish that mapping.
+- In the synthetic dual-presentation fixture, the roster explicitly
+  permits two alternatives for one unit. Equal key bytes across roles,
+  joint recovery, a shared device or matching labels cannot establish
+  that mapping.
 - Where equality is required, use the narrowest owner-defined reference.
   Bind it to the comparison scope. A stable hash of a global identifier
   still links uses. Keep independent private scopes incomparable.
@@ -244,8 +273,9 @@ repository root.
 | [Contact Catalog](058-contact-catalog.md), [Messaging](060-messaging-middleware.md#persona-introduction), [local relationships](065-local-relationship-layer.md) | Pairwise assignment and checks before each new effect. Compare the existing Messaging preparation guard | Relationship, direction, consent, current contact keys and local blocks. A persona introduction cannot create a route or permission |
 | [Electum](103-electum-decision-and-voting-substrate.md#persona-voting) | A profile may project an admitted signer into roster facts | Electorate, delegation, revisions, counting, receipts, challenges, secrecy and finality |
 
-Start at Node's `docs/development/reuse-index.v1.json` and trace the
-production calls. Check `authorship-operation-scope`,
+Start at Node's `docs/development/reuse-index.v1.json`. Trace actual
+callers and distinguish test entry points from production use.
+Check `authorship-operation-scope`,
 `messaging-preparation-authority`, `nym-succession-binding-verification`,
 `signature-domain-wrap`, `custody-observed-time` and
 `sqlite-writer-admission` where their respective laws apply.
@@ -268,6 +298,7 @@ a pure projection must never reserve or release a nonce.
 
 | Event | Authoritative state and effect |
 |---|---|
+| Verify and reserve | Check the exact input and record the verifier result and nonce disposition separately. The family owns the order of context checks and durable reservation. See [pilot A](#pilot-a) |
 | Resolve | Project from the supplied bounded snapshot without I/O or mutation. Return the dependencies needed to detect change |
 | Admit | Apply the operation's clock, restrictions, unit rule and current policy. An old positive cache cannot overrule newer evidence |
 | Commit | Recheck relevant versions and validity under the writer's existing serialization rule. On change, recompute or withhold. Guard the effect and its idempotency record together where transactional |
@@ -296,7 +327,8 @@ Declare which time rule governs **each dependency**.
 - **Frozen.** [P103](103-electum-decision-and-voting-substrate.md#delegation)
   evaluates standing delegation at `delegation-closes-at`. Later expiry
   during the vote cannot remove that delegation. A direct ballot can
-  still override it under the frozen rules.
+  override it. A declared conflict or withdrawal of the proxy passport
+  after opening returns delegated units under the same frozen rules.
 - **Historical.** A certificate valid at authorship can explain a
   retained record. Replaying a receipt for the exact accepted request
   makes no new publication and renews no permission.
@@ -306,7 +338,9 @@ Declare which time rule governs **each dependency**.
   revision and digest across restart and restore. Reject rollback and
   conflicting revisions. Defer on stale or incomplete coverage without
   a negative reputation finding. A known effective revocation blocks
-  further use even during an otherwise valid lease.
+  further use even during an otherwise valid lease. Applying this
+  rule to an admitted ballot at tally requires the separate
+  [Electum timing decision](#ballot-time).
 
 State the maximum delay and uncertainty for each source. A new grant
 has its own basis. Neither a stale snapshot nor a key rotation may
@@ -315,30 +349,47 @@ unseen withdrawal. Test immediately before and at the lease boundary.
 
 ### 7. Worked examples and pilots {#pilots}
 
-**A. One verifier, two admission boundaries.** Supply distinct valid
-presentations for the same synthetic nym. Start each negative control
-with a fresh nonce unless testing replay. Otherwise a spent nonce can
-hide a missing scope check.
+#### A. One verifier, two admission boundaries {#pilot-a}
 
-- Room uses `verify_json`. Bind `room-membership-admission`, the room
-  ID, joining nym and current-certificate claim. Deny in local policy
-  after verification. Repeating the spent presentation within its
-  replay window after restart must fail even though no join occurred.
-- Enable Agora's optional scoped-claim path with its required trust and
-  status inputs. Check the outer signature and `agora-ingest` candidate
-  context before nonce admission. A malformed envelope or changed
-  candidate must leave the nonce available to the original. After a
-  downstream failure, `verify_json_for_record` can reverify the same
-  record ID against its reservation. Require fresh policy checks and at
-  most one publication. Refuse a different record under that reservation.
+At Node `1e42bfea5`, Room exposes a tested service method. Agora has
+an ingest caller. Run separate fixtures with fresh nonces unless
+testing replay. A spent nonce can mask a missing scope check.
 
-Cross the inputs. Assert the exact refusal stage, nonce state and zero
-unauthorized effects. Preserve permitted omission of the optional pair.
-Reject a half-pair or malformed evidence. Where P112-006 applies, its
-mandatory eligibility check also covers direct participant publications
-and survives omission of the optional pair.
+| Boundary | Before nonce reservation | After successful reservation | Expected retry within the replay window |
+|---|---|---|---|
+| Room `verify_json` | Shared request, presentation and suite checks | Room compares `room-membership-admission`, room ID, joining nym and current-certificate claim, then applies local policy and transport authorization | Even a Room binding mismatch can spend the nonce. Replay after restart fails without a join |
+| Agora `verify_json_for_record` | Outer signature, `agora-ingest` audience, canonical candidate context and shared checks | Remaining author and admission checks, then publication if allowed | A downstream failure permits reverification for the identical verified record ID. A different record cannot take over that reservation |
 
-**B. Two roles, one calculation.** Use the
+**Room baseline.** Offer a valid pair for room X at room Y, then at X.
+Observe the first refusal and the spent nonce separately. Repeat with
+a wrong joining nym and with a correct binding denied by local policy.
+Cross the audiences using otherwise valid pairs. Distinguish invalid
+proof, which fails before reservation, from a valid proof for a different
+local operation. Assert zero unauthorized joins.
+
+**Proposed Room change.** Treat consumption on a detectable context
+mismatch as an observed implementation choice, outside the proposed
+target. Ask P070 and P081 to check independently known audience, room
+and claimed subject before reservation and to bind the verified subject
+before consuming the nonce. Keep one durable winner across concurrent
+checks. A denial by local policy after successful binding still spends
+the nonce. Require the X-after-Y attempt to reach normal admission in
+this variant. Retain the baseline result until the owners approve and
+implement the change. Qualify an actual caller separately.
+
+**Agora baseline.** Enable the optional path with its trust and status
+inputs. An invalid outer signature or mismatched candidate context
+must leave the nonce available to the original. Test downstream failure,
+restart, current policy denial and exact recovery with at most one
+publication. Vary author-supplied validity and linkage bounds against
+independent policy. Report any missing enforcement separately. Preserve
+permitted omission of the optional pair and refuse a half-pair or malformed
+evidence. Where P112-006 applies, its separate mandatory eligibility
+check also covers direct participant publications.
+
+#### B. Two roles, one calculation {#pilot-b}
+
+Use the
 [S008 forward roster](../60-solutions/008-agora/008-agora.md#forward-recording-recipient-policy)
 with an authorized owner and two distinct additional grantees, one per
 role. For equal half-open grant windows inside the policy window,
@@ -353,48 +404,104 @@ Test rollback after expiry and restart. Existing wraps and provider
 LIST/GET rights remain separate. This proves role-independent calculation
 for two distinct recipients.
 
-**C. Two presentations, one unit.** Use an offline, synthetic fixture
-based on `org-member-vote.v1` with `open-live` visibility, explicit
-delegation and revoting. The independent
+#### C. Electum projection and public disclosure {#pilot-c}
+
+Model the proposed profile offline with synthetic identities. Base it
+on `org-member-vote.v1` with `open-live` visibility, explicit delegation
+and revoting. Keep the roster finite. The independent
 [electorate authority](103-electum-decision-and-voting-substrate.md#electorate)
 supplies a signed, decision-bound snapshot. Electum cannot add members.
 Use 100 eligible members with uniform weight, a proxy passport permitting
 two delegations, a profile limit of two and a share cap of 1/20.
-Fix a test signer policy that permits both presentations for unit U.
-Run two otherwise identical histories. In the first, U uses a participant
-presentation. In the second, U uses its authorized nym. Both bind the
-decision, specification digest, unit, revision and ballot body.
-The projected count and weight must match. Evidence and published
-attribution follow the respective profiles.
 
-Exercise both presentations in one history.
+**Disclosure precedes the vote.** P103 publishes the snapshot with the
+specification. An observer can join the member reference and signer
+policy to ballots and, through a standing key, to earlier public acts.
+This can happen even if the member never votes. Before including a
+persona, show the holder the proposed entry, decision, audience, linked
+identifiers and persistence of that link. Require affirmative consent
+covering the exact disclosure before signing or publishing the snapshot.
+A wider audience or changed entry requires a new decision. Consent cannot
+override an audience restriction or confer eligibility.
 
-1. Eligible U and V delegate to a separately eligible, attributable
-   proxy. Admit the proxy passport and both grants before delegation
-   closure. Let one grant expire during the vote. When the proxy votes,
-   count its own weight and one base weight each for U and V, three in total.
-2. U uses its authorized nym to override the proxy where the frozen
-   profile permits direct override. Count one for U and two for the
-   proxy including V.
-3. Use U's participant key at the next permitted revision. Retain all
-   admitted revisions in the closure and count only the highest for U.
-   Replay that ballot. No path adds another unit for U. Swap evidence
-   between different ballot bodies with the same projection and refuse.
-4. Remove the nym authorization in a separate fixture. Refuse the nym
-   even with a valid signature. Preserve the participant path.
-5. Supply conflicting roster bindings for a direct ballot that requires
-   one unambiguous unit. Withhold the projection in both input orders.
-6. Attempt delegation in council and panel profiles. Refuse both.
-   Attempt to disclose a standing public key in a mode that prohibits
-   it. Refuse before submission. Never switch to an open ballot.
+For a future live profile propose one identity presentation per unit
+by default. A required institutional threshold can still involve several
+signing keys. Do not equate that quorum with interchangeable personal
+identities. Even a single nym can identify a member through the roster.
 
-The fixture tests the proposed boundary only. Real persona use waits for
-P103-021 and [P112-022 / NP11](112-nymosium/nym-personas-and-operation-proofs.md#electum).
-P103-012 separately owns anonymous eligibility. Sealing until close does
-not promise anonymity after opening. Existing procedural roles keep
-their required attribution.
+| Fixture | Calculation | Observation and refusal |
+|---|---|---|
+| C1. Separate histories | Use one participant presentation in one history and one authorized nym in the other. Hold unit, weight, method, revision and choice constant. Require equal eligibility, counts and weights | Use separate synthetic audiences and fixtures. Derive each snapshot and specification digest independently. Compare normalized decisions, never substitute evidence across histories. Report any links visible in each history |
+| C2. Explicit joint disclosure | In one synthetic roster authorize both alternatives for U after consent. Run the override and revote sequence below | Give the observer only the published specification, snapshot, public acts and then ballots. Require the observer to recover the participant–nym link before the first ballot and the link to an earlier act by that nym |
+| C3. Missing or insufficient consent | Omit consent, change the disclosed entry or exceed the audience limit | Refuse that snapshot before signature and publication. Preserve eligibility and headcount. Never drop U, substitute another key or publish a partial roster to continue |
 
-**D. Optional disclosure.** In two separate contacts, introduce a persona
+**Delegation histories.** Both U and V qualify independently. The
+proxy qualifies in its own right, meets at least IAL2, accepts the
+accountability and attribution terms in its passport and includes the
+required conflict-of-interest (COI) declaration on the ballot. Admit
+the passport and grants before `delegation-closes-at`. Use witnessed
+closure and the [P103 delegation rules](103-electum-decision-and-voting-substrate.md#delegation).
+Test each branch from its stated precondition.
+
+1. With no conflict, let a standing grant expire during the vote.
+   Count three units for the proxy, including its own. Transfer no
+   personal bonus. U votes directly with the nym. Count one for U
+   and two for the proxy including V.
+2. U uses its participant key at the next permitted revision. Retain
+   all admitted revisions at closure. Count only the highest for U.
+   Replay it. Swap evidence between bodies with equal eligibility
+   fields and require refusal.
+3. Separately declare a COI or withdraw the proxy passport after
+   opening. Return the delegated units and notify U and V through
+   S039. Count neither on the proxy's behalf. Allow direct votes until
+   closure. Silence counts as no vote. Test reversion after a direct
+   override as well. Never credit U twice.
+4. Refuse insufficient IAL, missing COI declaration, missing attribution
+   consent and prohibited delegation in council or panel profiles.
+   A declared conflict triggers reversion, distinct from a missing
+   declaration. Reject disclosure of a standing key in a mode that
+   forbids it before submission. Never switch to a public ballot.
+5. In a separate roster U has only a participant signer. A valid nym
+   signature fails because that signer was never authorized. Keep
+   the participant path available. Refuse ambiguous unit assignments
+   in both input orders. In a separate block fixture count one shared
+   `block/ref` once under its profile without proxy delegation.
+
+#### C. Which time governs a ballot? {#ballot-time}
+
+**Open owner decision, 2026-12-31.** P103 and P112 must agree on the
+third row before live use. The other rules stay with their owners.
+
+| Question | Boundary |
+|---|---|
+| Was U a member and which unit counts? | The authority's signed snapshot. A later membership change applies to later processes |
+| Did the roster permit this signer? | The frozen signer policy. A later presentation cannot add a signer |
+| Was this persona authorized for this use? | Proposed for modeling only. Check current status on ballot admission at the instance, with evidence bound to that admission. Check every new revision independently. Freeze that result for the admitted revision |
+| Is the signing key acceptable? | Apply [P103 §10.1](103-electum-decision-and-voting-substrate.md#bundles) at closure, or the interim receipt time where permitted. Use witnessed revocation time. Honor an earlier `compromised-since` only under the consumer's explicit rule |
+| Which delegation is effective? | The delegation closure plus the explicit override and reversion rules above |
+
+Test persona withdrawal immediately before admission, after receipt
+but before closure, and after closure before tally. Under the candidate
+rule, effective withdrawal before admission refuses the new use. Later
+withdrawal alone preserves an already admitted revision and prevents
+a further nym revision. Uncertain status at admission withholds the
+effect. Replay never supplies missing historical status.
+
+Compare with [P112's current check before new influence](112-nymosium.md#admission).
+Record whether tally or later use of the outcome creates a separate
+protected effect. Keep both readings as labeled traces until the owners
+settle the rule. Independently test witnessed key revocation, permitted
+retroactive compromise and recount with and without a changed outcome.
+A frozen persona decision cannot exempt a key from these checks.
+
+P103-021 and [P112-022 / NP11](112-nymosium/nym-personas-and-operation-proofs.md#electum)
+own live persona review and qualification by mode. P103-012 separately
+owns anonymous eligibility. Sealing until close does not promise anonymity
+after opening. Existing procedural roles keep their required attribution.
+
+#### D. Optional disclosure {#pilot-d}
+
+In two separate contacts, introduce a persona
 to just one under the proposed
 [P112-023](112-nymosium/nym-personas-and-operation-proofs.md#messaging)
 and P060-040 rules. Check that the recipient sees the intended link,
@@ -427,15 +534,29 @@ response would miss the outcome that needs reconciliation.
 
 The names below are proposed transition names for matching Rust tests.
 They do not describe an existing P115 API.
+SS01–SS07 identify scoped-subject laws independently of P112 and P113
+sanction levels. Baseline tests of existing adapters can run immediately.
+Model the relevant law before changing any transition it governs.
 
 | Law | Assumptions and property | Proposed transition and owner |
 |---|---|---|
-| I1. Presentation substitution | Define permitted alternatives independently from the projection using the owner's fixture. For the same action, scope, authoritative facts and policy, both alternatives must produce the expected eligibility and units. An unlisted signer cannot gain a grant by matching the view | `project_subject` in the profile adapter, `admit` in each consumer |
-| I2. Unit conservation | The roster or resource owner supplies unit identity. Rotation, proxy override and replay cannot give a unit extra weight or spend it twice | `apply_revision` in Electum, `commit_use` in the effect owner |
-| I3. Scope isolation | Trusted context is independently supplied. A proof for another audience, action, body, direction or epoch cannot discharge a required binding even with equal projected fields | `bind_scope` in the family verifier |
-| I4. Withdrawal and recovery | Given serialized effects and detectable state loss, effective known withdrawal blocks new uses of a current grant across replay and restore. Later expiry alone cannot alter an already frozen delegation set | `recheck_basis` and `recover_use` in the state owner |
-| I5. Evidence sufficiency | With fixed required predicates and assurance, omitting a required fact without equivalent proof always withholds admission. Evidence exceeding the combined disclosure limit also fails | `require_facts` in the adapter and local admission rule |
-| I6. Lost result | Given a retained operation record or durable unresolved hold, return a stored result only under the family's exact retry rule. Missing proof of outcome keeps the hold. A fresh presentation alone cannot bypass it | `reconcile_use` in the effect owner |
+| SS01. Presentation substitution | Define permitted alternatives independently from the projection using the owner's fixture. For the same action, scope, authoritative facts and policy, both alternatives must produce the expected eligibility and units. An unlisted signer cannot gain a grant by matching the view | `project_subject` in the profile adapter, `admit` in each consumer |
+| SS02. Unit conservation | The roster or resource owner supplies unit identity. Rotation, proxy override, reversion and replay cannot give a unit extra weight or spend it twice | `apply_revision` in Electum, `commit_use` in the effect owner |
+| SS03. Scope isolation | Trusted context is independently supplied. A proof for another audience, action, body, direction or epoch cannot discharge a required binding even with equal projected fields | `bind_scope` in the family verifier |
+| SS04. Withdrawal and recovery | Given serialized effects and detectable state loss, effective known withdrawal blocks new uses of a current grant across replay and restore. Later expiry alone cannot alter an already frozen delegation set | `recheck_basis` and `recover_use` in the state owner |
+| SS05. Evidence sufficiency | With fixed required predicates and assurance, omitting a required fact without equivalent proof always withholds admission. Evidence exceeding the combined disclosure limit also fails | `require_facts` in the adapter and local admission rule |
+| SS06. Lost result | Given a retained operation record or durable unresolved hold, return a stored result only under the family's exact retry rule. Missing proof of outcome keeps the hold. A fresh presentation alone cannot bypass it | `reconcile_use` in the effect owner |
+| SS07. Permitted disclosure | For each audience and modeled publication history, every new observable link derived under the declared join rules must be permitted by both policy and applicable consent before release. Equal eligibility cannot authorize a link | `check_disclosure` at the publication boundary, roster authority for C |
+
+For SS07 give the observer an explicit initial view and a finite set
+of permitted joins over member references, signer keys and public
+acts. Compute the links visible before and after each proposed release,
+including the snapshot alone. Check the difference against an
+independently specified allowance. Include two individually permitted
+outputs whose combination exceeds it. Show both that C2 deliberately
+reveals the expected link and that C3 cannot emit the offending entry.
+Keep confidential inputs outside the observer view. This law covers
+only modeled observations.
 
 Require reachable successes, including the proxy retaining V and a new
 legitimate grant after withdrawal. Exhibit counterexamples to counting
@@ -508,27 +629,42 @@ dated revision from its owner.
 
 ## Next Actions
 
-Freeze the operation matrix for pilots A–C against pinned Node and
-Orbidocs revisions. Run C on synthetic inputs before proposing a change
-to any live signer policy. Use D to review the boundary with private
-contact state. Return a proposed contract change to its owner before
-altering any existing profile.
+Record the current A and B behavior independently. Compare the Room
+ordering options with P070 and P081. Start C with the visibility and
+timing model alone. Bring the publication and timing choices to P103
+and P112 before proposing a live signer profile. Keep D with the
+contact owners.
+
+### Revision 2. Separate evidence and admission gates {#revision-2}
+
+**2026-12-31, proposed.** This review supersedes the
+[initial pilot and tracker sequence](#decision) in Orbidocs `8f4256c8`.
+The original sequence tied both existing adapters to future Electum
+work and left disclosure implicit. Retain the projection decision.
+Separate the pilot gates, add an observer check before publication and
+leave live ballot timing and Room nonce changes for owner decisions.
+No acceptance criterion in another proposal changes through this review.
 
 ## Implementation Tracker {#tracker}
 
 `todo` means planned work for this draft. `deferred` requires a separate
-decision or prerequisite. Acceptance of this document alone completes
-none of the implementation rows.
+decision or prerequisite. Track P115-001, -002, -007 and -008 **per
+path**. One row can have several dated results. A result for one path
+does not satisfy or block another. Record the pinned revisions, surface
+(method, caller or live deployment), assumptions and missing evidence.
+Keep baseline and revised behavior separate.
 
 | ID | Work and owner | Status | Depends on | Exit evidence |
 |---|---|---|---|---|
-| P115-001 | Operation matrix, P032 and family owners | todo | Existing contracts | Pin revisions. Fill [the contract](#contract) for A–C, including forbidden presentations, comparison scopes, freshness, limits, retention and current behavior |
-| P115-002 | Convergence review, Node and S043 owners | todo | P115-001 | Trace both real call paths per extraction. Record shared code or shared laws, rejected alternatives, placement and dependency direction in the reuse review |
-| P115-003 | State model, Lean and effect owners | todo | P115-001, P115-002 | Discharge [I1–I6](#model) under named assumptions. Include positive traces, counterexamples, model audit and mappings to Rust transitions before new stateful code |
-| P115-004 | Pilot A, Room and Agora owners | todo | P115-003 | Exercise both production adapters per [pilot A](#pilots). Distinguish one-shot denial, pre-reservation refusal and record-bound retry after restart. Report baseline and pending P112 coverage separately |
-| P115-005 | Pilot B, identity and recording owners | todo | P115-003 | Compare exact role grants, time edges, partial outcomes, successor roster and rollback through the writer. Preserve historical wraps |
-| P115-006 | Pilot C, Electum and P112 owners | todo | P115-003 | Compare synthetic Lean and Rust histories for frozen delegation, direct override, revote, conflicting bindings, swapped bodies and prohibited modes. No live ballot admission |
-| P115-007 | Recovery and disclosure review, host and family owners | todo | P115-004, P115-005, P115-006 | Inject lost replies, restarts, stale restore and concurrent withdrawals. Check role separation, combined disclosures, absence of hidden fetches and all local refusal causes |
-| P115-008 | Independent qualification, pilot owners | todo | P115-007 | After a complete diagnostic pass, run a fresh pinned series for A–C. Retain the matrix, versions, redacted results and remaining assumptions. Report each pilot and its evidence level separately |
-| P115-009 | Real persona profiles, Electum and Messaging owners | deferred | P115-008, separate family approvals | Track C and D independently. For C require P103-021 and P112-022 by mode. For D require P060-040 and P112-023, including NP12. Apply P081 and P104 reviews where relevant. These are prerequisites for P115 claims only |
-| P115-010 | Promotion review, architecture and solution owners | deferred | P115-008, demonstrated adoption | Promote only behavior with two qualified real consumers and clear ownership. Update the implementation ledger, relevant solutions and capability coverage with explicit limits. Otherwise retain just the law fixtures |
+| P115-001 | Operation matrix, P032 and family owners | todo | Existing contracts per path | Pin revisions. Fill [the contract](#contract) including field provenance, forbidden combinations, comparison scope, time, disclosure, bounds and retention |
+| P115-002 | Convergence review, Node and S043 owners | todo | P115-001 for the path | Record actual callers, tested methods and gaps. Share cases while production evidence is missing. Require two real consumers before extracting code |
+| P115-003 | State models, Lean and effect owners | todo | P115-001 for the modeled operation | Check applicable [SS01–SS07](#model), positive and negative traces and assumptions before each new stateful transition. Map to Rust at integration. Existing behavior tests do not depend on this row |
+| P115-004 | [A](#pilot-a), Room and Agora owners | todo | P115-001 A | Report tested Room method and Agora ingest separately. Check nonce order, wrong room, crossed context, exact retry, restart and zero unauthorized effects. Leave live Room open |
+| P115-005 | [B](#pilot-b), identity and recording owners | todo | P115-001 B | Exercise existing writer, grant windows, role substitution, partial results, linked removal and rollback. Preserve historical wraps |
+| P115-006 | [C model](#pilot-c), Electum and P112 owners | todo | P115-001 C | Model C1–C3, proxy reversion, block units and both timing readings in Lean under P115-003 C. Retain synthetic observer outputs and traces. No Electum implementation required |
+| P115-007 | Recovery and disclosure review, host and path owner | todo | Relevant result only, A P115-004, B P115-005, integrated C P115-011, or live Room P115-012 | Check applicable crash, withdrawal, lost reply, combined disclosure and refusal cases. Identify unexercised paths and effects |
+| P115-008 | Independent qualification, path owner | todo | P115-002 and P115-007 for that path | After diagnostic success, run a fresh pinned series for that path alone. Retain redacted evidence. A method result cannot qualify a live caller |
+| P115-009 | Real persona profiles, Electum and Messaging owners | deferred | Separate family approvals per mode | C needs P115-008 for integrated C, P103-021 and P112-022 / NP11. D needs P060-040 and P112-023 / NP12 with its own [tests](#pilot-d). Apply P081 and P104 reviews where relevant. These prerequisites govern P115 claims only |
+| P115-010 | Promotion review, architecture and solution owners | deferred | P115-008 for two real consumers of the same law | Promote only demonstrated shared behavior with clear ownership. Update implementation ledger, solutions and capability coverage. Otherwise retain just the law fixtures |
+| P115-011 | C integration, Electum and P112 owners | deferred | P115-006, P103-001, P103-002, P103-003, P103-004, P103-006, P103-013, P103-015, P103-021 and owner decisions on disclosure and [timing](#ballot-time) | Compare Lean traces to Rust admission, closure and independent recount. Verify consent before snapshot release, key status, notices, reversion and observer results. Keep synthetic integration distinct from live admission |
+| P115-012 | Live Room, P070 and P081 owners | deferred | P115-004 Room, P081-025, actual caller and P115-003 for any new transition | Trace the approved nonce order through a real caller. Check wrong-room recovery, local policy denial, concurrent use and restart. Repeat the path review before claiming production reuse |

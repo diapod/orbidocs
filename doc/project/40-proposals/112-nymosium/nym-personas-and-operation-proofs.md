@@ -424,6 +424,21 @@ anonymous participation only under P103-012 with per-decision tags.
 `sealed-until-close` cannot promise anonymity after opening. Refuse an
 unsupported mode before submission. Never fall back to an open ballot.
 
+**Joint review with P103-021, 2026-12-31.** The
+[publication matrix](persona-privacy-baseline.md#views) excludes ballot
+views. Before NP11, specify a separate view for the snapshot, ballots,
+receipts and their combination with earlier public acts. Use the
+[P115 observer fixtures](../115-scoped-subjects-and-identity-presentation.md#pilot-c)
+to test refusal before publication and informed consent to any permitted
+link. An eligible voter cannot be dropped to avoid a disclosure decision.
+
+The [timing alternative](../115-scoped-subjects-and-identity-presentation.md#ballot-time)
+would retain a successful persona check at each ballot admission.
+Determine jointly whether counting or later reliance constitutes a new
+effect under [P112 §5](../112-nymosium.md#admission). Keep the key
+revocation and recount rules of [P103 §10.1](../103-electum-decision-and-voting-substrate.md#bundles).
+Until resolved, retain both traces and keep live persona voting closed.
+
 ### F-07. Messaging {#messaging}
 
 Ola can introduce herself to an existing contact as Sowa. Use a

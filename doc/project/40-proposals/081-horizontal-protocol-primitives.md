@@ -1057,6 +1057,13 @@ The first consumers are the nym-authored Agora ingest path and the Room admissio
 path. Both consume `VerifiedClaims` as evidence and then call their own admission
 policy; neither path treats a verified claim as an authorization grant.
 
+**Evidence boundary, 2026-12-31.** At Node `1e42bfea5`, Agora calls the
+adapter on ingest. Room exercises the service method in tests. P081-014
+establishes verifier reuse. [P115 pilot A](115-scoped-subjects-and-identity-presentation.md#pilot-a)
+tracks the separate caller evidence and replay orders. A local context
+mismatch in Room can spend a nonce. Agora checks its candidate context
+before nonce reservation.
+
 The first suite adapter should reuse existing nym certificate verification and map
 only:
 
@@ -1219,3 +1226,4 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-022 | Admit signed status for Nymosium at the consuming host | todo | Mandatory for Alpha after P112-003. Reuse P081-012–014 and the P015 status checks. Bind exact scope, digest, signer mandate, coverage, revision and expiry. Reject a substituted snapshot, rollback and equivocation across restart. Supply [N11 and N17](112-nymosium.md#acceptance) reader vectors to P112-006. Distinguish stale evidence from a revoked slot and from certificate expiry. No dependency on P081-019 or the full P081-021 rollout. |
 | P081-023 | Check [persona and proof linkage](#persona-proofs) after Alpha | deferred | After P112-019 and P081-022 specify a separate admitted profile and replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP02–NP06 and NP09–NP10. Include matching and mismatched proofs, the NP04 observer comparison and erasure on failure. Bind the reviewed profile. For H profiles require hidden qualification and current local clearance without redemption signals. For hold profiles distinguish readiness from commit. Preserve existing suite behavior and host ownership of status. |
 | P081-024 | Decide [Private Reconciliation](#private-reconciliation) reuse | deferred | Assess the [P112-026 evidence](112-nymosium/private-reconciliation.md#acceptance) and independent consumer reports. Require distinct owners, mandates, units and retention clocks. Check independent closure, cohort isolation and omitted completion under PR01–PR04 and PR06. Record separate set and balance verdicts. Require PB07 or equivalent consumer evidence for amounts beyond the two synthetic PR05 branches. Defer extraction wherever evidence is missing. |
+| P081-025 | Review Room nonce order with P070 | todo | Compare valid proof for X presented at Y, invalid proof, denial after binding, concurrent use and restart. Prefer binding the expected context and verified subject before durable nonce consumption. Record a dated owner decision and model changed transitions before implementation. Preserve Agora’s record-bound retry and the one-shot Room rule after binding. Track actual caller evidence in [P115-012](115-scoped-subjects-and-identity-presentation.md#tracker). |
