@@ -298,7 +298,7 @@ design only.** Keep three deferred owner tasks for P112-027.
 | Work item | Status | Evidence / remaining work |
 | --- | --- | --- |
 | P013-COORD-003 | deferred | Reuse the private case order and withdrawal reserve with new invitation terms. Test one witnessed action or silence, fixed policy link, no threshold record, stable retries, interruption cost and independent membership. |
-| P013-ADC-013 | deferred | Test one applicable permission, one comparison at N + 1, one draw for all K places, fixed batches even without requests, hidden opt-in under HI01 and scheduled private retrieval. Exercise fresh publication with and without a prompt. No executor access. |
+| P013-ADC-013 | deferred | Test one applicable permission, K against all audience entitlements independently of drafts, one comparison at N + 1, one draw for all K places, fixed batches even without requests, competing drafts on two devices, cancellation checks after D and after restore, hidden opt-in under HI01 and scheduled private retrieval. Exercise fresh publication with and without a prompt. No executor access. |
 | P013-ADC-014 | deferred | Reuse the ordered release and offline verification boundaries. Test scheduled publication under prior public terms at proposal and commit, default confirmation, explicit preauthorization and withdrawal. Reject content predicates and suggestions as evidence. |
 
 Keep both suggestion decisions out of the v2 projection and

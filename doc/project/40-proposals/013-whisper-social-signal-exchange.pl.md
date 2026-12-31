@@ -2473,8 +2473,9 @@ wyłączonej zgody. Polityka ustala N przed naborem. Stosujemy
 N + 1 bez wykluczeń, o ile P015 gwarantuje najwyżej jedno
 źródło na uczestnika. Jedno losowanie rozstrzyga o wszystkich
 ważnych prośbach. Liczba proszących nie wpływa na szanse autora.
-Obsługujemy wszystkie K miejsc także wtedy, gdy nikt nie poprosił
-o przypomnienie.
+Przed naborem sprawdzamy, czy K miejsc wystarczy dla wszystkich
+uprawnionych do tego audytorium, także osób bez szkiców.
+Obsługujemy wszystkie K miejsc nawet przy braku próśb.
 Publikacja wymaga nowej decyzji autora.
 W [P013-ADC-014](013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
 warunkiem ujawnienia zatwierdzonego materiału może być samo

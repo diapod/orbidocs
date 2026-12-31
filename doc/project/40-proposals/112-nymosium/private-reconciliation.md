@@ -88,6 +88,8 @@ use the same completeness question on separately authorized
 synthetic inputs. One admitted group supplies one cohort unit.
 An empty group still has one due point. Places add no units. Reconcile only the
 due point's disposition, including lawful stops and gaps.
+The synthetic delivery diagnostic counts batches separately.
+It cannot change the point tally, its seal or the cohort size.
 Both committed outcomes are completed. Verify the fold by D
 even when delivery is still open. No split by result or demand.
 The ten-group injection tests screening only. Never pool real

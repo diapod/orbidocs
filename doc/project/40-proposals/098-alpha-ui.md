@@ -1681,9 +1681,9 @@ before enrollment and on material change.
   Base visibility on policy alone. Never indicate that someone
   asked. Show the audience, expiry, two-unit limit and withdrawal
   control. Do not expose activation or quota exhaustion.
-  Show the common policy minimum N + 1. One eligible source
-  can be the requester's own. One draw applies to all valid
-  requests. Explain that everyone who asks has the same 30%
+  For reminders show policy minimum N and effective minimum N + 1.
+  Count at most one source from the requester. One draw applies
+  to all valid requests. Explain that each has the same 30%
   or 70% chance before interruption or delivery loss. The
   number of requests never changes this chance. Explain that
   requesters who compare reminders share one result.

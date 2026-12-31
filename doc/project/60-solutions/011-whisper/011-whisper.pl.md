@@ -394,11 +394,16 @@ S011 dostarcza do P112-027 trzy odrębne modele odniesienia.
 - [P013-ADC-013](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
   pozwala prywatnie przypomnieć autorowi o szkicu. Uwzględnienie
   każdego zgłoszenia wymaga osobnej, domyślnie wyłączonej zgody.
-  Pokazujemy wspólny próg N + 1. P015 gwarantuje najwyżej jedno
-  źródło na uczestnika. Wliczamy także źródło autora, jeśli wyraził
-  zgodę. Jedno losowanie obejmuje wszystkie ważne prośby. Obsługujemy
-  wszystkie K miejsc także po anulowaniu i przy ciszy. Pomijamy
-  przedawnione przypomnienia. Autor sam inicjuje ewentualną publikację.
+  Pokazujemy próg N z polityki i próg N + 1 stosowany przy
+  liczeniu. Przed naborem porównujemy pojemność K z liczbą
+  wszystkich uprawnień do tego audytorium, także osób bez szkiców.
+  P015 gwarantuje najwyżej jedno źródło na uczestnika. Wliczamy
+  także źródło autora, jeśli wyraził zgodę. Jedno losowanie
+  obejmuje wszystkie ważne prośby. Obsługujemy wszystkie K miejsc
+  także po anulowaniu i przy ciszy. Przy każdej próbie odbioru
+  sprawdzamy aktualne uprawnienie i kolejność anulowań.
+  Pomijamy przedawnione przypomnienia. Autor sam inicjuje
+  ewentualną publikację.
 - [P013-ADC-014](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
   wymaga ukazania się biuletynu zgodnie z planem ogłoszonym przed
   otwarciem sprawy oraz potwierdzenia albo wyraźnego upoważnienia

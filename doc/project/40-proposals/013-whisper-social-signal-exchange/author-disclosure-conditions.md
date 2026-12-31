@@ -875,21 +875,36 @@ privacy reviews pass. No new v1 field or active executor follows.
 
 ### P013-ADC-013. A private review reminder {#review-reminder}
 
-Before intake P013 fixes one matter, epoch, audience, eligible
-source inventory, N and calendar. Show authors the rule and
-expiry. A reminder can arrive without corroboration and be
-absent with it. An explicit private request covers one author's
-own draft and recipient only. A request never authorizes release
-or supplies a contribution. The counting authority owns the
-decision. The release executor has no role.
+Before intake P013 fixes one matter, epoch, audience, source
+eligibility rule, policy minimum N and calendar. Show authors
+the effective minimum N + 1 and expiry. A reminder can arrive
+without corroboration and be absent with it. An explicit private
+request covers one author's own draft and recipient only.
+A request never authorizes release or supplies a contribution.
+The counting authority owns the decision. The release executor
+has no role.
 
 **Who can ask?** Use [the protected booking](../112-nymosium/private-threshold-counting.md#suggestion-booking).
-Allow one place per eligible author across aliases and devices.
-Bound the eligible population by K before intake. Require proof
-of the right to the draft privately. Reserve the entire schedule
-and all K channels irrespective of demand. Defer on uncertain
-isolation. Refuse an oversized plan. Submission, withdrawal,
-quota probes and replies must not expose another request.
+Before intake count all distinct entitlements in the independently
+authenticated audience snapshot, including people with no drafts.
+Assign one place per entitlement across aliases and devices. Refuse
+a population above K before intake. Defer on uncertain coverage or
+isolation. Reserve every place regardless of demand. Verify the
+right to a draft privately inside its existing place only.
+The first valid request in protected order binds that place.
+A retry cannot add a prompt. Cancellation never promotes a
+competing draft. No draft, request or withdrawal can resize
+the plan. Later joins cannot acquire unused places. Require
+the original entitlement to remain valid at request, commitment
+and every retrieval.
+Mask only the affected place on individual loss or uncertainty.
+
+Appoint the [P013 case authority](case-authority.md) for all
+places before intake, including unused ones. Its protected order
+for cancellations must remain available after point settlement.
+Creating a draft cannot register a visible case or a new channel.
+Submission, withdrawal, quota probes and replies must not expose
+another request.
 
 Require a fresh [case-key opt-in](long-lived-rumors.md#suggestion-permissions)
 per contributing original, off by default. Explain that this
@@ -912,9 +927,11 @@ authorship supply no such permission.
    missing, invalid, expired or canceled requests individually.
    With complete evidence apply cancellation first when local
    precedence is uncertain. After commitment block pending
-   delivery and retries on cancellation. Check the current
-   protected order on retrieval. Missing evidence cannot release
-   a prompt. Maintain the same batch, routes and polling for
+   delivery and retries on cancellation. Require the current
+   [case authority prefix](../112-nymosium/private-threshold-counting.md#suggestion-retention)
+   at every retrieval and retry. Only a retrieval proved to
+   precede a competing cancellation may deliver the prompt.
+   Maintain the same batch, routes and polling for
    every place even on silence, interruption or no requests.
    No readable request or delivery manifest for either operator.
    Keep the case label local and audience status unchanged.
@@ -2613,5 +2630,5 @@ an execution dependency of ADC-005 on LLR-009.
 | P013-ADC-010 | Optional private affiliation context at disclosure confirmation | todo | P015-007–008; P013-ADC-008; P013-PEX-001 | Reuse the bounded result verifier and one host-authorized projection for UI/Agent and other consumers. Acceptance includes separate consent by the checked author, no-consent/unavailable paths with no penalty, no access to protected peer bodies, employee-as-whistleblower and employee-as-interested-party cases without an intent verdict, limited coverage/expiry, swapped-result refusal, small-group identification risk and no leakage through Agora, release proof, exports, logs or notifications. Existing counts and release authority stay identical with the feature absent, refused or unavailable; authorized context informs only the human confirmation decision. Offline synthetic fixtures qualify semantics without claiming live affiliation verification; private delivery composes the separately qualified P015-008 path. |
 | P013-ADC-011 | Lean release-ordering model before ADC-005/LLR-011 / Whisper domain owner | done | S027-009-06 pilot review; P013-ADC-001/004 contract freezes; P013-LLR-008 contract | Meet the [model gate](#lean-release-model): reviewed executable state/assumption map, checked reachable-history proofs for consent/order/narrowing/slots/replay/handoff/successor preservation, positive witnesses and guard-mutation counterexamples. Reuse S027 proof discipline and existing case laws without sharing domain authority. Pin contracts, model/toolchain and existing Rust fixtures; the subsequent LLR-011 owner comparison/qualification is separate, and ADC-005 executor/AD qualification remains open. No dependency on their completed runtime, no alpha expansion and no change to historical qualification. |
 | P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, [P112-024 r1](../112-nymosium/private-threshold-counting.md#design-review) | P013 counting and case owners independently implement the synthetic reference for [MI01–MI05](../112-nymosium/private-threshold-counting.md#reference) against the frozen design. Check mandatory completion with consent, both witness plans, a pooled private draw, [both calendars](../112-nymosium/private-threshold-counting.md#booking-calendar), [unlinkable author limits](../112-nymosium/private-threshold-counting.md#author-quota), protected capacity, isolated application expiry, verifier privacy, ADC cohort isolation and independent closure. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Derive the [P112-025 histories](../112-nymosium/hidden-use-counting-experiment.md#fixture) and dispositions. Keep the full executable disclosure reference for P112-010. P112-027 uses only negative controls and mechanisms retained in r2. Check the author's fixed schedule, window margins, reconciliation budget, complete coverage, both time bounds, independent availability review and erasure under r1. Supply MV1 and the ADC side of [MV3](../112-nymosium/private-threshold-counting.md#joint-inference) with P013-COORD-001 in the synthetic model. Skip exact H release execution. No change to v1 or ADC-000. |
-| P013-ADC-013 | [Private review reminder](#review-reminder) in H | todo | P013-ADC-012 counting semantics, P112-028, P013-PEX-001 | Supply the P013 reference for [HA01–HA02, HA04 and HA06–HA08](../112-nymosium/hidden-use-counting-experiment.md#action-tests). Derive [MS01–MS07](../112-nymosium/private-threshold-counting.md#suggestion-tests) for reminders. Test K = 2 with zero, one and two requests, one N + 1 comparison and one shared outcome. Check contribution consent, later epochs, cancellation, expiry, offline retrieval, equal operator views, HI01 without invitations and separate publication. |
+| P013-ADC-013 | [Private review reminder](#review-reminder) in H | todo | P013-ADC-012 counting semantics, P112-028, P013-PEX-001 | Supply the P013 reference for [HA01–HA02, HA04 and HA06–HA08](../112-nymosium/hidden-use-counting-experiment.md#action-tests). Derive [MS01–MS07](../112-nymosium/private-threshold-counting.md#suggestion-tests) for reminders. At K = 2 test two audience entitlements with no drafts, then new drafts and zero to two requests. Refuse a third entitlement before intake. Use one N + 1 comparison and one shared outcome. Check contribution consent, later epochs, cancellation, expiry, offline retrieval, equal operator views, HI01 without invitations and separate publication. |
 | P013-ADC-014 | [Independent evidence for release](#independent-release) in H | todo | P013-ADC-004, P013-ADC-011, P015 and P035 owner review | Supply the independent predicate, ordered intent and offline recipient reference to P112-027 for HA05–HA06 and HA08. Check prior public schedules, publication alone, both modes, private dependencies, amendments, holds, proof substitution, expiry, lost replies and forbidden combinations. No private counting dependency. |

@@ -483,10 +483,11 @@ on invitations. Explain both rates and loss of the single opportunity
 on interruption. Offer only the unchecked permission for the
 allocated purpose, independently of actual demand. Preserve
 withdrawal and test that excess activation reveals no quota
-response. Before intake show the policy minimum N + 1,
-the possible contribution of the author's own report and both
-rates. One draw applies to all active requests. Both messages
-are possible with no support.
+response. For reminders show policy minimum N, effective
+minimum N + 1, the possible contribution of the author's
+own report and both rates before intake. One draw applies
+to all active requests. Either message is possible with
+no support.
 Display no count or preselected join or publish action. Explain
 publication of the scheduled issue regardless of content. Show
 its evidence, audience, approved text, expiry and separate consent

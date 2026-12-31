@@ -2493,8 +2493,9 @@ can privately remind the author to reconsider a draft. Each
 contributing original needs a separate opt-in, off by default.
 Policy fixes N before intake. Apply N + 1 without exclusions
 under P015's one-source guarantee. One draw governs all valid
-requests. Each has the full chance even if others ask. Cover all
-K places and keep the same duty even with no requests.
+requests. Each has the full chance even if others ask. Check
+all audience entitlements against K before intake, irrespective
+of drafts. Cover all K places even without requests.
 Publication requires a new decision by the author. [P013-ADC-014](013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
 can release approved material when a specific scheduled public
 bulletin appears, regardless of its contents. Require a public

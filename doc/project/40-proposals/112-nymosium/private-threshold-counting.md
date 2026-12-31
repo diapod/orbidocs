@@ -1642,18 +1642,23 @@ manifest independently of demand. Do not publish a case directory.
 Use the following logical keys only inside the protected order.
 
 ```text
-Slot = (federation, original_mandate, original_group, original_slot)
-Terms[Slot] = (phase, assigned_round, ordinal_zero, plan_digest)
+Slot = (federation, original_group)
+Terms[Slot] = (original_mandate, original_slot, purpose, phase,
+               assigned_round, ordinal_zero, plan_digest)
 ```
 
-The sealed partition fixes one original mandate and slot per group.
-Claim **Slot** once across replicas. Its immutable terms include
-the assigned round even if privately drawn. Bind the original
-partition, current authority, eligible input universe, quota
-evidence, time plan and action law. Check equality on replay.
-A changed round, phase, digest, signer or recipient cannot name a
-new claim. Fence competing assignments against the original
-manifest. Never expose a common identifier across purposes.
+The sealed partition names each original group independently of
+purpose and mandate. Both P013 journals must fence the same
+protected claim across replicas and handovers. Seal the terms
+at booking, including the assigned round even if privately drawn.
+Bind the original partition, eligible input universe, quota
+evidence, time plan and action law. At reservation check the
+sealed terms and current writer authority atomically with the
+one claim on **Slot**. A conflicting writer cannot spend the
+opportunity by arriving first. A successor must prove continuity
+and fence the old writer. A change of signer, recipient, mandate,
+slot label, purpose, phase or round never creates a new claim.
+Never expose a common identifier across purposes.
 Refuse proved overlap with an existing allocation. Where
 disjointness or closure evidence is missing, defer admission.
 Neither outcome creates a new point.
@@ -1662,21 +1667,37 @@ Neither outcome creates a new point.
 independent allocation of capacity before learning private demand.
 Prove every simultaneous use fits, including peak work, delivery,
 retries, cancellation, cover and audit. Reserve intake and reply
-capacity separately for every eligible claimant. An invitation
-has a fixed audience. A reminder has K protected places, a fixed
-capacity, never a lottery. Prove before opening that the finite
-eligible population fits K with one place per entitlement across
-aliases and devices. Use protected evidence without a readable
-identity or cross-context index. Empty places stay in the plan.
-Refuse an oversubscribed plan. Defer unproven isolation.
+capacity separately for each place. An invitation has a fixed
+audience.
+
+**Reminder capacity.** Fix K and an authenticated snapshot of
+the audience entitlements before intake, independently of drafts,
+reports and requests. Count every distinct entitlement to that
+audience once across aliases and devices, even for someone who
+has never written a draft. Place every entitlement in one of
+the K protected places. Pad any spare places. Refuse any audience
+larger than K before opening. If completeness, distinctness or
+isolation is uncertain, defer opening. A new draft cannot change
+admission, capacity, fees or timing. Check the right to that draft
+privately only inside the assigned place on request. Expose no
+readable identity, author list or cross-context index.
+
+Seal the snapshot with the plan. Later joins cannot take spare
+or vacated places. Require the original entitlement and current
+authority at request, commitment and every retrieval. Mask a
+place on individual loss or uncertainty. Keep the duty, cover
+and other places unchanged. A call triggered only by an active
+request fails MS02. Never reassign a place or reopen a group.
 
 Apply C-02 limits to the independently authorized plan. Reserve
 the full invitation load against projection limits or the maximum
 reminder load against the ADC reserve, context and individual
-author limits. For each place set aside the application and
-execution allowances even when unused. Bind these budgets before
-requests and retain the same availability to other uses through
-their original deadlines. No demand-based release or extra debit.
+author limits. Reserve physical capacity for all K places,
+including padding. Reserve application and execution allowances
+once per snapshot entitlement even when idle. Padding consumes
+no person's quota. Bind these budgets before requests. Keep
+the same availability to other uses through the original
+deadlines. No demand-based release or extra debit.
 A place is neither an application nor a separate audit duty.
 Verify that each private command fits its allowance. Preserve
 C-06 erasure, withdrawal and replay protections. A later quota
@@ -1687,11 +1708,14 @@ the action draw. Never sample recipients.
 **Request handling.** Use the same covered, fixed cadence at
 intake and on cancellation as for delivery. Protect the record
 writes and their acknowledgements even if a place stays idle.
-A valid request binds its own draft and
-recipient privately. Authenticate and order submissions, private
-receipts, withdrawals and expiries under cover. Protect even
-rejected commands. Isolate a duplicate, invalid signature, late
-submission or shortened individual deadline to its own place.
+A valid request privately binds one draft and recipient. Order
+submissions, private receipts, withdrawals and expiries under
+cover, including rejected commands. Within a place accept the
+first valid request in authenticated order. An exact retry is
+idempotent. A competing draft cannot replace it or take effect
+on cancellation. If precedence cannot be established, mask
+that place. Keep invalid signatures, late submissions and
+earlier individual deadlines local to the affected place.
 Do not let one author change the group duty, another recipient
 or the common input. Withhold the prompt if a place lacks
 positive authority. A missing request prefix cannot establish
@@ -1789,14 +1813,16 @@ that is also a recipient has the union of both views.
 | Observer | Allowed view in r2 |
 | --- | --- |
 | P013 admission and decision owners | Own independently authorized inventory, fixed policy, plan capacity, scheduled group duty and protected settlement. No readable request set, recipient mask, draw or disposition. |
+| P013 case authority for reminders | Fixed protected cancellation order per place. No readable requests, draft list, cancellation flags or recipients. No audience case event. |
 | Delivery role | Public schedule, preassigned opaque routes, fixed envelopes and retry fences. No request, cancellation, occupancy, outcome or acknowledgement of real use. |
 | Applicant or recipient | Own commands and private receipts. Only an authorized recipient may see their own message. No information about other requests through polling, quota or cancellation. |
 | Executor, audience and readers | No ADC proposal, count or room pair. Observe only their authorized output and ordinary public consequences. |
 
-Include the delivery role alone, with each owner, with one
-computing party and with recipients. Include both owners with
-delivery and one party, all requesters comparing outputs and
-the corresponding public views. Exercise the C-05 coalitions
+Include the delivery role alone, with each owner, with the
+case authority, with one computing party and with recipients.
+Include both owners with delivery and one party, all requesters
+comparing outputs and the corresponding public views.
+Exercise the C-05 coalitions
 and common case control. Fix an observer's own inputs and prior
 knowledge. A person's own request is known to them. Never treat
 a fact deduced from this run as prior knowledge. Test every
@@ -1868,9 +1894,10 @@ Reject late bridges, splits or mergers that would spend a group
 twice. Require independent evidence of disjointness. An ordinary
 calendar can continue without private inputs after any outcome.
 
-Use policy-defined slots with immutable end times. Fence writers
-after d. Durable time and policy continuity must reject a stale
-writer before it can read or mutate restored state. At the final
+Use policy-defined slots with immutable end times. Fence decision
+writers after d. Cancellation and delivery keep their own deadline.
+Durable time and policy continuity must reject a stale writer
+before it can read or mutate restored state. At the final
 delivery boundary require independent closure of every dispatch
 path, including empty ones. No late first submission or retry.
 An earlier missed audit update remains a gap. Missing closure
@@ -1878,6 +1905,15 @@ blocks conflicting admission. A new approval cannot revive an
 old scope. Reuse only independently demonstrated disjoint groups
 within the original cap. If this needs retained private history,
 decline the plan.
+
+**Pending prompts.** Order each retrieval or retry atomically
+with cancellations for that place. A cancellation ordered first
+blocks delivery. A later one leaves the delivered copy alone
+and blocks every retry. On uncertain order send only cover.
+Require fresh proof of the case authority's current head and
+continuity through handover. Two matching restored copies alone
+cannot establish freshness. Never read an expired decision record
+to authorize delivery.
 
 **Trade-offs.** All K places cost capacity even with no demand.
 A common comparison rules out personalized minima and exclusions.
@@ -1905,7 +1941,8 @@ cannot be established after erasure, fail closed.
 | --- | --- |
 | P013 admission | Bind the static partition, cap, purpose and immutable dates to the independently authorized policy. Preserve only policy facts needed across revisions, without applicant, interest or usage history. Erase working mappings, admission copies and private openings by pool close. Pass the fixed plan and protected recipient instructions to execution. Apply C-06 to quota state. |
 | P013 decision owner and computing parties | Keep protected instructions only through execution or earlier expiry. Erase working inputs, coins and matches at completion or abort. By D settle the point and erase claims, openings, interruptions, silence evidence and point links. No restored point may decide again. |
-| Authorized delivery role | Keep fixed protected batches, minimum private authorization evidence and retry fences on the same schedule. Check pending cancellations privately on every retrieval, including after D. Erase transient copies after each exchange. At any earlier individual deadline replace that payload and its state with cover. Erase the full delivery state by its exclusive end. Never authorize a retry from an older restored mask. No pending result in audience status or a public release journal. |
+| P013 case authority for reminders | Maintain a protected cancellation order per place from intake through the exclusive delivery end, including after D. Keep only the authenticated head of the current prefix, replay fence and cancellation state under cover. No draft, decision, opening or point history. Erase every copy by the delivery end, sooner on an earlier data limit. Missing or stale evidence permits cover only. |
+| Authorized delivery role | Keep fixed protected batches, minimum private authorization evidence and retry fences on the same schedule. For reminders check the current cancellation prefix on every retrieval or retry, including after D. Require private proof that delivery is still permitted. Erase transient copies after each exchange. At any earlier individual deadline replace that payload and its state with cover. Erase the full delivery state by its exclusive end. Never authorize a retry from an older restored mask. No pending result in audience status or a public release journal. |
 | Independent reconciler and reviewer | Before D fold the disposition on the independently witnessed schedule. Apply the original fixed seals, screening, channel erasure and tally expiry. Keep final delivery closure separate from point settlement. No reopening for a delayed receipt. |
 
 Use [C-05](#availability-review) separately per purpose, mandate
@@ -1918,6 +1955,22 @@ Suppress sparse cohorts. Keep utilization and delivery loss in the
 synthetic model only. [P112-026](private-reconciliation.md#experiment)
 can check the fold independently without an outcome split.
 
+**Delivery diagnostic, synthetic only.** P112-027 separately
+counts missed fixed batches by delivery role and operator.
+Use the precommitted dispatch calendar and an independent
+witness of timely handoffs. Count each scheduled dispatch once
+against the operator responsible at its deadline. Record sent
+on proof of timely handoff, missing on proof of absence through
+the deadline and unverified otherwise. A duplicate observation
+or late retry cannot repair a miss. Use the synthetic reference
+alone for this classification. Retain no extra delivery logs.
+A handoff proves neither content nor receipt. Count cover too,
+without recipient, request or disposition labels. Check the
+same observations under action and silence. No operational
+counter or new referral follows. Delivery can outlast the
+point tally seal. A live review would require its own timing,
+screening, observation and retention decision.
+
 ### Proposed acceptance for the changed result {#suggestion-tests}
 
 **P112-028 supplies these oracles. P112-027 runs them.** Use
@@ -1927,8 +1980,11 @@ belong only to reminders. H case numbers are downstream links.
 Keep r1 MI, MH and HC separate. HA05 checks separation only.
 
 **Clock.** Use [C-07](#reference) in an H epoch ending at 43200.
-Use exact ticks, one group per run and one place by default
-for reminders. Use ten equiprobable hidden values 0 through 9.
+Use exact ticks and one group per run. For reminders default to
+K = 8 with eight independent audience entitlements, even with
+one request or no reports. Keep that snapshot fixed across
+matched histories. MS02 uses a separate two-person audience.
+Use ten equiprobable hidden values 0 through 9.
 Act below 3 on the low branch and below 7 on the high branch.
 Seal allocations before intake. Close applications at −600,
 book at −500, apply cut 300, reserve at 450. Prepare at 451
@@ -1943,12 +1999,48 @@ after restore. Simulate independent data at each new trial.
 | ID | Input and independent expectation | H cases |
 | --- | --- | --- |
 | MS01 | With inputs A alone, A+B, A+B+C at invitation minimum two expect 3, 7, 7 actions. For reminders with policy N = 2 require three sources and expect 3, 3, 7, whether A requests or not. Repeat with none of the requesters contributing. Missing continuity evidence defers, certified empty input gives 3. Refuse per-author minima, exclusions, unsupported profiles, substitution or use for release. | HA01, HA03–HA05 |
-| MS02 | With K = 2 test neither, Jan alone, Ola alone and both. For ten draws each valid requester receives 3 or 7 prompts, both together or neither when both request. Repeat with cancellation before and after booking. Keep the same duty and batch, including when empty. Match decision owner, delivery, admission and coalition views with and without each request. Require identical distributions at fixed contributions, including later quota probes, packet lengths, polls, replies, outages and cleanup. Reject action-only handoff, a readable mask, request-only work or a last-unit race. Reverse arrivals, replay aliases, restore and inject a stale signer. Reject K + 1 eligible authors or eleven concurrent duties at C = 10 before opening. | HA04, HA06–HA07 |
+| MS02 | With K = 2 and policy N = 1 fix Jan and Ola as the only audience entitlements. In separate runs use one or both as consenting sources, independently of requests. Check the audience controls below. Test neither request, Jan alone, Ola alone and both. Over all ten values with timely delivery expect 3 prompts per active requester with one source and 7 with two. When both request they receive the same outcome. Repeat with cancellation before and after booking. Keep the same duty and batch, including when empty. Match decision, delivery, case, admission and coalition views with and without each request. Require identical distributions at fixed contributions, including later quota probes, packet lengths, polls, replies, outages and cleanup. Reject action-only handoff, a readable mask, request-only work or a last-unit race. | HA04, HA06–HA07 |
 | MS03 | For one pivotal original withdrawn at 452, first at 453 or locally unordered against commit expect 3 actions in ten. If commitment precedes withdrawal expect 7. Expiry at 453 gives 3, at 454 gives 7. A second continuously valid original preserves 7. Loss of group authority stops both. A missing mandatory prefix defers. Reject unchanged evidence erasure at 455 because 453 + 2 is too late. At D = 470 allow 467 and reject 468. Cancel one request first at 453 or leave its local order ambiguous and mask that place only. Cancel after commitment and suppress pending delivery without undoing completion. Preserve the other recipient and duty. Repeat the six cut and I3 probes independently. | HA01–HA02, HA04 |
 | MS04 | For the synthetic law commit the act for values 0–2 below and 0–6 at the minimum. Commit silence for every other value. Seed a leaked draw, shared tick seed, preview followed by selective abort, outcome substitution and redraw on retry. Reject each even with correct aggregate frequencies. An independent interruption after reservation consumes the point with no fallback. Withhold the closing witness and expect no observable preliminary decision. | HA01, HA03, HA06–HA08 |
 | MS05 | Compare [finite views](#suggestion-view). Expect 7/3 for one bare outcome and its identical copies. Reject 49/9 for two independent draws in one group. For early delivery given action at 0.65 high and 0.50 low reject (0.70 × 0.65)/(0.30 × 0.50) = 91/30. For two independent groups allow 49/9 jointly only with both single-group checks. Reject a third group. Compare jitter and human responses independently. A passing sample cannot repair a model failure. | HA06, HA08 |
-| MS06 | Race writers with equal terms, then changed rounds and phases on the same Slot. Allow one claim, refuse conflicting terms. Lose a reply and restore before and after D. Recover identical authorized bytes or no delivery. Never recreate silence as an act. An undelivered action is retryable at 1199 or 43499 respectively, never at 1200 or 43500. A restored silence sends only cover. Repeat after cancellation at 471 and restore an older batch. Block real delivery on uncertain cancellation history. Test late retries, missing seals and a new signer. With scopes [10,20] and [21,30] admit both if otherwise independent. Adding [15,25] before intake merges them into one group. After both bookings refuse that bridge, relabeling or a split that renews authority. No admission through uncertain closure. | HA04, HA07 |
+| MS06 | Race replicas with equal terms. Race the invitation and reminder mandates on one original group across both journals. Also vary just the slot label, round or phase. Only the sealed terms may win, with one claim even if the conflicting writer arrives first. Lose a reply and restore before and after D. Recover identical authorized bytes or no delivery. Never recreate silence as an act. An undelivered action is retryable at 1199 or 43499 respectively, never at 1200 or 43500. A restored silence sends only cover. Run the cancellation and restore controls below. Test late retries, missing seals and a new signer. With scopes [10,20] and [21,30] admit both if otherwise independent. Adding [15,25] before intake merges them into one group. After both bookings refuse that bridge, relabeling or a split that renews authority. No admission through uncertain closure. | HA04, HA07 |
 | MS07 | Use ten independent groups in a separate synthetic **oversight-only** fixture with a common mandate and purpose. Three independent missed contributions by X, four actions and three silences give three misses and seven completions even if delivery fails. Trigger screened review under the C-07 assumptions. Nine groups plus one of another purpose cannot qualify. Drop an update before D and require incomplete coverage. Seal by 43350, review once at 43500, erase at 129600 and restore at 129601. No outcome split, witness gaps or point records survive. | HA07–HA08 |
+
+**MS02 audience controls.** Admit without drafts. Add one draft,
+then several per person. Keep admission, budgets and observable
+schedules identical. Reverse arrivals, replay aliases, restore
+and inject a stale signer. Race two valid drafts for one place
+from different devices. Reverse their authenticated order.
+In each run only the first may receive a prompt. Retry it,
+then cancel it. Neither draft may receive a pending prompt.
+No extra place, debit or public status change.
+Refuse a third entitlement without a draft before intake. Defer
+if snapshot completeness is unknown. In another run seal one
+entitlement with K = 2. A later join gets no place. Cover both
+channels and charge only the original entitlement. With two live
+requests revoke one entitlement before retrieval. Mask that place
+alone. Separately refuse eleven concurrent duties at C = 10.
+
+**MS06 cancellation controls.** Start with two pending prompts.
+Cancel one at 471, after D. Restore an older batch alone, then
+in a separate run restore both the batch and the case replica
+from before 471 and hand over authority. In both runs require
+cover at 1199 even if the stale copies agree. In fresh runs race
+an authorized retrieval and cancellation at 1199. Only retrieval
+proved first may deliver the prompt. Test both orders and unknown
+order. Keep the other place unchanged. Erase every cancellation
+copy by 1200 and block restored delivery at 1201.
+
+**MS07 delivery control.** In separate runs schedule protected
+batches at 480, 600 and 900. Witness the first, prove the second
+missing and lose independent coverage of the third. Expect one
+sent, one missing and one unverified, with one completed group
+under action, silence or no requests. Duplicate the first record
+and retry the second late. Neither changes the totals. In a
+separate invitation run omit the last scheduled batch at 43499.
+Expect one miss with complete witness coverage through the
+exclusive end at 43500, otherwise one unverified batch.
+Neither result changes the 43350 seal.
 
 MS07 injects test obligations directly into the protected fold.
 It cannot authorize a larger community plan. At the two-group
@@ -1958,10 +2050,46 @@ oversight in the utility report. Do not silently relax the minimum.
 
 ### Design review for revision 2 {#suggestion-review}
 
-**2026-12-31. Proposed for review, not frozen.** Prefer one
-preassigned opportunity over repeated thresholds, contention
-based on demand or lending unused capacity. Preserve the r1
-decision. Check the following before recording a design freeze.
+**2026-12-31. P112-028 decision proposed for approval.**
+Revision 2 remains open. On approval adopt one covered opportunity
+per original group, with one policy comparison and one shared draw.
+This avoids repeated threshold observations and keeps private
+demand out of scheduling. The cost is reserving the full audience
+capacity even without requests. Keep [revision 1](#design-review)
+and the [negative H decision](hidden-use-counting-experiment.md#design-review)
+independent.
+
+**Proposed scope of the freeze.** Include the [r1 inheritance
+table](#suggestions), [mandates](#suggestion-contract),
+[allocation and reservation](#suggestion-booking), [atomic
+decision](#suggestion-commit), [observation policy](#suggestion-view),
+[recovery and expiry](#suggestion-recovery), [retention and
+delivery accounting](#suggestion-retention) and the reference
+clock, inputs and expected results of [MS01–MS07](#suggestion-tests).
+The delivery diagnostic stays synthetic. H case mappings and
+execution assignments do not determine the common verdict.
+
+**Inputs outside this freeze.** The reference assumes
+[P112-017 H draft 1](persona-privacy-hidden-use.md#profiles),
+[P013-COORD-002 r1](../013-whisper-social-signal-exchange/long-lived-rumors.md#participation-authority),
+[P013-COORD-003](../013-whisper-social-signal-exchange.md#h-invitation),
+[P013-ADC-013](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder),
+[P015's one-source guarantee](../015-nym-certificates-and-renewal-baseline.md#h-coordination)
+and [P113 effects in H](../113-federation-accountability-policies-and-delegated-sanction-authority.md#persona-effects).
+Use synthetic evidence for current authority and complete inputs.
+Their private verification still needs independent review.
+The procedures and evidence remain with their owners. No
+approval of H, P112-025 r2 or an implementation is implied.
+
+**Revisit rule.** Before relying on a changed input, compare its
+authority, scope, source bound, admissible histories, observations,
+clocks and retention against these assumptions. Suspend the
+affected route and reopen review if any can change a decision,
+the privacy bound or an expected result, or if compatibility is
+unknown. Record the comparison when the contract is preserved.
+After approval a change to any frozen rule or expected outcome
+requires a new revision. Record the approval and date in P112-028
+only after reviewing the items below.
 
 | Review | Decision to confirm | Evidence still due after design review |
 | --- | --- | --- |

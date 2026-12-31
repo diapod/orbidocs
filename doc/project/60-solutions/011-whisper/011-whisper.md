@@ -373,11 +373,14 @@ available in Alpha.
 - [P013-ADC-013](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
   can privately prompt the author to review a draft. Require an
   explicit opt-in per contributing original, off by default.
-  Show the policy minimum N + 1 and P015's one-source rule.
+  Show policy minimum N, effective minimum N + 1 and P015's
+  one-source rule. Size K against all audience entitlements
+  before intake, including people with no drafts.
   One draw applies to all valid requests. A consenting author's
   own source can count. Cover all K places even on cancellation
-  or silence. Ignore expired prompts. Publication requires a
-  separate author act.
+  or silence. Check current entitlement and cancellation order
+  at each retrieval, including retries. Ignore expired prompts.
+  Publication requires a separate author act.
 - [P013-ADC-014](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
   requires publication of the scheduled issue under public terms
   predating the case, plus confirmation or explicit advance

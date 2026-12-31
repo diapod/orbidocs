@@ -159,6 +159,17 @@ for withdrawals independent of booking and demand. Exclude
 one original on ambiguous withdrawal precedence only with complete
 coverage under [MS03](../112-nymosium/private-threshold-counting.md#suggestion-tests).
 A cancellation with uncertain precedence masks only that place.
+For [ADC-013](author-disclosure-conditions.md#review-reminder)
+the case authority maintains the protected cancellation order
+for every place independently of audience case status. Order
+each retrieval or retry with cancellations through the exclusive
+delivery end, including after D. Prove the current head privately
+and fence the previous writer on handover. If freshness,
+continuity or precedence is uncertain, send only cover for that
+place. Erase every copy by the [delivery deadline](../112-nymosium/private-threshold-counting.md#suggestion-retention)
+or an earlier applicable limit. Never retain the decision log
+for this purpose.
+
 An unknown action mandate never permits delivery. Neither permission
 advances audience status. For
 [an independent release](author-disclosure-conditions.md#independent-release)
