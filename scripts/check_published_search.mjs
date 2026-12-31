@@ -22,7 +22,7 @@ function configuredWorker(page) {
 
 // Material 9 uses setup/ready (0/1) and query/result (2/3). Deliver one
 // structured message to all listeners in registration order, as in a worker.
-async function start(path) {
+async function start(path, documents = docs) {
   const listeners = [];
   let response;
   const worker = createContext({
@@ -46,7 +46,7 @@ async function start(path) {
     assert.equal(response?.type, type + 1, "Unexpected Material search response");
     return { result: response.data, query: event.data.data };
   }
-  await send(0, structuredClone({ config: index.config, docs, options: { suggest: true } }));
+  await send(0, structuredClone({ config: index.config, docs: documents, options: { suggest: true } }));
   return query => send(2, query);
 }
 
@@ -77,6 +77,7 @@ for (const [locale, query, section] of [
   const found = reply => reply.result.items.flat().find(hit => hit.location === target && hit.score);
   const reply = await engine(query);
   assert.notEqual(reply.query, query);
+  assert.equal((await engine(query.normalize("NFD"))).query, reply.query);
   const hit = found(reply);
   assert(hit, target);
   assert(Object.values(hit.terms).every(Boolean), "Synthetic terms marked missing");
@@ -86,10 +87,45 @@ for (const [locale, query, section] of [
   assert.equal((await engine(query.toUpperCase())).query, query.toUpperCase());
   for (const raw of ["P104-013", "nym/dh", "did:obx", "pseudonym-vault.v1", "X25519MLKEM768",
                      "API", "+required -exclude", "title:term", "word*", '"' + query + '"',
-                     query.repeat(30)]) {
+                     '"' + query.normalize("NFD") + '"', query.repeat(30)]) {
     const actual = await engine(raw);
     assert.equal(actual.query, raw);
     assert.equal(JSON.stringify(actual.result), JSON.stringify((await english(raw)).result));
+  }
+}
+// Exercise the entire multilingual index. A higher aggregate score than stock
+// can still hide a lost section. Every reviewed fixture must remain in top 5.
+if (!stockOnly) {
+  const cases = ["queries.tsv", "supplement.tsv"].flatMap(file =>
+    readFileSync(new URL("./search-morphology/" + file, import.meta.url), "utf8")
+      .trim().split(/\r?\n/).slice(1).map(line => line.split("\t")));
+  for (const [locale, prefix, completion, minimumFirst] of [
+    ["pl", "suwerenność uż", "użytkownika", 25],
+    ["cs", "suverenita už", "uživatele", 30],
+  ]) {
+    const engine = await start(configuredWorker(locale + "/index.html"), index.docs);
+    for (const form of ["NFC", "NFD"]) {
+      const { result } = await engine(prefix.normalize(form));
+      assert.equal(result.suggest.at(-1), completion.normalize(form), prefix);
+    }
+    const local = cases.filter(([lang]) => lang === locale);
+    assert.equal(local.length, 32, locale);
+    let first = 0;
+    for (const [, query, section] of local) {
+      const locations = index.docs.filter(({ location }) => section.includes("#") ?
+        location === section : location.startsWith(locale + "/doc/normative/") &&
+        location.endsWith("#" + section));
+      assert.equal(locations.length, 1, section);
+      const { result, query: expanded } = await engine(query);
+      const hits = result.items.flat().filter(h => h.score > 0 && h.location.includes("#"));
+      hits.sort((a, b) => b.score - a.score);
+      assert(hits.slice(0, 5).some(h => h.location === locations[0].location), query);
+      if (hits[0].location === locations[0].location) first++;
+      const nfd = query.normalize("NFD");
+      if (nfd !== query) assert.equal((await engine(nfd)).query, expanded, query);
+    }
+    assert(first >= minimumFirst, locale + " first-place hits: " + first);
+    console.log(locale + ": " + first + " first, 32/32 in top five, NFC/NFD and title suggestions passed");
   }
 }
 

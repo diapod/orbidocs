@@ -38,8 +38,8 @@ def wrapper(locale, original):
     code = (HERE / "worker.js").read_text(encoding="utf-8")
     payload = json.dumps(groups, ensure_ascii=False, separators=(",", ":"))
     script = (f"// See ../../../search/inflection/{NOTICES[locale]}\n"
-              f"{code}\ninstallInflections({payload})\n"
-              f'importScripts("./{original}")\n').encode("utf-8")
+              f"{code}\ninstallInflections({payload}, "
+              f'() => importScripts("./{original}"))\n').encode("utf-8")
     name = f"inflection.{locale}.{hashlib.sha256(script).hexdigest()[:16]}.js"
     return name, script
 

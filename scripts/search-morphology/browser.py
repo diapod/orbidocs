@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import threading
+import unicodedata
 from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -11,7 +12,7 @@ from pathlib import Path
 from socketserver import TCPServer
 from urllib.parse import urlencode, urljoin
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from compare import HERE, rows
 from lexicon import digest
@@ -63,10 +64,23 @@ def check_ui(browser, base, lang, query, target):
         assert any(f"inflection.{lang}." in w.url for w in page.workers)
         assert not any(f"inflection.{other}." in w.url for w in page.workers
                        for other in ("cs", "pl") if other != lang)
+        prefix, completion = {
+            "pl": ("suwerenność uż", "suwerenność użytkownika"),
+            "cs": ("suverenita už", "suverenita uživatele"),
+        }[lang]
+        hint = page.locator('[data-md-component="search-suggest"]')
+        for form in ("NFC", "NFD"):
+            value = unicodedata.normalize(form, prefix)
+            expected = unicodedata.normalize(form, completion)
+            search.fill(value)
+            search.press("End")
+            expect(hint).to_have_text(expected)
+            search.press("ArrowRight")
+            expect(search).to_have_value(expected)
         search.fill("P104-013")
         search.dispatch_event("keyup")
         page.locator(".md-search-result__link").filter(has_text="P104-013").first.wait_for()
-        search.fill(query)
+        search.fill(unicodedata.normalize("NFD", query))
         search.dispatch_event("keyup")
         match.wait_for()
         match.click()
@@ -107,7 +121,7 @@ def run(site, channel):
                 "cases": [c for c in cases if c["locale"] == lang],
             })
             before, after = report[lang]
-            if after["top5"] < before["top5"] or after["first"] < before["first"]:
+            if after["first"] < max(before["first"], {"pl": 25, "cs": 30}[lang]):
                 raise AssertionError(f"Retrieval regression in {lang}")
         browser.close()
     return report

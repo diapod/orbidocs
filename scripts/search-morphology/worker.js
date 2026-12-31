@@ -1,6 +1,6 @@
 // Loaded only in the PL or CS dedicated search worker, before Material 9.
 // The UI, index, ranking and quoted/technical query syntax stay with Material.
-function installInflections(groups) {
+function installInflections(groups, loadMaterial) {
   const forms = new Map()
   for (const group of groups) {
     for (const term of group) {
@@ -10,6 +10,9 @@ function installInflections(groups) {
   }
 
   function expand(query) {
+    // Bound the input before normalization as well as after it.
+    if (query.length > 256) return
+    query = query.normalize("NFC")
     if (query.length > 256 || !/^\p{L}+(?:\s+\p{L}+)*$/u.test(query.trim())) return
     const terms = query.trim().split(/\s+/u)
     if (terms.length > 12 || terms.some(t => t.length > 1 && t === t.toUpperCase())) return
@@ -31,7 +34,7 @@ function installInflections(groups) {
       }
       variants.set(word, matches)
     }
-    if (added.size) return { added, variants }
+    return { query, added, variants }
   }
 
   // Material handles one query per message and returns one result in order.
@@ -39,9 +42,13 @@ function installInflections(groups) {
   const pending = []
   self.addEventListener("message", ({ data: message }) => {
     if (message.type !== 2) return
-    const plan = expand(message.data)
+    const raw = message.data
+    const plan = expand(raw)
     pending.push(plan)
     if (plan) {
+      message.data = plan.query
+      if (raw !== plan.query) plan.prefix = raw.split(/\s/u).at(-1)
+      if (!plan.added.size) return
       // A unit boost prevents Material from adding a second prefix wildcard.
       message.data = [message.data.trim(), ...Array.from(plan.added).sort().map(v => v + "^1")].join(" ")
     }
@@ -50,7 +57,15 @@ function installInflections(groups) {
   self.postMessage = (message, ...args) => {
     if (message.type === 3) {
       const plan = pending.shift()
-      if (plan) {
+      // Material's UI checks the last word against the literal input prefix.
+      const suggestions = message.data.suggest
+      if (plan?.prefix && suggestions?.length) {
+        const prefix = plan.prefix.normalize("NFC")
+        const last = suggestions.at(-1)
+        if (last.startsWith(prefix))
+          suggestions[suggestions.length - 1] = plan.prefix + last.slice(prefix.length)
+      }
+      if (plan?.added.size) {
         for (const group of message.data.items) {
           for (const { terms } of group) {
             for (const [term, matched] of Object.entries(terms)) {
@@ -63,5 +78,19 @@ function installInflections(groups) {
       }
     }
     send(message, ...args)
+  }
+
+  loadMaterial()
+  // Material 9 builds a second Lunr query requiring every prefix in the
+  // title. Only the user's words constrain it. Leave full-text clauses
+  // untouched and avoid a second full-text search for each keystroke.
+  const { Query } = self.lunr
+  const term = Query.prototype.term
+  Query.prototype.term = function (word, options) {
+    if (options?.presence === Query.presence.REQUIRED &&
+        options.wildcard === Query.wildcard.TRAILING &&
+        options.fields?.length === 1 && options.fields[0] === "title" &&
+        pending[0]?.added.has(word)) return this
+    return term.call(this, word, options)
   }
 }
