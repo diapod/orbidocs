@@ -257,6 +257,13 @@ navigation, language switches and fragment targets. A directory URL must
 have an `index.html`. The check reports the referring HTML file and line
 and makes no network requests.
 
+The same gate checks the published sitemap against the staged Markdown,
+its gzip copy, the pointer in `robots.txt` and each page's canonical URL.
+Unchanged copies and language fallbacks point to the root-language URL.
+Distinct translations link to each other in the sitemap. The language
+switch stays available on every page. The gate also checks that search
+accepts an empty query, including on the error page.
+
 To check search after the multilingual build, run
 `node scripts/check_published_search.mjs output/html-i18n` with Node.js 18
 or newer. It exercises the generated Material worker on the three versions

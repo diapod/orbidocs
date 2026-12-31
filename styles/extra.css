@@ -106,3 +106,17 @@
 body.diagram-lightbox-open {
   overflow: hidden;
 }
+
+/* Material shows the reset button for :valid. An optional empty query is
+   valid too. Keep it hidden until the placeholder gives way to text. */
+[data-md-toggle=search]:checked ~ .md-header .md-search__input:placeholder-shown ~ .md-search__options > .md-icon {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.75);
+}
+
+/* Keep the search prompt legible on Material's shaded result bar. */
+.md-search-result__meta {
+  color: var(--md-default-fg-color);
+}

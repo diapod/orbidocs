@@ -19,6 +19,9 @@ from mkdocs.utils import meta
 import yaml
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from site_discovery import LANGS, route
+
 sys.path.insert(0, str(HERE.parent / "search-morphology"))
 import publish
 
@@ -26,7 +29,6 @@ ARTICLE = '<article class="md-content__inner md-typeset">'
 HEADER = '<div class="md-header__source">'
 FOOTER = '<footer class="md-footer">'
 CONFIG = re.compile(r'<script id="__config" type="application/json">(.*?)</script>', re.S)
-LANGS = ("en", "cs", "pl")
 CLASSIC_JS = "assets/javascripts/bundle.3509a7a6.min.js"
 CLASSIC_CSS = "assets/stylesheets/classic/main.87aac699.min.css"
 DISCO = "assets/javascripts/workers/search.719e0d91.min.js"
@@ -54,11 +56,6 @@ def article(html):
     if not body.startswith('<h1 id="'):
         raise ValueError("Review title extraction for the new article structure")
     return body
-
-
-def route(source):
-    path = source.parent if source.name in ("index.md", "README.md") else source.with_suffix("")
-    return path.as_posix() + "/" if path.parts else ""
 
 
 def locale(url):

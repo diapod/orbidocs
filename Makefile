@@ -63,6 +63,8 @@ check-published-search:
 .PHONY: check-published-links check-schema-pages
 check-published-links:
 	$(PYTHON) -m unittest discover -s scripts -p 'test_published_links.py'
+	$(PYTHON) -m unittest discover -s scripts -p 'test_site_discovery.py'
+	$(PYTHON) scripts/site_discovery.py build/i18n-docs "$(OUTPUT_DIR)/html-i18n"
 	$(PYTHON) scripts/check_published_links.py --site "$(OUTPUT_DIR)/html-i18n"
 
 check-schema-pages:

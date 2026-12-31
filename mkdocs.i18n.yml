@@ -1,4 +1,5 @@
 site_name: Orbiplex Documentation
+site_url: https://docs.orbiplex.ai/
 site_description: Stratified documentation for normative, project, and schema workflows.
 repo_url: https://github.com/diapod/orbidocs
 docs_dir: build/i18n-docs
@@ -39,6 +40,7 @@ markdown_extensions:
       alternate_style: true
 
 hooks:
+  - scripts/site_discovery.py
   - scripts/search-morphology/publish.py
 
 plugins:

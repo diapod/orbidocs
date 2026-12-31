@@ -26,6 +26,8 @@ def prepare(source, project, scope):
         raise ValueError("Review staging and output paths before running this probe")
     if raw.count("theme:\n  name: material") != 1:
         raise ValueError("Unexpected theme configuration")
+    # S1-S3 render local fixtures. Only S4 assigns the publication origin.
+    raw = re.sub(r"^site_url: .*\n", "", raw, flags=re.M)
     raw = raw.replace("site_dir: output/html-i18n", "site_dir: site")
     raw = raw.replace("theme:\n  name: material", "theme:\n  variant: classic\n  name: material", 1)
     stage = source / "build/i18n-docs"
