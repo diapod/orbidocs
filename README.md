@@ -133,8 +133,12 @@ Use `make html-zensical-serve` for a local preview. The result goes to
 sequentially in a checkout. With both sites built from the same sources,
 run [`make check-zensical-parity`](scripts/zensical/S6.md) to compare
 fragment targets, navigation, diagrams, sitemap and search artifacts.
-Material remains the Pages publication path.
-See the [migration measurements](scripts/zensical/README.md).
+The [validation workflow](.github/workflows/orbidocs-schema-validation.yml)
+runs the two builds in parallel in separate checkouts, then checks the
+staged inputs and the finished sites. See [S7](scripts/zensical/S7.md)
+for local reproduction and the [migration measurements](scripts/zensical/README.md)
+for the browser and accessibility checks. Material remains the Pages
+publication path.
 
 ### Documentation privacy
 

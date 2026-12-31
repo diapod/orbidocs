@@ -45,10 +45,22 @@ permissions:
 jobs:
   validate-schemas:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: material
 
     steps:
-      - name: Checkout repository
+      - name: Check out the Material reference
         uses: actions/checkout@v5
+        with:
+          path: material
+          persist-credentials: false
+
+      - name: Check out the same revision for Zensical Classic
+        uses: actions/checkout@v5
+        with:
+          path: classic
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -99,14 +111,9 @@ jobs:
       - name: Validate schemas and examples
         run: make validate-schemas
 
-      - name: Build multilingual site without deployment
-        run: make html-i18n
+      - name: Install isolated Classic toolchain
+        working-directory: classic
+        run: make zensical-env
 
-      - name: Verify multilingual search workers and dictionaries
-        run: make check-published-search
-
-      - name: Verify local links and anchors in the multilingual site
-        run: make check-published-links
-
-      - name: Verify generated pages and search index privacy
-        run: make check-published-privacy
+      - name: Check both sites in parallel and compare the rendered results
+        run: make -f scripts/zensical/ci.mk --jobs=2 --keep-going --output-sync=target verify
