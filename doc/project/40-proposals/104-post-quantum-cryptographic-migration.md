@@ -2015,8 +2015,19 @@ For [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#action-run)
 review whether the atomic choice can resist bias, selective
 abort and replay without exposing the branch, draw or recoverable
 randomness to any admitted observer, including after restore.
-Require independent evidence of the law. A finite enumeration
-cannot qualify an implementation. Check the [two permissions](013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions)
+Require independent evidence of the law. Review the
+[P112-028 model](112-nymosium/private-threshold-counting.md#suggestion-tests)
+under one faulty computing party. Separate the scheduling draw
+from the one action draw. Check protected delivery to all K
+places, including cover under cancellation, silence or no demand.
+Test joint decision and delivery views. Check binding before
+demand, absence of preview, uniformity, abort, ordering of final
+inputs and erased randomness on both terminals. Test a proof
+that opens only the action branch and reject it. Require private
+coverage of silence too. Verify the one-person, one-group limit
+over all finite observable records. Assess changes to two groups
+separately. A timing sample or finite enumeration cannot qualify
+an implementation. Check the [two permissions](013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions)
 against replay and purpose substitution. Verify the prior public
 schedule and issuance of the exact bulletin, signer mandate and
 offline proof separately. Check archives for cross-purpose links.

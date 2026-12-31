@@ -334,12 +334,17 @@ with these qualifications. None grants access.
 | PV4 | A counter recognizes a repeated unit. Public schedule, capacity loss and retry timing can narrow the scope. Collusion, backup access and direct authors can expose more. |
 
 For [P112-025 r2](hidden-use-counting-experiment.md#actions) also
-show the separate opt-ins, public invitation rule and single
-opportunity. A message may occur without support or be absent
-despite support. Apply the [likelihood bound](hidden-use-counting-experiment.md#likelihood)
-to the joint view including timing and later publication.
-Check the recipient, case owner, projection and combined views
-through expiry. Test
+show the one applicable opt-in, public invitation rule and
+single opportunity. A message may occur without support or be
+absent despite support. Under [MS02–MS06](private-threshold-counting.md#suggestion-tests)
+check private allocation, the common decision, fixed batches for
+all K places even with no requests, scheduled retrieval,
+authorized terminal evidence, erasure and the view after restore.
+Apply the [likelihood bound](private-threshold-counting.md#suggestion-view)
+to the joint finite record for one person in one group, including
+scheduled times. Check two-group composition separately. Report
+jitter and subsequent voluntary publication separately. Test the
+recipient, case owner, projection, delivery and combined views. Check
 whether a separate public evidence source selects a private case.
 Do not add an owner view of a comparison, draw, quota identity or
 another party's reaction. A new view, use or clock needs review

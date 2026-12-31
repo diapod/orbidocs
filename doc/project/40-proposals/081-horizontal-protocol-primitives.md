@@ -871,10 +871,21 @@ Keep the predicate, roster, scope of possible overlap, law, utility
 and follow-up rights with the domain. No shared service learns
 the internal answer, draw or cross-purpose identity.
 
+Compare [MS01–MS07](112-nymosium/private-threshold-counting.md#suggestion-tests)
+by route. MS02 and requester checks apply only to reminders.
+Separate allocation, booking, the single Slot claim, witnessed
+decision and fixed delivery batches. One group outcome governs
+all authorized recipients. Test empty places, an unknown
+disposition and a closed slot after erasure. Keep the
+two-group reference cap and each purpose's concrete clocks out
+of any shared interface.
+
 Compare crash traces before and after each terminal outcome.
 Test substitution of the audience, action or permission, a new
 draw after restore, selective abort and missing closure. Include
-the entire sequence in the [likelihood check](112-nymosium/hidden-use-counting-experiment.md#likelihood).
+the entire finite sequence in the [likelihood check](112-nymosium/private-threshold-counting.md#suggestion-view).
+Check two groups separately from one and keep timing residuals
+and voluntary responses out of the model verdict.
 Check that closing a group cannot refresh its budget. Require the
 [HA06–HA08 evidence](112-nymosium/hidden-use-counting-experiment.md#action-tests)
 and separate owner review before reuse. An independently evidenced
@@ -1286,4 +1297,4 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-024 | Decide [Private Reconciliation](#private-reconciliation) reuse | deferred | Assess the [P112-026 evidence](112-nymosium/private-reconciliation.md#acceptance) and independent consumer reports. Require distinct owners, mandates, units and retention clocks. Check independent closure, cohort isolation and omitted completion under PR01–PR04 and PR06. Record separate set and balance verdicts. Require PB07 or equivalent consumer evidence for amounts beyond the two synthetic PR05 branches. Defer extraction wherever evidence is missing. |
 | P081-025 | Review Room nonce order with P070 | todo | Use one durable replay store for X and Y. Compare wrong room, invalid proof, missing or false `nym/certificate-current`, denial after binding, concurrent use and restart. Prefer binding audience, context, verified subject and the required true claim before reservation. Record a dated owner decision and model changed transitions before implementation. Preserve Agora's record-bound retry and the one-shot Room rule after binding. Track actual caller evidence in [P115-012](115-scoped-subjects-and-identity-presentation.md#tracker). |
 | P081-026 | Enforce the [receiver window](#claim-window) | todo | P081 and consuming hosts pin lifetime and skew per operation. Check both intervals before reservation. Exercise zero, exact maximum, one tick over, short presentation under an oversized request, overflow, absent policy, clock boundaries, full store and restart. Assert refusal with no new reservation, preservation of live entries and ordinary reuse after expiry. Report Room and Agora separately. |
-| P081-027 | Compare [private suggestion](#private-suggestions) transitions | deferred | P112-028 and P112-027 supply design and execution evidence respectively. Replay HA01–HA04 and HA06–HA08 for both suggestions. Reject exposure through receipts, cancellation, recovery or a second opportunity. Use HA05 to check separation of release authority. No common runtime or change to P081-024 on H evidence alone. |
+| P081-027 | Compare [private suggestion](#private-suggestions) transitions | deferred | P112-028 and P112-027 supply design and execution evidence respectively. Compare MS01–MS07 with HA01–HA04 and HA06–HA08 by route, including the shared outcome and fixed batches with no demand. Reject exposure through receipts, cancellation, recovery or a second opportunity. Use HA05 to check separation of release authority. No common runtime or change to P081-024 on H evidence alone. |

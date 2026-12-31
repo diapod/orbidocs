@@ -637,11 +637,29 @@ private tick, selected rate or choice history. Ordinary notices
 for other meetings follow their own calendar even after silence.
 They consume no private inputs.
 
+**Admission and ownership.** Before intake the independent
+P013 policy seals the finite [group partition](112-nymosium/private-threshold-counting.md#suggestion-booking).
+Include transitive overlaps, existing commitments and aliases.
+Admit at most two groups for the reference community across the
+whole plan, including unused allocations. Never split, relabel or
+renew to reset that cap. Refuse later scopes bridging both groups.
+Each group has one purpose. Offer only the corresponding opt-in,
+even if nobody has requested a prompt. The group cap applies
+within this community only. Protect capacity separately
+for each possible request. A withdrawal cannot redistribute it.
+
+The projection authority owns the invitation slot. Keep it
+outside the P015 pair, membership and disclosure journals.
+An admitted booking fixes the terms. Reserve execution when due.
 At one prebooked opportunity the [r2 calculation](112-nymosium/private-threshold-counting.md#suggestions)
 commits the invitation or silence. The projection authority sees
 no count or threshold answer. With complete coverage and zero
 eligible sources the invitation remains possible. Preserve the
-ordinary withdrawal path. Stop if authority or coverage is uncertain.
+ordinary withdrawal path. Count only continuously eligible
+originals. Exclude an original on uncertain withdrawal precedence
+under complete coverage. Stop on uncertain authority to act or
+missing required coverage.
+Hand off the same fixed batch shape on action, silence or abort.
 Keep retries on the same decision. Never emit the r1 pair, claim
 that people have come forward or update a public interest counter.
 Room creation and joining still need their own authority and consent.
@@ -651,7 +669,7 @@ No invitation can authorize disclosure.
 | --- | --- | --- | --- | --- |
 | P013-COORD-001 | Model the rejected exact coordination result in H | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), P015 first emission and P013-COORD-002 r1 | P013, P015 and S011 supply independent synthetic histories to [P112-027](112-nymosium/hidden-use-counting-experiment.md#execution). Reproduce MV2, HC02 permission inference and HC08 scores including the zero controls. Combine with P013-ADC-012 for MV3. Record the frozen G1 rejection in P112-018. Skip pair execution. |
 | P013-COORD-002 | Supply the [r1 private participation reference](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [P015 scope](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | P013 and S011 owners model the private order, the shared two-unit limit, free redundant refusals, withdrawal races, expiry at evaluation and acceptance, retry and restore. Check same-original floods, both expiry plans, visible retractions of counted and uncounted reports, offline refresh and phase closure. Test the closed roster, shared control, audience polling and final absence. Score consent separately from authorship. Check the worst admitted joint consent rate, certainty on individual outcomes and equal-output controls. Supply only control histories for P013-COORD-001. Execute shared mechanisms in P112-027 where r2 uses them. Derive [HI01 and HC outcomes](112-nymosium/hidden-use-counting-experiment.md#participation-review) for both permission checks, including separate authorities, I2, I3, correction and erasure. Review actual views with P112-017 and P112-018. No live signing use. |
-| P013-COORD-003 | [Neutral invitation](#h-invitation) in H | todo | P013-COORD-002 order and limits, P112-028, P015 and S011 | Supply P112-027 with the independent [HA01–HA03 and HA06–HA08](112-nymosium/hidden-use-counting-experiment.md#action-tests) reference. Test zero weight, I3, exclusive expiry, both withdrawal orders, fixed text and policy link, silence, one decision across replicas, ordinary meetings and independent room consent. Reject an exact pair or inferred interest. |
+| P013-COORD-003 | [Neutral invitation](#h-invitation) in H | todo | P013-COORD-002 order and limits, P112-028, P015 and S011 | Supply P112-027 with the independent [HA01–HA03 and HA06–HA08](112-nymosium/hidden-use-counting-experiment.md#action-tests) reference. Derive [MS01 and MS03–MS07](112-nymosium/private-threshold-counting.md#suggestion-tests) for invitations, excluding requester probes. Test the group cap, isolation, zero weight, I3, expiry, both withdrawal orders, ambiguous precedence, fixed text and policy link, committed silence, one decision across replicas, ordinary meetings and independent room consent. Reject an exact pair or inferred interest. |
 
 ### 6. Explicit consent gate
 
@@ -2473,7 +2491,10 @@ result readback before certification or publication becomes available.
 [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
 can privately remind the author to reconsider a draft. Each
 contributing original needs a separate opt-in, off by default.
-The author chooses an admitted minimum before booking.
+Policy fixes N before intake. Apply N + 1 without exclusions
+under P015's one-source guarantee. One draw governs all valid
+requests. Each has the full chance even if others ask. Cover all
+K places and keep the same duty even with no requests.
 Publication requires a new decision by the author. [P013-ADC-014](013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
 can release approved material when a specific scheduled public
 bulletin appears, regardless of its contents. Require a public

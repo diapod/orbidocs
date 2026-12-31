@@ -680,6 +680,14 @@ keep these same I2 and I3 scopes for invitations and reminders.
 Check both permission types separately. An opt-in during I2
 cannot admit a new submission or override I3. Recheck eligible
 contributions before the single atomic choice.
+In [MS03](112-nymosium/private-threshold-counting.md#suggestion-tests)
+distinguish a known withdrawal with uncertain local precedence
+from a missing effect prefix. Exclude only the affected original
+in the first case. Defer the dependent decision in the second.
+Neither gives a new opportunity. In MS07 apply the existing
+screening and investigation limits to separate r2 cohorts.
+A community with only two groups cannot meet a minimum of ten.
+Keep the general check and suppress targeted disclosures.
 The owner sees no threshold result. One observed action cannot
 establish or refute exclusion. Use HA02 to test the private
 basis and resulting rates. Independent release uses no source

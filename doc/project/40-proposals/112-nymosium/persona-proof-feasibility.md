@@ -275,16 +275,22 @@ enforcement or privacy evidence keeps this alternative out of use.
 
 **Revision 2 review, 2026-12-31.** Keep [HA01–HA08](hidden-use-counting-experiment.md#action-tests)
 distinct from the controls below. Run the [P112-027 plan](hidden-use-counting-experiment.md#action-run)
-once per configuration. For G1 assess every observable prefix
-under F-07 and the [r2 ratio limit](hidden-use-counting-experiment.md#likelihood).
-Check both permission purposes in [HI01](hidden-use-counting-experiment.md#action-issuer),
-including reminders alone. Two draws can still score 0.40 but
-fail at 49/9. For G4 use the
-atomic cut, complete eligibility and current restrictions, never
-the presence or absence of one suggestion. For G5 check that
-authorization, replay and offline evidence reveal no additional
-fact. Do not transfer a result across the three actions, their
-combinations or the r1 control.
+once per configuration. Require [MS01–MS07](private-threshold-counting.md#suggestion-tests)
+by route, with MS02 only for reminders. Compare the joint owner
+and delivery views with zero, one and two requests. For G1
+assess every finite prefix under F-07
+and the [r2 ratio limit](private-threshold-counting.md#suggestion-view).
+Compare one person's participation in one group. Two draws can
+still score 0.40 but fail at 49/9 within that group. Report the
+two-group bound separately. Check scheduled delay at 91/30.
+Separate residual timing and responses from the finite verdict.
+Check each admitted purpose in [HI01](hidden-use-counting-experiment.md#action-issuer),
+including reminders alone. For G4 use continuous eligibility at
+atomic acceptance, including local withdrawal ambiguity and
+the common N + 1 reminder rule. An observed act cannot prove I3.
+For G5 check that authorization, replay and offline evidence
+reveal no additional fact. Do not transfer a result across the
+three actions, their combinations or the r1 control.
 
 **Negative design result, 2026-12-31.** The [P112-025 r1 decision](hidden-use-counting-experiment.md#design-review)
 settles G1 for the two exact results, alone and together. Both

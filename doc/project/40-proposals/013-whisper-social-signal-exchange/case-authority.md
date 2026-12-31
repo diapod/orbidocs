@@ -152,9 +152,15 @@ guarantee from a logical reservation.
 **Post-Alpha H.** [Private participation](long-lived-rumors.md#participation-authority)
 has a separate order, replay namespace, receipts and capacity.
 Keep the same separation for [both r2 permissions](long-lived-rumors.md#suggestion-permissions)
-and private reminders. Order changes privately per original,
-including withdrawals in the commitment tick. Preserve capacity
-for both purposes. Neither advances audience status. For
+and private reminders. Order permission changes per original
+and request cancellations per place in separate protected orders.
+Include withdrawals in the commitment tick. Preserve capacity
+for withdrawals independent of booking and demand. Exclude
+one original on ambiguous withdrawal precedence only with complete
+coverage under [MS03](../112-nymosium/private-threshold-counting.md#suggestion-tests).
+A cancellation with uncertain precedence masks only that place.
+An unknown action mandate never permits delivery. Neither permission
+advances audience status. For
 [an independent release](author-disclosure-conditions.md#independent-release)
 order authorization and withdrawal at the ordinary commit fence.
 No suggestion is a release event.

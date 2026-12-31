@@ -480,13 +480,17 @@ For [P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment
 preview the audience invitation, private author prompt and
 independent release separately. Show the fixed public policy link
 on invitations. Explain both rates and loss of the single opportunity
-on interruption. Use separate unchecked permissions per original
-for invitations and for reminders to other authors. Test revoking
-just one. The requester chooses an admitted minimum separately
-before booking. Both suggestions are possible with no support. Display
-no count or preselected join or publish action. Explain publication
-of the scheduled issue regardless of content. Show the evidence,
-audience, approved text, expiry and separate consent for automation.
+on interruption. Offer only the unchecked permission for the
+allocated purpose, independently of actual demand. Preserve
+withdrawal and test that excess activation reveals no quota
+response. Before intake show the policy minimum N + 1,
+the possible contribution of the author's own report and both
+rates. One draw applies to all active requests. Both messages
+are possible with no support.
+Display no count or preselected join or publish action. Explain
+publication of the scheduled issue regardless of content. Show
+its evidence, audience, approved text, expiry and separate consent
+for automation.
 Test silence, withdrawal order and expiry.
 Synthetic examples only.
 

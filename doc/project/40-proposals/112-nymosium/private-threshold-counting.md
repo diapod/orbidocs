@@ -6,8 +6,8 @@ Status: **P112-024 revision 1 frozen for design on 2026-12-30.**
 The [design decision](#design-review) covers the shared post-Alpha contract.
 [P112-025](hidden-use-counting-experiment.md) specifies the H trials.
 P112-027 owns execution. Both P013 reviews are open.
-The separate [revision 2 proposal](#suggestions) changes the result
-for new purposes only. The freeze covers revision 1 alone.
+The [revision 2 proposal](#suggestions) and [MS01–MS07](#suggestion-tests)
+are ready for design review under P112-028. Only r1 is frozen.
 Synthetic inputs only. No suite, operator mandate or deployment approved.
 
 Based on:
@@ -1562,142 +1562,419 @@ result. The H and late-binding trials have separate verdicts.
 
 ## Proposed revision 2. Private suggestions {#suggestions}
 
-**2026-12-31, design only, tracked by P112-028.** The
-[frozen revision 1](#design-review) remains the exact reference for
-P112-010 and the H controls. A consumer of its answer can infer a
-decisive contribution even if the private computation is perfect.
-[P112-025 r2](hidden-use-counting-experiment.md#actions) therefore
-changes the authorized observable. These deltas apply only to new
-bookings with reviewed terms. Reject a mixed revision or a conversion
-of existing authority. No change to the MI01–MI05 verdicts.
+**2026-12-31. P112-028, candidate for design freeze.** [Revision 1](#design-review)
+remains the exact-result contract for P112-010 and the H controls.
+Even perfect private counting can reveal who mattered through a
+deterministic answer. In r2 P013 can authorize one group decision
+even with zero reports. The count changes its probability. No one
+receives a threshold answer. [P112-025 r2](hidden-use-counting-experiment.md#actions)
+supplies the H applications. Use synthetic inputs only.
+
+Apply this section in place of the r1 rules listed below for fresh
+r2 bookings. Keep all other r1 safeguards. Refuse mixed terms and
+conversions of existing rights. Neither r1 results nor approvals
+carry over. The [review record](#suggestion-review) separates
+the proposed decisions from evidence still due.
+
+| r1 boundary | r2 decision |
+| --- | --- |
+| C-01, inputs and result | Replace both questions, returns and follow-up duties with the two phases below. No release, room or executor authority. |
+| C-02 | Retain capacity, quotas, clocks, authenticated order and erasure. Replace demand-based booking and charges, point identity, cancellation and advancement with [allocation and reservation](#suggestion-booking). |
+| C-03 | Retain complete inputs, status and effect proofs. Apply separate original permissions and the requester rule below. No exposed Boolean. |
+| C-04 | Use only the witnessed atomic plan with the [r2 terminal decision](#suggestion-commit). Replace positive-only acceptance, the sequential plan and evidence of a positive comparison. |
+| C-05, MV1–MV3 | Preserve the fault model, witnesses, screened oversight and joint observers. Apply [r2 observation limits](#suggestion-view) and count independent r2 opportunities. |
+| C-06 | Preserve the earliest erasure limits. Replace proposal, pair and release records with the [bounded r2 records](#suggestion-retention). |
+| C-07, MI01–MI05 | Keep as r1 controls. Reuse the clock for [MS01–MS07](#suggestion-tests). No r1 answer serves as an r2 verdict. |
 
 ### What the owner can request {#suggestion-contract}
 
-1. Replace C-01 with one **invitation** to an independently known
-   audience about an already authorized topic, or one **reminder**
-   to the requesting author. P013 fixes the permissible act and
-   audience before registration. Both acts must make sense with
-   *no* qualifying contributions. Independent authority must cover
-   the act, the use of inputs for this purpose and the possibility
-   of silence. One permission cannot supply another. Independent
-   disclosure evidence never enters this interface.
-2. Keep C-02 admission, quotas, timing, protected booking and refusal
-   rules. Additionally fix the eligible calendar, input universe,
-   recipient, one exact template, decision law, comparison class,
-   observable history and its exposure limit **before** any private
-   input can select a target or a time. Include empty inventories.
-   Policy fixes the invitation minimum. For reminders the author
-   selects N from an admitted set before reservation. Bind the
-   selection to the request and its permitted terms. No per-query
-   threshold, adaptive second point or result-dependent scheduling.
-   Reject if a private choice alone enables a visible booking,
-   names a recipient or changes the public calendar.
-3. Retain the C-03 completeness, source and status checks. Derive
-   the applicable [P013 predicate](#purposes) inside the protected
-   computation. Filter each original by its own [permission for
-   this purpose](../013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions).
-   For a reminder keep the original author exclusion and epoch
-   adjustment. An author's request grants no authority over others'
-   inputs. A verified empty eligible set goes through the same
-   procedure. Missing evidence cannot establish emptiness.
-4. Replace C-04's exposed answer with **one atomic decision**. Use
-   the witnessed atomic plan and its full timing bounds. Freeze
-   eligible contributions at the required cut. In private, remove
-   any that lose permission, validity or weight before commitment.
-   Order same-tick withdrawals by the witnessed journal. Expiry
-   is exclusive even at equality. Deduplicate surviving originals
-   by source. Apply no late additions. Recheck heads and the intent
-   under the same ordered transition. A proven individual loss
-   changes the private input, never a public cancellation. Missing
-   order, coverage or authority blocks the transition. No sequential
-   exposure, second draw or threshold certificate.
-5. For a valid opportunity select the permitted action with a
-   probability fixed for each internal answer. Both probabilities
-   lie strictly between zero and one. Precheck both the act and
-   silence against the [r2 likelihood bound](hidden-use-counting-experiment.md#likelihood)
-   in both directions. Require the same bound on the joint view.
-   Publish the invitation policy before admission. Never label an
-   outcome with its branch or let it settle which rate applied
-   for an observer who lacked that knowledge. Accept either the
-   exact act or no act, each terminal. Expose only the consequence
-   to its recipient. Confirmation of a committed act can attest
-   the policy, scope, order and compliance, with no count, answer,
-   branch, source list, coin, opening or reconstructible randomness.
-   No observer, including the owner, may learn the internal answer
-   from intermediate messages. Stop if a party can preview the
-   choice and selectively abort, bias it or replay for another.
+P013 owns two mandates and their private decision journals. Each
+appoints a decision owner and a delivery role. Bind the eligible
+audience, time, expiry, cancellation authority, protected channel
+and permitted text to the phase before booking. Never derive them
+from actual interest.
 
-These rules replace the return, commit and follow-up duties in
-[r1](#inputs) for the new purposes. The only required transition
-after admission is to carry out the scheduled decision when due.
-No hidden comparison can create a duty to publish. The private
-choice of an action is independent of the C-02 tick assignment.
-Keep separate scopes and randomness for both. Reusing an
-observable scheduling choice as a coin fails review.
+| Phase and owner | Authorized input and private comparison | Only permitted delivery |
+| --- | --- | --- |
+| `invitation`, P013 projection authority | Independently authorized topic and audience. Count consenting sources against the published policy minimum. | [One neutral invitation](../013-whisper-social-signal-exchange.md#h-invitation) with the fixed public policy link. No pair, room, membership or ranking. |
+| `review_reminder`, P013 counting authority | One policy minimum N, one eligible inventory and one comparison against N + 1 for the entire group. | [One private prompt](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder) per valid requester for their own draft on the same positive outcome. No attestation or publication right. |
+
+For reminders fix a single context, audience, epoch, cut and
+source rule before intake. Require P015 evidence of at most
+one source per participant in that scope across keys, renewals
+and resets. Count every consenting source once, even a requester's
+own. At N + 1 each requester has at least N other sources. An
+absent source costs the extra unit too. Never join epochs or
+issue a grant to identify a requester. Defer missing evidence.
+Refuse overflow, incompatible profiles, client minima, differing
+inventories or individual exclusions. Even a shared random value
+can give different answers with different comparisons. A request
+only controls receipt. It never grants influence. No private input
+or outcome can authorize [independent release](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release).
+
+### Allocation and reservation {#suggestion-booking}
+
+**One opportunity for the matter.** Before intake the independent
+P013 observation policy authenticates a finite partition of the
+admitted scopes and their calendar. Group opportunities that
+could expose the same protected fact to any allowed observer.
+Include aliases, audiences, purposes, authorities, epochs, shared
+permissions, earlier approvals and observable r1 paths. Group by
+possible reuse of the protected fact. Mere eligibility of a person
+in two independent matters does not merge them.
+Take the transitive closure of possible overlaps. Require evidence
+that groups are disjoint using policy facts alone.
+No lookup of actual choices, authors or occupied places.
+
+The synthetic community admits at most **two groups** across
+its entire reference plan. Count allocations, including unused
+ones, across revisions and epochs. Authenticate continuity before
+admitting a successor. After two, close the plan to new groups.
+Different groups may have the same reporters. [Report composition](#suggestion-view)
+separately. A larger or renewed budget requires another review.
+This cap does not bound a person's combined exposure across
+communities. Assess any joint deployment separately.
+
+Fix one purpose, owner mandate, slot and admissible round per group.
+The public partition may describe independently known matters only.
+For private requests preassign opaque capacity under a protected
+manifest independently of demand. Do not publish a case directory.
+Use the following logical keys only inside the protected order.
+
+```text
+Slot = (federation, original_mandate, original_group, original_slot)
+Terms[Slot] = (phase, assigned_round, ordinal_zero, plan_digest)
+```
+
+The sealed partition fixes one original mandate and slot per group.
+Claim **Slot** once across replicas. Its immutable terms include
+the assigned round even if privately drawn. Bind the original
+partition, current authority, eligible input universe, quota
+evidence, time plan and action law. Check equality on replay.
+A changed round, phase, digest, signer or recipient cannot name a
+new claim. Fence competing assignments against the original
+manifest. Never expose a common identifier across purposes.
+Refuse proved overlap with an existing allocation. Where
+disjointness or closure evidence is missing, defer admission.
+Neither outcome creates a new point.
+
+**Isolation before requests.** Retain [C-02](#opportunity) for
+independent allocation of capacity before learning private demand.
+Prove every simultaneous use fits, including peak work, delivery,
+retries, cancellation, cover and audit. Reserve intake and reply
+capacity separately for every eligible claimant. An invitation
+has a fixed audience. A reminder has K protected places, a fixed
+capacity, never a lottery. Prove before opening that the finite
+eligible population fits K with one place per entitlement across
+aliases and devices. Use protected evidence without a readable
+identity or cross-context index. Empty places stay in the plan.
+Refuse an oversubscribed plan. Defer unproven isolation.
+
+Apply C-02 limits to the independently authorized plan. Reserve
+the full invitation load against projection limits or the maximum
+reminder load against the ADC reserve, context and individual
+author limits. For each place set aside the application and
+execution allowances even when unused. Bind these budgets before
+requests and retain the same availability to other uses through
+their original deadlines. No demand-based release or extra debit.
+A place is neither an application nor a separate audit duty.
+Verify that each private command fits its allowance. Preserve
+C-06 erasure, withdrawal and replay protections. A later quota
+probe must reveal nothing about use. For private ticks assign the
+whole booked schedule at pool close under C-02, independently of
+the action draw. Never sample recipients.
+
+**Request handling.** Use the same covered, fixed cadence at
+intake and on cancellation as for delivery. Protect the record
+writes and their acknowledgements even if a place stays idle.
+A valid request binds its own draft and
+recipient privately. Authenticate and order submissions, private
+receipts, withdrawals and expiries under cover. Protect even
+rejected commands. Isolate a duplicate, invalid signature, late
+submission or shortened individual deadline to its own place.
+Do not let one author change the group duty, another recipient
+or the common input. Withhold the prompt if a place lacks
+positive authority. A missing request prefix cannot establish
+a withdrawal. Fence the affected place alone when the integrity
+of other places and the common computation is independently
+established. Otherwise defer on the common failure.
+
+| Ordered step | Effect inside the protected journal |
+| --- | --- |
+| Allocate before intake | Seal the partition, mandate, purpose and capacity. No request, cut or decision yet. |
+| Book at pool close | Admit the exact group plan once, even with no requests or all canceled. Keep the assigned capacity. Record valid recipient instructions privately. |
+| Reserve when due | Check common authority, coverage and cut. Exactly one replica durably claims Slot before computing. Proven invalidity gives `Refused`, uncertainty gives `Deferred`. Neither authorizes a draw. Account for an unreserved point under C-05. |
+| Resolve once | A reservation spends the opportunity even on abort, timeout or lost reply. Only the witnessed transition below can commit. No sequential fallback or advance to a new point. |
+| Deliver | Exchange a fixed protected batch on schedule for every group. Only authorized real messages may be opened. Retry identical inner bytes within deadline under fresh cover. No computation on read. |
+
+Only authorized closure of the entire phase can end the duty
+before reservation. A requester can cancel their own prompt.
+A failure before reservation cannot create a later point.
+After the sole due instant account for a missing reservation,
+including a proven owner miss, under [C-05](#completion).
+
+### One witnessed decision {#suggestion-commit}
+
+Retain [C-03](#input-coverage) for every partition, even if
+empty. Apply P113 effects at the mandatory cut, with independent
+X1 targeting and P015 coverage. I2 prevents new submissions. I3
+also removes matching influence privately. Correct only the
+affected constraint. Never expose a list or use a stale cut.
+
+At the cut keep eligible originals with [effective permission](../013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions)
+for the allocated purpose. Check complete intervening prefixes
+through acceptance. Keep only continuously valid contributions.
+A late addition, renewal of consent or correction cannot add a
+source back to this decision. Count once per surviving source
+after filtering. A forward supplies no authority.
+
+| Boundary | Rule in the same atomic transition |
+| --- | --- |
+| Group authority | Recheck mandate, phase, slot and eligible audience. A proved common cancellation or expiry stops the act. Unknown common authority blocks commitment. |
+| Individual request | Require an authenticated valid request for a real prompt. Cancel on expiry, withdrawal ordered first or unresolved local precedence at the same tick. Mask only that place. A later cancellation suppresses pending delivery and retry, without undoing commitment or recalling an opened prompt. |
+| Individual contribution | Remove on retraction, loss of influence or expiry at or before acceptance. For a same-tick withdrawal use witnessed order. If a valid withdrawal could precede commitment, exclude that original unless commitment is proved first. A committed result stands. |
+| Coverage and time | The conservative rule requires authenticated, complete inputs with only the local precedence ambiguous. It cannot repair a missing interval, unknown action authority, fork or stale cut. Refuse proven contradictions. Defer missing coverage, including a witness outage. Never substitute zero for a gap. |
+| Erasure | Only the deadline for retaining necessary evidence shortens [D](#opportunity). Expiry of influence alone leaves the authorized evidence of expiry available for settlement. Where that evidence must disappear sooner, shorten D or decline the plan. |
+
+Witness the entire transition within one cut, window and action
+mandate. Apply the same conservative exclusion when an individual
+expiry can fall inside the witnessed interval. Pin the latest
+terminal tick d with `d + r < D`. Reserve capacity for the final
+check, including updates after the last ordinary contribution.
+Earlier messages can prepare conditional inputs only. The protected
+transition orders effective changes or conservatively excludes
+the ambiguous original, computes the final basis, chooses once
+and appends the disposition inseparably. If this
+cannot fit, decline the schedule. Never reuse a precomputed outcome
+or ask for another sample after a change.
+
+For a valid group choose once with the independently authorized
+low or high probability. Pin both strictly between zero and one
+and check [both outcomes](#suggestion-view) before intake. Verified
+empty input takes the low rate. Missing common input never reaches
+a draw. A reminder group always evaluates, including when nobody
+asks. Apply the same result to every place, masking all recipients
+without effective requests. No participant may preview, suppress
+selectively, bias, reopen or recover the draw. Treat independent
+hidden sampling and atomic execution as model assumptions.
+
+| Journal evidence, protected from individual operators | Consequence |
+| --- | --- |
+| `CommittedAction` | Bind the authorized invitation or all authorized prompts in one transition. A positive reminder decision with no valid requests has zero real recipients. Only recipients can verify their own permitted message. |
+| `CommittedSilence` | Equally final, evidenced privately, no real message or negative receipt. |
+| `Aborted` | No real delivery. Distinguish lawful stops, proved interruptions and owner omissions under C-05. |
+| Disposition unknown | Fence real delivery and replay. Resolve from the original witnessed journal only. At D record a gap if still unresolved. |
+
+A prearranged cover path runs independently of the journal.
+At the scheduled handoff and every retry or poll it provides one
+fixed-size opaque batch per group, with all K reminder places
+or the fixed invitation audience. Replace cover privately only
+on proven authority. Keep the same cadence, endpoints, padding
+and acknowledgements through the delivery boundary, even after
+silence, cancellation, abort, loss of a reply or no requests.
+No action-only transfer, decryptable manifest or per-recipient
+success signal. A common outage may interrupt service. It must
+be independent of private choices. Require independent protected
+evidence of both outcomes. Neither can create a room, issue a
+certificate or release a draft.
+
+### Observation policy {#suggestion-view}
+
+**Views.** Apply [C-05](#trust) with these r2 replacements and
+additions. Record each role's actual observations under shared
+control as well. A protected operation does not authorize its
+operator to inspect its inputs or distinguish cover. A role
+that is also a recipient has the union of both views.
+
+| Observer | Allowed view in r2 |
+| --- | --- |
+| P013 admission and decision owners | Own independently authorized inventory, fixed policy, plan capacity, scheduled group duty and protected settlement. No readable request set, recipient mask, draw or disposition. |
+| Delivery role | Public schedule, preassigned opaque routes, fixed envelopes and retry fences. No request, cancellation, occupancy, outcome or acknowledgement of real use. |
+| Applicant or recipient | Own commands and private receipts. Only an authorized recipient may see their own message. No information about other requests through polling, quota or cancellation. |
+| Executor, audience and readers | No ADC proposal, count or room pair. Observe only their authorized output and ordinary public consequences. |
+
+Include the delivery role alone, with each owner, with one
+computing party and with recipients. Include both owners with
+delivery and one party, all requesters comparing outputs and
+the corresponding public views. Exercise the C-05 coalitions
+and common case control. Fix an observer's own inputs and prior
+knowledge. A person's own request is known to them. Never treat
+a fact deduced from this run as prior knowledge. Test every
+protected fact for those who lack it, including whether another
+person asked, canceled, received a prompt or contributed.
+
+**Finite mechanism record.** Compare admissible histories differing
+in **one person in one group**. Include absence and simultaneous
+changes to all their originals, aliases, permissions, withdrawals
+and requests there. Hold other people, other groups, independent
+inputs, exogenous fault schedule, observer strategy and prior
+information fixed. Include induced changes, adaptive interactions
+and later consequences. Predeclare a finite observation alphabet
+and horizon through closure and restore, including grant metadata,
+admission, refusals, scheduled times, clock buckets, errors, cover,
+polling, retries, action, absence, delivery and cleanup.
+
+For each observer and coalition at **every prefix** require for
+every observable event E, with probabilities p and q in the two
+histories, both `p ≤ 3q` and `q ≤ 3p`. A one-sided event fails.
+Zero in both adds no evidence. Prove this for every distinct
+transcript in the declared finite model. Summing gives the event
+bounds. At each horizon sum the positive probability differences
+over its disjoint transcripts for the best distinguishing score.
+Never sum overlapping prefixes or average over observers or
+histories. For p ≥ q the gap is bounded by both 2q and 2(1 − p)
+by the complement. Thus every gap is at most 0.5. Prior odds can
+grow at most threefold, from even odds to at most 75% certainty.
+No newly conclusive disclosure is allowed. Require equal
+deterministic fields given matched permitted outputs.
+
+**Shared result check.** With fixed requests and perfect delivery
+all active recipients together see one of two vectors, all
+prompts or none. With no recipients they see only the empty
+vector. Copying one outcome costs at most its original ratio
+if the remaining observable behavior, conditional on that outcome,
+has the same law in both histories. Check this premise separately.
+At fixed contributions a change of request alone must leave
+unauthorized views identically distributed, including every
+other requester's view. The requesting author knows their own
+choice. A recipient who already knows someone else has a live
+request can infer their common decision. Promise no independent
+decision secrecy between those recipients. Protect actual
+retrieval, cancellation and interest from unscheduled signals.
+
+For two groups apply each individual bound on the joint record
+holding the other group fixed. Report joint exposure separately.
+If the intermediate one-group change is admissible, chaining
+gives at most nine in either direction when both change. Otherwise
+prove nine directly or block combination. No reset at a new epoch.
+
+**Separate verdicts.** Keep scheduled or induced timing effects in
+the finite record. For residual jitter predeclare bins, tolerances,
+sample size and simultaneous confidence bounds. Require every upper
+bound on absolute differences to fit. A proved one-sided event
+fails even at small frequency. A sample zero cannot prove it.
+Compare voluntary responses separately with a constant 0.50 trial
+under the same conditions. Require prespecified usefulness and
+nuisance limits. A proved excess or additional conclusive disclosure
+blocks adoption. Missing or inconclusive evidence is unresolved.
+Neither measurement can certify or repair the finite model.
 
 ### Composition, recovery and expiry {#suggestion-recovery}
 
-**One opportunity for the matter.** P013's independent observation
-policy binds the finite group, calendar and close before intake.
-Group all opportunities that could expose the same protected fact
-to an admitted observer or coalition. Include related contexts,
-aliases, audiences, purposes, authorities and epochs. Take the
-transitive closure of possible overlaps. Require disjointness
-from earlier groups without consulting actual opt-ins. If this
-cannot be established, combine before admission or refuse. Never
-keep a directory of people and their interests.
+P013 fixes the last input, exclusive decision deadline, delivery
+and retry end and policy succession rule before intake. Test
+aliases and transitive overlaps against all original scopes.
+Reject late bridges, splits or mergers that would spend a group
+twice. Require independent evidence of disjointness. An ordinary
+calendar can continue without private inputs after any outcome.
 
-Choose just one slot and purpose for the group in advance. Even
-an unused slot cannot move to another request. In later meetings
-ordinary invitations may follow an independent public calendar.
-No counted follow-up, including a reminder to another author about
-the same matter. A new epoch, restored node, different label or
-fresh policy does not end a fact's exposure.
+Use policy-defined slots with immutable end times. Fence writers
+after d. Durable time and policy continuity must reject a stale
+writer before it can read or mutate restored state. At the final
+delivery boundary require independent closure of every dispatch
+path, including empty ones. No late first submission or retry.
+An earlier missed audit update remains a gap. Missing closure
+blocks conflicting admission. A new approval cannot revive an
+old scope. Reuse only independently demonstrated disjoint groups
+within the original cap. If this needs retained private history,
+decline the plan.
 
-**Closure.** Fix the last admissible input, the exclusive decision
-deadline and a finite end for delivery and retry in the policy.
-At the decision deadline fence all writers, including restored
-replicas, against a new decision. At the final deadline close the
-group when independent evidence covers the schedule and fences
-further use, including outstanding deliveries. Missing evidence
-leaves coverage unresolved and blocks reuse. Closure ends authority
-to act. It cannot reset what observers know. Count again only
-for a separately admitted matter with independently demonstrated
-disjoint histories. Refuse calendars that would need an identifying
-tombstone or an extension of C-06 to prevent reopening. A policy
-that permanently admits just one dated slot in its scope is the
-simplest reference. Test a successor that relabels the same scope.
+**Trade-offs.** All K places cost capacity even with no demand.
+A common comparison rules out personalized minima and exclusions.
+A single decision can prompt many authors or none. Recipients
+comparing intact copies see at most one draw. This says nothing
+about metadata, correlated faults or their voluntary reactions.
+Any indispensable operator or witness can consume the sole chance
+by interrupting execution. Measure that loss. No backup draw or
+fallback on an exact predicate.
 
-**Failure cost.** Reserve once across replicas. An abort, timeout
-or lawful stop after reservation spends the opportunity, including
-before the draw. Each required computing party or witness can
-permanently suppress this suggestion. No backup slot in r2.
-An uncertain outcome blocks any conflicting attempt. Only the
-original committed act may be delivered or retried within its
-deadline. Never redraw or recreate a missing decision. Enforce
-the closed decision window even after individual records expire.
-Verify the fence before deletion within the original limits.
+#### What survives each deadline {#suggestion-retention}
 
-Keep C-05 and C-06, including independent oversight, with both
-witnessed outcomes counted as completed under one category. Keep
-lawful stops, omissions and unresolved coverage distinct. No
-result split in availability data or extension of point retention.
-Preserve only necessary authorized act evidence for its owner's
-existing term. Erase transient answers, coins, linkable proof
-material and recoverable copies on completion or abort, no later
-than the original bound. Test recovery from before commitment and
-after expiry. Review any extra view or clock first in P112-017.
+Use [C-06](#retention) for all unaffected records and all copies.
+Set the following bounds before intake. Shorter applicable owner
+limits prevail. A missing record can never justify another draw.
+Bind the independent close to the fixed schedule at admission.
+The delivery role seals even empty schedules on the same cadence,
+without publishing receipts. At delivery end erase delivery links
+and retain only an authorized non-identifying closure checkpoint
+within the original audit term. Enforce later rejection from
+the immutable policy and time fences alone. If closed status
+cannot be established after erasure, fail closed.
+
+| Custodian | Evidence and latest use |
+| --- | --- |
+| P013 admission | Bind the static partition, cap, purpose and immutable dates to the independently authorized policy. Preserve only policy facts needed across revisions, without applicant, interest or usage history. Erase working mappings, admission copies and private openings by pool close. Pass the fixed plan and protected recipient instructions to execution. Apply C-06 to quota state. |
+| P013 decision owner and computing parties | Keep protected instructions only through execution or earlier expiry. Erase working inputs, coins and matches at completion or abort. By D settle the point and erase claims, openings, interruptions, silence evidence and point links. No restored point may decide again. |
+| Authorized delivery role | Keep fixed protected batches, minimum private authorization evidence and retry fences on the same schedule. Check pending cancellations privately on every retrieval, including after D. Erase transient copies after each exchange. At any earlier individual deadline replace that payload and its state with cover. Erase the full delivery state by its exclusive end. Never authorize a retry from an older restored mask. No pending result in audience status or a public release journal. |
+| Independent reconciler and reviewer | Before D fold the disposition on the independently witnessed schedule. Apply the original fixed seals, screening, channel erasure and tally expiry. Keep final delivery closure separate from point settlement. No reopening for a delayed receipt. |
+
+Use [C-05](#availability-review) separately per purpose, mandate
+and epoch. Count each independently admitted group once, regardless
+of K, originals, keys, retries or operator changes. Never count
+padding or multiply units by recipients. Both committed dispositions are
+`completed`, even on delivery failure. Keep lawful stops, proved
+interruptions, owner misses and incomplete coverage distinct.
+Suppress sparse cohorts. Keep utilization and delivery loss in the
+synthetic model only. [P112-026](private-reconciliation.md#experiment)
+can check the fold independently without an outcome split.
 
 ### Proposed acceptance for the changed result {#suggestion-tests}
 
-Use independent P013 references and the
-[P112-025 r2 vectors](hidden-use-counting-experiment.md#action-tests).
-Retain C-07 as a control. Map MI01–MI02 to private eligibility and
-the two terminal consequences, MI03 to atomic timing and exposure
-reservation, MI04 to the complete observer histories and MI05 to
-completion, recovery, closure and deletion. Report these as separate
-r2 results. P112-028 supplies expected outcomes. P112-027 runs
-the checks. An r1 pass supplies no r2 evidence. Require a reviewed
-way to enforce the law without exposing or biasing the draw. A
-synthetic model tests semantics only. P112-026 still owns the
-separate reconciliation experiment.
+**P112-028 supplies these oracles. P112-027 runs them.** Use
+independent P013 references. Apply MS01 and MS03–MS07 to each
+suggestion as applicable. MS02 and all request-specific probes
+belong only to reminders. H case numbers are downstream links.
+Keep r1 MI, MH and HC separate. HA05 checks separation only.
+
+**Clock.** Use [C-07](#reference) in an H epoch ending at 43200.
+Use exact ticks, one group per run and one place by default
+for reminders. Use ten equiprobable hidden values 0 through 9.
+Act below 3 on the low branch and below 7 on the high branch.
+Seal allocations before intake. Close applications at −600,
+book at −500, apply cut 300, reserve at 450. Prepare at 451
+and 452. Include the final ordered check in the atomic transition
+witnessed at 453. Use [450, 470), zero error, r = 2, D = 470
+and d = 467. These times assume one final conditional transition
+fits. Require capacity proof separately. Use bounded deliveries
+ending at 1200 for prompts and 43500 for invitations, exclusive.
+Test each deadline immediately before, at and after it and repeat
+after restore. Simulate independent data at each new trial.
+
+| ID | Input and independent expectation | H cases |
+| --- | --- | --- |
+| MS01 | With inputs A alone, A+B, A+B+C at invitation minimum two expect 3, 7, 7 actions. For reminders with policy N = 2 require three sources and expect 3, 3, 7, whether A requests or not. Repeat with none of the requesters contributing. Missing continuity evidence defers, certified empty input gives 3. Refuse per-author minima, exclusions, unsupported profiles, substitution or use for release. | HA01, HA03–HA05 |
+| MS02 | With K = 2 test neither, Jan alone, Ola alone and both. For ten draws each valid requester receives 3 or 7 prompts, both together or neither when both request. Repeat with cancellation before and after booking. Keep the same duty and batch, including when empty. Match decision owner, delivery, admission and coalition views with and without each request. Require identical distributions at fixed contributions, including later quota probes, packet lengths, polls, replies, outages and cleanup. Reject action-only handoff, a readable mask, request-only work or a last-unit race. Reverse arrivals, replay aliases, restore and inject a stale signer. Reject K + 1 eligible authors or eleven concurrent duties at C = 10 before opening. | HA04, HA06–HA07 |
+| MS03 | For one pivotal original withdrawn at 452, first at 453 or locally unordered against commit expect 3 actions in ten. If commitment precedes withdrawal expect 7. Expiry at 453 gives 3, at 454 gives 7. A second continuously valid original preserves 7. Loss of group authority stops both. A missing mandatory prefix defers. Reject unchanged evidence erasure at 455 because 453 + 2 is too late. At D = 470 allow 467 and reject 468. Cancel one request first at 453 or leave its local order ambiguous and mask that place only. Cancel after commitment and suppress pending delivery without undoing completion. Preserve the other recipient and duty. Repeat the six cut and I3 probes independently. | HA01–HA02, HA04 |
+| MS04 | For the synthetic law commit the act for values 0–2 below and 0–6 at the minimum. Commit silence for every other value. Seed a leaked draw, shared tick seed, preview followed by selective abort, outcome substitution and redraw on retry. Reject each even with correct aggregate frequencies. An independent interruption after reservation consumes the point with no fallback. Withhold the closing witness and expect no observable preliminary decision. | HA01, HA03, HA06–HA08 |
+| MS05 | Compare [finite views](#suggestion-view). Expect 7/3 for one bare outcome and its identical copies. Reject 49/9 for two independent draws in one group. For early delivery given action at 0.65 high and 0.50 low reject (0.70 × 0.65)/(0.30 × 0.50) = 91/30. For two independent groups allow 49/9 jointly only with both single-group checks. Reject a third group. Compare jitter and human responses independently. A passing sample cannot repair a model failure. | HA06, HA08 |
+| MS06 | Race writers with equal terms, then changed rounds and phases on the same Slot. Allow one claim, refuse conflicting terms. Lose a reply and restore before and after D. Recover identical authorized bytes or no delivery. Never recreate silence as an act. An undelivered action is retryable at 1199 or 43499 respectively, never at 1200 or 43500. A restored silence sends only cover. Repeat after cancellation at 471 and restore an older batch. Block real delivery on uncertain cancellation history. Test late retries, missing seals and a new signer. With scopes [10,20] and [21,30] admit both if otherwise independent. Adding [15,25] before intake merges them into one group. After both bookings refuse that bridge, relabeling or a split that renews authority. No admission through uncertain closure. | HA04, HA07 |
+| MS07 | Use ten independent groups in a separate synthetic **oversight-only** fixture with a common mandate and purpose. Three independent missed contributions by X, four actions and three silences give three misses and seven completions even if delivery fails. Trigger screened review under the C-07 assumptions. Nine groups plus one of another purpose cannot qualify. Drop an update before D and require incomplete coverage. Seal by 43350, review once at 43500, erase at 129600 and restore at 129601. No outcome split, witness gaps or point records survive. | HA07–HA08 |
+
+MS07 injects test obligations directly into the protected fold.
+It cannot authorize a larger community plan. At the two-group
+limit the reference cohort of ten is unreachable. Expect suppression
+and the ordinary scheduled general check. Expose that loss of
+oversight in the utility report. Do not silently relax the minimum.
+
+### Design review for revision 2 {#suggestion-review}
+
+**2026-12-31. Proposed for review, not frozen.** Prefer one
+preassigned opportunity over repeated thresholds, contention
+based on demand or lending unused capacity. Preserve the r1
+decision. Check the following before recording a design freeze.
+
+| Review | Decision to confirm | Evidence still due after design review |
+| --- | --- | --- |
+| [Mandates](#suggestion-contract) and [booking](#suggestion-booking), MS01–MS02 | P013 and P112 agree on the two phase definitions, isolated intake, K and the distinction between booking, reservation and delivery. | Demonstrate private distinctness, costs, quota isolation and coverage. |
+| [Atomic decision](#suggestion-commit), MS01, MS03 | P015 and P113 verify the source bound, permissions, current cut, corrections and clock examples. | Demonstrate finalization with intervening changes under load. |
+| [Observation policy](#suggestion-view), MS02, MS04–MS06 | P013 and privacy reviewers pin the partition, comparison unit, cap and model limits. P104 reviews the assumed choice and abort boundary. | Prove enforceability, analyze permitted joint observations, measure residual timing and utility. |
+| [Recovery](#suggestion-recovery) and [retention](#suggestion-retention), MS06–MS07 | Decision owners and oversight agree on durable outcomes, restore, closure, deletion and suppression. Verify every expected row independently. | P112-027 executes, P112-026 tests reconciliation separately. P081-027 reviews reuse only after independent evidence. |
+
+**Open questions and next actions.** Can protected allocation,
+atomic sampling and the closure fences be implemented without
+new knowledge or longer retention? Can the service remain useful
+at this cap and under interruption? Require P112-017 review of new
+views or clocks. P112-028 records the design decision only. Hand
+the expectations to P112-027 and results to P112-018. Missing
+evidence remains unresolved. No implementation mandate, profile
+approval or G1–G6 result follows from a freeze.

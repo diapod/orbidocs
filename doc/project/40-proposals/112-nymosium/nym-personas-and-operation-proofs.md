@@ -781,8 +781,10 @@ predeclared limit even if withdrawal succeeds.
 For [P112-025 r2](hidden-use-counting-experiment.md#action-reference)
 run HA02 independently. I3 removes eligible influence on an
 invitation or reminder. Neither action attests eligibility.
-Verify the private comparison in the synthetic model and review
-the entire visible sequence in NP09. Independent release never
+Verify the private comparison in the synthetic model. In NP09
+apply [MS05](private-threshold-counting.md#suggestion-tests) to
+the finite record per person and group. Separate two-group costs,
+residual timing and voluntary responses. Independent release never
 consults this count.
 
 ## Next actions

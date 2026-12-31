@@ -727,14 +727,19 @@ No permission or reporting activity can create another slot.
 
 Reuse [the private command order](#participation-authority),
 [limits and reserves](#participation-limit) of P013-COORD-002 r1.
-For r2 give each original two independent choices, initially
-excluded, including on public reports. Bind one of the following
-purposes in the signed command, private state and receipt.
+R2 defines two independent permission types. The admitted
+[group policy](../112-nymosium/private-threshold-counting.md#suggestion-booking)
+selects exactly one. Offer only that choice, initially excluded
+even on public reports. The offer depends on fixed policy, never
+on requests or delivery. Disable choices that cannot affect a
+future point. Keep withdrawal available. Reject the wrong purpose
+before charging. Bind the admitted purpose in the signed command,
+private state and receipt.
 
 | Purpose | What this original may influence |
 | --- | --- |
 | Invitation | The probability of inviting the designated audience to discuss this matter. |
-| [Review reminder](author-disclosure-conditions.md#review-reminder) | The probability of a private prompt for other authors in the same context and authorized audience. Never name a requesting author or reveal whether anyone asked. |
+| [Review reminder](author-disclosure-conditions.md#review-reminder) | The common probability of a private prompt for all requesting authors in the same context and authorized audience, possibly including the contributor. Never name a requesting author or reveal whether anyone asked. |
 
 Use the same closed roster and witnessed order against expiry
 and case closure. Scope the private predecessor, pending state,
@@ -749,14 +754,18 @@ history to prove a default. No new issuer call, audience event
 or disclosure right.
 
 Bind both scopes to their respective immutable terms, including
-the operation, permitted minima, calendar, probabilities, expiry,
-withdrawal rules and the authorized recipient class. Keep the
-requester's selected minimum private to its authorized path.
+the operation, common minimum, calendar, probabilities, expiry,
+withdrawal rules and authorized recipient class. Requests
+change only the private delivery instructions for that place.
 Preserve the two-unit opt-in allowance across both purposes per
 source, context, audience and epoch. Charge each fresh valid
-opt-in once, preserve prior usage and refuse redundant commands
-without charge. Withdrawals remain free. Size the authenticated
-reserve for both withdrawals even at exhaustion. Test both orders,
+opt-in in order up to the limit. Preserve prior usage and refuse
+redundant commands without charge. Record a valid excess command
+normally, with no activation, additional charge or quota response.
+Withdrawals remain free. Size the authenticated reserve for every
+original even at exhaustion. In HI01 and HA04 only, inject both
+permissions in an isolated control with capacity to withdraw both.
+This grants no second purpose in an admitted group. Test both orders,
 cross-purpose replay, renewed terms, erasure, audience polling
 and quota leakage. The choices confer no additional exposure
 budget. Do not mix r1 and r2 in one phase.
@@ -766,13 +775,18 @@ For both suggestions replace the pair rule of
 keep only originals continuously eligible from the cut.
 For a withdrawal in the same tick, witnessed order decides.
 Withdrawal first removes that contribution. Commitment first
-preserves the committed act or silence. Expiry is exclusive
+preserves the committed act or silence. With complete coverage
+and an authenticated withdrawal but uncertain local precedence,
+omit just that original. This conservative rule cannot repair a
+missing prefix or uncertain authority to act. Expiry is exclusive
 regardless of order. Ignore late additions and count a source
 once if any qualifying original survives. Never cancel the
 opportunity solely because a report disappeared or the result
 fell below the minimum. With complete coverage the baseline
 probability still applies at zero. Loss of independent authority
-for the action itself stops it. Uncertain history or order defers.
+for the action itself stops it. A common coverage gap defers.
+Reject a layout in which a contributor's private choice alone
+can create such a gap or change the execution schedule.
 Include both stops in the [observable histories](../112-nymosium/hidden-use-counting-experiment.md#action-tests).
 
 ## Invariants {#invariants}

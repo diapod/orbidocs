@@ -579,7 +579,11 @@ review separate purposes and terms before any new signing use.
 Reject a replay of an r1 command as permission to influence an
 invitation. Bind each [private command](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions)
 to the original and either invitation or reminder contribution.
-Refuse a purpose swap, including on withdrawal. Neither the
+Only the allocated purpose accepts a new opt-in. Refuse a purpose
+swap, including on withdrawal. Keep the author's reminder request
+distinct from a contribution permission. Bind its original terms,
+common policy minimum and private recipient without requiring
+another nym grant. Neither the
 requester's prompt nor a contributor's opt-in authorizes release.
 Require exact evidence of scheduled publication and independent
 authorization for a new release profile.

@@ -682,13 +682,34 @@ Zwykłe powiadomienia o pozostałych spotkaniach rozsyłamy zgodnie
 z kalendarzem, niezależnie od wyniku próby i bez użycia danych
 prywatnych.
 
+**Dopuszczenie i odpowiedzialność.** Przed naborem niezależnie
+zatwierdzamy w P013 [podział na grupy spraw](112-nymosium/private-threshold-counting.md#suggestion-booking).
+Uwzględniamy także pośrednie powiązania, wcześniejsze zobowiązania
+i inne nazwy tych samych spraw. W modelu odniesienia społeczność
+może mieć najwyżej dwie grupy w całym planie. Wliczamy także grupy,
+których przydziału nie wykorzystano. Podział grupy, zmiana nazwy
+ani odnowienie polityki nie przywracają limitu. Odrzucamy późniejszy
+wniosek, który łączyłby obie grupy. Dla każdej wybieramy jeden cel.
+Pytamy o zgodę tylko na ten cel, niezależnie od tego, czy ktoś
+poprosił o przypomnienie. Limit grup obowiązuje tylko w obrębie
+tej społeczności. Z góry zapewniamy zasoby dla każdej
+możliwej prośby. Wycofanie wniosku nie zmienia przydziału innych.
+
+Za decyzję o zaproszeniu odpowiada organ projekcji. Zapisuje ją
+poza parą wpisów P015 i dziennikami członkostwa oraz ujawnień.
+Przyjęcie harmonogramu ustala warunki. Dopiero gdy nadejdzie
+termin, organ rezerwuje wykonanie.
 W zarezerwowanym terminie [prywatne obliczenie w r2](112-nymosium/private-threshold-counting.md#suggestions)
 rozstrzyga raz, czy wysłać zaproszenie. Organ projekcji nie
 poznaje liczby źródeł ani wyniku porównania z progiem. Jeśli dane
 są kompletne, zaproszenie może się pojawić nawet przy zerowej
 liczbie uprawnionych źródeł. Zachowujemy procedurę cofania zgody.
+Liczymy tylko zgłoszenia, które przez cały czas spełniały warunki.
+Gdy mamy komplet danych, ale nie znamy kolejności wycofania zgody
+i decyzji, pomijamy to zgłoszenie.
 Przy niepewnym upoważnieniu lub niepełnych danych wstrzymujemy
-działanie. Ponowienie zachowuje tę samą decyzję. Nie powstaje
+działanie. Paczka ma ten sam rozmiar i format przy wysyłce,
+ciszy i przerwaniu. Ponowienie zachowuje tę samą decyzję. Nie powstaje
 para z r1, zapewnienie o zgłoszeniach ani wpis w publicznym
 liczniku zainteresowania. Utworzenie pokoju i dołączenie do niego
 wymagają osobnych uprawnień i zgód. Zaproszenie nie upoważnia do
@@ -698,7 +719,7 @@ ujawnienia treści.
 | --- | --- | --- | --- | --- |
 | P013-COORD-001 | Opracować model kontrolny odrzuconej koordynacji w H | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), pierwsza emisja P015 i P013-COORD-002 r1 | Właściciele P013, P015 i S011 dostarczają do [P112-027](112-nymosium/hidden-use-counting-experiment.md#execution) niezależne historie syntetyczne. Odtwarzają MV2, wnioskowanie o zgodzie w HC02 i oceny HC08, w tym próby z wynikiem zerowym. Łączą je z P013-ADC-012 w MV3. W P112-018 odnotowują odrzucenie w G1. Pomijają wykonanie emisji pary. |
 | P013-COORD-002 | Dostarczyć [model odniesienia dla prywatnej zgody na udział w r1](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [zakres P015](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | Właściciele P013 i S011 modelują prywatną kolejność zmian, wspólny limit dwóch jednostek, odmowę bez obciążenia limitu, wyścigi z wycofaniem, wygaśnięcie przy ocenie i zatwierdzeniu, ponowienia i odtwarzanie. Sprawdzają zalew żądań dla tego samego zgłoszenia, wygaśnięcie w obu trybach, widoczne wycofania wpisów uwzględnionych i pominiętych, odświeżenie polityki podczas nieobecności autora i zamknięcie fazy. Sprawdzają zamknięty zbiór organów, wspólną kontrolę, odpytywanie o status sprawy przez odbiorców i brak pary po terminie doręczenia. Osobno oceniają wnioskowanie o zgodzie i o autorstwie. Uwzględniają najwyższą dopuszczalną częstość współwystępowania zgód, pewność wniosku z pojedynczej obserwacji oraz próby z identycznym wynikiem. Do P013-COORD-001 dostarczają tylko historie kontrolne. W P112-027 sprawdzają wspólne mechanizmy w zakresie wykorzystanym w r2. Wyprowadzają [wyniki HI01 i HC](112-nymosium/hidden-use-counting-experiment.md#participation-review) dla obu sprawdzeń zgody, również przy rozdzieleniu organów, I2, I3, korekcie i kasowaniu danych. Z właścicielami P112-017 i P112-018 sprawdzają widoki poszczególnych ról. Zadanie nie uprawnia do użycia klucza w działającym systemie. |
-| P013-COORD-003 | [Neutralne zaproszenie](#h-invitation) w H | todo | Kolejność i limity P013-COORD-002, P112-028, P015 i S011 | Dostarczyć do P112-027 niezależny model dla [HA01–HA03 i HA06–HA08](112-nymosium/hidden-use-counting-experiment.md#action-tests). Sprawdzić zerową wagę, I3, wygaśnięcie zgody, obie kolejności wycofania i zatwierdzenia, stałą treść i odnośnik do reguły, ciszę, jedną decyzję dla wszystkich replik, zwykłe spotkania i osobną zgodę na dołączenie do pokoju. Odrzucić emisję pary z r1 i przypisanie zainteresowania na podstawie zaproszenia. |
+| P013-COORD-003 | [Neutralne zaproszenie](#h-invitation) w H | todo | Kolejność i limity P013-COORD-002, P112-028, P015 i S011 | Dostarczyć do P112-027 niezależny model dla [HA01–HA03 i HA06–HA08](112-nymosium/hidden-use-counting-experiment.md#action-tests). Dla zaproszeń wyprowadzić [MS01 i MS03–MS07](112-nymosium/private-threshold-counting.md#suggestion-tests) z pominięciem prób dotyczących próśb o przypomnienie. Sprawdzić limit grup, niezależność przydziałów, zerową wagę, I3, wygaśnięcie zgody, obie kolejności wycofania i zatwierdzenia, niepewną kolejność, stałą treść i odnośnik do reguły, zatwierdzoną ciszę, jedną decyzję dla wszystkich replik, zwykłe spotkania i osobną zgodę na dołączenie do pokoju. Odrzucić emisję pary z r1 i przypisanie zainteresowania na podstawie zaproszenia. |
 
 ### 6. Jawna bramka zgody {#6-explicit-consent-gate}
 
@@ -2448,8 +2469,13 @@ szkicu i odczyt wyniku, zanim dostępne staną się certyfikacja lub publikacja
 W [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
 autor może dostać prywatne przypomnienie, aby wrócić do szkicu.
 Uwzględnienie każdego zgłoszenia wymaga osobnej, domyślnie
-wyłączonej zgody. Przed rezerwacją autor wybiera próg spośród
-dopuszczonych wartości. Publikacja wymaga jego nowej decyzji.
+wyłączonej zgody. Polityka ustala N przed naborem. Stosujemy
+N + 1 bez wykluczeń, o ile P015 gwarantuje najwyżej jedno
+źródło na uczestnika. Jedno losowanie rozstrzyga o wszystkich
+ważnych prośbach. Liczba proszących nie wpływa na szanse autora.
+Obsługujemy wszystkie K miejsc także wtedy, gdy nikt nie poprosił
+o przypomnienie.
+Publikacja wymaga nowej decyzji autora.
 W [P013-ADC-014](013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
 warunkiem ujawnienia zatwierdzonego materiału może być samo
 ukazanie się określonego biuletynu, niezależnie od jego treści.

@@ -82,6 +82,18 @@ attestation or can verify a proof of the transition.
 
 ## First experiment in P112-024 {#experiment}
 
+**Scope, 2026-12-31.** Keep the r1 trial below independent.
+For [P112-028, MS07](private-threshold-counting.md#suggestion-tests)
+use the same completeness question on separately authorized
+synthetic inputs. One admitted group supplies one cohort unit.
+An empty group still has one due point. Places add no units. Reconcile only the
+due point's disposition, including lawful stops and gaps.
+Both committed outcomes are completed. Verify the fold by D
+even when delivery is still open. No split by result or demand.
+The ten-group injection tests screening only. Never pool real
+communities or purposes to meet the review threshold. P112-027
+runs MS07. Its result cannot pass PR01–PR06.
+
 Use synthetic inputs and the [MI04 and MI05 histories](private-threshold-counting.md#reference).
 Start from [C-02](private-threshold-counting.md#opportunity) and
 [C-03](private-threshold-counting.md#input-coverage). Reconcile

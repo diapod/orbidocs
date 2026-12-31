@@ -385,7 +385,8 @@ S011 dostarcza do P112-027 trzy odrębne modele odniesienia.
 
 - [P013-COORD-003](../../40-proposals/013-whisper-social-signal-exchange.pl.md#h-invitation)
   pozwala zaprosić do rozmowy na znany już temat, nawet bez
-  zgłoszeń. Decyzja zapada raz w danej sprawie. Zaproszeni dostają
+  zgłoszeń. Pytamy o zgodę tylko na wcześniej wybrany cel.
+  Decyzja zapada raz w danej sprawie. Zaproszeni dostają
   stały odnośnik do publicznej reguły z obiema wartościami
   prawdopodobieństwa. Pozostałe spotkania odbywają się zgodnie
   z kalendarzem. Nie dobieramy odbiorców na podstawie zgłoszeń
@@ -393,15 +394,22 @@ S011 dostarcza do P112-027 trzy odrębne modele odniesienia.
 - [P013-ADC-013](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
   pozwala prywatnie przypomnieć autorowi o szkicu. Uwzględnienie
   każdego zgłoszenia wymaga osobnej, domyślnie wyłączonej zgody.
-  Przed rezerwacją autor wybiera próg spośród dopuszczonych
-  wartości. Sam inicjuje ewentualną publikację. Pomijamy
-  przypomnienia po upływie ich ważności.
+  Pokazujemy wspólny próg N + 1. P015 gwarantuje najwyżej jedno
+  źródło na uczestnika. Wliczamy także źródło autora, jeśli wyraził
+  zgodę. Jedno losowanie obejmuje wszystkie ważne prośby. Obsługujemy
+  wszystkie K miejsc także po anulowaniu i przy ciszy. Pomijamy
+  przedawnione przypomnienia. Autor sam inicjuje ewentualną publikację.
 - [P013-ADC-014](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
   wymaga ukazania się biuletynu zgodnie z planem ogłoszonym przed
   otwarciem sprawy oraz potwierdzenia albo wyraźnego upoważnienia
   do ujawnienia określonej treści udzielonego z góry. Treść
   biuletynu, losowanie i liczba źródeł nie uruchamiają publikacji.
 
+Dla dwóch pierwszych ścieżek zastosuj [MS01–MS07](../../40-proposals/112-nymosium/private-threshold-counting.md#suggestion-tests).
+MS02 i próby dotyczące próśb stosuj tylko do przypomnień.
+Oddziel przyjęcie harmonogramu, wykonanie i doręczenie. Tak
+samo rozlicz zatwierdzoną czynność i ciszę. Sprawdź odtworzenie
+po skasowaniu danych, obie grupy oraz osobno opóźnienia i reakcje.
 W [HA01–HA08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-tests)
 sprawdź zastosowanie I3 wewnątrz prywatnego obliczenia dla dwóch
 pierwszych ścieżek. Ani wiadomość, ani cisza nie dowodzą, ile źródeł

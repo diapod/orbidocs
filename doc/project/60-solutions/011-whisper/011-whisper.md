@@ -365,21 +365,31 @@ available in Alpha.
 
 - [P013-COORD-003](../../40-proposals/013-whisper-social-signal-exchange.md#h-invitation)
   can offer a discussion of an independently known topic, even
-  with no reports. Decide once per matter. Show invitees the
+  with no reports. Offer only the permission for the preassigned
+  purpose. Decide once per matter. Show invitees the
   fixed public policy link with both rates. Keep other meetings
   on the ordinary calendar. Never derive recipients from reports
   or assert a crossing.
 - [P013-ADC-013](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
   can privately prompt the author to review a draft. Require an
-  independent opt-in per contributing original, off by default.
-  The author chooses an admitted minimum before booking and
-  initiates any later publication separately. Ignore expired prompts.
+  explicit opt-in per contributing original, off by default.
+  Show the policy minimum N + 1 and P015's one-source rule.
+  One draw applies to all valid requests. A consenting author's
+  own source can count. Cover all K places even on cancellation
+  or silence. Ignore expired prompts. Publication requires a
+  separate author act.
 - [P013-ADC-014](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
   requires publication of the scheduled issue under public terms
   predating the case, plus confirmation or explicit advance
   authorization for exact release. The contents, draw and
   source count cannot trigger it.
 
+Apply [MS01–MS07](../../40-proposals/112-nymosium/private-threshold-counting.md#suggestion-tests)
+by route. MS02 and request probes apply only to reminders.
+Separate booking, execution and delivery.
+Account for a committed action and silence identically. Check
+restore after erasure, both groups and the independent timing
+and response comparisons.
 In [HA01–HA08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-tests)
 check I3 inside the private decision for the first two paths.
 Neither a message nor silence proves how many sources qualified.

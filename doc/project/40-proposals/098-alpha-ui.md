@@ -1674,14 +1674,19 @@ before enrollment and on material change.
   Use synthetic cases only. For an invitation show "Would you like
   to discuss the river at the next meeting?" Show recipients the
   fixed policy link, both rates and the single opportunity.
-  Explain that even an interruption can consume it. For each
-  original present two separate unchecked choices. "May this
-  report influence an invitation?" and "May this report influence
-  private reminders for other authors in this context?" Show the
-  audience, expiry, shared limit and separate withdrawal controls.
-  Explain that a later epoch may include the requester's own new
-  source in the adjusted minimum.
-  Separately let the requester choose an allowed N before booking.
+  Explain that even an interruption can consume it. Show only
+  the unchecked choice for the allocated purpose. For example,
+  "May this report influence an invitation?" or "May this report
+  influence private reminders for everyone asking in this context?"
+  Base visibility on policy alone. Never indicate that someone
+  asked. Show the audience, expiry, two-unit limit and withdrawal
+  control. Do not expose activation or quota exhaustion.
+  Show the common policy minimum N + 1. One eligible source
+  can be the requester's own. One draw applies to all valid
+  requests. Explain that everyone who asks has the same 30%
+  or 70% chance before interruption or delivery loss. The
+  number of requests never changes this chance. Explain that
+  requesters who compare reminders share one result.
   Show "Would you like to review your draft?" only as a prompt.
   Either message can occur with zero other reports. Silence is
   possible with many. Joining or publishing starts a new decision.

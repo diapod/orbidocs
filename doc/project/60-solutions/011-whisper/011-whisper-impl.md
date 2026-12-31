@@ -298,12 +298,20 @@ design only.** Keep three deferred owner tasks for P112-027.
 | Work item | Status | Evidence / remaining work |
 | --- | --- | --- |
 | P013-COORD-003 | deferred | Reuse the private case order and withdrawal reserve with new invitation terms. Test one witnessed action or silence, fixed policy link, no threshold record, stable retries, interruption cost and independent membership. |
-| P013-ADC-013 | deferred | Test separate per-original permission, both journal orders, fixed N, hidden opt-in under HI01 and scheduled private retrieval. Exercise fresh publication with and without a prompt. No executor access. |
+| P013-ADC-013 | deferred | Test one applicable permission, one comparison at N + 1, one draw for all K places, fixed batches even without requests, hidden opt-in under HI01 and scheduled private retrieval. Exercise fresh publication with and without a prompt. No executor access. |
 | P013-ADC-014 | deferred | Reuse the ordered release and offline verification boundaries. Test scheduled publication under prior public terms at proposal and commit, default confirmation, explicit preauthorization and withdrawal. Reject content predicates and suggestions as evidence. |
 
 Keep both suggestion decisions out of the v2 projection and
-release journal. Use HA01–HA08 for recovery, observer comparisons
-and utility. No implementation evidence transfers from r1.
+release journal. Supply independent reference inputs for
+[MS01–MS07](../../40-proposals/112-nymosium/private-threshold-counting.md#suggestion-tests).
+Apply MS02 and request probes only to reminders.
+Reuse the existing order and expiry checks for isolated intake,
+a single due reservation and two equally final dispositions.
+Model a withdrawal with ambiguous local order separately from
+missing coverage. Verify delivery retries without re-evaluation,
+witnessed settlement before point erasure and separate closure.
+Use HA01–HA08 for recovery, observer comparisons and utility.
+No implementation evidence transfers from r1.
 
 **Reference behavior for the r1 controls, 2026-12-31.**
 Use the procedures below to derive synthetic observations.
