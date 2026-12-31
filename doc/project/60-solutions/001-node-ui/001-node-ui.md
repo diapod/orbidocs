@@ -492,7 +492,11 @@ Display no count or preselected join or publish action. Explain
 publication of the scheduled issue regardless of content. Show
 its evidence, audience, approved text, expiry and separate consent
 for automation.
-Test silence, withdrawal order and expiry.
+Test silence, withdrawal order and expiry. In the
+[last-delivery controls](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-observers)
+accept only authorized timely messages. A pending reminder
+without fresh cancellation evidence stays hidden after restore.
+No group result appears for an empty or canceled place.
 Synthetic examples only.
 
 For the P112-025 r1 preview include [MV1](../../40-proposals/112-nymosium/private-threshold-counting.md#owner-view)

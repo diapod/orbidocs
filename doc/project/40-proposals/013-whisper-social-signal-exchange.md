@@ -665,11 +665,21 @@ that people have come forward or update a public interest counter.
 Room creation and joining still need their own authority and consent.
 No invitation can authorize disclosure.
 
+For the [P112-025 r2 observer reference](112-nymosium/hidden-use-counting-experiment.md#action-observers)
+deliver a positive invitation at 43499. At 43500 and 43501
+block both first delivery and retry. A case authority learns
+the message only with audience access. Hold the roster fixed,
+vary one person's permission and score the resulting observation.
+Keep the two-author substitution as a separate I3 control.
+With zero eligible sources, enumerate the ten HA01 values.
+Expect three invitations to the entire audience and seven
+silences under perfect delivery.
+
 | ID | Task | Status | Dependencies | Acceptance |
 | --- | --- | --- | --- | --- |
 | P013-COORD-001 | Model the rejected exact coordination result in H | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review), P015 first emission and P013-COORD-002 r1 | P013, P015 and S011 supply independent synthetic histories to [P112-027](112-nymosium/hidden-use-counting-experiment.md#execution). Reproduce MV2, HC02 permission inference and HC08 scores including the zero controls. Combine with P013-ADC-012 for MV3. Record the frozen G1 rejection in P112-018. Skip pair execution. |
 | P013-COORD-002 | Supply the [r1 private participation reference](013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation) | todo | P013-LLR-006, P013-LLR-008, S026, [P015 scope](015-nym-certificates-and-renewal-baseline.md#h-coordination), P112-024 r1 | P013 and S011 owners model the private order, the shared two-unit limit, free redundant refusals, withdrawal races, expiry at evaluation and acceptance, retry and restore. Check same-original floods, both expiry plans, visible retractions of counted and uncounted reports, offline refresh and phase closure. Test the closed roster, shared control, audience polling and final absence. Score consent separately from authorship. Check the worst admitted joint consent rate, certainty on individual outcomes and equal-output controls. Supply only control histories for P013-COORD-001. Execute shared mechanisms in P112-027 where r2 uses them. Derive [HI01 and HC outcomes](112-nymosium/hidden-use-counting-experiment.md#participation-review) for both permission checks, including separate authorities, I2, I3, correction and erasure. Review actual views with P112-017 and P112-018. No live signing use. |
-| P013-COORD-003 | [Neutral invitation](#h-invitation) in H | todo | P013-COORD-002 order and limits, [P112-024 r2 frozen under P112-028](112-nymosium/private-threshold-counting.md#suggestion-review), P015 and S011 | Supply P112-027 with the independent [HA01–HA03 and HA06–HA08](112-nymosium/hidden-use-counting-experiment.md#action-tests) reference. Derive [MS01 and MS03–MS07](112-nymosium/private-threshold-counting.md#suggestion-tests) for invitations, excluding requester probes. Test the group cap, isolation, zero weight, I3, expiry, both withdrawal orders, ambiguous precedence, fixed text and policy link, committed silence, one decision across replicas, ordinary meetings and independent room consent. Reject an exact pair or inferred interest. |
+| P013-COORD-003 | [Neutral invitation](#h-invitation) in H | todo | P013-COORD-002 order and limits, [P112-024 r2 frozen under P112-028](112-nymosium/private-threshold-counting.md#suggestion-review), P015 and S011 | Supply P112-027 with the independent [HA01–HA03 and HA06–HA08](112-nymosium/hidden-use-counting-experiment.md#action-tests) reference. Derive [MS01 and MS03–MS07](112-nymosium/private-threshold-counting.md#suggestion-tests) for invitations, excluding requester probes. Test the group cap, isolation, zero weight, I3, expiry, both withdrawal orders, ambiguous precedence, fixed text and policy link, committed silence, one decision across replicas, ordinary meetings and independent room consent. Derive [HA02 correction rates](112-nymosium/hidden-use-counting-experiment.md#action-cuts) and the last delivery at 43499. Compare the operator with and without audience access. Reject an exact pair or inferred interest. |
 
 ### 6. Explicit consent gate
 

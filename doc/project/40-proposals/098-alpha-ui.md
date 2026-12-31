@@ -1688,6 +1688,11 @@ before enrollment and on material change.
   number of requests never changes this chance. Explain that
   requesters who compare reminders share one result.
   Show "Would you like to review your draft?" only as a prompt.
+  In the [HA04 and HA07 preview](112-nymosium/hidden-use-counting-experiment.md#action-tests)
+  suppress canceled or expired prompts even after restore.
+  Never show a group refusal, decision or delivery indicator
+  for an empty place. Separate a later voluntary publication
+  from automatic execution of a previously approved condition.
   Either message can occur with zero other reports. Silence is
   possible with many. Joining or publishing starts a new decision.
   For independent release show the prior calendar and emphasize

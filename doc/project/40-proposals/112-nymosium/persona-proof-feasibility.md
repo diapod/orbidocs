@@ -275,12 +275,18 @@ enforcement or privacy evidence keeps this alternative out of use.
 
 **Revision 2 review, 2026-12-31.** Keep [HA01–HA08](hidden-use-counting-experiment.md#action-tests)
 distinct from the controls below. Run the [P112-027 plan](hidden-use-counting-experiment.md#action-run)
-once per configuration. Require [MS01–MS07](private-threshold-counting.md#suggestion-tests)
-by route, with MS02 only for reminders. Compare the joint owner
+once per configuration. Follow the [route assignments](hidden-use-counting-experiment.md#action-map).
+Require [MS01–MS07](private-threshold-counting.md#suggestion-tests)
+only for suggestions, with MS02 only for reminders. Compare the joint owner
 and delivery views with zero, one and two requests. For G1
-assess every finite prefix under F-07
+assess every finite prefix under the [certainty rule](hidden-use-counting-experiment.md#verdicts)
 and the [r2 ratio limit](private-threshold-counting.md#suggestion-view).
-Compare one person's participation in one group. Two draws can
+Compare one person's participation in one group. The W2
+substitution tests I3 separately. A request-only change must
+leave unauthorized views identically distributed. Also remove a
+pivotal contribution and the same person's request together.
+Score the other requester's view separately from covered
+operator views. Two draws can
 still score 0.40 but fail at 49/9 within that group. Report the
 two-group bound separately. Check scheduled delay at 91/30.
 Separate residual timing and responses from the finite verdict.
@@ -288,6 +294,8 @@ Check each admitted purpose in [HI01](hidden-use-counting-experiment.md#action-i
 including reminders alone. For G4 use continuous eligibility at
 atomic acceptance, including local withdrawal ambiguity and
 the common N + 1 reminder rule. An observed act cannot prove I3.
+For release alone apply HA05, HA06 and HA08 to authorization,
+independence and the reader's view. Require no reachable count.
 For G5 check that authorization, replay and offline evidence
 reveal no additional fact. Do not transfer a result across the
 three actions, their combinations or the r1 control.

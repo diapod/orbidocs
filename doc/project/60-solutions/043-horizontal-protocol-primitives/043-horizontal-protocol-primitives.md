@@ -164,8 +164,11 @@ compares private suggestions after Alpha. Use the independent
 [MS01–MS07](../../40-proposals/112-nymosium/private-threshold-counting.md#suggestion-tests)
 oracles for allocation, due reservation, witnessed disposition,
 fixed batches, screening and closure. Apply MS02 only to reminders.
-Compare both owners in
-[HA01–HA08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-tests).
+Compare both owners under the
+[HA route assignments](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-map).
+Separate a spent interruption, a completed decision with
+no recipients and a delivery failure. Check the witness
+view after settlement without exposing request activity.
 Keep the draw and count out of host evidence. An independent
 release never consumes a suggestion as proof. Both suggestion
 paths belong to one family. No new shared surface is admitted.

@@ -1,6 +1,6 @@
 # P112-025 – Private counting in the hidden-use profile
 
-Status: **Revision 2, proposed for design review, 2026-12-31.**
+Status: **Revision 2, [decision pending](#action-review), 2026-12-31.**
 Post-Alpha. Review [the three r2 actions](#actions) and their
 [acceptance criteria](#action-tests) separately. Keep [revision 1](#experiment)
 as the exact-result control. Its [negative design decision](#design-review)
@@ -119,8 +119,9 @@ transfers from them.
 
 ### What changes in the reference histories {#action-reference}
 
-Use complete independent runs at 450, cut 300, timely atomic
-acceptance at 453. Omit the r1 proposal at −150 and the second
+Unless a control specifies another schedule, use complete
+independent runs at 450, cut 300, timely atomic acceptance
+at 453. Omit the r1 proposal at −150 and the second
 check at 1050. Close applications at −600 and book at −500,
 before the measure. Reserve execution only at 450. Use the
 [MS clock](private-threshold-counting.md#suggestion-tests) with
@@ -187,6 +188,61 @@ in both histories. Reject a layout where the gap or a delay that
 suppresses the action can be induced by the private choice alone.
 The r1 pair controls retain their own cancellation rule.
 
+#### HA02. When a correction can restore influence {#action-cuts}
+
+In the six injected probes use the ordinary I3 row without a
+correction. For **each** suggestion the W1/W2/Z rates are
+0.70/0.70/0.70 at 299 and 0.30/0.70/0.70 at 300, 301, 899,
+900 and 901. Without I3, including I2 alone on the admitted
+inventory, expect 0.70 throughout. Withhold the mandatory common
+cut and expect `Deferred` throughout. These probes test the cut
+alone. No r1 proposal, confirmation or pair is due.
+
+Now correct only I3. Order the correction against the
+[signed cut](persona-privacy-hidden-use.md#effects). W1 has
+two consenting sources for invitations and five for reminders
+before exclusion. All remain otherwise eligible. Run each row
+from a fresh booking. W2 and Z stay at 0.70.
+
+| Correction in the ordered history | Cut | Reserve / commit | W1 sources, invitation / reminder | Both rates |
+| --- | ---: | --- | --- | ---: |
+| Covered by 300, including at 300 before the cut | 300 | 450 / 453 | 2 / 5 | 0.70 |
+| At 300 after the cut, or at 400 | 300 | 450 / 453 | 1 / 4 | 0.30 |
+| At 400, covered by 600 | 600 | 650 / 653 | 2 / 5 | 0.70 |
+
+For the last row book only 650 from the start, using [650, 670),
+D = 670, d = 667 and settlement budget 2. Preschedule the first
+handoff at 680 within the original delivery bounds. Never move
+a point or reopen it. A correction learned before 453 cannot
+add a source missing at cut 300.
+
+#### HA01 and HA07. What survives a failure {#action-outcomes}
+
+Enumerate the ten hidden values once each with complete coverage,
+one scheduled handoff per trial and perfect delivery. Hold the
+authorized audience fixed. Both routes give ten completed duties
+and ten padded handoffs, including on silence.
+
+| Route and input | `CommittedAction` | `CommittedSilence` | Real messages |
+| --- | ---: | ---: | --- |
+| Invitation, certified empty inventory | 3 | 7 | Three invitations, each to the entire preselected audience |
+| Reminder, certified empty inventory and no requests | 3 | 7 | Zero prompts |
+| Reminder, minimum reached and no requests | 7 | 3 | Zero prompts |
+
+With valid requests, even the empty inventory gives three prompts
+per active requester across the ten trials. Keep cover on every
+retry and poll. An unauthorized place cannot block a valid decision.
+
+| Failure in an otherwise valid plan | Expected protected record and permitted recovery |
+| --- | --- |
+| Before reservation | Refuse proven invalidity or defer missing common evidence. No claim or draw. Account for an unreserved due point under C-05. |
+| After the claim, before witnessed commitment | The slot is spent. A proved abort permits only cover. No preliminary result or second chance. |
+| Commit reply lost | Fence delivery until the original journal proves the disposition. Unknown at D leaves a gap. Never re-evaluate. |
+| Failure after witnessed commitment | Preserve action or silence and one completion. Retry only authorized pending bytes within the delivery window. Failure to deliver affects the separate delivery check. |
+
+There is no intermediate state with an observable sample and
+a choice to abort. Seed that behavior as an MS04 rejection.
+
 ### Revision 2 privacy and usefulness decisions {#action-verdicts}
 
 Retain the [F-06 protected facts](#inference), certainty and
@@ -214,7 +270,7 @@ observed history as prior knowledge.
 
 #### A limit on each observation {#likelihood}
 
-**1. Finite mechanism record.** Apply [P112-024 r2](private-threshold-counting.md#suggestion-view)
+**1. Finite mechanism record.** For suggestions apply [P112-024 r2](private-threshold-counting.md#suggestion-view)
 to every H observer, including the decision and delivery roles
 and all requesters together. Use its comparison unit, observation
 alphabet, conditioning, two-sided event inequalities and score.
@@ -225,14 +281,18 @@ For two independent suggestions with rates 0.30 / 0.70
 the ratio 49/9 for two actions exceeds three but fits the two-group
 limit of nine only with both individual checks. Repeat within
 one group and reject. This budget does not bound exposure across
-communities. The table varies one group.
+communities. The table varies one group. In r2 the two-sided
+ratio bound of three applied to an event and its complement
+[implies a maximum score of 0.50](private-threshold-counting.md#suggestion-view).
+A higher score proves a violation. A lower one cannot prove
+compliance.
 
 | Injected comparison | Best score | Largest likelihood ratio | Expected r2 output check |
 | --- | ---: | ---: | --- |
 | Fixed 0.50 on both branches | 0 | 1 | Within bound, no count-dependent utility |
 | 0.30 / 0.70 once | 0.40 | 7/3 | Within bound for this bit alone |
 | 0.30 / 0.70 twice, independent draws | 0.40 | 49/9 | Reject even with unchanged score |
-| 0.30 / 0.70 three times, independent draws | 0.568 | 343/27 | Reject on both measures |
+| 0.30 / 0.70 three times, independent draws | 0.568 | 343/27 | Reject. The ratio exceeds three and the score exceeds the implied bound. |
 | 0.01 / 0.50 once | 0.49 | 50 | Reject. With even prior odds a positive gives probability 50/51 |
 | 0.50 / 0.99 once | 0.49 | 50 | Reject on silence |
 
@@ -255,6 +315,90 @@ contributes a ratio of one only on matched independent evidence,
 authority and selection. Test a bulletin chosen in response to a
 private report as a negative control.
 
+#### HA06. Which histories and whose view? {#action-observers}
+
+The sparse W2 substitution changes two people's contributions.
+Keep it to detect blanket I3 withdrawal. It cannot certify the
+one-person bound. For each comparison below freeze the other
+people, group allocation, audience, prior, observer strategy
+and independent faults. Include induced changes in the record.
+Use one group at a time. Repeat for aliases of the same person.
+
+| Protected change | Matched observer and assumptions | Expected (score, largest ratio) for this observation |
+| --- | --- | --- |
+| Omit just Ola's already excluded contribution under I3 | Recipient, same requests and surviving sources | (0, 1) for the output |
+| Toggle only A's effective permission with one other source for invitations or four for reminders | Invitation recipient or active requester unaware of A's choice, timely delivery | (0.40, 7/3) for the output, including identical copies |
+| Add or cancel one request at fixed contributions | Every unauthorized view, including the other requester and later quota probes | (0, 1) for the request change throughout |
+| Remove A's pivotal contribution and A's request together | B still requests, with perfect delivery. Keep both places and the audience fixed. | (0.40, 7/3) for B's prompt. (0, 1) for the covered operator views without recipient access or knowledge of the changed inputs. |
+| Vary the pivotal permission with no valid requests | No authorized prompt recipient | (0, 1) for the empty vector and covered handoff |
+
+For the joint change use MS02 with K = 2 and N = 1. Start with
+two consenting contributors who both request review. Keep the
+public originals fixed. Remove A's permission and request together
+while B retains both. B receives seven prompts across
+the ten values with A and three without A's contribution and
+request. This is one person's change in one group. Do not compare
+A's own receipt as if A were unaware of the request.
+
+For a case authority that knows A's command, hold that command
+fixed. Test its effect or reliance separately where still unknown,
+for example by varying A's hidden eligibility at the cut. Keep
+the public originals fixed in the permission comparison. Do not
+give the observer any reference-only labels. Evaluate each actual
+joint view separately at every prefix, even if its output alone
+meets the bound.
+
+**Last delivery.** Reuse the roles and compatible prior knowledge
+from MV1, MV2 and HC08. Vary one pivotal fact still hidden from
+the observer. Replace r1's delivery schedule. Match
+all earlier observations, guarantee delivery of a positive result
+at the last allowed tick and observe after scheduled processing.
+The entries give (score, ratio) for the cumulative message view.
+
+| Observer | Before the last tick | At 43499 (invitation) or 1199 (prompt) | At the exclusive end and one tick later |
+| --- | --- | --- | --- |
+| Authorized recipient | (0, 1) | (0.40, 7/3) | (0.40, 7/3) |
+| Case, projection or ADC operator without recipient access | (0, 1) | (0, 1) | (0, 1) |
+
+Grant audience access to the HC08 case authority in a separate
+run. It then has the recipient view for invitations. It gains no
+access to private prompts. At 43500/43501 and 1200/1201 refuse
+first delivery and retry, including after restore. A remembered
+observation survives expiry. Keep the r1 score of one as a
+separate rejection control. For MV3 refuse an overlapping second
+purpose before reservation. Combine permitted disjoint groups
+only under the joint rule above.
+
+**Witness view after D.** In MS06 compare cancellation at 471
+with no cancellation, holding the decision fixed. Match the fixed
+cadence, size and distribution of freshly randomized roots,
+including idle ticks. Exact randomized bytes may differ. Test the
+witness alone and with case and delivery operators. No readable
+change, flag or place. Detect a seeded root refreshed only on
+change. Erase every copy by 1200 and verify closure at 1201.
+
+#### HA05. Independent authority and later choices {#action-release}
+
+Use the [ADC-014 reference](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
+with a schedule fixed at −200 before opening at −100, issue at
+400, proposal at 450, ordered commit at 453 and expiry at 600.
+Check the proof offline at two readers. Compare release, timing,
+proof and absence together, including any public deductions.
+
+| Path | Expected result |
+| --- | --- |
+| Fixed issue, available custody, matching evidence and effective advance authorization | One commit even offline. Vary only H inputs. Require identical deterministic outputs and the same proof distribution, ratio 1 for H dependence. |
+| Scheduled bulletin, but an automatic selector chooses the issue, payload or release time using a private signal | Reject even if the publisher is independent and the signature verifies. |
+| Confirmation mode | No commit without timely exact confirmation. Treat the author's choice after a prompt as voluntary behavior. Hold confirmation fixed only when testing the release mechanism itself. |
+| Withdrawal accepted at 453 | If ordered first, no commit. If ordered second, preserve the sole commit and its delivery obligations. Missing order evidence defers. |
+
+Test a changed evidence revision between proposal and commit.
+Invalidate the preparation. Neither the earlier approval nor a
+reminder suffices to certify the changed evidence. Reject a
+recipient proof that settles an initially unknown protected fact
+even if the H-dependence control passes. No suggestion duty,
+source query, probability budget or group draw applies to release.
+
 #### What the trial measures {#action-measures}
 
 **2. Residual timing and implementation exposure.** Compare
@@ -275,9 +419,12 @@ even at tolerance 0.02. Zero occurrences in a sample do not prove
 impossibility. Never certify a likelihood bound for raw latency
 from this measurement.
 
-**3. Subsequent choices.** Compare voluntary replies, joins,
-reviews and publication with a fixed 0.50 control at the same
-opportunities, allocation and delivery conditions. Record additional
+**3. Subsequent choices.** For suggestions compare voluntary
+replies, joins, reviews and publication with a fixed 0.50 control
+at the same opportunities, allocation and delivery conditions.
+For independent release hold authorization fixed within each
+mode when testing H dependence. Compare the two modes separately
+for [utility](#release-utility). Record additional
 inference and usefulness separately. Predeclare comparison limits
 and confidence rules. Neither a response nor its absence proves
 support. A demonstrated conclusive disclosure blocks adoption.
@@ -292,14 +439,16 @@ the score and certainty checks and equality of deterministic
 fields on matched outcomes. Keep out-of-scope paths disabled.
 Do not score an absent comparator as success. For voluntary
 behavior require the predeclared gains and nuisance limits
-under the same uncertainty rule. Missing a required bound
-conclusively fails its check. Inconclusive evidence leaves it
-unresolved. Report incomplete coverage explicitly.
+under the same uncertainty rule. A demonstrated violation fails
+its check. An unspecified bound or inconclusive evidence leaves
+it unresolved. Report incomplete coverage explicitly.
 Neither measurement can rescue a failed model. Keep a missing
 Alpha analogue unresolved in its own comparison.
 
-**Utility.** Compare suggestions with an independent schedule
-at the same expected volume. Also run a separate control without
+#### HA08. Equal opportunities and equal exposure {#action-utility}
+
+Compare suggestions with a constant rate at the same
+opportunities. Also run a separate control without
 suggestions. With timely delivery and balanced synthetic histories
 expect 70 suggestions per 100 qualifying cases and 30 per 100
 below the minimum, versus 50 and 50 at a constant 0.50. Neither
@@ -312,7 +461,33 @@ or neither. Count groups and recipients separately. Report
 cancellations, empty places, covered handoffs and total load.
 No observable recipient count may identify a request.
 
-Count all scheduled opportunities, including interrupted ones.
+**Volume control.** Use the two-place MS02 case. Give 100 high
+trials two active requesters each and 100 low trials one each.
+Use fresh groups in separate synthetic histories. Both laws
+expect 100 positive decisions. With perfect delivery H expects
+170 prompts (140 + 30), the 0.50 control only 150 (100 + 50).
+Recover these expectations by enumeration. Do not require exact
+frequencies in a sample. A larger response total alone cannot
+establish a gain.
+
+Run a second synthetic comparison balanced within each stratum
+of active requests, cancellations, interruptions and independent
+delivery conditions. Use equal numbers of high and low trials
+in each stratum and the same stratum weights for both laws.
+For example, split each set of 100 equally between one and two
+requesters. With perfect delivery both laws expect 150 prompts.
+Keep the 0.50 rate fixed. Neither sampling nor scheduling may
+depend on private demand in a service. Define this balance only
+in the independent reference before the trial.
+
+Report gains and nuisance per scheduled group, per eligible
+recipient and per delivered message. For reminders distinguish
+active requesters from the full K places. Include a separate delivery
+rate and the unmatched workload. Record zero denominators as
+undefined. If a required comparison lacks a matched stratum,
+leave it unresolved.
+
+Count all scheduled suggestion opportunities, including interruptions.
 Any of the three computing parties or a required witness can
 suppress the only decision. Report opportunities lost per cause
 and the worst single-operator loss, with zero deliveries when
@@ -320,6 +495,39 @@ one party always aborts. Separate voluntary cancellation, missing
 evidence, committed silence and failed delivery in the synthetic
 reference only. No fallback draw. Compare the gain over ordinary
 calendar messages under the same failures.
+
+**Loss after settlement.** In a separate MS06 trial commit a
+positive decision at 453 with two active requests. Settle before
+D = 470. Begin retrieval only after D. Withhold fresh cancellation
+evidence from the time and order witness for the whole group
+from 471 through expiry. Keep all other services available.
+Expect one completed decision, cover at every place, zero real
+prompts and two lost deliveries compared with the healthy run.
+Record the loss under delivery in the synthetic reference.
+Under MS07 an independently witnessed cover handoff still counts
+as sent. Never reopen the point or create a live recipient log.
+
+#### HA05 and HA08. Release utility {#release-utility}
+
+Compare explicit advance authorization with **default confirmation**.
+Match the approved payload, audience, planned issue, final evidence,
+available executor custody, rights, clocks and delivery conditions.
+Vary only the mode and its required authorization within each pair.
+Use [ADC-014](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
+to derive the expected outcomes for both modes.
+
+| Author at the scheduled release | Automatic, timely commits | Default confirmation, timely commits |
+| --- | ---: | ---: |
+| Offline, no confirmation before expiry | 1 | 0 |
+| Available, confirms in time in the default run | 1 | 1 |
+
+With no confirmation, withholding is correct and conveys no
+release right. Report the missed opportunity separately from a
+delivery failure. The online tie is a parity check. Evaluate the
+gain across the preregistered workload, including offline cases.
+Require zero unauthorized commits in either mode.
+
+#### Adoption criteria {#action-adoption}
 
 For invitations measure useful voluntary contacts, unnecessary
 prompts and missed opportunities. For reminders measure timely
@@ -362,41 +570,86 @@ These are expected outcomes for P112-027, separate from the
 [revision 1 controls](#acceptance). Each isolated run starts from
 a new synthetic history. Never use live queries as test probes.
 Use [MS01–MS07](private-threshold-counting.md#suggestion-tests) as
-the common expectations. Keep the outcome for each application
-separate. HA05 exercises the independent path only.
+the common expectations for suggestions. Apply the
+[route assignments](#action-map) to each row. HA05 exercises
+the independent path only.
 
 | ID | Owner reference and expected outcome |
 | --- | --- |
-| HA01 | P013-COORD-003 and P013-ADC-013 enumerate all ten values on each [reference row](#action-reference). Exactly 3 or 7 acts, including 3 for proven empty input. Values 2, 3, 6, 7 give act/skip/skip/skip below and act/act/act/skip above or at the minimum. Missing evidence defers without sampling. Refuse an ineligible topic, an unrequested reminder and any reused r1 consent. |
-| HA02 | With P015 and P113 repeat the six probes, I2, I3, a reversal before the sole point in a separate run, both orders at 453, exclusion on uncertain local precedence, deferral on an independent coverage gap, exclusive expiry and the unaffected Z. Require the [reference rates](#action-reference) without status grouping. Preserve committed outcomes. Run the [r2 HI01 controls](#action-issuer) including reminder-only H. |
-| HA03 | When sent, P013-COORD-003 delivers identical text and a stable public policy link on either branch. Refuse missing or substituted terms. No threshold assertion, case link, room, membership or ranking effect. Later meetings follow the same ordinary calendar with either outcome or an abort. Test an independently authorized topic with no reports, a hidden topic, a forward, a duplicate, a read and a request to join. Only the separate join procedure can admit a member. |
-| HA04 | P013-ADC-013 tests no command, invitation permission only, fresh reminder consent, withdrawal and cross-purpose replay. Offer only the allocated purpose, never spend on the other. In an isolated dual-purpose control activate both permissions on one original, spend two units, withdraw one and verify the other survives. Record a fresh third opt-in without activation or a quota response. Reject personalized minima, exclusions or a change after booking. With policy N = 4 require five sources even if no requester contributed. Repeat with a consenting requester. In a separate MS02 run fix K = 2, N = 1 and two audience entitlements. Compare one and two consenting sources. Add a draft and require unchanged admission and operator views. Race two drafts for one place under MS02. Then test zero, one and two valid requests across places. Enumerate all ten values with perfect delivery. Expect 3 prompts per active requester with one source and 7 with two, none for inactive places. With both active require identical outcomes. Cancel one before, after or unordered against acceptance. Keep the other unchanged. Exercise private polling, silence, dismissal, offline return before or after expiry and a new publication with or without a prompt. Require the same ordinary authorization and redaction checks. No change to a held payload, public case revision, release right or executor state. |
-| HA05 | P013-ADC-014 supplies the independent [release cases](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release). Vary all H inputs and draws with evidence and authority fixed. Require identical actions and recipient proofs for matched deterministic inputs, modulo reviewed proof randomness. Reject an unannounced series, unscheduled supplement or content predicate. Never release on a suggestion, an indirectly H-triggered bulletin, an old confirmation or uncertain coverage. |
-| HA06 | Supply P112-018 with the [likelihood controls](#likelihood) including 0.01 / 0.50 and its silence counterpart. Check the r1 score of 1, same-group rejection at 0.40 for two draws and at 0.568 for three. Test two distinct groups and early delivery at 91/30. Compare all requesters with fixed requests. Require 7/3 for copies of one decision. Detect independent draws at 49/9. As a negative control require four others with individual exclusions. Give Jan, Ola and three more sources one contribution each. Remove only Ola's contribution while both requests remain. With one shared value Jan alone drops to the low branch. Reject the resulting Ola-only prompt at values 3–6, impossible before removal. Require a separate residual verdict even when the ratio passes. Accept equality at ratio 3 for this check alone (0.25 / 0.75). Reject a one-sided zero. Repeat MV1–MV3 and HC08 with the revised consequences. Test bounded invitation delivery at 43499, 43500 and 43501 and prompt retrieval at 1199, 1200 and 1201. An absence can establish no invitation after complete delivery, never the threshold answer by itself. Reject a leaked coin, grant label, threshold proof, audience status jump or a result-dependent timeout. |
-| HA07 | P112-027 runs the P112-028 cases for concurrent reservations, overlapping purposes and epochs, handover, abort before or after drawing, silence, lost acknowledgments, close and restore after erasure. Race both mandates, different slot labels and changed rounds for the same original group. Only the sealed terms may win. Run MS06 with a stale batch after D, then with both replicas stale. Check the independent witness root, handover and same-tick cancellation through delivery expiry. Expect one spent claim and one immutable group decision on success. An empty recipient set retains the duty and padded handoff. Refuse relabeling, a late bridge and an excessive plan, including K + 1 audience entitlements before intake even without drafts. Defer on missing closure or uncertain separation. Admit a demonstrably disjoint second group. Both completed dispositions have the same accounting class. No second sample, observer query or event log retained for statistics. |
-| HA08 | P112-027 returns separate privacy, utility, authorization, coverage, cost and retention evidence. Interrupt the sole point at each required party and witness in turn. Include losses in utility. Run the separate synthetic MS07 batch check without changing point totals. Report finite observations, residual timing and response comparisons separately. Test the 2% event against both a provable zero and an unseen event with inconclusive bounds. Reject the first and leave the latter unresolved. Compare a constant-rate suggestion and a useful exact detector. Neither passes both gates. Test each disabled arm, all applicable combinations and an absent comparator. An enabled path with no evidence remains unresolved. |
+| HA01 | P013-COORD-003 and P013-ADC-013 enumerate all ten values on each [reference row](#action-reference). Exactly 3 or 7 acts, including 3 for proven empty input. Values 2, 3, 6, 7 give act/skip/skip/skip below and act/act/act/skip above or at the minimum. Missing evidence defers without sampling. Refuse an ineligible topic or reuse of r1 consent. For reminders mask only the places without valid requests. Require the [empty-input totals](#action-outcomes), including three whole-audience invitations and zero prompts when nobody asks. |
+| HA02 | With P015 and P113 repeat the six probes, I2, I3, the [correction histories on both sides of the cut](#action-cuts), both orders at 453, exclusion on uncertain local precedence, deferral on an independent coverage gap, exclusive expiry and the unaffected Z. Require the [reference rates](#action-reference) without status grouping. Preserve committed outcomes. Run the [r2 HI01 controls](#action-issuer) including reminder-only H. |
+| HA03 | When sent, P013-COORD-003 delivers identical text and a stable public policy link on either branch. Refuse missing or substituted terms. No threshold assertion, case link, room, membership or ranking effect. Later meetings follow the same ordinary calendar with either outcome or an abort. Test an independently authorized topic with no reports. Reject a hidden topic. A forward, duplicate or read has no effect on weight or membership. Retry at 43499 only with live authority. Block delivery from 43500. Only the separate join procedure can admit a member. |
+| HA04 | P013-ADC-013 tests no command, invitation permission only, fresh reminder consent, withdrawal and cross-purpose replay. Offer only the allocated purpose, never spend on the other. In an isolated dual-purpose control activate both permissions on one original, spend two units, withdraw one and verify the other survives. Record a fresh third opt-in without activation or a quota response. Reject personalized minima, individual source exclusions and changes to booked terms. Keep valid cancellations available. With policy N = 4 require five sources even if no requester contributed. Repeat with a consenting requester. In a separate MS02 run fix K = 2, N = 1 and two audience entitlements. Compare one and two consenting sources. Add a draft and require unchanged admission and operator views. Race two drafts for one place under MS02. Then test zero, one and two valid requests across places. Enumerate all ten values with perfect delivery. Expect 3 prompts per active requester with one source and 7 with two, none for inactive places. With both active require identical outcomes. Cancel one before, after or unordered against acceptance. Keep the other unchanged. Exercise private polling, silence, dismissal, retrieval at 1199, expiry at 1200, restore at 1201 and a new publication with or without a prompt. Require the same ordinary authorization and redaction checks. No change to a held payload, public case revision, release right or executor state. |
+| HA05 | P013-ADC-014 supplies the independent [release cases](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release). Vary all H inputs and draws with evidence and authority fixed. Require identical actions and recipient proofs for matched deterministic inputs, modulo reviewed proof randomness. Reject an unannounced series, unscheduled supplement or content predicate. Run the [selection and authorization controls](#action-release), including both orders at 453. Reject automated H selection and stale confirmations. Defer on uncertain coverage. Check accepted evidence at two readers. Supply both authorization modes to the [HA08 comparison](#release-utility). |
+| HA06 | Supply P112-018 with the [likelihood controls](#likelihood) including 0.01 / 0.50 and its silence counterpart. Check the r1 score of 1. Reject two draws in one group at 49/9 despite a score of 0.40. Three draws violate the ratio and its implied score bound. Test two distinct groups and early delivery at 91/30. Compare all requesters with fixed requests. With a pivotal contribution, live recipients and perfect delivery expect 7/3 for copies of one decision. Require 1 for an empty vector or a request-only change outside its authorized view. Remove A's pivotal contribution and request together. Require 7/3 for B's prompt and 1 for the covered operators under the matched priors. As a negative control require four others with individual exclusions. Give Jan, Ola and three more sources one contribution each. Remove only Ola's contribution while both requests remain. With one shared value Jan alone drops to the low branch. Reject the resulting Ola-only prompt at values 3–6, impossible before removal. Require a separate residual verdict even when the ratio passes. Accept equality at ratio 3 for this check alone (0.25 / 0.75). Reject a one-sided zero. Apply the [r2 observer controls](#action-observers) to MV1–MV3 and HC08. For release alone test HA05 selection, public evidence, silence and joint inference without a private count. An absence can establish no invitation after complete delivery, never the threshold answer by itself. Reject a leaked coin, grant label, threshold proof, audience status jump or a result-dependent timeout. |
+| HA07 | P112-027 runs the P112-028 cases for concurrent reservations, overlapping purposes and epochs, handover, [interruption before commitment and loss after it](#action-outcomes), silence, lost acknowledgments, close and restore after erasure. Race both mandates, different slot labels and changed rounds for the same original group. Only the sealed terms may win. Run MS06 with a stale batch after D, then with both replicas stale. Check the [witness view](#action-observers), handover and same-tick cancellation through delivery expiry. Expect one spent claim and one immutable group decision on success. An empty recipient set retains the duty and padded handoff. Refuse relabeling, a late bridge and an excessive plan, including K + 1 audience entitlements before intake even without drafts. Defer on missing closure or uncertain separation. Admit a demonstrably disjoint second group. Both completed dispositions have the same accounting class. No second sample, observer query or event log retained for statistics. |
+| HA08 | P112-027 returns separate privacy, utility, authorization, coverage, cost and retention evidence. Interrupt the sole point at each required party and witness in turn. Include losses in utility. Separately lose the cancellation witness after D. Preserve the completion and distinguish delivered cover from the two lost prompts. Run the separate synthetic MS07 batch check without changing point totals. Report finite observations, residual timing and response comparisons separately. Test the 2% event against both a provable zero and an unseen event with inconclusive bounds. Reject the first and leave the latter unresolved. For suggestions test [170 versus 150 and the balanced 150 versus 150](#action-utility). Compare a constant-rate suggestion and a useful exact detector. Neither passes both gates. For HA05 compare [automatic release with default confirmation](#release-utility). Expect 1 versus 0 timely commits offline and 1 versus 1 with timely confirmation. Require zero unauthorized commits. Test each disabled arm, all applicable combinations and an absent comparator. An enabled path with no evidence remains unresolved. |
+
+### Which evidence belongs to which route? {#action-map}
+
+P013 derives expectations independently. P112-027 records the
+common MS result and the H application result separately for
+each enabled route. Use the same assignment in H and H+hold
+with independent manifests and results. A hold adds no weight.
+
+| Route and reference owner | MS controls | H acceptance | HI01 with H issuance |
+| --- | --- | --- | --- |
+| Invitation, [P013-COORD-003](../013-whisper-social-signal-exchange.md#h-invitation) | MS01, MS03–MS07, omit requester probes | HA01–HA03, HA06–HA08 | Entitlement and invitation permission |
+| Reminder, [P013-ADC-013](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder) | MS01–MS07 | HA01–HA02, HA04, HA06–HA08 | Entitlement, reminder permission, drafts and requests |
+| Release, [P013-ADC-014](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release) | None. Verify counting is unreachable. | HA05, release portions of HA06 and HA08 | Entitlement where used. No contribution permission for release. |
+
+Reference one HI01 record per configuration from all affected
+routes. Exercise the entitlement part once, including any
+route-specific presentation differences. A leak on a shared
+path affects every exposed route. A permission absent by design
+cannot block another route. Verify absence before recording
+`not applicable`. For combinations test the union of reachable
+controls and the joint view. Require refusal of forbidden overlap.
+
+| Evidence for [P112-018](persona-proof-feasibility.md#verdicts) | Suggestion probes | Independent release probes |
+| --- | --- | --- |
+| NP02, authority and binding | HI01, HA01–HA04 as applicable | HA05, HI01 where applicable |
+| NP08, G4 effects and authorization | HA02 plus HA03 or HA04 | HA05 holds, withdrawal and publication rights only |
+| NP09, G1 observations | HI01, HA06–HA08 | HA05–HA06 and HA08 including selection and silence |
+| NP10, G5 evidence, expiry and cost | HA03 or HA04, HA06–HA08 | HA05 proof, replay and expiry, HA06 and HA08 |
+
+Keep the frozen r1 counterexamples and seeded failures as negative
+controls. Detecting them validates the check only. Label a skipped
+rejected mechanism `not run, path rejected`. A reachable path
+without sufficient evidence is `unresolved`. Never award a pass
+for an absent comparator, an inapplicable check or another route's
+result. Preserve the [G1–G6 review](persona-proof-feasibility.md#verdicts)
+with its owners.
 
 ### P112-027. Revision 2 execution plan {#action-run}
 
 1. Require independent P013 references for each enabled action.
    Start with H without holds and one enabled action. Review H+hold
-   separately. Retain the r1 negative controls and [manifest](#execution).
+   separately. Retain the r1 negative controls and the applicable
+   [manifest fields](#execution). Use the r2 overrides above.
    Add the action revision, eligibility and authority for empty
    inputs, text, public policy, common minimum and inventory,
    rate law, K, independent audience snapshot, cover for each
-   place, cancellation custody and dispatch calendar,
+   place, cancellation custody, witness root update cadence and
+   padded byte length, dispatch calendar,
    partition, group cap, closure fences, admissible history pairs,
    observation alphabet, matched priors, both bounds, evidence
-   owners, residual comparison plan, loss model and utility gates.
-   Reuse the C-07 clock.
-   Pin the prior bulletin schedule and release fixtures for HA05.
+   owners, residual comparison plan, loss model, utility gates,
+   matched strata, weights and denominators. Pin the last
+   permitted deliveries and every observation prefix.
+   Use the MS clock for suggestions and C-07 where inherited.
+   For HA05 pin the prior bulletin schedule, exact release
+   authorization, independent evidence, confirmation deadline
+   and offline share of the matched workload. Omit sampling,
+   allocation and count-specific fields for that route.
 2. Enumerate the finite model first. Keep true counts and injected
    draws in the synthetic reference only. Before testing any
    protected implementation require P112-017 view and retention
    review, P104 review of the unobservable choice and evidence,
    and separate P015 authority for new uses. Run [r2 checks](private-threshold-counting.md#suggestion-tests)
-   only on suggestions. Return MS01–MS07 separately from HA01–HA08.
-   MS02 and requester probes apply only to reminders.
+   only on suggestions. Return the applicable MS results
+   separately from HA01–HA08. MS02 and requester probes apply
+   only to reminders.
    Keep P112-026 reconciliation separate.
    Clearance remains a [synthetic oracle](#scope).
 3. Repeat with all attempted combinations, including an old answer
@@ -413,10 +666,64 @@ separate. HA05 exercises the independent path only.
    expiry without an observable branch or selective abort? Can
    they close exposure groups without retaining a map? Can the
    independent condition and its proof avoid encoding a private
-   choice? Require owner decisions on these issues, the F-07
-   limits and the utility thresholds. All r2 verdicts remain
-   `unresolved`. P112-025 records design only. P112-027 owns the
+   choice? Require owner decisions on these issues. Before running,
+   register residual tolerances, confidence rules and utility targets.
+   The frozen finite bounds already apply to suggestions. All r2
+   feasibility verdicts remain `unresolved`. P112-027 owns the
    unrun trials and cannot authorize a feature.
+
+### Proposed design decision for revision 2 {#action-review}
+
+**2026-12-31. Pending approval.** P112-025 remains in progress.
+The [r1 rejection](#design-review) rules out exact automatic
+publication and coordination on private corroboration in H.
+The experiment compares invitations and private reminders
+with a fixed rate and with no suggestions. Compare automatic
+release with default confirmation. Only an independently
+authorized public condition can automate release
+in this experiment. A probabilistic decision to publish would
+violate the embargo.
+
+**Proposed scope.** Freeze the [three routes](#actions),
+[use of one opportunity](#action-law), [reference histories](#action-reference),
+cut, interruption and delivery expectations,
+[observer and utility rules](#action-verdicts), [HI01 adaptation](#action-issuer),
+[HA01–HA08](#action-tests) and [evidence assignments](#action-map).
+The [P112-024 r2 decision](private-threshold-counting.md#suggestion-review)
+owns MS01–MS07 and the finite bounds of three per person in
+one group and nine across two groups subject to the individual
+checks. The 0.50 bound follows from the one-group ratio in r2.
+The [execution plan and open questions](#action-run) remain
+outside the freeze. Changing an expectation requires a new
+revision even if the change appears in the plan.
+
+**External inputs.** Retain P112-024 r1 and P112-025 r1 for
+controls. Use [P112-018 candidate 2](persona-proof-feasibility.md#verdicts)
+for the NP and G assignments. Assume
+[P112-017 H draft 1](persona-privacy-hidden-use.md#profiles),
+[P013-COORD-002 r1](../013-whisper-social-signal-exchange/long-lived-rumors.md#participation-authority),
+[the two contribution permissions](../013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions),
+the three [P013 references](#action-map),
+[P015 source continuity](../015-nym-certificates-and-renewal-baseline.md#h-coordination)
+and [P113 effects](../113-federation-accountability-policies-and-delegated-sanction-authority.md#persona-effects).
+Keep these inputs with their owners. The decision must identify
+the commit containing this candidate and its external inputs.
+P112-024 retains its own input baseline at `4ad8b58d`.
+
+**Revisit rule.** Record compatibility before relying on changed
+inputs. Suspend the affected route and reopen review if scope,
+authority, timing, eligibility, observations, retention or
+expected outcomes could change, or equivalence is uncertain.
+Apply the P112-024 rule separately to any common contract change.
+After adoption, changing a frozen expectation requires a new
+linked revision.
+
+**Consequences.** No further owner approval is inferred. Preserve
+the Alpha boundary and r1 findings. P112-027 still owes independent
+evidence of feasibility, privacy, cost and usefulness under the
+two-group cap. Keep reconciliation, reuse, P104 review and any
+deployment decision separate. A design freeze would settle no
+runtime verdict.
 
 ## Revision 1. Exact-result control {#experiment}
 

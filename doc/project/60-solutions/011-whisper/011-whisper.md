@@ -387,8 +387,9 @@ available in Alpha.
   authorization for exact release. The contents, draw and
   source count cannot trigger it.
 
+Follow the [route assignments](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-map).
 Apply [MS01–MS07](../../40-proposals/112-nymosium/private-threshold-counting.md#suggestion-tests)
-by route. MS02 and request probes apply only to reminders.
+only to suggestions. MS02 and request probes apply only to reminders.
 Separate booking, execution and delivery.
 Account for a committed action and silence identically. Check
 restore after erasure, both groups and the independent timing
@@ -397,7 +398,22 @@ In [HA01–HA08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.
 check I3 inside the private decision for the first two paths.
 Neither a message nor silence proves how many sources qualified.
 Check independent release at two readers against the accepted
-evidence. A read or a retry must never reopen a choice.
+evidence. Reject automatic selection by a private signal even
+when the bulletin is genuine. A read or a retry must never
+reopen a choice.
+
+Only a correction covered by the cut can restore weight.
+An empty set of requesters still requires a decision and cover.
+Test an operator alone and again with authorized audience access.
+Check current cancellation evidence after settlement. In the
+fixture block delivery of prompts from 1200 and invitations
+from 43500. Compare useful responses per group, per eligible
+recipient and per delivery at matched expected volume.
+Loss of the witness after settlement can suppress every pending
+prompt while covered batches still arrive. Measure these delivery
+losses separately. For [release utility](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#release-utility)
+compare advance authorization with default confirmation, both
+with the author offline and with timely confirmation.
 
 **Revision 1 control.** For [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-coordination)
 test the [P112-025 coordination fixture](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture)

@@ -689,8 +689,13 @@ screening and investigation limits to separate r2 cohorts.
 A community with only two groups cannot meet a minimum of ten.
 Keep the general check and suppress targeted disclosures.
 The owner sees no threshold result. One observed action cannot
-establish or refute exclusion. Use HA02 to test the private
-basis and resulting rates. Independent release uses no source
+establish or refute exclusion. In [HA02](112-nymosium/hidden-use-counting-experiment.md#action-cuts)
+order a correction at 300 on each side of the signed cut.
+Only the earlier one can restore W1 at 450. Correcting at 400
+also leaves that basis unchanged. Test restoration at cut 600
+with a separate history booked only for 650. Preserve the
+unaffected topic and never rearm the point.
+Independent release uses no source
 weight. Keep its own authorization, holds and applicable
 publication restrictions in force.
 

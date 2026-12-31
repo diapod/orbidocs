@@ -310,7 +310,16 @@ a single due reservation and two equally final dispositions.
 Model a withdrawal with ambiguous local order separately from
 missing coverage. Verify delivery retries without re-evaluation,
 witnessed settlement before point erasure and separate closure.
-Use HA01–HA08 for recovery, observer comparisons and utility.
+Use [the HA assignments](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-map)
+for recovery, observer comparisons and utility. Derive the
+cut, atomic disposition and observable delivery separately.
+Inject failures on either side of the witnessed commit.
+Compare cancellation at 471 with an idle witness update.
+Require cover on stale evidence, including two agreeing restores.
+Match recipient volume as well as scheduled opportunities.
+Count pending prompts lost during a witness outage separately
+from the settled decision. For HA05 and HA08 use confirmation
+as the baseline and derive both outcomes from ADC-014.
 No implementation evidence transfers from r1.
 
 **Reference behavior for the r1 controls, 2026-12-31.**

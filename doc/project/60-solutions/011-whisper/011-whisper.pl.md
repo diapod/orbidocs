@@ -410,6 +410,7 @@ S011 dostarcza do P112-027 trzy odrębne modele odniesienia.
   do ujawnienia określonej treści udzielonego z góry. Treść
   biuletynu, losowanie i liczba źródeł nie uruchamiają publikacji.
 
+Zachowaj [podział prób między ścieżki](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-map).
 Dla dwóch pierwszych ścieżek zastosuj [MS01–MS07](../../40-proposals/112-nymosium/private-threshold-counting.md#suggestion-tests).
 MS02 i próby dotyczące próśb stosuj tylko do przypomnień.
 Oddziel przyjęcie harmonogramu, wykonanie i doręczenie. Tak
@@ -419,8 +420,25 @@ W [HA01–HA08](../../40-proposals/112-nymosium/hidden-use-counting-experiment.
 sprawdź zastosowanie I3 wewnątrz prywatnego obliczenia dla dwóch
 pierwszych ścieżek. Ani wiadomość, ani cisza nie dowodzą, ile źródeł
 spełniało warunki. U dwóch czytelników sprawdź niezależny dowód
-przyjęty w chwili zatwierdzenia ujawnienia. Odczyt i ponowienie
-nie otwierają zakończonej decyzji.
+przyjęty w chwili zatwierdzenia ujawnienia. Odrzuć automatyczny
+wybór wydania na podstawie prywatnego sygnału, nawet gdy
+biuletyn jest autentyczny. Odczyt i ponowienie nie otwierają
+zakończonej decyzji.
+
+Wpływ przywraca tylko korekta uwzględniona w cięciu.
+Nawet jeśli nikt nie poprosił o przypomnienie, decyzja musi
+zapaść, a paczka osłonowa musi zostać wysłana. Sprawdź widok
+operatora bez dostępu do wiadomości i z prawem odbioru.
+Po rozliczeniu sprawdź aktualność dowodu kolejności anulowań.
+W próbie zablokuj doręczanie przypomnień od 1200 i zaproszeń
+od 43500. Przy wyrównanej oczekiwanej liczbie doręczeń porównaj
+liczbę użytecznych reakcji w przeliczeniu na grupę, uprawnionego
+odbiorcę i doręczoną wiadomość.
+Awaria świadka po rozliczeniu może zatrzymać wszystkie oczekujące
+przypomnienia, choć paczki osłonowe nadal docierają. Straty
+w doręczeniu policz osobno. Przy [ocenie użyteczności ujawnienia](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#release-utility)
+porównaj wcześniejsze upoważnienie z domyślnym trybem potwierdzenia.
+Sprawdź osobno nieobecność autora i potwierdzenie w terminie.
 
 **Próba kontrolna r1.** Dla [P013-COORD-001](../../40-proposals/013-whisper-social-signal-exchange.pl.md#private-coordination)
 sprawdź [scenariusz koordynacji P112-025](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#coordination-fixture)

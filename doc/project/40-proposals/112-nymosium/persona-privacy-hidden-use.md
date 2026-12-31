@@ -344,8 +344,12 @@ Apply the [likelihood bound](private-threshold-counting.md#suggestion-view)
 to the joint finite record for one person in one group, including
 scheduled times. Check two-group composition separately. Report
 jitter and subsequent voluntary publication separately. Test the
-recipient, case owner, projection, delivery and combined views. Check
-whether a separate public evidence source selects a private case.
+recipient, case owner, projection, delivery and combined views.
+Include the [reminder witness](hidden-use-counting-experiment.md#action-observers)
+alone and in coalitions after settlement. Its current padded
+root must hide changes and expire by the delivery deadline.
+Separate prior knowledge of a command from learning its effect.
+Check whether a separate public evidence source selects a private case.
 Do not add an owner view of a comparison, draw, quota identity or
 another party's reaction. A new view, use or clock needs review
 before admission.

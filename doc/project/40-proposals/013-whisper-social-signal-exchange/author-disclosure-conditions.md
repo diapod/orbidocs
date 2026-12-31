@@ -866,7 +866,7 @@ the executor can use the material.
 
 ## H after Alpha. Two new author choices {#h-author-choices}
 
-**P112-025 r2 proposal, 2026-12-31.** Keep [ADC-012](#private-counting)
+**P013 inputs to P112-025 r2, 2026-12-31.** Keep [ADC-012](#private-counting)
 as the exact-result reference. Neither path below can unlock its
 embargo. Obtain fresh, purpose-specific authority at creation.
 Existing case keys and proofs retain their exact signing uses.
@@ -945,6 +945,21 @@ authorship supply no such permission.
    Never attach a private prompt id, protected record or claim about
    other sources. Keep unrelated custodial obligations in force.
 
+**HA04 and HA07 reference.** Independently derive the
+[empty-group totals](../112-nymosium/hidden-use-counting-experiment.md#action-outcomes).
+At fixed contributions neither withdrawing the last request nor
+adding a draft changes the group law. Account for the sole
+decision even when all places carry cover. Check the cancellation
+at 471 against the witness after D, including restoration of two
+stale replicas. Require cover on stale evidence. With fresh proof
+only a retrieval ordered first at 1199 can deliver. Erase by
+1200 and block restored delivery at 1201. Compare ordinary and
+balanced recipient loads under [HA08](../112-nymosium/hidden-use-counting-experiment.md#action-utility).
+Withhold freshness for all places after settlement through
+expiry. With two pending prompts and independent proof of cover
+handoff, expect one completion, a sent batch and two undelivered
+prompts. Keep the last figure in the synthetic reference only.
+
 ### P013-ADC-014. A release on independent evidence {#independent-release}
 
 An author may instead approve release when an independently
@@ -975,8 +990,10 @@ independence, completeness or currency.
    replacing only the corroboration requirement in this new profile.
    Check scope, signer mandate, authenticity, completeness through
    the required cutoff, finality, freshness and the predicate at
-   proposal and again at ordered commit. Bind the exact evidence
-   revision in the intent. A change invalidates that preparation.
+   proposal and again at ordered commit. Advance approval binds
+   the scheduled issue and release terms. The executor binds the
+   exact verified evidence revision in the later release intent.
+   A change invalidates that preparation.
    A proven false predicate conveys no release authority. Missing,
    stale, conflicting or incomplete evidence defers. Never consult
    a private source count or sample a release.
@@ -1018,6 +1035,25 @@ leaves the accepted act intact. Reject
 a second commit, a changed retry or a recipient proof missing the
 evidence. Extend the ADC-011 ordering model for this separate
 predicate before executor work.
+
+At 453 exercise both orders in the case authority journal.
+Withdrawal first refuses the commit. Commitment first preserves
+the one release. Defer on an unproved order. Replace the evidence
+revision after the proposal and reject reuse of the old intent.
+Verify the receipt and proof independently at two readers.
+Under [HA05](../112-nymosium/hidden-use-counting-experiment.md#action-release)
+keep the publisher independent but let a private suggestion
+select the issue or trigger the executor. Reject both variants.
+Treat a later voluntary author decision separately. A prompt
+is never evidence or confirmation.
+
+For [HA08](../112-nymosium/hidden-use-counting-experiment.md#release-utility)
+compare automatic release to default confirmation on the same
+approved terms and evidence with available executor custody.
+An offline author who gave advance authority permits one timely
+commit. Default mode permits none without confirmation. With
+timely confirmation both runs commit once. Keep the comparison
+within each mode for the separate test of independence from H.
 
 ## Coordination Independence {#coordination-independence}
 
@@ -2630,5 +2666,5 @@ an execution dependency of ADC-005 on LLR-009.
 | P013-ADC-010 | Optional private affiliation context at disclosure confirmation | todo | P015-007–008; P013-ADC-008; P013-PEX-001 | Reuse the bounded result verifier and one host-authorized projection for UI/Agent and other consumers. Acceptance includes separate consent by the checked author, no-consent/unavailable paths with no penalty, no access to protected peer bodies, employee-as-whistleblower and employee-as-interested-party cases without an intent verdict, limited coverage/expiry, swapped-result refusal, small-group identification risk and no leakage through Agora, release proof, exports, logs or notifications. Existing counts and release authority stay identical with the feature absent, refused or unavailable; authorized context informs only the human confirmation decision. Offline synthetic fixtures qualify semantics without claiming live affiliation verification; private delivery composes the separately qualified P015-008 path. |
 | P013-ADC-011 | Lean release-ordering model before ADC-005/LLR-011 / Whisper domain owner | done | S027-009-06 pilot review; P013-ADC-001/004 contract freezes; P013-LLR-008 contract | Meet the [model gate](#lean-release-model): reviewed executable state/assumption map, checked reachable-history proofs for consent/order/narrowing/slots/replay/handoff/successor preservation, positive witnesses and guard-mutation counterexamples. Reuse S027 proof discipline and existing case laws without sharing domain authority. Pin contracts, model/toolchain and existing Rust fixtures; the subsequent LLR-011 owner comparison/qualification is separate, and ADC-005 executor/AD qualification remains open. No dependency on their completed runtime, no alpha expansion and no change to historical qualification. |
 | P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, [P112-024 r1](../112-nymosium/private-threshold-counting.md#design-review) | P013 counting and case owners independently implement the synthetic reference for [MI01–MI05](../112-nymosium/private-threshold-counting.md#reference) against the frozen design. Check mandatory completion with consent, both witness plans, a pooled private draw, [both calendars](../112-nymosium/private-threshold-counting.md#booking-calendar), [unlinkable author limits](../112-nymosium/private-threshold-counting.md#author-quota), protected capacity, isolated application expiry, verifier privacy, ADC cohort isolation and independent closure. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Derive the [P112-025 histories](../112-nymosium/hidden-use-counting-experiment.md#fixture) and dispositions. Keep the full executable disclosure reference for P112-010. P112-027 uses only negative controls and mechanisms retained in r2. Check the author's fixed schedule, window margins, reconciliation budget, complete coverage, both time bounds, independent availability review and erasure under r1. Supply MV1 and the ADC side of [MV3](../112-nymosium/private-threshold-counting.md#joint-inference) with P013-COORD-001 in the synthetic model. Skip exact H release execution. No change to v1 or ADC-000. |
-| P013-ADC-013 | [Private review reminder](#review-reminder) in H | todo | P013-ADC-012 counting semantics, [P112-024 r2 frozen under P112-028](../112-nymosium/private-threshold-counting.md#suggestion-review), P013-PEX-001 | Supply the P013 reference for [HA01–HA02, HA04 and HA06–HA08](../112-nymosium/hidden-use-counting-experiment.md#action-tests). Derive [MS01–MS07](../112-nymosium/private-threshold-counting.md#suggestion-tests) for reminders. At K = 2 test two audience entitlements with no drafts, then new drafts and zero to two requests. Refuse a third entitlement before intake. Use one N + 1 comparison and one shared outcome. Check contribution consent, later epochs, cancellation, independent freshness evidence after D, expiry, offline retrieval, equal operator views, HI01 without invitations and separate publication. |
-| P013-ADC-014 | [Independent evidence for release](#independent-release) in H | todo | P013-ADC-004, P013-ADC-011, P015 and P035 owner review | Supply the independent predicate, ordered intent and offline recipient reference to P112-027 for HA05–HA06 and HA08. Check prior public schedules, publication alone, both modes, private dependencies, amendments, holds, proof substitution, expiry, lost replies and forbidden combinations. No private counting dependency. |
+| P013-ADC-013 | [Private review reminder](#review-reminder) in H | todo | P013-ADC-012 counting semantics, [P112-024 r2 frozen under P112-028](../112-nymosium/private-threshold-counting.md#suggestion-review), P013-PEX-001 | Supply the P013 reference for [HA01–HA02, HA04 and HA06–HA08](../112-nymosium/hidden-use-counting-experiment.md#action-tests). Derive [MS01–MS07](../112-nymosium/private-threshold-counting.md#suggestion-tests) for reminders. At K = 2 test two audience entitlements with no drafts, then new drafts and zero to two requests. Refuse a third entitlement before intake. Use one N + 1 comparison and one shared outcome. Derive the empty completion totals and HA02 correction cases. Check contribution consent, later epochs, cancellation, independent freshness evidence, witness privacy and lost deliveries after D, expiry at 1200, offline retrieval, equal operator views, HI01 without invitations, matched recipient volume and separate publication. |
+| P013-ADC-014 | [Independent evidence for release](#independent-release) in H | todo | P013-ADC-004, P013-ADC-011, P015 and P035 owner review | Supply the independent predicate, ordered intent and offline recipient reference to P112-027 for HA05–HA06 and HA08. Check prior public schedules, publication alone, both modes, automatic selection against voluntary confirmation, amendments, holds, both orders at 453, proof substitution, expiry, lost replies and forbidden combinations. Check two readers and the joint view. Derive the paired HA08 outcomes for automatic release and default confirmation. No private counting dependency. |

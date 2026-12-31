@@ -2020,7 +2020,13 @@ Require independent evidence of the law. Review the
 under one faulty computing party. Separate the scheduling draw
 from the one action draw. Check protected delivery to all K
 places, including cover under cancellation, silence or no demand.
-Test joint decision and delivery views. Check binding before
+Test joint decision and delivery views. In the
+[HA06 witness control](112-nymosium/hidden-use-counting-experiment.md#action-observers)
+compare cancellation after settlement with an idle place.
+Require the same distribution of protected roots and the same
+cadence, including during handover. Reject refresh on change
+alone. Test erasure by delivery expiry and recovery with stale
+copies. Check binding before
 demand, absence of preview, uniformity, abort, ordering of final
 inputs and erased randomness on both terminals. Test a proof
 that opens only the action branch and reject it. Require private
