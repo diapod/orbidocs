@@ -1,7 +1,7 @@
 # Proposal 115: Scoped Subjects and Identity Presentation
 
 Status: **Proposed (Draft)**. Date: **2026-12-31**.
-Revision 2, **2026-12-31**. [Review and scope](#revision-2).
+Revision 3, **2026-12-31**. [Ballot timing](#revision-3).
 Release scope: **post-Alpha, opt-in by operation**.
 [Implementation tracker](#tracker) · [Decision record](#decision)
 
@@ -338,9 +338,9 @@ Declare which time rule governs **each dependency**.
   revision and digest across restart and restore. Reject rollback and
   conflicting revisions. Defer on stale or incomplete coverage without
   a negative reputation finding. A known effective revocation blocks
-  further use even during an otherwise valid lease. Applying this
-  rule to an admitted ballot at tally requires the separate
-  [Electum timing decision](#ballot-time).
+  further use even during an otherwise valid lease. For [Electum](#ballot-time)
+  each new revision requires a current check. Admission freezes the
+  verdict for that revision. Recount verifies the historical basis.
 
 State the maximum delay and uncertainty for each source. A new grant
 has its own basis. Neither a stale snapshot nor a key rotation may
@@ -469,30 +469,27 @@ Test each branch from its stated precondition.
 
 ##### Which time governs a ballot? {#ballot-time}
 
-**Open owner decision, 2026-12-31.** P103 and P112 must agree on the
-third row before live use. The other rules stay with their owners.
+**Accepted design, 2026-12-31.** Apply the
+[P103 admission rule](103-electum-decision-and-voting-substrate.md#persona-admission)
+with [P112 §5](112-nymosium.md#admission). Each dependency has its own
+time boundary.
 
 | Question | Boundary |
 |---|---|
 | Was U a member and which unit counts? | The authority's signed snapshot. A later membership change applies to later processes |
 | Did the roster permit this signer? | The frozen signer policy. A later presentation cannot add a signer |
-| Was this persona authorized for this use? | Proposed for modeling only. Check current status on ballot admission at the instance, with evidence bound to that admission. Check every new revision independently. Freeze that result for the admitted revision |
+| Was this persona authorized for this use? | Check each signed revision at durable admission. Retain the verdict and its exact basis under [F-06](112-nymosium/nym-personas-and-operation-proofs.md#electum). Tally and recount verify that historical use |
 | Is the signing key acceptable? | Apply [P103 §10.1](103-electum-decision-and-voting-substrate.md#bundles) at closure, or the interim receipt time where permitted. Use witnessed revocation time. Honor an earlier `compromised-since` only under the consumer's explicit rule |
-| Which delegation is effective? | The delegation closure plus the explicit override and reversion rules above |
+| Which delegation is effective? | Evaluate at `delegation-closes-at` and apply explicit override and reversion rules above |
+| May a consumer perform a new effect? | Apply [its own admission rules](103-electum-decision-and-voting-substrate.md#certificates) at use. The historical verdict grants no continuing authority |
 
-Test persona withdrawal immediately before admission, after receipt
-but before closure, and after closure before tally. Under the candidate
-rule, effective withdrawal before admission refuses the new use. Later
-withdrawal alone preserves an already admitted revision and prevents
-a further nym revision. Uncertain status at admission withholds the
-effect. Replay never supplies missing historical status.
-
-Compare with [P112's current check before new influence](112-nymosium.md#admission).
-Record whether tally or later use of the outcome creates a separate
-protected effect. Keep both readings as labeled traces until the owners
-settle the rule. Independently test witnessed key revocation, permitted
-retroactive compromise and recount with and without a changed outcome.
-A frozen persona decision cannot exempt a key from these checks.
+In an open revote fixture the instance admits U's revision 1 under
+Sowa at 10:15. Withdrawal of that grant takes effect there at 10:30.
+At 10:45 refuse revision 2 under the same grant. With all other checks
+satisfied, revision 1 counts at the 11:00 closure and the 11:05 tally.
+In a separate C2 trace allow a fresh revision under the already listed
+participant signer only if the roster, disclosure and revote rules
+permit it. Apply the same unit limit. Never switch signers automatically.
 
 P103-021 and [P112-022 / NP11](112-nymosium/nym-personas-and-operation-proofs.md#electum)
 own live persona review and qualification by mode. P103-012 separately
@@ -548,6 +545,34 @@ Model the relevant law before changing any transition it governs.
 | SS06. Lost result | Given a retained operation record or durable unresolved hold, return a stored result only under the family's exact retry rule. Missing proof of outcome keeps the hold. A fresh presentation alone cannot bypass it | `reconcile_use` in the effect owner |
 | SS07. Permitted disclosure | For each audience and modeled publication history, every new observable link derived under the declared join rules must be permitted by both policy and applicable consent before release. Equal eligibility cannot authorize a link | `check_disclosure` at the publication boundary, roster authority for C |
 
+#### SS04a–f. Ballot admission and recount {#ballot-laws}
+
+For [pilot C](#ballot-time) extend SS04 in Lean before adding temporal
+transitions. Model the instance's authenticated knowledge separately
+from the issuer's history. Assume bounded status propagation and clock
+uncertainty, an immutable roster, serialized admission with durable
+evidence and detectable rollback. Keep the key history, delegation
+events and consumer policy independent. Bind the following obligations
+to P112's [`check_use`](112-nymosium/nym-personas-and-operation-proofs.md#lean),
+Electum's admission and recount, and the consuming operation at
+integration. Record the actual Rust owner for each transition.
+
+| Law | Required property and distinguishing trace |
+|---|---|
+| SS04a. Preservation | After admission, withdrawal or expiry of the grant alone preserves this revision. Lose the receipt, restore, retry the same bytes and count one admission. Repeat withdrawal after receipt and after closure |
+| SS04b. New use | Withdrawal effective at the instance before or exactly at admission blocks that use, even after a successful send check. A rejected revote leaves its predecessor in place. Defer on uncertainty spanning the boundary |
+| SS04c. No backfill | A later grant cannot turn a refusal into a receipt or supply missing historical evidence. Show a separately authorized new admission before the deadline. After state loss withhold an unverifiable effect |
+| SS04d. Independent key status | Hold the grant fixed. Exercise witnessed key revocation and permitted or refused retroactive compromise. Follow §10.1 of P103 through recount with and without a changed outcome |
+| SS04e. Reproducible recount | Fix complete historical evidence and counting rules. Vary only subsequent grant status and obtain the same tally. Contrast a later report challenging the admission basis. Test lease expiry and an ignored known restriction. Missing evidence cannot silently reduce the roster or drop a ballot |
+| SS04f. Independent execution | With the same valid result, allow and deny a later effect by varying only the consumer's required authority. The historical grant cannot authorize execution |
+
+Retain a counterexample to rechecking the grant at tally. In a close
+vote an issuer could change the winner by withdrawing a selected
+grant after publication. Compare the instance, authorized recount and
+consumer separately, including their permitted evidence views.
+
+#### SS07. Observer checks {#observer-checks}
+
 For SS07 give the observer an explicit initial view and a finite set
 of permitted joins over member references, signer keys and public
 acts. Compute the links visible before and after each proposed release,
@@ -557,6 +582,8 @@ outputs whose combination exceeds it. Show both that C2 deliberately
 reveals the expected link and that C3 cannot emit the offending entry.
 Keep confidential inputs outside the observer view. This law covers
 only modeled observations.
+
+#### Trace coverage and limits {#trace-coverage}
 
 Require reachable successes, including the proxy retaining V and a new
 legitimate grant after withdrawal. Exhibit counterexamples to counting
@@ -631,9 +658,9 @@ dated revision from its owner.
 
 Record the current A and B behavior independently. Compare the Room
 ordering options with P070 and P081. Start C with the visibility and
-timing model alone. Bring the publication and timing choices to P103
-and P112 before proposing a live signer profile. Keep D with the
-contact owners.
+timing model alone. Apply the [admission decision](#ballot-time) and
+bring the publication choices to P103 and P112 before proposing a
+live signer profile. Keep D with the contact owners.
 
 ### Revision 2. Separate evidence and admission gates {#revision-2}
 
@@ -644,6 +671,20 @@ work and left disclosure implicit. Retain the projection decision.
 Separate the pilot gates, add an observer check before publication and
 leave live ballot timing and Room nonce changes for owner decisions.
 No acceptance criterion in another proposal changes through this review.
+[Revision 3](#revision-3) resolves the timing question.
+
+### Revision 3. Preserve a completed exercise of authority {#revision-3}
+
+**Accepted for pilot C, 2026-12-31.** Supersedes the timing alternatives
+in [revision 2](#revision-2). Follow
+[P103](103-electum-decision-and-voting-substrate.md#persona-admission)
+and [P112](112-nymosium/nym-personas-and-operation-proofs.md#electum).
+Snapshot-only checks miss withdrawals before a vote. Rechecking at
+tally puts a completed vote under the issuer's continuing control.
+Retain admission evidence per revision and pay the cost of verifying
+and protecting the admission record. [SS04a–f](#ballot-laws) specify the
+proposed proofs and traces. Disclosure, mode approval and runtime
+qualification remain separate gates.
 
 ## Implementation Tracker {#tracker}
 
@@ -661,10 +702,10 @@ Keep baseline and revised behavior separate.
 | P115-003 | State models, Lean and effect owners | todo | P115-001 for the modeled operation | Check applicable [SS01–SS07](#model), positive and negative traces and assumptions before each new stateful transition. Map to Rust at integration. Existing behavior tests do not depend on this row |
 | P115-004 | [A](#pilot-a), Room and Agora owners | todo | P115-001 A | Report tested Room method and Agora ingest separately. Check nonce order, wrong room, crossed context, exact retry, restart and zero unauthorized effects. Leave live Room open |
 | P115-005 | [B](#pilot-b), identity and recording owners | todo | P115-001 B | Exercise existing writer, grant windows, role substitution, partial results, linked removal and rollback. Preserve historical wraps |
-| P115-006 | [C model](#pilot-c), Electum and P112 owners | todo | P115-001 C | Model C1–C3, proxy reversion, block units and both timing readings in Lean under P115-003 C. Retain synthetic observer outputs and traces. No Electum implementation required |
+| P115-006 | [C model](#pilot-c), Electum and P112 owners | todo | P115-001 C | Model C1–C3, proxy reversion, block units and [SS04a–f](#ballot-laws) in Lean under P115-003 C. Include the tally-time counterexample. Retain synthetic observer outputs and traces. No Electum implementation required |
 | P115-007 | Recovery and disclosure review, host and path owner | todo | Relevant result only, A P115-004, B P115-005, integrated C P115-011, or live Room P115-012 | Check applicable crash, withdrawal, lost reply, combined disclosure and refusal cases. Identify unexercised paths and effects |
 | P115-008 | Independent qualification, path owner | todo | P115-002 and P115-007 for that path | After diagnostic success, run a fresh pinned series for that path alone. Retain redacted evidence. A method result cannot qualify a live caller |
 | P115-009 | Real persona profiles, Electum and Messaging owners | deferred | Separate family approvals per mode | C needs P115-008 for integrated C, P103-021 and P112-022 / NP11. D needs P060-040 and P112-023 / NP12 with its own [tests](#pilot-d). Apply P081 and P104 reviews where relevant. These prerequisites govern P115 claims only |
 | P115-010 | Promotion review, architecture and solution owners | deferred | P115-008 for two real consumers of the same law | Promote only demonstrated shared behavior with clear ownership. Update implementation ledger, solutions and capability coverage. Otherwise retain just the law fixtures |
-| P115-011 | C integration, Electum and P112 owners | deferred | P115-006, P103-001, P103-002, P103-003, P103-004, P103-006, P103-013, P103-015, P103-021 and owner decisions on disclosure and [timing](#ballot-time) | Compare Lean traces to Rust admission, closure and independent recount. Verify consent before snapshot release, key status, notices, reversion and observer results. Keep synthetic integration distinct from live admission |
+| P115-011 | C integration, Electum and P112 owners | deferred | P115-006, P103-001, P103-002, P103-003, P103-004, P103-006, P103-013, P103-015, P103-021 and owner decisions on disclosure | Compare [SS04a–f](#ballot-laws) and other Lean traces to Rust admission, closure, independent recount and consumer use. Verify consent before snapshot release, key status, notices, reversion and observer results. Keep synthetic integration distinct from live admission |
 | P115-012 | Live Room, P070 and P081 owners | deferred | P115-004 Room, P081-025, actual caller and P115-003 for any new transition | Trace the approved nonce order through a real caller. Check wrong-room recovery, local policy denial, concurrent use and restart. Repeat the path review before claiming production reuse |

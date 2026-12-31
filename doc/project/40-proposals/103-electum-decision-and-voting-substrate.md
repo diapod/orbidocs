@@ -5,6 +5,8 @@ Status: **Proposed (Draft)**. Date: **2026-11-28**. Revised: **2026-11-29**
 On 2026-12-17 [P076-049 revision 3](076-federation-identity-and-network-selector/service-evidence-baseline.md#revision-3)
 froze the [organization service decision rules](#org-service).
 P103-019 remains open for implementation and signed fixtures.
+The [persona timing decision](#persona-admission) of 2026-12-31 applies
+only to future open profiles that admit this presentation.
 
 Based on:
 
@@ -242,7 +244,9 @@ Rules:
    electorate, the snapshot also attests `electorate/base-count`, the
    membership count before criteria.
 6. A status change after the snapshot affects later processes only
-   (`DIA-FED-001` §7).
+   (`DIA-FED-001` §7). This freezes membership and counting units.
+   See [persona admission](#persona-admission) for the separate check
+   on each exercise of a signer's authority.
 
 ### 4. Eligibility criteria, weights and delegation {#weights}
 
@@ -509,7 +513,8 @@ explicit option; whether it counts toward participation is a profile parameter
   body. Its signature satisfies the member's `signer/policy` over a
   domain-separated JCS preimage
   (`orbiplex-electum-ballot-v1\x00 || JCS(payload_without_signatures)`, frozen
-  by P103-001).
+  by P103-001). A profile allowing a persona also records its
+  [authorization at admission](#persona-admission) for each revision.
 - **Receipt.** `electum-ballot-receipt.v1` is the instance's signed
   acceptance of a ballot, commitment or delegation artifact: digest, admission
   time and log position. A participant who depends on inclusion needs a
@@ -782,7 +787,8 @@ Rules:
    example after confirmation by the key's governing body, so a thief cannot
    void past decisions by backdating. Reaching back voids a decision only
    where its outcome depends on ballots of the revoked key; the decision is
-   recounted without them.
+   recounted without them. The [persona grant](#persona-admission)
+   has its own time rule. A valid grant cannot excuse an invalid key.
 4. **Witnessed time.** Times stated by signers are not evidence. Every bundle
    carries at least one witness receipt (`closure/witnesses`, §6). A profile
    may require independent witnesses for high stakes.
@@ -1047,13 +1053,58 @@ Before publishing any such link, review exact holder consent, permitted
 audiences and combined views with P112. Refusing disclosure cannot
 silently remove a member. No dual presentation is admitted here.
 
-Settle [persona timing](115-scoped-subjects-and-identity-presentation.md#ballot-time)
-with P112 before live use. The proposal checks the persona grant on
-each revision's admission and retains that fact for tally. Decide
-whether tally or later use requires a distinct current check. Preserve
-[the snapshot](#electorate), [proxy reversion](#delegation) and
-[key authority at closure](#bundles), including witnessed revocation
-and the consumer's compromise rule. This review changes no voting mode.
+The review left [persona timing](115-scoped-subjects-and-identity-presentation.md#ballot-time)
+open. The following decision resolves that question alone.
+
+#### Persona grant at ballot admission {#persona-admission}
+
+**Accepted design revision, 2026-12-31, P103 and P112.** This supersedes
+the timing question in the [owner review](#persona-voting). The
+[snapshot](#electorate) fixes the unit and permitted signers. Checking
+a grant only then would let a withdrawn persona cast a later vote.
+Checking it anew at tally would let an issuer change the outcome by
+withdrawing selected grants after seeing public ballots.
+
+1. For each new revision the instance applies [P112 §5](112-nymosium.md#admission)
+   and [F-06](112-nymosium/nym-personas-and-operation-proofs.md#electum)
+   when it durably admits the ballot. Check the current grant and key
+   against the frozen signer policy. A withdrawal effective at the
+   verifier by that point, including equality, bars use of that grant.
+   Defer on stale, incomplete or conflicting evidence or an uncertain
+   boundary. A refused or pending revision has no admission receipt
+   and cannot displace an admitted one.
+2. Commit the verdict and its basis with the exact signed revision
+   before issuing the [receipt](#ballots). Bind the ballot digest
+   (including the body), decision ID, specification and snapshot
+   digests, member or block, revision, signer, grant scope, policy
+   version, authenticated status revision and digest, coverage and
+   validity interval. Bind the admission time, uncertainty and log
+   position to the same entry. Require time evidence under the declared
+   clock and witness rules. Neither authorship time nor delivery of a
+   receipt establishes this boundary.
+3. At closure, tally and recount verify that historical admission.
+   Later grant withdrawal or expiry alone leaves it intact. An exact
+   retry adds no revision. Retain every admitted revision, apply the
+   declared revote rule and preserve [proxy override and reversion](#delegation).
+   Apply [§10.1](#bundles) independently for key authority, witnessed
+   revocation and any permitted compromise recount.
+4. Bind evidence under [the bundle rules](#bundles). Full recomputation
+   must reproduce admission from bounded evidence, with restricted
+   checks by authorized auditors. Cover superseded revisions too.
+   A list of counted ballots alone cannot establish complete admission.
+   Preserve the limits of certified and interim verification.
+   If a required check cannot be completed, the effect remains
+   unverified. Refer invalid admissions for challenge and review.
+   Never silently omit the ballot, shrink the
+   electorate or substitute today's grant. An omission from closure
+   remains contested under §6.
+5. The [consumer](#certificates) checks its own authority before a new
+   effect. A verified ballot supplies no grant for that operation.
+
+[P115 pilot C](115-scoped-subjects-and-identity-presentation.md#ballot-time)
+records the test histories. P103-021 must specify evidence carriage,
+retention and authorized views before use. This decision admits no
+mode and changes no v1 record.
 
 ## Invariants
 
@@ -1259,4 +1310,4 @@ All rows are planned. Documentary adoption is not runtime completion.
 | P103-018 | Interim bundles and early certainty | todo | P103-017 | `interim` form for `open-live` with `revote: forbidden`; early closure when the outcome cannot change; witnessed; vectors for P107 brakes and lifts Use SE04–SE05 to distinguish an interim brake from final service approval. |
 | P103-019 | Supply [organization service ballots](#org-service) | todo | P103-001/002/004/016/017, P076-049 r3 design | Reuse both §11 profiles and the same compiler as P107. Deliver signed decision-bound fixtures, full bundles and OA02–OA06 results to P076-052, including refusal of a self-appointed electorate, instance or witnesses. Return verified timing and per-role winner evidence for the [SI controls](076-federation-identity-and-network-selector/service-evidence-implementation.md#controls) in SJ03 and SJ07. Supply omitted-ballot and void proofs for the org role and both valid specification variants for SJ09. No service listing prerequisite. |
 | P103-020 | Review [dynamic org electorates](076-federation-identity-and-network-selector/organization-service-decisions.md#registry) | deferred | P103-019, P076-052 | Specify registry authority, offline continuity, conflicts and recovery. Reject stale, split or rolled-back membership histories. Freeze a decision's snapshot through membership changes. Outside the initial D9 gate. |
-| P103-021 | Review [persona presentation](#persona-voting) by mode | deferred | P103-001, P112-019 | Bind each supported open profile to the roster, signer policy, ballot and revision. Exercise NP11 including refused secrecy and attempts to add weight. No change to DIA profiles. P112-022 owns qualification. |
+| P103-021 | Review [persona presentation](#persona-voting) by mode | deferred | P103-001, P112-019 | Bind each proposed open profile to the roster, signer policy, ballot and revision. Define [admission evidence](#persona-admission), retention and disclosure. Map the [SS04 traces](115-scoped-subjects-and-identity-presentation.md#ballot-laws) to admission and independent recount. Exercise NP11 including refused secrecy and attempts to add weight. No change to DIA profiles. P112-022 owns qualification. |

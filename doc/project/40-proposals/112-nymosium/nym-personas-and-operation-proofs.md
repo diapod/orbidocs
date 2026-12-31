@@ -1,6 +1,6 @@
 # P112 – Nym personas and operation proofs
 
-Status: **Proposed, updated 2026-12-30. Post-Alpha.** F-01–F-08.
+Status: **Proposed, updated 2026-12-31. Post-Alpha.** F-01–F-08.
 
 Based on:
 - `doc/project/10-challenges/002-sybil.md`
@@ -356,7 +356,7 @@ accountable use. A standing persona is ineligible for protected intake.
 
 | Event | Required boundary |
 | --- | --- |
-| One grant expires or is revoked | Stop covered new uses. Other grants remain independent. Check continuing influence under its own rule. |
+| One grant expires or is revoked | Stop covered new uses. Other grants remain independent. Check continuing influence under its own rule. See [F-06](#electum) for a completed vote. |
 | A subject receives a scoped restriction | Through [P112](../112-nymosium.md#admission) and [P113](../113-federation-accountability-policies-and-delegated-sanction-authority.md#profile) cover every matching grant, alias, device, renewal and direct path. Leave unrelated actions and protected appeals available. |
 | The persona key is compromised | Under separate authenticated key authority stop new acts with that generation across all dependent grants within a pinned bound. Issue no automatic replacement authority. Preserve other nyms and verifiable history. |
 
@@ -432,12 +432,28 @@ receipts and their combination with earlier public acts. Use the
 to test refusal before publication and informed consent to any permitted
 link. An eligible voter cannot be dropped to avoid a disclosure decision.
 
-The [timing alternative](../115-scoped-subjects-and-identity-presentation.md#ballot-time)
-would retain a successful persona check at each ballot admission.
-Determine jointly whether counting or later reliance constitutes a new
-effect under [P112 §5](../112-nymosium.md#admission). Keep the key
-revocation and recount rules of [P103 §10.1](../103-electum-decision-and-voting-substrate.md#bundles).
-Until resolved, retain both traces and keep live persona voting closed.
+**Timing revision, accepted 2026-12-31.** The
+[P103 admission rule](../103-electum-decision-and-voting-substrate.md#persona-admission)
+settles the [timing question](../115-scoped-subjects-and-identity-presentation.md#ballot-time)
+from the joint review. Freeze the verdict for each admitted revision.
+Apply [F-05](#withdrawal) at release and on each new revision at the instance.
+Serialize admission with locally effective restrictions. A prior check
+on the sending device cannot authorize a delayed arrival.
+
+Use [§5](../112-nymosium.md#admission) for freshness, the withdrawal
+bound and uncertainty. A later report of an earlier restriction requires
+checking the historical basis against that bound. Distinguish an
+admission under a permitted offline lease from a known restriction
+ignored at admission or a stale lease. Preserve the evidence for review.
+A later status snapshot alone cannot prove what the instance knew then.
+
+Recount uses the recorded basis. No renewal can authorize a past
+refusal. Grant withdrawal alone cannot change an admitted revision.
+Preserve [P103 key checks](../103-electum-decision-and-voting-substrate.md#bundles)
+and the consumer's independent decision. Keep private status evidence
+out of public ballots, receipts and logs. Review the verifier and
+auditor views together with the public views above. Live persona
+voting remains closed pending P103-021 and P112-022.
 
 ### F-07. Messaging {#messaging}
 
@@ -620,6 +636,13 @@ production Rust owners before implementation. Names below are sketches.
 | Domain `reserve_use` | No author-bearing event for a denied request. No second grant of the same conditional change. | Compare abandon and deny traces, then crash between a private success and ticket issue. Reconcile within Q or defer. |
 | Domain `commit_effect` | Exact replay adds no effect. Under a shared uniqueness owner, aliases cannot add weight for the same unit. | Race replicas of one counter with different nonces. Lose the first reply, restore and retry. Allow two distinct replies under the same grant. Cross the rating and thread cutoffs with a late first author. |
 
+For NP11 compose `check_use` with Electum's durable admission in
+[P115's SS04 traces](../115-scoped-subjects-and-identity-presentation.md#ballot-laws).
+Model a restriction arriving between release and admission, a lost
+receipt and status learned only after closure. Compare the instance's
+evidence at admission with the authorized auditor's reconstruction.
+This extension belongs to P112-022. Earlier pilots remain independent.
+
 For admitted H profiles model one issuer spend, round expiry and
 local clearance on both paths. Contrast X2 under a fixed policy
 with expiry at a fixed revision. Compare offline I2 and I3 after
@@ -676,7 +699,7 @@ Record the intended observers as well as the decision for each step.
 | NP08 | Repeat the [P113 withdrawal fixture](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#counting) with distinct nyms in W1 and W2, another topic and the author offline. I2 blocks both new submissions, including delayed copies, but preserves influence. After certificate expiry I3 excludes both sources from each live count within 15 minutes of the quarantine decision. Follow the [H checks](persona-privacy-hidden-use.md#vectors) for private exclusion and reader proof. Check both effects just before, at and after the bound. At the bound stale status defers counting. Verify correction, unaffected topic and appeal, without a sibling search. Run the [public comparison](#public-correlation). |
 | NP09 | Compare narrow and standing views at the offices, registration, counters, relay and readers, including an unused grant and a rejected renewal. Hold K fixed across scopes and change K within one scope. Check intended links and leakage limits. Reject excess linkage. Cancel before issuance. Withdraw consent after signing and restore an older device. No queued send without current consent. Cancellation after commit leaves the slot occupied. |
 | NP10 | Exercise both deletion orders from AU03–AU04. Restore a stale replica. Lose the key, an opening, the secret and all material separately. Missing continuity cannot restore a limit or reassign a key. Test full sharing under G6. Under G5 reject a raw tag even at counter input. Inspect private archives for tags and proof transcripts. Exercise floor erasure and measure Q expiries under the shared schedule. Replay Lean traces across restart, including uncertain commits, and compare durable state with independent readback. |
-| NP11 | Cast under an admitted open profile. Try a second persona for the same seat. Exercise direct override of delegated weight. No extra weight on revision. Refuse the wrong decision or revision. Reject unsupported secrecy. For any future anonymous profile check for absent persona links in ballots, receipts and logs and one effective tag per voting unit and decision across revisions. |
+| NP11 | Cast under an admitted open profile. Try a second persona for the same seat. Exercise direct override of delegated weight. No extra weight on revision. Run [SS04a–f](../115-scoped-subjects-and-identity-presentation.md#ballot-laws), including grant withdrawal between revisions, key compromise and independent consumer refusal. Refuse the wrong decision or revision. Reject unsupported secrecy. For any future anonymous profile check for absent persona links in ballots, receipts and logs and one effective tag per voting unit and decision across revisions. |
 | NP12 | Introduce Sowa to one consenting contact. Replay to another contact, revoke consent and retry after rotation. No new route, bypass or public join. Check participant exposure on delegated sends. Ordinary consented sends still work without Nymosium. |
 
 ### NP04. Private refusal {#private-refusal}
