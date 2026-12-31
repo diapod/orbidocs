@@ -1,4 +1,4 @@
-# Zensical migration · S0 to S3
+# Zensical migration · S0 to S4
 
 **Decision, 2026-12-31. Keep publishing with Material.** A combined Classic
 site can preserve our addresses with a staging adapter. Stock Disco cannot
@@ -12,6 +12,10 @@ opt-in diagnostic with a separate output directory.
 [S3](S3.md) restores full localized menus, checks the rendered diagrams
 and accessibility, and resolves all 378 warnings in a temporary projection.
 It keeps the Material publication path intact.
+
+[S4](S4.md) maps canonical URLs and translated variants at the Pages root,
+checks a deep 404 and exercises the preview with Orca and a long-lived
+Chrome tab. The map and search-field fixes apply only to the preview.
 
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,

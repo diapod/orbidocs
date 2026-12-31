@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-31",
+  "preview_input": "5887b09004909483364107b76e5e660e5e18e006",
+  "node_tree": "1e42bfea5dd42b7ef6d4aec904eedb9ab8c38ecf",
+  "material": "9.8.3",
+  "zensical": "0.1.8",
+  "origin": "https://docs.orbiplex.ai/",
+  "public_get": {
+    "/": 200,
+    "/pl/": 200,
+    "/cs/": 200,
+    "/sitemap.xml": 200,
+    "/pl/sitemap.xml": 404,
+    "/cs/sitemap.xml": 404,
+    "locations_with_None_prefix": 4431,
+    "sitemap_sha256": "320f639ce2415aba59fbcca30b6d5e842da5f63217948c0a1808926ce7af0d08",
+    "mermaid_11_17_2_sha256": "581ed7d74bd9048d0e3a91363927d72ef22942d7722546b27f7cc29e35390eb8"
+  },
+  "reference": {
+    "locations_with_None_prefix": 4719,
+    "links": 2115499
+  },
+  "preview": {
+    "sitemap": {
+      "pages": 4719,
+      "locations": 1657,
+      "mirrors": 3062,
+      "alternates": 504,
+      "bytes": 255795,
+      "sha256": "cdacda01961a796b3d7bf72251fc03542504a8d1206b05676dadb9e0539ebe25"
+    },
+    "gzip_bytes": 17507,
+    "same_files_on_repeat": true,
+    "inventory": {
+      "html": 4723,
+      "en": 1573,
+      "nav": 1775917,
+      "switches": 14157,
+      "diagrams": 141,
+      "node": 687,
+      "fallback": 64,
+      "cs": 1573,
+      "diagram_links": 171,
+      "pl": 1573
+    },
+    "links": 2115520,
+    "search": {
+      "index": "bb9d21eebbd740301646b76495422097d76c4111b45908464f768c163edf8f25",
+      "manifest": "2ff5a38a62cac8f4479ae19dc21a89be23daae8fb247de16699e86c5664baa94",
+      "checked_locations": 30698,
+      "cross_language": [
+        {
+          "start": "pl/",
+          "width": 1360,
+          "destination": "cs/doc/normative/30-core-values/CORE-VALUES/#suverenita-uzivatele-a-jeho-dat"
+        },
+        {
+          "start": "cs/doc/project/PROJECTS/",
+          "width": 390,
+          "destination": "doc/normative/30-core-values/CORE-VALUES/#user-and-data-sovereignty"
+        },
+        {
+          "start": "",
+          "width": 1360,
+          "destination": "pl/doc/normative/30-core-values/CORE-VALUES/#suwerennosc-uzytkownika-i-jego-danych"
+        }
+      ]
+    }
+  },
+  "orca": {
+    "version": "48.1",
+    "firefox_esr": "153.9.0esr-1~deb13u1",
+    "chromium": "156.0.8078.159-1~deb13u1",
+    "output": "Generated utterances before synthesis",
+    "checked_phrases": {
+      "firefox-en": {
+        "tab": 6,
+        "skip": 4
+      },
+      "firefox-pl": {
+        "tab": 6,
+        "skip": 4
+      },
+      "firefox-cs": {
+        "tab": 6,
+        "skip": 4
+      },
+      "chromium-en": {
+        "tab": 6,
+        "skip": 4
+      },
+      "chromium-pl": {
+        "tab": 6,
+        "skip": 4
+      },
+      "chromium-cs": {
+        "tab": 6,
+        "skip": 4
+      }
+    }
+  },
+  "axe_core": "4.10.3",
+  "single_tab": [
+    {
+      "chrome": "159.0.8154.113",
+      "cycles": 3,
+      "counts": {
+        "requests": 1954,
+        "search/search_index.json": 174,
+        "loads": 174,
+        "recovered": 3,
+        "navigation": 18,
+        "audits": 54,
+        "diagrams": 18
+      },
+      "seconds": 213.2
+    },
+    {
+      "chrome": "159.0.8154.113",
+      "cycles": 3,
+      "counts": {
+        "requests": 1957,
+        "search/search_index.json": 174,
+        "loads": 174,
+        "recovered": 3,
+        "navigation": 18,
+        "audits": 54,
+        "diagrams": 18
+      },
+      "seconds": 220.7
+    }
+  ],
+  "material_recheck": {
+    "input": "4ad8b58d4fec876865c219e4d4cec8006a145433",
+    "links": 2115559
+  }
+}
