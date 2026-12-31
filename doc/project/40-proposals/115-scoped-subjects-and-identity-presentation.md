@@ -467,7 +467,7 @@ Test each branch from its stated precondition.
    in both input orders. In a separate block fixture count one shared
    `block/ref` once under its profile without proxy delegation.
 
-#### C. Which time governs a ballot? {#ballot-time}
+##### Which time governs a ballot? {#ballot-time}
 
 **Open owner decision, 2026-12-31.** P103 and P112 must agree on the
 third row before live use. The other rules stay with their owners.
