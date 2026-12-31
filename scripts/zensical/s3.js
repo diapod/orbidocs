@@ -1,4 +1,4 @@
-// S3 only. Keep the Material bundle and the existing diagram renderer intact.
+// Classic only. Keep the Material bundle and the existing diagram renderer intact.
 (() => {
   const labels = {
     en: ["Navigation", "Search", "Open larger", "Expanded diagram", "Zoom out", "Zoom in", "Reset", "Close"],
@@ -24,6 +24,27 @@
     })
   }
 
+  // The article inside each result exposes a heading but leaves its link
+  // unnamed in Firefox and Chromium. Label only the newly mounted results.
+  const list = document.querySelector(".md-search-result__list")
+  const status = document.querySelector(".md-search-result__meta")
+  status.setAttribute("aria-live", "polite")
+  function nameLinks(root) {
+    for (const link of root.querySelectorAll(".md-search-result__link")) {
+      const heading = link.querySelector("h1, h2")
+      const name = heading?.textContent.trim()
+      if (name) link.setAttribute("aria-label", name)
+    }
+  }
+  nameLinks(list)
+  new MutationObserver(records => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node.nodeType === Node.ELEMENT_NODE) nameLinks(node)
+      }
+    }
+  }).observe(list, { childList: true, subtree: true })
+
   if (!document.querySelector(".mermaid")) return
   let opener
   document.addEventListener("click", event => {
@@ -46,8 +67,11 @@
     dialog.addEventListener("keydown", event => {
       if (event.key !== "Tab") return
       event.preventDefault()
-      const next = controls.indexOf(document.activeElement) + (event.shiftKey ? -1 : 1)
-      controls[(next + controls.length) % controls.length].focus()
+      // Mermaid replaces the SVG each time the dialog opens.
+      const links = [...dialog.querySelectorAll("svg a")].filter(a => a.href.baseVal)
+      const stops = [...controls, ...links]
+      const next = stops.indexOf(document.activeElement) + (event.shiftKey ? -1 : 1)
+      stops[(next + stops.length) % stops.length].focus()
     })
     focus()
   }

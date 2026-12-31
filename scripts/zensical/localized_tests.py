@@ -41,10 +41,14 @@ class Localized(unittest.TestCase):
     def test_local_navigation_global_search_and_fallback_language(self):
         for url, prefix, root in (("cs/", "./", ".."), ("cs/doc/x/", "../../", "../../..")):
             config = json.dumps(dict(base=prefix[:-1], search=prefix + DISCO))
-            html = ('<html lang="cs"><head></head>' + HEADER + ARTICLE +
+            logo = '<filter id="orbiplex-logo-rough"></filter><path filter="url(#orbiplex-logo-rough)">'
+            html = ('<html lang="cs"><head></head>' + HEADER + logo +
+                    '<label class="md-nav__title" for="__drawer">' + logo + '</label>' + ARTICLE +
                     '<script id="__config" type="application/json">' + config +
                     '</script><a href="../y/">Y</a></body>')
             result = mount(html, url, fallback={url})
+            self.assertEqual(result.count('id="orbiplex-logo-rough"'), 1)
+            self.assertIn('filter="url(#orbiplex-logo-rough-drawer)"', result)
             self.assertIn('lang="en">', result.split("<article", 1)[1])
             self.assertIn('href="../y/"', result)
             settings = json.loads(CONFIG.search(result)[1])

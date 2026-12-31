@@ -44,6 +44,7 @@ check-json-syntax:
 ZENSICAL_ENV ?= $(CURDIR)/local/zensical-venv
 ZENSICAL_PY := $(ZENSICAL_ENV)/bin/python
 ZENSICAL_SITE := output/html-zensical
+MATERIAL_SITE ?= output/html-i18n
 ZENSICAL_PORT ?= 8001
 
 .PHONY: zensical-env
@@ -62,6 +63,10 @@ html-zensical-serve: html-zensical
 
 check-zensical-node: i18n-docs
 	"$(ZENSICAL_PY)" scripts/zensical/node_links.py "$(NODE_SRC)"
+
+.PHONY: check-zensical-parity
+check-zensical-parity:
+	"$(ZENSICAL_PY)" scripts/zensical/parity.py "$(MATERIAL_SITE)" "$(ZENSICAL_SITE)"
 
 check-zensical:
 	"$(ZENSICAL_PY)" -m unittest discover -s scripts/zensical -p '*tests.py'

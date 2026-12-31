@@ -1,0 +1,344 @@
+{
+  "date": "2026-12-31",
+  "corpus": "b0b412ef66fa3c86cef173fc999704ee813a93b8",
+  "node_links": "1e42bfea5dd42b7ef6d4aec904eedb9ab8c38ecf",
+  "renderers": {
+    "reference": "Material 9.8.3",
+    "candidate": "Zensical 0.1.8 Classic"
+  },
+  "identical_classic_files": 14049,
+  "local_links": {
+    "reference": 2115592,
+    "candidate": 2115784
+  },
+  "parity": {
+    "material": {
+      "pages": 4723,
+      "controls": 163628,
+      "anchors": 142845,
+      "repeated": 4720,
+      "headings": 86692,
+      "sha256": "0622cfc38e1dae9e548e3df8b4ea36bef467b292ff228cb5b310bab7cf3efbdb",
+      "menu_sha256": "bfb5fabc9b4b59161731c309cbd27400242457b9f51f96c00cdc297b364efa45"
+    },
+    "classic": {
+      "pages": 4723,
+      "controls": 163628,
+      "anchors": 152299,
+      "repeated": 0,
+      "headings": 86692,
+      "sha256": "560785405ef0ff08dcedf4bd3a382c5b5bc07a1fe3701df941ac1da66446e450",
+      "menu_sha256": "bfb5fabc9b4b59161731c309cbd27400242457b9f51f96c00cdc297b364efa45"
+    },
+    "added": {
+      "__skip": 4720,
+      "orbiplex-logo-rough-drawer": 4720,
+      "__toc": 14
+    },
+    "navigation": {
+      "html": 4723,
+      "en": 1573,
+      "nav": 1775917,
+      "switches": 14157,
+      "diagrams": 141,
+      "node": 687,
+      "fallback": 64,
+      "cs": 1573,
+      "diagram_links": 171,
+      "pl": 1573
+    }
+  },
+  "axe_core": "4.10.3",
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "candidate": {
+      "axe": {
+        "en-1360/search": {},
+        "en-1360/": {},
+        "en-1360/doc/normative/30-core-values/CORE-VALUES/": {},
+        "en-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "pl-1360/search": {},
+        "pl-1360/": {},
+        "pl-1360/doc/normative/30-core-values/CORE-VALUES/": {},
+        "pl-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "cs-1360/search": {},
+        "cs-1360/": {},
+        "cs-1360/doc/normative/30-core-values/CORE-VALUES/": {},
+        "cs-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "en-390/search": {},
+        "en-390/": {},
+        "en-390/doc/normative/30-core-values/CORE-VALUES/": {},
+        "en-390/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "pl-390/search": {},
+        "pl-390/": {},
+        "pl-390/doc/normative/30-core-values/CORE-VALUES/": {},
+        "pl-390/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "cs-390/search": {},
+        "cs-390/": {},
+        "cs-390/doc/normative/30-core-values/CORE-VALUES/": {},
+        "cs-390/doc/diagrams/architecture/host-capability-authorization-strata/": {}
+      },
+      "missing_sitemaps": []
+    },
+    "reference": {
+      "axe": {
+        "en-1360/search": {
+          "color-contrast": 26
+        },
+        "en-1360/": {
+          "link-in-text-block": 1
+        },
+        "en-1360/doc/normative/30-core-values/CORE-VALUES/": {
+          "link-in-text-block": 4
+        },
+        "en-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {
+          "target-size": 2
+        },
+        "pl-1360/search": {
+          "color-contrast": 26
+        },
+        "pl-1360/": {
+          "color-contrast": 1,
+          "link-in-text-block": 1
+        },
+        "pl-1360/doc/normative/30-core-values/CORE-VALUES/": {
+          "color-contrast": 1,
+          "link-in-text-block": 4
+        },
+        "pl-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {
+          "color-contrast": 1
+        },
+        "cs-1360/search": {
+          "color-contrast": 26
+        },
+        "cs-1360/": {
+          "color-contrast": 1
+        },
+        "cs-1360/doc/normative/30-core-values/CORE-VALUES/": {
+          "color-contrast": 1,
+          "link-in-text-block": 4
+        },
+        "cs-1360/doc/diagrams/architecture/host-capability-authorization-strata/": {
+          "color-contrast": 1
+        },
+        "en-390/search": {
+          "color-contrast": 26,
+          "scrollable-region-focusable": 1
+        },
+        "en-390/": {
+          "link-in-text-block": 1
+        },
+        "en-390/doc/normative/30-core-values/CORE-VALUES/": {
+          "link-in-text-block": 4
+        },
+        "en-390/doc/diagrams/architecture/host-capability-authorization-strata/": {},
+        "pl-390/search": {
+          "color-contrast": 26,
+          "scrollable-region-focusable": 1
+        },
+        "pl-390/": {
+          "color-contrast": 1,
+          "link-in-text-block": 1
+        },
+        "pl-390/doc/normative/30-core-values/CORE-VALUES/": {
+          "color-contrast": 1,
+          "link-in-text-block": 4
+        },
+        "pl-390/doc/diagrams/architecture/host-capability-authorization-strata/": {
+          "color-contrast": 1
+        },
+        "cs-390/search": {
+          "color-contrast": 26,
+          "scrollable-region-focusable": 1
+        },
+        "cs-390/": {
+          "color-contrast": 1
+        },
+        "cs-390/doc/normative/30-core-values/CORE-VALUES/": {
+          "color-contrast": 1,
+          "link-in-text-block": 4
+        },
+        "cs-390/doc/diagrams/architecture/host-capability-authorization-strata/": {
+          "color-contrast": 1
+        }
+      },
+      "missing_sitemaps": []
+    }
+  },
+  "orca_48_1_ordered_phrases": {
+    "firefox-en": {
+      "tab": 6,
+      "skip": 4,
+      "results": 3
+    },
+    "firefox-pl": {
+      "tab": 6,
+      "skip": 4,
+      "results": 3
+    },
+    "firefox-cs": {
+      "tab": 6,
+      "skip": 4,
+      "results": 3
+    },
+    "chromium-en": {
+      "tab": 6,
+      "skip": 4,
+      "results": 3
+    },
+    "chromium-pl": {
+      "tab": 6,
+      "skip": 4,
+      "results": 3
+    },
+    "chromium-cs": {
+      "tab": 6,
+      "skip": 4,
+      "results": 3
+    }
+  },
+  "search": {
+    "index": "9017d6b0f3524ce4f6a3cd00826a879f413c73bcd88880a56c48527d87431691",
+    "manifest": "2ff5a38a62cac8f4479ae19dc21a89be23daae8fb247de16699e86c5664baa94",
+    "fixtures": {
+      "queries.tsv": "5ee247ac5ad6d4f24cd5d63d974f1b2b2f4a58ace9e2077e60e0ac62909b7749",
+      "supplement.tsv": "4e2b5fcc360c751d61ddd02ecca4c80e12cd36be0787ddab465a774afc53c61c"
+    },
+    "checked_locations": 30698,
+    "cross_language": [
+      {
+        "start": "pl/",
+        "width": 1360,
+        "destination": "cs/doc/normative/30-core-values/CORE-VALUES/#suverenita-uzivatele-a-jeho-dat"
+      },
+      {
+        "start": "cs/doc/project/PROJECTS/",
+        "width": 390,
+        "destination": "doc/normative/30-core-values/CORE-VALUES/#user-and-data-sovereignty"
+      },
+      {
+        "start": "",
+        "width": 1360,
+        "destination": "pl/doc/normative/30-core-values/CORE-VALUES/#suwerennosc-uzytkownika-i-jego-danych"
+      }
+    ],
+    "pl": {
+      "first": 25,
+      "top5": 32,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        5,
+        1,
+        1,
+        1,
+        4,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "cs": {
+      "first": 30,
+      "top5": 32,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "follow_up": [
+    {
+      "pages": 4723,
+      "headings": 86719,
+      "index": "873b9cd81ed1b64e5ab9fea08e4c2d7c44e9b52b9f209c504fe4954da0095cb5",
+      "locations": 30707,
+      "same_browser_samples": true,
+      "corpus": "2b8614ba7fae2fee6818af4a31831b3b63af17f8",
+      "material": {
+        "anchors": 142872,
+        "sha256": "633e0d75ab70f593641f42228835d261dccc93b5cbe999ca79bf7a58395741cd",
+        "repeated": 4720,
+        "local_links": 2115859
+      },
+      "classic": {
+        "anchors": 152326,
+        "sha256": "6936189f3b8f6d4db822c3fadfe25f73bd58cb6966a2059437fd2602e42b9907",
+        "repeated": 0,
+        "local_links": 2116051
+      }
+    },
+    {
+      "pages": 4723,
+      "headings": 86719,
+      "index": "022a513ad76272b5c7e504e6036a971005fe2ef41df9b7ede47fc086253a5419",
+      "locations": 30707,
+      "same_browser_samples": true,
+      "corpus": "dcf328216bb54c905a2d64145dfc070983ff0e5b",
+      "material": {
+        "anchors": 142872,
+        "sha256": "c26531da4661e609f757cc96598e3daaa02fdfd7e945e872b3f37760916db913",
+        "repeated": 4720,
+        "local_links": 2115862
+      },
+      "classic": {
+        "anchors": 152326,
+        "sha256": "504a530df8949fa9c0b5aeec5a0771ae9bf03980a5f9e1b2c1e0bc2c82fc0b88",
+        "repeated": 0,
+        "local_links": 2116054
+      }
+    }
+  ]
+}

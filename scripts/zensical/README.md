@@ -1,4 +1,4 @@
-# Zensical migration · S0 to S5
+# Zensical migration · S0 to S6
 
 **Decision, 2026-12-31. Keep publishing with Material.** A combined Classic
 site can preserve our addresses with a staging adapter. Stock Disco cannot
@@ -20,6 +20,10 @@ Chrome tab. Material now shares the map and search-field fixes.
 [S5](S5.md) builds and checks the multilingual site independently from
 staged Markdown. The optional target keeps the shared search adapter and
 uses a reviewed Node link inventory. Material still publishes to Pages.
+
+[S6](S6.md) compares public fragments, menus and keyboard journeys against
+Material. It adds diagram links in text, names search results and checks
+the active language and result announcements with Orca.
 
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,

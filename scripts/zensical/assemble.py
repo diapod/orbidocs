@@ -1,7 +1,7 @@
 """Mount three independent Classic renders under one S2 search root."""
 
 import argparse
-from html import escape
+from html import escape, unescape
 from functools import partial
 import json
 from pathlib import Path
@@ -15,6 +15,39 @@ from localized import LOCALES
 HERE = Path(__file__).resolve().parent
 LANGUAGES = {"en": "English", "pl": "Polski", "cs": "Česky"}
 LANG_LABEL = {"en": "Language", "pl": "Język", "cs": "Jazyk"}
+CURRENT = {"en": "current language", "pl": "bieżący język", "cs": "aktuální jazyk"}
+SOURCE = {"en": "Diagram source and links", "pl": "Źródło i odnośniki diagramu",
+          "cs": "Zdroj a odkazy diagramu"}
+MERMAID = re.compile(r'<pre class="mermaid"><code>(.*?)</code></pre>', re.S)
+
+
+def separate_logos(html):
+    """Keep the original fragment on the header and scope the second SVG filter."""
+    header, separator, drawer = html.partition('class="md-nav__title" for="__drawer"')
+    if not separator:
+        raise ValueError("Missing drawer logo boundary")
+    for token in ('id="orbiplex-logo-rough"', 'filter="url(#orbiplex-logo-rough)"'):
+        if header.count(token) != 1:
+            raise ValueError("Review header logo")
+        drawer = once(drawer, token, token.replace("logo-rough", "logo-rough-drawer"))
+    return header + separator + drawer
+
+
+def diagram_text(match, lang):
+    """Keep the original text reachable after Mermaid replaces the source."""
+    source = unescape(match[1])
+    links = []
+    for line in source.splitlines():
+        if not line.strip().startswith("click "):
+            continue
+        # Only the reviewed, relative document links of the component map.
+        pair = re.fullmatch(r'click\s+\S+\s+"((?:\.\./)+project/[\w./-]+/)"\s+"([^"]+)"', line.strip())
+        if not pair:
+            raise ValueError(f"Review Mermaid link: {line}")
+        links.append(f'<li><a href="{escape(pair[1])}">{escape(pair[2])}</a></li>')
+    targets = "<ul>" + "".join(links) + "</ul>" if links else ""
+    return (match[0] + f'<details class="diagram-text"><summary lang="{lang}">{SOURCE[lang]}</summary>'
+            + targets + f'<pre>{escape(source)}</pre></details>')
 
 
 def switches(lang, path, prefix):
@@ -26,13 +59,15 @@ def switches(lang, path, prefix):
         href = prefix + ("" if code == "en" else code + "/") + quote(path)
         target = f'hreflang="{code}" href="{escape(href)}"'
         current = ' aria-current="page"' if lang == code else ""
-        menu.append(f'<a rel="alternate" lang="{code}" {target}{current} aria-label="{name}" '
+        label = f"{name} ({CURRENT[code]})" if lang == code else name
+        menu.append(f'<a rel="alternate" lang="{code}" {target}{current} aria-label="{label}" '
                     f'title="{name}">{code.upper()}</a>')
     label = LANG_LABEL[lang]
     return f'<nav class="s3-languages" aria-label="{label}">{"".join(menu)}</nav>'
 
 
 def mount(html, url, *, fallback):
+    html = separate_logos(html)
     lang = locale(url)
     if f'<html lang="{lang}"' not in html:
         raise ValueError(f"Incorrect interface language on {url}")
@@ -57,6 +92,7 @@ def mount(html, url, *, fallback):
         if url in fallback:
             html = once(html, ARTICLE, ARTICLE[:-1] + ' lang="en">')
         html = once(html, HEADER, menu + HEADER)
+        html = MERMAID.sub(lambda match: diagram_text(match, lang), html)
     html = re.sub(r'<a (href="[^"]*" class="md-nav__link md-nav__link--active")>',
                   r'<a \1 aria-current="page">', html)
     html = once(html, "</head>", f'<link rel="stylesheet" href="{prefix}styles/s3.css"></head>')

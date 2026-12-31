@@ -1,4 +1,4 @@
-"""Check only Orca's generated utterances from dedicated S4 keyboard runs."""
+"""Check only Orca's generated utterances from dedicated S4 or S6 keyboard runs."""
 
 import argparse
 import json
@@ -26,22 +26,31 @@ def utterances(path, expected):
     return len(expected)
 
 
-def check(folder):
+def check(folder, interactive=False):
     result = {}
     for browser in ("firefox", "chromium"):
         for code, (skip, menu, query, title, first) in LABELS.items():
             name = f"{browser}-{code}"
+            links = {"en": "English", "pl": "Polski", "cs": "Česky"}
+            if interactive:
+                marker = {"en": "current language", "pl": "bieżący język", "cs": "aktuální jazyk"}
+                links[code] += f" ({marker[code]})"
             result[name] = {
                 "tab": utterances(folder / f"{name}-tab.log", [
-                    skip + " link", menu + " collapsed button", "English link",
-                    "Polski link", "Česky link", query + " entry"]),
+                    skip + " link", menu + " collapsed button",
+                    *(label + " link" for label in links.values()), query + " entry"]),
                 "skip": utterances(folder / f"{name}-skip.log", [
                     skip + " link", "main content", title + " heading 1", first + " heading 2"])
             }
+            if interactive:
+                result[name]["results"] = utterances(folder / f"{name}-results.log", [
+                    query + " entry", "List with 10 items", "Orbiplex Swarm Vision link"])
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    print(json.dumps(check(parser.parse_args().folder), indent=2))
+    parser.add_argument("--interactive", action="store_true", help="Require S6 language and result names")
+    args = parser.parse_args()
+    print(json.dumps(check(args.folder, args.interactive), indent=2))

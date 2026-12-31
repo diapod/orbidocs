@@ -130,7 +130,10 @@ To build [Zensical Classic](scripts/zensical/S5.md) independently, run
 `make zensical-env`, `make html-zensical` and `make check-zensical`.
 Use `make html-zensical-serve` for a local preview. The result goes to
 `output/html-zensical`. Both renderers share source staging, so run them
-sequentially in a checkout. Material remains the Pages publication path.
+sequentially in a checkout. With both sites built from the same sources,
+run [`make check-zensical-parity`](scripts/zensical/S6.md) to compare
+fragment targets, navigation, diagrams, sitemap and search artifacts.
+Material remains the Pages publication path.
 See the [migration measurements](scripts/zensical/README.md).
 
 ### Documentation privacy

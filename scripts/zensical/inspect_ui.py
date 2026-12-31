@@ -20,13 +20,13 @@ SAMPLES = ("", VALUES, DIAGRAM)
 TITLES = {"en": "Core Values", "pl": "Wartości podstawowe", "cs": "Základní hodnoty"}
 
 
-def audit(page, axe):
+def audit(page, axe, scope="html"):
     page.add_script_tag(path=str(axe))
-    return page.evaluate("""async () => {
-      const report = await axe.run({runOnly: {type: "tag", values:
+    return page.evaluate("""async scope => {
+      const report = await axe.run(document.querySelector(scope), {runOnly: {type: "tag", values:
         ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]}})
       return Object.fromEntries(report.violations.map(v => [v.id, v.nodes.length]))
-    }""")
+    }""", scope)
 
 
 def diagram(page, candidate):
@@ -123,7 +123,87 @@ def navigation(page, url, lang, width):
         expect(page.locator("html")).to_have_attribute("lang", "cs")
 
 
-def inspect(browser, site, axe, mermaid, candidate):
+def interactions(page, root, lang, width, candidate, axe):
+    """Compare real deep links, search status and the interactive diagram."""
+    page.goto(root + VALUES, wait_until="networkidle")
+    if width == 390:
+        for pixels in (320, 768, width):
+            page.set_viewport_size({"width": pixels, "height": 844})
+            brand = page.locator(".md-header__topic .md-ellipsis").first
+            expect(brand).to_have_text("Orbiplex")
+            if brand.evaluate("""node => node.scrollWidth > node.clientWidth ||
+                document.documentElement.scrollWidth > innerWidth"""):
+                raise AssertionError(f"Clipped brand or page overflow at {pixels} on {page.url}")
+            if candidate:
+                for link in page.locator(".s3-languages a").all():
+                    expect(link).to_be_in_viewport()
+    if candidate:
+        current = page.locator('.s3-languages [aria-current="page"]')
+        label = {"en": "English (current language)", "pl": "Polski (bieżący język)",
+                 "cs": "Česky (aktuální jazyk)"}[lang]
+        expect(current).to_have_accessible_name(label)
+    first = page.locator("article h2").first
+    target = "#" + first.get_attribute("id")
+    expect(first.locator(".headerlink")).to_have_attribute("href", target)
+    if width == 1360:
+        page.locator(f'.md-nav--secondary a[href="{target}"]:visible').press("Enter")
+    else:
+        first.locator(".headerlink").press("Enter")
+    expect(page).to_have_url(root + VALUES + target)
+    # Finish fragment navigation before testing a new interaction. Material's
+    # bundle closes the search overlay on initial fragment positioning.
+    page.reload(wait_until="networkidle")
+    expect(first).to_be_in_viewport()
+    if width == 390:
+        page.locator('.md-header__button[for="__search"]').click()
+    query = page.locator('[data-md-component="search-query"]')
+    query.click()
+    expect(page.locator("#__search")).to_be_checked()
+    query.fill('"User and Data Sovereignty"')
+    query.dispatch_event("keyup")
+    result = page.locator('.md-search-result__link[href$="#user-and-data-sovereignty"]').first
+    expect(result).to_be_visible(timeout=30000)
+    if candidate:
+        expect(result).to_have_accessible_name(re.compile("User and Data Sovereignty", re.I))
+        expect(page.locator(".md-search-result__link:not([aria-label])")).to_have_count(0)
+    count = page.locator(".md-search-result__meta")
+    expect(count).to_have_text(re.compile(r"[1-9]"))
+    if candidate:
+        expect(count).to_have_role("status")
+    audit_result = audit(page, axe, ".md-search")
+    result.press("Enter")
+    page.wait_for_url("**/CORE-VALUES/**#user-and-data-sovereignty", wait_until="networkidle")
+    expect(page.locator("#user-and-data-sovereignty")).to_be_in_viewport()
+    page.goto(root + "doc/diagrams/architecture/orbiplex-root-component-map/")
+    page.wait_for_function('document.querySelector("div.mermaid")?.getBoundingClientRect().height > 40')
+    button = page.locator(".diagram-zoom-button")
+    button.press("Enter")
+    links = page.locator(".diagram-lightbox svg a")
+    expect(links).to_have_count(57, timeout=12000)
+    if candidate:
+        page.keyboard.press("Tab")
+        expect(links.first).to_be_focused()
+        page.keyboard.press("Shift+Tab")
+        expect(page.locator(".diagram-lightbox button").last).to_be_focused()
+        targets = links.evaluate_all("nodes => nodes.map(n => new URL(n.href.baseVal, location.href).href)")
+        page.keyboard.press("Escape")
+        expect(button).to_be_focused()
+        page.locator(".diagram-text summary").press("Enter")
+        text = page.locator(".diagram-text a")
+        if sorted(targets) != sorted(text.evaluate_all("nodes => nodes.map(n => n.href)")):
+            raise AssertionError("Text alternatives differ from SVG links")
+        expect(page.locator(".diagram-text pre")).to_contain_text("flowchart TB")
+        page.keyboard.press("Tab")
+        expect(text.first).to_be_focused()
+        expect(text.first).to_have_accessible_name("Orbiplex Node UI")
+        page.keyboard.press("Enter")
+    else:
+        links.first.click()
+    page.wait_for_url(root + "doc/project/60-solutions/001-node-ui/001-node-ui/", wait_until="networkidle")
+    return audit_result
+
+
+def inspect(browser, site, axe, mermaid, candidate, interactive=False):
     results = {}
     sitemap_errors = set()
     with serve(site) as url:
@@ -154,6 +234,10 @@ def inspect(browser, site, axe, mermaid, candidate):
                     page = new_page()
                     navigation(page, url, lang, width)
                     page.close()
+                if interactive:
+                    page = new_page()
+                    results[f"{lang}-{width}/search"] = interactions(page, root, lang, width, candidate, axe)
+                    page.close()
                 for path in SAMPLES:
                     # Each axe run gets a clean document and browser context.
                     page = new_page()
@@ -179,6 +263,7 @@ if __name__ == "__main__":
     parser.add_argument("reference", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("axe", type=Path)
+    parser.add_argument("--interactive", action="store_true", help="Run the extra S6 journeys")
     args = parser.parse_args()
     if hashlib.sha256(args.axe.read_bytes()).hexdigest() != AXE:
         raise ValueError("Expected axe-core 4.10.3")
@@ -187,7 +272,8 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(channel="chrome")
         report = {"chrome": browser.version}
         for name in ("candidate", "reference"):
-            report[name] = inspect(browser, getattr(args, name), args.axe, script, name == "candidate")
+            report[name] = inspect(browser, getattr(args, name), args.axe, script,
+                                   name == "candidate", args.interactive)
         print(json.dumps(report, indent=2))
         if any(report["candidate"]["axe"].values()):
             raise ValueError("Review candidate accessibility findings")

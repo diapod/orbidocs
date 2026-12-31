@@ -14,11 +14,22 @@
   text-decoration: underline;
   text-underline-offset: .25em;
 }
+@media (max-width: 22em) {
+  [dir] .md-header__title { margin-inline: .2rem; }
+}
 .md-typeset :is(p, li, td, small) a:not(.headerlink, .md-button) {
   text-decoration: underline;
   text-underline-offset: .14em;
 }
 .md-typeset small a[href*="search/inflection/"] { color: #283593; }
+.md-search-result .md-typeset mark { color: #283593; }
+.diagram-text summary { cursor: pointer; }
+.diagram-text pre,
+.md-search-result .md-typeset pre,
+.md-search-result .md-typeset pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .md-header :focus-visible, .diagram-lightbox :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -2px;

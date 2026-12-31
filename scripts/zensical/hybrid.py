@@ -149,6 +149,9 @@ def install(site):
         # Classic inserts the partial directly, bypassing Material's header override.
         dialog = 'data-md-component="search" role="dialog"'
         panel = once(panel, dialog, dialog + f' aria-label="{escape(strings.t("search"))}"')
+        # Announce the count, never the entire list of snippets.
+        meta = '<div class="md-search-result__meta"'
+        panel = once(panel, meta, meta + ' role="status" aria-atomic="true"')
         icon = (templates / ".icons/material/magnify.svg").read_text()
         button = f'<label class="md-header__button md-icon" for="__search">{icon}</label>'
         languages[lang] = (strings, button + panel)
