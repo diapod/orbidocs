@@ -1688,7 +1688,11 @@ before enrollment and on material change.
   through the displayed deadline. Explain what the case authority
   learns from the command and its timing, including when it also
   counts or proposes rooms. Show the scope and limit on opt-ins.
-  Withdrawal is independent of that limit. Distinguish local intent,
+  Before a new opt-in explain that repeating a pending or active
+  choice can spend a unit without extending consent. Retry the
+  original request after a lost reply.
+  Withdrawal uses no unit. Show its fixed deadline at the earlier
+  of case and epoch end. Distinguish local intent,
   pending delivery, a recorded command and unknown current state.
   A receipt proves neither available allowance nor inclusion.
   A delayed first withdrawal can override a newer opt-in.

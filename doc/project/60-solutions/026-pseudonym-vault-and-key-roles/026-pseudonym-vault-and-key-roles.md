@@ -578,8 +578,9 @@ Qualify this entry under P058-024 before offering alias backup in the UI.
 proposes one closed case-key use, `SetCoordinationParticipation`.
 Check the committed key, authority, original, purpose, scope,
 request ID, value and horizon. Bind a private predecessor only to
-opt in. Withdrawal applies once at any head until its deadline.
-Refuse an ADC, succession, join-query or
+opt in. For withdrawal derive the exclusive deadline from the
+earlier of case and epoch end. Refuse any other value. The command
+applies once at any head. Refuse an ADC, succession, join-query or
 nym-publication operation in its place. Keep key creation independent
 of choice. Loss of local custody cannot withdraw remote consent.
 No generic signing route, new recovery copy or activation follows.

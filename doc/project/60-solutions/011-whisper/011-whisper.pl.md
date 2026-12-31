@@ -392,11 +392,16 @@ W [P013-COORD-002](../../40-proposals/013-whisper-social-signal-exchange/long-l
 organ z zamkniętej listy ustala kolejność podpisanych zmian zgody
 dla pierwotnego zgłoszenia poza statusem dostępnym odbiorcom.
 W modelu odniesienia źródło może udzielić zgody dwa razy w danym
-zakresie i epoce. Wycofanie nie zużywa limitu ani nie wymaga
-wskazania poprzedniej rewizji. Uwzględnij zgodę obowiązującą
-nieprzerwanie od chwili cięcia do chwili oceny. Utrata zgody,
-na której oparto wynik, przed zatwierdzeniem pary wstrzymuje
-jej emisję. Oczekująca zgoda nie zmienia wyniku.
+zakresie i epoce. Jeśli zgoda czeka na cięcie lub już obowiązuje,
+ponowne jej udzielenie zużywa jednostkę limitu i nie przedłuża
+zgody. Wycofanie nie zużywa limitu ani nie wymaga wskazania
+poprzedniej rewizji. Podpisane polecenie wycofania musi wygasać
+dokładnie wtedy, gdy kończy się sprawa lub epoka, zależnie od
+tego, co nastąpi wcześniej. Uwzględnij zgodę obowiązującą
+nieprzerwanie od chwili cięcia do chwili oceny.
+Jeżeli przed zatwierdzeniem pary wygaśnie lub zostanie wycofana
+zgoda, na której oparto wynik, wstrzymaj emisję. Oczekująca
+zgoda nie zmienia wyniku.
 Późniejsze wycofanie nie zmienia historii. Ani udzielenie zgody,
 ani jej wycofanie nie wymaga ponownego użycia nyma i nie zmienia
 zgody na ujawnienie treści.

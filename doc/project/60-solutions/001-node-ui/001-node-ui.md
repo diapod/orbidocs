@@ -487,11 +487,14 @@ refreshing the view nor requesting to join may poll the threshold.
 In the [P013-COORD-002 preview](../../40-proposals/013-whisper-social-signal-exchange/long-lived-rumors.md#coordination-participation)
 show initial exclusion, report, audience, expiry and case-authority
 visibility including combined roles. Explain the shared source
-limit without revealing its balance. Keep an unacknowledged
-withdrawal pending even at the limit. A receipt proves recording
+limit without revealing its balance. Distinguish a free retry
+from a fresh opt-in while one is pending or active. Keep an
+unacknowledged withdrawal pending even at the limit, until case
+or epoch end, whichever comes first. A receipt proves recording
 alone. Test a stale opt-in, delayed withdrawal at a newer head,
-lost key and both orders around acceptance. No grant prompt, ADC change
-or automatic join. Hide the control when coordination is disabled.
+lost key and both orders around acceptance. No grant prompt,
+ADC change or automatic join. Hide the control when coordination
+is disabled.
 In the [MV3 example](../../40-proposals/112-nymosium/private-threshold-counting.md#joint-inference)
 show how two valid answers together can reveal the exact count
 and, in the original epoch, the author's participation. Withhold

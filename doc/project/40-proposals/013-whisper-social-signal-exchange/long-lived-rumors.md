@@ -419,6 +419,7 @@ has one declared use:
 | Correlation notice | Nym | A publication of its own kind | Exact bound kind/schema/topic/disclosure-scope tuple admitted by P015-005 |
 | Successor acceptance in `nym-succession.v2` | Successor nym | Proof of possession in a domain-separated auxiliary protocol | A currently valid certificate, checked only by the succession verifier; never accepted by a publication verifier |
 | Case events | Continuity key | Case control | None beyond the anchor commitment |
+| [H participation command](#participation-command) | Continuity key | One original's private coordination choice | Separate post-Alpha purpose and private order. No audience status event |
 | Disclosure attestations and case status | Counting or status authority | Authority claims | Admission of that authority |
 | Release record | Releasing node | The release act | Node identity |
 | Cover request | None | Authenticated by the peer session | None |
@@ -496,11 +497,20 @@ with a stale predecessor return the head at refusal privately.
 Require a deliberate new signature to retry against that head.
 Never expose it through audience status or across originals.
 
-**Lifetime.** Bound the deadline by case and epoch end. End permission
-at its deadline or earlier closure, anchor invalidation or loss of
-scope. Expiry never uncovers an older permission. Grant expiry alone
-does not remove weight. Local key loss prevents new commands but
-cannot cancel remote consent. Explain this before erasure.
+**Lifetime.** Let `end` be the earlier of the committed case end
+and the end of the bound epoch. For opt-in the author may choose
+any exclusive deadline up to `end`. For withdrawal require exactly
+`end` at signing and verification. A transport retry limit must
+never shorten the signed withdrawal. Retry the same signed command
+within the original storage limits. Lost delivery evidence cannot
+establish withdrawal. At `end` no permission survives and a first
+delivery is too late.
+
+Earlier case closure, anchor invalidation or loss of scope ends
+permission immediately. Expiry never uncovers an older permission.
+Grant expiry alone does not remove weight. Local key loss prevents
+new commands but cannot cancel remote consent. Explain this before
+erasure.
 
 ### Bound repeat opt-ins {#participation-limit}
 
@@ -520,8 +530,17 @@ witnessed acceptance order across the roster. Pin a deterministic
 tie order at admission. Charge each valid opt-in once, including
 an initial choice and one withdrawn or expired before the cut.
 Only the first two can activate. Reject excess activations without
-changing existing permissions. An opt-in while already allowed
-cannot extend the existing deadline or queue a later activation.
+changing existing permissions. An exact retry is free.
+
+For each original replay the ordered commands at their recorded
+times, including withdrawals and expiry. A fresh valid opt-in
+recorded while an earlier opt-in awaits its cut or is active
+spends an available unit but leaves the earlier choice and its
+deadline unchanged. It cannot reactivate the original if the
+earlier choice expires before the cut. A fresh request following
+withdrawal or expiry can activate at a later cut only with
+remaining allowance. Reject a stale predecessor before charging.
+
 A private receipt attests the recorded command alone.
 Keep usage, matches and exhaustion inside the protected calculation.
 Do not expose another original through a quota response or ask
