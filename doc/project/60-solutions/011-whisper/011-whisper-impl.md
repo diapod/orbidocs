@@ -347,6 +347,10 @@ erasure checks apart from throughput.
 
 Use [SW01–SW08](../../40-proposals/015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#acceptance)
 to compare both issuer orders with the two reader histories.
+Check withdrawal after ticket erasure. Include every possibly
+signed renewal on both axes. With an incomplete claim set defer
+confirmation and activation. Race the single successor under
+IQ04 and SW05. Restore the spent fence before accepting work.
 Keep the local author index across replacement. Refuse an own
 prior target and suspend unproved references after restore.
 Require the issuer trace for non-overlap even if the readers

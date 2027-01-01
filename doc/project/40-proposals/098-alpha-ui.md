@@ -742,8 +742,14 @@ offer withdrawal alone even when replacement is unavailable.
 Show the scope of the stop, the latest safe completion time
 and the risk of losing influence for the rest of the epoch.
 Distinguish a recorded stop from the end of old reader leases.
-An uncertain result calls for recovery. Never change the selected
-intent or sign a publication automatically. Test SW02–SW05.
+An expired certificate can still support a counted report.
+Offer recovery after key loss. An uncertain result calls for
+reconciliation. After a stop explain when the one successor
+remains possible, the new charge and the need for fresh consent.
+Never change the selected intent or sign a publication
+automatically. Test SW02–SW05. Include the
+[pending cutoff comparison](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#last-stop)
+before settling the last permitted request and notice.
 
 For the [DOK-05 candidate](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#closure)
 also explain that anyone can see a delayed or missing final.
