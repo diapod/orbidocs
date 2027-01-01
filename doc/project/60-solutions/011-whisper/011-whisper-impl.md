@@ -370,7 +370,13 @@ applicant projection and participant work read, ahead of any
 private disclosure. Preserve the active enrollment and the exact
 operation through held signing, handoff and result release.
 Reuse the local author index, P035 journal and private execution
-origin. Bind the origin at the ordinary producer before sealing.
+origin. In PP03 seal the verified opening fact at first issue.
+Renew before any publication after exchange erasure. Test the
+missing witness and a rolled-back index. In PP07 recover the
+original durable T0 for publication checks. Replay TW04 and test
+an exclusion between decision and commit. Repeat with the fresh
+decision after the cut and vary only the submission bit.
+Bind the origin at the ordinary producer before sealing.
 Test every worker through the participant owner, including
 reconciliation and stop. A guard only at POST misses disclosure
 and adoption. Do not select operator storage on recovery.

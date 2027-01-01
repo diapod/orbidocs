@@ -769,8 +769,13 @@ cannot advance or replace a floor.
 **DOK-09 candidate for P081-022.** Apply [PP07](015-nym-certificates-and-renewal-baseline/participant-publication.md#admission)
 before relying on scoped evidence at a Whisper receiver. Require
 the complete envelope and the exact projection before nonce
-reservation. Repeat the receiver lifetime check on a resumed
-attempt. Keep verified evidence distinct from a decision to count.
+reservation. On [witnessed deferred intake](015-nym-certificates-and-renewal-baseline/contextual-whisper-authorship.md#two-clock-sqlite-deferred-admission)
+verify request, presentation and certificate validity again at
+the original authenticated T0 for the same reserved bytes. Check
+current policy, authorization, status and epoch at decision and
+through T1 within the five-second commit budget. Without durable
+T0 block that recovery. Apply current lifetime checks to any new
+intake. Preserve replay protection. Count independently.
 
 ### Persona and proof linkage after Alpha {#persona-proofs}
 

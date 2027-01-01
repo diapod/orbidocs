@@ -84,8 +84,9 @@ retraction. Keep independent protected stops, consent withdrawal
 and appeals accessible within their own authority under N14.
 
 **Scope choice for review.** Compare these two issuance profiles
-on identical public histories. The common checks above apply to
-both. Never negotiate between them on a refusal.
+from the same accepted public prefix with the same attempted
+actions. Compare subsequent histories only where both can reach
+them. Never negotiate between profiles on a refusal.
 
 - In the proposed uniform profile, the above exact tuple always
   denotes this closed three-action vocabulary. Issue it only when
@@ -97,9 +98,10 @@ both. Never negotiate between them on a refusal.
   no consent to edit.
 - In the narrower control include the operation in the exact tuple
   at issuance as well. A publish-only certificate refuses a
-  correction or retraction. A fresh issue would cost quota and can
-  disclose the intended action. Without authority to change scope
-  on renewal, refuse. Never create a second initial issue.
+  correction or retraction. Renewal preserves this restriction
+  even with spare quota. There is no second initial issue.
+  Changing the authorized operation on renewal would need a
+  separate decision on authority, privacy and continuity.
 
 ### One local proof at three ports {#ownership}
 
@@ -157,6 +159,27 @@ Do not require the deleted opening again. Without authority for
 that projection deny the later read. The shorter applicable P015-011,
 [P112 clock](../112-nymosium/alpha-baseline.md#clocks), local grant
 and material horizon wins. No read, retry or restore extends it.
+
+**Opening before a first act.** For the new family, establish
+[P013's opening witness](contextual-whisper-authorship.md#scope-opening-across-renewal-reset-and-recovery)
+at the first verified initial issue in step 3. In the same
+fenced commit seal the checked fact that preparation of the first
+request followed this participant's local registration. Bind it
+to the enrollment, profile, C and e in the private author index,
+even with no authored entries. Check registration and request
+preparation under the same protected local order.
+The date of receipt or renewal cannot prove that order.
+
+Carry that fact only with verified, complete index continuity.
+Recheck its binding when signing and advance the index with the
+signed act. No copy of the request, exact time, chain or issuer
+handle. No exposure at the three ports or outside the host.
+Require P112 review of this observation before adoption, including
+an unused certificate in a rare context. Keep the fact only until
+the earlier of index expiry and any shorter admitted deadline.
+If absent or erased, never infer it from
+a later certificate, a blank index or a matching restored pair.
+Preserve existing positive ownership proofs for indexed records.
 
 ### Commit and handoff {#handoff}
 
@@ -230,9 +253,32 @@ an author nonce. Check presenter authority separately under
 [P041](../041-agora-ingest-attestation.md). Preserve P035's
 exact-record reverification and existing reservation rules.
 A reused nonce with changed bytes refuses. A valid proof can
-still fail admission. Revalidate at commit, including after
-dependency recovery. Preserve actual publication, first
-receipt and current decision times separately.
+still fail admission. Preserve actual publication, first receipt,
+decision and commit times separately.
+
+Only the separately admitted [two-clock SQLite policy](contextual-whisper-authorship.md#two-clock-sqlite-deferred-admission)
+uses the following split under [the P015-012 window](publication-context-continuity.md#window).
+
+- At authenticated receipt T0 verify publication authority, request,
+  presentation and certificate, including issuer and receiver time
+  bounds. Take durable custody of the exact verified bytes, T0
+  evidence, missing dependency references and nonce and capacity
+  reservations together within the takeover and delivery limits.
+  Pending gives no weight.
+- On recovery verify those publication facts again at the original T0.
+  Do not reserve again. At decision and through actual commit T1
+  require the dependency, current admission and presenter rights,
+  policy, activation, epoch, fresh status and revocation coverage.
+  Never carry an old guard across its cut. If a change requires
+  a fresh decision, retain T0 and repeat the decision checks under
+  current evidence within the pending budget. Require proved order
+  `T0 <= takeover <= decision <= T1 < epoch end` and at most
+  five seconds from decision to T1. Preserve all earlier deadlines
+  on custody and any shorter limits on the pending decision.
+- Missing durable T0 or rollback blocks finalization. A new intake
+  must independently pass all current checks and replay fences.
+  A queue timestamp cannot replace T0. Preserve the single-phase
+  and Matrix clock rules on their own paths.
 
 Apply [DOK-05](status-and-epoch-closure.md#standing) at each reader.
 A malformed new record refuses. Missing recoverable auxiliary
@@ -275,31 +321,52 @@ length gives no right to sign it at the tested host.
 
 | ID | Input and expected result | Replay |
 | --- | --- | --- |
-| PP01 | Authorize one exact row for T. Sign one act of each kind with a valid target where required. Apply both scope controls below. Change only T, D, V, G, epoch, kind or signing use. Mix two valid rows. Each substitution refuses before signing. An ordinary local receipt, old certificate, direct participant signature or `private-nym` refuses on this path. Retain the old positive paths. | EC04, XF01/03, WC03, N02 |
+| PP01 | Authorize one exact row for T. Under the uniform row sign one act of each kind with a valid target where required. Compare both profiles below. Change only T, D, V, G, epoch, kind or signing use. Mix two valid rows. Each substitution refuses before signing. An ordinary local receipt, old certificate, direct participant signature or `private-nym` refuses on this path. Retain the old positive paths. | EC04, XF01/03, WC03, N02 |
 | PP02 | Exercise the three ports with P, then Q, O and M without P's authority. Apply the full matrix below. Only P or a caller expressly admitted for that P action succeeds. | WA04/09, WC03/10 |
-| PP03 | Sign a correction for the current S head. Change head between preview and sign. Require new review. Target J, S in a different epoch or a known earlier S from S2. Refuse. With an incomplete index and unknown target withhold the reference. Recover verified continuity and allow an eligible foreign relation in the same epoch. Restore a weaker or unknown route floor and block emission and remote lookup. | EC05, SW02, WC02/03/11, N06 |
-| PP04 | Admit two S reports and one J report. Correct S on 5. Count two. Retract S on 7. Count only J. Preserve S exclusion after expiry and later revocation. A fresh S report in that same view adds no weight. Exercise the foreign anchor control below. | SC04, IQ08, WC02/05/11 |
+| PP03 | Sign a correction for the current S head. Change head between preview and sign. Require new review. Target J, S in a different epoch or a known earlier S from S2. Refuse. With an incomplete index and unknown target withhold the reference. Recover verified continuity and allow an eligible foreign relation in the same epoch. Repeat before a first publication as below. Restore a weaker or unknown route floor and block emission and remote lookup. | EC05, SW02, WC02/03/11, N06 |
+| PP04 | Admit two S reports and one J report. Correct S on 5. Count two. Retract S on 7. Count only J. Preserve S exclusion after expiry and later revocation. A fresh S report in that same view adds no weight. Exercise the combined ban and stop and the foreign anchor control below. | SC04, IQ08, WC02/05/11 |
 | PP05 | Sign for relays A and B. Substitution of B, adding C, alias duplication or excess size refuses before effect. Issue two SQLite units, then separately one approved Matrix room for both. Room transport succeeds, A admits, B refuses. Show each fact independently. Without a local archival admission no authored archive reference appears. | WC01/06/09/10, N02 |
 | PP06 | Race stop against first handoff. Stop first gives none. Acceptance first and a lost response leave one durable handoff. Stop before emission blocks sending. After emission retain its fact, suppress new sends and reconcile only the started unit. Repeat after restart and an operator switch. A 401 never schedules a client retry. | XF06, WC06/10, N14 |
-| PP07 | Corrupt the outer signature with a valid inner proof. No reservation. Retry the original valid bytes once and recover their outcome after a lost response. Retarget the nonce or exceed the receiver window and refuse. Lose one required auxiliary proof, then repair on time. Admit once. Separately damage an admitted slot on restore and withhold the view. | SC04, WC03/04/05, N11 |
+| PP07 | Corrupt the outer signature with a valid inner proof. No reservation. Retry the original valid bytes once and recover their outcome after a lost response. Retarget the nonce or exceed the receiver window and refuse. Withhold one recoverable auxiliary proof and repair on time. Admit once. Separately run the two-clock controls below. Separately damage an admitted slot on restore and withhold the view. | EC05, TW04, SC04, WC03/04/05, N11 |
 | PP08 | Run both complete directions with distinct hosts and controls. Compare all allowed views, including a request without publication. Apply both session and privacy controls below. Require independent readback and the correct source count at each receiver. | EC08, WR07/08, WC01/07/08/09/10/11, N02/06/14/17 |
 
-**Scope and exclusion.** Under the uniform test row a fresh
-operation authorization, review and presentation can use a still
-eligible certificate for another member without a second issue.
-Omit just the correction right locally. The certificate is unchanged
-and the host refuses the correction. Under the narrower control
-the same publish-only issue cannot authorize it even with local
-permission. Charge each actual new issuance under
-[DOK-06](issuance-quota-and-capacity.md#units). Neither control
-waives the separate P013 act limits. At exhausted q test a live
-permitted act and a refused renewal independently.
+**PP01 · Scope and quota.** Start with one admitted statement
+by S. Try correction and retraction separately, with remaining q
+of 0, 1 and 2. Require fresh local rights, review, proof and P013
+limits for each act. In the renewal cases assume all other guards
+permit timely renewal of the same use.
 
-**Separate negative controls.** Admit two S reports and a
-single J report. First impose only a ban on new submissions
-by S. Keep two sources and refuse all three new publications
-from S. Separately withdraw S through the issuer. On verified
-application count only J, even where no retraction was admitted.
+| Profile after publication | Certificate still usable | Fresh certificate needed |
+| --- | --- | --- |
+| Uniform | Either act can pass even at zero credit. No new issue. | At zero refuse renewal. Otherwise renew once and permit the separately approved act. |
+| Publish only | Neither act can pass for any balance. | No balance enables either act. Even a permitted renewal for publication keeps that same scope. |
+
+Charge each actual issue or renewal under [DOK-06](issuance-quota-and-capacity.md#units).
+Remove only the local correction permission. Even a live uniform
+certificate cannot authorize the correction. Separately remove
+correction from G before issuance. Refuse the uniform row. Never issue a
+smaller set under the same meaning.
+
+**PP03 · First relation after renewal.** After local registration
+prepare the initial request, receive S and publish nothing. Erase
+the private exchange material on schedule. Restart with the sealed
+opening fact, complete index and current independent floor. Renew
+on a verified predecessor. Permit a first statement referring to
+an individually visible, eligible J report absent from P's index
+in this same scope. Separately omit the witness, substitute an
+opening predating local registration, or restore an old journal
+and index together without independent continuity. With no other
+proof, expect `author-reference-index-unavailable` and no signature
+for the reference. An unrelated statement needs its own checks.
+
+**PP04 · Separate negative controls.** Admit two S reports and
+one J report. Ban only new submissions by S. Keep two sources and
+refuse all three new acts by S. While the ban remains, exercise
+the [separately authorized stop](source-withdrawal-and-replacement.md#authority)
+well inside the withdrawal window at zero remaining q. Require no
+new certificate or public retraction. After verified exclusion of
+all affected positions count only J. Repeat the stop without the
+ban and require the same result.
 In a third run a retraction accepted at A alone leaves two
 sources at B until B obtains valid exclusion evidence in its own
 view. It confers no issuer authority and creates no fresh source.
@@ -309,6 +376,34 @@ supply an otherwise valid signed retraction by S to the relay.
 Try the S anchor, J anchor and an absent anchor in three histories.
 Every admitted retraction excludes S alone. Missing required
 signed slot data instead gives refusal without any exclusion.
+
+**PP07 · Deferred correction.** Under the uniform row take exact
+clocks, the witnessed policy and a pending deadline of 610.
+Let B verify the correction before its predecessor arrives.
+Take T0 at 430 after signing, durable takeover at 431 within
+policy, request and presentation expiry 490 and certificate expiry
+540. Admit these proof intervals in the test policy. Install the
+valid predecessor at 500 before decision in that tick. Commit
+at 501. Require one admission, also after restart and exact retry.
+Without authenticated T0 refuse to resume. In a separate run
+first presenting those bytes at 500 fails the receiver clock
+check even with five seconds of skew.
+
+- Separately take the decision at 500 and try T1 at 505 and 506.
+  Only 505 fits. Keep other guards valid.
+- With the predecessor available, try a decision at 598 and a
+  write at 601. The old guard cannot carry the write past 600.
+  Set the submission bit for S on slot 3 in the complete cut
+  at 600. Refuse the effect even with timely T0. For a fresh
+  decision at 601 and T1 at 602, the same bit already blocks
+  the decision. Repeat the fresh decision with that bit clear,
+  all other rights current and uninterrupted coverage. Admit
+  once. Missing coverage cannot authorize either effect.
+- In a separate [TW04](accountable-release-window.md#acceptance)
+  run use authenticated T0 at 86260, certificate end 86340 and
+  decision at 86397. With timely custody, current guards and
+  adequate pending time, only T1 at 86399 can succeed. Refuse
+  at 86400 and 86401 despite a new grant.
 
 **WC11 across devices.** Start again with one S report and one
 J report. On P's second device renew through the other issuer
@@ -352,10 +447,13 @@ direct POST, AD retry, import, resume and every enabled alternate
 adapter.
 
 Compare sparse and busy contexts over two epochs, with and without
-a subsequent act. Inspect combined access, logs, notifications,
-exports, queues and restored copies. Exclude local ownership,
-activation, grant handles, private return and cross-epoch links
-from public evidence. Preserve the [route separation](../../60-solutions/010-anon/whisper-accountable-routes.md#views)
+a subsequent act. Include the sealed fact for an unused certificate,
+its absence in another enrollment and its erasure at the first
+applicable deadline. Recheck after restore. Inspect combined access,
+logs, notifications, exports, queues and restored copies. Exclude
+local ownership, activation, grant handles, private return
+and cross-epoch links from public evidence. Preserve the
+[route separation](../../60-solutions/010-anon/whisper-accountable-routes.md#views)
 of issuance and retrieval. A named public destination cannot
 authorize an issuer callback. Seed one leak in each observer
 class and require its detection. Require P112 review before using
@@ -368,9 +466,13 @@ The authoring host needs protected, recoverable local evidence.
 After its loss a valid public record can remain readable even when
 the participant cannot prove ownership for a correction. Withhold
 the operation rather than reconstruct a private link from public
-material. A narrow issuance may consume the last unit needed for
-a correction. A uniform issuance leaves a wider certificate usable
-until expiry and depends on enforcement at every participant port.
+material. A publish-only issue makes correction and retraction
+unreachable for that source under unchanged scope. A uniform
+issue leaves a wider certificate usable until expiry and depends
+on enforcement at every participant port. Even here, exhausted
+q can prevent a later renewal. Compare office views on renewal
+for each intended action, including abandoned attempts. Test
+whether timing alone reveals the intent under N17.
 
 P015, P013 and P112 must resolve the [scope choice](#acts) before
 pinning signed bytes or return fields. Only the common rules and

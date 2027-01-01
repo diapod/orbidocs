@@ -3074,6 +3074,11 @@ Keep the operator path below separate. Reject a missing or changed
 owner even on replay. Preserve per-relay facts after partial loss.
 Exercise PP05–07 across AD and restart. For admission keep the
 [scoped-claim order](#p081-scoped-claim-ingest-path).
+In [PP07](015-nym-certificates-and-renewal-baseline/participant-publication.md#admission)
+preserve P035-019-DEFER's original receipt clock at SQLite.
+Verify the proof and certificate at authenticated T0. Recheck
+current authority and status at decision and through T1, including
+a status cut between them. A lost T0 cannot be recreated on retry.
 
 Design for P035-001. A producer persists the authorized caller, exact signed
 bytes and their digest, record identity, selected destinations and consent

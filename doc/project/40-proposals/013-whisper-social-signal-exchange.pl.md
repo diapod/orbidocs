@@ -2551,9 +2551,14 @@ wymagają osobnego przeglądu. Przy odwołaniu host wymaga dowodu
 własnej wypowiedzi. Przekaźnik po przyjęciu ważnego odwołania
 wyłącza w danym zakresie źródło podpisującego, także gdy brakuje
 kotwicy albo wskazuje ona cudzy wpis. Odwołanie nie wyłącza
-cudzego źródła ani nie blokuje odnowienia u wystawcy. Sprawdź
-PP03–06, w tym częściowe przekazanie. Samo zdalne przyjęcie
-nie tworzy lokalnego odsyłacza do archiwum. Zachowaj starsze profile.
+cudzego źródła ani nie blokuje odnowienia u wystawcy.
+W PP03 zapieczętuj w prywatnym indeksie autora [dowód otwarcia zakresu](015-nym-certificates-and-renewal-baseline/participant-publication.md#ownership)
+razem z wynikiem pierwszego wydania, jeszcze przed publikacją.
+Przy podpisie wymagaj ciągłości indeksu. W PP04 odmów odwołania
+poparcia podczas zakazu publikacji i sprawdź osobne wycofanie
+źródła u wystawcy w trakcie tego samego zakazu. Sprawdź PP05–06
+z częściowym przekazaniem. Samo zdalne przyjęcie nie tworzy
+lokalnego odsyłacza do archiwum. Zachowaj starsze profile.
 
 **DOK-05 · Kandydat.** Według [P015-019](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
 odrzucone odwołanie poparcia pozostaje poza inwentarzem.

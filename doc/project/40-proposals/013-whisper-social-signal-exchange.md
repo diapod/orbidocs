@@ -2562,8 +2562,13 @@ At the host require a verified own statement for retraction.
 At the relay a valid retraction excludes its signing source
 in scope even if its anchor is absent or foreign. It cannot
 exclude the other source or stop renewal at the issuer.
-Exercise PP03–06, including a partial handoff. A remote success
-alone creates no local archive reference. Preserve earlier profiles.
+For PP03 seal the verified [opening fact](015-nym-certificates-and-renewal-baseline/participant-publication.md#ownership)
+in the private author index with the first issuance result,
+even before a first publication. Require continuity at signing.
+In PP04 refuse retraction under a submission ban and exercise
+separate withdrawal at the issuer while that ban continues.
+Exercise PP05–06 with partial handoff. A remote success alone
+creates no local archive reference. Preserve earlier profiles.
 
 **DOK-05 · Candidate.** [P015-019](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
 keeps a rejected retraction outside the inventory. Loss of an
