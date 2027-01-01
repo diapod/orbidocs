@@ -4119,6 +4119,13 @@ including settlement against the complete ADC history. A PEX key
 offer alone reserves no transport identity. No change to historical
 AD identifiers or live grant checks follows from reader deployment.
 
+For successor private routes, keep the operation-specific name and
+invitation within the authorized endpoints. Require independent
+opaque names and adjacent authority per hop. Preserve each identity
+through its retries. Compare A's visible names, classes, sizes and
+grants in XF07 and WR01 before admitting the adapter. The receiver
+still checks all applicable old and new slots under one order.
+
 ## Planned Whisper Embargo Execution Consumer
 
 [P013-PEX-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-exchange-tracker)

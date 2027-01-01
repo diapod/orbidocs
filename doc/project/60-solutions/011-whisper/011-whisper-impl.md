@@ -353,7 +353,10 @@ only on its own admitted path.
 Pin the [XF01–XF08 catalogue](../../40-proposals/015-nym-certificates-and-renewal-baseline/private-exchange-families.md#acceptance)
 at both ends. Test old bytes and lost replies before enabling a
 writer. Share closed row selection across preview, signing, dispatch
-and recovery. Keep permission checks with each owner. For WB09 run
+and recovery. Cut over new conversations together by cohort and
+round. Exercise later phases on the pinned rows. At the receiver
+race both formats against one operation history, including restore
+without one store. Keep permission checks with each owner. For WB09 run
 ordinary issuance, Gate B and all four ADC cells with their own
 witness classes. Keep the new path isolated until qualification.
 

@@ -1941,9 +1941,11 @@ ani zgody na ujawnienie.
 
 Dla kolejnej oferty PEX zastosuj [projekt DOK-02](015-nym-certificates-and-renewal-baseline/private-exchange-families.md#families).
 Zachowaj jedno miejsce dla trójki odbiorca, nadawca i wymiana
-we wszystkich rewizjach. Sama oferta nie uprawnia do przekazania
-przez AD. W WB09 powtórz próby dołączania i cztery warianty ujawnienia
-wraz ze zwykłym wydaniem certyfikatu.
+we wszystkich rewizjach. Dla nowych wymian wybierz jeden format
+dla danej kohorty, celu i rundy. Wcześniejszy wybór pozostaje ważny
+wyłącznie przy dozwolonej kontynuacji wymiany. Sama oferta nie
+uprawnia do przekazania przez AD. W WB09 powtórz próby dołączania
+i cztery warianty ujawnienia wraz ze zwykłym wydaniem certyfikatu.
 
 | ID | Zadanie | Status | Zależności | Bramka ukończenia |
 |---|---|---|---|---|

@@ -1221,7 +1221,10 @@ families, single-use invitations and an ephemeral redemption reply.
 The v4 grant below cannot authorize them. Under the proposed
 [P015-013 migration](015-nym-certificates-and-renewal-baseline/private-exchange-families.md#authority),
 pin the allowed combinations when issuing the parent. A newly
-supported format cannot extend an existing grant. Keep this
+supported format cannot extend an existing grant. A cut for new
+conversations preserves only already authorized continuations.
+Check each phase anew and keep operation-specific invitations
+out of intermediary views on private routes. Keep this
 bootstrap independent of interpersonal Messaging consent.
 
 `capability-passport.v2` recognizes exactly two additional artifact families

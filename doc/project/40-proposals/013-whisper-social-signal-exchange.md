@@ -1922,6 +1922,8 @@ success never means case acceptance, source admission or consent to disclose.
 
 For the next PEX offer apply the [DOK-02 candidate](015-nym-certificates-and-renewal-baseline/private-exchange-families.md#families).
 Preserve one recipient, sender and exchange slot across revisions.
+Select one format for new exchanges by cohort, purpose and round.
+Keep an earlier selection only for authorized continuations.
 The offer alone grants no AD handoff. Repeat joining and the four
 disclosure cells at WB09 alongside ordinary issuance.
 

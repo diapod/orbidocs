@@ -145,10 +145,14 @@ Before a concrete successor is admitted the successor write set is
 empty. Preserve each current writer's existing admission until its
 own cut. A historical mapping never becomes a successor alias.
 
-1. Authenticate the parties' supported rows and the current policy.
-   Select one exact compatible conversation before signing or
-   reserving. Pin it to the intent. If no unique selection is authorized,
-   stop. Never fall back on a parse error, timeout or refusal.
+1. For new conversations require one admitted format per public
+   cohort, purpose and round, including its exact companion phases.
+   Authenticate the common schedule, policy and reader readiness
+   from scheduled evidence before signing or reserving. Select the
+   corresponding complete tuple for each phase. Pin the selection
+   to the intent. A party lacking support waits or refuses under
+   the original deadline. Never probe a peer on demand, negotiate
+   a private exception or downgrade after failure.
 2. Sign under the selected purpose. Bind the exact version, operation,
    direction, parties as visible in this phase, scope, exchange,
    request or reply linkage, validity and committed content. Bind the
@@ -159,19 +163,42 @@ own cut. A historical mapping never becomes a successor alias.
    `(artifact(m), fresh opaque phase reference)`. Choose the reference
    once for that phase, independently of other phases and private
    handles. Reuse it for every recovery. Keep the submitting component
-   and exact name as the sender's idempotency key. A delivery ID exists
-   only after AD admission. Transport retries belong to AD.
+   and exact name as the sender's local idempotency key. Apply the
+   [visibility limits](#visibility) before handing off. A delivery ID
+   exists only after AD admission. Transport retries belong to AD.
    Persist the selected tuple and reference with the prepared
    submission before any external effect. Never mint a fresh
    reference to repair a missing local record.
 4. Serialize `(replay(m), local exchange handle)` at the operation
-   owner within its existing authority scope. Bind actor, peer, selected
+   owner within its existing authority scope, together with the
+   [historical slots](#transition) for that operation. Bind actor, peer, selected
    tuple, intent digest, target, lease and exact preparation in the
    protected record. Only authenticated input may occupy the slot.
    A changed version, key, peer, route or digest cannot open a second
    slot. A reply must bind its request. Check the domain's own
    uniqueness rule even for a fresh exchange handle.
    One AD acknowledgment proves neither a certificate nor a case effect.
+
+#### Visibility of the selection {#visibility}
+
+Use the public cohort schedule. Keep the actual selection private.
+Only the authorized ends check the selected signing purpose, version,
+inner artifact name and exact invitation. Each local owner sees only
+the bindings needed for its own grant, AD or replay check. Keep its
+ledger key local. Protect operation-specific fields end to end on
+private routes. Give each hop an independently opaque name and only
+its adjacent authority for the common traffic class. Preserve that
+hop's own recovery identity. A hop grant cannot authorize the inner
+operation. Require the same visible framing, grant class and size
+for the [WR01 comparison](../../60-solutions/010-anon/whisper-accountable-routes.md#acceptance)
+in each direction. If an adapter exposes the inner name, purpose,
+version or recipient to A, refuse before enqueue.
+
+Set the cohort and switch round independently of private activity.
+Check qualification and redemption separately. Do not select either
+from the other office's observation. Include rare continuations and
+overlap with the public certificate family in N17. If a switch would
+expose an unapproved link, withhold WRITE, even with working readers.
 
 At qualification and redemption use separate local handles, phase
 references, reply keys and grants. Preserve [P112's private ticket
@@ -216,18 +243,46 @@ sealed artifact. Oversize input fails before custody.
 Keep the original workflow's durable selection across the cut. Where
 several writers can handle the same intent, all must observe one
 authenticated, monotone admission decision. The owner pins the old
-and new writer sets, first allowed preparation under the new rows,
-last old preparation and the recovery rules for live intents.
-Serialize the cut with preparation. An incumbent unable to
-honor that decision must drain or be isolated before a successor can
-start. Partitioning or restoring an older writer must never reopen
-the old path. Require current authority and complete recovery evidence
-before resuming. No shared cross-office registry is needed.
+and new writer sets and one exclusive cutoff for the first durable
+preparation of a conversation under the incumbent rows. Serialize
+that preparation with the cut. Pin the selection before any effect,
+including a reservation. The successor may start new conversations
+from the cut. A prior reservation with no trustworthy selection
+requires reconciliation. A claimed start time alone proves nothing.
+
+For a proven earlier conversation, admit its remaining phases and
+replies under the pinned rows until the original exclusive end.
+Require authenticated continuity at both ends. A first recipient
+after the cut needs proof of the earlier durable preparation under
+the same order. Check the original policy and current
+authority at each effect. The cut closes starts only. It grants no
+extra time, invitation or permission. A safety stop or withdrawal
+takes effect immediately. Without verifiable continuity, withhold
+the handoff or effect. Drain or isolate incompatible writers before
+switching. A partition or stale restore cannot reopen the old path.
+
+**Receiver check.** For a local handle and operation, serialize the
+lookup and reservation against every applicable owner record, in
+both migration directions. Include the successor slot, all historical
+literal envelope keys for this operation (all IQ revisions for an
+issuance request, never KA or IA), outstanding preparations, effects,
+tombstones and retirement fences. Derive this list from the closed
+table. KQ, KA, IQ and IA remain four distinct operations. PEX keeps
+its common offer slot. Perform the check under one local ordering
+across replicas before consumption. If an old receiver cannot join
+that order, drain or isolate it too. Never share handles across offices.
+
+An authenticated exact retry recovers only the original authorized
+state or retained result. Conflicting bytes, including a re-encoding
+under another row, refuse without spending again. If prior state is
+uncertain or incomplete, suspend the affected transition. Only proven
+absence across the set allows a first reservation, under a live
+selection. Keep historical records under their original keys.
 
 | State at cut or restart | Required behavior |
 |---|---|
 | Unprepared, proven absence of both reservation and effect | Choose a currently admitted row under fresh authority. |
-| Prepared, original path still authorized | Resume only that phase with its exact recorded bytes, reply key, consent and original absolute bounds. |
+| Prepared, original path still authorized | Resume a prepared phase with the exact bytes, key and consent. Prepare a subsequent phase only with the pinned selection, authorized predecessor and original bounds. |
 | Handoff response lost | Query the original component and key. A retained admission resumes readback. Only authoritative absence before expiry permits the same submission with current authorization. Unknown history waits. |
 | Effect committed, result missing | Recover only the same authorized result while retained. If unavailable, report the gap. Never reissue to reconstruct it. |
 | Stop, withdrawal or elapsed deadline | Refuse new effects. Keep historical reads under current disclosure rules. Settle outstanding identities under their original contract. |
@@ -269,12 +324,12 @@ lifetimes even when old writes have stopped.
 
 ### Acceptance {#acceptance}
 
-Use two symbolic successor shapes a and b for the same operation,
-both admitted where specified. Pair requests with replies of the
-same shape in this fixture. Use handles x and y, two different peers
-and a live deadline 600 exclusive. At 450 stop new incumbent
-preparations and admit the successor. Retain the incumbent recovery
-path until 600. Unless a row changes an input, all other checks
+Use two symbolic successor shapes a and b for the same operation
+in separate runs or on opposite sides of the common cut. Pair
+requests with replies of the same shape. Use handles x and y, two
+different peers and an exclusive end at 600. At 450 close incumbent
+starts and admit successor starts. Keep authorized continuations
+available until 600. Unless a row changes an input, all other checks
 succeed. Use independent expected values
 and preserve ordered traces through preparation, admission, effect
 and recovery. These are design oracles, not wire registrations.
@@ -285,10 +340,40 @@ and recovery. These are design oracles, not wire registrations.
 | XF02 | For each old template exercise all ten phases. With the proper direction and approvals exactly its four families match. Try v3 for v4, v4 for a, the DOK-11 incoming parent for an outbound request and a Messaging grant for redemption. | Every substitution fails before handoff. A separately admitted parent covering a permits its one exact child. Adding b later to policy cannot widen that parent. |
 | XF03 | Hold the handle and content fixed. Compare KQ and IQ in one direction, then versions a and b of IQ from identical starting state. Relabel a signed request as b or as a decision. | The phases have distinct purposes, IDs and slots. Alternative encodings of IQ retain the same four coordinates and phase reference. Signed inputs differ. Both relabelings fail. |
 | XF04 | Offer a command v2 to its authority. Retry exact bytes, then change the offer to v3 with command v3 at the same slot. Try a different role, a changed reply key, an expired offer and a relay fallback. | Exact recovery returns the one preparation. All changes fail. Offering alone admits no AD delivery. A separately admitted handoff yields at most one domain effect. |
-| XF05 | Prepare x at 449 under an incumbent, commit its effect, lose its result and race recovery at 451 against a successor on the same intent. Try both orders, a stale writer and restore. Repeat with a and b as incumbent and successor. | Return the original retained result once per authorized read. No second grant consumption or domain effect. Block a writer missing the cut. Fresh y can use the successor only under independent authority for a distinct act. |
+| XF05 | Run the [cut and receiver cases](#cut-cases) for incumbent IQ(3) and successor a, then a and b. Repeat after restore and with the old process isolated. | One selection, at most one consumption and effect. Recover only the original result. No new incumbent start at 450. Fresh y needs separate authority for a distinct act. |
 | XF06 | Lose the AD response. At 599 replay retained, known absent and unavailable histories separately. Race ADC admission with settlement at 600 in both orders. Restore a retired namespace and try reservation 4097 in the bounded ADC ledger. | Read back retained, submit identical live bytes once on proven absence, wait on uncertainty. No first admission at 600, resurrection, new capacity or fresh clock. |
-| XF07 | Carry qualification and redemption through disjoint routes. Substitute the first exchange's handle, grant, reply key or participant label in the second. Restore a peer with only the old reader. | Independent authorized paths work. Reject each mixed binding or forbidden observation. Without reader readiness no new write. Preserve existing readers and exercise N02 and N17 for each new exposure. |
+| XF07 | Carry qualification and redemption through disjoint routes. Substitute the first exchange's handle, grant, reply key or participant label in the second. Restore an old-only reader. Run the [cohort and route controls](#route-cases). | Independent authorized paths work. Reject each mixed binding or forbidden observation. Without reader readiness no new write. Preserve existing readers and repeat N02 and N17. |
 | XF08 | Replay ordinary issuance, contextual joining Gate B and SQLite and Synapse each with Withheld and Held under obligation across the actual cut. Include lost responses and old readers. | Require all paths and four separately reported ADC cells with witness class, refusal traces and build pins. Missing native Linux x86-64 Synapse preflight means affected runs are not-run. No combined qualification from a subset. |
+
+#### XF05 · Cut and receiver cases {#cut-cases}
+
+* Pin x at KQ 440. Accept KA 448, prepare IQ 455 and return IA 460
+  under the same incumbent selection. Separately commit IQ at 449,
+  lose its reply and prepare IA at 455 from the retained decision.
+  Accept both continuations. Refuse an unprepared incumbent start
+  at 450, a substituted predecessor and a first handoff at 600.
+  Stop at 452 in a separate run and refuse the 455 handoff.
+* At the receiver, commit x in the old row at 449. At 451 race
+  exact recovery against x under the new row in both orders. Recover
+  the retained result on the old path and refuse the new binding.
+  Reverse the occupied and attempted rows with a successor effect
+  at 451 and a stale incumbent write at 452. Require the same exclusion.
+  Isolate the slot check with authenticated competing preparations
+  and both arrival orders. Even without the start check, the first
+  reservation excludes the other. Hide one store on restore and
+  suspend writes until the full order is proved. A receiver checking
+  only the selected envelope would wrongly admit two reservations.
+
+#### XF07 · Cohort and route controls {#route-cases}
+
+With the cohort on a, let only one upgraded node prefer b. Require
+format a or no start, with no negotiation traffic. At a scheduled
+switch to b, existing conversations keep a. New ones require b. Compare
+office observations with the public family and reject a seeded
+private version exception. Compare A's request and reply views for
+redemption and the independent destination J in WR01. No visible
+name, family, grant, size or version may distinguish the operations.
+Detect an exposed operation-specific artifact prefix before WRITE.
 
 ## Trade-offs
 
