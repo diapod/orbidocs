@@ -332,6 +332,13 @@ against history independent of the backup, including withdrawals.
 Withhold new uses on unresolved continuity. Keep protected remedies
 and expiry available.
 
+In the [r2 comparison](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests)
+reuse this evaluator with a distinct trusted P112-001 r4 view.
+Bind the profile and digest to the accepted history. Repeat
+NR04, NR07 and NR10–11 with a valid and an expired predecessor.
+A higher pack version cannot restore r3 authority after activation.
+Preserve verification of earlier acts under their original pins.
+
 For the separate [P112-018 review](../../40-proposals/112-nymosium/persona-proof-feasibility.md#activation)
 reuse NR04 to refuse all four profiles under Alpha pins. At install
 and restore verify each expansion, digest and mandate independently.

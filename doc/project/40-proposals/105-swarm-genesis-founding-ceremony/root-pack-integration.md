@@ -358,6 +358,14 @@ from P105-014, P104-019, P107-004, SJ10 and NR09. An unsupported
 required positive case blocks D9. Route a format or limit change
 back to its owner before repeating the run.
 
+**Additional comparison if P076-048 r2 is selected.** Retain
+G with r3 as the original control. For RC08–RC10 repeat the J
+portion with the [r2 authorizations](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-transition),
+including fresh r4 and an authenticated change from r3.
+Compare staged and surviving authority after interruption.
+Require the corresponding NR09 report before D9. The service
+fixtures and budgets do not change.
+
 ## Next actions and implementation recommendations {#handoff}
 
 1. Share unsigned inputs and expected tables first. Reuse P105-005

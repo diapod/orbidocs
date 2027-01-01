@@ -338,8 +338,11 @@ Q between stages of the conditional EC07 control. In Alpha
 check the independent withdrawal path and a fresh continuation.
 Use the ordinary qualification and redemption path. Charge q
 once with the new ticket and reserve capacity before signing.
-Run IQ04 with both holds covered under r3 and with each proof
-missing. Vary the earlier hold across 299, 300 and 301 seconds.
+Under the [r4 proposal](../../40-proposals/112-nymosium/alpha-baseline.md#r4-accounting)
+compare restoration after a one-sided refund with a full refund
+in IQ03. In IQ07 charge work across both fronts after either
+outcome. Run IQ04 with both L purposes proved and with each
+proof missing. Vary the earlier hold across 299, 300 and 301 seconds.
 Race two continuations after a proved stop. Check that the
 winner alone spends a fresh unit after settlement. On a refund
 check scope opening independently. Race compensation against
@@ -420,7 +423,10 @@ with a lost reply after commit. On proved mandatory coverage
 and issuer order only the latter adds exclusions. Detect a
 completeness statement that distinguishes a lost empty batch
 from one with only a pending request. Test the corresponding
-N17 inference. Report a gap even on a correct refusal.
+N17 inference. Under [proposed V5](../../40-proposals/112-nymosium/alpha-baseline.md#r4-closure)
+distinguish local loss from unavailable closure. At 86701 or
+87001 according to the schedule verify that no unpublished
+aggregate survives. Report a gap even on a correct refusal.
 Restore a lost store separately from initial contact. Test the original
 900-second bound across the epoch change. Keep SC01 issuance out of
 the reader's view. These checks remain open for WB06/08 and

@@ -367,6 +367,14 @@ Live panel availability and community adoption remain outside J.
 
 ## Next actions
 
+**Separate comparison requested, 2027-01-01.** For the
+[P076-048 r2 proposal](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-transition)
+compare X2 together with V4 and V5, independent filing,
+correction, the current act limit and the original R and D
+cutoffs under P112-001 r4. Record any new inference or changed
+procedure with its owner before use. No extension of the r3
+review or approval of the new profile is implied.
+
 Use these dispositions in the [P051 tracker](../051-swarm-membership-and-reputation-bootstrap.md#alpha-private-execution-tracker).
 Replay the order-sensitive cases in P112-002 and P113-002 before
 freezing bytes. P051-021 checks the integrated path with the owners

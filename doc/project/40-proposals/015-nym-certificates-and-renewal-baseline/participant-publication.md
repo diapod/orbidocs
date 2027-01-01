@@ -188,9 +188,10 @@ Carry that fact only with verified, complete index continuity.
 Recheck its binding when signing and advance the index with the
 signed act. No copy of the request, exact time, chain or issuer
 handle. No exposure at the three ports or outside the host.
-Require P112 review of this observation before adoption, including
-an unused certificate in a rare context. Keep the fact only until
-the earlier of index expiry and any shorter admitted deadline.
+Require [P112 review](../112-nymosium/alpha-baseline.md#r4-tests)
+before adoption, including an unused certificate in a rare context.
+Test erasure by epoch end under r4 even with a longer-lived index.
+An earlier index expiry or shorter admitted deadline still wins.
 If absent or erased, never infer it from
 a later certificate, a blank index or a matching restored pair.
 Preserve existing positive ownership proofs for indexed records.

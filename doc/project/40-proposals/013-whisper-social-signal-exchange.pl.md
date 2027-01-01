@@ -2570,6 +2570,12 @@ Sprawdź obie ścieżki w SC04 i granice dowodu historii w SC06.
 Brak końcowego dowodu nie wskazuje przyczyny. W nowej epoce
 sprawdź trwające ograniczenia niezależnie od zamknięcia starej.
 
+W [propozycji V5](112-nymosium/alpha-baseline.md#r4-closure)
+porównaj spóźniony dowód z utratą przesyłki. Obie sytuacje
+mogą być wskazówką dla obserwatora rzadkiego tematu. Nie
+wnioskuj o sankcji z ciszy ani nie żądaj prywatnych wyjaśnień,
+żeby dokończyć liczenie.
+
 **Profil H, [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).**
 W [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
 autor może dostać prywatne przypomnienie, aby wrócić do szkicu.

@@ -665,6 +665,12 @@ sanction. Preserve protected filing and correction. In NR04 withhold
 enrollment under an unapproved view even when both pins agree.
 In NR10 compare the permitted disclosures after restart.
 
+Under the [P076-048 r2 proposal](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests)
+compare the full r4 notice with the admitted view before enrollment
+and on change. Test the same disclosures in each language.
+Withhold new use on a missing disclosure. A pack change never
+renews the participant's authorization.
+
 Before enrollment and on material change render the
 [P112 role and knowledge matrix](112-nymosium.md#knowledge-matrix)
 used in the acceptance tests. Identify each operator, what it can see,
@@ -741,6 +747,14 @@ recovery within its deadline and separate withdrawal.
 Do not identify a full context or another applicant. Check IQ03,
 IQ04 and IQ07 against the admitted view and retention limits.
 
+For [proposed V4](112-nymosium/alpha-baseline.md#r4-tests)
+explain who keeps a charge, work count, slot claim or local
+opening fact, for how long and what each can reveal without a
+publication. An issuer can free space while the applicant still
+loses credit. A refund need not restore retry capacity. Show the
+earlier limit on either continuation hold. Do not fetch a private
+balance or infer a particular reason from a general refusal.
+
 For the [DOK-07 candidate](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#transition)
 offer standalone withdrawal in Alpha. Show the scope and
 [last safe request time](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#last-stop)
@@ -769,7 +783,10 @@ also explain that anyone can see a delayed or missing final.
 Together with later silence this may suggest a late restriction
 more strongly because a lost pending request alone does not
 prevent closure. A failure can look the same. Check this
-disclosure with P112 under SC07 and N17.
+disclosure with P112 under SC07 and N17. In [proposed V5](112-nymosium/alpha-baseline.md#r4-closure)
+distinguish an unavailable response from a local delivery gap.
+Neither establishes a cause. Before enrollment also explain
+what an office can infer from repeated stops and public timing.
 
 Before enrollment explain that even without the exact publication
 time, the projection operator may infer a time range from a decision.

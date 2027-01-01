@@ -369,6 +369,12 @@ show the loss of current evidence without presenting a superseded
 policy as active. Check NR04 and NR10 after restore. A missing or stale
 mandate must not appear as a sanction or prevent protected filing.
 
+For [P076-048 r2](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests)
+test the prospective and active views separately. Block new
+enrollment under r4 without V4 and V5 disclosures. Expose no
+private counters, allocation mask or supposed reason for a
+missing final. Never fall back to r3 after accepted activation.
+
 For [RC04 and RC08](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#outcomes)
 show the selected rule, disabled actions and outstanding proofs from
 the shared G4 projection. Distinguish a future set from the active one.

@@ -2580,6 +2580,11 @@ Check both paths under SC04 and the historical limit under SC06.
 A missing final gives no reason. Check continuing restrictions
 in the new epoch independently of closure of the old one.
 
+Under [proposed V5](112-nymosium/alpha-baseline.md#r4-closure)
+compare a late final with loss of delivery. Either can matter
+to an observer of a rare topic. Never infer a sanction from
+silence or ask for a private explanation to complete a count.
+
 **H, [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).**
 [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
 can privately remind the author to reconsider a draft. Each

@@ -115,6 +115,11 @@ public observations with the eligibility office's view only in the
 synthetic test harness. Neither the verifier nor the relying service
 receives the private execution binding.
 
+For [proposed V5](../../40-proposals/112-nymosium/alpha-baseline.md#r4-closure)
+repeat SC06–07 after the issuer's working evidence has expired.
+Verify historical closure against the independent floor. An
+unavailable response cannot replace it or authorize a new use.
+
 ### Standing nym proof checks (proposed after Alpha)
 
 [P081-023](../../40-proposals/081-horizontal-protocol-primitives.md#persona-proofs)

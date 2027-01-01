@@ -636,6 +636,12 @@ missing final. SC07 checks the resulting inference. A missing
 final gives no reason. Check continuing restrictions
 in the new epoch independently of closure of the old one.
 
+In the [r4 candidate](../../40-proposals/112-nymosium/alpha-baseline.md#r4-tests)
+repeat SC07 with a delayed final and a local outage. Do not
+derive a count, grounds or a quota from either. Exercise IQ03
+and IQ07 separately at the offices. No private totals reach
+the counter or readers.
+
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.md`
 - `doc/project/30-stories/story-014-dormant-contest-entry.md`

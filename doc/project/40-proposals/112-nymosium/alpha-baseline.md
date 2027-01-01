@@ -1,6 +1,8 @@
 # P112-001 – Alpha privacy baseline
 
 Status: **Design frozen, revision 3, 2026-12-16**. Synthetic inputs only.
+The [revision 4 candidate](#revision-4) is a separate comparison for
+Whisper. Revision 3 remains in force.
 
 Based on:
 
@@ -166,3 +168,264 @@ record evidence gaps. A hold cannot restore an expired matrix cell.
 Use [P112 retention](../112-nymosium.md#retention) after restart and
 backup recovery. Run N02, N07, N08, N13, N16, N17, AP06 and AP13 with
 the same control boundaries.
+
+## Revision 4 candidate · Whisper accounting and closure {#revision-4}
+
+**Proposed for review, 2027-01-01.** DOK-05 and DOK-06 need a
+bounded way to finish an epoch and to remember spent capacity after
+forgetting individual attempts. Apply the following delta only in
+the candidate profile. Compare with revision 3 at Orbidocs
+`0dfc2ec589741b45480e77f52baa89aa268d179c`. Keep that profile
+available for historical verification and for the original J tests.
+
+### What changes in the view {#r4-view}
+
+**F-01.** Start with the [r3 matrix](../112-nymosium.md#knowledge-matrix),
+operation limits, controller exclusions, [X1–V4](../112-nymosium.md#view-exceptions)
+and [clocks](#clocks). Keep all 21 roles, 13 fields and 273 cell
+codes, including forbidden cells. Keep X1, X2 and V1–V3 unchanged.
+Extend V4 and add V5. Bind the following derived state, uses,
+deadlines and refusals to the complete view. Equal cell codes alone
+do not establish compatibility.
+
+The proposed rules bound the extra state for accounting and
+closure in on-demand Whisper. Keep all other surfaces under
+their existing operation limits.
+For eligibility the participant and `subject/ref` stay under E.
+Use only the active subject binding for totals. The complaint
+tail cannot support further spending or storage of a balance.
+In both offices Handle, Commitment and Use/context stay under L,
+as does Nym at the issuer. Use the separate limits below for derived
+state. Neither office may keep inputs past individual deadlines
+to substantiate an aggregate. Add no lookup,
+recipient, recognition key or exception. Test this boundary against
+actual fields, indexes, timing, diagnostics, support, joint
+administration and recovery. Reject a
+representation requiring more access. Review any necessary new
+field explicitly under the [change rule](#what-changes-together).
+Neither E for enrollment nor D for enforcement authorizes a history
+of issuance. No change to reporting, opening, the return pool,
+the current-act boundary or the P113 finding and appeal clocks.
+
+The [DOK-01 privacy decision](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#privacy)
+already requires a successor privacy decision for wider observations.
+Keep its common grouping, one-source assurance and N + 1 test.
+Neither closure nor accounting enters the inventory as another
+contribution. If the combined comparison changes an EC result,
+observation at the counter or permitted use, reopen DOK-01 with
+P013 and P015 before relying on it.
+
+### What survives epoch close (DOK-05) {#r4-closure}
+
+**F-02 · Retention.** Use the [issuer order and coverage rules](../015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#coverage).
+Stop live use at the exclusive epoch end. Erase every individual
+join by its own cutoff, including outbox, working and recovery
+copies. Neither a missing instruction nor the 900-second withdrawal
+bound buys more time. Keep three classes separate.
+
+| Class and owner | Permitted evidence and lifetime |
+| --- | --- |
+| Live private work, each original office | Apply and prove the updates while the relevant L, T and D rights still hold. Keep no private tail for closure. A continuing restriction retains its own D limit and applies independently to the new epoch. |
+| Unpublished aggregate, logical issuer only | At the epoch fence seal at most one candidate for the entire scheduled domain. Keep the two fixed cumulative maps, scope assurance, public scope, order and predecessor, covered boundary and aggregate attestations needed to verify completion. Admit later proof only for changes already applied or an interval needing no further bit. |
+| Signed terminal result and historical floor | On proved completion commit one final in the shared order before publication. Keep the exact signed result for repeat delivery and ordinary authorized historical verification under existing evidence limits. Keep the rollback floor separately. Neither authorizes further live use or access to the private preparation. |
+
+For the second row fix the opportunities and exclusive erasure
+deadline before demand. In the one-second fixture close at 86400,
+try at 86700 and 87000, and erase working evidence on terminal
+commit or abandonment. Finish or abandon in the final scheduled
+tick. Erase before 87001 for two opportunities, before 86701
+for the single opportunity at 86700. No extra publication or
+retry. With uncertainty finish and erase within the conservative
+bound or forgo the result. Live profiles must bind a finite end
+for the last attempt and all earlier purpose cutoffs.
+
+**F-03 · V5, public closure.** A reader with complete deliveries
+can see whether and when the first valid final appears, including
+on an idle cohort. Compare with subsequent silence in a rare
+topic. A late mandatory decision or failure can explain a missing
+final. Loss of a pending voluntary request alone cannot do so given
+complete mandatory coverage and proved noncommit. A lost proof
+can look exactly like a missing mandatory update. The gap proves
+neither a sanction nor anyone's identity.
+
+At every opportunity, even after success, use the same contacts,
+parts, size and schedule. Give no cause or progress signal. A local
+transport gap cannot establish an absent issuer result. Compare
+the public view, each office's own evidence plus public records,
+and combined control separately. Include eligibility's knowledge
+of a request, known certificate positions, actual outages and
+selective loss on the [two public paths](../../60-solutions/010-anon/whisper-accountable-routes.md#status).
+The enrollment notice must explain this inference even when no
+position changes. V5 gives nobody a new status or identity query.
+
+**F-04 · Late evidence.** Of the issuer's working inputs only
+the completion proof can advance after the fence. Preserve no
+occupancy, private log root, delta sequence, exact request time,
+handle, assignment history, individual decision, cause or
+optional request count in that evidence. No per-person or
+per-context proof. A later aggregate confirmation must rely on
+evidence independently permitted at its origin. The issuer
+buffer does not extend an upstream clock. If the remaining
+evidence cannot establish the complete prefix, leave the epoch
+unresolved. Never replace a missing first mapping with an empty
+map. A stale copy cannot reopen work.
+Replay [SC06](../015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#boundary)
+including a delayed confirmation and indistinguishable histories
+with exchanged private assignments.
+
+**F-05 · Stops and corrections.** An imposed decision binds
+at its authoritative commit. An authenticated holder stop binds
+at the first durable issuer application to both axes. A concurrent
+request cannot downgrade or delay an imposed obligation.
+A correction ordered before application prevents that application.
+After application keep the bits, even before publication.
+Erase the corrected instruction under D. A set bit carries no grounds.
+Require P018 and P112 confirmation of SC05 and P015/P112/P113
+agreement on who can attest holder origin. Without proof never
+classify an imposed instruction as optional.
+
+For [SW02](../015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#last-stop)
+start at verified intake. Eligibility may retain only a pending
+flag, the authority and exclusive end on the existing withdrawal
+binding for this generation.
+Use the existing opaque targeting path. Stop pending work at the
+first proved outcome, expiry, loss of authority, last feasible
+opportunity or earlier L cutoff. Keep any necessary block on new
+tickets only on the existing generation fence through its own end.
+On loss of retry authority erase the pending flag even with an
+uncertain result. Preserve the generation block. A missing receipt
+does not release it. Keep no archived stop requests, new identifier
+or list of attempts. The issuer may recognize retries against its
+current order within L. Include that in V4. Use one mandatory
+statement even after optional loss.
+No revived receipt, new proof of noncommit from silence or clock
+reset. If the admitted evidence cannot support this, withhold
+the dependent operation and report the gap.
+
+### What survives settlement (DOK-06) {#r4-accounting}
+
+**F-06 · Accounting boundaries.** Apply [one budget](../015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#units)
+across fronts, keys, grants and re-enrollment. Keep three separate
+quantities. None counts distinct authors or authorizes another
+initial issue. The signed context ceiling remains 2048. No
+`q_ctx`. The table sets maximum state after ordinary request
+detail has expired. Use the earlier purpose end in each row.
+
+| Owner and basis | Minimum current value and start | Exclusive limit and denial |
+| --- | --- | --- |
+| Eligibility, existing E subject binding and epoch | From first reservation, total q units unavailable to this subject across the federation in this epoch, including unresolved charges. No C, key list, item or source history in the total. | End of that budget epoch or earlier end of the lawful subject binding. If continuity cannot be proved, withhold further spending. Never create fresh credit from erasure. |
+| Eligibility, authenticated work on the same binding | From the first admitted attempt in a fixed public interval, one bounded work counter for that interval. Include retries and abandoned work. Refunds do not restore work capacity. | Earlier of interval end, epoch end or loss of the binding. Refuse excess work before a hold. Never block the separate stop path on this counter. |
+| Issuer, L scoped allocation | From the first promise, current aggregate against C_ctx per C and pool use against W. Keep a private allocation mask for claimed positions and the count of outstanding promises. Converting a promise changes no total. | End of the epoch or earlier end of allocation authority. No reassignment after signature, uncertainty without settlement proof or exclusion on either axis. Missing state blocks further allocation. |
+
+**F-07 · Recovery.** Keep only the current projection and the
+minimal existing ordering floor. Bind the projections to the same
+durable local order as the operations they summarize. Eliminate
+per-operation deltas, old counter snapshots and logs that could
+reconstruct a history by differencing. Include replicas
+and backups. Recovery must establish the same current totals and
+honor every expired cutoff before use. A replacement writer or
+authority must demonstrate continuity within those limits or defer
+until an independently authorized epoch. No transfer of balances,
+work counters or occupancy into a new epoch. An erased or missing
+value and an authenticated zero must lead to different decisions
+within the same budget interval. Require the current writer's
+proof of unused capacity even on first spend. Do not retain an
+identifying tombstone beyond the cutoff to implement this rule.
+
+**F-08 · Work.** At each office count authenticated work before
+accepting it. Even an exact retry that costs no new q consumes
+work where it is processed. In the test profile align non-overlapping
+300-second work intervals to the epoch. Saturate at the declared
+limit. Keep no last-request time. Charge the worst adjacent bursts
+on both sides of a boundary in [IQ06](../015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#load).
+Uncertain interval or an unproved reset withholds new work.
+The issuer limits opaque attempts within their existing leases.
+Count aggregate lane work from first admission to the earlier of
+interval end, mandate loss and epoch end. A lane change cannot
+replenish that budget. No subject key at the issuer. Pin finite
+burst, interval, queue and service bounds before use.
+No production rate follows from this example.
+
+**F-09 · Refunds.** Apply the [compensation order](../015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#order)
+only before the evidence expires. Release issuer capacity before
+returning q. A refund at the issuer alone leaves q charged.
+Uncertainty consumes capacity conservatively. Never retain a list
+of unsettled attempts past its own cutoff, add a callback or use
+a public clear bit as proof of availability. Fold irreversible
+charges into the current total without preserving their causes.
+Never count a reservation again on conversion or erasure.
+The subject total cannot prove non-opening or identify the
+generation to stop. Neither an empty restored record nor an
+expired ticket returns credit.
+
+**F-10 · Continuation.** Confirm the two proposed L purposes
+separately before relying on them. After independent withdrawal,
+proved drain and fresh approval reserve q with the ticket and
+C_ctx and W at redemption. Each office keeps its own scope,
+local attempt binding, amount, state, deadline and consumption fence.
+Erase detail on settlement or the earlier applicable cutoff. Fit
+the common exclusive end within both L deadlines, epoch end and
+300 seconds from the first hold including clock error. Never
+restart this interval or supply a shared readable attempt key.
+Missing proof for either hold refuses continuation before the
+ticket. Alpha offers no combined replacement. A standalone stop
+remains independent even with q exhausted.
+
+### V4 extension and paired checks {#r4-tests}
+
+**F-11 · V4.** Retain the [original comparisons](#reservation-views).
+A single remaining charge, refusal, work interval, sparse occupancy
+or repeated stop may reveal an attempt. A route operator can match
+renewal timing to a public act. Compare with unused credentials,
+selective delay and shared access. The protected local author's
+[opening fact](../015-nym-certificates-and-renewal-baseline/participant-publication.md#ownership)
+can reveal interest even without publication. At verified initial
+issue seal only the checked registration-before-request fact
+inside the current private index. Permit only the existing host
+check of local ownership. No exposure at ports or offices.
+Erase by the earliest index, grant, material or applicable
+privacy cutoff and no later than epoch end. This concerns the
+new opening fact alone. Keep existing positive ownership evidence
+under its own limits. A missing fact cannot prove foreign ownership.
+No participant or quota key at the issuer, no certificate digest
+or public slot at eligibility and no settlement or exhaustion
+signal to other applicants. Explain costs, retention, refusals
+and residual linkage before enrollment and affected consent.
+
+Run the following extensions only under r4, with independent
+synthetic histories. Recheck one tick before, at and after each
+cutoff and after restoring an older copy. Change one guard at a
+time. Compare authorized views separately from the test oracle.
+
+| Replay | Distinguishing histories and required observation |
+| --- | --- |
+| N01, N16 | Repeat A–D under the [r2 pack comparison](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests). Remove V5 or change just a clock in the view and rebuild both pins and their approvals. Refuse despite agreement. Withhold affected use if the notice omits V4 or V5. |
+| N02, N04, N06 · IQ01–03/07–08 | With q = 3 and two charged issues, safely cancel a third before signing or exclusion. Deliver the settlement proof or lose it on its way to eligibility. After the attempt lease and restore, still in that budget epoch, with spare capacity and fresh authority in Y, allow one more issue only in the first history. Keep issuer views equal before the new request. |
+| N04, N06 · IQ04–07 | Refund two fully canceled attempts in the same interval with work limit two. A third at 299 is refused despite full q. At 300 with a proved new interval admit it. Neither erasure nor a second front can grant the third attempt at 299. Separately test the 499/500/501 continuation starts against 800. Reject only 499 with exact clocks and valid proofs. Reject 500 with one additional second of uncertainty. |
+| N07, N09 · SC05–06, SW02 | Compare correction on both sides of the atomic write. Distinguish a lost pending request, lost receipt and unknown order. At 86069 with 30 seconds to cut 86100 admit a verified request. At 86070 block further tickets without a map write. Do not shift the original deadline of an imposed decision. |
+| N09, N11, N16, N17 · SC06–07 | Apply at 86100 and confirm at 86700 after L. Expect the same final at 87000. Delay proof to 87000 for unavailable then final. For a decision at 86399 deliver the first instruction at 86700 after erasure. Compare with loss of mandatory proof alone. Expect two indistinguishable unavailable responses. Restore at 87001. No working copy or fresh signing. |
+| N04, N06 · IQ03/07 | Replace one writer after signing, then restore both from before the reservation. Recover current projections against independent floors. Expect one charge each to q, C_ctx and W and no reuse of that position. With the floor alone but no current projections, or without the floor, withhold further spending and allocation. At the exclusive epoch end retain neither the mask nor the old totals. No new credit without fresh epoch authority. |
+| N02, N16, N17 · IQ07, SW08, PP08, WR08 | Compare two sparse epochs and a busy control. Include no act, unused reservation, ambiguous signing, exhausted work, lost stop receipt and a renewal with each permitted act in turn. Detect a context tally per subject, recovered timestamps, a changed retry shape, purpose or target visible only for one intended act, a local index exposed to an office and an occupancy bit in public status. Record narrowing from timing and combined control separately. |
+
+### Consequences, open inputs and proposed decision {#r4-decision}
+
+**F-12 · Candidate only.** Prefer bounded totals and conditional
+closure over retaining attempt histories or requiring a final
+after an unprovable update. This can cost a unit or leave a
+historical gap. The proposed freeze covers r3 as inherited above,
+[the view delta](#r4-view), the clocks, denials, disclosures and
+paired checks through [V4 and V5 tests](#r4-tests). Exclude live
+values, bytes, campaigns, deployment, pending authority decisions
+and research profiles. The r3 judgment for earlier acts stands.
+
+Use the [joint pin and change rule](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-decision).
+Before design approval obtain the affected owners' comparisons
+of direct and combined views, the SW02 authorization and targeting
+boundary, SC05, the sealed local opening fact and both L holds.
+Record unresolved cases explicitly. Before B1 replay EC07–08, SC01–08,
+IQ01–08, SW02–03 and the affected timing and route controls
+on model inputs. Measure actual service separately under WB10.
+Repeat the changed view checks on the real paths under WB06/08,
+WB10/11 and WC04/05/08/11. Require isolation, erasure and
+recovery evidence before qualification. No approval or execution
+is implied.

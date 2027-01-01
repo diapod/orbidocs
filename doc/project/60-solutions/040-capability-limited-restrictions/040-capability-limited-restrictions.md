@@ -306,6 +306,11 @@ authority withholds new effects. Preserve independent expiry, filing
 and correction. Test NR07–NR08 without importing the count or private
 I2 marker into the restriction store.
 
+Repeat with the [proposed view change](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-transition).
+Apply SC05 on both sides of the issuer write. Expire the private
+instruction independently of any surviving bit. Neither a period
+without a final nor V5 inference justifies a restriction.
+
 For [recovery before delivery](../../40-proposals/051-swarm-membership-and-reputation-bootstrap.md#pending-notice-recovery),
 resolve `local/update-ref` only against the current effect source.
 Never export it as a case identifier or treat it as authority.

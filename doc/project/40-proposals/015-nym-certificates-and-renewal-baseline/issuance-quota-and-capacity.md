@@ -236,7 +236,7 @@ At consumption and activation verify the same charges and the
 current fence, including any conversion to an occupied slot.
 
 Before granting a ticket check authority for both holds.
-Only with explicit P112-001 r3 confirmation may either office
+Only on the [reviewed L basis for both holds](../112-nymosium/alpha-baseline.md#r4-accounting) may either office
 keep the minimum evidence for its own reservation through that
 end. Prove scope, same attempt, amount, current state, common
 end and single consumption within existing views. No shared
@@ -290,6 +290,9 @@ for S. After exclusion its charge stands.
 
 Apply the [r3 clocks](../112-nymosium/alpha-baseline.md#clocks)
 at each boundary, including crash copies and diagnostics.
+For the proposed successor use the [r4 accounting limits](../112-nymosium/alpha-baseline.md#r4-accounting).
+The r1 pack grammar above stays common. Require [r2 selection](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-view)
+for these additional uses. Until approval run synthetic controls only.
 
 - Eligibility uses its existing scoped subject and use checks.
   The issuer receives no subject, allowance, remaining count,
@@ -300,9 +303,10 @@ at each boundary, including crash copies and diagnostics.
   at their lease cutoffs. Keep only authorized joins for withdrawal,
   influence or the one-issue fence under L. No renewal by restore.
   A quota tally cannot extend enrollment, a ticket or a private join.
-- The proposed minimum beyond settlement is the subject total at
-  eligibility and occupancy at the issuer, through the budget horizon
-  at most. Forbid a subject-by-context tally, including one
+- Beyond settlement bound the subject total at eligibility
+  and occupancy at the issuer by the budget epoch. Limit work
+  totals separately to the current interval. Do not retain counts
+  for prior intervals. Forbid a subject-by-context tally, including one
   reconstructed from unused tickets. Even one count can reveal
   a sole request. Review the subject total, issuer occupancy,
   rate state without exact request times, any settlement signal
@@ -382,6 +386,31 @@ signature, one charge and no recoverable result or predecessor,
 block a new start through epoch end unless the uncertainty is
 resolved. A restored empty copy grants nothing in any branch.
 
+**IQ03 · One-sided compensation (proposed r4).** P obtained
+and renewed S in X. Cancel a further renewal safely under step 5.
+I1 releases its claim. Deliver the permitted settlement proof to
+eligibility or lose it in transit until the lease ends. Keep the
+issuer work and responses identical. Erase the attempt details
+by the lease cutoff. On an old copy recover the current order
+independently at I2 and at eligibility. Require X = W = 2 and
+unavailable q of two or three, respectively. With a fresh work
+interval, fresh authority and unused opening in Y, admit P once
+only in the first run. Never infer a refund from spare space.
+Erase all totals on time.
+
+**IQ07 · Work after refunds (proposed r4).** Only in this control set
+the work limit to two attempts per fixed 300-second interval.
+At 20 and 100 start in X. Before each subsequent request prove
+cancellation, non-opening and full compensation.
+At 299, even through another front or restored device, refuse a
+third start in Y before a hold. At 300 with a proved reset admit
+it. With a clock spanning both intervals defer. Seed an old
+interval restored as empty at 299 and a work log retaining
+exact attempt times at 301. Detect both. In IQ06 include full
+adjacent bursts and prove independent withdrawal capacity.
+In the other fixtures provide enough work allowance for every
+specified request, including the four P requests in the burst.
+
 **IQ04 · Separate the two time budgets.** Use the [EC07 path](publication-context-continuity.md#author-vector)
 with drain by 600, finish at 1070 and exclusive end 1071. Use
 synthetic holds authorized for this interval only in the conditional
@@ -446,11 +475,11 @@ successor signature.
 | --- | --- | --- |
 | IQ01 | P issues in X and renews there twice. All three succeed. Refuse P in Y despite empty Y and three free pool positions. Q issues in X and renews twice. Require P = Q = 3, X = W = 6 occupied and Y empty. Separately let P issue and renew in X, then issue in Y. A renewal in Y fails before any issuer hold. | WB10, N06 |
 | IQ02 | From one P issue in X race two renewals against the same head, then retry the winner through the other front after reply loss. Require one successor certificate for the same source, one extra position and no extra retry charge. Repeat at total two with one in X and one in Y, racing independent renewals. Exactly one can take the third unit. Repeat after key change, valid re-enrollment, grant handover and restart. A stale copy defers until current. | EC03–04, WB04/10, N04/06/10 |
-| IQ03 | Crash before each reservation, after each durable step and on both sides of signing. With all writers fenced, proved unsigned and no applied exclusion, complete compensation twice. Expect zero remaining charges on q, C_ctx and W. Without proof retain the affected charges. After possible signature expect one on every axis even with missing deposit, rejected consumption or expired pickup. Refuse a delayed signer after cancellation. No second result after restore. Repeat the exclusion race above. | SC01, SW05, WB04/07/10, N04/09/11 |
+| IQ03 | Crash before each reservation, after each durable step and on both sides of signing. With all writers fenced, proved unsigned and no applied exclusion, complete compensation twice. Expect zero remaining charges on q, C_ctx and W. Without proof retain the affected charges. After possible signature expect one on every axis even with missing deposit, rejected consumption or expired pickup. Refuse a delayed signer after cancellation. No second result after restore. Repeat the exclusion race and the r4 one-sided compensation control above. | SC01, SW05, WB04/07/10, N04/09/11 |
 | IQ04 | Run the Alpha holds and continuation above. For the conditional comparison P uses two units in X and one in Y. Q issues in X, then reserves a replacement there. X now has four units committed or promised, W has five. Run the burst through both fronts while Q waits. With the admitted burst, Q completes on time, using its second unit of q. Issue for Q in Y and expect X = 4, Y = 2 and W = 6. Omit either reservation or fail the strict time bound before withdrawal and Q keeps S. Fail after withdrawal and that attempt yields no successor or revival. Withdrawal alone needs no free units. | EC07–08, WB05/06/10, WC02, N06/09 |
 | IQ05 | With both subjects refuse W = 5, X capacity 5, R = 1 with W = 6 or R_C = 1 with X capacity 6. With R = 1, W = 7 and R_C = 0 accept the sizing. In isolated allocator controls try X at (X, pool) occupancy (6, 6) with W = 7, then (2, 6) with W = 6. In each, refuse the full axis before signing or consumption. Seed two writers claiming one position and detect it. | SC01, WB04/10 |
 | IQ06 | Use the [load controls](#load) at each boundary. Detect an extra admitted subject, a duplicated pool, omitted pending work, and a byte budget one below the required head. Require a positive receipt by Q within its declared window at the admitted maximum. Report missing service bounds as unresolved. | TW01–08, SC01–03, WB07/08/10 |
-| IQ07 | Compare two consecutive sparse epochs, including a reserved but unused request, ambiguous signing, a denied retry and a silent control. Inspect both offices separately and together with public status. Check backups before, at and after L and epoch end. Detect a subject leaked to I2, a second subject-by-context counter even if unused, a retained singleton context history, a distinguishable occupancy bit and a revived allowance after restore. | EC08, WB02/10/11, N02/16/17 |
+| IQ07 | Compare two consecutive sparse epochs, including a reserved but unused request, ambiguous signing, a denied retry and a silent control. Inspect both offices separately and together with public status. Check backups before, at and after L and epoch end. Detect a subject leaked to I2, a second subject-by-context counter even if unused, a retained singleton context history, a distinguishable occupancy bit and a revived allowance after restore. For r4 add the work-after-refund control above. | EC08, WB02/10/11, N02/16/17 |
 | IQ08 | At the last unit change key, device, grant and front separately. None restores credit. At the boundary refuse the old ticket. A fresh epoch with current authority permits a first issue. Replay an old request and a repeated report under the same certificate. Neither creates a new issuance allowance nor a charge. Recheck the ADC basis independently when the admitted inventory changes. | EC06–08, WB05/09/10, WC11, N04/06 |
 
 ### Load controls {#load}
@@ -496,9 +525,9 @@ restore traffic for correlations even on the refusal path.
 
 ## Open questions
 
-Can P112 authorize the remaining state under r3? Check subject
-totals, occupancy, rate limits without exact request times and
-the two minimal continuation holds separately. The one-issue fence alone
+Can both offices show [r4 erasure and continuity](../112-nymosium/alpha-baseline.md#r4-tests)?
+Check subject totals, occupancy, work without request times and
+both continuation holds separately. The one-issue fence alone
 does not authorize attempt data. The 300-second ceiling grants
 no right to keep it. Longer holds are outside Alpha.
 Can the announced population and burst be served before the last
@@ -519,7 +548,9 @@ disposition before any freeze. Keep live numbers, encodings and
 execution outside the design decision.
 
 Use P015-012 and ADC-015 at `68e1a7e0`, P112-001 r3, P113-001 r4
-and P076-048 r1. Pin remaining inputs at the reviewed candidate.
+and P076-048 r1 as controls. Require separate approval of the
+P112-001 r4 and P076-048 r2 candidates for the proposed scope.
+Pin the IQ inputs with both candidates before decision.
 DOK-02–05, 07 and 08 supply provisional interfaces. Recheck
 changed assumptions before B1. Reopen changed obligations or
 expected traces at their owner. No owner approval is inferred.

@@ -825,6 +825,14 @@ No live jurisdiction, formal adoption or new disclosure power follows.
 
 ## Next actions
 
+**Outside the frozen examples · 2027-01-01.** Compare the
+[P076-048 r2 proposal](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-transition)
+separately. Repeat AP01–AP02 with P112-001 r4 in both pins,
+including the transition from the frozen example. Preserve
+marker deadlines, powers and existing remedies. P113 must
+confirm compatibility before use. This does not revise M/1
+or the expected results above.
+
 Use these decisions in [P113's tracker](../113-federation-accountability-policies-and-delegated-sanction-authority.md#tracker).
 Compare AP01–AP02 and N01 at P105-019. Model the timed decisions and
 correction path before freezing bytes. Require separate qualification

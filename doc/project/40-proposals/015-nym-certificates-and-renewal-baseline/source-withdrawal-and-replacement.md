@@ -185,8 +185,9 @@ Never take its stop or reserve on its behalf. Offer an independent
 withdrawal decision within the window above. Only after a proved
 stop and drain may the holder request [continuation](#continuation).
 Apply the [300-second reservation ceiling](issuance-quota-and-capacity.md#replacement)
-to the new attempt. Require P112-001 r3 confirmation for the
-minimal state of both reservations even inside that ceiling.
+to the new attempt. Confirm each reservation separately under
+the [P112-001 r4 proposal](../112-nymosium/alpha-baseline.md#r4-accounting).
+The ceiling alone gives no authority under r3.
 
 **Conditional comparison.** Preserve the P015-012 EC07 and
 P015-014 TW07 guards for testing planned replacement. These
@@ -334,6 +335,12 @@ epoch needs fresh eligibility, grant, entitlement and issuance.
 Never transfer S, the predecessor chain or an unused hold across it.
 
 Compare against [P112 r3](../112-nymosium/alpha-baseline.md#clocks).
+
+Test [pending delivery](../112-nymosium/alpha-baseline.md#r4-closure)
+under the r4 candidate, including the first terminal outcome,
+loss of authority and the last useful cut. Erase pending detail
+on the earliest end. Check the generation block independently.
+Neither a missing receipt nor restore restarts a clock.
 Use the split indexes. No nym, slot or source digest at eligibility,
 no participant identity at the issuer, no target probes on public
 status, no successor signal in any public record. The two private

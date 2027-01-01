@@ -293,6 +293,11 @@ the owners. The three examples are a starting corpus.
 
 ## Next actions and implementation recommendations {#handoff}
 
+**P076-048 r2 proposal, 2027-01-01.** Keep r1 as the input here.
+Reuse RP09 and NR01 for the [unchanged reference shape](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests).
+The raw readers cannot choose a view or qualify its policies.
+Deliver these fixtures independently of the comparison at P105-019.
+
 1. P076-BRAND-001, P076-043/044/046 and P105-002/003 share these
    design inputs. Resolve shape questions together before promotion.
    No dependency on their final UI, activation or routing tests.

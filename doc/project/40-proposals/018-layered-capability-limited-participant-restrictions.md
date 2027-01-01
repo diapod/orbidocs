@@ -200,6 +200,11 @@ a correction before durable application prevents the new bit.
 After application the bit survives even without publication.
 Keep fresh authorization separate from historical repair.
 
+With P112 review the [r4 comparison](112-nymosium/alpha-baseline.md#r4-closure)
+at that write and on restore. A set bit preserves no grounds or
+permission to retain a corrected instruction. Do not classify
+an imposed decision as a pending holder request.
+
 ### 6. Relationship to Existing Peer Governor State
 
 This proposal complements the existing peer-quality downgrade path.

@@ -284,6 +284,10 @@ validator independently of the candidate pack. Check both pins and
 all effective role permissions against that basis. Compare the same
 verified view at enrollment, after restart and on material change.
 
+For the [P076-048 r2 candidate](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-view)
+apply that check to a separate, complete r4 artifact. The four
+references keep their purposes. A new pack alone cannot admit it.
+
 Resolve each against authenticated, versioned bytes pinned by digest in
 the active federation. Bind role, validity, revision and withdrawal rules.
 Verify offline from supplied material. A partial set, unknown mandate,
@@ -455,6 +459,15 @@ Pin both tables and the [time bounds](112-nymosium/alpha-baseline.md#clocks)
 together. Use them for Genesis, pre-enrollment disclosure and tests.
 Check each role, each controller's combined access and publicly
 available records. Never promise anonymity from an empty cell.
+
+**Proposed rows for [P112-001 r4](112-nymosium/alpha-baseline.md#revision-4) only.**
+Keep all 273 direct cells. Compare [derived state and clocks](112-nymosium/alpha-baseline.md#r4-accounting)
+separately. Keep the table above for r3 and historical acts.
+
+| ID | Boundary | Required disclosure and check |
+| --- | --- | --- |
+| V4 extension | Reservation, settlement and local preparation | A private balance, work refusal, occupied position, repeated stop or local opening fact can narrow interest without publication. Test each authorized view, recovery and combined access under [IQ03–04, IQ07 and N17](112-nymosium/alpha-baseline.md#r4-tests). |
+| V5 | Public closure | Timing and absence of a final can suggest a late obligation or failure even with unchanged maps. Compare loss of a pending request, lost proof and loss in transport under [SC06–07 and N17](112-nymosium/alpha-baseline.md#r4-closure). Neither a gap nor a set bit supplies grounds. |
 
 ### 4. Issue without a standing public link {#issuance}
 
@@ -1021,6 +1034,15 @@ The design input precedes shared formats. P015-014 issuer vectors
 follow P112-003 and precede P112-005. Full P015-012 qualification
 is a separate result.
 
+**DOK-05/06 · Proposed profile.** Keep the DOK-01 comparison
+above as a control. Repeat it with the [r4 extensions](112-nymosium/alpha-baseline.md#r4-tests)
+on the same histories. In B1a model the exclusion and correction
+order, private erasure and remaining aggregates. In B1 require the
+reviewed view and clocks before fixing formats. Test P112-004 and
+P112-005 separately for stale state across both issuer fronts.
+P112-006 and P081-022 consume the signed result only. Recheck
+selective delays, operator overlap and actual erasure before release.
+
 | Reuse first | Minimum new work |
 | --- | --- |
 | [P059](059-participant-and-nym-key-role-derivation.md), S026, [P104](104-post-quantum-cryptographic-migration.md) and [P032](032-key-delegation-passports.md#shared-verification-operations) | Use the vault, purpose-separated descriptors and bounded verification. Add versioned signing domains for each statement, negative vectors and independent custody. Never reuse the participant recovery key for case opening. |
@@ -1247,9 +1269,9 @@ independent. Each row needs its own evidence before closure.
 
 | ID | Scope | Status | Depends on | Owner and completion gate |
 | --- | --- | --- | --- | --- |
-| P112-001 | Alpha | done | P015, P051 policy owners | [Design revision 3, 2026-12-16](112-nymosium/alpha-baseline.md#revision-3) freezes the operation and role matrices including Use/context for the current act at confirmation, X1–V4, clock boundaries, continuity, reporting routes, exclusion and notice views, independence evidence requirements and three N01 mandate conflicts. Include transient X1 seed and reference access, bounded replay records, one-use delivery and the AP06/N13 confirmation clocks. [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) checks the [finding-bound marker](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review) against this matrix. Signed vectors and qualification remain separate. |
-| P112-002 | Alpha | todo | P112-001, P113-001, [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) | Model the three order-sensitive transitions in Lean. Freeze replayable positive and negative traces for N04, N06 and N12 and assign Rust consumers. Include the P051-022 traces for split authority and post-expiry standing. |
-| P112-003 | Alpha | todo | P112-002, [P076-048 r1](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1), P105-005, P015-013 format and identity freeze | Obtain independent cryptographic and privacy review. Prove execution isolation, separate key custody, participant-authenticated descriptors, nonce-bound X1 proofs, durable single use, continuity-authority reference matching at rebind, participant and X1 locator agreement, isolated grant use, rotation and epoch erasure, standing after key loss, anti-framing, quorum control, key destruction and refusal to identify before freezing exchange, signature, mandate, status and sealed-evidence bytes. Pass Schema Gate, mirrors, mixed-version refusals and offline vectors. Supply N01 and N03. Deliver the first three targets, canonical r3 view, independent digest, validators and N01/N16 material to [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-review) under the [P076-048 handoff](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). Verify [procedure proofs](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) with P113-003, including case-only key rotation, revocation, opaque replay state and isolated correction. Reopen r3 before any new access. Check blinded proof of due service and the [private warning comparison](#projection) with AP04, AP08 and AP13 within the existing matrix and deadlines. Reject direct disclosure of act times or a reusable comparison service. Measure [residual timing inference](#time-inference) and verify [N13 marker erasure](#reservation-erasure) without extending matrix R. |
+| P112-001 | Alpha | done | P015, P051 policy owners | [Design revision 3, 2026-12-16](112-nymosium/alpha-baseline.md#revision-3) freezes the operation and role matrices including Use/context for the current act at confirmation, X1–V4, clock boundaries, continuity, reporting routes, exclusion and notice views, independence evidence requirements and three N01 mandate conflicts. Include transient X1 seed and reference access, bounded replay records, one-use delivery and the AP06/N13 confirmation clocks. [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) checks the [finding-bound marker](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review) against this matrix. Signed vectors and qualification remain separate. The completed decision covers r3. [Revision 4](112-nymosium/alpha-baseline.md#r4-decision) is in progress with DOK-05/06 and P076-048 r2. |
+| P112-002 | Alpha | todo | P112-001, P113-001, [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) | Model the three order-sensitive transitions in Lean. Freeze replayable positive and negative traces for N04, N06 and N12 and assign Rust consumers. Include the P051-022 traces for split authority and post-expiry standing. For r4 add the SC05–07 and IQ03–04/07 traces with erasure, partial settlement and restored floors. |
+| P112-003 | Alpha | todo | P112-002, [P076-048 r1](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1), P105-005, P015-013 format and identity freeze | Obtain independent cryptographic and privacy review. Prove execution isolation, separate key custody, participant-authenticated descriptors, nonce-bound X1 proofs, durable single use, continuity-authority reference matching at rebind, participant and X1 locator agreement, isolated grant use, rotation and epoch erasure, standing after key loss, anti-framing, quorum control, key destruction and refusal to identify before freezing exchange, signature, mandate, status and sealed-evidence bytes. Pass Schema Gate, mirrors, mixed-version refusals and offline vectors. Supply N01 and N03. Deliver the first three targets, canonical r3 view, independent digest, validators and N01/N16 material to [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-review) under the [P076-048 handoff](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). Verify [procedure proofs](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) with P113-003, including case-only key rotation, revocation, opaque replay state and isolated correction. Reopen r3 before any new access. Check blinded proof of due service and the [private warning comparison](#projection) with AP04, AP08 and AP13 within the existing matrix and deadlines. Reject direct disclosure of act times or a reusable comparison service. Measure [residual timing inference](#time-inference) and verify [N13 marker erasure](#reservation-erasure) without extending matrix R. For the separate r4 candidate supply a complete second view, independent digest and [profile checks](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests). No activation by substitution. |
 | P112-004 | Alpha | todo | P112-003 | Attestation and membership owners implement private enrollment, scheduled sealed pool refresh, continuity dispute, quota, key rotation and separation across tenants. Pass N10 and the enrollment checks in N09 and N16. |
 | P112-005 | Alpha | todo | P112-004, P015-009/010 participant certification, P015-014 issuer vectors | P015 issuer and custody owners implement reservation, deposit, single redemption, prepared replies, status and erasure. Exercise N02 through issuance and return provisioning, N03, N04, N06 and the issuer checks in N17. |
 | P112-006 | Alpha | todo | P112-005, P081-022, P026-017 | P013, P026, P035 and P041 enforce live admission at both ends. Pass the publication leg of N02, N05, N11, sender/receiver isolation in N14 and the reader checks in N17. |

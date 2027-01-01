@@ -403,9 +403,9 @@ Readers can distinguish a final from its absence and see when one
 first appears. Even without a reason this can suggest a late
 decision or failure. Include this inference and actual outages
 in N17 and the notice review with P112 before adopting a schedule.
-Under the [P112 change rule](../112-nymosium/alpha-baseline.md#what-changes-together)
-a new inference requires a successor revision with an explicit
-view and test. No acceptance follows from this example.
+[P112-001 r4, V5](../112-nymosium/alpha-baseline.md#r4-closure)
+proposes this comparison and a limit for the unpublished aggregate.
+Neither the r3 clocks alone nor a successful final admits this view.
 
 Offline readers check the same scope, authority at signing,
 predecessor and floor, both maps and complete coverage, with
@@ -440,7 +440,7 @@ index within the first cohort unless stated otherwise.
 | SC04 | Admit a report from S on 3, its correction on 5 after renewal and another source on 6. Count two. For a retraction from S authorized on 7, omit the signed slot, then substitute 6. Refuse each and keep the same two, inventory revision, commitments and latch. Withhold an auxiliary proof alone. Defer outside inventory, then admit exactly once on timely completion. Count one even after revocation of the retraction certificate. Damage that admitted binding on restore. Expect Unknown until verified repair. | WC05/11, N06, EC07 |
 | SC05 | Use the initial SC04 pair. Expiry of both S certificates alone preserves two. In a separate run apply a P113 restriction before expiry. Bar covered new submissions and preserve two. After certificate expiry a confirmed quarantine on the topic withdraws S on 3 and 5, including expired certificates. Count one. Preserve the other topic. In a fixture where a separate restriction still applies, correct only the quarantine and replay its stale instruction. Correct the explanation once, keep the independent restriction and count one. Only after independent clearance and drain can a fresh successor report restore two. A missing cohort or unknown assurance prevents a fresh count. Violated assurance suspends the scope. | WB05/06, WC05/11, N09/12, EC07–08 |
 | SC06 | Run the boundary histories below through one issuer front. Where signing succeeds, crash before distribution and recover on the other front. On sufficient proof require the identical final and a positive offline check. Refuse an early final, wrong epoch, changed final, later append and live use of a final. Replay a signed conflict and withhold the disputed conclusion. Prove the unaffected next epoch independently. | WB06/08, WC05, N09/11, EC08 |
-| SC07 | Replay empty, reserved but unused and issued but unpublished runs with identical public inputs and no exclusions. Compare every signed payload, part size and fetch schedule including final and restore. Require equality before randomized signing. Compare refusals on both context routes, aliases, HEAD and cache hits and misses. A legacy control must still work. Seed a request-driven fetch and an occupancy digest. Detect both. Repeat with published acts, two rare contexts, one idle reservation, an urgent withdrawal and successive epochs. Report residual V4 and X2 inference. | WB08/10, WC08, N17, TW08 |
+| SC07 | Replay empty, reserved but unused and issued but unpublished runs with identical public inputs and no exclusions. Compare every signed payload, part size and fetch schedule including final and restore. Require equality before randomized signing. Compare refusals on both context routes, aliases, HEAD and cache hits and misses. A legacy control must still work. Seed a request-driven fetch and an occupancy digest. Detect both. Repeat with published acts, two rare contexts, one idle reservation, an urgent withdrawal and successive epochs. Report residual V4 and X2 inference. For r4 add V5 and the recovery checks below. Distinguish a missing delivery from an observed unavailable response. | WB08/10, WC08, N17, TW08 |
 | SC08 | Use SC04 before retraction, N = 1. Two sources meet the new counting test. Replace a contribution at equal total and require a fresh proposal. Separately refresh status alone with unchanged membership and recheck all current guards without replacing consent. Substitute assurance from another cut, or omit influence coverage. No commit. Repeat with two independent readers, delayed intake and legacy one-window replay. Preserve the old family's evidence and results. | WC04/05/11, EC06–08, P013-ADC-015 |
 
 ### Recovery and correction controls {#recovery-cases}
@@ -554,6 +554,18 @@ Repeat with a lost live publication and complete terminal
 evidence. Expect the same two set bits. In each run retain
 independent restrictions.
 
+**SC06–07 · Recovery under proposed r4.** Restore just before
+the last opportunity. Use case 2 for 86700 and its delayed
+confirmation variant for 87000. With independently recovered aggregate
+evidence and late confirmation, commit once. Remove that evidence
+and require unresolved closure. In the one-second clock inspect
+before, at and after 86701 with one opportunity and 87001 with two.
+At the last opportunity finish or abandon. Before the exclusive
+bound erase working state, including recoverable copies.
+A restored copy cannot supply another try.
+Recover an existing signed final and its floor independently of
+the erased buffer. Never use that buffer for a first mapping.
+
 **SC07 · Rare scope.** Here and in SC06 case 3 reserve 86700
 and 87000 for closure. Compare an empty tail, proof delayed until
 87000, an unmapped decision and loss of proof without a decision.
@@ -619,9 +631,11 @@ and cannot by itself expose omitted private instructions.
 
 ## Open questions
 
-P112 must confirm the new SC07 inference under N17 and review
-the proposed aggregate retention before B1. Which changes, if
-any, require a successor to r3?
+Require P112 review of [V5, aggregate retention and SW02](../112-nymosium/alpha-baseline.md#r4-closure)
+before adoption. Can each office prove the mandatory prefix
+through close after erasing all private joins on time? Test the
+admitted schedule, selective loss, backup control and both views
+together under SC07 and N17.
 If a consumer requires unconditional closure, withhold that
 claim pending a reviewed construction or a separate baseline
 decision. Check the actual head size, cadence, clock error and
@@ -644,9 +658,11 @@ including absent finals, retention and aggregate evidence before
 acceptance. Neither choice approves a new view or freezes r1.
 
 Use P015-012 and P013-ADC-015 at `68e1a7e0`, P112-001 r3 and
-P113-001 r4. Pin unversioned inputs at the reviewed candidate
-commit. DOK-03 and DOK-04 are candidate interfaces. Recheck
-changes to their assumptions before B1. Reopen any change to
+P113-001 r4 as controls. For the changed scope require the
+P112-001 r4 decision and [P076-048 r2 selection](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-view).
+Pin the exact SC inputs with both candidates before decision.
+DOK-03 and DOK-04 are candidate interfaces. Recheck changes to
+their assumptions before B1. Reopen any change to
 a frozen view, lifetime or required outcome at its owner.
 
 The scope ends at design and expected traces. Exclude wire bytes,

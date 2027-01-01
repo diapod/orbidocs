@@ -140,6 +140,11 @@ For a new inference require an X or V entry and a test in a successor
 revision. No acceptance of these inferences is assumed. No
 additional traffic, cover schedule or wider view is authorized here.
 
+In WR08 compare [proposed V4 and V5](../../40-proposals/112-nymosium/alpha-baseline.md#r4-tests)
+on each public path and under joint control. Delay one delivery,
+then both. Keep all closure fetches after success. Distinguish
+local loss from an unavailable response. No catch-up lookup.
+
 ### Admission, retry and deletion {#admission}
 
 The local result is either an admitted plan for this attempt,

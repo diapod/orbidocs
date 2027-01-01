@@ -1,5 +1,8 @@
 # P076-048 – Nymosium policy references
 
+The [revision 2 candidate](#revision-2) is a separate proposal for
+P112-001 r4. Existing packs and the frozen tests below retain r1.
+
 Status: **Design frozen, revision 1, 2026-12-16**. This completes
 [P076-048](../076-federation-identity-and-network-selector.md#nymosium-policies)
 at the project level and supplies the four references to P105-005.
@@ -454,3 +457,199 @@ truncate evidence to pass a limit.
    the combined pack before D9. P113-004 verifies service consumption.
    Operational independence, live decisions and Alpha qualification
    remain separate evidence.
+
+## Revision 2 candidate · Admit a specific Alpha view {#revision-2}
+
+**Design proposal, 2027-01-01 · DOK-05 and DOK-06, F-12.** The
+[P112-001 r4 candidate](../112-nymosium/alpha-baseline.md#revision-4)
+retains all 273 cell codes but changes permitted derived state,
+its clocks and the inferences a participant must know about.
+The [r1 verifier](#view) must continue refusing this substitution.
+Extend the independently trusted profile selection, preserving
+the four references and the shared pack schema.
+
+### Select and verify the view {#r2-view}
+
+Use [r1](#revision-1) in full except for the following explicit
+profile differences. The design revision, view revision, target
+revisions, policy stream revision and pack version are independent.
+Keep the [reference shapes](#references), target schemas, JcsV1
+digest rules, authority chain, dependency order, signature and
+material bounds, stage and failure order. No fifth pack reference.
+
+| Independently selected profile for this step | Required view in accountability and M | Other bindings |
+| --- | --- | --- |
+| Frozen r1 | `nym-role-view.v1`, revision 3, trusted complete r3 digest | Original J fixture, X1–X2 and V1–V4, r3 clocks and notices |
+| Proposed r2 | `nym-role-view.v1`, revision 4, trusted complete r4 digest | J rules subject to the compatibility check below, X1–X2, V1–V3, extended V4, V5, all inherited and additional bounds and notices |
+
+1. Establish the required profile from the authorized ceremony or
+   installation basis and verified history **before** interpreting
+   supplied pins. Authorize the exact successor profile independently
+   under the existing amendment procedure. Neither a pack nor a
+   validator's ability to read both can select the weaker profile.
+   Keep the selection and trusted digest in the private G4 record
+   for the G5 recheck. Import, startup, restore and use must derive
+   them independently. No downstream verifier needs the private
+   G4 record.
+2. Resolve `nym/view-policy-ref` and `sanction/view-policy-ref`
+   offline. Each contains exactly schema, revision and digest.
+   Check supplied canonical bytes against the references and
+   **both** references against the independently admitted profile.
+   For an authorized transition use the proposed effective time
+   at G4 and validate the same transition at signed import. Keep
+   current authority separate until verified activation.
+   Reject omitted, duplicate, unknown or ambiguous entries. A new
+   digest with an old revision is never a correction in place.
+3. Use the same [role and field IDs and closed categories](#view).
+   In r4 encode the following as mandatory rules in those categories.
+   Canonical encoding, reviewed IDs for new entries and actual
+   digests are P112-003 deliverables.
+   Keep revision-specific readers. An r1-only reader cannot infer
+   support from the unchanged schema name. If the closed shape
+   cannot express the new rules, withhold use and return the
+   format decision to P076 and P112. Do not hash this prose,
+   substitute the table of cell codes or accept a runtime overlay.
+
+| Category | Additional checks for r4 |
+| --- | --- |
+| `roles`, `fields`, `cells` | Preserve all direct access ceilings. Verify permitted operations and explicit denials for every role. No new readable join, cross-office account or history query. |
+| `classes`, `clocks` | Bind each [accounting projection](../112-nymosium/alpha-baseline.md#r4-accounting), each local hold, pending stop, local opening evidence and [closure buffer](../112-nymosium/alpha-baseline.md#r4-closure) to its owner, source, start, purpose, exclusive limit, earlier cutoffs, invalidation and recovery rule. No new cell code. |
+| `exceptions`, `inferences` | Preserve X1–X2 and V1–V3. Require the complete [V4 comparison](../112-nymosium/alpha-baseline.md#r4-tests) and V5, including observable denials, selective loss, public timing, combined control and notice obligations. |
+| `procedures` | Require the corresponding checks at enrollment, renewal, settlement, handover and erasure. Compare the effective permissions of every target, including cancellation, restore and failure paths. Reject a policy that weakens an obligation despite matching references. |
+
+The profile fixes the allowed clock rules. The issuance target
+binds actual epoch, work interval, capacity, service and closure
+parameters within them. Use whole seconds. A missing bound,
+incompatible parameter or omitted required notice withholds use.
+Compare semantic disclosures across languages. Never put live
+totals, occupancy, buffer contents, private evidence or case data
+in a pack, offline manifest, user projection or diagnostic.
+
+### Authority, transition and limits {#r2-transition}
+
+For the r2 test family preserve P113-001 r4 decision rules and
+P051-022 r3 procedures. Use a **distinct** AP01–02 comparison
+with the r4 view in M and accountability. Keep J1, U1, exclusion,
+adoption, warning, service, appeal, correction, R and D rules.
+The [P113-001 decision](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4)
+pins P112 r3 for J. The [P051-022 review](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions)
+does not cover the additional clocks. Require a fresh, recorded
+P112/P113/P051 matrix comparison including X2, disclosures and
+both sides of the transition. Until then this is a synthetic
+variant only. No replacement of either frozen AP fixture.
+A changed procedure, power, deadline or required outcome needs
+a successor at its owner.
+
+**New federation.** At the first configured transition start all
+four targets at 1 under the selected profile, with no predecessor
+digests. For r2 use view 4 even in M/1. Apply the original AP01
+times. A prior configuration cannot masquerade as Genesis.
+
+**Existing federation.** Verify every earlier step under its
+own admitted profile at its own time. Use [r1 handover](#transitions)
+and the predecessor's amendment authority. In the first J upgrade
+fixture keep continuity at 1 with unchanged bytes. Advance issuance
+and accountability to 2 with predecessor digests. Bind the new
+view in both accountability and M/2. Rebuild B naming M/2 and S/2 with the
+previous policy digest. Repeat adoption, P and detached signatures, then
+M/2 and the signed successor pack in [authority order](#authority).
+Supply fresh evidence for changed controls. No enclosing digest
+enters its own input. For later versions advance from the actual
+predecessor. Never activate a mixed set.
+
+For this candidate take the change of view at a common Whisper
+epoch boundary after draining old issuance. Fix that boundary and
+the authorized profile on each side under the prior amendment
+rule. Require independent evidence of that schedule even on
+first contact. At and after the boundary forbid new issuance
+under r1, even if a restored r1 pack is still within its lifetime.
+An unapproved proposal alone cannot impose such a boundary.
+Use the ordinary restart-only activation. A missed activation
+withholds affected new use until a verified startup. No retroactive
+authority or mid-epoch reset of q, work, occupied positions or
+one-issue fences.
+Complete or abandon old closure under its original rights. No
+transfer of private joins or use of r4 to finish an r3 epoch.
+Keep original histories, remedies and deletion deadlines including
+the I2 marker through its original limit. A new notice and required
+participant authorization precede use of the changed terms.
+If the profiles cannot coexist for historical duties, defer the
+transition. An ordinary writer handoff within one profile preserves
+all outstanding charges and current floors.
+
+Bind accepted profile, trusted view digest and continuity floor
+to the atomic startup decision. Check this basis independently
+of a restored copy. After r2 activation forbid r1 as a new
+authority even under a higher pack version. Continue verifying
+earlier acts under r1. Preserve [stage separation](#validation)
+and current checks on every new effect. There is no live fallback.
+
+### Acceptance extensions for r2 {#r2-tests}
+
+Keep the original [NR01–NR11](#acceptance) unchanged as controls.
+Run the same cases under the r2 selection with the substitutions
+below. Record each result by design revision, NR case and stage.
+Compare equivalent stages and surviving predecessor
+authority. For the upgrade fixture use a common epoch boundary at
+t0 + 24 h with approval in advance and both old and new proofs
+otherwise valid. At t0 + 86399 s retain only r1 authority.
+Refuse early use of r2. At t0 + 86400 s and +86401 s require r2
+and verified startup for new issuance. Test the profile check
+independently of the remaining release time.
+With uncertain order neither profile can issue until resolved.
+
+For semantic variants rebuild valid enclosing proofs.
+Keep original pins for byte substitutions. Test semantic omissions
+with decodable objects and supported versions. A missing structural
+field fails earlier under the [r1 precedence](#validation).
+Use one fault per test.
+Exercise candidate failures with a valid predecessor, then with an
+expired one. Only the former can retain its original powers, and
+only while still independently authorized.
+
+| Case | Input and expected result |
+| --- | --- |
+| NR01 · r2 | Replay RP09 and both raw readers unchanged. Four valid shapes parse even with targets for a different profile. No view choice or activation follows. Reject a fifth policy key outside the closed grammar. |
+| NR02 · r2 | Under independently admitted r2, run the fresh AP01 comparison. Approve at +3 h. Import just before +4 h as pending. Activate at verified startup at +4 h. |
+| NR03 · r2 | Remove only the required view artifact and expect `missing-proof`. A changed canonical view under the original pins gives `digest-mismatch`. |
+| NR04 · r2 | In N01 keep A and B. In C repeat the stale cell, missing column and notice controls and substitute 3 for 4 in one pin with its own valid artifact, then swap sides. In D supply matching pins and bytes for r3, or re-sign altered r4 omitting V5, the V4 extension, only the work cutoff or only the earlier hold limit. With both readers installed expect `view-conflict` even with identical cells. Test r4 against r1 selection as well. Missing validator support gives `unsupported`. |
+| NR05 · r2 | Repeat N16. Reject common backup control, a wider settlement recipient or retention of private mappings after L. |
+| NR06 · r2 | Repeat AP02 limits. Reject a demand for an individual closure proof in the pack. Withhold an upgrade without prior amendment authority. |
+| NR07 · r2 | Run the upgrade above. Require new authorization for M/2 and S/2. Refuse M/2 with S/1. Test unchanged controls and a changed controller. |
+| NR08 · r2 | Check unchanged I2 expiry and the original evidence clocks privately. Reject a recreated quota, lost work limit or a changed marker horizon at the responsible service. |
+| NR09 · r2 | Repeat all r1 budgets including 256/257 before approval checks. Measure the larger view and actual dependency graph under P105-019. No assumed fit or extra allowance for a second profile. |
+| NR10 · r2 | Compare shared fields under each profile in CLI, G4, signed import, loader, enrollment and service projections. Omit only V5 from the displayed notice. Block affected enrollment even with correct pack bytes. Change the trusted profile between G4 and G5. Stop signing and repeat review. Never expose a private counter or a closure reason. |
+| NR11 · r2 | Interrupt on both sides of startup. Before commit recover only valid prior authority. After commit restore an old r1 snapshot or supply a successor with r3 pins. Recover the r2 floor independently or suspend new use. Reject downgrade. Repeat without startup at the agreed boundary. No new issue under r1. After verified late startup allow only prospective work under r2. With no authorized change, a rejected draft alone leaves a valid r1 usable. Verify a historical r1 act without reopening issuance. |
+
+### Trade-offs, open inputs and proposed decision {#r2-decision}
+
+**Candidate only, 2027-01-01.** Prefer explicit profile admission
+over accepting the highest supplied revision. This keeps old
+verification possible at the cost of retaining two trusted
+definitions and testing an ordered transition. The proposed freeze
+covers r1 as inherited, [selection](#r2-view), [handover](#r2-transition)
+and [NR extensions](#r2-tests). Exclude exact encodings, digests,
+deployments, execution and budget measurements.
+
+For both proposals preserve P112-001 r3, P076-048 r1, P113-001 r4
+and P051-022 r3 as recorded at Orbidocs `0dfc2ec5`. Use the
+P015-012/ADC-015 decision at `68e1a7e0`, SC and IQ inputs based on
+`dfb16318` and SW02 at `0dfc2ec5`. Pin one reviewed common candidate
+commit for both proposed deltas and their synchronized inputs
+before a separate decision. Record changes to those inputs and
+their effect before approval. A changed access, inference, cutoff,
+authority, transition or required result after freeze needs a
+successor at the owning contract. Preserve earlier evidence.
+
+Review the two proposals together. P112 owns views and clocks.
+P076 owns admission. Take SC, IQ and the two proposed deltas as
+design inputs together. Resolve P015/P112/P113 holder authority,
+P018 correction and P051/P113 compatibility before approval.
+Record the basis for using the new profile independently of the
+original J approvals. Record each decision separately. No consent,
+acceptance or qualification follows here. Preserve the
+[delivery order](#handoff). P105-005 can deliver the shared grammar and
+NR01 independently. P112-003 and P113-003 exchange fixtures
+before either validator is qualified. P105-006 tests continuity
+with explicit validator outcomes. P105-019 repeats full offline
+measurements with real validators before P105-016 and D9.
