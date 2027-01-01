@@ -2546,9 +2546,11 @@ Zachowaj dawne reguły i wskaż ograniczenia wyłączenia tylko
 pierwotnego źródła po resecie.
 
 **DOK-09 · Kandydat dla P013-PA-003.** Na [ścieżce uczestnika](015-nym-certificates-and-renewal-baseline/participant-publication.md#acts)
-z rozliczalnym nymem każda publikacja, sprostowanie i odwołanie
-wymagają osobnego przeglądu. Przy odwołaniu host wymaga dowodu
-własnej wypowiedzi. Przekaźnik po przyjęciu ważnego odwołania
+z rozliczalnym nymem jeden certyfikat obejmuje publikację,
+sprostowanie i odwołanie w jednym ściśle określonym zakresie.
+Każda czynność wymaga osobnego uprawnienia, przeglądu, zgody
+i podpisu, także po odnowieniu. Przy odwołaniu host wymaga
+dowodu własnej wypowiedzi. Przekaźnik po przyjęciu ważnego odwołania
 wyłącza w danym zakresie źródło podpisującego, także gdy brakuje
 kotwicy albo wskazuje ona cudzy wpis. Odwołanie nie wyłącza
 cudzego źródła ani nie blokuje odnowienia u wystawcy.

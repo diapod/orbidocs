@@ -19,6 +19,10 @@ copy. Ola can return under fresh admission and reconcile the first
 destination without creating a second submission. Before further
 emission the host must still prove authority for that exact effect.
 
+One certificate covers publication, correction and retraction for
+one exact signal use. Each act still needs its own authority,
+review, consent and signature.
+
 Keep three decisions separate. The host checks ownership and
 authority. Each relay admits the signed publication under its own
 policy. Each reader decides whether the admitted source still
@@ -83,25 +87,35 @@ publication cannot bypass its restriction by calling itself a
 retraction. Keep independent protected stops, consent withdrawal
 and appeals accessible within their own authority under N14.
 
-**Scope choice for review.** Compare these two issuance profiles
-from the same accepted public prefix with the same attempted
-actions. Compare subsequent histories only where both can reach
-them. Never negotiate between profiles on a refusal.
+**Selected scope for r1 · 2027-01-01.** Use one uniform signal
+scope. The exact tuple above denotes all three acts and only
+those acts. Both the profile and G must admit the complete row
+at issue and renewal. Otherwise refuse. Renewal preserves U.
+The offices learn their authorized projections of that use.
+Neither the chosen act nor its target enters the qualification,
+redemption or renewal request. Keep the private exchange operation
+and its signing purpose explicit under DOK-02.
 
-- In the proposed uniform profile, the above exact tuple always
-  denotes this closed three-action vocabulary. Issue it only when
-  all three are authorized under that profile and G. Omit the
-  chosen action from private requests to the offices. The public
-  act itself can reveal it. Require independent local permission
-  for the chosen operation. Bind that member of the closed set
-  to the exact act and presentation proof. Publishing grants
-  no consent to edit.
-- In the narrower control include the operation in the exact tuple
-  at issuance as well. A publish-only certificate refuses a
-  correction or retraction. Renewal preserves this restriction
-  even with spare quota. There is no second initial issue.
-  Changing the authorized operation on renewal would need a
-  separate decision on authority, privacy and continuity.
+At the host require current local authority, a separate preview,
+consent and signature for each act. Bind the act and the exact
+target or its required absence to the signed content and proof. A successful
+publication cannot authorize a correction or retraction. The
+public record can reveal the act. Never infer the local checks
+from the certificate at the relay.
+
+This choice concerns acts within one signal tuple. Preserve
+[P015-005](contextual-whisper-authorship.md#p015-005-exact-use-profile)
+selection policies across tuples. The v4 `uniform` set includes
+manifest uses and `minimal` can add uses on approved renewal.
+Neither rule adds a use here. Redefining the act vocabulary
+changes the [use semantics](publication-context-continuity.md#changes)
+and requires a new policy and context. G may omit the entire
+tuple in a later epoch.
+
+**Negative control only.** In PP01 bind a single act at issuance
+instead. Keep the same public prefix and attempted actions.
+Compare later histories only where both can reach them. Never
+offer this control as a fallback or negotiate it on refusal.
 
 ### One local proof at three ports {#ownership}
 
@@ -189,7 +203,7 @@ An unknown ID is foreign only with the required scope-opening and
 continuity evidence. A new device with an incomplete index cannot
 make that inference. Reject a known own prior source as an external
 target. After renewal keep the source's index and strongest route.
-After [replacement](source-withdrawal-and-replacement.md#recovery)
+After [separate continuation](source-withdrawal-and-replacement.md#continuation)
 the successor cannot link back to its predecessor. Recover the
 applicable route and failure floors or block the effect. Do not
 transfer a predecessor link across epochs or to an issuer.
@@ -321,7 +335,7 @@ length gives no right to sign it at the tested host.
 
 | ID | Input and expected result | Replay |
 | --- | --- | --- |
-| PP01 | Authorize one exact row for T. Under the uniform row sign one act of each kind with a valid target where required. Compare both profiles below. Change only T, D, V, G, epoch, kind or signing use. Mix two valid rows. Each substitution refuses before signing. An ordinary local receipt, old certificate, direct participant signature or `private-nym` refuses on this path. Retain the old positive paths. | EC04, XF01/03, WC03, N02 |
+| PP01 | Authorize one exact row for T. Sign each admitted act with its own approval and a valid target where required. Compare with the narrow control below. Change only T, D, V, G, epoch, kind or signing use. Mix two valid rows. Each substitution refuses before signing. An ordinary local receipt, old certificate, direct participant signature or `private-nym` refuses on this path. Retain the old positive paths. | EC04, XF01/03, WC03, N02 |
 | PP02 | Exercise the three ports with P, then Q, O and M without P's authority. Apply the full matrix below. Only P or a caller expressly admitted for that P action succeeds. | WA04/09, WC03/10 |
 | PP03 | Sign a correction for the current S head. Change head between preview and sign. Require new review. Target J, S in a different epoch or a known earlier S from S2. Refuse. With an incomplete index and unknown target withhold the reference. Recover verified continuity and allow an eligible foreign relation in the same epoch. Repeat before a first publication as below. Restore a weaker or unknown route floor and block emission and remote lookup. | EC05, SW02, WC02/03/11, N06 |
 | PP04 | Admit two S reports and one J report. Correct S on 5. Count two. Retract S on 7. Count only J. Preserve S exclusion after expiry and later revocation. A fresh S report in that same view adds no weight. Exercise the combined ban and stop and the foreign anchor control below. | SC04, IQ08, WC02/05/11 |
@@ -339,13 +353,19 @@ permit timely renewal of the same use.
 | Profile after publication | Certificate still usable | Fresh certificate needed |
 | --- | --- | --- |
 | Uniform | Either act can pass even at zero credit. No new issue. | At zero refuse renewal. Otherwise renew once and permit the separately approved act. |
-| Publish only | Neither act can pass for any balance. | No balance enables either act. Even a permitted renewal for publication keeps that same scope. |
+| Publish only (control) | Neither act can pass for any balance. | No balance enables either act. Even a permitted renewal for publication keeps that same scope. |
 
 Charge each actual issue or renewal under [DOK-06](issuance-quota-and-capacity.md#units).
-Remove only the local correction permission. Even a live uniform
-certificate cannot authorize the correction. Separately remove
-correction from G before issuance. Refuse the uniform row. Never issue a
-smaller set under the same meaning.
+For each act remove only its local permission, then only its
+approval in a separate run. Refuse the affected signature even
+with a live certificate. Substitute a different act after preview
+or reuse its proof on a changed target. No unapproved effect.
+Refuse an unknown fourth act at both host and relay.
+
+Omit the row or supply a subset of its three acts in the
+profile or G. Refuse on initial issue and renewal. Reject a
+partial grant in the reply. No narrower certificate, second
+initial issue or automatic widening can repair the refusal.
 
 **PP03 · First relation after renewal.** After local registration
 prepare the initial request, receive S and publish nothing. Erase
@@ -408,10 +428,11 @@ check even with five seconds of skew.
 **WC11 across devices.** Start again with one S report and one
 J report. On P's second device renew through the other issuer
 front and admit another S report. Count two. Stop S and prove
-exclusion of both positions. Count one. With all replacement
-guards satisfied, admit one new unrelated statement by S2 in
-the same context and epoch. Count two. Reverse receipt order
-on another reader. Without complete evidence of the exclusion
+exclusion of both positions. Count one. After drain and fresh
+approval for continuation with quota and capacity under SW03,
+admit one new unrelated statement by S2 in the same context
+and epoch. Count two. Reverse receipt order on another reader.
+Without complete evidence of the exclusion
 and one-source assurance withhold a fresh count. No verified
 current view counts three. Try re-enrollment and an old device
 image. Neither can resurrect S. At rollover start a fresh view
@@ -446,6 +467,13 @@ session can reconcile only its owner's prior effects. Recheck on
 direct POST, AD retry, import, resume and every enabled alternate
 adapter.
 
+For PP08 compare renewal before each of the three acts from
+the same admitted prefix. Fix the office-visible inputs, including
+the schedule and U. Through release require the same field sets,
+purposes and message shapes per office and no value identifying
+the intended act or target. Allow fresh randomness. Repeat with
+no subsequent act. Compare actual timing separately under N17.
+
 Compare sparse and busy contexts over two epochs, with and without
 a subsequent act. Include the sealed fact for an unused certificate,
 its absence in another enrollment and its erasure at the first
@@ -474,21 +502,22 @@ q can prevent a later renewal. Compare office views on renewal
 for each intended action, including abandoned attempts. Test
 whether timing alone reveals the intent under N17.
 
-P015, P013 and P112 must resolve the [scope choice](#acts) before
-pinning signed bytes or return fields. Only the common rules and
-the two controls are submitted for review at this stage.
-Confirm participant retention and the N17 comparison with
-the privacy owners. Keep the ordinary P076 mandate work, the
-delivery of a signer and verifier, and the scope of P112-006
-as separate decisions.
+Before pinning signed bytes or return fields, have P015, P013
+and P112 check the [selected scope](#acts) against G, act limits
+and office views. Obtain the privacy owners' assessment of the
+retained opening fact and N17 comparison. The scope choice
+does not settle those reviews. Keep the ordinary P076 mandate
+work, the delivery of a signer and verifier, and the scope of
+P112-006 as separate decisions.
 
 ## Next actions and decision for review {#decision}
 
 Proposed design scope for r1 covers the exact act table, owner
 proof, handoff order, three admission boundaries and PP01–PP08.
-Record the selected issuance profile and preserve the other as
-a negative comparison. Pin the common candidate commit, including
-the P013, P024, P035, P041 and UI obligations. Require resolved
+Include the uniform scope chosen on 2027-01-01. Preserve the
+publish-only variant solely as a negative comparison in PP01.
+Pin the common candidate commit, including the P013, P024,
+P035, P041 and UI obligations. Require resolved
 dependencies for the affected choices. Compare against P015-012
 and ADC-015 r1 at `68e1a7e0`, P112-001 r3 and P113-001 r4.
 Record compatibility with DOK-02/03/04/05/06/07 and the independent

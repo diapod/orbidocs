@@ -2557,7 +2557,9 @@ rules, including the limits of exact exclusion after reset.
 
 **DOK-09 · Candidate for P013-PA-003.** For the accountable
 [participant path](015-nym-certificates-and-renewal-baseline/participant-publication.md#acts)
-review each publication, correction and retraction separately.
+one certificate covers publication, correction and retraction
+for one exact signal use. Require separate authority, review,
+consent and signature for each act, including after renewal.
 At the host require a verified own statement for retraction.
 At the relay a valid retraction excludes its signing source
 in scope even if its anchor is absent or foreign. It cannot

@@ -373,8 +373,13 @@ family. The legacy exact-exclusion example cannot qualify it.
 #### Participant publication (DOK-09 candidate) {#participant-publication}
 
 Run [PP01–PP08](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-publication.md#acceptance)
-at C0/C1. Keep the older applicant and recipient tests for
-their own families. Add one owner check at certification choice,
+at C0/C1. Select one complete signal tuple for all three acts
+at issue and renewal. Keep the exact act and target in the
+reviewed content and its proof. Never dispatch on the narrow
+PP01 control. Reject partial coverage and approval reuse.
+Compare office views in PP08 and N17. Keep older applicant and
+recipient tests for their own families.
+Add one owner check at certification choice,
 applicant projection and participant work read, ahead of any
 private disclosure. Preserve the active enrollment and the exact
 operation through held signing, handoff and result release.

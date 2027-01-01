@@ -1495,9 +1495,11 @@ history, confirm every relay or stop renewal. Keep independent
 source withdrawal and consent withdrawal available under their
 own rules. On refusal under a submission ban show the independent
 option to withdraw the source through the issuer where available.
-Before first publication explain whether this scope permits later
-correction or retraction and that quota exhaustion can prevent
-renewal. During recovery show only authorized facts per place.
+Before first publication explain that the certificate covers
+all three acts in that scope. Each later act needs its own
+permission, review, consent and signature. After expiry,
+exhausted quota can prevent renewal even for a correction or
+retraction. During recovery show only authorized facts per place.
 Do not infer a local archive entry from a remote receipt.
 
 **DOK-11 candidate.** Before requesting a [participant mandate](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations),

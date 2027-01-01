@@ -616,10 +616,13 @@ Qualify EC05–08 separately.
 
 **DOK-09 · Candidate.** In [P015-022](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-publication.md#ownership)
 the host verifies the same owner evidence at selection,
-applicant projection and authorship readback. Keep the approved
-origin private through AD. Display admission per relay, then
-assess current weight independently. The older participant
-receipt and operator paths retain their existing rights.
+applicant projection and authorship readback. The certificate
+covers publication, correction and retraction for one signal
+scope. Check authority, review, consent and signature for each
+act separately. Keep the approved origin private through AD.
+Display admission per relay, then assess current weight
+independently. The older participant receipt and operator
+paths retain their existing rights.
 
 **DOK-05 · Candidate.** [P015-019](../../40-proposals/015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
 keeps a rejected retraction outside the inventory. Loss of an
