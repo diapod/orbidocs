@@ -689,14 +689,14 @@ extend the diagnostic inputs to EC08. Route and format costs remain open.
 ### Quotas and capacity (DOK-06 candidate) {#issuance-quota}
 
 [P015-020 r1](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#units)
-charges each possible signature once across the subject's devices,
-keys and issuer fronts. Prove room in each promised context and
-in the shared pool before intake. Match the signed limit of 2048
-per context and epoch. Separate first-issue rights from refunds.
-Check both reservations before withdrawal for replacement.
-Keep withdrawal alone available at
-exhaustion. Review unspent requests and retained totals with P112
-before relying on a tighter per-context cap.
+uses one subject allowance q per federation and epoch across
+contexts, devices, keys and issuer fronts. Prove space for each
+eligible subject's full q in every context it can use and in the
+shared pool. Keep the signed 2048 limit per context and epoch.
+Eligibility keeps no second tally by context. Before replacement
+require the subject hold and both issuer capacity checks. Keep
+withdrawal alone available at exhaustion. Separate first-issue
+rights from refunds and review retention with P112.
 
 ### Source withdrawal and replacement (DOK-07 candidate) {#source-withdrawal}
 
@@ -1223,7 +1223,7 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-017 | Review [H release authority](#h-release-authority) after Alpha | todo | [ADC-014 design](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order), ADC-004, ADC-011, P015-005-ADC as prior work, P112-025 r2 HA05 | [Frozen plan r1, ER01–ER08](015-nym-certificates-and-renewal-baseline/independent-release-authority.md#acceptance). Return the independent synthetic signing, custody, status and grant histories for HF01–HF02 before E runs. Check both modes, expiry, authorization loss, withdrawal order, evidence substitution and applicable HI01. Separately assess the nominated signing and custody paths against the sealed P112-029 manifest before P104 preflight. Track [both returns](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-reviews) by scope. Keep HP04, HP07 and HR06 evidence separate. | P013-ADC-014, P112-027, P104-033, P112-029 |
 | P015-018 | [Participant bootstrap mandate](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md) (DOK-11) | in-progress | P015-009, P024-009, P007-LP-001, P076 limited grants and P076-037 | Review [revision 1](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#decision) with P076, P007, P024, P072 and S026. Check v1 pair authorization, local provenance, custody, terminal non-signing, unused child expiry, [exact withdrawal](076-limited-messaging-grants-decision.md#mandate-withdrawal) and retry closure through restart and restore. Require P076-053 before enabling the route. Pin BM01–BM08. No installed route or qualification follows. | P015-010, P013-PA-003, P098-006 |
 | P015-019 | [Cohort status and epoch closure](#cohort-status) (DOK-05) | in-progress | P015-006, P015-012 r1, P112-001 r3 and P113-001 r4 | Review [SC01–SC08](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#acceptance) before B1. Establish complete application, both slot axes, recovery and the late instruction boundary without extending L. Check the SC05 write boundary with P018 and P112. Require no final for SC06 late first mapping after erasure and assess SC07 inference with P112. | C1 and P112-003 design inputs, then P015-014 and P081-022 vectors |
-| P015-020 | [Issuance quotas and capacity](#issuance-quota) (DOK-06) | in-progress | P015-012 r1, P112-001 r3 and P076-048 r1 | Review [IQ01–IQ08](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#acceptance) before B1a sizing. Resolve subject and context horizons, private settlement and service bounds with P112. Exercise shared fronts, renewal, loss, replacement, restore and fair service under measured load separately. | P112-002 models, P112-003 policy, then P112-004/005 and WB10 |
+| P015-020 | [Issuance quotas and capacity](#issuance-quota) (DOK-06) | in-progress | P015-012 r1, P112-001 r3 and P076-048 r1 | Review [IQ01–IQ08](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#acceptance) before B1a sizing. Show full q coverage per context under the signed 2048 limit. Resolve retention, private settlement and service bounds with P112. Exercise shared fronts, renewal, loss, replacement, restore and fair service under measured load separately. | P112-002 models, P112-003 policy, then P112-004/005 and WB10 |
 | P015-021 | [Source withdrawal and replacement](#source-withdrawal) (DOK-07) | in-progress | P015-005, P015-012 r1 and P112-001 r3 | Review [SW01–SW08](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#acceptance) and the DOK-04–06 interfaces before B1. Resolve the recovery path and continuation after termination with P112. Exercise both fronts, lost keys, lease drain and failure after withdrawal. | B1a N06 model, P112-003, then WB05/10 and WC11 |
 
 ## Next Actions

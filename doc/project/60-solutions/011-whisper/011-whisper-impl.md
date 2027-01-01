@@ -327,12 +327,17 @@ in WB10 and the forced stop in WC04 before claiming runtime support.
 
 Replay [IQ01–IQ08](../../40-proposals/015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#acceptance)
 against both issuer fronts. Reuse eligibility continuity, redemption
-ordering and the shared status allocator. A local context counter
-cannot enforce a federation allowance. Separate refusal causes in
+ordering and the shared status allocator. Charge each attempt once
+against q across contexts. Enforce the signed 2048 ceiling per
+context and epoch at the issuer alongside pool capacity. Keep no second
+subject tally by context. Separate refusal causes in
 isolated tests. For WB10 show Q receiving and using a certificate
-at full admitted load while P exhausts its allowance. Repeat with
+after P spends its full q in the same context. Check that Q
+can also spend its entire q. Repeat with
 Q between replacement stages and check the independent withdrawal
-path. On a refund check scope opening independently. Replay IQ02
+path. Race two continuations after a proved stop. Check that the
+winner alone spends a fresh unit after settlement. On a refund
+check scope opening independently. Replay IQ02
 with spare credit for both contenders. In IQ04 charge additional
 work before and after the covering cut separately. Measure
 abandoned work even when credit returns. Record state and

@@ -52,19 +52,19 @@ A fresh epoch needs independent authority and its own inventory.
 | Bound | Unit and owner | Scope |
 | --- | --- | --- |
 | q | One possible certificate signature, eligibility | All accountable Whisper contexts for the subject in that federation and epoch |
-| q_ctx | Same reservation, eligibility | Same subject and epoch within one [grouping context C](publication-context-continuity.md#identity), including every P013 case there |
-| C_ctx | One position promised or occupied against the signed certificate limit, issuer | All applicants to C in that epoch across both fronts |
+| C_ctx | One position promised or occupied against the signed certificate limit, issuer | All applicants in one [grouping context C](publication-context-continuity.md#identity) and epoch across both fronts |
 | W | One position promised or occupied, issuer | Common status pool for the epoch, shared by all admitted contexts using it |
 
-Require positive integer limits with `q_ctx ≤ q`. Apply q to
-the entire subject even when several pools or issuing authorities
-serve it. Never route around a stricter shared limit of the parent
-policy. The candidate covers on-demand Alpha issuance. An additional
+Use positive integer limits. Charge each attempt against a single q
+for the subject across all cases, contexts, pools and authorities that
+serve it. Do not keep a second allowance or tally for a subject
+within C. Refuse an incompatible parent policy before intake.
+The candidate covers on-demand Alpha issuance. An additional
 consumer sharing these resources must use the same accounting or
 fit inside an explicit disjoint budget.
 
-For the new family carry forward 2048 as the candidate ceiling
-pending P015 confirmation. Require C_ctx to equal the signed
+Keep the signed `epoch/certificate-limit` at 2048 in the new
+family too. Require C_ctx to equal this aggregate issuer
 limit. Refuse mismatches before intake, including on restore.
 A smaller service budget can restrict admission independently.
 A wider map cannot raise the ceiling. Changing it needs a
@@ -76,8 +76,8 @@ A renewal keeps its source. A successor continues the existing binding
 without reopening its initial right. An exact retry is the same
 attempt. Use of a certificate, an accepted report and a source are
 three different things. Repeated acts under one certificate still
-need their own admission and rate controls. Neither q nor q_ctx
-proves source independence or prevents a report from invalidating
+need their own admission and rate controls. The quota alone neither
+proves source independence nor prevents a report from invalidating
 a pending confirmation under [ADC-015](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting).
 
 ### Admit the service before taking requests {#capacity}
@@ -99,9 +99,13 @@ Size public classes ahead of demand. Do not publish a roster.
 For heterogeneous budgets, require both inequalities simultaneously.
 
 ```text
-sum(q[u] for u in U) + R                         <= W
-sum(min(q[u], q_ctx[u,C]) for u in U_C) + R_C    <= C_ctx[C]
+sum(q[u] for u in U)   + R    <= W
+sum(q[u] for u in U_C) + R_C  <= C_ctx[C]
 ```
+
+Each subject may spend its entire q in any one admitted C.
+Cover that possibility in each C without multiplying the
+subject's spending rights or preallocating identifiable slots.
 
 R and R_C are separately enforced ceilings for other authorized
 occupancy of the corresponding resource, zero by default. They
@@ -137,9 +141,9 @@ Unlimited network loss or an unavailable quorum can still stop use.
 ### Order and recovery {#order}
 
 1. Check the current eligibility, use, source operation, time and
-   attempt limits. At eligibility reserve one unit of q and q_ctx
-   atomically with the private reservation before granting a ticket.
-   If either limit would be exceeded refuse before reserving either.
+   attempt limits. At eligibility refuse excess demand before
+   any hold. Reserve one unit of q atomically with the private
+   reservation before granting a ticket.
    Recover the same attempt or refuse a conflicting reuse.
 2. On valid redemption, serialize the issuer's C_ctx and W checks
    together across I1 and I2. Reserve both units before signing.
@@ -152,7 +156,7 @@ Unlimited network loss or an unavailable quorum can still stop use.
 3. Fence the attempt durably before any possible signature. Require
    the exact deposit receipts, ordered consumption, covering status
    and current release checks in P112. A signature alone authorizes
-   no release. After signing, charge all four units through epoch
+   no release. After signing, charge all three units through epoch
    end even on failed deposit, rejected consumption, non-use,
    withdrawal, expiry or lost reply. Never reuse that position.
 4. An uncertain signature keeps every affected unit occupied.
@@ -165,7 +169,7 @@ Unlimited network loss or an unavailable quorum can still stop use.
    and irrevocable exclusion of every signer, ticket and pending
    writer, including a delayed retry or restored copy. Release both
    issuer units together first, or prove no reservation could exist.
-   Only then may eligibility release both quota units together once.
+   Only then may eligibility return the single unit of q once.
    A crash between those steps leaves the quota charged until proved
    settlement. Never release quota against uncertain capacity.
    Use only evidence permitted within each office's view and lease.
@@ -195,8 +199,9 @@ service that depends on evidence it must erase too soon.
 
 ### Replacement {#replacement}
 
-Before withdrawing S, take both quota units and both capacity
-units in that order. Reserve capacity without assigning a position.
+For planned replacement, hold one unit of q before withdrawing S.
+Then reserve one unit each of C_ctx and W together without
+assigning a position.
 This precedes the fresh ticket and substitutes for the initial
 holds in steps 1 and 2. Require an authenticated scope and a
 single binding between the two holds before irreversible action.
@@ -215,6 +220,16 @@ to withdraw alone, including after key loss, needs no successor
 quota, capacity or ticket. DOK-07 owns proof of that authority
 and the exact source transition.
 
+For a separately authorized continuation after a standalone
+stop or a failed second stage, require the same full accounting.
+Prove the old stop, complete exclusion, drain and no possible
+successor signature. Fence prior attempts. Under the original
+binding allow at most one signed successor in the epoch across
+both paths. Require fresh consent, both new holds, the remaining
+usable window and a new ticket. Never repeat the stop, reopen
+the scope or spend a prior hold. Resolve any refund separately.
+A possible earlier signature permits recovery only.
+
 ### Views and deadlines {#views}
 
 Apply the [r3 clocks](../112-nymosium/alpha-baseline.md#clocks)
@@ -231,11 +246,9 @@ at each boundary, including crash copies and diagnostics.
   A quota tally cannot extend enrollment, a ticket or a private join.
 - The proposed minimum beyond settlement is the subject total at
   eligibility and occupancy at the issuer, through the budget horizon
-  at most. When q_ctx equals q for all C, enforce the subject limit
-  once and omit the extra eligibility tally. A tighter cap needs
-  subject-by-context state even when a ticket expires unused.
-  One count can reveal a sole request. Aggregation alone gives no
-  permission to retain it. Review both totals, issuer occupancy,
+  at most. Forbid a subject-by-context tally, including one
+  reconstructed from unused tickets. Even one count can reveal
+  a sole request. Review the subject total, issuer occupancy,
   rate state, any settlement signal and observable refusals with
   P112 before adoption. Erase at the earlier applicable deadline.
   If safe further spending then cannot be established, defer it.
@@ -250,8 +263,8 @@ at each boundary, including crash copies and diagnostics.
 
 Use fresh independent fixtures unless a row specifies a prefix.
 P and Q here denote two subjects. X and Y are two distinct C.
-Each permits both subjects. Use q = 3, q_ctx = 2 in each context,
-C_ctx = 4 each, W = 6, zero reserves, one epoch, one pool, I1 and
+Each permits both subjects. Use q = 3, C_ctx = 6 for each C,
+W = 6, zero reserves, one epoch, one pool, I1 and
 I2, current grants, valid predecessor rights, healthy custody,
 fresh coverage and ample time. Use different valid attempts unless
 marked retry. These are model inputs, conditional on the view review.
@@ -260,26 +273,24 @@ C_ctx values here and in the allocator controls are symbolic,
 with matching model limits unless testing a mismatch. Never
 encode them in a profile that requires 2048.
 
-Also run IQ01 with q_ctx = q = 3 and both C_ctx = 6.
-Use a valid second renewal as the third X request. All three
-succeed without a subject-context tally. P cannot issue in Y.
-Q can still use all three units in X. Reducing either C_ctx to
-4 with this profile must fail the initial coverage check.
+**IQ01 · Detect undersizing.** Reduce X to four positions in the model.
+A sizing rule that assumes two units per subject in X would
+admit both P and Q. After three issues for P, only one place
+remains for Q. Require refusal at sizing. Detect an extra
+per-subject cap of two by the third valid X request in the
+six-position fixture.
 
-**IQ02 · Isolate the head check.** Repeat the same-head race
-with both IQ01 sets. Start with one signed certificate. In the
-reference order reject a stale predecessor before new holds if
-already known. If the race is discovered after reservations,
-fence the loser before signing and prove cancellation for full
-compensation. In both runs expect net charges of two per axis
-including the first certificate. With only one X unit left,
-even a missing head check can give two. With q_ctx = 3 and
-C_ctx = 6, remove only the predecessor check. Require the test
-to detect two children and three charges. Separately crash after
-the winner signs while both have reservations in the larger
-fixture. Without settlement proof keep the loser's holds,
-three per axis including the winner.
-Reconcile before further signing when its signature is uncertain.
+**IQ02 · Isolate the head check.** Start with one signed
+certificate. Reject a known stale predecessor before new holds.
+If discovered after reservation, fence the loser before signing
+and prove cancellation for full compensation. In both runs expect
+net charges of two per resource including the first certificate.
+Both contenders have credit and room. Remove only the predecessor
+check and detect two children and three charges. Separately crash
+after the winner signs while both have reservations. Without
+settlement proof keep the loser's holds, three per resource
+including the winner. Reconcile before further signing when its
+signature is uncertain.
 
 **IQ03 · Retry after settlement.** Run each branch through I2
 after a key change following I1's attempt in X. With proved
@@ -312,29 +323,40 @@ post-cut delay and abandonment separately. Seed repeated unsigned
 cancellations with full refunds and detect unbounded work if the
 attempt guard is removed. No measured service bound follows.
 
+**IQ04 · Continue once.** Separately start with Q's only issue
+in X. After a standalone withdrawal race two authorized requests
+to continue through I1 and I2. Repeat after terminal failure of
+stage two with a proved unsigned, fully compensated attempt.
+With complete exclusion, proved drain and enough time, require
+one winning reservation for that successor. Settle the loser.
+After signing and reply loss, retry the winner. Expect two units
+each on Q, X and W in each run, including the original. Refuse a
+second successor despite spare credit. With uncertain prior
+signing keep the old charges and permit no new signature.
+
 | ID | History and required result | Replay |
 | --- | --- | --- |
-| IQ01 | P issues in X and renews there. At one and two charges both succeed. A second renewal in X fails on q_ctx with four free positions. A first in Y succeeds. Renewing there fails on q. Q issues in X. End with P at three, Q at one, X at three, Y at one and four positions occupied. | WB10, N06 |
+| IQ01 | P issues in X and renews there twice. All three succeed. Refuse P in Y despite empty Y and three free pool positions. Q issues in X and renews twice. Require P = Q = 3, X = W = 6 occupied and Y empty. Separately let P issue twice in X and once in Y. A renewal in Y fails before any issuer hold. | WB10, N06 |
 | IQ02 | From one P issue in X race two renewals against the same head, then retry the winner through the other front after reply loss. Require one successor certificate for the same source, one extra position and no extra retry charge. Repeat at total two with one in X and one in Y, racing independent renewals. Exactly one can take the third unit. Repeat after key change, valid re-enrollment, grant handover and restart. A stale copy defers until current. | EC03–04, WB04/10, N04/06/10 |
-| IQ03 | Crash before each reservation, after each durable step and on both sides of signing. With all writers fenced and proved unsigned, complete compensation twice. Expect zero remaining units on all four axes. Without proof retain the affected charges. After possible signature expect one on every axis even with missing deposit, rejected consumption or expired pickup. Refuse a delayed signer after cancellation. No second result after restore. | WB04/07/10, N04/09/11 |
-| IQ04 | P uses two units in X and one in Y. Q issues in X, then reserves a replacement there. X now has four units committed or promised, W has five. Run the burst through both fronts while Q waits. With the admitted burst, Q completes on time, using its second X unit, and may still issue in Y. Omit either reservation or fail the strict time bound before withdrawal and Q keeps S. Fail after withdrawal and Q gets no successor or revival. Withdrawal alone remains available at exhaustion. | EC07–08, WB05/06/10, WC02, N06/09 |
-| IQ05 | With the same two subjects reject W = 5, X capacity 3, or R = 1 with W = 6 before intake. With R = 1 and W = 7 accept the sizing. In isolated allocator controls try X at (X, pool) occupancy (4, 4), then (2, 6), leaving the other axis free. Refuse the full axis before signing or consumption. Seed two writers claiming one position and detect it. | SC01, WB04/10 |
+| IQ03 | Crash before each reservation, after each durable step and on both sides of signing. With all writers fenced and proved unsigned, complete compensation twice. Expect zero remaining charges on q, C_ctx and W. Without proof retain the affected charges. After possible signature expect one on every axis even with missing deposit, rejected consumption or expired pickup. Refuse a delayed signer after cancellation. No second result after restore. | WB04/07/10, N04/09/11 |
+| IQ04 | P uses two units in X and one in Y. Q issues in X, then reserves a replacement there. X now has four units committed or promised, W has five. Run the burst through both fronts while Q waits. With the admitted burst, Q completes on time, using its second unit of q. Issue for Q in Y and expect X = 4, Y = 2 and W = 6. Omit either reservation or fail the strict time bound before withdrawal and Q keeps S. Fail after withdrawal and that attempt yields no successor or revival. Withdrawal alone needs no free units. | EC07–08, WB05/06/10, WC02, N06/09 |
+| IQ05 | With both subjects refuse W = 5, X capacity 5, R = 1 with W = 6 or R_C = 1 with X capacity 6. With R = 1, W = 7 and R_C = 0 accept the sizing. In isolated allocator controls try X at (X, pool) occupancy (6, 6) with W = 7, then (2, 6) with W = 6. In each, refuse the full axis before signing or consumption. Seed two writers claiming one position and detect it. | SC01, WB04/10 |
 | IQ06 | Use the [load controls](#load) at each boundary. Detect an extra admitted subject, a duplicated pool, omitted pending work, and a byte budget one below the required head. Require a positive receipt by Q within its declared window at the admitted maximum. Report missing service bounds as unresolved. | TW01–08, SC01–03, WB07/08/10 |
-| IQ07 | Compare two consecutive sparse epochs, including a reserved but unused request, ambiguous signing, a denied retry and a silent control. Inspect both offices separately and together with public status. Check backups before, at and after L and epoch end. Detect a subject leaked to I2, a retained singleton context history, a distinguishable occupancy bit and a revived allowance after restore. | EC08, WB02/10/11, N02/16/17 |
-| IQ08 | At the last unit change key, device, grant and front separately. None restores credit. At the boundary refuse the old ticket. A fresh epoch with current authority permits a first issue. Replay an old request and a repeated report under the same certificate. Neither creates a new issuance allowance or charge. Recheck the ADC basis independently when the admitted inventory changes. | EC06–08, WB05/09/10, WC11, N04/06 |
+| IQ07 | Compare two consecutive sparse epochs, including a reserved but unused request, ambiguous signing, a denied retry and a silent control. Inspect both offices separately and together with public status. Check backups before, at and after L and epoch end. Detect a subject leaked to I2, a second subject-by-context counter even if unused, a retained singleton context history, a distinguishable occupancy bit and a revived allowance after restore. | EC08, WB02/10/11, N02/16/17 |
+| IQ08 | At the last unit change key, device, grant and front separately. None restores credit. At the boundary refuse the old ticket. A fresh epoch with current authority permits a first issue. Replay an old request and a repeated report under the same certificate. Neither creates a new issuance allowance nor a charge. Recheck the ADC basis independently when the admitted inventory changes. | EC06–08, WB05/09/10, WC11, N04/06 |
 
 ### Load controls {#load}
 
 - Against a signed limit of 2048 reject C_ctx = 2047 and 2049
   even if other limits fit. With C_ctx = 2048 and zero reserves,
-  q_ctx = q of 16, 32 and 64 admits at most 128, 64 and 32
+  q of 16, 32 and 64 admits at most 128, 64 and 32
   full allowances respectively in C.
 - Set W = 131072, q = 288, R = 0. Isolate pool sizing with
   66 contexts. Assign seven places to each of the first 65
   contexts and one to the last. Each place can use only its
   assigned context. The first 455 allowances need 131040 slots
   and leave 32. Refuse 456 at 131328 on the pool alone.
-- Isolate one C with C_ctx = 2048 and q_ctx = q = 288.
+- Isolate one C with C_ctx = 2048 and q = 288.
   Seven full allowances need 2016, eight need 2304. Refuse
   the eighth guarantee. In a separate allocator fixture accept
   position number 2048 in allocation order and refuse attempt
@@ -349,11 +371,12 @@ attempt guard is removed. No measured service bound follows.
 
 Full q coverage in each C avoids an extra subject-context tally
 but can demand more capacity or a smaller admitted population.
-A tighter q_ctx protects Q with less space at the cost of the
-additional private view and fewer renewals. Conservative charging
-can cost a subject credit even without a returned certificate.
-Test the two options separately. Never silently drop a tighter
-limit while retaining its smaller capacity plan.
+A tighter per-context allowance (`q_ctx < q`) would let the
+profile promise less room. It would also require a private
+record of demand per subject and context. Exclude that variant
+from r1. In earlier models substitute `q_ctx = q` in the sizing
+formula only. Conservative charging can cost a subject credit
+even without a returned certificate.
 
 ## Failure modes and mitigations
 
@@ -365,8 +388,7 @@ restore traffic for correlations even on the refusal path.
 
 ## Open questions
 
-Can P112 authorize the minimum state for each option under r3?
-Test full coverage with q_ctx = q first. Check subject totals,
+Can P112 authorize the remaining state under r3? Check subject totals,
 rate limits and the pre-ticket replacement hold separately,
 including a hold beyond 300 seconds. A continuing one-issue
 fence alone does not establish a right to retain attempt data.
@@ -380,8 +402,8 @@ missing bound or owner decision before choosing live values.
 
 **Proposed r1 · 2027-01-01.** Review [units](#units) through
 [views](#views) and IQ01–IQ08 including [load controls](#load).
-Record the subject and context horizons, refund evidence, choice
-of cap and privacy disposition before any freeze. Keep live
+Record the accounting horizons, refund evidence and privacy
+disposition before any freeze. Keep live
 numbers, encodings and execution outside the design decision.
 
 Use P015-012 and ADC-015 at `68e1a7e0`, P112-001 r3, P113-001 r4

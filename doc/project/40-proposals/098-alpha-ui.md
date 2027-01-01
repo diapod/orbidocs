@@ -727,7 +727,8 @@ changes. Check the explanation against N02, N07 and N17.
 
 For the [DOK-06 candidate](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#views)
 explain before consent that issuance, renewal and replacement
-share an allowance across devices. A lost reply or uncertain
+share one allowance across contexts and devices in that
+federation and epoch. A lost reply or uncertain
 signature can cost a unit even when no certificate arrives.
 An uncertain first signature can also prevent another start
 in this context for the rest of the epoch, even with unused
