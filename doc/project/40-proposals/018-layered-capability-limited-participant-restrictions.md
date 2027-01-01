@@ -190,6 +190,13 @@ report-specific status. Procedural closure alone never proves application.
 This Alpha integration goes beyond the qualified local profile.
 The existing procurement and response vocabulary stays unchanged.
 
+**DOK-05 candidate for P018-15.** In
+[SC05](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#acceptance)
+correct the authorized decision source and verify the private
+receipt. Preserve independent effects across restart. A corrected
+decision does not clear a published exclusion or restore withdrawn
+support. Keep fresh authorization separate from historical repair.
+
 ### 6. Relationship to Existing Peer Governor State
 
 This proposal complements the existing peer-quality downgrade path.

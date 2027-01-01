@@ -323,6 +323,18 @@ replacement and observed traffic. Keep the terminal age test and
 the live ADC guard distinct. Record a positive end-to-end window
 in WB10 and the forced stop in WC04 before claiming runtime support.
 
+#### Current standing and closure (DOK-05 candidate) {#whisper-standing}
+
+Reuse the admitted projection and per-epoch evaluator with the
+[P015-019 standing checks](../../40-proposals/015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing).
+Keep pending input outside the admitted inventory. Exercise SC04–05
+and SC08 at each consumer, including retraction and correction on
+restore. Use SC02–03 and SC06 for missed publications, lost
+instructions and historical replay. Compare idle and active
+traffic under SC07. Keep the issuer's SC01 coverage check out of
+the reader's view. These checks remain open for WB06/08 and
+WC04/05/08/11.
+
 #### Accountable route checks (DOK-03 candidate) {#whisper-routes}
 
 Exercise [WR01–WR08](../010-anon/whisper-accountable-routes.md#acceptance)

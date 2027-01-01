@@ -612,6 +612,12 @@ Keep counting and release audiences separate. Preserve legacy
 rules, including the limits of exact exclusion after reset.
 Qualify EC05–08 separately.
 
+**DOK-05 · Candidate.** [P015-019](../../40-proposals/015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
+keeps a rejected retraction outside the inventory. Loss of an
+already admitted binding suspends the dependent count until
+repair. Display an unavailable result separately from zero.
+Check both paths under SC04 and the historical limit under SC06.
+
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.md`
 - `doc/project/30-stories/story-014-dormant-contest-entry.md`

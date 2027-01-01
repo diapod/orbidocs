@@ -313,6 +313,12 @@ At EC04–05 verify that neither a later grant nor a retained receipt
 can certify a new use under the old epoch. Current influence
 requires independent status coverage.
 
+For the [DOK-05 candidate](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
+retain the verified binding from admitted bytes to the certificate,
+source, epoch, cohort and slot under the admission proof. Check
+SC04 and SC06 after restoration. A final can support historical
+verification only. It cannot certify current standing.
+
 For the post-Alpha [persona pilot](112-nymosium/nym-personas-and-operation-proofs.md#linkage)
 check [P035 admission](035-agora-topic-addressed-record-relay.md#persona-admission)
 before a new effect. Earlier intake can attest to the historical

@@ -2799,6 +2799,12 @@ Separate time to durable intake T0 from final decision and commit
 at T1 where the witnessed profile applies. A local enqueue alone
 cannot establish either time.
 
+Under [DOK-05](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
+test SC04 on local, delayed, remote and restored intake. A bad
+slot cannot add a statement or retract another. An already
+admitted record whose binding is lost makes the dependent view
+incomplete. Keep the receipt and suspend new weight until repair.
+
 ### Opinion and comment admission {#discussion-admission}
 
 **Post-Alpha proposal, 2026-12-29.** Under §2 rule 10 on pseudonymous

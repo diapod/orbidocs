@@ -657,6 +657,12 @@ Oddziel grono, którego zgłoszenia liczymy, od odbiorców ujawnienia.
 Zachowaj dawne reguły i wskaż ograniczenia wyłączenia tylko
 pierwotnego źródła po resecie. EC05–08 wymagają osobnego odbioru.
 
+**DOK-05 · Kandydat.** Według [P015-019](../../40-proposals/015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
+odrzucone odwołanie poparcia pozostaje poza inwentarzem.
+Utrata wiązania przyjętego wpisu wstrzymuje zależne liczenie
+do czasu naprawy. Odróżnij niedostępność wyniku od zera.
+Sprawdź obie ścieżki w SC04 i granice dowodu historii w SC06.
+
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.pl.md`
 - `doc/project/30-stories/story-014-dormant-contest-entry.md`

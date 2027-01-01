@@ -1,0 +1,433 @@
+# P015-019 – Whisper status and epoch closure
+
+**DOK-05 · Revision 1 candidate · 2027-01-01.** Open for review.
+This proposal concerns the accountable Alpha family only.
+
+Based on:
+- `doc/project/10-challenges/002-sybil.md`
+- `doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md`
+- `doc/project/40-proposals/112-nymosium/alpha-baseline.md`
+- `doc/project/40-proposals/081-horizontal-protocol-primitives.md`
+
+## Executive summary
+
+A reader can miss a public round and still verify the next complete
+view. An issuer cannot skip an instruction and certify that view.
+Check issuance before return, admission before counting and the
+current standing of admitted contributions before each fresh effect.
+At epoch end erase private withdrawal links on time even when that
+leaves the final result unproved.
+
+## Context and problem
+
+[P015-012 r1](publication-context-continuity.md#boundary-vectors)
+requires evidence for a committed issue, two independent exclusions
+and one effective source per holder in each context. The
+[P112-001 r3 clocks](../112-nymosium/alpha-baseline.md#clocks)
+end private links by the epoch boundary. A withdrawal committed
+one second earlier can still be in transit at that boundary.
+
+**Existing evidence.** The [P015-006 lifecycle](../015-nym-certificates-and-renewal-baseline.md#v2-status-lifecycle-and-portable-epoch-closure-2026-10-30)
+fences terminal writes. At Node `2c4f53c71`,
+`nym-core/src/status.rs` checks cumulative exclusions on advance.
+These are reuse points. Neither proves which private instructions
+an accountable issuer applied. Keep the old profiles, locators,
+signatures, replay rules and offline results unchanged.
+
+## Proposed decision
+
+### Scope and slot ownership {#scope}
+
+Use the [P, C, e and G definitions](publication-context-continuity.md#identity).
+Before any private demand, admit one schedule and complete slot
+domain per federation, logical issuer, P and epoch e. Pin a bounded
+ordered list of public cohorts, width per cohort, bit order, parts,
+authority and initial predecessor. Resolve this domain under
+the admitted policy in G. No new grant identifier is needed.
+Each cohort can serve many C. No public partition or resource name
+derived from C, person, source or first issuance. A front, key,
+route or process change preserves the domain and its order.
+
+The two issuer fronts share one durable order. Reserve capacity
+before signing.
+Draw uniformly from free positions across the applicable common
+pool, with no private ranges. Atomically claim (cohort, e, position)
+before the signer can act. Only proved cancellation before signing
+can release that claim. Fence an uncertain signature. From signature
+through epoch end never reassign the position, even on failed deposit,
+expiry or reset. A retry resolves the same reservation. A renewal
+uses another position for the same source. Occupancy sets no public
+bit. Refuse exhaustion before signing or spending the ticket.
+Preserve the same capacity fence after recovery. Keep private
+joins only for their permitted purpose and term.
+
+The signed certificate binds that position, issuer, P, exact use,
+source and activation interval. At the issuer bind the deposited
+result and the ordered consumption to those exact bytes. Keep the
+[issue check](publication-context-continuity.md#time) private. Before
+return prove in the shared order that this consumption and allocation
+belong to the issuance prefix applied at the selected signed cut.
+A same-tick commit needs proved precedence. Recheck clearance and
+the actual head on recovery. No consumption, uncertain order or
+missing coverage means no release. Do not publish a per-issue
+revision, occupancy proof or private log digest.
+
+In the Alpha fixture the spacing of cuts is at least the maximum
+certificate lifetime. At most one cut falls in the half-open
+interval from signing to expiry. A reader checks a cut in that
+interval for first use and honors any stronger local floor.
+Activation can be later. A cut before signing cannot cover that
+position. The issuer alone checks the order within a tick. If
+that cut missed consumption, no later cut can fit this attempt.
+For continued weight use the verified admission and a fresh head.
+Any other cadence needs an explicit coverage argument.
+
+A reader trusts the mandated issuer to enforce that release fence.
+Check the admitted certificate, exact use, activation, common
+status floor and slot against the current signed domain. A clear
+bit proves neither issuance nor admission. Exercise the private
+producer separately, including a signed result withheld before
+consumption. A producer bypassing its fence is a trust failure.
+
+### Build one complete head {#coverage}
+
+Use the existing [withdrawal path](../112-nymosium.md#admission).
+For each scheduled cut distinguish these obligations.
+
+1. The authorized decision owners attest complete ordered prefixes
+   of all required streams including corrections and empty rounds.
+   The profile fixes the stream set and common time basis in advance.
+   Check source, scope, revision, predecessor, effective interval
+   and mandate at the responsible private boundary. A later receipt
+   cannot move an effective time. Exclude an event at the exclusive
+   end from that prefix.
+2. The private executor and eligibility office verify their respective
+   inputs, apply the covered operations across affected keys and
+   outstanding rights and attest completion. Eligibility addresses
+   only live opaque handles at the issuer. The issuer applies ordered
+   invalidations across all affected slots, including earlier
+   certificates still carrying influence. Preserve the
+   [separate views](../112-nymosium.md#knowledge-matrix).
+   Keep individual receipts with their authorized owners. No shared
+   case key, reason, participant, receipt list or sanction label
+   accompanies a slot update.
+3. Each boundary authenticates the input prefix it completed and
+   its output through the same scheduled horizon. Require complete
+   application under one issuer order against issue, renewal and
+   reset. Resolve concurrent issues on the correct side of the
+   exclusion. Refuse refresh on an unfilled sequence gap, including
+   one concealed by a later empty batch. An authenticated complete
+   cumulative replacement can repair a lost batch only if it proves
+   all intervening effects, order and corrections.
+4. Sign only after every required path proves coverage through
+   the declared instruction cut. Let h be the exclusive horizon guaranteed
+   by the least advanced applied stream, rounded down to a common
+   admitted boundary after clock uncertainty. Carry that boundary
+   as `covered_until`. An issuance cut b can follow h. Their order
+   and worst separation must fit the approved schedule. Missing
+   mandatory instruction evidence differs from an agreed lag.
+   Never use the issue prefix, grant cut, receipt time or
+   signature time as h. Include the effects of
+   every relevant earlier decision. Apply known exclusions
+   immediately. Do not omit a known stop to publish an older cut.
+   Withhold an incomplete head and suspend dependent effects on
+   loss of required coverage.
+
+The producer checks actual completion under the existing mandates.
+The reader checks the issuer's signed assertion of completion.
+No new independent proof of honest production is claimed.
+Keep private working records within the earlier applicable L,
+T or D cutoff. Test producer faults with isolated synthetic traces.
+
+### Signed values and delivery {#heads}
+
+Use distinct live and final signature purposes. Bind the following
+semantic fields in a single consistent head covering **all** cohorts
+of the admitted scope. Physical segmentation is optional.
+
+| Field group | Required meaning |
+| --- | --- |
+| Common | Family and version, kind, federation, issuer, mandate, P, e and bounds, schedule and full slot domain, ordered revision, previous published revision and digest or initial pin, covered_until, both complete maps, scope assurance, signer and signature. |
+| Live | Scheduled status cut, issue time, inclusive start and exclusive expiry bounded by the underlying authority, leases and attestations. No claim about future decisions. |
+| Final | Terminal order after all live heads, last scheduled epoch boundary, covered_until equal to epoch end and actual closure time at or after end. No live interval. |
+
+For a cohort of width W, send W bits per axis. In the model index
+from zero in increasing position order. On each axis 1 excludes
+and 0 records no exclusion. A free position and an unbarred occupied
+position look the same. Never clear a bit. Bind part indices, total
+and exact contents under the head. No occupancy, case, reason,
+private predecessor or source grouping. Fix the encoding and
+signature inputs at B1 after review. Identify a published head
+by its canonical signed content excluding signature randomness.
+Check the signature separately even on replay.
+
+Bind [one-source assurance](publication-context-continuity.md#replacement)
+to the very same head, scope, cut and complete domain. Require
+`proven` for fresh counting. Missing, stale or `unknown` assurance
+defers it. A proven violation or `violated` suspends the affected
+scope pending independent repair. A signature cannot promote
+incomplete evidence. Exercise the entitlement, ordering and drain
+checks at the issuer. Never combine shards from different heads.
+
+Schedule the same full distribution even for idle cohorts. Fetch
+all parts via the authorized [public route](../../60-solutions/010-anon/whisper-accountable-routes.md#status)
+on that schedule. Deny context status and closure lookups for the
+new family before consulting occupancy, including aliases, caches
+and HEAD. A cold start, manual refresh, missing part or retry never
+triggers a private lookup or a direct fallback. Keep legacy routes
+available only on their admitted families.
+
+### Advance and recover {#advance}
+
+The P081-022 host verifies bytes, purpose, mandate, domain, complete
+shape, schedule, time bounds, coverage and order before
+installing a head atomically. Keep a durable floor including
+the digest, both maps, time, coverage and terminal state. An identical replay is
+inert and cannot renew freshness. Reject rollback. Quarantine
+authenticated contradictory histories. An unauthenticated packet
+cannot poison an already valid floor.
+
+A later head, including a final, names the last actual publication.
+Check strict revision advance, nondecreasing times and coverage
+and inclusion of all known exclusions on each axis. A known
+predecessor must match exactly. A named predecessor behind the
+local head or at or above the incoming revision is contradictory.
+On a jump over unseen publications require the issuer's
+authenticated cumulative statement and consistency with every
+retained observation. Check any later supplied intermediate
+against both neighbors before using it as history.
+A jump does not prove event order in the gap or
+exclude an unseen fork. If a scheduled publication was skipped,
+do not invent a predecessor.
+
+Restore against an independently current authenticated checkpoint
+of the issuer order, including terminal and conflicting heads.
+Two matching stale replicas cannot establish it. Without a trusted
+floor or on unresolved conflict suspend the affected view. Preserve
+independent historical evidence. Reconcile under current authority
+before resuming. Never install a lower floor.
+
+For each live effect apply the [freshness guards](publication-context-continuity.md#freshness)
+for that operation. Check the independent administrative cut
+where required. Honor earlier lease and mandate ends. Require
+the latest possible use strictly before h + 900 seconds, even
+offline. Charge uncertainty once.
+An already verified exclusion acts immediately. Record local stop
+and actual delivery separately. See the [DOK-04 probes](accountable-release-window.md#acceptance).
+
+### Reader and correction boundary {#standing}
+
+Before admission verify each publish, correction or retraction at
+its authorized boundary, including the independent final guard
+where required. Persist the integrity-bound projection of scope,
+source, certificate digest, cohort, e, position and admission
+proof digest with its record. Rebuild only from authorized evidence.
+Keep that projection under the record's own proof horizon. It grants
+no access to issuer joins.
+
+- Refuse a missing mandatory signed field or substituted slot.
+  Defer missing retrievable auxiliary evidence outside the admitted
+  inventory, bounded by the original deadline. Revalidate on retry.
+  Neither adds an exclusion, advances the inventory or changes the
+  current commitment or latch.
+- Open a verified view only with a complete admitted inventory
+  and current applicable status. Broken integrity of a retained
+  dependency, missing required coverage or stale evidence yields
+  `Unknown` for the affected view. Suspend fresh effects. Do not
+  turn uncertainty into zero, omit a damaged record or infer fault.
+- Within a verified view deny covered new submissions on the
+  submission axis. Check existing weight on the influence axis
+  independently of certificate expiry. Preserve admitted retractions
+  even if their signing certificate later expires or is revoked.
+  Apply exclusions before selecting representatives. Use the
+  [P013 counting rule](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
+  on the whole eligible set in one audience, C and e. No change
+  to legacy counts or the new N + 1 rule.
+
+Under [P018-15](../018-layered-capability-limited-participant-restrictions.md#implementation-status)
+apply a correction only to the authorized decision source.
+Recompute affected effects and return the required private receipts.
+Preserve independent restrictions. Correct historical explanations
+without clearing either map, reviving a certificate, undoing an
+admitted retraction or restoring withdrawn support.
+After full source withdrawal a fresh contribution needs an admitted
+successor after drain or a fresh epoch. DOK-07 owns the transition.
+
+### Close without extending L {#closure}
+
+At epoch end stop live use and assignment. Fence further live writes
+and erase all private joins by their own deadlines, including after
+restore. To sign a final require complete coverage to epoch end,
+including the empty case, and exact cumulative application on both
+axes. Earlier live publications can be missing. A decision at or
+after end cannot change the old maps. Apply continuing restrictions
+independently to later epochs. A disputed boundary defers closure.
+
+Separate two delayed paths.
+
+- **Late confirmation.** Before erasure the authorized roles have
+  applied every required update to the cumulative maps. Only the
+  aggregate result eligible for publication and evidence of the
+  covered boundary may survive for finalization. A later scheduled
+  confirmation can complete the evidence if it establishes that
+  no intervening update is missing. Bind the exact maps and cut.
+  No list of handles, pending private deltas or per-decision slot
+  assignments survives. Verify the retention basis before B1.
+- **Late first mapping.** A needed instruction first arrives after
+  erasure and only the erased link could identify its slots. No
+  final can be certified from the remaining evidence. Keep closure
+  unresolved. Do not extend L, open a deposit, assume a clear bit
+  or invalidate the entire cohort to manufacture an exact answer.
+
+**Counterexample.** Two holders have one live position each.
+Swap their private mappings while keeping both published maps
+clear. After erasure the same late restriction on one holder
+requires different maps in the two histories. Even a complete
+decision log cannot distinguish them without the missing link.
+Late confirmation cannot stand in for this test.
+
+After full proof, durably seal one terminal value in the shared
+order before publication. Persist the exact signed result before
+delivery. After an ambiguous response the other front recovers
+the decision without another terminal choice. Publish at a common
+scheduled opportunity. Refuse a different final or any later
+live append.
+A verified signed conflict defeats reliance on that closure.
+
+Offline readers check the same scope, authority at signing,
+predecessor and floor, both maps and complete coverage, with
+epoch end ≤ closure time ≤ evaluation time under proved clock
+bounds. A zero for an admitted slot proves no exclusion on that
+axis through the epoch. A one alone cannot date the change.
+Use retained timed evidence for order relative to admission.
+Missing proof leaves that question open. A final grants no new
+submission, weight or right in the next epoch.
+
+## Acceptance {#acceptance}
+
+Use independent synthetic runs. Use seconds, exact time unless
+varied, e = [0, 86400), valid grants, current independent guards,
+two cohorts of eight positions each and live cuts 0, 300, ...,
+86100. The fixture numbers live revisions from 1 at 0. A skipped
+publication consumes its schedule position. Terminal revision
+289 is reserved for the final. At a live cut b take issuance
+through the ordered cut and instructions through h = b unless
+varied. This isolates semantics under an assumed common round.
+Repeat with separate rounds and measured costs under TW06.
+For unrevised axes start with all zeros. Name set positions by
+index within the first cohort unless stated otherwise.
+
+| ID | Input, change and expected result | Consumers |
+| --- | --- | --- |
+| SC01 | Prepare at 240, consume at 270 and include position 3 at 300. Permit return after verified installation and clearance. At commit 300 permit that cut only in the order commit then cut. Reverse or obscure the order, or use the opening map instead, and withhold. Race I1 and I2 for the last position. One reservation wins. Retry after lost response returns only its original live result. Before signature proved cancellation frees the position. Ambiguity, failed deposit after signature and restart do not. All these claims alone leave both public maps clear. | WB03/04/10, N02/04, TW01–03 |
+| SC02 | Start from revision 2. At 600 set submission bit 3. At 900 add influence bit 3. Compare receiving all heads, missing revision 3 in transit and no publication at 600. At revision 4 both maps contain 3 in each run. Its predecessor is 3, 3 and 2 respectively. At revision 5 drop either known bit or a cohort. Reject that head. Separately drop a required application receipt before signing. Withhold publication even after a later empty batch. Recover only with complete evidence. No inference of when the bit changed from a jump. | WB06, WC04, N11 |
+| SC03 | Give two readers revision 4. Replay identical bytes, then try revision 2. No refresh or rollback. Independently seed a signed fork at 4, a successor naming 2, and a known predecessor with the wrong digest. Suspend on each conflict. Restore both local replicas at 2 against independent floor 4. No use until consistent recovery. Separately with h = 0 isolate the outer guard at 899, 900 and 901. Only 899 passes. Error 5 moves first suspension to 895. Re-signing with unchanged h buys no time. | WB06, WC04, N11, TW05 |
+| SC04 | Admit a report from S on 3, its correction on 5 after renewal and another source on 6. Count two. For a retraction from S authorized on 7, omit the signed slot, then substitute 6. Refuse each and keep the same two, inventory revision, commitments and latch. Withhold an auxiliary proof alone. Defer outside inventory, then admit exactly once on timely completion. Count one even after revocation of the retraction certificate. Damage that admitted binding on restore. Expect Unknown until verified repair. | WC05/11, N06, EC07 |
+| SC05 | Use the initial SC04 pair. Expiry of both S certificates alone preserves two. In a separate run apply a P113 restriction before expiry. Bar covered new submissions and preserve two. After certificate expiry a confirmed quarantine on the topic withdraws S on 3 and 5, including expired certificates. Count one. Preserve the other topic. In a fixture where a separate restriction still applies, correct only the quarantine and replay its stale instruction. Correct the explanation once, keep the independent restriction and count one. Only after independent clearance and drain can a fresh successor report restore two. A missing cohort or unknown assurance prevents a fresh count. Violated assurance suspends the scope. | WB05/06, WC05/11, N09/12, EC07–08 |
+| SC06 | Run the boundary histories below through one issuer front. Where signing succeeds, crash before distribution and recover on the other front. On sufficient proof require the identical final and a positive offline check. Refuse an early final, wrong epoch, changed final, later append and live use of a final. Replay a signed conflict and withhold the disputed conclusion. Prove the unaffected next epoch independently. | WB06/08, WC05, N09/11, EC08 |
+| SC07 | Replay empty, reserved but unused and issued but unpublished runs with identical public inputs and no exclusions. Compare every signed payload, part size and fetch schedule including final and restore. Require equality before randomized signing. Compare refusals on both context routes, aliases, HEAD and cache hits and misses. A legacy control must still work. Seed a request-driven fetch and an occupancy digest. Detect both. Repeat with published acts, two rare contexts, one idle reservation, an urgent withdrawal and successive epochs. Report residual V4 and X2 inference. | WB08/10, WC08, N17, TW08 |
+| SC08 | Use SC04 before retraction, N = 1. Two sources meet the new counting test. Replace a contribution at equal total and require a fresh proposal. Separately refresh status alone with unchanged membership and recheck all current guards without replacing consent. Substitute assurance from another cut, or omit influence coverage. No commit. Repeat with two independent readers, delayed intake and legacy one-window replay. Preserve the old family's evidence and results. | WC04/05/11, EC06–08, P013-ADC-015 |
+
+### SC06 boundary histories {#boundary}
+
+Use a previously admitted position 3. Test a submission stop,
+an authorized source withdrawal and the combined effect separately.
+For successful fixtures sign at a scheduled 86700 and verify at
+86701. No live use of the old epoch survives at 86400. Preserve
+authorized historical and protective paths.
+
+1. With complete empty instructions, including an idle cohort,
+   expect clear maps. Omit the live publication at 86100 and
+   require the same maps with the correct earlier predecessor.
+2. Commit a withdrawal at 86099, apply it in the scheduled 86100
+   batch with proof through 86100. Delay proof through 86400
+   until 86700.
+   Erase links by 86400. Only after checking the final proof
+   accept bit 3 on each selected axis. Omit publication at 86100
+   in a repeat. The final still covers the change. Remove proof
+   of application in an independent run and withhold the final.
+3. Commit at 86399. Deliver the first instruction after erasure
+   at 86400. Without already authorized evidence of
+   application expect unresolved closure even at 86700. Require
+   a control that incorrectly certifies clear maps to fail. If
+   a proposed implementation claims full coverage, independently
+   require the correct bit in **both** swapped histories from
+   [the counterexample](#closure) and inspect all retained views.
+   A safe refusal cannot pass that positive service claim.
+4. Instead commit at 86400 or 86401 with no earlier change.
+   With complete prior coverage expect clear old maps. If order
+   across the boundary is unproved, expect no final. For a bit
+   known only from the final in a separate run, compare an
+   admission with a change on either side of it. Without
+   independent timing evidence the reader cannot resolve that
+   order.
+
+For every run keep synthetic step inputs, both orders, applied
+horizons, head identities, decisions, reason classes and erasure
+observations for replay. Never merge real office logs. Proposed
+pure models are `advance_status`, `close_cohort`,
+`verify_cohort_closure` and `open_standing`. Replay identical traces
+at issuer recovery, P081-022, relay admission and the P013 counter.
+A weakened model accepting clock-only closure must fail SC06.
+A model clearing a bit on correction must fail SC05.
+
+## Trade-offs
+
+Full maps cost bandwidth on idle rounds. For W = 131072, two
+one-bit axes take 32768 bytes per cohort before framing. At 288
+live rounds this is 9 MiB per day plus a separate final. This is
+a sizing example for DOK-06, without a capacity decision. Per-case
+reads save traffic at the cost of exposing interests. Public
+issuance counts or changing private log commitments would reveal
+unused activity. A cumulative head instead relies on the issuer
+and cannot by itself expose omitted private instructions.
+
+## Failure modes and mitigations
+
+- An isolated front can replay an old success. Require current
+  authority and an independently recovered floor before new work.
+- Loss of an instruction can look like an idle interval. Require
+  affirmative coverage from every owner even for empty batches.
+- A missing final can outlast all private records. Preserve the
+  admitted historical facts and the gap. A later correction
+  follows its own mandate and cannot rewrite the terminal value.
+- Correlated status changes can identify an author even with
+  padded traffic. Repeat the [N17 comparisons](../112-nymosium/alpha-baseline.md#reservation-views)
+  at the actual roles and deadlines before adoption.
+
+## Open questions
+
+Can the producer establish complete applied coverage for the
+86399 case under r3? Before B1 settle the required service level
+with P112 and the Whisper owners. If successful closure is
+mandatory even on late first mapping, this candidate does not
+supply it. Require a reviewed construction or a separate baseline
+decision. The fallback stays unresolved. Also verify the actual
+head size, cadence, retention of aggregate evidence, clock error
+and independent restore source under peak load.
+
+## Next actions
+
+### Decision for review {#decision}
+
+**P015-019 r1 · 2027-01-01 · Proposed, not frozen.** Review
+[scope](#scope) through [closure](#closure) and
+[SC01–SC08](#acceptance), including the boundary histories.
+Prefer shared cumulative maps and separate authority checks over
+private lookups, adjacent-round delivery or clock-only closure.
+Record the late instruction decision and obtain P112 review of
+views, retention and aggregate evidence before acceptance.
+
+Use P015-012 and P013-ADC-015 at `68e1a7e0`, P112-001 r3 and
+P113-001 r4. Pin unversioned inputs at the reviewed candidate
+commit. DOK-03 and DOK-04 are candidate interfaces. Recheck
+changes to their assumptions before B1. Reopen any change to
+a frozen view, lifetime or required outcome at its owner.
+
+The scope ends at design and expected traces. Exclude wire bytes,
+quotas, executor choice, deployment and performance claims.
+P112-003 owns the subsequent format gate. P015-014 and P081-022
+then supply issuer and reader vectors independently before their
+P112-005 and P112-006 consumers. Preserve separate integration
+and qualification, including P112-008. No work on standing
+personas or private counting is required for Alpha.

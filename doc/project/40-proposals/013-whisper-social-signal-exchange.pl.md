@@ -2534,6 +2534,12 @@ Oddziel grono, którego zgłoszenia liczymy, od odbiorców ujawnienia.
 Zachowaj dawne reguły i wskaż ograniczenia wyłączenia tylko
 pierwotnego źródła po resecie.
 
+**DOK-05 · Kandydat.** Według [P015-019](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
+odrzucone odwołanie poparcia pozostaje poza inwentarzem.
+Utrata wiązania przyjętego wpisu wstrzymuje zależne liczenie
+do czasu naprawy. Odróżnij niedostępność wyniku od zera.
+Sprawdź obie ścieżki w SC04 i granice dowodu historii w SC06.
+
 **Profil H, [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).**
 W [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
 autor może dostać prywatne przypomnienie, aby wrócić do szkicu.

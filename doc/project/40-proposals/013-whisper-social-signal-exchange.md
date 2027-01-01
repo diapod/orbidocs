@@ -2545,6 +2545,12 @@ delay before consent.
 Keep counting and release audiences separate. Preserve legacy
 rules, including the limits of exact exclusion after reset.
 
+**DOK-05 · Candidate.** [P015-019](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
+keeps a rejected retraction outside the inventory. Loss of an
+already admitted binding suspends the dependent count until
+repair. Display an unavailable result separately from zero.
+Check both paths under SC04 and the historical limit under SC06.
+
 **H, [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).**
 [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
 can privately remind the author to reconsider a draft. Each
