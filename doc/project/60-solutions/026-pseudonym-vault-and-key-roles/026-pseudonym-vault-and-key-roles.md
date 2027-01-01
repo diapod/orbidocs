@@ -905,6 +905,15 @@ case continuity keys within their original mandate. Possession
 of a case key cannot restore a retired source, identify its
 successor or authorize a publication.
 
+## Source operations (DOK-07 candidate)
+
+Under [P015-021](../../40-proposals/015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#authority)
+separate the participant's withdrawal decision from selection
+of a signing key. Losing the nym key can leave an independently
+authenticated right to stop the old source. A recovered session
+alone proves no such right. Reject a stale preview after renewal.
+Use SW02, SW04 and SW08 to check substitution and recovery.
+
 ## Independent release authority in H (review only, 2027-01-01)
 
 For [P015-017](../../40-proposals/015-nym-certificates-and-renewal-baseline/independent-release-authority.md#uses)

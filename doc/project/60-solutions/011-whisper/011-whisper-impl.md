@@ -334,6 +334,16 @@ at full admitted load while P exhausts its allowance. Repeat with
 Q between replacement stages and check the independent withdrawal
 path. Record state and erasure checks apart from throughput.
 
+#### Renewal, withdrawal and replacement (DOK-07 candidate) {#source-withdrawal}
+
+Use [SW01–SW08](../../40-proposals/015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#acceptance)
+to compare both issuer orders with the two reader histories.
+Keep the local author index across replacement. Refuse an own
+prior target and suspend unproved references after restore.
+Require the issuer trace for non-overlap even if the readers
+cannot link S to S2. Repeat WB05/10 and WC11 on the admitted
+family. The legacy exact-exclusion example cannot qualify it.
+
 #### Current standing and closure (DOK-05 candidate) {#whisper-standing}
 
 Reuse the admitted projection and per-epoch evaluator with the
