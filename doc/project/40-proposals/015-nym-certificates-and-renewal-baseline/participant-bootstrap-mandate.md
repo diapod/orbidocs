@@ -234,8 +234,12 @@ A fresh login never resumes a pending decision automatically.
    interval, status authority, endpoint and any narrower limit before
    P confirms import.
    Reject substitutions, expansion, a Messaging readmission instruction
-   or a conflicting artifact under the same ID. Only a verified grant
-   can select its status source. Checking the issuer's signature and
+   or a conflicting grant under the same ID at one register.
+   Across independent requests at distinct admitted issuers and
+   registers require unambiguous selection by the full binding
+   under [P076-053](../076-limited-messaging-grants-decision.md#mandate-withdrawal).
+   Refuse if local readers or writers could alias the two grants.
+   Only a verified grant can select its status source. Checking the issuer's signature and
    registration binding locally does not prove that the status service
    has registered it. That requires the signed observation in step 5.
 5. For first import verify current active status for the exact ID and
@@ -675,6 +679,14 @@ In the second it cannot read, unlock or exercise the old grant. A
 matching name or participant key transfers nothing. Keep N's stop
 path and restore fences. Require a new ceremony after reconciliation.
 
+Separately deactivate and reactivate the same enrollment in each
+run. Keep the partition and committed records. Reject every old
+activation, unlock lease, challenge and delayed write. With the new
+activation, fresh session, unlock and read permission recover only
+the committed outcome. A signed request alone still needs a fresh
+import decision while live. An installed eligible parent still needs
+a fresh reply decision. Neither is exercised by reactivation.
+
 **BM03 · Scope.** Have P approve a parent ending no later than 2400.
 Show G the separate hint. Change it to 2401 in transit. G cannot
 derive P's local role or change a prior decision. N still uses 2400.
@@ -693,8 +705,15 @@ signed withdrawals for P before mutation. Keep Q and its child
 usable. At P's service apply each once across retry, re-registration
 and restore. Reject Q's status as confirmation at P. Repeat with
 both grants for P in independent ceremonies under one local scope.
-Preserve the single-enabled-parent rule and the old stop. An ID
-alone cannot select either grant.
+With both grants unambiguously bound, refuse installation of
+the second while the first is enabled. Stop the first locally.
+With the second request still live, its own status and fresh
+approval, install the second once. Preserve the first stop and
+its publication obligation across restart. Neither a late receipt
+for the first nor an ID collision stops the second. An ID alone
+cannot select either grant. Seed an ID-only lookup and block
+import even after the first stop. Keep the [BM04](#acceptance)
+conflict rule for divergent answers to one request.
 
 At one service race both registrations for the same ID. At most
 one commits. Neither a different digest nor a legacy v2 withdrawal
