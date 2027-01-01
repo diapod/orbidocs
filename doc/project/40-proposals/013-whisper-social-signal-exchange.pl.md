@@ -2496,15 +2496,17 @@ szkicu i odczyt wyniku, zanim dostępne staną się certyfikacja lub publikacja
 
 **Kandydat DOK-01.** [P015-012](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
 zachowuje znaczenie kryterium grupowania. Nowa relacja wymaga celu
-z tej samej epoki. W trwającej sprawie w granicach podpisanego
-okna można korzystać z jednego aktualnego inwentarza naraz.
+z tej samej epoki. W trwającej sprawie w granicach podpisanego
+okna można korzystać z jednego aktualnego inwentarza naraz.
 [P013-ADC-015](013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
-proponuje w nowej rodzinie próg co najmniej N + 1 źródeł
-w każdej epoce, także gdy nikt nie wymienił źródła. N wynika
-z obowiązującej zgody.
-Chroni to obietnicę N innych źródeł.
-Czasem trzeba przez to poczekać na dodatkowe zgłoszenie.
-Dotychczasowe zgody i dowody zachowują własne reguły.
+wymaga w nowej rodzinie dowodu, że jeden uprawniony ma najwyżej
+jedno skuteczne źródło. W epoce oryginału, gdy tylko źródło S
+może reprezentować autora i mamy na to dowód, po wyłączeniu S
+potrzeba N innych źródeł. W pozostałych przypadkach potrzeba
+łącznie N + 1 źródeł, także pod nieobecność autora. Oddziel
+grono, którego zgłoszenia liczymy, od odbiorców ujawnienia.
+Zachowaj dawne reguły i wskaż ograniczenia wyłączenia samego S
+po resecie.
 
 **Profil H, [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).**
 W [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)

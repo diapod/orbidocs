@@ -589,14 +589,16 @@ Status:
 **DOK-01 candidate.** [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
 requires a fresh relation target in the new epoch. Preserve the
 original evidence and consent of a continuing case. Count with
-one current inventory, grant and status for the selected epoch.
+one inventory and fresh status. Verify the grant at admission.
+A later stop on submissions alone leaves admitted weight intact.
 [P013-ADC-015](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
-proposes counting at least N + 1 sources in every epoch of the
-new family, even if no replacement occurs. N follows the
-effective consent.
-An extra report may be needed even
-without the author. EC05–08 require separate qualification.
-Existing conditions keep their own rules.
+requires proof of at most one effective source per holder in the
+new family. In the original epoch, with proof that only original
+source S can represent the author, require N others after removing
+S. Otherwise require N + 1 in total, even without the author.
+Keep counting and release audiences separate. Preserve legacy
+rules, including the limits of exact exclusion after reset.
+Qualify EC05–08 separately.
 
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.md`

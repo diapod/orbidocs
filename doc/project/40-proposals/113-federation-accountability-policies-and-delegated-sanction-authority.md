@@ -808,6 +808,7 @@ carry a live remedy across grant, operator and epoch changes
 within its admitted scope. Verify the original act under its
 historical mandate. A new publication grant neither clears an
 I2 restriction nor restores influence withdrawn under I3.
+An administrative cut cannot defer an effective restriction.
 Check the unrelated topic, correction order, deadlines and
 protected remedies against P113-001 r4 and P051-022. Preserve
 the original counting scope for findings. Neither the grouping

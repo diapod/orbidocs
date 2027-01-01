@@ -630,16 +630,20 @@ Status:
 ### Warunki ujawnienia określane przez autora {#author-disclosure-conditions}
 
 **Kandydat DOK-01.** [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
-wymaga odrębnej kotwicy relacji w nowej epoce. W trwającej
-sprawie zachowaj dowód oryginału i zgodę. Do liczenia użyj
-jednego aktualnego inwentarza, grantu i statusu danej epoki.
+wymaga odrębnej kotwicy relacji w nowej epoce. W trwającej
+sprawie zachowaj dowód oryginału i zgodę. Do liczenia użyj
+jednego inwentarza i aktualnego statusu. Sprawdź uprawnienie
+w chwili przyjęcia. Samo zatrzymanie nowych publikacji nie
+odbiera wagi wcześniej przyjętym zgłoszeniom.
 [P013-ADC-015](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
-proponuje w nowej rodzinie próg co najmniej N + 1 źródeł
-w każdej epoce, także gdy nikt nie wymienił źródła. N wynika
-z obowiązującej zgody.
-Dodatkowe zgłoszenie może być potrzebne
-nawet pod nieobecność autora. EC05–08 wymagają osobnego odbioru.
-Dotychczasowe warunki zachowują własne zasady.
+wymaga w nowej rodzinie dowodu, że jeden uprawniony ma najwyżej
+jedno skuteczne źródło. W epoce oryginału, gdy tylko źródło S
+może reprezentować autora i mamy na to dowód, po wyłączeniu S
+potrzeba N innych źródeł. W pozostałych przypadkach potrzeba
+łącznie N + 1 źródeł, także pod nieobecność autora. Oddziel
+grono, którego zgłoszenia liczymy, od odbiorców ujawnienia.
+Zachowaj dawne reguły i wskaż ograniczenia wyłączenia samego S
+po resecie. EC05–08 wymagają osobnego odbioru.
 
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.pl.md`

@@ -741,9 +741,11 @@ retry and clock uncertainty. Question 6 stays open for other consumers.
 the consuming host checks grant order independently of status
 order. Prove coverage of the committed issue and the admitted
 contribution in the selected epoch. A larger revision or a clear
-bit alone proves neither. Replay EC03 and EC08, including a valid
-signature on an incomplete snapshot. Keep the specific continuity
-and counting rules with P015 and P013.
+bit alone proves neither. Verify the required administrative cut
+and the [one-source assurance](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#replacement)
+on the exact signed status head separately. Replay EC03, EC07
+and EC08 with missing, stale, incomplete and conflicting coverage.
+P015 and P013 own the domain rules and threshold choice.
 
 ### Persona and proof linkage after Alpha {#persona-proofs}
 

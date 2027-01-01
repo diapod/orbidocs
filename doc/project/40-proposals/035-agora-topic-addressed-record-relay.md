@@ -2784,7 +2784,9 @@ to publish. Agora never resolves the underlying participant of a nym.
 
 Apply [P015-012](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#use)
 to each new effect. Verify the selected grant and use against the
-authenticated time and profile family. Keep an earlier receipt
+authenticated time and profile family. Check the current grant
+cut for new intake. A later stop on submissions alone leaves the
+admission of earlier contributions intact. Keep an earlier receipt
 replayable on its own evidence. Reject a proven cross-epoch join
 even with the same grouping key. Repeat EC03–06 after live grant
 adoption, restart and delayed intake. Exclude an invalid record.

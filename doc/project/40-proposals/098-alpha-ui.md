@@ -1435,11 +1435,21 @@ can infer authorship even without collusion. A reservation alone
 proves no publication.
 
 For [P013-ADC-015](013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
-show the requested number of other sources, the effective total
-N + 1 even if the author is absent, exact last counting and
-release dates and any narrowing. Do not expose a source change
-or infer an exact private tally. Replay EC04 and EC06–08 on both
-sides of expiry. Keep v1 explanations bound to the old evidence.
+before consent distinguish whose reports count from who receives
+the release. Show both deadlines and any narrowing. Explain the
+new rule in the author's terms:
+
+> You asked for N other sources. In the first epoch we can use
+> that number if we can verify that only your original source can
+> represent you. We exclude that source. Otherwise we need N + 1
+> sources in total, even if you contribute nothing. A person who
+> knows of exactly N other sources may learn from the release
+> that your original source was still exclusive.
+
+Require the general one-source assurance in either case. Display
+neither the branch taken nor a replacement or private tally.
+For v1 explain that excluding the original alone may still count
+its replacement. Replay EC04 and EC06–08 on both sides of expiry.
 
 P098-010c reconciles the three participant entries. Each uses the
 current P024 participant and fresh grants for each owner action. An owner

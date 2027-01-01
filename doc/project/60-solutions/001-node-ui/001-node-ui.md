@@ -416,10 +416,12 @@ a public act in a sparse topic.
 For the [DOK-01 review](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#window)
 show publication availability separately from case continuity.
 Require a fresh preview if the epoch or grant changes. Keep
-the draft when there is too little time. Test the effective
-N + 1 and both absolute deadlines for new ADC-015 conditions
-without revealing whether the author's source was counted.
-Preserve family-specific historical explanations.
+the draft when there is too little time. For ADC-015 test both
+audiences, both deadlines and the notice before consent. Explain
+N after excluding proven exclusive S in the original epoch and
+N + 1 on the whole set otherwise. Explain inference from the
+outcome without displaying the branch. Preserve the warning
+about exact exclusion after a legacy reset.
 
 Keep confidential help and anonymous reporting distinct. Require an
 independent route when reporting an operator. On anonymous route refusal,

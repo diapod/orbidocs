@@ -2515,12 +2515,12 @@ result readback before certification or publication becomes available.
 keeps the grouping question stable. A new relation needs a target
 in its own epoch. A continuing case may use one fresh inventory
 at a time within its signed window. [P013-ADC-015](013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
-proposes counting at least N + 1 sources in every epoch of the
-new family, even if no replacement occurs. N follows the
-effective consent.
-This protects the promise of N other
-sources at the cost of sometimes waiting for an extra report.
-Keep existing consent and historical proofs under their own rules.
+requires proof of at most one effective source per holder in the
+new family. In the original epoch, with proof that only original
+source S can represent the author, require N others after removing
+S. Otherwise require N + 1 in total, even without the author.
+Keep counting and release audiences separate. Preserve legacy
+rules, including the limits of exact exclusion after reset.
 
 **H, [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).**
 [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)

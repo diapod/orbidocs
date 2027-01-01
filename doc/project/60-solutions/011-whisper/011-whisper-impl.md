@@ -289,8 +289,8 @@ Status values:
 
 | Work item | Status | Evidence still required |
 | --- | --- | --- |
-| [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#models) | not-started | Consume the admitted policy, staged grant and exact use at live boundaries. EC01–05 cover old readers, issuance, relation admission, recovery and migration. |
-| [P013-ADC-015](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting) | not-started | Split historical opening from current paging and the final guard in `LocalAdcCounter`. Reuse the per-epoch evaluator. EC06–08 cover h = 13, replacement, stale evidence and two independent readers. |
+| [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#models) | not-started | Consume the policy, mandatory administrative cut, staged grant and exact use at live boundaries. Suspend disputed scope and dependent successors. EC01–05 cover old readers, issuance, relation admission, recovery and migration. |
+| [P013-ADC-015](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting) | not-started | Separate historical opening, exact membership trigger and fresh guard in `LocalAdcCounter`. Reuse the per-epoch evaluator. Bind counting and release audiences independently. Require scope assurance before either threshold. EC06–08 cover h = 13, confirmation across refresh, exclusive S with no report, replacement, legacy reset, stale evidence, inference and two independent readers. |
 
 Keep the implementation ledger distinct from design progress.
 The historical v2 witness and a one-window join cannot establish
