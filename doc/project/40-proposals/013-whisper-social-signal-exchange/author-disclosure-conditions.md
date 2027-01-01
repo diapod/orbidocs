@@ -294,7 +294,10 @@ canonical release audience for the slot under separate rights.
 Carry both, the actual epoch, admission grant and exact membership
 commitment through proposal, trigger, confirmation and commit.
 A change in those bindings requires a new proposal and any required
-confirmation. Under the new method a status-only refresh can
+confirmation. This includes adding a selected report from a source
+already counted. Explain before consent that repeated changes can
+require repeated confirmation and prevent release before expiry.
+Under the new method a status-only refresh can
 preserve confirmation of an unchanged trigger. Recheck a fresh
 guard with the current one-source assurance and the full count
 at the irreversible effect. Never extend a signed deadline.

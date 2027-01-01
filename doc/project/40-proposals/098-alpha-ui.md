@@ -1447,6 +1447,12 @@ For N = 2 use wording such as
 > all three sources must come from others. This may delay release
 > or prevent it before the deadline.
 
+In confirm mode add this warning before consent.
+
+> A new report can change what you confirmed, even if its source
+> already counted. You may need to confirm again. Repeated changes
+> can leave too little time to release.
+
 Explain that release can signal that enough reports counted.
 Require current one-source assurance. Never show whether the author
 contributed, a replacement link or the private tally.

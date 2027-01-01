@@ -422,8 +422,11 @@ N other sources and the required total N + 1 in every epoch,
 including the first. With N = 2 show three in total even when
 the author contributes nothing. Explain the possible wait and
 what release can reveal. Never display the private count or
-author membership. Preserve the warning about exact exclusion
-after a legacy reset.
+author membership. In confirm mode check the warning about repeat
+confirmation and expiry. Replay EC06 with two new reports from one
+counted source and with an identical retry. Only a change to the
+selected records requires a new confirmation in these runs.
+Preserve the warning about exact exclusion after a legacy reset.
 
 Keep confidential help and anonymous reporting distinct. Require an
 independent route when reporting an operator. On anonymous route refusal,

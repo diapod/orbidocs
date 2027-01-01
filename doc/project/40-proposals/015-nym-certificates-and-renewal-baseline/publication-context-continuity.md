@@ -716,6 +716,16 @@ changes. One immutable decision per epoch forgoes mid-epoch grants
 after a stop. A proven one-source violation can suspend disclosure
 across the entire covered policy and epoch, even in unrelated contexts.
 
+**Cost of binding every selected record.** One source can add
+eligible reports without gaining weight. Each new selected record
+between proposal and commit makes the trigger stale. In confirm
+mode the author must review and confirm again. Repeated changes
+can exhaust the window even while the threshold stays met.
+Pre-authorization removes the human wait but leaves the race
+between proposal and commit.
+Measure this cost under the proposed DOK-06 limits. The one-source
+invariant alone gives no availability guarantee.
+
 **Rejected alternative.** With positive proof of exclusive S,
 the conditional rule could release at N after removing S in e0.
 At exactly N counted sources such a release disclosed both that
@@ -914,6 +924,24 @@ defer without asserting a negative threshold result.
   new proposal and confirmation even with identical totals.
   Set the trigger end to 1610 instead and refuse at equality
   even on unchanged membership.
+- In e0 start with one eligible record each from B, D and J.
+  Schedule attempts only at t = 1200, 1500 and 1800 with fresh
+  status at each t. For the first two, propose at t and confirm
+  at t + 20. At t + 28 admit a distinct eligible report from B
+  into the same inventory before the commit guard at t + 30.
+  Keep all earlier records effective and all other guards valid.
+  The record count rises from three to four to five. V stays
+  {B, D, J}. Both confirmations fail to authorize the changed
+  membership. Expect no slot consumption or handoff. At 1800
+  propose on all five records, confirm at 1820 and commit once
+  at 1830 with no further change. In a separate run narrow only
+  `window_end` to 1800 before the first proposal. With the same
+  two additions expect no release by expiry and no proposal at
+  1800. Repeat both runs in `pre-authorized` mode without the
+  confirmation step. Stale proposals still fail. As a control in
+  confirm mode, replay the identical B record at 1228 instead of
+  adding one.
+  The first confirmation remains valid and the slot commits at 1230.
 - Admit three reports in G2 before 86500. Apply the publication
   stop at cut 86700. With current influence, separate counting
   and release mandates and an unaffected release path, observe at
@@ -1179,7 +1207,7 @@ those assumptions.
 | DOK-03 | Price independently controlled redemption, return, renewal and public cohort routes, including retries, queue and resume refusals. |
 | DOK-04 | Measure reservation to consumption, preparation to durable issue, first covered round, activation and return, preview, review, signature and intake, including renewal and replacement. Pin load, propagation, losses and clock bounds. Use DOK-02/03 costs before finalizing cadence. |
 | DOK-05 | Bind issuance, instructions, closure, each admitted slot, current weight and signed scope assurance. Decide recovery from missed rounds and correction after cutoff. |
-| DOK-06 | Pin subject and possible context budgets, unit, horizon, double-front serialization, capacity and fair reservation before relying on availability. |
+| DOK-06 | Pin subject and possible context budgets, unit, horizon, double-front serialization, capacity and fair reservation before relying on availability. Replay the repeated additions in EC06 and report how often the author must confirm again and whether a commit fits. |
 | DOK-07 | Prove effective exclusion before successor activation, including stale readers. Preserve the one-source invariant without identifying successors to the counter. Budget both stages before starting replacement. Retain independent withdrawal when too late. |
 | DOK-08 | Establish custody readiness before signature, durable deposit and protected return. Require independent isolation and recovery evidence separately. |
 | DOK-09 | Approve exact C0/C1 publication, correction and retraction tuples, ownership and projection before B1. |
