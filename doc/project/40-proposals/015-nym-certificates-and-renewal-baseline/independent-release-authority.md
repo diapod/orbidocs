@@ -1,6 +1,6 @@
 # P015-017 – Authority for independent release in H
 
-Status: **Review plan revision 1 candidate, 2027-01-01. Post-Alpha.**
+Status: **Review plan revision 1 frozen for design on 2027-01-01. Post-Alpha.**
 [Tracker](../015-nym-certificates-and-renewal-baseline.md#applicant-authorship-and-exchange-tracker)
 status `todo`. No owner finding or new signing permission.
 
@@ -37,7 +37,7 @@ existing [S026 author-control path](../../60-solutions/026-pseudonym-vault-and-k
 illustrates bounded control of a case. Possession of that key
 alone grants no new purpose.
 
-## Proposed review plan
+## Review plan, revision 1
 
 ### F-01. What survives the opening? {#opening}
 
@@ -289,21 +289,27 @@ satisfy these checks within the admitted views? Can a particular
 custodian meet the approved lifetime and recovery budget? Require
 concrete answers for the exercised build.
 
-## Proposed design decision {#decision}
+## Design decision {#decision}
 
-**2027-01-01. Candidate for review.** Prefer a registered,
-conditional authorization over extending an issuance lease.
-Propose freezing F-01, F-02, F-05, F-07 and F-08 including
-ER01–ER08 together with the
-[P035-023 plan](../035-agora-topic-addressed-record-relay/independent-release-verification.md#decision).
-The joint decision would also freeze P013's
-[E order](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order)
-and [E review procedure](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-reviews)
-at the same candidate commit. ADC-014 stays `todo`.
-A changed obligation or expected result after freeze needs a
-successor revision. Date compatible clarifications. Preserve
-prior findings with their original pins. No design approval,
-owner return, deployment or run is recorded here.
+**2027-01-01. Frozen for design.** Use a registered conditional
+authorization. The issuing lease keeps its original expiry.
+
+**Scope.** Freeze F-01, F-02, F-05, F-07 and F-08 including
+ER01–ER08 with the [P035-023 plan](../035-agora-topic-addressed-record-relay/independent-release-verification.md#decision),
+the [E order](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order)
+and the [E review procedure](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-reviews)
+at common candidate `aff9e148`. Owner findings, actual builds,
+runs, open questions and next actions stay outside the freeze.
+
+**Inputs and changes.** Apply the compatibility record and
+[joint decision](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-decision).
+A changed obligation or expected result needs a successor
+revision. Date compatible clarifications. Preserve earlier
+findings with their original pins.
+
+**Consequences.** P015-017 and ADC-014 stay `todo`. No further
+owner approval is inferred. This decision records no owner
+finding, new signing permission or run.
 
 ## Next actions
 

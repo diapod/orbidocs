@@ -2519,7 +2519,8 @@ Przy ujawnieniu na podstawie niezależnego zdarzenia
 ustala kolejność decyzji bez odwoływania się do licznika.
 Autor wskazuje wydanie biuletynu. Wykonawca później wiąże
 z publikacją zweryfikowaną rewizję dowodu. Przed porównaniem
-modeli korzystamy z projektów rewizji 1 planów przeglądu
+modeli stosujemy [zamrożoną rewizję 1](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-decision)
+obu planów przeglądu
 [uprawnień](015-nym-certificates-and-renewal-baseline/independent-release-authority.md)
 i [publikacji](035-agora-topic-addressed-record-relay/independent-release-verification.md).
 Konkretną implementację oceniamy osobno.

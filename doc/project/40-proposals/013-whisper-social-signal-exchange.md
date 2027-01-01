@@ -2530,10 +2530,10 @@ embargo. Both are design proposals.
 For independent release the [case authority](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order)
 orders the decision without invoking the counter. The author
 approves the issue. The executor later binds the verified
-revision. Use the proposed revision 1 reviews of
-[authority](015-nym-certificates-and-renewal-baseline/independent-release-authority.md)
+revision. Use the [frozen revision 1 plans](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-decision)
+to review [authority](015-nym-certificates-and-renewal-baseline/independent-release-authority.md)
 and [publication](035-agora-topic-addressed-record-relay/independent-release-verification.md)
-before the finite comparison. Assess the actual build separately.
+before the finite comparison. Review each build separately.
 
 Proposed post-MVP continuation; no runtime claim. The
 [owning design and tracker](013-whisper-social-signal-exchange/author-disclosure-conditions.md#author-disclosure-conditions)

@@ -2898,7 +2898,7 @@ before enabling each route. No additional author kind is active here.
 For [P035-023](../../40-proposals/035-agora-topic-addressed-record-relay.md#h-release-review)
 and [P015-017](../../40-proposals/015-nym-certificates-and-renewal-baseline.md#h-release-authority)
 use the [P112-027 E reference](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#references).
-Apply the proposed [EP01–EP08](../../40-proposals/035-agora-topic-addressed-record-relay/independent-release-verification.md#acceptance)
+Apply the frozen r1 checks [EP01–EP08](../../40-proposals/035-agora-topic-addressed-record-relay/independent-release-verification.md#acceptance)
 and [ER01–ER08](../../40-proposals/015-nym-certificates-and-renewal-baseline/independent-release-authority.md#acceptance)
 to the same inputs under separate owners. Test two independent
 readers against the same approved payload, audience and evidence
