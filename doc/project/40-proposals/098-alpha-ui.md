@@ -732,6 +732,8 @@ explain before consent that issuance, renewal and replacement
 share one allowance across contexts and devices in that
 federation and epoch. A lost reply or uncertain
 signature can cost a unit even when no certificate arrives.
+Explain that withdrawal can make this cost final even if
+the office later establishes that it never signed.
 An uncertain first signature can also prevent another start
 in this context for the rest of the epoch, even with unused
 credit. Returning credit does not reopen a binding. Offer

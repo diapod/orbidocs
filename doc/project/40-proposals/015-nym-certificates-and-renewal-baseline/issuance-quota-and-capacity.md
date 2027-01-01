@@ -106,6 +106,9 @@ sum(q[u] for u in U_C) + R_C  <= C_ctx[C]
 Each subject may spend its entire q in any one admitted C.
 Cover that possibility in each C without multiplying the
 subject's spending rights or preallocating identifiable slots.
+For equal q this limits the number of eligible places for C to
+`floor((2048 - R_C) / q)`. If everyone may use C, the bound
+applies to the whole federation for the epoch, even with spare W.
 
 R and R_C are separately enforced ceilings for other authorized
 occupancy of the corresponding resource, zero by default. They
@@ -160,21 +163,31 @@ Unlimited network loss or an unavailable quorum can still stop use.
    end even on failed deposit, rejected consumption, non-use,
    withdrawal, expiry or lost reply. Never reuse that position.
 4. An uncertain signature keeps every affected unit occupied.
-   Suppress a second signature. Recover only the original result
+   Suppress a second signature for that attempt. Recover its result
    within pickup rights. A timeout, empty reply, missing row,
    expired lease or failure to consume does not prove cancellation.
    A stale restore or isolated writer cannot authorize issue,
    compensation or quota reset. Require the current durable floor.
 5. Before erasure permit compensation only on proof of no signature
    and irrevocable exclusion of every signer, ticket and pending
-   writer, including a delayed retry or restored copy. Release both
-   issuer units together first, or prove no reservation could exist.
+   writer, including a delayed retry or restored copy. Order
+   cancellation against exclusion across I1 and I2. For an allocated
+   position also prove that neither axis has excluded it and fence
+   any pending application to this claim before reuse. A clear
+   published head alone cannot establish this. A later allocation
+   must be safe from every delayed action on the old claim.
+   Once either exclusion applies, keep q, C_ctx and W charged
+   through epoch end, even on later proof of no signature. Never
+   reassign the position. Count one unit per resource even when
+   both axes exclude it.
+   Where cancellation qualifies, release both issuer units together
+   first, or prove no issuer reservation could exist.
    Only then may eligibility return the single unit of q once.
    A crash between those steps leaves the quota charged until proved
    settlement. Never release quota against uncertain capacity.
    Use only evidence permitted within each office's view and lease.
    If proof reaches only the issuer, it can release its own
-   proved unsigned claim once. Eligibility keeps the charge.
+   qualifying claim once. Eligibility keeps the charge.
    Never invent a new callback to recover it.
 
 **First issue.** A refund cannot undo [scope opening](contextual-whisper-authorship.md#scope-opening-across-renewal-reset-and-recovery).
@@ -228,7 +241,10 @@ binding allow at most one signed successor in the epoch across
 both paths. Require fresh consent, both new holds, the remaining
 usable window and a new ticket. Never repeat the stop, reopen
 the scope or spend a prior hold. Resolve any refund separately.
-A possible earlier signature permits recovery only.
+A possible prior signature for the successor permits recovery
+only. For an uncertain renewal of S, include the claim in the
+[exclusion and drain checks](source-withdrawal-and-replacement.md#transition)
+for S. After exclusion its charge stands.
 
 ### Views and deadlines {#views}
 
@@ -292,6 +308,30 @@ settlement proof keep the loser's holds, three per resource
 including the winner. Reconcile before further signing when its
 signature is uncertain.
 
+**IQ03 · Race cancellation with exclusion.** Replay
+[SW05](source-withdrawal-and-replacement.md#acceptance) with
+W = 8 and R = 2 occupied outside X at 0 and 1. Keep C_ctx = 6,
+R_C = 0 and q = 3. P obtained and renewed S in X at 3 and 5.
+I1 holds 7 for a further renewal. Q has used nothing. I2 requests a stop of S.
+
+- Prove no signature, fence and cancel 7 before mapping. Complete
+  compensation at both offices twice. Expect P = X = 2 and
+  W occupancy 4 including the reserve. Select a model draw where
+  Q's first issue of T takes 7. The stop excludes only 3 and 5.
+  Delayed work for S cannot affect T or refund again.
+- Map 3, 5 and 7 before proof arrives. Then prove no signature
+  at 7. Expect P = X = 3 and W occupancy 5. Refuse P in Y.
+  Q can issue and renew twice in X at 2, 4 and 6, never 7.
+  Repeat with only the submission bit set at 7, then separately
+  with only the influence bit. Either prevents compensation.
+  Withhold complete stop confirmation until both are covered.
+
+Lose the reply and restore a pre-race copy in both orders. Defer
+until the current order is proved, then recover the same balances.
+In the second order seed a refund. Detect four outstanding rights
+against three free positions before Q applies. Separately seed
+reuse of 7 by T and detect T's exclusion.
+
 **IQ03 · Retry after settlement.** Run each branch through I2
 after a key change following I1's attempt in X. With proved
 non-opening, compensation and fresh authority, accept one first
@@ -332,13 +372,14 @@ one winning reservation for that successor. Settle the loser.
 After signing and reply loss, retry the winner. Expect two units
 each on Q, X and W in each run, including the original. Refuse a
 second successor despite spare credit. With uncertain prior
-signing keep the old charges and permit no new signature.
+signing of the successor keep the charges and permit no new
+successor signature.
 
 | ID | History and required result | Replay |
 | --- | --- | --- |
-| IQ01 | P issues in X and renews there twice. All three succeed. Refuse P in Y despite empty Y and three free pool positions. Q issues in X and renews twice. Require P = Q = 3, X = W = 6 occupied and Y empty. Separately let P issue twice in X and once in Y. A renewal in Y fails before any issuer hold. | WB10, N06 |
+| IQ01 | P issues in X and renews there twice. All three succeed. Refuse P in Y despite empty Y and three free pool positions. Q issues in X and renews twice. Require P = Q = 3, X = W = 6 occupied and Y empty. Separately let P issue and renew in X, then issue in Y. A renewal in Y fails before any issuer hold. | WB10, N06 |
 | IQ02 | From one P issue in X race two renewals against the same head, then retry the winner through the other front after reply loss. Require one successor certificate for the same source, one extra position and no extra retry charge. Repeat at total two with one in X and one in Y, racing independent renewals. Exactly one can take the third unit. Repeat after key change, valid re-enrollment, grant handover and restart. A stale copy defers until current. | EC03–04, WB04/10, N04/06/10 |
-| IQ03 | Crash before each reservation, after each durable step and on both sides of signing. With all writers fenced and proved unsigned, complete compensation twice. Expect zero remaining charges on q, C_ctx and W. Without proof retain the affected charges. After possible signature expect one on every axis even with missing deposit, rejected consumption or expired pickup. Refuse a delayed signer after cancellation. No second result after restore. | WB04/07/10, N04/09/11 |
+| IQ03 | Crash before each reservation, after each durable step and on both sides of signing. With all writers fenced, proved unsigned and no applied exclusion, complete compensation twice. Expect zero remaining charges on q, C_ctx and W. Without proof retain the affected charges. After possible signature expect one on every axis even with missing deposit, rejected consumption or expired pickup. Refuse a delayed signer after cancellation. No second result after restore. Repeat the exclusion race above. | SC01, SW05, WB04/07/10, N04/09/11 |
 | IQ04 | P uses two units in X and one in Y. Q issues in X, then reserves a replacement there. X now has four units committed or promised, W has five. Run the burst through both fronts while Q waits. With the admitted burst, Q completes on time, using its second unit of q. Issue for Q in Y and expect X = 4, Y = 2 and W = 6. Omit either reservation or fail the strict time bound before withdrawal and Q keeps S. Fail after withdrawal and that attempt yields no successor or revival. Withdrawal alone needs no free units. | EC07–08, WB05/06/10, WC02, N06/09 |
 | IQ05 | With both subjects refuse W = 5, X capacity 5, R = 1 with W = 6 or R_C = 1 with X capacity 6. With R = 1, W = 7 and R_C = 0 accept the sizing. In isolated allocator controls try X at (X, pool) occupancy (6, 6) with W = 7, then (2, 6) with W = 6. In each, refuse the full axis before signing or consumption. Seed two writers claiming one position and detect it. | SC01, WB04/10 |
 | IQ06 | Use the [load controls](#load) at each boundary. Detect an extra admitted subject, a duplicated pool, omitted pending work, and a byte budget one below the required head. Require a positive receipt by Q within its declared window at the admitted maximum. Report missing service bounds as unresolved. | TW01–08, SC01–03, WB07/08/10 |

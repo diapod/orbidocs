@@ -52,9 +52,12 @@ The two issuer fronts share one durable order. Reserve capacity
 before signing.
 Draw uniformly from free positions across the applicable common
 pool, with no private ranges. Atomically claim (cohort, e, position)
-before the signer can act. Only proved cancellation before signing
-can release that claim. Fence an uncertain signature. From signature
-through epoch end never reassign the position, even on failed deposit,
+before the signer can act. Release the claim only on proved
+cancellation before signing and before exclusion on either axis. Fence delayed
+work on that claim under the [same order](issuance-quota-and-capacity.md#order).
+An applied exclusion keeps the position occupied through epoch
+end even if later proved unsigned. Fence an uncertain signature.
+From signature through epoch end never reassign, even on failed deposit,
 expiry or reset. A retry resolves the same reservation. A renewal
 uses another position for the same source. Occupancy sets no public
 bit. Refuse exhaustion before signing or spending the ticket.
@@ -406,7 +409,7 @@ index within the first cohort unless stated otherwise.
 
 | ID | Input, change and expected result | Consumers |
 | --- | --- | --- |
-| SC01 | Prepare at 240, consume at 270 and include position 3 at 300. Permit return after verified installation and clearance. At commit 300 permit that cut only in the order commit then cut. Reverse or obscure the order, or use the opening map instead, and withhold. Race I1 and I2 for the last position. One reservation wins. Retry after lost response returns only its original live result. Before signature proved cancellation frees the position. Ambiguity, failed deposit after signature and restart do not. All these claims alone leave both public maps clear. | WB03/04/10, N02/04, TW01–03 |
+| SC01 | Prepare at 240, consume at 270 and include position 3 at 300. Permit return after verified installation and clearance. At commit 300 permit that cut only in the order commit then cut. Reverse or obscure the order, or use the opening map instead, and withhold. Race I1 and I2 for the last position. One reservation wins. Retry after lost response returns only its original live result. Allocation alone leaves both maps clear. Proved cancellation frees an unsigned position only before the first exclusion. Ambiguity, failed deposit after signature and restart do not. Replay the [IQ03 race](issuance-quota-and-capacity.md#acceptance) with its pool. A single applied exclusion bars reuse of 7 even after proof of no signature. | IQ03, SW05, WB03/04/10, N02/04, TW01–03 |
 | SC02 | Start from revision 2. At 600 set submission bit 3. At 900 add influence bit 3. Compare receiving all heads, missing revision 3 in transit and no publication at 600. At revision 4 both maps contain 3 in each run. Its predecessor is 3, 3 and 2 respectively. At revision 5 drop either known bit or a cohort. Reject that head. Separately drop a required application receipt before signing. Withhold publication even after a later empty batch. Recover only with complete evidence. No inference of when the bit changed from a jump. | WB06, WC04, N11 |
 | SC03 | Give two readers revision 4. Replay identical bytes, then try revision 2. No refresh or rollback. Independently seed a signed fork at 4, a successor naming 2, and a known predecessor with the wrong digest. Suspend on each conflict. Restore both local replicas at 2 against independent floor 4. No use until consistent recovery. Separately with h = 0 isolate the outer guard at 899, 900 and 901. Only 899 passes. Error 5 moves first suspension to 895. Re-signing with unchanged h buys no time. | WB06, WC04, N11, TW05 |
 | SC04 | Admit a report from S on 3, its correction on 5 after renewal and another source on 6. Count two. For a retraction from S authorized on 7, omit the signed slot, then substitute 6. Refuse each and keep the same two, inventory revision, commitments and latch. Withhold an auxiliary proof alone. Defer outside inventory, then admit exactly once on timely completion. Count one even after revocation of the retraction certificate. Damage that admitted binding on restore. Expect Unknown until verified repair. | WC05/11, N06, EC07 |

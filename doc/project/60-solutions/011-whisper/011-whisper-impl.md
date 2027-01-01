@@ -337,7 +337,11 @@ can also spend its entire q. Repeat with
 Q between replacement stages and check the independent withdrawal
 path. Race two continuations after a proved stop. Check that the
 winner alone spends a fresh unit after settlement. On a refund
-check scope opening independently. Replay IQ02
+check scope opening independently. Race compensation against
+exclusion across both fronts in IQ03 and SC01. Check both axes,
+lost replies and restore. Preserve all three charges once either
+axis excludes the position. After safe cancellation isolate a
+later occupant from stale work on the old claim. Replay IQ02
 with spare credit for both contenders. In IQ04 charge additional
 work before and after the covering cut separately. Measure
 abandoned work even when credit returns. Record state and

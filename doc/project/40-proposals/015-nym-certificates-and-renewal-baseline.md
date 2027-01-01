@@ -696,7 +696,9 @@ shared pool. Keep the signed 2048 limit per context and epoch.
 Eligibility keeps no second tally by context. Before replacement
 require the subject hold and both issuer capacity checks. Keep
 withdrawal alone available at exhaustion. Separate first-issue
-rights from refunds and review retention with P112.
+rights from refunds and review retention with P112. After
+exclusion on either status axis keep all three charges through
+epoch end, even if the signer later proves it never signed.
 
 ### Source withdrawal and replacement (DOK-07 candidate) {#source-withdrawal}
 
