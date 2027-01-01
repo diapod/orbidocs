@@ -334,8 +334,13 @@ subject tally by context. Separate refusal causes in
 isolated tests. For WB10 show Q receiving and using a certificate
 after P spends its full q in the same context. Check that Q
 can also spend its entire q. Repeat with
-Q between replacement stages and check the independent withdrawal
-path. Race two continuations after a proved stop. Check that the
+Q between stages of the conditional EC07 control. In Alpha
+check the independent withdrawal path and a fresh continuation.
+Use the ordinary qualification and redemption path. Charge q
+once with the new ticket and reserve capacity before signing.
+Run IQ04 with both holds covered under r3 and with each proof
+missing. Vary the earlier hold across 299, 300 and 301 seconds.
+Race two continuations after a proved stop. Check that the
 winner alone spends a fresh unit after settlement. On a refund
 check scope opening independently. Race compensation against
 exclusion across both fronts in IQ03 and SC01. Check both axes,
@@ -351,8 +356,12 @@ erasure checks apart from throughput.
 
 Use [SW01–SW08](../../40-proposals/015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#acceptance)
 to compare both issuer orders with the two reader histories.
-Check withdrawal after ticket erasure. Include every possibly
-signed renewal on both axes. With an incomplete claim set defer
+Disable combined replacement in Alpha. Check withdrawal after
+ticket erasure. Test the 86069/86070 admission boundary and
+the late block across both fronts. Require the issuer commit
+before reporting withdrawal and proved drain before inviting
+a fresh continuation. Include every possibly signed renewal
+on both axes. With an incomplete claim set defer
 confirmation and activation. Race the single successor under
 IQ04 and SW05. Restore the spent fence before accepting work.
 Keep the local author index across replacement. Refuse an own
@@ -400,9 +409,14 @@ traffic under SC07, including delayed and absent finals. Check
 correction before the atomic issuer write and after it but
 before publication. Expect no new exclusions in the first case
 and both in the second. With the first mapping impossible
-after erasure, expect no final through the last opportunity.
-Report that gap even on a correct refusal. Restore a lost
-store separately from initial contact. Test the original
+after erasure for a required instruction, expect no final
+through the last opportunity. Contrast a lost pending request
+with a lost reply after commit. On proved mandatory coverage
+and issuer order only the latter adds exclusions. Detect a
+completeness statement that distinguishes a lost empty batch
+from one with only a pending request. Test the corresponding
+N17 inference. Report a gap even on a correct refusal.
+Restore a lost store separately from initial contact. Test the original
 900-second bound across the epoch change. Keep SC01 issuance out of
 the reader's view. These checks remain open for WB06/08 and
 WC04/05/08/11.

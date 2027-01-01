@@ -693,9 +693,11 @@ uses one subject allowance q per federation and epoch across
 contexts, devices, keys and issuer fronts. Prove space for each
 eligible subject's full q in every context it can use and in the
 shared pool. Keep the signed 2048 limit per context and epoch.
-Eligibility keeps no second tally by context. Before replacement
-require the subject hold and both issuer capacity checks. Keep
-withdrawal alone available at exhaustion. Separate first-issue
+Eligibility keeps no second tally by context. In Alpha require
+both [successor holds](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#replacement)
+only for a fresh continuation. Cap them at 300 seconds from the
+first hold, subject to P112 r3 review. Keep timely standalone
+withdrawal available at exhaustion. Separate first-issue
 rights from refunds and review retention with P112. After
 exclusion on either status axis keep all three charges through
 epoch end, even if the signer later proves it never signed.
@@ -705,8 +707,14 @@ epoch end, even if the signer later proves it never signed.
 [P015-021 r1](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#authority)
 separates renewal, standalone withdrawal and replacement. The
 issuer checks the exact predecessor under the private entitlement.
-Require the same withdrawal fence for both stop intents. Only
-replacement requires prior holds and a viable successor window.
+In Alpha refuse planned replacement before stopping S. Offer
+standalone withdrawal followed by a separate request after
+verified exclusion and drain. Promise no successor. Retain
+planned replacement as an EC07 comparison only. Apply the
+[same cutoff](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#last-stop)
+to both stop intents. A holder request binds at durable issuer
+application. After the cutoff block new tickets and renewals
+without claiming map exclusion.
 Keep key-loss recovery separate from authority to publish.
 Cover possible signatures even after loss of the renewal result.
 After a stop require [fresh authority](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#continuation)
@@ -730,8 +738,10 @@ Apply the two-clock rule only to admitted deferred intake.
 separates the private check of committed issuance from public
 evidence of complete application. Verify both axes and the
 scope assurance on one signed head. A late proof of application
-can complete closure. A late request that still needs a deleted
-link leaves that epoch without a final. Keep that distinction
+can complete closure. A mandatory instruction that still needs
+a deleted link leaves that epoch without a final. A lost pending
+holder request alone does not. Require proof of the complete
+issuer order and mandatory streams. Keep that distinction
 in WB06 and WC05. Recover each committed publication byte for
 byte. Order correction against the atomic issuer write, even
 before publication. Include the visible absence of a final in
@@ -1239,9 +1249,9 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Qualify [holder and key checks](#persona-credentials) across E, M and B. For each admitted configuration replay its [separate vectors](112-nymosium/persona-privacy-hidden-use.md#vectors) against the frozen r2 control. For hidden use race two redemptions, cross a status boundary and check that eligibility sees no outcome. Preserve the old issuer's refusal on reuse. At integration replay the [H coordination checks](#h-coordination) separately from disclosure when enabled. Verify P013-COORD-002 r1 changes require no new P015 use. For r2 test MS01 and MS03 independently of the r1 pair, including resets, the common N + 1 minimum, continuous eligibility across correction at the cut and withdrawal at acceptance. Test the disabled path separately. The P112-027 synthetic run does not depend on this implementation. | P112-020, P035-022 |
 | P015-017 | Review [H release authority](#h-release-authority) after Alpha | todo | [ADC-014 design](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order), ADC-004, ADC-011, P015-005-ADC as prior work, P112-025 r2 HA05 | [Frozen plan r1, ER01–ER08](015-nym-certificates-and-renewal-baseline/independent-release-authority.md#acceptance). Return the independent synthetic signing, custody, status and grant histories for HF01–HF02 before E runs. Check both modes, expiry, authorization loss, withdrawal order, evidence substitution and applicable HI01. Separately assess the nominated signing and custody paths against the sealed P112-029 manifest before P104 preflight. Track [both returns](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-reviews) by scope. Keep HP04, HP07 and HR06 evidence separate. | P013-ADC-014, P112-027, P104-033, P112-029 |
 | P015-018 | [Participant bootstrap mandate](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md) (DOK-11) | in-progress | P015-009, P024-009, P007-LP-001, P076 limited grants and P076-037 | Review [revision 1](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#decision) with P076, P007, P024, P072 and S026. Check v1 pair authorization, local provenance, custody, terminal non-signing, unused child expiry, [exact withdrawal](076-limited-messaging-grants-decision.md#mandate-withdrawal) and retry closure through restart and restore. Require P076-053 before enabling the route. Pin BM01–BM08. No installed route or qualification follows. | P015-010, P013-PA-003, P098-006 |
-| P015-019 | [Cohort status and epoch closure](#cohort-status) (DOK-05) | in-progress | P015-006, P015-012 r1, P112-001 r3 and P113-001 r4 | Review [SC01–SC08](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#acceptance) before B1. Establish complete application, both slot axes, recovery and the late instruction boundary without extending L. Check the SC05 write boundary with P018 and P112. Require no final for SC06 late first mapping after erasure and assess SC07 inference with P112. | C1 and P112-003 design inputs, then P015-014 and P081-022 vectors |
-| P015-020 | [Issuance quotas and capacity](#issuance-quota) (DOK-06) | in-progress | P015-012 r1, P112-001 r3 and P076-048 r1 | Review [IQ01–IQ08](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#acceptance) before B1a sizing. Show full q coverage per context under the signed 2048 limit. Resolve retention, private settlement and service bounds with P112. Exercise shared fronts, renewal, loss, replacement, restore and fair service under measured load separately. | P112-002 models, P112-003 policy, then P112-004/005 and WB10 |
-| P015-021 | [Source withdrawal and replacement](#source-withdrawal) (DOK-07) | in-progress | P015-005, P015-012 r1 and P112-001 r3 | Review [SW01–SW08](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#acceptance) and the DOK-04–06 interfaces before B1. Resolve final-cut admission and private evidence with P112 and DOK-05. Exercise both fronts, withdrawal after expiry, uncertain renewal, drain and one fresh continuation after a stop. | B1a N06 model, P112-003, then WB05/10 and WC11 |
+| P015-019 | [Cohort status and epoch closure](#cohort-status) (DOK-05) | in-progress | P015-006, P015-012 r1, P112-001 r3 and P113-001 r4 | Review [SC01–SC08](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#acceptance) before B1. Establish complete application, both slot axes, recovery and the late instruction boundary without extending L. Check the SC05 write boundary with P018 and P112. In SC06 distinguish a lost holder request, lost receipt and missing mandatory mapping. Check the stronger missing-final inference with P112 under SC07 and N17. | C1 and P112-003 design inputs, then P015-014 and P081-022 vectors |
+| P015-020 | [Issuance quotas and capacity](#issuance-quota) (DOK-06) | in-progress | P015-012 r1, P112-001 r3 and P076-048 r1 | Review [IQ01–IQ08](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#acceptance) before B1a sizing. Show full q coverage per context under the signed 2048 limit. Verify r3 authority for both continuation holds with P112. Test the 300-second bound from the first hold, private settlement and service limits. Exercise shared fronts, renewal, loss, replacement, restore and fair service under measured load separately. | P112-002 models, P112-003 policy, then P112-004/005 and WB10 |
+| P015-021 | [Source withdrawal and replacement](#source-withdrawal) (DOK-07) | in-progress | P015-005, P015-012 r1 and P112-001 r3 | Review [SW01–SW08](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#acceptance) and the DOK-04–06 interfaces before B1. Require authenticated holder classification with P112 and P113. Check the last cut with DOK-05 and separate Alpha continuation with DOK-06. Exercise both fronts, withdrawal after expiry, uncertain renewal, drain and one fresh continuation after a stop. | B1a N06 model, P112-003, then WB05/10 and WC11 |
 | P015-022 | [Participant publication](#participant-publication) (DOK-09) | in-progress | P015-005, P015-012 r1, P013-DFR-004 and P013-DFR-004-REVISE, P024-009, P035-001, P035-019-DEFER for witnessed intake and P112-001 r3 | Before B1 review [PP01–PP08](015-nym-certificates-and-renewal-baseline/participant-publication.md#acceptance) and the scope choice with P013, P024, P035, P041 and P112. Align return, status and route guards with DOK-02/03/05. Prove activation, bounded owner evidence, replay and readback through all three ports. | P015-010 accountable path, P081-022, P112-006, C0/C1 and WC03/10/11 |
 
 ## Next Actions

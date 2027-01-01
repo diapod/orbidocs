@@ -24,7 +24,7 @@ leaves the final result unproved.
 requires evidence for a committed issue, two independent exclusions
 and one effective source per holder in each context. The
 [P112-001 r3 clocks](../112-nymosium/alpha-baseline.md#clocks)
-end private links by the epoch boundary. A withdrawal committed
+end private links by the epoch boundary. An imposed withdrawal committed
 one second earlier can still be in transit at that boundary.
 
 **Existing evidence.** The [P015-006 lifecycle](../015-nym-certificates-and-renewal-baseline.md#v2-status-lifecycle-and-portable-epoch-closure-2026-10-30)
@@ -95,6 +95,15 @@ consumption. A producer bypassing its fence is a trust failure.
 ### Build one complete head {#coverage}
 
 Use the existing [withdrawal path](../112-nymosium.md#admission).
+An imposed decision binds at its original authoritative commit.
+A [holder request](source-withdrawal-and-replacement.md#last-stop)
+is pending until its issuer commits the stop durably. A request
+or a local block on new tickets and renewals alone imposes no
+map update. A committed stop must appear on both axes, including
+after loss of its receipt. Apply the same rule to the stop in a
+replacement. Resolve the holder's authority separately at origin.
+Never weaken an outstanding obligation on the same source.
+
 For each scheduled cut distinguish these obligations.
 
 1. The authorized decision owners attest complete ordered prefixes
@@ -104,6 +113,11 @@ For each scheduled cut distinguish these obligations.
    and mandate at the responsible private boundary. A later receipt
    cannot move an effective time. Exclude an event at the exclusive
    end from that prefix.
+   Eligibility attests only mandatory obligations in one scheduled
+   form, even when empty. No optional request count, digest, flag
+   or alternate proof on loss. Prove completeness independently
+   of delivery of pending requests. If a lost batch could hide a
+   required instruction and that proof is missing, withhold coverage.
 2. The private executor and eligibility office verify their respective
    inputs, apply the covered operations across affected keys and
    outstanding rights and attest completion. Eligibility addresses
@@ -122,6 +136,9 @@ For each scheduled cut distinguish these obligations.
    one concealed by a later empty batch. An authenticated complete
    cumulative replacement can repair a lost batch only if it proves
    all intervening effects, order and corrections.
+   Also prove the issuer's own complete order through the cut,
+   including committed holder stops. No receipt is needed from
+   the applicant. An unknown issuer prefix still blocks coverage.
 4. Sign only after every required path proves coverage through
    the declared instruction cut. Let h be the exclusive horizon guaranteed
    by the least advanced applied stream, rounded down to a common
@@ -324,6 +341,14 @@ the availability loss even when the refusal is correct. Keep
 verified historical admissions and withhold conclusions that
 require closure. This gap conveys no authority for a later epoch.
 
+At epoch end expire an uncommitted holder request. Require the
+complete issuer order to establish noncommit and independent
+proof of mandatory coverage. Only then can a lost request leave
+the affected positions clear in an otherwise clear final. A
+committed stop with a lost reply requires the actual exclusions.
+Never infer noncommit from expiry, erasure or silence. Preserve
+only the permitted aggregate evidence for either conclusion.
+
 Separate two delayed paths.
 
 - **Late confirmation.** Before erasure the authorized roles have
@@ -387,8 +412,8 @@ predecessor and floor, both maps and complete coverage, with
 epoch end ≤ closure time ≤ evaluation time under proved clock
 bounds. A zero for an admitted slot proves no applied exclusion on
 that axis through the epoch. It says nothing about a corrected
-instruction withdrawn before map application. A one alone cannot
-date the change.
+instruction withdrawn before map application or an uncommitted
+holder request. A one alone cannot date the change.
 Use retained timed evidence for order relative to admission.
 Missing proof leaves that question open. A final grants no new
 submission, weight or right in the next epoch.
@@ -455,7 +480,9 @@ for just one of the two changes fails in every order.
 ### SC06 boundary histories {#boundary}
 
 Use a previously admitted position 3. Test a submission stop,
-an authorized source withdrawal and the combined effect separately.
+an imposed withdrawal of influence and the combined effect separately.
+Cases 1–5 concern mandatory streams. In case 6 vary only the
+holder request and its delivery unless stated otherwise.
 Unless varied, the sole closure opportunity is 86700. On success
 sign there and verify at 86701. No live use of the old epoch
 survives at 86400. Preserve authorized historical and protective
@@ -464,7 +491,7 @@ paths.
 1. With complete empty instructions, including an idle cohort,
    expect clear maps. Omit the live publication at 86100 and
    require the same maps with the correct earlier predecessor.
-2. Commit a withdrawal at 86099, apply it in the scheduled 86100
+2. Commit an imposed decision at 86099, apply it in the scheduled 86100
    batch with proof through 86100. Delay proof through 86400
    until 86700.
    Erase links by 86400. Only after checking the final proof
@@ -482,7 +509,8 @@ paths.
    A safe refusal cannot pass that positive service claim.
    With mapping only at the exclusive cuts, the first usable cut
    must satisfy `d < cut < 86400`. Repeat at 86100 and 86101.
-   All of [86100, 86400) fails, even at zero processing cost.
+   Every imposed decision in [86100, 86400) fails this mapping
+   test, even at zero processing cost.
    This bound does not assume that earlier private application
    between cuts is available.
    In the 86399 run carry a continuing restriction into e+1.
@@ -508,6 +536,24 @@ paths.
    with the bit still set. Hide the remainder proof or include
    a required but unmapped stop and expect no final.
 
+**6. Voluntary request.** Request withdrawal at 86000. Use the
+[SW02 cutoff](source-withdrawal-and-replacement.md#last-stop)
+with a 30-second path. Compare these independent runs.
+
+| History at the last cut | Required result at 86700 |
+| --- | --- |
+| Lose the 86100 batch, prove the complete mandatory streams and issuer order with no stop. | The pending request expired at 86400. Both maps clear. No exclusion or successor proof. |
+| Apply the stop durably at 86100 before taking the maps. Lose the reply and restore the other front from before the write. Recover the committed order. | Both maps contain 3. No duplicate write. |
+| Same lost reply, but no proof of the current issuer order. | No final. Neither the old copy nor a complete mandatory prefix proves noncommit. |
+| Instead impose a stop at 86000. Lose that batch and delay the first required mapping until after erasure. | No final. Reject an attempt to reclassify the stop, alone or with a pending holder request. |
+
+In the second run the issuer's ordered write precedes its
+snapshot in that tick. Do not advance the exclusive upstream
+horizon to include a later instruction. Recover before erasure.
+Repeat with a lost live publication and complete terminal
+evidence. Expect the same two set bits. In each run retain
+independent restrictions.
+
 **SC07 · Rare scope.** Here and in SC06 case 3 reserve 86700
 and 87000 for closure. Compare an empty tail, proof delayed until
 87000, an unmapped decision and loss of proof without a decision.
@@ -518,6 +564,25 @@ distinct reasons for the last two histories or early cessation
 after success. Separately lose a delivery. Record the visible
 gap and what a reader can infer together with a rare author's
 later silence. Never count that gap as a decision.
+
+**SC07 · Lost requests (N17).** Lose an empty scheduled batch
+and one carrying only a pending request, with the same mandatory
+coverage, proved issuer noncommit and no other changes. Compare
+the issuer and public views separately. Require the same
+completeness statement before signature randomness, same traffic
+and clear finals at both opportunities. Detect a conditional
+receipt, omission marker or extra fetch. Compare with loss of a
+mandatory stop as in case 6 and with loss of proof alone. Both
+give two unavailable responses if unresolved. Include eligibility's
+knowledge of the request in its own combined view.
+
+A missing final now gives more reason to suspect an imposed
+decision or failure. A lost pending request alone cannot explain
+it on complete evidence. The gap alone proves neither cause nor
+identity. Record that inference explicitly for P112 confirmation
+under SC07 and N17, including the enrollment notice. Apply the
+[change rule](../112-nymosium/alpha-baseline.md#what-changes-together)
+before admitting a wider inference.
 
 For every run keep synthetic step inputs, both orders, applied
 horizons, head identities, decisions, reason classes and erasure
@@ -554,8 +619,9 @@ and cannot by itself expose omitted private instructions.
 
 ## Open questions
 
-Can P112 accept the inference from a missing final and the
-proposed aggregate retention under r3? Verify both before B1.
+P112 must confirm the new SC07 inference under N17 and review
+the proposed aggregate retention before B1. Which changes, if
+any, require a successor to r3?
 If a consumer requires unconditional closure, withhold that
 claim pending a reviewed construction or a separate baseline
 decision. Check the actual head size, cadence, clock error and
@@ -571,7 +637,8 @@ independent restore source under peak load.
 Prefer shared cumulative maps and separate authority checks over
 private lookups, adjacent-round delivery or clock-only closure.
 The selected rules use the atomic issuer write in SC05 and
-allow a missing final on late first mapping in SC06. Confirm
+separate late mandatory mapping from uncommitted requests in
+SC06. Require no final for an unprovable mandatory update. Confirm
 the boundary with P018 and P112. Obtain P112 review of views
 including absent finals, retention and aggregate evidence before
 acceptance. Neither choice approves a new view or freezes r1.

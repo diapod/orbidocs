@@ -913,8 +913,12 @@ of a signing key. Losing the nym key can leave an independently
 authenticated right to stop the old source. A recovered session
 alone proves no such right. Reject a stale preview after renewal.
 Recover the exact stop target even after ticket expiry while
-influence remains. Never prolong a ticket for that purpose. Keep
-a later continuation subject to fresh approval. Use SW02, SW04,
+influence remains. Never prolong a ticket for that purpose.
+Distinguish private approval from the issuer's durable write.
+Apply the [last-cut guard](../../40-proposals/015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#last-stop).
+A late block or an unanswered request proves no exclusion.
+In Alpha reject a combined replacement. After proved withdrawal
+and drain require fresh approval to continue. Use SW02, SW04,
 SW05 and SW08 to check substitution, uncertainty and recovery.
 
 ## Independent release authority in H (review only, 2027-01-01)

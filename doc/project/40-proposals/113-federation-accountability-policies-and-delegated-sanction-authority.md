@@ -803,6 +803,15 @@ without a new R to support I3. An existing valid R remains usable.
 
 ## Implementation Recommendations {#reuse}
 
+**DOK-05/07 · Candidate.** For the [last holder request](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#last-stop)
+agree with P015 and P112 who can authenticate and attest voluntary
+origin at the private boundary. Refuse a caller-supplied label.
+Keep imposed instructions and corrections mandatory from their
+own effective times even if an identical holder request is pending.
+Test relabeling, loss and simultaneous orders in [SC06](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#boundary).
+No reason, participant or new classification flag goes to the
+issuer. Preserve P113-001 r4 and its remedy clocks.
+
 **DOK-01 · Design frozen, r1.** At [EC03 and EC08](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance)
 carry a live remedy across grant, operator and epoch changes
 within its admitted scope. Verify the original act under its

@@ -12,11 +12,11 @@ Based on:
 ## Executive summary
 
 A holder can stop an old source within the withdrawal window
-even without the time, key or quota for a new one. Replacement
-requires a separate decision. Reserve the means to finish
-before stopping the old source. Failure can leave the holder without
-a source for the rest of the epoch. Require a positive witness
-of same-epoch replacement as well as a proof of non-overlap.
+even without the time, key or quota for a new one. In Alpha
+offer withdrawal alone, then a separately approved continuation
+after proved exclusion and drain. No place is promised at withdrawal.
+Failure can leave the holder without a source for the rest of the
+epoch. Prove a reachable same-epoch successor and non-overlap.
 
 ## Context and problem statement
 
@@ -30,8 +30,9 @@ cannot establish who can change the binding today.
 
 One holder can have several certificates for S. Even an expired
 one can support an admitted report. A stop on new submissions
-leaves that weight in place. Retraction of one report leaves other
-reports possible. Source withdrawal must reach every affected
+leaves that weight in place. An admitted P013 retraction excludes
+its signing source in the relay's view. It cannot order a stop
+at the issuer. Source withdrawal must reach every affected
 position and prevent another renewal of S.
 
 ## Proposed decision
@@ -48,7 +49,7 @@ No public counter, predecessor link or cross-epoch comparison.
 | --- | --- | --- |
 | Renew S | Current qualification and exact renewal approval, matching predecessor in the current generation, release guards | Another certificate for S. Occupy another position. Keep the one initial issue spent. |
 | Withdraw S alone | Verified right to stop this source, explicit stop approval and matching current generation | Bar S, withdraw its influence and supply private confirmation. No successor authority. |
-| Replace S | Right to withdraw, explicit replacement approval, viable window and durable holds, then fresh qualification and authorization for the successor | The same stop, followed by at most one successor S2 under the existing binding. |
+| Replace S under one approval (conditional control only) | Right to withdraw, explicit replacement approval, viable window and durable holds, then fresh qualification and authorization for the successor | The same stop, followed by at most one successor S2 under the existing binding. |
 | Continue a stopped binding | New approval for the exact stopped generation, independent clearance and the [continuation checks](#continuation) | At most the same one successor opportunity as for replacement. No new initial issue. |
 
 Bind each approval to its purpose, authority, federation, policy,
@@ -97,9 +98,74 @@ key, a case key, an operator login or a restored device alone
 cannot confer the right. Do not open an accountability deposit
 to recover the target.
 
+### Last voluntary stop {#last-stop}
+
+**Choice for the candidate, 2027-01-01.** A verified request to
+withdraw one's own generation is pending until the issuer
+durably applies the stop in [step 2](#transition). Neither intake
+nor approval starts a mandatory instruction stream. Use the same
+boundary for the withdrawal leg of a planned replacement wherever
+that path is admitted. Never turn its refusal into a standalone
+withdrawal.
+
+Require an authenticated holder origin and the exact authority
+in [scope and authority](#authority). P015, P112 and P113 must
+jointly specify who can attest that origin and how to verify it
+before using this distinction. A caller flag cannot do so.
+Refuse unproved classification as voluntary. Never downgrade,
+delay or cancel an imposed decision, even for the same target.
+Its original effective time and mandatory coverage survive every
+request outcome. With unresolved mandatory evidence suspend
+dependent effects. Give the issuer no new reason or actor label.
+
+Let `t_hi` be the latest possible time of admission to the private
+path and `b_last` the earliest possible last usable scheduled cut.
+Require `t_hi + path_max < b_last` before admitting a request for
+application. Bound the full remaining route through readiness
+for that cut, including queues, retries, application work and
+clock uncertainty counted once. Unknown bounds cannot pass.
+Recompute on retry. At the ordered write verify the admitted
+bound and actual readiness strictly before the cut. The issuer
+may commit the prepared update in the cut itself, before taking
+its maps. No late write after the last opportunity and no special
+round.
+
+- For an authorized late request immediately block new tickets
+  and renewals for the generation at eligibility across keys
+  and fronts through epoch end. Do the same when a pending
+  request runs out of opportunities. Apply the block on the
+  existing scoped reservation. Refuse issuance on a stale floor.
+  This alone changes no map, cancels no earlier commitment and
+  supplies no successor right. Show the holder what is blocked,
+  which weight can persist and when it ends. An unrelated failure
+  to reserve a successor supplies no such request.
+- A missed batch cannot turn a pending request into an obligation.
+  Expire an unapplied request by epoch end. Respect earlier
+  erasure clocks. No proof of exclusion or right to continue
+  follows. An actually committed stop survives reply loss.
+  Resolve uncertain history against the issuer order under
+  [SC06](status-and-epoch-closure.md#boundary) before claiming
+  either result. Never infer clean maps from a timeout.
+- Preserve the 900-second bound from each binding decision.
+  In the fixture only 330 seconds remain at the late cutoff.
+  The epoch ends old weight independently of map delivery.
+  Show no earlier removal without evidence. Do not start a
+  fresh clock on retry.
+
 ### Before the irreversible step {#prepare}
 
-For replacement estimate the latest possible end of old use,
+**Alpha choice.** Disable planned replacement under one approval.
+Never take its stop or reserve on its behalf. Offer an independent
+withdrawal decision within the window above. Only after a proved
+stop and drain may the holder request [continuation](#continuation).
+Apply the [300-second reservation ceiling](issuance-quota-and-capacity.md#replacement)
+to the new attempt. Require P112-001 r3 confirmation for the
+minimal state of both reservations even inside that ceiling.
+
+**Conditional comparison.** Preserve the P015-012 EC07 and
+P015-014 TW07 guards for testing planned replacement. These
+controls cannot enable that intent in Alpha. For such a plan
+estimate the latest possible end of old use,
 including leases from every head that could still be released
 before withdrawal, delivery of the covering head and clock error.
 Include any later activation floor in the planned start of stage
@@ -125,7 +191,7 @@ capacity. Authenticate its own approval, protection and deadline.
 
 ### Withdrawal order and activation {#transition}
 
-1. Serialize the operation against renewal, ticket consumption,
+1. For a timely authorized stop, serialize against renewal, ticket consumption,
    return and competing stops. Fence unfinished work for S. Order
    an already committed result before the stop and cover it too.
    An older reservation cannot commit or release afterwards.
@@ -133,7 +199,10 @@ capacity. Authenticate its own approval, protection and deadline.
    still covers the new position. Replacement requires fresh
    review. A change of generation invalidates either old command.
    No second initial issue.
-2. Commit withdrawal once in the issuer order. Bind its effect to
+2. Commit withdrawal once in the issuer order. For a voluntary
+   stop make the fence, complete application on both axes and
+   binding decision one durable transition. No partial write
+   or preparation can certify that transition. Bind its effect to
    the complete set of affected positions on both axes, including
    earlier renewals. Include every claim for this generation
    with a possible signature. Resolve claims across both fronts
@@ -157,7 +226,7 @@ capacity. Authenticate its own approval, protection and deadline.
    Missing confirmation means reconcile. Never report success from
    a client timeout or from seeing an empty inventory. A standalone
    request ends without signing another certificate.
-4. For replacement prove actual coverage and drain. Use the maximum
+4. Before any successor prove actual coverage and drain. Use the maximum
    exclusive collection end Lend of all potentially effective old
    heads, including a committed head with lost delivery receipt.
    Prove the bound from the complete issuer order. One reader's
@@ -166,9 +235,10 @@ capacity. Authenticate its own approval, protection and deadline.
    the certificate skew before starting stage two. With uncertainty
    require the earliest possible start to meet the latest safe bound.
    Recheck the remaining strict window. If time ran out, stop here.
-5. Check the same live holds, current consent, clearance, custody
-   and authority. Obtain a fresh ticket for S2 using those units
-   once. Sign only on the ordinary protected path with a fresh key
+5. Check current consent, clearance, custody and authority. In
+   Alpha take the q hold with the fresh ticket for S2 and reserve
+   capacity on redemption. In the conditional control use the two
+   prior holds once. Verify both before signing with a fresh key
    and position. Require consumption, deposit, actual status coverage
    and current clearance before return. Recheck all applicable fences
    at activation, including the independent publication and receipt
@@ -191,8 +261,9 @@ limit covers renewal races and recovery on either front. A
 renewal of S2 preserves S2. Its withdrawal is still possible.
 It cannot yield S3. Never reopen the initial issue.
 
-After standalone withdrawal or a definitive failure of stage
-two the holder may request a separate continuation. Require
+After standalone withdrawal the holder may request a separate
+continuation. In the conditional comparison also allow it after
+a definitive failure of stage two. Require
 all of the following before authorizing a new attempt.
 
 1. Establish the original binding and the recorded stop. Prove
@@ -208,6 +279,7 @@ all of the following before authorizing a new attempt.
 3. Recheck authority, time, routes and custody. Require a fresh
    review and approval, fresh [reservations](issuance-quota-and-capacity.md#replacement)
    under the same q and capacity limits, and a fresh ticket.
+   No earlier promise of capacity or automatic reservation.
    Fit all remaining costs strictly before the new exclusive
    end. Never extend an old deadline, reuse old holds or repeat
    withdrawal. Serialize contenders on the same binding before
@@ -259,26 +331,42 @@ Use current grants and healthy paths unless varied. For replacement
 assume proved lawful holds, one available unit on every required
 axis and enough service capacity. Use seconds relative to an
 interior scheduled cut at 0, except for the absolute times in
-[the last stop comparison](#last-stop). Allow enough rounds
+[the last stop comparison](#last-stop) and its SW02 controls. Allow enough rounds
 for all certificates and the longest run within one epoch.
 Repeat on the live path before claiming qualification.
 
-**Positive path.** Isolate [TW07](accountable-release-window.md#acceptance).
+**Two paths.** Reject a single replacement command in Alpha
+before any stop, even with ample q. In the conditional comparison
+alone supply synthetic permission for the longer holds. Isolate [TW07](accountable-release-window.md#acceptance).
 Stop at 270, cover at 300, prove old collection end 400 and skew
 5 with exact clocks. Confirm coverage before 405. Start stage two
 at 405. Issue the fresh ticket at 510, prepare at 540, consume at
 570, cover and activate at 600, verify at 605, return at 620 and
 preview at 635. Allow 90 for review, 5 for signing, 30 for delivery
 and 10 margin. Finish the budget at 770 before 800. These are
-conditional costs. Separately test a hold that cannot last to 800.
+conditional costs. Even a hold starting at 270 needs 530 seconds
+to reach 800. Separately fail a hold ending before 800.
+
+For the Alpha positive path use a standalone stop at 270. No
+holds yet. Prove coverage and drain as above. At 405 begin a new
+review and qualification. With fresh approval and the assumed
+[P112 clearance for both holds](issuance-quota-and-capacity.md#replacement),
+reserve q with the ticket at 510 and capacity at redemption
+at 530, both bounded by 800. These require at most 290 and
+270 seconds. Follow the same path from preparation at 540.
+Repeat without advance confirmation of the retention basis
+for either hold. No ticket or successor. If proof fails only
+at redemption, no signature. Settle the ticket under IQ03.
+The first stop stands. These are synthetic inputs, including
+the budget for review and both reservations.
 
 | ID | History and required result | Replay |
 | --- | --- | --- |
 | SW01 | Renew A through I2 after issue through I1. Preserve S and one binding. Substitute B's valid predecessor, change X to Y or lose A's authority before commit. No renewal or reset in each variant. With unknown order defer. Compare both holders after restart. | WB04/05, N04/06/10 |
 | SW02 | Lose A's nym key. With current independent stop authority, deny new publication, exhaust issuance quota and capacity and remove successor custody. Still accept standalone withdrawal once. Cover 3 and 5 on both axes, retain T and Y. Refuse B, a case key alone and a replay retargeted to S2. Missing proof of the binding defers. | WB05/06, WC05, N06/09 |
-| SW03 | Run the positive path. Deny q, context space, pool space, a timely route or custody readiness separately before 270. No stop, ticket or successor. At projected finish 770 use ends 769, 770, 771. Only 771 passes this guard. Shorten either hold below the common required end and block the stop. | WB05/07/10, IQ04, TW07 |
-| SW04 | Race renewal with replacement. Let renewal win and move Lend to 700. The old approval cannot stop S. With the same stage cost the finish would be 1070, too late for 800. Reverse order. Refuse the renewal and fence an unconsumed predecessor ticket. An already committed renewal cannot escape the stop. | WB04/05/10, N04/06 |
-| SW05 | Interrupt after each hold, after the stop, after deposit and after consumption. Restore stale I1 against I2. Recover at most one result and one charge per axis. Before the stop leave S intact on failure. After the stop refuse an old ticket, lost clearance or expired hold with no revival. Probe the exclusive hold guard alone at 799, 800 and 801. Only 799 passes. No same-attempt carryover at epoch end. | WB04–07/10, IQ03, EC07 |
+| SW03 | Compare the Alpha refusal, the separate continuation and the conditional path above. For the conditional path deny q, context space, pool space, a timely route or custody readiness separately before 270. No stop, ticket or successor. At projected finish 770 use ends 769, 770, 771. Only 771 passes this guard. Shorten either hold below the common required end and block the stop. | WB05/07/10, IQ04, TW07 |
+| SW04 | Race renewal with replacement in the conditional control. Let renewal win and move Lend to 700. The old approval cannot stop S. With the same stage cost the finish would be 1070, too late for 800. Reverse order. Refuse the renewal and fence an unconsumed predecessor ticket. An already committed renewal cannot escape the stop. | WB04/05/10, N04/06 |
+| SW05 | Interrupt both paths after each hold, after the stop, after deposit and after consumption in their respective orders. Restore stale I1 against I2. Recover at most one result and one charge per axis. Before the stop leave S intact on failure. After the stop refuse an old ticket, lost clearance or expired hold with no revival. Probe the exclusive hold guard alone at 799, 800 and 801. Only 799 passes. No same-attempt carryover at epoch end. | WB04–07/10, IQ03, EC07 |
 | SW06 | Give one reader the last old head and the other the new one. Omit an older still-live lease from the drain proof and detect it. Without coverage or proved drain no successor. Replay EC07 with Lend 600, skew 5 and activation 604 then 605. Reject 604. At 605 only (600,600) among (599,600), (600,599), (600,600) passes the two-clock guard. No fresh weight from missing evidence. | WB05/06, WC04/05, N06/11 |
 | SW07 | For N = 1 in e0 and separately a later authorized epoch, S2 alone falls short. S2 and T meet the numerical gate. S and S2 together for A violate assurance even if the reader cannot infer succession. Reject the producer trace and suspend the affected scope. Missing proof defers. Preserve the legacy S2 counterexample without changing old consent. | WC02/11, EC06–08, SC08 |
 | SW08 | Compare a rare X over two epochs, unused holds, ordinary lapse, stop and failed replacement. Detect a leaked predecessor link, a reused entitlement, a private route carrying a participant identifier to I2 and a revived withdrawal join after L. Keep common scheduled traffic and record residual inference. Refuse own earlier targets after replacement and an unproved target after restore. | WB08/09, WC11, N02/17 |
@@ -291,6 +379,25 @@ evidence. Let renewal take position 7 before the stop. Cover 3,
 not confirm the stop. Separately deliver the old command for S
 after S2 is active. Neither an exact replay nor a delayed first
 delivery can withdraw S2.
+
+**SW02 · Last opportunity.** With exact clocks, epoch end 86400,
+last cut 86100 and 30 seconds of required work, admit at 86069
+and refuse map admission at 86070. One added second of clock
+error or work reverses the first result. With zero cost only
+86099 passes among 86099, 86100, 86101 and 86399. Repeat the
+time guard in isolation for the withdrawal leg of the conditional
+replacement. Passing it cannot authorize a successor.
+
+For a late holder request refuse a new ticket and renewal
+immediately on both fronts, also after restore. Leave 3 and 5
+unchanged. Show the remaining weight and exclusive end 86400.
+Repeat with a timely request lost before application and a lost
+receipt after application under [SC06 case 6](status-and-epoch-closure.md#boundary).
+Here S occupies 3 and 5. Only the latter sets both bits for each
+position. With unknown order defer confirmation and continuation.
+Refuse a forged holder origin without blocking another holder's
+tickets. A simultaneous imposed decision still binds. Compare
+the lost batches under SC07 and SW08.
 
 **SW02 · Long after expiry.** Keep an admitted report effective
 under current heads. Stop 3600 seconds after the last ticket and
@@ -315,10 +422,11 @@ floor in a control. Require suspension of the affected view,
 no proof of exclusion and no S2 until reconciled.
 
 **SW05 · Fresh continuation.** After a standalone stop repeat the
-positive path from 405. Separately fail stage two after 405,
+Alpha path from 405. Separately fail after both holds but before signing,
 fence the proved unsigned attempt and settle it by 600. Start
 a new attempt at 705. Shift all stage two times and its end
-by 300. Expect finish 1070 before 1100. Use fresh consent and
+by 300. Hold q with the new ticket at 810 and reserve capacity
+at 830. Expect finish 1070 before 1100. Use fresh consent and
 holds in both runs. Race the two fronts with credit for both as
 in [IQ04](issuance-quota-and-capacity.md#acceptance). Recover
 one S2 after a lost reply. Deny a further successor even after
@@ -339,9 +447,9 @@ no right to release without the remaining guards.
 Waiting for all possible old readers costs availability. Counting
 only the latest returned certificate would omit old weight. Closing
 an unsuccessful attempt can cost the remainder of an epoch. A
-fresh continuation costs another review and reservations. Even
-with spare capacity a second change of source waits for the
-next epoch.
+fresh continuation can lose a place after the stop. It costs
+another review and fresh reservations. Even with spare capacity
+a second change of source waits for the next epoch.
 
 ## Failure modes and mitigations
 
@@ -357,42 +465,6 @@ Can the private route prove the exact stop target after key
 loss and the subsequent one-successor fence within the existing
 views and clocks? Check each purpose with P112.
 
-### Last voluntary stop (decision pending) {#last-stop}
-
-Before adopting SW02, settle the following distinction with
-P112 and [DOK-05](status-and-epoch-closure.md#boundary).
-An imposed restriction remains binding from the original decision
-in all variants. Never reclassify it as a holder request.
-
-- Accepting elective stops through epoch end can cost every
-  cohort its final. Compare a voluntary request at 86399 with
-  an imposed stop then. If either is already binding and the
-  first mapping needs an erased join, SC06 requires no final.
-- Alternatively require the latest possible admission time
-  plus the full delivery and application lead time to fall
-  strictly before the last usable cut. Show this limit before
-  approval. With exact clocks, zero lead time and cut 86100,
-  only 86099 passes among 86099, 86100, 86101 and 86399. With
-  30 seconds of lead time only 86069 passes among 86069 and
-  86070. Include skew and required retry margins. After the
-  limit offer local blocking of new use separately. Explain
-  any remaining weight and its end. Never claim withdrawal
-  from local blocking.
-
-The time test alone cannot protect the final. Send at 86000,
-then lose the private batch for 86100. Contrast a binding
-decision at intake with a request pending until the issuer
-applies it durably. The former can still preclude the final.
-The latter requires proof of a complete mandatory stream and
-issuer order independent of the pending request. Only with
-proved noncommit and otherwise complete coverage could the
-final remain clear. A lost receipt for an applied stop still
-requires both bits. Uncertain history cannot certify clear maps.
-Compare an empty lost batch and one with a pending request.
-Check for new inference from a missing final under SC07 and
-N17. Review the same boundary for replacement before any stop.
-Keep the existing 900-second bound and L in either case.
-
 ## Next actions
 
 ### Decision for review {#decision}
@@ -400,7 +472,9 @@ Keep the existing 900-second bound and L in either case.
 **Proposed r1 · 2027-01-01.** Review [authority](#authority) through
 [recovery](#recovery) and SW01–SW08. Obtain P112 and P015 decisions
 on recovery evidence and the retention needed for continuation.
-Resolve the [last stop](#last-stop) and record the privacy
+Include the [last stop](#last-stop), Alpha's separate decisions
+and the conditional controls. Require the P015/P112/P113
+classification rule, the P112 retention check and the privacy
 comparison before adoption. Keep DOK-01 r1 at
 `68e1a7e0`, P112-001 r3 and P113-001 r4. Pin unversioned inputs
 at the reviewed candidate. Recheck provisional DOK-02–06, 08 and
@@ -410,7 +484,8 @@ or required outcomes at their owner.
 For B1a extend `activate_source_transition` with the admitted
 binding, intent, generation, clocks, holds, withdrawal order,
 coverage and recovery evidence. Return refusal, deferral, renewal,
-a durable stop, pending replacement or one successor. Prove one
+a pending request, a late block, a durable stop or one successor.
+Keep pending planned replacement in the comparison only. Prove one
 effective source at most, reachability of SW03 and standalone
 withdrawal in SW02. Replay SW05 with one uncertain renewal and
 two competing continuations. Drop the shared order or lease check and

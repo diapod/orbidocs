@@ -212,12 +212,52 @@ service that depends on evidence it must erase too soon.
 
 ### Replacement {#replacement}
 
-For planned replacement, hold one unit of q before withdrawing S.
+**Alpha choice, 2027-01-01.** Do not offer planned replacement
+under one approval. Reject it before either hold and leave S in
+place. The holder can separately approve a [standalone withdrawal](source-withdrawal-and-replacement.md#last-stop).
+It reserves nothing for a successor. Only after confirmed
+exclusion and drain can the holder authorize a fresh continuation.
+This can fail even after a successful withdrawal.
+
+Reuse [steps 1–5](#order). Reserve q atomically with the new
+ticket. Reserve C_ctx and W together at redemption and claim
+a free position before signing. The [capacity bound](#capacity)
+covers credit in transit. No separate pre-ticket exchange.
+Use the stopped generation and its one successor opportunity
+inside the existing binding to serialize attempts. A different
+request number cannot create a second opportunity.
+
+Require a common exclusive end `replace_until` within the epoch,
+both L cutoffs and **300 seconds from the first hold**. Prove
+the bound including clock error. Never restart it at redemption,
+retry, failover or restore. Budget completion strictly before
+that end. Check ticket and certificate clocks independently.
+At consumption and activation verify the same charges and the
+current fence, including any conversion to an occupied slot.
+
+Before granting a ticket check authority for both holds.
+Only with explicit P112-001 r3 confirmation may either office
+keep the minimum evidence for its own reservation through that
+end. Prove scope, same attempt, amount, current state, common
+end and single consumption within existing views. No shared
+readable attempt identifier or retained request transcript.
+Erase hold detail on settlement or earlier cutoff. Preserve
+charges, exclusion and the one-issue fence under their own
+rules. Expiry is no refund. If either proof or its retention
+basis is missing, refuse the dependent path before any stop
+or, for a separate continuation, before a fresh issue. Do
+not undo a standalone withdrawal or make it depend on holds.
+
+**Conditional comparison only.** Keep the frozen EC07 test
+of planned replacement with synthetic holds. Even a short
+wait does not enable this command in Alpha. For the comparison
+hold one unit of q before withdrawing S.
 Then reserve one unit each of C_ctx and W together without
 assigning a position.
-This precedes the fresh ticket and substitutes for the initial
-holds in steps 1 and 2. Require an authenticated scope and a
-single binding between the two holds before irreversible action.
+Only in this comparison do both promises precede the ticket
+and substitute for the initial holds in steps 1 and 2. Require
+an authenticated scope and a single binding between the two
+holds before irreversible action.
 Prove the two durable reservations through the same exclusive
 `replace_until` within class L. Show the wait and loss risk.
 Recheck them, custody readiness, the source head and the strict
@@ -233,8 +273,8 @@ to withdraw alone, including after key loss, needs no successor
 quota, capacity or ticket. DOK-07 owns proof of that authority
 and the exact source transition.
 
-For a separately authorized continuation after a standalone
-stop or a failed second stage, require the same full accounting.
+**Continuation.** After a standalone stop or a failed second
+stage require the same full accounting.
 Prove the old stop, complete exclusion, drain and no possible
 successor signature. Fence prior attempts. Under the original
 binding allow at most one signed successor in the epoch across
@@ -265,8 +305,9 @@ at each boundary, including crash copies and diagnostics.
   at most. Forbid a subject-by-context tally, including one
   reconstructed from unused tickets. Even one count can reveal
   a sole request. Review the subject total, issuer occupancy,
-  rate state, any settlement signal and observable refusals with
-  P112 before adoption. Erase at the earlier applicable deadline.
+  rate state without exact request times, any settlement signal
+  and observable refusals with P112 before adoption. Erase at
+  the earlier applicable deadline.
   If safe further spending then cannot be established, defer it.
 - Do not expose the limiting resource, remaining balance, another
   caller's activity or proof of exhaustion to other roles. Show
@@ -343,9 +384,12 @@ resolved. A restored empty copy grants nothing in any branch.
 
 **IQ04 · Separate the two time budgets.** Use the [EC07 path](publication-context-continuity.md#author-vector)
 with drain by 600, finish at 1070 and exclusive end 1071. Use
-synthetic holds authorized for this interval only in the positive
+synthetic holds authorized for this interval only in the conditional
 control. Repeat with a shorter retention bound and refuse to
-start. At stage two order five requests in all 120 permutations.
+start. Even the interval from 600 to 1071 needs 471 seconds.
+In Alpha refuse that plan before stopping S. Run the following
+queue comparison on the conditional input only. At stage two
+order five requests in all 120 permutations.
 I1 and I2 each receive an exact retry of the same P attempt and
 one distinct excess P attempt. The fifth is Q's request. Include
 all four P service costs in the positive path's existing budget.
@@ -363,14 +407,37 @@ post-cut delay and abandonment separately. Seed repeated unsigned
 cancellations with full refunds and detect unbounded work if the
 attempt guard is removed. No measured service bound follows.
 
+**IQ04 · Alpha holds.** In [SW03](source-withdrawal-and-replacement.md#acceptance)
+withdraw S independently and prove drain by 405. After fresh
+approval take q with the ticket at 510 and C_ctx and W at 530
+before signing at 540. With end 800 require 290 and 270 seconds.
+Expect finish 770. Lose either retention authority or reduce one
+L cutoff to 799. No successor issue and no revival.
+
+Isolate the 300-second limit with ticket and q at 499, 500 and
+501, leaving redemption at 530 and end 800. For 301 seconds
+refuse before granting the ticket. For 300 and 299 accept with
+both proofs. Repeat after restoring a front that dates the first
+hold from the second. Detect the false admission at 499. Also
+try 500 with one additional second of uncertainty and refuse.
+Under IQ07 check erasure even if the outcome is lost.
+
+With the 510 path repeat the burst on Q's continuation
+at cut 600. Use the same 120 orders, consumption 570 and finish
+770. At a = 8 the same 24 miss the cut. For a = 7 and b = 29
+all finish at 799. At b = 30 none fits. A failed continuation
+cannot undo the earlier stop.
+
 **IQ04 · Continue once.** Separately start with Q's only issue
 in X. After a standalone withdrawal race two authorized requests
 to continue through I1 and I2. Repeat after terminal failure of
 stage two with a proved unsigned, fully compensated attempt.
 With complete exclusion, proved drain and enough time, require
 one winning reservation for that successor. Settle the loser.
-After signing and reply loss, retry the winner. Expect two units
-each on Q, X and W in each run, including the original. Refuse a
+Deny a duplicate hold even under a different request number.
+Restore without a current floor and deny both issue and refund.
+After signing and reply loss, retry the winner on the other front.
+Expect two units each on Q, X and W, including the original. Refuse a
 second successor despite spare credit. With uncertain prior
 signing of the successor keep the charges and permit no new
 successor signature.
@@ -380,7 +447,7 @@ successor signature.
 | IQ01 | P issues in X and renews there twice. All three succeed. Refuse P in Y despite empty Y and three free pool positions. Q issues in X and renews twice. Require P = Q = 3, X = W = 6 occupied and Y empty. Separately let P issue and renew in X, then issue in Y. A renewal in Y fails before any issuer hold. | WB10, N06 |
 | IQ02 | From one P issue in X race two renewals against the same head, then retry the winner through the other front after reply loss. Require one successor certificate for the same source, one extra position and no extra retry charge. Repeat at total two with one in X and one in Y, racing independent renewals. Exactly one can take the third unit. Repeat after key change, valid re-enrollment, grant handover and restart. A stale copy defers until current. | EC03–04, WB04/10, N04/06/10 |
 | IQ03 | Crash before each reservation, after each durable step and on both sides of signing. With all writers fenced, proved unsigned and no applied exclusion, complete compensation twice. Expect zero remaining charges on q, C_ctx and W. Without proof retain the affected charges. After possible signature expect one on every axis even with missing deposit, rejected consumption or expired pickup. Refuse a delayed signer after cancellation. No second result after restore. Repeat the exclusion race above. | SC01, SW05, WB04/07/10, N04/09/11 |
-| IQ04 | P uses two units in X and one in Y. Q issues in X, then reserves a replacement there. X now has four units committed or promised, W has five. Run the burst through both fronts while Q waits. With the admitted burst, Q completes on time, using its second unit of q. Issue for Q in Y and expect X = 4, Y = 2 and W = 6. Omit either reservation or fail the strict time bound before withdrawal and Q keeps S. Fail after withdrawal and that attempt yields no successor or revival. Withdrawal alone needs no free units. | EC07–08, WB05/06/10, WC02, N06/09 |
+| IQ04 | Run the Alpha holds and continuation above. For the conditional comparison P uses two units in X and one in Y. Q issues in X, then reserves a replacement there. X now has four units committed or promised, W has five. Run the burst through both fronts while Q waits. With the admitted burst, Q completes on time, using its second unit of q. Issue for Q in Y and expect X = 4, Y = 2 and W = 6. Omit either reservation or fail the strict time bound before withdrawal and Q keeps S. Fail after withdrawal and that attempt yields no successor or revival. Withdrawal alone needs no free units. | EC07–08, WB05/06/10, WC02, N06/09 |
 | IQ05 | With both subjects refuse W = 5, X capacity 5, R = 1 with W = 6 or R_C = 1 with X capacity 6. With R = 1, W = 7 and R_C = 0 accept the sizing. In isolated allocator controls try X at (X, pool) occupancy (6, 6) with W = 7, then (2, 6) with W = 6. In each, refuse the full axis before signing or consumption. Seed two writers claiming one position and detect it. | SC01, WB04/10 |
 | IQ06 | Use the [load controls](#load) at each boundary. Detect an extra admitted subject, a duplicated pool, omitted pending work, and a byte budget one below the required head. Require a positive receipt by Q within its declared window at the admitted maximum. Report missing service bounds as unresolved. | TW01–08, SC01–03, WB07/08/10 |
 | IQ07 | Compare two consecutive sparse epochs, including a reserved but unused request, ambiguous signing, a denied retry and a silent control. Inspect both offices separately and together with public status. Check backups before, at and after L and epoch end. Detect a subject leaked to I2, a second subject-by-context counter even if unused, a retained singleton context history, a distinguishable occupancy bit and a revived allowance after restore. | EC08, WB02/10/11, N02/16/17 |
@@ -429,10 +496,11 @@ restore traffic for correlations even on the refusal path.
 
 ## Open questions
 
-Can P112 authorize the remaining state under r3? Check subject totals,
-rate limits and the pre-ticket replacement hold separately,
-including a hold beyond 300 seconds. A continuing one-issue
-fence alone does not establish a right to retain attempt data.
+Can P112 authorize the remaining state under r3? Check subject
+totals, occupancy, rate limits without exact request times and
+the two minimal continuation holds separately. The one-issue fence alone
+does not authorize attempt data. The 300-second ceiling grants
+no right to keep it. Longer holds are outside Alpha.
 Can the announced population and burst be served before the last
 useful cut with the selected custody and route costs? Record any
 missing bound or owner decision before choosing live values.
@@ -443,9 +511,12 @@ missing bound or owner decision before choosing live values.
 
 **Proposed r1 · 2027-01-01.** Review [units](#units) through
 [views](#views) and IQ01–IQ08 including [load controls](#load).
-Record the accounting horizons, refund evidence and privacy
-disposition before any freeze. Keep live
-numbers, encodings and execution outside the design decision.
+Include the separate continuation, the 300-second cap and the
+refusal of the combined command. Retain the EC07 comparison
+without changing its assumptions. Record accounting horizons,
+refund evidence and privacy
+disposition before any freeze. Keep live numbers, encodings and
+execution outside the design decision.
 
 Use P015-012 and ADC-015 at `68e1a7e0`, P112-001 r3, P113-001 r4
 and P076-048 r1. Pin remaining inputs at the reviewed candidate.

@@ -673,7 +673,10 @@ odrzucone odwołanie poparcia pozostaje poza inwentarzem.
 Utrata wiązania przyjętego wpisu wstrzymuje zależne liczenie
 do czasu naprawy. Odróżnij niedostępność wyniku od zera.
 Sprawdź obie ścieżki w SC04 i granice dowodu historii w SC06.
-Brak końcowego dowodu nie wskazuje przyczyny. W nowej epoce
+Mapa bez wyłączeń nie mówi czytelnikowi, czy posiadacz prosił
+o wycofanie źródła. Sama utrata oczekującej prośby nie tłumaczy
+braku końcowego dowodu. SC07 sprawdza, co można z tego
+wywnioskować. Brak dowodu nie wskazuje przyczyny. W nowej epoce
 sprawdź trwające ograniczenia niezależnie od zamknięcia starej.
 
 Based on:

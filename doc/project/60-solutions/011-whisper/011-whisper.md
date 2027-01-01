@@ -626,7 +626,10 @@ keeps a rejected retraction outside the inventory. Loss of an
 already admitted binding suspends the dependent count until
 repair. Display an unavailable result separately from zero.
 Check both paths under SC04 and the historical limit under SC06.
-A missing final gives no reason. Check continuing restrictions
+A clear map cannot tell a reader whether a holder asked for
+withdrawal. A lost pending request alone cannot explain a
+missing final. SC07 checks the resulting inference. A missing
+final gives no reason. Check continuing restrictions
 in the new epoch independently of closure of the old one.
 
 Based on:

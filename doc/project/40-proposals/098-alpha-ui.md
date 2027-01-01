@@ -742,23 +742,31 @@ Do not identify a full context or another applicant. Check IQ03,
 IQ04 and IQ07 against the admitted view and retention limits.
 
 For the [DOK-07 candidate](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#transition)
-offer withdrawal alone even when replacement is unavailable.
-Show the scope of the stop, the latest safe completion time
-and the risk of losing influence for the rest of the epoch.
-Distinguish a recorded stop from the end of old reader leases.
-An expired certificate can still support a counted report.
-Offer recovery after key loss. An uncertain result calls for
-reconciliation. After a stop explain when the one successor
-remains possible, the new charge and the need for fresh consent.
-Never change the selected intent or sign a publication
-automatically. Test SW02–SW05. Include the
-[pending cutoff comparison](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#last-stop)
-before settling the last permitted request and notice.
+offer standalone withdrawal in Alpha. Show the scope and
+[last safe request time](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#last-stop)
+before approval. Explain that a request can expire without
+taking effect and withdrawal reserves no successor. Offer
+recovery after key loss. Distinguish pending, recorded by the
+issuer, covered in status and no remaining old reader lease.
+On reply loss reconcile before claiming any outcome.
+
+After the cutoff tell the holder when new tickets and renewals
+have been blocked. Explain that an existing certificate may
+still be usable and an admitted report can keep its weight
+even after certificate expiry. Show the epoch end. If no stop
+was recorded, say so only on proof. Never show an expired
+request as an exclusion. After proved exclusion and drain
+offer a separate continuation with fresh consent, both holds
+and a new charge. It may fail. Never offer a combined command,
+change the selected intent or sign automatically. Test SW02–05,
+including late admission and lost confirmation.
 
 For the [DOK-05 candidate](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#closure)
 also explain that anyone can see a delayed or missing final.
-Together with later silence this may suggest a late restriction.
-A failure can look the same. Check this disclosure under SC07.
+Together with later silence this may suggest a late restriction
+more strongly because a lost pending request alone does not
+prevent closure. A failure can look the same. Check this
+disclosure with P112 under SC07 and N17.
 
 Before enrollment explain that even without the exact publication
 time, the projection operator may infer a time range from a decision.
