@@ -667,7 +667,7 @@ The proposed mapping is a review input. It grants no new cell.
 | Epoch-local reservations, slots and withdrawal path | Existing private owners under L, never past final permitted use or epoch end | New scoped entitlement and fresh source each epoch. No derivation from continuity reference. Erase on time even after restore. |
 | P091 resolution, original and current counting proof | Local grouping owner and existing P013 holders within their separate grants and deadlines | No new counting-authority access to P112 private fields. No explicit S membership, branch label, replacement link, exact private count or new refusal reason. |
 | Cohort assurance and local exclusivity check | Existing status consumers under the same evidence clocks. No new retained slot join. | Use fixed cadence and shape even when empty. Compare inference from missing assurance or a cohort incident. No per-holder failure detail. |
-| Choice of threshold branch | Local counter during the guard only | At N known other contributions an observable release can reveal exclusive S. Compare release, silence, timing and joint control in EC08. Admit only after P112 review of that inference and P013 notice. |
+| Choice of threshold branch | Local counter during the guard only | At exactly N counted sources an observable release under the conditional rule reveals both exclusive S and the author's absence from that set. Compare release, silence, timing and joint control in EC08. Require P112 review of both inferences and P013 notice before adoption. |
 | Administrative floor and public grant history | Admitted policy consumers under policy evidence retention | No request, subject or case log. Retain only required non-personal ordering evidence. Test joint control, backups, logs and support. |
 | Adjudicated acts, corrections, notices and disputes | P113 J and P051 under unchanged R and D, X1/X2 limits | Count findings once on the mandated topic. I2 stops new submissions. I3 also withdraws current influence across covered contexts. Preserve the control topic. |
 
@@ -721,12 +721,18 @@ Keeping today's exact profile as C would preserve existing
 validators at the price of an unreachable second counting epoch.
 Removing the dates from historical digests would break signed
 history. A stable policy with independent grants costs an extra
-order check and makes equality of the question explicit. One
-immutable decision per epoch forgoes mid-epoch grants after a
-stop. The conditional threshold recovers releases at N when S
-remains exclusive but contributes nothing. It costs a local proof
-check and can reveal a fact through the outcome. Without a privacy
-decision covering that inference keep this method disabled.
+order check and makes equality of the question explicit. The grant
+authority must sign a complete cut every g seconds even without
+changes. One immutable decision per epoch forgoes mid-epoch grants
+after a stop. A proven one-source violation can suspend disclosure
+across the entire covered policy and epoch, even in unrelated contexts.
+
+The conditional threshold recovers releases at N when S remains
+exclusive but contributes nothing. It costs a local proof check and
+can reveal both exclusivity and absence through the outcome. A fixed
+N + 1 on all of V would remove that distinction at equal totals but
+would require an extra other source when the author contributes
+nothing. Keep the conditional method disabled pending privacy review.
 
 ### Failure modes and mitigations {#failures}
 
@@ -805,7 +811,7 @@ way to obtain fresh evidence.
 | ID | Input, operation and required observations | Replay map (informative) |
 | --- | --- | --- |
 | EC01 | Two independent resolvers reorder unrelated terms and translate a label. Same approved descriptor yields the same `gk1` and C. Change one normalized grouping field and expect another C. Replay each row of the [change matrix](#changes), including a counterfeit definition with matching replacement vectors. Refuse it under the old pin. Tighten an allowed first-emission limit from 300 to 240 in G2 and preserve C. Change when the collection clock starts and require new P and C. Switch intake T0 to commit T1 or replace the drain semantics and require new P and C. Read each old signed family unchanged and refuse a mixed-family use. | DFR-001, ADC-002, WA11, WB01/09, N01/16 |
-| EC02 | Stage G2 while G1 is active. Without restart select G1 at 86399 and G2 at 86400 and 86401. With clock bounds `[86399, 86400]` defer. With current evidence for G1 and no G2, allow G1 at 86399, defer at 86400 and revalidate a late G2 at 86410 without backdating. In a separate run sign a skip for e = 2. Refuse use there and allow G3 at 172800. Remove the skip proof and defer G3. | WB05/10, WC11, N06 |
+| EC02 | Stage G2 while G1 is active. Without restart select G1 at 86399 and G2 at 86400 and 86401. With clock bounds `[86399, 86400]` defer. Run both [late grant cases](#grant-orders) without backdating. In a separate run sign a skip for e = 2. Refuse use there and allow G3 at 172800. Remove the skip proof and defer G3. | WB05/10, WC11, N06 |
 | EC03 | Race identical G2 on both fronts, then incompatible signed G2 in both orders. Expect one installation or suspension respectively. Refuse a shifted interval. Run the [fork and stop orders](#grant-orders). Handover without the floor defers. A new operator cannot refill quotas. | WB01/02/04/05, WC04/06, N04/06/10/11 |
 | EC04 | Issue for one tuple, lose the reply after durable consumption, retry on the other front and restart. Recover at most that result with one charge. Vary grant, use, role, certificate, audience and session independently before each effect. Refuse substitution and require fresh preview on change. Reject a mixed offer, old signing purpose or alias of a spent request after migration. | WA02–06/10, WB03/04/09, WC01/03/06/10, N02–04 |
 | EC05 | Admit a target and an edge in e0. In e0+1 keep C and replay the old edge historically. Refuse a new edge to the old target. Withhold the fresh target locally and refuse signing. Restore it locally and sign. Withhold it only at the destination and expect unresolved. Admit the target there, then retry the exact edge before its deadline. Admit once. No edge increases the count on its own. | DFR-004, ADC-006, WB09, WC01/02/06 |
@@ -813,7 +819,19 @@ way to obtain fresh evidence.
 | EC07 | Run the [replacement vector](#author-vector) including simultaneous renewal, failed second stage and lost response. Verify both readers, both counters and the owner's explanation. Require proof of the one-source invariant before a positive result. | ADC-004/015, WA04, WB04–06/09/10, WC02/05/11, N04/06/09 |
 | EC08 | Run the [clock and privacy vectors](#boundary-vectors) under loss, disconnection, restore and ordinary handover. Record useful intervals or no service, each role's actual view and the last time influence remains usable. | WA02–05/09, WB03/05–08/10/11, WC04/05/07–11, N02/06/09/11/14/16/17 |
 
-#### Fork and stop orders {#grant-orders}
+#### Late grants, forks and stops {#grant-orders}
+
+In both late cases select G1 at 86399 with current evidence for
+the uncontested G1 projection, including stops. At 86400 the
+selecting front lacks the G2 artifact. Defer without extending G1.
+
+- Order G2 at 86000 and include it in cut 86400. Deliver G2 and
+  that cut at 86410. Revalidate and allow a fresh use at 86410.
+- Order G2 at 86405, after cut 86400. Deliver it at 86410 with
+  that cut. Defer at 86410 and 86699. Allow a fresh use at 86700
+  on receipt of cut 86700 covering G2. Without that cut defer.
+
+Run the following conflicts and stops separately.
 
 - Deliver conflicting G2 decisions at 86000. Suspend G2 and its
   successors. With an independently current uncontested G1 order
@@ -844,7 +862,9 @@ and reply validity through commit + 180. Retain the original
 case inputs throughout, without keeping live P112 joins past
 cutoff. Where consent fails first, inject the other valid inputs
 into the comparison only. Do not solicit confirmation or create
-a proposal after the window.
+a proposal after the window. In EC06 use current exclusive S
+evidence in e0 when S contributes. Otherwise supply no separate
+reservation proof. Keep one-source assurance proven in every epoch.
 
 | Epoch | Effective inputs | Expected single-epoch result |
 | --- | --- | --- |
@@ -905,10 +925,16 @@ defer without asserting a negative threshold result.
   issues. Stop disclosure alone after proposal and refuse commit.
   Remove one contribution by I3 before observation and expect
   below. No fresh intake under the stopped G2 succeeds.
-- Authorize counting X and release Y. With three in X and none in
-  Y, commit once to Y. Use X for release or Y for counting without
-  permission and refuse each substitution. Supplying two in X
-  and one in Y leaves X below. A second route to Y reuses its slot.
+- In e0+1 authorize counting X and release Y. Use three distinct
+  non-author sources B, D and J local to this epoch. With X = {B, D, J}
+  and Y empty, commit once to Y. A second route to Y reuses its slot.
+  Refuse each unauthorized substitution of X for release or Y for
+  counting. Separately set X = {B, D} and Y = {J}. Only X counts.
+  Two sources fall short of three. No proposal or release follows.
+  Repeat the split in e0 with fresh local sources. Both X = {S, B}
+  with Y = {D} and X = {B, D} with Y = {J} are below under the
+  EC06 evidence defaults. Exercise a reserved but uncounted S
+  separately in EC08.
 
 #### Author and replacement {#author-vector}
 
@@ -1024,6 +1050,21 @@ detect it. Test independent self-withdrawal without a successor.
   Check fixed cadence and size and assess what a rare cohort
   reveals through the scope-wide result. Withhold adoption if
   the existing permissions do not cover either observation.
+- Compare the conditional rule with a fixed N + 1 as a privacy
+  control only. In e0 keep exclusive S proven and all other guards
+  satisfied. At 1200 compare {B} against {S} for N = 1 and
+  {B, D} against {S, B} for N = 2. At 1500 include one more
+  distinct other source J in each inventory. Use fresh evidence,
+  separate cases, one unused slot per case and timely delivery.
+  Commit 30 seconds after the first eligible observation using
+  the EC06 handoff budget. With pre-authorization the conditional rule
+  releases at the first opportunity only in the history without S.
+  The other releases at the second. A fixed N + 1 would release
+  both at the second. In confirm mode compare proposal times and
+  supply timely confirmation for each eligible proposal. Check the
+  combined view of a reader who knows the totals and a recipient
+  who sees the release. A delay alone cannot prove membership when
+  confirmation, proof availability or delivery is uncertain.
 - Replay N17 for two known contexts and again for the same rare C
   in consecutive epochs. Compare one and two reservations, an
   unused reservation, normal silence, renewal and urgent exclusion.
