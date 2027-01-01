@@ -78,7 +78,7 @@ Pin the classification before granting access to the trial.
 | A reviewed `valid` P112-027 run with `pass` for the precise finite property, independent reference and scope, including each joint claim | Correspondence of actual observations, residual timing and measured device cost |
 | Reviewed authority, retention and exclusions for every exercised operation, with confinement independent of the property being tested | Whether the candidate actually preserves the expected permission, ordering, cancellation, delivery and erasure results |
 | Pinned protocols, parameters, assumptions, prior evidence and an independent way to check each claim without disclosing protected inputs | Build-specific evidence and independent interpretation of remaining uncertainties |
-| Registered controls, fixed structural runs, informative minima, physical capacity, elapsed-time feasibility, residual sampling plan, attempt register, per-arm gap limits, coverage index, stop and deletion rules | Trial outcomes, actual coverage, measured receipt rates and simultaneous intervals |
+| Registered controls, fixed structural runs, informative minima, shared silence limit, healthy comparisons, physical capacity, elapsed-time feasibility, residual sampling plan, attempt register, per-arm gap limits, coverage index, stop and deletion rules | Trial outcomes, actual coverage, measured receipt rates and simultaneous intervals |
 
 Require P112-017 views and retention, applicable P112-003
 evidence, P013 and P113 inputs and P015 authority for new uses.
@@ -123,8 +123,9 @@ dependent launch and active run. Include combinations and later
 registrations relying on a shared HI01 scope. Apply the stop
 procedure below without waiting for formal revocation. A
 `rejected` finding gives `blocked` and an inconclusive one gives
-`unresolved` absent a stronger blocker. Resume only on current
-accepted findings and fresh clearance.
+`unresolved` absent a stronger blocker. Launch queued work only
+with current accepted findings and fresh clearance. A campaign
+that already started requires a new attempt.
 
 P104 may revoke clearance by authenticated record naming the
 preflight, scope, effective order, reason and affected evidence.
@@ -199,9 +200,17 @@ two measured campaigns to one reservation.
    local proof missing. Require delivery to both active places on
    action with current proof and reliable transport. Preserve
    violations even from uninformative runs. Assess group-wide
-   witness loss separately with cover at both places.
+   witness loss separately with cover at both places. For that
+   outage and for expiry, replay and restore without an active
+   comparison place, recalculate the [silence bound](../112-nymosium/hidden-use-protected-experiment.md#silent-draws)
+   per case and branch. Verify the total allocation across attempts,
+   independent decisions, completed run counts and timely receipts
+   in matched healthy runs. Check the law independently under HR04.
+   A retry adds no draw. No exchange is allowed at or after expiry.
    Include the observations of each recipient and of combined
-   controllers. Verify the reconciler's protected completion check
+   controllers. Verify P112-017 coverage and erasure for the
+   transient endpoint comparison and residual bins retained
+   between exchanges. Verify the reconciler's protected completion check
    before D even when oversight is suppressed. A missing fold
    leaves coverage incomplete. Separate settlement from delivery.
    Review [the loss comparison](../112-nymosium/hidden-use-protected-experiment.md#budgets)
@@ -277,7 +286,7 @@ and withhold the disputed pass.
 | HR02 | HP01, HP03–HP04. Check owner decisions, component boundaries, case assignments and projections. | A synthetic clearance cannot prove actual enforcement. Reopen finite comparison for a choice-induced retry. Reject a cover-only length difference. Verify constant remapping and capacity separately. |
 | HR03 | HP03–HP04, HP07. Review HI01 scope, proof and equality checks, key lifetimes and archives. | Detect a stable label and a disclosed insertion round separately. Require reviewed tag isolation and erasure. Never rely on expired inputs. With authenticity established and lasting privacy unknown, keep privacy `unresolved`. |
 | HR04 | HP04. Verify both terminals, final inputs, faults and commitment. | Reject action-only proof, selective completion or a recovered second opportunity. Distinguish an independent interruption that safely consumes the slot. Reject a demand for exactly seven observed actions in ten random trials. |
-| HR05 | HP04, HP06–HP07. Review delivery, independent witnesses, restore and erasure. | Confirm completion before D without the sparse report. Without fresh proof require cover at the affected place. Detect masking despite fresh authority on the matched positive restore. Absent a violation, too few informative local runs give `unresolved`. Reject an inferred loss count from cover alone. A cancellation history surviving expiry or a root refreshed only on change fails. |
+| HR05 | HP04, HP06–HP07. Review delivery, independent witnesses, restore and erasure. | Confirm completion before D without the sparse report. Require cover on missing freshness and detect masking on healthy restore. Verify the [silence limit](../112-nymosium/hidden-use-protected-experiment.md#silent-draws), including failure at one fewer run in each example. Absent a violation, insufficient informative local runs, completions or healthy receipts give `unresolved`. Reject inferred loss counts from cover, retained expired cancellations and roots refreshed only on change. |
 | HR06 | HP04, HP07. Verify the independent E path and two readers. | No automatic release on a private trigger. Reject replaced evidence, a receipt used as authority or a changed retry. At 453 require both ordered outcomes and deferral when the order is unknown. |
 | HR07 | HP05–HP07. Recompute bounds, budgets, receipt rates and diagnostic effects. | Verify exclusive transfer, attempts 1 and 2, the 261/262 boundary per arm, crash recovery and joint residual control. Detect a reset after a failed campaign. An infeasible schedule gives a correctable `blocked`. Distinguish interval overlap from hard excess. Exclude calibration. A lost structural capture leaves coverage incomplete. Apply the gap rule only to residual readings. |
 | HR08 | Reconcile HP01–HP07 with all returns, exclusions and lifetimes. | Supply the assessment before HP08 closes. Detect substitution of a repeat. Stop on revocation or a changed finding, including all users of a rejected HI01 scope. Keep a definitive preflight rejection with measurement `not run`. Give no positive return for withdrawal or missing measurement. |
@@ -344,7 +353,7 @@ P015 including P015-017, P035-023, P098 and P113. Pin
 [P112-017 H draft 1](../112-nymosium/persona-privacy-hidden-use.md#next-actions),
 [P112-018](../112-nymosium/persona-proof-feasibility.md#verdicts) and the
 [P104 review questions](../104-post-quantum-cryptographic-migration.md#h-review-questions)
-at the common candidate commit (current inputs at `7c110cc0`).
+at the common candidate commit for both plans.
 Apply the relevant P112-003 review. Use
 the [P112-029 manifest and execution rules](../112-nymosium/hidden-use-protected-experiment.md#decision)
 from the same candidate commit. The evidence split and separate

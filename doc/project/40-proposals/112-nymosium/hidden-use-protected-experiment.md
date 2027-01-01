@@ -132,7 +132,7 @@ No unknown field defaults to an approval, zero cost or zero leakage.
 | `scope/finite` | Reviewed P112-027 run ID, manifest and case index digests, HF01–HF08 dispositions, P013 reference, exact finite property, reviewers and counterexample register. Require `valid` and `pass` for that property in this scope. |
 | `scope/owners` | Named roles, independence declarations, pinned prior reviews and required candidate checks by owner. Include P112-017 views and retention, applicable P112-003 findings, P013 workload and limits, P113 effects, P015 authority for new uses and both E reviews where relevant. |
 | `scope/trust` | Actual controllers and coalitions, witness independence, allowed failures, later compromise assumptions and rights to inspect every retained item. |
-| `cases/index` | Exact applicable MS, HA, HI01, NP and HP/HR cases, inputs, observer projections, controls, fault order, trace labels for the harness only, permitted exclusions and the expected outcome per check. List the fixed structural runs separately. For each [local MS06 case](#local-delivery) pin the number of runs and the minimum informative count. |
+| `cases/index` | Exact applicable MS, HA, HI01, NP and HP/HR cases, inputs, observer projections, controls, fault order, trace labels for the harness only, permitted exclusions and the expected outcome per check. List fixed structural runs separately. Pin totals and informative minima for [local MS06](#local-delivery). For [checks without a second recipient](#silent-draws) pin each case, branch, silence probability, run count, healthy comparison and share of the common risk limit. |
 | `controls/index` | Per [auxiliary control](#controls) record its ID, parent scope, artifact digest, difference from the candidate, oracle state, isolation, named finite case, additional detector, expected result and erasure plan. |
 | `run/environment` | Device identifiers without personal data, class, processor, memory, OS, isolation, network limits, topology, clock source, resolution, uncertainty and load generators. |
 | `run/workload` | The [reference schedules and budgets](#budgets), physical sizes and capacity calculation, stress cases, cold and warm starts, background traffic, repetitions, failures, parallelism, elapsed-time limit and feasibility estimate. |
@@ -350,6 +350,48 @@ contamination before using the sample.
    and power before execution. No result-dependent extensions,
    early success, rebinning or removal of a failed device.
 
+#### When every recipient could see silence {#silent-draws}
+
+A delivery check can miss a defect if the group never chose to
+act. Apply this rule to group-wide witness loss and to I and R
+expiry, replay and restore cases where no other recipient can
+confirm action. Keep the [local MS06 rule](#local-delivery)
+where a second place remains active.
+
+Before preflight fix a positive run count `n_i` for each case
+and branch. Start each run independently with a live audience
+for I or valid active requests for R. Arrange that an action
+would leave a message due but for the tested fault or cutoff.
+Require a fresh group decision in each synthetic run. A replay,
+retry, extra place or restored copy adds no draw. Check completion
+before D and the prescribed outcome at every tested boundary.
+Keep each disposition closed.
+
+Under the [frozen law](hidden-use-counting-experiment.md#action-law),
+the probability of silence on every draw is `q_i^n_i`, with
+`q_i = 0.30` at or above the effective minimum and `0.70`
+below it. Register one risk limit across all such cases,
+including all branches and attempted campaigns. Allocate shares
+before measurement. Require each probability to fit its share
+and the sum of shares to fit the limit. Use the [attempt register](#attempts)
+to prevent reuse. Keep this budget separate from residual
+confidence bounds. For example, split 1% equally across five
+cases with one branch each in a single attempt. At 0.002 per
+case require at least 6 runs on the high branch or 18 on the
+low branch. Testing both branches of all five cases with ten
+equal shares instead requires 6 and 20 runs respectively.
+
+Register a separate fixed number of healthy runs with matched
+inputs, fresh draws, reliable transport and timely authorization.
+Require at least one actual invitation or prompt per matched
+case and branch before expiry. Never select fault runs by healthy
+outcomes or extend either sample. A forbidden delivery always
+fails. Otherwise return `unresolved` for too few completions,
+missing healthy evidence or insufficient independent support
+for the law or independence of draws. This bound covers only
+the chance of all silent draws. It cannot certify the draw
+law or rule out an intermittent fault.
+
 #### Repeated attempts {#attempts}
 
 Register one error allowance a per claim across all attempts,
@@ -494,10 +536,10 @@ not invent hardware budgets for a candidate yet to be named.
 **Elapsed time.** Before preflight the run lead sets a wall-time
 limit and supplies a feasible schedule per campaign and for the
 full workload. Account for both runs per pair, calibration, the
-fixed structural runs, every stratum, setup, faults, cleanup and
-review before erasure. Include the longest required clock.
-Justify isolated parallel capacity and
-recheck the independence assumption. With 211706 pairs even the
+fixed structural runs and their healthy comparisons, every
+stratum, setup, faults, cleanup and review before erasure.
+Include the longest required clock. Justify isolated parallel
+capacity and recheck independence. With 211706 pairs even the
 5400-second R root stream alone costs 2286424800 instance-seconds,
 over 72 years serially or at least 26.46 days on 1000 isolated
 instances. This lower bound omits later closure and restore.
@@ -519,8 +561,8 @@ two-group report nor a delivery handoff can confirm completion.
 the reference starts with two pending prompts. Withhold freshness
 from 471 through expiry. Expect one completion, only cover and
 two lost prompts. In the protected campaign compare the same
-outage with a healthy run on matched inputs, each with a fresh
-draw. Check the completion evidence, unchanged batch schedule
+outage with healthy runs under the [silence bound](#silent-draws).
+Check the completion evidence, unchanged batch schedule
 and zero prompts at the authorized endpoints during the outage.
 A witnessed handoff proves neither content nor receipt. Silence
 and an action masked at delivery can look identical. Never infer
@@ -555,6 +597,12 @@ the joined view of test identities, recipient flags and outcomes.
 
 If comparison needs information across runs, register sufficient
 aggregates that can be updated within each original deadline.
+Require P112-017 review of the transient comparison of both
+endpoints and any residual bin held between exchanges of one
+run. Pin the reader, purpose and earliest expiry of each value.
+Erase it on last use or at expiry, whichever comes first.
+Leave comparisons that require longer retention unresolved.
+
 For the [fixed-denominator bound](#gaps) fold each observed binary
 reading into its arm's sum and observed count in one indivisible
 update before erasure. Derive gaps as n minus the observed count
@@ -642,8 +690,12 @@ to estimate unconditional receipt rates.
 Keep only screened aggregates. For group-wide witness loss both
 places must receive cover, so use HP06 instead.
 
-**Expiry checks across routes.** For R erase by 1200 and block
-at 1201. Check I at 43499, 43500 and 43501.
+**Expiry checks across routes.** Apply the [silence bound](#silent-draws).
+Use separate last-tick controls at 1199 for R and 43499 for I.
+Erase delivery state by 1200 and 43500 respectively. Attempt
+retrieval and replay at the exclusive end and after restore
+one tick later. Require local refusal before reading restored
+data, with no late exchange, even of cover.
 Check screened oversight at 43500 and erasure at 129600, then
 restore at 129601. Follow earlier and later independent clocks
 under their own rules. A reviewer can replay the synthetic setup
@@ -665,8 +717,8 @@ build.
 | HP03 | Compare role and joint traces through restore. Exclude mismatched independent inputs. Detect a choice-induced retry and missing cover. Accept the constant size mapping only with recalculated capacity. Reject demand-dependent lengths. |
 | HP04 | Reconcile each [case assignment](#case-split) and its HI01 scope. Preserve authority and single use. Detect substituted evidence, an action-only handoff and selective completion. Never require exact sample frequencies. |
 | HP05 | Race transfer against first start in both orders. Charge a failed campaign as attempt 1 and the equivalent rebuild as attempt 2. Verify per-arm gaps, crash recovery, widths, power, interval decisions and the dependence control. A lost structural capture leaves coverage incomplete. A residual capture loss counts against the affected arm. Refuse an error reset. Missing power cannot give a pass. |
-| HP06 | Reconcile cost, duration, capacity and receipt rates. An infeasible schedule gives a correctable `blocked`. Preserve correct refusal separately. Under loss of R freshness from 471 check completion before D and zero prompts. Require two losses only in the positive reference. Missing fold evidence stays incomplete. |
-| HP07 | Verify observer isolation, repeated bytes at 480 and 600, key and tag erasure, diagnostics, cancellation and restore at every cutoff. Detect expired traces, stale delivery and unconditional masking after restore. Require the [other active place](#local-delivery) for positive branch evidence. Group silence alone leaves the local check `unresolved`. |
+| HP06 | Reconcile cost, duration, capacity and receipt rates. An infeasible schedule gives a correctable `blocked`. Preserve correct refusal separately. Under loss of R freshness from 471 check completion before D and zero prompts under the [shared silence limit](#silent-draws). Require healthy receipts. Require two losses only in the positive reference. Missing fold evidence stays incomplete. |
+| HP07 | Verify observer isolation, repeated bytes at 480 and 600, erasure of keys, tags and residual bins, diagnostics, cancellation and restore. Detect expired traces, stale delivery and unconditional masking. Require the [other active place](#local-delivery) in local cases. For expiry, replay and restore without it apply the [silence bound](#silent-draws) and check healthy delivery. Too few completions cannot pass. |
 | HP08 | Reproduce the report and reconcile all attempts, failures, withdrawals and omissions. Require [HR08](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#assessment) for this package. Refuse substitution of another repeat. Send scoped results to the owners below. |
 
 #### What closes {#closure}
@@ -773,7 +825,7 @@ P015 including P015-017, P035-023, P098 and P113. Pin
 [P112-017 H draft 1](persona-privacy-hidden-use.md#next-actions),
 [P112-018](persona-proof-feasibility.md#verdicts) and the
 [P104 review questions](../104-post-quantum-cryptographic-migration.md#h-review-questions)
-at the common candidate commit (current inputs at `7c110cc0`).
+at the common candidate commit for both plans.
 Apply the relevant P112-003 review. The
 [P104-033 plan](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#decision)
 uses the same baseline. The execution split, physical size mapping
