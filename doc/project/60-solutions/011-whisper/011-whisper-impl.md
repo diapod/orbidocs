@@ -332,7 +332,11 @@ cannot enforce a federation allowance. Separate refusal causes in
 isolated tests. For WB10 show Q receiving and using a certificate
 at full admitted load while P exhausts its allowance. Repeat with
 Q between replacement stages and check the independent withdrawal
-path. Record state and erasure checks apart from throughput.
+path. On a refund check scope opening independently. Replay IQ02
+with spare credit for both contenders. In IQ04 charge additional
+work before and after the covering cut separately. Measure
+abandoned work even when credit returns. Record state and
+erasure checks apart from throughput.
 
 #### Renewal, withdrawal and replacement (DOK-07 candidate) {#source-withdrawal}
 

@@ -729,7 +729,10 @@ For the [DOK-06 candidate](015-nym-certificates-and-renewal-baseline/issuance-qu
 explain before consent that issuance, renewal and replacement
 share an allowance across devices. A lost reply or uncertain
 signature can cost a unit even when no certificate arrives.
-Offer recovery of the original attempt and separate withdrawal.
+An uncertain first signature can also prevent another start
+in this context for the rest of the epoch, even with unused
+credit. Returning credit does not reopen a binding. Offer
+recovery within its deadline and separate withdrawal.
 Do not identify a full context or another applicant. Check IQ03,
 IQ04 and IQ07 against the admitted view and retention limits.
 

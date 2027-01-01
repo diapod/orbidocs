@@ -691,8 +691,10 @@ extend the diagnostic inputs to EC08. Route and format costs remain open.
 [P015-020 r1](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#units)
 charges each possible signature once across the subject's devices,
 keys and issuer fronts. Prove room in each promised context and
-in the shared pool before intake. Check both reservations before
-withdrawal for replacement. Keep withdrawal alone available at
+in the shared pool before intake. Match the signed limit of 2048
+per context and epoch. Separate first-issue rights from refunds.
+Check both reservations before withdrawal for replacement.
+Keep withdrawal alone available at
 exhaustion. Review unspent requests and retained totals with P112
 before relying on a tighter per-context cap.
 

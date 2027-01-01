@@ -30,8 +30,11 @@ without spending a single unit of the caller's allowance.
 Conversely, an allowance alone promises no room. If eight eligible
 subjects may each use 288 positions in one context with room for
 2048, the last request can fail despite a much larger shared map.
-This is a sizing example. Neither continuous renewal nor the
-observed implementation limit is a protocol requirement.
+Continuous renewal here is a stress case. The existing
+[P015 limit](contextual-whisper-authorship.md#erasure-and-keystore)
+is a signed contract. The field `epoch/certificate-limit` in
+`whisper-source-profile` v1–v6 fixes 2048 certificates per
+context and epoch, including renewals and replacements.
 
 ## Proposed decision
 
@@ -50,7 +53,7 @@ A fresh epoch needs independent authority and its own inventory.
 | --- | --- | --- |
 | q | One possible certificate signature, eligibility | All accountable Whisper contexts for the subject in that federation and epoch |
 | q_ctx | Same reservation, eligibility | Same subject and epoch within one [grouping context C](publication-context-continuity.md#identity), including every P013 case there |
-| C_ctx | One position promised or occupied, issuer | All applicants to C in that epoch across both fronts |
+| C_ctx | One position promised or occupied against the signed certificate limit, issuer | All applicants to C in that epoch across both fronts |
 | W | One position promised or occupied, issuer | Common status pool for the epoch, shared by all admitted contexts using it |
 
 Require positive integer limits with `q_ctx ≤ q`. Apply q to
@@ -60,10 +63,18 @@ policy. The candidate covers on-demand Alpha issuance. An additional
 consumer sharing these resources must use the same accounting or
 fit inside an explicit disjoint budget.
 
+For the new family carry forward 2048 as the candidate ceiling
+pending P015 confirmation. Require C_ctx to equal the signed
+limit. Refuse mismatches before intake, including on restore.
+A smaller service budget can restrict admission independently.
+A wider map cannot raise the ceiling. Changing it needs a
+versioned P015 decision with DOK-02 and P112-003, including
+capacity to revoke every issue. Preserve earlier readers.
+
 Charge the first certificate, every renewal and each successor.
 A renewal keeps its source. A successor continues the existing binding
-without reopening its initial right. An exact retry is the same attempt. An application of a
-certificate, an accepted report and a source in the inventory are
+without reopening its initial right. An exact retry is the same
+attempt. Use of a certificate, an accepted report and a source are
 three different things. Repeated acts under one certificate still
 need their own admission and rate controls. Neither q nor q_ctx
 proves source independence or prevents a report from invalidating
@@ -147,7 +158,7 @@ Unlimited network loss or an unavailable quorum can still stop use.
 4. An uncertain signature keeps every affected unit occupied.
    Suppress a second signature. Recover only the original result
    within pickup rights. A timeout, empty reply, missing row,
-   expired lease or failure to consume proves no cancellation.
+   expired lease or failure to consume does not prove cancellation.
    A stale restore or isolated writer cannot authorize issue,
    compensation or quota reset. Require the current durable floor.
 5. Before erasure permit compensation only on proof of no signature
@@ -161,6 +172,18 @@ Unlimited network loss or an unavailable quorum can still stop use.
    If proof reaches only the issuer, it can release its own
    proved unsigned claim once. Eligibility keeps the charge.
    Never invent a new callback to recover it.
+
+**First issue.** A refund cannot undo [scope opening](contextual-whisper-authorship.md#scope-opening-across-renewal-reset-and-recovery).
+After a failed initial attempt require proof of both safe cancellation
+under step 5 and absence of an established binding across all fronts.
+Only then may a separately authorized request with fresh consent
+and a fresh ticket take the still unused initial right. A durable
+opening bars another initial issue even if the signer never ran.
+An uncertain opening or signature blocks another start. Recover
+only the original result within its rights. If neither recovery nor
+an authorized continuation is possible the subject may lose this
+context for the epoch despite spare credit. Unknown history after
+restore defers. Never infer an unused right from an erased record.
 
 For each resource count a unit once across pending, signed and
 unresolved states. A quota hold without an issuer reservation
@@ -232,7 +255,10 @@ C_ctx = 4 each, W = 6, zero reserves, one epoch, one pool, I1 and
 I2, current grants, valid predecessor rights, healthy custody,
 fresh coverage and ample time. Use different valid attempts unless
 marked retry. These are model inputs, conditional on the view review.
-Track refusals separately inside the test oracle only.
+Track refusals separately inside the test oracle only. Small
+C_ctx values here and in the allocator controls are symbolic,
+with matching model limits unless testing a mismatch. Never
+encode them in a profile that requires 2048.
 
 Also run IQ01 with q_ctx = q = 3 and both C_ctx = 6.
 Use a valid second renewal as the third X request. All three
@@ -240,15 +266,51 @@ succeed without a subject-context tally. P cannot issue in Y.
 Q can still use all three units in X. Reducing either C_ctx to
 4 with this profile must fail the initial coverage check.
 
-For the IQ04 model use the [EC07 path](publication-context-continuity.md#author-vector)
+**IQ02 · Isolate the head check.** Repeat the same-head race
+with both IQ01 sets. Start with one signed certificate. In the
+reference order reject a stale predecessor before new holds if
+already known. If the race is discovered after reservations,
+fence the loser before signing and prove cancellation for full
+compensation. In both runs expect net charges of two per axis
+including the first certificate. With only one X unit left,
+even a missing head check can give two. With q_ctx = 3 and
+C_ctx = 6, remove only the predecessor check. Require the test
+to detect two children and three charges. Separately crash after
+the winner signs while both have reservations in the larger
+fixture. Without settlement proof keep the loser's holds,
+three per axis including the winner.
+Reconcile before further signing when its signature is uncertain.
+
+**IQ03 · Retry after settlement.** Run each branch through I2
+after a key change following I1's attempt in X. With proved
+non-opening, compensation and fresh authority, accept one first
+issue. With compensation but an established binding, refuse
+another initial issue even at zero charges. With a possible
+signature, one charge and no recoverable result or predecessor,
+block a new start through epoch end unless the uncertainty is
+resolved. A restored empty copy grants nothing in any branch.
+
+**IQ04 · Separate the two time budgets.** Use the [EC07 path](publication-context-continuity.md#author-vector)
 with drain by 600, finish at 1070 and exclusive end 1071. Use
 synthetic holds authorized for this interval only in the positive
 control. Repeat with a shorter retention bound and refuse to
-start. At the second stage inject one exact replay and one excess
-attempt per front by P together with Q's request. Exercise all
-orders. Budget service for those four requests in the assumed
-cost. An extra burst must not displace Q. Repeat with measured
-limits before claiming service.
+start. At stage two order five requests in all 120 permutations.
+I1 and I2 each receive an exact retry of the same P attempt and
+one distinct excess P attempt. The fifth is Q's request. Include
+all four P service costs in the positive path's existing budget.
+
+As a separate diagnostic, add a shared serial queue. Each P
+request ahead of Q adds `a` seconds beyond that budget. If `n`
+precede Q and the additional delay after the cut is `b`, require
+both `870 + n × a < 900` and `1070 + b < 1071`. Here consumption
+must precede the cut because order at equality is unproved.
+With b = 0, a = 7 admits all 120 orders. At a = 8 the 24 orders
+with Q last miss the cut. At b = 1 all orders miss the end.
+Reject a service guarantee that fails for any admitted order
+before authorizing the stop. Measure queueing, retries, signing,
+post-cut delay and abandonment separately. Seed repeated unsigned
+cancellations with full refunds and detect unbounded work if the
+attempt guard is removed. No measured service bound follows.
 
 | ID | History and required result | Replay |
 | --- | --- | --- |
@@ -263,9 +325,15 @@ limits before claiming service.
 
 ### Load controls {#load}
 
+- Against a signed limit of 2048 reject C_ctx = 2047 and 2049
+  even if other limits fit. With C_ctx = 2048 and zero reserves,
+  q_ctx = q of 16, 32 and 64 admits at most 128, 64 and 32
+  full allowances respectively in C.
 - Set W = 131072, q = 288, R = 0. Isolate pool sizing with
-  ample context capacity. 455 full allowances need 131040 slots
-  and leave 32. Refuse 456 at 131328.
+  66 contexts. Assign seven places to each of the first 65
+  contexts and one to the last. Each place can use only its
+  assigned context. The first 455 allowances need 131040 slots
+  and leave 32. Refuse 456 at 131328 on the pool alone.
 - Isolate one C with C_ctx = 2048 and q_ctx = q = 288.
   Seven full allowances need 2016, eight need 2304. Refuse
   the eighth guarantee. In a separate allocator fixture accept
@@ -298,6 +366,10 @@ restore traffic for correlations even on the refusal path.
 ## Open questions
 
 Can P112 authorize the minimum state for each option under r3?
+Test full coverage with q_ctx = q first. Check subject totals,
+rate limits and the pre-ticket replacement hold separately,
+including a hold beyond 300 seconds. A continuing one-issue
+fence alone does not establish a right to retain attempt data.
 Can the announced population and burst be served before the last
 useful cut with the selected custody and route costs? Record any
 missing bound or owner decision before choosing live values.
