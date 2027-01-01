@@ -4085,6 +4085,11 @@ the earlier outcome. A new grant cannot revive a queued write.
 Probe lost acknowledgement during the DOK-02 family migration.
 Measure both directions separately under DOK-03/04.
 
+The [DOK-04 timing candidate](../../40-proposals/015-nym-certificates-and-renewal-baseline/accountable-release-window.md#planning)
+charges queueing, dispatch and actual retrieval to the protected
+return deadline. Report delivery to the receiving boundary separately
+from a sender acknowledgement. Repeat TW03 after a lost reply.
+
 ## Planned Whisper Embargo Execution Consumer
 
 [P013-PEX-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-exchange-tracker)

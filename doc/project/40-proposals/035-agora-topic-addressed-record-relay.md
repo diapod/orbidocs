@@ -2793,6 +2793,12 @@ adoption, restart and delayed intake. Exclude an invalid record.
 Defer fresh weight for the affected view if inventory or status
 coverage cannot be proved. Neither case erases accepted history.
 
+For the [DOK-04 timing candidate](015-nym-certificates-and-renewal-baseline/accountable-release-window.md#planning)
+report the actual receiving boundary for each admitted path.
+Separate time to durable intake T0 from final decision and commit
+at T1 where the witnessed profile applies. A local enqueue alone
+cannot establish either time.
+
 ### Opinion and comment admission {#discussion-admission}
 
 **Post-Alpha proposal, 2026-12-29.** Under §2 rule 10 on pseudonymous

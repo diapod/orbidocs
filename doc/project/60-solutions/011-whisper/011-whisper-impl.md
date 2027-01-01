@@ -313,6 +313,16 @@ Keep the implementation ledger distinct from design progress.
 The historical v2 witness and a one-window join cannot establish
 either result.
 
+#### Time to use a certificate (DOK-04 candidate) {#issuance-timing}
+
+Use the [P015-014 timing cases](../../40-proposals/015-nym-certificates-and-renewal-baseline/accountable-release-window.md#acceptance)
+to compare the symbolic paths with the actual preview, signature
+and receiving boundaries. TW01–04 exercise both lease clocks and
+the scheduled cuts. TW05–08 separate local suspension, renewal,
+replacement and observed traffic. Keep the terminal age test and
+the live ADC guard distinct. Record a positive end-to-end window
+in WB10 and the forced stop in WC04 before claiming runtime support.
+
 #### Private coordination after Alpha {#private-coordination}
 
 | Work item | Status | Evidence / remaining work |

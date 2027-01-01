@@ -747,6 +747,13 @@ on the exact signed status head separately. Replay EC03, EC07
 and EC08 with missing, stale, incomplete and conflicting coverage.
 P015 and P013 own the domain rules and threshold choice.
 
+**DOK-04 candidate for P081-022.** Replay
+[TW05–06](015-nym-certificates-and-renewal-baseline/accountable-release-window.md#acceptance)
+on both sides of restart. Keep the highest proved complete
+instruction horizon separate from the signing time. Measure local
+suspension, delivery and application independently, including when
+no update can arrive. A newer signature alone cannot resume influence.
+
 ### Persona and proof linkage after Alpha {#persona-proofs}
 
 [P112-018](112-nymosium/persona-proof-feasibility.md#relations) needs

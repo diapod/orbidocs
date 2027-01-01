@@ -138,6 +138,11 @@ weaker fallback before queue and on resume. Check two rare epochs
 and an unused reservation for new links. Route qualification
 and the choice of intermediaries remain open.
 
+For the [DOK-04 candidate](../../40-proposals/015-nym-certificates-and-renewal-baseline/accountable-release-window.md#inputs)
+bound the phase between status publication and the common fetch
+under load. Compare aligned and independent schedules without a
+request-triggered fetch. A transfer duration alone omits this wait.
+
 ### Post-Alpha persona reservations {#persona-transport}
 
 [P112-018 F-06](../../40-proposals/112-nymosium/persona-proof-feasibility.md#transport)
