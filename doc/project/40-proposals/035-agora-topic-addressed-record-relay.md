@@ -4066,6 +4066,17 @@ and current use separately. Signed time is a node assertion. Host observations
 are independent local inputs with their own finite budget. A known withdrawal,
 conflicting head, rollback, expired required input or exhausted local budget
 blocks dependent use. A new endpoint, key or admission never inherits a cursor.
+Each manual operation folds the supplied local observations once, including
+when execution resumes as replay. A conflict between two retained cuts blocks
+release while the status owner continues to record withdrawals. Expiring the
+cuts cannot cancel a withdrawal. The host must allocate a fresh epoch for a
+new policy window. Check the deadline and status again after the last host
+permission decision. At the release barrier persist observed lease expiry
+before returning a refusal, so a clock rewind cannot revive that ticket.
+
+The inspection input digest commits to the framed export and the operator
+trust policy. It excludes the mutable status, permission and evaluation time.
+It cannot serve as a cache key for the current-use verdict by itself.
 No personal or federation decision material is added to the signed manifest.
 The fixture lane exercises these laws only. Production still requires P104-013.
 
