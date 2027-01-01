@@ -336,11 +336,15 @@ It retains a verified Zensical Classic and Material pair from that revision
 before deploying the exact Classic archive. Manual runs default to
 `verify`, which saves both archives without deploying.
 
-**A nonempty repository variable `ORBIDOCS_PAGES_PAIR` pauses ordinary
-publication.** The [S14 operator procedure](scripts/zensical/S14.md)
-covers activation, recovery and the lifetime of the retained artifacts.
-The [manual selector](.github/workflows/orbidocs-transition.yml) requires
-the exact manifest hash and producing run for a switch or return.
+**Automatic publication was enabled on 2027-01-01.** See the
+[S15 rehearsal](scripts/zensical/S15.md) and [S16 release record](scripts/zensical/S16.md#release-record).
+Follow the [Classic publication procedure](scripts/zensical/S16.md#publish-classic)
+to verify the upload and Cloudflare responses. A nonempty repository
+variable `ORBIDOCS_PAGES_PAIR` pauses ordinary publication.
+[Restoring Material](scripts/zensical/S16.md#restore-material) requires
+the approved manifest hash and the original hosted pair. Keep the
+freeze in place after a return until [resumption](scripts/zensical/S16.md#resume-publication)
+is approved.
 
 For the custom domain:
 

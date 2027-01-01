@@ -1,8 +1,9 @@
-# Zensical migration · S0 to S14
+# Zensical migration · S0 to S16
 
-**2027-01-01. Production runs Zensical Classic.** [S14](S14.md)
-describes the automatic publication policy, the existing S13 freeze and
-the procedure for returning to Material.
+**2027-01-01. Production runs Zensical Classic.** Automatic publication
+from `public` is enabled. Use the S16 procedure to [publish Classic](S16.md#publish-classic),
+[verify the deployment](S16.md#check-the-edge) or [restore Material](S16.md#restore-material).
+The earlier reports describe the publication policy at each stage.
 
 **Initial decision, superseded by S13.** Keep Material during evaluation.
 A combined Classic
@@ -54,6 +55,11 @@ locally over HTTPS. S13 deployed Classic, restored Material after cached
 404s and then switched successfully with the same pair.
 [S14](S14.md) extends the selector to new pairs from the Pages workflow.
 
+[S15](S15.md) verified both hosted workflows while the S13 freeze held.
+[S16](S16.md#release-record) lifted the freeze and published Classic with
+a fresh Material return. The manual release and its CDN checks passed.
+The first enabled push remains to be observed.
+
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,
 Chrome samples, individual builds and field counts. No candidate artifacts
@@ -78,6 +84,8 @@ go to Pages. The original measurements predate the Material changes recorded in 
   completion and decomposed queries. The first attempt started while the
   shared index was still being built and timed out on a Czech link. The
   recorded run used the completed artifact. Always wait for build exit.
+
+<a id="s1-classic-compatibility"></a>
 
 ## S1 · Classic compatibility
 
