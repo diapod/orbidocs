@@ -4042,6 +4042,34 @@ profile by [revision 2](#bounded-public-snapshots).
 
 ### Revision 2. Bounded public snapshots (2026-12-26) {#bounded-public-snapshots}
 
+#### Local authority for portable cuts
+
+The v1 statement binds one node and one cut. Its signature establishes
+neither federation membership nor the right to enumerate or export. Each
+direct local decision binds the operation, authenticated owner, route,
+scope, issuer descriptor and policy window to a local admission epoch.
+An explicitly local context and an independently admitted federation lineage
+are distinct. Missing required lineage refuses. An official federation service
+request is unsupported even with an Agora topic-records passport. P024 and
+P076 must admit that exact operation separately. No downgrade or discovery
+is available here.
+
+Exactly one eligible export grant may reach the dedicated signer. Bind the
+choice before signing, check the exact response and recheck the basis after
+commit, including on replay and each page. A stored result remains a choice
+when the signer is offline. It grants no right to release under a changed
+decision. The release model treats identity comparison, permission, durability
+and withdrawal as independent premises.
+
+Report verified bytes, reliance on the operator's historical role window
+and current use separately. Signed time is a node assertion. Host observations
+are independent local inputs with their own finite budget. A known withdrawal,
+conflicting head, rollback, expired required input or exhausted local budget
+blocks dependent use. A new endpoint, key or admission never inherits a cursor.
+No personal or federation decision material is added to the signed manifest.
+The fixture lane exercises these laws only. Production still requires P104-013.
+
+
 **Accepted design.** This revision supersedes the page and filter choices
 in the [October contract](#decorrelated-bucket-pull-2026-10-27). Its gates
 are independent of the hard MVP. A page attestation can match every returned
