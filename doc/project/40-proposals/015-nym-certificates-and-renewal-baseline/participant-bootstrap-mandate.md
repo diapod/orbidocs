@@ -332,8 +332,12 @@ committed events and apply the stop to every later use.
 separate from N's durable retry obligation. Finish on verified coverage
 of this target. Otherwise keep the obligation until N proves that
 every dependent right and potentially usable positive observation
-has ended. Use the signed parent end plus the maximum 300-second
-observation lease as the conservative horizon for either target.
+has ended for that exact target. Add the maximum observation
+lease of 300 seconds to the signed expiry of the withdrawn object.
+For one child use its own expiry. For the parent use the parent
+expiry, which bounds all its children. A later observation usable
+only for the parent or a sibling cannot extend the child's horizon.
+Closing child work releases no parent or registry capacity.
 Require complete bounds, the lower clock bound at or beyond that
 horizon and all old writers fenced. This margin grants no extra use.
 An outage, a 404, a missing row or a restored clock proves none of it.
@@ -545,9 +549,12 @@ binding independently of request cleanup. Drop unused staged bytes
 on cancellation or expiry and erase usable delegate material when no
 authorized use remains. A receipt does not keep a key usable. Protect
 monotone stops and status evidence through their applicable proof and
-observation horizons. Preserve the status authority's separate P076
-terminal retention. Never extend P015 exchange buffers, AD or INAC
-payload retention for this purpose. Enforce expiry on restored copies.
+observation horizons. Check the [retry horizon](#replay) against
+the receipt window of the same proof at admission. A long parent
+cannot justify retaining a child receipt beyond its cutoff.
+Preserve the status authority's separate P076 terminal retention.
+Never extend P015 exchange buffers, AD or INAC payload retention
+for this purpose. Enforce expiry on restored copies.
 
 At D retain the received child, embedded parent and equivalent identifying
 copies only for the corresponding delivery and authorized retries.
@@ -804,14 +811,27 @@ Reverse the order and retain one AD result. Reconcile it after loss
 without issuing or consuming again.
 
 **BM07 and BM08 · Publication outage.** Stop locally at 200. Lose
-all acknowledgements for the parent ending at 2400. Repeat for a
-single child. At 2399, 2400 and 2699 keep retry capacity charged.
-With a proved horizon of 2700, reconcile and close once at 2700.
-At 2701 require no retry, including after restore. Keep publication
-unconfirmed. Repeat with a 404 before and after the boundary. The
-result depends only on the proof. A clock interval [2699, 2700] or
-missing continuity still blocks closure. Race a verified withdrawal
-with closure and retain its evidence in either order. Release once.
+withdrawal delivery and all acknowledgements. Use fresh runs
+for the two targets below. Keep all unrelated rights current.
+
+| Withdrawn target | Keep retry capacity charged | Close once with proof | No retry on restore |
+| --- | --- | --- | --- |
+| Parent ending at 2400 | 2399, 2400, 2699 | 2700 | 2701 |
+| Child issued at 100 ending at 350 | 349, 350, 649 | 650 | 651 |
+
+Keep publication unconfirmed. Repeat with a 404 before and after
+each boundary. For horizon h a clock interval [h − 1, h] or missing
+continuity still blocks closure. Race a verified withdrawal with
+closure and retain its evidence in either order. Release once.
+
+Repeat the child run with a parent issued at 40 for 90 days and
+a sibling with a valid observation at 650 that does not confirm
+the withdrawal. Expect the same child horizon.
+Keep the parent registration, sibling and independent obligations
+intact. Counting the parent's lease would keep retry work open
+past the child's receipt cutoff at 350 plus 30 days. Detect this
+error and the converse, closing a parent at its first child's
+horizon. Use long validity only in the isolated clock model.
 
 Isolate the local and remote checks of the parent. Use the full
 300-second observation budget. Stop locally at 200 with status

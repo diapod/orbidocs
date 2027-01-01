@@ -93,6 +93,8 @@ and BM07 with colliding IDs at two services and after restore.
 Race registrations 64 and 65 for N in BM08. Local reserves cannot
 increase service capacity. After history expiry an unknown grant
 still yields no evidence of withdrawal. N owns retry closure.
+In BM07 and BM08 ending retries for one expired child cannot
+free its parent registration or shorten the service retention.
 
 The participant/local-send implementation passed the clean-source P076-029/030 gate on 2026-10-16; see `node:docs/evidence/limited-messaging/2026-10-16-participant-local-send/README.md`.
 Full delegated receive/INAC and organization custody remain separate P076

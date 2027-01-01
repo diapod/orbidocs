@@ -771,9 +771,13 @@ withdrawal of that parent. Independently record whether publication
 work remains due, ended on evidence, or ended without confirmation
 under [P015-018 F-07](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#replay).
 A locally withdrawn child without evidence retains publication value
-`pending` even after retries end. Show both facts. A 404 never proves
-withdrawal or exhaustion of rights. Ending work does not change S031
-retention or add a new public status.
+`pending` even after retries end. Show both facts. To end retries
+without confirmation, use the child's signed expiry plus the
+observation margin and require the complete proof under F-07.
+Apply the parent horizon only to a parent withdrawal. Replay both
+outages in BM07 and BM08. A 404 never proves withdrawal or
+exhaustion of rights. Ending work does not change S031 retention
+or add a new public status.
 
 ## Implementation Tracker
 

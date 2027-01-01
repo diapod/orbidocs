@@ -1488,6 +1488,8 @@ Offer withdrawal of one issued invitation even before acceptance.
 Show whether it stops just that reply or the whole mandate and
 distinguish a local stop from publication. Show when retries ended
 without confirmation even if the child still reads `pending`.
+Use the selected target's own retry horizon. Ending retries for
+one reply says nothing about withdrawal of the mandate.
 After an expired step with proved non-signing show a new approval
 only for a newly admitted generation. If the signature is uncertain
 offer readback, never a second approval on that basis.
