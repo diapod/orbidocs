@@ -17,7 +17,7 @@ on:
       - "AGENTS.md"
       - "DOCS-I18N.md"
       - "TRACEABILITY.md"
-      - ".github/workflows/orbidocs-schema-validation.yml"
+      - ".github/workflows/orbidocs-*.yml"
   push:
     branches:
       - main
@@ -36,11 +36,17 @@ on:
       - "AGENTS.md"
       - "DOCS-I18N.md"
       - "TRACEABILITY.md"
-      - ".github/workflows/orbidocs-schema-validation.yml"
+      - ".github/workflows/orbidocs-*.yml"
   workflow_dispatch:
+    inputs:
+      material_run:
+        description: "Optional on public only. Successful Material Pages run ID for a release pair"
+        type: string
+        required: false
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   validate-schemas:
@@ -50,6 +56,13 @@ jobs:
         working-directory: material
 
     steps:
+      - name: Check manual release scope
+        if: github.event_name == 'workflow_dispatch' && inputs.material_run != ''
+        working-directory: .
+        run: |
+          test "$GITHUB_REF" = refs/heads/public
+          test "$GITHUB_RUN_ATTEMPT" = 1
+
       - name: Check out the Material reference
         uses: actions/checkout@v5
         with:
@@ -117,3 +130,19 @@ jobs:
 
       - name: Check both sites in parallel and compare the rendered results
         run: make -f scripts/zensical/ci.mk --jobs=2 --keep-going --output-sync=target verify
+
+      - name: Prepare checked switch and return archives
+        if: github.event_name == 'workflow_dispatch' && inputs.material_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.material_run }}
+        run: python scripts/zensical/release.py prepare
+
+      - name: Retain the verified pair for review outside Pages
+        if: github.event_name == 'workflow_dispatch' && inputs.material_run != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: orbidocs-pages-pair
+          path: ${{ runner.temp }}/orbidocs-pages-pair/
+          if-no-files-found: error
+          retention-days: 30

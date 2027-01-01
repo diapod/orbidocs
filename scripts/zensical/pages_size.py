@@ -14,7 +14,7 @@ WARNING = 900_000_000
 LIMIT = 1_000_000_000
 
 
-def archive_bytes(site):
+def archive_bytes(site, output=None):
     # Match actions/upload-pages-artifact@v4 on Ubuntu and macOS. Count
     # the complete stream, including long names, headers and final padding.
     tar = "gtar" if sys.platform == "darwin" else "tar"
@@ -22,7 +22,11 @@ def archive_bytes(site):
                "-cf", "-", "--exclude=.git", "--exclude=.github", "--exclude=.[^/]*", "."]
     # Local TAR_OPTIONS may request compression or change file selection.
     with subprocess.Popen(command, stdout=subprocess.PIPE, env={**os.environ, "TAR_OPTIONS": ""}) as process:
-        size = sum(len(chunk) for chunk in iter(lambda: process.stdout.read(1024 * 1024), b""))
+        size = 0
+        while chunk := process.stdout.read(1024 * 1024):
+            if output is not None:
+                output.write(chunk)
+            size += len(chunk)
         if process.wait():
             raise subprocess.CalledProcessError(process.returncode, command)
     if not size:
@@ -30,7 +34,7 @@ def archive_bytes(site):
     return size
 
 
-def measure(site):
+def measure(site, output=None):
     if site.is_symlink() or not (site / "index.html").is_file():
         raise ValueError(f"Expected a rendered site at {site}")
     files = html = total = 0
@@ -46,7 +50,7 @@ def measure(site):
         total += size
         if path.suffix == ".html":
             html += size
-    return dict(files=files, html_bytes=html, site_bytes=total, tar_bytes=archive_bytes(site))
+    return dict(files=files, html_bytes=html, site_bytes=total, tar_bytes=archive_bytes(site, output))
 
 
 def report(material, classic=None):

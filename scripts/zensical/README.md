@@ -1,6 +1,6 @@
-# Zensical migration · S0 to S10
+# Zensical migration · S0 to S11
 
-**Decision, 2026-12-31. Keep publishing with Material.** A combined Classic
+**Decision, 2027-01-01. Keep publishing with Material.** A combined Classic
 site can preserve our addresses with a staging adapter. Stock Disco cannot
 index that corpus with either separator tested. Separate default indexes fit
 today but lose cross-language retrieval and much of our PL and CS recall.
@@ -41,6 +41,10 @@ all four size budgets and Pages checks its own build again before upload.
 [S10](S10.md) preserves public paths, including the retired Nym Succession
 v1 page, and renamed fragments. Both rendered link checks enforce a pinned
 inventory from the public Material build.
+
+[S11](S11.md) adds opt-in preparation of verified switch and return
+archives from the published Material revision. The manual selector
+defaults to verification. Production continues on Material.
 
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,

@@ -7,7 +7,7 @@ import unittest
 from transition import EXTRAS, inventory, stage
 
 
-class Transition(unittest.TestCase):
+class Sites(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -19,7 +19,7 @@ class Transition(unittest.TestCase):
             (site / "search").mkdir()
             (site / "sitemap.xml").write_text("map")
             (site / "404.html").write_text("missing")
-            (site / "search/search_index.json").write_text("index")
+            (site / "search/search_index.json").write_text('{"docs":[]}')
             css = f"assets/stylesheets/main.{site.name}.min.css"
             (site / css).write_text(site.name)
             (site / "index.html").write_text(f'<link href="../{css}">')
@@ -29,6 +29,8 @@ class Transition(unittest.TestCase):
                 (self.classic / name).write_text(name)
                 html.write(f'<script src="/{name}"></script>')
 
+
+class Transition(Sites):
     def prepare(self):
         return stage(self.material, self.classic, self.output)
 

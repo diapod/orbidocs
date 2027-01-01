@@ -26,14 +26,16 @@ permissions:
   id-token: write
 
 concurrency:
-  group: orbidocs-pages
-  cancel-in-progress: true
+  group: ${{ vars.ORBIDOCS_PAGES_PAIR != '' && github.run_id || 'orbidocs-pages' }}
+  cancel-in-progress: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
   build:
+    # Freeze ordinary publication while a reviewed transition pair is active.
+    if: vars.ORBIDOCS_PAGES_PAIR == ''
     runs-on: ubuntu-latest
 
     steps:

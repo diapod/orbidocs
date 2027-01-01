@@ -1,0 +1,80 @@
+name: Orbidocs Pages transition
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Verify both archives, publish Classic, or restore Material
+        type: choice
+        options:
+          - verify
+          - classic
+          - rollback
+        default: verify
+        required: true
+      pair_run:
+        description: Successful public validation run ID with the reviewed pair
+        type: string
+        required: true
+      manifest_sha256:
+        description: Reviewed manifest SHA-256 from the preparation summary
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: ${{ inputs.operation == 'verify' && github.run_id || 'orbidocs-pages' }}
+  cancel-in-progress: false
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Require a fresh dispatch on public
+        run: |
+          test "$GITHUB_REF" = refs/heads/public
+          test "$GITHUB_RUN_ATTEMPT" = 1
+
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Verify the selected run and exact TAR bytes without rebuilding
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.pair_run }}
+          MANIFEST_SHA256: ${{ inputs.manifest_sha256 }}
+          APPROVED_PAIR: ${{ vars.ORBIDOCS_PAGES_PAIR }}
+          OPERATION: ${{ inputs.operation }}
+        run: python3 scripts/zensical/release.py "$OPERATION"
+
+      - name: Upload only the selected artifact.tar
+        if: inputs.operation == 'classic' || inputs.operation == 'rollback'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/selected/artifact.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    if: >-
+      github.ref == 'refs/heads/public' && github.run_attempt == '1' &&
+      (inputs.operation == 'classic' || inputs.operation == 'rollback') &&
+      vars.ORBIDOCS_PAGES_PAIR != '' && vars.ORBIDOCS_PAGES_PAIR == inputs.manifest_sha256
+    needs: select
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the verified Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
