@@ -23,9 +23,9 @@ Generated coverage snapshot for the current `doc/` structure.
 | `30-stories` (Stories) | `19` | `1` |
 | `40-proposals` (Proposals) | `174` | `144` |
 | `50-requirements` (Requirements) | `17` | `15` |
-| `60-solutions` (Solutions) | `68` | `48` |
+| `60-solutions` (Solutions) | `69` | `49` |
 
-- Total project markdown files: `348`
+- Total project markdown files: `349`
 - Proposals referencing source material: `144` / `174`
 - Requirements referencing source material: `15` / `17`
 

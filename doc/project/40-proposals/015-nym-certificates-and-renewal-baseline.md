@@ -684,6 +684,15 @@ from delivery of a withdrawal. The proposed
 [TW01–TW08](015-nym-certificates-and-renewal-baseline/accountable-release-window.md#acceptance)
 extend the diagnostic inputs to EC08. Route and format costs remain open.
 
+### Routes for accountable issuance (DOK-03 candidate) {#whisper-routes}
+
+For [S010-001](../60-solutions/010-anon/whisper-accountable-routes.md#purposes)
+declare the logical issuer and purpose separately from the authorized
+transport peer. Preserve the ticket's reply key across recovery.
+Never use an incoming origin node address as the response capability
+for this profile. Verify current coverage from a common status view
+before return. Include both directions and the fetch phase in DOK-04.
+
 ## Standing persona credentials after Alpha {#persona-credentials}
 
 [P112-018](112-nymosium/persona-proof-feasibility.md#relations) reviews

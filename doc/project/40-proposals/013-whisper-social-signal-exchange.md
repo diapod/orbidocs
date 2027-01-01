@@ -1516,6 +1516,11 @@ Whisper delivery does not prove anonymous delivery. Required anonymity must
 remain a pre-send gate across retries and fallback, including when the requested
 provider is unavailable.
 
+For accountable issuance, the [DOK-03 candidate](../60-solutions/010-anon/whisper-accountable-routes.md#purposes)
+requires protection for redemption, reply and renewal even if the
+rumor allows weaker transport. Readers use the common cohort view.
+Missing status cannot trigger a request for one matter.
+
 Acute personal emergencies detected through local Sensorium should still prefer a
 local help-mode or emergency-assistance path. Whisper is for correlation-worthy
 distributed patterns, not as the default first response to a likely cardiac arrest

@@ -1576,6 +1576,13 @@ Istniejące dostarczanie Whisper przez AD/INAC nie dowodzi dostarczania anonimow
 Wymagana anonimowość musi pozostać bramką przed wysłaniem przy ponowieniach
 i fallbacku, także gdy żądany dostawca jest niedostępny.
 
+Przy wydawaniu certyfikatu z rozliczalnością
+[kandydat DOK-03](../60-solutions/010-anon/whisper-accountable-routes.md#purposes)
+wymaga ochrony realizacji biletu, odpowiedzi i odnowienia, nawet
+jeśli sama pogłoska dopuszcza słabszą ochronę transportu. Czytelnicy
+korzystają ze wspólnego widoku kohorty. Brak statusu nie może wywołać
+zapytania o pojedynczą sprawę.
+
 Ostre osobiste zagrożenia wykryte przez lokalne Sensorium nadal powinny preferować
 lokalny tryb pomocy lub ścieżkę pomocy ratunkowej. Whisper służy rozproszonym
 wzorcom wartym korelacji, nie domyślnej pierwszej reakcji na prawdopodobne

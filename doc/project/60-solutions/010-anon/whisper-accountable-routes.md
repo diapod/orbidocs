@@ -1,0 +1,261 @@
+# S010-001 – Routes for Whisper certificate issuance and public status
+
+**DOK-03 · Revision 1 candidate · 2027-01-01.** Proposed Alpha
+requirements for [S010](010-anon.md#privacy-integration-tracker)
+and [S023](../023-artifact-delivery/023-artifact-delivery.md#whisper-routes).
+No route, operator or new transport is approved by this document.
+
+Based on:
+- `doc/project/20-memos/orbiplex-anon.md`
+- `doc/project/40-proposals/013-whisper-social-signal-exchange.md`
+- `doc/project/40-proposals/015-nym-certificates-and-renewal-baseline.md`
+- `doc/project/40-proposals/112-nymosium/alpha-baseline.md`
+
+## Executive summary
+
+On a node serving one person, the address for a reply can identify
+the applicant. So can a status fetch for one matter just before
+redemption. Check both directions of the private exchange before
+accepting work. Read public status on a separate schedule that
+does not depend on the person's activity. Demonstrate a timely
+successful use as well as refusal when a required route is absent.
+
+## Context and problem statement
+
+[P112 issuance](../../40-proposals/112-nymosium.md#issuance)
+separates eligibility from the issuer. Outside the protected ticket
+protocol, the issuer must receive neither participant identity nor
+identifiers from qualification. Even an encrypted exchange can break
+this rule through its outer addressing, bootstrap or diagnostics.
+Preserve [P112-001 r3](../../40-proposals/112-nymosium/alpha-baseline.md#revision-3)
+and its [reservation disclosure](../../40-proposals/112-nymosium/alpha-baseline.md#reservation-views).
+
+**Observed in Node `68d62afe4`.** The earlier acceptor in
+`nym-issuer-service/src/runtime.rs` passes the incoming node peer
+to reply dispatch. In `daemon/src/nym_status_host.rs`, `refresh`
+requests a profile, context and epoch, and `refresh_one` selects
+watched scopes. Preserve those families on their own terms. Neither
+the earlier reply nor the earlier status request qualifies for
+this profile. Test background workers and restored watches too.
+
+## Proposed model
+
+### Select by purpose {#purposes}
+
+P015 declares purpose, permitted audience, logical issuer, exact
+operation, deadline and required protection. S010 assesses observable
+data and control on the complete path. Artifact Delivery (AD) admits
+the concrete plan, owns the queue and retries, and checks its actual
+adapter. Each receiving authority still authenticates the act. These
+are semantic inputs to existing ports. DOK-02 owns the mapping to
+versioned formats, signatures and replay identities.
+
+| Purpose | Proposed minimum | Limit of authority |
+| --- | --- | --- |
+| Ticket redemption, including challenge traffic | Two independently controlled intermediaries between applicant and authorized issuer front. Require a live protected reply path before initial handoff. | One authorized item. Include fresh nym possession proof where required. No forwarding of the qualification session. |
+| Reply and recovery of the original result | Two independently controlled intermediaries in the return direction. Bind fresh return authority to the original ticket's reply key, issuer, intended recipient, purpose and expiry. | Deliver only the authorized response to its holder. A transient transport address cannot alter the reply key or confer a new issue. |
+| Renewal | Repeat both private checks with separate purpose, new route authorization and fresh reply key. | Preserve source continuity within the authorized binding at the issuer. No participant identity or old route handle as continuity proof. |
+| Public cohort status and closure | Separate, origin-bound HTTPS egress through one admitted intermediary, only for common scheduled public material. | No applicant credentials, personalized scope, ticket, private reply or use as a relay for a private exchange. |
+
+These are hypotheses for review. A hop count alone establishes
+no privacy property. An issuer front I1 or I2 is an endpoint of
+one logical issuer. Neither front counts as an intermediary. Verify
+the signed assignment of each front independently of the connection
+peer. A different logical issuer cannot recover the outcome.
+
+### Bound the combined views {#views}
+
+Call the private intermediary adjacent to the applicant A and the
+one adjacent to the issuer B. Replies reverse the direction. At each
+network boundary include adjacent addresses, connection credentials,
+resolution, setup, sizes, times, retries, receipts and failures in
+the observed view. Inspect what each operator can actually combine
+across both directions, renewal, status, logs, backups and recovery.
+The table limits additional observations and does not grant access
+to any new P112 field.
+
+| Observer | Intended view and refusal test |
+| --- | --- |
+| Applicant and local host | The participant sees the intended operation and issuer. Local AD can resolve its authorized adjacent endpoint and plan. Keep protected content and keys in their authorized owners. No export of the local plan, participant mapping or private route reference. |
+| Eligibility | Its existing participant, reservation, use and time under r3. No redemption endpoint session, applicant return address from the second exchange, nym or public source assigned by the issuer. Test inference with public certificates separately. |
+| A | Applicant connection, adjacent intermediary and opaque hop traffic. No final issuer address, issuer-specific routing label, use or reply key in visible metadata. |
+| B | Adjacent intermediary, issuer front and opaque hop traffic. No original node, participant credential or first-exchange identifier. |
+| I1 and I2 together | B as adjacent peer, authorized ticket contents, nym, exact use, possession evidence, bound reply key and ephemeral return authority. No original peer or stable mailbox. Only issuer-authorized links within the binding. |
+| Public egress | Fetching node, approved public upstream, timing and encrypted sizes. The upstream sees the egress and public cohort request. Neither receives a private request identifier, selection of an individual matter or participant credential. |
+| Operations and recovery | Apply the union of every accessible view. Reject an administrative, key, monitoring, emergency or restore path that reconstructs a forbidden link. A redacted dashboard alone cannot establish separation. |
+
+**Control test.** Require evidence of separate mandates and actual
+control of A and B. Preserve that separation across direction
+changes, failover and reuse by another request. A controller seeing
+both ends by swapping roles fails. Check office and egress overlaps
+against the same joint view. Reject, for example, issuer control of
+A or of the egress that sees the fetching node. Two accounts, two
+machines or two signatures under one administrator are insufficient.
+Record who can recover keys, inspect traffic or read both ledgers.
+Unknown control blocks protected use.
+
+Test whether destination-specific relay pools, deterministic sizes
+or a unique route reveal a forbidden endpoint even without an explicit
+field. Report timing inference and collusion separately. An observer
+of both network edges can correlate traffic. Neither this proposal
+nor a functional test establishes protection against that observer.
+
+### Admission, retry and deletion {#admission}
+
+The local result is either an admitted plan for this attempt,
+unavailable evidence, or refusal with a bounded reason. Bind the
+decision to the purpose, direction, audience, policy revision,
+route, limits and exclusive expiry. For a private exchange bind
+the issuer mandate, front, reply key and permitted return as well.
+For status bind the approved public upstream and cohort.
+Each controller supplies current evidence for its leg. The local
+checker also needs the independent control assessment. No new
+end-to-end route token or externally readable list of peers follows.
+
+1. Check authority, purpose and required protection before a
+   purpose-bearing lookup, connection or probe. Use locally admitted
+   discovery inputs. Require bounded hops, bytes, attempts, elapsed
+   time, queue retention and independently admitted adjacent peers.
+   Refuse unknown limits, loops within a direction, implicit defaults
+   and expansion to additional recipients. Check bootstrap, headers, delivery and
+   admission IDs, receipts and tracing against the intended views.
+2. Before enqueue require evidence for every required leg, including
+   return, from the current policy and approved control assignment.
+   Keep the route reference local. Only a scoped, authenticated
+   return capability can serve as the issuer's reply address.
+   A first INAC consent, an X1 notice address or a named Agora egress
+   cannot replace it.
+   Missing evidence means no submission, queue item or transmission.
+3. Before each transmission recheck the selected hop, remaining
+   route, current authority, revocation, time and budget. Repeat
+   after every change, restart or retry. A hop authenticates its
+   neighbor and validates its authority without receiving the full
+   plan. If this separation cannot be demonstrated, refuse the
+   profile. No direct or weaker fallback is permitted.
+4. On uncertain handoff keep the original outcome unresolved until
+   authenticated reconciliation. After a lost reply allow only
+   recovery authorized by P015. Preserve the domain intent, reply
+   key, consumption and replay fence across fronts. A fresh outer
+   attempt must satisfy its own route admission and the existing
+   [AD identity rules](../023-artifact-delivery/023-artifact-delivery.md#outbound-authorization-and-recipient-resolution).
+   If a changed wrapper would alter frozen bytes, require a separately
+   authorized mapping or refuse it. Never mutate the accepted plan,
+   renew the ticket or charge another issuance on transport retry.
+5. Clear transient material on return, refusal or crash. Limit active
+   retry state to the earliest applicable policy, operation, route
+   and [r3 field deadline](../../40-proposals/112-nymosium/alpha-baseline.md#clocks).
+   Keep only independently authorized local replay evidence under
+   its own cutoff. No extra terminal route history, common trace key
+   or cross-hop receipt index. Restore cannot revive an expired route.
+   If mandatory AD retention exceeds the permitted view or time,
+   report the profile unsupported. Never drop a required replay fence
+   to make a route fit.
+
+An unexpired ticket cannot cure an expired route. Conversely,
+ticket expiry bars new consumption without undoing a committed
+result. Test recovery against its own surviving authority and
+return deadline. Require sufficient remaining time for all
+necessary checks and work. A failure before admission gives no
+transport effect. A failure later says nothing about an earlier
+handoff to the other side.
+
+### Public status {#status}
+
+Pin the public upstream, egress, cohort, schedule, bounded response
+shape and retry policy before observing private demand. Include the
+same set of parts even on an empty round. Fetches depend only on
+the schedule, authorized service availability and public delivery
+state. No per-context query, personal subscription or activation of
+a watch on first use. Evaluate reuse of the origin binding from
+[named HTTPS egress](010-anon.md#single-hop-https-egress-for-named-agora-publication)
+under a separate public policy. Isolate credentials, connections, caches and
+diagnostics from the private exchange. Refuse an unapproved target
+or redirect before contacting it.
+
+Manual refresh, cold start and an expired local view can request
+local verification only. Wait for the next permitted fetch when
+necessary. The reader uses P081-022 and DOK-05 to check signature,
+scope, order, freshness and coverage. A successful transfer alone
+cannot authorize return, publication or weight. An unavailable
+response proves no absence of issuance.
+
+### Cost handed to DOK-04 {#cost}
+
+For each direction and admitted load record upper bounds on setup,
+queueing, transfer at the admitted size, retries, verification and
+recovery. Include return readiness before request admission and
+actual pickup before return expiry. For a common fetch include the
+worst phase from publication to the next permitted request, transfer
+of all parts and verified installation. Charge serial work in order.
+Overlap only when shown on the same timeline. Pass these bounds to
+the [release planner](../../40-proposals/015-nym-certificates-and-renewal-baseline/accountable-release-window.md#inputs).
+
+For example, in the sequential fixture with cut 300, verified status
+305, return 320 and preview 335, a verifier relying on a public
+fetch at that cut has five seconds to obtain and verify the result.
+The authorized return then has fifteen seconds. Measure the issuer's
+local coverage check separately if it has no network wait.
+An independent 300-second wait for the next fetch cannot meet the
+certificate lease. This is a feasibility test, not a measured latency.
+
+## Trade-offs
+
+A single private relay sees both ends. Two independent intermediaries
+cost more and still expose adjacent traffic. A common public fetch
+can tolerate a relay seeing both node and upstream only if learning
+that pair is acceptable and the fetch reveals no private interest.
+If that condition fails, withhold this option pending owner review.
+The [earlier bounded profiles](010-anon.md#first-bounded-realization)
+remain valid only in their scopes. Neither a private-safe INAC
+adapter nor [minimal trace](../023-artifact-delivery/023-artifact-delivery.md#minimal-trace-delivery-profile)
+proves this composition.
+
+## Failure modes and acceptance {#acceptance}
+
+Use one participant per node, a second participant on another node
+where needed, two authorized issuer fronts and independent controls.
+Repeat private cases for both directions and renewal. Pin policy,
+role assignments, access and recovery evidence, every budget,
+expiry and permitted transition before testing. For each leg count
+attempted connections including failed ones, queue entries, sends
+and authorized receipts. Check sender, intermediary and destination
+observations separately before comparing them. Use isolated
+synthetic runs for detailed comparisons. Bind observations to the
+tested policy and build without adding a common identifier to traffic.
+
+| ID | Input and expected result | Repeat |
+| --- | --- | --- |
+| WR01 | Complete challenge, redemption and protected return through A and B, then use a covered certificate. Check both fronts and the destination separately. No direct applicant connection to either front. Renew with fresh authorization and key, preserving the source. | WB03/04, N02/04 |
+| WR02 | Remove each provider, authority or return leg separately before enqueue. Require zero AD submissions and sends. Repeat after handoff and on restored retry. Preserve any uncertain outcome and send nothing further through a failed or weaker path. | WB03/04, N03/04 |
+| WR03 | Swap public and private permissions, return key, issuer assignment and recipient one at a time. Try the old node reply address, a qualification ID in a header and an X1 notice grant. Refuse before the affected transmission. Detect a leaked peer in an isolated control. | WB03/11, N02/03 |
+| WR04 | Lose the reply after durable issue at I1. Resume at authorized I2 with current equivalent protection. Recover at most the original result. Refuse a changed intent, unauthorized wrapper or changed key. An expired return route alone cannot deliver it. Race both fronts and recover one consumption. | WB04/10, N04/06 |
+| WR05 | Compare idle, active and unused reservations at the same public schedule and delivery state. Repeat fresh, missing and stale status, startup, manual refresh, background retry and restored watches. Require the same cohort requests, no direct connection attempts including failed ones, and one timely verified use in the healthy case. Detect a seeded contextual GET. | WB03/08, WC01/08, N17 |
+| WR06 | Remove public egress, redirect the upstream or omit a required part. Do not install an incomplete view or fetch directly. Defer a dependent effect lacking current evidence. Then recover via a complete scheduled round within budget or stop at the local deadline. | WB06/08, WC04/08, N11 |
+| WR07 | Test common administration, shared backup access and the same controller at A on request and B on reply. Deny independent-control claims and protected use. In the positive case A remains adjacent to the applicant in both directions. Separate functional evidence from independent operation. Refuse a route whose unique adjacent peer identifies the hidden destination. | WB08, WC08, N17 |
+| WR08 | Compare sparse and busy cohorts, ordinary lapse and urgent withdrawal, one and two reservations including an unused one across epochs. Inspect each view before and after erasure and restore. Require the declared V4 singleton inference, report X2 timing and reject undeclared joins. Refuse at exclusive expiry and on excess fan-out or loops. Detect a surviving trace identifier after its cutoff. | WB08/10, WC08, N09/17 |
+
+## Open questions
+
+Can the proposed operators meet the combined view limits, including
+the public egress disclosure? Which AD mapping can preserve scoped
+reply authority, retention and exact retry? Which bounded schedules
+leave enough time for a participant? Keep all three open until the
+responsible owners review the evidence.
+
+## Next actions and proposed decision record {#decision}
+
+**Candidate, 2027-01-01.** Review [purposes](#purposes),
+[views](#views), [admission](#admission), [public status](#status),
+[cost](#cost) and WR01–WR08 before fixing B1a transport inputs.
+Pin the common candidate and reviewed upstream versions at decision
+time. Preserve P015-012 r1, P112-001 r3 and existing delivery
+families. Return any wider view or retention to P112 for explicit
+review and revision before use. Changes to required protection or
+expected outcomes after adoption require a new design revision.
+
+S010-002 owns integration. S010-003 owns retained positive and
+negative evidence, including actual independence. S023 owns transport
+admission. DOK-02, DOK-04 and DOK-05 own format, timing and status
+evidence respectively. DOK-08 owns X1 delivery. These remain separate
+from adoption of this design and from qualification of other S010
+consumers. No implementation, approval or qualification is implied.

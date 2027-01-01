@@ -143,6 +143,15 @@ bound the phase between status publication and the common fetch
 under load. Compare aligned and independent schedules without a
 request-triggered fetch. A transfer duration alone omits this wait.
 
+### Whisper issuance and status (DOK-03 candidate) {#whisper-routes}
+
+[S010-001, Whisper scope r1](whisper-accountable-routes.md#purposes)
+proposes two independently controlled intermediaries for private
+redemption, return and renewal. Evaluate the more limited public
+cohort fetch separately. Compare the combined views across attempts
+and over both directions. The first bounded realizations below
+remain scoped to their original consumers.
+
 ### Post-Alpha persona reservations {#persona-transport}
 
 [P112-018 F-06](../../40-proposals/112-nymosium/persona-proof-feasibility.md#transport)
@@ -170,7 +179,7 @@ that anonymity is implemented.
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
-| S010-001 | Freeze privacy profile and metadata threat model | todo | S023 routing/admission contract | Record observable data per actor, request/result shapes, hop authority, budgets, downgrade/refusal rules and metadata-retention limits; evaluate AD ledger/recipient expansion and whether INAC is suitable per hop. Unsupported guarantees remain explicit. |
+| S010-001 | Freeze privacy profile and metadata threat model | todo | S023 routing/admission contract | Record observable data per actor, request/result shapes, hop authority, budgets, downgrade/refusal rules and metadata-retention limits. Evaluate AD ledger/recipient expansion and whether INAC is suitable per hop. Review [DOK-03 r1 and WR01–WR08](whisper-accountable-routes.md#acceptance) before B1a for accountable Whisper. Keep unsupported guarantees explicit. |
 | S010-002 | Compose privacy provider with AD route selection | todo | S010-001 | Reuse declared middleware/host adapter contracts, sealer and AD lifecycle; unavailable required privacy refuses before enqueue/transmission, allowed downgrade is visible, and retry/fallback cannot weaken a hard requirement. No consumer-owned relay topology or private delivery queue. |
 | S010-003 | Retain privacy and failure-boundary acceptance | todo | S010-002 | Prove missing-provider refusal, policy changes during retry, relay failure, bounded loops, duplicate/replay handling, return-path scope and diagnostic redaction. Any implemented multi-hop profile has retained per-actor metadata evidence against S010-001; direct TLS/INAC success is not anonymity evidence. Reconcile Node ledger with only the proven profile. |
 | S010-002-REPORT | Enforce mandatory anonymity for protected intake | todo | S023 route selection, P112 N15 intake contract | For Alpha, withhold the required provider before enqueue and, separately, before retry after restart. Verify zero transmissions, no fallback, no notification to the implicated operator and no report data in diagnostics. Test replies too. This refusal check can close independently of full S010-002/003 and cannot qualify anonymous delivery. |

@@ -323,6 +323,16 @@ replacement and observed traffic. Keep the terminal age test and
 the live ADC guard distinct. Record a positive end-to-end window
 in WB10 and the forced stop in WC04 before claiming runtime support.
 
+#### Accountable route checks (DOK-03 candidate) {#whisper-routes}
+
+Exercise [WR01–WR08](../010-anon/whisper-accountable-routes.md#acceptance)
+with one participant per node. Read status from the verified local
+cohort view. Check foreground requests, background refresh and
+restored watches for a direct issuer contact or a matter-specific
+fetch. Pair zero direct attempts with a positive protected return
+and timely verified use. Preserve the earlier family's behavior
+only on its own admitted path.
+
 #### Private coordination after Alpha {#private-coordination}
 
 | Work item | Status | Evidence / remaining work |

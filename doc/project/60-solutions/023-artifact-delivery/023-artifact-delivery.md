@@ -4090,6 +4090,19 @@ charges queueing, dispatch and actual retrieval to the protected
 return deadline. Report delivery to the receiving boundary separately
 from a sender acknowledgement. Repeat TW03 after a lost reply.
 
+## Accountable Whisper route admission (DOK-03 candidate) {#whisper-routes}
+
+Apply the proposed [S010-001 checks](../010-anon/whisper-accountable-routes.md#admission)
+before accepting the expanded plan, at transmission and on resume.
+Require current evidence for the intended purpose and the authorized
+return. Keep AD delivery and receiver admission identities local.
+The host must be able to enforce both replay and deletion limits
+on each leg. If either is impossible, withhold that profile.
+Neither a private-safe adapter nor a participant bootstrap mandate
+alone establishes the required route. Test WR01–WR04 and WR07–WR08
+with missing authority, equivalent retry and attempted fallback.
+No new transport or change to existing plan bytes follows here.
+
 ## Planned Whisper Embargo Execution Consumer
 
 [P013-PEX-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-exchange-tracker)
