@@ -881,7 +881,7 @@ qualification after cleanup passed; the full-record task/capability is done as
 of 2026-11-17. Private detached readback remains a separate extension.
 See `node:docs/evidence/matrix-opaque-envelope/2026-11-16-authoring-retention/README.md`.
 
-## Publication across epochs (DOK-01 candidate)
+## Publication across epochs (DOK-01 r1) {#publication-across-epochs-dok-01-candidate}
 
 For [EC04 and EC07](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance)
 bind signing to the reviewed candidate, exact grant, epoch and

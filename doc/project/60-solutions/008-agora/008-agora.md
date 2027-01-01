@@ -2860,7 +2860,7 @@ Status:
   Story-009 Agora-primary smoke remains the regression guard for the existing
   Agora substrate.
 
-### Later Whisper epochs (DOK-01 candidate)
+### Later Whisper epochs (DOK-01 r1) {#later-whisper-epochs-dok-01-candidate}
 
 Under [P035 admission](../../40-proposals/035-agora-topic-addressed-record-relay.md#epoch-admission)
 adopt the next grant without a restart. Replay old records on

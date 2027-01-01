@@ -4065,7 +4065,7 @@ The composed milestone and broader P084/P015 remain open.
 
 - `023-artifact-delivery-caps.edn`
 
-## Whisper epoch handoff (DOK-01 candidate)
+## Whisper epoch handoff (DOK-01 r1) {#whisper-epoch-handoff-dok-01-candidate}
 
 For [EC04–05](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#use)
 retry only the admitted bytes and delivery identity within their

@@ -2511,7 +2511,7 @@ result readback before certification or publication becomes available.
 
 ## Author Disclosure Conditions {#author-disclosure-conditions}
 
-**DOK-01 candidate.** [P015-012](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
+**DOK-01 · Design frozen, r1.** [P015-012](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
 keeps the grouping question stable. A new relation needs a target
 in its own epoch. A continuing case may use one fresh inventory
 at a time within its signed window. [P013-ADC-015](013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)

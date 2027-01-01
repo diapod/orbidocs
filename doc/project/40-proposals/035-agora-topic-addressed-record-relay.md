@@ -2780,7 +2780,7 @@ opinions as well as nym-authored Whisper. Recheck on delayed ingest and
 before new influence. Historical storage and replay grant no new right
 to publish. Agora never resolves the underlying participant of a nym.
 
-### Context and epoch admission (DOK-01 candidate) {#epoch-admission}
+### Context and epoch admission (DOK-01 r1) {#epoch-admission}
 
 Apply [P015-012](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#use)
 to each new effect. Verify the selected grant and use against the

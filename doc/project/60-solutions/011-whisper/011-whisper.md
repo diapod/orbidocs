@@ -586,7 +586,7 @@ Status:
 
 ### Author Disclosure Conditions
 
-**DOK-01 candidate.** [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
+**DOK-01 · Design frozen, r1.** [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
 requires a fresh relation target in the new epoch. Preserve the
 original evidence and consent of a continuing case. Count with
 one inventory and fresh status. Verify the grant at admission.

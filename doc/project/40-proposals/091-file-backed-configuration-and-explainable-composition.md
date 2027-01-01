@@ -3142,10 +3142,10 @@ write API. See P076-038 and
 
 ## P013 decorrelation vocabulary consumer
 
-**DOK-01 candidate.** [EC01](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance)
+**DOK-01 · Design frozen, r1.** [EC01](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance)
 compares the admitted definition and normalized grouping inputs.
 Keep the complete local resolution pin for each policy and epoch
-in the proposed family. Bind it to the selected grant. A change
+in the new family. Bind it to the selected grant. A change
 to an unrelated term may change that local pin without changing
 the context. A substituted definition under the same ID and
 version must fail even with replacement vectors. Do not publish

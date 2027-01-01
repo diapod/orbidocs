@@ -1435,7 +1435,10 @@ a successor baseline before widening any frozen view.
 
 ## Implementation Recommendations {#reuse}
 
-**Whisper design input under review.** [DOK-01](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#privacy)
+**Whisper · 2027-01-01.** The [joint design decision](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#decision)
+accepts the comparison against P112-001 r3. The matrix, access
+limits and deadlines remain unchanged.
+[DOK-01 r1](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#privacy)
 maps the new family's stable policy to the profile scope of N06.
 Before shared formats are fixed, compare all affected cells,
 clocks and combined views against P112-001 r3. Repeat N17 for
@@ -1443,8 +1446,9 @@ a rare context over two epochs, including unused reservations.
 Check the one-source assurance in EC07–08. ADC-015 requires
 N + 1 on the whole set even in the original epoch. Test equal
 totals with and without the author. A different eligibility
-time solely from that change fails. Review inference from the
-threshold crossing and scope-wide suspension under joint control.
+time solely from that change fails. Check actual inference from
+the threshold crossing and scope-wide result in a small cohort,
+including under joint control.
 No proof about the author's reservation, succession view or
 longer L is needed. DOK-07 must still prove withdrawal and
 collection-lease drain before replacement.

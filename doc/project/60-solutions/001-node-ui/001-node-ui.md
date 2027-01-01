@@ -413,7 +413,7 @@ in the enrollment explanation. A decision can narrow the range of
 publication times enough for the projection operator to identify
 a public act in a sparse topic.
 
-For the [DOK-01 review](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#window)
+For [DOK-01 r1](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#window)
 show publication availability separately from case continuity.
 Require a fresh preview if the epoch or grant changes. Keep
 the draft when there is too little time. For ADC-015 test both

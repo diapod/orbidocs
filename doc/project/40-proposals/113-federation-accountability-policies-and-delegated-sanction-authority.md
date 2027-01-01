@@ -803,7 +803,7 @@ without a new R to support I3. An existing valid R remains usable.
 
 ## Implementation Recommendations {#reuse}
 
-**DOK-01 candidate.** At [EC03 and EC08](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance)
+**DOK-01 · Design frozen, r1.** At [EC03 and EC08](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance)
 carry a live remedy across grant, operator and epoch changes
 within its admitted scope. Verify the original act under its
 historical mandate. A new publication grant neither clears an

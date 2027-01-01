@@ -285,7 +285,7 @@ Status values:
 | Version policy used by every threshold decision | partial | Deterministic M4 is replayable; richer policy-version facts remain pending. |
 | Replay-equivalence tests across policy versions | not-started | Required once richer policy facts exist. |
 
-#### Publication context across epochs (DOK-01 candidate)
+#### Publication context across epochs (DOK-01 r1) {#publication-context-across-epochs-dok-01-candidate}
 
 | Work item | Status | Evidence still required |
 | --- | --- | --- |

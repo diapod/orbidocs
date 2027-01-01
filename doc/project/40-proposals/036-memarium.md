@@ -1764,7 +1764,7 @@ F2F05/06 control for a hidden or sealed claim and its metadata.
 
 ## Historical Whisper Verification Material
 
-**DOK-01 candidate.** For the [new family](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#migration)
+**DOK-01 · Design frozen, r1.** For the [new family](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#migration)
 keep the original policy, grant and use evidence with the
 authorized historical proof or its verifiable references. Check
 EC01 and EC06 after active status expires. A later grant cannot

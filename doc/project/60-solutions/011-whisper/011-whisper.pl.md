@@ -629,7 +629,7 @@ Status:
 
 ### Warunki ujawnienia określane przez autora {#author-disclosure-conditions}
 
-**Kandydat DOK-01.** [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
+**DOK-01 · Zamrożona rewizja 1 projektu.** [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
 wymaga odrębnej kotwicy relacji w nowej epoce. W trwającej
 sprawie zachowaj dowód oryginału i zgodę. Do liczenia użyj
 jednego inwentarza i aktualnego statusu. Sprawdź uprawnienie

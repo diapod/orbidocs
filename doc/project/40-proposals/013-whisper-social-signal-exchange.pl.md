@@ -2494,7 +2494,7 @@ szkicu i odczyt wyniku, zanim dostępne staną się certyfikacja lub publikacja
 
 ## Warunki ujawnienia określane przez autora {#author-disclosure-conditions}
 
-**Kandydat DOK-01.** [P015-012](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
+**DOK-01 · Zamrożona rewizja 1 projektu.** [P015-012](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
 zachowuje znaczenie kryterium grupowania. Nowa relacja wymaga celu
 z tej samej epoki. W trwającej sprawie w granicach podpisanego
 okna można korzystać z jednego aktualnego inwentarza naraz.

@@ -1425,7 +1425,7 @@ host. Any stronger custody claim needs separate evidence.
 
 #### Whisper: separate admissions for separate effects
 
-**DOK-01 candidate.** Explain [what survives a boundary](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#changes)
+**DOK-01 · Design frozen, r1.** Explain [what survives a boundary](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#changes)
 before review. The same topic can have a gap in publication.
 Show the actual expiry, usable review time, next eligible period
 if known and any need for a fresh decision. Preserve the draft

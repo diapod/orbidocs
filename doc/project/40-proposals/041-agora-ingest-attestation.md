@@ -306,7 +306,7 @@ valid passport or a historical admission receipt cannot waive this
 check. Defer on stale status. Keep historical verification separate
 from the authorization of a new effect.
 
-For the [DOK-01 candidate](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#use)
+For [DOK-01 r1](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#use)
 bind admission to the actual use, grant and epoch at authenticated
 intake. Preserve the separate commit guard for deferred admission.
 At EC04–05 verify that neither a later grant nor a retained receipt

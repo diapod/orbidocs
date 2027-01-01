@@ -1,8 +1,10 @@
 # P015-012 – Publication context across independently authorized epochs
 
-**DOK-01 · Revision 1 candidate · 2027-01-01.** Open for review.
-[Execution tracker](../015-nym-certificates-and-renewal-baseline.md#applicant-authorship-and-exchange-tracker)
-in progress. No design freeze, new writing permission or qualification.
+**DOK-01 · Design frozen, revision 1, 2027-01-01.** The
+[joint decision](#decision) includes P013-ADC-015 and the P112
+privacy comparison. The
+[execution tracker](../015-nym-certificates-and-renewal-baseline.md#applicant-authorship-and-exchange-tracker)
+remains open. No new writing permission or runtime qualification.
 
 Based on:
 - `doc/project/10-challenges/002-sybil.md`
@@ -30,7 +32,7 @@ that set. Preserve the author's case, consent and historical
 evidence separately. The [P013 counting amendment](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
 requires at least N + 1 distinct sources in any eligible epoch,
 including the original epoch, to guarantee N other qualified
-sources after replacement. These proposals do not depend on
+sources after replacement. These rules do not depend on
 standing personas, H or private counting.
 
 ## 1. Context and problem {#problem}
@@ -47,13 +49,13 @@ covered one window. The later-epoch ADC witness used v2.
 
 **Inference.** Changing the digest alone still leaves the counter
 bound to the old profile. Changing the counter alone would admit
-unrelated profiles. The following candidate specifies decisions
-before B1a fixes the inputs to certification. B1 owns exact types,
-canonical bytes, signature domains, limits and conformance vectors.
+unrelated profiles. Revision 1 supplies the context and counting
+rules for B1a. B1 owns exact types, canonical bytes, signature
+domains, limits and conformance vectors.
 
 ## 2. Identity and scope {#identity}
 
-**F-02 · Proposed model.** Use three responsibilities in a new,
+**F-02 · Model.** Use three responsibilities in a new,
 explicitly versioned family. They do not imply three files, three
 signatures or a new token. The names below denote semantic values.
 The semantic version covers the interpretation of a use family,
@@ -97,7 +99,7 @@ audience selection enters P or C.
 
 ## 3. Which changes preserve a context? {#changes}
 
-**F-03 · Candidate comparison.** Hold the other inputs fixed.
+**F-03 · Context comparison.** Hold the other inputs fixed.
 Validate the change before comparing identities. Invalid changes
 cannot start a second policy.
 
@@ -130,7 +132,7 @@ reset is possible independently of this cutover. See the
 
 ## 4. Ordering and adopting grants {#grants}
 
-**F-04 · Candidate authority.** The federation's independently
+**F-04 · Grant authority.** The federation's independently
 admitted issuance policy designates one logical P015 grant authority
 for this scope, its keys, powers, term and succession procedure.
 Use the [P076-048 policy references](../076-federation-identity-and-network-selector/nymosium-policy-references.md#references).
@@ -293,12 +295,12 @@ pointer may cross the boundary.
 
 **F-10 · Interface to DOK-04.** Use the [P112-001 r3 fixture](../112-nymosium/alpha-baseline.md#clocks).
 Ticket and certificate each have at most 300 seconds from their
-own issue. For this candidate start the ticket clock at its issuance
+own issue. In r1 start the ticket clock at its issuance
 and charge the certificate from creation of the exact signed result
 under the release fence. Its signed issue time must be truthful.
 An unsigned reservation has no certificate rights. Later deposit,
 consumption, activation, return, retry or restore cannot restart a
-clock. This conservative budget is a proposed P015 rule.
+clock. This conservative budget is the P015 rule for this family.
 
 Check custody readiness before certificate signing. Obtain
 durable deposit evidence before one ordered consumption while
@@ -310,7 +312,7 @@ and a higher round number alone prove nothing. Recheck clearance
 before release. Do not recover a lost reply as a second issuance.
 
 Compare an earlier snapshot only as a DOK-04 control. It fails
-this candidate's coverage test. Accepting a pre-allocation round
+the r1 coverage test. Accepting a pre-allocation round
 would require a separate P112/P015 decision proving coverage of
 the exact later allocation and all intervening withdrawals.
 Keep this check private to the authorized issuance roles. A public
@@ -444,7 +446,7 @@ keep closure unresolved. Do not extend private retention class L to recover it.
 earliest end, including status issue + 300. The owner also bounds
 the proposal in `whisper-case-service/src/authority/adc.rs`.
 
-**Decision proposed for the new path.** These predicates answer
+**Decision for the new path.** These predicates answer
 different questions. Passing the point-in-time age test is necessary.
 At proposal and again at acceptance require a live half-open
 evidence interval for that effect. At commit use the fresh guard,
@@ -471,7 +473,7 @@ edge nor an old replay supplies an additional source.
 ### F-07. Independent counting in a continuing case {#counting}
 
 P013 owns [the counting rule](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#counting-rule)
-and the [proposed amendment](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting).
+and the [ADC-015 amendment](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting).
 Split the current `LocalAdcCounter` responsibilities as follows.
 
 1. Reopen the registration against its **original** profile,
@@ -538,7 +540,7 @@ guard. Confirmation binds the exact signed trigger. Replace
 only the guard evidence on refresh. Never renew a signed trigger
 in place or detach a legacy confirmation from its attestation.
 
-**Calendar proposed for r1.** At registration require an integer
+**Calendar for r1.** At registration require an integer
 `1 ≤ h ≤ 13` and derive the exclusive outer counting end
 `W = start(e0 + h)`. Evaluate only after registration. In e0
 include still-effective reports admitted earlier in that same
@@ -647,7 +649,8 @@ people, or truth. It neither identifies nor removes S2 individually.
 Compare the [P112 matrix](../112-nymosium.md#knowledge-matrix),
 [combined observations](../112-nymosium.md#view-exceptions) and
 [r3 cutoffs](../112-nymosium/alpha-baseline.md#clocks) before B1.
-The proposed mapping is a review input. It grants no new cell.
+The [decision](#decision) accepts this comparison for design. It grants
+no new cell. Check the actual combined views before use.
 
 | Value or observation | Intended role and limit | Admission test |
 | --- | --- | --- |
@@ -1145,48 +1148,68 @@ tests. Before each run pin the actual plan version and test
 identities, map the obligations above to them and resolve gaps.
 Renumbering cannot remove an obligation.
 
-## 10. Decision proposed for review {#decision}
+## 10. Joint design decision for revision 1 {#decision}
 
-**No freeze recorded.** P015 owns DOK-01. P013 owns the counting
-amendment. Require explicit agreement on the affected promises and
-review of the privacy comparison before adopting this candidate.
-For each adopted assumption identify the owner, a passing trace,
-a refusal and the dependent evidence to repeat. The clock
-examples assume feasible custody, return and receipt budgets.
-Keep measured feasibility separate from the semantic decision.
+**2027-01-01. Frozen for design.** P015 owns publication context
+continuity. P013 owns the [ADC-015 counting rule](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting).
+The project owner accepted both rules and the
+[P112 privacy comparison](#privacy) at the common candidate
+`d41bc48b832adc7b0f82c4927383e722f9061fee`.
 
-- **Proposed scope.** Freeze sections 2–8, the model contracts and
-  reachable counterexamples of section 9, EC01–EC08 including their
-  detailed vectors and local [replay obligations](#handoff),
-  and the linked P013 epoch-counting amendment in the same
-  decision. Section 1 records motivation. Implementation
-  recommendations, local identifiers for files and functions,
-  tracker state, cost estimates beyond the test inputs, the
-  external implementation plan, replay map labels (including
-  WA/WB/WC) and subsequent work stay outside. A publication
-  subset without the amendment needs an explicit narrower decision
-  and cannot claim replacement-safe ADC.
-- **Inputs.** Compare P112-001 r3, P113-001 r4, P051-022 r3 and
-  P076-048 r1, P015-003/005, P013-DFR-004, P013-ADC-004/005,
-  P024, P035/036/041/046, P081, P091, P098 and S001/008/010/011/
-  023/026 against Orbidocs `6aad56ab`. Node `1e42bfea5` supplies
-  implementation observations only. Pin the full common candidate
-  commit containing this text, P013's amendment and synchronized
-  inputs in a later decision. Verify every difference from the
-  baseline, including unnumbered inputs. Record the decision
-  separately. No owner approval is inferred.
-- **Compatibility.** Preserve existing readers and frozen scopes.
-  This is a new family, with a stricter ADC proposal. Reopen for
-  any changed identity input, grant order, trust or clock rule,
-  use, observation, retention, author guarantee, vector or required
-  result. After adoption change semantics by a new revision and
-  review each impacted upstream freeze. Date compatible editorial
-  notes. Completed runs keep their original pins.
-- **Consequence.** A design decision could unblock B1a semantic
-  inputs. It cannot authorize writing, claim migration, close
-  P015-012 execution or qualify B or C. The dependent Alpha path
-  requires the applicable decisions below before fixing shared
-  formats. It does not depend on later experiments.
+**Decision.** Preserve C across independently authorized epochs
+under one stable policy. A new epoch needs its own grant and
+evidence. Relations stay within one epoch. A continuing case
+retains its original evidence and consent. Count one authorized
+inventory at a time. In the new family require proven one-source
+assurance and N + 1 distinct effective sources in every eligible
+epoch, including e0. The [trade-offs](#tradeoffs) include an extra
+source when the author is absent. A change to the selected records
+requires a fresh proposal and, in confirm mode, fresh confirmation.
+
+**Frozen scope.** Sections 2–8, the model contracts and reachable
+counterexamples of section 9, EC01–EC08 with their detailed vectors
+and [local replay obligations](#handoff), and P013's entire
+[epoch-counting amendment](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
+form one revision. Section 1 records motivation. Implementation
+recommendations, local file and function names, tracker state,
+cost estimates beyond the test inputs, the external implementation
+plan, replay map labels including WA/WB/WC, open questions and next
+actions stay outside the freeze.
+
+**Privacy disposition.** The design accepts that stable C can
+identify the same matter across epochs, that the scope-wide
+assurance result may be revealing in a small cohort and that a
+release can disclose a threshold crossing. At equal totals and
+otherwise equal guards the presence of the author alone must
+not change eligibility time. Require the notice before consent.
+EC07–08 and N17 must still check the actual observations against
+P112-001 r3. Withhold an incompatible deployment. No additional
+access, retention or link between successive sources is authorized.
+
+**Inputs.** The common candidate pins the synchronized documents
+against Orbidocs `6aad56aba3c6b48b30525b7003ef6853a9f287df`.
+P112-001 r3, P113-001 r4, P051-022 r3 and P076-048 r1 retain their
+frozen limits. Preserve P015-003/005, P013-DFR-004 and
+P013-ADC-004/005 evidence within its original scope. The integration
+notes for P024, P035/036/041, P081, P091, P098, P112, P113 and
+S001/008/010/011/023/026 describe the new family. P046 retains
+ownership of routing. Node `1e42bfea5` supplies implementation
+observations only.
+
+**Change rule.** Reopen for any change of identity inputs, grant
+order, trust or clock rules, authorized uses, observations,
+retention, author guarantee, vectors or required results. Changing
+the semantics requires a successor revision and review of each
+affected upstream freeze. Date compatible editorial notes. Keep
+completed runs pinned to their original inputs.
+
+**Consequences.** B1a can use the context and counting contracts.
+The clock examples assume feasible custody, return and receipt
+budgets. The P112 comparison leaves the independent checks of
+actual controls and evidence in place. DOK-02–09 retain their own decisions and evidence.
+P015-012 stays `in-progress` and P013-ADC-015 stays `todo` for
+execution. No further owner approval, independent operational
+review, write authorization, migration or qualification follows.
 
 ### Open questions {#open}
 
@@ -1194,8 +1217,8 @@ Can a signed current grant head be obtained within the clock
 budget without revealing demand? Can a final complete withdrawal
 view be proved after L erasure? Can DOK-05/07 establish and
 maintain the required one-source assurance across both fronts?
-Do the cohort result and remaining threshold inferences fit the
-P112 matrix and the approved notice?
+Do the observed cohort results and threshold inferences in the
+implementation stay within the accepted comparison and notice?
 Return unresolved cases to the named owners before relying on
 those assumptions.
 
@@ -1213,8 +1236,9 @@ those assumptions.
 | DOK-09 | Approve exact C0/C1 publication, correction and retraction tuples, ownership and projection before B1. |
 
 Have P015 and P013 independently derive EC01–08, including
-the refusal controls. At B1a decide scope, grant order, usable
-intervals, reservation and withdrawal semantics. At B1 fix the
+the refusal controls. At B1a apply the frozen scope and grant
+order. Resolve usable intervals, reservation and withdrawal with
+the remaining owners. At B1 fix the
 canonical encoding, bounded proof sizes, purpose separation and
 interoperability vectors after the required independent reviews.
 Do not make the decision depend on the very runtime it enables.

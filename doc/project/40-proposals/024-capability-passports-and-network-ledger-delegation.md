@@ -172,7 +172,7 @@ trust still comes from passport verification and local policy.
 
 ### 2. Signing Authority Is Profile-Scoped
 
-**Whisper dependency under review.** For [DOK-01](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#use)
+**Whisper dependency.** For [DOK-01 r1](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#use)
 an epoch grant permits a class of uses. Require the current
 participant's authority for each owner action as well. Bind the
 selected use, module delegation and session generation to review.

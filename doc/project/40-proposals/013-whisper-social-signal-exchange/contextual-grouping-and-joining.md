@@ -198,7 +198,7 @@ profile instances is assigned to P015-012. The historical later-epoch
 N+1 witness uses a profile without a publication window. Instanced
 profiles v3 through v5 have one eligible epoch for the original context.
 
-### Later publication epochs (DOK-01 candidate) {#epoch-joins}
+### Later publication epochs (DOK-01 r1) {#epoch-joins}
 
 Under [P015-012](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#relations)
 resolve the same grouping from each epoch's own P091 pin. A stable
