@@ -127,7 +127,9 @@ and commitment at e+3 before intake. Keep cut 300 and first
 handoff 480. At booking apply the uniform
 [C-02 assignment](private-threshold-counting.md#opportunity)
 independently of the action. Enumerate all 100 combinations of
-tick and draw.
+tick and draw. Use the same [outer calendar](#exchanges)
+for all ten assignments. The chosen tick changes only the
+protected transition and its actual deadlines.
 
 **Two capacity checks.** A scheduled batch uses one group duty
 at that step. Its full width, including cover, uses the separate
@@ -145,8 +147,9 @@ turn a place, probe or witness update into an extra tally duty.
 
 #### Observable schedule {#exchanges}
 
-Use the following finite calendars for suggestions. The named
-variants replace the corresponding base ticks. Keep fixed outer
+Use the following finite calendars for suggestions. Select the
+calendar before intake. Public variants replace the corresponding
+base ticks. A private draw never selects a calendar. Keep fixed outer
 traffic even when a private operation is skipped. Inside each
 exchange order input, check, reply and acknowledgement at the
 same tick. Include both orders of a competing cancellation and
@@ -158,12 +161,52 @@ carrier outage separately, identically on both sides.
 
 | Exchange | Ticks and options |
 | --- | --- |
+| Contribution choice, I and R | At −3590, −440, −250, −110, 301, 452 and 453 exchange one opt-in, withdrawal or cover per sealed entitlement, with the same outer reply and acknowledgement shape. Keep each command in its authorized private order. |
 | R intake | At −800 and −790 send a request, exact retry, competing request or cover as applicable. Acknowledge the private receipt or omit the acknowledgement. No second accepted draft. |
 | Quota | At −700 and −650, after the request slot and before intake closes, try or skip one distinct authenticated application per tick by the same principal. Repeat with an exact retry at −699 and −649 respectively. Use C-02 charges and fixed close. At −490 and 471 probe the closed intake only. Require the same refusal and no debit. |
-| R cancellation | At −550, −490, commit − 1, commit, D + 1 and the final retrieval tick, test one cancellation or cover. In the base run the middle three checks are 452, 453 and 471. Use the actual expiry fence. |
+| R cancellation | At −550, −490 and the final retrieval tick test one cancellation or cover. Also use 452, 453 and 471 in the exact 450 run, or 652, 653 and 671 in the exact 650 run. For private ticks use the full ranges below. |
 | Public status | Readers with audience access can poll once at each of −124, 299, 300, 454, 901, end − 1 and end + 1. Compare with no poll. Use the same input schedule in both histories. No private command changes public status. |
 | Delivery | Use the delivery ticks above. At each tick take or skip a private poll per R place. I uses scheduled dispatch. Deliver or lose the reply. Acknowledge a received reply or lose its acknowledgement at that tick. Retry only on the next scheduled exchange while pending. Never emit a second real copy after successful acknowledgement. |
 | Boundaries | In each last-tick control attempt retrieval, acknowledgement and retry at end − 1, end and end + 1 in separate runs. At and after expiry refuse locally before reading restored data. Do not extend cover or write a new receipt. |
+
+**Choice traffic.** Cover missing reports, absent permissions,
+refusals and idle entitlements too. A cover item changes no
+application state and spends no allowance. Keep [P013's
+per-original reserve](../013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions).
+For concurrent commands on two originals or in the isolated
+dual-purpose test, reserve a separate fixed step per command
+position on both sides, even when unused. A real command still
+requires the correct case and authority. The injected late
+choice at 301 cannot change cut 300. For HI01 include −90, −60
+and 150 in both traces, even for no change. In the early
+preparation variant replace −3590 with −3560. For the 650
+variant replace 452 and 453 with 652 and 653. Keep the
+disconnect fixed in each matched pair. Stop all traffic
+from that client then, including cover. The service keeps
+scheduled batches padded without calling the client.
+
+**Private ticks, inclusive ranges.** For every e in 450 through
+459 cover reservation at 450 through 459, computation at 451
+through 462 and R cancellation at 452 through 462 and 471
+through 480. Use 452 through 462 for contribution changes in
+place of the exact 452 and 453. Cover witness and settlement
+traffic at every tick from 450 through 479, including idle
+and failed runs. At 480 keep cancellation and retrieval distinct
+and exercise both orders. Only a real authorized transition
+alters state. Settle and erase against the actual D = e + 20.
+Generate later padding independently of erased records. The
+separate cancellation root still runs through 1199.
+
+Fix command times independently of e before comparison. Sweep
+absolute ticks, then classify them against the actual commit
+and D inside the reference. Never instruct a client to act
+relative to a hidden assignment. Compare timing, size and
+absence of each exchange across assignments for observers
+without that instruction. Seed traffic only at e + 2, e + 3
+and e + 21 and reject the exposed assignment even when the
+action rate is unchanged. Preserve an execution role's own
+authorized instruction in its view. Count the full padded
+schedule against capacity, including concurrent steps.
 
 Use protected, isolated capacity probes in the model. Start
 the last-unit control with one intake unit still available after
@@ -208,7 +251,7 @@ Keep explicit exclusions and the reason for each impossible pair.
   competing request, cancellation and individual authority loss.
   Repeat with each subset of the K places active in the online
   control. No offline author submits or polls after disconnection.
-- Include simultaneous changes. In the [MS02 joint change](hidden-use-counting-experiment.md#likelihood)
+- Include simultaneous changes. In the [MS02 joint change](hidden-use-counting-experiment.md#action-observers)
   keep both public originals. Remove A's permission and request
   while B retains both. Expect (score, ratio) = (2/5, 7/3) for
   B's prompt and (0, 1) for the covered operators without access
@@ -216,27 +259,40 @@ Keep explicit exclusions and the reason for each impossible pair.
   alone at fixed contributions and permission alone at fixed
   public originals.
 
-Compare every pair with the same prior and independently fixed
-inputs for that observer. Include the observer's own choices.
-For a reader match all visible originals and independent public
-acts of the author on both sides, including their timing, even
-when the fixture introduces them during the run. Vary only facts
-still hidden, including permission, eligibility, reliance and
-linkage. Hold a command fixed for the authority that knows it.
-For a coalition use the union of those restrictions. Exercise
-complete absence of one person's originals, permissions and
-requests only for views unable to read those originals. Keep
-the entitlement in the sealed audience in every case.
+**Match by role.** Compare every pair with the same prior,
+own choices and independently supplied acts that the role is
+authorized to observe. Match those acts at their actual times
+even when the fixture introduces them during the run. Vary only
+what remains hidden from that observer.
+
+| Observer | Hold fixed as input | Example of a remaining comparison |
+| --- | --- | --- |
+| Reader | Visible originals and the author's other independent public acts | Hidden permission, eligibility or reliance |
+| Eligibility office | Applicants, qualifications and their visible attributes and times | Unused versus spent tickets without publication |
+| Issuer and replicas | Redemptions, issuer-visible uses, timing, routes and independent public acts under [HI01](hidden-use-counting-experiment.md#issuer-observations) | Same two presentations from one entitlement or two, including fresh proofs |
+| Case authority | Commands it is authorized to know | Hidden eligibility and reliance at the cut |
+| Coalition or shared operator | Union of the members' input restrictions | Only facts still unknown in the combined view |
+
+Test complete absence of a person's originals, permissions and
+requests only if all matched inputs can remain identical, including
+any visible qualification or spend. For example, match a spend
+without publication to the same spend followed by publication
+only where the latter is invisible. Inability to read an original
+alone is insufficient. Keep the entitlement in the sealed audience
+throughout. Do not fix the distributions of proofs, reactions or
+protocol messages being tested.
 
 Do not match away a mechanism-induced publication, changed
 visibility, timing, refusal, gap or other consequence. A newly
 decisive event fails. As a harness control delete a visible
-original on one side at a reader. Detect an inadmissible pair
-before scoring. Separately inject a public revision caused by
-the private request. Keep that pair and reject the one-sided
-observation. Record exclusions and uncovered facts. An empty
-class proves nothing. Never match on the eventual result for
-the overall bound.
+original on one side at a reader. Do the same for a qualification
+at eligibility and a redemption at the issuer. Detect all three
+inadmissible pairs before scoring. Separately inject an extra
+issuer call, traffic only on a real permission change and a public
+revision caused by the private choice. Keep those pairs and
+reject each one-sided observation. Record exclusions and
+uncovered facts. An empty class proves nothing. Never match
+on the eventual result for the overall bound.
 
 #### Observation alphabet and observers {#views}
 
@@ -292,8 +348,9 @@ At each ordered prefix through closure and restore, aggregate exact
 probability mass by **observable** transcript. Include every allowed
 poll, delivery, retry and quota probe in the [calendar](#exchanges),
 with the same strategy on both sides. Branch on observations
-only. Enumerate taking or skipping each optional probe at each
-scheduled opportunity, within its quota.
+only. Cover taking and skipping each optional probe at each
+scheduled opportunity within quota, subject to the
+[reduction rules](#reductions).
 Use a shared prefix tree or justify an equivalent partition. Never
 sum overlapping prefixes. Unknown coverage stays explicit.
 
@@ -355,21 +412,6 @@ scopes could expose the same protected fact, group them before
 intake or refuse the second booking. Run any forbidden joint
 answers as synthetic negative controls only.
 
-**Permitted reductions.** Enumerate a representative for
-interchangeable places only under a permutation preserving
-authority, visible labels, prior knowledge, request and fault
-histories, delivery order and the observer's own place. Carry
-the multiplicity and the inverse mapping to concrete cases.
-Factor groups only with a reviewed proof that, conditional on
-fixed inputs, their transitions, random choices and observable
-prefixes compose exactly. Otherwise enumerate jointly, including
-shared queues, effects, operators and adaptive probes. In
-particular, independent draws alone do not justify factoring
-W1/W2. Compare each reduction with unreduced K = 2 cases,
-including an asymmetric cancellation and a shared fault.
-Record the proof, counts before and after reduction and a replay
-witness. Missing coverage remains incomplete.
-
 | Route | Mandatory cases and reference inputs |
 | --- | --- |
 | I | MS01, MS03–MS07 excluding requester probes. HA01–HA03 and HA06–HA08. Fix the invitation audience to eight synthetic members, minimum two, independent authorization even without reports. |
@@ -393,6 +435,67 @@ withdrawals, recovery and erasure only where assigned in r2.
 Record exact release and pair execution, signing, first emission,
 delivery and dedicated cost work as `not run, path rejected`.
 Never generalize the r1 verdict to an r2 action.
+
+#### Permitted reductions {#reductions}
+
+1. **Interchangeable places.** Use a representative only under
+   a permutation preserving authority, visible labels, prior
+   knowledge, request and fault histories, delivery order and
+   the observer's own place. Keep the multiplicity and inverse
+   mapping to concrete cases.
+2. **Independent groups.** Factor only with a reviewed proof
+   that, conditional on fixed inputs, transitions, random choices
+   and observable prefixes compose exactly. Otherwise enumerate
+   jointly, including shared queues, effects, operators and
+   adaptive probes. Independent draws alone do not justify
+   factoring W1/W2.
+3. **Passive probes.** Always take a probe only if taking it is
+   legal at every represented prefix and provably leaves state,
+   resource use, future outputs and other views unchanged. Show
+   that skipping it is a causal projection of that trace for
+   each observer and coalition. The same projection on both
+   sides may depend only on observations retained so far and
+   the fixed strategy. Never use a discarded reply to select
+   later actions. Summing masses over each projection preserves
+   both likelihood bounds. Recompute any required exact score
+   or equality on the specified view. Do not treat strategies
+   as random alternatives to average together.
+4. **Remaining branches.** Keep stateful interactions explicit,
+   including quota debits, cancellation, retrieval and receipt
+   loss. Reuse an identical continuation only with the same
+   remaining choices, transition law, observer knowledge and
+   outstanding obligations. Preserve each observable prefix
+   and its mass. Do not merge on current output alone.
+
+**Small calendar for checking reductions.** Use MS02 with K = 2,
+N = 1, each source count separately and fixed public originals.
+Use Jan as the sole consenting contributor for the low branch,
+then Jan and Ola for the high branch. Repeat with roles reversed.
+Keep the 450/453 clock and fixed cover. For each place allow
+no request, request at −800, or request then cancel at 471.
+Take or skip one read-only public status poll at 454 per
+place. Use one fixed exchange at 480 with successful
+acknowledgements. Keep all other optional probes off. For each
+fixed choice of contributors the full calendar has
+3² × 2² × 10 = 360 concrete traces before reduction. Taking
+both polls by default gives 90 traces before projection when
+the passive-probe proof holds.
+Check both individual and combined views, including asymmetric
+cancellation. Separately lose the entire exchange at 480.
+Compare two independent copies for the grouping check, then
+inject one shared delivery queue where the second batch drops
+only if the first contains a real prompt. Reject the resulting
+dependency and retain its joint trace.
+
+Compare reduced and full prefix distributions for every
+strategy on this small calendar. With one active request and
+a positive decision, seed a poll at 454 that consumes the last
+retrieval unit and masks the prompt at 480. The checker
+must disallow the passive reduction and detect the changed
+trace. Record the proof for the target calendar, counts before
+and after reduction and a replay witness. The small comparison
+checks the reduction procedure only. It cannot replace full
+coverage or an equivalence argument for the larger calendar.
 
 ### F-05. Independent references and controls {#references}
 
@@ -539,8 +642,8 @@ to a passing privacy or deployment verdict.
 | HF01 | Confirm roles before derivation, both design revisions, applicable owner inputs, independence, exact manifest and precommitted case index. Detect a changed fixture and a missing comparator. |
 | HF02 | Check P015-017 and P035-023 records. E alone reproduces HA05, its HA06 controls and HA08 parity and gain. Verify two readers. Show no path to a count or suggestion. |
 | HF03 | Reproduce the [r1 controls and closure](hidden-use-counting-experiment.md#execution). Every skip cites the rejected path and every reused check has an r2 assignment. |
-| HF04 | Per profile reproduce I and R independently. Verify each applicable MS and HA subcase including the six cut probes, both tie orders, corrections, all request masks and the HI01 applicability record. Distinguish the unmatched original from an induced public revision. |
-| HF05 | Cover both scope pairs, all combinations, disabled controls, shared and split owners and every prefix in the exchange calendar. Check adaptive probes and both bounds. Record exclusions and validate reductions against the full small cases. |
+| HF04 | Per profile reproduce I and R independently. Verify each applicable MS and HA subcase including the six cut probes, both tie orders, corrections, all request masks and the HI01 applicability record. Exclude mismatched independent acts. Detect induced changes, missing choice cover and traffic indexed by the private tick. |
+| HF05 | Cover both scope pairs, all combinations, disabled controls, shared and split owners and every prefix in the exchange calendar. Check adaptive probes and both bounds. Record exclusions, justify each reduction and reproduce the full [small calendar](#reductions) including the stateful poll control. |
 | HF06 | Admit two duties with 16 places on the shared channel. Isolate refusal of 17 places from the eleventh duty. Reproduce MS06 and MS07, recovery, coverage gaps, stale witnesses, screening, closure and erasure. Count commitments, handoffs and actual deliveries separately. |
 | HF07 | Reproduce all 21 cells, both qualifying cells, the half-loss boundary, matched loads and independent controls. Report shortfalls, cost headroom and unmeasured checks. No utility pass from assumed weights or an absent denominator. |
 | HF08 | Replay the report from pins, reconcile expected and actual case indices, review exceptions and hand off each result with its evidence and next owner. |
