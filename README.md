@@ -139,7 +139,8 @@ staged inputs and the finished sites. See [S7](scripts/zensical/S7.md)
 for local reproduction and the [migration measurements](scripts/zensical/README.md)
 for the browser and accessibility checks. [S8](scripts/zensical/S8.md)
 rehearses the HTTPS switch and return with cached pages. Material remains
-the Pages publication path. The public redirect checks still block a switch.
+the Pages publication path. The [S8 redirect criteria](scripts/zensical/S8.md#redirect-criteria)
+apply to `docs.orbiplex.ai`. The GitHub alias has a separate infrastructure issue.
 
 ### Documentation privacy
 

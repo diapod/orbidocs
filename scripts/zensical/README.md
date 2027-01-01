@@ -30,8 +30,9 @@ runner. Both sites stay on that runner. Pages continues to publish the
 Material build from `public`.
 
 [S8](S8.md) exercises redirects, conditional requests and a warm browser
-across a local HTTPS switch and return. The project URL still redirects
-to HTTP. Keep the public switch on hold.
+across a local HTTPS switch and return. Cloudflare passed the
+[custom domain checks](S8.md#redirect-criteria). The HTTP downgrade at
+the [GitHub alias](S8.md#github-pages-alias) remains open independently.
 
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,
