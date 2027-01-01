@@ -1,6 +1,6 @@
 # P112-029 – Protected trial in the hidden-use profile
 
-Status: **Run plan revision 1 candidate, 2027-01-01. Post-Alpha.**
+Status: **Run plan revision 1 frozen for design on 2027-01-01. Post-Alpha.**
 [Tracker](../112-nymosium.md#tracker) status `todo`. No candidate
 nominated, preflight issued, trial run or service authorized.
 
@@ -35,7 +35,7 @@ at `dcf32821`, including their respective inputs and exclusions.
 Use `8b502e68` only for the candidate inputs named by P112-027.
 The HF01 rule and the rest of the finite plan come from `e28ab600`.
 
-## Proposed plan
+## Run plan
 
 ### F-01. Nomination and authority {#nomination}
 
@@ -807,15 +807,20 @@ execution on the least capable class? Which evidence can be
 verified within the original expiry clocks? Can the proposed
 sampling plan be supported at the registered load?
 
-## Proposed design decision {#decision}
+## Design decision {#decision}
 
-**2027-01-01. Candidate for review.** Requiring the production
-path first would make feasibility depend on its own handoff.
-Propose an isolated prototype, one shared manifest per registration
-and independent preflight and assessment. The proposed freeze
-covers F-01–F-08 including the manifest, case assignments,
-measurement rules, controls, HP01–HP08 and closure. Actual
-builds, owner findings, runs and next actions remain outside.
+**2027-01-01.** Freeze P112-029 revision 1 together with
+[P104-033 revision 1](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#decision)
+on common candidate `186a6c3a`. Requiring the production path
+first would make feasibility depend on its own handoff. Use an
+isolated prototype with independent preflight and assessment.
+
+**Scope.** Freeze F-01–F-08, including the [shared manifest](#manifest)
+for both plans, case assignments, measurement rules, controls,
+[HP01–HP08](#acceptance) and [closure](#closure). Each registration
+pins the commit containing both decisions as its plan source.
+Actual builds, filled manifests, owner findings, runs, open
+questions and next actions stay outside the freeze.
 
 **Inputs and compatibility.** Use P112-024 r2 at `26707b58`,
 P112-025 r2 at `dcf32821` and P112-027 r1 at `e28ab600` with
@@ -825,31 +830,27 @@ P015 including P015-017, P035-023, P098 and P113. Pin
 [P112-017 H draft 1](persona-privacy-hidden-use.md#next-actions),
 [P112-018](persona-proof-feasibility.md#verdicts) and the
 [P104 review questions](../104-post-quantum-cryptographic-migration.md#h-review-questions)
-at the common candidate commit for both plans.
-Apply the relevant P112-003 review. The
-[P104-033 plan](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#decision)
-uses the same baseline. The execution split, physical size mapping
-and isolated controls change no frozen outcomes, clocks or views.
-Any new measurement view requires separate authorization.
+at `186a6c3a`. Apply the relevant P112-003 review. The execution
+split, size mapping and controls change no upstream decision,
+clock, permitted view or expected outcome. The silence bound
+governs test coverage. Each measurement view still needs review.
 
-**Consequences.** A future joint design decision must pin the
-common candidate commit for both plans. P112-029 and P104-033
-stay `todo`. No owner approval, trial clearance, gate verdict
-or service admission follows.
+**Revisit rule.** Changing a frozen rule, manifest field, control
+or expected result requires a successor revision. Check the impact
+on both plans and each upstream decision. Record compatible edits
+in dated notes. Suspend affected work if equivalence is uncertain.
+Preserve earlier records and pins. Changes to implementation bytes,
+scope, views, settings or limits require a new manifest and preflight.
+Cite earlier evidence only with explicit equivalence and provenance.
 
-Changing a plan rule or expected result after freeze needs a
-successor revision. Date compatible clarifications. Reassess
-changed inputs against the three decisions and the paired plan.
-Any change to candidate bytes, scope, views, settings or
-limits needs a fresh
-manifest and preflight. Preserve earlier records and identify
-the affected comparisons. A new review may cite unchanged
-evidence only with explicit equivalence and provenance.
+**Consequences.** P112-029 and P104-033 stay `todo`. No further
+owner approval is inferred. This decision records no trial
+clearance, measurement, gate verdict or service admission.
 
 ## Next actions
 
-1. Review the two plans together. Estimate enumeration cost early
-   in P112-027 with the small calendar and a bounded larger case.
+1. Estimate enumeration cost early in P112-027 with the small
+   calendar and a bounded larger case.
    Preserve full coverage or justify equivalence under its rules.
 2. Obtain the two independent E references and identify the first
    isolated candidate. Record all unresolved owner decisions.

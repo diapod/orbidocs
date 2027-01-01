@@ -1,6 +1,6 @@
 # P104-033 – Independent review of a hidden-use candidate
 
-Status: **Review plan revision 1 candidate, 2027-01-01. Post-Alpha.**
+Status: **Review plan revision 1 frozen for design on 2027-01-01. Post-Alpha.**
 [Tracker](../104-post-quantum-cryptographic-migration.md#p104-033)
 status `todo`. No preflight or assessment issued.
 
@@ -32,7 +32,7 @@ must preserve the role's legitimate knowledge while checking
 whether the implementation adds a link. A favorable timing
 sample cannot establish correctness of the underlying proof.
 
-## Proposed review protocol
+## Review protocol
 
 ### One record, independent returns {#record}
 
@@ -336,14 +336,21 @@ deadline? Which candidate assumptions still need evidence beyond
 the synthetic trial? Record both answers before relying on a
 candidate-specific assessment.
 
-## Proposed design decision {#decision}
+## Design decision {#decision}
 
-**2027-01-01. Candidate for review.** A single retrospective
-opinion would leave the collection boundary unchecked. Propose
-an independent preflight and assessment on the same sealed
-registration. Include the record, control admission, revocation,
-evidence obligations, decision rules, HR01–HR08 and closure.
-Actual builds, owner findings, runs and next actions remain open.
+**2027-01-01.** Freeze P104-033 revision 1 together with
+[P112-029 revision 1](../112-nymosium/hidden-use-protected-experiment.md#decision)
+on common candidate `186a6c3a`. A single retrospective opinion
+would leave the collection boundary unchecked. Require independent
+preflight and assessment on the same sealed registration.
+
+**Scope.** Freeze the review protocol, including the [return fields](#record),
+[shared manifest](../112-nymosium/hidden-use-protected-experiment.md#manifest),
+control admission, suspension, revocation, evidence obligations,
+decision rules, [HR01–HR08 and closure](#acceptance). Use the
+commit containing both decisions as the plan source. Actual
+builds, filled manifests, owner findings, runs, open questions
+and next actions stay outside the freeze.
 
 **Inputs and compatibility.** Use P112-024 r2 at `26707b58`,
 P112-025 r2 at `dcf32821` and P112-027 r1 at `e28ab600` with
@@ -353,28 +360,25 @@ P015 including P015-017, P035-023, P098 and P113. Pin
 [P112-017 H draft 1](../112-nymosium/persona-privacy-hidden-use.md#next-actions),
 [P112-018](../112-nymosium/persona-proof-feasibility.md#verdicts) and the
 [P104 review questions](../104-post-quantum-cryptographic-migration.md#h-review-questions)
-at the common candidate commit for both plans.
-Apply the relevant P112-003 review. Use
-the [P112-029 manifest and execution rules](../112-nymosium/hidden-use-protected-experiment.md#decision)
-from the same candidate commit. The evidence split and separate
-control admission change no frozen expectation or retention limit.
+at `186a6c3a`. Apply the relevant P112-003 review. The evidence
+split, silence bound and separate control admission change no
+upstream expectation, permitted view or retention limit.
 
-**Consequences.** A future joint design decision must pin the
-common candidate commit. Both tasks stay `todo`. No owner
-approval, trial clearance, gate verdict or service admission
-follows.
+**Revisit rule.** Changing a frozen rule, field, control or
+expected result requires a successor revision. Check both plans
+and each upstream decision. Record compatible edits in dated
+notes. Suspend affected work if equivalence is uncertain. Preserve
+prior returns with their original pins, scope and assumptions.
+Apply the P112-029 registration rule to changed candidates.
 
-After freeze a changed requirement or control needs a successor
-revision. Date compatible clarifications. Recheck affected inputs
-against all three decisions and the paired plan. Preserve prior
-returns with their original scope and assumptions.
-A changed candidate requires a
-fresh preflight even if unchanged evidence can be cited again.
+**Consequences.** P104-033 and P112-029 stay `todo`. No further
+owner approval is inferred. This decision records no trial
+clearance, measurement, gate verdict or service admission.
 
 ## Next actions
 
-1. Review the plans together with the P112, P013 and privacy
-   owners. Register an independent reviewer and evidence custodian.
+1. Register an independent reviewer and evidence custodian with
+   the P112, P013 and privacy owners.
 2. On nomination verify scope and prerequisites before any
    protected calibration. Return missing items to their owners.
 3. Review the measured package, record every exception and

@@ -331,7 +331,8 @@ No implementation evidence transfers from r1.
 
 The [P112-029 trial](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#acceptance)
 and [P104-033 review](../../40-proposals/104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance)
-remain `todo`. Nominate an isolated candidate. Resolve the
+remain `todo`. Their revision 1 plans and shared manifest were
+frozen for design on 2027-01-01. Nominate an isolated candidate. Pin the
 [shared manifest](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#manifest)
 and the P112-027 decision at `e28ab600`. Start calibration only
 after a valid run with a finite pass in scope, the applicable
@@ -350,7 +351,9 @@ recovery. Identify the earliest changed event within the original
 retention limits. Test a new retry, correlated delays and an
 observer-visible diagnostic label. Check the protected fold
 before D even with suppressed oversight. Require P112-017 review
-before using equality tags across retries.
+before using equality tags across retries, comparing endpoints or
+holding a residual bin between exchanges. Apply the [silence bound](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#silent-draws)
+and healthy comparisons when no second recipient can confirm action.
 Compare observed receipt rates. Keep the two lost prompts in
 the positive HA08 reference separate from a measured absence.
 Respect expiry in the instruments too. Supply HP01–HP07 for

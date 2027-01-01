@@ -386,9 +386,10 @@ S011 ma dostarczyć trzy niezależne modele odniesienia do
 Zaczynamy od przeglądu uprawnień i dowodów publikacji na
 podstawie niezależnego zdarzenia w P015-017 i P035-023.
 Oddzielamy wyniki modelu od [pomiarów P112-029](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#acceptance)
-i od obserwacji dobrowolnych zachowań. Proponowana próba
-i [przegląd P104-033](../../40-proposals/104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance)
-mają wspólny manifest kandydata. Zgoda po przeglądzie wstępnym
+i od obserwacji dobrowolnych zachowań. Dnia 2027-01-01 zamrożono
+na poziomie projektu rewizję 1 [planu próby](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#decision),
+[planu przeglądu P104-033](../../40-proposals/104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#decision)
+i wspólnego manifestu kandydata. Zgoda po przeglądzie wstępnym
 obejmuje tylko wskazaną próbę na danych syntetycznych.
 Żadna z tych funkcji nie wchodzi do alfy.
 

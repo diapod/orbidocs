@@ -698,9 +698,10 @@ nor a passing reference comparison certifies protected execution.
 
 ### Separate protected trial, P112-029 {#protected}
 
-**Execution handoff, 2027-01-01.** The [trial plan](hidden-use-protected-experiment.md)
-and [independent review](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md)
-are revision 1 candidates outside [this freeze](#decision).
+**Execution handoff, 2027-01-01.** The [trial plan](hidden-use-protected-experiment.md#decision)
+and [independent review plan](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#decision)
+were frozen together at revision 1 with their shared manifest.
+They remain outside the [finite plan decision](#decision).
 Use this decision at `e28ab600` for the HF01 prerequisite.
 Link both returns by [manifest](hidden-use-protected-experiment.md#manifest)
 and scope. Preserve the original finite result.

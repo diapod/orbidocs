@@ -207,9 +207,11 @@ froze the shared P112-024 r2 contract for the first two on
 froze P112-025 r2 for design on the same day. The
 [P112-027 finite plan](112-nymosium/hidden-use-finite-experiment.md#decision)
 was frozen for design on 2027-01-01. P112-027 reports the
-finite experiment and the later [P112-029 protected trial](112-nymosium/hidden-use-protected-experiment.md)
-separately. The trial and [P104-033 review](104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md)
-have revision 1 plans in review and share one candidate manifest.
+finite experiment and the later P112-029 protected trial
+separately. The [trial plan](112-nymosium/hidden-use-protected-experiment.md#decision),
+the [P104-033 review plan](104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#decision)
+and their shared manifest were frozen for design at revision 1
+on 2027-01-01.
 Neither experiment has run.
 Retain [r1](112-nymosium/hidden-use-counting-experiment.md#experiment)
 as the exact-result control.
@@ -1844,7 +1846,7 @@ Before each arm runs, record the confirmations required by HF01.
 P112-027 checks the finite law and reports unmeasured properties
 explicitly. Cite its decision at `e28ab600` for HF01.
 
-**Protected execution plans, r1 candidates, 2027-01-01.**
+**Protected execution plans, r1 frozen for design on 2027-01-01.**
 P112-029 may nominate an isolated prototype before P112-020.
 Bind the [shared manifest](112-nymosium/hidden-use-protected-experiment.md#manifest)
 to a reviewed valid run and finite pass per scope, including each
@@ -1854,7 +1856,9 @@ before protected calibration or measurement. Register later
 scopes in new manifests. Give HI01 its own scope. Clear each
 [auxiliary control](112-nymosium/hidden-use-protected-experiment.md#controls)
 separately. Keep one [error budget](112-nymosium/hidden-use-protected-experiment.md#attempts)
-across all attempts for the same claim. Return
+across all attempts for the same claim. Check the separate
+[silence bound](112-nymosium/hidden-use-protected-experiment.md#silent-draws)
+for delivery cases without an active comparison place. Return
 [HP01–HP07](112-nymosium/hidden-use-protected-experiment.md#acceptance)
 for [HR01–HR08](104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance)
 before HP08 closes. Record withdrawals and missing evidence
@@ -2077,7 +2081,7 @@ independent. Each row needs its own evidence before closure.
 | P112-026 | Later | todo | [P112-024 r1](112-nymosium/private-threshold-counting.md#design-review) and MI04–MI05 as design inputs | P112, P013 and independent oversight model [Private Reconciliation](112-nymosium/private-reconciliation.md) in Lean first. Investigate CONIKS first among checkpoint designs with P104. Run [PR01–PR04 and PR06](112-nymosium/private-reconciliation.md#acceptance) on scheduled checks including independent closure, witness failure, cohort separation, erasure and post-result omissions. For PR05 compare a second domain and test both synthetic PB07 outcomes. Supply evidence and unresolved claims to P081-024 for separate set and balance decisions. No live authority. |
 | P112-027 | Later | in-progress | [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#action-review), [P112-024 r2](112-nymosium/private-threshold-counting.md#suggestion-review), H draft 1 and [owner references by route](112-nymosium/hidden-use-finite-experiment.md#references). E requires P015-017 and P035-023 design reviews. R1 controls use COORD-001/002 and the MV1/MV3 slice of ADC-012. | [Finite plan r1 frozen for design on 2027-01-01](112-nymosium/hidden-use-finite-experiment.md#decision). P112 owns execution and coverage. Record HF01 confirmations before each affected arm runs. Pin independent P013 references and [manifest](112-nymosium/hidden-use-finite-experiment.md#manifest) before comparing. Run E first, the [retained r1 controls](112-nymosium/hidden-use-counting-experiment.md#execution), I, R and joint views in H and H+hold. Require [HF01–HF08](112-nymosium/hidden-use-finite-experiment.md#acceptance) and the [MS and HA assignments](112-nymosium/hidden-use-counting-experiment.md#action-map). Deliver reviewed finite results to P112-018 and P081-027. Link later HP and HR returns separately. Keep unmeasured properties and voluntary behavior explicit. Close only on the reviewed model report under the frozen closure rule. |
 | P112-028 | Later | done | P112-024 r1, P112-017 H draft 1, P013 authority and quota rules, P015 and P113 design inputs | [Design decision, 2026-12-31](112-nymosium/private-threshold-counting.md#suggestion-review) freezes P112-024 r2 for private suggestions and [MS01–MS07](112-nymosium/private-threshold-counting.md#suggestion-tests). One claim per original group, fixed audience and capacity, one shared decision, private delivery and independent cancellation evidence through expiry. Compare unnumbered inputs against `4ad8b58d` under the revisit rule. P112-025 r2 and both P013 references remain separate. P112-027 owns execution. Preserve independent P112-026 and P081-027 verdicts. No further owner approval or runtime result is inferred. |
-| P112-029 | Later | todo | Nomination uses P112-024/025 r2. Use P112-027 r1 at `e28ab600` for HF01. Execution requires a valid P112-027 run with a finite pass in scope, P112-017 views and retention, applicable P112-003 review, favorable [P104-033 preflight](104-post-quantum-cryptographic-migration.md#p104-033), P015 review for new uses, P015-017 and P035-023 for E, applicable P013 and P113 inputs | [Trial plan r1 candidate](112-nymosium/hidden-use-protected-experiment.md#decision). P112 nominates an isolated prototype and registers the [shared manifest](112-nymosium/hidden-use-protected-experiment.md#manifest) before preflight. Only after clearance calibrate separately and measure on synthetic inputs. Apply [HP01–HP08](112-nymosium/hidden-use-protected-experiment.md#acceptance), using the [case split](112-nymosium/hidden-use-protected-experiment.md#case-split), a separate HI01 scope, listed controls, elapsed-time checks and one error allowance across attempts. Recheck actual HI01 presentations, fault behavior, private choice, atomic commitment, coverage, recovery, delivery, residual timing and erasure. Obtain HR08 on HP01–HP07 before closing HP08. Return independently reviewed measurements, costs, failures and uncertainty per route and joint view to P112-018, P112-027 and P081-027. Record withdrawn scopes with P104. No automatic adoption or human trial. |
+| P112-029 | Later | todo | Nomination uses P112-024/025 r2. Use P112-027 r1 at `e28ab600` for HF01. Execution requires a valid P112-027 run with a finite pass in scope, P112-017 views and retention, applicable P112-003 review, favorable [P104-033 preflight](104-post-quantum-cryptographic-migration.md#p104-033), P015 review for new uses, P015-017 and P035-023 for E, applicable P013 and P113 inputs | [Trial plan and shared manifest r1 frozen for design on 2027-01-01](112-nymosium/hidden-use-protected-experiment.md#decision). P112 nominates an isolated prototype and registers the [shared manifest](112-nymosium/hidden-use-protected-experiment.md#manifest) before preflight. Only after clearance calibrate separately and measure on synthetic inputs. Apply [HP01–HP08](112-nymosium/hidden-use-protected-experiment.md#acceptance), using the [case split](112-nymosium/hidden-use-protected-experiment.md#case-split), a separate HI01 scope, listed controls, elapsed-time checks and one error allowance across attempts. Verify [silent draws and healthy delivery](112-nymosium/hidden-use-protected-experiment.md#silent-draws) separately. Recheck actual HI01 presentations, fault behavior, private choice, atomic commitment, coverage, recovery, delivery, residual timing and erasure. Obtain HR08 on HP01–HP07 before closing HP08. Return independently reviewed measurements, costs, failures and uncertainty per route and joint view to P112-018, P112-027 and P081-027. Record withdrawn scopes with P104. No automatic adoption or human trial. |
 
 For the Alpha rows, first complete the entire functional path with
 minimal diagnostics.
