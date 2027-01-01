@@ -502,7 +502,11 @@ without retaining real requests or proof transcripts.
    and [P112-027 finite evidence](hidden-use-finite-experiment.md#views)
    separately for each H configuration tested. Check the combined
    role views, retention and scope before [P112-029](hidden-use-protected-experiment.md#nomination).
-   Include instruments and restored copies. Return the scoped
+   Include instruments and restored copies. Review the isolated
+   [byte equality check](hidden-use-protected-experiment.md#equality)
+   separately for each observer and coalition, including the
+   earliest erasure of the key and tags. No new operator view
+   or extension of delivery retention follows. Return the scoped
    review for [P104-033](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#preflight).
    Assess actual measurements separately from ideal operations. Require the
    applicable P112-003 review. A frozen matrix would specify

@@ -335,14 +335,22 @@ remain `todo`. Nominate an isolated candidate. Resolve the
 [shared manifest](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#manifest)
 and the P112-027 decision at `e28ab600`. Start calibration only
 after a valid run with a finite pass in scope, the applicable
-owner reviews and a favorable preflight. Use separate fresh
-campaign inputs. Reuse typed transitions and replay fixtures
+owner reviews and a favorable preflight. Clear controls separately
+under the [case assignments](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#case-split).
+Keep exact frequencies and synthetic loss totals in the model.
+Register later scopes on new manifests. Link each applicable
+route to its HI01 scope. Check duration and physical capacity
+before clearance. Keep failed attempts in the same error budget.
+Stop affected work on revocation. Use separate fresh campaign
+inputs. Reuse typed transitions and replay fixtures
 without sharing P013 decision logic with the candidate.
 
 Compare actual presentations, witness traffic, timing, load and
 recovery. Identify the earliest changed event within the original
 retention limits. Test a new retry, correlated delays and an
-observer-visible diagnostic label.
+observer-visible diagnostic label. Check the protected fold
+before D even with suppressed oversight. Require P112-017 review
+before using equality tags across retries.
 Compare observed receipt rates. Keep the two lost prompts in
 the positive HA08 reference separate from a measured absence.
 Respect expiry in the instruments too. Supply HP01–HP07 for

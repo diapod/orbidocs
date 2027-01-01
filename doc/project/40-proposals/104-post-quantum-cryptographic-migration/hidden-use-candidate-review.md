@@ -47,13 +47,14 @@ independent coverage leaves the affected claim unresolved.
 P104 reads the immutable inputs directly, verifies their digests
 and independently derives the applicable checks. Use the same
 case identifiers and authority references. Do not copy the P112
-verdict as the reviewer conclusion. No second manifest or amendment
-to a sealed campaign is permitted.
+verdict as the reviewer conclusion. P104 keeps no editable copy.
+Register a later scope of the same build in a new shared manifest.
+Each preflight covers only its original manifest and scopes.
 
 | Return field | Required contents |
 | --- | --- |
 | `review/id` | Unique ID, review plan revision and source commit, stage, date, reviewer, independence record and authenticated decision. |
-| `review/subject` | Exact manifest digest and scope ID, candidate artifact digest, finite run and property, role layout and protocol profile. Bind the owner findings by digest. In the assessment bind the preflight ID, calibration and measured run IDs and the digest of the HP01–HP07 evidence package where applicable. |
+| `review/subject` | Manifest digest, scope ID, role and device artifacts, profile, finite run and property, HI01 scope if applicable and separate control IDs. Bind owner findings by digest. For assessment include preflight ID, attempt index, calibration and measured run IDs and HP01–HP07 package digest where applicable. |
 | `review/checks` | HR row, applicable HP, MS, HA, HI01 and NP cases, claims, assumptions, allowed observers, required evidence and its owner. Explain exclusions with reachability evidence. |
 | `review/evidence` | Immutable references to permitted reports, independent analysis, contrary observations and control results. Record limits, missing returns and expiry. No raw proofs or new diagnostic archive. |
 | `review/decision` | Per-scope preflight or per-claim assessment, reason, first counterexample or uncertainty, blocked dependants, next owner, conditions of reuse and any superseded decision. |
@@ -76,7 +77,7 @@ Pin the classification before granting access to the trial.
 | A reviewed `valid` P112-027 run with `pass` for the precise finite property, independent reference and scope, including each joint claim | Correspondence of actual observations, residual timing and measured device cost |
 | Reviewed authority, retention and exclusions for every exercised operation, with confinement independent of the property being tested | Whether the candidate actually preserves the expected permission, ordering, cancellation, delivery and erasure results |
 | Pinned protocols, parameters, assumptions, prior evidence and an independent way to check each claim without disclosing protected inputs | Build-specific evidence and independent interpretation of remaining uncertainties |
-| Registered controls, resource limits, sampling plan, coverage index, stop and deletion rules | Trial outcomes, actual coverage, measured losses and simultaneous intervals |
+| Registered controls, physical capacity, elapsed-time feasibility, sampling plan and attempt debits, gap limits, coverage index, stop and deletion rules | Trial outcomes, actual coverage, measured receipt rates and simultaneous intervals |
 
 Require P112-017 views and retention, applicable P112-003
 evidence, P013 and P113 inputs and P015 authority for new uses.
@@ -86,16 +87,50 @@ returns on both the reference and the nominated path.
 Verify component exclusions. An inaccessible real check cannot
 be deemed complete because an oracle gave the right answer.
 
+**Controls.** Verify the [control index](../112-nymosium/hidden-use-protected-experiment.md#controls)
+separately. Issue a decision per control ID bound to its digest,
+parent scope, permitted oracle, isolation and expected disposition.
+The parent still needs a reviewed finite pass. A planted failure
+requires an expected rejection and detection. Requiring a finite
+pass from that variant would defeat the control. Its clearance
+permits only the isolated test. A required uncleared control
+holds the dependent campaign. No control can replace a measured
+candidate path.
+
 | Decision | Consequence |
 | --- | --- |
-| `cleared-for-trial` | All prerequisites established, remaining questions explicitly assigned to measurement or excluded from the claim. Permit only the listed synthetic calibration and campaign. |
+| `cleared-for-trial` | All prerequisites established, remaining questions explicitly assigned to measurement or excluded from the claim. Permit only the specified synthetic campaign and calibration or the separately named auxiliary control. |
 | `blocked` | Demonstrated contradiction, prohibited view, unsafe collection, standing rejection or mismatched candidate. Identify the affected claim and prevent execution. |
 | `unresolved` | Required evidence, authority, independent reviewer, assumptions or coverage missing. Withhold execution and name the next check. |
 
 A proven blocker prevails over missing evidence. Preserve both.
+Require `accepted` owner findings. A rejected finding blocks its
+scope as `blocked`. An unresolved finding withholds execution
+as `unresolved`.
+Distinguish a correctable block from a proven terminal violation.
+For example, a mismatched digest stops this submission. Verify
+the correct artifact in a fresh preflight before running. The
+mismatch alone cannot close a nomination.
 Do not require the pending measurements, HP08 or a P112-018 gate
 pass for preflight. Do not carry clearance from H to H+hold, from
 one owner layout to another or from separate routes to a combination.
+
+#### Revocation during a run {#stop}
+
+P104 may revoke clearance by authenticated record naming the
+preflight, scope, effective order, reason and affected evidence.
+Check current authority before each start and enforce a stop
+during execution. Unknown authority suspends work. On revocation
+fence dependent launches and writes, stop collection and isolate
+queued work. Allow only safe shutdown, necessary settlement and
+on-time erasure. Never reopen a spent decision. Record the last
+confirmed authorized boundary and keep the attempt debit.
+
+Exclude later or ambiguously ordered observations from evidence.
+Assess the earlier data for contamination. An interrupted sample
+cannot earn a pass by truncation. Preserve established failures.
+Require fresh clearance and a new attempt before restarting.
+Revocation alone neither withdraws a scope nor proves rejection.
 
 ### Independent evidence obligations {#obligations}
 
@@ -133,7 +168,9 @@ one owner layout to another or from separate routes to a combination.
    independent freshness. Check cover, late refusal and erasure
    on all copies against [the original clocks](../112-nymosium/private-threshold-counting.md#suggestion-retention).
    Include the observations of each recipient and of combined
-   controllers. Separate a settled decision from actual delivery.
+   controllers. Verify the reconciler's protected completion check
+   before D even when oversight is suppressed. A missing fold
+   leaves coverage incomplete. Separate settlement from delivery.
    Review [the loss comparison](../112-nymosium/hidden-use-protected-experiment.md#budgets)
    without learning the hidden outcome. Check both branch controls
    in the reference. A delivery-only fixture with known starting
@@ -149,13 +186,18 @@ one owner layout to another or from separate routes to a combination.
    on the least capable supported class and at the declared load.
    Verify the family of comparisons, dependence assumptions,
    denominators, power and simultaneous intervals independently.
-   Include all campaigns supporting one claim in its error budget.
+   Reconcile all attempts, including failed and invalid ones, with
+   the [claim register](../112-nymosium/hidden-use-protected-experiment.md#attempts).
+   Check the gap adjustment and power margin separately. Verify
+   that resource limits cover actual sizes, parallel isolation,
+   longest clock and total elapsed time before clearance.
    Include failed runs, joint observations and measurement effects.
    Distinguish excess, insufficient evidence and expected losses.
 
-Use the [route and gate assignments](../112-nymosium/hidden-use-counting-experiment.md#action-map).
-Require HI01 only where H issuance is reachable, once per
-configuration across all affected routes. Reuse an r1 obligation
+Use the [route and gate assignments](../112-nymosium/hidden-use-counting-experiment.md#action-map)
+and [case split](../112-nymosium/hidden-use-protected-experiment.md#case-split).
+Require a distinct HI01 scope only where H issuance is reachable,
+once per configuration across affected routes. Reuse an r1 obligation
 only for a mechanism still exercised in r2. Never execute the
 rejected exact-result paths.
 
@@ -191,20 +233,21 @@ and withhold the disputed pass.
 
 | ID | Independent check | Required control and disposition |
 | --- | --- | --- |
-| HR01 | HP01–HP02. Verify roles, plan pins, manifest bytes, isolation and preflight scope. | Refuse self-review. A missing owner finding or an unresolved joint finite result with two passing arms leaves preflight `unresolved`. A substituted build, case index or finding from another scope is `blocked`. With every prerequisite satisfied, clear only the registered scope. |
-| HR02 | HP01, HP03–HP04. Verify the owner decisions, component boundaries and complete observer projections. | A substituted clearance oracle cannot support a real enforcement claim. A new private-choice retry requires the finite comparison to be reopened for the affected scope. |
-| HR03 | HP03–HP04. Review HI01, proof obligations, key lifetimes and archive exposure. | Detect a stable label and a disclosed insertion round separately. With authenticity established and lasting privacy unknown, keep privacy `unresolved`. |
-| HR04 | HP04. Verify both suggestion terminals, final inputs, faults and commitment. | Reject action-only proof, selective completion or a recovered second opportunity. Distinguish an independent interruption that safely consumes the slot. |
-| HR05 | HP04, HP06–HP07. Review every delivery place, the independent witness, restore and erasure. | With two stale replicas and no fresh proof expect cover only. Reject an inferred loss count from cover alone. A surviving cancellation history past expiry or a root refreshed only on change fails. |
+| HR01 | HP01–HP02. Verify independence, manifest, scope, isolation and each control. | Refuse self-review. Missing findings or a joint result with only single-arm passes give `unresolved`. A substituted artifact or finding gives a correctable `blocked`. Clear only the named scope and separately listed controls. Detect attempted transfer from E to R. |
+| HR02 | HP01, HP03–HP04. Check owner decisions, component boundaries, case assignments and projections. | A synthetic clearance cannot prove actual enforcement. Reopen finite comparison for a choice-induced retry. Reject a cover-only length difference. Verify constant remapping and capacity separately. |
+| HR03 | HP03–HP04, HP07. Review HI01 scope, proof and equality checks, key lifetimes and archives. | Detect a stable label and a disclosed insertion round separately. Require reviewed tag isolation and erasure. Never rely on expired inputs. With authenticity established and lasting privacy unknown, keep privacy `unresolved`. |
+| HR04 | HP04. Verify both terminals, final inputs, faults and commitment. | Reject action-only proof, selective completion or a recovered second opportunity. Distinguish an independent interruption that safely consumes the slot. Reject a demand for exactly seven observed actions in ten random trials. |
+| HR05 | HP04, HP06–HP07. Review delivery, independent witnesses, restore and erasure. | Confirm completion before D without the sparse report. With stale replicas and no fresh proof expect cover only. Reject an inferred loss count from cover alone. A cancellation history surviving expiry or a root refreshed only on change fails. |
 | HR06 | HP04, HP07. Verify the independent E path and two readers. | No automatic release on a private trigger. Reject replaced evidence, a receipt used as authority or a changed retry. At 453 require both ordered outcomes and deferral when the order is unknown. |
-| HR07 | HP05–HP07. Recompute bounds, costs, receipt rates and the effect of diagnostics. | Detect the joint residual control even when marginals match. Distinguish interval overlap from hard excess. Exclude calibration data. A missing failed run leaves coverage incomplete. |
-| HR08 | Reconcile HP01–HP07 with all independent returns, exclusions and evidence lifetimes. | Supply the assessment to HP08 before it closes. Detect substitution of a different repeat under the same clearance. Preserve a decisive preflight rejection with measurement `not run`. Do not issue a positive return for an absent measurement. |
+| HR07 | HP05–HP07. Recompute bounds, budgets, receipt rates and diagnostic effects. | Verify attempts 1 and 2, the 261/262 gap boundary and joint residual control. Detect a reset after a failed campaign. Withhold an infeasible run. Distinguish interval overlap from hard excess. Exclude calibration. A missing run leaves coverage incomplete. |
+| HR08 | Reconcile HP01–HP07 with all returns, exclusions and lifetimes. | Supply the assessment before HP08 closes. Detect substitution of a repeat and stop work on revocation. Keep a definitive preflight rejection with measurement `not run`. Give no positive return for withdrawal or missing measurement. |
 
 For each HR row record the preflight checks and the evidence
 still owed. After measurement dispose of every applicable claim.
 Mark a check `not applicable` only with proven absence of its path.
 Give an unrun check its cause and affected scope. Missing required
-coverage keeps the review open. A confirmed terminal rejection
+coverage keeps the review open unless the scope is explicitly
+withdrawn. A confirmed terminal rejection
 can close that variant with justified skips. Complete evidence
 can still yield an inconclusive assessment. If preflight itself
 proves rejection, issue HR08 with that basis and no fabricated
@@ -214,9 +257,12 @@ Send both returns to [P112-018](../112-nymosium/persona-proof-feasibility.md#ver
 and P112-029. Link them from P112-027 and supply [P081-027](../081-horizontal-protocol-primitives.md#private-suggestions)
 with the relevant limits. P104 owns the G5 assessment. The other
 gate owners retain their decisions. P104-033 stays outside
-P104-011. Close the tracker only after adjudication and handoff
-of all required scopes or a documented terminal rejection covering
-the remainder.
+P104-011. Apply the [shared closure register](../112-nymosium/hidden-use-protected-experiment.md#closure).
+Close only after a reviewed handoff, terminal rejection or explicit
+`withdrawn` record for every required scope. Acknowledge the
+withdrawal reason, owner, date and dependants. Keep unsupported
+gates `unresolved` and preserve confirmed violations. No implicit
+withdrawal from missing evidence or revoked clearance.
 
 ## Trade-offs
 
@@ -243,18 +289,32 @@ candidate-specific assessment.
 ## Proposed design decision {#decision}
 
 **2027-01-01. Candidate for review.** A single retrospective
-opinion would leave the collection boundary unchecked. Use a
-preflight and independent assessment bound to the P112-029
-manifest. The proposed scope includes the record, preflight,
+opinion would leave the collection boundary unchecked. Propose
+an independent preflight and assessment on the same sealed
+registration. Include the record, control admission, revocation,
 evidence obligations, decision rules, HR01–HR08 and closure.
-It leaves the choice of candidate, actual returns and next actions
-open. Pin the P112-027 decision at `e28ab600` and the exact
-P112-029 plan revision at review.
+Actual builds, owner findings, runs and next actions remain open.
+
+**Inputs and compatibility.** Use P112-024 r2 at `26707b58`,
+P112-025 r2 at `dcf32821` and P112-027 r1 at `e28ab600` with
+their own inputs. Retain `8b502e68` for the specified finite
+inputs only. Use `707def72` for candidate obligations in P013,
+P015 including P015-017, P035-023, P098, P113 and P112-018.
+Apply P112-017 H draft 1 and applicable P112-003 review. Use
+the [P112-029 manifest and execution rules](../112-nymosium/hidden-use-protected-experiment.md#decision)
+from the same candidate commit. The evidence split and separate
+control admission change no frozen expectation or retention limit.
+
+**Consequences.** A future joint design decision must pin the
+common candidate commit. Both tasks stay `todo`. No owner
+approval, trial clearance, gate verdict or service admission
+follows.
 
 After freeze a changed requirement or control needs a successor
 revision. Date compatible clarifications. Recheck affected inputs
-against both design decisions. Preserve prior returns with their
-original scope and assumptions. A changed candidate requires a
+against all three decisions and the paired plan. Preserve prior
+returns with their original scope and assumptions.
+A changed candidate requires a
 fresh preflight even if unchanged evidence can be cited again.
 
 ## Next actions

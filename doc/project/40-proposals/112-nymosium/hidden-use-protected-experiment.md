@@ -72,6 +72,7 @@ trial needs its own declared boundary, finite evidence and review.
    Obtain [P104-033 preflight](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#preflight).
    A missing return, standing rejection or anything short of
    `cleared-for-trial` prevents protected execution in that scope.
+   Obtain separate decisions for the [control artifacts](#controls).
 3. **Calibrate separately.** Only after clearance, rehearse the
    full path with fresh synthetic identities and record the
    overhead of instrumentation. Keep these trials out of the
@@ -86,10 +87,15 @@ trial needs its own declared boundary, finite evidence and review.
 ### F-02. One candidate manifest for both owners {#manifest}
 
 **P112 owns the input record.** Give the immutable manifest an ID.
-Use one per build and profile, shared with P104. Keep H and H+hold
+Each manifest covers exactly one candidate build and profile.
+Both owners use the same bytes. Register later scopes of the same
+build in new manifests. For example, seal E first and register R
+when its finite result arrives. E clearance remains bound to its
+original manifest. RE needs its own joint review. Keep H and H+hold
 separate. Within a manifest key each finite return, case list,
 owner check and measurement plan by scope ID. An omitted scope
 inherits no clearance.
+
 Pin the encoding, digest procedure and the content digest of every
 input attachment, including the case index. A mutable path alone
 cannot identify an input. Seal the exact bytes before collecting
@@ -101,9 +107,13 @@ Distinguish prior evidence from approvals of this manifest. For
 example, include the two earlier E reference reviews as inputs.
 Declare separate P015-017 and P035-023 checks on the actual build.
 Each owner then returns an authenticated finding binding the
-manifest digest, scope ID and check. P104 binds the accepted set
-of findings in its preflight. Replacing a finding requires a fresh
-preflight. Changing an input also requires a new manifest.
+manifest digest, scope ID and check. Give the finding a unique ID,
+owner, authority, date, evidence references, reason, limitations
+and any superseded ID. Require `accepted` for the precise check.
+A demonstrated conflict gives `rejected`. Missing or inconclusive
+evidence gives `unresolved`. P104 binds the accepted set by digest.
+Replacing a finding requires a fresh preflight. Changing an input
+also requires a new manifest.
 
 Use the following fields for revision 1. The reference entries are
 fixed. Candidate-specific values and evidence references must be
@@ -113,16 +123,17 @@ No unknown field defaults to an approval, zero cost or zero leakage.
 | Field | Required value or binding |
 | --- | --- |
 | `plan/id` | `hidden-use-protected-experiment.v1`, both plan revisions and exact source commits. Pin the [finite decision](hidden-use-finite-experiment.md#decision) at `e28ab600` and its input compatibility record. |
-| `candidate/id` | Source and dependency revisions, build recipe, compiler and flags, artifact digest, runtime configuration, protocol and proof versions, parameters, key roles, lifetimes and archive assumptions. No secret values. |
+| `candidate/id` | Source and dependency revisions, build recipe, compiler and flags, one artifact digest per role and device class, runtime configuration, protocol and proof versions, parameters, key roles, lifetimes and archive assumptions. Pin the complete bundle when a role loads multiple binaries. No secret values. |
 | `candidate/boundary` | Per-step implementation map, isolation, trust boundaries, shared services, oracle interfaces, resulting exclusions and prior assessments. |
 | `scope/id` | Unique ID within this manifest. Bind H or H+hold, enabled routes and original groups, admission policy, audience, clocks, observer and controller layout, device and workload. Give each joint scope a distinct row. |
 | `scope/finite` | Reviewed P112-027 run ID, manifest and case index digests, HF01–HF08 dispositions, P013 reference, exact finite property, reviewers and counterexample register. Require `valid` and `pass` for that property in this scope. |
 | `scope/owners` | Named roles, independence declarations, pinned prior reviews and required candidate checks by owner. Include P112-017 views and retention, applicable P112-003 findings, P013 workload and limits, P113 effects, P015 authority for new uses and both E reviews where relevant. |
 | `scope/trust` | Actual controllers and coalitions, witness independence, allowed failures, later compromise assumptions and rights to inspect every retained item. |
 | `cases/index` | Exact applicable MS, HA, HI01, NP and HP/HR cases, inputs, observer projections, controls, fault order, trace labels for the harness only, permitted exclusions and the expected outcome per check. |
+| `controls/index` | Per [auxiliary control](#controls) record its ID, parent scope, artifact digest, difference from the candidate, oracle state, isolation, named finite case, additional detector, expected result and erasure plan. |
 | `run/environment` | Device identifiers without personal data, class, processor, memory, OS, isolation, network limits, topology, clock source, resolution, uncertainty and load generators. |
-| `run/workload` | The [reference schedules and budgets](#budgets), selected stress cases, counts, cold and warm starts, matched background traffic, repetitions and failures. |
-| `run/measurement` | The [paired design](#sampling), observable bins and joint comparisons, sampling unit, family size, uncertainty method, power, tolerances, fixed sample sizes, calibration boundary and stop rules. |
+| `run/workload` | The [reference schedules and budgets](#budgets), physical sizes and capacity calculation, stress cases, cold and warm starts, background traffic, repetitions, failures, parallelism, elapsed-time limit and feasibility estimate. |
+| `run/measurement` | The [paired design](#sampling), claim ID, attempt history and error allocation, bins and joint comparisons, sampling unit, family size, uncertainty method, power, tolerances, gap cap, fixed sample sizes, calibration boundary and stop rules. |
 | `run/evidence` | Measurement points, permitted fields and readers, storage and deletion by custodian, independent evidence of correctness, replay method, code and tool revisions and separate destinations for restricted and publishable returns. |
 
 Issue a separate run ID for calibration, each campaign and any
@@ -143,6 +154,25 @@ Neither the fixture nor the ten ideal draws supply a reviewed
 finite run ID or binary digest. With either missing the preflight
 remains `unresolved`.
 
+#### Auxiliary controls {#controls}
+
+Register delivery-only fixtures, altered instrumentation and
+seeded variants separately from the candidate artifacts. Link
+each to the named P112-027 case or calendar it exercises. For
+a new detector specify the injected difference and expected
+observation separately. Never attribute a new test to HF01–HF08.
+For example, MS06 can supply two pending prompts at the delivery
+boundary. HF04 supplies the missing choice-cover control.
+
+P104 clears each listed control for its stated comparison only.
+Require a valid finite basis for the parent scope and an explicit
+oracle expectation for the fixture. A seeded defect must have
+expected result `reject`. It cannot require a finite pass for
+the defective variant. Preserve the same isolation, authority,
+view and expiry checks. Never run an unlisted control. A missed
+seed invalidates the affected measurement. No auxiliary result
+contributes samples or positive evidence about the candidate.
+
 ### F-03. From observations to the finite record {#projection}
 
 For each event name the independently authorized inputs, producing
@@ -155,10 +185,22 @@ Distinguish a known input from learning its effect.
 | Actual observation | Treatment |
 | --- | --- |
 | Scheduled event, refusal, retry, loss, induced delay or changed endpoint | Project it into the finite record at the first affected prefix. Retain silence when an event was due. |
-| Deterministic field, length, order or equality of visible bytes | Check the exact projected relation. A mismatch fails without sampling. Keep repeated bytes recognizable across the whole joint trace. |
+| Deterministic field, length, order or equality of visible bytes | Check the exact projected relation, including the registered size mapping below and the [equality check](#equality). A mismatch fails without sampling. |
 | Fresh randomized presentation, protected root or outer cover | Check the structural obligations and independent evidence for hiding. Measure the registered observable features separately. Replacing real bytes by opaque symbols cannot establish hiding. |
 | Variation within an unchanged visible window | Measure as residual timing only after excluding induced changes to any observable event. |
 | New observable with no justified projection | Stop the affected comparison. Record the event and assess model coverage before resuming. Never discard it as noise. |
+
+**Size mapping.** The 256-byte root and 1024-byte envelope denote
+symbolic classes. Before preflight map each class to one constant
+visible size across real and cover messages, every exchange,
+retry and both histories. Preserve observable equality and
+distinctions across classes and the entire joint record. Check
+framing, packet boundaries and padding at each observation point.
+Recalculate capacity, latency and resource ceilings in actual
+units. A uniform change from 1024 to 1536 bytes can qualify.
+A 1536-byte real envelope and 1024-byte cover fail. Reject any
+other unregistered size variation. A new visible event still
+requires F-03 review.
 
 Preserve the [finite law](private-threshold-counting.md#suggestion-view)
 at every prefix. On the joint record check three in both directions
@@ -183,8 +225,8 @@ repeat a decision until a desired outcome occurs.
 terminals. To test delivery from a known pending batch, nominate
 a separate delivery-only fixture with an oracle for its initial
 state. Keep its controls out of the measured end-to-end sample.
-It can check the delivery rule, never the distribution, secrecy
-or atomicity of the preceding decision. An unobserved branch
+It checks the harness against the delivery rule. It establishes
+no candidate property. An unobserved branch
 without independent coverage stays unresolved.
 
 ### F-04. Routes and fault controls {#routes}
@@ -195,16 +237,31 @@ Keep eleven nonempty combinations and one disabled control per
 profile in the coverage index. Mark the scope of each campaign.
 Start with H and repeat independently for H+hold. Exercise each
 constituent route alone before the combination. An unmeasured
-required row stays open unless a terminal rejection covers it.
+required row stays open unless a terminal rejection or explicit
+[withdrawal](#closure) covers it.
 Use the same covered exchanges on both sides. A single-arm pass
 cannot justify a joint trial.
 
-| Route | Mandatory comparison in its cleared scope |
+| Route | Applicable cases across evidence sources |
 | --- | --- |
 | E, independent release | Start with [ADC-014](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release). Require [P015-017](../015-nym-certificates-and-renewal-baseline.md#h-release-authority) and [P035-023](../035-agora-topic-addressed-record-relay.md#h-release-review) returns for the concrete build as well as the earlier model reviews. No count, draw or contribution command. |
 | I, invitation | MS01 and MS03–MS07, HA01–HA03 and HA06–HA08. Use the fixed audience even with no originals. No request probes. |
 | R, reminder | MS01–MS07, HA01–HA02, HA04 and HA06–HA08. One common group decision, every place covered even without requests. |
 | Joint | Exercise the union, with shared and separate controllers. For two suggestion groups compare W1/W2 and W2/Z in both orders. Include common effects, forbidden overlap and the joint view after handover. |
+
+#### Where each case runs {#case-split}
+
+Intersect each row with the route above. In HP04 check candidate
+behavior and cite the separate finite and auxiliary results by ID.
+No observed frequency substitutes for the exact reference law.
+
+| Cases | Unmodified candidate | Finite reference or separately cleared control |
+| --- | --- | --- |
+| MS01–MS03, HA01–HA04 | Ordering, refusal, eligibility, cover, terms, recipient behavior and cutoffs | Reference enumerates all ten values, exact rates and empty-group totals. |
+| MS04–MS05, HA06 | Safe interruption, joint traces, atomic commitment, deterministic fields and residual measurements | Reference calculates exact ratios and scores. Seeded variants test detection of additional observations. |
+| MS06, HA07 | Races, single use, deadlines, handover, retry and restore | Reference and delivery-only fixture start with two known pending prompts. |
+| MS07, HA08 | Fixed batches, screened suppression for two groups, completion check, measured costs and receipt rates | Reference alone counts ten oversight duties, the 170 versus 150 and 150 versus 150 comparisons, missed batches and lost prompts. |
+| HA05 and release parts of HA06 and HA08 | Full E path in both modes, independent evidence, authorization, delivery and both readers | Reference supplies the 100 versus 50 commits and offline variants. Auxiliary controls exercise substituted evidence. |
 
 For E exercise HA05 and the release portions of HA06 and HA08.
 Keep the [two-reader fixture](hidden-use-finite-experiment.md#clock).
@@ -214,10 +271,16 @@ and advance authorization independently. A lost receipt allows
 only the same committed bytes at 500. A later delivery failure
 cannot recreate the release opportunity.
 
-Run [HI01](hidden-use-counting-experiment.md#action-issuer) once
-per pinned issuance configuration and cite it from each exposed
-route. Include both insertion rounds, actual proof distributions,
-renewal, idle traffic and restore. Test the applicable commands
+Give [HI01](hidden-use-counting-experiment.md#action-issuer) its
+own scope ID per issuance configuration. Pin exposed routes,
+presentations, roles, devices and matrices. Run it once for that
+configuration. Each dependent scope cites the same result and
+records any differences. A changed presentation or reachable
+permission requires a new HI01 scope. A later manifest can cite
+an unchanged result only after independent equivalence review.
+It inherits no clearance. Include both insertion rounds, actual
+proof distributions, renewal, idle traffic and restore.
+Test the applicable commands
 at −90, −60 and 150. E has no contribution permissions. Explain
 any unreachable issuance path. Keep rejected exact r1 answers
 in the reference only. Exercise a reused component solely under
@@ -251,8 +314,8 @@ grant no tolerance to a candidate.
    of comparisons before calibration. Stratify by scope, view,
    prefix, history pair, load and fault. Include joint observations
    and the last permitted exchange. Register fixed bins with
-   explicit boundaries, overflow and missing events. A missing
-   observation due to instrumentation is a coverage gap. A protocol
+   explicit boundaries, overflow and missing events. Handle a lost
+   measurement under the [gap rule](#gaps) below. A protocol
    timeout remains an outcome. Never drop unsuccessful runs.
 3. For each registered indicator compare its probability in the
    two histories. Include the joint event as well as marginals.
@@ -266,41 +329,90 @@ grant no tolerance to a candidate.
    and power before execution. No result-dependent extensions,
    early success, rebinning or removal of a failed device.
 
-Register which comparisons support each reported claim, including
-any repeats or combinations used for that claim. Splitting them
-across campaigns does not reset the error allowance. A pass for
-selected indicators is limited to those indicators. It cannot
-establish equality of the complete distributions.
+#### Repeated attempts {#attempts}
+
+Register one error allowance a per claim across all attempts,
+including abandoned, invalid, failed and inconclusive campaigns.
+P112 records the claim, population, prior attempts and next index
+in a shared register checked by P104. Reserve j = 1, 2, ... in
+order before sealing each campaign, including concurrent attempts.
+Pin the reservation in the manifest. Never
+refund a reservation. Attempt j receives
+`a_j = a / (j(j + 1))`. The shares sum to a since
+`1 / (j(j + 1)) = 1/j − 1/(j + 1)`. Use a fresh sample and
+require valid error control conditional on the prior decisions.
+
+An equivalent rebuild, changed manifest, device label or repeat
+cannot restart this sequence. A different claim needs independent
+justification. Calibration and auxiliary controls cannot contribute
+to a claim. A pass covers the registered indicators only. A later
+pass does not erase an earlier confirmed violation.
 
 **Reference calculation.** For a fixed family of m paired binary
 comparisons on independent units, let X be the left indicator
 minus the right indicator. For n pairs take the mean difference
 and use the simultaneous half-width
 
-`w(a,m,n) = sqrt(2 ln(2m/a) / n)`.
+`w(α,m,n) = sqrt(2 ln(2m/α) / n)`, with α = a_j.
 
 This conservative bound follows since X lies in [−1,1]. The
 second derivative of its log moment generating function is a
 variance on this interval, at most one. Integrating twice for
 the centered variable bounds its log moment generating function
 by the squared argument divided by two. Independence, the two
-tails and a union over m give error at most a. No independence
+tails and a union over m give error at most α. No independence
 across the m comparisons is required. Bound the absolute
 difference by the interval from `max(0, abs(mean) − w)` to
 `min(1, abs(mean) + w)`.
 
 For tolerance t and design difference at most g < t, choose n
-so `w(a,m,n) + w(b,m,n) ≤ t − g` for family power at least
-`1 − b` under those assumptions. For the arithmetic control
-m = 1000, a = 0.05, b = 0.10, g = 0 and t = 0.02 require
-204943 pairs per comparison. A pair may support several views.
-At 204942 pairs the registered inequality still fails.
+so `w(α,m,n) + w(b,m,n) ≤ t − g` for family power at least
+`1 − b` with complete observations. A pair may support several
+views. Keep power per attempt separate from the error allowance
+across attempts.
+
+#### Measurement gaps {#gaps}
+
+For each fixed binary comparison set the maximum fraction of
+incomplete pairs to δ = 0.001 or a stricter registered limit.
+Count a pair once if either reading is missing.
+Keep n fixed. With k incomplete pairs replace their differences
+by zero for the sum only. Each true difference lies in [−1,1],
+so widen the half-width by k/n before taking absolute bounds.
+Report k, scheduled n and complete n − k. Do not assume gaps
+are random.
+
+Size for `w(α,m,n) + w(b,m,n) + 2δ ≤ t − g`. In the worst case
+the incomplete mean moves by δ and the interval widens by δ.
+This power guarantee assumes the cap holds. If the cap itself
+can fail, budget that probability separately or state only the
+guarantee under bounded loss. Never condition the sample on
+meeting the cap.
+
+With m = 1000, a = 0.05, b = 0.10, g = 0 and t = 0.02 check
+the following minimum n per comparison and failure at n − 1.
+
+| Arithmetic control | α | Added margin | Pairs |
+| --- | ---: | ---: | ---: |
+| Full allowance, complete data, comparison only | 0.05 | 0 | 204943 |
+| Full allowance with one widening only, no worst-case power claim | 0.05 | 0.001 | 227084 |
+| First attempt, no permitted loss | 0.025 | 0 | 211706 |
+| First attempt, bounded loss | 0.025 | 0.002 | 261366 |
+| Second attempt, bounded loss | 1/120 | 0.002 | 274351 |
+
+At n = 261366 accept 261 missing pairs for interval calculation.
+At 262 mark coverage incomplete. No gap allowance applies to
+missing runs, structural events, required controls, authority,
+expiry or state transitions. Treat a protocol timeout as an
+observed event. A choice-dependent instrumentation gap needs
+separate review before relying on its measurements.
+
 Do not apply this fixed-denominator calculation to selected
 subsets of replies. Register a justified simultaneous method
 for those subsets, including the probability of too few replies.
 For example, a comparison conditional on an authorized prompt
 cannot count covered replies toward its required prompt count.
-Report feasibility and total units before launch. A smaller
+Report feasibility and total units before preflight. A smaller
 pilot cannot substitute for the registered campaign.
 
 Pass a residual family only if all upper bounds fit. Reject a
@@ -322,8 +434,8 @@ reference. It belongs to the finite record.
 
 Pin a numeric ceiling, units, accountable owner, measurement
 method, aggregation rule and response to excess for every
-required resource before preflight. Denote an unavailable limit
-explicitly. It blocks clearance for the affected test. The
+required resource before preflight. An unavailable limit leaves
+preflight `unresolved` for the affected test. The
 following fixtures fix the workloads and deadlines. They do
 not invent hardware budgets for a candidate yet to be named.
 
@@ -333,8 +445,30 @@ not invent hardware budgets for a candidate yet to be named.
 | [Q and grant checks](persona-proof-feasibility.md#proof-review) where issued | Account separately for qualification, status propagation, local rechecks, grant hit, missed rounds, preparation and residual time. Compare all 300 start phases with aligned starts. No clock extension. |
 | [Reference clock](hidden-use-finite-experiment.md#clock) | Preserve the zero-error comparison. Independently bound real uncertainty and reserve settlement time. With D = 470 and r = 2, 467 is last under zero error. Block 468. Test all ten private assignments and the full covered calendar. |
 | Group load | Exercise C = 10 duties and 16 places as different limits. Include two groups of eight on shared and split channels, empty and full, refusal at 17 places and the isolated eleventh duty. Include command cover, response, witness, settlement and cleanup traffic. |
-| Delivery | Compare actual sizes and visible classes with the symbolic 256-byte root and 1024-byte envelope. Count 5400 scheduled R roots from −4200 through 1199 per group, even idle. Include the fixed batches and lost acknowledgements. Explain every size change under F-03 before relying on model evidence. |
+| Delivery | Apply the registered [size mapping](#projection). Count 5400 scheduled R roots from −4200 through 1199 per group, even idle. Include the fixed batches and lost acknowledgements. |
 | Service loss | Keep the [finite workloads](hidden-use-finite-experiment.md#utility). Report observable completion, retry and timely receipt under each single operator outage and the post-D witness outage. Keep the outcome split and lost-prompt totals in the synthetic reference only. |
+
+**Elapsed time.** Before preflight the run lead sets a wall-time
+limit and supplies a feasible schedule per campaign and for the
+full workload. Account for both runs per pair, calibration, every
+stratum, setup, faults, cleanup, review before erasure and the
+longest required clock. Justify isolated parallel capacity and
+recheck the independence assumption. With 211706 pairs even the
+5400-second R root stream alone costs 2286424800 instance-seconds,
+over 72 years serially or at least 26.46 days on 1000 isolated
+instances. This lower bound omits later closure and restore.
+Missing justification withholds clearance. If the schedule cannot
+fit, block it. On overrun stop safely and preserve incomplete
+coverage. A smaller run cannot inherit the original power claim.
+
+**Completion before D.** The independent [reconciler](private-threshold-counting.md#completion)
+checks the witnessed terminal and verified fold inside the
+protected boundary before D (470 in the base run). Both committed
+outcomes give `completed`. Check the expected category there.
+Keep only a screened check result under the approved evidence
+rules. No receipt, per-point label or outcome escapes the fold.
+Missing coverage leaves this check incomplete. Neither a suppressed
+two-group report nor a delivery handoff can confirm completion.
 
 **Loss after D.** In [HA08](hidden-use-counting-experiment.md#action-utility)
 the reference starts with two pending prompts. Withhold freshness
@@ -371,20 +505,48 @@ the joined view of test identities, recipient flags and outcomes.
 | --- | --- |
 | P013 reference lead | Synthetic input definitions and expected laws, stored separately from execution. No real mappings, recovered draws or candidate secrets. |
 | Each candidate role | Apply its earlier owner deadlines and [r2 retention](private-threshold-counting.md#suggestion-retention) to memory, traces, queues, replicas and backups. No diagnostic exception. |
-| Isolated measurement custodian | Compare transiently before the earliest applicable expiry. Fold approved indicators, counters and failure classes into screened aggregates. Erase raw samples, identifiers, temporary joins and mappings by that same deadline or earlier. |
+| Isolated measurement custodian | Compare transiently before the earliest applicable expiry. Fold approved indicators, counters and failure classes into screened aggregates. Erase raw samples, identifiers, temporary joins and mappings by that same deadline or earlier. Require separate review of [equality tags](#equality). |
 | Independent reviewer | Receive manifest references, code versions, screened aggregates, coverage, uncertainty and minimal reproducible synthetic case descriptions. Register access and expiry for all retained material. No raw proof archive, opening, secret, participant history or private transcript. |
 
 If comparison needs information across runs, register sufficient
 aggregates that can be updated within each original deadline.
-For the fixed-denominator bound, separate indicator sums and
-verified coverage of both arms suffice. Do not retain the first
-trace while waiting for the second. An unavailable lawful
-comparison stays unresolved.
+For the fixed-denominator bound use the indicator sums over
+complete pairs and the verified number of incomplete pairs.
+Do not retain the first trace while waiting for the second.
+If lawful comparison is impossible, leave it unresolved.
+
+#### Equality across exchanges {#equality}
+
+For example, the same visible envelope can recur at 480 and 600
+after the delivery role has erased its first copy. Require
+P112-017 review of the proposed separate measurement view,
+derived state and clock, and P104 review of the comparison method
+and its error. No permission follows from this plan alone.
+
+Within the isolated measurement boundary use a fresh random key
+per synthetic run and authorized observer view. Retain only a
+keyed tag of the exact visible bytes under comparison. Use the
+same key within that view across compared exchanges. Do not mix
+the tick or route into the tag. Give a reviewed coalition its
+own key. Compare equality patterns across histories, never raw
+tags from separate runs. Seed repeated bytes at 480 and 600,
+then distinct bytes, and require detection of both patterns.
+Distinguish permitted exact replay from unexpected reuse.
+
+Erase raw inputs at each exchange. Destroy tags and keys on
+the last required comparison or any earlier individual cutoff,
+no later than the exclusive delivery end for delivery inputs.
+No export or restoration. Check erasure on every copy. If the
+required comparison outlasts authorized retention, use separately
+reviewed independent evidence or leave it unresolved. The
+instrument cannot extend the delivery role's clock.
 
 Compare instrumentation enabled and disabled on matched calibration
-cases. Seed an observer-visible trace label and an extra diagnostic
-read after expiry. Require detection and invalidate contaminated
-evidence. If the measured path needs a forbidden observation,
+cases. In listed controls seed an observer-visible trace label
+and simulate a diagnostic read after expiry with synthetic
+markers. Never retain expired data for a control. Require
+detection and invalidate contaminated evidence. If the measured
+path needs a forbidden observation,
 stop. Repeat on a fresh, reviewed run after correction.
 
 For R use the [MS06 controls](private-threshold-counting.md#suggestion-tests)
@@ -413,22 +575,23 @@ build.
 
 | ID | Required observation and control |
 | --- | --- |
-| HP01 | Show the nominated boundary, independent roles and applicable reviews. Block an oracle presented as measured clearance and a joint request supported only by single-arm passes. |
-| HP02 | Resolve every manifest pin and the exact preflight. Change the binary, case index, controller layout or campaign limits under the same ID. Prevent execution. Repeat with an owner finding for another scope. |
-| HP03 | Compare the permitted role and joint traces through restore. Detect a private-choice retry and a missing covered exchange at the first differing prefix. Exclude mismatched independent acts before scoring. |
-| HP04 | Reproduce each applicable [route obligation](#routes) and HI01. Preserve both terminal branches, single use and authority. Detect substituted release evidence, an action-only handoff and a fault that selects completion by branch. |
-| HP05 | Verify the sample plan, full family, denominators, interval decisions and dependence control. Detect the seeded correlation even when each marginal passes. Missing power cannot give a pass. |
-| HP06 | Reconcile measured costs, ceilings, load and receipt rates. Reject a demonstrated hard excess. Preserve correct refusal separately. Under loss of R witness freshness from 471 check completion and zero prompts. Detect the same zero receipts under committed silence. Require two lost prompts only in the positive reference control. |
-| HP07 | Verify observer isolation, the instrumentation controls, cancellation order, erasure and first restore at every applicable cutoff. Detect an expired trace and prevent a stale delivery. |
-| HP08 | Reproduce the report from its pins and permitted aggregates. Account for all failures, omissions and exclusions. Require [P104's independent return](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#assessment) for this evidence package. Refuse an assessment from a different repeat on the same manifest. Send each scoped result to the owners below. |
+| HP01 | Verify roles, isolation and owner findings. Admit the listed MS06 control separately. Detect a seeded rejection and prohibit use of either fixture as candidate evidence. Block a joint trial supported only by single-arm passes. |
+| HP02 | Register E and later R on the same build with distinct manifests. Reject transferred clearance, a changed role artifact, index, layout or limit, and a finding for another scope. Stop on withdrawal of clearance. |
+| HP03 | Compare role and joint traces through restore. Exclude mismatched independent inputs. Detect a choice-induced retry and missing cover. Accept the constant size mapping only with recalculated capacity. Reject demand-dependent lengths. |
+| HP04 | Reconcile each [case assignment](#case-split) and its HI01 scope. Preserve authority and single use. Detect substituted evidence, an action-only handoff and selective completion. Never require exact sample frequencies. |
+| HP05 | Recompute attempts 1 and 2 including a failed first campaign and equivalent rebuild. Verify gap limits, widths, power, interval decisions and the dependence control. Refuse an error reset. Missing power cannot give a pass. |
+| HP06 | Reconcile cost, duration, capacity and receipt rates. Block an infeasible schedule. Preserve correct refusal separately. Under loss of R freshness from 471 check completion before D and zero prompts. Require two losses only in the positive reference. Missing fold evidence stays incomplete. |
+| HP07 | Verify observer isolation, repeated bytes at 480 and 600, key and tag erasure, diagnostics, cancellation and restore at every cutoff. Detect an expired trace and prevent stale delivery. |
+| HP08 | Reproduce the report and reconcile all attempts, failures, withdrawals and omissions. Require [HR08](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#assessment) for this package. Refuse substitution of another repeat. Send scoped results to the owners below. |
 
 #### What closes {#closure}
 
 Record integrity (`valid`, `invalid`, `incomplete`) separately
 from each claim (`pass`, `reject`, `unresolved`). A missed seed,
 contamination or broken pin invalidates the run. Otherwise missing
-required cases or coverage leave it incomplete. Both prevent a pass. Keep
-an independently established counterexample even when the run
+required cases or coverage outside the registered [gap rule](#gaps)
+leave it incomplete. Both prevent a pass. Keep an independently
+established counterexample even when the run
 cannot otherwise support a conclusion. A run with all controls,
 valid pins and complete coverage is `valid`. Record a `pass`
 only with sufficient evidence for that claim on a valid run.
@@ -455,13 +618,25 @@ preflight rejection can close a nomination through HR08 and HP08
 with measurement `not run` and no measured package. Missing
 prerequisites keep it pending.
 
+On [revocation of clearance](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#stop)
+stop affected work immediately. Preserve the attempt debit and
+apply the independent reviewer's disposition to existing evidence.
+A correctable preflight block, such as a mismatched digest,
+prevents execution without closing the nomination.
+
 Close a measured scope after HP01–HP08, independent assessment
 and delivery of the report. Complete but inconclusive evidence
 can close a campaign as `unresolved`. An unaccounted omission
-cannot. Close the tracker only with a reviewed register covering
-the declared program, including exclusions and terminal rejections.
-Keep outstanding required scopes open. No tracker closure grants
-a gate pass.
+cannot. Use the same closure register as P104. A program owner
+may withdraw a scope explicitly. Record `withdrawn`, the owner,
+date, reason, affected checks and dependent scopes in both
+returns. Keep the unsupported gate `unresolved` and preserve
+any confirmed rejection. Withdrawal supplies no evidence. Distinguish
+it from a proven unreachable check and from revoked permission
+to run. Close either tracker only once every required scope has
+a reviewed return, a terminal rejection or an acknowledged
+withdrawal. Unexplained omissions keep it open. No tracker
+closure grants a gate pass.
 
 - Attach separate finite, timing, proof, cost, authority, recovery
   and residual findings to [P112-018](persona-proof-feasibility.md#verdicts)
@@ -496,18 +671,35 @@ sampling plan be supported at the registered load?
 
 ## Proposed design decision {#decision}
 
-**2027-01-01. Candidate for review.** Requiring the eventual
-production path first would make feasibility depend on its own
-handoff. Use an isolated candidate and a single immutable manifest
-with separate reviews instead. Start from the P112-027 decision
-at `e28ab600`. The proposed scope is F-01–F-08, the shared
-manifest contract and HP01–HP08. Actual candidates, measurements,
-owner approvals and next actions remain outside it.
+**2027-01-01. Candidate for review.** Requiring the production
+path first would make feasibility depend on its own handoff.
+Propose an isolated prototype, one shared manifest per registration
+and independent preflight and assessment. The proposed freeze
+covers F-01–F-08 including the manifest, case assignments,
+measurement rules, controls, HP01–HP08 and closure. Actual
+builds, owner findings, runs and next actions remain outside.
+
+**Inputs and compatibility.** Use P112-024 r2 at `26707b58`,
+P112-025 r2 at `dcf32821` and P112-027 r1 at `e28ab600` with
+their own input pins. Retain `8b502e68` for the specified finite
+inputs only. Use `707def72` for candidate obligations in P013,
+P015 including P015-017, P035-023, P098, P113 and P112-018.
+Apply P112-017 H draft 1 and applicable P112-003 review. The
+[P104-033 plan](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#decision)
+uses the same baseline. The execution split, physical size mapping
+and isolated controls change no frozen outcomes, clocks or views.
+Any new measurement view requires separate authorization.
+
+**Consequences.** A future joint design decision must pin the
+common candidate commit for both plans. P112-029 and P104-033
+stay `todo`. No owner approval, trial clearance, gate verdict
+or service admission follows.
 
 Changing a plan rule or expected result after freeze needs a
 successor revision. Date compatible clarifications. Reassess
-changed inputs against both upstream decisions. Any change to
-candidate bytes, scope, views, settings or limits needs a fresh
+changed inputs against the three decisions and the paired plan.
+Any change to candidate bytes, scope, views, settings or
+limits needs a fresh
 manifest and preflight. Preserve earlier records and identify
 the affected comparisons. A new review may cite unchanged
 evidence only with explicit equivalence and provenance.

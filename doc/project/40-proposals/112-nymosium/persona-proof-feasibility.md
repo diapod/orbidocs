@@ -318,6 +318,10 @@ Keep HP01–HP08, the independent [HR01–HR08](../104-post-quantum-cryptographi
 and the two P104 decisions distinct. A cleared trial supplies
 no G5 pass. A component with ideal clearance leaves actual
 clearance and the dependent end-to-end claim unresolved.
+Reference one HI01 scope per issuance configuration. Distinguish
+an expected rejection in a seeded control from a finding against
+the candidate. On explicit scope withdrawal keep unsupported
+gates unresolved and retain the reason.
 Preserve confirmed rejections even if execution never started.
 
 **Negative design result, 2026-12-31.** The [P112-025 r1 decision](hidden-use-counting-experiment.md#design-review)
