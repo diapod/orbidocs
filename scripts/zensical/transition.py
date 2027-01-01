@@ -1,7 +1,8 @@
-"""Prepare disposable Classic and Material fallback trees after S7 parity."""
+"""Stage checked Pages trees including the resources needed by cached documents."""
 
 import argparse
 from hashlib import sha256
+from importlib.metadata import distribution
 import json
 from pathlib import Path
 import re
@@ -60,8 +61,8 @@ def cached_assets():
     return json.loads(Path(__file__).with_name("cached-assets.json").read_bytes())
 
 
-def stage(material, classic, output):
-    roots = (material.resolve(), classic.resolve())
+def destination(output, *sites):
+    roots = tuple(root.resolve() for root in sites)
     if output.is_symlink():
         raise ValueError("Use a fresh destination")
     output = output.resolve()
@@ -71,7 +72,42 @@ def stage(material, classic, output):
         for name in ("index.html", "404.html", "sitemap.xml", "search/search_index.json"):
             if not (root / name).is_file():
                 raise ValueError(f"Incomplete input: {name}")
-    a, b = map(inventory, roots)
+    output.mkdir()
+    return output
+
+
+def stage_site(site, dest, files, extra, prior):
+    shutil.copytree(site, dest)
+    for name in extra:
+        shutil.copy2(prior / name, dest / name)
+    staged = inventory(dest)
+    for name, expected in cached_assets().items():
+        if staged.get(name) != expected:
+            raise ValueError(f"Missing or changed cached asset for {dest.name}: {name}")
+    if staged != files | extra:
+        raise ValueError(f"Staged bytes differ for {dest.name}")
+    return dict(original=digest(files), staged=digest(staged), files=len(files), retained=extra)
+
+
+def stage_classic(classic, output):
+    """Supply the one legacy stylesheet from Classic's pinned search dependency."""
+    output = destination(output, classic)
+    files = inventory(classic)
+    dependencies(classic, files)
+    if not (EXTRAS | {"assets/material-LICENSE.txt"}) <= files.keys():
+        raise ValueError("Incomplete Classic assets")
+    pins = cached_assets()
+    missing = pins.keys() - files.keys()
+    if len(missing) != 1 or not MAIN.fullmatch(next(iter(missing))):
+        raise ValueError("Review the cached Classic asset set")
+    css, = missing
+    templates = distribution("mkdocs-material").locate_file("material/templates")
+    return {"classic": stage_site(classic, output / "classic", files, {css: pins[css]}, templates)}
+
+
+def stage(material, classic, output):
+    output = destination(output, material, classic)
+    a, b = map(inventory, (material, classic))
     if {n for n in a if n.endswith(".html")} != {n for n in b if n.endswith(".html")}:
         raise ValueError("Different HTML routes")
     if a["index.html"] == b["index.html"] or a["sitemap.xml"] != b["sitemap.xml"]:
@@ -82,26 +118,10 @@ def stage(material, classic, output):
         raise ValueError(f"Cache collision at shared paths: {changed}")
     forward = carry(a, b, dependencies(material, a), False)
     backward = carry(b, a, dependencies(classic, b), True)
-    pins = cached_assets()
-    output.mkdir()
-    report = {}
-    for label, site, prior, files, extra in (
-        ("classic", classic, material, b, forward),
-        ("rollback", material, classic, a, backward),
-    ):
-        dest = output / label
-        shutil.copytree(site, dest)
-        for name in extra:
-            shutil.copy2(prior / name, dest / name)
-        staged = inventory(dest)
-        for name, expected in pins.items():
-            if staged.get(name) != expected:
-                raise ValueError(f"Missing or changed cached asset for {label}: {name}")
-        if staged != files | extra:
-            raise ValueError(f"Staged bytes differ for {label}")
-        report[label] = dict(original=digest(files), staged=digest(files | extra),
-                             files=len(files), retained=extra)
-    return report
+    return {
+        "classic": stage_site(classic, output / "classic", b, forward, material),
+        "rollback": stage_site(material, output / "rollback", a, backward, classic),
+    }
 
 
 if __name__ == "__main__":

@@ -74,12 +74,19 @@ check-zensical-size:
 check-pages-size:
 	$(PYTHON) scripts/zensical/pages_size.py "$(OUTPUT_DIR)/html-i18n"
 
+# Keep the independent search, discovery and link tests when skipping Material.
+.PHONY: check-zensical-only
+check-zensical-only: check-zensical
+	$(PYTHON) -m unittest discover -s scripts/search-morphology -p 'test_*.py'
+	$(PYTHON) -m unittest discover -s scripts -p 'test_published_links.py'
+	PYTHONPATH=scripts $(PYTHON) -m unittest test_site_discovery.SearchField
+
 check-zensical:
 	"$(ZENSICAL_PY)" -m unittest discover -s scripts/zensical -p '*tests.py'
 	"$(ZENSICAL_PY)" -m unittest discover -s scripts/zensical -p 'test_*.py'
 	"$(ZENSICAL_PY)" scripts/site_discovery.py build/i18n-docs "$(ZENSICAL_SITE)"
 	node scripts/check_published_search.mjs "$(ZENSICAL_SITE)"
-	"$(ZENSICAL_PY)" scripts/check_published_links.py --site "$(ZENSICAL_SITE)"
+	"$(ZENSICAL_PY)" scripts/check_published_links.py --unique-fragments --site "$(ZENSICAL_SITE)"
 	"$(ZENSICAL_PY)" scripts/check_document_privacy.py --site "$(ZENSICAL_SITE)"
 
 .PHONY: docs-env

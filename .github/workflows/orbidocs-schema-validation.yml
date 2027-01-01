@@ -40,7 +40,7 @@ on:
   workflow_call:
     inputs:
       pages_mode:
-        description: Prepare the public pair and optionally stage Classic for Pages
+        description: Verify a pair or publish the checked Classic archive
         type: string
         required: true
   workflow_dispatch:
@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: material
+        working-directory: classic
 
     steps:
       - name: Check manual release scope
@@ -69,22 +69,30 @@ jobs:
           test "$GITHUB_REF" = refs/heads/public
           test "$GITHUB_RUN_ATTEMPT" = 1
 
-      - name: Check out the Material reference
-        uses: actions/checkout@v5
-        with:
-          path: material
-          persist-credentials: false
-
-      - name: Check out the same revision for Zensical Classic
+      - name: Check out the Classic sources and comparison bases
         uses: actions/checkout@v5
         with:
           path: classic
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+
+      - name: Select renderers
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/public' && github.token || '' }}
+        run: python scripts/zensical/build_scope.py
+
+      - name: Check out the same revision for the Material comparison
+        if: steps.scope.outputs.compare == 'true'
+        uses: actions/checkout@v5
+        with:
+          path: material
+          persist-credentials: false
 
       - name: Install validation toolchain
         run: |
@@ -131,13 +139,25 @@ jobs:
         run: make validate-schemas
 
       - name: Install isolated Classic toolchain
-        working-directory: classic
         run: make zensical-env
 
+      - name: Build and check Classic alone
+        if: steps.scope.outputs.compare == 'false'
+        run: |
+          make html-zensical PYTHON=local/zensical-venv/bin/python
+          make check-zensical-only
+
+      - name: Check standalone archive without retaining a release
+        if: steps.scope.outputs.compare == 'false' && inputs.pages_mode == ''
+        run: local/zensical-venv/bin/python scripts/zensical/release.py check
+
       - name: Check both sites in parallel and compare the rendered results
+        if: steps.scope.outputs.compare == 'true'
+        working-directory: material
         run: make -f scripts/zensical/ci.mk --jobs=2 --keep-going --output-sync=target verify
 
       - name: Prepare checked switch and return archives
+        working-directory: material
         if: github.event_name == 'workflow_dispatch' && inputs.material_run != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -145,14 +165,15 @@ jobs:
         run: python scripts/zensical/release.py prepare
 
       - name: Verify the new Classic release and its Material return
-        if: inputs.pages_mode != ''
+        working-directory: material
+        if: inputs.pages_mode != '' && steps.scope.outputs.compare == 'true'
         env:
           PAGES_MODE: ${{ inputs.pages_mode }}
           APPROVED_PAIR: ${{ vars.ORBIDOCS_PAGES_PAIR }}
         run: python scripts/zensical/release.py package
 
       - name: Retain the verified pair for review outside Pages
-        if: inputs.pages_mode != '' || (github.event_name == 'workflow_dispatch' && inputs.material_run != '')
+        if: steps.scope.outputs.compare == 'true' && (inputs.pages_mode != '' || (github.event_name == 'workflow_dispatch' && inputs.material_run != ''))
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: orbidocs-pages-pair
@@ -160,7 +181,23 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Upload the exact Classic TAR after retaining the return
+      - name: Verify the standalone Classic release
+        if: inputs.pages_mode == 'publish' && steps.scope.outputs.compare == 'false'
+        env:
+          PAGES_MODE: ${{ inputs.pages_mode }}
+          APPROVED_PAIR: ${{ vars.ORBIDOCS_PAGES_PAIR }}
+        run: local/zensical-venv/bin/python scripts/zensical/release.py standalone
+
+      - name: Retain the verified standalone release
+        if: inputs.pages_mode == 'publish' && steps.scope.outputs.compare == 'false'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: orbidocs-classic
+          path: ${{ runner.temp }}/orbidocs-classic/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload the exact Classic TAR after retention
         if: inputs.pages_mode == 'publish' && vars.ORBIDOCS_PAGES_PAIR == ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

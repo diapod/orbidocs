@@ -13,12 +13,15 @@ import tarfile
 from tempfile import TemporaryDirectory
 
 from pages_size import LIMIT, check, measure
-from transition import digest, stage
+from transition import digest, stage, stage_classic
 
 TARGETS = ("classic", "rollback")
 SCHEMA = "orbidocs.pages-pair.v1"
 PUBLIC_PAIR = "orbidocs.pages-pair.v2"
 PAIR = "orbidocs-pages-pair"
+CLASSIC = "orbidocs-classic"
+SINGLE = "orbidocs.pages-classic.v1"
+RESTORE = "restore-classic"
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -58,17 +61,17 @@ def contents(path):
 
 def prepare(material, classic, published, output, source, pages_run):
     baseline = dict(schema=SCHEMA, pages_run=pages_run, published_sha256=checksum(published))
-    return build_pair(material, classic, output, source, baseline, digest(contents(published)))
+    return build_release(material, classic, output, source, baseline, digest(contents(published)))
 
 
-def build_pair(material, classic, output, source, provenance, published_inventory=None):
+def build_release(material, classic, output, source, provenance, published_inventory=None):
     output.mkdir()
     with TemporaryDirectory(prefix="orbidocs-pair-") as tmp:
         trees = Path(tmp) / "sites"
-        report = stage(material, classic, trees)
+        report = stage_classic(classic, trees) if material is None else stage(material, classic, trees)
         if published_inventory is not None and published_inventory != report["rollback"]["original"]:
             raise ValueError("Material differs from the published Pages artifact")
-        for target in TARGETS:
+        for target in report:
             site = trees / target
             subprocess.run([sys.executable, ROOT / "scripts/check_document_privacy.py",
                             "--site", site], check=True)
@@ -86,18 +89,19 @@ def build_pair(material, classic, output, source, provenance, published_inventor
 
 
 def verify(pair, pin, source, operation, schema=SCHEMA):
-    if operation not in (*TARGETS, "verify"):
+    targets = ("classic",) if schema == SINGLE else TARGETS
+    if operation not in (*targets, "verify"):
         raise ValueError("Unknown operation")
     path = pair / "manifest.json"
     if checksum(path) != pin:
         raise ValueError("Wrong manifest digest")
     manifest = json.loads(path.read_bytes())
     if (manifest["schema"] != schema or manifest["source"] != source
-            or set(manifest["targets"]) != set(TARGETS)):
+            or set(manifest["targets"]) != set(targets)):
         raise ValueError("Wrong release identity")
     # Require a usable return before switching. A damaged candidate must
     # never prevent recovery of a good rollback from the pinned pair.
-    for target in (("rollback",) if operation == "rollback" else TARGETS):
+    for target in (("rollback",) if operation == "rollback" else targets):
         row = manifest["targets"][target]
         archive = pair / f"{target}.tar"
         if checksum(archive) != row["sha256"] or archive.stat().st_size != row["sizes"]["tar_bytes"]:
@@ -137,37 +141,62 @@ def check_run(run, repo, number, revision, preparing):
     return PUBLIC_PAIR if pages else SCHEMA
 
 
-def download(number, revision, preparing, dest):
+def download(number, revision, operation, dest):
+    preparing = operation == "prepare"
     if not re.fullmatch("[1-9][0-9]{0,19}", number):
         raise ValueError("Expected a numeric run ID")
     repo = os.environ["GITHUB_REPOSITORY"]
     run = json.loads(subprocess.check_output(
         ["gh", "api", f"repos/{repo}/actions/runs/{number}"]))
     schema = check_run(run, repo, number, revision, preparing)
-    subprocess.run(["gh", "run", "download", number, "-R", repo, "--name",
-                    "github-pages" if preparing else PAIR, "--dir", dest], check=True)
+    name = "github-pages" if preparing else PAIR
+    if schema == PUBLIC_PAIR and operation in ("verify", RESTORE):
+        # A successful Pages producer retains exactly one release type.
+        listing = json.loads(subprocess.check_output(
+            ["gh", "api", f"repos/{repo}/actions/runs/{number}/artifacts"]))
+        names = [a["name"] for a in listing["artifacts"]
+                 if a["name"] in (PAIR, CLASSIC) and not a["expired"]]
+        if len(names) != 1:
+            raise ValueError("Expected one retained Pages release")
+        name, = names
+        if name == CLASSIC:
+            schema = SINGLE
+    subprocess.run(["gh", "run", "download", number, "-R", repo, "--name", name,
+                    "--dir", dest], check=True)
     return run["head_sha"], schema
 
 
-def package(root, source, mode):
-    """Prepare a fresh pair from the two validated checkouts on this runner."""
-    pair = root / PAIR
-    pin = build_pair(ROOT / "output/html-i18n", ROOT.parent / "classic/output/html-zensical",
-                     pair, source, dict(schema=PUBLIC_PAIR))
+def package(root, source, mode, standalone=False):
+    if standalone:
+        output = root / CLASSIC
+        schema = SINGLE
+        material, classic = None, ROOT / "output/html-zensical"
+    else:
+        output = root / PAIR
+        schema = PUBLIC_PAIR
+        material = ROOT / "output/html-i18n"
+        classic = ROOT.parent / "classic/output/html-zensical"
+    pin = build_release(material, classic, output, source, dict(schema=schema))
     operation = "classic" if mode == "publish" else "verify"
-    manifest = select(pair, pin, source, operation, root / "selected", PUBLIC_PAIR)
+    manifest = select(output, pin, source, operation, root / "selected", schema)
     return pin, manifest
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("package", "prepare", "verify", *TARGETS))
+    parser.add_argument("operation", choices=(
+        "check", "standalone", "package", "prepare", "verify", RESTORE, *TARGETS))
     args = parser.parse_args()
+    if args.operation == "check":
+        with TemporaryDirectory() as tmp:
+            _, manifest = package(Path(tmp), {}, "verify", standalone=True)
+            print(json.dumps(manifest["targets"]["classic"]["sizes"]))
+        return
     env = os.environ
     if env["GITHUB_REF"] != "refs/heads/public" or env["GITHUB_RUN_ATTEMPT"] != "1":
         raise ValueError("Fresh public run required")
     root = Path(env["RUNNER_TEMP"])
-    if args.operation == "package":
+    if args.operation in ("standalone", "package"):
         mode = env["PAGES_MODE"]
         event = env["GITHUB_EVENT_NAME"]
         if ((event, mode) not in {("push", "publish"), ("workflow_dispatch", "publish"),
@@ -176,7 +205,10 @@ def main():
             raise ValueError("Unexpected or frozen Pages publication")
         source = dict(repository=env["GITHUB_REPOSITORY"], revision=env["GITHUB_SHA"],
                       run=env["GITHUB_RUN_ID"])
-        pin, manifest = package(root, source, mode)
+        standalone = args.operation == "standalone"
+        if standalone and event != "push":
+            raise ValueError("Standalone publication requires a push")
+        pin, manifest = package(root, source, mode, standalone)
     else:
         if env["GITHUB_EVENT_NAME"] != "workflow_dispatch":
             raise ValueError("Manual public dispatch required")
@@ -190,15 +222,15 @@ def transition(root, env, operation):
     preparing = operation == "prepare"
     number = env["SOURCE_RUN"]
     # A branch advance during the freeze must not strand the tested return.
-    revision = None if operation == "rollback" else env["GITHUB_SHA"]
+    revision = None if operation in ("rollback", RESTORE) else env["GITHUB_SHA"]
     pin = env.get("MANIFEST_SHA256", "")
     if not preparing and not re.fullmatch("[0-9a-f]{64}", pin):
         raise ValueError("Expected the reviewed manifest SHA-256")
-    if operation in TARGETS and env.get("APPROVED_PAIR") != pin:
-        raise ValueError("The repository has not enabled this exact pair")
+    if operation in (*TARGETS, RESTORE) and env.get("APPROVED_PAIR") != pin:
+        raise ValueError("The repository has not enabled this exact release")
     with TemporaryDirectory(dir=root) as tmp:
         incoming = Path(tmp)
-        revision, schema = download(number, revision, preparing, incoming)
+        revision, schema = download(number, revision, operation, incoming)
         source = dict(repository=env["GITHUB_REPOSITORY"], revision=revision,
                       run=env["GITHUB_RUN_ID"] if preparing else number)
         if preparing:
@@ -207,7 +239,8 @@ def transition(root, env, operation):
                           incoming / "artifact.tar", pair, source, number)
             manifest = verify(pair, pin, source, "verify")
         else:
-            manifest = select(incoming, pin, source, operation, root / "selected", schema)
+            target = "classic" if operation == RESTORE else operation
+            manifest = select(incoming, pin, source, target, root / "selected", schema)
         return pin, manifest
 
 

@@ -1,8 +1,8 @@
-# Zensical migration · S0 to S16
+# Zensical migration · S0 to S17
 
 **2027-01-01. Production runs Zensical Classic.** Automatic publication
-from `public` is enabled. Use the S16 procedure to [publish Classic](S16.md#publish-classic),
-[verify the deployment](S16.md#check-the-edge) or [restore Material](S16.md#restore-material).
+from `public` is enabled. Use [S17](S17.md#publish-and-verify-classic) to publish Classic,
+[verify the deployment](S16.md#check-the-edge) or [restore a release](S17.md#recovery-and-trade-offs).
 The earlier reports describe the publication policy at each stage.
 
 **Initial decision, superseded by S13.** Keep Material during evaluation.
@@ -58,7 +58,8 @@ locally over HTTPS. S13 deployed Classic, restored Material after cached
 [S15](S15.md) verified both hosted workflows while the S13 freeze held.
 [S16](S16.md#release-record) lifted the freeze and published Classic with
 a fresh Material return. The manual release and its CDN checks passed.
-The first enabled push remains to be observed.
+The [first enabled push](S17.md#first-enabled-push) also passed.
+[S17](S17.md) separates ordinary Classic builds from the comparison job.
 
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,

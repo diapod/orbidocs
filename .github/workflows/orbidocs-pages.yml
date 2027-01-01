@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Prepare a checked pair only, or publish Classic
+        description: Compare both renderers and retain a pair, optionally publishing Classic
         type: choice
         options: [verify, publish]
         default: verify

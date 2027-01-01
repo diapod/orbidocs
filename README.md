@@ -134,8 +134,8 @@ sequentially in a checkout. With both sites built from the same sources,
 run [`make check-zensical-parity`](scripts/zensical/S6.md) to compare
 fragment targets, navigation, diagrams, sitemap and search artifacts.
 The [validation workflow](.github/workflows/orbidocs-schema-validation.yml)
-runs the two builds in parallel in separate checkouts, then checks the
-staged inputs and the finished sites. See [S7](scripts/zensical/S7.md)
+runs Classic alone for content changes. Build changes and manual builds
+also render Material in a separate checkout and compare both sites. See [S7](scripts/zensical/S7.md)
 for local reproduction and the [migration measurements](scripts/zensical/README.md)
 for the browser and accessibility checks. [S8](scripts/zensical/S8.md)
 rehearses the HTTPS switch and return with cached pages. [S14](scripts/zensical/S14.md)
@@ -162,9 +162,10 @@ make test-document-privacy
 make check-no-absolute-local-paths
 ```
 
-After `make html-i18n`, run `make check-published-privacy` before publication. The
-validation workflow runs both commands on `main` and pull requests affecting
-documentation or its build inputs, without uploading or deploying the site.
+Classic checks site privacy in `make check-zensical`. After `make html-i18n`,
+run `make check-published-privacy` for Material. Validation checks sources
+and each rendered site on matching `main` pushes and pull requests without
+uploading or deploying the site.
 Deployment remains in the separate Pages workflow for `public`.
 
 ### JSON Schema syntax only
@@ -332,19 +333,16 @@ for a preview of the public renderer.
 
 The [Pages workflow](.github/workflows/orbidocs-pages.yml) runs the shared
 documentation gates on each push to `public` when publication is enabled.
-It retains a verified Zensical Classic and Material pair from that revision
-before deploying the exact Classic archive. Manual runs default to
-`verify`, which saves both archives without deploying.
+[S17](scripts/zensical/S17.md) retains the exact Classic TAR for content
+updates. Build changes and manual builds compare both sites and save
+a pair on Pages. Manual Pages runs default to `verify` without deployment.
 
-**Automatic publication was enabled on 2027-01-01.** See the
-[S15 rehearsal](scripts/zensical/S15.md) and [S16 release record](scripts/zensical/S16.md#release-record).
-Follow the [Classic publication procedure](scripts/zensical/S16.md#publish-classic)
-to verify the upload and Cloudflare responses. A nonempty repository
-variable `ORBIDOCS_PAGES_PAIR` pauses ordinary publication.
-[Restoring Material](scripts/zensical/S16.md#restore-material) requires
-the approved manifest hash and the original hosted pair. Keep the
-freeze in place after a return until [resumption](scripts/zensical/S16.md#resume-publication)
-is approved.
+Automatic publication was enabled on 2027-01-01. See the [S16 release](scripts/zensical/S16.md#release-record)
+and [first automatic push](scripts/zensical/S17.md#first-enabled-push).
+Follow the [publication checks](scripts/zensical/S17.md#publish-and-verify-classic)
+and keep a current pair available for [recovery](scripts/zensical/S17.md#recovery-and-trade-offs).
+The repository variable `ORBIDOCS_PAGES_PAIR` freezes publication and
+pins an approved manifest for restoring Classic or Material.
 
 For the custom domain:
 

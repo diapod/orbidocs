@@ -29,7 +29,7 @@ class Page(Targets):
                 self.links.append((self.getpos()[0], value.strip()))
 
 
-def check_site(site: Path, *, history=None) -> list[str]:
+def check_site(site: Path, *, history=None, unique_fragments=False) -> list[str]:
     # Compare URL paths case-sensitively even on a case-insensitive filesystem.
     files = {f.relative_to(site).as_posix() for f in site.rglob("*") if f.is_file()}
     if "index.html" not in files:
@@ -50,6 +50,10 @@ def check_site(site: Path, *, history=None) -> list[str]:
         anchors[name] = page.anchors
         if page.controls.intersection(page.entries):
             errors.append(f"{name}: navigation control obscures a public fragment")
+        if unique_fragments:
+            for fragment, entries in page.entries.items():
+                if len(entries) > 1:
+                    errors.append(f"{name}: ambiguous fragment #{fragment}")
         for line, href in page.links:
             try:
                 url = urlsplit(urljoin("/" + name, href))
@@ -81,7 +85,9 @@ def check_site(site: Path, *, history=None) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", required=True, type=Path)
-    errors = check_site(parser.parse_args().site, history=read_manifest())
+    parser.add_argument("--unique-fragments", action="store_true")
+    args = parser.parse_args()
+    errors = check_site(args.site, history=read_manifest(), unique_fragments=args.unique_fragments)
     for error in errors:
         print(error, file=sys.stderr)
     return int(bool(errors))

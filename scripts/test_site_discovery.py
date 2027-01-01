@@ -59,6 +59,8 @@ plugins:
             with self.assertRaisesRegex(ValueError, "robots"):
                 verify(site, *projection(stage))
 
+
+class SearchField(unittest.TestCase):
     def test_missing_duplicate_or_mandatory_search_fails_the_gate(self):
         query = '<input data-md-component="search-query">'
         for html in ("", query * 2, query[:-1] + " required>",

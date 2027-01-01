@@ -45,6 +45,11 @@ class PublishedLinksTest(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
 
+    def test_duplicate_fragments_on_classic(self):
+        self.write("index.html", '<span id="same"></span><span id="same"></span>')
+        self.assertEqual(check_site(self.site), [])
+        self.assertIn("ambiguous fragment #same", check_site(self.site, unique_fragments=True)[0])
+
     def test_empty_site_fails(self):
         self.assertIn("index.html", check_site(self.site)[0])
 

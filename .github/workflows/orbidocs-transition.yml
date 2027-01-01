@@ -4,16 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Verify both archives, publish Classic, or restore Material
+        description: Verify a release, switch a pair or restore a reviewed archive
         type: choice
         options:
           - verify
           - classic
           - rollback
+          - restore-classic
         default: verify
         required: true
       pair_run:
-        description: Successful public Pages or legacy validation run ID with the reviewed pair
+        description: Successful public Pages or legacy validation run ID with the reviewed release
         type: string
         required: true
       manifest_sha256:
@@ -53,7 +54,7 @@ jobs:
         run: python3 scripts/zensical/release.py "$OPERATION"
 
       - name: Upload only the selected artifact.tar
-        if: inputs.operation == 'classic' || inputs.operation == 'rollback'
+        if: inputs.operation == 'classic' || inputs.operation == 'rollback' || inputs.operation == 'restore-classic'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: github-pages
@@ -64,7 +65,7 @@ jobs:
   deploy:
     if: >-
       github.ref == 'refs/heads/public' && github.run_attempt == '1' &&
-      (inputs.operation == 'classic' || inputs.operation == 'rollback') &&
+      (inputs.operation == 'classic' || inputs.operation == 'rollback' || inputs.operation == 'restore-classic') &&
       vars.ORBIDOCS_PAGES_PAIR != '' && vars.ORBIDOCS_PAGES_PAIR == inputs.manifest_sha256
     needs: select
     runs-on: ubuntu-latest
