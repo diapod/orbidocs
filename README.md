@@ -142,6 +142,12 @@ rehearses the HTTPS switch and return with cached pages. Material remains
 the Pages publication path. The [S8 redirect criteria](scripts/zensical/S8.md#redirect-criteria)
 apply to `docs.orbiplex.ai`. The GitHub alias has a separate infrastructure issue.
 
+[S9](scripts/zensical/S9.md) trims indentation in both static menus.
+`make check-pages-size` measures the Material tree and its uncompressed
+Pages TAR. With both sites available, `make check-zensical-size` also
+measures Classic and both transition trees. Install GNU tar as `gtar` on
+macOS. Each measurement warns at 900 MB and fails at 1,000 MB (decimal).
+
 ### Documentation privacy
 
 Use stable host/address pseudonyms and keep the reverse map local. See the
@@ -317,7 +323,7 @@ The repository includes a GitHub Actions workflow that:
 - validates schemas,
 - regenerates schema docs,
 - builds the multilingual site with `make html-i18n`,
-- checks local links and privacy in the generated site,
+- checks search, local links, privacy and the site and archive size budgets,
 - deploys `output/html-i18n` to GitHub Pages.
 
 For the custom domain:

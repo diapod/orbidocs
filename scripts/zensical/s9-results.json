@@ -1,0 +1,129 @@
+{
+  "source": "b943bbdc16008f4dba8b79d8c151b334d9c68498",
+  "date": "2027-01-01",
+  "platform": "macOS",
+  "material": "9.8.3",
+  "zensical": "0.1.8",
+  "gnu_tar": "1.35",
+  "warning_bytes": 900000000,
+  "fail_bytes": 1000000000,
+  "before": {
+    "material": {
+      "files": 14082,
+      "html_bytes": 926193448,
+      "site_bytes": 983100995,
+      "tar_bytes": 996741120
+    },
+    "classic": {
+      "files": 14052,
+      "html_bytes": 926475738,
+      "site_bytes": 981361245,
+      "tar_bytes": 994949120
+    },
+    "switch": {
+      "files": 14053,
+      "html_bytes": 926475738,
+      "site_bytes": 981498817,
+      "tar_bytes": 995092480
+    },
+    "rollback": {
+      "files": 14086,
+      "html_bytes": 926193448,
+      "site_bytes": 983244583,
+      "tar_bytes": 996894720
+    }
+  },
+  "after": {
+    "material": {
+      "files": 14082,
+      "html_bytes": 648613396,
+      "site_bytes": 705520943,
+      "tar_bytes": 719155200
+    },
+    "classic": {
+      "files": 14052,
+      "html_bytes": 652607856,
+      "site_bytes": 707493363,
+      "tar_bytes": 721100800
+    },
+    "switch": {
+      "files": 14053,
+      "html_bytes": 652607856,
+      "site_bytes": 707630935,
+      "tar_bytes": 721233920
+    },
+    "rollback": {
+      "files": 14086,
+      "html_bytes": 648613396,
+      "site_bytes": 705664531,
+      "tar_bytes": 719308800
+    }
+  },
+  "inventory_sha256": {
+    "material": "9e3563a7719eb707ddf66ac3ee8d4e7bca3569215006074d54c80c36c991de79",
+    "classic": "d9ea42fe93d776a0a83aab94a216c70321cfa298d4dd07688d837f859be5d673",
+    "switch": "241b68ebbdf12f20979f1acd19b232d6e641636084b69cb6d097c35e15bc4e84",
+    "rollback": "f679fd498cbe6dce897ee73006b85b075d70451dacb37f8cfa1d8df945f828d5"
+  },
+  "chrome": "159.0.8154.113",
+  "rehearsal": [
+    "material",
+    "classic",
+    "rollback"
+  ],
+  "earlier_run": {
+    "source": "daa1006506787ef3af7a15b296c470e2781ff2ff",
+    "before": {
+      "material": {
+        "files": 14079,
+        "html_bytes": 923624106,
+        "site_bytes": 980475550,
+        "tar_bytes": 994068480
+      },
+      "classic": {
+        "files": 14049,
+        "html_bytes": 923904389,
+        "site_bytes": 978733793,
+        "tar_bytes": 992337920
+      },
+      "switch": {
+        "files": 14050,
+        "html_bytes": 923904389,
+        "site_bytes": 978871365,
+        "tar_bytes": 992471040
+      },
+      "rollback": {
+        "files": 14083,
+        "html_bytes": 923624106,
+        "site_bytes": 980619138,
+        "tar_bytes": 994222080
+      }
+    },
+    "after": {
+      "material": {
+        "files": 14079,
+        "html_bytes": 646864457,
+        "site_bytes": 703715901,
+        "tar_bytes": 717312000
+      },
+      "classic": {
+        "files": 14049,
+        "html_bytes": 650855019,
+        "site_bytes": 705684423,
+        "tar_bytes": 719278080
+      },
+      "switch": {
+        "files": 14050,
+        "html_bytes": 650855019,
+        "site_bytes": 705821995,
+        "tar_bytes": 719411200
+      },
+      "rollback": {
+        "files": 14083,
+        "html_bytes": 646864457,
+        "site_bytes": 703859489,
+        "tar_bytes": 717465600
+      }
+    }
+  }
+}

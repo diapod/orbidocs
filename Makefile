@@ -64,9 +64,15 @@ html-zensical-serve: html-zensical
 check-zensical-node: i18n-docs
 	"$(ZENSICAL_PY)" scripts/zensical/node_links.py "$(NODE_SRC)"
 
-.PHONY: check-zensical-parity
+.PHONY: check-zensical-parity check-zensical-size check-pages-size
 check-zensical-parity:
 	"$(ZENSICAL_PY)" scripts/zensical/parity.py "$(MATERIAL_SITE)" "$(ZENSICAL_SITE)"
+
+check-zensical-size:
+	"$(ZENSICAL_PY)" scripts/zensical/pages_size.py "$(MATERIAL_SITE)" "$(ZENSICAL_SITE)"
+
+check-pages-size:
+	$(PYTHON) scripts/zensical/pages_size.py "$(OUTPUT_DIR)/html-i18n"
 
 check-zensical:
 	"$(ZENSICAL_PY)" -m unittest discover -s scripts/zensical -p '*tests.py'
@@ -193,6 +199,7 @@ html-i18n: i18n-docs
 		exit 1; \
 	}
 	$(MKDOCS) build -f mkdocs.i18n.generated.yml
+	$(PYTHON) scripts/zensical/compact.py "$(OUTPUT_DIR)/html-i18n"
 
 html-i18n-serve: i18n-docs
 	@command -v "$(MKDOCS)" >/dev/null 2>&1 || { \

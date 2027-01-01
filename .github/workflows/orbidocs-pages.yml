@@ -97,6 +97,9 @@ jobs:
       - name: Verify published pages and search index privacy
         run: make check-published-privacy
 
+      - name: Check published site and uncompressed Pages archive sizes
+        run: make check-pages-size
+
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

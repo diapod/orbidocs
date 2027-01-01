@@ -1,4 +1,4 @@
-# Zensical migration · S0 to S8
+# Zensical migration · S0 to S9
 
 **Decision, 2026-12-31. Keep publishing with Material.** A combined Classic
 site can preserve our addresses with a staging adapter. Stock Disco cannot
@@ -33,6 +33,10 @@ Material build from `public`.
 across a local HTTPS switch and return. Cloudflare passed the
 [custom domain checks](S8.md#redirect-criteria). The HTTP downgrade at
 the [GitHub alias](S8.md#github-pages-alias) remains open independently.
+
+[S9](S9.md) measures the two sites, the staged switch and the return
+to Material. Both static builds trim menu indentation. Validation checks
+all four size budgets and Pages checks its own build again before upload.
 
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,

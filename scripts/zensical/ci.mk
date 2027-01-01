@@ -7,6 +7,7 @@ verify: material classic
 	diff -qr build/i18n-docs "$(CLASSIC_ROOT)/build/i18n-docs"
 	cmp mkdocs.i18n.generated.yml "$(CLASSIC_ROOT)/mkdocs.i18n.generated.yml"
 	$(MAKE) -C "$(CLASSIC_ROOT)" check-zensical-parity MATERIAL_SITE="$(CURDIR)/output/html-i18n"
+	$(MAKE) -C "$(CLASSIC_ROOT)" check-zensical-size MATERIAL_SITE="$(CURDIR)/output/html-i18n"
 
 # Refuse a missing or nested subdirectory of the same checkout before staging.
 inputs:
