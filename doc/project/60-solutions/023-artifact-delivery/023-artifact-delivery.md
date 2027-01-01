@@ -4103,6 +4103,10 @@ alone establishes the required route. Test WR01–WR04 and WR07–WR08
 with missing authority, equivalent retry and attempted fallback.
 No new transport or change to existing plan bytes follows here.
 Use current scheduled evidence for remote legs before enqueue.
+Check the material distributed with the public cohort locally.
+The distributor cannot grant a route. Do not contact a controller
+to fill a gap. Test WR05 with missing route evidence and intact
+status, then with those conditions reversed.
 Recheck after restore. A missing return binding or stale intermediary
 record permits no direct discovery probe. Account for the interval
 from each activation to its exclusive end through pickup.

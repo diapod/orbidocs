@@ -1584,7 +1584,10 @@ korzystają ze wspólnego widoku kohorty. Brak statusu nie może wywołać
 zapytania o pojedynczą sprawę.
 Sprawdź, co pierwszy pośrednik może wywnioskować z czasu wymiany
 oraz publicznych certyfikatów i wpisów, nawet przy jednym odnowieniu.
-Poinformuj o tym ryzyku przed zapisem.
+Pobieraj publiczne dowody dostępności tras razem ze statusem według
+wspólnego harmonogramu dla całej kohorty czytelników. Przed zapisem
+wyjaśnij to ryzyko oraz to, że pośrednik obsługujący pobrania widzi
+węzeł czytelnika.
 
 Ostre osobiste zagrożenia wykryte przez lokalne Sensorium nadal powinny preferować
 lokalny tryb pomocy lub ścieżkę pomocy ratunkowej. Whisper służy rozproszonym

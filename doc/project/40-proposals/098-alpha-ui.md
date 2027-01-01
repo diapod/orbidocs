@@ -692,7 +692,11 @@ explain before enrollment and on material change that the first
 intermediary can compare a lone participant's traffic with public
 issue times and posts. It may infer the nym even for one renewal
 without seeing the issuer connection. An unrelated post can also
-match. Compare the warning with WR08 and N17 before enabling use.
+match. Under the proposed public fetch, the egress sees which node
+reads Whisper and when, including readers without nyms. It could
+compare presence with public posts across epochs. The common request
+for status and route evidence does not show which route was selected.
+Compare both warnings with WR05, WR08 and N17 before enabling use.
 
 For V3 explain that independent confirmation sees the current serious
 act and may see its context until the same deadline. The panel

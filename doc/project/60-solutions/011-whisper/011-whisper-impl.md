@@ -340,7 +340,9 @@ WC04/05/08/11.
 Exercise [WR01–WR08](../010-anon/whisper-accountable-routes.md#acceptance)
 with one participant per node. Compare the shared pool with a route
 that reaches only the two fronts of one issuer. Check scheduled
-discovery and return evidence. Compare the first intermediary's
+discovery and return evidence in the common public fetch. Include
+readers without nyms and verify that loss of a route proof causes
+no separate lookup. Compare the first intermediary's
 view with public times. Read status from the verified local cohort
 view. Check foreground requests, background refresh and
 restored watches for a direct issuer contact or a matter-specific

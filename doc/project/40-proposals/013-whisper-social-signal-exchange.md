@@ -1521,8 +1521,10 @@ requires protection for redemption, reply and renewal even if the
 rumor allows weaker transport. Readers use the common cohort view.
 Missing status cannot trigger a request for one matter.
 Review the first intermediary's timing inference against public
-certificates and posts even for one renewal. Show that risk before
-enrollment.
+certificates and posts even for one renewal. Fetch public route
+evidence with status on the same schedule for all cohort readers.
+Explain both timing inference and the visibility of the reading node
+to the public intermediary before enrollment.
 
 Acute personal emergencies detected through local Sensorium should still prefer a
 local help-mode or emergency-assistance path. Whisper is for correlation-worthy
