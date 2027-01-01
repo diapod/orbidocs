@@ -695,8 +695,13 @@ Only the earlier one can restore W1 at 450. Correcting at 400
 also leaves that basis unchanged. Test restoration at cut 600
 with a separate history booked only for 650. Preserve the
 unaffected topic and never rearm the point.
-Independent release uses no source
-weight. Keep its own authorization, holds and applicable
+For [P112-027](112-nymosium/hidden-use-finite-experiment.md#cases)
+derive these ordered histories independently, including a common
+coverage gap and ambiguous local withdrawal. Compare the eligible
+sets in the synthetic reference only. P112-029 must separately
+show that actual enforcement preserves the permitted views.
+Independent release uses no source weight.
+Keep its own authorization, holds and applicable
 publication restrictions in force.
 
 For [P112-025 r1](112-nymosium/hidden-use-counting-experiment.md#experiment)

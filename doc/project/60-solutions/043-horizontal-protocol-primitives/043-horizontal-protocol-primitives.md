@@ -172,6 +172,10 @@ view after settlement without exposing request activity.
 Keep the draw and count out of host evidence. An independent
 release never consumes a suggestion as proof. Both suggestion
 paths belong to one family. No new shared surface is admitted.
+Use [P112-027](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#closure)
+for the finite comparison and P112-029 for measured execution.
+Keep the independent P104-033 assessment with the candidate.
+No HF result alone permits extraction.
 
 ## Acceptance
 

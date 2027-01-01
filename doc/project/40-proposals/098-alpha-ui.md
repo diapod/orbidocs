@@ -1700,6 +1700,9 @@ before enrollment and on material change.
   Preview the bulletin, evidence authority, exact approved text,
   audience, expiry and effective withdrawal point. Require confirmation
   by default. Never preselect automation or transfer existing consent.
+  Supply the [P112-027 observer checks](112-nymosium/hidden-use-finite-experiment.md#views)
+  with the visible fields and scheduled absences for each mode.
+  Keep responses synthetic. Report P112-029 timing separately.
 - **[MV1, private Whisper thresholds](112-nymosium/private-threshold-counting.md#owner-view).**
   In a preview of P112-025 r1 show two matters with four other
   sources each. Even without a public change to either key, the

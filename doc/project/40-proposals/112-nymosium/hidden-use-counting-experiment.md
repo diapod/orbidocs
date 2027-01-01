@@ -621,56 +621,39 @@ for an absent comparator, an inapplicable check or another route's
 result. Preserve the [G1–G6 review](persona-proof-feasibility.md#verdicts)
 with its owners.
 
-### P112-027. Revision 2 execution plan {#action-run}
+### P112-027. Execution plan for P112-025 r2 {#action-run}
 
-1. Require independent P013 references for each enabled action.
-   Start with H without holds and one enabled action. Review H+hold
-   separately. Retain the r1 negative controls and the applicable
-   [manifest fields](#execution). Use the r2 overrides above.
-   Add the action revision, eligibility and authority for empty
-   inputs, text, public policy, common minimum and inventory,
-   rate law, K, independent audience snapshot, cover for each
-   place, cancellation custody, witness root update cadence and
-   padded byte length, dispatch calendar,
-   partition, group cap, closure fences, admissible history pairs,
-   observation alphabet, matched priors, both bounds, evidence
-   owners, residual comparison plan, loss model, utility gates,
-   matched strata, weights and denominators. Pin the last
-   permitted deliveries and every observation prefix.
-   Use the MS clock for suggestions and C-07 where inherited.
-   For HA05 pin the prior bulletin schedule, exact release
-   authorization, independent evidence, confirmation deadline
-   and offline share of the matched workload. Omit sampling,
-   allocation and count-specific fields for that route.
-2. Enumerate the finite model first. Keep true counts and injected
-   draws in the synthetic reference only. Before testing any
-   protected implementation require P112-017 view and retention
-   review, P104 review of the unobservable choice and evidence,
-   and separate P015 authority for new uses. Run [r2 checks](private-threshold-counting.md#suggestion-tests)
-   only on suggestions. Return the applicable MS results
-   separately from HA01–HA08. MS02 and requester probes apply
-   only to reminders.
-   Keep P112-026 reconciliation separate.
-   Clearance remains a [synthetic oracle](#scope).
-3. Repeat with all attempted combinations, including an old answer
-   alongside a new act. Require admission refusal for forbidden
-   overlap. Supply NP02 the authority and issuer controls, NP08
-   the effect and authorization histories, NP09 the observer and
-   composition results and NP10 the replay, expiry and cost checks.
-   Apply [HI01 for r2](#action-issuer). For independent release
-   alone prove that no use of counting is reachable. Report G1,
-   G4 and G5 evidence to P112-018 per route and joint view.
-   [P081-027](../081-horizontal-protocol-primitives.md#private-suggestions)
-   reviews reuse only after independent evidence.
+**2027-01-01.** The [P112-027 plan, revision 1 candidate](hidden-use-finite-experiment.md)
+covers the finite model and the [r1 execution split](#execution).
+P112-027 reports every assigned HA and MS check. It distinguishes
+modeled evidence from later [P112-029 measurements](hidden-use-finite-experiment.md#protected).
+These assignments leave both design decisions intact.
+
+1. Pin the [manifest](hidden-use-finite-experiment.md#manifest),
+   references, controls and thresholds before comparison. Start
+   with H without holds. Repeat under H+hold separately. Inherit
+   the applicable [r1 inputs](#execution), including Q and the
+   synthetic clearance oracle. Use the MS clock and C-07 where
+   inherited. For E omit sampling and counting inputs.
+2. Enumerate [each configuration](hidden-use-finite-experiment.md#cases)
+   and the joint views. Require admission refusal for forbidden
+   overlap. Follow the [route map](#action-map) and [HI01](#action-issuer).
+   Return MS separately. Leave P112-026 reconciliation independent.
+3. Apply [HF01–HF08](hidden-use-finite-experiment.md#acceptance)
+   and hand off per-route and joint results to P112-018 and
+   P081-027. P112-029 can nominate a candidate before
+   [P104-033](../104-post-quantum-cryptographic-migration.md#p104-033).
+   Require a valid run with a finite pass for that scope,
+   P112-017 review and favorable preflight before execution
+   of the protected trial. Require P015 authority for new uses.
+   Register residual tolerances, confidence rules and costs
+   before measurement.
 4. **Open before adoption.** Can the parties enforce the law and
    expiry without an observable branch or selective abort? Can
    they close exposure groups without retaining a map? Can the
    independent condition and its proof avoid encoding a private
-   choice? Require owner decisions on these issues. Before running,
-   register residual tolerances, confidence rules and utility targets.
-   The frozen finite bounds already apply to suggestions. All r2
-   feasibility verdicts remain `unresolved`. P112-027 owns the
-   unrun trials and cannot authorize a feature.
+   choice? Require owner decisions on these issues. Neither
+   experiment authorizes a feature.
 
 ### Design decision for revision 2 {#action-review}
 

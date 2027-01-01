@@ -103,6 +103,7 @@ identification also fails G1 here.
 | Whisper with P112-025 r2 invitation | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | HA01–HA03, HA06–HA08. Test hidden permission, I3 at acceptance, silence and overlapping opportunities. |
 | Whisper with P112-025 r2 reminder | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | HA01–HA02, HA04, HA06–HA08. Include private retrieval and a later independent publication. |
 | Whisper with P112-025 r2 independent release | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | HA05–HA06, HA08. Test evidence origin, publication authority and joint inference. This path supplies no evidence for counting or withdrawal from a count. |
+| Joint H actions in P112-025 r2 | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | Expand each [combination](hidden-use-finite-experiment.md#cases) separately, including two distinct groups of the same kind. Check controller overlap, selection, prior knowledge, refusal and composition. |
 | Opinion head and advance | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | NP03–04, NP09–10. Compare a rare pair, an unused request and a direct first author across reset and rollover. |
 | Thread opening and author line | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | NP02, NP05–07, NP09. Bind the hidden opening to one signed root. Compare the sole possible opener with an unused grant. |
 | Reply allowance | unresolved | unresolved | unresolved | unresolved | unresolved | unresolved | NP04–05, NP10. Compare denial and abandonment on a grant hit. Compare [one unavailable unit](#local-resolution) in `H+hold` with no hold in `H` under lost delivery. |
@@ -274,7 +275,7 @@ enforcement or privacy evidence keeps this alternative out of use.
 #### H and the first private count {#h-count}
 
 **Revision 2 review, 2026-12-31.** Keep [HA01–HA08](hidden-use-counting-experiment.md#action-tests)
-distinct from the controls below. Run the [P112-027 plan](hidden-use-counting-experiment.md#action-run)
+distinct from the controls below. Run the [P112-027 finite plan](hidden-use-finite-experiment.md#manifest)
 once per configuration. Follow the [route assignments](hidden-use-counting-experiment.md#action-map).
 Require [MS01–MS07](private-threshold-counting.md#suggestion-tests)
 only for suggestions, with MS02 only for reminders. Compare the joint owner
@@ -299,6 +300,17 @@ independence and the reader's view. Require no reachable count.
 For G5 check that authorization, replay and offline evidence
 reveal no additional fact. Do not transfer a result across the
 three actions, their combinations or the r1 control.
+
+**Evidence intake, 2027-01-01.** Apply the [record format](#verdicts)
+to each profile, enabled combination, role layout and input
+revision. Retain the HF01–HF08 coverage and counterexamples.
+The synthetic comparison can reject a variant. A finite pass
+alone leaves the corresponding gate unresolved. Only a valid
+run with a finite pass in scope can proceed to P112-029
+measurements after the required reviews. Record missing
+P112-029 measurements, [P104-033 review](../104-post-quantum-cryptographic-migration.md#p104-033)
+and voluntary behavior separately. Joint results require a fresh
+assessment even when every individual model passes.
 
 **Negative design result, 2026-12-31.** The [P112-025 r1 decision](hidden-use-counting-experiment.md#design-review)
 settles G1 for the two exact results, alone and together. Both

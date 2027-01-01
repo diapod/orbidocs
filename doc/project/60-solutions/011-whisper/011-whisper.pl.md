@@ -381,7 +381,12 @@ Status:
 
 **[P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-review)
 zamrożono na poziomie projektu 2026-12-31.**
-S011 dostarcza do P112-027 trzy odrębne modele odniesienia.
+S011 ma dostarczyć trzy niezależne modele odniesienia do
+[próby P112-027](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#references).
+Zaczynamy od przeglądu uprawnień i dowodów publikacji na
+podstawie niezależnego zdarzenia w P015-017 i P035-023.
+Oddzielamy wyniki modelu od pomiarów P112-029 i od obserwacji
+dobrowolnych zachowań.
 Żadna z tych funkcji nie wchodzi do alfy.
 
 - [P013-COORD-003](../../40-proposals/013-whisper-social-signal-exchange.pl.md#h-invitation)

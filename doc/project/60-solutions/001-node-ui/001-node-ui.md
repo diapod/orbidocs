@@ -497,7 +497,10 @@ Test silence, withdrawal order and expiry. In the
 accept only authorized timely messages. A pending reminder
 without fresh cancellation evidence stays hidden after restore.
 No group result appears for an empty or canceled place.
-Synthetic examples only.
+Use [P112-027](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#views)
+to compare synthetic recipient views, including the absence of a
+prompt. P112-029 measures candidate timing separately. Neither
+stage records real user choices.
 
 For the P112-025 r1 preview include [MV1](../../40-proposals/112-nymosium/private-threshold-counting.md#owner-view)
 before enrollment and on material change. Show what a counting owner

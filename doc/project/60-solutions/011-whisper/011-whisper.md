@@ -361,8 +361,12 @@ Status:
 
 **[P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-review)
 was frozen for design on 2026-12-31.**
-S011 provides three separate references to P112-027. None is
-available in Alpha.
+S011 is to supply three independent references for the
+[P112-027 finite model](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#references).
+Review independent release first with P015-017 and P035-023.
+Keep synthetic outcomes separate from P112-029 measurements
+and voluntary behavior.
+None of these functions is available in Alpha.
 
 - [P013-COORD-003](../../40-proposals/013-whisper-social-signal-exchange.md#h-invitation)
   can offer a discussion of an independently known topic, even

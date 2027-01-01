@@ -2011,6 +2011,45 @@ Neither excess use nor a colluding issuer may enable tracing or
 secret recovery. Assess post-quantum soundness and lasting
 unlinkability separately.
 A synthetic quota check cannot qualify the credential or proof.
+
+<a id="p104-033"></a>
+
+**P104-033. Independent H candidate review, 2027-01-01.**
+The P104 reviewer must be independent of the P112 implementation
+and run leads. P112-029 may nominate the candidate before this
+review. Use two returns for the same pinned implementation.
+
+1. **Before protected execution.** Verify a reviewed
+   [valid finite run and finite pass](112-nymosium/hidden-use-finite-experiment.md#closure)
+   for each exercised route, combination, H profile and role
+   layout. Missing or unresolved finite evidence blocks the
+   affected scope. Apply the [r2 review questions](#h-review-questions).
+   Pin the protocols, versions, cryptographic parameters and
+   key lifetimes. State the adversary's active capabilities,
+   allowed coalitions, fault assumptions and access to archived
+   traffic, backups and later compromises. Assess post-quantum
+   authenticity and soundness separately from lasting privacy
+   of archived evidence. State which claims lack support.
+   Review implementation assumptions and device budgets.
+   Record assumptions, prior reviews, instrumentation limits,
+   evidence obligations, exclusions and stopping rules. Require
+   separate P112-017 and applicable P015 and P035 review,
+   including P015-017 and P035-023 for independent release.
+   A favorable preflight applies only to the scoped synthetic
+   [P112-029 trial](112-nymosium/hidden-use-finite-experiment.md#protected).
+   Do not await that trial's measurements to issue the preflight.
+   Block an unreviewed variant, a standing rejection or missing
+   mandatory evidence. Revisit changes before relying on them.
+2. **After measurement.** Revisit the same questions on the
+   measured candidate. Compare actual observations and costs
+   with the precommitted plan, including failed and missing runs.
+   Return findings, limits, residual uncertainty and archive review
+   to P112-018 for each selected route and their joint views.
+   Record a blocking counterexample even when the preflight
+   prevented execution. No result admits a suite or service.
+
+<a id="h-review-questions"></a>
+
 For [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#action-run)
 review whether the atomic choice can resist bias, selective
 abort and replay without exposing the branch, draw or recoverable
@@ -2040,7 +2079,9 @@ offline proof separately. Check archives for cross-purpose links.
 Neither use inherits approval from a threshold attestation.
 
 For [P112-025 r1](112-nymosium/hidden-use-counting-experiment.md#handles)
-review P112-027 evidence for both independent input histories.
+review P112-027 controls for both independent input histories.
+Require measurements from P112-029 only where r2 reuses a
+mechanism. Do not execute rejected exact H paths.
 Check the H handle joins, X1 target binding and expiry on live
 and restored stores. Test a fork or omission against independently
 anchored [qualification coverage](112-nymosium/hidden-use-counting-experiment.md#coverage).
@@ -13232,8 +13273,9 @@ Repeat the matrix on the cutover build under P104-013.
 P104-009 records a superseded decision.
 Closing an implementation row requires its stated evidence.
 
-The post-Alpha [persona review](#persona-review) reports its evidence
-under [P112-018](112-nymosium.md#tracker). It stays outside P104-011.
+The post-Alpha [persona review](#persona-review), including
+[P104-033](#p104-033), reports its evidence under
+[P112-018](112-nymosium.md#tracker). It stays outside P104-011.
 
 | ID | Task | Status | Depends on | Acceptance / owners |
 | --- | --- | --- | --- | --- |
@@ -13254,6 +13296,7 @@ under [P112-018](112-nymosium.md#tracker). It stays outside P104-011.
 | P104-005 | AD Matrix mailbox v2 | in-progress (2026-12-18, [M4 qualified in the isolated federation](#p104-isolated-closeout), operational NTS open) | P104-003; P104-004; P104-018; P104-028 | [Twelve fresh rooms](#p104-mailbox-series) in the [ordered series](#p104-joined-order) supplied 84 signed PDUs and 24 exact restart reads. The [post-merge replay](#p104-review-1218) and [reader review](#p104-round-three) also checked replacement delivery. The [stock room](#p104-stock-default-window) retained all five events through E + W (48 hours). The [software profile](../60-solutions/023-artifact-delivery/023-artifact-delivery.md#mailbox-isolated-custody) leaves deployed retention and deadline-backed erasure open. S023, AD host and daemon signer owners retain the [criteria and history](#p104-005-tracker-history). |
 | P104-006 | Agora vault key wrap v2 | done (2026-12-18, [qualified in the isolated federation](#p104-agora-qualified)) | P104-003; P104-004; P104-028 | Both authorized readers recovered the original recording. See the [deployed measurements](#p104-recording-series), [restored readers](#p104-s027-device-recording), [post-merge replay](#p104-review-1218), [reader review](#p104-round-three) and [criteria and history](#p104-006-tracker-history). S027, S008 and recipient custody owners. |
 | P104-032 | DB10 writer admission inventory | in-progress (2026-12-18) | P104-004, P104-006 | The [storage review](#p104-role-storage-review) records 69 direct opens, including 43 requiring owner review. Classify indirect admission and residual writers, test effective settings and refusal before effects, and keep the [inventory check](node:tools/check_sqlite_opens.py) current. Storage and host owners. |
+| P104-033 | Independent review of the [protected H experiment](#p104-033) | todo | P112-027 valid run with scoped finite pass, candidate nominated by P112-029, P112-017 views and applicable owner reviews | P104 reviews the [r2 questions](#h-review-questions) and issues a preflight before protected execution, then assesses the same candidate against its registered limits. Review the applicable MS and HA cases, HI01, complete joint views, active faults, archive exposure, cost and expiry. Return separate preflight and measurement findings or a documented blocking rejection to P112-018. No dependency on P112-029 completion for preflight. |
 | P104-031 | Story-010 strict V2 recording on B | todo | P104-006 (V2 authority and writer) | [Two-node smoke](#p104-strict-vault-smoke) with private V2 authority, exact remote readback and the V1 refusal. S027 and S008 owners. |
 | P104-007 | Baseline peer session v2 (3DH X25519 and ML-KEM-768) | todo | P104-003; P104-004 | Start with a P014 schedule review covering static and ephemeral roles, ML-KEM direction, transcript, key confirmation and protection after later long-term key compromise. Qualify the reviewed baseline under P014. For any required static descriptor, publish an independent Rust/Python fixture and add the reviewed suite to P108 v1.x. Vector its derivation, public bytes and CID through generation and backup restore. Use a matching-CID equal-layout cross-family control when layouts coincide. Refuse envelope-key substitution, a reused static component at import, and a binding for another purpose. Freeze the signed hello/ack, selected profile and static suite, binding selection, ML-KEM direction and key confirmation after review of the 3DH/ML-KEM schedule. Update `protocol`, Schema Gate, `network` and the signer adapter together. Publish independently checked vectors for both peers covering the three ordered DH terms, ML-KEM contribution, signed transcript and confirmation, session ID and tx/rx keys. Exercise signed offers, observed direct-carrier groups and modified transcripts through the normal peer entries. Round-trip an encrypted session frame in both directions, cover a probe-only path and preserve v1 within its dated window. P104-013 owns the first composite-signed peer-message after identity cut-over. `network/tests/network_boundary.rs` and ordinary daemon/peer-runtime paths are acceptance entry points. P014, protocol, crypto and peer-runtime owners |
 | P104-008 | PQ participant, nym and routing role keys | done (2026-11-29, historical role recovery) | P104-004 (private P059 custody tranche); P104-012 | **2026-11-30 [historical qualification](#p104-008-historical-review).** File recovery and live receipt use a harness-supplied decoder and an explicitly authorized test caller. The first live family owns operator ingress and a closed decoder registry. P104-028 gates production activation. **2026-11-29 qualification.** Node `fab950e03fc3` passed the [historical recovery campaign](#xwing-role-recovery-qualification). **2026-11-29 scoped derivation and renewal.** Node `796223f67` reproduces the three X-Wing descriptors against independent role vectors, checks same-key renewal and models terminal revocation and loss of history in Lean. The crypto and identity library run passed 77 tests with three external-peer skips. **2026-11-29 owner decision.** Test activation after restart with preserved durable history. On a clean profile, require a successful local read using the independently delivered original binding, refusal of live operations and refusal to issue or renew. P104-004 owns post-loss activation with the first live family. **2026-11-29 participant derivation.** Node `f878546c047b` reproduced the P059 packed seed, full X-Wing public descriptor block and CID for the historical 12-word fixture. The independent generator uses Python BIP39/HKDF and the pinned BoringSSL peer. The identity library passed 27 tests, with one unrelated peer test skipped. This checkpoint covers derivation. Signer authorization and opening a retained ciphertext after daemon restart require separate evidence. The Genesis derivation slice is qualified in Node `257028450743`. Rust 1.88 and Python agree on the full 32-, 57- and 96-byte expansions from synthetic BIP39 material. The Guardian path generates 24 words, restores the same public key and refuses the historical 12-word participant phrase. The 12-word participant still restores its original identifier. The fresh scoped run passed 88 Rust and 41 Python tests. Retain the pre-backup binding as the independent expected key. The operator-local read leaves an unknown handle recovery-only and remains available after a known revocation, with a trace annotation. Network receive and new writes check current authority separately. Pin §7.3 sources, salt, full versioned labels and output lengths. Reproduce P059's 32-byte packed participant X-Wing seed in Rust and an independent implementation. Restore the phrase and each applicable backed-up role through its ordinary reader. After restart verify the original public key, descriptor CID and successful opening of a pre-backup fixture. Refuse a wrong seed or missing material and an all-zero X25519 result on the restored signer path. Record the [role recovery evidence](#xwing-freeze) alongside P104-003's interoperability results before suite freeze. Preserve legacy derivation vectors, the 12-word participant import, 24-word Guardian derivation from 256 bits shared with P105-014 (R5), and refusal of 12 words for a Guardian. Exercise nym/routing vault export and import with bindings signed by the respective scope's identity. A restored participant, nym or routing role has its X-Wing binding only. Exercise node identity through profile archive restore. P059, vault and profile recovery owners |

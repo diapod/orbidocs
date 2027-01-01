@@ -2893,6 +2893,17 @@ NP03–NP07, NP09 and the
 [NP10 handoff](../023-artifact-delivery/023-artifact-delivery.md#persona-handoff)
 before enabling each route. No additional author kind is active here.
 
+### Independent H release after Alpha (review only)
+
+For [P035-023](../../40-proposals/035-agora-topic-addressed-record-relay.md#h-release-review)
+and [P015-017](../../40-proposals/015-nym-certificates-and-renewal-baseline.md#h-release-authority)
+use the [P112-027 E reference](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#references).
+Test two independent readers against the same approved payload,
+audience and evidence at ordered commitment. Substituting a
+different issue or relying on a relay receipt alone must fail.
+No reminder, invitation or private source count is authority
+to publish. The finite reference adds no relay capability.
+
 ### Agora Post-MVP: Whisper Trace Carrier Contract
 
 Related schema:

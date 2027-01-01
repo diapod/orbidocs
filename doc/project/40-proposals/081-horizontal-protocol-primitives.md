@@ -892,8 +892,12 @@ Keep a covered completion even with no recipients. Test whether
 the [r2 observer controls](112-nymosium/hidden-use-counting-experiment.md#action-observers)
 survive reuse, including post-settlement cancellation. Require the
 [HA06–HA08 evidence](112-nymosium/hidden-use-counting-experiment.md#action-tests)
-and separate owner review before reuse. An independently evidenced
-release can reuse authority and replay checks only. It never uses
+and separate owner review before reuse. Compare the
+[P112-027 finite results](112-nymosium/hidden-use-finite-experiment.md#closure)
+with [P112-029 measurements](112-nymosium/hidden-use-finite-experiment.md#protected)
+under matching inputs. A symbolic cost cannot qualify a runtime.
+Release on independent evidence can reuse only the authority
+and replay checks. It never uses
 the probabilistic transition. [Private Reconciliation](#private-reconciliation)
 may check coverage without the branch. Keep P081-024's independence
 rule. Two H suggestions are one family. Defer extraction until a
@@ -1301,4 +1305,4 @@ Status values: `todo`, `in-progress`, `done`, `deferred`.
 | P081-024 | Decide [Private Reconciliation](#private-reconciliation) reuse | deferred | Assess the [P112-026 evidence](112-nymosium/private-reconciliation.md#acceptance) and independent consumer reports. Require distinct owners, mandates, units and retention clocks. Check independent closure, cohort isolation and omitted completion under PR01–PR04 and PR06. Record separate set and balance verdicts. Require PB07 or equivalent consumer evidence for amounts beyond the two synthetic PR05 branches. Defer extraction wherever evidence is missing. |
 | P081-025 | Review Room nonce order with P070 | todo | Use one durable replay store for X and Y. Compare wrong room, invalid proof, missing or false `nym/certificate-current`, denial after binding, concurrent use and restart. Prefer binding audience, context, verified subject and the required true claim before reservation. Record a dated owner decision and model changed transitions before implementation. Preserve Agora's record-bound retry and the one-shot Room rule after binding. Track actual caller evidence in [P115-012](115-scoped-subjects-and-identity-presentation.md#tracker). |
 | P081-026 | Enforce the [receiver window](#claim-window) | todo | P081 and consuming hosts pin lifetime and skew per operation. Check both intervals before reservation. Exercise zero, exact maximum, one tick over, short presentation under an oversized request, overflow, absent policy, clock boundaries, full store and restart. Assert refusal with no new reservation, preservation of live entries and ordinary reuse after expiry. Report Room and Agora separately. |
-| P081-027 | Compare [private suggestion](#private-suggestions) transitions | deferred | [P112-028](112-nymosium/private-threshold-counting.md#suggestion-review) froze the P112-024 r2 design. Await independent execution evidence from P112-027. Compare MS01–MS07 with HA01–HA04 and HA06–HA08 by route, including the shared outcome and fixed batches with no demand. Reject exposure through receipts, cancellation, recovery or a second opportunity. Separate interruption from completion and loss at delivery. Compare witness views after settlement. Use HA05 only to check separation of release authority. No common runtime or change to P081-024 on H evidence alone. |
+| P081-027 | Compare [private suggestion](#private-suggestions) transitions | deferred | [P112-028](112-nymosium/private-threshold-counting.md#suggestion-review) froze the P112-024 r2 design. Require [P112-027 finite evidence](112-nymosium/hidden-use-finite-experiment.md#closure), P112-029 measurements and the P104-033 assessment for any protected reuse. Compare MS01–MS07 with HA01–HA04 and HA06–HA08 by route, including the shared outcome and fixed batches with no demand. Reject exposure through receipts, cancellation, recovery or a second opportunity. Separate interruption from completion and loss at delivery. Compare witness views after settlement. Use HA05 only to check separation of release authority. No common runtime or change to P081-024 on H evidence alone. |

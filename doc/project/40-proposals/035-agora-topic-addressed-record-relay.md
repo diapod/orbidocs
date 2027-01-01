@@ -2903,12 +2903,28 @@ historical verification and apply the viewer's visibility policy
 separately. Do not infer access to every kind from a nym certificate.
 The existing M4 and Alpha rules keep their original scope.
 
+#### Independent bulletin release in H {#h-release-review}
+
+**P035-023. Post-Alpha review for [P013-ADC-014](013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release).**
+For the [P112-027 E reference](112-nymosium/hidden-use-finite-experiment.md#references),
+P035 and [P015-017](015-nym-certificates-and-renewal-baseline.md#h-release-authority)
+review the scheduled issue, exact payload, authorized
+audience and evidence at proposal and ordered publication. Distinguish
+prior authorization of the terms from the executor's later binding
+of the verified evidence revision. Check the two readers, withdrawal
+on either side of commit, substituted evidence and an offline author
+in both modes. A relay receipt alone grants no release authority.
+Review the design before E runs. Reassess the concrete path
+after nomination and before P112-029 execution. No change to
+existing admission or signing uses.
+
 #### Discussion admission tracker
 
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
 | P035-021 | Verify opinion and thread scopes after Alpha | deferred | P112-014, P015-015, P035-001, P035-003 | Replay [AU01–AU07](112-nymosium/authorship-continuity.md#acceptance) at both boundaries. Reject substituted advance proofs, forged openings, parent swaps, omitted or weakened policy requirements, wrong pairs, stale authority and unauthorized delivery. Check AU02 with both author modes and no private uniqueness key at the relay. Check a late first author at each cutoff and compare refused and abandoned drafts in AU03–AU04. Prove valid nested replies and idempotent root recovery. |
 | P035-022 | Verify [standing public authors](#persona-admission) after Alpha | deferred | P112-019, P015-016, P081-023, P035-021 | Exercise [NP01–NP07, NP09 and NP10](112-nymosium/persona-proof-feasibility.md#vectors) at producer, independent intake and readback. Test unknown profiles, direct copies and detached evidence loss. Replay applicable [profile cases](112-nymosium/persona-privacy-hidden-use.md#vectors) separately. Check an unpublished committed line across restart. No outward trace of the losing NP04 attempt. No publication after partial preparation, cancellation before handoff or unresolved commit. No extra source, rating or line. |
+| P035-023 | Review [independent publication in H](#h-release-review) after Alpha | todo | ADC-014 design, P112-025 r2 HA05, P035-001 and P035-003 | Before E runs, record the relay and two-reader rules for the exact audience, scheduled issue, evidence revision, ordered publication, offline verification and replay. Reject a substituted issue or a receipt as authority. Return the synthetic finding independently of P015-017 to P013-ADC-014 and P112-027. Recheck the nominated path for P104-033 before protected execution. |
 
 ## Open Questions
 

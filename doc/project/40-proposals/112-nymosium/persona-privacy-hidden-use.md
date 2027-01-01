@@ -499,8 +499,10 @@ without retaining real requests or proof transcripts.
    the design decision in [P112-017](../112-nymosium.md#tracker).
 2. P112-018 evaluates G1–G6 separately for each purpose and their
    composition. Review [r1 controls](hidden-use-counting-experiment.md#verdicts)
-   and [P112-027 r2 evidence](hidden-use-counting-experiment.md#action-run)
-   separately for each H configuration tested. Require the
+   and [P112-027 finite evidence](hidden-use-finite-experiment.md#views)
+   separately for each H configuration tested. Check the combined
+   role views, retention and scope before P112-029. Assess its
+   actual measurements separately from ideal operations. Require the
    applicable P112-003 review. A frozen matrix would specify
    permitted observations only. Missing proofs
    or measurements still block handoff to P112-019.

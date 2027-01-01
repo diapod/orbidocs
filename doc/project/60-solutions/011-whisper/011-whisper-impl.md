@@ -294,6 +294,13 @@ Status values:
 
 **[P112-025 r2](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-tests),
 design only.** Keep three deferred owner tasks for P112-027.
+For [HF01–HF08](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#acceptance)
+pin the P013 derivations before comparison. Start with ADC-014
+after P015-017 and P035-023 review. Reuse fixture formats and ordering
+vocabulary. Derive the reference logic and observer views without
+calling the P112 candidate. Preserve disabled and missing arms.
+Return per-profile and joint records. A deferred reference blocks
+only the cases that depend on it.
 
 | Work item | Status | Evidence / remaining work |
 | --- | --- | --- |
@@ -321,6 +328,14 @@ Count pending prompts lost during a witness outage separately
 from the settled decision. For HA05 and HA08 use confirmation
 as the baseline and derive both outcomes from ADC-014.
 No implementation evidence transfers from r1.
+
+The [P112-029 trial](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#protected)
+is `todo`. Nominate the candidate before P104-033 preflight.
+Execute only after a valid run with a finite pass for that
+scope, the applicable owner reviews and a favorable preflight.
+Repeat the exercised paths with the actual presentations, witness
+traffic, timing, load and recovery. No finite pass changes S011
+capability status or authorizes collection of user behavior.
 
 **Reference behavior for the r1 controls, 2026-12-31.**
 Use the procedures below to derive synthetic observations.
