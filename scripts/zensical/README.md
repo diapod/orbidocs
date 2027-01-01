@@ -1,12 +1,17 @@
-# Zensical migration · S0 to S11
+# Zensical migration · S0 to S14
 
-**Decision, 2027-01-01. Keep publishing with Material.** A combined Classic
+**2027-01-01. Production runs Zensical Classic.** [S14](S14.md)
+describes the automatic publication policy, the existing S13 freeze and
+the procedure for returning to Material.
+
+**Initial decision, superseded by S13.** Keep Material during evaluation.
+A combined Classic
 site can preserve our addresses with a staging adapter. Stock Disco cannot
 index that corpus with either separator tested. Separate default indexes fit
 today but lose cross-language retrieval and much of our PL and CS recall.
 
 [S2](S2.md) reproduced the shared Material index from Zensical HTML
-and tested the existing search interface in Chrome. It remains an
+and tested the existing search interface in Chrome. The S2 experiment remains an
 opt-in diagnostic with a separate output directory.
 
 [S3](S3.md) restores full localized menus, checks the rendered diagrams
@@ -19,15 +24,15 @@ Chrome tab. Material now shares the map and search-field fixes.
 
 [S5](S5.md) builds and checks the multilingual site independently from
 staged Markdown. The optional target keeps the shared search adapter and
-uses a reviewed Node link inventory. Material still publishes to Pages.
+uses a reviewed Node link inventory. S5 kept Material on Pages.
 
 [S6](S6.md) compares public fragments, menus and keyboard journeys against
 Material. It adds diagram links in text, names search results and checks
 the active language and result announcements with Orca.
 
 [S7](S7.md) runs Material and Classic in parallel on a single validation
-runner. Both sites stay on that runner. Pages continues to publish the
-Material build from `public`.
+runner. Both sites stay on that runner. At S7 the separate Pages workflow
+still published Material from `public`.
 
 [S8](S8.md) exercises redirects, conditional requests and a warm browser
 across a local HTTPS switch and return. Cloudflare passed the
@@ -44,7 +49,10 @@ inventory from the public Material build.
 
 [S11](S11.md) adds opt-in preparation of verified switch and return
 archives from the published Material revision. The manual selector
-defaults to verification. Production continues on Material.
+defaults to verification. S12 qualified a hosted pair and rehearsed it
+locally over HTTPS. S13 deployed Classic, restored Material after cached
+404s and then switched successfully with the same pair.
+[S14](S14.md) extends the selector to new pairs from the Pages workflow.
 
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,

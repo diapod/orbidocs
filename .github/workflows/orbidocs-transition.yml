@@ -13,7 +13,7 @@ on:
         default: verify
         required: true
       pair_run:
-        description: Successful public validation run ID with the reviewed pair
+        description: Successful public Pages or legacy validation run ID with the reviewed pair
         type: string
         required: true
       manifest_sha256:
@@ -77,4 +77,4 @@ jobs:
     steps:
       - name: Publish the verified Pages artifact
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

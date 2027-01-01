@@ -3,6 +3,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from transition import EXTRAS, inventory, stage
 
@@ -29,6 +30,10 @@ class Sites(unittest.TestCase):
                 (self.classic / name).write_text(name)
                 html.write(f'<script src="/{name}"></script>')
 
+        css = "assets/stylesheets/main.a.min.css"
+        self.pins = {css: inventory(self.material)[css]}
+        self.enterContext(patch("transition.cached_assets", return_value=self.pins))
+
 
 class Transition(Sites):
     def prepare(self):
@@ -45,6 +50,16 @@ class Transition(Sites):
         self.assertEqual(report["classic"]["retained"], {css: before[css]})
         self.assertEqual(inventory(self.output / "classic"), candidate | {css: before[css]})
         with self.assertRaises(FileExistsError):
+            self.prepare()
+
+    def test_old_tab_dependency_missing_from_both_sites(self):
+        self.pins["assets/retired.js"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "cached asset"):
+            self.prepare()
+
+    def test_changed_versioned_asset_under_existing_url(self):
+        (self.material / "assets/stylesheets/main.a.min.css").write_text("different")
+        with self.assertRaisesRegex(ValueError, "cached asset"):
             self.prepare()
 
     def test_cache_collision(self):

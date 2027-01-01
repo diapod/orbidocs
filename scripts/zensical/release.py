@@ -17,6 +17,7 @@ from transition import digest, stage
 
 TARGETS = ("classic", "rollback")
 SCHEMA = "orbidocs.pages-pair.v1"
+PUBLIC_PAIR = "orbidocs.pages-pair.v2"
 PAIR = "orbidocs-pages-pair"
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -56,11 +57,16 @@ def contents(path):
 
 
 def prepare(material, classic, published, output, source, pages_run):
+    baseline = dict(schema=SCHEMA, pages_run=pages_run, published_sha256=checksum(published))
+    return build_pair(material, classic, output, source, baseline, digest(contents(published)))
+
+
+def build_pair(material, classic, output, source, provenance, published_inventory=None):
     output.mkdir()
     with TemporaryDirectory(prefix="orbidocs-pair-") as tmp:
         trees = Path(tmp) / "sites"
         report = stage(material, classic, trees)
-        if digest(contents(published)) != report["rollback"]["original"]:
+        if published_inventory is not None and published_inventory != report["rollback"]["original"]:
             raise ValueError("Material differs from the published Pages artifact")
         for target in TARGETS:
             site = trees / target
@@ -69,24 +75,24 @@ def prepare(material, classic, published, output, source, pages_run):
             path = output / f"{target}.tar"
             with path.open("xb") as stream:
                 sizes = measure(site, stream)
-            if not check({target: sizes}) or digest(contents(path)) != report[target]["staged"]:
+            files = contents(path)
+            if not check({target: sizes}) or digest(files) != report[target]["staged"]:
                 raise ValueError(f"Archive differs from checked tree or exceeds budget: {target}")
             report[target].update(sizes=sizes, sha256=checksum(path))
     manifest = output / "manifest.json"
-    manifest.write_text(json.dumps(dict(schema=SCHEMA, source=source, pages_run=pages_run,
-                                        published_sha256=checksum(published), targets=report),
+    manifest.write_text(json.dumps(dict(**provenance, source=source, targets=report),
                                    indent=2, sort_keys=True) + "\n")
     return checksum(manifest)
 
 
-def verify(pair, pin, source, operation):
+def verify(pair, pin, source, operation, schema=SCHEMA):
     if operation not in (*TARGETS, "verify"):
         raise ValueError("Unknown operation")
     path = pair / "manifest.json"
     if checksum(path) != pin:
         raise ValueError("Wrong manifest digest")
     manifest = json.loads(path.read_bytes())
-    if (manifest["schema"] != SCHEMA or manifest["source"] != source
+    if (manifest["schema"] != schema or manifest["source"] != source
             or set(manifest["targets"]) != set(TARGETS)):
         raise ValueError("Wrong release identity")
     # Require a usable return before switching. A damaged candidate must
@@ -107,8 +113,8 @@ def verify(pair, pin, source, operation):
     return manifest
 
 
-def select(pair, pin, source, operation, output):
-    manifest = verify(pair, pin, source, operation)
+def select(pair, pin, source, operation, output, schema=SCHEMA):
+    manifest = verify(pair, pin, source, operation, schema)
     if operation != "verify":
         output.mkdir()
         dest = output / "artifact.tar"
@@ -119,15 +125,16 @@ def select(pair, pin, source, operation, output):
 
 
 def check_run(run, repo, number, revision, preparing):
-    workflow = "pages" if preparing else "schema-validation"
-    events = ("push", "workflow_dispatch") if preparing else ("workflow_dispatch",)
+    pages = run["path"] == ".github/workflows/orbidocs-pages.yml"
+    legacy = run["path"] == ".github/workflows/orbidocs-schema-validation.yml"
     if (str(run["id"]) != number or run["head_repository"]["full_name"] != repo
             or run["head_branch"] != "public" or (revision and run["head_sha"] != revision)
-            or run["path"] != f".github/workflows/orbidocs-{workflow}.yml"
-            or run["event"] not in events
+            or not (pages or (legacy and not preparing))
+            or run["event"] not in (("push", "workflow_dispatch") if pages else ("workflow_dispatch",))
             or run["status"] != "completed" or run["conclusion"] != "success"
             or run["run_attempt"] != 1):
         raise ValueError("Require successful first attempt of the expected public workflow and revision")
+    return PUBLIC_PAIR if pages else SCHEMA
 
 
 def download(number, revision, preparing, dest):
@@ -136,33 +143,62 @@ def download(number, revision, preparing, dest):
     repo = os.environ["GITHUB_REPOSITORY"]
     run = json.loads(subprocess.check_output(
         ["gh", "api", f"repos/{repo}/actions/runs/{number}"]))
-    check_run(run, repo, number, revision, preparing)
+    schema = check_run(run, repo, number, revision, preparing)
     subprocess.run(["gh", "run", "download", number, "-R", repo, "--name",
                     "github-pages" if preparing else PAIR, "--dir", dest], check=True)
-    return run["head_sha"]
+    return run["head_sha"], schema
+
+
+def package(root, source, mode):
+    """Prepare a fresh pair from the two validated checkouts on this runner."""
+    pair = root / PAIR
+    pin = build_pair(ROOT / "output/html-i18n", ROOT.parent / "classic/output/html-zensical",
+                     pair, source, dict(schema=PUBLIC_PAIR))
+    operation = "classic" if mode == "publish" else "verify"
+    manifest = select(pair, pin, source, operation, root / "selected", PUBLIC_PAIR)
+    return pin, manifest
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("prepare", "verify", *TARGETS))
+    parser.add_argument("operation", choices=("package", "prepare", "verify", *TARGETS))
     args = parser.parse_args()
     env = os.environ
-    if (env["GITHUB_REF"] != "refs/heads/public" or env["GITHUB_EVENT_NAME"] != "workflow_dispatch"
-            or env["GITHUB_RUN_ATTEMPT"] != "1"):
-        raise ValueError("Fresh manual public dispatch required")
+    if env["GITHUB_REF"] != "refs/heads/public" or env["GITHUB_RUN_ATTEMPT"] != "1":
+        raise ValueError("Fresh public run required")
     root = Path(env["RUNNER_TEMP"])
-    preparing = args.operation == "prepare"
+    if args.operation == "package":
+        mode = env["PAGES_MODE"]
+        event = env["GITHUB_EVENT_NAME"]
+        if ((event, mode) not in {("push", "publish"), ("workflow_dispatch", "publish"),
+                                  ("workflow_dispatch", "verify")}
+                or (mode == "publish" and env["APPROVED_PAIR"])):
+            raise ValueError("Unexpected or frozen Pages publication")
+        source = dict(repository=env["GITHUB_REPOSITORY"], revision=env["GITHUB_SHA"],
+                      run=env["GITHUB_RUN_ID"])
+        pin, manifest = package(root, source, mode)
+    else:
+        if env["GITHUB_EVENT_NAME"] != "workflow_dispatch":
+            raise ValueError("Manual public dispatch required")
+        pin, manifest = transition(root, env, args.operation)
+    with open(env["GITHUB_STEP_SUMMARY"], "a") as out:
+        print(f"### Pages {args.operation}\n\nManifest SHA-256 `{pin}`\n", file=out)
+        print("```json", json.dumps(manifest, indent=2), "```", sep="\n", file=out)
+
+
+def transition(root, env, operation):
+    preparing = operation == "prepare"
     number = env["SOURCE_RUN"]
     # A branch advance during the freeze must not strand the tested return.
-    revision = None if args.operation == "rollback" else env["GITHUB_SHA"]
+    revision = None if operation == "rollback" else env["GITHUB_SHA"]
     pin = env.get("MANIFEST_SHA256", "")
     if not preparing and not re.fullmatch("[0-9a-f]{64}", pin):
         raise ValueError("Expected the reviewed manifest SHA-256")
-    if args.operation in TARGETS and env.get("APPROVED_PAIR") != pin:
+    if operation in TARGETS and env.get("APPROVED_PAIR") != pin:
         raise ValueError("The repository has not enabled this exact pair")
     with TemporaryDirectory(dir=root) as tmp:
         incoming = Path(tmp)
-        revision = download(number, revision, preparing, incoming)
+        revision, schema = download(number, revision, preparing, incoming)
         source = dict(repository=env["GITHUB_REPOSITORY"], revision=revision,
                       run=env["GITHUB_RUN_ID"] if preparing else number)
         if preparing:
@@ -171,10 +207,8 @@ def main():
                           incoming / "artifact.tar", pair, source, number)
             manifest = verify(pair, pin, source, "verify")
         else:
-            manifest = select(incoming, pin, source, args.operation, root / "selected")
-        with open(env["GITHUB_STEP_SUMMARY"], "a") as out:
-            print(f"### Pages {args.operation}\n\nManifest SHA-256 `{pin}`\n", file=out)
-            print("```json", json.dumps(manifest, indent=2), "```", sep="\n", file=out)
+            manifest = select(incoming, pin, source, operation, root / "selected", schema)
+        return pin, manifest
 
 
 if __name__ == "__main__":

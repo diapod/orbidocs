@@ -8,7 +8,8 @@ import unittest
 from unittest.mock import patch
 
 from pages_size import measure
-from release import TARGETS, check_run, checksum, contents, main, prepare, select
+from release import (PAIR, PUBLIC_PAIR, SCHEMA, TARGETS, check_run, checksum, contents,
+                     main, prepare, select)
 from transition import inventory
 from transition_tests import Sites
 
@@ -128,12 +129,91 @@ class Release(Sites):
                     contents(self.base)
 
 
+class PublicPair(Sites):
+    def setUp(self):
+        super().setUp()
+        self.tmp = self.output.parent
+        self.root = self.tmp / "material"
+        shutil.copytree(self.material, self.root / "output/html-i18n")
+        shutil.copytree(self.classic, self.tmp / "classic/output/html-zensical")
+        self.source = dict(repository="org/docs", revision="a" * 40, run="42")
+        self.env = dict(PATH=os.environ["PATH"], GITHUB_REPOSITORY="org/docs",
+                        GITHUB_REF="refs/heads/public",
+                        GITHUB_EVENT_NAME="push", GITHUB_RUN_ATTEMPT="1", GITHUB_RUN_ID="42",
+                        GITHUB_SHA=self.source["revision"], RUNNER_TEMP=str(self.tmp),
+                        GITHUB_STEP_SUMMARY=str(self.tmp / "summary"),
+                        APPROVED_PAIR="", PAGES_MODE="publish")
+
+    def run_package(self, **changes):
+        with (patch.dict(os.environ, self.env | changes, clear=True),
+              patch("sys.argv", ["release.py", "package"]), patch("release.ROOT", self.root),
+              patch("release.subprocess.run") as privacy):
+            main()
+            self.assertEqual(privacy.call_count, 2)
+        pair = self.tmp / PAIR
+        pin = checksum(pair / "manifest.json")
+        self.assertIn(pin, (self.tmp / "summary").read_text())
+        return pair, pin
+
+    def test_push_stages_classic_and_manual_return_recovers_same_revision(self):
+        pair, pin = self.run_package()
+        self.assertEqual(checksum(self.tmp / "selected/artifact.tar"), checksum(pair / "classic.tar"))
+        with self.assertRaisesRegex(ValueError, "identity"):
+            select(pair, pin, self.source, "verify", self.output, SCHEMA)
+        report = select(pair, pin, self.source, "rollback", self.output, PUBLIC_PAIR)
+        self.assertNotIn("published_sha256", report)
+        self.assertEqual(checksum(self.output / "artifact.tar"), checksum(pair / "rollback.tar"))
+        self.assertEqual(contents(self.output / "artifact.tar"),
+                         inventory(self.material) | report["targets"]["rollback"]["retained"])
+
+    def test_frozen_rehearsal_saves_pair_without_pages_upload(self):
+        pair, pin = self.run_package(GITHUB_EVENT_NAME="workflow_dispatch", PAGES_MODE="verify",
+                                     APPROVED_PAIR="b" * 64)
+        select(pair, pin, self.source, "verify", self.output, PUBLIC_PAIR)
+        self.assertFalse((self.tmp / "selected").exists())
+        self.assertFalse(self.output.exists())
+
+    def test_manual_publish_can_be_restored_by_the_transition_workflow(self):
+        pair, pin = self.run_package(GITHUB_EVENT_NAME="workflow_dispatch")
+        run = dict(id=42, head_repository=dict(full_name="org/docs"), head_branch="public",
+                   head_sha=self.source["revision"], event="workflow_dispatch",
+                   path=".github/workflows/orbidocs-pages.yml",
+                   status="completed", conclusion="success", run_attempt=1)
+        self.output.mkdir()
+        env = self.env | dict(GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_RUN_ID="43",
+                              GITHUB_SHA="b" * 40, SOURCE_RUN="42", MANIFEST_SHA256=pin,
+                              APPROVED_PAIR=pin, RUNNER_TEMP=str(self.output))
+
+        def fetch(argv, check):
+            self.assertEqual(argv[-3:-1], [PAIR, "--dir"])
+            shutil.copytree(pair, argv[-1], dirs_exist_ok=True)
+
+        with (patch.dict(os.environ, env, clear=True), patch("sys.argv", ["release.py", "rollback"]),
+              patch("release.subprocess.check_output", return_value=json.dumps(run)),
+              patch("release.subprocess.run", side_effect=fetch)):
+            main()
+        self.assertEqual(checksum(self.output / "selected/artifact.tar"), checksum(pair / "rollback.tar"))
+
+    def test_no_packaging_outside_public_or_during_publication_freeze(self):
+        for changes in (dict(GITHUB_REF="refs/heads/main"), dict(GITHUB_RUN_ATTEMPT="2"),
+                        dict(GITHUB_EVENT_NAME="pull_request"), dict(PAGES_MODE="rollback"),
+                        dict(APPROVED_PAIR="b" * 64), dict(APPROVED_PAIR="invalid"),
+                        dict(GITHUB_EVENT_NAME="workflow_dispatch", APPROVED_PAIR="b" * 64)):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.run_package(**changes)
+            self.assertFalse((self.tmp / PAIR).exists())
+            self.assertFalse((self.tmp / "selected").exists())
+
+
 class Provenance(unittest.TestCase):
     def test_only_successful_public_producer_at_expected_revision(self):
         run = dict(id=41, head_repository=dict(full_name="org/docs"), head_branch="public",
                    head_sha="abc", path=".github/workflows/orbidocs-pages.yml", event="push",
                    status="completed", conclusion="success", run_attempt=1)
         check_run(run, "org/docs", "41", "abc", True)
+        for event in ("push", "workflow_dispatch"):
+            self.assertEqual(check_run(run | dict(event=event), "org/docs", "41", "abc", False),
+                             PUBLIC_PAIR)
         for changes in (dict(head_branch="main"), dict(head_sha="def"), dict(path="other"),
                         dict(event="pull_request"), dict(head_repository=dict(full_name="fork/docs")),
                         dict(id=42), dict(status="in_progress"), dict(conclusion="failure"),
@@ -143,7 +223,8 @@ class Provenance(unittest.TestCase):
         validation = run | dict(path=".github/workflows/orbidocs-schema-validation.yml")
         with self.assertRaises(ValueError):
             check_run(validation, "org/docs", "41", "abc", False)
-        check_run(dict(validation, event="workflow_dispatch"), "org/docs", "41", "abc", False)
+        self.assertEqual(check_run(dict(validation, event="workflow_dispatch"),
+                                   "org/docs", "41", "abc", False), SCHEMA)
 
     def test_no_download_without_explicit_release_scope(self):
         env = dict(GITHUB_REF="refs/heads/public", GITHUB_EVENT_NAME="workflow_dispatch",

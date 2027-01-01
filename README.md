@@ -138,8 +138,8 @@ runs the two builds in parallel in separate checkouts, then checks the
 staged inputs and the finished sites. See [S7](scripts/zensical/S7.md)
 for local reproduction and the [migration measurements](scripts/zensical/README.md)
 for the browser and accessibility checks. [S8](scripts/zensical/S8.md)
-rehearses the HTTPS switch and return with cached pages. Material remains
-the Pages publication path. The [S8 redirect criteria](scripts/zensical/S8.md#redirect-criteria)
+rehearses the HTTPS switch and return with cached pages. [S14](scripts/zensical/S14.md)
+retains Material for recovery. The [S8 redirect criteria](scripts/zensical/S8.md#redirect-criteria)
 apply to `docs.orbiplex.ai`. The GitHub alias has a separate infrastructure issue.
 
 [S9](scripts/zensical/S9.md) trims indentation in both static menus.
@@ -268,7 +268,16 @@ make i18n-docs
 make html-dev
 ```
 
-### Build multilingual HTML site
+### Build the multilingual sites
+
+Use the [Classic environment](scripts/zensical/S5.md) for the public renderer.
+
+```sh
+make html-zensical
+make check-zensical
+```
+
+For the Material reference, run the following separately in the same checkout.
 
 ```sh
 make html-i18n
@@ -288,14 +297,14 @@ switch stays available on every page. The gate also checks that search
 accepts an empty query, including on the error page.
 
 To check search after the multilingual build, run
-`node scripts/check_published_search.mjs output/html-i18n` with Node.js 18
+`node scripts/check_published_search.mjs output/html-zensical` with Node.js 18
 or newer. It exercises the generated Material worker on the three versions
 of the Vision document. It needs no npm packages or network access.
 
 The shared index keeps Polish `i`, Czech `a` and English `of` searchable
-inside quoted queries. Material's bundled Lunr has no Polish or Czech
-stemmer. Search preserves diacritics and supports prefixes. It does not
-match all inflected forms. Some MkDocs installations omit package file
+inside quoted queries. Both renderers use the same Polish and Czech
+inflection dictionaries. Search preserves diacritics and supports prefixes.
+It does not match all inflected forms. Some MkDocs installations omit package file
 metadata, triggering a Lunr language detection warning even when the
 worker and the multilingual index work. Check the generated site before
 diagnosing missing results from that warning alone.
@@ -316,19 +325,22 @@ block below exposes the same ID to MkDocs and the browser.
 make html
 ```
 
-`html` remains as a compatibility alias for `html-dev`. The canonical user-facing
-site is `html-i18n`.
+`html` remains a compatibility alias for `html-dev`. Use `html-zensical`
+for a preview of the public renderer.
 
 ## GitHub Pages
 
-The repository includes a GitHub Actions workflow that:
+The [Pages workflow](.github/workflows/orbidocs-pages.yml) runs the shared
+documentation gates on each push to `public` when publication is enabled.
+It retains a verified Zensical Classic and Material pair from that revision
+before deploying the exact Classic archive. Manual runs default to
+`verify`, which saves both archives without deploying.
 
-- triggers on pushes to the `public` branch,
-- validates schemas,
-- regenerates schema docs,
-- builds the multilingual site with `make html-i18n`,
-- checks search, local links, privacy and the site and archive size budgets,
-- deploys `output/html-i18n` to GitHub Pages.
+**A nonempty repository variable `ORBIDOCS_PAGES_PAIR` pauses ordinary
+publication.** The [S14 operator procedure](scripts/zensical/S14.md)
+covers activation, recovery and the lifetime of the retained artifacts.
+The [manual selector](.github/workflows/orbidocs-transition.yml) requires
+the exact manifest hash and producing run for a switch or return.
 
 For the custom domain:
 
@@ -350,8 +362,11 @@ make output
   - developer single-site build
   - output: `output/html`
 - `make html-i18n`
-  - canonical multilingual build
+  - multilingual Material reference
   - output: `output/html-i18n`
+- `make html-zensical`
+  - multilingual Zensical Classic build
+  - output: `output/html-zensical`
 - `make output`
   - PDF artifact build
   - output: `output/pdf`

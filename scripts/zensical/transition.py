@@ -55,6 +55,11 @@ def carry(source, target, needed, classic_source):
     return {name: source[name] for name in sorted(missing)}
 
 
+def cached_assets():
+    """Keep immutable dependencies referenced by tabs from the S13 switch."""
+    return json.loads(Path(__file__).with_name("cached-assets.json").read_bytes())
+
+
 def stage(material, classic, output):
     roots = (material.resolve(), classic.resolve())
     if output.is_symlink():
@@ -77,6 +82,7 @@ def stage(material, classic, output):
         raise ValueError(f"Cache collision at shared paths: {changed}")
     forward = carry(a, b, dependencies(material, a), False)
     backward = carry(b, a, dependencies(classic, b), True)
+    pins = cached_assets()
     output.mkdir()
     report = {}
     for label, site, prior, files, extra in (
@@ -87,7 +93,11 @@ def stage(material, classic, output):
         shutil.copytree(site, dest)
         for name in extra:
             shutil.copy2(prior / name, dest / name)
-        if inventory(dest) != files | extra:
+        staged = inventory(dest)
+        for name, expected in pins.items():
+            if staged.get(name) != expected:
+                raise ValueError(f"Missing or changed cached asset for {label}: {name}")
+        if staged != files | extra:
             raise ValueError(f"Staged bytes differ for {label}")
         report[label] = dict(original=digest(files), staged=digest(files | extra),
                              files=len(files), retained=extra)

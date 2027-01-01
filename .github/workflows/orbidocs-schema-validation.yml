@@ -37,6 +37,12 @@ on:
       - "DOCS-I18N.md"
       - "TRACEABILITY.md"
       - ".github/workflows/orbidocs-*.yml"
+  workflow_call:
+    inputs:
+      pages_mode:
+        description: Prepare the public pair and optionally stage Classic for Pages
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       material_run:
@@ -138,11 +144,27 @@ jobs:
           SOURCE_RUN: ${{ inputs.material_run }}
         run: python scripts/zensical/release.py prepare
 
+      - name: Verify the new Classic release and its Material return
+        if: inputs.pages_mode != ''
+        env:
+          PAGES_MODE: ${{ inputs.pages_mode }}
+          APPROVED_PAIR: ${{ vars.ORBIDOCS_PAGES_PAIR }}
+        run: python scripts/zensical/release.py package
+
       - name: Retain the verified pair for review outside Pages
-        if: github.event_name == 'workflow_dispatch' && inputs.material_run != ''
+        if: inputs.pages_mode != '' || (github.event_name == 'workflow_dispatch' && inputs.material_run != '')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: orbidocs-pages-pair
           path: ${{ runner.temp }}/orbidocs-pages-pair/
           if-no-files-found: error
           retention-days: 30
+
+      - name: Upload the exact Classic TAR after retaining the return
+        if: inputs.pages_mode == 'publish' && vars.ORBIDOCS_PAGES_PAIR == ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/selected/artifact.tar
+          if-no-files-found: error
+          retention-days: 1

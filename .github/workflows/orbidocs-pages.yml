@@ -2,119 +2,57 @@ name: Orbidocs Pages
 
 on:
   push:
-    branches:
-      - public
-    paths:
-      - ".github/workflows/orbidocs-pages.yml"
-      - "doc/**"
-      - "scripts/**"
-      - "styles/**"
-      - "overrides/**"
-      - "Makefile"
-      - "mkdocs.yml"
-      - "mkdocs.i18n.yml"
-      - "requirements-docs.txt"
-      - "README.md"
-      - "AGENTS.md"
-      - "DOCS-I18N.md"
-      - "TRACEABILITY.md"
+    branches: [public]
   workflow_dispatch:
+    inputs:
+      operation:
+        description: Prepare a checked pair only, or publish Classic
+        type: choice
+        options: [verify, publish]
+        default: verify
+        required: true
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
+# A frozen push or rehearsal must not displace a pending recovery.
 concurrency:
-  group: ${{ vars.ORBIDOCS_PAGES_PAIR != '' && github.run_id || 'orbidocs-pages' }}
+  group: ${{ (vars.ORBIDOCS_PAGES_PAIR != '' || inputs.operation == 'verify' || github.ref != 'refs/heads/public' || github.run_attempt != '1') && github.run_id || 'orbidocs-pages' }}
   cancel-in-progress: false
-
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
   build:
-    # Freeze ordinary publication while a reviewed transition pair is active.
-    if: vars.ORBIDOCS_PAGES_PAIR == ''
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: "pip"
-          cache-dependency-path: requirements-docs.txt
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Install documentation toolchain
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements-docs.txt
-
-      - name: Verify documentation privacy boundaries
-        run: |
-          make test-document-privacy
-          make check-no-absolute-local-paths
-
-      - name: Verify Mermaid diagram links
-        run: make check-mermaid-links
-
-      - name: Parse and render Mermaid diagrams
-        run: make check-mermaid-syntax
-
-      - name: Test capability catalogue generation and drift detection
-        run: make test-capability-registry-docs
-
-      - name: Check that every schema page has exactly one source
-        run: make check-schema-pages
-
-      - name: Verify generated documentation artifacts
-        run: |
-          make docs-gen
-          git diff --exit-code -- \
-            doc/COVERAGE.md \
-            doc/normative/40-constitution/constitution-index.v1.json \
-            doc/schemas-gen \
-            doc/project/60-solutions/CAPABILITY-MATRIX.en.md \
-            doc/project/60-solutions/CAPABILITY-MATRIX.pl.md
-
-      - name: Validate schemas
-        run: make validate-schemas
-
-      - name: Build multilingual site
-        run: make html-i18n
-
-      - name: Verify multilingual search workers and dictionaries
-        run: make check-published-search
-
-      - name: Verify local links and anchors in the multilingual site
-        run: make check-published-links
-
-      - name: Verify published pages and search index privacy
-        run: make check-published-privacy
-
-      - name: Check published site and uncompressed Pages archive sizes
-        run: make check-pages-size
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: output/html-i18n
+    if: >-
+      github.ref == 'refs/heads/public' && github.run_attempt == '1' &&
+      (inputs.operation == 'verify' || vars.ORBIDOCS_PAGES_PAIR == '')
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/orbidocs-schema-validation.yml
+    with:
+      pages_mode: ${{ github.event_name == 'push' && 'publish' || inputs.operation }}
 
   deploy:
-    runs-on: ubuntu-latest
     needs: build
+    if: >-
+      github.ref == 'refs/heads/public' && github.run_attempt == '1' &&
+      vars.ORBIDOCS_PAGES_PAIR == '' &&
+      (github.event_name == 'push' || inputs.operation == 'publish')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Refuse a superseded public revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/public" --jq .object.sha)
+          test "$current" = "$GITHUB_SHA"
+
+      - name: Publish the checked Classic archive
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
