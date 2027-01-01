@@ -357,6 +357,27 @@ Require the issuer trace for non-overlap even if the readers
 cannot link S to S2. Repeat WB05/10 and WC11 on the admitted
 family. The legacy exact-exclusion example cannot qualify it.
 
+#### Participant publication (DOK-09 candidate) {#participant-publication}
+
+Run [PP01–PP08](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-publication.md#acceptance)
+at C0/C1. Keep the older applicant and recipient tests for
+their own families. Add one owner check at certification choice,
+applicant projection and participant work read, ahead of any
+private disclosure. Preserve the active enrollment and the exact
+operation through held signing, handoff and result release.
+Reuse the local author index, P035 journal and private execution
+origin. Bind the origin at the ordinary producer before sealing.
+Test every worker through the participant owner, including
+reconciliation and stop. A guard only at POST misses disclosure
+and adoption. Do not select operator storage on recovery.
+
+Use the same traces for a pure owner decision and the host.
+Change only the operation reference, enrollment, activation,
+receiver or grant. A missing comparison must expose a failing
+control. Show a fresh authorized read after logout without
+restoring the return key. Replay WC03/06/09/10/11 and demonstrate
+both WC01 directions with independent receivers before release.
+
 #### Current standing and closure (DOK-05 candidate) {#whisper-standing}
 
 Reuse the admitted projection and per-epoch evaluator with the

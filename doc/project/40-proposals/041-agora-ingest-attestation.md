@@ -683,6 +683,13 @@ If adopted, the next artifacts should be:
    memarium custody, reputation, workflow sinks, seed-directory
    writes), and an explicit non-goal of holding private keys.
 
+**Whisper participant candidate (DOK-09).** For [PP07](015-nym-certificates-and-renewal-baseline/participant-publication.md#admission)
+verify presenter authority independently of the participant's
+local right to use a module. Neither implies the other. Keep
+the projection, complete signature and replay checks at Agora.
+A historical admission below can never renew current eligibility.
+Verify fresh status at a resumed commit.
+
 ## Historical Nym Admission (2026-10-27)
 
 Planned continuation for

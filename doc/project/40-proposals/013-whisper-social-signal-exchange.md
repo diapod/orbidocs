@@ -2555,6 +2555,16 @@ delay before consent.
 Keep counting and release audiences separate. Preserve legacy
 rules, including the limits of exact exclusion after reset.
 
+**DOK-09 · Candidate for P013-PA-003.** For the accountable
+[participant path](015-nym-certificates-and-renewal-baseline/participant-publication.md#acts)
+review each publication, correction and retraction separately.
+At the host require a verified own statement for retraction.
+At the relay a valid retraction excludes its signing source
+in scope even if its anchor is absent or foreign. It cannot
+exclude the other source or stop renewal at the issuer.
+Exercise PP03–06, including a partial handoff. A remote success
+alone creates no local archive reference. Preserve earlier profiles.
+
 **DOK-05 · Candidate.** [P015-019](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
 keeps a rejected retraction outside the inventory. Loss of an
 already admitted binding suspends the dependent count until

@@ -660,6 +660,14 @@ Oddziel grono, którego zgłoszenia liczymy, od odbiorców ujawnienia.
 Zachowaj dawne reguły i wskaż ograniczenia wyłączenia tylko
 pierwotnego źródła po resecie. EC05–08 wymagają osobnego odbioru.
 
+**DOK-09 · Kandydat.** W [P015-022](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-publication.md#ownership)
+host sprawdza ten sam dowód własności przy wyborze, wyświetleniu
+danych wnioskodawcy i odczycie pracy autora. Chroni pochodzenie
+operacji także przy przekazaniu do AD. Pokaż przyjęcie osobno
+dla każdego przekaźnika. Bieżącą wagę oceń niezależnie.
+Starsze ścieżki lokalnego pokwitowania uczestnika i publikacji
+operatora zachowują dotychczasowe uprawnienia.
+
 **DOK-05 · Kandydat.** Według [P015-019](../../40-proposals/015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
 odrzucone odwołanie poparcia pozostaje poza inwentarzem.
 Utrata wiązania przyjętego wpisu wstrzymuje zależne liczenie

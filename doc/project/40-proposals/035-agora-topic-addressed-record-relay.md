@@ -3068,6 +3068,13 @@ require INAC, and private artifacts must never acquire a public fallback.
 
 ### Publication intent and destination readback
 
+**DOK-09 candidate.** On the new [participant path](015-nym-certificates-and-renewal-baseline/participant-publication.md#handoff)
+seal the exact private execution origin per unit before adoption.
+Keep the operator path below separate. Reject a missing or changed
+owner even on replay. Preserve per-relay facts after partial loss.
+Exercise PP05–07 across AD and restart. For admission keep the
+[scoped-claim order](#p081-scoped-claim-ingest-path).
+
 Design for P035-001. A producer persists the authorized caller, exact signed
 bytes and their digest, record identity, selected destinations and consent
 before AD handoff. The local journal binds the immutable intent to the delivery

@@ -765,6 +765,12 @@ committed outcome under fresh admission after reconnect. The limited
 login and stop forms acquire no mandate powers. Repeat BM02, BM04 and
 BM07 through P015-010 without making P095-012 depend on that consumer.
 
+**DOK-09 candidate.** For [PP05–06](015-nym-certificates-and-renewal-baseline/participant-publication.md#handoff)
+clear participant selections and private results on session loss.
+On return, require fresh read authority. Present transport and
+each relay's admission separately. An unknown attempt permits
+reconciliation only. A 401 must never trigger local resubmission.
+
 #### Limited participant login
 
 The verified supervisor selects one enrollment, a read deadline and an

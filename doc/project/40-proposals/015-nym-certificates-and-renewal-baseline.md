@@ -711,6 +711,15 @@ After a stop require [fresh authority](015-nym-certificates-and-renewal-baseline
 for any later attempt. At most one signed successor per binding
 and epoch across both paths.
 
+### Participant publication (DOK-09 candidate) {#participant-publication}
+
+[P015-022](015-nym-certificates-and-renewal-baseline/participant-publication.md#acts) binds the act to the approved use.
+Check one private owner proof at selection, applicant projection
+and authorship readback. A verified certificate or an operator
+grant alone cannot admit participant work. Resolve the scope of
+the certificate separately from the required authorization for
+each act. Preserve both older recipient checks on older exchanges.
+
 ### Shared status and epoch closure (DOK-05 candidate) {#cohort-status}
 
 [P015-019 r1](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#coverage)
@@ -1229,6 +1238,7 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-019 | [Cohort status and epoch closure](#cohort-status) (DOK-05) | in-progress | P015-006, P015-012 r1, P112-001 r3 and P113-001 r4 | Review [SC01–SC08](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#acceptance) before B1. Establish complete application, both slot axes, recovery and the late instruction boundary without extending L. Check the SC05 write boundary with P018 and P112. Require no final for SC06 late first mapping after erasure and assess SC07 inference with P112. | C1 and P112-003 design inputs, then P015-014 and P081-022 vectors |
 | P015-020 | [Issuance quotas and capacity](#issuance-quota) (DOK-06) | in-progress | P015-012 r1, P112-001 r3 and P076-048 r1 | Review [IQ01–IQ08](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#acceptance) before B1a sizing. Show full q coverage per context under the signed 2048 limit. Resolve retention, private settlement and service bounds with P112. Exercise shared fronts, renewal, loss, replacement, restore and fair service under measured load separately. | P112-002 models, P112-003 policy, then P112-004/005 and WB10 |
 | P015-021 | [Source withdrawal and replacement](#source-withdrawal) (DOK-07) | in-progress | P015-005, P015-012 r1 and P112-001 r3 | Review [SW01–SW08](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#acceptance) and the DOK-04–06 interfaces before B1. Resolve final-cut admission and private evidence with P112 and DOK-05. Exercise both fronts, withdrawal after expiry, uncertain renewal, drain and one fresh continuation after a stop. | B1a N06 model, P112-003, then WB05/10 and WC11 |
+| P015-022 | [Participant publication](#participant-publication) (DOK-09) | in-progress | P015-005, P015-012 r1, P013-DFR-004, P024-009, P035-001 and P112-001 r3 | Before B1 review [PP01–PP08](015-nym-certificates-and-renewal-baseline/participant-publication.md#acceptance) and the scope choice with P013, P024, P035, P041 and P112. Align return, status and route guards with DOK-02/03/05. Prove activation, bounded owner evidence, replay and readback through all three ports. | P015-010 accountable path, P081-022, P112-006, C0/C1 and WC03/10/11 |
 
 ## Next Actions
 

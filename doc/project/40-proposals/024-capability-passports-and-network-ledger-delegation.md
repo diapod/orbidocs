@@ -177,8 +177,11 @@ an epoch grant permits a class of uses. Require the current
 participant's authority for each owner action as well. Bind the
 selected use, module delegation and session generation to review.
 On transfer, logout or a changed epoch refuse a new effect from
-the old handle. DOK-09 must settle ownership even in ports without
-an explicit recipient. Exercise EC04 at all three ports.
+the old handle. For the [DOK-09 candidate](015-nym-certificates-and-renewal-baseline/participant-publication.md#ownership)
+verify a sealed local binding in each port without an explicit
+recipient. Apply the represented participant checks independently
+of module authority. Repeat EC04 and PP02 after replacing either
+incarnation and after activation loss. No public owner field.
 
 Every capability passport is signed by a participant issuer, but not every
 passport profile has the same authority rule.

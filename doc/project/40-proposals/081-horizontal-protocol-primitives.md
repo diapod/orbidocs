@@ -766,6 +766,12 @@ Require proof of first contact to start at the initial pin. A lost
 store needs independent recovery. An unavailable closure response
 cannot advance or replace a floor.
 
+**DOK-09 candidate for P081-022.** Apply [PP07](015-nym-certificates-and-renewal-baseline/participant-publication.md#admission)
+before relying on scoped evidence at a Whisper receiver. Require
+the complete envelope and the exact projection before nonce
+reservation. Repeat the receiver lifetime check on a resumed
+attempt. Keep verified evidence distinct from a decision to count.
+
 ### Persona and proof linkage after Alpha {#persona-proofs}
 
 [P112-018](112-nymosium/persona-proof-feasibility.md#relations) needs

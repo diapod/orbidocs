@@ -2545,6 +2545,16 @@ Oddziel grono, którego zgłoszenia liczymy, od odbiorców ujawnienia.
 Zachowaj dawne reguły i wskaż ograniczenia wyłączenia tylko
 pierwotnego źródła po resecie.
 
+**DOK-09 · Kandydat dla P013-PA-003.** Na [ścieżce uczestnika](015-nym-certificates-and-renewal-baseline/participant-publication.md#acts)
+z rozliczalnym nymem każda publikacja, sprostowanie i odwołanie
+wymagają osobnego przeglądu. Przy odwołaniu host wymaga dowodu
+własnej wypowiedzi. Przekaźnik po przyjęciu ważnego odwołania
+wyłącza w danym zakresie źródło podpisującego, także gdy brakuje
+kotwicy albo wskazuje ona cudzy wpis. Odwołanie nie wyłącza
+cudzego źródła ani nie blokuje odnowienia u wystawcy. Sprawdź
+PP03–06, w tym częściowe przekazanie. Samo zdalne przyjęcie
+nie tworzy lokalnego odsyłacza do archiwum. Zachowaj starsze profile.
+
 **DOK-05 · Kandydat.** Według [P015-019](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#standing)
 odrzucone odwołanie poparcia pozostaje poza inwentarzem.
 Utrata wiązania przyjętego wpisu wstrzymuje zależne liczenie

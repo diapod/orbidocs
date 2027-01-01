@@ -1477,6 +1477,15 @@ host. Any stronger custody claim needs separate evidence.
 
 #### Whisper: separate admissions for separate effects
 
+**DOK-09 candidate.** For [participant publication](015-nym-certificates-and-renewal-baseline/participant-publication.md#acts)
+show the operation, audience, places, route and deadlines.
+Before retraction explain that a relay accepting it excludes all
+reports from the signing source in this scope. It cannot erase
+history, confirm every relay or stop renewal. Keep independent
+source withdrawal and consent withdrawal available under their
+own rules. During recovery show only authorized facts per place.
+Do not infer a local archive entry from a remote receipt.
+
 **DOK-11 candidate.** Before requesting a [participant mandate](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations),
 show the beneficiary, Node, grant issuer, scope, validity limits and
 which parties can link private transport uses. Explain that the grant
