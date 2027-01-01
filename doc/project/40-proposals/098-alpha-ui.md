@@ -700,9 +700,11 @@ Explain that an intermediary able to delay delivery to some
 nodes can sometimes infer which reader published. A delayed
 private exchange can also narrow the possibilities. An ordinary
 outage may look the same. Every connected reader requests
-both copies on schedule. A second public copy cannot ensure the
-private exchange succeeds. Check the warnings against WR05,
-WR08 and N17 before enabling use.
+both copies on schedule. If they use the same local link,
+the reader's internet provider can see both connections, delay
+both copies and compare the timing with public posts. A second
+public copy cannot ensure the private exchange succeeds.
+Check these warnings against WR05, WR07, WR08 and N17 before use.
 
 For V3 explain that independent confirmation sees the current serious
 act and may see its context until the same deadline. The panel

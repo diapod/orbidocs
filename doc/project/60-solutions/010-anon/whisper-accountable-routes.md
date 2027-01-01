@@ -83,6 +83,7 @@ to any new P112 field.
 | B | Adjacent intermediary, issuer front and opaque hop traffic. No original node, participant credential or first-exchange identifier. |
 | I1 and I2 together | B as adjacent peer, authorized ticket contents, nym, exact use, possession evidence, bound reply key and ephemeral return authority. No original peer or stable mailbox. Only issuer-authorized links within the binding. |
 | Public egress | Fetching node, approved public upstream, timing and encrypted sizes. The upstream sees the egress and public cohort request. Neither receives a private request identifier, selection of an individual matter or participant credential. |
+| Reader's access provider | If both public connections use this link, the provider can observe both flows and interrupt both. Compare endpoints, timing and sizes against public acts. Also test any private traffic on that link. No access to protected content is assumed. |
 | Route evidence publishers and distributor | Each controller publishes its own service evidence. The control assessor supplies its assessment. The public upstream distributes the common set. Publishers see no reader lookup. The distributor sees the egress and ordinary cohort request, never which option a node checked. |
 | Operations and recovery | Apply the union of every accessible view. Reject an administrative, key, monitoring, emergency or restore path that reconstructs a forbidden link. A redacted dashboard alone cannot establish separation. |
 
@@ -257,9 +258,22 @@ response proves no absence of issuance.
 controlled public paths carrying the same signed material. Keep
 one path only as a control for WR08. Apply [the control test](#views)
 between paths, including distribution, administration, emergency
-access and restoration from backups. Reject a shared ability to
-observe both reader connections or suppress both deliveries.
-The common signing authority remains a dependency.
+access and restoration from backups. Refuse common control of
+the two route services or their supporting infrastructure that
+allows one party to observe both reader connections or suppress
+both deliveries. Include outsourced operations and shared transit
+chosen by the services. The common signing authority remains a
+dependency.
+
+One operator delaying its own copy cannot prevent use of a
+timely verified copy from the other. The reader's own access
+link can still carry both connections. Its
+provider can observe or delay both, and correlate the result with
+public acts. Do not promise independent connectivity from the
+reader. Test this exposure under WR08 even with independent route
+operators. If the access provider also operates a service or its
+infrastructure, apply the full [combined control test](#views).
+Include every service role the provider can exercise.
 
 Every connected reader requests both copies on every round,
 including empty rounds. Neither request depends
@@ -372,7 +386,9 @@ control test with eligibility controlling public egress. Refuse it.
 In WR07 merge control of the two public paths, then separately
 give one administrator emergency access to both or access to
 both backups. Refuse each layout before use and after restore
-even when each copy verifies. In WR05 count two scheduled
+even when each copy verifies. Repeat with a contractor that can
+interrupt both distribution services. Include an access provider
+in that role and require the same refusal. In WR05 count two scheduled
 fetches per reader and round with healthy delivery, one per
 path, including when the first reply arrives early.
 In WR08 compare egress observations with public activity across
@@ -426,6 +442,15 @@ posts and no intended publication. A missing post proves nothing.
   in both arrival orders. With no timely current copy,
   apply WR06. Detect a conditional second fetch and a public
   reference distinguishing the copies.
+* Keep the operators independent. Give one reader a single
+  local link for both public paths. Delay both copies on that
+  link beyond the common check. Withhold dependent use there
+  under WR06. If the second reader has a valid timely copy, only
+  that reader remains possible for the successful act in this
+  control. Reverse the readers. Compare with a local outage and
+  inspect what the access provider can infer from the same
+  history, including any private exchange on its link. Neither
+  route can restore the failed access link.
 * Separately interrupt A on request and reply, including renewal.
   With no authorized timely recovery, expect no new completed
   exchange. Report any corresponding narrowing even with both
@@ -439,8 +464,9 @@ budgets with N17 and TW02. Do not retain a live node-to-act map.
 
 Can the proposed operators meet the combined view limits? Require
 P112 and P013 to assess selective interruption, presence at
-both operators and the additional cost. Record the privacy
-disposition and repeat the DOK-04 cost checks before use.
+both operators, access provider inference and the additional
+cost. Record the privacy disposition and repeat the DOK-04
+cost checks before use.
 Which AD mapping can preserve scoped
 reply authority, retention and exact retry? Which bounded schedules
 leave enough time for a participant? Keep all three open until the

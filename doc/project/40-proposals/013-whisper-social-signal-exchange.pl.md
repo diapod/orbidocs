@@ -1590,7 +1590,10 @@ wyjaśnij to ryzyko oraz to, że obaj pośrednicy widzą węzeł
 czytelnika. DOK-03 wymaga dwóch niezależnych tras publicznych
 w każdej rundzie. W WR08 sprawdź, co ujawnia wybiórcze
 opóźnienie dostawy. Użyj jednej trasy jako próby kontrolnej.
-Oceń widoki obu pośredników wspólnie z P112.
+Oceń widoki obu pośredników wspólnie z P112. W porównaniu
+i w informacji przed zapisem uwzględnij też dostawcę łącza
+czytelnika. Nawet przy niezależnych operatorach może on widzieć
+i przerwać oba połączenia biegnące tym samym łączem.
 
 Ostre osobiste zagrożenia wykryte przez lokalne Sensorium nadal powinny preferować
 lokalny tryb pomocy lub ścieżkę pomocy ratunkowej. Whisper służy rozproszonym

@@ -156,7 +156,9 @@ required by WR07. Check service and return evidence without a
 request-specific lookup. WR08 compares public acts under ordinary
 loss and selective interruption. Require two independent public
 paths on every scheduled round. Use one as a control only.
-WR07 rejects shared control, emergency access or backups.
+WR07 rejects shared control, emergency access or backups at
+the route services and their suppliers. WR08 also tests the
+reader's own provider seeing or delaying both public connections.
 Operational independence remains to be demonstrated.
 
 ### Post-Alpha persona reservations {#persona-transport}

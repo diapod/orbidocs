@@ -1527,7 +1527,10 @@ Explain both timing inference and the visibility of the reading node
 to both public intermediaries before enrollment. DOK-03 requires
 two independent public paths on every round. In WR08 test what
 selective delay can reveal. Use a single path as a control and
-review both observers with P112.
+review both operators' views with P112. Include the reader's
+access provider in that comparison and the enrollment notice.
+Even with independent operators it can observe and interrupt
+both connections on the same local link.
 
 Acute personal emergencies detected through local Sensorium should still prefer a
 local help-mode or emergency-assistance path. Whisper is for correlation-worthy
