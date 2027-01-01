@@ -417,11 +417,13 @@ For the [DOK-01 review](../../40-proposals/015-nym-certificates-and-renewal-base
 show publication availability separately from case continuity.
 Require a fresh preview if the epoch or grant changes. Keep
 the draft when there is too little time. For ADC-015 test both
-audiences, both deadlines and the notice before consent. Explain
-N after excluding proven exclusive S in the original epoch and
-N + 1 on the whole set otherwise. Explain inference from the
-outcome without displaying the branch. Preserve the warning
-about exact exclusion after a legacy reset.
+audiences, both deadlines and the notice before consent. Show
+N other sources and the required total N + 1 in every epoch,
+including the first. With N = 2 show three in total even when
+the author contributes nothing. Explain the possible wait and
+what release can reveal. Never display the private count or
+author membership. Preserve the warning about exact exclusion
+after a legacy reset.
 
 Keep confidential help and anonymous reporting distinct. Require an
 independent route when reporting an operator. On anonymous route refusal,

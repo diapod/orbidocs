@@ -1440,12 +1440,14 @@ maps the new family's stable policy to the profile scope of N06.
 Before shared formats are fixed, compare all affected cells,
 clocks and combined views against P112-001 r3. Repeat N17 for
 a rare context over two epochs, including unused reservations.
-Check the cohort assurance and local exclusivity test in EC07–08.
-At N known others, release can disclose that the original source
-remains exclusive. Require explicit review of this inference,
-including joint control, before admission. No per-author
-succession view or longer L follows. DOK-07 must
-prove withdrawal and collection-lease drain before replacement.
+Check the one-source assurance in EC07–08. ADC-015 requires
+N + 1 on the whole set even in the original epoch. Test equal
+totals with and without the author. A different eligibility
+time solely from that change fails. Review inference from the
+threshold crossing and scope-wide suspension under joint control.
+No proof about the author's reservation, succession view or
+longer L is needed. DOK-07 must still prove withdrawal and
+collection-lease drain before replacement.
 Use EC02–04 and EC07–08 for the Whisper parts of P112-003/005/006.
 The design input precedes shared formats. P015-014 issuer vectors
 follow P112-003 and precede P112-005. Full P015-012 qualification

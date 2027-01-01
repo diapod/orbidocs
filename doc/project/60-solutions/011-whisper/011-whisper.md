@@ -593,9 +593,11 @@ one inventory and fresh status. Verify the grant at admission.
 A later stop on submissions alone leaves admitted weight intact.
 [P013-ADC-015](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
 requires proof of at most one effective source per holder in the
-new family. In the original epoch, with proof that only original
-source S can represent the author, require N others after removing
-S. Otherwise require N + 1 in total, even without the author.
+new family. Count the whole set of distinct effective sources.
+Require N + 1 in every epoch, including the original epoch.
+At least N must then come from others. If the author contributes
+nothing, all N + 1 must come from others. Explain the possible
+delay before consent.
 Keep counting and release audiences separate. Preserve legacy
 rules, including the limits of exact exclusion after reset.
 Qualify EC05–08 separately.

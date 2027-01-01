@@ -1436,18 +1436,20 @@ proves no publication.
 
 For [P013-ADC-015](013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
 before consent distinguish whose reports count from who receives
-the release. Show both deadlines and any narrowing. Explain the
-new rule in the author's terms:
+the release. Show both deadlines and any narrowing. Display
+the requested N and the effective total N + 1 as actual numbers.
+For N = 2 use wording such as
 
-> You asked for N other sources. In the first epoch we can use
-> that number if we can verify that only your original source can
-> represent you. We exclude that source. Otherwise we need N + 1
-> sources in total, even if you contribute nothing. A person who
-> knows of exactly N other sources may learn from the release
-> that your original source was still exclusive.
+> You asked for reports from at least two other sources. We need
+> three sources in one group in a single period. This also applies
+> in the first period. Your protected original does not count. A
+> separate eligible report from you can count once. Without one,
+> all three sources must come from others. This may delay release
+> or prevent it before the deadline.
 
-Require the general one-source assurance in either case. Display
-neither the branch taken nor a replacement or private tally.
+Explain that release can signal that enough reports counted.
+Require current one-source assurance. Never show whether the author
+contributed, a replacement link or the private tally.
 For v1 explain that excluding the original alone may still count
 its replacement. Replay EC04 and EC06–08 on both sides of expiry.
 

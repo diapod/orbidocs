@@ -245,11 +245,12 @@ different epochs are never summed.
 
 ## P013-ADC-015. Counting after a source change {#epoch-counting}
 
-**Proposed amendment for [DOK-01](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#counting)
-and DOK-07, pending P013 approval.** Apply only to newly authorized
-conditions in the proposed family. Keep ADC-004, all v1 receipts
-and the separate H decisions unchanged. Never silently reinterpret
-a condition.
+**DOK-01 and DOK-07 · design candidate.** The method chosen for
+[the new family](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#counting)
+on 2027-01-01 applies only to newly authorized conditions in that
+family. It requires N + 1 in every epoch. Keep ADC-004, all v1
+conditions and receipts and the separate H decisions unchanged.
+The candidate remains under review.
 
 **Promise.** Require at least N other qualified sources in one
 epoch. This is independence of admitted entitlements under the
@@ -259,32 +260,31 @@ A case handover transfers no source identity.
 
 **Mandatory guard.** Require the [P015 scope assurance](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#replacement)
 at proposal and commitment. Check the exact current signed head
-for one effective source per holder in C, across fronts, renewals,
-devices and resets. Defer on unknown or stale evidence. Suspend
-on violation. Neither threshold can compensate for two effective
-sources of one holder.
+for at most one effective source per holder in C across fronts,
+renewals, devices and resets. Require `proven` for the whole scope.
+Defer on unknown, incomplete, missing or stale assurance. Refuse a
+substituted proof. Suspend the affected scope on a demonstrated
+violation. No number of reports can replace this check.
 
-**Method fixed by consent.** For positive N and representable
-N + 1 take the entire set V of effective distinct sources in the
-selected counting audience and epoch. Refuse zero and overflow
-at registration or amendment in this family. Apply one rule:
+**Method fixed by consent.** N is the requested minimum number
+of other qualified sources. Require a positive N and a representable
+N + 1 at registration and on amendment. Derive the effective minimum
+once from the current authorized N. A grant, retry or amendment
+cannot change the method.
 
-1. Only in the original epoch e0, with positive current proof
-   that original S exclusively occupies the author's source
-   position, remove S from V and require at least N remaining.
-   The protected original itself adds no counted report. If S
-   remains exclusive but has no report in V, N others suffice.
-2. In every other case require at least N + 1 in V, including
-   after replacement or in any later epoch. Do not remove S.
-   With at most one author contribution this guarantees N others.
-   If no author contribution counts, N others alone fall short.
-   Lack of a live exclusivity proof selects this branch only
-   when all mandatory guards hold.
+In the original epoch e0 and each eligible later epoch take the
+entire set V of distinct effective sources in the selected counting
+audience, context and epoch. The threshold is met exactly when
+`|V| ≥ N + 1` on a valid basis. Never combine epochs or audiences.
+The protected original alone contributes nothing. Its source S
+or a replacement S2 may contribute through a separate eligible
+report. Deduplicate reports from the same source. Never subtract
+S, look up its successor or test its exclusivity.
 
-No grant, amendment or retry may choose a different method.
-Absence of S from the inventory or absence of a revocation
-does not prove exclusivity. When S contributes, the two tests
-are arithmetically equivalent. Count no successor twice.
+At most one source in V can belong to the author. Thus at least N
+must be others when the threshold is met. If the author contributes
+nothing, even N other sources fall short. Explain this possible
+additional wait before consent, including in e0.
 
 **Consent and execution.** Apply the [calendar and bindings](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#counting).
 Bind policy, C, original, e0, outer window, method and permitted
@@ -296,18 +296,21 @@ commitment through proposal, trigger, confirmation and commit.
 A change in those bindings requires a new proposal and any required
 confirmation. Under the new method a status-only refresh can
 preserve confirmation of an unchanged trigger. Recheck a fresh
-guard including both proof conditions at the irreversible effect.
-Never extend a signed deadline. Neither v1 method label applies.
+guard with the current one-source assurance and the full count
+at the irreversible effect. Never extend a signed deadline.
+Neither v1 method label applies, even where the arithmetic agrees.
 
-Keep the exact membership commitment, inventory, count and local
-test results with the owner. Recipients verify the authorized
-statement of threshold satisfaction together with the consent,
-audience and release proofs. Omit any author-presence or branch
-flag. Recipients cannot verify the private count independently.
-At exactly N known others, observed release
-can reveal exclusive S. Explain both thresholds, this inference
-and the additional wait before consent. Require P112 review of
-the combined view. The v1 procedure below stays family-specific.
+Keep the exact membership commitment, inventory and count with the
+owner under existing access and retention limits. Recipients verify
+the authorized statement of threshold satisfaction together with
+consent, audience and release proofs. They cannot verify the private
+count independently. Derive no author-presence or exclusivity flag.
+At the same observation points, equal totals under the same
+guards give the same threshold result and eligibility time
+regardless of who contributes. Release can still reveal that
+enough reports counted. Other knowledge may identify a source.
+Review this combined view with P112. The v1 procedure below stays
+family-specific.
 
 **Legacy limitation.** Private reset can replace S today. Even
 without overlapping sources, S2 alone can satisfy exact exclusion
@@ -316,18 +319,22 @@ Do not claim the stronger guarantee for them. P013 and P015 own a
 separate remedy decision for live legacy conditions. A migration
 barrier cannot fix a reset within a legacy family.
 
-**Alternatives.** A constant N + 1 avoids the extra branch signal
-but loses releases with N others and exclusive, uncounted S.
+**Alternatives.** The rejected conditional rule allowed N after
+excluding S in e0 with proof of its exclusivity. At exactly N
+counted sources a release then revealed both that S was exclusive
+and that the author was absent from V. This held even with no
+explicit flag. Compare [EC08](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#boundary-vectors).
 Postponing replacement until the next epoch can preserve exact
 exclusion but denies posting again after key loss. A succession
 index would reveal links and may outlive L. No such index or new
 permission under P112-001 r3 is proposed here.
 
-**Adoption gate.** P013 must approve the stated promise, cost,
-new basis and consent text. Before deployment P015 and P112 must
-establish the DOK-07 exclusion fence and DOK-05 completeness
-contract, then demonstrate EC06–08 with P013 on both fronts
-and independent readers. No H or standing persona prerequisite.
+**Adoption gate.** Review the stated promise, cost, versioned
+basis and consent text with P013 before design adoption.
+Before deployment P015 and P112 must establish the DOK-07
+exclusion fence and DOK-05 completeness contract, then
+demonstrate EC06–08 with P013 on both fronts and independent
+readers. No H or standing persona prerequisite.
 
 ## Attestation and Verification {#attestation-and-verification}
 
@@ -3063,4 +3070,4 @@ an execution dependency of ADC-005 on LLR-009.
 | P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, [P112-024 r1](../112-nymosium/private-threshold-counting.md#design-review) | P013 counting and case owners independently implement the synthetic reference for [MI01–MI05](../112-nymosium/private-threshold-counting.md#reference) against the frozen design. Check mandatory completion with consent, both witness plans, a pooled private draw, [both calendars](../112-nymosium/private-threshold-counting.md#booking-calendar), [unlinkable author limits](../112-nymosium/private-threshold-counting.md#author-quota), protected capacity, isolated application expiry, verifier privacy, ADC cohort isolation and independent closure. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Derive the [P112-025 histories](../112-nymosium/hidden-use-counting-experiment.md#fixture) and dispositions. Keep the full executable disclosure reference for P112-010. P112-027 uses only negative controls and mechanisms retained in r2. Check the author's fixed schedule, window margins, reconciliation budget, complete coverage, both time bounds, independent availability review and erasure under r1. Supply MV1 and the ADC side of [MV3](../112-nymosium/private-threshold-counting.md#joint-inference) with P013-COORD-001 in the synthetic model. Skip exact H release execution. No change to v1 or ADC-000. |
 | P013-ADC-013 | [Private review reminder](#review-reminder) in H | todo | P013-ADC-012 counting semantics only, [P112-024 r2 frozen under P112-028](../112-nymosium/private-threshold-counting.md#suggestion-review), P013-PEX-001 | Pin the independent [P112-027 R reference](../112-nymosium/hidden-use-finite-experiment.md#references) for [HA01–HA02, HA04 and HA06–HA08](../112-nymosium/hidden-use-counting-experiment.md#action-tests). Derive [MS01–MS07](../112-nymosium/private-threshold-counting.md#suggestion-tests) for reminders. At K = 2 test two audience entitlements with no drafts, then new drafts and zero to two requests. Refuse a third entitlement before intake. Use one N + 1 comparison and one shared outcome. Derive the empty completion totals and HA02 correction cases. Check contribution consent, later epochs, cancellation, independent freshness evidence, witness privacy and lost deliveries after D, expiry at 1200, offline retrieval, equal operator views, HI01 without invitations, matched recipient volume and separate publication. Pin the R workload and witness losses for P112-029 HP04–HP07. |
 | P013-ADC-014 | [Independent evidence for release](#independent-release) in H | todo | P013-ADC-004, P013-ADC-011, independent design returns for [ER01–ER08](../015-nym-certificates-and-renewal-baseline/independent-release-authority.md#acceptance) and [EP01–EP08](../035-agora-topic-addressed-record-relay/independent-release-verification.md#acceptance) | Use the [frozen r1 review plans](#e-decision), [E order](#e-order) and [review records](#e-reviews). Pin the independent [E reference first](../112-nymosium/hidden-use-finite-experiment.md#references). Supply the predicate, ordered intent and offline recipient reference to P112-027 for HA05–HA06 and HA08. Check prior schedules, publication alone, both modes, automatic selection against voluntary confirmation, amendments, holds, both orders at 453, proof substitution, expiry, lost replies and forbidden combinations. Check two readers and the joint view. Derive paired HA08 outcomes. Extend the ADC-011 ordering model before executor work. Supply E controls for HP04, HP07 and HR06 separately from actual measurement. No private counting or build-review dependency for the reference. |
-| P013-ADC-015 | [Other sources after replacement](#epoch-counting) | todo | P013-ADC-004, P015-012 design, DOK-05/07 semantics | Decide the new basis and consent separately. Qualify [EC06–08](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance) in the original and later epochs, including both threshold branches, S2 alone, missing assurance, refresh across confirmation, audience substitution, legacy reset and versioned replay. Check privacy of the exclusive S inference before admission. Preserve v1 evidence. |
+| P013-ADC-015 | [Other sources after replacement](#epoch-counting) | todo | P013-ADC-004, P015-012 design, DOK-05/07 semantics | Review consent to N + 1 on all of V in every epoch, including e0. Qualify [EC06–08](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance) with and without the author. Cover S2 alone, assurance failure, refresh across confirmation, audience substitution, timing at equal totals, legacy reset and versioned replay. Preserve v1 evidence. |

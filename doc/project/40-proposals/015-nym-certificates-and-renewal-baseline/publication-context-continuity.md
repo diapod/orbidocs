@@ -28,9 +28,10 @@ Keep the meaning of the question stable. Give each epoch one
 independently authorized set of uses and check each act against
 that set. Preserve the author's case, consent and historical
 evidence separately. The [P013 counting amendment](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
-requires a separate decision on other-source guarantees after
-replacement. None of these proposals depends on standing personas,
-H or private counting.
+requires at least N + 1 distinct sources in any eligible epoch,
+including the original epoch, to guarantee N other qualified
+sources after replacement. These proposals do not depend on
+standing personas, H or private counting.
 
 ## 1. Context and problem {#problem}
 
@@ -499,12 +500,12 @@ Split the current `LocalAdcCounter` responsibilities as follows.
    for one verified scope. Validate each contribution's admission,
    status slot and current influence. Deduplicate surviving source
    references. Keep competing views, audiences and epochs separate.
-   Reuse `count_for_disclosure` only for its admitted semantics.
-   Its original-epoch count removes S. Preserve the full set V
-   for the fallback and later epochs. Apply the [two evidence
-   checks](#replacement) before choosing the count. Never fake
-   another epoch to change `threshold_met`. Reject bad records.
-   Defer on incomplete membership or conflicting status.
+   Preserve the full set V. Check the [one-source assurance](#replacement)
+   and compare the size of V with N + 1 in every epoch. Keep the
+   original-epoch subtraction in `count_for_disclosure` confined to
+   the legacy method. Never fake another epoch to change `threshold_met`.
+   Reject bad records. Defer on incomplete membership or conflicting
+   status.
 5. Keep two bindings separate in this family.
 
     - **Trigger and consent.** Bind the original, ordered condition
@@ -518,7 +519,7 @@ Split the current `LocalAdcCounter` responsibilities as follows.
       confirmation. Never substitute another epoch.
     - **Current guard.** At proposal and again at actual commit
       take a consistent inventory revision, current status head,
-      evidence bounds, source assurances and applicable authority
+      evidence bounds, one-source assurance and applicable authority
       cuts. Recompute membership and apply the method on that view.
       Serialize the guard with case acceptance. On a race reacquire
       and recheck before any effect. Keep evidence only
@@ -572,7 +573,7 @@ thirteen seven-day epochs in the older example.
 
 ### F-08. Replacement of the author's source {#replacement}
 
-In the original epoch, excluding the original S exactly is
+**Legacy counterexample.** In e0 excluding the original S is
 sufficient **while S is counted** and the one-effective-source
 invariant holds. If S disappears, the counter cannot infer that
 the author is absent. In particular S2 alone can pass the legacy
@@ -583,7 +584,7 @@ Apply [P013-ADC-015](../013-whisper-social-signal-exchange/author-disclosure-con
 in this family. Bind the complete rule at registration. Require
 positive N and a representable N + 1, including on amendment.
 
-**One-source assurance, mandatory for both branches.** Reuse the
+**Mandatory one-source assurance.** Reuse the
 DOK-05/P081-022 signed status head. Require its logical P015 issuer
 under the issuance mandate to attest `proven`, `unknown` or
 `violated` for the federation, P and e at each status cut. Cover
@@ -606,33 +607,21 @@ pending independent repair. A lying issuer remains a trust failure.
 Test the producer separately against ordered traces. Never infer
 uniqueness by comparing opaque references.
 
-**Exclusive S, optional evidence in e0 only.** Check locally that
-the original's authenticated slot for S still positively reserves
-the sole effective position for its holder under that same head.
-Require covered activation and a live exclusive reservation through
-the guarded effect. An effective S contribution proves this under
-the mandatory assurance. With no such contribution require the
-original admission plus a signed guarantee covering all admitted
-slots that a still-active source reserves its position until a
-covered withdrawal, including across certificate expiry. Check
-that slot against complete current source status locally. A bar
-on new submissions alone does not release it. Without that
-guarantee do not infer continued reservation. Absence from V alone
-says nothing. A silent revocation list, original admission alone
-or evidence from an older head cannot establish exclusivity.
-Use only the original's existing slot binding and cohort status,
-without a holder query, successor edge or cross-epoch lookup.
+**One threshold in every epoch.** Apply `|V| ≥ N + 1` to the whole
+set of distinct effective sources in the selected audience, C and
+epoch, including e0. The protected original adds no counted report.
+A separate eligible report from S or S2 counts under the same slot
+and influence checks as any other report. Never subtract S. Do not
+test whether the original slot remains reserved for the author or
+require a link to S2.
 
-- With that proof in e0 require `|V − {S}| ≥ N`.
-- Otherwise, including every later epoch, require `|V| ≥ N + 1`.
-  Do not subtract S here. Lack of the optional proof selects this
-  branch only on an otherwise complete and reliable basis. Reject
-  contradictory proofs. Never use fallback to mask a broken guard.
-
-When S is in V the arithmetic agrees. With S exclusive but absent
-from V, N others now suffice. Without that proof the method can
-require one extra other source. In either branch at most one
-source in V can be the author's. No proof of a link to S2 is needed.
+The mandatory assurance bounds the author's weight in V by one.
+Meeting the threshold therefore guarantees at least N other
+sources. If the author has no counted contribution, the condition
+requires N + 1 others.
+Show that cost before consent. N is the requested number of
+others. Compute the effective minimum once, with checked arithmetic.
+A sufficient count still requires every independent release guard.
 
 **Legacy limitation.** Existing private reset can already replace
 S independently of this family's introduction. The legacy exact
@@ -665,9 +654,9 @@ The proposed mapping is a review input. It grants no new cell.
 | P, C, e and G binding within exact use | Eligibility and issuer retain only their existing Use/context L views. Public verifier sees the presented use transiently under T. | Publish common policy independently of requests. No issuer view of the participant or eligibility view of the nym. No per-C status requests. |
 | Stable C on two public acts | Existing act readers under act scope, V4 timing inference at eligibility | Explicitly test increased ability to recognize the same matter. No case ID, renewal edge, predecessor, private join or source equality across epochs. |
 | Epoch-local reservations, slots and withdrawal path | Existing private owners under L, never past final permitted use or epoch end | New scoped entitlement and fresh source each epoch. No derivation from continuity reference. Erase on time even after restore. |
-| P091 resolution, original and current counting proof | Local grouping owner and existing P013 holders within their separate grants and deadlines | No new counting-authority access to P112 private fields. No explicit S membership, branch label, replacement link, exact private count or new refusal reason. |
-| Cohort assurance and local exclusivity check | Existing status consumers under the same evidence clocks. No new retained slot join. | Use fixed cadence and shape even when empty. Compare inference from missing assurance or a cohort incident. No per-holder failure detail. |
-| Choice of threshold branch | Local counter during the guard only | At exactly N counted sources an observable release under the conditional rule reveals both exclusive S and the author's absence from that set. Compare release, silence, timing and joint control in EC08. Require P112 review of both inferences and P013 notice before adoption. |
+| P091 resolution, original and current counting proof | Local grouping owner and existing P013 holders within their separate grants and deadlines | No new counting-authority access to P112 private fields. No new author indicator, replacement link, disclosure of the private count or new refusal reason. |
+| Cohort assurance | Existing status consumers under the same evidence clocks. No retained slot join. | Use fixed cadence and shape even when empty. Compare inference from missing assurance or a cohort incident. No per-holder failure detail. |
+| Threshold outcome and time | Counting owner under existing limits. Authorized recipients see the release. | At equal totals and otherwise equal guards require the same eligibility time with or without the author. Check what release reveals about the total to a reader and recipient together in EC08. Require P112 review and P013 notice. |
 | Administrative floor and public grant history | Admitted policy consumers under policy evidence retention | No request, subject or case log. Retain only required non-personal ordering evidence. Test joint control, backups, logs and support. |
 | Adjudicated acts, corrections, notices and disputes | P113 J and P051 under unchanged R and D, X1/X2 limits | Count findings once on the mandated topic. I2 stops new submissions. I3 also withdraws current influence across covered contexts. Preserve the control topic. |
 
@@ -727,12 +716,14 @@ changes. One immutable decision per epoch forgoes mid-epoch grants
 after a stop. A proven one-source violation can suspend disclosure
 across the entire covered policy and epoch, even in unrelated contexts.
 
-The conditional threshold recovers releases at N when S remains
-exclusive but contributes nothing. It costs a local proof check and
-can reveal both exclusivity and absence through the outcome. A fixed
-N + 1 on all of V would remove that distinction at equal totals but
-would require an extra other source when the author contributes
-nothing. Keep the conditional method disabled pending privacy review.
+**Rejected alternative.** With positive proof of exclusive S,
+the conditional rule could release at N after removing S in e0.
+At exactly N counted sources such a release disclosed both that
+S was exclusive and that the author was absent from V. Keeping
+the choice private did not hide the timing. A fixed N + 1 avoids
+that distinction at equal totals and eliminates the extra proof.
+It costs one additional source when the author contributes nothing.
+It cannot hide all inferences from a threshold crossing.
 
 ### Failure modes and mitigations {#failures}
 
@@ -758,8 +749,8 @@ claimed here.
 | --- | --- | --- | --- |
 | `select_epoch_grant` on P, trust, cut schedule, current complete projection, stops, floor and bounded time | One eligible G, skip, refusal, deferral or suspension. Same trusted prefix gives the same choice. The floor never retreats. | Stage e+1 and switch at the boundary. Drop the floor and restore can revive a stopped grant. EC02–03 | Policy loader, issuer fronts, relay and inventory owner |
 | `authorize_epoch_use` on G, C, exact tuple, authority, possession, candidate and current generation | One bound use or no effect. Every signing, emission and admission checks its own rights. Retries reuse one outcome. | Publish once and lose the reply. Drop tuple equality and a grant for another audience passes. EC04 | C0 review and vault, certification, AD, C1 and Agora |
-| `select_counting_basis` on original evidence, effective consent, both audiences, admission G, counting authority, inventory, status, scope assurance and optional exclusive S proof | One complete counting audience and epoch basis with the two proof results or no count. Historical and current evidence cannot substitute for each other. | Count in e0+12. Drop epoch equality and two partial inventories appear sufficient. EC05–07 | P013 projection, local counter and independent verifier |
-| `evaluate_disclosure_window` on calendar, original, amendments, chosen basis, one-source assurance, exclusive S evidence, trigger, current guard, N, mode, confirmation, release audience, authority, slot and time | Below, unavailable, refused, proposal, one commit or replay. Every fresh commit requires proven uniqueness, the applicable branch, a matching trigger and a live guard in both windows. | Narrow between proposal and commit. Without the second check the cached proposal survives. EC06–07 | ADC owner, case order, confirmation UI and release reader |
+| `select_counting_basis` on original evidence, effective consent, both audiences, admission G, counting authority, inventory, status and scope assurance | One complete set V for one counting audience and epoch under current proven assurance, or no count. Historical and current evidence cannot substitute for each other. | Count in e0+12. Drop epoch equality and two partial inventories appear sufficient. EC05–07 | P013 projection, local counter and independent verifier |
+| `evaluate_disclosure_window` on calendar, original, amendments, chosen basis, one-source assurance, trigger, current guard, N, mode, confirmation, release audience, authority, slot and time | Below, unavailable, refused, proposal, one commit or replay. Every fresh commit requires proven uniqueness, at least N + 1 in V, a matching trigger and a live guard in both windows. | Commit at N + 1. Subtract S and eligibility changes at equal totals. Omit the second guard and a narrowed window can still release. EC06–08 | ADC owner, case order, confirmation UI and release reader |
 | DOK-04 `plan_release_window` on selected grant, leases, real coverage, route costs, review, losses and clock bounds | Feasible interval or no useful issuance. Every accepted path fits the earliest deadline. | One normal round succeeds. Using nominal cadence after a loss accepts an expired result. EC08 | Ticket office, issuer, participant preview and sender |
 | DOK-07 `activate_source_transition` on entitlement scope, current slot, new reservation, quota, status order, recovery and time | Same source on renewal, fenced withdrawal, pending replacement or one successor. Never two effective sources. | Withdraw then activate under proven exclusion. Drop the fence and split readers can count S and S2 together. EC07–08 | Both issuer fronts, status producer and P013 evaluator |
 
@@ -774,6 +765,11 @@ claimed here.
   credential is implied.
 - Feed immutable admitted inputs to the P013 evaluator. Separate
   historical opening from current paging and the guarded commit.
+  For ADC-015 select the method by authenticated family. Pass
+  the full distinct count and requested N. Neither the age of
+  the original nor the author's presence selects a threshold.
+  Do not map the new method to a legacy label or increment an
+  already effective minimum. Test N + 1 exactly in EC06 and EC07.
   Exercise one independent expected-value derivation before
   comparing Node consumers. A shared producer and parser alone
   cannot establish interoperability.
@@ -815,9 +811,9 @@ way to obtain fresh evidence.
 | EC03 | Race identical G2 on both fronts, then incompatible signed G2 in both orders. Expect one installation or suspension respectively. Refuse a shifted interval. Run the [fork and stop orders](#grant-orders). Handover without the floor defers. A new operator cannot refill quotas. | WB01/02/04/05, WC04/06, N04/06/10/11 |
 | EC04 | Issue for one tuple, lose the reply after durable consumption, retry on the other front and restart. Recover at most that result with one charge. Vary grant, use, role, certificate, audience and session independently before each effect. Refuse substitution and require fresh preview on change. Reject a mixed offer, old signing purpose or alias of a spent request after migration. | WA02–06/10, WB03/04/09, WC01/03/06/10, N02–04 |
 | EC05 | Admit a target and an edge in e0. In e0+1 keep C and replay the old edge historically. Refuse a new edge to the old target. Withhold the fresh target locally and refuse signing. Restore it locally and sign. Withhold it only at the destination and expect unresolved. Admit the target there, then retry the exact edge before its deadline. Admit once. No edge increases the count on its own. | DFR-004, ADC-006, WB09, WC01/02/06 |
-| EC06 | Run the [thirteen-epoch vector](#thirteen) and both guard orders. Preserve confirmations only on matching triggers with a fresh qualifying basis. Vary each audience independently. Replay an accepted receipt without reopening a slot. | ADC-004/005, WB09, WC02/05/11 |
+| EC06 | Run the [thirteen-epoch vector](#thirteen) and both guard orders. Preserve confirmations only on matching triggers with a fresh qualifying basis. Vary each audience independently. Replay an accepted receipt without reopening a slot. | ADC-004/005/015, WB09, WC02/05/11 |
 | EC07 | Run the [replacement vector](#author-vector) including simultaneous renewal, failed second stage and lost response. Verify both readers, both counters and the owner's explanation. Require proof of the one-source invariant before a positive result. | ADC-004/015, WA04, WB04–06/09/10, WC02/05/11, N04/06/09 |
-| EC08 | Run the [clock and privacy vectors](#boundary-vectors) under loss, disconnection, restore and ordinary handover. Record useful intervals or no service, each role's actual view and the last time influence remains usable. | WA02–05/09, WB03/05–08/10/11, WC04/05/07–11, N02/06/09/11/14/16/17 |
+| EC08 | Run the [clock and privacy vectors](#boundary-vectors) under loss, disconnection, restore and ordinary handover. Record useful intervals or no service, each role's actual view and the last time influence remains usable. Compare eligibility times at equal totals with and without the author. | ADC-015, WA02–05/09, WB03/05–08/10/11, WC04/05/07–11, N02/06/09/11/14/16/17 |
 
 #### Late grants, forks and stops {#grant-orders}
 
@@ -862,13 +858,13 @@ and reply validity through commit + 180. Retain the original
 case inputs throughout, without keeping live P112 joins past
 cutoff. Where consent fails first, inject the other valid inputs
 into the comparison only. Do not solicit confirmation or create
-a proposal after the window. In EC06 use current exclusive S
-evidence in e0 when S contributes. Otherwise supply no separate
-reservation proof. Keep one-source assurance proven in every epoch.
+a proposal after the window. Require three distinct effective
+sources in one counting audience in every eligible epoch. Supply
+current `proven` assurance and no author-specific proof.
 
 | Epoch | Effective inputs | Expected single-epoch result |
 | --- | --- | --- |
-| e0 | A separate eligible report from S plus two others, one admitted before the protected original | Eligible with three. Removing S for the legacy control leaves two. |
+| e0 | A separate eligible report from S plus two others, one admitted before the protected original | Eligible with three. Count S once. Only the separate legacy control removes S and compares the remaining two with N. |
 | e0+1 | Two others, author absent, then three in a separate run | Below with two despite e0. Eligible with three. |
 | e0+2 through e0+11 | Three fresh sources in each independent run | One reachable commitment in each run. Skipping an intervening epoch never carries weight. |
 | e0+12 | Three valid sources, observation 1038000 and commit 1038030 | Eligible under the last independent grant. |
@@ -931,10 +927,11 @@ defer without asserting a negative threshold result.
   Refuse each unauthorized substitution of X for release or Y for
   counting. Separately set X = {B, D} and Y = {J}. Only X counts.
   Two sources fall short of three. No proposal or release follows.
-  Repeat the split in e0 with fresh local sources. Both X = {S, B}
-  with Y = {D} and X = {B, D} with Y = {J} are below under the
-  EC06 evidence defaults. Exercise a reserved but uncounted S
-  separately in EC08.
+  Repeat in e0 with fresh local sources. X = {S, B} with Y = {D}
+  and X = {B, D} with Y = {S} both fall short. In the second case
+  S contributes only in Y. Add J to X in separate runs. Each now
+  reaches three and permits one commitment to Y. Use no other
+  change of inputs and never move a report between audiences.
 
 #### Author and replacement {#author-vector}
 
@@ -942,28 +939,36 @@ Set N = 1 in e0. The signed protected original S alone adds
 nothing to V. B and D represent distinct qualified others.
 Exercise these rows independently on both counters.
 
-| V | One-source assurance | Current exclusive S | Expected |
-| --- | --- | --- | --- |
-| {S}, then {S, B} | proven | yes | Below, then eligible after excluding S. |
-| {B} | proven | yes, S reserved without a counted report | Eligible at N. |
-| {B} | proven | unavailable or expired | Below at N + 1. No inference from S's absence. |
-| {S2}, then {S2, B} after drain | proven | no | Below, then eligible on the whole set. Reject an asserted current exclusive S contradicted by the producer history. |
-| {B, D} | proven | unavailable | Eligible. |
-| {B, D} | unknown, absent or stale | either | Defer without a threshold answer. |
-| {B, D} | violated | either | Suspend even with two distinct references. |
-| {B, D} | valid for another policy, epoch or head | either | Refuse substitution. |
+| V | One-source assurance | Expected |
+| --- | --- | --- |
+| {S} | proven | Below. The author's separate report counts once. |
+| {B} | proven | Below, even if the original slot remains reserved for S. |
+| {S2} after drain | proven | Below. Replacement cannot satisfy the condition alone. |
+| {S, B} | proven | Eligible with two. Do not remove S. |
+| {S2, B} after drain | proven | Eligible with two. No succession lookup. |
+| {B, D} | proven | Eligible with two, even without the author. |
+| {B, D} | unknown, incomplete, absent or stale | Defer without a threshold answer. |
+| {B, D} | violated | Suspend even with two distinct references. |
+| {B, D} | valid for another policy, epoch or head | Refuse substitution. |
 
-Repeat with no author in e0+1. One is below and two suffice.
-Evidence about S in e0 cannot reduce the later threshold.
-Start with {B} and proven exclusive S. Lose that reservation before
-commit without changing membership. The fresh guard falls below.
-No release. Repeat with {B, D} and lose only exclusivity. The
-same trigger still qualifies. Lose the scope assurance instead
-and defer. A guard cannot trade missing evidence for more votes.
+With no author report, compare a live original reservation with a
+withdrawn one in separate histories. Keep the eligible records and
+all other guards fixed. In each history {B} falls short
+and {B, D} permits a proposal. Supply no author-specific evidence
+to the counter. Repeat with fresh sources in e0+1. One is below
+and two suffice there too.
 
-Start a proposal on {S, B}. Replace S before commitment and
+On {B, D} withdraw only the uncounted S between confirmation and
+commitment. Refresh status with the same eligible records and
+`proven` assurance. The same confirmation still permits one commit.
+Instead lose that assurance at commitment and defer. Repeat with
+`violated` and suspend. No extra reports can repair either result.
+
+Confirm a proposal on {S, B}. Replace S before commitment and
 rebuild on {S2, B}. Both sets qualify. Require a new trigger
-and confirmation. Refuse a v1 method label on the new proof.
+and confirmation. Refuse both v1 method labels on the new proof,
+including `later-epoch-conservative` in a later epoch. Reject any
+attempt to select the discarded conditional method.
 Separately exercise private reset in the old family. Given the
 same-epoch legacy basis {S2}, exact exclusion of S admits at
 N = 1 even before migration. Record the limitation and retain
@@ -1039,32 +1044,35 @@ detect it. Test independent self-withdrawal without a successor.
   final, a conflicting final and any later attempt to append
   weight to the closed epoch. A complete new epoch can proceed
   only if outstanding restrictions are independently enforced.
-- For N = 1 and V = {B} compare live exclusive S with absence of
-  that proof under the same valid scope assurance. Hold other
-  release inputs fixed in `pre-authorized` mode. A reader who
-  knows V can infer exclusivity from release in the first run. Silence
-  alone does not establish replacement. Record the inference in
-  the combined view. Require identical scheduled reads and no
-  explicit branch, status query for S or successor linkage.
-  Change just the scope assurance to `unknown` and `violated`.
-  Check fixed cadence and size and assess what a rare cohort
-  reveals through the scope-wide result. Withhold adoption if
-  the existing permissions do not cover either observation.
-- Compare the conditional rule with a fixed N + 1 as a privacy
-  control only. In e0 keep exclusive S proven and all other guards
-  satisfied. At 1200 compare {B} against {S} for N = 1 and
-  {B, D} against {S, B} for N = 2. At 1500 include one more
-  distinct other source J in each inventory. Use fresh evidence,
-  separate cases, one unused slot per case and timely delivery.
-  Commit 30 seconds after the first eligible observation using
-  the EC06 handoff budget. With pre-authorization the conditional rule
-  releases at the first opportunity only in the history without S.
-  The other releases at the second. A fixed N + 1 would release
-  both at the second. In confirm mode compare proposal times and
-  supply timely confirmation for each eligible proposal. Check the
-  combined view of a reader who knows the totals and a recipient
-  who sees the release. A delay alone cannot prove membership when
-  confirmation, proof availability or delivery is uncertain.
+- In e0 compare two histories for each N. At 1200 use {B} and
+  {S} for N = 1, then in separate runs {B, D} and {S, B} for
+  N = 2. At 1500 include another distinct source J in each
+  inventory. Start each history with an unused slot and hold
+  all other guards, including `proven` assurance, fixed and valid.
+  Observe both opportunities with fresh evidence. Follow the EC06
+  handoff budget and commit 30 seconds after the first eligible
+  observation. In both histories expect no proposal at 1200, a
+  proposal at 1500 and one commitment at 1530. Test `pre-authorized`
+  and confirm modes separately, with timely confirmation in the
+  latter. Match delivery delays. Different records still require
+  their own triggers. No earlier release, author-specific query,
+  membership flag or successor linkage is allowed.
+- As a negative control only, inject the rejected conditional
+  calculation with exclusive S in the fixture. Detect the earlier
+  proposal at 1200 and commitment at 1230 only when S is absent
+  from V. With S present expect 1500 and 1530. This calculation
+  must never be selectable in ADC-015.
+  With the fixed method compare the combined view of a reader
+  who knows totals and a recipient who sees release. Vary totals
+  across the threshold separately. A timely release can still
+  reveal that enough sources counted. Silence alone does not
+  establish why a release was delayed.
+- At N = 1 with {B, D} change only the scope assurance from
+  `proven` to `unknown`, then to `violated` in a separate run.
+  Expect deferral and suspension respectively. Check fixed cadence
+  and size and assess what a rare cohort reveals through the
+  scope-wide result. Withhold adoption if the existing permissions
+  do not cover the observations.
 - Replay N17 for two known contexts and again for the same rare C
   in consecutive epochs. Compare one and two reservations, an
   unused reservation, normal silence, renewal and urgent exclusion.
@@ -1156,10 +1164,10 @@ Keep measured feasibility separate from the semantic decision.
 
 Can a signed current grant head be obtained within the clock
 budget without revealing demand? Can a final complete withdrawal
-view be proved after L erasure? Will P013 accept the availability
-cost in EC07? Can DOK-05/07 prove the continuing reservation
-from authorized evidence alone? Do the branch inference and
-cohort result fit the P112 matrix and the approved notice?
+view be proved after L erasure? Can DOK-05/07 establish and
+maintain the required one-source assurance across both fronts?
+Do the cohort result and remaining threshold inferences fit the
+P112 matrix and the approved notice?
 Return unresolved cases to the named owners before relying on
 those assumptions.
 
@@ -1172,7 +1180,7 @@ those assumptions.
 | DOK-04 | Measure reservation to consumption, preparation to durable issue, first covered round, activation and return, preview, review, signature and intake, including renewal and replacement. Pin load, propagation, losses and clock bounds. Use DOK-02/03 costs before finalizing cadence. |
 | DOK-05 | Bind issuance, instructions, closure, each admitted slot, current weight and signed scope assurance. Decide recovery from missed rounds and correction after cutoff. |
 | DOK-06 | Pin subject and possible context budgets, unit, horizon, double-front serialization, capacity and fair reservation before relying on availability. |
-| DOK-07 | Prove effective exclusion before successor activation, including stale readers. Establish when the original slot can prove exclusive S without new links. Budget both stages before starting replacement. Retain independent withdrawal when too late. |
+| DOK-07 | Prove effective exclusion before successor activation, including stale readers. Preserve the one-source invariant without identifying successors to the counter. Budget both stages before starting replacement. Retain independent withdrawal when too late. |
 | DOK-08 | Establish custody readiness before signature, durable deposit and protected return. Require independent isolation and recovery evidence separately. |
 | DOK-09 | Approve exact C0/C1 publication, correction and retraction tuples, ownership and projection before B1. |
 

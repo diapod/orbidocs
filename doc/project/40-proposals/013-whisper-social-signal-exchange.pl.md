@@ -2500,13 +2500,15 @@ z tej samej epoki. W trwającej sprawie w granicach podpisanego
 okna można korzystać z jednego aktualnego inwentarza naraz.
 [P013-ADC-015](013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
 wymaga w nowej rodzinie dowodu, że jeden uprawniony ma najwyżej
-jedno skuteczne źródło. W epoce oryginału, gdy tylko źródło S
-może reprezentować autora i mamy na to dowód, po wyłączeniu S
-potrzeba N innych źródeł. W pozostałych przypadkach potrzeba
-łącznie N + 1 źródeł, także pod nieobecność autora. Oddziel
-grono, którego zgłoszenia liczymy, od odbiorców ujawnienia.
-Zachowaj dawne reguły i wskaż ograniczenia wyłączenia samego S
-po resecie.
+jedno skuteczne źródło. Licz wszystkie różne skuteczne źródła.
+W każdej epoce, także w epoce oryginału, potrzeba łącznie
+N + 1 źródeł. Co najmniej N z nich pochodzi więc od innych
+uprawnionych. Gdy żaden wkład autora nie wchodzi do tego zbioru,
+potrzeba N + 1 źródeł od innych uprawnionych. Przed uzyskaniem
+zgody wyjaśnij, że może to opóźnić ujawnienie.
+Oddziel grono, którego zgłoszenia liczymy, od odbiorców ujawnienia.
+Zachowaj dawne reguły i wskaż ograniczenia wyłączenia tylko
+pierwotnego źródła po resecie.
 
 **Profil H, [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).**
 W [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
