@@ -276,7 +276,7 @@ Preserve independent restrictions. Correct historical explanations
 without clearing either map, reviving a certificate, undoing an
 admitted retraction or restoring withdrawn support.
 
-**SC05 · Proposed application boundary.** Order the first durable
+**SC05 · Application boundary.** Order the first durable
 application to the issuer maps against authenticated correction
 of the source. Check the complete authorized order again at that
 write. If the correction precedes application, discard the invalid
@@ -312,6 +312,14 @@ including the empty case, and exact cumulative application on both
 axes. Earlier live publications can be missing. A decision at or
 after end cannot change the old maps. Apply continuing restrictions
 independently to later epochs. A disputed boundary defers closure.
+
+**DOK-05 choice, 2027-01-01.** Closure is conditional. Require
+a final on complete evidence within the scheduled opportunities.
+If the first mapping needs an erased link, the epoch remains
+without a final. This is a required refusal to certify. Record
+the availability loss even when the refusal is correct. Keep
+verified historical admissions and withhold conclusions that
+require closure. This gap conveys no authority for a later epoch.
 
 Separate two delayed paths.
 
@@ -461,9 +469,10 @@ paths.
    in a repeat. The final still covers the change. Remove proof
    of application in an independent run and withhold the final.
 3. Commit at 86399. Erase at 86400 and deliver the first
-   instruction at 86700. Without already authorized evidence of
-   application expect unresolved closure even at 86700. Require
-   a control that incorrectly certifies clear maps to fail. If
+   instruction at 86700. Require no final at either 86700 or 87000
+   under the SC07 schedule. End the checks with unresolved
+   history. A later correction cannot supply the missing mapping.
+   Reject a control that certifies clear maps. If
    a proposed implementation claims full coverage, independently
    require the correct bit in **both** swapped histories from
    [the counterexample](#closure) and inspect all retained views.
@@ -496,8 +505,8 @@ paths.
    with the bit still set. Hide the remainder proof or include
    a required but unmapped stop and expect no final.
 
-**SC07 · Rare scope.** In this comparison only, reserve 86700 and
-87000 for closure. Compare an empty tail, proof delayed until
+**SC07 · Rare scope.** Here and in SC06 case 3 reserve 86700
+and 87000 for closure. Compare an empty tail, proof delayed until
 87000, an unmapped decision and loss of proof without a decision.
 Expect respectively two copies of one final, unavailable then
 final, and two unavailable responses in both remaining runs.
@@ -542,14 +551,12 @@ and cannot by itself expose omitted private instructions.
 
 ## Open questions
 
-Can the producer establish complete applied coverage for the
-86399 case under r3? Before B1 settle the required service level
-with P112 and the Whisper owners. If successful closure is
-mandatory even on late first mapping, this candidate does not
-supply it. Require a reviewed construction or a separate baseline
-decision. The fallback stays unresolved. Also verify the actual
-head size, cadence, retention of aggregate evidence, clock error
-and independent restore source under peak load.
+Can P112 accept the inference from a missing final and the
+proposed aggregate retention under r3? Verify both before B1.
+If a consumer requires unconditional closure, withhold that
+claim pending a reviewed construction or a separate baseline
+decision. Check the actual head size, cadence, clock error and
+independent restore source under peak load.
 
 ## Next actions
 
@@ -560,9 +567,11 @@ and independent restore source under peak load.
 [SC01–SC08](#acceptance), including the boundary histories.
 Prefer shared cumulative maps and separate authority checks over
 private lookups, adjacent-round delivery or clock-only closure.
-Record the SC05 correction boundary and the late instruction
-service decision. Obtain P112 review of views including absent
-finals, retention and aggregate evidence before acceptance.
+The selected rules use the atomic issuer write in SC05 and
+allow a missing final on late first mapping in SC06. Confirm
+the boundary with P018 and P112. Obtain P112 review of views
+including absent finals, retention and aggregate evidence before
+acceptance. Neither choice approves a new view or freezes r1.
 
 Use P015-012 and P013-ADC-015 at `68e1a7e0`, P112-001 r3 and
 P113-001 r4. Pin unversioned inputs at the reviewed candidate

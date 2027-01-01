@@ -353,8 +353,12 @@ and SC08 at each consumer, including retraction and correction on
 restore. Use SC02–03 and SC06 for missed publications, lost
 instructions and historical replay. Compare idle and active
 traffic under SC07, including delayed and absent finals. Check
-both sides of durable publication and map application. Restore a
-lost store separately from initial contact. Test the original
+correction before the atomic issuer write and after it but
+before publication. Expect no new exclusions in the first case
+and both in the second. With the first mapping impossible
+after erasure, expect no final through the last opportunity.
+Report that gap even on a correct refusal. Restore a lost
+store separately from initial contact. Test the original
 900-second bound across the epoch change. Keep SC01 issuance out of
 the reader's view. These checks remain open for WB06/08 and
 WC04/05/08/11.
