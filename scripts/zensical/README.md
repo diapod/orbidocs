@@ -1,4 +1,4 @@
-# Zensical migration · S0 to S7
+# Zensical migration · S0 to S8
 
 **Decision, 2026-12-31. Keep publishing with Material.** A combined Classic
 site can preserve our addresses with a staging adapter. Stock Disco cannot
@@ -28,6 +28,10 @@ the active language and result announcements with Orca.
 [S7](S7.md) runs Material and Classic in parallel on a single validation
 runner. Both sites stay on that runner. Pages continues to publish the
 Material build from `public`.
+
+[S8](S8.md) exercises redirects, conditional requests and a warm browser
+across a local HTTPS switch and return. The project URL still redirects
+to HTTP. Keep the public switch on hold.
 
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,

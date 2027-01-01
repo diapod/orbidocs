@@ -137,8 +137,9 @@ The [validation workflow](.github/workflows/orbidocs-schema-validation.yml)
 runs the two builds in parallel in separate checkouts, then checks the
 staged inputs and the finished sites. See [S7](scripts/zensical/S7.md)
 for local reproduction and the [migration measurements](scripts/zensical/README.md)
-for the browser and accessibility checks. Material remains the Pages
-publication path.
+for the browser and accessibility checks. [S8](scripts/zensical/S8.md)
+rehearses the HTTPS switch and return with cached pages. Material remains
+the Pages publication path. The public redirect checks still block a switch.
 
 ### Documentation privacy
 

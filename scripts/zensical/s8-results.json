@@ -1,0 +1,42 @@
+{
+  "classic": {
+    "original": "58c0a4367c2f13e37a86c6b0b82447b9478c515c3a40e60e91756a277a36df85",
+    "staged": "76b7736b5b2bfafd6de0c6d4a82ec1d730565deaa4a1e98e8392829a510c7311",
+    "files": 14049,
+    "retained": {
+      "assets/stylesheets/main.57a0d79d.min.css": "57a0d79d880c51fe0fa86e34640429eefc664e85f1906c885beed544fd00a9ed"
+    }
+  },
+  "rollback": {
+    "original": "7d98b5459ce23852ea0cf683f31afe5a3e38069a7deafa1ff2e7b52615fb6c59",
+    "staged": "532e9f01f04db25b726a6e6ff302b46fe86dd6b8ceb1c770a18a0fe4cf46b2c5",
+    "files": 14079,
+    "retained": {
+      "assets/material-LICENSE.txt": "e1150f26b4c0f872627b39fda49ae3bd850304f2f7f3171ae0531c1f8f4dd078",
+      "assets/stylesheets/main.945e2c772d8d.min.css": "945e2c772d8d72ee08aebf89c765436562df1d746290b980b5a323d9501e20ae",
+      "styles/s3.css": "804fcd1ce2004445ff86787b4508b38bb962fe669d0301e1df4b39646a297114",
+      "styles/s3.js": "e120e08907eb75cdecff4f51e9730dad715a2c1a0e57ef8f91d7586c201e02cf"
+    }
+  },
+  "chrome": "159.0.8154.113",
+  "verified": [
+    "material",
+    "classic",
+    "rollback"
+  ],
+  "external": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "unpkg.com"
+  ],
+  "github_metadata": [
+    [
+      "/repos/diapod/orbidocs",
+      200
+    ],
+    [
+      "/repos/diapod/orbidocs/releases/latest",
+      404
+    ]
+  ]
+}
