@@ -725,6 +725,14 @@ stage. It may infer the stage. In a sparse topic it may even identify
 a nym and act by matching active handles and timing to public status
 changes. Check the explanation against N02, N07 and N17.
 
+For the [DOK-06 candidate](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#views)
+explain before consent that issuance, renewal and replacement
+share an allowance across devices. A lost reply or uncertain
+signature can cost a unit even when no certificate arrives.
+Offer recovery of the original attempt and separate withdrawal.
+Do not identify a full context or another applicant. Check IQ03,
+IQ04 and IQ07 against the admitted view and retention limits.
+
 For the [DOK-05 candidate](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#closure)
 also explain that anyone can see a delayed or missing final.
 Together with later silence this may suggest a late restriction.

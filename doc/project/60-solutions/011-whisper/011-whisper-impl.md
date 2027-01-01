@@ -323,6 +323,17 @@ replacement and observed traffic. Keep the terminal age test and
 the live ADC guard distinct. Record a positive end-to-end window
 in WB10 and the forced stop in WC04 before claiming runtime support.
 
+#### Quota and capacity checks (DOK-06 candidate) {#issuance-quota}
+
+Replay [IQ01–IQ08](../../40-proposals/015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#acceptance)
+against both issuer fronts. Reuse eligibility continuity, redemption
+ordering and the shared status allocator. A local context counter
+cannot enforce a federation allowance. Separate refusal causes in
+isolated tests. For WB10 show Q receiving and using a certificate
+at full admitted load while P exhausts its allowance. Repeat with
+Q between replacement stages and check the independent withdrawal
+path. Record state and erasure checks apart from throughput.
+
 #### Current standing and closure (DOK-05 candidate) {#whisper-standing}
 
 Reuse the admitted projection and per-epoch evaluator with the

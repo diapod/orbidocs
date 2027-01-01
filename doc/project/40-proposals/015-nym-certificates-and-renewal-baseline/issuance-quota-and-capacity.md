@@ -1,0 +1,328 @@
+# P015-020 – Whisper issuance quotas and capacity
+
+**DOK-06 · Revision 1 candidate · 2027-01-01.** For review by P112,
+P015 and P076. No live limits or additional views are authorized.
+
+Based on:
+- `doc/project/10-challenges/002-sybil.md`
+- `doc/project/40-proposals/112-nymosium/alpha-baseline.md`
+- `doc/project/40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md`
+- `doc/project/40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md`
+
+## Executive summary
+
+One subject can exhaust its allowance by renewing a single
+source. Another eligible subject must still be able to obtain
+a certificate in that context under the admitted load. Check
+both the promises made before the epoch and their enforcement
+across the two issuer fronts. Use [IQ01–IQ08](#acceptance)
+before selecting a map width. The numbers below are test inputs.
+
+## Context and problem statement
+
+[P112 issuance](../112-nymosium.md#issuance) checks the whole
+subject before reservation. [P015-012](publication-context-continuity.md#time)
+requires quota and capacity before withdrawing a predecessor.
+A certificate may already have been signed when deposit fails.
+Counting only successful replies could exhaust the shared map
+without spending a single unit of the caller's allowance.
+
+Conversely, an allowance alone promises no room. If eight eligible
+subjects may each use 288 positions in one context with room for
+2048, the last request can fail despite a much larger shared map.
+This is a sizing example. Neither continuous renewal nor the
+observed implementation limit is a protocol requirement.
+
+## Proposed decision
+
+### Units and owners {#units}
+
+Use one admitted epoch calendar for every use sharing a quota.
+Bind the budget to the original federation, accountability
+subject and epoch. Use the existing continuity check at eligibility.
+Keys, devices, repeat enrollment, changes of issuer or front,
+policy revision, process, grant and recovery do not refill it.
+Refuse parallel calendars or migration that can spend the same
+entitlement twice. Preserve outstanding limits across cutover.
+A fresh epoch needs independent authority and its own inventory.
+
+| Bound | Unit and owner | Scope |
+| --- | --- | --- |
+| q | One possible certificate signature, eligibility | All accountable Whisper contexts for the subject in that federation and epoch |
+| q_ctx | Same reservation, eligibility | Same subject and epoch within one [grouping context C](publication-context-continuity.md#identity), including every P013 case there |
+| C_ctx | One position promised or occupied, issuer | All applicants to C in that epoch across both fronts |
+| W | One position promised or occupied, issuer | Common status pool for the epoch, shared by all admitted contexts using it |
+
+Require positive integer limits with `q_ctx ≤ q`. Apply q to
+the entire subject even when several pools or issuing authorities
+serve it. Never route around a stricter shared limit of the parent
+policy. The candidate covers on-demand Alpha issuance. An additional
+consumer sharing these resources must use the same accounting or
+fit inside an explicit disjoint budget.
+
+Charge the first certificate, every renewal and each successor.
+A renewal keeps its source. A successor continues the existing binding
+without reopening its initial right. An exact retry is the same attempt. An application of a
+certificate, an accepted report and a source in the inventory are
+three different things. Repeated acts under one certificate still
+need their own admission and rate controls. Neither q nor q_ctx
+proves source independence or prevents a report from invalidating
+a pending confirmation under [ADC-015](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting).
+
+### Admit the service before taking requests {#capacity}
+
+P112 owns the quota profile. Use the existing
+[P076-048 r1 reference](../076-federation-identity-and-network-selector/nymosium-policy-references.md#references)
+`nym/issuance-policy-ref`. Verify authority, revision, digest,
+calendar, status domain and issuer coverage together. Keep policy
+contents in the referenced pack. Add no fifth root reference.
+P112-003 owns the subsequent format decision.
+
+For each pool take U to be a proved upper bound expressed as a set
+of eligible places, including churn and late entrants. A place spent
+by a departing subject cannot fund its replacement in the same epoch.
+Use U_C for everyone who can direct demand to C. Never use observed
+concurrency, current members only or the number of active sources.
+Size public classes ahead of demand. Do not publish a roster.
+
+For heterogeneous budgets, require both inequalities simultaneously.
+
+```text
+sum(q[u] for u in U) + R                         <= W
+sum(min(q[u], q_ctx[u,C]) for u in U_C) + R_C    <= C_ctx[C]
+```
+
+R and R_C are separately enforced ceilings for other authorized
+occupancy of the corresponding resource, zero by default. They
+cannot fund extra retries or successors for a subject. Include
+each possible caller's full demand in every pool it can choose,
+unless fixed routing bounds prove the same coverage for every
+simultaneous allocation. Do not double-count one pool as several
+independent supplies. Recheck the inequalities on every admission
+or transfer of rights. Refuse an unsupported profile before intake.
+Unproved bounds defer activation.
+
+Size the context service for the tightest applicable constraint,
+including record and byte limits, storage, signature capacity,
+custody receipts and recovery. Check global constraints shared
+by several contexts as well. Include still-live prior epochs in
+storage and throughput. Budget each head, both axes, framing,
+signatures, recovery, finals and delivery on the selected routes.
+Check scheduled cuts and useful windows under the
+[DOK-04 timing candidate](accountable-release-window.md#planning).
+
+Specify burst, sustained rate, maximum queued and unfinished
+attempts, bytes, retry work, abandonment and service time per
+declared load. At eligibility bound attempts across the subject
+even after a refund. At the issuer bound work per opaque reservation
+and across admission lanes. Keep invalid traffic out of committed
+work. Provide bounded fair service to qualified work and separate
+capacity for withdrawal, status and recovery. A finite map alone
+cannot bound delay. Require an attainable service bound for Q
+with P using its full permitted burst, including retries, abandoned
+work and deposits. Otherwise narrow the promise before adoption.
+Unlimited network loss or an unavailable quorum can still stop use.
+
+### Order and recovery {#order}
+
+1. Check the current eligibility, use, source operation, time and
+   attempt limits. At eligibility reserve one unit of q and q_ctx
+   atomically with the private reservation before granting a ticket.
+   If either limit would be exceeded refuse before reserving either.
+   Recover the same attempt or refuse a conflicting reuse.
+2. On valid redemption, serialize the issuer's C_ctx and W checks
+   together across I1 and I2. Reserve both units before signing.
+   One eligibility hold can back at most one issuer reservation.
+   Require current custody readiness. Bind the exact result to one
+   uniformly selected free position under the [DOK-05 candidate](status-and-epoch-closure.md#scope)
+   before invoking the signer. Convert a promise to a claim once,
+   without increasing occupancy. Preserve promises to other callers.
+   Recheck custody readiness immediately before signing.
+3. Fence the attempt durably before any possible signature. Require
+   the exact deposit receipts, ordered consumption, covering status
+   and current release checks in P112. A signature alone authorizes
+   no release. After signing, charge all four units through epoch
+   end even on failed deposit, rejected consumption, non-use,
+   withdrawal, expiry or lost reply. Never reuse that position.
+4. An uncertain signature keeps every affected unit occupied.
+   Suppress a second signature. Recover only the original result
+   within pickup rights. A timeout, empty reply, missing row,
+   expired lease or failure to consume proves no cancellation.
+   A stale restore or isolated writer cannot authorize issue,
+   compensation or quota reset. Require the current durable floor.
+5. Before erasure permit compensation only on proof of no signature
+   and irrevocable exclusion of every signer, ticket and pending
+   writer, including a delayed retry or restored copy. Release both
+   issuer units together first, or prove no reservation could exist.
+   Only then may eligibility release both quota units together once.
+   A crash between those steps leaves the quota charged until proved
+   settlement. Never release quota against uncertain capacity.
+   Use only evidence permitted within each office's view and lease.
+   If proof reaches only the issuer, it can release its own
+   proved unsigned claim once. Eligibility keeps the charge.
+   Never invent a new callback to recover it.
+
+For each resource count a unit once across pending, signed and
+unresolved states. A quota hold without an issuer reservation
+already reduces available quota. It cannot itself occupy a position.
+The capacity inequalities cover all future conversions. On expiry
+of private evidence, disable further action on that reservation.
+Carry only permitted accounting state. Refuse admission to any
+service that depends on evidence it must erase too soon.
+
+### Replacement {#replacement}
+
+Before withdrawing S, take both quota units and both capacity
+units in that order. Reserve capacity without assigning a position.
+This precedes the fresh ticket and substitutes for the initial
+holds in steps 1 and 2. Require an authenticated scope and a
+single binding between the two holds before irreversible action.
+Prove the two durable reservations through the same exclusive
+`replace_until` within class L. Show the wait and loss risk.
+Recheck them, custody readiness, the source head and the strict
+[replacement window](publication-context-continuity.md#time)
+before withdrawal and before activation. A racing renewal can
+move the drain horizon. Replan and repeat review on a changed basis.
+
+After proved drain, fresh qualification and the successor ticket
+use those same units. Do not carry the old ticket. Recheck actual
+activation and lease separation. Failure after withdrawal cannot
+revive S. Settle the attempt by [the same rules](#order). A request
+to withdraw alone, including after key loss, needs no successor
+quota, capacity or ticket. DOK-07 owns proof of that authority
+and the exact source transition.
+
+### Views and deadlines {#views}
+
+Apply the [r3 clocks](../112-nymosium/alpha-baseline.md#clocks)
+at each boundary, including crash copies and diagnostics.
+
+- Eligibility uses its existing scoped subject and use checks.
+  The issuer receives no subject, allowance, remaining count,
+  participant identity or reusable quota key. Eligibility never
+  gets a public slot or certificate digest. Exchange only already
+  authorized opaque reservation evidence. No per-applicant ranges.
+- Erase redemption material, exact request times and unused details
+  at their lease cutoffs. Keep only authorized joins for withdrawal,
+  influence or the one-issue fence under L. No renewal by restore.
+  A quota tally cannot extend enrollment, a ticket or a private join.
+- The proposed minimum beyond settlement is the subject total at
+  eligibility and occupancy at the issuer, through the budget horizon
+  at most. When q_ctx equals q for all C, enforce the subject limit
+  once and omit the extra eligibility tally. A tighter cap needs
+  subject-by-context state even when a ticket expires unused.
+  One count can reveal a sole request. Aggregation alone gives no
+  permission to retain it. Review both totals, issuer occupancy,
+  rate state, any settlement signal and observable refusals with
+  P112 before adoption. Erase at the earlier applicable deadline.
+  If safe further spending then cannot be established, defer it.
+- Do not expose the limiting resource, remaining balance, another
+  caller's activity or proof of exhaustion to other roles. Show
+  the applicant the cost and uncertainty before consent. Test
+  observable failures and timing under [N17](../112-nymosium/alpha-baseline.md#reservation-views).
+  A new observation, join or longer retention needs a successor
+  at the owning baseline before use.
+
+## Acceptance {#acceptance}
+
+Use fresh independent fixtures unless a row specifies a prefix.
+P and Q here denote two subjects. X and Y are two distinct C.
+Each permits both subjects. Use q = 3, q_ctx = 2 in each context,
+C_ctx = 4 each, W = 6, zero reserves, one epoch, one pool, I1 and
+I2, current grants, valid predecessor rights, healthy custody,
+fresh coverage and ample time. Use different valid attempts unless
+marked retry. These are model inputs, conditional on the view review.
+Track refusals separately inside the test oracle only.
+
+Also run IQ01 with q_ctx = q = 3 and both C_ctx = 6.
+Use a valid second renewal as the third X request. All three
+succeed without a subject-context tally. P cannot issue in Y.
+Q can still use all three units in X. Reducing either C_ctx to
+4 with this profile must fail the initial coverage check.
+
+For the IQ04 model use the [EC07 path](publication-context-continuity.md#author-vector)
+with drain by 600, finish at 1070 and exclusive end 1071. Use
+synthetic holds authorized for this interval only in the positive
+control. Repeat with a shorter retention bound and refuse to
+start. At the second stage inject one exact replay and one excess
+attempt per front by P together with Q's request. Exercise all
+orders. Budget service for those four requests in the assumed
+cost. An extra burst must not displace Q. Repeat with measured
+limits before claiming service.
+
+| ID | History and required result | Replay |
+| --- | --- | --- |
+| IQ01 | P issues in X and renews there. At one and two charges both succeed. A second renewal in X fails on q_ctx with four free positions. A first in Y succeeds. Renewing there fails on q. Q issues in X. End with P at three, Q at one, X at three, Y at one and four positions occupied. | WB10, N06 |
+| IQ02 | From one P issue in X race two renewals against the same head, then retry the winner through the other front after reply loss. Require one successor certificate for the same source, one extra position and no extra retry charge. Repeat at total two with one in X and one in Y, racing independent renewals. Exactly one can take the third unit. Repeat after key change, valid re-enrollment, grant handover and restart. A stale copy defers until current. | EC03–04, WB04/10, N04/06/10 |
+| IQ03 | Crash before each reservation, after each durable step and on both sides of signing. With all writers fenced and proved unsigned, complete compensation twice. Expect zero remaining units on all four axes. Without proof retain the affected charges. After possible signature expect one on every axis even with missing deposit, rejected consumption or expired pickup. Refuse a delayed signer after cancellation. No second result after restore. | WB04/07/10, N04/09/11 |
+| IQ04 | P uses two units in X and one in Y. Q issues in X, then reserves a replacement there. X now has four units committed or promised, W has five. Run the burst through both fronts while Q waits. With the admitted burst, Q completes on time, using its second X unit, and may still issue in Y. Omit either reservation or fail the strict time bound before withdrawal and Q keeps S. Fail after withdrawal and Q gets no successor or revival. Withdrawal alone remains available at exhaustion. | EC07–08, WB05/06/10, WC02, N06/09 |
+| IQ05 | With the same two subjects reject W = 5, X capacity 3, or R = 1 with W = 6 before intake. With R = 1 and W = 7 accept the sizing. In isolated allocator controls try X at (X, pool) occupancy (4, 4), then (2, 6), leaving the other axis free. Refuse the full axis before signing or consumption. Seed two writers claiming one position and detect it. | SC01, WB04/10 |
+| IQ06 | Use the [load controls](#load) at each boundary. Detect an extra admitted subject, a duplicated pool, omitted pending work, and a byte budget one below the required head. Require a positive receipt by Q within its declared window at the admitted maximum. Report missing service bounds as unresolved. | TW01–08, SC01–03, WB07/08/10 |
+| IQ07 | Compare two consecutive sparse epochs, including a reserved but unused request, ambiguous signing, a denied retry and a silent control. Inspect both offices separately and together with public status. Check backups before, at and after L and epoch end. Detect a subject leaked to I2, a retained singleton context history, a distinguishable occupancy bit and a revived allowance after restore. | EC08, WB02/10/11, N02/16/17 |
+| IQ08 | At the last unit change key, device, grant and front separately. None restores credit. At the boundary refuse the old ticket. A fresh epoch with current authority permits a first issue. Replay an old request and a repeated report under the same certificate. Neither creates a new issuance allowance or charge. Recheck the ADC basis independently when the admitted inventory changes. | EC06–08, WB05/09/10, WC11, N04/06 |
+
+### Load controls {#load}
+
+- Set W = 131072, q = 288, R = 0. Isolate pool sizing with
+  ample context capacity. 455 full allowances need 131040 slots
+  and leave 32. Refuse 456 at 131328.
+- Isolate one C with C_ctx = 2048 and q_ctx = q = 288.
+  Seven full allowances need 2016, eight need 2304. Refuse
+  the eighth guarantee. In a separate allocator fixture accept
+  position number 2048 in allocation order and refuse attempt
+  2049 with ample pool space and all other guards isolated.
+- Two bitmaps require `2 × ceil(W / 8)` bytes for a single
+  cohort of width W. At 131072 that is 32768 bytes per head,
+  9437184 bytes for 288 heads. Add all other costs separately.
+  The 288 repetitions stress sizing. They do not prove a day
+  of usable leases.
+
+## Trade-offs
+
+Full q coverage in each C avoids an extra subject-context tally
+but can demand more capacity or a smaller admitted population.
+A tighter q_ctx protects Q with less space at the cost of the
+additional private view and fewer renewals. Conservative charging
+can cost a subject credit even without a returned certificate.
+Test the two options separately. Never silently drop a tighter
+limit while retaining its smaller capacity plan.
+
+## Failure modes and mitigations
+
+Bound pre-signature churn independently of refundable capacity.
+Exercise replay, continued overload and the last recovery copy.
+If a writer cannot prove the current fence, stop its spending.
+Do not reset balances on a fresh instance. Recheck control and
+restore traffic for correlations even on the refusal path.
+
+## Open questions
+
+Can P112 authorize the minimum state for each option under r3?
+Can the announced population and burst be served before the last
+useful cut with the selected custody and route costs? Record any
+missing bound or owner decision before choosing live values.
+
+## Next actions
+
+### Decision for review {#decision}
+
+**Proposed r1 · 2027-01-01.** Review [units](#units) through
+[views](#views) and IQ01–IQ08 including [load controls](#load).
+Record the subject and context horizons, refund evidence, choice
+of cap and privacy disposition before any freeze. Keep live
+numbers, encodings and execution outside the design decision.
+
+Use P015-012 and ADC-015 at `68e1a7e0`, P112-001 r3, P113-001 r4
+and P076-048 r1. Pin remaining inputs at the reviewed candidate.
+DOK-02–05, 07 and 08 supply provisional interfaces. Recheck
+changed assumptions before B1. Reopen changed obligations or
+expected traces at their owner. No owner approval is inferred.
+
+In B1a extend `redeem_transition` with balances, reservations,
+occupancy and recovery. Prove the bounds and reachability for Q.
+Drop one guard at a time and reproduce the counterexample. Hand
+the traces to P112-002 and the P112-003 format review before
+P112-004 eligibility and P112-005 issuance integrate them.
+Have P013 and DOK-09 check the separate act limits under EC06.
+Run WB10 under measured load on both fronts before P112-008
+acceptance. Design alone grants no runtime qualification.
