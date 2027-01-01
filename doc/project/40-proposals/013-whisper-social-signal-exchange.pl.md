@@ -1936,6 +1936,12 @@ wykorzystaj S023 AD, S017 INAC, Schema Gate i szyfrowaną wymianę P015 związa
 z odbiorcą. Sukces transportu nigdy nie oznacza przyjęcia sprawy, admisji źródła
 ani zgody na ujawnienie.
 
+Dla kolejnej oferty PEX zastosuj [projekt DOK-02](015-nym-certificates-and-renewal-baseline/private-exchange-families.md#families).
+Zachowaj jedno miejsce dla trójki odbiorca, nadawca i wymiana
+we wszystkich rewizjach. Sama oferta nie uprawnia do przekazania
+przez AD. W WB09 powtórz próby dołączania i cztery warianty ujawnienia
+wraz ze zwykłym wydaniem certyfikatu.
+
 | ID | Zadanie | Status | Zależności | Bramka ukończenia |
 |---|---|---|---|---|
 | P013-PEX-001 | Prywatna wymiana Whisper związana z odbiorcą | done | Kontrakty admisji S023/S017; wiązanie prywatnej wymiany P015 | Dowody AD/INAC z dwóch węzłów dla chronionych sygnałów i ograniczonych profili żądanie/odpowiedź, nazwanej admisji odbiorcy/roli, replay, restartu, utraconej odpowiedzi i wygaśnięcia. Użyć jednej ścieżki nośnika/acceptora; szyfrować przed pieczą AD. Odmowa przy złym odbiorcy lub zakresie; logi, powiadomienia, zapytania relaya i fallbacki nie ujawniają chronionego tekstu ani trasy autora. Bez publicznego fallbacku, nowego listenera i drugiego właściciela ponowień. Użyć istniejącego szwu wywołania AD Whisper Intake z zamkniętymi adapterami rodzin; zachować testy odmów starszych prywatnych sygnałów/śladów i związać zapisane bajty z dokładną tożsamością żądania przed przekazaniem. |

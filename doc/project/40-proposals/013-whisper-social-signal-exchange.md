@@ -1917,6 +1917,11 @@ executable. Application profiles own payload/custody/authority; reuse S023 AD,
 S017 INAC, Schema Gate and P015 recipient-bound encrypted exchange. Transport
 success never means case acceptance, source admission or consent to disclose.
 
+For the next PEX offer apply the [DOK-02 candidate](015-nym-certificates-and-renewal-baseline/private-exchange-families.md#families).
+Preserve one recipient, sender and exchange slot across revisions.
+The offer alone grants no AD handoff. Repeat joining and the four
+disclosure cells at WB09 alongside ordinary issuance.
+
 | ID | Task | Status | Depends on | Completion gate |
 |---|---|---|---|---|
 | P013-PEX-001 | Recipient-bound private Whisper exchange | done | S023/S017 admission contracts; P015 private exchange binding | Two-node AD/INAC evidence for protected signals and bounded request/reply profiles, named recipient/role admission, replay, restart, lost reply and expiry. Reuse one carrier/acceptor path; encrypt before AD custody. Wrong recipient or scope refuses; logs, notifications, relay queries and fallback paths expose no protected text or author route. No public fallback, new listener or second retry owner. The carrier gate does not depend on ADC/LLR consumers. Use the existing Whisper Intake AD invocation seam with closed family adapters; preserve legacy private-signal/trace refusal tests and bind saved bytes to exact request identity before hand-over. |

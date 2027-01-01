@@ -219,7 +219,10 @@ No existing signed carrier gains a second window.
 | Private consent | Reuse the grouped original and registration carriers only when they bind the exact rule and join policy plus role-specific holder grants. The existing manifest commitment may be carried with that original after exact-binding conformance. |
 | Historical material | Keep old signed artifacts and campaign tooling at their pinned revisions. One composed regression follows the migration of the affected consumers. |
 
-P015-013 gates the next inner version or PEX offer and the first release.
+The [P015-013 candidate](../015-nym-certificates-and-renewal-baseline/private-exchange-families.md#gates)
+separates the format decision before a new inner version or PEX
+offer from write enablement and the WB09 migration check before
+release. Repeat Gate B with the selected offer and earlier readers.
 In the qualified layout the sealed P015 family also scopes the root grant,
 AD artifact ID and issuer replay key. Direct PEX offers instead bind the
 recipient role and response key under a version-specific signing domain.

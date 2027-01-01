@@ -4103,6 +4103,18 @@ alone establishes the required route. Test WR01–WR04 and WR07–WR08
 with missing authority, equivalent retry and attempted fallback.
 No new transport or change to existing plan bytes follows here.
 
+## Private exchange format changes (DOK-02 candidate) {#exchange-families}
+
+For [P015-013 recovery](../../40-proposals/015-nym-certificates-and-renewal-baseline/private-exchange-families.md#transition)
+look up the original submitting component and artifact identity.
+Keep the phase reference independent of a successor format revision.
+The caller cannot retry a lost response by switching components or
+renaming a historical artifact. Keep receiver admission separate.
+Exercise XF05–XF06 across restart, writer handover and retirement,
+including settlement against the complete ADC history. A PEX key
+offer alone reserves no transport identity. No change to historical
+AD identifiers or live grant checks follows from reader deployment.
+
 ## Planned Whisper Embargo Execution Consumer
 
 [P013-PEX-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-exchange-tracker)

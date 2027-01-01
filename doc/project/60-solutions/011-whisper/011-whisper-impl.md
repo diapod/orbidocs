@@ -333,6 +333,15 @@ fetch. Pair zero direct attempts with a positive protected return
 and timely verified use. Preserve the earlier family's behavior
 only on its own admitted path.
 
+#### Exchange migration checks (DOK-02 candidate) {#exchange-families}
+
+Pin the [XF01–XF08 catalogue](../../40-proposals/015-nym-certificates-and-renewal-baseline/private-exchange-families.md#acceptance)
+at both ends. Test old bytes and lost replies before enabling a
+writer. Share closed row selection across preview, signing, dispatch
+and recovery. Keep permission checks with each owner. For WB09 run
+ordinary issuance, Gate B and all four ADC cells with their own
+witness classes. Keep the new path isolated until qualification.
+
 #### Private coordination after Alpha {#private-coordination}
 
 | Work item | Status | Evidence / remaining work |

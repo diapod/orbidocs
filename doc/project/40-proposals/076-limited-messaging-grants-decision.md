@@ -1216,8 +1216,11 @@ supply receive consent, renew a passport or authorize bootstrap.
 
 The [P112 exchange](112-nymosium.md#issuance) needs separately admitted
 families, single-use invitations and an ephemeral redemption reply.
-The v4 grant below cannot authorize them. Reuse the P015-013 migration
-and keep this bootstrap independent of interpersonal Messaging consent.
+The v4 grant below cannot authorize them. Under the proposed
+[P015-013 migration](015-nym-certificates-and-renewal-baseline/private-exchange-families.md#authority),
+pin the allowed combinations when issuing the parent. A newly
+supported format cannot extend an existing grant. Keep this
+bootstrap independent of interpersonal Messaging consent.
 
 `capability-passport.v2` recognizes exactly two additional artifact families
 for `inac-invitation@v1`: `nym-issuance-request-sealed.v4` and
