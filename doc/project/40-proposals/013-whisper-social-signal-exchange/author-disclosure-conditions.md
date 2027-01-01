@@ -1069,6 +1069,15 @@ control key and case horizon. Open only `C_P` to readers. Neither
 an ordinary embargo projection nor its signer domain can stand
 in for the E projection.
 
+Before approval show the author what both readers can infer.
+They see the opening mode and the effective mode. A change from
+automatic release to confirmation reveals a private narrowing.
+An attested confirmation also shows that the author could act
+between proposal and commitment (450 to 453 in the reference).
+It does not establish continuous presence. Include these in the
+evidence preview and the joint disclosure check. Keep the
+command and its exact time private.
+
 Use the case authority's durable order even within one tick.
 At proposal and again inside the final acceptance boundary,
 verify the effective terms, authority, custody, unused slot and
@@ -1078,6 +1087,22 @@ invalidity. Defer on incomplete coverage or missing order.
 Signing a command does not assign its position. Only acceptance
 by the case authority orders it against a fresh commitment.
 
+Require independent witness coverage of the bulletin history
+through acceptance. The witness publishes coverage for the whole
+series on a fixed schedule, even without a case. Acquire it on a
+case-independent schedule. Never ask the witness or publisher
+about a particular case or fetch on demand for a pending release.
+Include every fetch and its timing in the observer views.
+
+Before commitment [check carrier capacity](../035-agora-topic-addressed-record-relay/independent-release-verification.md#carrier)
+for the largest permitted proof, statement and signature. Bind
+the proof digest in the ordered statement and deliver the proof
+alongside it, outside the prepared package. Each
+[reader](../035-agora-topic-addressed-record-relay/independent-release-verification.md#readers)
+checks that coverage offline. A bulletin retraction alone
+invalidates the pending basis even without a successor revision.
+If ordered after commitment, preserve the accepted act.
+
 For an authenticated retry check the scoped request ID and
 exact request bytes before fresh evaluation. Reject a changed
 request under the same ID. Recover a retained outcome under the
@@ -1086,6 +1111,18 @@ even if the condition has since been withdrawn. Never infer an
 unused slot from a missing response. Apply the [ADC-005 handoff
 and settlement rules](#adc-execution-continuation) independently
 of case readback. A retry cannot extend a reply lease.
+
+**Owner checks only.** Apply [ADC-005 time limits](#time-settlement-and-owner-resources).
+For a request at 450 set request expiry to 750, the reply
+lease end to 700, release end to 600 and case end to 1500.
+First handoff is due strictly before `min(750 − 60, 600) = 600`.
+The reply covers the extra 60 seconds and the case reserves
+900 seconds for settlement. At ordered acceptance require at
+least 60 seconds left for handoff. With all other checks current,
+540 qualifies and 541 fails even though the condition is live.
+Use separate histories for these boundaries and the
+[AD races](../035-agora-topic-addressed-record-relay/independent-release-verification.md#replay).
+Keep the frozen HA05 commitment and HA08 delivery metric unchanged.
 
 Treat publication rights and independence as separate tests.
 With authority and evidence fixed, hidden inputs cannot select
@@ -1140,10 +1177,50 @@ within each mode for the separate test of independence from H.
 **Proposed common procedure, 2027-01-01.** Use two owner records
 per stage. P015 derives authority histories and P035 derives
 publication and reader histories independently from these rules.
-Neither owner may adopt the other's verdict. Both can inspect the
-same proposed inputs. Resolve disagreements at the owning rule
-before comparing models. P013 owns the independent reference,
-P112 the comparison. Preserve [HF01 independence](../112-nymosium/hidden-use-finite-experiment.md#ownership).
+Neither owner may adopt the other's verdict. P013 owns the
+independent reference and P112 the comparison. Apply
+[HF01 independence](../112-nymosium/hidden-use-finite-experiment.md#ownership)
+to the following sequence for each scope.
+
+1. **Pin inputs.** Assign the reviewers and separate model leads.
+   The owner of a disputed rule assigns an adjudicator who
+   authored neither model. Pin the manifest and case index before
+   derivation. Each owner binds the index digest in its record.
+   Published HA, ER and EP expectations and neutral inputs are
+   shared rules. The seal covers independently derived outcomes,
+   histories and observer views.
+2. **Start with E alone.** P013 and P112 each commit their own
+   derivations for **both H and H+hold** before opening either
+   profile. Keep the owner histories and the other team's
+   decisions closed until all four derivations are pinned.
+   During derivation the owners disclose only overall review
+   dispositions and corrections to the shared rules. Do not
+   wait for I or R.
+3. **Compare.** Open the owner records and pin both **beside**
+   the index in the [run record](../112-nymosium/hidden-use-finite-experiment.md#references).
+   Never insert them into the index. Check the index digests,
+   derivation commits and prior exposure before running. A missing
+   return or mismatched index blocks that scope. Premature access
+   to any still-sealed history or decision makes the affected run
+   `invalid`. Reassign contaminated work before starting afresh.
+4. **Add a scope.** Pin previously opened results as known inputs.
+   Before derivation identify the histories the added arm can
+   change, including joint observations, timing, omissions and
+   shared operators. Seal those histories and all new decisions
+   until both teams have committed the combination in every
+   profile sharing those histories. If in doubt, include the
+   history. Check any claimed unchanged projection
+   against its pin. Prior knowledge of E alone is permitted.
+   Each combination still needs independent derivations and its
+   own owner records.
+5. **Correct a rule or input.** Preserve the old run and record
+   who saw which earlier results. Resolve the discrepancy with
+   the independent adjudicator. Pin a fresh run and rederive
+   each affected scope independently under the same sealing
+   rules. Have a reviewer without prior exposure derive the
+   affected outcomes before inspecting the difference. Require
+   that review before relying on the correction. A correction
+   cannot validate an earlier contaminated run.
 
 For each owner, separate the reference part of ER08 or EP08
 from the later build finding. Before nomination record only
@@ -1151,9 +1228,9 @@ the expected obligations for that build review. Its absence
 cannot block the finite run. A synthetic finding cannot clear
 the corresponding implementation.
 
-1. **Before E runs.** Assign reviewers before derivation. Review
-   this design without calling the candidate or requiring ADC-014
-   execution. Each owner records a review ID, owner and authority,
+1. **Before E runs.** Review this design without calling the
+   candidate or requiring ADC-014 execution. Each owner records
+   a review ID, owner and authority,
    date, independence statement, input revisions and digests,
    configuration, case and control IDs, expected histories,
    observations, disposition per check, assumptions, exclusions,
@@ -1162,10 +1239,8 @@ the corresponding implementation.
    `rejected` for a demonstrated contradiction and `unresolved`
    for missing or inconclusive support. A correctly predicted
    refusal can satisfy a check. Only two applicable accepted
-   records satisfy this part of HF01. Pin both as inputs to the
-   relevant case index. Include each disagreement and its resolution.
-   P013 and P112 still commit their derivations
-   separately and obtain the [remaining confirmations](../112-nymosium/hidden-use-finite-experiment.md#acceptance).
+   records satisfy this part of HF01. Include each disagreement
+   and its resolution. Obtain the [remaining confirmations](../112-nymosium/hidden-use-finite-experiment.md#acceptance).
 2. **Before protected execution.** Require the reviewed `valid`
    run and scoped finite `pass` for the property in question.
    Put the earlier reviews and required checks in the
@@ -1209,19 +1284,47 @@ with HA05, HA06 and HA08 at [`dcf32821`](../112-nymosium/hidden-use-counting-exp
 (inputs `2b8614ba`), HF01–HF02 at [`e28ab600`](../112-nymosium/hidden-use-finite-experiment.md#decision)
 (assignments `8b502e68`) and HP/HR at [`fc02d0e6`](../112-nymosium/hidden-use-protected-experiment.md#decision)
 (joint candidate `186a6c3a`, owner obligations `707def72`).
+The [P098 preview](../098-alpha-ui.md) and
+[P113 effects](../113-federation-accountability-policies-and-delegated-sanction-authority.md#persona-effects)
+clarified in `b7a3f82f` preserve the pinned presentation and
+effect rules. P098 distinguishes prior approval, confirmation
+and pending withdrawal. P113 distinguishes a publication ban
+from lost source weight. Neither changes the finite calendar
+or the candidate obligations.
+Apply [P112-017 r2](../112-nymosium/persona-privacy-baseline.md#revision-2)
+at `96bf90c7` to ER03 and ER05. Keep its clocks, key lifecycle
+and successor fence, including outstanding offline rights.
+The succession check discloses no case activity to the register.
+An issue retracted before commitment fails ADC-014's existing
+finality check even without a replacement. A later retraction
+leaves that check unchanged.
+
 The split makes explicit which owner checks each prerequisite.
 It preserves the E fixture, both authorization modes, publication
 and withdrawal order, two readers and existing expected outcomes.
 ER and EP are owner checks outside the frozen case matrices.
+The witness proof supplies HA05's existing public evidence
+through commitment only with case-independent publication and
+retrieval. Compare the full fetch trace under EP07. Check
+inferences about mode and availability from the disclosed
+approval and confirmation under HA06. The succession and AD
+boundary cases belong to ER05 and EP06 respectively.
 These checks grant no new H observation or retention right.
 An additional observable requires a new compatibility check. The
 [P112-024 r2 decision](../112-nymosium/private-threshold-counting.md#suggestion-review)
-at `26707b58` still governs suggestions only. Pin the reviewed
-candidate for both plans at decision time. Before relying on
-a changed input, record its dated comparison with each affected
-decision. If equivalence is uncertain or a new right, view,
-clock, trace or outcome is needed, suspend the scope and apply
-that decision's revisit rule. Keep completed run pins.
+at `26707b58` still governs suggestions only.
+
+**Proposed joint scope.** At decision time pin one common
+candidate commit for both plans, this [E order](#e-order) and
+this [E review procedure](#e-reviews). Include both P013
+sections in the joint freeze. A later change to a shared
+obligation or expected result requires a successor revision
+of each affected plan. P013-ADC-014 stays `todo`.
+Before relying on a changed input, record its dated comparison
+with each affected decision. If equivalence is uncertain or a
+new right, view, clock, trace or outcome is needed, suspend
+the scope and apply that decision's revisit rule. Keep completed
+run pins.
 
 ## Coordination Independence {#coordination-independence}
 

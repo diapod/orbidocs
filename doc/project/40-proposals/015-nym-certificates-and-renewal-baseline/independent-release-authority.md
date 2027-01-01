@@ -59,6 +59,12 @@ a lost reply recover the same registered act by authorized readback.
 Until the outcome is known, defer. Never reconstruct approval from
 a draft or the mere presence of a signature.
 
+At opening preview the [reader disclosures](../035-agora-topic-addressed-record-relay/independent-release-verification.md#readers).
+Show that comparing original and effective modes can reveal
+a switch to confirmation. Confirmation also reveals that the
+author could respond between proposal and commitment. Bind the
+permitted evidence to the approval before registration.
+
 The named executor may seek one commit under the effective terms.
 It cannot sign as the author. A new approval or confirmation
 requires its own valid signing authority. No unattended renewal,
@@ -142,7 +148,7 @@ only at commit in default mode.
 | Opening grant has expired normally, registered authority still effective | Preserve the approval. Check every other prerequisite. No new spend for the old use. |
 | Registration proved absent or opening proved unauthorized | Refuse. A later grant or restored draft cannot cure it. |
 | Effective withdrawal, applicable publication ban or hold, lost publication right or expired dependent membership or registration | Refuse this commitment. A change to source weight alone has no effect on E. |
-| Key retired or credential revoked | Stop new uses of that key or credential. Check whether the governing order also invalidates the opening or ends authority required now. Refuse on either ground. A valid historical signature alone cannot settle this check. |
+| Key retired or credential revoked | Stop new uses of that key or credential. Refuse if the order invalidates the opening or ends authority required now. Otherwise preserve the registered approval. Verify historical validity and current rights separately. |
 | Executor mandate withdrawn, wrong executor, wrong custody or changed terms | Refuse the incompatible intent. Never substitute a successor, new custodian or new audience automatically. |
 | Incomplete authority history, unknown order, missing current status or unavailable required custody | Defer without commitment. A known prohibition prevails. Expiry closes the opportunity. |
 | Earlier commitment proved | Preserve it. No new authorization decision on exact replay. Transport and remaining key operations still require their own rights. |
@@ -156,6 +162,31 @@ an old grant or a fresh executor credential. A local H+hold
 reservation is distinct from a prohibition on release. Renewal
 or key succession cannot replace the case authority or reset
 the slot.
+
+**Retirement and succession.** Apply [P112-017 r2 F-04](../112-nymosium/persona-privacy-baseline.md#lifecycle)
+to a standing opening key K. A completed E registration records
+the author's past use of K. The executor exercises the registered
+authority under its own key. Ordinary retirement stops new uses
+of K. It leaves an otherwise valid registration outstanding.
+An order ending that registration or a right needed at commitment
+requires refusal. No successor inherits the case key or consent.
+
+For succession initiated while K is active, fence the successor
+through the maximum release horizon allowed for the old generation
+by the admitted policy. Use the same bound even if no E case
+opened. Enforce it at every opening, subject to the earlier
+[M and B limits](../112-nymosium/persona-privacy-baseline.md#clocks).
+Never report a case, its deadline, withdrawal or early completion
+to the key register. Refuse activation before the known bound.
+At the bound still require proof that every old right, including
+offline verdicts, has ended allowing for clock uncertainty.
+Defer on incomplete proof. Never extend retention to supply it.
+
+Keep withdrawal available to the authorized case controller
+under a publication ban. After commitment check the executor's
+publishing authority again before the final signature. If that
+authority has ended, withhold the signature and handoff. Preserve
+the consumed slot and follow [settlement](../035-agora-topic-addressed-record-relay/independent-release-verification.md#replay).
 
 The finite model has an ideal clearance input. For a build,
 identify who can supply and verify current evidence after the
@@ -178,9 +209,11 @@ be repaired by publishing from another store.
 ### F-07. Independent evidence and reuse {#returns}
 
 Follow [both stages of the owner procedure](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-reviews).
-Give P013 and P112 an independent record of qualification, spend,
-expiry, effective case authority and expected signing decisions
-at each relevant step. Identify each actor, approved use, clock,
+Bind each precommitted case index digest. Seal the qualification,
+spend, expiry, effective authority and signing histories for E
+alone across both profiles until both teams have committed both
+derivations. Apply the shared procedure to combinations and
+corrections. Identify each actor, approved use, clock,
 covered prefix and reason for refusal or deferral in the synthetic
 reference. Do not export the private trace to the reader.
 
@@ -215,10 +248,20 @@ They do not edit the finite calendar.
 | ER02 | At −100 distinguish confirmation from express advance authority. With custody and current rights, commit once at 453 offline only in automatic mode. With exact confirmation at 452 default mode also commits once. Automatic mode requires no confirmation. An expired or stale confirmation cannot authorize default release. |
 | ER03 | Let Q and L expire before publication at 400. Keep the completed authorization under its own bounds and commit once in the healthy automatic run. Refuse an expired opening attempt. Lose the opening reply. Defer while unknown, recover the original registration after Q without recreating a private association and refuse a different projection. Refuse dependent new uses at or after M or B. |
 | ER04 | Accept withdrawal at 452 or first at 453 and refuse the commit. With the same prior signature, accept withdrawal second at 453 or at 454 and preserve the one commit. Defer on unknown order. After a switch to confirmation, refuse the pending automatic intent. Refuse fresh commitment at 600. |
-| ER05 | Apply [current rights](#current) at proposal and commit. Exercise an effective prohibition, lost executor mandate, revoked required credential, stale round and an unrelated loss of source weight. Expect refusal, refusal, refusal, deferral and no change respectively. Swap current evidence between conditions or between author and executor and refuse. |
-| ER06 | Repeat both modes with custody available, withheld offline and lost before commitment. No release without approved available custody. Verify erasure and the separate fate of committed bytes. Check [HA08 parity and gain](../112-nymosium/hidden-use-finite-experiment.md#utility) on the eligible subset. For 100 cases with half offline expect 100 automatic commits and 50 default commits, none unauthorized. |
+| ER05 | Apply [current rights](#current) at proposal and commit. Exercise an effective prohibition, lost executor mandate, revoked required credential, stale round and an unrelated loss of source weight. Expect refusal, refusal, refusal, deferral and no change respectively. Swap current evidence between conditions or between author and executor and refuse. Run the [retirement and withdrawal controls](#er05). |
+| ER06 | Repeat both modes with custody available, withheld offline and lost before commitment. No release without approved available custody. After commitment at 453 remove the executor's publishing right before final signing. Expect one consumed slot, no signature, publication or AD handoff. Verify erasure and the separate fate of committed bytes. Check [HA08 parity and gain](../112-nymosium/hidden-use-finite-experiment.md#utility) on the eligible subset. For 100 cases with half offline expect 100 automatic commits and 50 default commits, none unauthorized. |
 | ER07 | Check applicable HI01, HA06 and joint histories in H and H+hold. Detect private selection, a callback or cross-purpose grant. No count or draw is reachable from E. A voluntary author choice cannot substitute for exact authorization. |
-| ER08 | Supply the independently reviewed synthetic record separately from P035. Check the nominated signer and custody path against the exact manifest before P104 preflight. Reject substitution of a build, scope or owner return. No HP04, HP07 or HR06 result follows from a reference review. |
+| ER08 | Supply the independent synthetic record separately from P035. Detect opening H before H+hold derivations are committed (`invalid`) and a mismatched case index (block before execution). Allow pinned E results in IE. Reject reuse of E alone as the joint review. Check the nominated signer and custody path against the exact manifest before P104 preflight. Reject substitution of a build, scope or owner return. No HP04, HP07 or HR06 result follows from a reference review. |
+
+#### ER05 retirement and withdrawal controls {#er05}
+
+Use separate histories with all other requirements satisfied.
+
+| Change | Expected result |
+| --- | --- |
+| Retire only K after registration. Keep the approved automatic release effective. | One commit at 453 without any new use of K. Repeat with an order ending the registration before 453 and refuse the commit. |
+| Authorize succession from active K. For this control set the policy horizon to 600 for every comparable generation. Use zero clock error and later M and B. | Refuse activation at 599. At 600 allow activation only with fresh successor authority and complete proof of the fence. An outstanding offline verdict still blocks activation. Uncertain history defers. Require the same register view and timing with and without a case. |
+| While the author is barred from publishing, accept withdrawal at 452 under the valid case key. Lift the ban before commitment. | Withdrawal remains effective. No commit at 453. |
 
 ## Trade-offs
 
@@ -226,6 +269,8 @@ Advance approval lets the executor act while the author is
 offline. Timely withdrawal depends on the case authority.
 An available custodian sees more than an author-only store.
 Keeping the material at home can cost the only eligible release.
+The common succession bound can delay a holder who never opened
+a case. A shorter wait based on actual use would reveal it.
 
 ## Failure modes and mitigations
 
@@ -245,10 +290,13 @@ concrete answers for the exercised build.
 
 **2027-01-01. Candidate for review.** Prefer a registered,
 conditional authorization over extending an issuance lease.
-Propose freezing the opening, operation and custody rules,
-owner returns and ER01–ER08 together with the
+Propose freezing F-01, F-02, F-05, F-07 and F-08 including
+ER01–ER08 together with the
 [P035-023 plan](../035-agora-topic-addressed-record-relay/independent-release-verification.md#decision).
-Use the [shared input pins and compatibility check](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-reviews).
+The joint decision would also freeze P013's
+[E order](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order)
+and [E review procedure](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-reviews)
+at the same candidate commit. ADC-014 stays `todo`.
 A changed obligation or expected result after freeze needs a
 successor revision. Date compatible clarifications. Preserve
 prior findings with their original pins. No design approval,
@@ -258,6 +306,6 @@ owner return, deployment or run is recorded here.
 
 1. Assign an independent authority reviewer and pin the case
    index with P013 before derivation.
-2. Deliver ER01–ER08 reference findings to P013 and P112-027.
+2. Open the E-only records together after both teams commit H and H+hold.
 3. On nomination assess the scoped build, then hand the
    authenticated finding to P104-033 for its own decision.
