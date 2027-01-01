@@ -1,8 +1,8 @@
 # P112-027 – Finite experiment in the hidden-use profile
 
-Status: **Revision 1 candidate, 2027-01-01. Design review in progress.**
+Status: **Run plan revision 1 frozen for design on 2027-01-01.**
 Post-Alpha. No experiment has run under this plan. See the
-[proposed decision](#decision) and [P112 tracker](../112-nymosium.md#tracker).
+[design decision](#decision) and [P112 tracker](../112-nymosium.md#tracker).
 
 Based on [the Sybil challenge](../../10-challenges/002-sybil.md),
 [P112-024 r2](private-threshold-counting.md#suggestion-review)
@@ -31,11 +31,11 @@ the shared transition. [HA01–HA08](hidden-use-counting-experiment.md#action-te
 apply it to invitations and reminders, and test a separate release
 on independent evidence. These are frozen expectations. The
 [execution plan](hidden-use-counting-experiment.md#action-run)
-was left open. This proposal supplies the population, clocks,
+was left open by P112-025. This plan fixes the population, clocks,
 comparisons, order of work and stopping rule. It changes no
 permission, retention ceiling, expected outcome or gate.
 
-## Proposed plan
+## Run plan, revision 1
 
 ### F-01. Who runs what? {#ownership}
 
@@ -60,9 +60,9 @@ and grants no [P112-019 handoff](persona-proof-feasibility.md#handoff).
 
 ### F-02. Reference manifest {#manifest}
 
-**Candidate values for approval.** Use this one manifest per
+**Frozen synthetic values.** Use this one manifest per
 configuration. Entries inherited from the linked cases prevail in
-their named subtrials. The proposed sizes, workload, schedule
+their named subtrials. The sizes, workload, schedule
 choices and utility limits are synthetic test values. They imply
 no operational capacity. Do not select different values after a run.
 
@@ -70,7 +70,8 @@ no operational capacity. Do not select different values after a run.
 | --- | --- |
 | `plan/id` | `hidden-use-finite-experiment.v1`, revision 1 |
 | `plan/bases` | P112-024 r2 at `26707b58`, P112-025 r2 at `dcf32821`, including their r1 controls. Use `2b8614ba` for the P112-025 input baseline and the compatibility record in its decision. Keep P112-024's own baseline at `4ad8b58d`. |
-| `plan/inputs` | P112-017 H draft 1, P112-018 candidate 2, P013-COORD-002 r1, both [r2 permissions](../013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions), the [route references](#references), P015 one-source rule and P113 order. Check subsequent changes under both revisit rules. |
+| `plan/inputs` | P112-017 H draft 1, P013-COORD-002 r1, both [r2 permissions](../013-whisper-social-signal-exchange/long-lived-rumors.md#suggestion-permissions), the [route references](#references), P015 one-source rule and P113 order. Apply the [decision's input pins](#decision) and both upstream revisit rules. |
+| `plan/candidate-inputs` | At `8b502e68` use P098, ADC-014, P015-017, P035-023 and [P112-018 candidate 2](persona-proof-feasibility.md#verdicts) including its joint row. |
 | `plan/profiles` | [H and H+hold](persona-privacy-hidden-use.md#profiles), separately. Start with H. Repeat with holds, including uncertain local outcomes at Q. A hold adds no weight. |
 | `plan/scope` | One synthetic federation, one community, one issuer, one policy revision and one audience per group. Two suggestion allocations total, including unused ones. Separate cross-community control with two communities. |
 | `plan/groups` | Original scopes [10,20] and [21,30]. Use [15,25] as the bridge. One immutable purpose and one Slot per original group across all mandates. Use W1, W2 and Z separately, then the [paired scopes](#cases). |
@@ -574,7 +575,7 @@ per below-minimum opportunity in every cell. Reproducing these
 numbers checks the calculation only. Use the exact detector as
 a rejected privacy control.
 
-**Loss and interpretation.** Apply the proposed margin of 1/10
+**Loss and interpretation.** Apply the synthetic margin of 1/10
 and nuisance ceiling of 3/10 to the whole scheduled workload,
 including failures. For each stratum count a missed delivery
 as zero realized benefit and zero realized nuisance. Report
@@ -639,7 +640,7 @@ to a passing privacy or deployment verdict.
 
 | ID | Evidence required for P112-027 |
 | --- | --- |
-| HF01 | Confirm roles before derivation, both design revisions, applicable owner inputs, independence, exact manifest and precommitted case index. Detect a changed fixture and a missing comparator. |
+| HF01 | Assign roles before derivation. Before each affected arm runs, record P013 and P112 confirmation of the manifest and workload, independent privacy review of history classes, observations and reductions, and applicable owner returns. Verify design and input revisions, independence, exact manifest and precommitted case index. Detect a changed fixture and a missing comparator. Missing confirmation blocks that arm and dependent combinations. |
 | HF02 | Check P015-017 and P035-023 records. E alone reproduces HA05, its HA06 controls and HA08 parity and gain. Verify two readers. Show no path to a count or suggestion. |
 | HF03 | Reproduce the [r1 controls and closure](hidden-use-counting-experiment.md#execution). Every skip cites the rejected path and every reused check has an r2 assignment. |
 | HF04 | Per profile reproduce I and R independently. Verify each applicable MS and HA subcase including the six cut probes, both tie orders, corrections, all request masks and the HI01 applicability record. Exclude mismatched independent acts. Detect induced changes, missing choice cover and traffic indexed by the private tick. |
@@ -677,11 +678,12 @@ Neither P112-026 nor P081-024 closes through this work.
 | `node:tools/acceptance/whisper-hidden-use/` | Separate `reference/`, `model/`, `comparison/` and `fixtures/`. Prefer a small exact enumerator using the existing Python toolchain and rational arithmetic. |
 | `node:docs/evidence/whisper-hidden-use/<date>-finite-r1/` | Manifest, source revisions, toolchain, replay command, checksums, expected and actual coverage, independent review and verdict index. Assign distinct immutable run IDs for repeats on the same day. |
 
-For each case retain a synthetic trace identifier, fixture and
-variant, profile, observer and prior, projection rule, observed
-prefix, exact numerator and denominator, expected and actual
-disposition, comparison result, review date and owner. Keep
-minimal synthetic counterexamples and reproducible summaries.
+**Record fields.** For each case retain a synthetic trace
+identifier, fixture and variant, profile, observer and prior,
+projection rule, observed prefix, exact numerator and denominator,
+expected and actual disposition, comparison result, review date
+and owner. Keep minimal synthetic counterexamples and reproducible
+summaries.
 Reconstruct full traces from pinned inputs. No participant data,
 operational keys, raw protected transcripts or live receipt logs.
 Exercise erasure inside every modeled custodian and restored copy.
@@ -758,30 +760,57 @@ the assumed priors? Do voluntary responses justify the full cost?
 Which nuisance limits would participants accept? These questions
 remain outside finite closure.
 
-## Next actions and proposed decision {#decision}
+## Design decision for revision 1 {#decision}
 
-**2027-01-01. Pending approval.** Freeze only the protocol, reference
-manifest, declared exclusions, evidence interface and HF01–HF08
-after owner review. Keep P112-027 in progress until execution
-closes. Separate P112-029 from the model so that an unavailable
-candidate cannot prevent a decisive synthetic rejection. Candidate
-choice, measurements, future behavioral work and implementation
-locations remain outside the proposed freeze.
+**2027-01-01.** Freeze the P112-027 finite run plan for design,
+based on candidate `8b502e68`. Separate finite comparisons from
+protected execution so that the absence of an implementation
+cannot prevent a decisive synthetic rejection.
 
-**Input compatibility for this candidate.** Compared with the
+**Scope.** Freeze F-01 through F-07, including the
+[manifest](#manifest), [exchange calendar](#exchanges),
+[history and observation rules](#observations), [cases](#cases),
+[reductions](#reductions), [independent controls](#references),
+[utility calculations](#utility), [HF01–HF08 and closure](#closure).
+Freeze the evidence record fields in [F-08](#evidence).
+File locations, tooling, implementation choices, P112-029,
+P104-033, open questions and next actions stay outside this
+decision.
+
+**Inputs.** Use `8b502e68` for the P098 presentation, ADC-014
+release reference, P015-017 and P035-023 review assignments
+and P112-018 candidate 2 including joint evidence intake.
+These pins identify the texts, without implying completed reviews.
+Other inputs retain their [recorded baselines](#manifest).
+Neither upstream design changes its own input pins.
+
+**Compatibility.** Compared with the
 [P112-025 r2 input record](hidden-use-counting-experiment.md#action-review),
 the P013, P015 and P113 assignments specify who returns each
-reference. P112-017 and P112-018 retain the same views and gates.
-P035 checks publication under existing authority. None changes
-the frozen eligibility, observations, clocks, erasure or expected
-outcomes of P112-024 or P112-025. Recheck the actual input
-revisions before approving the plan.
+reference. P035 checks publication under existing authority.
+Matching each role's visible independent acts applies HA06 and
+HI01. The covered schedule applies C-02. P112-017 and P112-018
+retain their views and gates. No eligibility rule, privacy bound,
+deadline, erasure rule or expected result changes in P112-024
+or P112-025.
 
-1. P013 and P112 confirm the manifest values and workload. Privacy
-   reviewers confirm history classes, observations and equivalences.
-   Record the exact reviewed candidate and input compatibility
-   with the decision. A change to a frozen expectation needs its
-   own successor revision.
+**Revisit rule.** Changing a frozen value, trace, history class,
+comparison, reduction, control, record field or HF outcome
+requires a successor plan starting at revision 2. Compare changed
+inputs before use. Record equivalent changes in dated compatibility
+notes. Suspend the affected scope when equivalence is uncertain.
+Apply each upstream decision's own revisit rule separately.
+Completed runs retain their original pins.
+
+**Consequences.** P112-027 stays `in-progress` until the model
+stage closes. No further owner approval is inferred. HF01
+confirmations are due before the affected arm runs. This decision
+records no execution, approval of H or gate verdict.
+
+## Next actions
+
+1. Assign the independent leads and reviewer before derivation.
+   Record HF01 confirmations by scope before execution.
 2. Obtain P015-017 and P035-023 review of the E rules first.
    Deliver the independent E reference. Then run the r1
    controls, I, R, combinations and fault and utility comparisons.

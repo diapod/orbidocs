@@ -623,8 +623,9 @@ with its owners.
 
 ### P112-027. Execution plan for P112-025 r2 {#action-run}
 
-**2027-01-01.** The [P112-027 plan, revision 1 candidate](hidden-use-finite-experiment.md)
-covers the finite model and the [r1 execution split](#execution).
+**2027-01-01.** The [P112-027 r1 decision](hidden-use-finite-experiment.md#decision)
+freezes the plan for the finite model and the [r1 execution split](#execution).
+Execution remains open. Record HF01 confirmations by scope before running.
 P112-027 reports every assigned HA and MS check. It distinguishes
 modeled evidence from later [P112-029 measurements](hidden-use-finite-experiment.md#protected).
 These assignments leave both design decisions intact.
