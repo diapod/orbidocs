@@ -881,9 +881,9 @@ Nym-only grants do not make Messaging issuance/readiness ready and cannot issue
 Messaging send or receive passports. This is the narrow P015 exception to P076's
 original Messaging-only decision, not an expansion of its historical evidence.
 
-**Participant route under review (DOK-11).** The
-[P015-018 candidate](participant-bootstrap-mandate.md#scope) concerns
-the v4 profile's ordinary v3 exchange. It proposes a distinct owner for
+**Participant route (DOK-11 r1).** The
+[P015-018 decision](participant-bootstrap-mandate.md#scope) concerns
+the v4 profile's ordinary v3 exchange. It assigns a distinct owner for
 parent setup on a shared installation. Keep one approval for each reply
 and D's separate receiving policy. Earlier Gates A/B do not qualify it.
 

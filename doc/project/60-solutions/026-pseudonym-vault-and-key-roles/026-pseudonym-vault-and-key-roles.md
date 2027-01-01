@@ -881,7 +881,7 @@ qualification after cleanup passed; the full-record task/capability is done as
 of 2026-11-17. Private detached readback remains a separate extension.
 See `node:docs/evidence/matrix-opaque-envelope/2026-11-16-authoring-retention/README.md`.
 
-## Participant mandate custody (DOK-11 candidate)
+## Participant mandate custody (DOK-11 r1)
 
 For [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#custody)
 resolve P's operational root under the current P007 session lease.

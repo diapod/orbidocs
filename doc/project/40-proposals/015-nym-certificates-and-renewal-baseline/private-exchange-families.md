@@ -223,7 +223,7 @@ replay checks at child issuance and acceptance. Use a separate single-use
 invitation for each authorized handoff. No Messaging permission,
 operator privilege or successful delivery supplies missing authority.
 
-The [DOK-11 candidate](participant-bootstrap-mandate.md) concerns
+The [DOK-11 r1 decision](participant-bootstrap-mandate.md) concerns
 the participant's ordinary v3 reply path only. Neither that parent
 nor v4 enables a successor. Do not copy the participant binding onto
 a redemption return. Where an admitted template cannot express the

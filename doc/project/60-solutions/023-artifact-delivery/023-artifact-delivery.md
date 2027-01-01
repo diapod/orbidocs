@@ -4065,7 +4065,7 @@ The composed milestone and broader P084/P015 remain open.
 
 - `023-artifact-delivery-caps.edn`
 
-## Participant reply handoff (DOK-11 candidate)
+## Participant reply handoff (DOK-11 r1)
 
 For [P015-018 BM06–BM08](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#acceptance)
 require S017 to check the current delegated invitation before each

@@ -1,8 +1,8 @@
 # P015-018 – A participant's mandate to receive Whisper replies
 
-**DOK-11 · Revision 1 candidate · 2027-01-01.** Open for review.
+**DOK-11 · Revision 1 frozen for design on 2027-01-01.** [Decision](#decision).
 [Tracker](../015-nym-certificates-and-renewal-baseline.md#applicant-authorship-and-exchange-tracker).
-No design freeze, installed capability or runtime qualification.
+Implementation and runtime qualification remain open.
 
 Based on:
 - `doc/project/10-challenges/098-coherent-participant-experience.md`
@@ -23,7 +23,7 @@ transport mandate. The federation must issue it. Even with the mandate,
 Ola approves each incoming reply separately. The operator cannot accept
 either reply for her.
 
-For milestone A propose four private operations on a parent delegation.
+For milestone A use four private operations on a parent delegation.
 Keep its delegate key under the participant's existing Vault lease. Reuse
 the existing grant. Require [P076 to bind withdrawal](../076-limited-messaging-grants-decision.md#mandate-withdrawal)
 to that exact grant before enabling the participant route.
@@ -64,12 +64,13 @@ offer after restart. O and Q could not. This checks isolation up to
 that point. Neither this run nor a preloaded delegate exercises
 participant import or the two subsequent consent decisions.
 
-## Proposed decision
+## Participant mandate
 
 ### Beneficiary and scope {#scope}
 
-P015 owns this consumer. P076 must explicitly admit the exception to
-its beneficiary, local import and operator consent rules for this route.
+P015 owns this consumer. [P076](../076-limited-messaging-grants-decision.md#participant-bootstrap)
+admits the beneficiary, local import and operator consent exception
+for this route.
 P is one active enrollment on N, Q is a different enrollment, O the
 optional operator. The installation manager controls hosting and grants
 access to specific operations. [P007](../007-pod-identity-and-tenancy-model.md#local-ownership-and-role-selection)
@@ -123,10 +124,10 @@ cannot be established, keep writes disabled.
 ### F-04 · Private operations {#operations}
 
 Use a separate host receiver `nym-bootstrap-mandate` with a closed
-revision 1 descriptor. The following proposed [P072](../072-capability-registry.md)
+revision 1 descriptor. The following [P072](../072-capability-registry.md)
 IDs have wire names `host/<operation>`. All are host-local, host-routed
 only, unavailable to general dispatch, discovery, modules, Passport
-issuance and generic signing. No IDs are installed by this proposal.
+issuance and generic signing. Registry installation remains with P015-010.
 
 | Operation | Purpose | Exact owner input and result |
 |---|---|---|
@@ -211,7 +212,11 @@ A fresh login never resumes a pending decision automatically.
    extend authority or bypass the locally retained limits.
 3. G checks the live request, possession, root and its own policy for
    this exact pair and template. It makes no claim about P's local role.
-   Its offline ceremony signs the
+   G verifies withdrawal support before signing and again under
+   the registration writer. Loss of support after export prevents
+   registration. Reconciliation cannot revive the refused attempt.
+   Let the request expire and require a fresh delegate key.
+   G's offline ceremony signs the
    [delegation](../../../schemas/capability-issuance-delegation.v1.schema.json)
    under the existing issuance authority. For an organization require
    its `capability-issuance` purpose and quorum. Bind the status key
@@ -904,37 +909,56 @@ other sessions stay locked and private results never return via Back.
 - What measured budget, supervision and withdrawal reserve support real
   ceremonies, status refresh and two replies without starving Q?
 
-## Proposed joint design decision {#decision}
+## Joint design decision {#decision}
 
-**Status on 2027-01-01.** Candidate only. The beneficiary extension
-and operation mapping need review by P015, P076, P007, P024, P072 and
-S026. Include S031 for P076-053, privacy and recovery. No assent
-is inferred.
-Disclose prior design contributions to reviewers and obtain independent
-review of those choices.
+**Accepted on 2027-01-01.** The project owner confirmed the full
+scope on behalf of P015, P076, P007, P024, P072, S026 and S031.
+Freeze revision 1 at the common Orbidocs candidate
+`7d6a506d6dadfbfd552cda38bdc852298d5c3a73` with the clarification
+in [ceremony step 3](#ceremony).
 
-**Proposed decision.** Admit a supervised participant as beneficiary
+**Decision.** Admit a supervised participant as beneficiary
 of the single ordinary Whisper v3 parent on their Node. Separate
 request, acceptance, readback and withdrawal. Keep delegate custody
 under the participant's lease. Require an independent approval of each
 reply. The [alternatives and costs](#trade-offs) include the offline
 ceremony and the risk of losing a reply window.
 
-**Scope for a future decision.** Freeze [beneficiary and compatibility](#scope),
+**Frozen scope.** This includes [beneficiary and compatibility](#scope),
 F-04–F-11, model invariants, failure dispositions and BM01–BM08 including
 the probes together with the [P076 exception](../076-limited-messaging-grants-decision.md#participant-bootstrap)
 and its [withdrawal requirements](../076-limited-messaging-grants-decision.md#mandate-withdrawal).
 P076-053 owns the successor format and reader transition separately.
 F-01–F-03 explain the existing boundaries and implementation evidence.
 Exclude local implementation choices, measured values, work assignments,
-execution reports, plan labels and open questions. Record one common
-candidate commit covering this page and its owner cross-references,
-then cite it in a separate decision.
+execution reports, plan labels and open questions.
+
+**Clarification of BM03.** On the real path N verifies P076-053
+support before any request bytes leave. G verifies it before signing
+and again under the registration writer. Import and every use require
+the same binding. Cover all withdrawal writers, registers and
+verifiers, including restore. Losing support after export prevents
+registration even on reconciliation. Let the request expire and
+require a fresh delegate key. Keep the v2 boundary and existing
+mandates intact. Earlier preparation and isolated test federation
+runs are diagnostic only. Never transfer their mandates to this path.
+
+**Review record.** Round 5 of `REVIEW-P015-018-r1` recommended
+design freeze on this SHA with F001–F007 verified. Claude had
+contributed `wa02-parent-a1`, `bm-termination-a1`, F007 and
+`bm-wa02-entry-a1`. The project owner accepted the additional
+assessment `DOK-11/independent-7d6a506d` for these design choices.
+Codex agent `mandate_independent` reviewed a clean export in a
+separate context without the discussion or Claude's prior assessments.
+The agent did not draft the candidate. It rechecked its own three
+findings from `f9c7b45b` and two further probes from `9faf56f1`.
+That part was self-verification. Neither review establishes runtime
+independence, implementation quality or WA qualification.
 
 **Inputs.** Compare P015-009, P007, P024-009, P072, P076-037, S026,
 S031 and the existing signed schemas at Orbidocs
 `68e1a7e01b6ca095a82fc0f59e58a6d9af5fcd9b`.
-Preserve historical decisions and evidence. This exception would apply
+Preserve historical decisions and evidence. This exception applies
 only to the new route. DOK-01 and the P112 and P113 Alpha decisions
 are unchanged. They do not authorize any step in this ceremony.
 
@@ -946,11 +970,11 @@ no WA case. P015-010 remains the execution owner.
 
 ## Next actions
 
-1. Review the exception, local descriptors and mixed-reader controls.
+1. Verify the local descriptors and mixed-reader controls.
    Require P076-053 support at each writer, register and verifier
    involved in withdrawal before enabling the participant route.
    Keep P015-009 and its callers intact.
-2. After adoption implement and verify the host-only mapping, isolated
+2. Implement and verify the host-only mapping, isolated
    custody and receipt partitions under P015-010. Replay the models and
    failure traces. Check the registry, local schemas, import path and
    recovery evidence with the actual owners.

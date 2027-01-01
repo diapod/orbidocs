@@ -293,7 +293,7 @@ orders and the substituted issuer. Keep the general OR rule for other
 passports. Exercise a non-sovereign signer for this narrow purpose
 and verify the same signer still cannot issue infrastructure grants.
 
-### Participant bootstrap verification (DOK-11 candidate)
+### Participant bootstrap verification (DOK-11 r1)
 
 For [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#ceremony)
 verify the local P024 operation separately from the P076 request,

@@ -1093,7 +1093,7 @@ assertion identifies a subject and source; it is not a passport or a grant.
 Contract tasks precede runtime tasks. Consumer links are traceability only;
 none of these tasks waits for P098 completion. P024-009 closes the [admission contract](#represented-participant-admission-v1) only. P024-010 owns live verification and remains open.
 
-**DOK-11 candidate.** P015-010 would consume P024-010 for
+**DOK-11 r1.** P015-010 must use P024-010 for
 [four additional private operations](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations)
 under P015-018. Bind each to its own route, purpose, input, receiver,
 lease and result. Bind withdrawal to the selected request, parent or

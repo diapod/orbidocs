@@ -856,18 +856,18 @@ structural integrity before the daemon serves any capability surface.
 Status legend: `[ ]` not started · `[~]` in progress · `[x]` done (with code
 evidence) · `[d]` deliberately deferred out of this proposal's implementation scope.
 
-### Proposed Whisper participant operations (DOK-11)
+### Whisper participant operations (DOK-11 r1)
 
-- [ ] P015-010, after [P015-018 review](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations),
+- [ ] P015-010, under [P015-018 r1](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations),
   register the four exact operation and wire-name pairs on the private
   host receiver. Use the existing participant route classification
   (`host-route` only, no general dispatch or public capability). Require
   one permission per purpose. Bind the target kind and reference on
-  withdrawal, including single-child withdrawal within the existing
-  proposed purpose. Reject operator and module calls. Verify
+  withdrawal, including single-child withdrawal within the same
+  withdrawal purpose. Reject operator and module calls. Verify
   the new local command and result descriptors and regenerate both
   registry views on delivery. No new entries or signing domains are
-  registered by this candidate.
+  registered by this design decision.
 
 ### Current implementation coverage audit
 

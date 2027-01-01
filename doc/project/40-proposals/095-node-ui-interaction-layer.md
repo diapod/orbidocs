@@ -757,7 +757,7 @@ routes still require their own migration and runtime evidence. The existing
 private-view and confinement rules still apply. P098 and domain UI completion are consumers, not
 prerequisites of this adapter.
 
-**DOK-11 candidate.** For [P015-018](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations)
+**DOK-11 r1.** For [P015-018](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations)
 use the supervised session owner for each of the four independent
 operations. Discard forms and selection bindings on authority change.
 Never hold a challenge open across the offline ceremony. Read the

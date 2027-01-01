@@ -285,12 +285,12 @@ Status values:
 | Version policy used by every threshold decision | partial | Deterministic M4 is replayable; richer policy-version facts remain pending. |
 | Replay-equivalence tests across policy versions | not-started | Required once richer policy facts exist. |
 
-#### Participant reply authority (DOK-11 candidate)
+#### Participant reply authority (DOK-11 r1)
 
 | Owner | Status | Delivery and checks |
 |---|---|---|
-| [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#decision) | design under review | Settle the ordinary A exception with P076, P007, P024, P072 and S026. Keep preparation, import, observation and withdrawal outside the frozen nym command family. Check [P076-053](../../40-proposals/076-limited-messaging-grants-decision.md#mandate-withdrawal) across registers. Replay BM03 and BM06–08 for expired unused children, terminal non-signing, stop after consumption, retry closure, S031 capacity and peer erasure. |
-| [P015-010](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#models) | partial | After adoption reuse the P024 verifier, possession and registration checks and INAC writer. Replace operator selection and global retry and key lookup on this route. Keep one selected parent through both local writes for each reply. Replay BM01–BM08 and WA02–WA04 with a real ceremony. An injected unlocked delegate cannot qualify this path. |
+| [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#decision) | design frozen in r1 | Apply the ordinary A exception only with verified P076-053 support before real export and registration. Keep preparation, import, observation and withdrawal outside the frozen nym command family. Check [P076-053](../../40-proposals/076-limited-messaging-grants-decision.md#mandate-withdrawal) across registers. Replay BM03 and BM06–08 for expired unused children, terminal non-signing, stop after consumption, retry closure, S031 capacity and peer erasure. |
+| [P015-010](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#models) | partial | Reuse the P024 verifier, possession and registration checks and INAC writer. Replace operator selection and global retry and key lookup on this route. Keep one selected parent through both local writes for each reply. Replay BM01–BM08 and WA02–WA04 with a real ceremony. An injected unlocked delegate cannot qualify this path. |
 
 Node `7f4b636a7` exercised native O/P/Q isolation up to a pending
 key offer. Repeat [BM01](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#acceptance)

@@ -500,8 +500,8 @@ to the descriptor `digest`. This is valid when the carried artifact has no
 stable domain-level identifier; the digest remains the byte-identity proof used
 by the INAC verifier.
 
-**Whisper participant exception under review (DOK-11).**
-For the [P015-018 candidate](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#selection),
+**Whisper participant exception (DOK-11 r1).**
+Under [P015-018 r1](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#selection),
 route each pending reply to its exact participant owner. The general
 operator notification, contact projection and default invitation lifetime
 do not apply. Use the existing delegated one-use invitation and its

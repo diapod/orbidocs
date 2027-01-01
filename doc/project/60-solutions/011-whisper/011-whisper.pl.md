@@ -64,17 +64,19 @@ albo po decyzji dobrowolnego pokoju zrzeszenia o wydaniu publicznego oświadcze
 `association-room-proposal.v1` może więc poprzedzać publiczną pogłoskę, ale nie
 jest jej warunkiem wstępnym.
 
-### Mandat transportowy uczestnika w przeglądzie (DOK-11) {#participant-mandate}
+### Mandat transportowy uczestnika (DOK-11 r1) {#participant-mandate}
 
-W zwykłym profilu v4 [propozycja P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#selection)
-pozwoliłaby zarejestrowanemu uczestnikowi zainstalować mandat
+W zwykłym profilu v4 [P015-018 r1](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#selection)
+pozwala zarejestrowanemu uczestnikowi zainstalować mandat
 transportowy v3 i zachować pieczę nad kluczem. Oferta klucza i decyzja
-o wydaniu certyfikatu wymagają osobnych zgód. Uczestnik mógłby wycofać
+o wydaniu certyfikatu wymagają osobnych zgód. Uczestnik może wycofać
 jedno zaproszenie do odpowiedzi i zachować mandat. Zachowaj stan sprawy
-po zablokowaniu sesji lub utracie odpowiedzi. Podpis wycofania obejmowałby
+po zablokowaniu sesji lub utracie odpowiedzi. Podpis wycofania obejmuje
 skrót konkretnego mandatu. Po wykazaniu końca uprawnień i ważności
 obserwacji można zakończyć ponowienia. Nadal pokaż brak potwierdzenia
-wycofania. Sprawdź oddzielnie obie prywatne odpowiedzi i certyfikat.
+wycofania. Na rzeczywistej ścieżce przed eksportem i rejestracją
+wymagaj sprawdzonej obsługi P076-053. Sprawdź oddzielnie obie prywatne
+odpowiedzi i certyfikat.
 Ta ścieżka pozostaje niezakwalifikowana.
 
 ### Proponowana granica ochrony zgłoszeń w alfie {#protected-reporting}

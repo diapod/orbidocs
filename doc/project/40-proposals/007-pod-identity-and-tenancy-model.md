@@ -647,7 +647,7 @@ and restore. Show that P/Q enrollment preserves O's existing operations, and
 that deactivating O leaves P/Q intact without appointing a successor.
 The contract inventory closes no runtime or independent UI gate.
 
-### Participant bootstrap mandate under review (DOK-11)
+### Participant bootstrap mandate (DOK-11 r1)
 
 For [P015-018](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#restore),
 isolate the key, request, selector, passport receipts and pending stops

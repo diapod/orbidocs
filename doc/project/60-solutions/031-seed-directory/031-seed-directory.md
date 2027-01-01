@@ -84,8 +84,8 @@ child withdrawal ids per grant; history expires after the parent expiry plus the
 maximum status lease. Consumers independently verify active-root authority,
 signatures, time, scope, revision high-water marks and known withdrawals.
 
-**DOK-11 candidate.** [P076-053](../../40-proposals/076-limited-messaging-grants-decision.md#mandate-withdrawal)
-would require a separate withdrawal profile for participant
+**DOK-11 r1.** [P076-053](../../40-proposals/076-limited-messaging-grants-decision.md#mandate-withdrawal)
+requires a separate withdrawal profile for participant
 bootstrap grants. Check the signed parent digest before mutation.
 Refuse ambiguous targets, alternate writers and legacy withdrawals
 under that binding. Preserve v2 on its original route. Replay BM03

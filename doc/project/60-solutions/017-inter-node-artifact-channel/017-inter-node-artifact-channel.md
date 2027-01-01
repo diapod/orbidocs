@@ -139,7 +139,7 @@ and parent cascade. Signed public evidence is retained at
 `node:docs/evidence/limited-messaging/2026-10-17-receive-inac/README.md`;
 this HTML/API gate does not claim MSG-ONB-007/008 browser qualification.
 
-**Whisper A, DOK-11 candidate.** Under [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#selection)
+**Whisper A, DOK-11 r1.** Under [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#selection)
 each offered reply belongs to the enrolled participant. Recheck that
 binding with the pending notification, generation, parent and child
 inside the appropriate writer. A committed child alone cannot accept

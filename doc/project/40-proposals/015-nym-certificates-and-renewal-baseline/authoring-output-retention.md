@@ -1004,11 +1004,11 @@ only with its first explicit consumer and needs its own contract and qualificati
 
 ## Next Actions
 
-- Review the [DOK-11 candidate](participant-bootstrap-mandate.md#operations)
+- Implement [DOK-11 r1](participant-bootstrap-mandate.md#operations)
   before enabling the participant's first INAC consent under P015-010.
   P015-009 `bootstrap` prepares an exchange artifact. Its `consent`
   accepts one reply. Neither prepares or imports a parent delegation.
-  For the proposed route test [BM06](participant-bootstrap-mandate.md#selection)
+  For the participant route test [BM06](participant-bootstrap-mandate.md#selection)
   with and without a signed child. Require a fresh decision after
   either generation change. P015-009 alone supplies no proof of
   terminal non-signing.
