@@ -331,7 +331,10 @@ Keep pending input outside the admitted inventory. Exercise SC04–05
 and SC08 at each consumer, including retraction and correction on
 restore. Use SC02–03 and SC06 for missed publications, lost
 instructions and historical replay. Compare idle and active
-traffic under SC07. Keep the issuer's SC01 coverage check out of
+traffic under SC07, including delayed and absent finals. Check
+both sides of durable publication and map application. Restore a
+lost store separately from initial contact. Test the original
+900-second bound across the epoch change. Keep SC01 issuance out of
 the reader's view. These checks remain open for WB06/08 and
 WC04/05/08/11.
 

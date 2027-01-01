@@ -2544,6 +2544,8 @@ odrzucone odwołanie poparcia pozostaje poza inwentarzem.
 Utrata wiązania przyjętego wpisu wstrzymuje zależne liczenie
 do czasu naprawy. Odróżnij niedostępność wyniku od zera.
 Sprawdź obie ścieżki w SC04 i granice dowodu historii w SC06.
+Brak końcowego dowodu nie wskazuje przyczyny. W nowej epoce
+sprawdź trwające ograniczenia niezależnie od zamknięcia starej.
 
 **Profil H, [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).**
 W [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)

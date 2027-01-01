@@ -719,6 +719,11 @@ stage. It may infer the stage. In a sparse topic it may even identify
 a nym and act by matching active handles and timing to public status
 changes. Check the explanation against N02, N07 and N17.
 
+For the [DOK-05 candidate](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#closure)
+also explain that anyone can see a delayed or missing final.
+Together with later silence this may suggest a late restriction.
+A failure can look the same. Check this disclosure under SC07.
+
 Before enrollment explain that even without the exact publication
 time, the projection operator may infer a time range from a decision.
 In a sparse topic this can identify a public act. Compare the

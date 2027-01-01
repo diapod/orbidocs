@@ -2554,6 +2554,8 @@ keeps a rejected retraction outside the inventory. Loss of an
 already admitted binding suspends the dependent count until
 repair. Display an unavailable result separately from zero.
 Check both paths under SC04 and the historical limit under SC06.
+A missing final gives no reason. Check continuing restrictions
+in the new epoch independently of closure of the old one.
 
 **H, [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).**
 [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)

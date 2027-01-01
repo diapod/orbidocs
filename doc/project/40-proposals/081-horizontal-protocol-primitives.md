@@ -760,7 +760,11 @@ on both live and final paths. Check the exact signed content,
 complete domain and predecessor that the host can verify.
 Exercise the producer's private completion evidence separately.
 Loss of an intermediate publication can leave a provable view.
-Loss of required instruction coverage cannot.
+Loss of required instruction coverage cannot. Check the predecessor
+against the shared publication order even after ambiguous delivery.
+Require proof of first contact to start at the initial pin. A lost
+store needs independent recovery. An unavailable closure response
+cannot advance or replace a floor.
 
 ### Persona and proof linkage after Alpha {#persona-proofs}
 

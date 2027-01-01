@@ -128,7 +128,8 @@ For each scheduled cut distinguish these obligations.
    mandatory instruction evidence differs from an agreed lag.
    Never use the issue prefix, grant cut, receipt time or
    signature time as h. Include the effects of
-   every relevant earlier decision. Apply known exclusions
+   every relevant earlier decision in [correction order](#standing).
+   Apply known exclusions
    immediately. Do not omit a known stop to publish an older cut.
    Withhold an incomplete head and suspend dependent effects on
    loss of required coverage.
@@ -153,7 +154,7 @@ of the admitted scope. Physical segmentation is optional.
 
 For a cohort of width W, send W bits per axis. In the model index
 from zero in increasing position order. On each axis 1 excludes
-and 0 records no exclusion. A free position and an unbarred occupied
+and 0 records no applied exclusion. A free position and an unbarred occupied
 position look the same. Never clear a bit. Bind part indices, total
 and exact contents under the head. No occupancy, case, reason,
 private predecessor or source grouping. Fix the encoding and
@@ -179,6 +180,24 @@ available only on their admitted families.
 
 ### Advance and recover {#advance}
 
+Both issuer fronts serialize **every** live or final head in one
+order. Reserve its schedule position and predecessor before
+signing. Fence stale writers. Persist the exact signed bytes and
+commit the publication in that order before any part can escape.
+That commit fixes the predecessor for the next publication, even
+if no reader acknowledges delivery. Recover only those bytes at
+either front, under the same purpose, dates and schedule. Never
+sign a replacement for a committed revision or renew its lease.
+
+A crash before commit permits skipping that position only with
+proof that no head escaped or can still escape. Fence the attempt,
+discard unpublished material and consume the position. On uncertain
+delivery count a possibly released head as published. Reconcile
+against the durable order before advancing. If its bytes or order
+cannot be established, suspend production. Never guess a skip.
+Late recovery can supply history but cannot make an expired head
+current or trigger an extra distribution round.
+
 The P081-022 host verifies bytes, purpose, mandate, domain, complete
 shape, schedule, time bounds, coverage and order before
 installing a head atomically. Keep a durable floor including
@@ -199,6 +218,12 @@ against both neighbors before using it as history.
 A jump does not prove event order in the gap or
 exclude an unseen fork. If a scheduled publication was skipped,
 do not invent a predecessor.
+
+Only on proved first observation of this scope may the host use
+the admitted initial predecessor as its floor and apply the same
+jump checks, even mid-epoch. Require authenticated initialization
+evidence independent of the recoverable store. An empty store
+cannot establish first contact. Lost or uncertain history requires recovery.
 
 Restore against an independently current authenticated checkpoint
 of the issuer order, including terminal and conflicting heads.
@@ -250,6 +275,22 @@ Recompute affected effects and return the required private receipts.
 Preserve independent restrictions. Correct historical explanations
 without clearing either map, reviving a certificate, undoing an
 admitted retraction or restoring withdrawn support.
+
+**SC05 · Proposed application boundary.** Order the first durable
+application to the issuer maps against authenticated correction
+of the source. Check the complete authorized order again at that
+write. If the correction precedes application, discard the invalid
+instruction under D and do not set a bit for it. In particular,
+resolve both in one batch before writing. A prior local refusal
+remains a refusal. If application committed first, preserve the
+bit even before publication. A replay cannot apply a corrected
+source anew. Process independent sources on their own merits.
+Unknown order withholds coverage and dependent effects. Never
+delay a known stop to await a possible correction. Check this
+boundary with P018 and P112 against
+[P113 correction](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#correction)
+before adoption.
+
 After full source withdrawal a fresh contribution needs an admitted
 successor after drain or a fresh epoch. DOK-07 owns the transition.
 
@@ -279,6 +320,12 @@ Separate two delayed paths.
   unresolved. Do not extend L, open a deposit, assume a clear bit
   or invalidate the entire cohort to manufacture an exact answer.
 
+A correction alone need not locate a slot after L. Require proof
+through the boundary that all map changes were already applied
+and the remaining interval requires no further bit. Keep any
+applied bit. A missing restriction, doubtful order or missing
+application proof cannot be recast as a correction-only interval.
+
 **Counterexample.** Two holders have one live position each.
 Swap their private mappings while keeping both published maps
 clear. After erasure the same late restriction on one holder
@@ -294,11 +341,34 @@ scheduled opportunity. Refuse a different final or any later
 live append.
 A verified signed conflict defeats reliance on that closure.
 
+**Public closure schedule.** Before the epoch starts, fix a
+bounded sequence of scheduled closure opportunities. Fetch the
+same parts at all of them, including after success.
+For each scope repeat the exact final if available.
+Otherwise return one common padded unavailable response with no
+reason, progress indicator or case reference. Keep the same timing
+and size as for a final. This response is distribution only. It
+has no revision, grants no authority and cannot invalidate a
+verified final. Without a verified final wait only for the next
+scheduled opportunity. At the last, record unresolved history
+on failure. A transport outage can still be visible. No extra
+query or inferred clearance follows.
+
+Readers can distinguish a final from its absence and see when one
+first appears. Even without a reason this can suggest a late
+decision or failure. Include this inference and actual outages
+in N17 and the notice review with P112 before adopting a schedule.
+Under the [P112 change rule](../112-nymosium/alpha-baseline.md#what-changes-together)
+a new inference requires a successor revision with an explicit
+view and test. No acceptance follows from this example.
+
 Offline readers check the same scope, authority at signing,
 predecessor and floor, both maps and complete coverage, with
 epoch end ≤ closure time ≤ evaluation time under proved clock
-bounds. A zero for an admitted slot proves no exclusion on that
-axis through the epoch. A one alone cannot date the change.
+bounds. A zero for an admitted slot proves no applied exclusion on
+that axis through the epoch. It says nothing about a corrected
+instruction withdrawn before map application. A one alone cannot
+date the change.
 Use retained timed evidence for order relative to admission.
 Missing proof leaves that question open. A final grants no new
 submission, weight or right in the next epoch.
@@ -328,13 +398,39 @@ index within the first cohort unless stated otherwise.
 | SC07 | Replay empty, reserved but unused and issued but unpublished runs with identical public inputs and no exclusions. Compare every signed payload, part size and fetch schedule including final and restore. Require equality before randomized signing. Compare refusals on both context routes, aliases, HEAD and cache hits and misses. A legacy control must still work. Seed a request-driven fetch and an occupancy digest. Detect both. Repeat with published acts, two rare contexts, one idle reservation, an urgent withdrawal and successive epochs. Report residual V4 and X2 inference. | WB08/10, WC08, N17, TW08 |
 | SC08 | Use SC04 before retraction, N = 1. Two sources meet the new counting test. Replace a contribution at equal total and require a fresh proposal. Separately refresh status alone with unchanged membership and recheck all current guards without replacing consent. Substitute assurance from another cut, or omit influence coverage. No commit. Repeat with two independent readers, delayed intake and legacy one-window replay. Preserve the old family's evidence and results. | WC04/05/11, EC06–08, P013-ADC-015 |
 
+### Recovery and correction controls {#recovery-cases}
+
+**SC02–03.** Crash I1 after signing revision 3 but before the
+publication commit, during distribution and after delivery. In
+the first case prove non-release and skip 3. Revision 4 names 2.
+In each other case lose the acknowledgement. I2 recovers identical
+bytes and 4 names 3. Readers with and without 3 converge at 4.
+A conflicting reissue or an attempt to skip a possibly released
+head must fail. Hide the durable record and withhold further heads
+until repair. A proven first reader with the initial pin
+accepts the complete jump to 4. A reader that lost its store after 4 cannot
+take the same shortcut, even with a still-live 3. Restore the
+independent floor and reject 3 as current.
+
+**SC05.** Start with two sources as in SC04. Order a valid
+quarantine at 620 and its correction at 780. Deliver the correction
+before the first write or together with the original instruction
+for 900. With complete ordered evidence expect no new bit and
+two sources. Separately move correction to 930, apply at 900,
+lose the reply and recover. Keep both exclusions for S and one
+remaining source.
+Repeat with an independent submission stop. It remains in force
+in every order. Conceal which write won and expect no certified
+result until reconciliation.
+
 ### SC06 boundary histories {#boundary}
 
 Use a previously admitted position 3. Test a submission stop,
 an authorized source withdrawal and the combined effect separately.
-For successful fixtures sign at a scheduled 86700 and verify at
-86701. No live use of the old epoch survives at 86400. Preserve
-authorized historical and protective paths.
+Unless varied, the sole closure opportunity is 86700. On success
+sign there and verify at 86701. No live use of the old epoch
+survives at 86400. Preserve authorized historical and protective
+paths.
 
 1. With complete empty instructions, including an idle cohort,
    expect clear maps. Omit the live publication at 86100 and
@@ -346,14 +442,29 @@ authorized historical and protective paths.
    accept bit 3 on each selected axis. Omit publication at 86100
    in a repeat. The final still covers the change. Remove proof
    of application in an independent run and withhold the final.
-3. Commit at 86399. Deliver the first instruction after erasure
-   at 86400. Without already authorized evidence of
+3. Commit at 86399. Erase at 86400 and deliver the first
+   instruction at 86700. Without already authorized evidence of
    application expect unresolved closure even at 86700. Require
    a control that incorrectly certifies clear maps to fail. If
    a proposed implementation claims full coverage, independently
    require the correct bit in **both** swapped histories from
    [the counterexample](#closure) and inspect all retained views.
    A safe refusal cannot pass that positive service claim.
+   With mapping only at the exclusive cuts, the first usable cut
+   must satisfy `d < cut < 86400`. Repeat at 86100 and 86101.
+   All of [86100, 86400) fails, even at zero processing cost.
+   This bound does not assume that earlier private application
+   between cuts is available.
+   In the 86399 run carry a continuing restriction into e+1.
+   Race issuance at 86400 against the missing instruction. Without
+   independent clearance withhold return. Include a certificate
+   already issued before delivery and check the new slots under
+   the new authority alone. Apply the stop on receipt or suspend
+   on missing proof. Allow no affected use at 87299 or later
+   while restricted, even if the old final never arrives. An
+   earlier guard still binds. Probe a new application, including
+   renewal, beyond the first certificate's expiry. Test continued
+   weight separately under I3. Never restart the clock at 86400.
 4. Instead commit at 86400 or 86401 with no earlier change.
    With complete prior coverage expect clear old maps. If order
    across the boundary is unproved, expect no final. For a bit
@@ -361,6 +472,22 @@ authorized historical and protective paths.
    admission with a change on either side of it. Without
    independent timing evidence the reader cannot resolve that
    order.
+5. Apply an exclusion at 86100. Only a correction at 86200
+   remains for confirmation at 86700. With complete evidence of
+   application and no further required changes expect a final
+   with the bit still set. Hide the remainder proof or include
+   a required but unmapped stop and expect no final.
+
+**SC07 · Rare scope.** In this comparison only, reserve 86700 and
+87000 for closure. Compare an empty tail, proof delayed until
+87000, an unmapped decision and loss of proof without a decision.
+Expect respectively two copies of one final, unavailable then
+final, and two unavailable responses in both remaining runs.
+Match sizes, contacts and timing on a healthy transport. Reject
+distinct reasons for the last two histories or early cessation
+after success. Separately lose a delivery. Record the visible
+gap and what a reader can infer together with a rare author's
+later silence. Never count that gap as a decision.
 
 For every run keep synthetic step inputs, both orders, applied
 horizons, head identities, decisions, reason classes and erasure
@@ -415,8 +542,9 @@ and independent restore source under peak load.
 [SC01–SC08](#acceptance), including the boundary histories.
 Prefer shared cumulative maps and separate authority checks over
 private lookups, adjacent-round delivery or clock-only closure.
-Record the late instruction decision and obtain P112 review of
-views, retention and aggregate evidence before acceptance.
+Record the SC05 correction boundary and the late instruction
+service decision. Obtain P112 review of views including absent
+finals, retention and aggregate evidence before acceptance.
 
 Use P015-012 and P013-ADC-015 at `68e1a7e0`, P112-001 r3 and
 P113-001 r4. Pin unversioned inputs at the reviewed candidate

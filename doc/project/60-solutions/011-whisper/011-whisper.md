@@ -617,6 +617,8 @@ keeps a rejected retraction outside the inventory. Loss of an
 already admitted binding suspends the dependent count until
 repair. Display an unavailable result separately from zero.
 Check both paths under SC04 and the historical limit under SC06.
+A missing final gives no reason. Check continuing restrictions
+in the new epoch independently of closure of the old one.
 
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.md`

@@ -195,7 +195,10 @@ The existing procurement and response vocabulary stays unchanged.
 correct the authorized decision source and verify the private
 receipt. Preserve independent effects across restart. A corrected
 decision does not clear a published exclusion or restore withdrawn
-support. Keep fresh authorization separate from historical repair.
+support. In the proposed [SC05 order](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#recovery-cases)
+a correction before durable application prevents the new bit.
+After application the bit survives even without publication.
+Keep fresh authorization separate from historical repair.
 
 ### 6. Relationship to Existing Peer Governor State
 
