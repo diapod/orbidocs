@@ -803,6 +803,16 @@ without a new R to support I3. An existing valid R remains usable.
 
 ## Implementation Recommendations {#reuse}
 
+**DOK-01 candidate.** At [EC03 and EC08](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance)
+carry a live remedy across grant, operator and epoch changes
+within its admitted scope. Verify the original act under its
+historical mandate. A new publication grant neither clears an
+I2 restriction nor restores influence withdrawn under I3.
+Check the unrelated topic, correction order, deadlines and
+protected remedies against P113-001 r4 and P051-022. Preserve
+the original counting scope for findings. Neither the grouping
+key nor a new source is an adjudicated subject.
+
 Treat the [Alpha baseline](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md)
 as shared test data. P051 owns the evidence, review procedure and
 appeal clock. Use its existing hearing and transfer states. Evaluate

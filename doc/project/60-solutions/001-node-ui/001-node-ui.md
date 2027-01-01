@@ -413,6 +413,14 @@ in the enrollment explanation. A decision can narrow the range of
 publication times enough for the projection operator to identify
 a public act in a sparse topic.
 
+For the [DOK-01 review](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#window)
+show publication availability separately from case continuity.
+Require a fresh preview if the epoch or grant changes. Keep
+the draft when there is too little time. Test the effective
+N + 1 and both absolute deadlines for new ADC-015 conditions
+without revealing whether the author's source was counted.
+Preserve family-specific historical explanations.
+
 Keep confidential help and anonymous reporting distinct. Require an
 independent route when reporting an operator. On anonymous route refusal,
 keep the draft local. Offer locally listed external anonymous channels as

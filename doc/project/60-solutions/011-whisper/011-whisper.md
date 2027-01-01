@@ -586,6 +586,18 @@ Status:
 
 ### Author Disclosure Conditions
 
+**DOK-01 candidate.** [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
+requires a fresh relation target in the new epoch. Preserve the
+original evidence and consent of a continuing case. Count with
+one current inventory, grant and status for the selected epoch.
+[P013-ADC-015](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
+proposes counting at least N + 1 sources in every epoch of the
+new family, even if no replacement occurs. N follows the
+effective consent.
+An extra report may be needed even
+without the author. EC05–08 require separate qualification.
+Existing conditions keep their own rules.
+
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.md`
 - `doc/project/30-stories/story-014-dormant-contest-entry.md`

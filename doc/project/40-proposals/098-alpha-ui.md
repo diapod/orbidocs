@@ -1425,6 +1425,22 @@ host. Any stronger custody claim needs separate evidence.
 
 #### Whisper: separate admissions for separate effects
 
+**DOK-01 candidate.** Explain [what survives a boundary](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#changes)
+before review. The same topic can have a gap in publication.
+Show the actual expiry, usable review time, next eligible period
+if known and any need for a fresh decision. Preserve the draft
+on delay. Never shorten the review to fit a lease. Warn that a
+rare context can be recognizable across epochs and eligibility
+can infer authorship even without collusion. A reservation alone
+proves no publication.
+
+For [P013-ADC-015](013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
+show the requested number of other sources, the effective total
+N + 1 even if the author is absent, exact last counting and
+release dates and any narrowing. Do not expose a source change
+or infer an exact private tally. Replay EC04 and EC06–08 on both
+sides of expiry. Keep v1 explanations bound to the old evidence.
+
 P098-010c reconciles the three participant entries. Each uses the
 current P024 participant and fresh grants for each owner action. An owner
 reference can resume selection within that owner only. It never grants

@@ -629,6 +629,18 @@ Status:
 
 ### Warunki ujawnienia określane przez autora {#author-disclosure-conditions}
 
+**Kandydat DOK-01.** [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
+wymaga odrębnej kotwicy relacji w nowej epoce. W trwającej
+sprawie zachowaj dowód oryginału i zgodę. Do liczenia użyj
+jednego aktualnego inwentarza, grantu i statusu danej epoki.
+[P013-ADC-015](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
+proponuje w nowej rodzinie próg co najmniej N + 1 źródeł
+w każdej epoce, także gdy nikt nie wymienił źródła. N wynika
+z obowiązującej zgody.
+Dodatkowe zgłoszenie może być potrzebne
+nawet pod nieobecność autora. EC05–08 wymagają osobnego odbioru.
+Dotychczasowe warunki zachowują własne zasady.
+
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.pl.md`
 - `doc/project/30-stories/story-014-dormant-contest-entry.md`

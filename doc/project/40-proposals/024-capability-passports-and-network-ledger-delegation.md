@@ -172,6 +172,14 @@ trust still comes from passport verification and local policy.
 
 ### 2. Signing Authority Is Profile-Scoped
 
+**Whisper dependency under review.** For [DOK-01](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#use)
+an epoch grant permits a class of uses. Require the current
+participant's authority for each owner action as well. Bind the
+selected use, module delegation and session generation to review.
+On transfer, logout or a changed epoch refuse a new effect from
+the old handle. DOK-09 must settle ownership even in ports without
+an explicit recipient. Exercise EC04 at all three ports.
+
 Every capability passport is signed by a participant issuer, but not every
 passport profile has the same authority rule.
 

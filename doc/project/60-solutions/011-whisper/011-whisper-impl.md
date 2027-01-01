@@ -285,6 +285,17 @@ Status values:
 | Version policy used by every threshold decision | partial | Deterministic M4 is replayable; richer policy-version facts remain pending. |
 | Replay-equivalence tests across policy versions | not-started | Required once richer policy facts exist. |
 
+#### Publication context across epochs (DOK-01 candidate)
+
+| Work item | Status | Evidence still required |
+| --- | --- | --- |
+| [P015-012](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#models) | not-started | Consume the admitted policy, staged grant and exact use at live boundaries. EC01–05 cover old readers, issuance, relation admission, recovery and migration. |
+| [P013-ADC-015](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting) | not-started | Split historical opening from current paging and the final guard in `LocalAdcCounter`. Reuse the per-epoch evaluator. EC06–08 cover h = 13, replacement, stale evidence and two independent readers. |
+
+Keep the implementation ledger distinct from design progress.
+The historical v2 witness and a one-window join cannot establish
+either result.
+
 #### Private coordination after Alpha {#private-coordination}
 
 | Work item | Status | Evidence / remaining work |

@@ -128,6 +128,16 @@ Neither the named Agora proxy nor encryption alone proves anonymity.
 External channels listed by [P098](../../40-proposals/098-alpha-ui.md#accountability-views)
 are offline guidance only. Never resolve, probe or select one as a fallback.
 
+### Whisper timing input to S010-001 (candidate)
+
+For [EC08](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#boundary-vectors)
+give DOK-03/04 separate route costs for redemption, protected
+return, renewal and public cohort status. Include discovery,
+queueing, route changes, misses and resume after expiry. Reject
+weaker fallback before queue and on resume. Check two rare epochs
+and an unused reservation for new links. Route qualification
+and the choice of intermediaries remain open.
+
 ### Post-Alpha persona reservations {#persona-transport}
 
 [P112-018 F-06](../../40-proposals/112-nymosium/persona-proof-feasibility.md#transport)

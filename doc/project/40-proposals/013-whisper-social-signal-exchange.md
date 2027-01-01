@@ -2511,6 +2511,17 @@ result readback before certification or publication becomes available.
 
 ## Author Disclosure Conditions {#author-disclosure-conditions}
 
+**DOK-01 candidate.** [P015-012](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#consumers)
+keeps the grouping question stable. A new relation needs a target
+in its own epoch. A continuing case may use one fresh inventory
+at a time within its signed window. [P013-ADC-015](013-whisper-social-signal-exchange/author-disclosure-conditions.md#epoch-counting)
+proposes counting at least N + 1 sources in every epoch of the
+new family, even if no replacement occurs. N follows the
+effective consent.
+This protects the promise of N other
+sources at the cost of sometimes waiting for an extra report.
+Keep existing consent and historical proofs under their own rules.
+
 **H, [P112-025 r2](112-nymosium/hidden-use-counting-experiment.md#actions).**
 [P013-ADC-013](013-whisper-social-signal-exchange/author-disclosure-conditions.md#review-reminder)
 can privately remind the author to reconsider a draft. Each

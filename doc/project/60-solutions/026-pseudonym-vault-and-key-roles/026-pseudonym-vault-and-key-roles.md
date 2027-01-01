@@ -881,6 +881,16 @@ qualification after cleanup passed; the full-record task/capability is done as
 of 2026-11-17. Private detached readback remains a separate extension.
 See `node:docs/evidence/matrix-opaque-envelope/2026-11-16-authoring-retention/README.md`.
 
+## Publication across epochs (DOK-01 candidate)
+
+For [EC04 and EC07](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance)
+bind signing to the reviewed candidate, exact grant, epoch and
+current participant authority. Refuse a stale selection after a
+session or source change. Use separate epoch credentials and keep
+case continuity keys within their original mandate. Possession
+of a case key cannot restore a retired source, identify its
+successor or authorize a publication.
+
 ## Independent release authority in H (review only, 2027-01-01)
 
 For [P015-017](../../40-proposals/015-nym-certificates-and-renewal-baseline/independent-release-authority.md#uses)

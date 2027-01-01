@@ -3142,6 +3142,15 @@ write API. See P076-038 and
 
 ## P013 decorrelation vocabulary consumer
 
+**DOK-01 candidate.** [EC01](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance)
+compares the admitted definition and normalized grouping inputs.
+Keep the complete local resolution pin for each policy and epoch
+in the proposed family. Bind it to the selected grant. A change
+to an unrelated term may change that local pin without changing
+the context. A substituted definition under the same ID and
+version must fail even with replacement vectors. Do not publish
+resolution digests or rekey historical pins.
+
 The [epoch pin contract](013-whisper-social-signal-exchange/contextual-grouping-and-joining.md#a-vocabulary-and-author-approval)
 defines application of retained resolutions at the Whisper boundary.
 Gate A qualified independent configurations, the durable pin and the epoch

@@ -4065,6 +4065,16 @@ The composed milestone and broader P084/P015 remain open.
 
 - `023-artifact-delivery-caps.edn`
 
+## Whisper epoch handoff (DOK-01 candidate)
+
+For [EC04–05](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#use)
+retry only the admitted bytes and delivery identity within their
+original limits. Recheck the authorized route, actor and applicable
+epoch at emission and resume. A missing reply allows recovery of
+the earlier outcome. A new grant cannot revive a queued write.
+Probe lost acknowledgement during the DOK-02 family migration.
+Measure both directions separately under DOK-03/04.
+
 ## Planned Whisper Embargo Execution Consumer
 
 [P013-PEX-001](../../40-proposals/013-whisper-social-signal-exchange.md#private-exchange-tracker)

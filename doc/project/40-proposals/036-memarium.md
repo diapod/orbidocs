@@ -1764,6 +1764,13 @@ F2F05/06 control for a hidden or sealed claim and its metadata.
 
 ## Historical Whisper Verification Material
 
+**DOK-01 candidate.** For the [new family](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#migration)
+keep the original policy, grant and use evidence with the
+authorized historical proof or its verifiable references. Check
+EC01 and EC06 after active status expires. A later grant cannot
+supply missing historical evidence. No new retention period or
+reconstruction of an erased issuer association is authorized.
+
 Planned consumer integration (2026-10-28). The contract owner is
 [P013 long-lived rumors](013-whisper-social-signal-exchange/long-lived-rumors.md#long-lived-rumors-and-historical-authorship);
 [P035-019](035-agora-topic-addressed-record-relay.md#portable-admission-receipts-2026-10-27)

@@ -198,6 +198,16 @@ profile instances is assigned to P015-012. The historical later-epoch
 N+1 witness uses a profile without a publication window. Instanced
 profiles v3 through v5 have one eligible epoch for the original context.
 
+### Later publication epochs (DOK-01 candidate) {#epoch-joins}
+
+Under [P015-012](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#relations)
+resolve the same grouping from each epoch's own P091 pin. A stable
+context allows a new target in the new epoch. It cannot make a
+cross-epoch edge eligible or transfer the earlier grant. Replay
+EC01 and EC05 before extending DFR-004 evidence. A continuing
+condition instead uses [one counting basis at a time](author-disclosure-conditions.md#epoch-counting).
+No existing signed carrier gains a second window.
+
 ### Versioned readers and writers
 
 | Boundary | Migration |

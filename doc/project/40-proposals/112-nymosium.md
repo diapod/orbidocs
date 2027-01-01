@@ -1435,6 +1435,18 @@ a successor baseline before widening any frozen view.
 
 ## Implementation Recommendations {#reuse}
 
+**Whisper design input under review.** [DOK-01](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#privacy)
+maps the new family's stable policy to the profile scope of N06.
+Before shared formats are fixed, compare all affected cells,
+clocks and combined views against P112-001 r3. Repeat N17 for
+a rare context over two epochs, including unused reservations.
+No per-author succession view or longer L follows. DOK-07 must
+prove withdrawal and collection-lease drain before replacement.
+Use EC02–04 and EC07–08 for the Whisper parts of P112-003/005/006.
+The design input precedes shared formats. P015-014 issuer vectors
+follow P112-003 and precede P112-005. Full P015-012 qualification
+is a separate result.
+
 For P112-018 first map each [relation](112-nymosium/persona-proof-feasibility.md#relations)
 to the existing decision owner. Check the [combined reply](112-nymosium/persona-proof-feasibility.md#commit)
 against separate private views and the [route](112-nymosium/persona-proof-feasibility.md#transport)
