@@ -55,8 +55,8 @@ versioned formats, signatures and replay identities.
 | Ticket redemption, including challenge traffic | Two independently controlled intermediaries between applicant and authorized issuer front. Require a live protected reply path before initial handoff. | One authorized item. Include fresh nym possession proof where required. No forwarding of the qualification session. |
 | Reply and recovery of the original result | Two independently controlled intermediaries in the return direction. Bind fresh return authority to the original ticket's reply key, issuer, intended recipient, purpose and expiry. | Deliver only the authorized response to its holder. A transient transport address cannot alter the reply key or confer a new issue. |
 | Renewal | Repeat both private checks with separate purpose, new route authorization and fresh reply key. | Preserve source continuity within the authorized binding at the issuer. No participant identity or old route handle as continuity proof. |
-| Public cohort status and closure | Separate, origin-bound HTTPS egress through one admitted intermediary, only for common scheduled public material. | No applicant credentials, personalized scope, ticket, private reply or use as a relay for a private exchange. |
-| Public evidence for remote legs | Use the same scheduled cohort fetch and public upstream as status. Distribute evidence for all admitted options, including return and alternatives, on every round. | Check local readiness only. No private return capability, chosen route or personalized probe. |
+| Public cohort status and closure | Compare one public path with two simultaneous paths, each with its own admitted origin-bound HTTPS egress. Only common scheduled public material. | No applicant credentials, personalized scope, ticket, private reply or use as a relay for a private exchange. |
+| Public evidence for remote legs | On each public path use the same scheduled cohort fetch and upstream as status. Distribute evidence for all admitted options, including return and alternatives, on every round. | Check local readiness only. No private return capability, chosen route or personalized probe. |
 
 These are hypotheses for review. A hop count alone establishes
 no privacy property. An issuer front I1 or I2 is an endpoint of
@@ -125,13 +125,18 @@ nym can identify the likely author or renewal without collusion. This
 inference is distinct from a destination exposed directly by routing.
 The public egress can also infer presence from the node and service
 even without a reservation. Compare that view across epochs against
-public acts. Report both risks alongside the P112 N17 comparison and in the
+public acts. Also test selective loss. If one intermediary can
+prevent timely use for some nodes, it can learn more from a
+subsequent public act than from presence alone. Neither a shared
+fetch schedule nor another relay behind that intermediary removes
+its control of delivery. Test A separately for the private path.
+Report all these risks alongside the P112 N17 comparison and in the
 [pre-enrollment disclosure](../../40-proposals/098-alpha-ui.md#whisper-route-disclosure).
-A second destination alone cannot resolve either risk. Keep the
+A second destination alone cannot resolve these risks. Keep the
 affected profile unqualified pending P112 review under the
 [change rule](../../40-proposals/112-nymosium/alpha-baseline.md#what-changes-together).
 For a new inference require an X or V entry and a test in a successor
-revision. No acceptance of either inference is assumed. No
+revision. No acceptance of these inferences is assumed. No
 additional traffic, cover schedule or wider view is authorized here.
 
 ### Admission, retry and deletion {#admission}
@@ -215,11 +220,11 @@ handoff to the other side.
 
 ### Public status {#status}
 
-Pin the public upstream, egress, cohort, schedule, bounded response
-shape and retry policy before observing private demand. Include the
-same set of parts even on an empty round. Fetches depend only on
-the schedule, authorized service availability and public delivery
-state. No per-context query, personal subscription or activation of
+For each path pin the public upstream, egress, cohort, schedule,
+bounded response shape and retry policy before observing private
+demand. Include the same parts even on an empty round. Fetches depend
+only on the schedule, authorized service availability and public
+delivery state. No per-context query, personal subscription or activation of
 a watch on first use. Evaluate reuse of the origin binding from
 [named HTTPS egress](010-anon.md#single-hop-https-egress-for-named-agora-publication)
 under a separate public policy. Isolate credentials, connections, caches and
@@ -248,6 +253,39 @@ scope, order, freshness and coverage. A successful transfer alone
 cannot authorize return, publication or weight. An unavailable
 response proves no absence of issuance.
 
+**Comparison for P112 and P013.** Use the single path as a control.
+Compare two independently controlled public paths carrying copies
+of the same signed material. Require separation on both paths
+under [the control test](#views), including actual distribution
+and recovery. A shared signer remains a dependency. Count a
+common controller able to withhold both deliveries as one failure
+domain. Two fronts alone do not establish independence.
+
+In the paired trial every connected reader requests both copies
+on every round, including empty rounds. Neither request depends
+on the other's outcome. No cancellation on first success, direct
+fallback, extra probe or per-node schedule change. Admit each
+path before use. Assess results at a common scheduled verification
+point within the original time budget. Verify each complete value
+against the same authority and floor on both paths. For each
+required component of the round one
+timely, complete and current copy suffices in the absence of a
+verified conflict. Apply verified stops immediately, even before
+the scheduled comparison. Never mix fragments across heads, fall
+back to an older cut, or resolve conflicts by arrival order.
+Apply the [status order](../../40-proposals/015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#advance)
+also to late evidence. Authenticate route evidence independently.
+Withhold the affected use on contradictory authority. No public
+act may identify the supplying path or distinguish copies by a
+reader-specific status reference.
+
+One path saves bandwidth and exposes presence to one fewer
+operator. It cannot alone support a claim that one operator
+cannot prevent an individual fetch. Two paths cost two transfers
+and expose presence twice. They cannot protect against joint
+control, a missing publication or failure on the private path.
+Neither configuration has approval for accountable issuance.
+
 ### Cost handed to DOK-04 {#cost}
 
 For each direction and admitted load record upper bounds on setup,
@@ -258,7 +296,11 @@ activation event and exclusive end to DOK-04. Include the wait for
 scheduled control evidence as well as payload delivery. Include
 the worst phase from publication to the next permitted fetch,
 transfer of all parts and verified installation. Charge serial work in order.
-Overlap only when shown on the same timeline. Pass these bounds to
+For the paired comparison charge both transfers and checks under
+load. Measure the common verification point with both paths and
+with each alone delivering on time. Include contention and the
+last usable copy. Overlap only when shown on the same timeline.
+Pass these bounds to
 the [release planner](../../40-proposals/015-nym-certificates-and-renewal-baseline/accountable-release-window.md#inputs).
 
 For example, in the sequential fixture with cut 300, verified status
@@ -281,9 +323,9 @@ A fetch below 300 seconds alone makes no availability guarantee.
 
 A single private relay sees both ends. Two independent intermediaries
 cost more and still expose adjacent traffic. A common public fetch
-can tolerate a relay seeing both node and upstream only if learning
-that pair is acceptable and the fetch reveals no private interest.
-If that condition fails, withhold this option pending owner review.
+requires review of both presence and the effect of selective
+delay, even when requests reveal no private interest. Withhold
+adoption pending that review.
 The [earlier bounded profiles](010-anon.md#first-bounded-realization)
 remain valid only in their scopes. Neither a private-safe INAC
 adapter nor [minimal trace](../023-artifact-delivery/023-artifact-delivery.md#minimal-trace-delivery-profile)
@@ -349,12 +391,47 @@ Report the false attribution. A unique match is evidence of a risk,
 never proof of authorship. Compare the result with what the user
 was shown before enrollment. Record no real identity in the report.
 
+**WR08 · Selective interruption.** Use synthetic histories only.
+Hold all readers online, the signed set, intended acts and clocks
+fixed. Compare the healthy WR05 run with delayed or missing
+delivery for a preselected subset. Vary that subset across rounds.
+Use acts requiring the new cut, with no other current proof.
+Record how many candidate nodes remain consistent with each
+operator's observations after each public act, including when
+only one remains. Repeat with ordinary disconnections, unrelated
+posts and no intended publication. A missing post proves nothing.
+
+* In a two-reader control with one timely path each, both remain
+  possible on availability alone. If only one reader obtains
+  the required cut in time, expect one possible node for a
+  successful act. Detect the additional inference. Reject a
+  claim of protection based on the passive comparison alone.
+* In the paired trial let either path fail for that same subset.
+  With the other complete and timely, require identical eligibility,
+  public timing and two possible nodes on availability alone.
+  Reverse arrival order. Repeat with an older valid head on one
+  path, then with conflicting authenticated heads. The conflict
+  suspends the affected view. When one response is stale
+  and the other proves the required extension, use the extension
+  in both arrival orders. With no timely current copy,
+  apply WR06. Detect a conditional second fetch and a public
+  reference distinguishing the copies.
+* Separately interrupt A on request and reply, including renewal.
+  With no authorized timely recovery, expect no new completed
+  exchange. Report any corresponding narrowing even with both
+  public copies present. Keep the delivery outcome separate from
+  an already committed issue. Check WR04 before any recovery.
+
+Record the residual inference, false attributions and actual
+budgets with N17 and TW02. Do not retain a live node-to-act map.
+
 ## Open questions
 
-Can the proposed operators meet the combined view limits, including
-the public egress disclosure? If that view is inadmissible, reassess
-separation of the two ends of the public fetch and repeat the DOK-04
-cost checks. Which AD mapping can preserve scoped
+Can the proposed operators meet the combined view limits? Require
+P112 and P013 to compare selective interruption, the cost of a
+second independent path and the additional observer. Record their
+decision and repeat the DOK-04 cost checks before use.
+Which AD mapping can preserve scoped
 reply authority, retention and exact retry? Which bounded schedules
 leave enough time for a participant? Keep all three open until the
 responsible owners review the evidence.

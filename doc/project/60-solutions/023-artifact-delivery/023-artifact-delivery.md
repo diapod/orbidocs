@@ -4106,7 +4106,10 @@ Use current scheduled evidence for remote legs before enqueue.
 Check the material distributed with the public cohort locally.
 The distributor cannot grant a route. Do not contact a controller
 to fill a gap. Test WR05 with missing route evidence and intact
-status, then with those conditions reversed.
+status, then with those conditions reversed. In WR08 check
+selective interruption at each private handoff even if public
+distribution succeeds. The paired public fetch grants no extra
+AD destination, duplicate private send or direct retry.
 Recheck after restore. A missing return binding or stale intermediary
 record permits no direct discovery probe. Account for the interval
 from each activation to its exclusive end through pickup.

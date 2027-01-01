@@ -708,7 +708,9 @@ for this profile. Verify current coverage from a common status view
 before return. Include both directions and the fetch phase in DOK-04.
 Supply the actual start and expiry of the protected return. In WR08
 compare the applicant-side intermediary's observations with public
-certificate times, including a single renewal. Submit the residual
+certificate times, including a single renewal. Compare selective
+loss on the private path and on each public path. No redundant
+fetch can authorize an older cut or a second issue. Submit the residual
 inference to P112 for review before use.
 
 ## Standing persona credentials after Alpha {#persona-credentials}

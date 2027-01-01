@@ -696,7 +696,13 @@ match. Under the proposed public fetch, the egress sees which node
 reads Whisper and when, including readers without nyms. It could
 compare presence with public posts across epochs. The common request
 for status and route evidence does not show which route was selected.
-Compare both warnings with WR05, WR08 and N17 before enabling use.
+Explain that an intermediary able to delay delivery to some
+nodes can sometimes infer which reader published. A delayed
+private exchange can also narrow the possibilities. An ordinary
+outage may look the same. In the two-path comparison both public
+operators see presence. A second public copy cannot ensure the
+private exchange succeeds. Check the warnings against WR05,
+WR08 and N17 before enabling use.
 
 For V3 explain that independent confirmation sees the current serious
 act and may see its context until the same deadline. The panel
