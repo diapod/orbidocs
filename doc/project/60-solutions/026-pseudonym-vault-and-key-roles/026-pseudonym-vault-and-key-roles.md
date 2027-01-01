@@ -881,6 +881,20 @@ qualification after cleanup passed; the full-record task/capability is done as
 of 2026-11-17. Private detached readback remains a separate extension.
 See `node:docs/evidence/matrix-opaque-envelope/2026-11-16-authoring-retention/README.md`.
 
+## Participant mandate custody (DOK-11 candidate)
+
+For [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#custody)
+resolve P's operational root under the current P007 session lease.
+Use P's signing role only for the exact possession request. Protect the
+fresh delegate separately in the proxy-key wrap domain. Its only uses
+are proof of possession and signing eligible children after approval.
+No independent persistent unlock or shared operator cache. Recheck the
+same lease after opening and at effect. Keep other sessions locked.
+Preserve any additional factor during rotation and invalidate stale
+bindings. Exercise BM02, BM04, BM07 and BM08 including two enrollments,
+step-up failure, rotation, restart, restore and erasure. The nym export
+marker does not prove continuity of this key or its receipts.
+
 ## Publication across epochs (DOK-01 r1) {#publication-across-epochs-dok-01-candidate}
 
 For [EC04 and EC07](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#acceptance)

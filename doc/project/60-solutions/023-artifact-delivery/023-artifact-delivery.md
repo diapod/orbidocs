@@ -4065,6 +4065,16 @@ The composed milestone and broader P084/P015 remain open.
 
 - `023-artifact-delivery-caps.edn`
 
+## Participant reply handoff (DOK-11 candidate)
+
+For [P015-018 BM06–BM08](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#acceptance)
+require S017 to check the current delegated invitation before each
+admission. Resolve the original applicant partition from the authorized
+reply. Keep the phase-specific ID, digest, caller and original deadline
+through retry. A consumed invitation cannot stand in for an AD receipt.
+After lost results distinguish retained, proven absent and unknown.
+No second queue, operator fallback or automatic replacement envelope.
+
 ## Whisper epoch handoff (DOK-01 r1) {#whisper-epoch-handoff-dok-01-candidate}
 
 For [EC04–05](../../40-proposals/015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#use)

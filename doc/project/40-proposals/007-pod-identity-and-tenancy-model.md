@@ -647,6 +647,18 @@ and restore. Show that P/Q enrollment preserves O's existing operations, and
 that deactivating O leaves P/Q intact without appointing a successor.
 The contract inventory closes no runtime or independent UI gate.
 
+### Participant bootstrap mandate under review (DOK-11)
+
+For [P015-018](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#restore),
+isolate the key, request, selector, passport receipts and pending stops
+by enrolled owner. Changing O cannot transfer them. Exercise native
+operator selection with an empty compatibility store separately from
+verified inherited ownership, including P as O. Include these stores
+in the recovery inventory and verify independent continuity through
+the last possible effect. A Vault export alone cannot establish that
+an invitation remains unused. Test manager replacement and loss of
+supervision separately from operator selection in BM01, BM02 and BM08.
+
 ## Multiple local participants: prerequisite tracker — 2026-11-06
 
 [P098](098-alpha-ui.md#8-participant-access-contract-memarium-and-whisper)

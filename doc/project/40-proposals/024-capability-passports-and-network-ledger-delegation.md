@@ -1090,6 +1090,13 @@ assertion identifies a subject and source; it is not a passport or a grant.
 Contract tasks precede runtime tasks. Consumer links are traceability only;
 none of these tasks waits for P098 completion. P024-009 closes the [admission contract](#represented-participant-admission-v1) only. P024-010 owns live verification and remains open.
 
+**DOK-11 candidate.** P015-010 would consume P024-010 for
+[four additional private operations](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations)
+under P015-018. Bind each to its own route, purpose, input, receiver,
+lease and result. Split request from import across the offline ceremony.
+Refuse on stale enrollment, grant, session or selection. Apply BM01–BM04
+and BM07 in the consumer. P024-009 and the verifier gate remain unchanged.
+
 | ID | Item | Status | Dependencies | Deliverable and gate | Consumers (not prerequisites) |
 |---|---|---|---|---|---|
 | P024-009 | Freeze represented-participant admission | done | P024-001; P024-002; P007-LP-001 | Freeze the authenticated session-owner/host port, source and subject binding, intended receiver/operation, session/instance generation, bounded validity, invalidation and audit vocabulary. Reuse issuer/delegation rules; module execution authority remains an additional ceiling. Ordinary body/header participant IDs and the UI control token cannot assert a human actor. Freeze canonical carrier/operation schemas and negative fixtures; preserve existing operator/module callers. | P095-012; P080-048; P036-012; P013-PA-001; P026-014; P098-010a |

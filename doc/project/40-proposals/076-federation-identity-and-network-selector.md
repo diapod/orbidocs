@@ -2122,6 +2122,14 @@ implementation and focused organization custody gate are now locally qualified
 42 browser cases); see `node:docs/evidence/limited-messaging/2026-10-23-org-custody/README.md`.
 P076-034, its extra A2 cohort diagnosis, and release readiness remain separate.
 
+## Participant transport authority under review (DOK-11)
+
+Review the [limited-grant exception](076-limited-messaging-grants-decision.md#participant-bootstrap)
+with P015-018. Retain the active root, issuer custody purposes and
+separate revocation checks. Neither hosting P nor issuing for P
+adds a sovereign subject. No P076-048 policy reference is required
+for the ordinary A exchange.
+
 ## Bounded offline Messaging proof follow-up
 
 [P076-036](076-limited-messaging-grants-decision.md#p076-036-bounded-status-presentation-and-offline-acceptance)

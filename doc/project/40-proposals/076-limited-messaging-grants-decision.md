@@ -687,6 +687,29 @@ minimum-retention date and replica/recovery requirements. These remain protected
 This does not expand P076-034, qualify status HTTPS/DNS, offline delivery,
 power-loss survival, directory rollback or release readiness.
 
+## Participant bootstrap exception under review (DOK-11) {#participant-bootstrap}
+
+[P015-018 revision 1](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#scope)
+proposes a specific extension to the original operator beneficiary,
+explicit operator decision and P076-037 local import rules. Only on
+the supervised participant route for ordinary Whisper v3 may enrolled
+participant P on Node N request and accept a parent for P and authorize
+each reply. Require the sovereign issuer's explicit beneficiary policy,
+local provenance, key isolation and the exact singleton template.
+Keep both provenances separate when P also holds the operator role.
+The old operator and Messaging routes keep
+their existing conditions.
+
+Before adoption review the expected [BM01–BM08 outcomes](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#acceptance)
+against request possession, current root, status acquisition, withdrawal
+and recovery. Preserve all three P076-037 acquisition modes. An owned
+mandate needs actual local custody. Check the issuance signature and
+local possession binding before status I/O. Require a current signed
+observation for first import. A restored nym mandate cannot borrow
+Messaging source readmission. If portable verification needs new signed
+information, version it first. P015-018 owns this design review and
+P015-010 owns execution. No historical gate changes status.
+
 ## Implementation Tracker
 
 Work is vertical, with review and qualification at the end of each slice. A schema

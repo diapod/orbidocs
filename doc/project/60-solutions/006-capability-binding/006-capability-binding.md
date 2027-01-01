@@ -293,6 +293,17 @@ orders and the substituted issuer. Keep the general OR rule for other
 passports. Exercise a non-sovereign signer for this narrow purpose
 and verify the same signer still cannot issue infrastructure grants.
 
+### Participant bootstrap verification (DOK-11 candidate)
+
+For [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#ceremony)
+verify the local P024 operation separately from the P076 request,
+grant and child. Require the admitted P and N throughout. Check the
+request and issuer authorization before status I/O. Require signed
+evidence of active registration. Repeat expiry and scope checks after
+I/O at commit. A cached status cannot authorize a different
+grant or erase a known stop. Run BM03, BM05 and BM07 through the
+consumer. Preserve the existing operator verifier's scope.
+
 ### Composite service evidence (planned)
 
 [P024-014](../../40-proposals/024-capability-passports-and-network-ledger-delegation.md#service-scope)

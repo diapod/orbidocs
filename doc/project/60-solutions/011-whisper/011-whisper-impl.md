@@ -285,6 +285,23 @@ Status values:
 | Version policy used by every threshold decision | partial | Deterministic M4 is replayable; richer policy-version facts remain pending. |
 | Replay-equivalence tests across policy versions | not-started | Required once richer policy facts exist. |
 
+#### Participant reply authority (DOK-11 candidate)
+
+| Owner | Status | Delivery and checks |
+|---|---|---|
+| [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#decision) | design under review | Settle the ordinary A exception with P076, P007, P024, P072 and S026. Keep preparation, import, observation and withdrawal outside the frozen nym command family. |
+| [P015-010](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#models) | partial | After adoption reuse the P024 verifier, possession and registration checks and INAC writer. Replace operator selection and global retry and key lookup on this route. Keep one selected parent through both local writes for each reply. Replay BM01–BM08 and WA02–WA04 with a real ceremony. An injected unlocked delegate cannot qualify this path. |
+
+Node `7f4b636a7` exercised native O/P/Q isolation up to a pending
+key offer. Repeat [BM01](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#acceptance)
+with inherited ownership and P as O. Observe the durable approval,
+child issuance and INAC commitment separately in BM06. Include WA01,
+WA09 and WA10 when integrating the participant sessions.
+
+Draft intake, issuer preparation and refusal tests can proceed independently.
+Do not require DOK-01, later private counting or the accountable exchange
+for this single publication window.
+
 #### Publication context across epochs (DOK-01 r1) {#publication-context-across-epochs-dok-01-candidate}
 
 | Work item | Status | Evidence still required |

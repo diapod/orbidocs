@@ -471,6 +471,16 @@ reporter's authorized case-specific receipt projection. Compare views
 and timing across escalation with N08/AP13, and test protected access
 and notice separately with N12/N15/N16 and AP14–AP15.
 
+### Participant bootstrap mandate (DOK-11 candidate)
+
+For ordinary Whisper A, [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#clocks)
+would show the time remaining to install the grant separately from
+the deadline for each reply. A session unlock permits no automatic
+acceptance. On a lost response recover the outcome before offering
+another action. Test the same participant in two sessions, loss of
+supervision and a swapped grant before submit. Keep the pending offer
+private and show only current authorized results. No operator fallback.
+
 ### Optional persona choice after Alpha
 
 Follow the [P098 preview](../../40-proposals/098-alpha-ui.md#persona-review)

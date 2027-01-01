@@ -64,6 +64,15 @@ albo po decyzji dobrowolnego pokoju zrzeszenia o wydaniu publicznego oświadcze
 `association-room-proposal.v1` może więc poprzedzać publiczną pogłoskę, ale nie
 jest jej warunkiem wstępnym.
 
+### Mandat transportowy uczestnika w przeglądzie (DOK-11) {#participant-mandate}
+
+W zwykłym profilu v4 [propozycja P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#selection)
+pozwala zarejestrowanemu uczestnikowi zainstalować mandat transportowy v3
+i zachować pieczę nad kluczem. Oferta klucza i decyzja o wydaniu certyfikatu wymagają
+osobnych zgód. Zachowaj stan sprawy po zablokowaniu sesji lub utracie
+odpowiedzi. Sprawdź oddzielnie obie prywatne odpowiedzi i certyfikat.
+Ta ścieżka pozostaje niezakwalifikowana.
+
 ### Proponowana granica ochrony zgłoszeń w alfie {#protected-reporting}
 
 Zastosuj [P013-REPORT-001](../../40-proposals/013-whisper-social-signal-exchange.pl.md#protected-reporting).

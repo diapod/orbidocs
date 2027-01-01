@@ -757,6 +757,14 @@ routes still require their own migration and runtime evidence. The existing
 private-view and confinement rules still apply. P098 and domain UI completion are consumers, not
 prerequisites of this adapter.
 
+**DOK-11 candidate.** For [P015-018](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations)
+use the supervised session owner for each of the four independent
+operations. Discard forms and selection bindings on authority change.
+Never hold a challenge open across the offline ceremony. Read the
+committed outcome under fresh admission after reconnect. The limited
+login and stop forms acquire no mandate powers. Repeat BM02, BM04 and
+BM07 through P015-010 without making P095-012 depend on that consumer.
+
 #### Limited participant login
 
 The verified supervisor selects one enrollment, a read deadline and an
