@@ -501,8 +501,10 @@ without retaining real requests or proof transcripts.
    composition. Review [r1 controls](hidden-use-counting-experiment.md#verdicts)
    and [P112-027 finite evidence](hidden-use-finite-experiment.md#views)
    separately for each H configuration tested. Check the combined
-   role views, retention and scope before P112-029. Assess its
-   actual measurements separately from ideal operations. Require the
+   role views, retention and scope before [P112-029](hidden-use-protected-experiment.md#nomination).
+   Include instruments and restored copies. Return the scoped
+   review for [P104-033](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#preflight).
+   Assess actual measurements separately from ideal operations. Require the
    applicable P112-003 review. A frozen matrix would specify
    permitted observations only. Missing proofs
    or measurements still block handoff to P112-019.

@@ -698,8 +698,11 @@ unaffected topic and never rearm the point.
 For [P112-027](112-nymosium/hidden-use-finite-experiment.md#cases)
 derive these ordered histories independently, including a common
 coverage gap and ambiguous local withdrawal. Compare the eligible
-sets in the synthetic reference only. P112-029 must separately
-show that actual enforcement preserves the permitted views.
+sets in the synthetic reference only. Pin the same effects and
+order for [P112-029](112-nymosium/hidden-use-protected-experiment.md#routes).
+HP03–HP04 must separately show that actual enforcement preserves
+the permitted views. An ideal clearance answer supplies no such
+evidence. Include the order in P104-033 review.
 Independent release uses no source weight.
 Keep its own authorization, holds and applicable
 publication restrictions in force.

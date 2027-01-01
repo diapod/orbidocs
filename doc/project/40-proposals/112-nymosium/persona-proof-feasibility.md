@@ -312,6 +312,14 @@ P112-029 measurements, [P104-033 review](../104-post-quantum-cryptographic-migra
 and voluntary behavior separately. Joint results require a fresh
 assessment even when every individual model passes.
 
+For the [P112-029 r1 plan](hidden-use-protected-experiment.md#closure)
+attach the manifest digest, scope and finite run to each return.
+Keep HP01–HP08, the independent [HR01–HR08](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance)
+and the two P104 decisions distinct. A cleared trial supplies
+no G5 pass. A component with ideal clearance leaves actual
+clearance and the dependent end-to-end claim unresolved.
+Preserve confirmed rejections even if execution never started.
+
 **Negative design result, 2026-12-31.** The [P112-025 r1 decision](hidden-use-counting-experiment.md#design-review)
 settles G1 for the two exact results, alone and together. Both
 H and H+hold admit the same decisive histories without holds.

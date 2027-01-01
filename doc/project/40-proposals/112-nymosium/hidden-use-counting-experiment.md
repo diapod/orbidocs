@@ -627,7 +627,10 @@ with its owners.
 freezes the plan for the finite model and the [r1 execution split](#execution).
 Execution remains open. Record HF01 confirmations by scope before running.
 P112-027 reports every assigned HA and MS check. It distinguishes
-modeled evidence from later [P112-029 measurements](hidden-use-finite-experiment.md#protected).
+modeled evidence from later [P112-029 measurements](hidden-use-protected-experiment.md#acceptance).
+The trial and [independent review](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance)
+use a [shared manifest](hidden-use-protected-experiment.md#manifest)
+and the P112-027 decision at `e28ab600`.
 These assignments leave both design decisions intact.
 
 1. Pin the [manifest](hidden-use-finite-experiment.md#manifest),

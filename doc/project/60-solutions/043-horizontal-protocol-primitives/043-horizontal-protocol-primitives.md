@@ -173,8 +173,10 @@ Keep the draw and count out of host evidence. An independent
 release never consumes a suggestion as proof. Both suggestion
 paths belong to one family. No new shared surface is admitted.
 Use [P112-027](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#closure)
-for the finite comparison and P112-029 for measured execution.
-Keep the independent P104-033 assessment with the candidate.
+for the finite comparison and [P112-029](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#closure)
+for measured execution. Require HP08 and the independent
+[HR08 assessment](../../40-proposals/104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance)
+for the same manifest and scope. No reuse follows from preflight.
 No HF result alone permits extraction.
 
 ## Acceptance

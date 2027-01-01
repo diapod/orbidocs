@@ -499,8 +499,10 @@ without fresh cancellation evidence stays hidden after restore.
 No group result appears for an empty or canceled place.
 Use [P112-027](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#views)
 to compare synthetic recipient views, including the absence of a
-prompt. P112-029 measures candidate timing separately. Neither
-stage records real user choices.
+prompt. [P112-029](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#projection)
+checks actual recipient events and residual timing separately.
+Treat a retry that changes the visible sequence as a new event.
+Neither stage records real user choices.
 
 For the P112-025 r1 preview include [MV1](../../40-proposals/112-nymosium/private-threshold-counting.md#owner-view)
 before enrollment and on material change. Show what a counting owner

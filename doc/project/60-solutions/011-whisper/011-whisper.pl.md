@@ -385,8 +385,11 @@ S011 ma dostarczyć trzy niezależne modele odniesienia do
 [próby P112-027](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#references).
 Zaczynamy od przeglądu uprawnień i dowodów publikacji na
 podstawie niezależnego zdarzenia w P015-017 i P035-023.
-Oddzielamy wyniki modelu od pomiarów P112-029 i od obserwacji
-dobrowolnych zachowań.
+Oddzielamy wyniki modelu od [pomiarów P112-029](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#acceptance)
+i od obserwacji dobrowolnych zachowań. Proponowana próba
+i [przegląd P104-033](../../40-proposals/104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance)
+mają wspólny manifest kandydata. Zgoda po przeglądzie wstępnym
+obejmuje tylko wskazaną próbę na danych syntetycznych.
 Żadna z tych funkcji nie wchodzi do alfy.
 
 - [P013-COORD-003](../../40-proposals/013-whisper-social-signal-exchange.pl.md#h-invitation)

@@ -698,6 +698,13 @@ nor a passing reference comparison certifies protected execution.
 
 ### Separate protected trial, P112-029 {#protected}
 
+**Execution handoff, 2027-01-01.** The [trial plan](hidden-use-protected-experiment.md)
+and [independent review](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md)
+are revision 1 candidates outside [this freeze](#decision).
+Use this decision at `e28ab600` for the HF01 prerequisite.
+Link both returns by [manifest](hidden-use-protected-experiment.md#manifest)
+and scope. Preserve the original finite result.
+
 P112 can select and document a candidate before P104-033
 preflight. Selection alone authorizes no protected execution.
 Name the exact implementation, responsible operator, proof
@@ -815,7 +822,10 @@ records no execution, approval of H or gate verdict.
    Deliver the independent E reference. Then run the r1
    controls, I, R, combinations and fault and utility comparisons.
    Require each arm's prerequisites only when it is reached.
-3. P112 records HF01–HF08 and the outstanding P112-029 and P104-033
-   returns. Record the candidate before preflight. Compare measured
-   results only after preflight and execution. Revisit reuse only
-   on independent evidence.
+3. Measure enumeration cost early with the small calendar and a
+   bounded larger case. An estimate cannot replace coverage.
+   P112 records HF01–HF08 and the outstanding P112-029 and P104-033
+   returns. Record the candidate before preflight. Link later
+   [HP](hidden-use-protected-experiment.md#acceptance) and
+   [HR](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance)
+   findings separately. Revisit reuse only on independent evidence.

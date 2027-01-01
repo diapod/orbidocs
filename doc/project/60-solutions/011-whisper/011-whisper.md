@@ -364,8 +364,10 @@ was frozen for design on 2026-12-31.**
 S011 is to supply three independent references for the
 [P112-027 finite model](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#references).
 Review independent release first with P015-017 and P035-023.
-Keep synthetic outcomes separate from P112-029 measurements
-and voluntary behavior.
+Keep the model separate from [P112-029 measurements](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#acceptance)
+and voluntary behavior. The proposed trial and [P104-033 review](../../40-proposals/104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance)
+share one candidate manifest. Preflight covers only the named
+synthetic trial.
 None of these functions is available in Alpha.
 
 - [P013-COORD-003](../../40-proposals/013-whisper-social-signal-exchange.md#h-invitation)

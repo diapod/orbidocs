@@ -2903,6 +2903,10 @@ audience and evidence at ordered commitment. Substituting a
 different issue or relying on a relay receipt alone must fail.
 No reminder, invitation or private source count is authority
 to publish. The finite reference adds no relay capability.
+For [HP04 and HR06](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#routes)
+repeat on the nominated artifact after preflight. Check the
+same committed bytes after a lost receipt and refusal of a
+changed retry. Preserve separate evidence for both readers.
 
 ### Agora Post-MVP: Whisper Trace Carrier Contract
 

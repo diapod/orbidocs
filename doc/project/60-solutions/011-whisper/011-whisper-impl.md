@@ -329,13 +329,26 @@ from the settled decision. For HA05 and HA08 use confirmation
 as the baseline and derive both outcomes from ADC-014.
 No implementation evidence transfers from r1.
 
-The [P112-029 trial](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#protected)
-is `todo`. Nominate the candidate before P104-033 preflight.
-Execute only after a valid run with a finite pass for that
-scope, the applicable owner reviews and a favorable preflight.
-Repeat the exercised paths with the actual presentations, witness
-traffic, timing, load and recovery. No finite pass changes S011
-capability status or authorizes collection of user behavior.
+The [P112-029 trial](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#acceptance)
+and [P104-033 review](../../40-proposals/104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance)
+remain `todo`. Nominate an isolated candidate. Resolve the
+[shared manifest](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#manifest)
+and the P112-027 decision at `e28ab600`. Start calibration only
+after a valid run with a finite pass in scope, the applicable
+owner reviews and a favorable preflight. Use separate fresh
+campaign inputs. Reuse typed transitions and replay fixtures
+without sharing P013 decision logic with the candidate.
+
+Compare actual presentations, witness traffic, timing, load and
+recovery. Identify the earliest changed event within the original
+retention limits. Test a new retry, correlated delays and an
+observer-visible diagnostic label.
+Compare observed receipt rates. Keep the two lost prompts in
+the positive HA08 reference separate from a measured absence.
+Respect expiry in the instruments too. Supply HP01–HP07 for
+independent assessment and attach HR08 before closing HP08.
+No result changes S011 capability status or authorizes collection
+of user behavior.
 
 **Reference behavior for the r1 controls, 2026-12-31.**
 Use the procedures below to derive synthetic observations.
