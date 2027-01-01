@@ -2571,7 +2571,7 @@ Brak końcowego dowodu nie wskazuje przyczyny. W nowej epoce
 sprawdź trwające ograniczenia niezależnie od zamknięcia starej.
 
 W [propozycji V5](112-nymosium/alpha-baseline.md#r4-closure)
-porównaj spóźniony dowód z utratą przesyłki. Obie sytuacje
+porównaj spóźniony dowód końcowy z utratą przesyłki. Obie sytuacje
 mogą być wskazówką dla obserwatora rzadkiego tematu. Nie
 wnioskuj o sankcji z ciszy ani nie żądaj prywatnych wyjaśnień,
 żeby dokończyć liczenie.

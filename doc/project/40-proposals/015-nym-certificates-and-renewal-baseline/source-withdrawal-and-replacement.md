@@ -536,7 +536,11 @@ Include the [last stop](#last-stop), Alpha's separate decisions
 and the conditional controls. Require the P015/P112/P113
 classification rule, the P112 retention check and the privacy
 comparison before adoption. Keep DOK-01 r1 at
-`68e1a7e0`, P112-001 r3 and P113-001 r4. Pin unversioned inputs
+`68e1a7e0` and P113-001 r4. Retain P112-001 r3 and P076-048 r1 as
+controls. For the pending request in SW02 and both continuation
+holds in SW03 require the proposed [P112-001 r4 view](../112-nymosium/alpha-baseline.md#revision-4)
+and [P076-048 r2 admission](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-view).
+Neither control authorizes the added state. Pin unversioned inputs
 at the reviewed candidate. Recheck provisional DOK-02–06, 08 and
 09 inputs before shared formats. Reopen changed guarantees, views
 or required outcomes at their owner.

@@ -619,7 +619,7 @@ only while still independently authorized.
 | NR08 · r2 | Check unchanged I2 expiry and the original evidence clocks privately. Reject a recreated quota, lost work limit or a changed marker horizon at the responsible service. |
 | NR09 · r2 | Repeat all r1 budgets including 256/257 before approval checks. Measure the larger view and actual dependency graph under P105-019. No assumed fit or extra allowance for a second profile. |
 | NR10 · r2 | Compare shared fields under each profile in CLI, G4, signed import, loader, enrollment and service projections. Omit only V5 from the displayed notice. Block affected enrollment even with correct pack bytes. Change the trusted profile between G4 and G5. Stop signing and repeat review. Never expose a private counter or a closure reason. |
-| NR11 · r2 | Interrupt on both sides of startup. Before commit recover only valid prior authority. After commit restore an old r1 snapshot or supply a successor with r3 pins. Recover the r2 floor independently or suspend new use. Reject downgrade. Repeat without startup at the agreed boundary. No new issue under r1. After verified late startup allow only prospective work under r2. With no authorized change, a rejected draft alone leaves a valid r1 usable. Verify a historical r1 act without reopening issuance. |
+| NR11 · r2 | Interrupt on both sides of startup. Before commit recover only valid prior authority. After commit restore an old r1 snapshot or supply a successor with r3 pins. Recover the r2 floor independently or suspend new use. Reject downgrade. Repeat without startup at the agreed boundary. No new issue under r1. After verified late startup allow only prospective work under r2. With no authorized change, a rejected draft alone leaves a valid r1 usable. Verify a historical r1 act without reopening issuance. After activation try to finish an r3 epoch with the r4 closure buffer. Refuse that use even with a valid r2 startup. Preserve only the original closure rights and deadlines. |
 
 ### Trade-offs, open inputs and proposed decision {#r2-decision}
 
@@ -640,6 +640,18 @@ before a separate decision. Record changes to those inputs and
 their effect before approval. A changed access, inference, cutoff,
 authority, transition or required result after freeze needs a
 successor at the owning contract. Preserve earlier evidence.
+
+**Open authority check (NR02, NR04, NR10–11).** At t0 + 86401 s
+give one office the same unexpired r1 pack in two histories.
+Only the second has an authorized change at t0 + 86400 s.
+Omit the update.
+Local bytes alone cannot distinguish the histories. Before approval
+name the independent proof, its issuer, signed scope, delivery,
+freshness limit and cost under NR09. Establish how the old verifier
+loses issuing authority in time. Test first contact, truncated
+history, uninterrupted service, a restored office and disagreement
+between eligibility and issuer. A missing basis for present use
+must withhold new authority without losing existing remedies.
 
 Review the two proposals together. P112 owns views and clocks.
 P076 owns admission. Take SC, IQ and the two proposed deltas as

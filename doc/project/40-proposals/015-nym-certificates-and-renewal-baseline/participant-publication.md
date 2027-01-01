@@ -520,7 +520,11 @@ publish-only variant solely as a negative comparison in PP01.
 Pin the common candidate commit, including the P013, P024,
 P035, P041 and UI obligations. Require resolved
 dependencies for the affected choices. Compare against P015-012
-and ADC-015 r1 at `68e1a7e0`, P112-001 r3 and P113-001 r4.
+and ADC-015 r1 at `68e1a7e0` and P113-001 r4. Retain P112-001 r3
+and P076-048 r1 as controls. For the sealed local opening fact
+require the proposed [P112-001 r4 view](../112-nymosium/alpha-baseline.md#r4-tests)
+and [P076-048 r2 admission](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-view).
+Neither control authorizes this additional fact.
 Record compatibility with DOK-02/03/04/05/06/07 and the independent
 custody and return constraints of DOK-08. Revisit any changed
 authority, observation, time limit, act or outcome before relying

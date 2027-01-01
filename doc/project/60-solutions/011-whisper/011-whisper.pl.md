@@ -685,7 +685,7 @@ wywnioskować. Brak dowodu nie wskazuje przyczyny. W nowej epoce
 sprawdź trwające ograniczenia niezależnie od zamknięcia starej.
 
 Dla [kandydata r4](../../40-proposals/112-nymosium/alpha-baseline.md#r4-tests)
-powtórz SC07 ze spóźnionym dowodem i lokalną awarią. Z żadnego
+powtórz SC07 ze spóźnionym dowodem końcowym i lokalną awarią. Z żadnego
 z tych zdarzeń nie wyprowadzaj liczby źródeł, podstawy decyzji
 ani dostępnej kwoty. Sprawdź IQ03 i IQ07 osobno w obu urzędach.
 Licznik i czytelnicy nie dostają prywatnych sum.

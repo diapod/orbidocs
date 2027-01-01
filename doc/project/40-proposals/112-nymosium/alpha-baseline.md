@@ -308,8 +308,9 @@ the dependent operation and report the gap.
 across fronts, keys, grants and re-enrollment. Keep three separate
 quantities. None counts distinct authors or authorizes another
 initial issue. The signed context ceiling remains 2048. No
-`q_ctx`. The table sets maximum state after ordinary request
-detail has expired. Use the earlier purpose end in each row.
+`q_ctx`. The table and the issuer lane limit in F-08 together set
+the maximum state after ordinary request detail has expired.
+Apply any earlier purpose end.
 
 | Owner and basis | Minimum current value and start | Exclusive limit and denial |
 | --- | --- | --- |
@@ -419,6 +420,18 @@ values, bytes, campaigns, deployment, pending authority decisions
 and research profiles. The r3 judgment for earlier acts stands.
 
 Use the [joint pin and change rule](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-decision).
+**Open continuity check (IQ02, N02, N06, N10).** With q = 3,
+compare first enrollment at 40000 with a return at 40000 after
+three unrefunded charges and binding end at 30000. Use a case
+with no remaining L evidence. Never infer unused credit
+from the absence of a total. Separately change a binding without
+a gap at total two and check for exactly one remaining unit under
+proved continuity. Repeat within a saturated work interval and
+with a restored writer. Before approval P112 and P015 must identify
+the authorized evidence for first credit and continuity, its
+visibility and the outcome after a gap. Do not use the complaint
+tail to distinguish the histories.
+
 Before design approval obtain the affected owners' comparisons
 of direct and combined views, the SW02 authorization and targeting
 boundary, SC05, the sealed local opening fact and both L holds.
