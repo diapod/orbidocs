@@ -67,11 +67,14 @@ jest jej warunkiem wstępnym.
 ### Mandat transportowy uczestnika w przeglądzie (DOK-11) {#participant-mandate}
 
 W zwykłym profilu v4 [propozycja P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#selection)
-pozwala zarejestrowanemu uczestnikowi zainstalować mandat transportowy v3
-i zachować pieczę nad kluczem. Oferta klucza i decyzja o wydaniu certyfikatu wymagają
-osobnych zgód. Uczestnik może wycofać jedno zaproszenie do odpowiedzi
-i zachować mandat. Zachowaj stan sprawy po zablokowaniu sesji lub utracie
-odpowiedzi. Sprawdź oddzielnie obie prywatne odpowiedzi i certyfikat.
+pozwoliłaby zarejestrowanemu uczestnikowi zainstalować mandat
+transportowy v3 i zachować pieczę nad kluczem. Oferta klucza i decyzja
+o wydaniu certyfikatu wymagają osobnych zgód. Uczestnik mógłby wycofać
+jedno zaproszenie do odpowiedzi i zachować mandat. Zachowaj stan sprawy
+po zablokowaniu sesji lub utracie odpowiedzi. Podpis wycofania obejmowałby
+skrót konkretnego mandatu. Po wykazaniu końca uprawnień i ważności
+obserwacji można zakończyć ponowienia. Nadal pokaż brak potwierdzenia
+wycofania. Sprawdź oddzielnie obie prywatne odpowiedzi i certyfikat.
 Ta ścieżka pozostaje niezakwalifikowana.
 
 ### Proponowana granica ochrony zgłoszeń w alfie {#protected-reporting}

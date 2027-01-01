@@ -25,7 +25,8 @@ either reply for her.
 
 For milestone A propose four private operations on a parent delegation.
 Keep its delegate key under the participant's existing Vault lease. Reuse
-the signed P076 artifacts subject to the [compatibility check](#scope).
+the existing grant. Require [P076 to bind withdrawal](../076-limited-messaging-grants-decision.md#mandate-withdrawal)
+to that exact grant before enabling the participant route.
 The design supplies one input to P015-010 before the first participant
 consent in WA02. Issuer readiness, actual delivery and qualification
 remain separate.
@@ -95,9 +96,12 @@ contact, onward delegation, publication, B redemption or fallback to
 sovereign issuance. A parent conveys no right to a certificate.
 
 **Compatibility check.** Keep the v1 request and delegation, v2 passport
-and revocation, v1 status and all existing signature domains. The signed
+and v1 status. Preserve existing signature domains and legacy v2
+withdrawals. For this route require the separately versioned
+[P076-053 withdrawal](../076-limited-messaging-grants-decision.md#mandate-withdrawal)
+for both parent and child. No downgrade on retry or restore. The signed
 parent names P and N. It does not assert which local role requested it.
-For this design v1 is sufficient. G must explicitly allow the named
+For authorization of the pair, v1 suffices. G must allow the named
 (P, N) pair and the singleton template under its policy, without
 inferring a local role. An issuer requiring evidence of that role
 cannot serve this route. Only N admits the participant path. Require
@@ -188,6 +192,8 @@ A fresh login never resumes a pending decision automatically.
    role provenance in protected owner state. Those choices are absent
    from the signed v1 request. Check them against the returned grant
    before import. The host supplies the clock, keys and signing input.
+   Check the admitted withdrawal profile for N and G before export.
+   Refuse if coverage of the planned status service is unknown.
 2. Reserve space and persist the attempt before key generation. Under
    the same P and N generate one fresh local delegate key, request ID
    and 256-bit nonce. Produce the exact
@@ -209,17 +215,21 @@ A fresh login never resumes a pending decision automatically.
    [delegation](../../../schemas/capability-issuance-delegation.v1.schema.json)
    under the existing issuance authority. For an organization require
    its `capability-issuance` purpose and quorum. Bind the status key
-   and endpoint. Register the exact grant durably before accepting a
-   positive status. Neither the status service nor D can grant by virtue
-   of that role. G binds the request ID to the complete signed request
-   and one durable decision. On identical resubmission return the same
-   outcome without signing again. Refuse changed bytes under that ID.
+   and endpoint. Check the withdrawal profile and service capacity
+   under the registration writer. Register the exact grant durably
+   before accepting a positive status. Neither the status service
+   nor D can grant by virtue of that role. G binds the request ID
+   to the complete signed request and one durable decision. On
+   identical resubmission return the same outcome without signing
+   again. Refuse changed bytes under that ID.
    A second authentic, different grant for one request is a conflict.
    Stop use and reconcile with G. Unverified input cannot establish
    such a conflict.
 4. Before any status lookup verify P, N, G, federation, issuance authority,
    request ID, key possession record, live request, exact active root pin,
    grant signature, registration binding, validity and singleton template.
+   Verify that the signed status key and endpoint select the admitted
+   withdrawal profile. Require continuity of that binding at every use.
    Check the requested caller and child limit. Show the actual issuer,
    interval, status authority, endpoint and any narrower limit before
    P confirms import.
@@ -290,13 +300,20 @@ for its promised work, withdrawals, retries and cleanup. Reserve the full
 worst-case cost before creating a request or enabling a grant. Refuse
 excess intake without eviction. No participant can spend another's reserve.
 Report actual bounds in qualification. The existing shared limit of 64
-request receipts supplies no per-participant guarantee.
+request receipts supplies no per-participant guarantee. Independently
+check [S031 registration](../../60-solutions/031-seed-directory/031-seed-directory.md#limited-messaging-issuance-status-p076).
+A local reservation gives no priority over the 64 grants per N at
+one service. Denied registration leaves no usable parent. Reconcile
+a signed but unregistered grant with G within the original request
+window. Never mint a substitute on a timeout.
 
 Stopping a request prevents later local installation. It cannot recall
 exported bytes. Reconcile any issuance already made with G. For an
 installed parent or single issued child persist a terminal local stop
 and a durable obligation for N to sign and publish the corresponding
-P076 withdrawal. Serialize the stop against INAC acceptance and push
+P076 withdrawal. Bind the full signed parent digest through every
+lookup, stop, retry and acknowledgement. Reject a mismatched child
+under that parent. Serialize the stop against INAC acceptance and push
 as well as issuance. A child stop leaves siblings unchanged. Check the
 owner and target even when status is stale. No working delegate key,
 remote service or active grant is needed to stop. If signing or delivery
@@ -310,6 +327,26 @@ able to retire its own grants even if P cannot unlock. This path grants
 no access to P's keys or pending replies. Parent withdrawal covers its
 children. Withdrawing one child leaves the parent intact. Preserve
 committed events and apply the stop to every later use.
+
+**End of retry.** Keep the [P076 publication state](../076-limited-messaging-grants-decision.md#mandate-withdrawal)
+separate from N's durable retry obligation. Finish on verified coverage
+of this target. Otherwise keep the obligation until N proves that
+every dependent right and potentially usable positive observation
+has ended. Use the signed parent end plus the maximum 300-second
+observation lease as the conservative horizon for either target.
+Require complete bounds, the lower clock bound at or beyond that
+horizon and all old writers fenced. This margin grants no extra use.
+An outage, a 404, a missing row or a restored clock proves none of it.
+
+Serialize receipt of evidence and closure. Record the end without
+confirmation once, release the retry reservation and keep the stop.
+Do not recycle the target or claim remote success. A later verified
+acknowledgement may refine the publication evidence within retention.
+It cannot reopen the obligation. With uncertain bounds suspend action
+and keep capacity fenced, including after restore. Respect [F-11](#privacy)
+even then. Never hold an identifying record beyond its permitted end
+to enable recovery. If uncertainty survives erasure, block reuse of
+the affected capacity until independent reconciliation.
 
 ### F-08 · From mandate to one reply {#selection}
 
@@ -363,6 +400,11 @@ during execution.
    A consumed invitation is neither delivery nor certificate acceptance.
    No recovery worker borrows P's session.
 
+**Two ways to close a pending generation.** Neither path requires
+P to lose and re-create an exchange. Both require the original live
+offer, no acceptance or consumption, and a fresh approval for the next
+generation. They do not change the existing P015-009 command.
+
 **Unused child before acceptance.** Apply the existing unused invitation
 rule even if the child committed before a crash and INAC still shows
 pending. On a matching re-offer obtain the issuer's authenticated record
@@ -371,10 +413,26 @@ complete evidence of no acceptance or consumption for the generation.
 An earlier local stop prevents use immediately. Parent replacement,
 loss of a session or missing status alone never advances the generation.
 
+**Recorded approval without a child.** On a matching re-offer wait
+for the exclusive end of the original approved step. Use its
+recorded deadline even if the parent stopped earlier. Outside the
+INAC writer, serialize a terminal close against signing at the
+local issuer. Bind the close to P, N, the exact approved intent,
+offer and generation across all parents. Require positive
+evidence that no signature was made and durably fence every
+writer that could still produce one, including a delayed worker
+and a restored signer. The signer must enforce this fence at the
+point of use. An empty receipt store, a lost return,
+an expired lock or the passage of time cannot prove non-signing.
+If a child won the race, only the unused-child path can advance a
+pending offer. If signing is uncertain, reconcile or let the handoff
+end. A terminal close survives a lost reply and permits no signature.
+
 Under the INAC writer recheck the original immutable offer, generation,
-pending state, expiry and absence of acceptance or consumption. Require
-current history and the owner's unchanged terminal evidence. Advance
-once, invalidating every old notification and delayed write. If acceptance
+pending state, the applicable terminal proof and absence of acceptance
+or consumption. Require current history, unchanged proof and time
+still inside the offer and exchange. Compare and advance once,
+invalidating every old notification and delayed write. If acceptance
 won, follow the existing accepted-invitation rules. If history is
 uncertain, withhold. Never reopen a consumed child. A new generation
 requires fresh selection, a new displayed step and P's explicit consent.
@@ -449,7 +507,8 @@ or approve replies on startup.
 
 After image restore require [P007 image verification](../007-pod-identity-and-tenancy-model.md#verification-of-a-restored-participant-image)
 and independent continuity through the last possible write for the
-partition, custody, selection, receipts, withdrawal queue, status floors,
+partition, custody, selection, receipts, signer fences, retry closures,
+withdrawal queue, status floors,
 INAC decisions and AD consumption. An exact older backup and positive
 status cannot prove that a later local stop or consumption is absent.
 A nym recovery marker alone does not cover the delegate. Keep signing,
@@ -471,14 +530,17 @@ can never clear that state.
 |---|---|
 | P and private host owner | Own terms, status, deadlines and outcomes. Only the admitted export carries request bytes and the separate validity hint out to G. No Q inventory or general signer. |
 | Manager and O | Service admission and bounded operational failure. An admitted carrier can see the bytes it transports. Neither role receives session keys, private choices or a cross-participant history. |
-| G and status authority | G sees P, N, delegate, request terms and the unsigned interval hint. The status owner sees registration, withdrawals and grant queries. Compare timing and repeated use under separate and shared control. |
+| G and status authority | G sees P, N, delegate, request terms and the unsigned interval hint. The status owner sees registration, withdrawals with the parent digest and grant queries. Check whether service selection reveals the traffic class. Compare timing and repeated use under separate and shared control. |
 | INAC verifier and D | The authorized offering peer can receive the child on a matching offer. Its embedded parent identifies P and N and can link both replies even before D opens the full request. Record actual recipient, timing and retention. Keep the anonymous first-leg payload unchanged. |
 | Public readers, diagnostics and support | No parent, request, enrollment, passport, offer digest, key identifier or participant-to-nym map. Report bounded results and aggregate costs only. |
 
 Use P076's bounded local receipt window for each proof independently,
 ending 30 days after its own expiry. Retain the minimum owner, intent,
-outcome and replay binding. Keep exact export bytes only while needed
-for the live ceremony. Retain the installed grant and protected key
+outcome and replay binding. Bound the non-signing fence by the
+original decision's proof window, including its replay protection.
+Erase it with that record. Require the original deadline and a live,
+proved generation even after erasure. Keep exact export bytes only
+for the live ceremony while needed. Retain the grant and protected key
 binding independently of request cleanup. Drop unused staged bytes
 on cancellation or expiry and erase usable delegate material when no
 authorized use remains. A receipt does not keep a key usable. Protect
@@ -512,10 +574,12 @@ This ordinary A path supplies no privacy evidence for P112 B or C.
 
 The participant port adds a private workflow and an offline ceremony.
 It separates custody from administration and reuses the verifier and
-signed artifacts. A manager-only path still needs P's informed action
-and control of the key. Substituting O's grant for P's fails beneficiary
-equality when O differs from P. When they coincide, it still lacks the
-participant decision. A persistent unlock adds revocation and cache
+grant and invitation. The new withdrawal needs coordinated readers
+before use. Waiting for the original approval deadline can leave
+too little time for a second decision. A manager-only path still needs
+P's informed action and control of the key. O's grant fails the
+beneficiary check when O differs from P. When they coincide, it
+still lacks the participant decision. A persistent unlock adds revocation and cache
 states. Pulling replies instead would change the transport contract.
 Restricting local selection to one parent simplifies recovery but can
 interrupt service at renewal. Reserve time for replacement without
@@ -535,7 +599,13 @@ Exercise each fault both before and after the applicable durable write.
 | Proposed model | Inputs and output | Invariant, positive trace and weakened control | Consumers |
 |---|---|---|---|
 | `authorize_parent_step` | Operation, verified subject and generation, terms, active root, possession, clocks, owner history and capacity to disposition and next durable state | One owner and outcome per intent. Reach request, import, read and stop in order. Remove the owner from lookup and Q can recover P's receipt. Remove the final time check and a late import succeeds. | P024, P015-010, S006 and S026 replay BM01–BM05 and BM08. |
-| `select_parent_for_invitation` | P, N, installed selection, current evidence and lease, exact offer, decision and retry state to pending, refuse, issue once, reuse or advance on proven unused expiry | Reach two separately approved replies. No child under a replaced grant or spent generation. Remove the selection check and the same form can issue under a new parent. | P015-010 and S023 replay BM02 and BM05–BM08 through issuance and INAC. |
+| `select_parent_for_invitation` | P, N, installed selection, current evidence and lease, exact offer, decision and retry state to pending, refuse, issue once, reuse or advance on unused expiry or sealed non-signing after step expiry | Reach two separately approved replies. No child under a replaced grant or spent generation. Remove the selection check and the same form can issue under a new parent. | P015-010 and S023 replay BM02 and BM05–BM08 through issuance and INAC. |
+
+Model the withdrawal target, publication evidence and outstanding
+work separately in `authorize_parent_step`. Drop the digest and a
+stop for P can stop Q at another service. Omit the terminal fence
+in `select_parent_for_invitation` and an old writer can sign after
+the new generation. Treating a 404 as success hides lost publication.
 
 Replay the same ordered traces in the owner adapters. Compare state,
 effect count, refusal and allowed observations. A pure model cannot
@@ -565,10 +635,10 @@ tests are independent of these live exchange timings.
 |---|---|---|
 | BM01 | Complete both phases as P. Repeat with O cleared and with O replaced while P stays active. One possession request, one delegate key and one installed parent per run. D uses its own receiving authority. Of the local participants P alone can read the private result. Apply the role and reader probes below. | WA01, WA02, WA04 |
 | BM02 | Unlock O only. P's request cannot sign. In a separate run lock P after import. A pending offer remains pending, no child. Unlock P in another session and retry the old form. Refuse. With a fresh eligible P form and explicit approval issue once. Removing supervision or changing manager before commit refuses the stale call. | WA02–WA04 |
-| BM03 | Substitute Q, another N, G, root pin, delegate, request, caller, extra Messaging template, v2 or v4 template, increased child limit or longer parent validity separately. Refuse before contacting the supplied status endpoint or installing, even for another admitted G. A wrong signed status digest or stale revision fails after acquisition. A staged root cannot authorize import. | WA02, WA04 |
+| BM03 | Substitute Q, another N, G, root pin, delegate, request, caller, extra Messaging template, v2 or v4 template, increased child limit or longer parent validity separately. Refuse before contacting the supplied status endpoint or installing, even for another admitted G. A wrong signed status digest or stale revision fails after acquisition. A staged root cannot authorize import. Repeat the two-register probe below. | WA02, WA04 |
 | BM04 | Race duplicate requests, then identical imports. Lose each winning response, restart and read. One committed key and one request, byte-identical live export, one installation. Fresh read after request expiry still finds the grant. Change terms under the reference and refuse. Give Q the same reference and template. No P result or effect. A conflicting signed grant for the request suspends use. | WA03, WA04 |
 | BM05 | Apply the independent clock probes below. No challenge, request, positive observation or expired child can be extended by readback, retries or restart. Measure both the real ceremony and both remaining reply windows. | WA02–WA04 |
-| BM06 | Accept the key offer then the v3 decision. Two explicit approvals, two children, one consumption each. Interrupt after child commit and before INAC commit. Read first, then explicitly finish the unchanged pending generation once with the same child. Interrupt after INAC commit and recover the same outcome. A changed offer, digest or peer cannot consume it. Reopening an expired unused invitation requires a fresh generation and decision. | WA02–WA04 |
+| BM06 | Accept the key offer then the v3 decision. Two explicit approvals, two children, one consumption each. Interrupt after child commit and before INAC commit. Read first, then explicitly finish the unchanged pending generation once with the same child. Interrupt after INAC commit and recover the same outcome. A changed offer, digest or peer cannot consume it. Check unused expiry and the distinct no-child probe below. Both require a fresh generation and decision. | WA02–WA04 |
 | BM07 | Race logout, parent withdrawal and replacement separately against child and INAC writes. Apply the ordering probes below. Withdraw a child only and check that another valid decision can still use the parent. Disable hosting and verify N can stop while P is locked. | WA03, WA04 |
 | BM08 | Restore an image from before a local stop or consumption, even with fresh positive status. No signature, replay or admission. Restore an independently verified current image with complete continuity and recover the committed state under new admission. Run the capacity, privacy and erasure probes below. | WA02–WA04 |
 
@@ -591,6 +661,13 @@ must remain fenced from participant state. Verify unchanged historical
 artifacts through their original path and the supported peer checks on
 the new child. A peer verification alone cannot pass the local test.
 
+**BM02 · New enrollment.** Deactivate P and enroll the same person
+again after preparation, then separately after import before consent.
+In the first run the new enrollment cannot import the earlier request.
+In the second it cannot read, unlock or exercise the old grant. A
+matching name or participant key transfers nothing. Keep N's stop
+path and restore fences. Require a new ceremony after reconciliation.
+
 **BM03 · Scope.** Have P approve a parent ending no later than 2400.
 Show G the separate hint. Change it to 2401 in transit. G cannot
 derive P's local role or change a prior decision. N still uses 2400.
@@ -599,6 +676,25 @@ child ceiling to 600. A grant offering 601 exceeds the request even
 though the template allows 900. Reject both before status I/O.
 With a ceiling of 599 instead, show the narrower grant and allow
 import only on P's confirmation of those exact bytes.
+
+**BM03 and BM07 · Two registers.** On N in one federation, let G1
+and G2 sign independent grants for P and Q with the same delegation
+ID and different full digests. Register concurrently at distinct
+admitted services. Give the two grants children with matching child
+IDs. Stop P's child, then its parent. At Q's service refuse both
+signed withdrawals for P before mutation. Keep Q and its child
+usable. At P's service apply each once across retry, re-registration
+and restore. Reject Q's status as confirmation at P. Repeat with
+both grants for P in independent ceremonies under one local scope.
+Preserve the single-enabled-parent rule and the old stop. An ID
+alone cannot select either grant.
+
+At one service race both registrations for the same ID. At most
+one commits. Neither a different digest nor a legacy v2 withdrawal
+can alter that grant. Separately send the new withdrawal to a
+legacy reader and require refusal. With unsupported or mixed
+enforcement block the route before export or import. Check that
+a legacy target still accepts its own valid v2 withdrawal.
 
 **BM03 · Acquisition.** For each P076-037 mode use separate empty
 caches. Permit a valid explicit import and a refresh under proven local
@@ -663,6 +759,20 @@ write. Under refreshed authority and a new explicit decision issue
 one new child and accept once. With uncertain history, a consumed
 child or an expired offer do not advance.
 
+**BM06 · No child.** Approve generation 7 under A at 100 through
+the exclusive end 350. Keep the offer valid until 500. Interrupt
+before signature. Stop A at 200 and admit B at 220. Do not complete
+the old decision under B or advance at 349. At 350 race matching
+re-offers with a proved terminal close and complete unused history.
+Advance once to 8. Lose the close response and restore before the
+advance in a separate run. Read back the same close and advance once.
+At 351 refuse the delayed signer and stale INAC write for 7. Only
+after a new display and explicit approval under B may 8 issue one
+child. In independent runs allow the first proved advance at 351
+or 499 while still live. At 500 stop without reopening. With an
+uncertain signature or missing fence withhold even at 499. Repeat
+with a lost record after signature. Do not infer the unsigned path.
+
 **BM07 · Ordering.** Invalidation first prevents the contested write.
 Child first leaves one durable child and no INAC commitment if authority
 then fails. INAC first preserves the decision. A parent stop before
@@ -687,6 +797,22 @@ local denial during publication outage, idempotent retry, an unaffected
 sibling and a usable parent. Refuse Q and a separate O. For P = O
 refuse the operator route.
 
+At push recheck authority under the AD admission writer. After
+INAC consumes the invitation, order a stop before AD commits.
+Keep one consumption, no new admission and no revived invitation.
+Reverse the order and retain one AD result. Reconcile it after loss
+without issuing or consuming again.
+
+**BM07 and BM08 · Publication outage.** Stop locally at 200. Lose
+all acknowledgements for the parent ending at 2400. Repeat for a
+single child. At 2399, 2400 and 2699 keep retry capacity charged.
+With a proved horizon of 2700, reconcile and close once at 2700.
+At 2701 require no retry, including after restore. Keep publication
+unconfirmed. Repeat with a 404 before and after the boundary. The
+result depends only on the proof. A clock interval [2699, 2700] or
+missing continuity still blocks closure. Race a verified withdrawal
+with closure and retain its evidence in either order. Release once.
+
 Isolate the local and remote checks of the parent. Use the full
 300-second observation budget. Stop locally at 200 with status
 `[50, 350)` already cached. On N refuse every later use. After the
@@ -707,6 +833,15 @@ including a restored image. Erase it at the boundary. Separately test
 request cleanup with a parent valid beyond that boundary. Keep only the
 independently authorized parent state. Neither test may recreate a
 spent operation or reopen a withdrawn child.
+
+Separately fill 63 of S031's 64 grant places for N, leaving service
+capacity elsewhere. With local space for both P and Q race distinct
+registrations for the last place. Admit one. The loser cannot import
+or approve a reply, evict a grant or consume a second registration
+on retry. Preserve withdrawal and readback for the winner. Repeat
+at 64 with a fresh request and after restore. Require refusal until
+space really returns. Never promote a local reserve to a guarantee
+of remote service.
 
 At D set the earliest cutoff to 250, with a live retry at 249.
 Check the passport is available only for that retry and gone at 250
@@ -734,7 +869,8 @@ other sessions stay locked and private results never return via Back.
 
 **Status on 2027-01-01.** Candidate only. The beneficiary extension
 and operation mapping need review by P015, P076, P007, P024, P072 and
-S026, including review of privacy and recovery. No assent is inferred.
+S026. Include S031 for P076-053, privacy and recovery. No assent
+is inferred.
 Disclose prior design contributions to reviewers and obtain independent
 review of those choices.
 
@@ -747,15 +883,17 @@ ceremony and the risk of losing a reply window.
 
 **Scope for a future decision.** Freeze [beneficiary and compatibility](#scope),
 F-04–F-11, model invariants, failure dispositions and BM01–BM08 including
-the probes together with the [P076 exception](../076-limited-messaging-grants-decision.md#participant-bootstrap).
+the probes together with the [P076 exception](../076-limited-messaging-grants-decision.md#participant-bootstrap)
+and its [withdrawal requirements](../076-limited-messaging-grants-decision.md#mandate-withdrawal).
+P076-053 owns the successor format and reader transition separately.
 F-01–F-03 explain the existing boundaries and implementation evidence.
 Exclude local implementation choices, measured values, work assignments,
 execution reports, plan labels and open questions. Record one common
 candidate commit covering this page and its owner cross-references,
 then cite it in a separate decision.
 
-**Inputs.** Compare P015-009, P007, P024-009, P072, P076-037, S026
-and the signed schemas at Orbidocs
+**Inputs.** Compare P015-009, P007, P024-009, P072, P076-037, S026,
+S031 and the existing signed schemas at Orbidocs
 `68e1a7e01b6ca095a82fc0f59e58a6d9af5fcd9b`.
 Preserve historical decisions and evidence. This exception would apply
 only to the new route. DOK-01 and the P112 and P113 Alpha decisions
@@ -769,8 +907,10 @@ no WA case. P015-010 remains the execution owner.
 
 ## Next actions
 
-1. Review the exception, local descriptors and mixed-reader controls
-   before any new writer. Keep P015-009 and its callers intact.
+1. Review the exception, local descriptors and mixed-reader controls.
+   Require P076-053 support at each writer, register and verifier
+   involved in withdrawal before enabling the participant route.
+   Keep P015-009 and its callers intact.
 2. After adoption implement and verify the host-only mapping, isolated
    custody and receipt partitions under P015-010. Replay the models and
    failure traces. Check the registry, local schemas, import path and

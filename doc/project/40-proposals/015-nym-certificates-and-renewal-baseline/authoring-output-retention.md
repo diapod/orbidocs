@@ -1008,6 +1008,10 @@ only with its first explicit consumer and needs its own contract and qualificati
   before enabling the participant's first INAC consent under P015-010.
   P015-009 `bootstrap` prepares an exchange artifact. Its `consent`
   accepts one reply. Neither prepares or imports a parent delegation.
+  For the proposed route test [BM06](participant-bootstrap-mandate.md#selection)
+  with and without a signed child. Require a fresh decision after
+  either generation change. P015-009 alone supplies no proof of
+  terminal non-signing.
 - P035-020: qualify host-composed isolation and close the exact exception through
   additive full isolated adoption; preserve primary until then.
 - Activate private detached authoring readback/audit only for its first explicit

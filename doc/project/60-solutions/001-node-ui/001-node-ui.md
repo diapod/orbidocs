@@ -482,7 +482,10 @@ supervision and a swapped grant before submit. Keep the pending offer
 private and show only current authorized results. No operator fallback.
 Distinguish stopping the request, parent or just one reply invitation.
 An unused expired child needs a new displayed decision even if the
-notification identifier is unchanged.
+notification identifier is unchanged. Apply this also after a
+proved non-signing closure at step expiry. Show the difference
+between a retry still due and expiry without confirmation. Neither
+is a remote acknowledgement.
 
 ### Optional persona choice after Alpha
 

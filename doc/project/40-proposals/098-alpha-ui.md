@@ -1479,7 +1479,11 @@ within its retention window and require a separate explicit decision
 for each of the two replies.
 Offer withdrawal of one issued invitation even before acceptance.
 Show whether it stops just that reply or the whole mandate and
-distinguish a local stop from publication.
+distinguish a local stop from publication. Show when retries ended
+without confirmation even if the child still reads `pending`.
+After an expired step with proved non-signing show a new approval
+only for a newly admitted generation. If the signature is uncertain
+offer readback, never a second approval on that basis.
 No approval on unlock, reload or return from the ceremony.
 
 **DOK-01 · Design frozen, r1.** Explain [what survives a boundary](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#changes)

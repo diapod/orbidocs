@@ -507,7 +507,12 @@ operator notification, contact projection and default invitation lifetime
 do not apply. Use the existing delegated one-use invitation and its
 shorter bounds. Repeat the authority check on retry before AD admission.
 Apply the unused-expiry generation check to a pending offer with an
-issued child even if INAC acceptance was interrupted. Enforce the
+issued child even if INAC acceptance was interrupted. Without a
+child require a terminal non-signing record after step expiry.
+Check the fence and unused generation again under the INAC writer.
+A lost response never supplies that proof. Require fresh approval.
+A stop after consumption but before AD admission prevents admission
+and preserves consumption. Exercise both orders in BM07. Enforce the
 [P015 limit at the offering peer](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#privacy)
 on retained passports.
 

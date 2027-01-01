@@ -704,13 +704,76 @@ their existing conditions.
 
 Before adoption review the expected [BM01–BM08 outcomes](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#acceptance)
 against request possession, current root, status acquisition, withdrawal
-and recovery. Preserve all three P076-037 acquisition modes. An owned
+and recovery. Keep all three P076-037 acquisition modes. An owned
 mandate needs actual local custody. Check the issuance signature and
 local possession binding before status I/O. Require a current signed
 observation for first import. A restored nym mandate cannot borrow
 Messaging source readmission. If portable verification needs new signed
 information, version it first. P015-018 owns this design review and
 P015-010 owns execution. No historical gate changes status.
+
+### Exact withdrawal of a bootstrap mandate {#mandate-withdrawal}
+
+**P076-053 · DOK-11 candidate.** For the participant exception
+require a separately versioned withdrawal with its own signature
+domain. The [v2 record](../../schemas/capability-passport-revocation.v2.schema.json)
+identifies a delegation by ID in a federation on a Node. Two
+admitted grant issuers can use that ID for different grants in
+separate registers. Each register can enforce uniqueness locally
+and still accept the same Node-signed withdrawal. Neither an
+endpoint choice nor a locally generated ID proves uniqueness across
+registers. Even a digest-derived ID on the new route would leave
+other writers free to reuse it.
+
+Bind all v2 withdrawal facts, including the original revocation ID,
+federation, Node, delegation ID, target, time and signing role.
+Also sign the full delegation digest with exactly the meaning of
+`delegation_digest` in [status v1](../../schemas/issuance-revocation-status.v1.schema.json).
+Verify against the complete signed delegation and its authorized
+issuer. For a parent require the target to be that delegation.
+For a child require its passport ID under that exact parent. Keep
+one immutable child per such ID, including across restart. N must
+resolve the reviewed child digest before signing. An ambiguous
+binding blocks use and requires reconciliation. Give the service no
+child contents, local enrollment or nym identifier. Preserve
+existing authority, quorum, cascading stop and time rules.
+
+Use the signed status key and endpoint in the delegation and the
+authenticated service policy to select a single withdrawal family before
+registration. A dedicated service binding must cover **every**
+mutation path, including sovereign requests, replicas, old clients,
+retry queues, cache merges and restore. Require registered evidence
+of this policy before enabling the route. No participant request or
+local role bit is added to the grant. If existing signed bindings
+cannot establish that separation, version the binding before use.
+The dedicated endpoint can itself reveal the class of traffic.
+Include that observation in [BM08](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#privacy).
+
+- At one service serialize registration and withdrawal. Reject
+  conflicting grants under one ID. Compare the signed target and
+  parent digest to the registered grant before any change, including
+  on a repeated revocation ID. Reject a changed intent. Replay of a
+  committed withdrawal has no new effect.
+- Across services scope caches, high-water marks, negative knowledge
+  and receipts to the exact grant. Verify the pinned status origin.
+  Neither grant can borrow a positive status or a stop from the other.
+  A second status origin for the same grant cannot reset its history.
+- Reject v2 for this binding and the successor for legacy bindings.
+  Never retry as v2, silently upgrade old grants or repurpose the
+  service passport withdrawal in P024-014. Keep legacy verification
+  and all previous acquisition modes unchanged. Unsupported readers
+  block activation. Preserve the local stop even during an outage.
+
+**Withdrawal evidence and retry.** Keep the existing closed child
+publication vocabulary. Only explicit authenticated evidence gives
+`confirmed` or `covered-by-parent`. For a parent require authenticated
+withdrawal of that parent. Independently record whether publication
+work remains due, ended on evidence, or ended without confirmation
+under [P015-018 F-07](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#replay).
+A locally withdrawn child without evidence retains publication value
+`pending` even after retries end. Show both facts. A 404 never proves
+withdrawal or exhaustion of rights. Ending work does not change S031
+retention or add a new public status.
 
 ## Implementation Tracker
 

@@ -4073,6 +4073,9 @@ admission. Resolve the original applicant partition from the authorized
 reply. Keep the phase-specific ID, digest, caller and original deadline
 through retry. A consumed invitation cannot stand in for an AD receipt.
 After lost results distinguish retained, proven absent and unknown.
+Order admission against withdrawal. In BM07 a stop after INAC
+consumption and before the AD commit preserves the spent invitation
+and prevents admission. A prior AD commit survives the stop.
 No second queue, operator fallback or automatic replacement envelope.
 
 ## Whisper epoch handoff (DOK-01 r1) {#whisper-epoch-handoff-dok-01-candidate}

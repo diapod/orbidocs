@@ -1094,7 +1094,10 @@ none of these tasks waits for P098 completion. P024-009 closes the [admission co
 [four additional private operations](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations)
 under P015-018. Bind each to its own route, purpose, input, receiver,
 lease and result. Bind withdrawal to the selected request, parent or
-single child. Split request from import across the offline ceremony.
+single child. For an issued target preserve the full parent digest
+through [P076-053](076-limited-messaging-grants-decision.md#mandate-withdrawal).
+P024-014 service withdrawal cannot address a bootstrap delegation.
+Split request from import across the offline ceremony.
 Refuse on stale enrollment, grant, session or selection. Apply BM01–BM04
 and BM07 in the consumer. P024-009 and the verifier gate remain unchanged.
 

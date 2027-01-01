@@ -147,8 +147,11 @@ an offer. Return only the exact authorized passport on a matching offer.
 A stop before push denies admission. Exercise both orders and restart
 in BM06 and BM07. The generic operator queue grants no such approval.
 For a child issued before a lost INAC write, compare the exact pending
-generation again under the writer. Advance only after proven unused
-expiry and no acceptance. Require fresh approval. Replacing the parent
+generation again under the writer. Require proven unused expiry.
+For approval without a child require step expiry and a terminal
+non-signing fence across all parents. In both cases check that no
+acceptance or consumption occurred and require fresh approval.
+Defer on uncertainty. Replacing the parent
 alone gives no second signature. Check single-child withdrawal in both
 orders and the BM08 retention bound on the offering side.
 

@@ -62,10 +62,12 @@ not a prerequisite.
 For ordinary profile v4, [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#selection)
 would allow an enrolled participant to install a v3 transport grant
 under their own custody. The key offer and certification decision
-each require explicit approval. A participant can withdraw one reply
+each require explicit approval. A participant could withdraw one reply
 invitation without losing the parent. Preserve the applicant's pending
-work across a lock or lost response. Verify both private replies and
-the certificate separately. This route remains unqualified.
+work across a lock or lost response. Withdrawal would bind the
+exact parent digest. Ending retries at the proved horizon would
+leave unconfirmed withdrawals visible as such. Verify both private
+replies and the certificate separately. This route remains unqualified.
 
 ### Proposed Alpha boundary for protected reports {#protected-reporting}
 

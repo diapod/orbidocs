@@ -84,6 +84,16 @@ child withdrawal ids per grant; history expires after the parent expiry plus the
 maximum status lease. Consumers independently verify active-root authority,
 signatures, time, scope, revision high-water marks and known withdrawals.
 
+**DOK-11 candidate.** [P076-053](../../40-proposals/076-limited-messaging-grants-decision.md#mandate-withdrawal)
+would require a separate withdrawal profile for participant
+bootstrap grants. Check the signed parent digest before mutation.
+Refuse ambiguous targets, alternate writers and legacy withdrawals
+under that binding. Preserve v2 on its original route. Replay BM03
+and BM07 with colliding IDs at two services and after restore.
+Race registrations 64 and 65 for N in BM08. Local reserves cannot
+increase service capacity. After history expiry an unknown grant
+still yields no evidence of withdrawal. N owns retry closure.
+
 The participant/local-send implementation passed the clean-source P076-029/030 gate on 2026-10-16; see `node:docs/evidence/limited-messaging/2026-10-16-participant-local-send/README.md`.
 Full delegated receive/INAC and organization custody remain separate P076
 qualification gates; the solution's prior MVP status does not qualify them.
