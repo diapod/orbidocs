@@ -2527,6 +2527,14 @@ schedule and scope predating the case, plus confirmation by default
 or explicit prior authorization. Neither path changes an existing
 embargo. Both are design proposals.
 
+For independent release the [case authority](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order)
+orders the decision without invoking the counter. The author
+approves the issue. The executor later binds the verified
+revision. Use the proposed revision 1 reviews of
+[authority](015-nym-certificates-and-renewal-baseline/independent-release-authority.md)
+and [publication](035-agora-topic-addressed-record-relay/independent-release-verification.md)
+before the finite comparison. Assess the actual build separately.
+
 Proposed post-MVP continuation; no runtime claim. The
 [owning design and tracker](013-whisper-social-signal-exchange/author-disclosure-conditions.md#author-disclosure-conditions)
 now live in a sidecar. [P013-ADC-012](013-whisper-social-signal-exchange/author-disclosure-conditions.md#private-counting)

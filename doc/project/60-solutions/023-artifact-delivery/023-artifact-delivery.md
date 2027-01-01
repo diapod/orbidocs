@@ -144,6 +144,19 @@ receipt or readback request. Neither its expiry nor a late decision
 token triggers a send. No delivery retry may contact eligibility
 after qualification in `H` or `H+hold`.
 
+**Independent release in H, proposed 2027-01-01.** Apply
+[EP05–EP06](../../40-proposals/035-agora-topic-addressed-record-relay/independent-release-verification.md#replay)
+to a separate ADC-014 case. P013 orders withdrawal against
+release. Once the case authority accepts the exact intent, a later
+case withdrawal leaves its delivery obligations intact. The
+P035-022 cancellation control above concerns a different operation.
+Preserve the reserved handoff binding. Assign the delivery ID
+only at AD admission. Before admission, reconcile by reservation.
+After admission, AD alone owns transport retries under that ID.
+AD still checks transport authority, access and deadlines. A lost
+reply cannot establish absence or authorize a second release.
+No new transport permission follows.
+
 ### Existing Delivery Plane
 
 The Inter-Node Artifact Channel (INAC) solution defines a direct artifact transfer

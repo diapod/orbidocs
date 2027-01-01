@@ -776,7 +776,8 @@ A new author publication still needs its own exact authorization.
 
 <a id="h-release-authority"></a>
 
-**P015-017.** Review [independent release evidence](013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
+**P015-017, [review plan r1 candidate](015-nym-certificates-and-renewal-baseline/independent-release-authority.md), 2027-01-01.**
+Review [independent release evidence](013-whisper-social-signal-exchange/author-disclosure-conditions.md#independent-release)
 under the ADC-014 design before the synthetic reference runs.
 Check the author's power to approve the exact terms, payload
 and audience, the executor's authority at commitment and the
@@ -784,7 +785,12 @@ separate binding of the verified evidence revision. A grant
 for an original cannot authorize a different publication.
 For [P112-027](112-nymosium/hidden-use-finite-experiment.md#references)
 return the expected eligibility and grant histories independently.
-Check the E reference with [P035-023](035-agora-topic-addressed-record-relay.md#h-release-review).
+Review the same E inputs independently of [P035-023](035-agora-topic-addressed-record-relay/independent-release-verification.md).
+Separate [registration](015-nym-certificates-and-renewal-baseline/independent-release-authority.md#opening)
+from [current authority](015-nym-certificates-and-renewal-baseline/independent-release-authority.md#current).
+Only a completed, authorized condition can survive the issuing
+lease. The executor uses its own mandate at commitment. Neither
+the opening grant nor a retained preparation can substitute.
 Symbolic HI01 evidence covers observable fields and ordering only.
 Review new signing uses separately before [P112-029](112-nymosium/hidden-use-protected-experiment.md#routes)
 measures actual presentations, including renewal and restore.
@@ -1135,7 +1141,7 @@ its consumption. P013 runtime then consumes P015-010, never the other way round.
 | P015-014 | Limit status correlation in the accountable profile | todo | P112-003, P015-013 format freeze | Supply issuer vectors for short leases, renewal only on current clearance, scheduled effect and status batches, urgent withdrawal within the original bound, sparse topics and restarts. Keep source withdrawal available until final influence. P112-005 checks issuance and P112-008 qualifies N09/N17 end to end. |
 | P015-015 | Bind narrow opinion and comment credentials after Alpha | deferred | P112-014, P112-005, P015-013 | Qualify [discussion credentials](#discussion-credentials) against AU01–AU08 issuer fixtures. Prove exact-use isolation, idempotent reservation and renewal, shared rating and thread cutoffs with timely erasure, refusal on missing continuity and verified succession without a cross-scope handle. | P035-021, P026-018, P112-015 |
 | P015-016 | Certify exact grants for a standing nym after Alpha | deferred | P112-019, P015-015, P015-013 | Replay the [P112-018 traces](112-nymosium/persona-proof-feasibility.md#vectors) for NP01–NP04 and NP07–NP10 across two issuers or counters sharing authoritative enrollment and registration decisions. Qualify [holder and key checks](#persona-credentials) across E, M and B. For each admitted configuration replay its [separate vectors](112-nymosium/persona-privacy-hidden-use.md#vectors) against the frozen r2 control. For hidden use race two redemptions, cross a status boundary and check that eligibility sees no outcome. Preserve the old issuer's refusal on reuse. At integration replay the [H coordination checks](#h-coordination) separately from disclosure when enabled. Verify P013-COORD-002 r1 changes require no new P015 use. For r2 test MS01 and MS03 independently of the r1 pair, including resets, the common N + 1 minimum, continuous eligibility across correction at the cut and withdrawal at acceptance. Test the disabled path separately. The P112-027 synthetic run does not depend on this implementation. | P112-020, P035-022 |
-| P015-017 | Review [H release authority](#h-release-authority) after Alpha | todo | ADC-014 design, ADC-004, ADC-011, P112-025 r2 HA05 | Before E runs, record the signing and custody rules in both release modes. Check authority at proposal and commitment, expiry, lost authority, withdrawal order and evidence revision substitution. Identify any missing authorization. Return the synthetic finding independently of P035-023. Return a separate finding on concrete signing uses and custody for the P112-029 manifest before P104-033 clearance (HR06). | P013-ADC-014, P112-027, P104-033, P112-029 |
+| P015-017 | Review [H release authority](#h-release-authority) after Alpha | todo | [ADC-014 design](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order), ADC-004, ADC-011, P015-005-ADC as prior work, P112-025 r2 HA05 | [R1 candidate, ER01–ER08](015-nym-certificates-and-renewal-baseline/independent-release-authority.md#acceptance). Return the independent synthetic signing, custody, status and grant histories for HF01–HF02 before E runs. Check both modes, expiry, authorization loss, withdrawal order, evidence substitution and applicable HI01. Separately assess the nominated signing and custody paths against the sealed P112-029 manifest before P104 preflight. Track [both returns](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-reviews) by scope. Keep HP04, HP07 and HR06 evidence separate. | P013-ADC-014, P112-027, P104-033, P112-029 |
 
 ## Next Actions
 

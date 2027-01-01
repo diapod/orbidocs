@@ -491,7 +491,13 @@ no support.
 Display no count or preselected join or publish action. Explain
 publication of the scheduled issue regardless of content. Show
 its evidence, audience, approved text, expiry and separate consent
-for automation.
+for automation. For [P015-017](../../40-proposals/015-nym-certificates-and-renewal-baseline/independent-release-authority.md#uses)
+show the approved issue at opening, then the actual evidence
+revision for confirmation. Explain who must hold the payload
+and remain available when the author is offline. Show a signed
+withdrawal as pending until its ordered outcome is known.
+Distinguish the [ordered decision](../../40-proposals/035-agora-topic-addressed-record-relay/independent-release-verification.md#order)
+from both recipients' delivery outcomes.
 Test silence, withdrawal order and expiry. In the
 [last-delivery controls](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-observers)
 accept only authorized timely messages. A pending reminder

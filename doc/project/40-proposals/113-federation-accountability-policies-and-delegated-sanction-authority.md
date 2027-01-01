@@ -704,8 +704,12 @@ HP03–HP04 must separately show that actual enforcement preserves
 the permitted views. An ideal clearance answer supplies no such
 evidence. Include the order in P104-033 review.
 Independent release uses no source weight.
-Keep its own authorization, holds and applicable
-publication restrictions in force.
+Keep its own authorization, holds and applicable publication
+restrictions in force. For [P015-017 ER05](015-nym-certificates-and-renewal-baseline/independent-release-authority.md#current)
+distinguish loss of influence alone from a prohibition covering
+this publication. Supply the effective order and current coverage
+at proposal and commitment. A later measure cannot rewrite an
+accepted act. Delivery keeps its separate access rules.
 
 For [P112-025 r1](112-nymosium/hidden-use-counting-experiment.md#experiment)
 retain the same decision order and deadlines. P112-027 checks

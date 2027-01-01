@@ -419,6 +419,14 @@ obejmuje tylko wskazaną próbę na danych syntetycznych.
   otwarciem sprawy oraz potwierdzenia albo wyraźnego upoważnienia
   do ujawnienia określonej treści udzielonego z góry. Treść
   biuletynu, losowanie i liczba źródeł nie uruchamiają publikacji.
+  [Organ sprawy](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order)
+  ustala kolejność czynności bez liczenia źródeł. Osobno sprawdzamy
+  [upoważnienie udzielone przez autora](../../40-proposals/015-nym-certificates-and-renewal-baseline/independent-release-authority.md#opening)
+  i [późniejsze powiązanie dowodu z publikacją przez wykonawcę](../../40-proposals/035-agora-topic-addressed-record-relay/independent-release-verification.md#evidence).
+  Po wygaśnięciu przygotowania nie można na jego podstawie wykonać
+  nowej czynności. Przy zatwierdzeniu publikacji na podstawie
+  zarejestrowanego warunku sprawdzamy aktualne uprawnienia
+  i dostępność powierzonego materiału.
 
 Zachowaj [podział prób między ścieżki](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-map).
 Dla dwóch pierwszych ścieżek zastosuj [MS01–MS07](../../40-proposals/112-nymosium/private-threshold-counting.md#suggestion-tests).

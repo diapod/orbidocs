@@ -583,6 +583,10 @@ captures.
 
 ## Release {#release}
 
+The rules below describe the counting condition. For independent
+release use the [ADC-014 profile](#e-order) to determine which
+parts of this procedure apply.
+
 The case authority commits one logical act of disclosure. Artifact Delivery
 carries out its delivery and never decides domain consent/counts again. The
 commit is not an INAC capability: AD still enforces its recipient, transport
@@ -1005,8 +1009,9 @@ independence, completeness or currency.
    A publisher could still delay or withhold an issue. Review
    common control and include publication timing and silence
    in the observation tests. Reject a known dependency.
-2. Reuse [ordered release](#release) with independent evidence
-   replacing only the corroboration requirement in this new profile.
+2. Reuse [ordered release](#release) under the
+   [E profile below](#e-order). Independent evidence replaces
+   the corroboration requirement in this new profile.
    Check scope, signer mandate, authenticity, completeness through
    the required cutoff, finality, freshness and the predicate at
    proposal and again at ordered commit. Advance approval binds
@@ -1032,6 +1037,62 @@ independence, completeness or currency.
    [F-07](../112-nymosium/hidden-use-counting-experiment.md#action-verdicts).
    Public evidence can still identify a protected author. Block
    any layout with a decisive disclosure.
+
+#### E. One ordered release without counting {#e-order}
+
+**Review inputs, 2027-01-01.** P013 owns the condition and the
+case journal. Use the proposed revision 1 reviews of
+[authority (P015-017)](../015-nym-certificates-and-renewal-baseline/independent-release-authority.md)
+and [verification (P035-023)](../035-agora-topic-addressed-record-relay/independent-release-verification.md).
+These rules apply only to fresh independent cases in H and H+hold.
+Keep the existing embargo profiles and signing permissions closed.
+
+P015 covers F-01, F-02 and F-05. P035 applies P013's case order
+in F-03 and covers F-04 and F-06. Each owner supplies a separate
+F-07 record and F-08 acceptance table.
+
+| Existing ADC rule | Application to E |
+| --- | --- |
+| Original condition and audience | Register one approved condition with the case authority. Keep one slot per original condition and canonical audience under [ADC-005](#adc-execution-continuation). A new request, evidence revision, executor retry or route never opens another slot. |
+| Case and counting authority, [invariant 5](#invariants) | The named case authority still orders changes and commits. Its mandate for E checks independent publication. No counting mandate, source admission, weight, inventory, contribution permission, threshold attestation or draw is an input. Test the separation even under common control. |
+| Author control | The opening binds the schedule and permits only the selected mode. Default confirmation binds the proposal and exact evidence. The executor can bind later evidence but cannot change the approved issue, content, audience or terms. |
+| Amendments and holds | Order accepted narrowing, withdrawal and applicable holds with the commit. Removing the audience, shortening the term or switching to confirmation invalidates incompatible preparation. Expansion needs a new case. A local H+hold reservation cannot authorize publication. |
+| Release and settlement | Preserve [ADC-011 ordering](#lean-release-model), current publication rights, the exact approved payload, custody, first handoff and bounded recovery. A transport receipt or historical proof cannot create a fresh right. |
+
+Reuse the [ADC-005 commitment split](#adc-execution-continuation)
+under a distinct E profile. Bind the original condition (`C_M`)
+and the approved payload (`C_P`) separately. The author signs
+the projection (`M_A`) for the approved audience, naming the
+E authority and independent predicate. At registration the case
+authority verifies the complete binding, including the actual
+control key and case horizon. Open only `C_P` to readers. Neither
+an ordinary embargo projection nor its signer domain can stand
+in for the E projection.
+
+Use the case authority's durable order even within one tick.
+At proposal and again inside the final acceptance boundary,
+verify the effective terms, authority, custody, unused slot and
+[evidence through that point](../035-agora-topic-addressed-record-relay/independent-release-verification.md#evidence).
+At commit also require any due confirmation. Refuse known
+invalidity. Defer on incomplete coverage or missing order.
+Signing a command does not assign its position. Only acceptance
+by the case authority orders it against a fresh commitment.
+
+For an authenticated retry check the scoped request ID and
+exact request bytes before fresh evaluation. Reject a changed
+request under the same ID. Recover a retained outcome under the
+[existing replay rules](case-authority.md#saved-results-and-audience-reads),
+even if the condition has since been withdrawn. Never infer an
+unused slot from a missing response. Apply the [ADC-005 handoff
+and settlement rules](#adc-execution-continuation) independently
+of case readback. A retry cannot extend a reply lease.
+
+Treat publication rights and independence as separate tests.
+With authority and evidence fixed, hidden inputs cannot select
+the case, issue, payload, executor or time. A voluntary response
+is a separate choice. No prior embargo, reminder or invitation
+can authorize E. Keep both synthetic reviews and their later
+build findings separate under the [review protocol](#e-reviews).
 
 **HA05 reference.** Publish the schedule at −200 before case
 opening at −100. In independent runs use a bulletin due at 400,
@@ -1073,6 +1134,94 @@ An offline author who gave advance authority permits one timely
 commit. Default mode permits none without confirmation. With
 timely confirmation both runs commit once. Keep the comparison
 within each mode for the separate test of independence from H.
+
+#### E. Independent review records {#e-reviews}
+
+**Proposed common procedure, 2027-01-01.** Use two owner records
+per stage. P015 derives authority histories and P035 derives
+publication and reader histories independently from these rules.
+Neither owner may adopt the other's verdict. Both can inspect the
+same proposed inputs. Resolve disagreements at the owning rule
+before comparing models. P013 owns the independent reference,
+P112 the comparison. Preserve [HF01 independence](../112-nymosium/hidden-use-finite-experiment.md#ownership).
+
+For each owner, separate the reference part of ER08 or EP08
+from the later build finding. Before nomination record only
+the expected obligations for that build review. Its absence
+cannot block the finite run. A synthetic finding cannot clear
+the corresponding implementation.
+
+1. **Before E runs.** Assign reviewers before derivation. Review
+   this design without calling the candidate or requiring ADC-014
+   execution. Each owner records a review ID, owner and authority,
+   date, independence statement, input revisions and digests,
+   configuration, case and control IDs, expected histories,
+   observations, disposition per check, assumptions, exclusions,
+   limitations, evidence references and any superseded review.
+   Record `accepted` only for a complete consistent review,
+   `rejected` for a demonstrated contradiction and `unresolved`
+   for missing or inconclusive support. A correctly predicted
+   refusal can satisfy a check. Only two applicable accepted
+   records satisfy this part of HF01. Pin both as inputs to the
+   relevant case index. Include each disagreement and its resolution.
+   P013 and P112 still commit their derivations
+   separately and obtain the [remaining confirmations](../112-nymosium/hidden-use-finite-experiment.md#acceptance).
+2. **Before protected execution.** Require the reviewed `valid`
+   run and scoped finite `pass` for the property in question.
+   Put the earlier reviews and required checks in the
+   [shared P112-029 manifest](../112-nymosium/hidden-use-protected-experiment.md#manifest).
+   After sealing, each owner returns a separate authenticated
+   finding on the nominated path, outside the manifest, binding
+   its digest, scope and check. Use its finding fields and
+   dispositions. A new manifest needs its own findings, even
+   for another scope of the same build. Review design, artifacts
+   and confinement here. Collect protected measurements only
+   after P104 clearance.
+   A changed finding [suspends dependent work](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#stop).
+3. **After clearance.** P112 tests the nominated build. P104
+   independently assesses HP04 and HP07 under
+   [HR06](../104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance).
+   Reference checks, auxiliary defects, candidate observations
+   and independent assessment have separate evidence. Preserve
+   negative results and omissions.
+
+**Closure by scope.** Each owner tracks the reference and build
+returns separately. Close the review on delivery of both complete
+records with explicit dispositions. Measurement is a later task.
+If a confirmed terminal rejection or an acknowledged withdrawal
+precludes a stage, record its reason, owner, affected scopes and
+unperformed checks. Follow the [joint closure rule](../112-nymosium/hidden-use-protected-experiment.md#closure)
+for a nominated scope. No positive finding follows from closure.
+A correctable block or a missing required review keeps it open.
+
+Apply the [finite case matrix](../112-nymosium/hidden-use-finite-experiment.md#cases)
+to E alone and to IE, RE, IIE, IRE and RRE as applicable, separately
+in H and H+hold. Register each joint view and layout separately.
+An E-only review cannot clear a combination. No MS assignment
+belongs to E. A missing required finding blocks the affected
+stage and its dependants. Use the [P112-025 assignments](../112-nymosium/hidden-use-counting-experiment.md#action-map)
+for NP02 (authority), NP08 (holds, withdrawal and publication
+rights), NP09 (selection, disclosure and silence) and NP10
+(proof, recovery, expiry and cost). P112-018 owns gate verdicts.
+
+**Compatibility review, 2027-01-01.** Compare these candidates
+with HA05, HA06 and HA08 at [`dcf32821`](../112-nymosium/hidden-use-counting-experiment.md#action-review)
+(inputs `2b8614ba`), HF01–HF02 at [`e28ab600`](../112-nymosium/hidden-use-finite-experiment.md#decision)
+(assignments `8b502e68`) and HP/HR at [`fc02d0e6`](../112-nymosium/hidden-use-protected-experiment.md#decision)
+(joint candidate `186a6c3a`, owner obligations `707def72`).
+The split makes explicit which owner checks each prerequisite.
+It preserves the E fixture, both authorization modes, publication
+and withdrawal order, two readers and existing expected outcomes.
+ER and EP are owner checks outside the frozen case matrices.
+These checks grant no new H observation or retention right.
+An additional observable requires a new compatibility check. The
+[P112-024 r2 decision](../112-nymosium/private-threshold-counting.md#suggestion-review)
+at `26707b58` still governs suggestions only. Pin the reviewed
+candidate for both plans at decision time. Before relying on
+a changed input, record its dated comparison with each affected
+decision. If equivalence is uncertain or a new right, view,
+clock, trace or outcome is needed, suspend the scope and apply
+that decision's revisit rule. Keep completed run pins.
 
 ## Coordination Independence {#coordination-independence}
 
@@ -1164,6 +1313,10 @@ stateDiagram-v2
 ```
 
 ## Invariants {#invariants}
+
+These invariants describe the counting profile. In particular,
+the count in item 5 belongs to that profile. [ADC-014](#e-order)
+uses the same authority order with a different predicate.
 
 1. Before release, protected material leaves the author node only toward the
    named correlators and the counting authority.
@@ -2686,4 +2839,4 @@ an execution dependency of ADC-005 on LLR-009.
 | P013-ADC-011 | Lean release-ordering model before ADC-005/LLR-011 / Whisper domain owner | done | S027-009-06 pilot review; P013-ADC-001/004 contract freezes; P013-LLR-008 contract | Meet the [model gate](#lean-release-model): reviewed executable state/assumption map, checked reachable-history proofs for consent/order/narrowing/slots/replay/handoff/successor preservation, positive witnesses and guard-mutation counterexamples. Reuse S027 proof discipline and existing case laws without sharing domain authority. Pin contracts, model/toolchain and existing Rust fixtures; the subsequent LLR-011 owner comparison/qualification is separate, and ADC-005 executor/AD qualification remains open. No dependency on their completed runtime, no alpha expansion and no change to historical qualification. |
 | P013-ADC-012 | [Private threshold evidence](#private-counting) for P112 | todo | P013-ADC-004, P013-ADC-011, [P112-024 r1](../112-nymosium/private-threshold-counting.md#design-review) | P013 counting and case owners independently implement the synthetic reference for [MI01–MI05](../112-nymosium/private-threshold-counting.md#reference) against the frozen design. Check mandatory completion with consent, both witness plans, a pooled private draw, [both calendars](../112-nymosium/private-threshold-counting.md#booking-calendar), [unlinkable author limits](../112-nymosium/private-threshold-counting.md#author-quota), protected capacity, isolated application expiry, verifier privacy, ADC cohort isolation and independent closure. Review [consumer coverage](#influence-consumers), the owner's inference and [offline evidence](#private-counting-tests) at two readers. Compare proposal and commit at separate cuts, including stale, missing and substituted inputs, prior consent changes and exact replay. Derive the [P112-025 histories](../112-nymosium/hidden-use-counting-experiment.md#fixture) and dispositions. Keep the full executable disclosure reference for P112-010. P112-027 uses only negative controls and mechanisms retained in r2. Check the author's fixed schedule, window margins, reconciliation budget, complete coverage, both time bounds, independent availability review and erasure under r1. Supply MV1 and the ADC side of [MV3](../112-nymosium/private-threshold-counting.md#joint-inference) with P013-COORD-001 in the synthetic model. Skip exact H release execution. No change to v1 or ADC-000. |
 | P013-ADC-013 | [Private review reminder](#review-reminder) in H | todo | P013-ADC-012 counting semantics only, [P112-024 r2 frozen under P112-028](../112-nymosium/private-threshold-counting.md#suggestion-review), P013-PEX-001 | Pin the independent [P112-027 R reference](../112-nymosium/hidden-use-finite-experiment.md#references) for [HA01–HA02, HA04 and HA06–HA08](../112-nymosium/hidden-use-counting-experiment.md#action-tests). Derive [MS01–MS07](../112-nymosium/private-threshold-counting.md#suggestion-tests) for reminders. At K = 2 test two audience entitlements with no drafts, then new drafts and zero to two requests. Refuse a third entitlement before intake. Use one N + 1 comparison and one shared outcome. Derive the empty completion totals and HA02 correction cases. Check contribution consent, later epochs, cancellation, independent freshness evidence, witness privacy and lost deliveries after D, expiry at 1200, offline retrieval, equal operator views, HI01 without invitations, matched recipient volume and separate publication. Pin the R workload and witness losses for P112-029 HP04–HP07. |
-| P013-ADC-014 | [Independent evidence for release](#independent-release) in H | todo | P013-ADC-004, P013-ADC-011, [P015-017](../015-nym-certificates-and-renewal-baseline.md#h-release-authority) and [P035-023](../035-agora-topic-addressed-record-relay.md#h-release-review) | Pin the [E reference first](../112-nymosium/hidden-use-finite-experiment.md#references). Supply the independent predicate, ordered intent and offline recipient reference to P112-027 for HA05–HA06 and HA08. Check prior public schedules, publication alone, both modes, automatic selection against voluntary confirmation, amendments, holds, both orders at 453, proof substitution, expiry, lost replies and forbidden combinations. Check two readers and the joint view. Derive the paired HA08 outcomes for automatic release and default confirmation. Supply E controls for HP04 and HR06 separately from actual measurement. No private counting dependency. |
+| P013-ADC-014 | [Independent evidence for release](#independent-release) in H | todo | P013-ADC-004, P013-ADC-011, independent design returns for [ER01–ER08](../015-nym-certificates-and-renewal-baseline/independent-release-authority.md#acceptance) and [EP01–EP08](../035-agora-topic-addressed-record-relay/independent-release-verification.md#acceptance) | Use the [E order](#e-order) and [review records](#e-reviews). Pin the independent [E reference first](../112-nymosium/hidden-use-finite-experiment.md#references). Supply the predicate, ordered intent and offline recipient reference to P112-027 for HA05–HA06 and HA08. Check prior schedules, publication alone, both modes, automatic selection against voluntary confirmation, amendments, holds, both orders at 453, proof substitution, expiry, lost replies and forbidden combinations. Check two readers and the joint view. Derive paired HA08 outcomes. Extend the ADC-011 ordering model before executor work. Supply E controls for HP04, HP07 and HR06 separately from actual measurement. No private counting or build-review dependency for the reference. |

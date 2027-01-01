@@ -393,7 +393,12 @@ None of these functions is available in Alpha.
   requires publication of the scheduled issue under public terms
   predating the case, plus confirmation or explicit advance
   authorization for exact release. The contents, draw and
-  source count cannot trigger it.
+  source count cannot trigger it. The [case authority](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order)
+  orders this act without counting. Review the [author's approval](../../40-proposals/015-nym-certificates-and-renewal-baseline/independent-release-authority.md#opening)
+  and the [executor's later evidence binding](../../40-proposals/035-agora-topic-addressed-record-relay/independent-release-verification.md#evidence)
+  separately. An expired preparation cannot authorize a later act.
+  A completed condition still requires current authority and
+  available custody at commitment.
 
 Follow the [route assignments](../../40-proposals/112-nymosium/hidden-use-counting-experiment.md#action-map).
 Apply [MS01–MS07](../../40-proposals/112-nymosium/private-threshold-counting.md#suggestion-tests)

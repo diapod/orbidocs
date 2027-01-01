@@ -1697,9 +1697,16 @@ before enrollment and on material change.
   possible with many. Joining or publishing starts a new decision.
   For independent release show the prior calendar and emphasize
   that publication alone qualifies, whatever the bulletin says.
-  Preview the bulletin, evidence authority, exact approved text,
+  Preview the scheduled issue, proof fields, exact approved text,
   audience, expiry and effective withdrawal point. Require confirmation
   by default. Never preselect automation or transfer existing consent.
+  For [ER02](015-nym-certificates-and-renewal-baseline/independent-release-authority.md#uses)
+  distinguish approving an issue from confirming a specific
+  proposal. Show the evidence authority and who holds the payload
+  while the author is offline. Distinguish a signed withdrawal
+  awaiting acceptance from an effective withdrawal. Preview the
+  [reader evidence](035-agora-topic-addressed-record-relay/independent-release-verification.md#readers)
+  and distinguish commitment from transport or receipt.
   Supply the [P112-027 observer checks](112-nymosium/hidden-use-finite-experiment.md#views)
   with the visible fields and scheduled absences for each mode.
   Keep responses synthetic. In [P112-029](112-nymosium/hidden-use-protected-experiment.md#projection)

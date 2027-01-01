@@ -296,8 +296,10 @@ Status values:
 design only.** Keep three deferred owner tasks for P112-027.
 For [HF01–HF08](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#acceptance)
 pin the P013 derivations before comparison. Start with ADC-014
-after P015-017 and P035-023 review. Reuse fixture formats and ordering
-vocabulary. Derive the reference logic and observer views without
+after the [P015-017](../../40-proposals/015-nym-certificates-and-renewal-baseline/independent-release-authority.md#returns)
+and [P035-023](../../40-proposals/035-agora-topic-addressed-record-relay/independent-release-verification.md#returns)
+reference reviews. Reuse fixture formats and ordering vocabulary.
+Derive the reference logic and observer views without
 calling the P112 candidate. Preserve disabled and missing arms.
 Return per-profile and joint records. A deferred reference blocks
 only the cases that depend on it.
@@ -306,7 +308,7 @@ only the cases that depend on it.
 | --- | --- | --- |
 | P013-COORD-003 | deferred | Reuse the private case order and withdrawal reserve with new invitation terms. Test one witnessed action or silence, fixed policy link, no threshold record, stable retries, interruption cost and independent membership. |
 | P013-ADC-013 | deferred | Test one applicable permission, K against all audience entitlements independently of drafts, one comparison at N + 1, one draw for all K places, fixed batches even without requests, competing drafts on two devices, cancellation checks after D and after restore, hidden opt-in under HI01 and scheduled private retrieval. Exercise fresh publication with and without a prompt. No executor access. |
-| P013-ADC-014 | deferred | Reuse the ordered release and offline verification boundaries. Test scheduled publication under prior public terms at proposal and commit, default confirmation, explicit preauthorization and withdrawal. Reject content predicates and suggestions as evidence. |
+| P013-ADC-014 | deferred | Use [E order](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order), ER01–ER08 and EP01–EP08. Reuse ADC-011 transitions with the independent publication predicate. Test both modes, loss of authority, withdrawal order, two offline readers and exact retry. Reject content predicates and selection by suggestions. Keep build findings before preflight separate from HP04, HP07 and HR06 observations. |
 
 Keep both suggestion decisions out of the v2 projection and
 release journal. Supply independent reference inputs for

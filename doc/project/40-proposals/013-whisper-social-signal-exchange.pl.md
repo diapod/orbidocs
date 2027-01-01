@@ -2514,6 +2514,16 @@ otwarciem sprawy. Domyślnie wymagamy potwierdzenia. Autor może
 też z góry wyraźnie upoważnić wykonawcę do publikacji. Obie
 propozycje pozostawiają dotychczasowe warunki poufności w mocy.
 
+Przy ujawnieniu na podstawie niezależnego zdarzenia
+[organ sprawy](013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order)
+ustala kolejność decyzji bez odwoływania się do licznika.
+Autor wskazuje wydanie biuletynu. Wykonawca później wiąże
+z publikacją zweryfikowaną rewizję dowodu. Przed porównaniem
+modeli korzystamy z projektów rewizji 1 planów przeglądu
+[uprawnień](015-nym-certificates-and-renewal-baseline/independent-release-authority.md)
+i [publikacji](035-agora-topic-addressed-record-relay/independent-release-verification.md).
+Konkretną implementację oceniamy osobno.
+
 Proponowana kontynuacja po MVP; bez twierdzenia o działaniu runtime.
 [Projekt właścicielski i tracker](013-whisper-social-signal-exchange/author-disclosure-conditions.md#author-disclosure-conditions)
 znajdują się obecnie w pliku towarzyszącym.

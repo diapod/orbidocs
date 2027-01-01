@@ -881,6 +881,21 @@ qualification after cleanup passed; the full-record task/capability is done as
 of 2026-11-17. Private detached readback remains a separate extension.
 See `node:docs/evidence/matrix-opaque-envelope/2026-11-16-authoring-retention/README.md`.
 
+## Independent release authority in H (review only, 2027-01-01)
+
+For [P015-017](../../40-proposals/015-nym-certificates-and-renewal-baseline/independent-release-authority.md#uses)
+distinguish the opening authorization from a later exact case
+confirmation. Check the named custodian's approved payload and
+opening without exposing an author key to the executor. Preserve
+withdrawal even when a new publication would be refused. The
+case authority assigns order on acceptance. A saved signature
+cannot establish effective withdrawal. Enforce the original
+erasure limits on private preparations and restores.
+An accepted condition belongs to the case authority. A Vault
+retry cannot recreate it or enlarge a signing use. Neither the
+existing ADC author-control service nor its historical evidence
+authorizes a new signing operation.
+
 ## ADC source transfer boundary (2026-11-18)
 
 The post-MVP ADC continuation uses the existing protected source and author

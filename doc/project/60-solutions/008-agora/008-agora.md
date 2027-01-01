@@ -2898,15 +2898,24 @@ before enabling each route. No additional author kind is active here.
 For [P035-023](../../40-proposals/035-agora-topic-addressed-record-relay.md#h-release-review)
 and [P015-017](../../40-proposals/015-nym-certificates-and-renewal-baseline.md#h-release-authority)
 use the [P112-027 E reference](../../40-proposals/112-nymosium/hidden-use-finite-experiment.md#references).
-Test two independent readers against the same approved payload,
-audience and evidence at ordered commitment. Substituting a
-different issue or relying on a relay receipt alone must fail.
+Apply the proposed [EP01–EP08](../../40-proposals/035-agora-topic-addressed-record-relay/independent-release-verification.md#acceptance)
+and [ER01–ER08](../../40-proposals/015-nym-certificates-and-renewal-baseline/independent-release-authority.md#acceptance)
+to the same inputs under separate owners. Test two independent
+readers against the same approved payload, audience and evidence
+at ordered commitment. Substituting a different issue or
+relying on a relay receipt alone must fail.
 No reminder, invitation or private source count is authority
 to publish. The finite reference adds no relay capability.
-For [HP04 and HR06](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#routes)
-repeat on the nominated artifact after preflight. Check the
-same committed bytes after a lost receipt and refusal of a
-changed retry. Preserve separate evidence for both readers.
+Before protected execution review the sealed carrier and reader
+paths under the [E procedure](../../40-proposals/013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-reviews).
+Bind current evidence coverage to the ordered decision. Verify the
+approved projection locally, including signer trust and the
+exact audience. Never use relay admission time as commit time.
+After clearance repeat on the nominated artifact for
+[HP04 and HP07](../../40-proposals/112-nymosium/hidden-use-protected-experiment.md#routes)
+and independent [HR06 review](../../40-proposals/104-post-quantum-cryptographic-migration/hidden-use-candidate-review.md#acceptance).
+Check the same committed bytes after a lost receipt and refusal
+of a changed retry. Preserve separate evidence for both readers.
 
 ### Agora Post-MVP: Whisper Trace Carrier Contract
 
