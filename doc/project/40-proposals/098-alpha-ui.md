@@ -748,7 +748,10 @@ before approval. Explain that a request can expire without
 taking effect and withdrawal reserves no successor. Offer
 recovery after key loss. Distinguish pending, recorded by the
 issuer, covered in status and no remaining old reader lease.
-On reply loss reconcile before claiming any outcome.
+While pending explain that the source may still count. Eligibility
+retries the same request in each eligible round. The 900-second
+limit starts at the issuer's durable stop. A lost receipt leaves
+the outcome uncertain. Reconcile before claiming any outcome.
 
 After the cutoff tell the holder when new tickets and renewals
 have been blocked. Explain that an existing certificate may
@@ -759,7 +762,7 @@ request as an exclusion. After proved exclusion and drain
 offer a separate continuation with fresh consent, both holds
 and a new charge. It may fail. Never offer a combined command,
 change the selected intent or sign automatically. Test SW02–05,
-including late admission and lost confirmation.
+including missed rounds, late admission and lost confirmation.
 
 For the [DOK-05 candidate](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#closure)
 also explain that anyone can see a delayed or missing final.
@@ -1493,8 +1496,9 @@ Before retraction explain that a relay accepting it excludes all
 reports from the signing source in this scope. It cannot erase
 history, confirm every relay or stop renewal. Keep independent
 source withdrawal and consent withdrawal available under their
-own rules. On refusal under a submission ban show the independent
-option to withdraw the source through the issuer where available.
+own rules. On a submission ban or refusal to renew at zero quota,
+show the independent option to withdraw the source through the
+issuer where available. Check both cases under PP04.
 Before first publication explain that the certificate covers
 all three acts in that scope. Each later act needs its own
 permission, review, consent and signature. After expiry,

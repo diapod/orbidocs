@@ -130,6 +130,32 @@ may commit the prepared update in the cut itself, before taking
 its maps. No late write after the last opportunity and no special
 round.
 
+**Pending delivery.** Eligibility includes the same approved
+standalone stop in the first eligible scheduled batch and every
+eligible batch thereafter while the outcome is unknown. A round
+is eligible if the same authorization and evidence cover application
+and the full route can still meet the cut. Reserve retry capacity
+on the existing withdrawal path.
+A missing receipt calls for reconciliation in that same path.
+Retry the same intent and generation without another holder
+decision. The issuer resolves prior application first, even on
+another front. Return a known outcome within its receipt window.
+Apply once on proved noncommit and current authority. On uncertain
+order defer any new effect. A retry never targets a successor.
+
+Keep the ordinary cadence, cover traffic and mandatory completeness
+statement. Never signal a pending stop through another round, a
+separate lookup or that statement. Use only the admitted withdrawal
+join under L. Never retain a ticket or expired request detail for
+this purpose. Check the original authority, retention and time
+guard on every send.
+End retries on a terminal result or when no lawful attempt remains.
+If an earlier cutoff ends delivery, apply the same block as at the
+last opportunity below. Preserve any committed stop. Pending time
+carries no guarantee of removal within 900 seconds. That bound
+runs from the issuer's first durable application of the voluntary
+stop, even when the holder has no receipt.
+
 - For an authorized late request immediately block new tickets
   and renewals for the generation at eligibility across keys
   and fronts through epoch end. Do the same when a pending
@@ -380,6 +406,32 @@ not confirm the stop. Separately deliver the old command for S
 after S2 is active. Neither an exact replay nor a delayed first
 delivery can withdraw S2.
 
+**SW02 · Missed rounds.** Approve a standalone stop for S at 600
+after that cut. Use 300-second rounds, exact clocks, 30 seconds
+of work before each cut and a last cut at 86100. Assume the
+specific withdrawal authority and required join remain valid
+through 1500. For each new write order application before the
+maps at that cut. Switch from I1 to I2 on retry. Assume complete
+mandatory streams and current issuer order unless varied.
+
+| Loss | First durable stop | Required observation |
+| --- | --- | --- |
+| Batch for 900 | 1200 | Pending at 900. Retry at the next round. Apply once to 3 and 5 on both axes at 1200. |
+| Receipt after application at 900 | 900 | Restore I2 from before 900. At 1200 recover the first result from current order. No second application or clock reset. Withhold that order in a control and require deferral. |
+| Batches for 900 and 1200 | 1500 | Pending at both cuts. Apply once at 1500. Do not promise exclusion at 1500 from intake alone. |
+
+Leave T and Y unchanged. Stop retrying on proved resolution.
+Check the outer suspension deadlines of 2100, 1800 and 2400
+respectively. Earlier loss of clearance still suspends use.
+Repeat with only the batch for 900 lost and retry authority ending
+at 1200. Refuse application at that exclusive end, block further
+tickets and renewals for S when no opportunity remains and claim
+no exclusion. Delay a copy until after S2 activates in a separate
+run. It cannot stop S2. Compare retries after lost receipts with
+matched imposed traffic under SW08 and N17. Detect a revealing
+extra send, a late replay or any optional field in the mandatory
+statement. Never move an imposed decision's clock.
+
 **SW02 · Last opportunity.** With exact clocks, epoch end 86400,
 last cut 86100 and 30 seconds of required work, admit at 86069
 and refuse map admission at 86070. One added second of clock
@@ -463,7 +515,8 @@ historical verification separate from fresh admission.
 
 Can the private route prove the exact stop target after key
 loss and the subsequent one-successor fence within the existing
-views and clocks? Check each purpose with P112.
+views and clocks? Check each purpose with P112, including the
+minimum pending state and observations across missed rounds.
 
 ## Next actions
 
@@ -483,8 +536,9 @@ or required outcomes at their owner.
 
 For B1a extend `activate_source_transition` with the admitted
 binding, intent, generation, clocks, holds, withdrawal order,
-coverage and recovery evidence. Return refusal, deferral, renewal,
-a pending request, a late block, a durable stop or one successor.
+coverage, scheduled retries and recovery evidence. Return refusal,
+deferral, renewal, a pending request, a late block, a durable stop
+or one successor.
 Keep pending planned replacement in the comparison only. Prove one
 effective source at most, reachability of SW03 and standalone
 withdrawal in SW02. Replay SW05 with one uncertain renewal and
