@@ -1081,14 +1081,23 @@ command and its exact time private.
 Use the case authority's durable order even within one tick.
 At proposal and again inside the final acceptance boundary,
 verify the effective terms, authority, custody, unused slot and
-[evidence through that point](../035-agora-topic-addressed-record-relay/independent-release-verification.md#evidence).
+[evidence at the scheduled bulletin cut](../035-agora-topic-addressed-record-relay/independent-release-verification.md#evidence).
 At commit also require any due confirmation. Refuse known
 invalidity. Defer on incomplete coverage or missing order.
 Signing a command does not assign its position. Only acceptance
 by the case authority orders it against a fresh commitment.
 
-Require independent witness coverage of the bulletin history
-through acceptance. The witness publishes coverage for the whole
+**Bulletin order.** A publication, correction or retraction takes
+effect for E at the first scheduled cut that includes it. Cut
+`t` opens tick `t` before any case commands. In the reference
+use cut 450 for proposal and cut 453 for commitment. A change
+first included in cut 454 leaves the accepted act intact.
+Require complete coverage
+through the cut for the actual decision tick. A missing cut
+defers that decision. The case journal still orders withdrawals
+and commitments within the tick.
+
+The independent witness publishes coverage for the whole
 series on a fixed schedule, even without a case. Acquire it on a
 case-independent schedule. Never ask the witness or publisher
 about a particular case or fetch on demand for a pending release.
@@ -1099,9 +1108,9 @@ for the largest permitted proof, statement and signature. Bind
 the proof digest in the ordered statement and deliver the proof
 alongside it, outside the prepared package. Each
 [reader](../035-agora-topic-addressed-record-relay/independent-release-verification.md#readers)
-checks that coverage offline. A bulletin retraction alone
-invalidates the pending basis even without a successor revision.
-If ordered after commitment, preserve the accepted act.
+checks the signed cut number against the public schedule and
+commitment time offline. An effective retraction invalidates
+the pending basis even without a successor revision.
 
 For an authenticated retry check the scoped request ID and
 exact request bytes before fresh evaluation. Reject a changed
@@ -1155,8 +1164,8 @@ predicate before executor work.
 
 At 453 exercise both orders in the case authority journal.
 Withdrawal first refuses the commit. Commitment first preserves
-the one release. Defer on an unproved order. Replace the evidence
-revision after the proposal and reject reuse of the old intent.
+the one release. Defer on an unproved order. Separately introduce
+a replacement revision at cut 453 and reject the old intent.
 Verify the receipt and proof independently at two readers.
 Under [HA05](../112-nymosium/hidden-use-counting-experiment.md#action-release)
 keep the publisher independent but let a private suggestion
@@ -1294,17 +1303,26 @@ or the candidate obligations.
 Apply [P112-017 r2](../112-nymosium/persona-privacy-baseline.md#revision-2)
 at `96bf90c7` to ER03 and ER05. Keep its clocks, key lifecycle
 and successor fence, including outstanding offline rights.
-The succession check discloses no case activity to the register.
-An issue retracted before commitment fails ADC-014's existing
-finality check even without a replacement. A later retraction
-leaves that check unchanged.
+For [clock B](../112-nymosium/persona-privacy-baseline.md#clocks),
+retirement ends new uses of K and private activity on its
+register record. The separately admitted E case registration
+remains subject to its own horizon and B, whichever comes first.
+Retirement alone does not end it. The succession check discloses
+no case activity to the register.
+
+The bulletin cut opens the tick. The [counting prefix](../112-nymosium/private-threshold-counting.md#reference)
+closes it on a separate journal. HA05 and the P112-027 clock
+retain the same proposal, commitment and withdrawal orders.
+A retraction effective by the commitment cut fails ADC-014's
+existing finality check even without a replacement. A later
+retraction leaves that check unchanged.
 
 The split makes explicit which owner checks each prerequisite.
 It preserves the E fixture, both authorization modes, publication
 and withdrawal order, two readers and existing expected outcomes.
 ER and EP are owner checks outside the frozen case matrices.
-The witness proof supplies HA05's existing public evidence
-through commitment only with case-independent publication and
+The witness proof supplies HA05's public evidence through the
+scheduled cut only with case-independent publication and
 retrieval. Compare the full fetch trace under EP07. Check
 inferences about mode and availability from the disclosed
 approval and confirmation under HA06. The succession and AD

@@ -120,8 +120,9 @@ The author cannot attest the future evidence revision. At 450 the
 executor binds that revision. Confirmation at 452 binds this
 particular proposal. In automatic mode the earlier approval
 replaces only the confirmation. It cannot establish current
-evidence. A replacement after proposal invalidates the preparation
-in either mode. A later proposal needs fresh checks and, in default
+evidence. A replacement effective by the [commitment cut](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order)
+invalidates the earlier proposal in either mode.
+A later proposal needs fresh checks and, in default
 mode, fresh confirmation. No later proposal is added to the
 frozen run.
 
@@ -166,8 +167,10 @@ the slot.
 **Retirement and succession.** Apply [P112-017 r2 F-04](../112-nymosium/persona-privacy-baseline.md#lifecycle)
 to a standing opening key K. A completed E registration records
 the author's past use of K. The executor exercises the registered
-authority under its own key. Ordinary retirement stops new uses
-of K. It leaves an otherwise valid registration outstanding.
+authority under its own key. Under [clock B](../112-nymosium/persona-privacy-baseline.md#clocks)
+retirement ends new uses of K and private activity on its
+register record. The separate case registration remains
+outstanding at most until its own end or B, whichever is earlier.
 An order ending that registration or a right needed at commitment
 requires refusal. No successor inherits the case key or consent.
 

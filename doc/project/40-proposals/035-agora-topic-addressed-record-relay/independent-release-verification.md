@@ -71,16 +71,16 @@ corroborating report can select a release.
 2. **At proposal (450).** Resolve the same issue under the
    admitted issuer mandate. Require a final publication with
    authenticated time, evidence revision and complete ordered
-   coverage of corrections and retractions through proposal.
+   coverage of corrections and retractions through cut 450.
    Pin revision 1 in the base intent. Include the approved
    evidence disclosure and exact audience. No access to a
    protected report is needed.
 3. **At acceptance (453).** Revalidate the very same basis
-   against a complete prefix through the acceptance position,
-   including intervening corrections, signer status and any
-   stricter cutoff. Recheck the effective case terms, authority,
-   custody, required confirmation and unused slot in the same
-   acceptance decision. A fresher coverage proof can confirm the
+   against the complete bulletin prefix through cut 453.
+   Apply current signer status and any stricter cutoff.
+   Recheck effective terms, authority, custody, confirmation
+   where required and the unused slot in the same acceptance
+   decision. A fresher coverage proof can confirm the
    same revision. It cannot substitute a different one. Require
    the witness proof to bind the scheduled issue, revision,
    verified history and public acceptance cut. The case authority
@@ -105,34 +105,37 @@ cache miss, correction, retry or restore. Without fresh local
 coverage, defer a new decision. Readers verify the carried proof
 offline.
 
-The bulletin issuer's authenticated revision history supplies
-publication order. Finality applies to publication as of the
-covered position. A later correction remains possible. The case
-journal supplies command order. Use admitted time and order
-evidence to relate the two histories. Equal timestamps alone
-cannot settle which event came first. Require proof that the
-verified prefix reaches each check without gaps or a conflicting
-head. A recent timestamp, a URL, a single signed issue or a
-reader's local latest copy cannot establish completeness.
+**Effective order.** Use [P013's bulletin order](../013-whisper-social-signal-exchange/author-disclosure-conditions.md#e-order).
+The issuer's authenticated history orders revisions. Each
+change takes effect at the first scheduled cut that includes
+it. In the reference, cut 453 precedes every case command in
+tick 453. Commit after cut 453 and before cut 454. Even a change
+announced in tick 453 after the cut first affects decisions in
+tick 454. Within the case journal, authenticated order still
+decides which of two commands at 453 takes effect first.
 
-The finite reference supplies coverage as an explicit input.
-For a build identify the admitted witness, its trust basis and
-the rule excluding a change between the last check and acceptance.
-The acceptance cut must fix which changes precede commitment
-even within one tick. A periodic snapshot taken earlier in that
-tick cannot establish this by timestamp alone.
-If the witness only covers time before the commit, defer. A later
-read cannot repair an already exposed decision. An oracle leaves
-that property unmeasured.
+Require the scheduled cut for the actual commitment time.
+If cut 453 is missing, defer. Neither an earlier prefix nor a
+later read can supply it for a decision at 453. If the tick
+changes before acceptance, recheck against the new cut. Never
+backdate a decision. A URL, signed issue or recent timestamp
+alone cannot establish completeness.
+
+The finite reference assumes complete cuts include every
+change since the preceding cut. A change just after a cut can
+therefore miss a decision by at most one tick. For a build
+verify the witness mandate, schedule, completeness and absence
+of conflicting heads. Defer on uncertainty. An oracle leaves
+those properties unmeasured.
 
 | Evidence or ordering fault | Expected result |
 | --- | --- |
 | Wrong issuer, unscheduled supplement, wrong period, altered predicate, proof for another audience or provably superseded revision | Refuse that submission. |
 | Complete evidence proves no qualifying publication | No release. Absence of the issue cannot satisfy the predicate. |
 | Missing, stale, incomplete or conflicting coverage, or no proved relative order | Defer without publication. A stale coverage proof differs from a proved substitution. |
-| Supersession ordered before commitment, including in its tick | Invalidate the preparation and refuse the old intent. Require a new proposal and any required fresh confirmation within the original limits. |
-| Supersession ordered after commitment | Keep the sole accepted act. Verify its historical revision on retry. |
-| Issue retracted without a replacement | Refuse if ordered before commitment. Preserve the accepted act if ordered afterwards. Defer on unknown order. |
+| Supersession included by the commitment cut | Invalidate the preparation and refuse the old intent. Require a new proposal and any required fresh confirmation within the original limits. |
+| Supersession first included at a later cut | Keep the sole accepted act. Verify its historical revision on retry. |
+| Issue retracted without a replacement | Refuse if effective by the commitment cut. Preserve the accepted act if first effective later. Defer on missing coverage. |
 
 ### F-06. What can each reader verify? {#readers}
 
@@ -148,7 +151,7 @@ statement, record kind or carrier gains a new meaning.
 | Public event | Verify the authorized schedule projection and prior time, issuer mandate, exact scheduled publication, accepted evidence revision and its order and finality evidence. Reject a proof missing a required field. |
 | Immutable intent | Match the payload, audience, evidence, approval, executor, handoff bound, protected route commitment and approved public metadata. The prepared package excludes the future receipt and final envelope. |
 | Ordered statement | Verify the case authority's signature binding the registered projection, exact intent, effective limits and mode, commitment time, public acceptance cut and witness proof digest. Require its attestation of timely exact confirmation whenever the effective mode requires it. |
-| Acceptance evidence | Match the separate proof to that digest. Verify the witness's admitted authority and signature. Match the issue and revision to the intent and verify uninterrupted coverage through the exact acceptance cut, including order within the tick. Reject a short prefix even if the case authority asserts completeness. |
+| Acceptance evidence | Match the separate proof to that digest. Verify the witness's admitted authority and signature. Check the cut number against the public schedule and signed commitment time. Match the issue and revision to the intent and verify uninterrupted coverage through the scheduled cut bound by the statement. Reject an incorrect cut even if the case authority asserts completeness. |
 | Final Agora record | Verify the executor's signature over the package, statement and attached proof together, the exact versioned pairing and local audience eligibility. Check duplicate and conflicting identities. A delivery acknowledgement is separate. |
 
 **Trust boundary.** Readers obtain trust anchors and admitted
@@ -301,9 +304,9 @@ Keep additional owner checks distinct from the frozen run index.
 | ID | Review and expected result |
 | --- | --- |
 | EP01 | Accept the prior River schedule and matching issue independent of contents. Refuse a late calendar, substituted issuer, extra issue or content predicate. Complete evidence of nonpublication gives no release. |
-| EP02 | Match revision 1 at 450 and 453. At 453 order a correction before acceptance, after acceptance and with unproved relative order. Repeat for retraction without replacement. Expect refusal of the old intent, preservation of the accepted release and deferral respectively. A gap after proposal also defers. Test both modes. |
+| EP02 | Prepare revision 1 at cut 450. In both modes expect one healthy commit after cut 453 with no change. Repeat with a correction, then a retraction without replacement. First inclusion at cut 453 refuses the old intent. First inclusion at cut 454 preserves the act committed at 453. Withhold cut 453 or leave a gap after proposal and expect deferral. |
 | EP03 | At 453 withdrawal first prevents commitment. Commit first preserves one act. Unproved order defers. Race replicas for the same slot and reject a second intent, including under another route. Check [carrier bounds](#carrier) at exact fit and one byte over for each limit. With all other checks satisfied allow the first and refuse the second before commitment, even with a small proposal proof. |
-| EP04 | Have each offline reader verify the complete record against local trust. Replace the audience, approved text, proof or signer for one reader and require that reader to reject. Bind a genuine witness proof ending at 450 to a signed statement claiming coverage through 453. Both reject even with a matching digest. Both also reject a missing witness proof, a bare relay receipt, a private case revision or journal position and a signed automatic decision under confirmation-only terms. |
+| EP04 | Have each offline reader verify the complete record against local trust. Replace the audience, approved text, proof or signer for one reader and require that reader to reject. At commitment time 453, bind proof for cut 450 or 454 to a statement naming cut 453. Then let both proof and statement name cut 454. Both readers reject every variant even with a matching digest. Both also reject a missing witness proof, a bare relay receipt, a private case revision or journal position and a signed automatic decision under confirmation-only terms. |
 | EP05 | Exercise each [recovery state](#replay) through restart. Lose the commit reply and withdraw at 454. Recover the earlier acceptance unchanged. Separately lose the delivery receipt and retry the same bytes at 500. Refuse a changed retry. Report handoff and each reader's delivery separately. |
 | EP06 | Accept a first commit at 540 and refuse at 541, 600 and 601, including after restore. Exercise [both AD orders](#replay) at 599, 600 and 601. Require one admission at 599 or proven absence with a tombstone at or after 600, never both. Missing coverage remains pending. Forbid a second release after abandonment. Check [HA08](../112-nymosium/hidden-use-counting-experiment.md#release-utility) commit totals independently of timely delivery to both readers. |
 | EP07 | Reject selection by a private signal even for a genuine bulletin. Require ratio 1 for H dependence at fixed authority and evidence in E alone. Check the opening preview against both readers' inferences about narrowing and availability. Reject a decisive protected disclosure even at ratio 1. Require the same feed traffic without a pending case. Seed a request for River 1 at 453 only while a case is pending, once to the witness and once to the publisher. Detect each and reject the layout. Check absence and joint views without a count, contribution permission or draw on E. |
@@ -326,7 +329,7 @@ evidence of disagreement within the original bounds.
 
 ## Open questions
 
-Which admitted witness can establish finality through commitment?
+Which admitted witness can establish finality through each scheduled cut?
 Can the evidence fit the smallest proposed carrier without new
 disclosure or a live lookup? Resolve these for each candidate.
 
