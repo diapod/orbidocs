@@ -506,6 +506,10 @@ route each pending reply to its exact participant owner. The general
 operator notification, contact projection and default invitation lifetime
 do not apply. Use the existing delegated one-use invitation and its
 shorter bounds. Repeat the authority check on retry before AD admission.
+Apply the unused-expiry generation check to a pending offer with an
+issued child even if INAC acceptance was interrupted. Enforce the
+[P015 limit at the offering peer](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#privacy)
+on retained passports.
 
 ### 6. Privacy and observability differences from Agora
 

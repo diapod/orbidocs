@@ -146,6 +146,11 @@ inside the appropriate writer. A committed child alone cannot accept
 an offer. Return only the exact authorized passport on a matching offer.
 A stop before push denies admission. Exercise both orders and restart
 in BM06 and BM07. The generic operator queue grants no such approval.
+For a child issued before a lost INAC write, compare the exact pending
+generation again under the writer. Advance only after proven unused
+expiry and no acceptance. Require fresh approval. Replacing the parent
+alone gives no second signature. Check single-child withdrawal in both
+orders and the BM08 retention bound on the offering side.
 
 Baseline Artifact Delivery acceptors are now present for the two INAC baseline
 artifact kinds. `agora-record.v1` is verified and re-ingested through the local

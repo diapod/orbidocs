@@ -62,7 +62,8 @@ not a prerequisite.
 For ordinary profile v4, [P015-018](../../40-proposals/015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#selection)
 would allow an enrolled participant to install a v3 transport grant
 under their own custody. The key offer and certification decision
-each require explicit approval. Preserve the applicant's pending
+each require explicit approval. A participant can withdraw one reply
+invitation without losing the parent. Preserve the applicant's pending
 work across a lock or lost response. Verify both private replies and
 the certificate separately. This route remains unqualified.
 

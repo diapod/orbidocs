@@ -1093,7 +1093,8 @@ none of these tasks waits for P098 completion. P024-009 closes the [admission co
 **DOK-11 candidate.** P015-010 would consume P024-010 for
 [four additional private operations](015-nym-certificates-and-renewal-baseline/participant-bootstrap-mandate.md#operations)
 under P015-018. Bind each to its own route, purpose, input, receiver,
-lease and result. Split request from import across the offline ceremony.
+lease and result. Bind withdrawal to the selected request, parent or
+single child. Split request from import across the offline ceremony.
 Refuse on stale enrollment, grant, session or selection. Apply BM01–BM04
 and BM07 in the consumer. P024-009 and the verifier gate remain unchanged.
 

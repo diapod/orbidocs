@@ -694,8 +694,10 @@ proposes a specific extension to the original operator beneficiary,
 explicit operator decision and P076-037 local import rules. Only on
 the supervised participant route for ordinary Whisper v3 may enrolled
 participant P on Node N request and accept a parent for P and authorize
-each reply. Require the sovereign issuer's explicit beneficiary policy,
-local provenance, key isolation and the exact singleton template.
+each reply. G authorizes the named participant and Node pair for
+the exact singleton template. The v1 request and delegation carry
+no local role. N alone enforces participant provenance and key
+isolation. If G requires a portable role assertion, refuse this path.
 Keep both provenances separate when P also holds the operator role.
 The old operator and Messaging routes keep
 their existing conditions.

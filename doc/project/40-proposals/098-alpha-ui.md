@@ -1434,6 +1434,9 @@ a locked session, unavailable status, a local stop and pending remote
 withdrawal. While locked offer only P's own unlock. Keep the draft
 within its retention window and require a separate explicit decision
 for each of the two replies.
+Offer withdrawal of one issued invitation even before acceptance.
+Show whether it stops just that reply or the whole mandate and
+distinguish a local stop from publication.
 No approval on unlock, reload or return from the ceremony.
 
 **DOK-01 · Design frozen, r1.** Explain [what survives a boundary](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#changes)

@@ -862,7 +862,9 @@ evidence) · `[d]` deliberately deferred out of this proposal's implementation s
   register the four exact operation and wire-name pairs on the private
   host receiver. Use the existing participant route classification
   (`host-route` only, no general dispatch or public capability). Require
-  one permission per purpose. Reject operator and module calls. Verify
+  one permission per purpose. Bind the target kind and reference on
+  withdrawal, including single-child withdrawal within the existing
+  proposed purpose. Reject operator and module calls. Verify
   the new local command and result descriptors and regenerate both
   registry views on delivery. No new entries or signing domains are
   registered by this candidate.
