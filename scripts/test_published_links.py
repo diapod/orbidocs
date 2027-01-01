@@ -75,3 +75,61 @@ class PublishedLinksTest(unittest.TestCase):
         self.assertIn("invalid/", errors[1])
         self.assertIn("index.html:3:", errors[2])
         self.assertIn("missing #english in pl/index.html", errors[2])
+
+
+class HistoricalLinksTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.site = Path(tmp.name)
+        (self.site / "index.html").write_text('<h1 id="now">Title</h1>')
+        self.history = dict(revision="sample", files=[], pages={"index.html": ["old"]})
+
+    def test_unlinked_fragment_is_required_on_the_same_page(self):
+        (self.site / "other.html").write_text('<a name="old"></a>')
+        self.assertFalse(check_site(self.site))
+        self.assertIn("index.html#old", check_site(self.site, history=self.history)[0])
+        (self.site / "index.html").write_text('<a name="old"></a><h1 id="now">Title</h1>')
+        self.assertFalse(check_site(self.site, history=self.history))
+
+    def test_no_ambiguity_or_theme_control_substitution(self):
+        page = self.site / "index.html"
+        page.write_text('<a name="old"></a><span id="old"></span>')
+        self.assertIn("got 2", check_site(self.site, history=self.history)[0])
+        self.history["pages"]["index.html"] = ["__nav_1"]
+        page.write_text('<input type="checkbox" class="md-nav__toggle" id="__nav_1">')
+        self.assertIn("got 0", check_site(self.site, history=self.history)[0])
+        page.write_text('<a id="__nav_1"></a>')
+        self.assertFalse(check_site(self.site, history=self.history))
+
+    def test_removed_locale_and_download_even_without_fragments(self):
+        self.history["pages"] = {"pl/index.html": []}
+        self.history["files"] = ["pl/doc/Old.json"]
+        errors = check_site(self.site, history=self.history)
+        self.assertEqual(len(errors), 2)
+        self.assertIn("pl/index.html", errors[0])
+        self.assertIn("pl/doc/Old.json", errors[1])
+
+    def test_capture_is_reproducible_and_preserves_case_and_named_anchors(self):
+        import gzip
+        import json
+        from public_targets import capture
+
+        with tempfile.TemporaryDirectory() as output:
+            (self.site / "cs").mkdir()
+            (self.site / "cs/index.html").write_text('<a name="Žába"></a>')
+            (self.site / "cs/Old.json").write_text("{}")
+            (self.site / "assets").mkdir()
+            (self.site / "assets/theme.js").write_text("")
+            first, second = (Path(output) / name for name in ("a.gz", "b.gz"))
+            for path in (first, second):
+                capture(self.site, "a" * 40, path)
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+            history = json.loads(gzip.decompress(first.read_bytes()))
+            self.assertEqual(history["files"], ["cs/Old.json"])
+            self.assertEqual(history["pages"]["cs/index.html"], ["Žába"])
+            self.assertFalse(check_site(self.site, history=history))
+            history["files"] = ["cs/old.json"]
+            self.assertIn("cs/old.json", check_site(self.site, history=history)[0])
+            with self.assertRaises(FileExistsError):
+                capture(self.site, "a" * 40, first)

@@ -11,6 +11,7 @@ from assemble import assemble
 from check_locales import check
 from compact import compact_site
 from deploy import deploy
+from legacy_fragments import install_aliases
 from localized import render_locales
 from node_links import read_pin, targets
 
@@ -68,6 +69,7 @@ def build():
         assemble(source, combined)
         discovery = deploy(STAGE, combined / "candidate/site", candidate)
         compact_site(candidate)
+        install_aliases(candidate)
         expected = Counter({ref.removeprefix("node:"): n for ref, n in links.items() if ref.startswith("node:")})
         counts = check(None, candidate, report, expected)
         install(candidate, SITE)

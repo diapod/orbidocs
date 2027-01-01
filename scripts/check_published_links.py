@@ -5,34 +5,38 @@ from __future__ import annotations
 
 import argparse
 import sys
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
+from public_targets import Targets, check_history, read_manifest
 
-class Page(HTMLParser):
+
+class Page(Targets):
     def __init__(self) -> None:
         super().__init__()
-        self.anchors: set[str] = set()
         self.links: list[tuple[int, str]] = []
 
+    @property
+    def anchors(self):
+        return self.entries.keys() | self.controls
+
     def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
         for key, value in attrs:
             if not value:
                 continue
-            if key == "id" or (key == "name" and tag == "a"):
-                self.anchors.add(value)
-            elif key == "href" and tag in {"a", "area"}:
+            if key == "href" and tag in {"a", "area"}:
                 self.links.append((self.getpos()[0], value.strip()))
 
 
-def check_site(site: Path) -> list[str]:
+def check_site(site: Path, *, history=None) -> list[str]:
     # Compare URL paths case-sensitively even on a case-insensitive filesystem.
     files = {f.relative_to(site).as_posix() for f in site.rglob("*") if f.is_file()}
     if "index.html" not in files:
         return [f"{site}: no index.html. Run make html-i18n first."]
 
     anchors = {}
+    pages = {}
     pending = []
     errors = []
     count = 0
@@ -42,7 +46,10 @@ def check_site(site: Path) -> list[str]:
         page = Page()
         page.feed((site / name).read_text(encoding="utf-8"))
         page.close()
+        pages[name] = page.entries
         anchors[name] = page.anchors
+        if page.controls.intersection(page.entries):
+            errors.append(f"{name}: navigation control obscures a public fragment")
         for line, href in page.links:
             try:
                 url = urlsplit(urljoin("/" + name, href))
@@ -65,6 +72,8 @@ def check_site(site: Path) -> list[str]:
     for target, fragment, name, line, href in pending:
         if fragment not in anchors[target]:
             errors.append(f"{name}:{line}: {href!r} missing #{fragment} in {target}")
+    if history is not None:
+        errors.extend(check_history(history, files, pages))
     print(f"Checked {count} local links in {len(anchors)} HTML pages.")
     return errors
 
@@ -72,7 +81,7 @@ def check_site(site: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", required=True, type=Path)
-    errors = check_site(parser.parse_args().site)
+    errors = check_site(parser.parse_args().site, history=read_manifest())
     for error in errors:
         print(error, file=sys.stderr)
     return int(bool(errors))

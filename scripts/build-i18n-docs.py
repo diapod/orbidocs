@@ -288,6 +288,14 @@ def copy_doc_tree(locale: str) -> None:
             shutil.copy2(source, target)
 
 
+def stage_retirement(locale: str) -> None:
+    # Preserve the old publication URL without recreating a generated schema.
+    source = ROOT / "scripts" / "retired-pages" / f"nym-succession.v1.{locale}.md"
+    target = BUILD_DIR / locale / "doc/schemas-gen/schemas/nym-succession.v1.md"
+    with target.open("xb") as notice:
+        notice.write(source.read_bytes())
+
+
 def copy_styles() -> None:
     shutil.copytree(STYLES_DIR, BUILD_DIR / "styles", dirs_exist_ok=True)
 
@@ -493,6 +501,7 @@ def main() -> int:
         write_locale_index(locale)
         copy_root_markdown(locale)
         copy_doc_tree(locale)
+        stage_retirement(locale)
 
     copy_styles()
     write_generated_i18n_config()

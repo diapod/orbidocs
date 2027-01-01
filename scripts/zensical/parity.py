@@ -3,62 +3,15 @@
 import argparse
 from collections import Counter
 from filecmp import cmp
-from html.parser import HTMLParser
 import json
 from pathlib import Path
-import re
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from public_targets import Targets
 from baseline import fingerprint
 from check_locales import check_pages
 from node_links import read_pin
-
-TOGGLE = re.compile(r"__nav_[0-9]+(?:_[0-9]+)*")
-
-
-def menu_control(tag, attrs):
-    """Track actual theme controls separately, never an author's matching prefix."""
-    classes = (attrs.get("class") or "").split()
-    if tag == "input" and attrs.get("type") == "checkbox" and "md-nav__toggle" in classes:
-        return bool(TOGGLE.fullmatch(attrs["id"]))
-    target = attrs.get("for") or ""
-    return (tag == "label" and "md-nav__link" in classes and TOGGLE.fullmatch(target)
-            and attrs["id"] == target + "_label")
-
-
-class Targets(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.entries = {}
-        self.controls = set()
-        self.heading = None
-        self.text = []
-
-    def handle_starttag(self, tag, attrs):
-        fields = dict(attrs)
-        ident = fields.get("id")
-        if ident and menu_control(tag, fields):
-            if ident in self.controls:
-                raise ValueError(f"Duplicate navigation control: {ident}")
-            self.controls.add(ident)
-            return
-        names = {ident}
-        if tag == "a":
-            names.add(fields.get("name"))
-        for name in filter(None, names):
-            self.entries.setdefault(name, []).append((tag, ""))
-        if ident and tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
-            self.heading = tag, ident
-            self.text = []
-
-    def handle_data(self, data):
-        if self.heading:
-            self.text.append(data)
-
-    def handle_endtag(self, tag):
-        if self.heading and tag == self.heading[0]:
-            key = self.heading[1]
-            self.entries[key][-1] = (tag, " ".join("".join(self.text).split()))
-            self.heading = None
 
 
 def inventory(site):

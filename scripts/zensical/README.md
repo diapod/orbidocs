@@ -1,4 +1,4 @@
-# Zensical migration · S0 to S9
+# Zensical migration · S0 to S10
 
 **Decision, 2026-12-31. Keep publishing with Material.** A combined Classic
 site can preserve our addresses with a staging adapter. Stock Disco cannot
@@ -37,6 +37,10 @@ the [GitHub alias](S8.md#github-pages-alias) remains open independently.
 [S9](S9.md) measures the two sites, the staged switch and the return
 to Material. Both static builds trim menu indentation. Validation checks
 all four size budgets and Pages checks its own build again before upload.
+
+[S10](S10.md) preserves public paths, including the retired Nym Succession
+v1 page, and renamed fragments. Both rendered link checks enforce a pinned
+inventory from the public Material build.
 
 S0 and S1 are isolated measurements on Orbidocs `9b9bef54`, before concurrent
 edits to the corpus. [Results](results.json) include the revision, hashes,

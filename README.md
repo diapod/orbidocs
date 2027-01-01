@@ -148,6 +148,10 @@ Pages TAR. With both sites available, `make check-zensical-size` also
 measures Classic and both transition trees. Install GNU tar as `gtar` on
 macOS. Each measurement warns at 900 MB and fails at 1,000 MB (decimal).
 
+[S10](scripts/zensical/S10.md) checks historical pages, downloads and
+fragments from `public` in both link gates. Keep previous bookmarks
+working when moving a heading or retiring a page.
+
 ### Documentation privacy
 
 Use stable host/address pseudonyms and keep the reverse map local. See the

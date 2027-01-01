@@ -200,6 +200,7 @@ html-i18n: i18n-docs
 	}
 	$(MKDOCS) build -f mkdocs.i18n.generated.yml
 	$(PYTHON) scripts/zensical/compact.py "$(OUTPUT_DIR)/html-i18n"
+	$(PYTHON) scripts/zensical/legacy_fragments.py "$(OUTPUT_DIR)/html-i18n"
 
 html-i18n-serve: i18n-docs
 	@command -v "$(MKDOCS)" >/dev/null 2>&1 || { \
