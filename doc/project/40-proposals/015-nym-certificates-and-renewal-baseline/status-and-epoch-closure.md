@@ -291,6 +291,15 @@ boundary with P018 and P112 against
 [P113 correction](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#correction)
 before adoption.
 
+At one issuer apply each instruction to all its covered positions
+and axes at one logical commit. Order a correction on one side of
+that commit, never between two positions. A complete private batch
+can supply this boundary without grouping handles by participant
+for the issuer. Partial writes cannot support a receipt, a new head
+or a claim that the instruction took effect. Preserve the stop
+during recovery. If application cannot be proved before erasure,
+follow the [closure rules](#closure) without extending L.
+
 After full source withdrawal a fresh contribution needs an admitted
 successor after drain or a fresh epoch. DOK-07 owns the transition.
 
@@ -422,6 +431,15 @@ remaining source.
 Repeat with an independent submission stop. It remains in force
 in every order. Conceal which write won and expect no certified
 result until reconciliation.
+
+Repeat SC05 with one instruction covering 3 and 5. Crash after
+staging 3, before staging 5. With proved noncommit and the old
+writer fenced, order the correction before the recovered commit.
+Neither position acquires the exclusion. In a separate run crash
+after commit but before the receipt. Recover both exclusions
+despite a later correction. Reverse the staging order and move 5
+to the second cohort. Require the same outcomes. A head or receipt
+for just one of the two changes fails in every order.
 
 ### SC06 boundary histories {#boundary}
 
