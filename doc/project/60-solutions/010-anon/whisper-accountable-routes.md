@@ -16,8 +16,8 @@ Based on:
 On a node serving one person, the address for a reply can identify
 the applicant. So can a status fetch for one matter just before
 redemption. Check both directions of the private exchange before
-accepting work. Read public status on a separate schedule that
-does not depend on the person's activity. Demonstrate a timely
+accepting work. Fetch public status on two independent paths
+on a fixed schedule regardless of the person's activity. Demonstrate a timely
 successful use as well as refusal when a required route is absent.
 
 ## Context and problem statement
@@ -55,7 +55,7 @@ versioned formats, signatures and replay identities.
 | Ticket redemption, including challenge traffic | Two independently controlled intermediaries between applicant and authorized issuer front. Require a live protected reply path before initial handoff. | One authorized item. Include fresh nym possession proof where required. No forwarding of the qualification session. |
 | Reply and recovery of the original result | Two independently controlled intermediaries in the return direction. Bind fresh return authority to the original ticket's reply key, issuer, intended recipient, purpose and expiry. | Deliver only the authorized response to its holder. A transient transport address cannot alter the reply key or confer a new issue. |
 | Renewal | Repeat both private checks with separate purpose, new route authorization and fresh reply key. | Preserve source continuity within the authorized binding at the issuer. No participant identity or old route handle as continuity proof. |
-| Public cohort status and closure | Compare one public path with two simultaneous paths, each with its own admitted origin-bound HTTPS egress. Only common scheduled public material. | No applicant credentials, personalized scope, ticket, private reply or use as a relay for a private exchange. |
+| Public cohort status and closure | Require two simultaneous, independently controlled paths, each with its own admitted origin-bound HTTPS egress. Only common scheduled public material. | No applicant credentials, personalized scope, ticket, private reply or use as a relay for a private exchange. |
 | Public evidence for remote legs | On each public path use the same scheduled cohort fetch and upstream as status. Distribute evidence for all admitted options, including return and alternatives, on every round. | Check local readiness only. No private return capability, chosen route or personalized probe. |
 
 These are hypotheses for review. A hop count alone establishes
@@ -253,19 +253,23 @@ scope, order, freshness and coverage. A successful transfer alone
 cannot authorize return, publication or weight. An unavailable
 response proves no absence of issuance.
 
-**Comparison for P112 and P013.** Use the single path as a control.
-Compare two independently controlled public paths carrying copies
-of the same signed material. Require separation on both paths
-under [the control test](#views), including actual distribution
-and recovery. A shared signer remains a dependency. Count a
-common controller able to withhold both deliveries as one failure
-domain. Two fronts alone do not establish independence.
+**DOK-03 choice, 2027-01-01.** Require two independently
+controlled public paths carrying the same signed material. Keep
+one path only as a control for WR08. Apply [the control test](#views)
+between paths, including distribution, administration, emergency
+access and restoration from backups. Reject a shared ability to
+observe both reader connections or suppress both deliveries.
+The common signing authority remains a dependency.
 
-In the paired trial every connected reader requests both copies
-on every round, including empty rounds. Neither request depends
+Every connected reader requests both copies on every round,
+including empty rounds. Neither request depends
 on the other's outcome. No cancellation on first success, direct
 fallback, extra probe or per-node schedule change. Admit each
-path before use. Assess results at a common scheduled verification
+path before use. Loss of one delivery after admission differs
+from loss of independence or authorization. In the latter case
+suspend dependent use until a valid pair is established. Never
+downgrade to a single path. Keep enforcing verified stops.
+Assess results at a common scheduled verification
 point within the original time budget. Verify each complete value
 against the same authority and floor on both paths. For each
 required component of the round one
@@ -284,7 +288,7 @@ operator. It cannot alone support a claim that one operator
 cannot prevent an individual fetch. Two paths cost two transfers
 and expose presence twice. They cannot protect against joint
 control, a missing publication or failure on the private path.
-Neither configuration has approval for accountable issuance.
+This choice alone gives no approval for accountable issuance.
 
 ### Cost handed to DOK-04 {#cost}
 
@@ -296,7 +300,7 @@ activation event and exclusive end to DOK-04. Include the wait for
 scheduled control evidence as well as payload delivery. Include
 the worst phase from publication to the next permitted fetch,
 transfer of all parts and verified installation. Charge serial work in order.
-For the paired comparison charge both transfers and checks under
+For the required pair charge both transfers and checks under
 load. Measure the common verification point with both paths and
 with each alone delivering on time. Include contention and the
 last usable copy. Overlap only when shown on the same timeline.
@@ -361,10 +365,16 @@ applicant, a redemption and a renewal on the same public schedule.
 Require the same public parts and sizes at egress and distributor,
 including before and after enrollment. Count zero reader lookups at
 the leg publishers and assessor. Detect a seeded call for B alone.
-Remove its proof while keeping complete status. Expect no private
+Remove its proof from both copies while keeping complete status. Expect no private
 enqueue and no extra fetch, with status still verifiable. Reverse
 the omission and refuse status-dependent use. In WR07 repeat the
 control test with eligibility controlling public egress. Refuse it.
+In WR07 merge control of the two public paths, then separately
+give one administrator emergency access to both or access to
+both backups. Refuse each layout before use and after restore
+even when each copy verifies. In WR05 count two scheduled
+fetches per reader and round with healthy delivery, one per
+path, including when the first reply arrives early.
 In WR08 compare egress observations with public activity across
 epochs, including connections with no private act.
 
@@ -375,7 +385,7 @@ epochs, including connections with no private act.
 | WR03 | Swap public and private permissions, return key, issuer assignment and recipient one at a time. Try the old node reply address, a qualification ID in a header and an X1 notice grant. Refuse before the affected transmission. Detect a leaked peer in an isolated control. | WB03/11, N02/03 |
 | WR04 | Lose the reply after durable issue at I1. Resume at authorized I2 with current equivalent protection. Recover at most the original result. Refuse a changed intent, unauthorized wrapper or changed key. An expired return route alone cannot deliver it. Race both fronts and recover one consumption. | WB04/10, N04/06 |
 | WR05 | Compare idle, active and unused reservations at the same public schedule and delivery state. Repeat fresh, missing and stale status, startup, manual refresh, background retry and restored watches. Require the same cohort requests, no direct connection attempts including failed ones, and one timely verified use in the healthy case. Detect a seeded contextual GET. Replay the TW02 fetch limits and their first failing seconds. | WB03/08, WC01/08, N17 |
-| WR06 | Remove public egress, redirect the upstream or omit a required status part. Do not install an incomplete view or fetch directly. Defer a dependent effect lacking current evidence. Then recover via a complete scheduled round within budget or stop at the local deadline. | WB06/08, WC04/08, N11 |
+| WR06 | Remove authorization for one egress and refuse admission. With both admitted, redirect both upstreams or omit the same required status part on both paths. Do not install an incomplete view or fetch directly. Defer a dependent effect lacking current evidence. Then recover via a complete scheduled round within budget or stop at the local deadline. | WB06/08, WC04/08, N11 |
 | WR07 | Test common administration, shared backup access, A and public egress together, B and public egress together, and the same controller at A on request and B on reply. Deny independent-control claims and protected use. In the positive case A remains adjacent to the applicant in both directions. Separate functional evidence from independent operation. Remove J, make J unreachable or give it a distinct message size. Refuse all three even with both issuer fronts live. | WB08, WC08, N17 |
 | WR08 | Compare sparse and busy cohorts, ordinary lapse and urgent withdrawal, one and two reservations including an unused one across epochs. Inspect each view before and after erasure and restore. Require the declared V4 singleton inference, report X2 timing and reject undeclared joins. Refuse at exclusive expiry and on excess fan-out or loops. Detect a surviving trace identifier after its cutoff. | WB08/10, WC08, N09/17 |
 
@@ -406,7 +416,7 @@ posts and no intended publication. A missing post proves nothing.
   the required cut in time, expect one possible node for a
   successful act. Detect the additional inference. Reject a
   claim of protection based on the passive comparison alone.
-* In the paired trial let either path fail for that same subset.
+* With the required pair lose either delivery for that subset.
   With the other complete and timely, require identical eligibility,
   public timing and two possible nodes on availability alone.
   Reverse arrival order. Repeat with an older valid head on one
@@ -428,9 +438,9 @@ budgets with N17 and TW02. Do not retain a live node-to-act map.
 ## Open questions
 
 Can the proposed operators meet the combined view limits? Require
-P112 and P013 to compare selective interruption, the cost of a
-second independent path and the additional observer. Record their
-decision and repeat the DOK-04 cost checks before use.
+P112 and P013 to assess selective interruption, presence at
+both operators and the additional cost. Record the privacy
+disposition and repeat the DOK-04 cost checks before use.
 Which AD mapping can preserve scoped
 reply authority, retention and exact retry? Which bounded schedules
 leave enough time for a participant? Keep all three open until the

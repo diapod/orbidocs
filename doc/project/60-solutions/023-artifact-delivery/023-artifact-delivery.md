@@ -4108,7 +4108,11 @@ The distributor cannot grant a route. Do not contact a controller
 to fill a gap. Test WR05 with missing route evidence and intact
 status, then with those conditions reversed. In WR08 check
 selective interruption at each private handoff even if public
-distribution succeeds. The paired public fetch grants no extra
+distribution succeeds. Require both independent scheduled
+public fetches. In WR07 reject a pair under shared control
+including emergency or backup access. Loss on one admitted
+path permits use of a timely, verified copy on the other
+absent a verified conflict. The pair grants no extra
 AD destination, duplicate private send or direct retry.
 Recheck after restore. A missing return binding or stale intermediary
 record permits no direct discovery probe. Account for the interval

@@ -369,7 +369,9 @@ readers without nyms and verify that loss of a route proof causes
 no separate lookup. Compare the first intermediary's
 view with public times. Replay WR08 with selective delays on
 the private and public paths separately. Charge both public
-transfers in the paired trial, including under single-path loss.
+transfers on each round, including under single-path loss.
+Require both paths at admission. Detect cancellation of the
+other request on first success.
 Read status from the verified local cohort
 view. Check foreground requests, background refresh and
 restored watches for a direct issuer contact or a matter-specific

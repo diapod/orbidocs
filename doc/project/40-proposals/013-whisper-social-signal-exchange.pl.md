@@ -1586,11 +1586,11 @@ Sprawdź, co pierwszy pośrednik może wywnioskować z czasu wymiany
 oraz publicznych certyfikatów i wpisów, nawet przy jednym odnowieniu.
 Pobieraj publiczne dowody dostępności tras razem ze statusem według
 wspólnego harmonogramu dla całej kohorty czytelników. Przed zapisem
-wyjaśnij to ryzyko oraz to, że pośrednik obsługujący pobrania widzi
-węzeł czytelnika. W WR08 sprawdź też, co może ujawnić
-wybiórcze opóźnienie dostawy. Przed wyborem wspólnie z P112
-porównaj jedną trasę publiczną z dwiema niezależnymi trasami
-używanymi równocześnie. Uwzględnij drugiego obserwatora.
+wyjaśnij to ryzyko oraz to, że obaj pośrednicy widzą węzeł
+czytelnika. DOK-03 wymaga dwóch niezależnych tras publicznych
+w każdej rundzie. W WR08 sprawdź, co ujawnia wybiórcze
+opóźnienie dostawy. Użyj jednej trasy jako próby kontrolnej.
+Oceń widoki obu pośredników wspólnie z P112.
 
 Ostre osobiste zagrożenia wykryte przez lokalne Sensorium nadal powinny preferować
 lokalny tryb pomocy lub ścieżkę pomocy ratunkowej. Whisper służy rozproszonym

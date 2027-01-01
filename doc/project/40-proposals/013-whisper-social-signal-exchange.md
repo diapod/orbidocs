@@ -1524,10 +1524,10 @@ Review the first intermediary's timing inference against public
 certificates and posts even for one renewal. Fetch public route
 evidence with status on the same schedule for all cohort readers.
 Explain both timing inference and the visibility of the reading node
-to the public intermediary before enrollment. In WR08 also test
-what selective delay can reveal. Before choosing with P112,
-compare one public path with two independent paths used together.
-Include the second observer.
+to both public intermediaries before enrollment. DOK-03 requires
+two independent public paths on every round. In WR08 test what
+selective delay can reveal. Use a single path as a control and
+review both observers with P112.
 
 Acute personal emergencies detected through local Sensorium should still prefer a
 local help-mode or emergency-assistance path. Whisper is for correlation-worthy

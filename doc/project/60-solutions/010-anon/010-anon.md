@@ -154,8 +154,10 @@ remain scoped to their original consumers.
 Two fronts of one issuer cannot supply the destination diversity
 required by WR07. Check service and return evidence without a
 request-specific lookup. WR08 compares public acts under ordinary
-loss and selective interruption. Check one public path and two
-concurrent independent paths. Neither is approved by this trial.
+loss and selective interruption. Require two independent public
+paths on every scheduled round. Use one as a control only.
+WR07 rejects shared control, emergency access or backups.
+Operational independence remains to be demonstrated.
 
 ### Post-Alpha persona reservations {#persona-transport}
 

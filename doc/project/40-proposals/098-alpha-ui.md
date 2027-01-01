@@ -692,15 +692,15 @@ explain before enrollment and on material change that the first
 intermediary can compare a lone participant's traffic with public
 issue times and posts. It may infer the nym even for one renewal
 without seeing the issuer connection. An unrelated post can also
-match. Under the proposed public fetch, the egress sees which node
-reads Whisper and when, including readers without nyms. It could
+match. Both public operators see which node reads Whisper and
+when, including readers without nyms. Either could
 compare presence with public posts across epochs. The common request
 for status and route evidence does not show which route was selected.
 Explain that an intermediary able to delay delivery to some
 nodes can sometimes infer which reader published. A delayed
 private exchange can also narrow the possibilities. An ordinary
-outage may look the same. In the two-path comparison both public
-operators see presence. A second public copy cannot ensure the
+outage may look the same. Every connected reader requests
+both copies on schedule. A second public copy cannot ensure the
 private exchange succeeds. Check the warnings against WR05,
 WR08 and N17 before enabling use.
 
