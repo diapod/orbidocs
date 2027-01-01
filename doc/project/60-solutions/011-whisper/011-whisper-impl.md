@@ -326,8 +326,11 @@ in WB10 and the forced stop in WC04 before claiming runtime support.
 #### Accountable route checks (DOK-03 candidate) {#whisper-routes}
 
 Exercise [WR01–WR08](../010-anon/whisper-accountable-routes.md#acceptance)
-with one participant per node. Read status from the verified local
-cohort view. Check foreground requests, background refresh and
+with one participant per node. Compare the shared pool with a route
+that reaches only the two fronts of one issuer. Check scheduled
+discovery and return evidence. Compare the first intermediary's
+view with public times. Read status from the verified local cohort
+view. Check foreground requests, background refresh and
 restored watches for a direct issuer contact or a matter-specific
 fetch. Pair zero direct attempts with a positive protected return
 and timely verified use. Preserve the earlier family's behavior

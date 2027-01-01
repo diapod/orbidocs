@@ -151,6 +151,9 @@ redemption, return and renewal. Evaluate the more limited public
 cohort fetch separately. Compare the combined views across attempts
 and over both directions. The first bounded realizations below
 remain scoped to their original consumers.
+Two fronts of one issuer cannot supply the destination diversity
+required by WR07. Check service and return evidence without a
+request-specific lookup. Include public acts in the WR08 comparison.
 
 ### Post-Alpha persona reservations {#persona-transport}
 

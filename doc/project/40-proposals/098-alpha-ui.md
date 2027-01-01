@@ -685,6 +685,15 @@ a notice and when. Rotation cannot undo earlier observations.
 Explain how published panel records could identify a case and who
 holds the position map.
 
+<a id="whisper-route-disclosure"></a>
+
+For the [DOK-03 route candidate](../60-solutions/010-anon/whisper-accountable-routes.md#views)
+explain before enrollment and on material change that the first
+intermediary can compare a lone participant's traffic with public
+issue times and posts. It may infer the nym even for one renewal
+without seeing the issuer connection. An unrelated post can also
+match. Compare the warning with WR08 and N17 before enabling use.
+
 For V3 explain that independent confirmation sees the current serious
 act and may see its context until the same deadline. The panel
 receives no nym directly. A digest or excerpt can still identify the

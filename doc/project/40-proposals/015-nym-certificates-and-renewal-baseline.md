@@ -694,6 +694,10 @@ transport peer. Preserve the ticket's reply key across recovery.
 Never use an incoming origin node address as the response capability
 for this profile. Verify current coverage from a common status view
 before return. Include both directions and the fetch phase in DOK-04.
+Supply the actual start and expiry of the protected return. In WR08
+compare the applicant-side intermediary's observations with public
+certificate times, including a single renewal. Submit the residual
+inference to P112 for review before use.
 
 ## Standing persona credentials after Alpha {#persona-credentials}
 

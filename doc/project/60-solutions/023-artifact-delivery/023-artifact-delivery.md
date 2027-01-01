@@ -4102,6 +4102,10 @@ Neither a private-safe adapter nor a participant bootstrap mandate
 alone establishes the required route. Test WR01–WR04 and WR07–WR08
 with missing authority, equivalent retry and attempted fallback.
 No new transport or change to existing plan bytes follows here.
+Use current scheduled evidence for remote legs before enqueue.
+Recheck after restore. A missing return binding or stale intermediary
+record permits no direct discovery probe. Account for the interval
+from each activation to its exclusive end through pickup.
 
 ## Private exchange format changes (DOK-02 candidate) {#exchange-families}
 

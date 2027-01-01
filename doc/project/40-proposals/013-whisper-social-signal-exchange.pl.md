@@ -1582,6 +1582,9 @@ wymaga ochrony realizacji biletu, odpowiedzi i odnowienia, nawet
 jeśli sama pogłoska dopuszcza słabszą ochronę transportu. Czytelnicy
 korzystają ze wspólnego widoku kohorty. Brak statusu nie może wywołać
 zapytania o pojedynczą sprawę.
+Sprawdź, co pierwszy pośrednik może wywnioskować z czasu wymiany
+oraz publicznych certyfikatów i wpisów, nawet przy jednym odnowieniu.
+Poinformuj o tym ryzyku przed zapisem.
 
 Ostre osobiste zagrożenia wykryte przez lokalne Sensorium nadal powinny preferować
 lokalny tryb pomocy lub ścieżkę pomocy ratunkowej. Whisper służy rozproszonym

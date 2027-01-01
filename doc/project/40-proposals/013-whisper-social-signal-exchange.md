@@ -1520,6 +1520,9 @@ For accountable issuance, the [DOK-03 candidate](../60-solutions/010-anon/whispe
 requires protection for redemption, reply and renewal even if the
 rumor allows weaker transport. Readers use the common cohort view.
 Missing status cannot trigger a request for one matter.
+Review the first intermediary's timing inference against public
+certificates and posts even for one renewal. Show that risk before
+enrollment.
 
 Acute personal emergencies detected through local Sensorium should still prefer a
 local help-mode or emergency-assistance path. Whisper is for correlation-worthy

@@ -78,7 +78,7 @@ to any new P112 field.
 | --- | --- |
 | Applicant and local host | The participant sees the intended operation and issuer. Local AD can resolve its authorized adjacent endpoint and plan. Keep protected content and keys in their authorized owners. No export of the local plan, participant mapping or private route reference. |
 | Eligibility | Its existing participant, reservation, use and time under r3. No redemption endpoint session, applicant return address from the second exchange, nym or public source assigned by the issuer. Test inference with public certificates separately. |
-| A | Applicant connection, adjacent intermediary and opaque hop traffic. No final issuer address, issuer-specific routing label, use or reply key in visible metadata. |
+| A | Applicant connection, adjacent intermediary and opaque hop traffic. No final issuer address, issuer-specific routing label, use or reply key in visible metadata. Test inference from public issue times and acts even when no other operator helps A. |
 | B | Adjacent intermediary, issuer front and opaque hop traffic. No original node, participant credential or first-exchange identifier. |
 | I1 and I2 together | B as adjacent peer, authorized ticket contents, nym, exact use, possession evidence, bound reply key and ephemeral return authority. No original peer or stable mailbox. Only issuer-authorized links within the binding. |
 | Public egress | Fetching node, approved public upstream, timing and encrypted sizes. The upstream sees the egress and public cohort request. Neither receives a private request identifier, selection of an individual matter or participant credential. |
@@ -91,6 +91,9 @@ both ends by swapping roles fails. Check office and egress overlaps
 against the same joint view. Reject, for example, issuer control of
 A or of the egress that sees the fetching node. Two accounts, two
 machines or two signatures under one administrator are insufficient.
+In this proposed profile separate public egress control from both
+A and B. Egress adds the upstream to A's view or the fetching node
+to B's. Check operational access as well as declared roles.
 Record who can recover keys, inspect traffic or read both ledgers.
 Unknown control blocks protected use.
 
@@ -99,6 +102,31 @@ or a unique route reveal a forbidden endpoint even without an explicit
 field. Report timing inference and collusion separately. An observer
 of both network edges can correlate traffic. Neither this proposal
 nor a functional test establishes protection against that observer.
+
+**Which pool can hide the issuer?** For a private path require at least
+one other independently operated destination behind B that A cannot
+distinguish by the selected peer, advertised policy, access, framing,
+direction, message sizes or exchange sequence. Both must be live and
+plausible for the same applicant. The second destination may serve
+another purpose. It never receives this request or gains authority
+to issue. Two fronts of the same issuer count as one destination.
+Require evidence for this condition on every usable branch including
+renewal, failover and the reverse path. If discovery, a segregated pool
+or a failure leaves one possible destination, refuse that path. If
+evidence is incomplete, withhold use. Simply adding another name to a
+directory cannot satisfy WR07.
+
+**Public evidence.** A can know who uses the node. Given the traffic
+interval it can compare public acts and certificate issue times against
+the feasible issuance interval, including clock error. A lone matching
+nym can identify the likely author or renewal without collusion. This
+inference is distinct from a destination exposed directly by routing.
+Report it alongside the P112 N17 comparison and in the
+[pre-enrollment disclosure](../../40-proposals/098-alpha-ui.md#whisper-route-disclosure).
+A second destination alone cannot settle it. Keep the affected profile
+unqualified pending P112 review of the joint observation and residual
+risk. A changed permitted view requires the owner's revision. No
+additional traffic, cover schedule or wider view is authorized here.
 
 ### Admission, retry and deletion {#admission}
 
@@ -111,6 +139,23 @@ For status bind the approved public upstream and cohort.
 Each controller supplies current evidence for its leg. The local
 checker also needs the independent control assessment. No new
 end-to-end route token or externally readable list of peers follows.
+
+For remote legs use authenticated evidence distributed on a common
+schedule independent of requests. Check locally the admitted controller,
+scope, destinations, validity, withdrawal state and completeness of
+the current publication. Include discovery, name resolution and all
+control traffic in the same comparison. No on-demand lookup of B,
+its status service or the return endpoint to establish readiness.
+On a miss wait for the next permitted update if the budget allows,
+otherwise refuse. A first hop to A cannot serve as cover for an
+attempt-specific discovery query.
+
+Before enqueue, a live return means a current local recipient binding
+and return capability, authorized hops in both directions and current
+service evidence with enough remaining validity and capacity through
+the covering cut and planned pickup. No probe confirms future delivery.
+Recheck at dispatch and pickup. A failed return cannot release the
+item elsewhere or restart a clock.
 
 1. Check authority, purpose and required protection before a
    purpose-bearing lookup, connection or probe. Use locally admitted
@@ -184,9 +229,11 @@ response proves no absence of issuance.
 For each direction and admitted load record upper bounds on setup,
 queueing, transfer at the admitted size, retries, verification and
 recovery. Include return readiness before request admission and
-actual pickup before return expiry. For a common fetch include the
-worst phase from publication to the next permitted request, transfer
-of all parts and verified installation. Charge serial work in order.
+actual pickup before return expiry. Supply every return
+activation event and exclusive end to DOK-04. Include the wait for
+scheduled control evidence as well as payload delivery. Include
+the worst phase from publication to the next permitted fetch,
+transfer of all parts and verified installation. Charge serial work in order.
 Overlap only when shown on the same timeline. Pass these bounds to
 the [release planner](../../40-proposals/015-nym-certificates-and-renewal-baseline/accountable-release-window.md#inputs).
 
@@ -197,6 +244,14 @@ The authorized return then has fifteen seconds. Measure the issuer's
 local coverage check separately if it has no network wait.
 An independent 300-second wait for the next fetch cannot meet the
 certificate lease. This is a feasibility test, not a measured latency.
+
+For WR05 vary the ticket phase in the [TW02 fetch test](../../40-proposals/015-nym-certificates-and-renewal-baseline/accountable-release-window.md#phase).
+With preparation in 20–30 seconds the largest whole-second budget
+from cut to verified installation is 94 with proved order and 93
+without. For fixed 30 seconds it is 104 and 103 respectively.
+Measure all parts and scheduling delay together. Recompute the
+window if waiting for route evidence changes the feasible start.
+A fetch below 300 seconds alone makes no availability guarantee.
 
 ## Trade-offs
 
@@ -213,8 +268,13 @@ proves this composition.
 ## Failure modes and acceptance {#acceptance}
 
 Use one participant per node, a second participant on another node
-where needed, two authorized issuer fronts and independent controls.
-Repeat private cases for both directions and renewal. Pin policy,
+where needed, two authorized fronts of one issuer and independent
+controls. In the positive case B also serves a live independent
+destination J using the same observable traffic pattern. Match the
+public directory and the applicant's access to both. Use a separate
+control exchange to J and compare A's view. Never send a copy of the
+issuer request to J. For the negative case remove J while retaining
+both fronts. Repeat private cases for both directions and renewal. Pin policy,
 role assignments, access and recovery evidence, every budget,
 expiry and permitted transition before testing. For each leg count
 attempted connections including failed ones, queue entries, sends
@@ -223,16 +283,35 @@ observations separately before comparing them. Use isolated
 synthetic runs for detailed comparisons. Bind observations to the
 tested policy and build without adding a common identifier to traffic.
 
+In WR01 and WR05 count direct attempts by the applicant to B,
+its discovery and status services, resolvers for protected names and
+the issuer fronts. Require zero, including failed connections. Expire
+B's evidence before enqueue and after restore. Even with a valid ticket
+expect no probe and no submission until a permitted update restores
+readiness. Detect a seeded lookup made only on redemption.
+
 | ID | Input and expected result | Repeat |
 | --- | --- | --- |
-| WR01 | Complete challenge, redemption and protected return through A and B, then use a covered certificate. Check both fronts and the destination separately. No direct applicant connection to either front. Renew with fresh authorization and key, preserving the source. | WB03/04, N02/04 |
+| WR01 | Complete challenge, redemption and protected return through A and B, then use a covered certificate. Check both fronts, J and the destination separately. Require no distinguishing routing field or structural pattern at A. No direct applicant connection to either front. Renew with fresh authorization and key, preserving the source. | WB03/04, N02/04 |
 | WR02 | Remove each provider, authority or return leg separately before enqueue. Require zero AD submissions and sends. Repeat after handoff and on restored retry. Preserve any uncertain outcome and send nothing further through a failed or weaker path. | WB03/04, N03/04 |
 | WR03 | Swap public and private permissions, return key, issuer assignment and recipient one at a time. Try the old node reply address, a qualification ID in a header and an X1 notice grant. Refuse before the affected transmission. Detect a leaked peer in an isolated control. | WB03/11, N02/03 |
 | WR04 | Lose the reply after durable issue at I1. Resume at authorized I2 with current equivalent protection. Recover at most the original result. Refuse a changed intent, unauthorized wrapper or changed key. An expired return route alone cannot deliver it. Race both fronts and recover one consumption. | WB04/10, N04/06 |
-| WR05 | Compare idle, active and unused reservations at the same public schedule and delivery state. Repeat fresh, missing and stale status, startup, manual refresh, background retry and restored watches. Require the same cohort requests, no direct connection attempts including failed ones, and one timely verified use in the healthy case. Detect a seeded contextual GET. | WB03/08, WC01/08, N17 |
+| WR05 | Compare idle, active and unused reservations at the same public schedule and delivery state. Repeat fresh, missing and stale status, startup, manual refresh, background retry and restored watches. Require the same cohort requests, no direct connection attempts including failed ones, and one timely verified use in the healthy case. Detect a seeded contextual GET. Replay the TW02 fetch limits and their first failing seconds. | WB03/08, WC01/08, N17 |
 | WR06 | Remove public egress, redirect the upstream or omit a required part. Do not install an incomplete view or fetch directly. Defer a dependent effect lacking current evidence. Then recover via a complete scheduled round within budget or stop at the local deadline. | WB06/08, WC04/08, N11 |
-| WR07 | Test common administration, shared backup access and the same controller at A on request and B on reply. Deny independent-control claims and protected use. In the positive case A remains adjacent to the applicant in both directions. Separate functional evidence from independent operation. Refuse a route whose unique adjacent peer identifies the hidden destination. | WB08, WC08, N17 |
+| WR07 | Test common administration, shared backup access, A and public egress together, B and public egress together, and the same controller at A on request and B on reply. Deny independent-control claims and protected use. In the positive case A remains adjacent to the applicant in both directions. Separate functional evidence from independent operation. Remove J, make J unreachable or give it a distinct message size. Refuse all three even with both issuer fronts live. | WB08, WC08, N17 |
 | WR08 | Compare sparse and busy cohorts, ordinary lapse and urgent withdrawal, one and two reservations including an unused one across epochs. Inspect each view before and after erasure and restore. Require the declared V4 singleton inference, report X2 timing and reject undeclared joins. Refuse at exclusive expiry and on excess fan-out or loops. Detect a surviving trace identifier after its cutoff. | WB08/10, WC08, N09/17 |
+
+**WR08 · A alone.** For initial issue and one renewal, vary the
+public cohort while keeping one person on the applicant node.
+Give A only its permitted traffic view and public evidence. Count
+plausible nyms before and after the timing comparison. Start with
+two otherwise compatible public candidates. In the sparse control
+only one issue time is feasible. In the busy control both are.
+Expect one and two remaining candidates respectively. Repeat with
+no public act by the applicant and an unrelated matching act.
+Report the false attribution. A unique match is evidence of a risk,
+never proof of authorship. Compare the result with what the user
+was shown before enrollment. Record no real identity in the report.
 
 ## Open questions
 
