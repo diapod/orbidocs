@@ -594,6 +594,13 @@ checks separate.
    rotation under the old pin. The grant authority cannot choose
    the profile. No change to the signed cut or its schedule.
 
+Verify the grant signer's authority at signing. Use authenticated
+order and time evidence. Separately check the right to adopt the
+grant now. A cut cannot repair an unauthorized signature.
+A signer change cannot rewrite a staged decision or free its
+ordinal. Distinguish late delivery from late signing in
+[NR02/10](#r2-migration-tests).
+
 Obtain each signed head on the ordinary management path,
 independently of demand. Verify the complete prefix and the
 mandated key for its interval. The whole possible effect time
@@ -678,8 +685,10 @@ separately from a missing link in a supplied chain.
 | NR02/11 · Approved switch, update lost | Cut 86100 is valid at 86399 and expires at 86400. Defer at 86400 and 86401 even on first contact. The new key alone cannot extend r1. Refuse a supplied chain missing a predecessor. With clock bounds `[86399, 86400]` defer. |
 | NR02/10 · Current successor | Verify startup and the new cut at 86400. Check r2 authority at 86400 and 86401 separately from grant availability. In the [late grant case](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grant-orders) order G2 at 86405 and deliver at 86410. Defer through 86699. With a fresh proved allowance and other guards satisfied, permit a new use under cut 86700. Late startup cannot fill the gap. |
 | NR04/10 · Substitution | Omit the decision, change the predecessor, scope, boundary or either view digest, or substitute a new signing key under r1. Reject the missing or mismatched basis. Withhold migration if an old route can still sign or issue after the boundary. A proved competing cut suspends the scope. |
-| NR07 · J1 | Run [both approvals and their omission controls](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change). Missing statement gives `missing-proof`. A valid B with only A1 signing the change or both acting outside J1 fails `adoption`. |
-| NR08/11 · Late startup | At 86700 supply G2 and the new cut. With a proved continuous binding at 86400 and current unused allowance, allow a ticket subject to the other checks. With only a new enrollment at 86700, defer first credit to 172800 at the earliest. Never reconstruct q from the old profile. |
+| NR02/10 · Retired signer | In a separate run prove that the old key signed G2 at 86405. Even with inclusion in the new cut at 86700 refuse G2. Continued signing contradicts the required retirement. Suspend the affected scope. Delivery at 86410 alone cannot establish signing time. An invalid signature alone cannot displace a valid head. |
+| NR07 · J1 | Run [both approvals and their omission controls](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change). Verify the same full J1 under M/1 and M/2 in the positive test. Missing statement gives `missing-proof`. Substituting different J1 bytes under M/1 gives `digest-mismatch`. A valid B with only A1 signing the change or both acting outside the correctly pinned J1 fails `adoption`. |
+| NR08/11 · Late startup | Start the grant authority on time. Order G2 under the new key at 86405. At 86700 supply G2 and the new cut to the restarting office. With a proved continuous binding at 86400 and current unused allowance, allow a ticket subject to the other checks. With only a new enrollment at 86700, defer first credit to 172800 at the earliest. Never reconstruct q from the old profile. |
+| NR08/11 · Late participant approval | Repeat late startup with a lawful binding from before 86400 that remains active throughout. Eligibility verifies opening and the current total privately. Withhold a ticket at 86700. After notice and participant approval of r4 at 86701, allow a fresh request at 86702 against that same total. With a gap in binding wait until at least 172800. With only the total unproved defer pending proof. Approval cannot create a balance. Apply [IQ02](../015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#credit-tests). |
 | NR10/11 · Split offices | Upgrade only eligibility, then only the issuer. The stale side cannot issue a ticket, consume or sign as applicable. Never complete a new issue. Repeat with one stale front, a lost reply and restored signer. No double charge or automatic refund. Preserve remedies. |
 | NR09 · Budget | Count one decision object in the single-change fixture and all dependencies under the [signature budget](#signature-budget). With two required composite signatures of two components each in one authority context, 252 other checks give 256 and 253 give 257. Only the former fits. With the same single decision object, 255 other objects fit and 256 exceed the bound. Expect `over-budget` at either 257th unit. Charge repeated contexts, bytes, key retirement and chain proofs separately as applicable. Measure recurring service cuts outside offline admission. |
 
@@ -740,6 +749,27 @@ Include the [P113 J1 amendment](../113-federation-accountability-policies-and-de
 in the common candidate. Its joint approval covers the exact view
 in M/2. Keep positive migration fixtures conditional on verified
 prior authority. Do not borrow delegated powers.
+
+**Open before approval, 2027-01-02.** Resolve three cases in the
+upgrade comparison. None of the following supplies new authority.
+
+- **P015 and P076.** For G2 ordered at 80000 and covered by the
+  successor cut at 86400, specify the successor's right to adopt
+  the entire grant. Test a fully matching grant and one with an
+  extra action outside the new issuance target. No early use or
+  second G2. Keep the 86405 late-order test separate.
+- **P113 and P076.** A predecessor authorizing only adoption of B
+  cannot support the positive NR07 history. Decide whether to admit
+  a separately authorized successor to that narrower J1 and how to
+  prove its authority before the joint statement.
+- **P076, P113 and P015.** After a binding decision for 86400,
+  reject a defective M/2 at 80000. Retirement at 86400 still holds.
+  Contrast a proposal that never passed pack approval with a valid
+  approved successor held by an offline office. Specify how to
+  distinguish a correction for 172800 from a fork, exclude signing
+  under the discarded key and prove the full order across the gap,
+  including G2 or its signed skip and all stops. A local rejection
+  alone cannot settle the lineage or authorize a restart.
 
 Review the two proposals together. P112 owns views and clocks.
 P076 owns admission. Take SC, IQ and the two proposed deltas as

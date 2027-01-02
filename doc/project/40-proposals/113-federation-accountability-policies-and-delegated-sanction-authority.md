@@ -116,8 +116,9 @@ Do not reuse the r3 approval for this profile.
 
 **J1 scope for a view change · candidate, 2027-01-02.** In the
 [J upgrade comparison](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change)
-extend J1 to authorize A1 and A2 **jointly** to approve the exact
-change of view. B names M and its revision but omits the view digest.
+use a separate predecessor whose M/1 already pins a J1 authorizing
+A1 and A2 **jointly** to approve the exact change of view.
+B names M and its revision but omits the view digest.
 Both approvers sign the same [one-time profile change](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-switch)
 under a purpose separate from adoption of B. This statement covers
 the view pinned in M/2 and in accountability. Verify the additional

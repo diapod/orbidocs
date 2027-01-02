@@ -827,8 +827,9 @@ No live jurisdiction, formal adoption or new disclosure power follows.
 
 **Outside the frozen examples · 2027-01-01.** Compare the
 [P076-048 r2 proposal](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-transition)
-separately. Repeat AP01–AP02 with P112-001 r4 in both pins,
-including the transition from the frozen example. Preserve
+separately. Repeat AP01–AP02 with P112-001 r4 in both pins.
+Test the original predecessor without extra powers and the
+[separate positive transition](#j1-view-change). Preserve
 marker deadlines, powers and existing remedies. P113 must
 confirm compatibility before use. This does not revise M/1
 or the expected results above.
@@ -840,10 +841,14 @@ of P112 and P113.
 
 ### J1 view change · candidate, 2027-01-02 {#j1-view-change}
 
-Only for the proposed upgrade, add [joint approval of the view](../113-federation-accountability-policies-and-delegated-sanction-authority.md#validation)
-to the independently established J1 instrument **before** the change.
-Do not infer the scope from M/2 or amend M/1 in place. The original
-[AP01–AP02](#offline) fixtures and their results remain unchanged.
+Use a separate test federation for the positive upgrade.
+Before adopting its first B, independently establish J1 with
+both adoption of B and [joint approval of the view](../113-federation-accountability-policies-and-delegated-sanction-authority.md#validation)
+in scope. Pin that exact J1 in M/1 from the start. Verify the
+predecessor under r1 with its r3 view and its own pack digest.
+In this test M/2 pins the same J1. Recheck authority under the
+predecessor before accepting either signature on the change.
+Keep the original [AP01–AP02](#offline) fixtures intact.
 
 After fresh adoption of B, signatures on P and construction of M/2,
 have A1 and A2 sign the same canonical [transition statement](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-switch)
@@ -854,12 +859,18 @@ pack approval and again on admission. No circular digest or
 per-epoch renewal of that approval.
 
 In the AP01–AP02 upgrade replay with NR02, NR04 and NR07, keep
-the ordinary approvals valid. With the extended J1, both signatures
+the ordinary approvals valid. With the full J1, both signatures
 and all other checks satisfied, accept the proposed change for the
 named boundary. Separately omit the statement, remove only the
 additional scope, omit either signature, repeat A1, reuse approval
 of B or change the view under the original signatures. Refuse each
 variant even with matching pack pins and a fresh grant cut.
 Conversely, approval of the view cannot replace adoption of B.
-Replay with the scope missing at restore. Withhold new authority
+In a separate history start with a valid M/1 pinning a J1 that
+allows adoption of B alone. Keep both signatures on the change.
+Substituting broader J1 bytes breaks the predecessor pin. Keeping
+the correct bytes leaves the signers without the required scope.
+Neither M/2 nor an assertion by the signers supplies that scope.
+See the [open succession question](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-decision).
+Restore the positive history without proof of scope. Withhold new authority
 and preserve historical checks, filing and correction.
