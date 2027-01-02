@@ -397,6 +397,8 @@ For RC09 lose the selection reply and restore a stale copy.
 Reject a continuation linking the other file even under valid
 signatures. Block startup on a missing or mismatched comparison
 between offices. Distinct accepted pins stay suspended.
+With one pin replay [interrupted reconciliation](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests).
+Verify the common record and carry only post-fence votes.
 For RC10 charge three dual votes as six chain checks and count
 them in the total. Count recovery material where required and
 charge every dependency of the J policy plans under NR09.

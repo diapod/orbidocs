@@ -1811,12 +1811,27 @@ independent evidence of accepted floors at all affected sites,
 including disconnected sites, before a reconciliation round.
 Fence old rounds at all sites against late activation. Exclude
 proved double voters or false reporters without lowering the
-threshold. Bind the dispute, closures and floor evidence to
-the new round. With one accepted file only that exact file
-may win. With proved absence of any accepted file the round
-may select one of the disputed valid assemblies of the same
-payload. Verify the resolution with the chain. Replaying a
-resolved branch cannot reopen that dispute or install the loser.
+threshold. Require one common authenticated record of both
+choices, the last fenced round, closures, exclusions and floors.
+Verify each item under its original authority. Before promising
+or voting, durably bind the record to this conflict and position.
+Never sign under a competing record, including after restore.
+If that record is disputed, stay suspended.
+
+**Reconciliation takes precedence over ordinary carry.** Retain
+the fenced votes as evidence. They no longer constrain proposals
+by their round numbers. Bind the common record to each promise,
+proposal and vote in every recovery round. Continue the same
+position, proposer rotation, increasing round numbers and
+ordinary quorum. With just one accepted file require that file
+in every proposal. With proved nonacceptance everywhere restrict
+the choice to the disputed valid assemblies of the same payload.
+In either case apply the highest-vote rule only to votes **after**
+the fence under this record. If a round stalls, retain the record
+and carry forward those votes in the usual way. Neither timeout
+nor a new proposer can reset the fence. Verify the resolution with
+the chain. Replaying a resolved branch cannot reopen that dispute
+or install the loser.
 Incomplete evidence or an unreachable quorum keeps suspension
 in force. Two different accepted pins have **no recovery in r2**.
 Never repin, use D2 to resolve a fork or settle competing

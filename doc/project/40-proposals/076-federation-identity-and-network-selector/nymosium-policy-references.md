@@ -987,8 +987,18 @@ and its dependent successors **with or without** confirmation.
 This includes a late copy incompatible with another signed G2,
 a confirmed skip, proved closure of its command or a certified
 complete history. A second signature on identical terms cannot
-substitute for the confirmed bytes. Check for an actual conflict
-in the signed decision or order independently.
+substitute for the confirmed bytes.
+
+To attribute a copy to a closed ID without a confirmed entry,
+require authenticated evidence from the protected write binding
+that ID, mandate, position and exact signed bytes together.
+For example, verify the registry's attestation of their digest
+in the pending write against the closure in the same history.
+This is incident evidence. It cannot confirm a decision and is
+not required to close an ID. Matching terms, a caller-supplied ID
+or different signature bytes alone cannot identify the command.
+Keep this evidence outside G, U and participant records. Always
+check for conflicting terms or order independently of attribution.
 Investigate any release outside the signing boundary.
 Use only independently covered uncontested earlier authority,
 including all applicable stops. An invalid signature alone cannot
@@ -1196,6 +1206,7 @@ record. The ordinary threshold is three. Run each row independently.
 | NR04 · Bad assembly | Inject a purported choice whose exact file violates a mandatory rule, proved by its pinned bytes. Ignore it with proof and select a valid repair under D1 in a higher round. Substitute missing evidence, a damaged copy or later expiry for that proof and forbid replacement. |
 | NR04/11 · Equivocation | Give A two signed proposals in one round. Require closure by all remaining seats, exclude A and keep threshold three. With one closure missing wait. With all four and proof of no possible selection, open round 2 under B. Separately select X by ABC in round 1. In round 2 let C falsely promise no vote to B alongside truthful D and E. Inject a selection of Y by CDE. Suspend in both orders, even if one arrived before startup. Do not rely on intersection alone. |
 | NR04/11 · Reconciliation | In that conflict account for both branches and exclude C. With all floors proved and only X accepted, allow only X with three remaining votes in the recovery round. With no pin proved present or absent at one offline office wait. With proved nonacceptance everywhere allow one valid assembly by the same procedure. With both X and Y accepted stay suspended, even with unanimous votes or D2. |
+| NR04/11 · Interrupted reconciliation | Use the two choices above with only X accepted. Exclude C. Skip round 3. In round 4 D collects promises ABD. D's old Y vote is evidence only. Require X and reject a Y proposal. Let ABD choose X and lose the reply. In round 5 E collects promises BDE. Require X through B and D. Repeat with no accepted pin and X chosen in round 4. Refuse a fresh choice of Y in round 5. A changed or missing reconciliation record keeps the suspension. |
 | NR02/10/11 · Before startup | Compare X at both offices, both fronts, the grant authority and the registry. Repeat with a separate registry operator. Omit one result and defer. Give a front Y and block startup. Restore that front with the authenticated X comparison and a current floor. Start on X only. A second urgent change must link X, even before anyone uses it. No restart can postpone K1 retirement. |
 | NR09 · Choice cost | Charge three dual votes as six checks in the chain and combined plan, four as eight. Count all other required proofs too. Repeat with one more check than each limit permits. Refuse before verification. Count actual policy dependencies separately in J. The isolated 248/249/250 controls above keep their other checks fixed. |
 
@@ -1281,6 +1292,7 @@ as independent controls under the original rules.
 | NR02/04/11 · After append | Confirm G2 at 172799. Crash before sending and separately after sending. With an intact cut at 172800 recover the same entry and proof on either side of the boundary. Refuse the skip and use G3 no earlier than 173100. Releasing a pending signature outside the protected write before confirmation fails the signing control even if nobody uses it. |
 | NR04/11 · Late copy | Deliver independently seeded evidence of a confirmed skip and an incompatible signed G2 in both orders. Repeat against a different signed G2 and against a proved closure. Supply the conflicting copy with and without confirmation. On detecting the conflict suspend epoch 2 and successors. Neither a cut nor restart clears it. Never authorize a skip against known G2 evidence. Refuse a forged copy without suspending a valid chain. |
 | NR04/11 · Matching copy | With no contradictory evidence defer on a bare signed G2. Recover the exact confirmed entry and replay once. Substitute another valid signature over identical content. It neither inherits the inclusion proof nor shows conflicting terms. Preserve the confirmed bytes and both links. Investigate the second signature. |
+| NR04/11 · Two IDs | Close A at 172760 after computing a signature. Confirm B for identical terms at 172780 with different signature bytes. Supply a late copy of the first signature. A claimed ID alone cannot contradict B. Retain B and investigate. Add authenticated pending-write evidence tying that exact copy to closed A. Suspend under EC03 even without confirmation for A. Repeat with incompatible G2 terms and no ID evidence. Suspend on the terms alone. |
 | NR02/11 · Skip | Interrupt a late skip after computation. Prove closure before the next cut and record a new skip under a fresh ID with all powers rechecked. Permit one G3 linking the confirmed skip. If the first skip committed, recover it and refuse a second. |
 | NR02/04/11 · Stop | In a separate run give G2 valid coverage at 86400. Reserve an authorized stop at 86500, interrupt before append and close only its ID. Miss cut 86700 and defer use on both fronts, also after restore. At 86701 confirm the replacement stop without that cut. Refuse use at 87000 under the covering cut. Without resolution withhold that cut too. Contrast a stop confirmed at 86500 despite reply loss. Refuse from cut 86700 and reject attempted revival. |
 | NR09/10 · Time and cost | Give an ordinary G2 request at 86405 a worst-case confirmation time of 86700. Defer starting it. Repeat with a bound of 86699 and otherwise valid inputs. Permit the attempt. Charge the mandate and recovery basis offline, measure confirmation, closure, lost cuts and service waits separately. |

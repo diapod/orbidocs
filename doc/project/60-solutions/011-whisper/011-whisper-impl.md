@@ -392,8 +392,10 @@ Check the mismatch reports without exposing ticket data.
 Recover the exact confirmed entry or prove permanent closure
 of its ID in the complete order. Otherwise defer. A retry never
 signs again. Even without confirmation a late contradictory
-signature suspends under EC03. Keep a pending stop through
-closure and failover. Withhold affected cuts through resolution.
+signature suspends under EC03. For identical terms under two
+IDs test the late copy with and without authenticated evidence
+of its origin. Keep a pending stop through closure and failover.
+Withhold affected cuts through resolution.
 Check that a replacement stop can commit during the hold.
 Separately refuse a new G2 at 172800 without filling the gap.
 Remove late skip power and verify G3 stays pending in that case.
