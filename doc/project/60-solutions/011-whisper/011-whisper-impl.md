@@ -353,6 +353,11 @@ readers at 86400. In WB10 replay both [recovery histories](../../40-proposals/07
 with a missing epoch decision, a stale front and a lost reply.
 Keep the original grant digest and charges. Record the first
 usable cut separately from the startup time.
+Repeat WB01/05/10 with a [late skip](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip).
+Distinguish a proved empty epoch from an incomplete K1 log and
+from G2 ordered at 86200. Replay across both fronts after a lost
+reply. A skip and G3 ordered after cut 172800 permit fresh use
+no earlier than 173100. Keep EC02–03 as separate controls.
 
 Compare restoration after a one-sided refund with a full refund
 in IQ03. In IQ07 charge work across both fronts after either

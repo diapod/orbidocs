@@ -772,6 +772,14 @@ entire grant under the successor. A change of signer cannot
 release an ordinal. After a [failed switch](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery)
 both offices require current coverage, the intervening grants
 or skips and every applicable stop. Keep the outage in the trace.
+In the P076-048 r2 candidate the successor issuance target may
+expressly authorize [a late skip](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip).
+Use the [existing P015 order](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grants)
+only after proving the final K1 history and exclusion of K2.
+Append one signed decision per proved empty, elapsed epoch.
+Keep the two predecessor links. The opening cut can attest a
+complete log before every ordinal has a decision. Both offices
+defer use until a current cut covers the whole required chain.
 Repeat EC02–03 for ordinary rollover without restart separately
 from NR11 for the change of authority.
 

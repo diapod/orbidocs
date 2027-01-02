@@ -754,15 +754,68 @@ issuing authority across the gap. If K2 served earlier, preserve
 its real history and enforce the end of its last usable cut.
 Never infer an unused epoch from a local outage.
 
-Resume prospectively on a scheduled cut only. Require an
-independently current P015 checkpoint continuing the prior floor.
-Verify the first K3 cut against the last authenticated head,
-the complete administrative order through the gap including all
-stops, and the full epoch chain. Each intervening ordinal needs
-its original grant or authenticated skip. Keep the cut schedule
-unchanged. Never infer a skip or sign missed cuts later.
-Without proof of continuity defer.
-Do not extend a window or recreate an allowance to cover the gap.
+Resume prospectively on the unchanged P015 schedule. Distinguish
+two checks on either pack path.
+
+1. **Opening cut.** Require an independently current checkpoint
+   continuing the prior floor. Verify the complete administrative
+   order through the gap, including all stops. The opening K3 cut
+   attests that order even if the last epoch has no decision.
+   Never sign missed cuts later.
+2. **Use.** Both offices also require the complete chain through
+   the selected epoch at the current cut. Each intervening ordinal
+   needs its original grant or explicit signed skip. Defer on a
+   missing link. Apply all stops and [grant checks](#r2-staged).
+   No window extension or new allowance compensates for the gap.
+
+#### Closing a missed epoch {#r2-late-skip}
+
+For an interrupted switch on either [recovery path](#r2-recovery),
+the admitted successor target of `nym/issuance-policy-ref` must
+explicitly empower the same P015 authority under K3 to sign a
+late skip for that scope. D2, startup and elapsed time confer no
+such power. Require proof that K2 never gained signing access
+and cannot obtain it on restore. If K2 served, follow its actual
+order. This recovery rule cannot close gaps in that history.
+
+**Establish the end of K1's order.** Disable every K1 signing
+path, including disconnected replicas, backups and recovery.
+Account for all in-flight commands and signed decisions, even
+those not yet delivered. Only then confirm the terminal position
+and digest for the scope using the retirement evidence and the
+independent P015 checkpoint. Require no new signature from K1.
+The grant authority and both offices verify the continuation
+from the prior floor through that head to the current checkpoint.
+The last scheduled K1 cut can miss later decisions. Neither that
+cut nor two matching local copies prove the absence of an entry.
+If the end, a suffix or exclusion of another writer is uncertain,
+defer without signing. A genuine K1 decision outside the proved
+final history contradicts the handover. Suspend the affected
+scope and dependent successors.
+
+**Close only the next undecided ordinal.** After verified startup
+and the opening cut, serialize each command in the existing
+[P015 order](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grants).
+Under the writer recheck the mandate, floor and complete history
+through append, including commands since the cut. Prove the
+epoch lies within the interruption, has fully elapsed even with
+clock uncertainty and has no decision. An expired or unusable
+grant still occupies it. Refuse an attempt to replace it.
+A skip closes one ordinal only. It grants no past use, status,
+credit or remedy extension. Bind the preceding epoch decision
+and the current administrative head separately. Include any
+intervening stop in the latter.
+Persist before release. On a longer interruption repeat in order
+with one signed skip per missed ordinal.
+
+The next grant may follow the durable skip in the same tick.
+Its predecessor is that skip. Neither entry takes effect until
+the next scheduled cut covering it. Require a current cut
+covering both for fresh use. Replay of the same entry changes
+nothing. On restore recover the independent floor and all
+subsequent entries before appending. Two authentic decisions for
+one ordinal suspend it and its dependent successors in either
+arrival order.
 
 ### Acceptance extensions for r2 {#r2-tests}
 
@@ -823,8 +876,12 @@ from before D1. Test first import with the same predecessor.
 | NR10/11 · Restore | Present an old K1 or discarded K2 signing path after restore. Withhold recovery until both retirements are proved. An authentic K2 cut in the claimed gap contradicts the fixture. Suspend and reconcile actual effects. A copy with only the old pins cannot issue. |
 | NR02/10 · First usable cut | In both valid histories stage G2 and G3 in order under K1 before 86400, within its powers. G2 expires unused. Repeat with a signed skip for epoch 2 and a G3 binding that skip. With verified continuity, compatible grants, timely startup and K3 cut 172800 covering G3, permit new work at 172800. Withhold proof of the intervening decision, stop coverage or the current checkpoint separately and defer. A proved effective stop of G3 refuses its use. |
 | NR02/10 · Later order | Keep the proved decision for epoch 2. Order G3 under K3 at 172800 after the opening cut. Defer through 173099 and allow a fresh use under cut 173100 with all prerequisites. Never backfill 172800. |
-| NR02/10/11 · Missing or disputed ordinal | Instead let K1 retire before ordering either G2 or a skip. K2 never starts. Even with verified startup and a complete administrative history, defer use of G3 while epoch 2 has no decision. Separately lose the history on restore. Defer and never infer an empty ordinal. Present an authentic G2 and a conflicting authentic skip together. Suspend the disputed scope and dependent successors in either arrival order. |
-| NR09 · Two decisions | For contradictory pins charge both D1 and D2. With two dual signatures apiece in one context per statement, add eight component checks. With 248 other checks accept the check count and with 249 return `over-budget`. Two objects plus 254 fit and plus 255 exceed the limit. Hold all other bounds valid in each test. Include the original targets, dependencies and distinct authority contexts in the other charges. Separately measure the approved intermediate pack and its real successor. |
+| NR02/10 · Late skip | On each valid pack path give K3 explicit [late skip authority](#r2-late-skip). Prove the terminal K1 order ends at G1 without G2 or a skip. Cut 172800 covers the complete order but cannot authorize use. After that cut in the same tick persist a skip for epoch 2 linking G1, then G3 linking the skip. Defer through 173099. Cut 173100 covers both. Permit fresh use at 173100 with the other guards satisfied. No effect for epoch 2. |
+| NR02/04/10 · Last K1 interval | Order G2 under K1 at 86200 after cut 86100, then stop G1 at 86201. Deliver neither entry to the recovering office until handover. The terminal proof must include both. Refuse a skip even though G2 expired unused. Order G3 after cut 172800 linking G2 and the stop as the respective heads. With all guards satisfied permit fresh use at 173100. A genuine G2 omitted from an attested final history suspends the affected chain. |
+| NR04/11 · Incomplete proof | Remove the late skip power and refuse the command. Separately present just cut 86100, attest the end before disabling the last backup, lose the suffix on restore, leave K2 access uncertain, omit the independent checkpoint or use clock bounds `[172799, 172800]`. Defer without signing a skip or G3. A missing decision in a local copy proves nothing. |
+| NR02/10/11 · Lost reply and fork | Race the same skip through both fronts and lose the reply after persistence. Order G3 once. At 173100 restore a copy from before the skip. Defer on that copy alone. Recover against the independent current checkpoint and cut 173100 covering both entries. Exact replay leaves one skip and one G3. Separately present authentic G2 and a conflicting authentic skip in both orders. Suspend epoch 2 and its dependent successors. |
+| NR02/04 · Longer interruption | Move the authorized K3 boundary to 259200 and prove no decisions after G1. Refuse a single skip spanning epochs 2 and 3 or starting at 3. After the opening cut order separate skips for 2 then 3, then the epoch 4 grant. With all guards satisfied first permit use at 259500. Never close epoch 4 as elapsed at 259200. |
+| NR09 · Two decisions | For contradictory pins charge both D1 and D2. With two dual signatures apiece in one context per statement, add eight component checks. With 248 other checks accept the check count and with 249 return `over-budget`. Two objects plus 254 fit and plus 255 exceed the limit. Hold all other bounds valid in each test. Include the original targets, dependencies and distinct authority contexts in the other charges. Separately measure the approved intermediate pack and its real successor. Charge the late skip mandate and planned retirement at offline review. Measure the actual terminal proof at recovery and the signed skips and cuts in service. No future head at G4 or G5. |
 
 #### Profile checks by stage
 
@@ -894,14 +951,16 @@ uncertain approval can still stall the transition indefinitely.
 Do not assume a new Guardian veto or infer key retirement or
 order continuity from an outage.
 
-**Open for P015 and P076.** Suppose K1 left no G2 or signed
-skip and K2 never started. Without either decision defer G3,
-including on restore. An authentic G2 and a conflicting skip
-suspend the disputed scope. Does K3 have authority after startup
-to record a skip for a proved empty past ordinal? Distinguish
-an authenticated complete order with no entry from a missing
-prefix. The [later order control](#r2-recovery-tests) assumes
-an existing decision for epoch 2 and grants no such authority.
+**Owner choice for the candidate, 2027-01-02.** Include
+[late skips](#r2-late-skip) and their [controls](#r2-recovery-tests)
+in the proposed scope. P015-012 r1 assigns signing powers to
+the issuance policy and fixes order and effect. It imposes no
+advance deadline for signing a skip. Limit this power to the
+specified r2 recovery. Keep EC02 with its already staged decision
+and leave r1 authority unchanged. Closing a proved gap costs one
+signature per empty epoch and, in the fixture, 300 seconds before
+first use. Loss of the final K1 history can still prevent recovery
+indefinitely. No extra reference or per-epoch J1 approval.
 
 For this comparison include the IQ02 opening and continuity
 controls at `c4e9f635` and the SW02 approval and receipt expiry

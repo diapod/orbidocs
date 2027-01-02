@@ -295,6 +295,9 @@ Apply [the same grant and recovery checks](076-federation-identity-and-network-s
 to both offices. A compatible staged grant keeps its identity.
 An interrupted switch neither restores a retired key nor opens
 another allowance. Preserve the original deadlines for remedies.
+After a [late skip](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip)
+both offices wait for a current cut covering the skip and grant.
+The skip alone cannot authorize reservation or issuance.
 
 Resolve each against authenticated, versioned bytes pinned by digest in
 the active federation. Bind role, validity, revision and withdrawal rules.

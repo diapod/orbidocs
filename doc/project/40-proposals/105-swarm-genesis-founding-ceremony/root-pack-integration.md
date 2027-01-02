@@ -379,6 +379,11 @@ local evidence. Only the pinned contradiction proves failure
 in these trials. Include each required decision and retirement
 proof in its owner's budget. An offline reader missing the
 intermediate pack cannot select the shorter chain on its own.
+For RC08–RC10 compare the pinned [late skip power](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip)
+and retirement arrangement offline. At recovery compare the
+terminal K1 evidence with a prefix missing G2 ordered at 86200.
+Charge the actual evidence at the stage that verifies it.
+No earlier stage can require a future head.
 Require the corresponding NR09 report before D9. The service
 fixtures and budgets do not change.
 
