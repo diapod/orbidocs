@@ -1590,7 +1590,12 @@ In the [recovery comparison](076-federation-identity-and-network-selector/nymosi
 distinguish a failed proposal from a valid approved intermediate
 pack at G4, G5, import and restore. Verify the prior decision,
 proof closing the rejected proposal and linked replacement on the
-first path. Apply [C1–C4](#continuity) to the real pack chain on
+first path. Reproduce the conflict in the exact targets under
+the first decision. A complete quorum on an invalid proposal
+does not advance the accepted head. Missing approval alone
+cannot prove that a proposal is closed. Test the invalid step
+by injection at import without bypassing G4 or G5 in production.
+Apply [C1–C4](#continuity) to the real pack chain on
 both paths. Reject a sibling based on a stale local predecessor.
 Replay without proof of retirement for the intervening key.
 

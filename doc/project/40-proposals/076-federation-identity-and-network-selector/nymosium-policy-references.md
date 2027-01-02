@@ -701,18 +701,38 @@ local startup record, including at first import and after restore.
 
 | Proved state | Only admissible path |
 | --- | --- |
-| The proposed pack never received valid approval and cannot still be admitted under D1 | Retain the actual predecessor. Require a later joint decision D2 under the same amendment authority. Bind the exact digest of D1, that predecessor, the corrected pins, a fresh key K3 and a later aligned boundary. Repeat the other [switch checks](#r2-switch) including the original retirement deadline. Rebuild and authorize the corrected successor from the predecessor. |
+| The exact pins in D1 preclude any admissible successor under D1 | Retain the actual predecessor. Require a later joint decision D2 under the same amendment authority. Bind the exact digest of D1, that predecessor, the corrected pins, a fresh key K3 and a later aligned boundary. Repeat the other [switch checks](#r2-switch) including the original retirement deadline. Rebuild and authorize the corrected successor from the predecessor. |
 | A valid, approved successor exists, even if only an offline office holds it | Follow [ordinary succession](#transitions) from that pack. Include it in the authenticated chain. Advance each changed target from its actual revision. Check the current predecessor's amendment powers and require fresh pack approval. Never issue a sibling from the old predecessor. Preserve acts already authorized under the intermediate pack. |
-| Approval or history is uncertain, conflicting or incomplete | Withhold new authority. A local refusal, a missing file or lack of a startup receipt cannot establish the first case. Two competing decisions without an authorized replacement link suspend the affected scope. |
+| Neither case is proved, or the accepted history is disputed | Withhold new authority. A local refusal, a missing file or lack of a startup receipt cannot establish the first case. Two competing decisions without an authorized replacement link suspend the affected scope. |
 
-On the first path check the exact proposal and its approval history
-before signing D2 and again on admission. Under the prior approval
-procedure prove that no valid approval exists and that every path
-to later approval is closed, including detached material and
-recovery. Never infer this from a local G4 failure.
-Carry the proof with D1 and D2
-in the offline evidence. If the procedure cannot establish both
-facts, withhold replacement.
+On the first path prove that **every** pack under D1 must fail.
+Before signing D2 and again at admission, verify D1 under the
+predecessor and reproduce the failure offline. In J, A1 and A2
+authenticate the exact pins in D1. Supply the original canonical
+targets and their dependencies with D1 and D2. Each verifier
+recomputes the digests and applies the [shared validator](#validation)
+under the same mandatory rules for that transition. No separate
+authority certifies a refusal.
+
+For example, if D1 pins an M/2 that still names S/1, the
+[fixed-mode rule](#transitions) excludes that transition even
+with a complete Guardian quorum. Correcting M/2 would change a
+pin in D1. A bad copy of M/2 under a valid pin proves nothing
+about the original. Nor does a defect confined to an enclosing
+pack that could be rebuilt under the same D1. Preserve the normal
+failure order at each stage. A refusal code alone cannot prove
+the contradiction. Withhold D2 on disagreement or any evidence
+of a competing accepted history.
+
+If the content can pass, the prior approval procedure would
+have to prove both absence of valid approval and irreversible
+closure of all approval paths, including detached material and
+recovery. [P076-044](../076-federation-identity-and-network-selector.md#guardian-root-signing-policy)
+provides no such negative proof. Withhold D2 in this case.
+Missing signatures, statements of refusal, stale evidence,
+local clock bounds and lack of reader support cannot close D1.
+If the successor is valid and approved, follow it even when the
+local verifier must wait for fresh evidence.
 
 In J, A1 and A2 sign the same replacement statement
 under the original full J1. Recheck their mandates and the
@@ -795,13 +815,16 @@ from before D1. Test first import with the same predecessor.
 
 | Case | Expected results |
 | --- | --- |
-| NR04/07/11 · Rejected draft | At 80000 reject an M/2 still naming S/1. Supply independent proof that the draft was never approved and can no longer be admitted. A1 and A2 sign D2 for 172800 linking D1. Try signing before 86400 and separately after 86400 under the still valid amendment authority. In neither case extend K1. Accept a properly approved corrected successor from the r1 pack, with rebuilt M/2 and S/2 and issuance target 2 naming K3. Exact replay changes nothing. |
-| NR04/07 · No authority | Omit proof closing the draft, supply only one signature on D2 or change the D1 link. Withhold new authority. Two genuine but unlinked decisions, or two competing replacements of D1, suspend the disputed scope. No return to K1. |
+| NR04/07/11 · Contradictory pins | At 80000 verify that the exact M/2 pinned by D1 still names S/1. Refuse at G4. Separately inject the same invalid content with complete Guardian approval at import and refuse it there too. In both runs reproduce the contradiction offline. A1 and A2 sign D2 for 172800 linking D1. Try signing before 86400 and separately after 86400 under the still valid amendment authority. In neither case extend K1. Accept a properly approved corrected successor from the r1 pack, with rebuilt M/2 and S/2 and issuance target 2 naming K3. Exact replay changes nothing. |
+| NR04/11 · Inconclusive refusal | Instead let D1 pin valid M/2 and S/2. Supply a corrupt copy, then separately an inadmissible enclosing pack. Reject each input and withhold D2. With correct content but no quorum in hand, withhold D2 even on receipt of individual Guardian refusals. |
+| NR02/11 · Refresh | With valid content and approval, supply only stale control evidence to one office. Withhold use and refuse replacement from r1. Refresh the evidence without changing the pins. Verify the intermediate step at its own time and require its ordinary successor. |
+| NR04/07 · No authority | Omit the original target bytes needed to prove the contradiction, supply only one signature on D2 or change the D1 link. Withhold new authority. Two genuine but unlinked decisions, or two competing replacements of D1, suspend the disputed scope. No return to K1. |
 | NR02/11 · Approved but unseen | Instead give an offline office the valid approved r2 pack. Even without startup there, reject a second successor of r1. Verify the approved pack and then its authorized successor with issuance target 3 naming K3 and unchanged M/2 if unaffected. Withhold on an omitted link. K3 cannot authorize the target naming K2. |
 | NR10/11 · Restore | Present an old K1 or discarded K2 signing path after restore. Withhold recovery until both retirements are proved. An authentic K2 cut in the claimed gap contradicts the fixture. Suspend and reconcile actual effects. A copy with only the old pins cannot issue. |
 | NR02/10 · First usable cut | In both valid histories stage G2 and G3 in order under K1 before 86400, within its powers. G2 expires unused. Repeat with a signed skip for epoch 2 and a G3 binding that skip. With verified continuity, compatible grants, timely startup and K3 cut 172800 covering G3, permit new work at 172800. Withhold proof of the intervening decision, stop coverage or the current checkpoint separately and defer. A proved effective stop of G3 refuses its use. |
 | NR02/10 · Later order | Keep the proved decision for epoch 2. Order G3 under K3 at 172800 after the opening cut. Defer through 173099 and allow a fresh use under cut 173100 with all prerequisites. Never backfill 172800. |
-| NR09 · Two decisions | In the rejected-draft path charge both D1 and D2. With two dual signatures apiece in one context per statement, add eight component checks. With 248 other checks accept the check count and with 249 return `over-budget`. Two objects plus 254 fit and plus 255 exceed the limit. Hold all other bounds valid in each test. Count dependencies and distinct authority contexts in full. Separately measure the approved intermediate pack and its real successor. |
+| NR02/10/11 · Missing or disputed ordinal | Instead let K1 retire before ordering either G2 or a skip. K2 never starts. Even with verified startup and a complete administrative history, defer use of G3 while epoch 2 has no decision. Separately lose the history on restore. Defer and never infer an empty ordinal. Present an authentic G2 and a conflicting authentic skip together. Suspend the disputed scope and dependent successors in either arrival order. |
+| NR09 · Two decisions | For contradictory pins charge both D1 and D2. With two dual signatures apiece in one context per statement, add eight component checks. With 248 other checks accept the check count and with 249 return `over-budget`. Two objects plus 254 fit and plus 255 exceed the limit. Hold all other bounds valid in each test. Include the original targets, dependencies and distinct authority contexts in the other charges. Separately measure the approved intermediate pack and its real successor. |
 
 #### Profile checks by stage
 
@@ -865,8 +888,20 @@ epoch. Requiring full J1 from the start excludes an upgrade from
 a narrower appointment in this revision. Linking a correction
 preserves the first retirement date at the cost of a possible
 service gap and extra evidence. P105-019 must measure both paths.
-Do not assume that a deployment can prove closure of a failed
-proposal, key retirement or order continuity across an outage.
+The [offline contradiction check](#r2-recovery) distinguishes
+pack signatures from admissibility. A viable proposal with
+uncertain approval can still stall the transition indefinitely.
+Do not assume a new Guardian veto or infer key retirement or
+order continuity from an outage.
+
+**Open for P015 and P076.** Suppose K1 left no G2 or signed
+skip and K2 never started. Without either decision defer G3,
+including on restore. An authentic G2 and a conflicting skip
+suspend the disputed scope. Does K3 have authority after startup
+to record a skip for a proved empty past ordinal? Distinguish
+an authenticated complete order with no entry from a missing
+prefix. The [later order control](#r2-recovery-tests) assumes
+an existing decision for epoch 2 and grants no such authority.
 
 For this comparison include the IQ02 opening and continuity
 controls at `c4e9f635` and the SW02 approval and receipt expiry

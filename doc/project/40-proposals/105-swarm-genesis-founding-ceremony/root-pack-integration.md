@@ -373,7 +373,10 @@ of issuing authority separately from pack chain verification.
 In [failed switch trials](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
 repeat RC08–RC10 on both histories. Compare the linked correction
 from the original predecessor with succession through the approved
-intermediate pack. Include each required decision and retirement
+intermediate pack. Replay the same incompatible pins with and
+without a signing quorum. Contrast a valid successor with stale
+local evidence. Only the pinned contradiction proves failure
+in these trials. Include each required decision and retirement
 proof in its owner's budget. An offline reader missing the
 intermediate pack cannot select the shorter chain on its own.
 Require the corresponding NR09 report before D9. The service

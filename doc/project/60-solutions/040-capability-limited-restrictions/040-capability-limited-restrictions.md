@@ -313,9 +313,10 @@ approval of B, pack signing and the current grant cut. Withhold
 adoption if the scope or either approval is missing. Require
 the full J1 pinned from M/1. Reject a wider appointment supplied
 with M/2. For a failed proposal verify both joint decisions and
-their link. For an approved pack follow the actual successor
-chain. Loss of the grant cut alone neither cancels restrictions
-nor proves that a pack never took effect.
+their link. Check the original M/2 against its pin and the
+required stream. For a valid approved pack follow the actual
+successor chain. Loss of the grant cut alone neither cancels
+restrictions nor proves that a pack never took effect.
 Apply SC05 on both sides of the issuer write. Expire the private
 instruction independently of any surviving bit. Neither a period
 without a final nor V5 inference justifies a restriction.

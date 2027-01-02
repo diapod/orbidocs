@@ -345,8 +345,10 @@ P015 cut for each effect. Replay an old pack with and without
 a switch, including first contact, restore and split offices.
 For [switch recovery](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery)
 verify D2 against D1 and the original predecessor only after
-proof that the failed proposal cannot enter the chain. For an
-approved pack require succession through it, even when the local
+proof that the failed proposal cannot enter the chain. Replay
+the original targets against the exact D1 pins. Distinguish an
+inherent conflict from stale or missing local evidence. For a
+valid approved pack require succession through it, even when the local
 installation skipped it. Check both retirements before K3 can
 serve. Carry staged grants in the authenticated order without
 rewriting them. The grant verifier checks current admissibility.

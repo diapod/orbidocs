@@ -883,6 +883,10 @@ For a conclusively failed proposal require A1 and A2 to authorize
 the replacement together under that same J1. Verify the link to
 the first statement, both sets of signatures at their respective
 times and fresh adoption of the corrected policy. Omit either new
-signature and refuse the replacement. For a valid approved pack
-require ordinary succession even if one reader never saw it.
+signature and refuse the replacement. Repeat with full Guardian
+approval of the incompatible M/2 and S/1 pinned by the first
+statement. Verify the original targets offline. The signatures
+cannot remedy that conflict. A stale copy of a valid target
+cannot justify replacement. For a valid approved pack require
+ordinary succession even if one reader never saw it.
 Neither statement can undo an accepted act or renew a marker.
