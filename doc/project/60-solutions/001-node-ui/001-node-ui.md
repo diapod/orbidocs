@@ -378,9 +378,13 @@ In NR10–11 withhold new issuance on a missing current cut
 even when the old pack still verifies. Repeat after a failed
 switch with a scheduled correction and after a missed intermediate
 pack. Do not offer a ticket on the scheduled date alone.
-In IQ02 compare first
-enrollment with re-entry after a gap and after state loss. Explain
-the wait before enrollment and show the same earliest opening.
+In the [r2 return cases](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests)
+keep the offer disabled at 172800 and 173099 when the skip and
+grant follow the opening cut. At 173100 recheck the full service
+decision even when the key is unchanged.
+In IQ02 compare first enrollment with re-entry after a gap
+and after state loss. Explain the wait before enrollment and
+show the same earliest opening.
 Do not promise a certificate at that time or expose prior use.
 
 For [RC04 and RC08](../../40-proposals/105-swarm-genesis-founding-ceremony/root-pack-integration.md#outcomes)

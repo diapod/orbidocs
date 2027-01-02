@@ -298,6 +298,10 @@ another allowance. Preserve the original deadlines for remedies.
 After a [late skip](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip)
 both offices wait for a current cut covering the skip and grant.
 The skip alone cannot authorize reservation or issuance.
+Apply the [return checks](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests)
+also when the same key resumes. Preserve charges and deadlines.
+Resolve conflicting evidence within the existing office views.
+Do not exchange private reservation histories to prove a gap.
 
 Resolve each against authenticated, versioned bytes pinned by digest in
 the active federation. Bind role, validity, revision and withdrawal rules.

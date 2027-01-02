@@ -349,14 +349,17 @@ proof that the failed proposal cannot enter the chain. Replay
 the original targets against the exact D1 pins. Distinguish an
 inherent conflict from stale or missing local evidence. For a
 valid approved pack require succession through it, even when the local
-installation skipped it. Check both retirements before K3 can
-serve. Carry staged grants in the authenticated order without
-rewriting them. The grant verifier checks current admissibility.
+installation skipped it. Before any handover completes, verify
+each prior key's final head after shutdown or prove the key
+never had access. Carry staged grants in the authenticated
+order without rewriting them. The grant verifier checks
+current admissibility.
 For [late skips](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip)
-expose only powers present in the authenticated target. Verify
-the final K1 head after all signing paths close and prove K2
-never had access. The loader cannot infer an empty epoch from
-the last scheduled cut. Leave signing and ordering to P015.
+expose only powers in the target designating the current key.
+Verify the same live target on [return without rotation](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return).
+The loader cannot infer an empty epoch from a cut or a restart.
+P015 enforces the single order at signing and resolves pending
+commands before resuming. Defer on uncertainty, even on rotation.
 A higher pack version cannot restore r3 authority after activation.
 Preserve verification of earlier acts under their original pins.
 

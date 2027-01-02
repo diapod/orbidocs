@@ -675,6 +675,9 @@ startup and the availability of the current grant cut. After
 the switch an old pack cannot justify offering a new ticket.
 In [both recovery histories](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
 show the interruption until the service confirms a usable grant.
+Repeat on [return under the same key](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests)
+and after a later outage. An opening cut without a decision for
+the missed epoch still leaves new tickets unavailable.
 A replacement date alone gives no promise of a ticket. Keep
 remedies available throughout.
 

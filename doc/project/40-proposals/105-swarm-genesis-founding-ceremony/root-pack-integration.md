@@ -382,6 +382,12 @@ intermediate pack cannot select the shorter chain on its own.
 For RC08–RC10 compare the pinned [late skip power](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip)
 and retirement arrangement offline. At recovery compare the
 terminal K1 evidence with a prefix missing G2 ordered at 86200.
+Repeat the [return controls](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests).
+Distinguish exclusion of K2, a final head after K2 could sign
+and continued K2 authority under the same approved target.
+Preserve the accepted intermediate pack wherever it exists.
+After a lost reply check G2 ordered at 86405 on both paths
+with active K2. A new pack cannot establish a missing suffix.
 Charge the actual evidence at the stage that verifies it.
 No earlier stage can require a future head.
 Require the corresponding NR09 report before D9. The service

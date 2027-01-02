@@ -357,7 +357,13 @@ Repeat WB01/05/10 with a [late skip](../../40-proposals/076-federation-identity-
 Distinguish a proved empty epoch from an incomplete K1 log and
 from G2 ordered at 86200. Replay across both fronts after a lost
 reply. A skip and G3 ordered after cut 172800 permit fresh use
-no earlier than 173100. Keep EC02–03 as separate controls.
+no earlier than 173100. Repeat the [return cases](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests)
+for late K2, the same K2 after a crash and K3 after active K2.
+Recover G2 signed at 86405 even when neither office received it.
+Try a stale signer, an unresolved command and a missing final
+head separately. Repeat after a successful epoch 2 with a later
+outage and first fresh use at 259500. Preserve the writer's
+order, both offices' charges and the EC02–03 controls.
 
 Compare restoration after a one-sided refund with a full refund
 in IQ03. In IQ07 charge work across both fronts after either
