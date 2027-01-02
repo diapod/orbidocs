@@ -647,7 +647,11 @@ cannot issue under the previous profile. Under proposed P076-048 r2,
 an [empty epoch](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
 can delay new tickets even during uninterrupted service. Both
 offices wait for a current cut covering the signed skip and the
-next grant. Keep withdrawal and protected reporting available.
+next grant. Both must verify the [selected pack file](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-file).
+A lost reply leaves a recorded grant in force within its term.
+If the signer misses a cut while resolving an earlier command,
+wait for the next current cut covering the required decisions.
+Keep withdrawal and protected reporting available.
 Exercise IQ03 and IQ07 separately at the offices. No private
 totals reach the counter or readers.
 

@@ -683,6 +683,11 @@ Show the wait for current authority. Never infer a key failure
 from a missing decision. Promise no ticket on the strength of
 a replacement date or the next scheduled cut. Keep remedies
 available throughout.
+In the [r2 boundary cases](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-boundary-tests)
+distinguish a proposal withheld before D1 from missing evidence
+after it binds. Only the latter carries the scheduled retirement.
+Keep new tickets unavailable on a disputed file choice or missed
+cut. Show no private command history.
 
 Before enrollment and on material change render the
 [P112 role and knowledge matrix](112-nymosium.md#knowledge-matrix)

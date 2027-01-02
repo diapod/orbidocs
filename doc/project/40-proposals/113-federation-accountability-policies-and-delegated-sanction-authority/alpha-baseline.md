@@ -852,6 +852,12 @@ Require M/2 to pin the same J1. Recheck authority under the
 predecessor before accepting either signature on the change.
 Keep the original [AP01–AP02](#offline) fixtures intact.
 
+For this candidate check [the r1 positions and D2 reserve](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-before-change)
+before A1 and A2 sign D1. In the [boundary controls](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-boundary-tests)
+withhold D1 on the missing Q decision and on the 258-check
+recovery plan. Require the independent selection of the exact
+file only after assembly. J1 grants no such power.
+
 After fresh adoption of B, signatures on P and construction of M/2,
 have A1 and A2 sign the same canonical [transition statement](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-switch)
 under the distinct view-change purpose. Bind J1 and its exact scope.

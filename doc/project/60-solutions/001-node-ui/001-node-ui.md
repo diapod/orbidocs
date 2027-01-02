@@ -384,6 +384,10 @@ grant follow the opening cut. At 173100 recheck the full service
 decision even when the key is unchanged. For [an empty epoch](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
 repeat with uninterrupted service. Show the same wait without
 claiming an outage. An unresolved command still blocks the offer.
+If the signer missed 172800, leave the offer disabled at 173100
+and 173399. Recheck at 173400. A delayed reply alone cannot
+establish that a cut was missed. A withheld D1 schedules no
+retirement. A missing file choice after D1 cannot cancel one.
 In IQ02 compare first enrollment with re-entry after a gap
 and after state loss. Explain the wait before enrollment and
 show the same earliest opening.

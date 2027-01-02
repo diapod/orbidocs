@@ -343,6 +343,14 @@ startup before activating the key. Expose the authorized scope, term
 and key to the grant verifier. A service still needs a current
 P015 cut for each effect. Replay an old pack with and without
 a switch, including first contact, restore and split offices.
+Check the [r1 positions and recovery reserve](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-before-change)
+before D1. At signed import verify the [selected assembly](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-file)
+under the prior installation basis. Commit its evidence with
+the raw pin and accepted floor at startup. Two valid quorums
+on the same payload may produce different files. In NR02/04/11
+reject the alternate file and any later link through it. A
+missing choice withholds admission. Two authoritative choices
+suspend use. Preserve the same result after restore.
 For [switch recovery](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery)
 verify D2 against D1 and the original predecessor only after
 proof that the failed proposal cannot enter the chain. Replay
@@ -362,7 +370,9 @@ For [continuous service and recovery](../../40-proposals/076-federation-identity
 admit the same power under the same target. P015 enforces the
 single order at signing and resolves pending commands before
 resuming and before every late skip. Defer on uncertainty, even
-on rotation.
+on rotation. The service must recover a timely signed entry
+or prove cancellation without signature. The loader cannot
+resolve this by inspecting the pack.
 A higher pack version cannot restore r3 authority after activation.
 Preserve verification of earlier acts under their original pins.
 

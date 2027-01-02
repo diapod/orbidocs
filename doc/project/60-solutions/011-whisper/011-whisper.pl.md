@@ -696,7 +696,12 @@ certyfikatów według poprzedniego profilu. W projekcie P076-048 r2
 [epoka bez decyzji](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
 może opóźnić wydanie nowych biletów także przy ciągłej pracy.
 Oba urzędy czekają na bieżące cięcie obejmujące podpisaną decyzję
-o pominięciu epoki i kolejny grant. Zachowaj możliwość wycofania
+o pominięciu epoki i kolejny grant. Oba muszą też zweryfikować
+[wybrany plik pakietu](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-file).
+Utrata odpowiedzi nie unieważnia zapisanego grantu w okresie
+jego ważności. Jeśli podpisujący opuści cięcie, gdy ustala wynik
+wcześniejszego polecenia, trzeba poczekać na kolejne aktualne
+cięcie obejmujące wymagane decyzje. Zachowaj możliwość wycofania
 źródła i dokonania chronionego zgłoszenia. Sprawdź
 IQ03 i IQ07 osobno w obu urzędach. Licznik i czytelnicy nie
 dostają prywatnych sum.

@@ -347,6 +347,11 @@ zero after a debit must fail. Include the opening cohort and
 service burst in WB10. During a profile switch check [NR11](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-migration-tests)
 at eligibility and both fronts. Losing the current grant cut
 stops dependent work even with valid status.
+In WB01/05/10 exercise the [switch preconditions](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-boundary-tests).
+Withhold D1 for one unfilled r1 ordinal or an oversized repair.
+Use one selected raw pin on all fronts. Supply a different
+quorum on the same payload to a restored office. Verify that
+it cannot complete a new issue or advance the accepted floor.
 In WB01 and WB05 replay a [staged G2](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-staged)
 with one compatible and one excessive scope. Compare old and new
 readers at 86400. In WB10 replay both [recovery histories](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
@@ -370,6 +375,14 @@ under continuous K2 with a short outage ending at 150000.
 Expect the same first usable cut at 173100. With a G2 command
 at 172750 defer on an unknown result even without a restart.
 Recover G2 recorded at 172799 and require G3 to link it.
+With cut 172800 signed on time and verified at 172801, first
+use G3 at 173100. With the signing outcome still unknown to K2
+at 172800, leave that cut absent, resolve at 172801 and order G3
+after cut 173100. Withhold through 173399 and retry at 173400.
+An authenticated empty prefix contradicted by that G2 suspends
+the chain. Interrupt signing before durable append and retry
+after restore. Require recovery without a second signature or
+defer. Never use a lost reply as proof of cancellation.
 Separately refuse a new G2 at 172800 without filling the gap.
 Remove late skip power and verify G3 stays pending in that case.
 

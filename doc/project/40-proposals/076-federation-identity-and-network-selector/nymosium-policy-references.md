@@ -600,7 +600,10 @@ checks separate.
    rotation under the old pin. The grant authority cannot choose
    the profile. No change to the signed cut or its schedule.
 
-The [staged grant check](#r2-staged) applies to both offices.
+Apply the [preconditions for D1](#r2-before-change) before
+the decision binds. After pack signing both offices require the
+[same assembled file](#r2-file). The [staged grant check](#r2-staged)
+applies to both offices.
 
 Obtain each signed head on the ordinary management path,
 independently of demand. Verify the complete prefix and the
@@ -660,6 +663,76 @@ authority even under a higher pack version. Continue verifying
 earlier acts under r1. Preserve [stage separation](#validation)
 and current checks on every new effect. There is no live fallback.
 
+#### Before the first binding decision {#r2-before-change}
+
+**F-01 · Last r1 positions.** Before signing D1, enumerate the
+affected policies P from the authenticated scope of the retiring
+authority. For each continuing order verify the complete prefix
+from its initial pin through the last ordinal before the boundary.
+Every such position must already have its grant or an ordinary
+signed skip under r1. A stopped grant still fills its position.
+An empty position in a complete log fails this check just as
+surely as an unknown suffix prevents approval. If still authorized,
+order the missing decision under r1 and repeat the check. Never
+infer a skip from silence or give K2 power over an r1 epoch.
+
+Use the same scope and proved r1 positions for all approvals.
+Serialize the scope check with D1. Recheck a changed order
+before D1 binds. A new cut over the same entries is sufficient
+to refresh coverage. Until handover require the same proof
+for each authorized addition, including after restore.
+No addition can widen D1. A new P starting at the boundary has
+no prior positions. A new name cannot reset a continuing order.
+Withhold an addition that would leave a hole.
+Recheck the prefix and intervening stops at handover. Discovering
+a defect after D1 binds blocks the affected continuation without
+extending K1 or moving the boundary. Keep the final head check
+even when every old ordinal was filled before D1.
+
+**F-04 · Room for one correction.** Before signing D1, plan both
+the direct transition and one [D2 correction](#r2-recovery) from
+the actual predecessor under the [existing limits](#evidence).
+Check the proposed targets against all mandatory rules already
+decidable at this stage. Refuse contradictory pins. Record a
+bounded recovery plan for the permitted correction, including
+the original targets and proof of contradiction, both decisions,
+corrected dependencies, handover and the file selection evidence
+required at each stage. Use upper bounds for future inputs.
+No future signature, cut or terminal head is evidence at this step.
+
+Require **both** plans to fit at every offline stage. Count all
+applicable byte, object, path, depth and [verification limits](#signature-budget)
+in their own contexts, including the separate pack and chain limits.
+An unbounded or incomplete plan defers D1. An excess refuses it
+before signing. Preserve the prior authority within its own term.
+Recheck after a change of inputs and measure actual costs again
+at admission. A plan neither authorizes D2 nor guarantees that
+every possible repair will fit. Never waive a limit or discard
+evidence. D2 must itself fit but needs no reserve for a third
+decision. An unexpected excess after D1 can still interrupt
+service beyond the fixed end of K1.
+
+#### One assembled successor {#r2-file}
+
+For F-02 apply [P105's exact file selection](../105-swarm-genesis-founding-ceremony.md#nymosium-file)
+to the switch, its corrected successor and subsequent r2 successors.
+Before D1 and again at G4 and G5 check the independent installation
+basis and its capacity to make one binding selection. After assembly
+verify the selected raw digest at signed import, startup and restore,
+including on first contact. The grant authority, eligibility and
+every issuer front must derive the same file from that basis.
+Preserve the selection with the accepted floor. Do not select by
+arrival, a local majority of copies or equality of payloads.
+
+Distinguish approval from selection. Missing selection withholds
+admission even with valid signatures. It cannot prove the failure
+of D1, authorize D2 or justify a sibling. If the approved content
+is valid, complete the selection for that content and retain the
+exact selected file in the chain. An alternate assembly alone
+cannot displace that file or invalidate its authority. Conflicting
+authenticated selections suspend the affected chain. No change
+to the independent Genesis pin or the r1 history.
+
 #### Grants ordered before the switch {#r2-staged}
 
 Apply the two authority checks in [P015-012](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grants)
@@ -704,7 +777,7 @@ local startup record, including at first import and after restore.
 | Proved state | Only admissible path |
 | --- | --- |
 | The exact pins in D1 preclude any admissible successor under D1 | Retain the actual predecessor. Require a later joint decision D2 under the same amendment authority. Bind the exact digest of D1, that predecessor, the corrected pins, a fresh key K3 and a later aligned boundary. Repeat the other [switch checks](#r2-switch) including the original retirement deadline. Rebuild and authorize the corrected successor from the predecessor. |
-| A valid, approved successor exists, even if only an offline office holds it | Follow [ordinary succession](#transitions) from that pack. Include it in the authenticated chain. Advance each changed target from its actual revision. Check the current predecessor's amendment powers and require fresh pack approval. Never issue a sibling from the old predecessor. Preserve acts already authorized under the intermediate pack. |
+| A valid, approved successor exists, even if only an offline office holds it | Follow [ordinary succession](#transitions) from the [selected assembly](#r2-file) of that successor. Wait for its proof if necessary. Include it in the authenticated chain. Advance each changed target from its actual revision. Check the current predecessor's amendment powers and require fresh pack approval. Never issue a sibling from the old predecessor. Preserve acts already authorized under the intermediate pack. |
 | Neither case is proved, or the accepted history is disputed | Withhold new authority. A local refusal, a missing file or lack of a startup receipt cannot establish the first case. Two competing decisions without an authorized replacement link suspend the affected scope. |
 
 On the first path prove that **every** pack under D1 must fail.
@@ -724,7 +797,8 @@ about the original. Nor does a defect confined to an enclosing
 pack that could be rebuilt under the same D1. Preserve the normal
 failure order at each stage. A refusal code alone cannot prove
 the contradiction. Withhold D2 on disagreement or any evidence
-of a competing accepted history.
+of a competing accepted history. The recovery tests inject an
+already binding defective D1 to exercise this failure path.
 
 If the content can pass, the prior approval procedure would
 have to prove both absence of valid approval and irreversible
@@ -784,6 +858,36 @@ contradicts the evidence. Suspend the affected scope and
 dependent successors. Apply the [pack recovery rules](#r2-recovery)
 to disputed pins.
 
+##### Signing and recovering one command {#r2-command}
+
+**F-03.** Before signing, durably reserve the command ID, exact
+input, intended position and prior heads under the exclusive
+writer. This pending state blocks competing decisions. It cannot
+fill an ordinal or appear as a decision in a cut. Require one
+recoverable signing operation that commits the exact signed entry
+to the order before releasing any signature or reply. Prove the
+mandate at signing and append. For a grant the entire possible
+interval from signing through durable entry must precede the
+exclusive epoch end. Do not start if this cannot be assured.
+
+On retry recover that result once, including after a lost reply.
+Refuse different input under the same ID. Only proof that **no
+signature was produced** and that completion is permanently barred
+can close a pending command without a decision. Retain the refusal
+for idempotent retry without consuming the ordinal. A new decision
+requires a distinct command. Never sign again to reconstruct a
+lost result.
+
+If a signature might exist outside the recovered order, fence
+the writer and defer dependent cuts, decisions and use. Even a
+signature known never to have left the signer fails the absence
+test. Require recovery of the original timely durable entry or
+the negative proof above. A late append cannot repair a missing
+entry. A proved signed decision contradicting a certified complete
+history suspends the affected chain. A signer unable to establish
+the outcome across a crash cannot qualify this path. Indefinite
+loss of availability is possible.
+
 ##### Return under the same key {#r2-return}
 
 Before the first resumed signature verify all three conditions
@@ -797,7 +901,7 @@ for the current key, including K2 after an ordinary outage.
    processes and copies at signing, even on a disconnected front
    or after restore. A lock on the restored database alone cannot
    establish this. Keep exclusion in force through each append.
-3. **Pending commands.** For each command in flight recover
+3. **Pending commands.** For each [command in flight](#r2-command) recover
    the signed entry in the order, even after a lost reply, or
    prove that no signature was produced and the command can
    no longer complete. An unknown outcome might be a signed grant.
@@ -816,7 +920,13 @@ two checks at a late start, a return or a change of key.
    continuing the prior floor. Verify the complete administrative
    order through the gap, including all stops. The opening cut
    attests that order even if the last epoch has no decision.
-   Never sign missed cuts later.
+   Never sign missed cuts later. Apply this rule to continuous
+   service too. If the signer cannot establish the complete prefix
+   at the scheduled instant, miss that cut. Later verification of
+   an authentic timely cut can allow its use within its interval.
+   It cannot create a cut or backdate an effect. If resolution
+   comes after a missed cut, wait for the next complete opening
+   cut before ordering a successor grant or late skip.
 2. **Use.** Both offices also require the complete chain through
    the selected epoch at the current cut. Each intervening ordinal
    needs its original grant or explicit signed skip. Defer on a
@@ -845,7 +955,8 @@ of why the decision is missing.
 2. **Order.** This is the next undecided ordinal. Prove the
    complete order from the independent floor, including stops
    and commands since the cut. Before **each** late skip settle
-   all prior commands in flight, even during uninterrupted service.
+   all prior [commands in flight](#r2-command), even during
+   uninterrupted service.
    Recover each signed entry or prove that no signature was
    produced and that the command can no longer complete. An
    unknown outcome defers signing. An unchanged cut alone
@@ -927,12 +1038,32 @@ separately from a missing link in a supplied chain.
 | NR08/11 · Late startup | Start the grant authority on time. Order G2 under the new key at 86405. At 86700 supply G2 and the new cut to the restarting office. With a proved continuous binding at 86400 and current unused allowance, allow a ticket subject to the other checks. With only a new enrollment at 86700, defer first credit to 172800 at the earliest. Never reconstruct q from the old profile. |
 | NR08/11 · Late participant approval | Repeat late startup with a lawful binding from before 86400 that remains active throughout. Eligibility verifies opening and the current total privately. Withhold a ticket at 86700. After notice and participant approval of r4 at 86701, allow a fresh request at 86702 against that same total. With a gap in binding wait until at least 172800. With only the total unproved defer pending proof. Approval cannot create a balance. Apply [IQ02](../015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#credit-tests). |
 | NR10/11 · Split offices | Upgrade only eligibility, then only the issuer. The stale side cannot issue a ticket, consume or sign as applicable. Never complete a new issue. Repeat with one stale front, a lost reply and restored signer. No double charge or automatic refund. Preserve remedies. |
-| NR09 · Budget | Count one decision object in the single-change fixture and all dependencies under the [signature budget](#signature-budget). With two required composite signatures of two components each in one authority context, 252 other checks give 256 and 253 give 257. Only the former fits. With the same single decision object, 255 other objects fit and 256 exceed the bound. Expect `over-budget` at either 257th unit. Charge repeated contexts, bytes, key retirement and chain proofs separately as applicable. Measure recurring service cuts outside offline admission. |
+| NR09 · Budget | Isolate the direct plan. Count one decision object and all dependencies under the [signature budget](#signature-budget). With two required composite signatures of two components each in one authority context, 252 other checks give 256 and 253 give 257. Only the former fits. With the same single decision object, 255 other objects fit and 256 exceed the bound. Expect `over-budget` at either 257th unit. Passing this check alone cannot authorize D1. Charge repeated contexts, bytes, key retirement and chain proofs separately as applicable. Measure recurring service cuts outside offline admission. |
+
+#### Switch preconditions and file selection {#r2-boundary-tests}
+
+Use the migration clock and hold all other guards valid. Compare
+the prospective decision with the actual admission separately.
+Keep the r1 tests and the raw NR01 readers unchanged.
+
+| Case | Expected results |
+| --- | --- |
+| NR02/04 · Two policies | At 79000 give P a proved G1 and Q a complete order with no decision for 1 under K1. Withhold D1 for the common scope. Fill Q with an authorized ordinary skip at 79001 and repeat with cut 79200. Permit D1 with both proofs. Separately omit Q's suffix proof and defer. A stopped G1 still fills its position. |
+| NR02/11 · Scope race | Add Q with that gap before the D1 write and withhold D1. Reverse the order and withhold Q's addition, including after restore. A genuinely new order starting at 86400 needs no r1 decision. With a missing old position discovered after binding, retain retirement and defer that chain as in [the first covered epoch](#r2-empty-tests). |
+| NR09 · Two plans | In one authority context charge four component checks per decision. With 248 other checks the direct and recovery plans cost 252 and 256. Permit D1. With 249 or 250 they cost 253/257 or 254/258. Expect `over-budget` before signing D1 even though the direct path fits. No retirement follows from the refused proposal. Repeat at 254 and 255 other objects with one versus two decision objects. |
+| NR09/10 · Other limits | Keep the direct path within bounds. For each remaining limit separately place the correction at the bound, then one unit over. Permit only the former. Omit a required upper bound and defer. After binding D1 inject a repair over budget. Refuse it without restoring K1. A fitting D2 needs no third plan. |
+| NR02/04 · Same payload | Keep the ordinary Guardian rule, roster and assignments unchanged at three of five. Assemble one approved payload with ABC and ABD. Verify both quorums and distinct raw digests. Select ABC. Give one office ABC and the other only ABD. Stage only ABC and refuse ABD even with identical target pins. Supply ABC to both, then allow startup under the other guards. Repeat with ABD selected in a separate history. |
+| NR04/11 · No choice or conflicting choice | Without a proved selection admit neither assembly and withhold D2. With ABC selected, lose the writer's reply and recover ABC once. Refuse a second selection of ABD. Changing the version cannot open another position. Inject two authentic conflicting choices and suspend the chain in either order. Separately supply two distinct admissible, approved payloads from that predecessor and suspend. An invalid alternative cannot cause suspension. |
+| NR02/11 · Installation basis | Omit the prior appointment or allow two independent writers to select. Defer before D1. After selection roll back the writer's history. Defer any new choice without independent recovery of the floor. Recover ABC and replay it once. A choice contradicting a previously accepted pin suspends use. |
+| NR02/10/11 · Continuation | Restore one office from before selection and start another with no local history. Both must verify the same choice. With ABC selected, refuse a fully signed next pack linking ABD. Require the exact ABC link and the next step's own selection. No receipt transfers between files. Compare CLI and loader. Never advance on an alternate file, replay an effect or grant credit on retry. |
 
 #### Failed switch controls {#r2-recovery-tests}
 
 Run NR02/04/07/09–11 with D1 binding before 80000 for the switch
-at 86400. In this table let K1 sign its last cut at 86100.
+at 86400. Inject the defective binding for the contradictory
+case, with the old positions filled and correction capacity
+reserved. Select each valid successor independently after approval.
+In this table let K1 sign its last cut at 86100.
 For recovery to K3 prove that K2 never gains signing access,
 even on restore. Run [active K2 cases](#r2-return-tests) separately.
 Withhold new issuance throughout `[86400, 172800)`. Keep filing
@@ -978,10 +1109,13 @@ Replay the lost reply, restore and fork controls from
 | --- | --- |
 | NR02/10 · No request | Keep K2 running and all scheduled cuts current. Order neither G2 nor an ordinary skip. Expect the sequence above without restart or evidence of an outage. Repeat with approval for G2 delayed until 172800. Refuse fresh G2 and allow the same sequence. |
 | NR02/11 · Short outage | Interrupt only in `[100000, 150000)`. At 150000 verify all three [return conditions](#r2-return) before resuming cuts. Still order no G2. Expect the same sequence. Omit a return proof and defer despite an apparently empty local log. |
-| NR02/04/11 · Pending command | Keep K2 running. Submit G2 at 172750 and lose its reply. With an unknown outcome defer both the late skip and G3. Separately prove permanent cancellation without signature before cut 172800 and allow the sequence. Instead recover G2 recorded at 172799. Refuse the skip, link G3 to G2 after cut 172800 and allow fresh use at 173100. Never issue under G2. |
+| NR02/04/11 · Lost reply | Submit G2 at 172750. Lose the reply to its durable signature and entry at 172799. K2 includes G2 in cut 172800 on time. Verify that cut at 172800 and separately at 172801. Refuse the skip, link G3 to G2 after verification in the same tick and first permit use at 173100. Return the original G2 on retry. Never issue under G2. |
+| NR02/04/11 · Missed cut | Instead leave K2 uncertain at 172800. Sign no cut, skip or G3. At 172801 recover the original G2 entry from 172799. Refuse the skip. Open the first complete cut at 173100, then record G3 linking G2 in that tick. Defer through 173399 and first permit use at 173400. A signed cut 172800 claiming an empty position contradicts that G2. Suspend on either arrival order. |
+| NR04/10/11 · Signing crash | With the same command prove permanent cancellation without signature before cut 172800. Allow the positive skip sequence. Retry the cancelled command and retain the refusal. Reject a changed input under its ID. Separately inject a crash after signing with no recoverable append. Even with proof of no delivery, withhold the cut, skip and G3, including after rotation. Never backfill G2. Without the original timely entry this signed case remains blocked indefinitely. Such a signer cannot qualify. |
+| NR04/10 · Append boundary | At 172799 bound signing and durable append together. If append might reach 172800, defer before signing. With both proved at 172799 and cut 172800 on time, follow the lost reply case. |
 | NR04/10 · Expired grant | After cut 172800 request a fresh G2 in that tick and separately at 172801. Refuse each without occupying 2. Repeat with a request queued earlier but first presented for signing at 172800. After proved refusal permit the late skip and G3 in the same tick, with first use at 173100. Without late skip power still refuse G2, refuse the skip and defer G3. |
 | NR04/10 · Scope and time | At 172799 refuse to use late skip power for 2. With bounds `[172799, 172800]` defer and sign neither G2 nor the late skip. At 172800, after closing 2 but before G3, refuse a late skip for 3. Separately allow an ordinary skip for 3 only with ordinary power. Queue an ordinary skip for 2 before its end and first try to sign it at 172800 without late skip power. Refuse it. |
-| NR02/04 · First covered epoch | In a separate run leave 1 undecided under K1. At 86400 refuse an r2 late skip for 1 even with a complete order and explicit power for r2. Defer G2. Conversely, in the [D2 case](#r2-recovery-tests) with G1 and no decision for 2, permit K3 to close 2 after cut 172800 even though K3 starts only then. |
+| NR02/04 · First covered epoch | Inject a binding D1 despite a missing r1 decision for 1, bypassing only the [precondition](#r2-before-change). At 86400 refuse an r2 late skip for 1 even with a complete order and explicit power for r2. Defer G2. Conversely, in the [D2 case](#r2-recovery-tests) with G1 and no decision for 2, permit K3 to close 2 after cut 172800 even though K3 starts only then. |
 | NR02/11 · Two empty epochs | Keep K2 running with no decision for 2 or 3. After cut 259200 persist the skip for 2, then lose the reply to a skip command for 3. While its outcome is unknown defer another skip and the grant for 4. Recover the durable skip for 3 in that tick. Link the grant for 4 to it once. First permit use at 259500. |
 | NR09 · Live cost | Compare uninterrupted service with the short outage. Charge settlement at each late skip and return evidence at actual resumption. Neither path requires a proof of outage duration or a new offline approval. |
 
@@ -1029,14 +1163,14 @@ only while still independently authorized.
 | Case | Input and expected result |
 | --- | --- |
 | NR01 · r2 | Replay RP09 and both raw readers unchanged. Four valid shapes parse even with targets for a different profile. No view choice or activation follows. Reject a fifth policy key outside the closed grammar. |
-| NR02 · r2 | Under independently admitted r2, run the fresh AP01 comparison. Approve at +3 h. Import just before +4 h as pending. Activate at verified startup at +4 h. Separately run [migration](#r2-migration-tests), [failed switch](#r2-recovery-tests), [empty epoch](#r2-empty-tests) and [return controls](#r2-return-tests) under their named NR cases. |
+| NR02 · r2 | Under independently admitted r2, run the fresh AP01 comparison. Approve at +3 h. Import just before +4 h as pending. Activate at verified startup at +4 h. Separately run [migration](#r2-migration-tests), [switch preconditions and file selection](#r2-boundary-tests), [failed switch](#r2-recovery-tests), [empty epoch](#r2-empty-tests) and [return controls](#r2-return-tests) under their named NR cases. |
 | NR03 · r2 | Remove only the required view artifact and expect `missing-proof`. A changed canonical view under the original pins gives `digest-mismatch`. |
 | NR04 · r2 | In N01 keep A and B. In C repeat the stale cell, missing column and notice controls and substitute 3 for 4 in one pin with its own valid artifact, then swap sides. In D supply matching pins and bytes for r3, or re-sign altered r4 omitting V5, the V4 extension, only the work cutoff or only the earlier hold limit. Separately allow first credit at first request instead of opening. With both readers installed expect `view-conflict` even with identical cells. Test r4 against r1 selection as well. Missing validator support gives `unsupported`. |
 | NR05 · r2 | Repeat N16. Reject common backup control, a wider settlement recipient or retention of private mappings after L. |
 | NR06 · r2 | Repeat AP02 limits. Reject a demand for an individual closure proof in the pack. Withhold an upgrade without prior amendment authority. |
 | NR07 · r2 | Run the upgrade above. Require new authorization for M/2 and S/2. Refuse M/2 with S/1. Test unchanged controls and a changed controller. |
 | NR08 · r2 | Check unchanged I2 expiry and the original evidence clocks privately. Reject a recreated quota, lost work limit or a changed marker horizon at the responsible service. |
-| NR09 · r2 | Repeat all r1 budgets including 256/257 before approval checks. Measure the larger view and actual dependency graph under P105-019. No assumed fit or extra allowance for a second profile. |
+| NR09 · r2 | Repeat all r1 budgets including 256/257 before approval checks. Check both plans before D1. Measure the larger view and actual dependency graph under P105-019. No assumed fit or extra allowance for a second profile. |
 | NR10 · r2 | Compare shared fields under each profile in CLI, G4, signed import, loader, enrollment and service projections. Omit only V5 from the displayed notice. Block affected enrollment even with correct pack bytes. Change the trusted profile between G4 and G5. Stop signing and repeat review. Never expose a private counter or a closure reason. |
 | NR11 · r2 | Interrupt on both sides of startup. Before commit recover only valid prior authority. After commit restore an old r1 snapshot or supply a successor with r3 pins. Recover the r2 floor independently or suspend new use. Reject downgrade. Repeat without startup at the agreed boundary. No new issue under r1. After verified late startup allow only prospective work under r2. With no authorized change, a rejected draft alone leaves a valid r1 usable. Verify a historical r1 act without reopening issuance. After activation try to finish an r3 epoch with the r4 closure buffer. Refuse that use even with a valid r2 startup. Preserve only the original closure rights and deadlines. |
 
@@ -1118,6 +1252,21 @@ Refuse new grants for elapsed epochs without filling the gap.
 An authority can still delay a decision and leave participants
 waiting instead of announcing a skip in advance. The order shows
 the delay. No cause field or extra access follows.
+
+**F-01–F-04 · Owner choices for the candidate, 2027-01-02.**
+Include [old positions and the D2 reserve](#r2-before-change),
+[exact selection](#r2-file) including the [P105 installation rule](../105-swarm-genesis-founding-ceremony.md#nymosium-file),
+[recoverable signing](#r2-command), [boundary tests](#r2-boundary-tests)
+and [cut timing](#r2-empty-tests) in the joint review. Check
+preconditions before losing the only authority able to finish
+r1. A smaller direct plan can fit while excluding repair.
+Requiring one selected file costs an independent installation
+proof but preserves exact previous links across offices. Treating
+different signature sets as interchangeable would break those
+links. Silence after signing cannot prove an ordinal free.
+The cost of incomplete evidence can be a missed cut or a
+permanent halt. Qualify actual signing, installation and recovery
+separately. Preserve the earlier mandate and late skip decisions.
 
 For this comparison include the IQ02 opening and continuity
 controls at `c4e9f635` and the SW02 approval and receipt expiry
