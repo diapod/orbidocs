@@ -643,9 +643,13 @@ without a continuous total waits until at least the next opening,
 including the first enrollment, a return after a gap and loss
 of state. An uninterrupted change preserves the balance and work
 count. In NR11 an office without a current grant cut
-cannot issue under the previous profile. Keep withdrawal and
-protected reporting available. Exercise IQ03 and IQ07 separately
-at the offices. No private totals reach the counter or readers.
+cannot issue under the previous profile. Under proposed P076-048 r2,
+an [empty epoch](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
+can delay new tickets even during uninterrupted service. Both
+offices wait for a current cut covering the signed skip and the
+next grant. Keep withdrawal and protected reporting available.
+Exercise IQ03 and IQ07 separately at the offices. No private
+totals reach the counter or readers.
 
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.md`

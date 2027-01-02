@@ -365,6 +365,14 @@ head separately. Repeat after a successful epoch 2 with a later
 outage and first fresh use at 259500. Preserve the writer's
 order, both offices' charges and the EC02–03 controls.
 
+In WB01/05/10 compare [empty epoch 2](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
+under continuous K2 with a short outage ending at 150000.
+Expect the same first usable cut at 173100. With a G2 command
+at 172750 defer on an unknown result even without a restart.
+Recover G2 recorded at 172799 and require G3 to link it.
+Separately refuse a new G2 at 172800 without filling the gap.
+Remove late skip power and verify G3 stays pending in that case.
+
 Compare restoration after a one-sided refund with a full refund
 in IQ03. In IQ07 charge work across both fronts after either
 outcome. Run IQ04 with both L purposes proved and with each

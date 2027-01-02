@@ -773,19 +773,27 @@ release an ordinal. After a [failed switch](076-federation-identity-and-network-
 both offices require current coverage, the intervening grants
 or skips and every applicable stop. Keep the outage in the trace.
 In the P076-048 r2 candidate the issuance target designating
-the current key must explicitly authorize [a late skip](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip)
-before that key can close a missed epoch. Apply this to every
-interruption under r2. Verify the [existing P015 order](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grants)
+the current key must explicitly authorize [a late skip](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip).
+On migration the rule starts with the epoch opening at K1's
+binding end, even if the successor starts later. Verify the
+[existing P015 order](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grants)
 through each former signer's terminal head. Prove exclusion
 for a key that never had access. On [same-key return](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return)
 require an intact history, exclusive access through the writer
 at signing and resolution of every command in flight.
-Append one signed decision per proved empty, elapsed epoch.
+
+Before each late skip settle pending commands even if the key
+ran continuously. Defer on uncertainty. Append one signed skip
+for the next fully elapsed epoch only when the complete order
+proves it has no decision, whatever the cause. Refuse a fresh
+grant at or after its epoch end without occupying the ordinal.
+A grant recorded before then keeps its place even if delivered late.
 Keep the two predecessor links. The opening cut can attest a
 complete log before every ordinal has a decision. Both offices
 defer use until a current cut covers the whole required chain.
 Repeat EC02–03 for ordinary rollover without restart separately
-from the [interruption controls](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests).
+from the [empty epoch](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
+and [return controls](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests).
 
 ### Routes for accountable issuance (DOK-03 candidate) {#whisper-routes}
 

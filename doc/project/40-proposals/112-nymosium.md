@@ -298,6 +298,10 @@ another allowance. Preserve the original deadlines for remedies.
 After a [late skip](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip)
 both offices wait for a current cut covering the skip and grant.
 The skip alone cannot authorize reservation or issuance.
+In [both empty epoch histories](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
+check the same elapsed interval, complete order and current
+power. Neither office needs a cause or a participant record
+to establish the absence of a grant.
 Apply the [return checks](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests)
 also when the same key resumes. Preserve charges and deadlines.
 Resolve conflicting evidence within the existing office views.

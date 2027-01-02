@@ -381,7 +381,9 @@ pack. Do not offer a ticket on the scheduled date alone.
 In the [r2 return cases](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests)
 keep the offer disabled at 172800 and 173099 when the skip and
 grant follow the opening cut. At 173100 recheck the full service
-decision even when the key is unchanged.
+decision even when the key is unchanged. For [an empty epoch](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
+repeat with uninterrupted service. Show the same wait without
+claiming an outage. An unresolved command still blocks the offer.
 In IQ02 compare first enrollment with re-entry after a gap
 and after state loss. Explain the wait before enrollment and
 show the same earliest opening.

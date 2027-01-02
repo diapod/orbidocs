@@ -678,8 +678,11 @@ show the interruption until the service confirms a usable grant.
 Repeat on [return under the same key](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests)
 and after a later outage. An opening cut without a decision for
 the missed epoch still leaves new tickets unavailable.
-A replacement date alone gives no promise of a ticket. Keep
-remedies available throughout.
+Repeat with [no outage and no grant](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests).
+Show the wait for current authority. Never infer a key failure
+from a missing decision. Promise no ticket on the strength of
+a replacement date or the next scheduled cut. Keep remedies
+available throughout.
 
 Before enrollment and on material change render the
 [P112 role and knowledge matrix](112-nymosium.md#knowledge-matrix)

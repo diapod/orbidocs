@@ -388,6 +388,11 @@ and continued K2 authority under the same approved target.
 Preserve the accepted intermediate pack wherever it exists.
 After a lost reply check G2 ordered at 86405 on both paths
 with active K2. A new pack cannot establish a missing suffix.
+For [empty epochs](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
+compare the same approved target with continuous K2 and with
+a return at 150000. Expect identical late skip power at the
+loader. At signing defer on an unresolved G2 in either history.
+An expired grant request cannot fill the position.
 Charge the actual evidence at the stage that verifies it.
 No earlier stage can require a future head.
 Require the corresponding NR09 report before D9. The service

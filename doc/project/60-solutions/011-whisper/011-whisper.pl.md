@@ -692,8 +692,12 @@ bez ciągłej sumy czeka co najmniej do otwarcia następnej epoki.
 Dotyczy to pierwszego zapisu, powrotu po przerwie i ponownego
 zapisu po utracie stanu. Zmiana bez przerwy zachowuje saldo
 i licznik pracy. W NR11 urząd bez bieżącego cięcia grantu nie może wydawać
-certyfikatów według poprzedniego profilu. Zachowaj możliwość
-wycofania źródła i dokonania chronionego zgłoszenia. Sprawdź
+certyfikatów według poprzedniego profilu. W projekcie P076-048 r2
+[epoka bez decyzji](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
+może opóźnić wydanie nowych biletów także przy ciągłej pracy.
+Oba urzędy czekają na bieżące cięcie obejmujące podpisaną decyzję
+o pominięciu epoki i kolejny grant. Zachowaj możliwość wycofania
+źródła i dokonania chronionego zgłoszenia. Sprawdź
 IQ03 i IQ07 osobno w obu urzędach. Licznik i czytelnicy nie
 dostają prywatnych sum.
 

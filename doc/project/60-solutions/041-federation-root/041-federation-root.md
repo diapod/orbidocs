@@ -358,8 +358,11 @@ For [late skips](../../40-proposals/076-federation-identity-and-network-selector
 expose only powers in the target designating the current key.
 Verify the same live target on [return without rotation](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return).
 The loader cannot infer an empty epoch from a cut or a restart.
-P015 enforces the single order at signing and resolves pending
-commands before resuming. Defer on uncertainty, even on rotation.
+For [continuous service and recovery](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
+admit the same power under the same target. P015 enforces the
+single order at signing and resolves pending commands before
+resuming and before every late skip. Defer on uncertainty, even
+on rotation.
 A higher pack version cannot restore r3 authority after activation.
 Preserve verification of earlier acts under their original pins.
 
