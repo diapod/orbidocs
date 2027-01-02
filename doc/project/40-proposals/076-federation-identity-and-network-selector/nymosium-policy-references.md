@@ -727,8 +727,13 @@ startup and restore, including on first contact.
 Before activating a non-Genesis r2 step compare authenticated
 statements from the grant authority, the [registry operator](#r2-command),
 eligibility and **every** designated issuer front for the same
-position, mandate and selected raw digest. Check each duty even
-where one office has two. Use the independent pin for Genesis.
+position, mandate and selected raw digest. Take the duties and
+sites from the verified **incoming** file. Check each duty even
+where one office has two. Replacing a lost front requires the new
+front's statement and proof of the old front's exclusion, never
+the lost front's approval of its own removal. Preserve the full
+history and any duty to account for earlier accepted pins during
+a dispute. Use the independent pin for Genesis.
 Bind each statement to that site's verified staging result and
 prior accepted floor. Require the complete, agreeing set before
 any site activates. Missing comparison defers activation. A
@@ -737,8 +742,11 @@ proofs. Preserve the comparison with the choice and floor.
 A late site may replay this evidence for the unchanged step
 after verifying its own current floor and all startup guards.
 A restored stale copy cannot attest a fresh match. Recheck
-membership and the absence of a superseding dispute or resolution
-at activation. Repeat the comparison on any such change. Keep it
+membership and require current evidence from the designated
+sites that no dispute or resolution supersedes the comparison,
+including at first contact and on restore. Defer without it.
+After reconciliation require the resolution and repeat the
+comparison with its record and selected file. Keep this check
 on the management path with no participant or case data.
 
 This check cannot guarantee simultaneous installation. An
@@ -925,6 +933,31 @@ history and suspend on authenticated conflict as below. Neither
 a report nor this copy can confirm an entry, repair a fork or
 replace the registry.
 
+**Registry outage (F012).** No new grant, skip, stop or closure
+can commit without the registry. A fresh cut over an unchanged
+order can still open on schedule during uninterrupted signing
+service. Use the last independent checkpoint and its proofs only
+when the grant authority can establish an unbroken continuation
+through the cut under the same exclusive writer. Every possible
+write must pass its durable reservation barrier **before** it
+can reach the registry. Serialize that barrier with the cut.
+Bind the last independently verified head to the corresponding
+reservation history with all earlier operations settled. Require
+no later reservation, unresolved stop or change of writer through
+the snapshot. Account for all paths including failover. Silence
+and matching copies cannot establish this.
+
+Sign the new cut with that head. Both offices verify the current
+cut against the independent evidence and their floors. The issuer
+also checks its copy. No new registry reply is needed for an
+unchanged entry. On any gap withhold the cut. A returning signer
+or restored registry still needs [independent recovery](#r2-return).
+Reconcile the registry before resuming writes. A stop obligation
+arising during the outage must reach the barrier and hold the next
+affected cut even if reservation cannot finish. If stop coverage
+cannot be established, miss the cut. Other duties of a failed
+office do not transfer.
+
 **Evidence.** Keep this order independent of participant demand.
 
 Bind the command ID, P, kind, position, exact signed entry
@@ -984,31 +1017,25 @@ prior outcome but cannot append on behalf of the retired key.
 [EC03](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grant-orders)
 an authentic signed contradiction suspends the disputed scope
 and its dependent successors **with or without** confirmation.
-This includes a late copy incompatible with another signed G2,
-a confirmed skip, proved closure of its command or a certified
-complete history. A second signature on identical terms cannot
-substitute for the confirmed bytes.
+Compare the signed decision at the disputed position, including
+authority, scope, kind, terms and both links. Suspend on conflicting
+content, including a G2 against a confirmed skip or a fork from an
+old head. This test needs no attribution to a command ID.
 
-To attribute a copy to a closed ID without a confirmed entry,
-require authenticated evidence from the protected write binding
-that ID, mandate, position and exact signed bytes together.
-A registry attestation of the pending write's digest can
-identify the source of the observed copy only if the complete
-history attributes those bytes uniquely to that ID. Do not
-assume signature bytes are unique. If a confirmed entry under
-another ID has identical bytes, its proof still covers that
-entry. To establish a release from the closed ID require
-independent evidence of that particular release, such as an
-authenticated transfer record from the protected signing
-boundary binding the outgoing bytes and the closed ID. A caller
-label or an attestation of computation alone cannot do this.
-Absent such evidence keep the confirmed entry and investigate.
-An unknown registry history still defers.
+**Matching copy (F011).** When A closed and B committed the same
+decision, keep only B and its exact bytes, proof and digest. Even
+proof of a separate release from A cannot turn identical terms
+and links into a fork. Report and investigate that release as a
+signing failure. A different signature never inherits B's inclusion
+proof. A second delivery of B never installs it twice. Keep ID
+closure and incident evidence outside G, U and participant records.
 
-This incident evidence is optional for routine operation. It
-cannot confirm a decision and is not required to close an ID.
-Keep it outside G, U and participant records. Always check
-for conflicting terms or order independently of attribution.
+If the copy arrives first, seek the complete order. A closed A
+alone cannot exclude a confirmed B. Defer on incomplete evidence.
+If the complete history proves the position empty after closure
+and a signed copy escaped that closed operation, suspend as for
+a contradiction of that history. Never use that copy or skip
+over it. Evidence of computation alone is no such release.
 Investigate any release outside the signing boundary.
 Use only independently covered uncontested earlier authority,
 including all applicable stops. An invalid signature alone cannot
@@ -1054,9 +1081,11 @@ Resume prospectively on the unchanged P015 schedule. Distinguish
 two checks at a late start, a return or a change of key.
 
 1. **Opening cut.** Require an independently current checkpoint
-   continuing the prior floor. Verify the complete administrative
-   order through the gap, including all stops. The opening cut
-   attests that order even if the last epoch has no decision.
+   continuing the prior floor. During a registry outage apply
+   the [unchanged order check](#r2-command) only if the signer
+   remained in service. On recovery verify the complete order
+   through the gap, including stops. The opening cut attests
+   that order even if the last epoch has no decision.
    Never sign missed cuts later. Apply this rule to continuous
    service too. If the signer cannot establish the complete prefix
    at the scheduled instant, miss that cut. Later verification of
@@ -1215,9 +1244,15 @@ record. The ordinary threshold is three. Run each row independently.
 | NR04/11 · Hidden choice | Have ABC vote X in round 1 and lose the reply. Round 2 promises CDE must carry X through C. D and E alone cannot choose Y. Restore C without its vote record. Exclude C until recovered. With only DE available defer. Recover C and select X again with CDE. Expect one transition. |
 | NR04 · Bad assembly | Inject a purported choice whose exact file violates a mandatory rule, proved by its pinned bytes. Ignore it with proof and select a valid repair under D1 in a higher round. Substitute missing evidence, a damaged copy or later expiry for that proof and forbid replacement. |
 | NR04/11 · Equivocation | Give A two signed proposals in one round. Require closure by all remaining seats, exclude A and keep threshold three. With one closure missing wait. With all four and proof of no possible selection, open round 2 under B. Separately select X by ABC in round 1. In round 2 let C falsely promise no vote to B alongside truthful D and E. Inject a selection of Y by CDE. Suspend in both orders, even if one arrived before startup. Do not rely on intersection alone. |
-| NR04/11 · Reconciliation | In that conflict account for both branches and exclude C. With all floors proved and only X accepted, allow only X with three remaining votes in the recovery round. With no pin proved present or absent at one offline office wait. With proved nonacceptance everywhere allow one valid assembly by the same procedure. With both X and Y accepted stay suspended, even with unanimous votes or D2. |
+| NR04/11 · Hidden vote | A proposes X and Y in round 1 and withholds its vote. Collect all four other closures. BC voted X, DE abstained. Repeat with D voting Y. In both runs only X could have reached three. No proof of selection yet. Require X even with promises BDE. Refuse Y. Lose B before voting and carry X in round 3. Let CDE select X. Reveal A's vote for X or Y late, once before and once after recovery. An earlier quorum for X selects the same file. One extra vote for Y never suffices. |
+| NR04/11 · Two possibilities | Instead let BC vote X and DE vote Y. Neither quorum is proved. Either is possible. Exclude A. Omit one closure or one site statement and stay suspended. With complete fencing and no prior acceptance allow B in round 2 to propose X. Let BCD select X. Reveal A's vote for Y, completing the old ADE proof. Preserve X even on restore. Repeat with that vote known before reconciliation and the same closed histories. Require the same record and result. |
+| NR04/11 · One pin in the split | Give one site an accepted Y with ADE proof. Require Y throughout reconciliation and forbid X even if ABC proof appears later. With another site already on X stay suspended. With a previously concealed acceptance contradicting the signed floor, suspend on discovery. |
+| NR02/04/11 · Fresh installation | After resolution for X give a new site the old Y proof and an obsolete matching comparison. Withhold activation. Supply current proof of resolution, the X selection and a fresh complete comparison. Admit X alone. Repeat from a stale backup. |
+| NR04/11 · Reconciliation | In the false-promise conflict between ABC for X and CDE for Y, account for both branches and exclude C. With all floors proved and only X accepted, allow only X with three remaining votes in the recovery round. With no pin proved present or absent at one offline office wait. With proved nonacceptance everywhere allow one valid assembly by the same procedure. With both X and Y accepted stay suspended, even with unanimous votes or D2. |
+| NR04/11 · Common record | For ABC on X and CDE on Y above, exclude C. Give AB and DE the same complete signed closures and floor statements in opposite orders. Require one identical record, even on restore. Substitute a partial set or two conflicting statements by one site. Neither half may bind or vote on that basis. Replaying a closure under a later proposer cannot change the fence. |
 | NR04/11 · Interrupted reconciliation | Use the two choices above with only X accepted. Exclude C. Skip round 3. In round 4 D collects promises ABD. D's old Y vote is evidence only. Require X and reject a Y proposal. Let ABD choose X and lose the reply. In round 5 E collects promises BDE. Require X through B and D. Repeat with no accepted pin and X chosen in round 4. Refuse a fresh choice of Y in round 5. A changed or missing reconciliation record keeps the suspension. |
 | NR02/10/11 · Before startup | Compare X at both offices, both fronts, the grant authority and the registry. Repeat with a separate registry operator. Omit one result and defer. Give a front Y and block startup. Restore that front with the authenticated X comparison and a current floor. Start on X only. A second urgent change must link X, even before anyone uses it. No restart can postpone K1 retirement. |
+| NR02/11 · Lost front | X replaces front L by M. Prove L excluded and all required history intact. With the full incoming set including M, start without L. Substitute L's old statement for M's or omit proof of exclusion and defer. In reconciliation, an unknown floor at L still blocks resolution. |
 | NR09 · Choice cost | Charge three dual votes as six checks in the chain and combined plan, four as eight. Count all other required proofs too. Repeat with one more check than each limit permits. Refuse before verification. Count actual policy dependencies separately in J. The isolated 248/249/250 controls above keep their other checks fixed. |
 
 #### Failed switch controls {#r2-recovery-tests}
@@ -1300,12 +1335,14 @@ as independent controls under the original rules.
 | NR04/11 · Closure race | Race closure against a valid append at 172799. If closure wins, the late writer cannot append, even on restore. If append wins, return the original entry and refuse closure. Retry each ID at 172799 and 172801. Same outcome, no second signature. Missing suffix, unknown writer or uncertain outcome defers both operations. |
 | NR02/10/11 · Late resolution | Leave the result unknown at 172800. At 172801 prove absence and close the ID. Refuse a fresh G2. First open at 173100, then record the skip and G3. Defer through 173399 and permit fresh use at 173400. If instead the 172799 entry is recovered, link G3 to it without a skip, same first use. Rotation changes neither result. |
 | NR02/04/11 · After append | Confirm G2 at 172799. Crash before sending and separately after sending. With an intact cut at 172800 recover the same entry and proof on either side of the boundary. Refuse the skip and use G3 no earlier than 173100. Releasing a pending signature outside the protected write before confirmation fails the signing control even if nobody uses it. |
-| NR04/11 · Late copy | Deliver independently seeded evidence of a confirmed skip and an incompatible signed G2 in both orders. Repeat against a different signed G2 and against a proved closure. Supply the conflicting copy with and without confirmation. On detecting the conflict suspend epoch 2 and successors. Neither a cut nor restart clears it. Never authorize a skip against known G2 evidence. Refuse a forged copy without suspending a valid chain. |
+| NR04/11 · Late copy | Deliver independently seeded evidence of a confirmed skip and an incompatible signed G2 in both orders. Repeat against a different signed G2 and against a proved closure with an escaped copy and a proven empty position. Supply the conflicting copy with and without confirmation. On detecting the conflict suspend epoch 2 and successors. Neither a cut nor restart clears it. Never authorize a skip against known G2 evidence. Refuse a forged copy without suspending a valid chain. |
 | NR04/11 · Matching copy | With no contradictory evidence defer on a bare signed G2. Recover the exact confirmed entry and replay once. Substitute another valid signature over identical content. It neither inherits the inclusion proof nor shows conflicting terms. Preserve the confirmed bytes and both links. Investigate the second signature. |
-| NR04/11 · Two IDs | Close A at 172760 after computing a signature. Confirm B for identical terms at 172780 with different signature bytes. Supply a late copy of the first signature. A claimed ID alone cannot contradict B. Retain B and investigate. Add authenticated pending-write evidence tying that exact copy to closed A. Suspend under EC03 even without confirmation for A. Repeat with incompatible G2 terms and no ID evidence. Suspend on the terms alone. |
-| NR04/11 · Identical bytes | Repeat the two-ID case with byte-identical signatures. Verify the pending digest for A and the confirmed entry for B. Deliver the authorized B reply twice. Retain one B, even if a caller labels the replay A. Now prove a separate release of those same bytes from A with authenticated transfer evidence. Suspend even if B arrived first. Reverse arrival order. Once the conflict is proved, B cannot clear it. |
+| NR04/11 · Two IDs | Close A at 172760 after computing a signature. Confirm B at 172780 for the same position, authority, terms and links with different signature bytes. After 172780 present the A copy and B proof in both orders. Defer while missing proof. Even with proven release from A keep only B and its digest, report the incident and fail the release control. Change the terms, then just one link. Suspend in either order without needing ID evidence. |
+| NR04/11 · Identical bytes | Repeat with byte-identical signatures. Deliver B twice and mislabel one reply A. Install B once. Prove separate release from A. Report and investigate, still keep one B in both arrival orders. Separately omit B from the actual order. Prove closure, the escaped copy and the empty position in the complete history. Suspend and forbid a skip. With only evidence of private computation use the Before append result. |
 | NR02/11 · Skip | Interrupt a late skip after computation. Prove closure before the next cut and record a new skip under a fresh ID with all powers rechecked. Permit one G3 linking the confirmed skip. If the first skip committed, recover it and refuse a second. |
 | NR02/04/11 · Stop | In a separate run give G2 valid coverage at 86400. Reserve an authorized stop at 86500, interrupt before append and close only its ID. Miss cut 86700 and defer use on both fronts, also after restore. At 86701 confirm the replacement stop without that cut. Refuse use at 87000 under the covering cut. Without resolution withhold that cut too. Contrast a stop confirmed at 86500 despite reply loss. Refuse from cut 86700 and reject attempted revival. |
+| NR02/10/11 · Registry offline | Start from the positive G3 control. Lose only registry service in `[200000, 200900)`. With the unchanged checkpoint, continuous exclusive signer and complete reservation and stop history, sign cuts 200100, 200400 and 200700. Both offices can use G3 under those fresh cuts. No new entry can commit during the outage. With the entire eligibility office down, no new qualification either. |
+| NR02/04/11 · Missing continuity | Repeat with a pending stop at 200050, an unknown reservation or a break in writer exclusion, separately. Miss all three cuts. Defer at 200100 on both fronts. Restore the registry at 200900 from before G3. Report the mismatch. With no verified continuation miss 201000 too. In the stop run instead recover fully and confirm the pending stop by 200999. Cover it at 201000 and refuse G3. Never fill missed cuts. |
 | NR09/10 · Time and cost | Give an ordinary G2 request at 86405 a worst-case confirmation time of 86700. Defer starting it. Repeat with a bound of 86699 and otherwise valid inputs. Permit the attempt. Charge the mandate and recovery basis offline, measure confirmation, closure, lost cuts and service waits separately. |
 
 #### Late start, same key and succession {#r2-return-tests}
@@ -1469,6 +1506,17 @@ before startup. The project owner accepts the residual risk
 that two different accepted pins have no exit in r2. No change
 to the raw link, Genesis pin, C2 threshold or J1 power.
 
+**F010 · Owner choice for the candidate, 2027-01-02.** Carry
+the sole possible file without claiming a quorum. In the 2/2
+split allow reconciliation of two possible choices under the
+same mandate without requiring the excluded proposer's vote.
+Require the complete fence and site evidence. With one accepted
+file preserve it. With none, an ordinary quorum may choose an
+assembly even if a hidden earlier quorum for the other appears
+later. Keep both accepted pins blocking. Verify the new choice
+on first contact and restore. This scope still needs the P105
+and P113 assessment.
+
 **F009 · Owner choice for the candidate, 2027-01-02.** Include
 [confirmation and closure](#r2-command) and the [failure controls](#r2-confirmation-tests).
 P015 confirms the r2 decision boundary. This supersedes the
@@ -1482,7 +1530,12 @@ stop costs service until settled. In Alpha eligibility operates
 the registry under separate control from grant signing. Otherwise
 a separate operator is required. The issuer keeps its own copy
 and reports every mismatch. This adds a dependency on the registry
-at decision time. No change to P015-012 r1.
+at decision time. For F011 retain one confirmed decision on
+matching content even if the signing boundary failed separately.
+For F012 test unchanged cuts during a registry outage. Continued
+service requires proof of exclusive, uninterrupted control and
+complete stop coverage. Without it the next cut is lost. No
+change to P015-012 r1.
 
 For this comparison include the IQ02 opening and continuity
 controls at `c4e9f635` and the SW02 approval and receipt expiry

@@ -349,13 +349,17 @@ under the prior installation basis. Check the distinct r2
 mandate and the predecessor circle's ordinary quorum for one
 file in one round. Require [matching staging results](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-file)
 before activation. Commit the evidence with the raw pin and
-accepted floor at startup. Two valid quorums
+accepted floor at startup. Use the incoming assignments for the
+comparison. Require exclusion of a removed front. Two valid quorums
 on the same payload may produce different files. In NR02/04/11
 reject the alternate file and any later link through it. A
-missing choice withholds admission. Two authoritative choices
-suspend use. Preserve the same result after restore. Exercise
-lost proposals and conflicting votes separately from pack
-approval. Check reconciliation against all accepted floors.
+missing choice withholds admission. Conflicting choices suspend
+use. Preserve the same result after restore. Exercise lost
+proposals and conflicting votes separately from pack approval.
+Carry a sole possible file without treating it as selected.
+For two possible choices check reconciliation against all affected
+floors, including those of removed sites. At first contact reject
+an obsolete comparison even with a late quorum for the loser.
 Two different accepted pins have no recovery under r2.
 For [switch recovery](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery)
 verify D2 against D1 and the original predecessor only after

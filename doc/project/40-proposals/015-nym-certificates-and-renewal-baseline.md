@@ -808,8 +808,13 @@ complete order with all competing writers fenced. Neither a
 signature in memory nor a lost reply decides the outcome.
 Do not sign the same command again. Missing evidence defers.
 A contradictory authentic signature suspends under [EC03](015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grant-orders)
-even without confirmation. An unresolved administrative stop
-withholds dependent cuts across closure of its command ID.
+even without confirmation. A copy with the same decision and
+links leaves the one confirmed entry intact. Investigate any
+separate release. During registry loss require a fresh cut over
+the proved unchanged order under continuous exclusive control.
+Otherwise miss the cut. No new decision can commit during the
+outage. An unresolved administrative stop withholds dependent
+cuts across closure of its command ID.
 Allow the responsible authority to resolve it without waiting
 for a withheld cut. A confirmed stop stays irreversible.
 

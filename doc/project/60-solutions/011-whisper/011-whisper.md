@@ -649,7 +649,8 @@ can delay new tickets even during uninterrupted service. Both
 offices wait for a current cut covering the signed skip and the
 next grant. Both must verify the [selected pack file](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-file).
 Before activation compare the raw digest across the offices,
-issuer fronts, grant authority and registry. Two accepted pins
+issuer fronts, grant authority and registry designated by the
+incoming file. Two different accepted pins
 halt the chain. Eligibility keeps the registry with a separate
 key and no control over grant signing. Where this separation
 cannot hold, require an independent operator. The issuer keeps
@@ -657,6 +658,9 @@ its own copy and reports every mismatch. A lost reply leaves an
 independently confirmed grant in force within its term. A late
 conflicting signature suspends even without confirmation. An
 unresolved stop holds back cuts even after command closure.
+On registry loss no new decision can commit. A fresh cut may
+cover an unchanged order only with proof of continuous exclusive
+control, complete history and no pending command or stop.
 If the signer misses a cut while resolving an earlier command,
 wait for the next current cut covering the required decisions.
 Keep withdrawal and protected reporting available.

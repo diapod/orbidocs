@@ -393,12 +393,19 @@ require both offices to stage only the [selected raw file](../105-swarm-genesis-
 Verify the separate predecessor mandate and ordinary quorum.
 Test [F008](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests)
 with a lost proposer and a prior vote carried into a new round.
+After a double proposal distinguish a sole possible file from
+a proved quorum. Replace a lost front, checking the comparison
+set against the incoming file and the old front's exclusion.
 For RC09 lose the selection reply and restore a stale copy.
 Reject a continuation linking the other file even under valid
 signatures. Block startup on a missing or mismatched comparison
 between offices. Distinct accepted pins stay suspended.
 With one pin replay [interrupted reconciliation](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests).
-Verify the common record and carry only post-fence votes.
+Build the common record in both arrival orders, require the
+same result and carry only post-fence votes. In the 2/2 split
+repeat without either quorum proof. Fence every affected site
+and restore after a late vote completes the old losing quorum.
+Keep the resolution. A conflicting accepted pin still blocks.
 For RC10 charge three dual votes as six chain checks and count
 them in the total. Count recovery material where required and
 charge every dependency of the J policy plans under NR09.

@@ -352,7 +352,8 @@ Withhold D1 for one unfilled r1 ordinal or an oversized repair.
 Exercise [selection rounds](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests).
 Verify the predecessor circle's separate mandate and ordinary
 quorum. Compare the selected raw pin across both offices and
-all fronts before activation. Omit a comparison, then supply
+all fronts in the incoming file before activation. Test a
+replacement with the old front fenced. Omit a comparison, then supply
 a different assembly of the same payload to a restored office.
 Neither case permits activation or an advance of the floor.
 Two accepted pins keep the chain suspended.
@@ -393,8 +394,12 @@ Recover the exact confirmed entry or prove permanent closure
 of its ID in the complete order. Otherwise defer. A retry never
 signs again. Even without confirmation a late contradictory
 signature suspends under EC03. For identical terms under two
-IDs test the late copy with and without authenticated evidence
-of its origin. Keep a pending stop through closure and failover.
+IDs retain one confirmed entry in both arrival orders, even
+on proof of separate release. Report the incident. Drop the
+registry alone with an unchanged order. Require fresh cuts at
+200100, 200400 and 200700 under proven uninterrupted control.
+Repeat with a gap in reservations or stop coverage. Defer at the
+first missing cut. Keep a pending stop through closure and failover.
 Withhold affected cuts through resolution.
 Check that a replacement stop can commit during the hold.
 Separately refuse a new G2 at 172800 without filling the gap.
