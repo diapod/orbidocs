@@ -347,6 +347,12 @@ zero after a debit must fail. Include the opening cohort and
 service burst in WB10. During a profile switch check [NR11](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-migration-tests)
 at eligibility and both fronts. Losing the current grant cut
 stops dependent work even with valid status.
+In WB01 and WB05 replay a [staged G2](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-staged)
+with one compatible and one excessive scope. Compare old and new
+readers at 86400. In WB10 replay both [recovery histories](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
+with a missing epoch decision, a stale front and a lost reply.
+Keep the original grant digest and charges. Record the first
+usable cut separately from the startup time.
 
 Compare restoration after a one-sided refund with a full refund
 in IQ03. In IQ07 charge work across both fronts after either

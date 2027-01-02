@@ -363,11 +363,19 @@ G with r3 as the original control. For RC08–RC10 repeat the J
 portion with the [r2 authorizations](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-transition),
 including fresh r4 and an authenticated change from r3.
 Compare staged and surviving authority after interruption.
-Use a separate upgrade branch for the signed change and
-grant-key rotation. Pack D's ordinary issuance revision alone
+For the signed change and grant-key rotation start a separate
+federation with the full J1 already pinned in M/1. Keep that
+pin in M/2. With the original, narrower M/1 refuse the change
+even if both signers agree. Pack D's ordinary issuance revision alone
 cannot change the profile. Test an unexpired r1 prefix without
 the update at the first new cut. Check the old reader's loss
 of issuing authority separately from pack chain verification.
+In [failed switch trials](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
+repeat RC08–RC10 on both histories. Compare the linked correction
+from the original predecessor with succession through the approved
+intermediate pack. Include each required decision and retirement
+proof in its owner's budget. An offline reader missing the
+intermediate pack cannot select the shorter chain on its own.
 Require the corresponding NR09 report before D9. The service
 fixtures and budgets do not change.
 

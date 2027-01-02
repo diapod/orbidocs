@@ -531,7 +531,11 @@ For the r2 test family preserve P113-001 r4 decision rules and
 P051-022 r3 procedures. Use a **distinct** AP01–02 comparison
 with the r4 view in M and accountability. Keep J1 adoption of B,
 U1, exclusion, warning, service, appeal, correction, R and D rules.
-The upgrade requires the separate J1 scope below.
+In J the upgrade requires the separate J1 scope in the instrument
+already pinned by M/1. Keep that instrument fixed through the
+change. A federation whose J1 covers only adoption of B cannot
+upgrade by this route. Any future succession of J1 needs a
+separate P113 rule for its source of authority and continuity.
 The [P113-001 decision](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#revision-4)
 pins P112 r3 for J. The [P051-022 review](../051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions)
 does not cover the additional clocks. Require a fresh, recorded
@@ -573,8 +577,10 @@ checks separate.
    and complete view digests, exact old and new target pins,
    signing mandate and scope, affected issuance scopes and
    exclusive end of old issuing authority.
-   The same instant starts the new term. Verify the decision's
-   purpose, quorum, time and status under the previous mandate.
+   For an ordinary switch the same instant starts the new term.
+   A [failed switch](#r2-recovery) can leave a gap before a
+   replacement term. Verify the decision's purpose, quorum,
+   time and status under the previous mandate.
    Supply it as [offline evidence](#evidence) with the successor,
    including on first import. No fifth key, enclosing successor
    digest or per-epoch approval chain. Require it at G4, recheck
@@ -582,7 +588,7 @@ checks separate.
    in authenticated transition history. A proposal alone has no
    effect. Missing authority, a fork or a broken binding cannot
    authorize the change. In J require A1 and A2 together under
-   the [extended J1 scope](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change)
+   the [full J1 pinned by M/1](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change)
    on this one statement, independent of their approval of B.
 2. **Check authority now.** Reuse the [P015-012 administrative cut](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grants).
    In the J upgrade the issuance target at revision 2 under
@@ -594,12 +600,7 @@ checks separate.
    rotation under the old pin. The grant authority cannot choose
    the profile. No change to the signed cut or its schedule.
 
-Verify the grant signer's authority at signing. Use authenticated
-order and time evidence. Separately check the right to adopt the
-grant now. A cut cannot repair an unauthorized signature.
-A signer change cannot rewrite a staged decision or free its
-ordinal. Distinguish late delivery from late signing in
-[NR02/10](#r2-migration-tests).
+The [staged grant check](#r2-staged) applies to both offices.
 
 Obtain each signed head on the ordinary management path,
 independently of demand. Verify the complete prefix and the
@@ -657,6 +658,92 @@ authority even under a higher pack version. Continue verifying
 earlier acts under r1. Preserve [stage separation](#validation)
 and current checks on every new effect. There is no live fallback.
 
+#### Grants ordered before the switch {#r2-staged}
+
+Apply the two authority checks in [P015-012](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grants)
+to the **same immutable decision**. Keep the grant's original
+policy revision, predecessor, signer, bytes and digest. The new
+issuance target has its own revision. Equality of those revision
+numbers is neither required nor sufficient.
+
+1. Establish the signer's power under the target then in force.
+   Prove the order and time of the entry, including its position
+   before retirement. Delivery time and a date supplied by the
+   signer alone cannot establish that fact.
+2. Verify present authority to adopt the grant under the successor.
+   Require the same logical authority, P, ordinal, interval and
+   predecessor, with the **entire** set of tuples and bounds
+   authorized by the new target. Require the exact entry in the
+   transferred order, the current successor cut and every
+   applicable stop. A new cut cannot cure a bad signature.
+
+Before approving a switch, compare all decisions already ordered
+for affected epochs against the proposed target. Withhold approval
+on a mismatch or incomplete history. Use the authenticated head
+available for review. Require no future cut for this comparison.
+Recheck any intervening entries at handover and at use, including
+after a restart. An incompatibility found after the
+decision became binding cannot postpone retirement. Refuse use of
+that grant for its whole epoch, even for a common tuple. Never trim
+or reissue it. Its ordinal stays occupied. Keep signed skips and
+stops effective. Missing evidence defers and a fork suspends the
+affected scope under P015. A compatible grant can work at the first
+new cut without re-signing the grant. All other use checks still apply.
+
+#### Recovery after a binding change {#r2-recovery}
+
+Call the signed change D1, the outgoing key K1 and the intended
+successor key K2 in this comparison. Once D1 binds, K1 ends at
+the original boundary even if the successor fails G4 or G5.
+Distinguish a refused draft **without** D1, which creates no
+such obligation. Determine the pack history independently of the
+local startup record, including at first import and after restore.
+
+| Proved state | Only admissible path |
+| --- | --- |
+| The proposed pack never received valid approval and cannot still be admitted under D1 | Retain the actual predecessor. Require a later joint decision D2 under the same amendment authority. Bind the exact digest of D1, that predecessor, the corrected pins, a fresh key K3 and a later aligned boundary. Repeat the other [switch checks](#r2-switch) including the original retirement deadline. Rebuild and authorize the corrected successor from the predecessor. |
+| A valid, approved successor exists, even if only an offline office holds it | Follow [ordinary succession](#transitions) from that pack. Include it in the authenticated chain. Advance each changed target from its actual revision. Check the current predecessor's amendment powers and require fresh pack approval. Never issue a sibling from the old predecessor. Preserve acts already authorized under the intermediate pack. |
+| Approval or history is uncertain, conflicting or incomplete | Withhold new authority. A local refusal, a missing file or lack of a startup receipt cannot establish the first case. Two competing decisions without an authorized replacement link suspend the affected scope. |
+
+On the first path check the exact proposal and its approval history
+before signing D2 and again on admission. Under the prior approval
+procedure prove that no valid approval exists and that every path
+to later approval is closed, including detached material and
+recovery. Never infer this from a local G4 failure.
+Carry the proof with D1 and D2
+in the offline evidence. If the procedure cannot establish both
+facts, withhold replacement.
+
+In J, A1 and A2 sign the same replacement statement
+under the original full J1. Recheck their mandates and the
+complete decision chain. A repeat of the same decision is
+idempotent. A later date alone resolves no conflict. D2 cannot
+repair a fork in accepted packs or authorize the new pack by
+itself. No standalone cancellation can extend or revive K1.
+A previously approved pack with disputed validity requires
+resolution before choosing a path.
+
+In both paths prove retirement of K1 and exclusion of K2 across
+all fronts, backups and recovery paths before relying on K3.
+Admit K3 only through the corrected issuance target at verified
+startup. Never reuse K2. A disconnected copy holding the earlier
+target must be unable to issue on a K3 cut. Keep existing
+remedies, orders, consumption and deletion deadlines throughout.
+For a claimed interruption prove the last usable cut and lack of
+issuing authority across the gap. If K2 served earlier, preserve
+its real history and enforce the end of its last usable cut.
+Never infer an unused epoch from a local outage.
+
+Resume prospectively on a scheduled cut only. Require an
+independently current P015 checkpoint continuing the prior floor.
+Verify the first K3 cut against the last authenticated head,
+the complete administrative order through the gap including all
+stops, and the full epoch chain. Each intervening ordinal needs
+its original grant or authenticated skip. Keep the cut schedule
+unchanged. Never infer a skip or sign missed cuts later.
+Without proof of continuity defer.
+Do not extend a window or recreate an allowance to cover the gap.
+
 ### Acceptance extensions for r2 {#r2-tests}
 
 Keep the original [NR01–NR11](#acceptance) unchanged as controls.
@@ -683,14 +770,38 @@ separately from a missing link in a supplied chain.
 | --- | --- |
 | NR02/11 · No approved switch | With the old key still authorized, a valid next grant and cut 86400 permit r1 at 86400 and 86401. A rejected proposal changes nothing. Withhold the cut and defer in both seconds. |
 | NR02/11 · Approved switch, update lost | Cut 86100 is valid at 86399 and expires at 86400. Defer at 86400 and 86401 even on first contact. The new key alone cannot extend r1. Refuse a supplied chain missing a predecessor. With clock bounds `[86399, 86400]` defer. |
+| NR02/10 · Staged G2 | Order G2 under target 1 at 80000. Transfer its exact entry. With verified startup, matching target 2, K2 cut 86400 covering G2 and all use guards satisfied, permit r2 use at 86400 and 86401. The unchanged r1 office defers. Separately withhold G2 until 86410. Defer until delivery and allow only a fresh use after verification. |
+| NR02/04 · Excess scope | Add one otherwise valid tuple outside target 2. Withhold approval if already ordered at review. Separately order the broader G2 after D1 but before retirement. Under target 2 refuse even a shared tuple through 172799. Reject a trimmed copy. A second authentic G2 is a fork. In the single-grant case preserve its entry for G3. |
 | NR02/10 · Current successor | Verify startup and the new cut at 86400. Check r2 authority at 86400 and 86401 separately from grant availability. In the [late grant case](../015-nym-certificates-and-renewal-baseline/publication-context-continuity.md#grant-orders) order G2 at 86405 and deliver at 86410. Defer through 86699. With a fresh proved allowance and other guards satisfied, permit a new use under cut 86700. Late startup cannot fill the gap. |
 | NR04/10 · Substitution | Omit the decision, change the predecessor, scope, boundary or either view digest, or substitute a new signing key under r1. Reject the missing or mismatched basis. Withhold migration if an old route can still sign or issue after the boundary. A proved competing cut suspends the scope. |
 | NR02/10 · Retired signer | In a separate run prove that the old key signed G2 at 86405. Even with inclusion in the new cut at 86700 refuse G2. Continued signing contradicts the required retirement. Suspend the affected scope. Delivery at 86410 alone cannot establish signing time. An invalid signature alone cannot displace a valid head. |
-| NR07 · J1 | Run [both approvals and their omission controls](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change). Verify the same full J1 under M/1 and M/2 in the positive test. Missing statement gives `missing-proof`. Substituting different J1 bytes under M/1 gives `digest-mismatch`. A valid B with only A1 signing the change or both acting outside the correctly pinned J1 fails `adoption`. |
+| NR07 · J1 | Run [both approvals and their omission controls](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change). Verify the same full J1 under M/1 and M/2 in the positive test. Missing statement gives `missing-proof`. Substituting different J1 bytes under M/1 gives `digest-mismatch`. With all pins correct, one signature, a narrower J1 in M/1 or a wider grant first presented for M/2 fails `adoption`. |
 | NR08/11 · Late startup | Start the grant authority on time. Order G2 under the new key at 86405. At 86700 supply G2 and the new cut to the restarting office. With a proved continuous binding at 86400 and current unused allowance, allow a ticket subject to the other checks. With only a new enrollment at 86700, defer first credit to 172800 at the earliest. Never reconstruct q from the old profile. |
 | NR08/11 · Late participant approval | Repeat late startup with a lawful binding from before 86400 that remains active throughout. Eligibility verifies opening and the current total privately. Withhold a ticket at 86700. After notice and participant approval of r4 at 86701, allow a fresh request at 86702 against that same total. With a gap in binding wait until at least 172800. With only the total unproved defer pending proof. Approval cannot create a balance. Apply [IQ02](../015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#credit-tests). |
 | NR10/11 · Split offices | Upgrade only eligibility, then only the issuer. The stale side cannot issue a ticket, consume or sign as applicable. Never complete a new issue. Repeat with one stale front, a lost reply and restored signer. No double charge or automatic refund. Preserve remedies. |
 | NR09 · Budget | Count one decision object in the single-change fixture and all dependencies under the [signature budget](#signature-budget). With two required composite signatures of two components each in one authority context, 252 other checks give 256 and 253 give 257. Only the former fits. With the same single decision object, 255 other objects fit and 256 exceed the bound. Expect `over-budget` at either 257th unit. Charge repeated contexts, bytes, key retirement and chain proofs separately as applicable. Measure recurring service cuts outside offline admission. |
+
+#### Failed switch controls {#r2-recovery-tests}
+
+Run NR02/04/07/09–11 with D1 binding before 80000 for the switch
+at 86400. In the interruption cases let K1 sign its last cut at
+86100. Prove that K2 never gains signing access, even on restore.
+Withhold new issuance throughout `[86400, 172800)`. Keep filing
+and correction available. At 172799 neither old key can serve.
+At 172800 require verified startup before the opening K3 cut.
+If the cut is missing, defer until a current cut covers the use.
+Repeat with one office offline, split issuer fronts and restore
+from before D1. Test first import with the same predecessor.
+
+| Case | Expected results |
+| --- | --- |
+| NR04/07/11 · Rejected draft | At 80000 reject an M/2 still naming S/1. Supply independent proof that the draft was never approved and can no longer be admitted. A1 and A2 sign D2 for 172800 linking D1. Try signing before 86400 and separately after 86400 under the still valid amendment authority. In neither case extend K1. Accept a properly approved corrected successor from the r1 pack, with rebuilt M/2 and S/2 and issuance target 2 naming K3. Exact replay changes nothing. |
+| NR04/07 · No authority | Omit proof closing the draft, supply only one signature on D2 or change the D1 link. Withhold new authority. Two genuine but unlinked decisions, or two competing replacements of D1, suspend the disputed scope. No return to K1. |
+| NR02/11 · Approved but unseen | Instead give an offline office the valid approved r2 pack. Even without startup there, reject a second successor of r1. Verify the approved pack and then its authorized successor with issuance target 3 naming K3 and unchanged M/2 if unaffected. Withhold on an omitted link. K3 cannot authorize the target naming K2. |
+| NR10/11 · Restore | Present an old K1 or discarded K2 signing path after restore. Withhold recovery until both retirements are proved. An authentic K2 cut in the claimed gap contradicts the fixture. Suspend and reconcile actual effects. A copy with only the old pins cannot issue. |
+| NR02/10 · First usable cut | In both valid histories stage G2 and G3 in order under K1 before 86400, within its powers. G2 expires unused. Repeat with a signed skip for epoch 2 and a G3 binding that skip. With verified continuity, compatible grants, timely startup and K3 cut 172800 covering G3, permit new work at 172800. Withhold proof of the intervening decision, stop coverage or the current checkpoint separately and defer. A proved effective stop of G3 refuses its use. |
+| NR02/10 · Later order | Keep the proved decision for epoch 2. Order G3 under K3 at 172800 after the opening cut. Defer through 173099 and allow a fresh use under cut 173100 with all prerequisites. Never backfill 172800. |
+| NR09 · Two decisions | In the rejected-draft path charge both D1 and D2. With two dual signatures apiece in one context per statement, add eight component checks. With 248 other checks accept the check count and with 249 return `over-budget`. Two objects plus 254 fit and plus 255 exceed the limit. Hold all other bounds valid in each test. Count dependencies and distinct authority contexts in full. Separately measure the approved intermediate pack and its real successor. |
 
 #### Profile checks by stage
 
@@ -745,31 +856,23 @@ could take 365 days. The selected alternative depends on actual
 key retirement and may interrupt issuing until restart. Keep
 the r1 grant order and ordinary epoch rollover at P015-012.
 
-Include the [P113 J1 amendment](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change)
-in the common candidate. Its joint approval covers the exact view
-in M/2. Keep positive migration fixtures conditional on verified
-prior authority. Do not borrow delegated powers.
+**Owner choices for the candidate, 2027-01-02.** Include the
+[staged grant test](#r2-staged), [prior J1 authority](../113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change),
+[recovery rule](#r2-recovery) and [failure controls](#r2-recovery-tests)
+in the joint review. Keeping a compatible G2 avoids waiting for
+the second cut to use it. An incompatible grant can cost an
+epoch. Requiring full J1 from the start excludes an upgrade from
+a narrower appointment in this revision. Linking a correction
+preserves the first retirement date at the cost of a possible
+service gap and extra evidence. P105-019 must measure both paths.
+Do not assume that a deployment can prove closure of a failed
+proposal, key retirement or order continuity across an outage.
 
-**Open before approval, 2027-01-02.** Resolve three cases in the
-upgrade comparison. None of the following supplies new authority.
-
-- **P015 and P076.** For G2 ordered at 80000 and covered by the
-  successor cut at 86400, specify the successor's right to adopt
-  the entire grant. Test a fully matching grant and one with an
-  extra action outside the new issuance target. No early use or
-  second G2. Keep the 86405 late-order test separate.
-- **P113 and P076.** A predecessor authorizing only adoption of B
-  cannot support the positive NR07 history. Decide whether to admit
-  a separately authorized successor to that narrower J1 and how to
-  prove its authority before the joint statement.
-- **P076, P113 and P015.** After a binding decision for 86400,
-  reject a defective M/2 at 80000. Retirement at 86400 still holds.
-  Contrast a proposal that never passed pack approval with a valid
-  approved successor held by an offline office. Specify how to
-  distinguish a correction for 172800 from a fork, exclude signing
-  under the discarded key and prove the full order across the gap,
-  including G2 or its signed skip and all stops. A local rejection
-  alone cannot settle the lineage or authorize a restart.
+For this comparison include the IQ02 opening and continuity
+controls at `c4e9f635` and the SW02 approval and receipt expiry
+controls at `aa0043e6`. A linked correction supplies neither
+first credit nor fresh retry authority. Keep the P015-012 grant
+order, all four reference shapes and the original J controls.
 
 Review the two proposals together. P112 owns views and clocks.
 P076 owns admission. Take SC, IQ and the two proposed deltas as

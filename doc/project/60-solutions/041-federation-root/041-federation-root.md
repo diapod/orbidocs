@@ -343,6 +343,13 @@ startup before activating the key. Expose the authorized scope, term
 and key to the grant verifier. A service still needs a current
 P015 cut for each effect. Replay an old pack with and without
 a switch, including first contact, restore and split offices.
+For [switch recovery](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery)
+verify D2 against D1 and the original predecessor only after
+proof that the failed proposal cannot enter the chain. For an
+approved pack require succession through it, even when the local
+installation skipped it. Check both retirements before K3 can
+serve. Carry staged grants in the authenticated order without
+rewriting them. The grant verifier checks current admissibility.
 A higher pack version cannot restore r3 authority after activation.
 Preserve verification of earlier acts under their original pins.
 

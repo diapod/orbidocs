@@ -291,6 +291,10 @@ On migration verify the [one-time decision and cut key](076-federation-identity-
 Require the current grant cut at both offices, including before
 ticket issue, signature, final consumption and release. A stale
 office cannot continue on the strength of the old pack.
+Apply [the same grant and recovery checks](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
+to both offices. A compatible staged grant keeps its identity.
+An interrupted switch neither restores a retired key nor opens
+another allowance. Preserve the original deadlines for remedies.
 
 Resolve each against authenticated, versioned bytes pinned by digest in
 the active federation. Bind role, validity, revision and withdrawal rules.

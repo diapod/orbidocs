@@ -766,6 +766,12 @@ before using the new profile.
 On a [profile change](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-switch)
 use the successor's grant key only after verified startup.
 Enforce the existing P015-012 cut interval at each effect.
+For [staged grants](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-staged)
+check the original signer in the authenticated order and the
+entire grant under the successor. A change of signer cannot
+release an ordinal. After a [failed switch](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery)
+both offices require current coverage, the intervening grants
+or skips and every applicable stop. Keep the outage in the trace.
 Repeat EC02–03 for ordinary rollover without restart separately
 from NR11 for the change of authority.
 

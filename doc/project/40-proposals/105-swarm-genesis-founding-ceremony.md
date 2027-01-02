@@ -1576,13 +1576,23 @@ usage out of all reports.
 In the [migration controls](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-migration-tests)
 check the signed change under the prior amendment procedure.
 In J require [joint J1 approval](113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change)
-by A1 and A2 separately from their approval of B. Verify that
-every old route loses issuing authority on time.
+by A1 and A2 separately from their approval of B. Verify full
+authority from M/1. Check all staged grants for compatibility
+before approving the switch. Verify that every old route loses
+issuing authority on time.
 Bind both view digests, the exact target pins, the key
 change and the boundary in the G4 comparison. Recheck the
 decision and its inputs at G5. Count the decision, dependencies
 and retirement proofs in NR09. Keep recurring live grant checks
 in the service measurements. Never require a future cut at G4.
+
+In the [recovery comparison](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
+distinguish a failed proposal from a valid approved intermediate
+pack at G4, G5, import and restore. Verify the prior decision,
+proof closing the rejected proposal and linked replacement on the
+first path. Apply [C1–C4](#continuity) to the real pack chain on
+both paths. Reject a sibling based on a stale local predecessor.
+Replay without proof of retirement for the intervening key.
 
 In the offline CLI and at G4 before signing, show Guardians who
 may attest continuity, issue certificates, publish status, authorize
@@ -1685,6 +1695,11 @@ the observed value, limit and remaining margin for each dimension.
 For proposed r2 label every run by selected profile and view
 digest. Measure fresh r4, transition and restored history under
 the same budgets as r1. Include all required predecessor proofs.
+Measure both recovery paths separately. For D1 plus D2 charge
+both statements, evidence closing the first proposal and both
+retirements. For ordinary succession include the intermediate
+pack under the existing chain rules. Repeat NR09 at 256 and 257
+with the actual proof graph in each authority context.
 Do not infer fit from the unchanged four references or reuse
 the r1 margin. Supply the distinct reports to RC08–RC10.
 
@@ -1752,4 +1767,4 @@ applicable circle limits and measured headroom.
 | P105-016 | [Verify the combined root before D9](#combined-acceptance) | todo | P105-004, P105-005, P105-006, P105-017, P105-019, P076-051, P076-052, P054-14 (RP08), P106-002, P107-001, P107-003/004 (C5), P105-014 and P104-019 (root measurements) | Pass [RC01–RC10](105-swarm-genesis-founding-ceremony/root-pack-integration.md#acceptance) with the signed minimal and all-purpose controls. Join RP01–RP10, [SJ01–SJ10](076-federation-identity-and-network-selector/service-evidence-integration.md#handoff) with P076-049 r3 SE01–SE10, OA01–OA10 and the [SI01–SI10 manifest](076-federation-identity-and-network-selector/service-evidence-implementation.md#case-manifest), and P105-019 NR01–NR11. Trace each isolated input to its verified replacement. Replay candidate 2 signed ranges, owner commits, nested member controls and cross-reader partials. Repeat on the combined schema, mirror, ceremony CLI, G4 projection, loader and restore. Verify purpose selection, C1–C5, explicit null, independent org and P107-014 voting, timed handoff, withdrawal, one weight across aliases and independent policy activation. Require measured SE10 reserve, SJ10, [NR09](#nymosium-measurements) and combined limits. Retain the [replay evidence](105-swarm-genesis-founding-ceremony/root-pack-integration.md#handoff) for coordinated schema, readers, bundled pack and pin replacement. |
 | P105-017 | Integrate the federation's schema endorsement mandate into Genesis | todo | P105-005; [P076-045](076-federation-identity-and-network-selector.md#artifact-definition-mandate) | Complete P076-045 and run the [CLI and offline acceptance](#artifact-schema-mandate-acceptance) with its fixtures. Supply both the minimal pack and the pack carrying the mandate to P105-016. |
 | P105-018 | Retrieve normative texts through Agora and Artifact Delivery | deferred | P105-010, P104-023 vectors, P035, P042 / S017, S023 | Specify the shared content profile, bind both readers to one verifier and pass [DR01–04](#document-retrieval-acceptance). P105-011 carries the index. [P110-007](110-dns-independent-federation-bootstrap.md#document-retrieval) covers live DNS-free retrieval. |
-| P105-019 | Review Nymosium mandates and measure offline evidence | todo | P076-048 r1, P105-004, P105-005, P105-006, P112-003, P113-003 | Assemble signed test packs from the [shared inputs](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). Run [offline review](#nymosium-review) and the applicable NR01–NR11 checks with N01/N16 and AP01–AP02. Compare stage-specific decisions, reason and remaining authority in CLI, G4 projection, loader and restore. Use predecessor mode outside the Genesis wizard. Verify the independent r3 view and r4 marker continuity, clocks and disjoint inputs across successors. Deliver the [NR09 measurement report](#nymosium-measurements) for each J limit and required variant to P105-016. Supply the same fixtures and projection to P105-008, P105-016 and P113-004. Repeat with the [joint chain](105-swarm-genesis-founding-ceremony/root-pack-integration.md#chain) for RC08–RC10 without charging service-only inputs to J. For the r2 proposal repeat [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests) and report separate r4 measurements, including both J1 signatures on the one-time authorization and retirement evidence under NR09. |
+| P105-019 | Review Nymosium mandates and measure offline evidence | todo | P076-048 r1, P105-004, P105-005, P105-006, P112-003, P113-003 | Assemble signed test packs from the [shared inputs](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). Run [offline review](#nymosium-review) and the applicable NR01–NR11 checks with N01/N16 and AP01–AP02. Compare stage-specific decisions, reason and remaining authority in CLI, G4 projection, loader and restore. Use predecessor mode outside the Genesis wizard. Verify the independent r3 view and r4 marker continuity, clocks and disjoint inputs across successors. Deliver the [NR09 measurement report](#nymosium-measurements) for each J limit and required variant to P105-016. Supply the same fixtures and projection to P105-008, P105-016 and P113-004. Repeat with the [joint chain](105-swarm-genesis-founding-ceremony/root-pack-integration.md#chain) for RC08–RC10 without charging service-only inputs to J. For the r2 proposal repeat [NR01–NR11](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests) and report separate r4 measurements, including staged grant checks and the [NR09 costs of both recovery paths](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests), with joint J1 signatures and retirement evidence. |

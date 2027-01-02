@@ -673,7 +673,10 @@ renews the participant's authorization.
 In NR10–11 show separately a scheduled change, a verified
 startup and the availability of the current grant cut. After
 the switch an old pack cannot justify offering a new ticket.
-Keep remedies available during the interruption.
+In [both recovery histories](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
+show the interruption until the service confirms a usable grant.
+A replacement date alone gives no promise of a ticket. Keep
+remedies available throughout.
 
 Before enrollment and on material change render the
 [P112 role and knowledge matrix](112-nymosium.md#knowledge-matrix)

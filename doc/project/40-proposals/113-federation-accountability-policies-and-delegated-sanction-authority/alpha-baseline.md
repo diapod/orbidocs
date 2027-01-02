@@ -844,9 +844,11 @@ of P112 and P113.
 Use a separate test federation for the positive upgrade.
 Before adopting its first B, independently establish J1 with
 both adoption of B and [joint approval of the view](../113-federation-accountability-policies-and-delegated-sanction-authority.md#validation)
-in scope. Pin that exact J1 in M/1 from the start. Verify the
-predecessor under r1 with its r3 view and its own pack digest.
-In this test M/2 pins the same J1. Recheck authority under the
+in scope, including the joint replacement of an approval for
+a failed proposal below. Pin that exact J1 in M/1 from the start.
+Verify the predecessor under r1 with its r3 view and its own
+pack digest.
+Require M/2 to pin the same J1. Recheck authority under the
 predecessor before accepting either signature on the change.
 Keep the original [AP01–AP02](#offline) fixtures intact.
 
@@ -871,6 +873,16 @@ allows adoption of B alone. Keep both signatures on the change.
 Substituting broader J1 bytes breaks the predecessor pin. Keeping
 the correct bytes leaves the signers without the required scope.
 Neither M/2 nor an assertion by the signers supplies that scope.
-See the [open succession question](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-decision).
-Restore the positive history without proof of scope. Withhold new authority
-and preserve historical checks, filing and correction.
+Reject even a separately signed extension offered for the first
+time with M/2. This upgrade admits no successor to a narrower J1.
+Restore the positive history without proof of scope. Withhold new
+authority and preserve historical checks, filing and correction.
+
+Run the [failed switch controls](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests).
+For a conclusively failed proposal require A1 and A2 to authorize
+the replacement together under that same J1. Verify the link to
+the first statement, both sets of signatures at their respective
+times and fresh adoption of the corrected policy. Omit either new
+signature and refuse the replacement. For a valid approved pack
+require ordinary succession even if one reader never saw it.
+Neither statement can undo an accepted act or renew a marker.

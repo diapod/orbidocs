@@ -375,7 +375,10 @@ enrollment under r4 without V4 and V5 disclosures. Expose no
 private counters, allocation mask or supposed reason for a
 missing final. Never fall back to r3 after accepted activation.
 In NR10–11 withhold new issuance on a missing current cut
-even when the old pack still verifies. In IQ02 compare first
+even when the old pack still verifies. Repeat after a failed
+switch with a scheduled correction and after a missed intermediate
+pack. Do not offer a ticket on the scheduled date alone.
+In IQ02 compare first
 enrollment with re-entry after a gap and after state loss. Explain
 the wait before enrollment and show the same earliest opening.
 Do not promise a certificate at that time or expose prior use.
