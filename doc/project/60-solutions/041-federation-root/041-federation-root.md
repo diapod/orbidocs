@@ -358,8 +358,12 @@ use. Preserve the same result after restore. Exercise lost
 proposals and conflicting votes separately from pack approval.
 Carry a sole possible file without treating it as selected.
 For two possible choices check reconciliation against all affected
-floors, including those of removed sites. At first contact reject
-an obsolete comparison even with a late quorum for the loser.
+floors, including those of removed sites. Check each site's
+closure against its issued statement or proof of absence. A
+complete comparison counts as acceptance even before any office
+starts. Require one file per site per phase on restore too.
+At every node, including at first contact, reject an obsolete
+or mixed comparison even with a late quorum for the loser.
 Two different accepted pins have no recovery under r2.
 For [switch recovery](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery)
 verify D2 against D1 and the original predecessor only after

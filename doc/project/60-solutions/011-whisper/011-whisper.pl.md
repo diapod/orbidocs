@@ -700,8 +700,11 @@ o pominięciu epoki i kolejny grant. Oba muszą też zweryfikować
 [wybrany plik pakietu](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-file).
 Przed aktywacją oba urzędy, wszystkie punkty wydawania, organ
 nadający granty i operator rejestru porównują skrót dokładnych
-bajtów pliku. Skład wyznacza nowy plik. Przyjęcie dwóch różnych
-plików zatrzymuje łańcuch.
+bajtów pliku. Skład wyznacza nowy plik. Każdy węzeł potrzebuje
+kompletu potwierdzeń przed uruchomieniem. Każde miejsce może
+potwierdzić jeden plik przed pojednaniem i jeden po nim. Pełny
+komplet wiąże wybór przy pojednaniu jeszcze przed uruchomieniem.
+Przyjęcie dwóch różnych plików zatrzymuje łańcuch.
 Urząd kwalifikacji prowadzi rejestr osobnym kluczem, bez
 kontroli nad podpisywaniem grantów. Gdy nie da się zachować
 tego rozdziału, rejestr prowadzi niezależny operator. Wystawca

@@ -650,9 +650,12 @@ offices wait for a current cut covering the signed skip and the
 next grant. Both must verify the [selected pack file](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-file).
 Before activation compare the raw digest across the offices,
 issuer fronts, grant authority and registry designated by the
-incoming file. Two different accepted pins
-halt the chain. Eligibility keeps the registry with a separate
-key and no control over grant signing. Where this separation
+incoming file. Every node needs the full set before startup.
+Each site can attest one file before reconciliation and one
+after. A complete set binds the file in reconciliation even
+before startup. Two different accepted pins halt the chain.
+Eligibility keeps the registry with a separate key and no
+control over grant signing. Where this separation
 cannot hold, require an independent operator. The issuer keeps
 its own copy and reports every mismatch. A lost reply leaves an
 independently confirmed grant in force within its term. A late

@@ -1845,21 +1845,33 @@ cannot authorize a file.
    greatest round reached, including all disputed rounds. Require
    all remaining voters to enforce this fence. Late evidence of
    a vote within the fence cannot change its number.
-2. Before another round, fence late acceptance of either old
-   branch at every site that could have accepted it, including
-   removed and disconnected sites. Account for the full set from
-   the authenticated assignments. Require one durable signed
-   statement per site of its accepted floor or proven absence
-   after fencing, replayed exactly. A missing site or uncertain
-   history keeps the chain suspended. No new site can activate
-   through a pre-dispute comparison.
+2. Close both old branches to further staging statements and
+   activation at every designated site, including removed and
+   disconnected sites. Use the authenticated assignments for
+   both branches. After fencing all writers require one durable
+   signed closure per site, replayed exactly. Include its accepted
+   floor or proven absence **and** the [staging statement](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-file)
+   it issued for this position or proof it issued none. Recover
+   every issued statement even on reply loss. A missing closure
+   or uncertain history keeps the chain suspended.
+
+   For each file check the statements against all duties of its
+   incoming assignments. Count a complete matching set as an
+   accepted pin even if no office started or collected the set.
+   A node outside those assignments could already have used it.
+   No survey of ordinary nodes is required. A partial set alone
+   has no such effect. Prove nonacceptance only if every floor
+   excludes acceptance and the closures rule out a complete set
+   for either file. Preserve every actual pin independently.
+   No node may start on a superseded comparison.
 3. Derive one record for this dispute from the position, mandate,
-   last fenced round, two file digests, exclusions, all closures
-   and all floor statements. Order files by digest and the sets
-   by role and stable ID. Verify all evidence under its original
-   authority. Bind statement contents once. Proof variants, reply
-   order and an excluded proposer's withheld vote cannot create
-   a different record. Preserve original evidence separately.
+   last fenced round, two file digests, exclusions, all seat
+   closures and all site closures with their statement histories.
+   Order files by digest and the sets by role and stable ID.
+   Verify all evidence under its original authority. Bind statement
+   contents once. Proof variants, reply order and an excluded
+   proposer's withheld vote cannot create a different record.
+   Preserve original evidence separately.
    No assembler chooses a subset. Reject incomplete or conflicting
    records. Before promising or voting durably bind the record
    to this dispute and position.
@@ -1881,8 +1893,10 @@ nor a new proposer can reset the fence. Verify the resolution with
 the chain. Even a previously hidden quorum for the other file
 inside the fence remains historical evidence only. Replaying a
 resolved branch cannot reopen that dispute or install the loser.
-A newly discovered prior **acceptance** contradicting a floor
-statement suspends the chain. Never erase such a pin.
+A newly discovered prior **acceptance** or issued statement
+contradicting a signed closure suspends the chain. Never erase
+such a pin. Replaying a statement already accounted for cannot
+alter the result.
 Incomplete evidence or an unreachable quorum keeps suspension
 in force. Two different accepted pins have **no recovery in r2**.
 Never repin, use D2 to resolve a fork or settle competing
@@ -1899,9 +1913,9 @@ A missing choice gives `missing-proof`. A choice for a different
 file gives `lineage`. Never admit either input. Check each other
 proof against its own bytes. Preserve the choice and accepted
 floor together at startup. Verify them independently on restore.
-Before activation require [the offices to agree](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-file)
-on the selected digest. A later urgent change must follow the
-chosen file. Protective stops need no new pack.
+Every node requires the [complete comparison](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-file)
+for the current phase before activation. A later urgent change
+must follow the chosen file. Protective stops need no new pack.
 
 P105-004 exercises assembly and rounds, P105-006 admission and
 restore, and P105-019 repeats [NR02/04/09/11](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-boundary-tests)
@@ -1989,9 +2003,9 @@ applicable circle limits and measured headroom.
 | P105-001 | Freeze genesis ceremony artifacts | todo | P076-040 | Schemas for `federation-genesis-invitation.v1`, `federation-guardian-enrollment.v1`, manifest additions (`genesis-ceremony-id`, `invitation-digest`, filled `custodians[]`) and the transcript; composite enrollment proof; enrollment signing domain; drop-dispatch table as data; golden vectors |
 | P105-002 | Profile slug and workspace contract | todo | — | Exact selector with RP03 refusal vectors, including selectors that previously normalized to the same slug; marker-based resume; refusal of nested and foreign directories; workspace layout |
 | P105-003 | Canonical assembled-pack bytes in the tool | in-progress (ASCII preimages) | — | The ASCII-profile checkpoint in Node `fedf4ee2ff0f` reads the same [fixture](../../schemas/golden/genesis-ascii-jcs.v1.json) in Rust and Python. It passed 116 Rust and 42 Python tests. `assemble` writes identical bytes from permuted detached inputs under the §6 order (P104 R2). Include a pair of valid CIDs whose ASCII and binary orders differ, and one CID in both classes. `verify` reports the payload and pack digests. Compare exact unsigned bytes, signed-pack bytes and both digests in the Python CLI and Rust loader on one shared fixture. Cover reordered members, escaped ASCII and U+007F in an admitted string. Run RP01–RP03 in both readers. Admit Unicode only at the three presentation leaves. Check the same bytes at the signer boundary. Preserve historical packs and the digest-pinned fixture. |
-| P105-004 | Continuity rule in tooling | todo | P105-003; P105-005 | Sign and export C1 for the displayed assignments. Run the [C1 and quorum fixtures](#custody-consent-acceptance) through strict assembly and verification in genesis and predecessor modes. Supply the predecessor review path for SJ02–SJ03. Enforce C4 in `root-draft-from-roster` for org roots. Exercise planned rotation, emergency removal and unreachable thresholds. Supply strict assembly and the shared G4 projection to [RC03–RC05](#combined-acceptance) with separate C5 and service proofs. For proposed P076-048 r2 supply [two assemblies of one payload](#nymosium-file) and exercise ordinary Guardian selection rounds after assembly, including proposer loss, a silent double proposer with one or two possible choices and a single reconciliation record across arrival orders. |
+| P105-004 | Continuity rule in tooling | todo | P105-003; P105-005 | Sign and export C1 for the displayed assignments. Run the [C1 and quorum fixtures](#custody-consent-acceptance) through strict assembly and verification in genesis and predecessor modes. Supply the predecessor review path for SJ02–SJ03. Enforce C4 in `root-draft-from-roster` for org roots. Exercise planned rotation, emergency removal and unreachable thresholds. Supply strict assembly and the shared G4 projection to [RC03–RC05](#combined-acceptance) with separate C5 and service proofs. For proposed P076-048 r2 supply [two assemblies of one payload](#nymosium-file) and exercise ordinary Guardian selection rounds after assembly, including proposer loss, a silent double proposer with one or two possible choices and a single reconciliation record across arrival orders. Include every site closure and distinguish a partial comparison from a complete set without startup. |
 | P105-005 | Common root fields, C1 consent, `document-index` and `agora-authority` in revised v1 | in-progress (design candidate 2 and signed examples) | P105-002/003 (input rules), P076-BRAND-001, P076-043/044 (joint shapes), [P076-046](076-federation-identity-and-network-selector.md#distributed-bootstrap) (directory shape); [P076-048 r1](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1) (frozen Nymosium design); P104-020 (record profile) | Check the [common candidate](105-swarm-genesis-founding-ceremony/root-pack-baseline.md#acceptance) through Schema Gate, the Node mirror and both reader libraries. Deliver the common RP01–RP10 results and downstream fixtures before integration. Keep deployment gated on P105-016. Require 1–8 entries in `endpoints[]` on each directory, including singletons. Reject flat and mixed entries. Deliver `genesis-ceremony-id`, typed `documents`, `previous-pack-digest`, slug-form `federation-id`, the [org rule collection](#custody-purpose-revision) and the [two evidence shapes and fixtures](#custody-consent-acceptance) under D9/D20. Encode the §3 D9 integer bounds in the revised schema and its mirror. On standalone pack parsing in the CLI and the loader, accept pack version `9007199254740991` and refuse `9007199254740992`. Include the detached [time-receipt vectors](#root-signing-time-acceptance), its canonical signing bytes and pinned witness descriptor for P105-004 and P105-006. Reuse the P076-043 packs with and without extensions for [Guardian review](#extension-review-acceptance). Exercise the index fixtures, a root-only org, root plus Agora and root plus Agora plus the Messaging pair. Exercise both [Agora modes](#agora-custody-rule). Refuse a duplicate or unknown purpose, an unpaired Messaging rule, an empty namespace scope, a nonpositive TTL or an unreachable threshold. Changing only a namespace or TTL invalidates the original pack signatures. Encode the [four closed references](076-federation-identity-and-network-selector/nymosium-policy-references.md#references) in both schemas. Exercise NR01 in both readers and supply signed shape fixtures with and without the set for P112-003, P113-003 and P105-019. These fixtures alone confer no policy authority. Supply the signed fixtures to P105-010, P106-002, P107-001, P104-024 and P076-042. |
-| P105-006 | Loader continuity enforcement | todo | P105-005 | Before implementing admission, model in Lean the retention of the last accepted root after an invalid successor and the reachability of a valid successor. Compare both traces with the production Rust transition. Retain the authenticated predecessor, verify the link and run the [C1/C2/C3 fixtures](#custody-consent-acceptance) through startup and restore under their existing pin and version checks. Refuse a link-less pack on a bound data-dir. Exercise the D12 signature and operator paths. Refuse `decision-bundle` and community rotation while disabled. P107-009 owns positive C2′ independently of D9. On fresh installation check the chain to pinned genesis, or report D11 unverified continuity and re-evaluate the assignment difference when the chain arrives. Model the [P076-048 handover](076-federation-identity-and-network-selector/nymosium-policy-references.md#transitions) with explicit validator outcomes. Exercise interruption, missing evidence and older backups in NR11. Supply retained history and the restore path for SJ08. P105-019 reruns startup and restore with the actual validators. For the r2 proposal retain the independently admitted profile with the floor on restore. First exercise continuity with explicit validator results. Under r2 compare the [selected file](#nymosium-file) on first contact, import, startup and restore. Refuse a link through a different assembly. Verify the prior selection mandate and the pre-start digest comparison against incoming assignments. Reject superseded evidence at first contact and on restore, including a late quorum inside a resolved fence. |
+| P105-006 | Loader continuity enforcement | todo | P105-005 | Before implementing admission, model in Lean the retention of the last accepted root after an invalid successor and the reachability of a valid successor. Compare both traces with the production Rust transition. Retain the authenticated predecessor, verify the link and run the [C1/C2/C3 fixtures](#custody-consent-acceptance) through startup and restore under their existing pin and version checks. Refuse a link-less pack on a bound data-dir. Exercise the D12 signature and operator paths. Refuse `decision-bundle` and community rotation while disabled. P107-009 owns positive C2′ independently of D9. On fresh installation check the chain to pinned genesis, or report D11 unverified continuity and re-evaluate the assignment difference when the chain arrives. Model the [P076-048 handover](076-federation-identity-and-network-selector/nymosium-policy-references.md#transitions) with explicit validator outcomes. Exercise interruption, missing evidence and older backups in NR11. Supply retained history and the restore path for SJ08. P105-019 reruns startup and restore with the actual validators. For the r2 proposal retain the independently admitted profile with the floor on restore. First exercise continuity with explicit validator results. Under r2 compare the [selected file](#nymosium-file) on first contact, import, startup and restore. Refuse a link through a different assembly. Verify the prior selection mandate and the pre-start digest comparison against incoming assignments. Require all statements in one phase even outside the offices. Reject superseded evidence at first contact and on restore, including a late quorum inside a resolved fence. |
 | P105-007 | `federation-genesis-core` and genesis host | todo | P105-001; P105-002; P105-003 | Pure core with shared vectors; offline host with identity, signing, workspace and installation owners only; root admission shared with the loader; no network, launcher service or operator-binding publication |
 | P105-008 | Genesis wizard UI | todo | P105-007; P105-014; P105-019 | `orbiplex-node-control.py genesis`; Node UI genesis routes; Node Desktop genesis window with file drop verified; screens G0–G9; resumption; abort; EN/PL texts; keyboard and screen-reader access; G5 typed check of sixteen characters; G4 rendering of the P107 powers summary and [localized Ulysses pact review cases](#ulysses-pact-review). Compare the displayed successor rule, cutoff, witness fingerprint and clock-error bound with the signed fields for packs with and without a founding window. Run the [Nymosium review](#nymosium-review) with P105-019 fixtures. Run the [G4/G5 extension review cases](#extension-review-acceptance) with the P105-005 fixtures. |
 | P105-009 | Backup verification | todo | P105-007; P105-014 | Profile digest manifest; verification from each medium; software recovery-phrase checks and guidance on printed copies and passphrase separation; hardware recovery capability reported for a supported backend; self-revocation signed at G9 and verified from each medium (P107 D30) |

@@ -295,7 +295,9 @@ one office missing the choice and the other holding the selected
 file. Require the separate ordinary Guardian quorum and compare
 raw digests across the grant authority, registry, both offices
 and all fronts designated by the incoming file before startup.
-A missing comparison defers activation.
+A missing comparison defers activation at every node. In a
+dispute include each site's issued statement or proved absence.
+A complete comparison already binds the file for reconciliation.
 No new issue can complete across incompatible installations.
 Require the current grant cut at both offices, including before
 ticket issue, signature, final consumption and release. A stale

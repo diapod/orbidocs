@@ -399,7 +399,11 @@ set against the incoming file and the old front's exclusion.
 For RC09 lose the selection reply and restore a stale copy.
 Reject a continuation linking the other file even under valid
 signatures. Block startup on a missing or mismatched comparison
-between offices. Distinct accepted pins stay suspended.
+between offices. Include an ordinary node outside the offices.
+Race the last statement against closure. With no site started,
+only a full set binds the file for reconciliation. Test both
+orders on restore and refuse a comparison across phases.
+Distinct accepted pins stay suspended.
 With one pin replay [interrupted reconciliation](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests).
 Build the common record in both arrival orders, require the
 same result and carry only post-fence votes. In the 2/2 split

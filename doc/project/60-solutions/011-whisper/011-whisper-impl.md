@@ -356,7 +356,11 @@ all fronts in the incoming file before activation. Test a
 replacement with the old front fenced. Omit a comparison, then supply
 a different assembly of the same payload to a restored office.
 Neither case permits activation or an advance of the floor.
-Two accepted pins keep the chain suspended.
+Repeat at an ordinary node with a complete set issued before
+any office starts. Require that file on reconciliation. Race
+the last statement against closure and restore the losing writer.
+Refuse a second digest in either phase and any mixed set.
+Two different accepted pins keep the chain suspended.
 In WB01 and WB05 replay a [staged G2](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-staged)
 with one compatible and one excessive scope. Compare old and new
 readers at 86400. In WB10 replay both [recovery histories](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
@@ -395,9 +399,15 @@ of its ID in the complete order. Otherwise defer. A retry never
 signs again. Even without confirmation a late contradictory
 signature suspends under EC03. For identical terms under two
 IDs retain one confirmed entry in both arrival orders, even
-on proof of separate release. Report the incident. Drop the
-registry alone with an unchanged order. Require fresh cuts at
-200100, 200400 and 200700 under proven uninterrupted control.
+on proof of separate release. Report the incident. Compare a
+copy seen before confirmation with one seen afterwards. An
+empty prefix at 86415 defers use. A matching grant confirmed
+at 86420 still needs cut 86700. With the escaped copy and proved
+final absence at 172800 suspend and refuse a skip. With an
+incomplete history defer instead.
+Drop the registry alone with an unchanged order. With proven
+uninterrupted control require fresh cuts at 200100, 200400
+and 200700.
 Repeat with a gap in reservations or stop coverage. Defer at the
 first missing cut. Keep a pending stop through closure and failover.
 Withhold affected cuts through resolution.
