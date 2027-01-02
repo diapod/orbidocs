@@ -857,6 +857,11 @@ before A1 and A2 sign D1. In the [boundary controls](../076-federation-identity-
 withhold D1 on the missing Q decision and on the 258-check
 recovery plan. Require the independent selection of the exact
 file only after assembly. J1 grants no such power.
+Bind the independent r2 selection mandate digest in D1 and D2.
+In [F008](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests)
+supply both J1 approvals without the ordinary selection quorum
+of the predecessor. Withhold admission. Conversely a complete
+selection proof cannot supply either missing J1 signature.
 
 After fresh adoption of B, signatures on P and construction of M/2,
 have A1 and A2 sign the same canonical [transition statement](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-switch)

@@ -349,9 +349,13 @@ at eligibility and both fronts. Losing the current grant cut
 stops dependent work even with valid status.
 In WB01/05/10 exercise the [switch preconditions](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-boundary-tests).
 Withhold D1 for one unfilled r1 ordinal or an oversized repair.
-Use one selected raw pin on all fronts. Supply a different
-quorum on the same payload to a restored office. Verify that
-it cannot complete a new issue or advance the accepted floor.
+Exercise [selection rounds](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests).
+Verify the predecessor circle's separate mandate and ordinary
+quorum. Compare the selected raw pin across both offices and
+all fronts before activation. Omit a comparison, then supply
+a different assembly of the same payload to a restored office.
+Neither case permits activation or an advance of the floor.
+Two accepted pins keep the chain suspended.
 In WB01 and WB05 replay a [staged G2](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-staged)
 with one compatible and one excessive scope. Compare old and new
 readers at 86400. In WB10 replay both [recovery histories](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
@@ -364,7 +368,7 @@ from G2 ordered at 86200. Replay across both fronts after a lost
 reply. A skip and G3 ordered after cut 172800 permit fresh use
 no earlier than 173100. Repeat the [return cases](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests)
 for late K2, the same K2 after a crash and K3 after active K2.
-Recover G2 signed at 86405 even when neither office received it.
+Recover G2 confirmed at 86405 even if neither office received it.
 Try a stale signer, an unresolved command and a missing final
 head separately. Repeat after a successful epoch 2 with a later
 outage and first fresh use at 259500. Preserve the writer's
@@ -376,13 +380,21 @@ Expect the same first usable cut at 173100. With a G2 command
 at 172750 defer on an unknown result even without a restart.
 Recover G2 recorded at 172799 and require G3 to link it.
 With cut 172800 signed on time and verified at 172801, first
-use G3 at 173100. With the signing outcome still unknown to K2
+use G3 at 173100. With confirmation still unknown to K2
 at 172800, leave that cut absent, resolve at 172801 and order G3
 after cut 173100. Withhold through 173399 and retry at 173400.
 An authenticated empty prefix contradicted by that G2 suspends
-the chain. Interrupt signing before durable append and retry
-after restore. Require recovery without a second signature or
-defer. Never use a lost reply as proof of cancellation.
+the chain. Exercise the [append and closure races](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-confirmation-tests).
+Test eligibility with a dedicated registry key and the separate
+operator path. Fail shared control with the grant signer. Drop
+an update from the issuer copy, then restore a stale registry.
+Check the mismatch reports without exposing ticket data.
+Recover the exact confirmed entry or prove permanent closure
+of its ID in the complete order. Otherwise defer. A retry never
+signs again. Even without confirmation a late contradictory
+signature suspends under EC03. Keep a pending stop through
+closure and failover. Withhold affected cuts through resolution.
+Check that a replacement stop can commit during the hold.
 Separately refuse a new G2 at 172800 without filling the gap.
 Remove late skip power and verify G3 stays pending in that case.
 

@@ -648,7 +648,15 @@ an [empty epoch](../../40-proposals/076-federation-identity-and-network-selector
 can delay new tickets even during uninterrupted service. Both
 offices wait for a current cut covering the signed skip and the
 next grant. Both must verify the [selected pack file](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-file).
-A lost reply leaves a recorded grant in force within its term.
+Before activation compare the raw digest across the offices,
+issuer fronts, grant authority and registry. Two accepted pins
+halt the chain. Eligibility keeps the registry with a separate
+key and no control over grant signing. Where this separation
+cannot hold, require an independent operator. The issuer keeps
+its own copy and reports every mismatch. A lost reply leaves an
+independently confirmed grant in force within its term. A late
+conflicting signature suspends even without confirmation. An
+unresolved stop holds back cuts even after command closure.
 If the signer misses a cut while resolving an earlier command,
 wait for the next current cut covering the required decisions.
 Keep withdrawal and protected reporting available.

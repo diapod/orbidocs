@@ -390,9 +390,16 @@ fits in both runs. Only the former leaves room for D2.
 Use the ordinary three-of-five rule without roster changes.
 Compare two valid assemblies of the same payload. For RC08
 require both offices to stage only the [selected raw file](../105-swarm-genesis-founding-ceremony.md#nymosium-file).
+Verify the separate predecessor mandate and ordinary quorum.
+Test [F008](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests)
+with a lost proposer and a prior vote carried into a new round.
 For RC09 lose the selection reply and restore a stale copy.
 Reject a continuation linking the other file even under valid
-signatures. For RC10 count the selection evidence at its stage.
+signatures. Block startup on a missing or mismatched comparison
+between offices. Distinct accepted pins stay suspended.
+For RC10 charge three dual votes as six chain checks and count
+them in the total. Count recovery material where required and
+charge every dependency of the J policy plans under NR09.
 Retain the original RP10 comparison with identical records.
 
 For RC08–RC10 compare the pinned [late skip power](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip)
@@ -411,11 +418,18 @@ loader. At signing defer on an unresolved G2 in either history.
 Keep the loader verdict separate from the service traces for
 a lost reply and a missed cut. Compare first permitted use of
 G3 at 173100 and 173400 respectively with the other guards valid.
+For [F009](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-confirmation-tests)
+verify the registry appointment and handover plan offline.
+Compare eligibility with an independent operator. Reject shared
+control of registry and grant signing even through recovery.
+In service check the issuer copy and reporting on every mismatch.
+Measure append, confirmation, closure, suspension and missed cuts
+there. No live future proof at G4.
 An expired grant request cannot fill the position.
 Charge the actual evidence at the stage that verifies it.
 No earlier stage can require a future head.
-Require the corresponding NR09 report before D9. The service
-fixtures and budgets do not change.
+Require the corresponding NR09 report before D9. Keep the r1
+service fixtures and all original budgets.
 
 ## Next actions and implementation recommendations {#handoff}
 

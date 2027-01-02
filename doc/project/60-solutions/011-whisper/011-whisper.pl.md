@@ -698,8 +698,18 @@ może opóźnić wydanie nowych biletów także przy ciągłej pracy.
 Oba urzędy czekają na bieżące cięcie obejmujące podpisaną decyzję
 o pominięciu epoki i kolejny grant. Oba muszą też zweryfikować
 [wybrany plik pakietu](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-file).
-Utrata odpowiedzi nie unieważnia zapisanego grantu w okresie
-jego ważności. Jeśli podpisujący opuści cięcie, gdy ustala wynik
+Przed aktywacją oba urzędy, wszystkie punkty wydawania, organ
+nadający granty i operator rejestru porównują skrót dokładnych
+bajtów pliku. Przyjęcie dwóch różnych plików zatrzymuje łańcuch.
+Urząd kwalifikacji prowadzi rejestr osobnym kluczem, bez
+kontroli nad podpisywaniem grantów. Gdy nie da się zachować
+tego rozdziału, rejestr prowadzi niezależny operator. Wystawca
+utrzymuje własną kopię i zgłasza każdą niezgodność.
+Utrata odpowiedzi nie unieważnia grantu z niezależnie potwierdzonym
+wpisem w okresie jego ważności. Późny sprzeczny podpis zawiesza
+porządek nawet bez potwierdzenia. Nierozstrzygnięte żądanie zatrzymania wstrzymuje
+cięcia także po zamknięciu nieudanego polecenia.
+Jeśli podpisujący opuści cięcie, gdy ustala wynik
 wcześniejszego polecenia, trzeba poczekać na kolejne aktualne
 cięcie obejmujące wymagane decyzje. Zachowaj możliwość wycofania
 źródła i dokonania chronionego zgłoszenia. Sprawdź

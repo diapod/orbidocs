@@ -686,8 +686,14 @@ available throughout.
 In the [r2 boundary cases](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-boundary-tests)
 distinguish a proposal withheld before D1 from missing evidence
 after it binds. Only the latter carries the scheduled retirement.
-Keep new tickets unavailable on a disputed file choice or missed
-cut. Show no private command history.
+Keep new tickets unavailable until the offices verify the same
+file and a current cut. Distinguish a missing comparison from
+conflicting accepted pins. In the [stop and recovery controls](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-confirmation-tests)
+show a wait while a required cut is withheld. Show the effect
+of a confirmed stop under the covering cut. Show who controls
+the registry and who can recover its key under both appointments.
+Neither a signature alone nor a retry restores service.
+Show no private command history.
 
 Before enrollment and on material change render the
 [P112 role and knowledge matrix](112-nymosium.md#knowledge-matrix)

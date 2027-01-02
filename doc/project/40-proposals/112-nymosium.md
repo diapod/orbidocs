@@ -292,7 +292,10 @@ Both offices must verify the [same installation choice](105-swarm-genesis-foundi
 independently. A matching view and identical policy targets
 cannot repair a different raw pin. Replay NR02/04/11 with
 one office missing the choice and the other holding the selected
-file. No new issue can complete across the two.
+file. Require the separate ordinary Guardian quorum and compare
+raw digests across the grant authority, registry, both offices
+and all fronts before startup. A missing comparison defers activation.
+No new issue can complete across incompatible installations.
 Require the current grant cut at both offices, including before
 ticket issue, signature, final consumption and release. A stale
 office cannot continue on the strength of the old pack.
@@ -308,9 +311,23 @@ check the same elapsed interval, complete order and current
 power. Neither office needs a cause or a participant record
 to establish the absence of a grant.
 Compare [G2 signing outcomes](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-command).
-Losing the reply alone leaves an ordered grant intact. A cut
-missed during settlement cannot be signed later. Neither loss
-refreshes credit or extends an expiry.
+Verify the independent confirmation of each r2 entry at both
+offices. Losing the reply leaves a confirmed grant intact.
+An authentic contradiction suspends even without that proof.
+An unresolved grant stop withholds dependent cuts despite
+technical closure of the command. A missed cut cannot be signed
+later. Neither a lost reply nor a missed cut refreshes credit
+or extends an expiry.
+In Alpha eligibility keeps the registry with a separate key
+and irreversible history. Verify independent control from grant
+signing through administration and recovery. Where eligibility
+cannot meet that test require a separately appointed operator.
+The issuer retains its own copy and reports every mismatch.
+In N01 and N17 compare both arrangements. Include command timing,
+reporting and restore. Keep the order, copy and reports free of
+participant records. A check per act or a new readable link to
+a ticket fails the comparison. Preserve the matrix and existing
+separation between eligibility and issuance in both cases.
 Apply the [return checks](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-return-tests)
 also when the same key resumes. Preserve charges and deadlines.
 Resolve conflicting evidence within the existing office views.
@@ -1306,7 +1323,7 @@ independent. Each row needs its own evidence before closure.
 | --- | --- | --- | --- | --- |
 | P112-001 | Alpha | done | P015, P051 policy owners | [Design revision 3, 2026-12-16](112-nymosium/alpha-baseline.md#revision-3) freezes the operation and role matrices including Use/context for the current act at confirmation, X1–V4, clock boundaries, continuity, reporting routes, exclusion and notice views, independence evidence requirements and three N01 mandate conflicts. Include transient X1 seed and reference access, bounded replay records, one-use delivery and the AP06/N13 confirmation clocks. [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) checks the [finding-bound marker](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#retention-review) against this matrix. Signed vectors and qualification remain separate. The completed decision covers r3. [Revision 4](112-nymosium/alpha-baseline.md#r4-decision) is in progress with DOK-05/06 and P076-048 r2. Include first credit, the cost of waiting and loss of the last binding in the V4 comparison. |
 | P112-002 | Alpha | todo | P112-001, P113-001, [P051-022](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#decisions) | Model the three order-sensitive transitions in Lean. Freeze replayable positive and negative traces for N04, N06 and N12 and assign Rust consumers. Include the P051-022 traces for split authority and post-expiry standing. For r4 add the SC05–07 and IQ02–04/07 traces with opening, continuous re-enrollment, gaps, erasure, partial settlement and restored floors. |
-| P112-003 | Alpha | todo | P112-002, [P076-048 r1](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1), P105-005, P015-013 format and identity freeze | Obtain independent cryptographic and privacy review. Prove execution isolation, separate key custody, participant-authenticated descriptors, nonce-bound X1 proofs, durable single use, continuity-authority reference matching at rebind, participant and X1 locator agreement, isolated grant use, rotation and epoch erasure, standing after key loss, anti-framing, quorum control, key destruction and refusal to identify before freezing exchange, signature, mandate, status and sealed-evidence bytes. Pass Schema Gate, mirrors, mixed-version refusals and offline vectors. Supply N01 and N03. Deliver the first three targets, canonical r3 view, independent digest, validators and N01/N16 material to [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-review) under the [P076-048 handoff](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). Verify [procedure proofs](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) with P113-003, including case-only key rotation, revocation, opaque replay state and isolated correction. Reopen r3 before any new access. Check blinded proof of due service and the [private warning comparison](#projection) with AP04, AP08 and AP13 within the existing matrix and deadlines. Reject direct disclosure of act times or a reusable comparison service. Measure [residual timing inference](#time-inference) and verify [N13 marker erasure](#reservation-erasure) without extending matrix R. For the separate r4 candidate supply a complete second view, independent digest and [profile checks](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests). Check the signed profile change, grant key transition and recovery evidence. No activation by substitution. Compare the selected assembly on both fronts and at eligibility. Distinguish a lost reply from a cut missed during recovery under NR02/04/11. |
+| P112-003 | Alpha | todo | P112-002, [P076-048 r1](076-federation-identity-and-network-selector/nymosium-policy-references.md#revision-1), P105-005, P015-013 format and identity freeze | Obtain independent cryptographic and privacy review. Prove execution isolation, separate key custody, participant-authenticated descriptors, nonce-bound X1 proofs, durable single use, continuity-authority reference matching at rebind, participant and X1 locator agreement, isolated grant use, rotation and epoch erasure, standing after key loss, anti-framing, quorum control, key destruction and refusal to identify before freezing exchange, signature, mandate, status and sealed-evidence bytes. Pass Schema Gate, mirrors, mixed-version refusals and offline vectors. Supply N01 and N03. Deliver the first three targets, canonical r3 view, independent digest, validators and N01/N16 material to [P105-019](105-swarm-genesis-founding-ceremony.md#nymosium-review) under the [P076-048 handoff](076-federation-identity-and-network-selector/nymosium-policy-references.md#handoff). Verify [procedure proofs](051-swarm-membership-and-reputation-bootstrap/alpha-procedure-review.md#vectors) with P113-003, including case-only key rotation, revocation, opaque replay state and isolated correction. Reopen r3 before any new access. Check blinded proof of due service and the [private warning comparison](#projection) with AP04, AP08 and AP13 within the existing matrix and deadlines. Reject direct disclosure of act times or a reusable comparison service. Measure [residual timing inference](#time-inference) and verify [N13 marker erasure](#reservation-erasure) without extending matrix R. For the separate r4 candidate supply a complete second view, independent digest and [profile checks](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests). Check the signed profile change, grant key transition and recovery evidence. No activation by substitution. Compare the selected assembly on both fronts and at eligibility. Replay the pre-start digest comparison and distinguish a lost reply from a cut missed during recovery under NR02/04/11. Verify both F009 registry appointments, issuer copies and mismatch reporting, confirmation, closure and EC03 at both offices. |
 | P112-004 | Alpha | todo | P112-003 | Attestation and membership owners implement private enrollment, scheduled sealed pool refresh, continuity dispute, quota, key rotation and separation across tenants. Pass N10 and the enrollment checks in N09 and N16. For r4 exercise [IQ02](015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#credit-tests) and NR11 with one stale office. |
 | P112-005 | Alpha | todo | P112-004, P015-009/010 participant certification, P015-014 issuer vectors | P015 issuer and custody owners implement reservation, deposit, single redemption, prepared replies, status and erasure. Exercise N02 through issuance and return provisioning, N03, N04, N06 and the issuer checks in N17. For r4 check the current grant cut at both fronts under NR10–11. |
 | P112-006 | Alpha | todo | P112-005, P081-022, P026-017 | P013, P026, P035 and P041 enforce live admission at both ends. Pass the publication leg of N02, N05, N11, sender/receiver isolation in N14 and the reader checks in N17. |

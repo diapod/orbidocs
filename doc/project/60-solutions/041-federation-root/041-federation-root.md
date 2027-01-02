@@ -345,12 +345,18 @@ P015 cut for each effect. Replay an old pack with and without
 a switch, including first contact, restore and split offices.
 Check the [r1 positions and recovery reserve](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-before-change)
 before D1. At signed import verify the [selected assembly](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-file)
-under the prior installation basis. Commit its evidence with
-the raw pin and accepted floor at startup. Two valid quorums
+under the prior installation basis. Check the distinct r2
+mandate and the predecessor circle's ordinary quorum for one
+file in one round. Require [matching staging results](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-file)
+before activation. Commit the evidence with the raw pin and
+accepted floor at startup. Two valid quorums
 on the same payload may produce different files. In NR02/04/11
 reject the alternate file and any later link through it. A
 missing choice withholds admission. Two authoritative choices
-suspend use. Preserve the same result after restore.
+suspend use. Preserve the same result after restore. Exercise
+lost proposals and conflicting votes separately from pack
+approval. Check reconciliation against all accepted floors.
+Two different accepted pins have no recovery under r2.
 For [switch recovery](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery)
 verify D2 against D1 and the original predecessor only after
 proof that the failed proposal cannot enter the chain. Replay
@@ -369,10 +375,17 @@ The loader cannot infer an empty epoch from a cut or a restart.
 For [continuous service and recovery](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-empty-tests)
 admit the same power under the same target. P015 enforces the
 single order at signing and resolves pending commands before
-resuming and before every late skip. Defer on uncertainty, even
-on rotation. The service must recover a timely signed entry
-or prove cancellation without signature. The loader cannot
-resolve this by inspecting the pack.
+resuming and before every late skip. Verify the appointment
+of the registry operator offline. For eligibility require
+a separate key and no control over grant signing. Otherwise
+require an independent operator. Reject shared recovery on
+either path. Check the duty to retain the issuer copy and
+report each mismatch separately from its execution. The service
+recovers a [confirmed entry or permanent ID closure](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-command)
+from the complete order. Defer on uncertainty even on rotation.
+An unresolved stop blocks cuts. An authentic contradiction
+suspends even without confirmation. The loader cannot resolve
+either by inspecting the pack.
 A higher pack version cannot restore r3 authority after activation.
 Preserve verification of earlier acts under their original pins.
 

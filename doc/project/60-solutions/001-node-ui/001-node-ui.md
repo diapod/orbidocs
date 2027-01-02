@@ -388,6 +388,14 @@ If the signer missed 172800, leave the offer disabled at 173100
 and 173399. Recheck at 173400. A delayed reply alone cannot
 establish that a cut was missed. A withheld D1 schedules no
 retirement. A missing file choice after D1 cannot cancel one.
+Exercise [pre-start comparison](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests)
+and [confirmed entries](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-confirmation-tests).
+Distinguish missing evidence, suspended authority and a stop in
+force. Offer no local override. While an unresolved stop holds
+cut 86700 show the wait. Under cut 87000 covering its replacement
+keep the offer disabled. Compare the registry operator shown
+for eligibility and for a separate appointment after restore.
+Reveal no command ID or private history.
 In IQ02 compare first enrollment with re-entry after a gap
 and after state loss. Explain the wait before enrollment and
 show the same earliest opening.
