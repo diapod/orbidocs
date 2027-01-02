@@ -670,6 +670,10 @@ compare the full r4 notice with the admitted view before enrollment
 and on change. Test the same disclosures in each language.
 Withhold new use on a missing disclosure. A pack change never
 renews the participant's authorization.
+In NR10–11 show separately a scheduled change, a verified
+startup and the availability of the current grant cut. After
+the switch an old pack cannot justify offering a new ticket.
+Keep remedies available during the interruption.
 
 Before enrollment and on material change render the
 [P112 role and knowledge matrix](112-nymosium.md#knowledge-matrix)
@@ -754,6 +758,17 @@ publication. An issuer can free space while the applicant still
 loses credit. A refund need not restore retry capacity. Show the
 earlier limit on either continuation hold. Do not fetch a private
 balance or infer a particular reason from a general refusal.
+
+Explain [the wait for first credit](112-nymosium/alpha-baseline.md#r4-credit)
+before enrollment. Without a continuous total the participant
+must wait until at least the next epoch to spend q. This can
+take a full epoch on first enrollment, return after a gap or
+re-enrollment after loss of state. Show the next scheduled
+opening as the earliest opportunity.
+Availability still depends on current evidence and service.
+In IQ02 show the same wait in all three histories, without disclosing
+earlier enrollment or spending. An uninterrupted change keeps
+the balance and work count. Keep help and withdrawal accessible.
 
 For the [DOK-07 candidate](015-nym-certificates-and-renewal-baseline/source-withdrawal-and-replacement.md#transition)
 offer standalone withdrawal in Alpha. Show the scope and

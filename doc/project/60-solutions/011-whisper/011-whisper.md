@@ -638,9 +638,14 @@ in the new epoch independently of closure of the old one.
 
 In the [r4 candidate](../../40-proposals/112-nymosium/alpha-baseline.md#r4-tests)
 repeat SC07 with a delayed final and a local outage. Do not
-derive a count, grounds or a quota from either. Exercise IQ03
-and IQ07 separately at the offices. No private totals reach
-the counter or readers.
+derive a count, grounds or a quota from either. In IQ02 enrollment
+without a continuous total waits until at least the next opening,
+including the first enrollment, a return after a gap and loss
+of state. An uninterrupted change preserves the balance and work
+count. In NR11 an office without a current grant cut
+cannot issue under the previous profile. Keep withdrawal and
+protected reporting available. Exercise IQ03 and IQ07 separately
+at the offices. No private totals reach the counter or readers.
 
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.md`

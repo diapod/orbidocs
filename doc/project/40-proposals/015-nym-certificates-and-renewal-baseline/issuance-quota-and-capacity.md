@@ -49,6 +49,15 @@ Refuse parallel calendars or migration that can spend the same
 entitlement twice. Preserve outstanding limits across cutover.
 A fresh epoch needs independent authority and its own inventory.
 
+For the [r4 first credit rule](../112-nymosium/alpha-baseline.md#r4-credit)
+use the uninterrupted subject binding at the budget opening.
+First enrollment, return after a gap or re-enrollment after
+loss of the total can qualify only from the next opening.
+An uninterrupted change keeps the current q total and work
+count, even before first use.
+An authorized zero and loss of state are different inputs.
+No new index, provider assertion of novelty or complaint lookup.
+
 | Bound | Unit and owner | Scope |
 | --- | --- | --- |
 | q | One possible certificate signature, eligibility | All accountable Whisper contexts for the subject in that federation and epoch |
@@ -90,7 +99,9 @@ contents in the referenced pack. Add no fifth root reference.
 P112-003 owns the subsequent format decision.
 
 For each pool take U to be a proved upper bound expressed as a set
-of eligible places, including churn and late entrants. A place spent
+of eligible places, including churn and late entrants. Count
+late requests from subjects already entitled at opening. Budget
+new enrollments for their earliest possible epoch. A place spent
 by a departing subject cannot fund its replacement in the same epoch.
 Use U_C for everyone who can direct demand to C. Never use observed
 concurrency, current members only or the number of active sources.
@@ -143,6 +154,12 @@ Unlimited network loss or an unavailable quorum can still stop use.
 
 ### Order and recovery {#order}
 
+In the [r2 transition](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-transition)
+check the independently active profile and current P015 grant cut
+at each effect, including ticket issue, issuer signature, final
+consumption and release. A missing cut cannot authorize a hold.
+Loss after reservation follows the settlement rules below.
+
 1. Check the current eligibility, use, source operation, time and
    attempt limits. At eligibility refuse excess demand before
    any hold. Reserve one unit of q atomically with the private
@@ -159,9 +176,9 @@ Unlimited network loss or an unavailable quorum can still stop use.
 3. Fence the attempt durably before any possible signature. Require
    the exact deposit receipts, ordered consumption, covering status
    and current release checks in P112. A signature alone authorizes
-   no release. After signing, charge all three units through epoch
-   end even on failed deposit, rejected consumption, non-use,
-   withdrawal, expiry or lost reply. Never reuse that position.
+   no release. After signing, keep all three units unavailable
+   through epoch end even on failed deposit, rejected consumption,
+   non-use, withdrawal, expiry or lost reply. Never reuse that position.
 4. An uncertain signature keeps every affected unit occupied.
    Suppress a second signature for that attempt. Recover its result
    within pickup rights. A timeout, empty reply, missing row,
@@ -209,6 +226,11 @@ The capacity inequalities cover all future conversions. On expiry
 of private evidence, disable further action on that reservation.
 Carry only permitted accounting state. Refuse admission to any
 service that depends on evidence it must erase too soon.
+Unavailability through epoch end is a spending constraint.
+When the last binding ends, erase the subject counters and defer
+further spending under that subject for the rest of the epoch.
+Keep issuer claims independent. A late cancellation cannot credit
+a new binding after a gap or a later epoch.
 
 ### Replacement {#replacement}
 
@@ -326,7 +348,8 @@ Use fresh independent fixtures unless a row specifies a prefix.
 P and Q here denote two subjects. X and Y are two distinct C.
 Each permits both subjects. Use q = 3, C_ctx = 6 for each C,
 W = 6, zero reserves, one epoch, one pool, I1 and
-I2, current grants, valid predecessor rights, healthy custody,
+I2, continuous bindings from before opening, current grants,
+valid predecessor rights, healthy custody,
 fresh coverage and ample time. Use different valid attempts unless
 marked retry. These are model inputs, conditional on the view review.
 Track refusals separately inside the test oracle only. Small
@@ -352,6 +375,35 @@ after the winner signs while both have reservations. Without
 settlement proof keep the loser's holds, three per resource
 including the winner. Reconcile before further signing when its
 signature is uncertain.
+
+### IQ02 · First credit and continuity {#credit-tests}
+
+Use independent histories with budget epochs `[0, 86400)` and
+`[86400, 172800)`, exact clocks and current authority at both
+openings. Isolate the quota guard at boundaries. Check actual
+service separately under TW04. Keep source opening and the
+2048 limit independent of the test counters.
+
+For the gap test add two contexts with the same capacity as X.
+Issue three tickets in distinct contexts other than Y at 20000,
+21000 and 22000. Leave them unused. Let the leases expire
+without proof of compensation. Choose a history with no scope
+opening and no remaining L join by 30000. Never rely on erasure
+to authorize a second start. Keep Y unopened. Separately run
+the three signed issues in X from IQ01 with timely renewals
+before 30000. Preserve required withdrawal joins and issuer
+occupancy in that run. Neither history permits another charge
+in Y this epoch.
+
+| History | Result at eligibility |
+| --- | --- |
+| At 40000 compare first enrollment, re-entry after three charges and loss of the last binding at 30000, and re-enrollment after irrecoverable loss of the total at 30000 with subject continuity still proved. | On loss of the last binding erase both subject counters. In all three histories defer at 40000 and 86399 with the same response, no hold and no issuer call. Keep the new binding live. At 86400 open one allowance of three. Run N02 with a fresh ticket and grant in the new epoch. |
+| A binding is admitted at the opening tick. Order admission before opening, then after, then hide the order. | Only proved prior admission qualifies at that opening. With later admission wait one epoch. With unknown order defer pending proof. Race two devices for the same subject. At most one opening total. |
+| At 30110 replace the last key with verified continuity in one write before retiring the old binding. Repeat with retirement first, then with uncertain order. | In the continuous run preserve zero before first use, then separately preserve two charges across X and Y. Race two valid renewals through I1 and I2 with two units already spent. Exactly one takes the third unit. After a gap no spend this epoch. Unknown order defers. |
+| Shift the IQ07 work control by 30000. At 30020 and 30100 charge two attempts, each fully refunded before the next step. Change the binding at 30110. | With continuity, refuse at 30299 and admit at 30300 with proved reset and spare q. With retirement first, neither tick permits a ticket. |
+| Restore the opening zero after two charges, or a copy from before the gap. Replay a refund against a later binding. | Defer until current. Recovery yields one unit with continuity or no spend after a gap. Never apply the stale refund. Missing or contested continuity still blocks a new binding at the next opening. |
+
+### Settlement, work and continuation controls
 
 **IQ03 · Race cancellation with exclusion.** Replay
 [SW05](source-withdrawal-and-replacement.md#acceptance) with
@@ -398,8 +450,9 @@ interval, fresh authority and unused opening in Y, admit P once
 only in the first run. Never infer a refund from spare space.
 Erase all totals on time.
 
-**IQ07 · Work after refunds (proposed r4).** Only in this control set
-the work limit to two attempts per fixed 300-second interval.
+**IQ07 · Work after refunds (proposed r4).** In this control
+and its [IQ02 replay](#credit-tests) set the work limit to two
+attempts per fixed 300-second interval.
 At 20 and 100 start in X. Before each subsequent request prove
 cancellation, non-opening and full compensation.
 At 299, even through another front or restored device, refuse a
@@ -471,10 +524,12 @@ second successor despite spare credit. With uncertain prior
 signing of the successor keep the charges and permit no new
 successor signature.
 
+### Required replays
+
 | ID | History and required result | Replay |
 | --- | --- | --- |
 | IQ01 | P issues in X and renews there twice. All three succeed. Refuse P in Y despite empty Y and three free pool positions. Q issues in X and renews twice. Require P = Q = 3, X = W = 6 occupied and Y empty. Separately let P issue and renew in X, then issue in Y. A renewal in Y fails before any issuer hold. | WB10, N06 |
-| IQ02 | From one P issue in X race two renewals against the same head, then retry the winner through the other front after reply loss. Require one successor certificate for the same source, one extra position and no extra retry charge. Repeat at total two with one in X and one in Y, racing independent renewals. Exactly one can take the third unit. Repeat after key change, valid re-enrollment, grant handover and restart. A stale copy defers until current. | EC03–04, WB04/10, N04/06/10 |
+| IQ02 | From one P issue in X race two renewals against the same head, then retry the winner through the other front after reply loss. Require one successor certificate for the same source, one extra position and no extra retry charge. Repeat at total two with one in X and one in Y, racing independent renewals. Exactly one can take the third unit. Repeat after continuous re-enrollment, grant handover and restart. Run [opening, gaps and recovery](#credit-tests) separately. | EC03–04, WB02–05/08/10, N02/04/06/10/17 |
 | IQ03 | Crash before each reservation, after each durable step and on both sides of signing. With all writers fenced, proved unsigned and no applied exclusion, complete compensation twice. Expect zero remaining charges on q, C_ctx and W. Without proof retain the affected charges. After possible signature expect one on every axis even with missing deposit, rejected consumption or expired pickup. Refuse a delayed signer after cancellation. No second result after restore. Repeat the exclusion race and the r4 one-sided compensation control above. | SC01, SW05, WB04/07/10, N04/09/11 |
 | IQ04 | Run the Alpha holds and continuation above. For the conditional comparison P uses two units in X and one in Y. Q issues in X, then reserves a replacement there. X now has four units committed or promised, W has five. Run the burst through both fronts while Q waits. With the admitted burst, Q completes on time, using its second unit of q. Issue for Q in Y and expect X = 4, Y = 2 and W = 6. Omit either reservation or fail the strict time bound before withdrawal and Q keeps S. Fail after withdrawal and that attempt yields no successor or revival. Withdrawal alone needs no free units. | EC07–08, WB05/06/10, WC02, N06/09 |
 | IQ05 | With both subjects refuse W = 5, X capacity 5, R = 1 with W = 6 or R_C = 1 with X capacity 6. With R = 1, W = 7 and R_C = 0 accept the sizing. In isolated allocator controls try X at (X, pool) occupancy (6, 6) with W = 7, then (2, 6) with W = 6. In each, refuse the full axis before signing or consumption. Seed two writers claiming one position and detect it. | SC01, WB04/10 |
@@ -541,7 +596,8 @@ missing bound or owner decision before choosing live values.
 **Proposed r1 · 2027-01-01.** Review [units](#units) through
 [views](#views) and IQ01–IQ08 including [load controls](#load).
 Include the separate continuation, the 300-second cap and the
-refusal of the combined command. Retain the EC07 comparison
+refusal of the combined command. Include the 2027-01-02
+first-credit rule and the IQ02 histories. Retain the EC07 comparison
 without changing its assumptions. Record accounting horizons,
 refund evidence and privacy
 disposition before any freeze. Keep live numbers, encodings and
@@ -557,6 +613,10 @@ expected traces at their owner. No owner approval is inferred.
 
 In B1a extend `redeem_transition` with balances, reservations,
 occupancy and recovery. Prove the bounds and reachability for Q.
+Replay both binding orders, a gap before first spend and a
+rollback to zero. Initializing a fresh zero on return must
+expose a fourth charge in Y under q = 3. Check WB02, WB04–05
+and WB08 before relying on a quota across devices.
 Drop one guard at a time and reproduce the counterexample. Hand
 the traces to P112-002 and the P112-003 format review before
 P112-004 eligibility and P112-005 issuance integrate them.

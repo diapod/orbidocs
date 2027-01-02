@@ -363,6 +363,11 @@ G with r3 as the original control. For RC08–RC10 repeat the J
 portion with the [r2 authorizations](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-transition),
 including fresh r4 and an authenticated change from r3.
 Compare staged and surviving authority after interruption.
+Use a separate upgrade branch for the signed change and
+grant-key rotation. Pack D's ordinary issuance revision alone
+cannot change the profile. Test an unexpired r1 prefix without
+the update at the first new cut. Check the old reader's loss
+of issuing authority separately from pack chain verification.
 Require the corresponding NR09 report before D9. The service
 fixtures and budgets do not change.
 

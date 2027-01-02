@@ -837,3 +837,29 @@ Use these decisions in [P113's tracker](../113-federation-accountability-policie
 Compare AP01–AP02 and N01 at P105-019. Model the timed decisions and
 correction path before freezing bytes. Require separate qualification
 of P112 and P113.
+
+### J1 view change · candidate, 2027-01-02 {#j1-view-change}
+
+Only for the proposed upgrade, add [joint approval of the view](../113-federation-accountability-policies-and-delegated-sanction-authority.md#validation)
+to the independently established J1 instrument **before** the change.
+Do not infer the scope from M/2 or amend M/1 in place. The original
+[AP01–AP02](#offline) fixtures and their results remain unchanged.
+
+After fresh adoption of B, signatures on P and construction of M/2,
+have A1 and A2 sign the same canonical [transition statement](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-switch)
+under the distinct view-change purpose. Bind J1 and its exact scope.
+Verify both independent appointments, consent, time and status.
+Keep this proof outside B, P, M/2 and the pack. Check it before
+pack approval and again on admission. No circular digest or
+per-epoch renewal of that approval.
+
+In the AP01–AP02 upgrade replay with NR02, NR04 and NR07, keep
+the ordinary approvals valid. With the extended J1, both signatures
+and all other checks satisfied, accept the proposed change for the
+named boundary. Separately omit the statement, remove only the
+additional scope, omit either signature, repeat A1, reuse approval
+of B or change the view under the original signatures. Refuse each
+variant even with matching pack pins and a fresh grant cut.
+Conversely, approval of the view cannot replace adoption of B.
+Replay with the scope missing at restore. Withhold new authority
+and preserve historical checks, filing and correction.

@@ -687,8 +687,15 @@ sprawdź trwające ograniczenia niezależnie od zamknięcia starej.
 Dla [kandydata r4](../../40-proposals/112-nymosium/alpha-baseline.md#r4-tests)
 powtórz SC07 ze spóźnionym dowodem końcowym i lokalną awarią. Z żadnego
 z tych zdarzeń nie wyprowadzaj liczby źródeł, podstawy decyzji
-ani dostępnej kwoty. Sprawdź IQ03 i IQ07 osobno w obu urzędach.
-Licznik i czytelnicy nie dostają prywatnych sum.
+ani dostępnej kwoty. W IQ02 osoba zapisująca się w trakcie epoki
+bez ciągłej sumy czeka co najmniej do otwarcia następnej epoki.
+Dotyczy to pierwszego zapisu, powrotu po przerwie i ponownego
+zapisu po utracie stanu. Zmiana bez przerwy zachowuje saldo
+i licznik pracy. W NR11 urząd bez bieżącego cięcia grantu nie może wydawać
+certyfikatów według poprzedniego profilu. Zachowaj możliwość
+wycofania źródła i dokonania chronionego zgłoszenia. Sprawdź
+IQ03 i IQ07 osobno w obu urzędach. Licznik i czytelnicy nie
+dostają prywatnych sum.
 
 Based on:
 - `doc/project/40-proposals/013-whisper-social-signal-exchange.pl.md`

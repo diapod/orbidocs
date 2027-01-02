@@ -339,7 +339,16 @@ check the independent withdrawal path and a fresh continuation.
 Use the ordinary qualification and redemption path. Charge q
 once with the new ticket and reserve capacity before signing.
 Under the [r4 proposal](../../40-proposals/112-nymosium/alpha-baseline.md#r4-accounting)
-compare restoration after a one-sided refund with a full refund
+replay [IQ02](../../40-proposals/015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#credit-tests)
+in WB02–05 and compare refusals in WB08. Serialize each binding
+change with spending. Test a gap against a continuous change
+before and after the first debit. Replaying a proved opening
+zero after a debit must fail. Include the opening cohort and
+service burst in WB10. During a profile switch check [NR11](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-migration-tests)
+at eligibility and both fronts. Losing the current grant cut
+stops dependent work even with valid status.
+
+Compare restoration after a one-sided refund with a full refund
 in IQ03. In IQ07 charge work across both fronts after either
 outcome. Run IQ04 with both L purposes proved and with each
 proof missing. Vary the earlier hold across 299, 300 and 301 seconds.

@@ -307,6 +307,10 @@ and correction. Test NR07–NR08 without importing the count or private
 I2 marker into the restriction store.
 
 Repeat with the [proposed view change](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-transition).
+Verify the [J1 scope and both signatures](../../40-proposals/113-federation-accountability-policies-and-delegated-sanction-authority/alpha-baseline.md#j1-view-change)
+of A1 and A2 on the exact view change for M/2 separately from
+approval of B, pack signing and the current grant cut. Withhold
+adoption if the scope or either approval is missing.
 Apply SC05 on both sides of the issuer write. Expire the private
 instruction independently of any surviving bit. Neither a period
 without a final nor V5 inference justifies a restriction.

@@ -314,9 +314,46 @@ Apply any earlier purpose end.
 
 | Owner and basis | Minimum current value and start | Exclusive limit and denial |
 | --- | --- | --- |
-| Eligibility, existing E subject binding and epoch | From first reservation, total q units unavailable to this subject across the federation in this epoch, including unresolved charges. No C, key list, item or source history in the total. | End of that budget epoch or earlier end of the lawful subject binding. If continuity cannot be proved, withhold further spending. Never create fresh credit from erasure. |
-| Eligibility, authenticated work on the same binding | From the first admitted attempt in a fixed public interval, one bounded work counter for that interval. Include retries and abandoned work. Refunds do not restore work capacity. | Earlier of interval end, epoch end or loss of the binding. Refuse excess work before a hold. Never block the separate stop path on this counter. |
+| Eligibility, existing E subject binding and epoch | From budget opening, one current total of q units unavailable to this subject across the federation, initially zero, including unresolved charges once incurred. No C, key list, item or source history in the total. | End of that budget epoch or earlier loss of the last continuous lawful binding. If continuity cannot be proved, withhold further spending. Never create fresh credit from erasure. |
+| Eligibility, authenticated work on the same binding | From the first admitted attempt in a fixed public interval, one bounded work counter for that interval. Include retries and abandoned work. Refunds do not restore work capacity. | Earliest of interval end, epoch end or loss of the last continuous lawful binding. Refuse excess work before a hold. Never block the separate stop path on this counter. |
 | Issuer, L scoped allocation | From the first promise, current aggregate against C_ctx per C and pool use against W. Keep a private allocation mask for claimed positions and the count of outstanding promises. Converting a promise changes no total. | End of the epoch or earlier end of allocation authority. No reassignment after signature, uncertainty without settlement proof or exclusion on either axis. Missing state blocks further allocation. |
+
+#### First credit and re-enrollment {#r4-credit}
+
+**Candidate choice, 2027-01-02.** Eligibility opens q once per
+federation, [accountability subject](../112-nymosium.md#continuity)
+and budget epoch. In its durable order require a verified binding
+committed before the epoch opened and still active at opening.
+Resolve equal timestamps by proved order. Uncertain order defers.
+An authenticated zero means no units charged against q. It can
+be implicit in the proved current projection. Never initialize
+from an absent row, a new credential or a claim of first enrollment.
+Do not add a per-subject entry history or a separate eligibility bit.
+
+Serialize opening, binding changes, reservations, refunds and
+recovery at one logical writer. While at least one authorized
+binding remains, attach a verified successor to the **same**
+projection before dropping the old binding, in one commit.
+Preserve zero before first use, partial and exhausted totals,
+pending charges and work already consumed in this interval.
+No copy or extension. Each binding keeps its own E deadline.
+At loss of the last binding erase both subject counters. Fence
+outstanding attempts against further use and late refunds against
+a later balance. Issuer occupancy keeps its independent rules.
+
+For enrollment within an epoch without a continuous total,
+defer before any quota hold or ticket. Give the same response
+on first enrollment, return after a gap and re-enrollment after
+state loss. The earliest possible credit is at the next
+independently authorized opening, subject to continuity, current
+authority and capacity. Even a verified new subject waits.
+Never consult the complaint tail to distinguish these histories.
+Loss of the continuity index or an unlinked change
+of provider blocks affected new bindings until reconciled, even
+across openings. Preserve protected reporting, correction, appeals
+and authorized standalone withdrawal throughout.
+
+#### Recovery, work and settlement
 
 **F-07 · Recovery.** Keep only the current projection and the
 minimal existing ordering floor. Bind the projections to the same
@@ -332,6 +369,11 @@ value and an authenticated zero must lead to different decisions
 within the same budget interval. Require the current writer's
 proof of unused capacity even on first spend. Do not retain an
 identifying tombstone beyond the cutoff to implement this rule.
+Re-establish both uninterrupted binding and current charges.
+An opening proof replayed after a debit fails the second check.
+An outage can resume the same proved total. If the total cannot
+be recovered, even with a known subject, wait for the next
+opening. An expired balance can never be restored for use.
 
 **F-08 · Work.** At each office count authenticated work before
 accepting it. Even an exact retry that costs no new q consumes
@@ -375,6 +417,11 @@ remains independent even with q exhausted.
 ### V4 extension and paired checks {#r4-tests}
 
 **F-11 · V4.** Retain the [original comparisons](#reservation-views).
+An opening zero covers even an enrolled non-user. A wait can
+suggest recent enrollment or a gap. Explain the common deferral
+and the possible wait of a full epoch before enrollment. Service
+readiness can take longer. Compare refusals and timing without
+exposing a prior binding or an indication of first enrollment.
 A single remaining charge, refusal, work interval, sparse occupancy
 or repeated stop may reveal an attempt. A route operator can match
 renewal timing to a public act. Compare with unused credentials,
@@ -401,6 +448,8 @@ time. Compare authorized views separately from the test oracle.
 | Replay | Distinguishing histories and required observation |
 | --- | --- |
 | N01, N16 | Repeat A–D under the [r2 pack comparison](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests). Remove V5 or change just a clock in the view and rebuild both pins and their approvals. Refuse despite agreement. Withhold affected use if the notice omits V4 or V5. |
+| N02, N06, N10, N17 · IQ02 | In [all three enrollment histories](../015-nym-certificates-and-renewal-baseline/issuance-quota-and-capacity.md#credit-tests) expect identical deferral at 40000 and 86399, no hold, no ticket and no issuer request for that attempt. With current evidence open one q at 86400. Complete the fresh participant's N02 path in that epoch. Compare operator views and timing with an unused enrollment. |
+| N04, N06, N10 · IQ02/07 | Check both binding orders, simultaneous devices, a saturated work interval and a replayed opening zero after two charges. Continuous change leaves one unit of three. A gap leaves none usable this epoch. Lose the continuity index or change provider without verified linkage. Withhold a fresh binding even at 86400. Restore a stale eligibility writer separately. No spend until current. |
 | N02, N04, N06 · IQ01–03/07–08 | With q = 3 and two charged issues, safely cancel a third before signing or exclusion. Deliver the settlement proof or lose it on its way to eligibility. After the attempt lease and restore, still in that budget epoch, with spare capacity and fresh authority in Y, allow one more issue only in the first history. Keep issuer views equal before the new request. |
 | N04, N06 · IQ04–07 | Refund two fully canceled attempts in the same interval with work limit two. A third at 299 is refused despite full q. At 300 with a proved new interval admit it. Neither erasure nor a second front can grant the third attempt at 299. Separately test the 499/500/501 continuation starts against 800. Reject only 499 with exact clocks and valid proofs. Reject 500 with one additional second of uncertainty. |
 | N07, N09 · SC05–06, SW02 | Compare correction on both sides of the atomic write. Distinguish a lost pending request, lost receipt and unknown order. At 86069 with 30 seconds to cut 86100 admit a verified request. At 86070 block further tickets without a map write. Do not shift the original deadline of an imposed decision. |
@@ -420,17 +469,13 @@ values, bytes, campaigns, deployment, pending authority decisions
 and research profiles. The r3 judgment for earlier acts stands.
 
 Use the [joint pin and change rule](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-decision).
-**Open continuity check (IQ02, N02, N06, N10).** With q = 3,
-compare first enrollment at 40000 with a return at 40000 after
-three unrefunded charges and binding end at 30000. Use a case
-with no remaining L evidence. Never infer unused credit
-from the absence of a total. Separately change a binding without
-a gap at total two and check for exactly one remaining unit under
-proved continuity. Repeat within a saturated work interval and
-with a restored writer. Before approval P112 and P015 must identify
-the authorized evidence for first credit and continuity, its
-visibility and the outcome after a gap. Do not use the complaint
-tail to distinguish the histories.
+
+**Candidate update, 2027-01-02.** Include [first credit](#r4-credit)
+and the opening zero in the V4 review and the joint pin. Waiting
+costs access to this epoch's unspent allowance. An assertion of
+novelty would need independent evidence against replay and index
+loss. Retaining balances after the binding ends would extend E.
+Neither alternative is admitted here.
 
 Before design approval obtain the affected owners' comparisons
 of direct and combined views, the SW02 authorization and targeting

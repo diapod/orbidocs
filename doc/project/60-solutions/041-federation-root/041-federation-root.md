@@ -335,7 +335,14 @@ and expiry available.
 In the [r2 comparison](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-tests)
 reuse this evaluator with a distinct trusted P112-001 r4 view.
 Bind the profile and digest to the accepted history. Repeat
-NR04, NR07 and NR10–11 with a valid and an expired predecessor.
+NR02, NR04 and NR07–11 with a valid and an expired predecessor.
+At import verify the signed change under predecessor authority,
+including the two signatures under J1 in J, and the arrangement
+to end old signing rights. Check actual retirement at verified
+startup before activating the key. Expose the authorized scope, term
+and key to the grant verifier. A service still needs a current
+P015 cut for each effect. Replay an old pack with and without
+a switch, including first contact, restore and split offices.
 A higher pack version cannot restore r3 authority after activation.
 Preserve verification of earlier acts under their original pins.
 
