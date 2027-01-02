@@ -370,7 +370,10 @@ Use [SW01–SW08](../../40-proposals/015-nym-certificates-and-renewal-baseline/s
 to compare both issuer orders with the two reader histories.
 Disable combined replacement in Alpha. Check withdrawal after
 ticket erasure. Test the 86069/86070 admission boundary and
-the late block across both fronts. Require the issuer commit
+the late block across both fronts. In SW02 separate the retry's
+reply window from expired pickup. After early approval expiry
+test fresh withdrawal while issuance stays blocked. Resolve
+the existing order first. Require the issuer commit
 before reporting withdrawal and proved drain before inviting
 a fresh continuation. Include every possibly signed renewal
 on both axes. With an incomplete claim set defer

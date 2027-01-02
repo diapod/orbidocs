@@ -139,7 +139,10 @@ on the existing withdrawal path.
 A missing receipt calls for reconciliation in that same path.
 Retry the same intent and generation without another holder
 decision. The issuer resolves prior application first, even on
-another front. Return a known outcome within its receipt window.
+another front. Return a proved outcome only within the current
+retry's authorized receipt window. Use the issuer order and
+the still permitted withdrawal join. Never revive an expired
+receipt, extend pickup or promise a reply on missing evidence.
 Apply once on proved noncommit and current authority. On uncertain
 order defer any new effect. A retry never targets a successor.
 
@@ -165,6 +168,12 @@ stop, even when the holder has no receipt.
   supplies no successor right. Show the holder what is blocked,
   which weight can persist and when it ends. An unrelated failure
   to reserve a successor supplies no such request.
+- If approval expires while another cut is still reachable, the
+  issuance block leaves [standalone withdrawal](#authority)
+  available. Require a new holder decision for the same generation,
+  current evidence and a fresh time check. Resolve prior application
+  first. Expired approval authorizes no retry. The new request can
+  neither lift the block nor restart a committed stop's clock.
 - A missed batch cannot turn a pending request into an obligation.
   Expire an unapplied request by epoch end. Respect earlier
   erasure clocks. No proof of exclusion or right to continue
@@ -424,7 +433,7 @@ mandatory streams and current issuer order unless varied.
 | Loss | First durable stop | Required observation |
 | --- | --- | --- |
 | Batch for 900 | 1200 | Pending at 900. Retry at the next round. Apply once to 3 and 5 on both axes at 1200. |
-| Receipt after application at 900 | 900 | Restore I2 from before 900. At 1200 recover the first result from current order. No second application or clock reset. Withhold that order in a control and require deferral. |
+| Receipt after application at 900 | 900 | Restore I2 from before 900. Give the first receipt an exclusive end of 1200. At 1200 recover the first result from current order within the retry's own valid reply window. Reject pickup of the expired receipt. No second application or clock reset. Withhold that order in a control and require deferral. |
 | Batches for 900 and 1200 | 1500 | Pending at both cuts. Apply once at 1500. Do not promise exclusion at 1500 from intake alone. |
 
 Leave T and Y unchanged. Stop retrying on proved resolution.
@@ -433,8 +442,13 @@ respectively. Earlier loss of clearance still suspends use.
 Repeat with only the batch for 900 lost and retry authority ending
 at 1200. Refuse application at that exclusive end, block further
 tickets and renewals for S when no opportunity remains and claim
-no exclusion. Delay a copy until after S2 activates in a separate
-run. It cannot stop S2. Compare retries after lost receipts with
+no exclusion. Without fresh approval make no further attempt.
+In a separate run prove noncommit and obtain fresh holder approval
+at 1201 for the same S, valid through 1500. Apply once at 1500
+on the ordinary path. Expect suspension by 2400. Keep tickets
+and renewals for S blocked throughout. With unknown order defer.
+Delay a copy until after S2 activates in a separate run. It
+cannot stop S2. Compare retries after lost receipts with
 matched imposed traffic under SW08 and N17. Detect a revealing
 extra send, a late replay or any optional field in the mandatory
 statement. Never move an imposed decision's clock.

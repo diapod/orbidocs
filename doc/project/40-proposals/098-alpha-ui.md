@@ -782,8 +782,12 @@ retries the same request in each eligible round. The 900-second
 limit starts at the issuer's durable stop. A lost receipt leaves
 the outcome uncertain. Reconcile before claiming any outcome.
 
-After the cutoff tell the holder when new tickets and renewals
-have been blocked. Explain that an existing certificate may
+Tell the holder as soon as the block on new tickets and renewals
+is known. If approval ended early and another round
+is reachable, show that the holder can still request withdrawal
+of the same source with fresh approval. Keep the issuance block.
+Do not offer another attempt after the last safe time or present
+an expired receipt as proof. Explain that an existing certificate may
 still be usable and an admitted report can keep its weight
 even after certificate expiry. Show the epoch end. If no stop
 was recorded, say so only on proof. Never show an expired
@@ -791,7 +795,8 @@ request as an exclusion. After proved exclusion and drain
 offer a separate continuation with fresh consent, both holds
 and a new charge. It may fail. Never offer a combined command,
 change the selected intent or sign automatically. Test SW02–05,
-including missed rounds, late admission and lost confirmation.
+including missed rounds, early expiry, late admission and lost
+confirmation.
 
 For the [DOK-05 candidate](015-nym-certificates-and-renewal-baseline/status-and-epoch-closure.md#closure)
 also explain that anyone can see a delayed or missing final.
