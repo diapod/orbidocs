@@ -394,12 +394,18 @@ Verify the separate predecessor mandate and ordinary quorum.
 Test [F008](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests)
 with a lost proposer and a prior vote carried into a new round.
 After a double proposal distinguish a sole possible file from
-a proved quorum. Replace a lost front, checking the comparison
-set against the incoming file and the old front's exclusion.
+a proved quorum. Verify the [pinned site keys](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-file)
+and full duty sets before accepting statements. Test wrong keys
+and swapped purposes. Replace a lost front, checking the incoming
+assignment and exclusion of its predecessor. In a dispute require
+closures from the sites appointed for that position, including
+any removed later. Keep every known pin.
 For RC09 lose the selection reply and restore a stale copy.
 Reject a continuation linking the other file even under valid
 signatures. Block startup on a missing or mismatched comparison
 between offices. Include an ordinary node outside the offices.
+Start that node offline on a complete comparison with one silent
+front. Defer at the offices if their current coverage is missing.
 Race the last statement against closure. With no site started,
 only a full set binds the file for reconciliation. Test both
 orders on restore and refuse a comparison across phases.
@@ -407,12 +413,22 @@ Distinct accepted pins stay suspended.
 With one pin replay [interrupted reconciliation](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests).
 Build the common record in both arrival orders, require the
 same result and carry only post-fence votes. In the 2/2 split
-repeat without either quorum proof. Fence every affected site
-and restore after a late vote completes the old losing quorum.
-Keep the resolution. A conflicting accepted pin still blocks.
+repeat without either quorum proof. Fence every designated site
+at that position and restore after a late vote completes the
+old losing quorum.
+Keep the resolution. Distinguish an old selection with an
+incomplete comparison from a complete set contradicting a site
+closure. In the first case check the resolution and its new set.
+In the second suspend the chain in both arrival orders, including
+after restore.
 For RC10 charge three dual votes as six chain checks and count
-them in the total. Count recovery material where required and
-charge every dependency of the J policy plans under NR09.
+them in the total. In NR09 Site cost add eight or ten checks
+for four or five dual site statements at startup. Count one
+statement with two duties once in the same context. Charge each
+required phase, closure, possession proof and other dependency
+at its actual stage under the applicable limits. Bound the work
+before D1 without requiring future statements at G4. Check the
+site and vote subtotals of 14 and 16 separately from the total.
 Retain the original RP10 comparison with identical records.
 
 For RC08–RC10 compare the pinned [late skip power](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip)

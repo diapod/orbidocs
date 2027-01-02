@@ -771,6 +771,11 @@ Use the successor's grant key only after verified startup on
 the [selected file](105-swarm-genesis-founding-ceremony.md#nymosium-file).
 Check the ordinary predecessor quorum under its separate r2
 mandate and agreement on the raw digest before startup.
+For [site statements and closures](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-file)
+use the dedicated site key pinned in the incoming issuance
+target. Check every assigned duty. Refuse K1, K2 or the registry
+key in that role. A complete offline comparison at an ordinary
+node cannot activate grant signing.
 Enforce the existing P015-012 cut interval at each effect.
 For [staged grants](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-staged)
 check the original signer in the authenticated order and the

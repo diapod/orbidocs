@@ -350,20 +350,29 @@ mandate and the predecessor circle's ordinary quorum for one
 file in one round. Require [matching staging results](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-file)
 before activation. Commit the evidence with the raw pin and
 accepted floor at startup. Use the incoming assignments for the
-comparison. Require exclusion of a removed front. Two valid quorums
-on the same payload may produce different files. In NR02/04/11
+comparison. Resolve the incoming issuance target before checking
+each site's key, complete duties and signing purpose. Require
+exclusion of a removed front. Two valid quorums on the same
+payload may produce different files. In NR02/04/11
 reject the alternate file and any later link through it. A
 missing choice withholds admission. Conflicting choices suspend
 use. Preserve the same result after restore. Exercise lost
 proposals and conflicting votes separately from pack approval.
 Carry a sole possible file without treating it as selected.
-For two possible choices check reconciliation against all affected
-floors, including those of removed sites. Check each site's
-closure against its issued statement or proof of absence. A
-complete comparison counts as acceptance even before any office
-starts. Require one file per site per phase on restore too.
-At every node, including at first contact, reject an obsolete
-or mixed comparison even with a late quorum for the loser.
+For two possible choices preserve all known pins. Require closures
+from every site appointed for that position, even if removed later.
+Check each closure against the site's statement or proof of
+absence. A complete comparison counts as acceptance even before
+any office starts. Require one file per site per phase on restore
+too. An ordinary node can start offline on a verified selection
+and a complete comparison in one applicable phase. Never poll
+sites for that startup. Honor the floor and known disputes. After
+a known resolution require its new set. Offices and designated
+sites still need current evidence. At first contact and on restore
+defer on an incomplete set alone. A late quorum for the loser
+cannot displace the resolution.
+An authentic statement contradicting a site closure suspends
+the chain even if the statement arrives after startup.
 Two different accepted pins have no recovery under r2.
 For [switch recovery](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery)
 verify D2 against D1 and the original predecessor only after

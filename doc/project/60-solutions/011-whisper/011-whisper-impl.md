@@ -356,10 +356,18 @@ all fronts in the incoming file before activation. Test a
 replacement with the old front fenced. Omit a comparison, then supply
 a different assembly of the same payload to a restored office.
 Neither case permits activation or an advance of the floor.
+Check each incoming site's dedicated key against all its duties.
+Compare the four-site and five-site plans under NR09. Swap
+staging and closure purposes and refuse. Verify replacement at
+the disputed position and separately after it.
 Repeat at an ordinary node with a complete set issued before
-any office starts. Require that file on reconciliation. Race
-the last statement against closure and restore the losing writer.
-Refuse a second digest in either phase and any mixed set.
+any office starts. With one silent front check offline startup
+without contacting the offices. Withhold office activation when
+its current evidence expires. Require the complete set's file
+on reconciliation. Race the last statement against closure and
+restore the losing writer. Refuse a second digest in either
+phase and any mixed set. Suspend on a statement contradicting
+a signed closure, including on first contact.
 Two different accepted pins keep the chain suspended.
 In WB01 and WB05 replay a [staged G2](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-staged)
 with one compatible and one excessive scope. Compare old and new

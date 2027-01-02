@@ -650,9 +650,12 @@ offices wait for a current cut covering the signed skip and the
 next grant. Both must verify the [selected pack file](../../40-proposals/105-swarm-genesis-founding-ceremony.md#nymosium-file).
 Before activation compare the raw digest across the offices,
 issuer fronts, grant authority and registry designated by the
-incoming file. Every node needs the full set before startup.
-Each site can attest one file before reconciliation and one
-after. A complete set binds the file in reconciliation even
+incoming file. Each site signs for all its duties with one
+dedicated key. It may attest one file before reconciliation and
+one after. Every node needs a full set from one applicable phase.
+An ordinary node may check it offline. Honor known disputes
+and resolutions. Offices and designated sites still need current
+evidence. The full set binds the file in reconciliation even
 before startup. Two different accepted pins halt the chain.
 Eligibility keeps the registry with a separate key and no
 control over grant signing. Where this separation
