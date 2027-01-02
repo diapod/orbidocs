@@ -652,11 +652,17 @@ Before activation compare the raw digest across the offices,
 issuer fronts, grant authority and registry designated by the
 incoming file. Each site signs for all its duties with one
 dedicated key. It may attest one file before reconciliation and
-one after. Every node needs a full set from one applicable phase.
-An ordinary node may check it offline. Honor known disputes
-and resolutions. Offices and designated sites still need current
-evidence. The full set binds the file in reconciliation even
-before startup. Two different accepted pins halt the chain.
+one after. On first startup and restore verify every r2 step
+after Genesis, even without local activation. An ordinary node
+may check the chain offline. Offices and designated sites still
+need current evidence. A full first set survives reconciliation
+on the same file. Report isolated rival signatures. A complete
+comparison or proved acceptance of another file halts the chain.
+If one site is lost before signing, that position's predecessor
+Guardians can complete the historical link by ordinary quorum
+with all other sites' statements. That file stays inactive.
+The successor must replace the lost site. Losing two of four
+sites can halt succession permanently.
 Eligibility keeps the registry with a separate key and no
 control over grant signing. Where this separation
 cannot hold, require an independent operator. The issuer keeps

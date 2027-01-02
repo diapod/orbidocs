@@ -355,25 +355,35 @@ each site's key, complete duties and signing purpose. Require
 exclusion of a removed front. Two valid quorums on the same
 payload may produce different files. In NR02/04/11
 reject the alternate file and any later link through it. A
-missing choice withholds admission. Conflicting choices suspend
-use. Preserve the same result after restore. Exercise lost
+missing choice withholds admission. For conflicts apply
+[F016](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-evidence).
+Preserve the same result after restore. Exercise lost
 proposals and conflicting votes separately from pack approval.
 Carry a sole possible file without treating it as selected.
-For two possible choices preserve all known pins. Require closures
-from every site appointed for that position, even if removed later.
-Check each closure against the site's statement or proof of
-absence. A complete comparison counts as acceptance even before
-any office starts. Require one file per site per phase on restore
-too. An ordinary node can start offline on a verified selection
-and a complete comparison in one applicable phase. Never poll
-sites for that startup. Honor the floor and known disputes. After
-a known resolution require its new set. Offices and designated
-sites still need current evidence. At first contact and on restore
-defer on an incomplete set alone. A late quorum for the loser
-cannot displace the resolution.
-An authentic statement contradicting a site closure suspends
-the chain even if the statement arrives after startup.
-Two different accepted pins have no recovery under r2.
+In reconciliation preserve every known pin. Require closures
+from sites appointed at that position, including those removed
+later. Check the floor and issued statement or proved absence
+in every closure. Enforce one digest per site per phase even
+after restore. Under [F017](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-exclusion)
+one site lost before signing can be excluded. Verify the
+predecessor circle's quorum and every other statement. Keep that file
+inactive. Admit only the successor with the lost duties reassigned.
+Repeat the [recovery controls](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests)
+with a hidden exclusion and with two sites lost. Measure the
+additional proofs in RC10.
+
+Check all earlier r2 steps before attesting any successor.
+At signed import, first startup and restore defer without advancing
+the floor on any unfilled gap. Verify historical duties without
+activating skipped files. An ordinary node can check all sets
+offline. Offices and designated sites still need current evidence.
+Retain the first complete set through reconciliation on that
+file. Otherwise require a complete second set after resolution
+for activation. With no established file keep the open dispute
+blocking. Preserve and report rival signatures at an established
+position. Rebuild the comparison using closures and late evidence.
+Suspend on another full comparison or a different proved pin.
+Two distinct accepted files have no recovery under r2.
 For [switch recovery](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery)
 verify D2 against D1 and the original predecessor only after
 proof that the failed proposal cannot enter the chain. Replay

@@ -399,16 +399,32 @@ and full duty sets before accepting statements. Test wrong keys
 and swapped purposes. Replace a lost front, checking the incoming
 assignment and exclusion of its predecessor. In a dispute require
 closures from the sites appointed for that position, including
-any removed later. Keep every known pin.
+any removed later, subject to [F017](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-exclusion).
+Keep every known pin. Withhold staging of Z on an incomplete X.
+Separately prove the loss of L before signing. Require a distinct
+exclusion purpose and the ordinary quorum of X's predecessor.
+Recover the signatures from Guardian closures without knowing Z.
+Keep X on a possible quorum but require actual proof to proceed.
 For RC09 lose the selection reply and restore a stale copy.
 Reject a continuation linking the other file even under valid
-signatures. Block startup on a missing or mismatched comparison
-between offices. Include an ordinary node outside the offices.
+signatures. At first startup and after restore supply the X to Z
+chain from [Intermediate step and Complete history](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests).
+Omit the last X statement alone. Defer Z at signed import and
+startup without advancing the floor. Supply the missing statement
+under its original key and duties. Start Z without activating X
+or contacting its former front. Repeat with the three other
+statements and a valid exclusion instead. Admit only Z, with
+replacement and all its duties proved. Two missing sites defer.
+Require the applicable phase separately for X and Z. Block startup on
+a missing or mismatched comparison between offices. Include
+an ordinary node outside the offices.
 Start that node offline on a complete comparison with one silent
 front. Defer at the offices if their current coverage is missing.
 Race the last statement against closure. With no site started,
-only a full set binds the file for reconciliation. Test both
-orders on restore and refuse a comparison across phases.
+require either a full set or a verified F017 exclusion with all
+other statements to establish the file. Test both orders on
+restore and refuse a comparison across phases. A full first
+set remains sufficient after resolution on that file.
 Distinct accepted pins stay suspended.
 With one pin replay [interrupted reconciliation](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-choice-tests).
 Build the common record in both arrival orders, require the
@@ -421,6 +437,15 @@ incomplete comparison from a complete set contradicting a site
 closure. In the first case check the resolution and its new set.
 In the second suspend the chain in both arrival orders, including
 after restore.
+Repeat [F016](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-evidence)
+at X with Z active. Retain and report a late proposal or vote
+from a former Guardian and a rival statement from a former
+front. Keep serving with only partial support for Y. Rebuild
+the evidence across restore. Complete Y using statements in
+the closures and late evidence. Suspend X and Z on that last
+statement or on proof of another accepted file. Conflicting
+closures alone cannot reopen established X. Repeat without an
+established file and keep the open dispute suspended.
 For RC10 charge three dual votes as six chain checks and count
 them in the total. In NR09 Site cost add eight or ten checks
 for four or five dual site statements at startup. Count one
@@ -429,6 +454,12 @@ required phase, closure, possession proof and other dependency
 at its actual stage under the applicable limits. Bound the work
 before D1 without requiring future statements at G4. Check the
 site and vote subtotals of 14 and 16 separately from the total.
+For the two-step chain verify 28 with four sites at both steps
+and 30 with five at Z only. Charge 18 or 20 for a single step
+with one exclusion, respectively for four or five sites, before
+the separate loss evidence. Verify 32 for four sites at both
+steps with one exclusion at X. Check bounds with the full
+history, including late evidence, before starting verification.
 Retain the original RP10 comparison with identical records.
 
 For RC08–RC10 compare the pinned [late skip power](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-skip)

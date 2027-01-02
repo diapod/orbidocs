@@ -724,8 +724,23 @@ r2 mandate even if the same Guardians approved the pack. Check
 the actual selection only after assembly, at signed import,
 startup and restore, including on first contact.
 
-Before activating a non-Genesis r2 step compare authenticated
-statements from the grant authority, the [registry operator](#r2-command),
+**Chain coverage (F017).** Before first import, startup or
+restore, establish the exact file at **each** non-Genesis step
+entering or continuing r2, including every skipped activation.
+Verify the selection and a complete comparison at that position.
+Only an intermediate file can rely on the [single lost site rule](#r2-exclusion)
+instead of all site signatures. The file being activated needs
+every site. A later set cannot fill a gap.
+Defer on missing proof without advancing the floor.
+
+Verify each position under its own phase, duties and authority
+at signing. Retain the evidence with the chain. Never require
+actual startup at a skipped step, contact with former sites,
+revival of old powers or replay of effects. Apply current checks
+to the state being activated. Keep Genesis and r1 unchanged.
+
+At each such step compare authenticated statements from the
+grant authority, the [registry operator](#r2-command),
 eligibility and **every** designated issuer front for the same
 position, mandate and selected raw digest. Take the duties and
 sites from the verified **incoming** file. Check each duty even
@@ -753,7 +768,9 @@ assemblies of the same payload give the same map. Use the existing
 of each assigned key against the proposed map before D1. Withhold
 D1 on missing evidence. Recheck at G4, G5 and admission, including
 on a correction. For later successors start with the prospective
-checks. Actual staging needs the selection proof. A site can
+checks. Before attesting a successor, verify that every earlier
+r2 step is established under F017.
+For the new step require selection before staging. A site can
 close the first phase without a selection, including in the
 two-possibility split. Verify its closure against the approved
 common payload. Otherwise reconciliation would require the
@@ -768,14 +785,14 @@ Bind the federation, position, mandate, issuance target digest,
 site ID, complete duties and phase in both purposes. Compare
 against the map, including on first contact. Bind the selected
 raw digest in the staging statement. In the closure bind both
-disputed file digests, the accepted floor and the exact statement,
-with explicit proof of any absence under
+disputed file digests, the accepted floor and every issued
+statement, with explicit proof of any absence under
 [P105](../105-swarm-genesis-founding-ceremony.md#nymosium-file).
 Check historical authority at signing. A site key confers no
 pack approval, vote, grant, cut, registry, ticket, certificate or
 status power. In particular neither K1 nor K2 may attest a site.
-Loss of a required key cannot excuse a missing statement or
-closure. A successor cannot rewrite earlier evidence.
+A lost key alone supplies neither a statement nor a closure.
+Keep the original assignments when checking historical proof.
 
 **Staging statements (F013).** At a position each designated
 site may attest **one file before reconciliation and one after**.
@@ -785,39 +802,35 @@ resolution too. A statement is issued at its durable write,
 before release. Serialize that write with closing the phase.
 Replay the same statement on retry. Losing a reply, changing
 rounds, rotating keys or restoring a backup cannot give the
-site a second choice. Conflicting authentic statements by one
-site in one phase suspend the chain.
+site a second choice. Refuse a second digest at the writer.
+If conflicting statements surface, apply the
+[conflict rule](#r2-late-evidence) to the evidence.
 
-**Every node**, even outside the designated sites, needs the full
-matching set for the applicable phase before activation. Never mix
-phases. A missing statement defers activation. A mismatch blocks
-startup and requires checking the underlying proofs. Preserve
-the comparison with the choice and floor. A complete set counts
-as acceptance for [reconciliation](../105-swarm-genesis-founding-ceremony.md#nymosium-file)
+**Every node** needs one complete set of actual site statements
+for activation. Never mix phases. Reject a mismatched set.
+Preserve the comparison with the choice and floor. A complete
+set already binds [reconciliation](../105-swarm-genesis-founding-ceremony.md#nymosium-file)
 even before delivery. Only verified startup can activate powers.
 
 **Offline startup (F015).** Check the authenticated chain, selected
-file, incoming membership, local floor and all other startup
-guards at first contact, restart and restore. Preserve known
-disputes and resolutions with the floor. A stale copy cannot
-erase them. Defer if required local history cannot be recovered.
-A known unresolved dispute suspends activation. With a known
-resolution require that record, its selection and the complete
-new comparison bound to it, even for the same file. A statement
-contradicting a signed closure suspends the chain.
+file, incoming membership, local floor and other startup guards.
+Preserve disputes, resolutions and conflicting evidence with the
+floor. A stale copy cannot erase them. Defer on missing required
+history. Apply [F016](#r2-late-evidence) on every replay.
 
-For a node outside the designated sites and offices, the selection
-and complete matching set in one applicable phase suffice for
-the file comparison offline. In the absence of known superseding
-evidence the first set can still be used. No separate current
-proof of absence of a dispute or contact with any site is needed.
-A node can learn of a dispute later. Apply the suspension then.
-An earlier complete set already constrains any valid resolution
-to that file. Keep all independent time, withdrawal and use checks.
+An ordinary node outside the designated sites and offices can
+verify these proofs offline. Require no fresh reply from a former
+site or separate proof of the absence of disputes. Verify a known
+resolution. A complete first set remains sufficient for the same
+file after reconciliation. If the first set was incomplete and
+reconciliation chooses a file for activation, require a full
+second set bound to the resolution. Keep independent time,
+withdrawal and use checks.
 
 Offices and designated sites still need current evidence from
-all designated sites that no dispute or resolution supersedes
-the comparison. Check the [pinned freshness and withdrawal rules](#evidence)
+all sites designated by the file being activated. Check that
+no binding conflict or resolution supersedes the comparison.
+Check the [pinned freshness and withdrawal rules](#evidence)
 on the supplied management evidence at startup, including on
 restore. Derive the permitted issuer and age from the authenticated
 control policy. Site signatures alone do not refresh this evidence.
@@ -829,9 +842,11 @@ No node can obtain office powers by taking the ordinary path.
 in the [two plans before D1](#r2-before-change) at the stages
 where they will be needed. Charge one complete statement once
 for its site, purpose and authority context regardless of duty
-count. Include both phases when required. Charge closures
-separately. Count all checks in the chain and combined plan
-and apply [NR09](#signature-budget) to the policy dependencies.
+count. Charge all supplied phases, closures and exclusion
+signatures separately. Count all checks in the chain and
+combined plan, including skipped local activations.
+Apply [NR09](#signature-budget)
+to the policy dependencies.
 No new allowance accompanies a new key.
 
 This check cannot guarantee simultaneous installation. An
@@ -844,11 +859,61 @@ admission even with valid signatures. It cannot prove the failure
 of D1, authorize D2 or justify a sibling. If the approved content
 is valid, complete the selection for that content and retain the
 exact selected file in the chain. An alternate assembly alone
-cannot displace that file or invalidate its authority. Conflicting
-authenticated selections suspend the affected chain. Follow
-P105's reconciliation rule before resuming. Different accepted
-files at two offices can stop the chain permanently. No change
-to the independent Genesis pin or the r1 history.
+cannot displace that file or invalidate its authority.
+
+##### One lost installation (F017) {#r2-exclusion}
+
+When exactly one appointed site is lost **before attesting**,
+the [predecessor Guardian circle for that position](../105-swarm-genesis-founding-ceremony.md#nymosium-file)
+may complete the historical comparison by a separate signed
+exclusion. Verify its express mandate and ordinary quorum,
+the selection, authenticated loss and exclusion of that site,
+and all other sites' matching statements in a single phase.
+Silence, an omitted reply, or a later appointment proves none
+of these. The missing site must have no known statement when
+the exclusion is issued. Account for a possibly lost reply
+under P105. Preserve every emerging statement and pin.
+Count installations, including all duties at a lost installation.
+Never replace two missing sites, combine exclusions or reduce
+the threshold.
+
+The record fixes the exact predecessor for ordinary succession.
+It cannot start that file, attest the missing duties, replace a
+selection or clear missing operational history. Keep that file
+inactive. The successor must replace the lost site, cover every
+duty and pass its own checks. Verify the earlier comparisons
+before staging it. A returning key cannot restore authority.
+Loss of two of four sites before they attest can halt the chain
+permanently. A missing registry history can still block use
+even after successful file succession.
+
+##### Late evidence at a file position (F016) {#r2-late-evidence}
+
+Apply this rule only to assemblies of the same approved payload
+at one position. Verify signatures under their original mandates
+with [authenticated historical time and status](#evidence).
+A claimed date alone cannot establish past authority. Preserve
+and report equivocation even by a former site or Guardian.
+Exclude a proven double voter or proposer from further selection
+there. Refer a suspect active key for replacement. Keep evidence
+with the floor and recompute on every arrival and restore.
+
+For each file and phase combine all matching statements, including
+those in closures. Count a double signer's evidence once for each
+file. Never combine phases, resolutions or positions. A verified
+selection with a full set establishes the file. A valid exclusion
+with the other sites' statements has the same force for the pin
+and conflict check only. A proved acceptance always binds.
+
+| Known evidence at this position | Effect on the chain |
+| --- | --- |
+| Neither file established | Withhold use. Missing evidence defers. An open dispute or conflicting closures block recovery until the [P105 procedure](../105-swarm-genesis-founding-ceremony.md#nymosium-file) establishes a file. A possible quorum cannot authorize use. Require the applicable proof on restore too. |
+| Only X established | Keep X. Retain a second proposal, vote, competing selection, partial Y support or conflicting closure as evidence. None alone reopens X or requires fresh statements. Any reconciliation must preserve X. Verify new evidence even after settlement. |
+| X established and a full rival set or proved acceptance of Y | Suspend the chain and dependent use in either arrival order, even after reconciliation or startup. Two different accepted pins have no recovery in r2. |
+
+Reject incompatible resolutions. An isolated contrary signature
+cannot clear a prior pin or grant new powers. Keep independent
+suspension for different approved payloads and EC03 for grants.
 
 #### Grants ordered before the switch {#r2-staged}
 
@@ -925,7 +990,10 @@ provides no such negative proof. Withhold D2 in this case.
 Missing signatures, statements of refusal, stale evidence,
 local clock bounds and lack of reader support cannot close D1.
 If the successor is valid and approved, follow it even when the
-local verifier must wait for fresh evidence.
+local verifier must wait for fresh evidence. A valid approved
+intermediate with a missing site statement still bars a sibling
+and D2. Require the complete historical comparison under
+[F017](#r2-exclusion) before activating any successor through it.
 
 In J, A1 and A2 sign the same replacement statement
 under the original full J1. Recheck their mandates and the
@@ -1271,7 +1339,9 @@ arrival order.
 Keep the original [NR01–NR11](#acceptance) unchanged as controls.
 In these extensions a recorded decision includes the [proof](#r2-command)
 required by its original profile. Test bare signatures separately.
-A successor startup includes the [digest comparison](#r2-file).
+A successor startup includes the [digest comparison](#r2-file)
+at each r2 step. Unless a case removes evidence, supply each
+intermediate set even in failed-start and recovery controls.
 In split-start and lost-update controls both sites stage the
 step and compare before one misses activation. Separately omit
 the comparison and withhold startup at every site.
@@ -1323,16 +1393,22 @@ Keep the r1 tests and the raw NR01 readers unchanged.
 | NR09/10 · Other limits | Keep the direct path within bounds. For each remaining limit separately place the correction at the bound, then one unit over. Permit only the former. Omit a required upper bound and defer. After binding D1 inject a repair over budget. Refuse it without restoring K1. A fitting D2 needs no third plan. |
 | NR02/04 · Same payload | Keep the ordinary Guardian rule, roster and assignments unchanged at three of five. Assemble one approved payload with ABC and ABD. Verify both quorums and distinct raw digests. Select ABC. Give one office ABC and the other only ABD. Stage only ABC and refuse ABD even with identical target pins. Supply ABC to both, then allow startup under the other guards. Repeat with ABD selected in a separate history. |
 | NR04/11 · Missing choice | With no selection proof admit neither assembly. Missing selection alone cannot authorize D2. Lose the reply after selecting ABC and recover the same file. Refuse ABD or a higher version at that position. Separately supply two distinct admissible, approved payloads from that predecessor and suspend. |
-| NR02/11 · Installation basis | Omit the independent mandate or recovery basis and defer before D1. Repeat with only J1 or only the incoming circle. Supply D11 without the chain or local operator acceptance and withhold r2 authority. A choice contradicting an accepted pin suspends use. |
-| NR02/10/11 · Continuation | Restore one office from before selection and start another with no local history. Both must verify the same choice. With ABC selected, refuse a fully signed next pack linking ABD. Require the exact ABC link and the next step's own selection. No receipt transfers between files. Compare CLI and loader. Never advance on an alternate file, replay an effect or grant credit on retry. |
+| NR02/11 · Installation basis | Omit the independent mandate or recovery basis and defer before D1. Repeat with only J1 or only the incoming circle. Supply D11 without the chain or local operator acceptance and withhold r2 authority. Refuse a contrary choice. Distinguish partial support from another complete set under [F016](#r2-late-evidence). |
+| NR02/10/11 · Continuation | Restore one office from before selection and start another with no local history. Both must verify the same choice. With ABC selected, refuse a fully signed next pack linking ABD. Require the exact ABC link and the selection and complete comparison at both positions. No receipt transfers between files. Compare CLI and loader. Never advance on an alternate file, replay an effect or grant credit on retry. |
 
 ##### Guardian selection controls · F008 {#r2-choice-tests}
 
 Use [the P105 rounds](../105-swarm-genesis-founding-ceremony.md#nymosium-file).
 A through E form the predecessor roster in that order. Write X
 for the file assembled with ABC, Y for ABD. Both pass pack
-approval. Voter lists below refer to the separate selection
-record. The ordinary threshold is three. Run each row independently.
+approval. Voter lists below refer to selection unless marked as
+exclusion signatures. Use the same threshold of three with a
+separate signing purpose for exclusion. Run each row independently.
+Unless stated otherwise, start conflict and reconciliation
+trials with no established set. Repeat late evidence controls
+at first contact, after startup and on restore. For former keys
+supply valid historical evidence and deliver it late. Separately
+supply only a claimed signing date and reject that proof.
 
 | Case and votes | Required outcome |
 | --- | --- |
@@ -1343,23 +1419,32 @@ record. The ordinary threshold is three. Run each row independently.
 | NR02/04 · Split preferences | Let AB prefer X, CD prefer Y and E prefer a third approved assembly. Allow only A's X proposal in round 1. Count only votes for X. Two in round 1 and one in round 2 cannot select. With votes AB for X, promises BCD carry X into round 2. B must propose X. Without any quorum of votes the successor cannot start. |
 | NR04/11 · Hidden choice | Have ABC vote X in round 1 and lose the reply. Round 2 promises CDE must carry X through C. D and E alone cannot choose Y. Restore C without its vote record. Exclude C until recovered. With only DE available defer. Recover C and select X again with CDE. Expect one transition. |
 | NR04 · Bad assembly | Inject a purported choice whose exact file violates a mandatory rule, proved by its pinned bytes. Ignore it with proof and select a valid repair under D1 in a higher round. Substitute missing evidence, a damaged copy or later expiry for that proof and forbid replacement. |
-| NR04/11 · Equivocation | Give A two signed proposals in one round. Require closure by all remaining seats, exclude A and keep threshold three. With one closure missing wait. With all four and proof of no possible selection, open round 2 under B. Separately select X by ABC in round 1. In round 2 let C falsely promise no vote to B alongside truthful D and E. Inject a selection of Y by CDE. Suspend in both orders, even if one arrived before startup. Do not rely on intersection alone. |
+| NR04/11 · Equivocation | Give A two signed proposals in one round. Require closure by all remaining seats, exclude A and keep threshold three. With one closure missing wait. With all four and proof of no possible selection, open round 2 under B. Separately select X by ABC in round 1. In round 2 let C falsely promise no vote to B alongside truthful D and E. Inject a selection of Y by CDE. With neither comparison complete, suspend in both orders. With X complete and no other acceptance, keep X as in Partial rival. Do not rely on intersection alone. |
 | NR04/11 · Hidden vote | A proposes X and Y in round 1 and withholds its vote. Collect all four other closures. BC voted X, DE abstained. Repeat with D voting Y. In both runs only X could have reached three. No proof of selection yet. Require X even with promises BDE. Refuse Y. Lose B before voting and carry X in round 3. Let CDE select X. Reveal A's vote for X or Y late, once before and once after recovery. An earlier quorum for X selects the same file. One extra vote for Y never suffices. |
 | NR04/11 · Two possibilities | Instead let BC vote X and DE vote Y. Neither quorum is proved. Either is possible. Exclude A. Omit one seat or site closure and stay suspended. Verify the site closures under the common approved target without a selection. With complete fencing, no prior pin and no staging statements allow B in round 2 to propose X. Let BCD select X. Reveal A's vote for Y, completing the old ADE proof. Preserve X even on restore. Repeat with that vote known before reconciliation and the same closed histories. Require the same record and result. |
-| NR04/11 · One pin in the split | Give one site an accepted Y with ADE proof and a complete Y comparison. Require Y throughout reconciliation and forbid X even if ABC proof appears later. With another site already on X stay suspended. With a previously concealed acceptance contradicting the signed floor, suspend on discovery. |
-| NR02/04/11 · Outside node | In the split deliver ADE for Y to all designated sites before discovery. Each attests Y. No site starts. Give an ordinary node the complete set with no known dispute. Let it start offline on Y. Every site then closes with no pin and its Y statement. Only Y can survive. Repeat with the node still offline and with the last reply lost. Same outcome. Once the resolution for Y is known require a new full set even for Y. Refuse the old set alone and a mixture of phases. |
-| NR04/10/11 · Last statement | Race the last Y statement against site closure. If the statement wins, recover it on restore and require Y. If closure proves no statement there and all floors show no pin, no node could start on Y. Permit X by ordinary quorum under the common record. A late retry cannot complete the old set. Missing proof keeps suspension. A genuine statement contradicting the closure suspends even after resolution. |
-| NR02/04/11 · One per phase | With only part of the Y set issued, retry at a signing site in a higher round and after restore. Replay Y once, refuse X. After valid reconciliation on X allow a new statement for X and require the complete new set to start. Refuse a second digest in that phase too. Inject two authentic statements by one site for different files in the same phase. Suspend in either order. |
+| NR04/11 · One pin in the split | Give one site an accepted Y with ADE proof and a complete Y comparison. Require Y throughout reconciliation and forbid X even if ABC proof appears later. With another site already on X stay suspended. A concealed acceptance of X contradicting the signed floor also suspends on discovery. |
+| NR02/04/11 · Outside node | In the split deliver ADE for Y to all designated sites before discovery. Each attests Y. No site starts. Give an ordinary node the complete set with no known dispute. Let it start offline on Y. Every site then closes with no pin and its Y statement. Only Y can survive. Repeat with the node still offline and with the last reply lost. Same outcome. After resolution on Y accept the original complete Y set without a new one. Reject a mixture of phases. |
+| NR04/10/11 · Last statement | Race the last Y statement against site closure. If the statement wins, recover it on restore and require Y. With no statement there, all sites closed, no exclusion and no accepted pin, permit X by ordinary quorum under the common record. A late retry cannot complete the old set. Missing proof keeps suspension. A genuine last statement contradicting the closure completes the competing Y set. Preserve Y if X is still incomplete and has no accepted pin. With X established, suspend even after X starts. |
+| NR02/04/11 · One per phase | With only part of the Y set issued, retry at a signing site in a higher round and after restore. Replay Y once, refuse X. After valid reconciliation on X allow a new statement for X and require the complete new set to start. Refuse a second digest in that phase too. Separately inject two authentic first-phase statements by one site before either file has a full set. Hold use in either order. Count that site once for X and once for Y when testing each set. Never permit a second write. |
 | NR02/04/11 · Fresh installation | Give a new node the old ADE selection of Y and all but the last Y statement. Defer. A missing reply proves no absence. Supply the resolution for X with all closures proving no pin and no last Y statement, then the X selection and full post-resolution comparison. With all startup checks satisfied admit X alone. Repeat from a stale backup. |
-| NR02/04/11 · Contradicted closure | Repeat with an authentic last Y statement from the first phase despite the signed closure denying it. The complete Y set counts as acceptance. Present it before and after the purported resolution for X. On detecting the contradiction suspend the chain in either order, even after X started. Neither a fresh comparison nor restore permits use. In the control with truthful closures reporting the full Y set, only Y can survive as in Outside node. |
-| NR02/10/11 · Silent front | Supply the verified chain, selection of X and complete first set to a new ordinary node. One front is silent and its separate evidence of no dispute has expired. Keep every other check valid. Start offline on X without a query. An office or designated site lacking current coverage defers. Remove one statement and both defer. With the full set, learn of a dispute and suspend. Restore a stale copy and refuse to forget the dispute. After resolution on X require the full second set. Repeat offline with that set and no new reply. Withhold the second set and refuse fallback to the first even for X. No office rights follow. |
-| NR04/11 · Reconciliation | In the false-promise conflict between ABC for X and CDE for Y, account for both branches and exclude C. With all floors proved and only X accepted, allow only X with three remaining votes in the recovery round. With no pin proved present or absent at one offline office wait. With all closures proving no pin and no complete comparison, allow either valid assembly by the same procedure. With both X and Y accepted stay suspended, even with unanimous votes or D2. |
-| NR04/11 · Common record | For ABC on X and CDE on Y above, exclude C. Give AB and DE the same complete signed closures and floor statements in opposite orders. Require one identical record, even on restore. Substitute a partial set or two conflicting statements by one site. Neither half may bind or vote on that basis. Replaying a closure under a later proposer cannot change the fence. |
+| NR02/04/11 · Contradicted closure | Repeat with an authentic last Y statement from the first phase despite the signed closure denying it. The complete Y set counts as acceptance. Deliver the complete Y proof and the purported resolution with the full second X set in both orders. Suspend once both sets are known, even after X started. A resolution alone without a complete X cannot displace established Y. Neither a fresh comparison nor restore permits use. In the control with truthful closures reporting the full Y set, only Y can survive as in Outside node. |
+| NR02/10/11 · Silent front | Supply the verified chain, selection of X and complete first set to a new ordinary node. One front is silent and its separate evidence of no dispute has expired. Keep every other check valid. Start offline on X without a query. An office or designated site lacking current coverage defers. Remove one statement and both defer. With no full set and an open dispute, withhold use even after restore. Supply the original full X set and no competing acceptance. Preserve X. After resolution on X repeat offline with the first set alone. In a separate history with no full first set require the full second set. No office rights follow. |
+| NR02/04/11 · Partial rival | Select X and supply its four-site set. Separately inject a second proposal, a double vote by an old Guardian, an otherwise valid Y selection or a Y statement by the former front L for that position. Keep X usable. Preserve and report each conflict. Require no fresh replies from former sites. Present one Y statement first with X incomplete and no open dispute. Defer until X is complete, then allow X. Repeat with three Y statements. They still cannot displace X. On the fourth suspend, even without a startup report. Repeat with a proved Y acceptance instead of the fourth statement. |
+| NR04/10/11 · Late evidence | Resolve on X with two first-phase Y statements in the closures and no accepted pin. Supply X's full second set. Add a third authentic old Y statement despite its site's contrary closure. Report it and keep X. Try to fill the gap with a statement bound to a different phase. Reject the substitution. Supply the fourth first-phase Y statement. Suspend X and its successors. Reverse the two late first-phase arrivals and restore between them. Require the same result. With X established and Y incomplete, present two incompatible closures. Retain and report both without reopening X. If their statements complete Y, suspend. |
+| NR04/11 · Reconciliation | In the false-promise conflict between ABC for X and CDE for Y, account for both branches and exclude C. With all floors proved and only X accepted, allow only X with three remaining votes in the recovery round. Separately with no established file and one unknown office history wait. With all closures proving no pin and no complete comparison, allow either valid assembly by the same procedure. With both X and Y accepted stay suspended, even with unanimous votes or D2. |
+| NR04/11 · Common record | For ABC on X and CDE on Y above, exclude C. Give AB and DE the same complete signed closures and floor statements in opposite orders. Require one identical record, even on restore. Omit one required closure or supply two conflicting closures from one site. Neither half may bind or vote on that basis. Repeat with X already established. Preserve X and report the conflict. Do not construct a second record. Replaying a closure under a later proposer cannot change the fence. |
 | NR04/11 · Interrupted reconciliation | Use the two choices above with only X accepted. Exclude C. Skip round 3. In round 4 D collects promises ABD. D's old Y vote is evidence only. Require X and reject a Y proposal. Let ABD choose X and lose the reply. In round 5 E collects promises BDE. Require X through B and D. Repeat with no accepted pin and X chosen in round 4. Refuse a fresh choice of Y in round 5. A changed or missing reconciliation record keeps the suspension. |
 | NR02/10/11 · Before startup | Compare X at both offices, both fronts, the grant authority and the registry. Repeat with a separate registry operator. Omit one result and defer. Give a front Y instead of the selected X and block startup before it attests. Restore that front with its current floor. Have it verify and attest X, then assemble the full comparison. Start on X only. A second urgent change must link X, even before anyone uses it. No restart can postpone K1 retirement. |
-| NR02/11 · Lost front | X and Y replace L by M. Prove L excluded and all required history intact. Verify M under the incoming key. Start with the full incoming set without L. Substitute L's signature for M's and refuse. Omit the exclusion proof and defer. Separately, in the split require M's closure. Reconcile without L's closure even on the first change from r1. Give L a known Y pin supported by the full incoming Y set. Only Y can survive. Repeat for a disputed position where L was still appointed. Removing L later cannot replace its closure with M's. Without L's closure stay suspended. |
+| NR02/11 · Lost front | X and Y replace L by M. Prove L excluded and all required history intact. Verify M under the incoming key. Start with the full incoming set without L. Substitute L's signature for M's and refuse. Omit the exclusion proof and defer. Separately, in the split require M's closure. Reconcile without L's closure even on the first change from r1. Give L a known Y pin supported by the full incoming Y set. Only Y can survive. Repeat for a disputed position where L was still appointed. Removing L later cannot replace its closure with M's. With no established file and no proved loss, wait for L. |
+| NR02/04/10/11 · Intermediate step | Select X with L. Let Z link X and replace L with M. Prove L excluded at Z. No node has started on X. With three of four X statements and L's missing, withhold staging of Z. Separately present a complete Z with the same gap in the supplied history. Defer Z at signed import, first startup and restore without moving the floor. M cannot fill the gap. Separately, with L never having signed X, inject the split and let all closures prove nonacceptance. Allow reconciliation on Y without knowledge of Z. Reject Z's link. L's silence alone cannot justify an exclusion. |
+| NR02/04/10/11 · Complete history | Repeat with all X statements, including L's. Keep L offline. Start the ordinary node on Z only. A dispute over the earlier position must preserve X. With a known resolution on X retain the complete first set. Separately use a complete second set for X after an incomplete first phase and Z's first set at its own position. Never mix phases within X or replay X's effects. |
+| NR02/04/10/11 · Lost site | In Intermediate step prove L lost and fenced before its statement. With three matching X statements and ordinary exclusion signatures ABC from that position, admit X as history only. Refuse startup of X. Let M assume L's duties in Z. With the full Z set and all other proofs start Z on first import and restore. Replace ABC by AB, the next circle, three selection votes, or two J1 signatures. None suffices. Reject a changed duty, lost key, phase or file digest. With two of four sites lost defer Z even with unanimous votes. |
+| NR04/11 · Hidden exclusion | With X selected, reveal the three other X statements and ABC exclusion signatures only through closures. The parties know nothing of Z. Only X can survive. Repeat with BC proved, A excluded for a double proposal and its vote unknown. Only X can be carried, but no successor may rely on the exclusion until the actual third signature is proved. Reject reuse at a second position. Restore after a lost reply. Replay the same exclusion once. |
+| NR04/11 · Returning site | In Lost site deliver one historical L statement for Y. Preserve it as evidence. Keep X fixed and Z usable. A post-fence signature has no authority. Repeat with a full competing Y comparison and suspend both positions. Independently inject a valid exclusion completing Y against an established X. Suspend in both orders even when only X has been activated. Keep grants and registry decisions subject to their own controls. |
 | NR09 · Choice cost | Charge three dual votes as six checks in the chain and combined plan, four as eight. Count all other required proofs too. Repeat with one more check than each limit permits. Refuse before verification. Count actual policy dependencies separately in J. The isolated 248/249/250 controls above keep their other checks fixed. |
 | NR09 · Site cost | For Site map use dual signatures and one authority context per site and purpose. Four sites cost eight checks per complete set including eligibility with both duties. Five sites cost ten. Add three dual selection votes for subtotals of 14 and 16 at startup. Count a second set and site closures separately when required. For four sites with four first statements, four closures and four second statements charge 24 site checks before votes and other proofs. Include the bounds in both plans before D1. Exercise each applicable limit exactly and one over. Refuse excess before verification. |
+| NR09 · Two steps | For X and Z in Complete history, before any dispute, charge three dual votes and four dual site statements at each position. Expect 28 component checks before other proofs. Repeat with a separate registry site at Z only. Expect 30. A skipped activation saves no evidence. |
+| NR09 · Exclusion cost | At X replace one dual statement by three dual exclusion signatures. With four sites expect 6 + 6 + 6 = 18 component checks for selection, remaining sites and exclusion. With five expect 6 + 8 + 6 = 20. Add Z separately. Four sites at each step cost 32 before loss evidence and other proofs. Refuse an overrun without omitting X. |
 
 #### Failed switch controls {#r2-recovery-tests}
 
@@ -1383,7 +1468,7 @@ from before D1. Test first import with the same predecessor.
 | NR04/11 · Inconclusive refusal | Instead let D1 pin valid M/2 and S/2. Supply a corrupt copy, then separately an inadmissible enclosing pack. Reject each input and withhold D2. With correct content but no quorum in hand, withhold D2 even on receipt of individual Guardian refusals. |
 | NR02/11 · Refresh | With valid content and approval, supply only stale control evidence to one office. Withhold use and refuse replacement from r1. Refresh the evidence without changing the pins. Verify the intermediate step at its own time and require its ordinary successor. |
 | NR04/07 · No authority | Omit the original target bytes needed to prove the contradiction, supply only one signature on D2 or change the D1 link. Withhold new authority. Two genuine but unlinked decisions, or two competing replacements of D1, suspend the disputed scope. No return to K1. |
-| NR02/11 · Approved but unseen | Instead give an offline office the valid approved r2 pack. Even without startup there, reject a second successor of r1. Verify the approved pack and then its authorized successor with issuance target 3 naming K3 and unchanged M/2 if unaffected. Withhold on an omitted link. K3 cannot authorize the target naming K2. |
+| NR02/11 · Approved but unseen | Instead give an offline office the valid approved r2 pack. Even without startup there, reject a second successor of r1. Verify the approved pack and then its authorized successor with issuance target 3 naming K3 and unchanged M/2 if unaffected. Require both complete comparisons even without local activation of the first pack. Withhold on an omitted link or a gap without a valid F017 exclusion. K3 cannot authorize the target naming K2. |
 | NR10/11 · Restore | Present an old K1 or discarded K2 signing path after restore. Withhold recovery until K1 retirement and K2 exclusion are proved. An authentic K2 cut contradicts the claimed exclusion. Suspend and reconcile actual effects. A copy with only the old pins cannot issue. |
 | NR02/10 · First usable cut | In both valid histories stage G2 and G3 in order under K1 before 86400, within its powers. G2 expires unused. Repeat with a signed skip for epoch 2 and a G3 binding that skip. With verified continuity, compatible grants, timely startup and K3 cut 172800 covering G3, permit new work at 172800. Withhold proof of the intervening decision, stop coverage or the current checkpoint separately and defer. A proved effective stop of G3 refuses its use. |
 | NR02/10 · Later order | Keep the proved decision for epoch 2. Order G3 under K3 at 172800 after the opening cut. Defer through 173099 and allow a fresh use under cut 173100 with all prerequisites. Never backfill 172800. |
@@ -1649,6 +1734,24 @@ the P112, P015 and P105 reviews of assignments, authority before
 startup and evidence budgets. No operational authority follows
 from a staging statement.
 
+**F016 and F017 · Owner choices for the candidate, 2027-01-02.**
+Extend [startup and restore](#r2-file) to every intermediate
+r2 comparison. A check of the last file alone could admit Z
+through X while reconciliation still permits Y. A single
+[exclusion](#r2-exclusion) can preserve X for succession without
+enabling it. This adds a Guardian power and proof costs. Losing
+two of four sites before signing can still halt the chain.
+
+Under [F016](#r2-late-evidence) preserve an established position
+through reconciliation without renewing the first full set.
+A hidden competing set can surface while work continues.
+One false closure alone does not prove a full competing set.
+On discovery of a second full comparison or other acceptance,
+suspend the chain, preserve both histories and report
+affected uses. Include [late evidence and two-step costs](#r2-choice-tests)
+and [P105 reconciliation](../105-swarm-genesis-founding-ceremony.md#nymosium-file).
+Keep independent grant, registry and current authority checks.
+
 **F009 · Owner choice for the candidate, 2027-01-02.** Include
 [confirmation and closure](#r2-command) and the [failure controls](#r2-confirmation-tests).
 P015 confirms the r2 decision boundary. This supersedes the
@@ -1686,8 +1789,8 @@ Record the basis for using the new profile independently of the
 original J approvals. Record each decision separately. Before
 approval obtain the P105 and P113 assessment of selection and
 its limits. Check the registry mandate, separation and recovery
-with P015 and P112. Obtain an independent review of F008 and
-F009 on the exact new candidate before approval.
+with P015 and P112. Obtain an independent review of F008,
+F009, F016 and F017 on the exact new candidate before approval.
 The owner's choices for r2 cannot supply those assessments.
 No freeze or qualification follows here. Preserve the
 [delivery order](#handoff). P105-005 can deliver the shared grammar and

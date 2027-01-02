@@ -863,6 +863,15 @@ supply both J1 approvals without the ordinary selection quorum
 of the predecessor. Withhold admission. Conversely a complete
 selection proof cannot supply either missing J1 signature.
 
+Repeat the candidate AP01–AP02 comparison under [F017](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-exclusion).
+A1 and A2 cannot replace the ordinary exclusion quorum of the
+predecessor circle, even if they approved the exact view.
+With one site lost before signing, its exclusion plus all
+remaining statements can establish the file for succession.
+Keep it inactive. Require both J1 approvals independently.
+With two sites missing, withhold the successor. Preserve every
+prior duty, private marker deadline and right to a remedy.
+
 After fresh adoption of B, signatures on P and construction of M/2,
 have A1 and A2 sign the same canonical [transition statement](../076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-switch)
 under the distinct view-change purpose. Bind J1 and its exact scope.

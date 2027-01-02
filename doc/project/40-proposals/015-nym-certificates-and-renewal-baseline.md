@@ -774,8 +774,12 @@ mandate and agreement on the raw digest before startup.
 For [site statements and closures](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-file)
 use the dedicated site key pinned in the incoming issuance
 target. Check every assigned duty. Refuse K1, K2 or the registry
-key in that role. A complete offline comparison at an ordinary
-node cannot activate grant signing.
+key in that role. Require the complete comparison at every
+non-Genesis r2 step, including locally skipped steps on restore.
+[One excluded site](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-exclusion)
+can complete an intermediate link only. Neither that proof nor
+ordinary offline startup can activate grant signing. [F016](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-evidence)
+concerns pack files only. Preserve EC03 for grant conflicts.
 Enforce the existing P015-012 cut interval at each effect.
 For [staged grants](076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-staged)
 check the original signer in the authenticated order and the

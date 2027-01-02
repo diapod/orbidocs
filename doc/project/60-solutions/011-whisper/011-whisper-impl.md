@@ -366,9 +366,28 @@ without contacting the offices. Withhold office activation when
 its current evidence expires. Require the complete set's file
 on reconciliation. Race the last statement against closure and
 restore the losing writer. Refuse a second digest in either
-phase and any mixed set. Suspend on a statement contradicting
-a signed closure, including on first contact.
-Two different accepted pins keep the chain suspended.
+phase and any mixed set. After reconciliation on the same file
+reuse the first full set. At first startup and on restore
+supply a complete Z through a locally skipped X. Defer import
+and startup of Z when one X statement is missing. Separately
+withhold attestation of Z on that gap. Supply both sets and
+start Z only. Check each duty map at its own position.
+
+In [F017](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-exclusion)
+prove L lost before signing. With all remaining statements and
+the ordinary exclusion quorum admit X for succession only.
+Require replacement in Z and independent registry and issuer
+history. Lose two sites and defer. Compare RC10 subtotals of
+28 and 30 without exclusion, and 32 with four sites at each
+step and exclusion at X.
+
+For [F016](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-late-evidence)
+keep the X pin and Z active after an isolated late Guardian vote
+or front signature for Y. Retain the report and use all evidence
+on restore. Complete Y with a last statement contradicting a
+closure and suspend both positions, including on first contact.
+With no file established conflicting closures block recovery.
+They cannot reopen X alone. Two accepted pins halt the chain.
 In WB01 and WB05 replay a [staged G2](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-staged)
 with one compatible and one excessive scope. Compare old and new
 readers at 86400. In WB10 replay both [recovery histories](../../40-proposals/076-federation-identity-and-network-selector/nymosium-policy-references.md#r2-recovery-tests)
