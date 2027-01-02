@@ -992,13 +992,23 @@ substitute for the confirmed bytes.
 To attribute a copy to a closed ID without a confirmed entry,
 require authenticated evidence from the protected write binding
 that ID, mandate, position and exact signed bytes together.
-For example, verify the registry's attestation of their digest
-in the pending write against the closure in the same history.
-This is incident evidence. It cannot confirm a decision and is
-not required to close an ID. Matching terms, a caller-supplied ID
-or different signature bytes alone cannot identify the command.
-Keep this evidence outside G, U and participant records. Always
-check for conflicting terms or order independently of attribution.
+A registry attestation of the pending write's digest can
+identify the source of the observed copy only if the complete
+history attributes those bytes uniquely to that ID. Do not
+assume signature bytes are unique. If a confirmed entry under
+another ID has identical bytes, its proof still covers that
+entry. To establish a release from the closed ID require
+independent evidence of that particular release, such as an
+authenticated transfer record from the protected signing
+boundary binding the outgoing bytes and the closed ID. A caller
+label or an attestation of computation alone cannot do this.
+Absent such evidence keep the confirmed entry and investigate.
+An unknown registry history still defers.
+
+This incident evidence is optional for routine operation. It
+cannot confirm a decision and is not required to close an ID.
+Keep it outside G, U and participant records. Always check
+for conflicting terms or order independently of attribution.
 Investigate any release outside the signing boundary.
 Use only independently covered uncontested earlier authority,
 including all applicable stops. An invalid signature alone cannot
@@ -1293,6 +1303,7 @@ as independent controls under the original rules.
 | NR04/11 · Late copy | Deliver independently seeded evidence of a confirmed skip and an incompatible signed G2 in both orders. Repeat against a different signed G2 and against a proved closure. Supply the conflicting copy with and without confirmation. On detecting the conflict suspend epoch 2 and successors. Neither a cut nor restart clears it. Never authorize a skip against known G2 evidence. Refuse a forged copy without suspending a valid chain. |
 | NR04/11 · Matching copy | With no contradictory evidence defer on a bare signed G2. Recover the exact confirmed entry and replay once. Substitute another valid signature over identical content. It neither inherits the inclusion proof nor shows conflicting terms. Preserve the confirmed bytes and both links. Investigate the second signature. |
 | NR04/11 · Two IDs | Close A at 172760 after computing a signature. Confirm B for identical terms at 172780 with different signature bytes. Supply a late copy of the first signature. A claimed ID alone cannot contradict B. Retain B and investigate. Add authenticated pending-write evidence tying that exact copy to closed A. Suspend under EC03 even without confirmation for A. Repeat with incompatible G2 terms and no ID evidence. Suspend on the terms alone. |
+| NR04/11 · Identical bytes | Repeat the two-ID case with byte-identical signatures. Verify the pending digest for A and the confirmed entry for B. Deliver the authorized B reply twice. Retain one B, even if a caller labels the replay A. Now prove a separate release of those same bytes from A with authenticated transfer evidence. Suspend even if B arrived first. Reverse arrival order. Once the conflict is proved, B cannot clear it. |
 | NR02/11 · Skip | Interrupt a late skip after computation. Prove closure before the next cut and record a new skip under a fresh ID with all powers rechecked. Permit one G3 linking the confirmed skip. If the first skip committed, recover it and refuse a second. |
 | NR02/04/11 · Stop | In a separate run give G2 valid coverage at 86400. Reserve an authorized stop at 86500, interrupt before append and close only its ID. Miss cut 86700 and defer use on both fronts, also after restore. At 86701 confirm the replacement stop without that cut. Refuse use at 87000 under the covering cut. Without resolution withhold that cut too. Contrast a stop confirmed at 86500 despite reply loss. Refuse from cut 86700 and reject attempted revival. |
 | NR09/10 · Time and cost | Give an ordinary G2 request at 86405 a worst-case confirmation time of 86700. Defer starting it. Repeat with a bound of 86699 and otherwise valid inputs. Permit the attempt. Charge the mandate and recovery basis offline, measure confirmation, closure, lost cuts and service waits separately. |
